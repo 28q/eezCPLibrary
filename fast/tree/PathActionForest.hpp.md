@@ -6,19 +6,20 @@ data:
     path: tests/path_action_forest.cpp
     title: tests/path_action_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/tree/PathActionForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/tree/PathActionForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/tree/PathActionForest.hpp
+  bundledCode: "#line 2 \"fast/tree/PathActionForest.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/PathActionForest.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Link-cut\
     \ forest. Both endpoints are included. A tag's position 0 is always\n// the first\
@@ -108,7 +109,8 @@ data:
     \ {\n                splay(x);\n                return x;\n            }\n   \
     \         x = t_[x].child[1];\n            if (x < 0) throw std::invalid_argument(\"\
     PathActionForest predicate\");\n        }\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/tree/PathActionForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/tree/PathActionForest.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Link-cut\
     \ forest. Both endpoints are included. A tag's position 0 is always\n// the first\
@@ -203,8 +205,8 @@ data:
   path: fast/tree/PathActionForest.hpp
   requiredBy:
   - tests/path_action_forest.cpp
-  timestamp: '2026-12-16 02:26:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-add-path-sum.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-vertex-set-path-composite.test.cpp

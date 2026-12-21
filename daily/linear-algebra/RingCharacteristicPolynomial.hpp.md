@@ -10,8 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/RingCharacteristicPolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RingCharacteristicPolynomial.hpp
   bundledCode: "#line 2 \"daily/linear-algebra/RingCharacteristicPolynomial.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/RingCharacteristicPolynomial.hpp.html\n\
     #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Coefficients of det(xI-A), low\
     \ degree first. Addition, subtraction and\n// multiplication in a commutative\
@@ -34,26 +37,27 @@ data:
     \            for (std::size_t k=0; k+2<=j; ++k)\n                p[j] = p[j] -\
     \ moments[k]*q[j-k-2];\n        }\n        q.swap(p);\n    }\n    return std::vector<T>(q.rbegin(),\
     \ q.rend());\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Coefficients\
-    \ of det(xI-A), low degree first. Addition, subtraction and\n// multiplication\
-    \ in a commutative ring suffice; no division or pivoting.\ntemplate<class T>\n\
-    std::vector<T> ring_characteristic_polynomial(std::size_t n, std::span<const T>\
-    \ a,\n                                               const T& zero, const T& one)\
-    \ {\n    if ((n && n > std::numeric_limits<std::size_t>::max()/n) || a.size()\
-    \ != n*n)\n        throw std::invalid_argument(\"matrix must be square and row-major\"\
-    );\n    std::vector<T> q{one}; // Descending until the final return.\n    for\
-    \ (std::size_t i = n; i-- > 0;) {\n        const std::size_t first = i+1, m =\
-    \ n-first;\n        std::vector<T> moments(m, zero), v(m, zero), w(m, zero);\n\
-    \        for (std::size_t j=0; j<m; ++j) v[j] = a[(first+j)*n+i];\n        for\
-    \ (std::size_t k=0; k<m; ++k) {\n            for (std::size_t j=0; j<m; ++j)\n\
-    \                moments[k] = moments[k] + a[i*n+first+j]*v[j];\n            if\
-    \ (k+1 == m) break;\n            for (std::size_t j=0; j<m; ++j) {\n         \
-    \       w[j] = zero;\n                for (std::size_t l=0; l<m; ++l)\n      \
-    \              w[j] = w[j] + a[(first+j)*n+first+l]*v[l];\n            }\n   \
-    \         v.swap(w);\n        }\n        std::vector<T> p(m+2, zero);\n      \
-    \  p[0] = q[0];\n        for (std::size_t j=1; j<p.size(); ++j) {\n          \
-    \  if (j<q.size()) p[j] = q[j];\n            p[j] = p[j] - a[i*n+i]*q[j-1];\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RingCharacteristicPolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/RingCharacteristicPolynomial.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Coefficients of det(xI-A), low\
+    \ degree first. Addition, subtraction and\n// multiplication in a commutative\
+    \ ring suffice; no division or pivoting.\ntemplate<class T>\nstd::vector<T> ring_characteristic_polynomial(std::size_t\
+    \ n, std::span<const T> a,\n                                               const\
+    \ T& zero, const T& one) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()/n)\
+    \ || a.size() != n*n)\n        throw std::invalid_argument(\"matrix must be square\
+    \ and row-major\");\n    std::vector<T> q{one}; // Descending until the final\
+    \ return.\n    for (std::size_t i = n; i-- > 0;) {\n        const std::size_t\
+    \ first = i+1, m = n-first;\n        std::vector<T> moments(m, zero), v(m, zero),\
+    \ w(m, zero);\n        for (std::size_t j=0; j<m; ++j) v[j] = a[(first+j)*n+i];\n\
+    \        for (std::size_t k=0; k<m; ++k) {\n            for (std::size_t j=0;\
+    \ j<m; ++j)\n                moments[k] = moments[k] + a[i*n+first+j]*v[j];\n\
+    \            if (k+1 == m) break;\n            for (std::size_t j=0; j<m; ++j)\
+    \ {\n                w[j] = zero;\n                for (std::size_t l=0; l<m;\
+    \ ++l)\n                    w[j] = w[j] + a[(first+j)*n+first+l]*v[l];\n     \
+    \       }\n            v.swap(w);\n        }\n        std::vector<T> p(m+2, zero);\n\
+    \        p[0] = q[0];\n        for (std::size_t j=1; j<p.size(); ++j) {\n    \
+    \        if (j<q.size()) p[j] = q[j];\n            p[j] = p[j] - a[i*n+i]*q[j-1];\n\
     \            for (std::size_t k=0; k+2<=j; ++k)\n                p[j] = p[j] -\
     \ moments[k]*q[j-k-2];\n        }\n        q.swap(p);\n    }\n    return std::vector<T>(q.rbegin(),\
     \ q.rend());\n}\n\n} // namespace eez::daily\n"
@@ -62,7 +66,7 @@ data:
   path: daily/linear-algebra/RingCharacteristicPolynomial.hpp
   requiredBy:
   - tests/daily_ring_and_combinatorics.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/RingCharacteristicPolynomial.hpp

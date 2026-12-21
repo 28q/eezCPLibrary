@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactivePriorityQueue.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactivePriorityQueue.hpp
   bundledCode: "#line 2 \"daily/data-structure/RetroactivePriorityQueue.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactivePriorityQueue.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -133,27 +135,29 @@ data:
     );\n            mark(deleted,Mark::alive);\n        } else if (kind==Mark::dead)\
     \ mark(first_survivor_before_next_bridge(i),Mark::dead);\n        mark(i,Mark::empty);\n\
     \        return true;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <functional>\n\
-    #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Partially\
-    \ retroactive: edit fixed historical slots, query only Q_now.\n// Bridge method\
-    \ of Demaine, Iacono and Langerman (TALG 2007, \xA75.4).\ntemplate<class T,class\
-    \ Less=std::less<T>>\nclass RetroactivePriorityQueue {\n    enum class Mark {\
-    \ empty,alive,dead,pop };\n    struct Item { std::optional<T> value; Mark mark=Mark::empty;\
-    \ };\n    struct Storage {\n        std::vector<Item> data;\n        [[no_unique_address]]\
-    \ Less less;\n        Storage(std::size_t n,Less cmp):data(n),less(std::move(cmp))\
-    \ {}\n        bool before(int i,int j) const {\n            const auto& a=*data[i].value;\n\
-    \            const auto& b=*data[j].value;\n            if (less(a,b)) return\
-    \ true;\n            if (less(b,a)) return false;\n            return i<j;\n \
-    \       }\n    };\n    struct Summary {\n        // h: deleted pushes minus pops.\
-    \ raw: all pushes minus pops.\n        // Prefix/suffix extrema include the empty\
-    \ range.\n        int h=0,hmin=0,hsuf=0,raw=0,rawmin=0;\n        int alive=-1,dead=-1;\n\
-    \    };\n    struct Join {\n        const Storage* storage;\n        Summary operator()(const\
-    \ Summary& a,const Summary& b) const {\n            int alive=a.alive,dead=a.dead;\n\
-    \            if (b.alive!=-1 && (alive==-1 || storage->before(b.alive,alive)))\
-    \ alive=b.alive;\n            if (b.dead!=-1 && (dead==-1 || storage->before(dead,b.dead)))\
-    \ dead=b.dead;\n            return {a.h+b.h,std::min(a.hmin,a.h+b.hmin),std::max(b.hsuf,b.h+a.hsuf),\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactivePriorityQueue.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactivePriorityQueue.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <functional>\n#include <limits>\n#include <memory>\n#include <optional>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Partially retroactive: edit fixed historical slots, query only Q_now.\n//\
+    \ Bridge method of Demaine, Iacono and Langerman (TALG 2007, \xA75.4).\ntemplate<class\
+    \ T,class Less=std::less<T>>\nclass RetroactivePriorityQueue {\n    enum class\
+    \ Mark { empty,alive,dead,pop };\n    struct Item { std::optional<T> value; Mark\
+    \ mark=Mark::empty; };\n    struct Storage {\n        std::vector<Item> data;\n\
+    \        [[no_unique_address]] Less less;\n        Storage(std::size_t n,Less\
+    \ cmp):data(n),less(std::move(cmp)) {}\n        bool before(int i,int j) const\
+    \ {\n            const auto& a=*data[i].value;\n            const auto& b=*data[j].value;\n\
+    \            if (less(a,b)) return true;\n            if (less(b,a)) return false;\n\
+    \            return i<j;\n        }\n    };\n    struct Summary {\n        //\
+    \ h: deleted pushes minus pops. raw: all pushes minus pops.\n        // Prefix/suffix\
+    \ extrema include the empty range.\n        int h=0,hmin=0,hsuf=0,raw=0,rawmin=0;\n\
+    \        int alive=-1,dead=-1;\n    };\n    struct Join {\n        const Storage*\
+    \ storage;\n        Summary operator()(const Summary& a,const Summary& b) const\
+    \ {\n            int alive=a.alive,dead=a.dead;\n            if (b.alive!=-1 &&\
+    \ (alive==-1 || storage->before(b.alive,alive))) alive=b.alive;\n            if\
+    \ (b.dead!=-1 && (dead==-1 || storage->before(dead,b.dead))) dead=b.dead;\n  \
+    \          return {a.h+b.h,std::min(a.hmin,a.h+b.hmin),std::max(b.hsuf,b.h+a.hsuf),\n\
     \                    a.raw+b.raw,std::min(a.rawmin,a.raw+b.rawmin),alive,dead};\n\
     \        }\n    };\n    std::unique_ptr<Storage> data_;\n    SegmentTree<Summary,Join>\
     \ tree_;\n    static std::size_t capacity(std::size_t slots) {\n        if (slots>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
@@ -209,7 +213,7 @@ data:
   path: daily/data-structure/RetroactivePriorityQueue.hpp
   requiredBy:
   - tests/daily_retroactive_priority.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RetroactivePriorityQueue.hpp
@@ -238,7 +242,7 @@ title: "\u904E\u53BB\u306E\u8FFD\u52A0\u30FB\u6700\u5C0F\u524A\u9664\u3092\u7DE8
 
 ## 計算量
 
-初期化・領域 $O(N)$、各履歴編集 $O(1+\log(N+1))$、最後の状態の照会 $O(1)$。
+初期化・領域 $O(N)$、各履歴編集 $O(\log(N+2))$、最後の状態の照会 $O(1)$。
 値の比較・コピーを定数時間とする。時刻の数は `int` の範囲内。
 
 ## 考え方

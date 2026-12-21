@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/HalfPlanePolygon.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <deque>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct HalfPlaneBound\
-    \ {std::int64_t a,b,c;}; // ax+by <= c\nstruct HalfPlaneBox {std::int64_t xl,xr,yl,yr;};\n\
-    struct HalfPlaneVertex {\n    std::int64_t x,y,denominator;\n    friend bool operator==(const\
-    \ HalfPlaneVertex&,const HalfPlaneVertex&)=default;\n};\n\n// Exact intersection\
-    \ of closed half-planes clipped to a box. Lower dimensions return empty.\ninline\
-    \ std::vector<HalfPlaneVertex> half_plane_polygon(\n    HalfPlaneBox box,std::span<const\
-    \ HalfPlaneBound> inequalities){\n    using I=std::int64_t;\n    const auto valid=[](I\
-    \ x){return -1'000'000<=x&&x<=1'000'000;};\n    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/HalfPlanePolygon.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/HalfPlanePolygon.hpp
+  bundledCode: "#line 2 \"daily/geometry/HalfPlanePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/HalfPlanePolygon.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <deque>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct HalfPlaneBound {std::int64_t a,b,c;}; // ax+by <= c\nstruct HalfPlaneBox\
+    \ {std::int64_t xl,xr,yl,yr;};\nstruct HalfPlaneVertex {\n    std::int64_t x,y,denominator;\n\
+    \    friend bool operator==(const HalfPlaneVertex&,const HalfPlaneVertex&)=default;\n\
+    };\n\n// Exact intersection of closed half-planes clipped to a box. Lower dimensions\
+    \ return empty.\ninline std::vector<HalfPlaneVertex> half_plane_polygon(\n   \
+    \ HalfPlaneBox box,std::span<const HalfPlaneBound> inequalities){\n    using I=std::int64_t;\n\
+    \    const auto valid=[](I x){return -1'000'000<=x&&x<=1'000'000;};\n    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n\
     \       box.xl>=box.xr||box.yl>=box.yr)throw std::invalid_argument(\"invalid half-plane\
     \ box\");\n    std::vector<HalfPlaneBound> h{{1,0,box.xr},{-1,0,-box.xl},{0,1,box.yr},{0,-1,-box.yl}};\n\
     \    for(auto v:inequalities){\n        if(!valid(v.a)||!valid(v.b)||!valid(v.c)||(!v.a&&!v.b))\n\
@@ -45,17 +47,18 @@ data:
     \        a.x/=g;a.y/=g;a.denominator/=g;\n        if(p.empty()||p.back()!=a)p.push_back(a);\n\
     \    }\n    if(p.size()>1&&p.front()==p.back())p.pop_back();\n    if(p.size()<3)return\
     \ {};\n    return p;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <deque>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct HalfPlaneBound {std::int64_t a,b,c;}; // ax+by\
-    \ <= c\nstruct HalfPlaneBox {std::int64_t xl,xr,yl,yr;};\nstruct HalfPlaneVertex\
-    \ {\n    std::int64_t x,y,denominator;\n    friend bool operator==(const HalfPlaneVertex&,const\
-    \ HalfPlaneVertex&)=default;\n};\n\n// Exact intersection of closed half-planes\
-    \ clipped to a box. Lower dimensions return empty.\ninline std::vector<HalfPlaneVertex>\
-    \ half_plane_polygon(\n    HalfPlaneBox box,std::span<const HalfPlaneBound> inequalities){\n\
-    \    using I=std::int64_t;\n    const auto valid=[](I x){return -1'000'000<=x&&x<=1'000'000;};\n\
-    \    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n   \
-    \    box.xl>=box.xr||box.yl>=box.yr)throw std::invalid_argument(\"invalid half-plane\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/HalfPlanePolygon.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/HalfPlanePolygon.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <deque>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct HalfPlaneBound {std::int64_t a,b,c;}; // ax+by <= c\nstruct HalfPlaneBox\
+    \ {std::int64_t xl,xr,yl,yr;};\nstruct HalfPlaneVertex {\n    std::int64_t x,y,denominator;\n\
+    \    friend bool operator==(const HalfPlaneVertex&,const HalfPlaneVertex&)=default;\n\
+    };\n\n// Exact intersection of closed half-planes clipped to a box. Lower dimensions\
+    \ return empty.\ninline std::vector<HalfPlaneVertex> half_plane_polygon(\n   \
+    \ HalfPlaneBox box,std::span<const HalfPlaneBound> inequalities){\n    using I=std::int64_t;\n\
+    \    const auto valid=[](I x){return -1'000'000<=x&&x<=1'000'000;};\n    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n\
+    \       box.xl>=box.xr||box.yl>=box.yr)throw std::invalid_argument(\"invalid half-plane\
     \ box\");\n    std::vector<HalfPlaneBound> h{{1,0,box.xr},{-1,0,-box.xl},{0,1,box.yr},{0,-1,-box.yl}};\n\
     \    for(auto v:inequalities){\n        if(!valid(v.a)||!valid(v.b)||!valid(v.c)||(!v.a&&!v.b))\n\
     \            throw std::invalid_argument(\"invalid half-plane\");\n        h.push_back(v);\n\
@@ -84,7 +87,7 @@ data:
   path: daily/geometry/HalfPlanePolygon.hpp
   requiredBy:
   - tests/daily_regions_and_alignment.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/HalfPlanePolygon.hpp
@@ -107,7 +110,7 @@ title: "\u6574\u6570\u534A\u5E73\u9762\u3068\u7BB1\u306E\u5171\u901A\u90E8\u5206
 
 ## 計算量
 
-半平面の数を $N$ とすると、時間 $O(N\log(N+1))$、追加領域 $O(N)$。半平面の指定がなければ定数時間・空間。
+半平面の数を $N$ とすると、時間 $O(N\log N)$、追加領域 $O(N)$。半平面の指定がなければ定数時間・空間。
 方向順に並べた半平面から有効な辺を両端キューで選ぶ。
 
 ## 使用例

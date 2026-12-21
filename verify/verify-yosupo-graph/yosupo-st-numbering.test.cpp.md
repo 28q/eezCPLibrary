@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipolarOrientation.hpp
     title: "\u53CC\u6975\u5411\u304D\u4ED8\u3051\u30FBst \u756A\u53F7\u4ED8\u3051"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/st_numbering
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/st_numbering
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/st_numbering\"\n#line 2 \"\
-    daily/graph/BipolarOrientation.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/graph/BipolarOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipolarOrientation.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct BipolarFailure {\n    enum class Kind { unreachable,\
@@ -96,8 +96,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:45:47+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
 layout: document

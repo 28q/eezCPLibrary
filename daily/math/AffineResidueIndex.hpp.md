@@ -6,20 +6,22 @@ data:
     path: tests/affine_residue_index.cpp
     title: tests/affine_residue_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
     title: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/AffineResidueIndex.hpp\"\n// Exact order statistics\
-    \ of a finite affine sequence modulo a 64-bit integer.\n\n#include <algorithm>\n\
-    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\nclass AffineResidueIndex {\npublic:\n\
-    \    using Word = std::uint64_t;\n    struct Hit { Word value, index; };\n   \
-    \ struct Occurrence { Word first, period, count; };\n\n    AffineResidueIndex(Word\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/AffineResidueIndex.hpp
+  bundledCode: "#line 2 \"daily/math/AffineResidueIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html\n\
+    // Exact order statistics of a finite affine sequence modulo a 64-bit integer.\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass AffineResidueIndex\
+    \ {\npublic:\n    using Word = std::uint64_t;\n    struct Hit { Word value, index;\
+    \ };\n    struct Occurrence { Word first, period, count; };\n\n    AffineResidueIndex(Word\
     \ n, Word m, Word a, Word b)\n        : n_(n), m_(m), a_(a), b_(b) {\n       \
     \ if (m == 0) throw std::invalid_argument(\"AffineResidueIndex: zero modulus\"\
     );\n        a_ %= m;\n        b_ %= m;\n    }\n\n    [[nodiscard]] Word size()\
@@ -63,30 +65,32 @@ data:
     \            const Wide y = Wide(a) * n + b;\n            if (y < m) return ans;\n\
     \            n = Word(y / m);\n            b = y % m;\n            std::swap(m,\
     \ a);\n        }\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// Exact order statistics of a finite affine sequence modulo\
-    \ a 64-bit integer.\n\n#include <algorithm>\n#include <cstdint>\n#include <numeric>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\nclass AffineResidueIndex {\npublic:\n    using Word = std::uint64_t;\n\
-    \    struct Hit { Word value, index; };\n    struct Occurrence { Word first, period,\
-    \ count; };\n\n    AffineResidueIndex(Word n, Word m, Word a, Word b)\n      \
-    \  : n_(n), m_(m), a_(a), b_(b) {\n        if (m == 0) throw std::invalid_argument(\"\
-    AffineResidueIndex: zero modulus\");\n        a_ %= m;\n        b_ %= m;\n   \
-    \ }\n\n    [[nodiscard]] Word size() const { return n_; }\n\n    [[nodiscard]]\
-    \ Word count_below(Word t) const {\n        if (t == 0 || n_ == 0) return 0;\n\
-    \        if (t >= m_) return n_;\n        const Wide at_least = floor_sum(n_,\
-    \ m_, a_, Wide(b_) + m_ - t)\n                            - floor_sum(n_, m_,\
-    \ a_, b_);\n        return n_ - Word(at_least);\n    }\n\n    [[nodiscard]] std::optional<Occurrence>\
-    \ occurrences(Word value) const {\n        if (n_ == 0 || value >= m_) return\
-    \ std::nullopt;\n        const Word diff = sub_mod(value, b_, m_);\n        const\
-    \ Word g = std::gcd(a_, m_);\n        if (diff % g != 0) return std::nullopt;\n\
-    \        const Word p = m_ / g;\n        const Word first = p == 1 ? 0 : Word(Wide(diff\
-    \ / g) * inverse(a_ / g, p) % p);\n        if (first >= n_) return std::nullopt;\n\
-    \        return Occurrence{first, p, 1 + (n_ - 1 - first) / p};\n    }\n\n   \
-    \ [[nodiscard]] std::optional<Hit> kth(Word k) const {\n        if (k >= n_) return\
-    \ std::nullopt;\n        Word lo = 0, hi = m_ - 1;\n        while (lo < hi) {\n\
-    \            const Word mid = lo + (hi - lo) / 2;\n            if (count_below(mid\
-    \ + 1) > k) hi = mid;\n            else lo = mid + 1;\n        }\n        const\
-    \ auto hit = *occurrences(lo);\n        return Hit{lo, hit.first + (k - count_below(lo))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AffineResidueIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html\n\
+    // Exact order statistics of a finite affine sequence modulo a 64-bit integer.\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass AffineResidueIndex\
+    \ {\npublic:\n    using Word = std::uint64_t;\n    struct Hit { Word value, index;\
+    \ };\n    struct Occurrence { Word first, period, count; };\n\n    AffineResidueIndex(Word\
+    \ n, Word m, Word a, Word b)\n        : n_(n), m_(m), a_(a), b_(b) {\n       \
+    \ if (m == 0) throw std::invalid_argument(\"AffineResidueIndex: zero modulus\"\
+    );\n        a_ %= m;\n        b_ %= m;\n    }\n\n    [[nodiscard]] Word size()\
+    \ const { return n_; }\n\n    [[nodiscard]] Word count_below(Word t) const {\n\
+    \        if (t == 0 || n_ == 0) return 0;\n        if (t >= m_) return n_;\n \
+    \       const Wide at_least = floor_sum(n_, m_, a_, Wide(b_) + m_ - t)\n     \
+    \                       - floor_sum(n_, m_, a_, b_);\n        return n_ - Word(at_least);\n\
+    \    }\n\n    [[nodiscard]] std::optional<Occurrence> occurrences(Word value)\
+    \ const {\n        if (n_ == 0 || value >= m_) return std::nullopt;\n        const\
+    \ Word diff = sub_mod(value, b_, m_);\n        const Word g = std::gcd(a_, m_);\n\
+    \        if (diff % g != 0) return std::nullopt;\n        const Word p = m_ /\
+    \ g;\n        const Word first = p == 1 ? 0 : Word(Wide(diff / g) * inverse(a_\
+    \ / g, p) % p);\n        if (first >= n_) return std::nullopt;\n        return\
+    \ Occurrence{first, p, 1 + (n_ - 1 - first) / p};\n    }\n\n    [[nodiscard]]\
+    \ std::optional<Hit> kth(Word k) const {\n        if (k >= n_) return std::nullopt;\n\
+    \        Word lo = 0, hi = m_ - 1;\n        while (lo < hi) {\n            const\
+    \ Word mid = lo + (hi - lo) / 2;\n            if (count_below(mid + 1) > k) hi\
+    \ = mid;\n            else lo = mid + 1;\n        }\n        const auto hit =\
+    \ *occurrences(lo);\n        return Hit{lo, hit.first + (k - count_below(lo))\
     \ * hit.period};\n    }\n\n    [[nodiscard]] std::optional<Word> minimum() const\
     \ {\n        if (n_ == 0) return std::nullopt;\n        Word n = n_, m = m_, a\
     \ = a_, b = b_, best = b_;\n        while (a != 0) {\n            if (a > m /\
@@ -116,8 +120,8 @@ data:
   path: daily/math/AffineResidueIndex.hpp
   requiredBy:
   - tests/affine_residue_index.cpp
-  timestamp: '2026-12-16 03:05:19+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
 documentation_of: daily/math/AffineResidueIndex.hpp

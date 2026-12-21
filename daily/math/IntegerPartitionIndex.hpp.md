@@ -10,21 +10,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntegerPartitionIndex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass IntegerPartitionIndex {\npublic:\n    struct Count {\n        std::uint64_t\
-    \ value=0;\n        bool at_least_two_to_64=false;\n    };\nprivate:\n    using\
-    \ I=std::size_t;\n    using U=std::uint64_t;\n    I n_,m_,stride_;\n    bool distinct_;\n\
-    \    std::vector<Count> table_;\n    static Count plus(Count a,Count b) {\n  \
-    \      constexpr auto max=std::numeric_limits<U>::max();\n        if(a.at_least_two_to_64\
-    \ || b.at_least_two_to_64 || a.value>max-b.value)\n            return {0,true};\n\
-    \        return {a.value+b.value,false};\n    }\n    Count at(I s,I m) const {\
-    \ return table_[s*stride_+m]; }\n    static bool above(Count c,U k) { return c.at_least_two_to_64\
-    \ || c.value>k; }\n\npublic:\n    // Partitions are nonincreasing lists, ordered\
-    \ lexicographically by those lists.\n    explicit IntegerPartitionIndex(I n,I\
-    \ max_part=std::numeric_limits<I>::max(),bool distinct=false)\n        : n_(n),m_(std::min(n,max_part)),stride_(0),distinct_(distinct)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitionIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerPartitionIndex.hpp
+  bundledCode: "#line 2 \"daily/math/IntegerPartitionIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IntegerPartitionIndex {\npublic:\n    struct\
+    \ Count {\n        std::uint64_t value=0;\n        bool at_least_two_to_64=false;\n\
+    \    };\nprivate:\n    using I=std::size_t;\n    using U=std::uint64_t;\n    I\
+    \ n_,m_,stride_;\n    bool distinct_;\n    std::vector<Count> table_;\n    static\
+    \ Count plus(Count a,Count b) {\n        constexpr auto max=std::numeric_limits<U>::max();\n\
+    \        if(a.at_least_two_to_64 || b.at_least_two_to_64 || a.value>max-b.value)\n\
+    \            return {0,true};\n        return {a.value+b.value,false};\n    }\n\
+    \    Count at(I s,I m) const { return table_[s*stride_+m]; }\n    static bool\
+    \ above(Count c,U k) { return c.at_least_two_to_64 || c.value>k; }\n\npublic:\n\
+    \    // Partitions are nonincreasing lists, ordered lexicographically by those\
+    \ lists.\n    explicit IntegerPartitionIndex(I n,I max_part=std::numeric_limits<I>::max(),bool\
+    \ distinct=false)\n        : n_(n),m_(std::min(n,max_part)),stride_(0),distinct_(distinct)\
     \ {\n        if(n==std::numeric_limits<I>::max()) throw std::length_error(\"partition\
     \ index too large\");\n        stride_=m_+1;\n        if(n+1>table_.max_size()/stride_)\
     \ throw std::length_error(\"partition index too large\");\n        table_.resize((n+1)*stride_);\n\
@@ -46,10 +49,12 @@ data:
     \ return std::nullopt;\n            remaining-=x;\n            cap=distinct_?x-1:x;\n\
     \        }\n        if(remaining) return std::nullopt;\n        return acc.value;\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass IntegerPartitionIndex {\n\
-    public:\n    struct Count {\n        std::uint64_t value=0;\n        bool at_least_two_to_64=false;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerPartitionIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IntegerPartitionIndex {\npublic:\n    struct\
+    \ Count {\n        std::uint64_t value=0;\n        bool at_least_two_to_64=false;\n\
     \    };\nprivate:\n    using I=std::size_t;\n    using U=std::uint64_t;\n    I\
     \ n_,m_,stride_;\n    bool distinct_;\n    std::vector<Count> table_;\n    static\
     \ Count plus(Count a,Count b) {\n        constexpr auto max=std::numeric_limits<U>::max();\n\
@@ -86,7 +91,7 @@ data:
   path: daily/math/IntegerPartitionIndex.hpp
   requiredBy:
   - tests/daily_rank_carry_and_convex.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/IntegerPartitionIndex.hpp

@@ -11,16 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicAntichain.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cassert>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Maximum-weight antichain in a rooted forest (the\
-    \ empty set is allowed).\nclass DynamicMaximumWeightAntichain {\n    using Weight\
-    \ = long long;\n    struct Map { Weight a = 0, b = 0; };\n    static Map compose(Map\
-    \ f, Map g) {\n        return {std::max(f.a, f.b + g.a), f.b + g.b};\n    }\n\
-    \    std::vector<int> parent, head, pos, end;\n    std::vector<Weight> weight,\
-    \ light;\n    std::size_t size = 1;\n    std::vector<Map> tree;\n    std::vector<int>\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicAntichain.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicAntichain.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicAntichain.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicAntichain.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Maximum-weight\
+    \ antichain in a rooted forest (the empty set is allowed).\nclass DynamicMaximumWeightAntichain\
+    \ {\n    using Weight = long long;\n    struct Map { Weight a = 0, b = 0; };\n\
+    \    static Map compose(Map f, Map g) {\n        return {std::max(f.a, f.b + g.a),\
+    \ f.b + g.b};\n    }\n    std::vector<int> parent, head, pos, end;\n    std::vector<Weight>\
+    \ weight, light;\n    std::size_t size = 1;\n    std::vector<Map> tree;\n    std::vector<int>\
     \ chain;\n    Weight total = 0;\n\n    Map node(int v) const {\n        return\
     \ {std::max(weight[v], light[v]), light[v]};\n    }\n    Weight query(std::size_t\
     \ l, std::size_t r) const {\n        Map left, right;\n        for (l += size,\
@@ -72,9 +72,10 @@ data:
     \        }\n    }\n    Weight best_subtree(int v) const {\n        assert(0 <=\
     \ v && v < int(parent.size()));\n        return query(pos[v], end[head[v]]);\n\
     \    }\n    Weight best_all() const { return total; }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Maximum-weight\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicAntichain.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicAntichain.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Maximum-weight\
     \ antichain in a rooted forest (the empty set is allowed).\nclass DynamicMaximumWeightAntichain\
     \ {\n    using Weight = long long;\n    struct Map { Weight a = 0, b = 0; };\n\
     \    static Map compose(Map f, Map g) {\n        return {std::max(f.a, f.b + g.a),\
@@ -136,7 +137,7 @@ data:
   path: daily/data-structure/DynamicAntichain.hpp
   requiredBy:
   - tests/dynamic_antichain.cpp
-  timestamp: '2026-12-15 22:15:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicAntichain.hpp

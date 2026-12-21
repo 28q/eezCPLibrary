@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/CongruenceSystem.hpp
     title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
   _extendedRequiredBy: []
@@ -11,18 +11,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n\n// Integer linear systems A x =\
-    \ b modulo M, with arbitrary positive M.\n// Keep U A V = D diagonal, not necessarily\
-    \ in Smith divisibility order.\n// All row and column operations are unimodular;\
-    \ no factorization is needed.\nclass CongruenceSystem {\n    using I = long long;\n\
-    \    using Wide = __int128_t;\n    using Row = std::vector<I>;\n    using Matrix\
-    \ = std::vector<Row>;\n    struct Triple { I gcd,u,v; };\n    struct Pivot { I\
-    \ g,inv; };\n    I mod_, det_;\n    int n_, m_;\n    Matrix u_, vt_;\n    std::vector<Pivot>\
-    \ diag_;\n\n    static Triple bezout(I a,I b) {\n        Wide s = 1, t = 0, u\
-    \ = 0, v = 1;\n        while (b) {\n            I q = a/b;\n            a = std::exchange(b,a%b);\n\
+  bundledCode: "#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CongruenceSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Integer linear systems A x = b modulo M, with arbitrary positive M.\n\
+    // Keep U A V = D diagonal, not necessarily in Smith divisibility order.\n// All\
+    \ row and column operations are unimodular; no factorization is needed.\nclass\
+    \ CongruenceSystem {\n    using I = long long;\n    using Wide = __int128_t;\n\
+    \    using Row = std::vector<I>;\n    using Matrix = std::vector<Row>;\n    struct\
+    \ Triple { I gcd,u,v; };\n    struct Pivot { I g,inv; };\n    I mod_, det_;\n\
+    \    int n_, m_;\n    Matrix u_, vt_;\n    std::vector<Pivot> diag_;\n\n    static\
+    \ Triple bezout(I a,I b) {\n        Wide s = 1, t = 0, u = 0, v = 1;\n       \
+    \ while (b) {\n            I q = a/b;\n            a = std::exchange(b,a%b);\n\
     \            s = std::exchange(u,s-q*u);\n            t = std::exchange(v,t-q*v);\n\
     \        }\n        return {a,I(s),I(t)};\n    }\n    I reduce(Wide x) const {\n\
     \        I r = mod_ <= std::numeric_limits<int>::max() ? I(x)%mod_ : I(x%mod_);\n\
@@ -220,7 +220,7 @@ data:
   isVerificationFile: false
   path: tests/congruence_system.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:18:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/congruence_system.cpp

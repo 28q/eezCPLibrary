@@ -19,30 +19,31 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AdjacentSwapStringDistance.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/InversionCount.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <numeric>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct InversionProfile {\n    std::uint64_t total\
-    \ = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n};\nnamespace\
-    \ inversion_detail {\ntemplate<bool profile, class Seq, class Less>\nInversionProfile\
-    \ solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n    std::vector<std::size_t>\
-    \ id(n), tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
-    \ out;\n    if constexpr (profile) { out.greater_before.resize(n); out.smaller_after.resize(n);\
-    \ }\n    auto sort = [&](auto&& self, std::size_t l, std::size_t r) -> void {\n\
-    \        if (r-l < 2) return;\n        auto m = l+(r-l)/2;\n        self(self,l,m);\
-    \ self(self,m,r);\n        auto i=l, j=m;\n        for (auto k=l; k<r; ++k) {\n\
-    \            if (j<r && (i==m || less(a[id[j]],a[id[i]]))) {\n               \
-    \ out.total += m-i;\n                if constexpr (profile) out.greater_before[id[j]]\
-    \ += m-i;\n                tmp[k] = id[j++];\n            } else {\n         \
-    \       if constexpr (profile) out.smaller_after[id[i]] += j-m;\n            \
-    \    tmp[k] = id[i++];\n            }\n        }\n        for (auto k=l; k<r;\
-    \ ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return out;\n}\n} // namespace\
-    \ inversion_detail\n\ntemplate<class Seq, class Less = std::less<>>\nstd::uint64_t\
-    \ inversion_count(const Seq& a, Less less = {}) {\n    return inversion_detail::solve<false>(a,less).total;\n\
-    }\ntemplate<class Seq, class Less = std::less<>>\nInversionProfile inversion_profile(const\
-    \ Seq& a, Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n\
-    }\n\n} // namespace eez::daily\n#line 4 \"daily/string/AdjacentSwapStringDistance.hpp\"\
+  bundledCode: "#line 2 \"daily/string/ConstrainedAdjacentSwaps.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ConstrainedAdjacentSwaps.hpp.html\n\
+    #line 2 \"daily/string/AdjacentSwapStringDistance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AdjacentSwapStringDistance.hpp.html\n\
+    #line 2 \"daily/algorithm/InversionCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/InversionCount.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct InversionProfile {\n   \
+    \ std::uint64_t total = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n\
+    };\nnamespace inversion_detail {\ntemplate<bool profile, class Seq, class Less>\n\
+    InversionProfile solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n\
+    \    std::vector<std::size_t> id(n), tmp(n);\n    std::iota(id.begin(), id.end(),\
+    \ std::size_t{0});\n    InversionProfile out;\n    if constexpr (profile) { out.greater_before.resize(n);\
+    \ out.smaller_after.resize(n); }\n    auto sort = [&](auto&& self, std::size_t\
+    \ l, std::size_t r) -> void {\n        if (r-l < 2) return;\n        auto m =\
+    \ l+(r-l)/2;\n        self(self,l,m); self(self,m,r);\n        auto i=l, j=m;\n\
+    \        for (auto k=l; k<r; ++k) {\n            if (j<r && (i==m || less(a[id[j]],a[id[i]])))\
+    \ {\n                out.total += m-i;\n                if constexpr (profile)\
+    \ out.greater_before[id[j]] += m-i;\n                tmp[k] = id[j++];\n     \
+    \       } else {\n                if constexpr (profile) out.smaller_after[id[i]]\
+    \ += j-m;\n                tmp[k] = id[i++];\n            }\n        }\n     \
+    \   for (auto k=l; k<r; ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return\
+    \ out;\n}\n} // namespace inversion_detail\n\ntemplate<class Seq, class Less =\
+    \ std::less<>>\nstd::uint64_t inversion_count(const Seq& a, Less less = {}) {\n\
+    \    return inversion_detail::solve<false>(a,less).total;\n}\ntemplate<class Seq,\
+    \ class Less = std::less<>>\nInversionProfile inversion_profile(const Seq& a,\
+    \ Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n}\n\n\
+    } // namespace eez::daily\n#line 4 \"daily/string/AdjacentSwapStringDistance.hpp\"\
     \n#include <array>\n#include <concepts>\n#line 8 \"daily/string/AdjacentSwapStringDistance.hpp\"\
     \n#include <limits>\n#include <map>\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <type_traits>\n#include <utility>\n\
@@ -76,8 +77,8 @@ data:
     \ positions;\n    for (std::size_t i = 0; i < from.size(); ++i) positions[from[i]].indices.push_back(i);\n\
     \    return adjacent_swap_string_detail::solve(from.size(), [&](std::size_t i)\
     \ {\n        const auto p = positions.find(to[i]);\n        return p == positions.end()\
-    \ ? nullptr : &p->second;\n    });\n}\n\n} // namespace eez::daily\n#line 3 \"\
-    daily/string/ConstrainedAdjacentSwaps.hpp\"\n#include <algorithm>\n#line 10 \"\
+    \ ? nullptr : &p->second;\n    });\n}\n\n} // namespace eez::daily\n#line 4 \"\
+    daily/string/ConstrainedAdjacentSwaps.hpp\"\n#include <algorithm>\n#line 11 \"\
     daily/string/ConstrainedAdjacentSwaps.hpp\"\n\nnamespace eez::daily {\n\n// Each\
     \ listed pair is forbidden in both directions. Other distinct values may cross.\n\
     inline std::optional<AdjacentSwapStringDistance> constrained_adjacent_swaps(\n\
@@ -176,7 +177,7 @@ data:
   isVerificationFile: false
   path: tests/daily_constrained_adjacent_swaps.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_constrained_adjacent_swaps.cpp

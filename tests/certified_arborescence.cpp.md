@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/CertifiedArborescence.hpp
     title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
       \u57DF\u6728"
@@ -12,17 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/CertifiedArborescence.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::arborescence {\nusing Wide = __int128_t;\n\
-    struct Edge { int from,to; long long cost; };\nstruct Result {\n    bool feasible;\n\
-    \    Wide cost;\n    std::vector<int> incoming, parent;\n    std::vector<Wide>\
-    \ price;\n    std::vector<int> blocked;\n};\n\nnamespace detail {\nstruct Heap\
-    \ {\n    struct Node { Wide key = 0, shift = 0; int l = 0, r = 0, rank = 0; };\n\
-    \    std::vector<Node> a;\n    explicit Heap(std::size_t m): a(m+1) {}\n    void\
-    \ add(int v,Wide change) {\n        if (v) { a[v].key += change; a[v].shift +=\
-    \ change; }\n    }\n    void push(int v) {\n        add(a[v].l,a[v].shift);\n\
+  bundledCode: "#line 2 \"fast/graph/CertifiedArborescence.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/CertifiedArborescence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::arborescence\
+    \ {\nusing Wide = __int128_t;\nstruct Edge { int from,to; long long cost; };\n\
+    struct Result {\n    bool feasible;\n    Wide cost;\n    std::vector<int> incoming,\
+    \ parent;\n    std::vector<Wide> price;\n    std::vector<int> blocked;\n};\n\n\
+    namespace detail {\nstruct Heap {\n    struct Node { Wide key = 0, shift = 0;\
+    \ int l = 0, r = 0, rank = 0; };\n    std::vector<Node> a;\n    explicit Heap(std::size_t\
+    \ m): a(m+1) {}\n    void add(int v,Wide change) {\n        if (v) { a[v].key\
+    \ += change; a[v].shift += change; }\n    }\n    void push(int v) {\n        add(a[v].l,a[v].shift);\n\
     \        add(a[v].r,a[v].shift);\n        a[v].shift = 0;\n    }\n    int meld(int\
     \ x,int y) {\n        if (!x || !y) return x ? x : y;\n        if (a[x].key >\
     \ a[y].key || (a[x].key == a[y].key && x > y))\n            std::swap(x,y);\n\
@@ -187,7 +186,7 @@ data:
   isVerificationFile: false
   path: tests/certified_arborescence.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:32:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/certified_arborescence.cpp

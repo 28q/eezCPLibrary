@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/dp/BerlekampMassey.hpp
     title: "\u9010\u6B21 Berlekamp\u2013Massey\u30FB\u6700\u77ED\u7DDA\u5F62\u6F38\
       \u5316\u5F0F"
@@ -15,23 +15,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/BerlekampMassey.hpp\"\n\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// The current coefficients fit precisely the prefix seen so far.\ntemplate<class\
-    \ T>\nclass BerlekampMassey {\n    std::vector<T> seen_;\n    std::vector<T> relation_{T(1)},\
-    \ previous_{T(1)};\n    T inverse_discrepancy_ = T(1);\n    std::size_t ncoeff_\
-    \ = 0, shift_ = 1;\n\npublic:\n    std::size_t size() const { return seen_.size();\
-    \ }\n    std::size_t order() const { return ncoeff_; }\n\n    std::size_t push(T\
-    \ value) {\n        const auto i = size();\n        T discrepancy = value;\n \
-    \       for (std::size_t j = 1; j <= ncoeff_; ++j)\n            discrepancy =\
-    \ discrepancy + relation_[j] * seen_[i - j];\n        seen_.push_back(std::move(value));\n\
-    \        if (discrepancy == T{}) {\n            ++shift_;\n            return\
-    \ order();\n        }\n        if (shift_ > relation_.max_size() - previous_.size())\n\
-    \            throw std::length_error(\"recurrence relation too large\");\n   \
-    \     const bool raises_order = ncoeff_ <= i / 2;\n        std::vector<T> backup;\n\
-    \        if (raises_order) backup = relation_;\n        if (relation_.size() <\
-    \ previous_.size() + shift_)\n            relation_.resize(previous_.size() +\
-    \ shift_, T{});\n        const T scale = discrepancy * inverse_discrepancy_;\n\
+  bundledCode: "#line 2 \"daily/dp/BerlekampMassey.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BerlekampMassey.hpp.html\n\
+    \n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// The current coefficients fit precisely the prefix\
+    \ seen so far.\ntemplate<class T>\nclass BerlekampMassey {\n    std::vector<T>\
+    \ seen_;\n    std::vector<T> relation_{T(1)}, previous_{T(1)};\n    T inverse_discrepancy_\
+    \ = T(1);\n    std::size_t ncoeff_ = 0, shift_ = 1;\n\npublic:\n    std::size_t\
+    \ size() const { return seen_.size(); }\n    std::size_t order() const { return\
+    \ ncoeff_; }\n\n    std::size_t push(T value) {\n        const auto i = size();\n\
+    \        T discrepancy = value;\n        for (std::size_t j = 1; j <= ncoeff_;\
+    \ ++j)\n            discrepancy = discrepancy + relation_[j] * seen_[i - j];\n\
+    \        seen_.push_back(std::move(value));\n        if (discrepancy == T{}) {\n\
+    \            ++shift_;\n            return order();\n        }\n        if (shift_\
+    \ > relation_.max_size() - previous_.size())\n            throw std::length_error(\"\
+    recurrence relation too large\");\n        const bool raises_order = ncoeff_ <=\
+    \ i / 2;\n        std::vector<T> backup;\n        if (raises_order) backup = relation_;\n\
+    \        if (relation_.size() < previous_.size() + shift_)\n            relation_.resize(previous_.size()\
+    \ + shift_, T{});\n        const T scale = discrepancy * inverse_discrepancy_;\n\
     \        for (std::size_t j = 0; j < previous_.size(); ++j)\n            relation_[j\
     \ + shift_] = relation_[j + shift_] - previous_[j] * scale;\n        if (raises_order)\
     \ {\n            ncoeff_ = i + 1 - ncoeff_;\n            previous_ = std::move(backup);\n\
@@ -42,11 +42,10 @@ data:
     \ * a[i-order()+j]).\n    std::vector<T> coefficients() const {\n        std::vector<T>\
     \ out;\n        out.reserve(ncoeff_);\n        for (std::size_t j = ncoeff_; j\
     \ > 0; --j) out.push_back(T{} - relation_[j]);\n        return out;\n    }\n};\n\
-    \n}  // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n#include\
-    \ <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace\
-    \ eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    \n}  // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
     using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
     \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
     \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
@@ -174,7 +173,7 @@ data:
   isVerificationFile: false
   path: tests/daily_berlekamp_massey.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_berlekamp_massey.cpp

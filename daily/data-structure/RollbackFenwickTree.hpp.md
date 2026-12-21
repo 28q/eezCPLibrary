@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackFenwickTree.hpp\"\n#include\
-    \ <cassert>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nclass RollbackFenwickTree {\n    std::vector<T>\
-    \ tree_;\n    std::vector<std::pair<std::size_t, T>> history_;\n    std::vector<std::size_t>\
-    \ starts_;\n\n    static std::size_t lowbit(std::size_t i) { return i & (std::size_t(0)\
-    \ - i); }\n\npublic:\n    explicit RollbackFenwickTree(std::size_t n) : tree_(n,\
-    \ T{}) {}\n    std::size_t size() const { return tree_.size(); }\n    std::size_t\
-    \ snapshot() const { return starts_.size(); }\n\n    void add(std::size_t i, const\
-    \ T& x) {\n        assert(i < size());\n        starts_.push_back(history_.size());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackFenwickTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackFenwickTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RollbackFenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackFenwickTree.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass RollbackFenwickTree {\n \
+    \   std::vector<T> tree_;\n    std::vector<std::pair<std::size_t, T>> history_;\n\
+    \    std::vector<std::size_t> starts_;\n\n    static std::size_t lowbit(std::size_t\
+    \ i) { return i & (std::size_t(0) - i); }\n\npublic:\n    explicit RollbackFenwickTree(std::size_t\
+    \ n) : tree_(n, T{}) {}\n    std::size_t size() const { return tree_.size(); }\n\
+    \    std::size_t snapshot() const { return starts_.size(); }\n\n    void add(std::size_t\
+    \ i, const T& x) {\n        assert(i < size());\n        starts_.push_back(history_.size());\n\
     \        for (++i;;) {\n            auto& cell = tree_[i - 1];\n            history_.emplace_back(i\
     \ - 1, cell);\n            cell += x;\n            const auto step = lowbit(i);\n\
     \            if (step > size() - i) break;\n            i += step;\n        }\n\
@@ -33,9 +35,11 @@ data:
     \            auto& [i, value] = history_.back();\n            tree_[i] = std::move(value);\n\
     \            history_.pop_back();\n        }\n        starts_.resize(snapshot);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cassert>\n#include <cstddef>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass RollbackFenwickTree\
-    \ {\n    std::vector<T> tree_;\n    std::vector<std::pair<std::size_t, T>> history_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackFenwickTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackFenwickTree.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass RollbackFenwickTree {\n \
+    \   std::vector<T> tree_;\n    std::vector<std::pair<std::size_t, T>> history_;\n\
     \    std::vector<std::size_t> starts_;\n\n    static std::size_t lowbit(std::size_t\
     \ i) { return i & (std::size_t(0) - i); }\n\npublic:\n    explicit RollbackFenwickTree(std::size_t\
     \ n) : tree_(n, T{}) {}\n    std::size_t size() const { return tree_.size(); }\n\
@@ -59,7 +63,7 @@ data:
   path: daily/data-structure/RollbackFenwickTree.hpp
   requiredBy:
   - tests/daily_rollback_queues_and_rank.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RollbackFenwickTree.hpp

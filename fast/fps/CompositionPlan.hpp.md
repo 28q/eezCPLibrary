@@ -6,19 +6,20 @@ data:
     path: tests/composition_plan.cpp
     title: tests/composition_plan.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
     title: verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
     title: verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/fps/CompositionPlan.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/fps/CompositionPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/fps/CompositionPlan.hpp
+  bundledCode: "#line 2 \"fast/fps/CompositionPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/CompositionPlan.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <climits>\n#include <cstddef>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\nnamespace composition_detail {\ntemplate<class F,class\
@@ -95,7 +96,8 @@ data:
     \        for (int i=m; i<t && i-m<int(d.size()); ++i) g[i] = F(0)-d[i-m];\n  \
     \      if (t == 2*m) g[t-1] = g[t-1]+F(m)*h[m]*h[m]*g[1];\n    }\n    return g;\n\
     }\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/CompositionPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/fps/CompositionPlan.hpp.html\n#include\
     \ <algorithm>\n#include <bit>\n#include <climits>\n#include <cstddef>\n#include\
     \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\nnamespace composition_detail {\ntemplate<class F,class\
@@ -177,8 +179,8 @@ data:
   path: fast/fps/CompositionPlan.hpp
   requiredBy:
   - tests/composition_plan.cpp
-  timestamp: '2026-12-16 02:51:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-composition-of-formal-power-series-large.test.cpp
   - verify/verify-yosupo-fps/yosupo-compositional-inverse-of-formal-power-series-large.test.cpp

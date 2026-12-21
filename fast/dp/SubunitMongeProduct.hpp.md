@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/RangeLIS.hpp
     title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
       \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
@@ -13,16 +13,17 @@ data:
     path: tests/subunit_monge_product.cpp
     title: tests/subunit_monge_product.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/SubunitMongeProduct.hpp
+  bundledCode: "#line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace subunit_monge_detail\
     \ {\nusing V = std::vector<int>;\n\n// For permutations split the inner coordinate,\
@@ -84,7 +85,8 @@ data:
     \    V result(n,-1);\n    for (int i = 0; i < n; ++i) if (p[i] >= 0) {\n     \
     \   const int j = c[first++];\n        if (j < int(cols.size())) result[i] = cols[j];\n\
     \    }\n    return result;\n}\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/SubunitMongeProduct.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html\n#include\
     \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace subunit_monge_detail\
     \ {\nusing V = std::vector<int>;\n\n// For permutations split the inner coordinate,\
@@ -153,8 +155,8 @@ data:
   - fast/dp/RangeLIS.hpp
   - tests/range_lis.cpp
   - tests/subunit_monge_product.cpp
-  timestamp: '2026-12-16 00:03:57+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
 documentation_of: fast/dp/SubunitMongeProduct.hpp

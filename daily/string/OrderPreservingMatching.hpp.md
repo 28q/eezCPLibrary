@@ -11,39 +11,40 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/OrderPreservingMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
-    #include <iterator>\n#include <numeric>\n#include <set>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Find windows with the same pairwise <, =, > relations\
-    \ as the pattern.\ntemplate<class Text, class Pattern, class Compare = std::less<>>\n\
-    std::vector<std::size_t> order_preserving_occurrences(const Text& text, const\
-    \ Pattern& pattern,\n                                                       Compare\
-    \ cmp = {}) {\n    const std::size_t n = text.size(), m = pattern.size();\n  \
-    \  if (!m) {\n        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
-    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
-    \ {};\n    struct Bound { std::size_t lower, upper, equal; };\n    std::vector<Bound>\
-    \ bounds(m, {m, m, m});\n    const auto less_at = [&](std::size_t i, std::size_t\
-    \ j) { return cmp(pattern[i], pattern[j]); };\n    std::set<std::size_t, decltype(less_at)>\
-    \ seen(less_at);\n    for (std::size_t i = 0; i < m; ++i) {\n        const auto\
-    \ it = seen.lower_bound(i);\n        if (it != seen.end() && !less_at(i, *it))\
-    \ {\n            bounds[i].equal = *it;\n        } else {\n            if (it\
-    \ != seen.end()) bounds[i].upper = *it;\n            if (it != seen.begin()) bounds[i].lower\
-    \ = *std::prev(it);\n            seen.insert(it, i);\n        }\n    }\n    const\
-    \ auto fits = [&](const auto& seq, std::size_t i, std::size_t k) {\n        const\
-    \ auto [lo, hi, eq] = bounds[k];\n        const auto start = i - k;\n        if\
-    \ (eq != m) return !cmp(seq[i], seq[start + eq]) && !cmp(seq[start + eq], seq[i]);\n\
-    \        return (lo == m || cmp(seq[start + lo], seq[i])) &&\n               (hi\
-    \ == m || cmp(seq[i], seq[start + hi]));\n    };\n    std::vector<std::size_t>\
-    \ pi(m), out;\n    for (std::size_t i = 1, k = 0; i < m; ++i) {\n        while\
-    \ (k && !fits(pattern, i, k)) k = pi[k - 1];\n        if (fits(pattern, i, k))\
-    \ ++k;\n        pi[i] = k;\n    }\n    for (std::size_t i = 0, k = 0; i < n; ++i)\
-    \ {\n        while (k && !fits(text, i, k)) k = pi[k - 1];\n        if (fits(text,\
-    \ i, k)) ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n\
-    \            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <iterator>\n#include <numeric>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/OrderPreservingMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/OrderPreservingMatching.hpp
+  bundledCode: "#line 2 \"daily/string/OrderPreservingMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/OrderPreservingMatching.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <iterator>\n#include <numeric>\n\
+    #include <set>\n#include <vector>\n\nnamespace eez::daily {\n\n// Find windows\
+    \ with the same pairwise <, =, > relations as the pattern.\ntemplate<class Text,\
+    \ class Pattern, class Compare = std::less<>>\nstd::vector<std::size_t> order_preserving_occurrences(const\
+    \ Text& text, const Pattern& pattern,\n                                      \
+    \                 Compare cmp = {}) {\n    const std::size_t n = text.size(),\
+    \ m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t> out(n +\
+    \ 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n        return\
+    \ out;\n    }\n    if (m > n) return {};\n    struct Bound { std::size_t lower,\
+    \ upper, equal; };\n    std::vector<Bound> bounds(m, {m, m, m});\n    const auto\
+    \ less_at = [&](std::size_t i, std::size_t j) { return cmp(pattern[i], pattern[j]);\
+    \ };\n    std::set<std::size_t, decltype(less_at)> seen(less_at);\n    for (std::size_t\
+    \ i = 0; i < m; ++i) {\n        const auto it = seen.lower_bound(i);\n       \
+    \ if (it != seen.end() && !less_at(i, *it)) {\n            bounds[i].equal = *it;\n\
+    \        } else {\n            if (it != seen.end()) bounds[i].upper = *it;\n\
+    \            if (it != seen.begin()) bounds[i].lower = *std::prev(it);\n     \
+    \       seen.insert(it, i);\n        }\n    }\n    const auto fits = [&](const\
+    \ auto& seq, std::size_t i, std::size_t k) {\n        const auto [lo, hi, eq]\
+    \ = bounds[k];\n        const auto start = i - k;\n        if (eq != m) return\
+    \ !cmp(seq[i], seq[start + eq]) && !cmp(seq[start + eq], seq[i]);\n        return\
+    \ (lo == m || cmp(seq[start + lo], seq[i])) &&\n               (hi == m || cmp(seq[i],\
+    \ seq[start + hi]));\n    };\n    std::vector<std::size_t> pi(m), out;\n    for\
+    \ (std::size_t i = 1, k = 0; i < m; ++i) {\n        while (k && !fits(pattern,\
+    \ i, k)) k = pi[k - 1];\n        if (fits(pattern, i, k)) ++k;\n        pi[i]\
+    \ = k;\n    }\n    for (std::size_t i = 0, k = 0; i < n; ++i) {\n        while\
+    \ (k && !fits(text, i, k)) k = pi[k - 1];\n        if (fits(text, i, k)) ++k;\n\
+    \        if (k == m) {\n            out.push_back(i + 1 - m);\n            k =\
+    \ pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/OrderPreservingMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/OrderPreservingMatching.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <iterator>\n#include <numeric>\n\
     #include <set>\n#include <vector>\n\nnamespace eez::daily {\n\n// Find windows\
     \ with the same pairwise <, =, > relations as the pattern.\ntemplate<class Text,\
     \ class Pattern, class Compare = std::less<>>\nstd::vector<std::size_t> order_preserving_occurrences(const\
@@ -76,7 +77,7 @@ data:
   path: daily/string/OrderPreservingMatching.hpp
   requiredBy:
   - tests/daily_text_indices.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/OrderPreservingMatching.hpp

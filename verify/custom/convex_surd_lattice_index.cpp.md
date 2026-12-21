@@ -16,16 +16,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\n\n#line 2 \"\
-    daily/math/QuadraticSurdFloorMoments.hpp\"\n// Exact non-modular floor moments\
-    \ over Q(sqrt(D)) with caller-chosen integer storage.\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Int>\nclass QuadraticSurdFloorMoments\
-    \ {\npublic:\n    struct Surd { Int a,b,c; };\n    struct Result { Int sum,index_weighted,binomial,squares;\
-    \ };\n\n    explicit QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)),\
-    \ root_(0) {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic\
-    \ radicand\");\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n\
-    \    }\n\n    [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
+  bundledCode: "#line 2 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexSurdLatticeIndex.hpp.html\n\
+    \n#line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html\n\
+    // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer\
+    \ storage.\n\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Int>\nclass QuadraticSurdFloorMoments {\npublic:\n    struct Surd { Int a,b,c;\
+    \ };\n    struct Result { Int sum,index_weighted,binomial,squares; };\n\n    explicit\
+    \ QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)), root_(0)\
+    \ {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic radicand\"\
+    );\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n    }\n\n  \
+    \  [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
     \ }\n\n    [[nodiscard]] Result moments(std::uint64_t n,const Surd& alpha,const\
     \ Surd& beta) const {\n        const Surd a=input(alpha), b=input(beta);\n   \
     \     const Three t=recurse(n,a,b);\n        return {t.sum,t.weighted,t.binomial,2*t.binomial+t.sum};\n\
@@ -68,9 +69,9 @@ data:
     \        }\n        if (A==0 && B==0) return y;\n        const Int n3=n2*(nn-2)/3;\n\
     \        return {\n            y.sum+A*n2+B*nn,\n            y.weighted+A*(2*n3+n2)+B*n2,\n\
     \            y.binomial+A*y.weighted+B*y.sum+A*A*n3+(choose2(A)+A*B)*n2+nn*choose2(B)\n\
-    \        };\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\
-    \n\n#include <algorithm>\n#line 9 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\
-    \n#include <span>\n#line 12 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\n#include\
+    \        };\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\
+    \n\n#include <algorithm>\n#line 10 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\
+    \n#include <span>\n#line 13 \"daily/geometry/ConvexSurdLatticeIndex.hpp\"\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\n// Exact integer backend (e.g. boost::multiprecision::cpp_int).\n\
     template<class Int>\nclass ConvexSurdLatticeIndex {\n    using Moments = QuadraticSurdFloorMoments<Int>;\n\
     public:\n    using Surd = typename Moments::Surd;\n    struct Vertex { Surd x,\
@@ -224,7 +225,7 @@ data:
   isVerificationFile: false
   path: verify/custom/convex_surd_lattice_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:38:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/convex_surd_lattice_index.cpp

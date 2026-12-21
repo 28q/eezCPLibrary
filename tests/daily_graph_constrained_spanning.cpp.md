@@ -1,35 +1,35 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
   - icon: ':warning:'
     path: daily/graph/ShortestPathCriticality.hpp
     title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
   - icon: ':warning:'
     path: daily/tree/SignedMaximumTreePath.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\
       \ (SignedMaximumTreePath)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -44,7 +44,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/ShortestPathCriticality.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPathCriticality.hpp.html\n\
+    #line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -77,9 +78,10 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/ShortestPath.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/ShortestPath.hpp\"\
-    \n#include <cstdint>\n#include <deque>\n#include <functional>\n#line 9 \"daily/graph/ShortestPath.hpp\"\
-    \n#include <optional>\n#include <queue>\n#include <stdexcept>\n#line 14 \"daily/graph/ShortestPath.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n#line\
+    \ 5 \"daily/graph/ShortestPath.hpp\"\n#include <cstdint>\n#include <deque>\n#include\
+    \ <functional>\n#line 9 \"daily/graph/ShortestPath.hpp\"\n#include <optional>\n\
+    #include <queue>\n#include <stdexcept>\n#line 14 \"daily/graph/ShortestPath.hpp\"\
     \n\nnamespace eez::daily {\nstruct WeightedArc { int to; std::int64_t cost; };\n\
     using WeightedDigraph = std::vector<std::vector<WeightedArc>>;\nstruct ShortestPaths\
     \ {\n    std::vector<std::optional<std::int64_t>> dist;\n    std::vector<int>\
@@ -119,8 +121,8 @@ data:
     \                 [&]{auto x = q.front(); q.pop_front(); return x;}, [&]{return\
     \ q.empty();});\n}\ninline ShortestPaths zero_one_bfs(const WeightedDigraph& g,\
     \ int source) {\n    return zero_one_bfs(g, std::vector<int>{source});\n}\n} //\
-    \ namespace eez::daily\n#line 9 \"daily/graph/ShortestPathCriticality.hpp\"\n\
-    #include <span>\n#line 13 \"daily/graph/ShortestPathCriticality.hpp\"\n\nnamespace\
+    \ namespace eez::daily\n#line 10 \"daily/graph/ShortestPathCriticality.hpp\"\n\
+    #include <span>\n#line 14 \"daily/graph/ShortestPathCriticality.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct CriticalShortestArc { int from,to; std::int64_t cost; };\n\
     struct ShortestPathRequirements { std::vector<int> vertices; std::vector<std::size_t>\
     \ edges; };\n\nclass ShortestPathCriticality {\n    int n_,source_;\n    std::vector<std::optional<std::int64_t>>\
@@ -163,30 +165,33 @@ data:
     \            else out.edges.push_back(edge_id_[v-n_]);\n            if (v==source_)\
     \ break;\n        }\n        std::reverse(out.vertices.begin(),out.vertices.end());\n\
     \        std::reverse(out.edges.begin(),out.edges.end());\n        return out;\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 8 \"daily/data-structure/UnionFind.hpp\"\
-    \n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n),\
-    \ -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n\
-    \        while (parent_[x] >= 0) {\n            const auto p = parent_[x];\n \
-    \           if (parent_[p] >= 0) parent_[x] = parent_[p];\n            x = p;\n\
-    \        }\n        return x;\n    }\n    bool same(std::int32_t x, std::int32_t\
-    \ y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
-    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
-    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
-    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
-    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
-    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
-    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
-    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
-    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
-    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
-    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
-    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
-    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
-    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
-    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
-    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
-    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/graph/KBestSpanningTrees.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/KBestSpanningTrees.hpp.html\n\
+    #line 2 \"daily/graph/KruskalForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
+    \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -203,18 +208,18 @@ data:
     \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
     \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
     \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n#include <bit>\n#include <compare>\n\
-    #line 7 \"daily/graph/detail/WideGraphSum.hpp\"\n\nnamespace eez::daily::wide_graph_detail\
-    \ {\n// Enough for sums of at most int-sized many int64 integers.\nstruct WideSum\
-    \ {\n    std::int64_t hi;\n    std::uint64_t lo;\n    explicit WideSum(std::int64_t\
-    \ value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value)) {}\n   \
-    \ friend WideSum operator+(WideSum a,WideSum b) {\n        const auto sum=a.lo+b.lo;\n\
-    \        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n        a.lo=sum;\n\
-    \        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
+    #line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html\n\
+    #include <bit>\n#include <compare>\n#line 8 \"daily/graph/detail/WideGraphSum.hpp\"\
+    \n\nnamespace eez::daily::wide_graph_detail {\n// Enough for sums of at most int-sized\
+    \ many int64 integers.\nstruct WideSum {\n    std::int64_t hi;\n    std::uint64_t\
+    \ lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value))\
+    \ {}\n    friend WideSum operator+(WideSum a,WideSum b) {\n        const auto\
+    \ sum=a.lo+b.lo;\n        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n  \
+    \      a.lo=sum;\n        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
     \    std::int64_t narrow() const {\n        constexpr auto sign=std::uint64_t{1}<<63;\n\
     \        if ((hi==0 && lo<sign) || (hi==-1 && lo>=sign)) return std::bit_cast<std::int64_t>(lo);\n\
     \        throw std::overflow_error(\"graph sum outside signed64\");\n    }\n};\n\
-    }  // namespace eez::daily::wide_graph_detail\n#line 14 \"daily/graph/KBestSpanningTrees.hpp\"\
+    }  // namespace eez::daily::wide_graph_detail\n#line 15 \"daily/graph/KBestSpanningTrees.hpp\"\
     \n\nnamespace eez::daily {\nstruct RankedSpanningTree { std::int64_t weight; std::vector<std::size_t>\
     \ edges; };\n\n// Lawler partitioning: each child forbids the first differing\
     \ edge of its parent optimum.\ninline std::vector<RankedSpanningTree> k_best_spanning_trees(\n\
@@ -246,24 +251,26 @@ data:
     \ {\n            const Id e=p.tree[i];\n            p.forbidden.push_back(e);\n\
     \            if (auto child=solve(p.forced,p.forbidden)) queue.push(std::move(*child));\n\
     \            p.forbidden.pop_back(); p.forced.push_back(e);\n        }\n    }\n\
-    \    return out;\n}\n}  // namespace eez::daily\n#line 9 \"daily/tree/TreeDiameter.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
-    \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
-    \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
-    };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
-    inline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge> edges)\
-    \ {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n        throw\
-    \ std::invalid_argument(\"expected a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
-    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
-    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
-    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
-    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
-    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
-    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
-    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
-    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
-    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
-    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/SignedMaximumTreePath.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/SignedMaximumTreePath.hpp.html\n\
+    #line 2 \"daily/tree/TreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n\
+    #line 10 \"daily/tree/TreeDiameter.hpp\"\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
+    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
+    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
+    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
+    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
+    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
+    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
+    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
+    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
+    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
+    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
+    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
+    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
+    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
+    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
+    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
+    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -274,7 +281,7 @@ data:
     \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 12 \"daily/tree/SignedMaximumTreePath.hpp\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 13 \"daily/tree/SignedMaximumTreePath.hpp\"\
     \n\nnamespace eez::daily {\nstruct SignedTreePath { std::int64_t weight; std::vector<int>\
     \ vertices; std::vector<std::size_t> edges; };\n\ninline std::optional<SignedTreePath>\
     \ maximum_signed_tree_path(std::span<const std::int64_t> vertex_weight,\n    \
@@ -309,11 +316,12 @@ data:
     \ v=other(edge,v); result.vertices.push_back(v);\n        }\n    };\n    SignedTreePath\
     \ out{best.narrow(),{},{}};\n    append(out,left);\n    std::reverse(out.vertices.begin(),out.vertices.end());\
     \ std::reverse(out.edges.begin(),out.edges.end());\n    out.vertices.push_back(middle);\
-    \ append(out,right);\n    return out;\n}\n}  // namespace eez::daily\n#line 10\
-    \ \"daily/tree/TreeMassPartition.hpp\"\n\nnamespace eez::daily {\nstruct MassCutEdge\
-    \ { int u,v; std::uint64_t cost; };\nstruct MassPartition { std::uint64_t cost;\
-    \ std::vector<std::size_t> cut_edges; std::vector<int> component; };\n\ninline\
-    \ std::optional<MassPartition> partition_tree_mass(std::span<const std::size_t>\
+    \ append(out,right);\n    return out;\n}\n}  // namespace eez::daily\n#line 2\
+    \ \"daily/tree/TreeMassPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeMassPartition.hpp.html\n\
+    #line 11 \"daily/tree/TreeMassPartition.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ MassCutEdge { int u,v; std::uint64_t cost; };\nstruct MassPartition { std::uint64_t\
+    \ cost; std::vector<std::size_t> cut_edges; std::vector<int> component; };\n\n\
+    inline std::optional<MassPartition> partition_tree_mass(std::span<const std::size_t>\
     \ mass,\n    std::span<const MassCutEdge> edges,std::size_t capacity) {\n    using\
     \ Id=std::size_t;\n    using W=std::uint64_t;\n    if (mass.size()>static_cast<Id>(std::numeric_limits<int>::max())\
     \ ||\n        capacity==std::numeric_limits<Id>::max()) throw std::length_error(\"\
@@ -522,7 +530,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_constrained_spanning.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:33:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_constrained_spanning.cpp

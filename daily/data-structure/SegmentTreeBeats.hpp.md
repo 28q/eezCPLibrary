@@ -6,26 +6,28 @@ data:
     path: tests/daily_range_collections.cpp
     title: tests/daily_range_collections.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTreeBeats.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// All signed arithmetic intermediates,\
-    \ including lazy propagation, must fit long long.\nclass SegmentTreeBeats {\n\
-    \    using V = long long;\n    using S = std::size_t;\n    struct Node {\n   \
-    \     V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V> lo2, hi2;\n\
-    \        S nlo = 0, nhi = 0;\n    };\n    S n_;\n    std::vector<Node> t_;\n \
-    \   static std::optional<V> next_min(std::optional<V> a, std::optional<V> b) {\n\
-    \        return !a ? b : !b ? a : std::optional<V>(std::min(*a, *b));\n    }\n\
-    \    static std::optional<V> next_max(std::optional<V> a, std::optional<V> b)\
-    \ {\n        return !a ? b : !b ? a : std::optional<V>(std::max(*a, *b));\n  \
-    \  }\n    void pull(S p) {\n        const auto& a = t_[p * 2];\n        const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTreeBeats.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SegmentTreeBeats.hpp
+  bundledCode: "#line 2 \"daily/data-structure/SegmentTreeBeats.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTreeBeats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// All signed\
+    \ arithmetic intermediates, including lazy propagation, must fit long long.\n\
+    class SegmentTreeBeats {\n    using V = long long;\n    using S = std::size_t;\n\
+    \    struct Node {\n        V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V>\
+    \ lo2, hi2;\n        S nlo = 0, nhi = 0;\n    };\n    S n_;\n    std::vector<Node>\
+    \ t_;\n    static std::optional<V> next_min(std::optional<V> a, std::optional<V>\
+    \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::min(*a, *b));\n\
+    \    }\n    static std::optional<V> next_max(std::optional<V> a, std::optional<V>\
+    \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::max(*a, *b));\n\
+    \    }\n    void pull(S p) {\n        const auto& a = t_[p * 2];\n        const\
     \ auto& b = t_[p * 2 + 1];\n        auto& c = t_[p];\n        c.sum = a.sum +\
     \ b.sum;\n        c.lo = std::min(a.lo, b.lo);\n        c.hi = std::max(a.hi,\
     \ b.hi);\n        c.nlo = (a.lo == c.lo ? a.nlo : 0) + (b.lo == c.lo ? b.nlo :\
@@ -80,15 +82,17 @@ data:
     \ apply(l, r, x, Op::chmax); }\n    Summary fold(S l, S r) {\n        check(l,\
     \ r);\n        return l < r ? query(1, 0, n_, l, r) : Summary{};\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// All signed arithmetic intermediates, including lazy propagation, must\
-    \ fit long long.\nclass SegmentTreeBeats {\n    using V = long long;\n    using\
-    \ S = std::size_t;\n    struct Node {\n        V sum = 0, lo = 0, hi = 0, lazy\
-    \ = 0;\n        std::optional<V> lo2, hi2;\n        S nlo = 0, nhi = 0;\n    };\n\
-    \    S n_;\n    std::vector<Node> t_;\n    static std::optional<V> next_min(std::optional<V>\
-    \ a, std::optional<V> b) {\n        return !a ? b : !b ? a : std::optional<V>(std::min(*a,\
-    \ *b));\n    }\n    static std::optional<V> next_max(std::optional<V> a, std::optional<V>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SegmentTreeBeats.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTreeBeats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// All signed\
+    \ arithmetic intermediates, including lazy propagation, must fit long long.\n\
+    class SegmentTreeBeats {\n    using V = long long;\n    using S = std::size_t;\n\
+    \    struct Node {\n        V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V>\
+    \ lo2, hi2;\n        S nlo = 0, nhi = 0;\n    };\n    S n_;\n    std::vector<Node>\
+    \ t_;\n    static std::optional<V> next_min(std::optional<V> a, std::optional<V>\
+    \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::min(*a, *b));\n\
+    \    }\n    static std::optional<V> next_max(std::optional<V> a, std::optional<V>\
     \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::max(*a, *b));\n\
     \    }\n    void pull(S p) {\n        const auto& a = t_[p * 2];\n        const\
     \ auto& b = t_[p * 2 + 1];\n        auto& c = t_[p];\n        c.sum = a.sum +\
@@ -150,8 +154,8 @@ data:
   path: daily/data-structure/SegmentTreeBeats.hpp
   requiredBy:
   - tests/daily_range_collections.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
 documentation_of: daily/data-structure/SegmentTreeBeats.hpp

@@ -1,21 +1,21 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SumTwoSquares.hpp
     title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/two_square_sum
@@ -23,8 +23,8 @@ data:
     - https://judge.yosupo.jp/problem/two_square_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/two_square_sum\"\n#line 2\
-    \ \"daily/math/SumTwoSquares.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/math/SumTwoSquares.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SumTwoSquares.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -76,53 +76,54 @@ data:
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/math/ModularSquareRoots.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/math/ModularSquareRoots.hpp\"\
-    \n#include <optional>\n#include <span>\n#line 11 \"daily/math/ModularSquareRoots.hpp\"\
-    \n#include <utility>\n#line 13 \"daily/math/ModularSquareRoots.hpp\"\n\nnamespace\
-    \ eez::daily {\nnamespace square_root_detail {\nusing U = std::uint64_t;\nusing\
-    \ W = __uint128_t;\n\ninline U mul(U a, U b, U m) { return static_cast<U>(W(a)\
-    \ * b % m); }\ninline U sub(U a, U b, U m) { return a >= b ? a - b : m - (b -\
-    \ a); }\ninline U power(U a, U n, U m) {\n    U result = 1;\n    for (; n; n >>=\
-    \ 1, a = mul(a, a, m))\n        if (n & 1) result = mul(result, a, m);\n    return\
-    \ result;\n}\n\n// p is already known to be prime.\ninline std::optional<U> prime_root(U\
-    \ a, U p) {\n    if (p == 2 || a == 0) return a;\n    if (power(a, (p - 1) / 2,\
-    \ p) != 1) return std::nullopt;\n    const int s = std::countr_zero(p - 1);\n\
-    \    const U q = (p - 1) >> s;\n    U r = power(a, q / 2 + 1, p);\n    if (s ==\
-    \ 1) return r;\n    U z = 2;\n    while (power(z, (p - 1) / 2, p) != p - 1) ++z;\n\
-    \    U c = power(z, q, p), t = power(a, q, p);\n    int m = s;\n    while (t !=\
-    \ 1) {\n        U tt = mul(t, t, p);\n        int i = 1;\n        while (tt !=\
-    \ 1) { tt = mul(tt, tt, p); ++i; }\n        U b = c;\n        for (int j = i +\
-    \ 1; j < m; ++j) b = mul(b, b, p);\n        c = mul(b, b, p);\n        r = mul(r,\
-    \ b, p);\n        t = mul(t, c, p);\n        m = i;\n    }\n    return r;\n}\n\
-    \ninline U inverse(U a, U m) {\n    U b = m, x = 1, y = 0;\n    while (b) {\n\
-    \        const U q = a / b;\n        const U r = a % b;\n        const U z = sub(x,\
-    \ mul(q, y, m), m);\n        a = b; b = r; x = y; y = z;\n    }\n    return x;\n\
-    }\n\ninline std::pair<U, std::vector<U>> local(U a, U p, U q, unsigned e) {\n\
-    \    a %= q;\n    if (!a) {\n        U stride = 1;\n        for (unsigned j =\
-    \ 0; j < (e + 1) / 2; ++j) stride *= p;\n        return {stride, {0}};\n    }\n\
-    \    unsigned v = 0;\n    for (; a % p == 0; a /= p) ++v;\n    if (v % 2) return\
-    \ {1, {}};\n    U scale = 1;\n    for (unsigned j = 0; j < v / 2; ++j) scale *=\
-    \ p;\n    // For v=2h, divide out p^(2h) before lifting the unit roots.\n    const\
-    \ U mod = q / scale / scale;\n    std::vector<U> roots;\n    if (p == 2) {\n \
-    \       roots.push_back(1);\n        for (U cur = 2; cur < mod; cur *= 2) {\n\
-    \            std::vector<U> next;\n            for (U r : roots)\n           \
-    \     for (U x : {r, r + cur})\n                    if (mul(x, x, cur * 2) ==\
-    \ a % (cur * 2)) next.push_back(x);\n            if (next.empty()) return {1,\
-    \ {}};\n            roots = std::move(next);\n        }\n    } else {\n      \
-    \  const auto u = prime_root(a % p, p);\n        if (!u) return {1, {}};\n   \
-    \     U r = *u;\n        if (mod != p) {\n            const U inv = power(mul(2,\
-    \ r, p), p - 2, p);\n            for (U cur = p; cur < mod; cur *= p) {\n    \
-    \            const U next = cur * p;\n                // The modular difference\
-    \ is divisible by the old modulus cur.\n                const U delta = sub(a\
-    \ % next, mul(r, r, next), next);\n                r += cur * mul(delta / cur,\
-    \ inv, p);\n            }\n        }\n        roots = {r, mod - r};\n    }\n \
-    \   for (U& r : roots) r *= scale;\n    return {q / scale, std::move(roots)};\n\
-    }\n} // namespace square_root_detail\n\ninline std::optional<std::uint64_t> modular_sqrt_prime(std::uint64_t\
-    \ a, std::uint64_t p) {\n    if (!is_prime_64(p)) throw std::invalid_argument(\"\
-    prime square root needs a prime modulus\");\n    return square_root_detail::prime_root(a\
-    \ % p, p);\n}\n\nclass ModularSquareRoots {\n    using U = std::uint64_t;\n  \
-    \  U modulus_, stride_;\n    std::vector<U> residues_;\n    ModularSquareRoots(U\
-    \ modulus, U stride, std::vector<U> residues)\n        : modulus_(modulus), stride_(stride),\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModularSquareRoots.hpp.html\n\
+    #line 8 \"daily/math/ModularSquareRoots.hpp\"\n#include <optional>\n#include <span>\n\
+    #line 11 \"daily/math/ModularSquareRoots.hpp\"\n#include <utility>\n#line 13 \"\
+    daily/math/ModularSquareRoots.hpp\"\n\nnamespace eez::daily {\nnamespace square_root_detail\
+    \ {\nusing U = std::uint64_t;\nusing W = __uint128_t;\n\ninline U mul(U a, U b,\
+    \ U m) { return static_cast<U>(W(a) * b % m); }\ninline U sub(U a, U b, U m) {\
+    \ return a >= b ? a - b : m - (b - a); }\ninline U power(U a, U n, U m) {\n  \
+    \  U result = 1;\n    for (; n; n >>= 1, a = mul(a, a, m))\n        if (n & 1)\
+    \ result = mul(result, a, m);\n    return result;\n}\n\n// p is already known\
+    \ to be prime.\ninline std::optional<U> prime_root(U a, U p) {\n    if (p == 2\
+    \ || a == 0) return a;\n    if (power(a, (p - 1) / 2, p) != 1) return std::nullopt;\n\
+    \    const int s = std::countr_zero(p - 1);\n    const U q = (p - 1) >> s;\n \
+    \   U r = power(a, q / 2 + 1, p);\n    if (s == 1) return r;\n    U z = 2;\n \
+    \   while (power(z, (p - 1) / 2, p) != p - 1) ++z;\n    U c = power(z, q, p),\
+    \ t = power(a, q, p);\n    int m = s;\n    while (t != 1) {\n        U tt = mul(t,\
+    \ t, p);\n        int i = 1;\n        while (tt != 1) { tt = mul(tt, tt, p); ++i;\
+    \ }\n        U b = c;\n        for (int j = i + 1; j < m; ++j) b = mul(b, b, p);\n\
+    \        c = mul(b, b, p);\n        r = mul(r, b, p);\n        t = mul(t, c, p);\n\
+    \        m = i;\n    }\n    return r;\n}\n\ninline U inverse(U a, U m) {\n   \
+    \ U b = m, x = 1, y = 0;\n    while (b) {\n        const U q = a / b;\n      \
+    \  const U r = a % b;\n        const U z = sub(x, mul(q, y, m), m);\n        a\
+    \ = b; b = r; x = y; y = z;\n    }\n    return x;\n}\n\ninline std::pair<U, std::vector<U>>\
+    \ local(U a, U p, U q, unsigned e) {\n    a %= q;\n    if (!a) {\n        U stride\
+    \ = 1;\n        for (unsigned j = 0; j < (e + 1) / 2; ++j) stride *= p;\n    \
+    \    return {stride, {0}};\n    }\n    unsigned v = 0;\n    for (; a % p == 0;\
+    \ a /= p) ++v;\n    if (v % 2) return {1, {}};\n    U scale = 1;\n    for (unsigned\
+    \ j = 0; j < v / 2; ++j) scale *= p;\n    // For v=2h, divide out p^(2h) before\
+    \ lifting the unit roots.\n    const U mod = q / scale / scale;\n    std::vector<U>\
+    \ roots;\n    if (p == 2) {\n        roots.push_back(1);\n        for (U cur =\
+    \ 2; cur < mod; cur *= 2) {\n            std::vector<U> next;\n            for\
+    \ (U r : roots)\n                for (U x : {r, r + cur})\n                  \
+    \  if (mul(x, x, cur * 2) == a % (cur * 2)) next.push_back(x);\n            if\
+    \ (next.empty()) return {1, {}};\n            roots = std::move(next);\n     \
+    \   }\n    } else {\n        const auto u = prime_root(a % p, p);\n        if\
+    \ (!u) return {1, {}};\n        U r = *u;\n        if (mod != p) {\n         \
+    \   const U inv = power(mul(2, r, p), p - 2, p);\n            for (U cur = p;\
+    \ cur < mod; cur *= p) {\n                const U next = cur * p;\n          \
+    \      // The modular difference is divisible by the old modulus cur.\n      \
+    \          const U delta = sub(a % next, mul(r, r, next), next);\n           \
+    \     r += cur * mul(delta / cur, inv, p);\n            }\n        }\n       \
+    \ roots = {r, mod - r};\n    }\n    for (U& r : roots) r *= scale;\n    return\
+    \ {q / scale, std::move(roots)};\n}\n} // namespace square_root_detail\n\ninline\
+    \ std::optional<std::uint64_t> modular_sqrt_prime(std::uint64_t a, std::uint64_t\
+    \ p) {\n    if (!is_prime_64(p)) throw std::invalid_argument(\"prime square root\
+    \ needs a prime modulus\");\n    return square_root_detail::prime_root(a % p,\
+    \ p);\n}\n\nclass ModularSquareRoots {\n    using U = std::uint64_t;\n    U modulus_,\
+    \ stride_;\n    std::vector<U> residues_;\n    ModularSquareRoots(U modulus, U\
+    \ stride, std::vector<U> residues)\n        : modulus_(modulus), stride_(stride),\
     \ residues_(std::move(residues)) {}\n    friend ModularSquareRoots modular_square_roots(U,\
     \ U);\n\npublic:\n    U modulus() const { return modulus_; }\n    U stride() const\
     \ { return stride_; }\n    std::span<const U> residues() const { return residues_;\
@@ -220,8 +221,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:31:35+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
 layout: document

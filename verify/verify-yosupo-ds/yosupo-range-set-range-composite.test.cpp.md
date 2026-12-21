@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/PowerRope.hpp
     title: "\u5727\u7E2E\u30FB\u7E70\u308A\u8FD4\u3057\u53EF\u80FD\u306A\u6C38\u7D9A\
       \u5217"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_set_range_composite
@@ -17,21 +17,21 @@ data:
     - https://judge.yosupo.jp/problem/range_set_range_composite
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_set_range_composite\"\
-    \n#line 2 \"fast/data-structure/PowerRope.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <memory>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Immutable compressed\
-    \ words. M::op(a,b) means a followed by b.\n// Every copy owns its root; the DAG\
-    \ can share both equal and reversed words.\ntemplate<class M>\nclass PowerRope\
-    \ {\n    using U = std::uint64_t;\n    using T = typename M::T;\n    static constexpr\
-    \ U limit = std::numeric_limits<U>::max();\n    struct Node;\n    struct Ref {\n\
-    \        std::shared_ptr<const Node> ptr;\n        bool rev = false;\n       \
-    \ U size() const { return ptr ? ptr->n : 0; }\n        int height() const { return\
-    \ ptr ? ptr->h : 0; }\n        const T& value() const {\n            return rev\
-    \ && ptr->h != 1 ? ptr->back : ptr->front;\n        }\n        const T& backward()\
-    \ const {\n            return rev || ptr->h == 1 ? ptr->front : ptr->back;\n \
-    \       }\n        Ref flip() const { return {ptr,!rev}; }\n        Ref left()\
-    \ const { return rev ? Ref{ptr->b,!ptr->rb} : Ref{ptr->a,ptr->ra}; }\n       \
-    \ Ref right() const { return rev ? Ref{ptr->a,!ptr->ra} : Ref{ptr->b,ptr->rb};\
+    \n#line 2 \"fast/data-structure/PowerRope.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/PowerRope.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Immutable compressed words. M::op(a,b) means a followed by b.\n// Every\
+    \ copy owns its root; the DAG can share both equal and reversed words.\ntemplate<class\
+    \ M>\nclass PowerRope {\n    using U = std::uint64_t;\n    using T = typename\
+    \ M::T;\n    static constexpr U limit = std::numeric_limits<U>::max();\n    struct\
+    \ Node;\n    struct Ref {\n        std::shared_ptr<const Node> ptr;\n        bool\
+    \ rev = false;\n        U size() const { return ptr ? ptr->n : 0; }\n        int\
+    \ height() const { return ptr ? ptr->h : 0; }\n        const T& value() const\
+    \ {\n            return rev && ptr->h != 1 ? ptr->back : ptr->front;\n       \
+    \ }\n        const T& backward() const {\n            return rev || ptr->h ==\
+    \ 1 ? ptr->front : ptr->back;\n        }\n        Ref flip() const { return {ptr,!rev};\
+    \ }\n        Ref left() const { return rev ? Ref{ptr->b,!ptr->rb} : Ref{ptr->a,ptr->ra};\
+    \ }\n        Ref right() const { return rev ? Ref{ptr->a,!ptr->ra} : Ref{ptr->b,ptr->rb};\
     \ }\n    };\n    struct Node {\n        std::shared_ptr<const Node> a, b;\n  \
     \      U n;\n        int h;\n        bool ra = false, rb = false;\n        //\
     \ Leaf back stores one symbol; its front stores the entire run.\n        T front,\
@@ -138,8 +138,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:33:02+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
 layout: document

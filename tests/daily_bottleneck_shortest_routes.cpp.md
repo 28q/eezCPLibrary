@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BottleneckShortestRoutes.hpp\"\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass BottleneckShortestRoutes {\npublic:\n    using Value = std::uint64_t;\n\
-    \    struct Arc { int from, to; Value risk, length; };\n    struct Route {\n \
-    \       Value risk;\n        // nullopt means reachable, but the optimal length\
-    \ exceeds Value.\n        std::optional<Value> length;\n        std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/graph/BottleneckShortestRoutes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BottleneckShortestRoutes.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <queue>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass BottleneckShortestRoutes {\npublic:\n    using Value =\
+    \ std::uint64_t;\n    struct Arc { int from, to; Value risk, length; };\n    struct\
+    \ Route {\n        Value risk;\n        // nullopt means reachable, but the optimal\
+    \ length exceeds Value.\n        std::optional<Value> length;\n        std::vector<std::size_t>\
     \ edges;\n    };\n\n    BottleneckShortestRoutes(int n, std::span<const Arc> arcs,\
     \ int source) : source_(source) {\n        if (n <= 0 || source < 0 || source\
     \ >= n)\n            throw std::invalid_argument(\"BottleneckShortestRoutes: invalid\
@@ -168,7 +168,7 @@ data:
   isVerificationFile: false
   path: tests/daily_bottleneck_shortest_routes.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_bottleneck_shortest_routes.cpp

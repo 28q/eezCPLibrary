@@ -10,24 +10,26 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/LeastSquaresQR.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct LeastSquaresResult {\n    std::vector<long double> x;\n    std::size_t\
-    \ rank;\n    long double residual_norm;\n};\n\n// Pivoted Householder QR. In rank-deficient\
-    \ problems, free pivot coordinates are set to zero.\ninline LeastSquaresResult\
-    \ least_squares_qr(\n    std::vector<std::vector<long double>> a, std::vector<long\
-    \ double> b,\n    long double relative_tolerance = 64 * std::numeric_limits<long\
-    \ double>::epsilon()) {\n    const auto m = a.size(), n = m ? a[0].size() : 0;\n\
-    \    if (b.size() != m || !(relative_tolerance >= 0 && relative_tolerance < 1))\n\
-    \        throw std::invalid_argument(\"invalid least-squares data\");\n    long\
-    \ double scale = 0, rhs_scale = 0;\n    for (const auto& row : a) {\n        if\
-    \ (row.size() != n) throw std::invalid_argument(\"ragged matrix\");\n        for\
-    \ (const auto x : row) {\n            if (!std::isfinite(x)) throw std::invalid_argument(\"\
-    nonfinite matrix\");\n            scale = std::max(scale, std::abs(x));\n    \
-    \    }\n    }\n    for (const auto x : b) {\n        if (!std::isfinite(x)) throw\
-    \ std::invalid_argument(\"nonfinite rhs\");\n        rhs_scale = std::max(rhs_scale,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/LeastSquaresQR.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/LeastSquaresQR.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/LeastSquaresQR.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LeastSquaresQR.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct LeastSquaresResult {\n    std::vector<long double>\
+    \ x;\n    std::size_t rank;\n    long double residual_norm;\n};\n\n// Pivoted\
+    \ Householder QR. In rank-deficient problems, free pivot coordinates are set to\
+    \ zero.\ninline LeastSquaresResult least_squares_qr(\n    std::vector<std::vector<long\
+    \ double>> a, std::vector<long double> b,\n    long double relative_tolerance\
+    \ = 64 * std::numeric_limits<long double>::epsilon()) {\n    const auto m = a.size(),\
+    \ n = m ? a[0].size() : 0;\n    if (b.size() != m || !(relative_tolerance >= 0\
+    \ && relative_tolerance < 1))\n        throw std::invalid_argument(\"invalid least-squares\
+    \ data\");\n    long double scale = 0, rhs_scale = 0;\n    for (const auto& row\
+    \ : a) {\n        if (row.size() != n) throw std::invalid_argument(\"ragged matrix\"\
+    );\n        for (const auto x : row) {\n            if (!std::isfinite(x)) throw\
+    \ std::invalid_argument(\"nonfinite matrix\");\n            scale = std::max(scale,\
+    \ std::abs(x));\n        }\n    }\n    for (const auto x : b) {\n        if (!std::isfinite(x))\
+    \ throw std::invalid_argument(\"nonfinite rhs\");\n        rhs_scale = std::max(rhs_scale,\
     \ std::abs(x));\n    }\n    if (scale != 0) for (auto& row : a) for (auto& x :\
     \ row) x /= scale;\n    if (rhs_scale != 0) for (auto& x : b) x /= rhs_scale;\n\
     \    std::vector<std::size_t> p(n);\n    std::iota(p.begin(), p.end(), std::size_t{0});\n\
@@ -60,12 +62,14 @@ data:
     \ *= rhs_scale;\n    if (!std::isfinite(residual)) throw std::overflow_error(\"\
     least-squares residual overflows\");\n    return {std::move(x), r, residual};\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct LeastSquaresResult {\n   \
-    \ std::vector<long double> x;\n    std::size_t rank;\n    long double residual_norm;\n\
-    };\n\n// Pivoted Householder QR. In rank-deficient problems, free pivot coordinates\
-    \ are set to zero.\ninline LeastSquaresResult least_squares_qr(\n    std::vector<std::vector<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/LeastSquaresQR.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/LeastSquaresQR.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct LeastSquaresResult {\n    std::vector<long double>\
+    \ x;\n    std::size_t rank;\n    long double residual_norm;\n};\n\n// Pivoted\
+    \ Householder QR. In rank-deficient problems, free pivot coordinates are set to\
+    \ zero.\ninline LeastSquaresResult least_squares_qr(\n    std::vector<std::vector<long\
     \ double>> a, std::vector<long double> b,\n    long double relative_tolerance\
     \ = 64 * std::numeric_limits<long double>::epsilon()) {\n    const auto m = a.size(),\
     \ n = m ? a[0].size() : 0;\n    if (b.size() != m || !(relative_tolerance >= 0\
@@ -113,7 +117,7 @@ data:
   path: daily/linear-algebra/LeastSquaresQR.hpp
   requiredBy:
   - tests/daily_numeric_and_rencontres.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/LeastSquaresQR.hpp

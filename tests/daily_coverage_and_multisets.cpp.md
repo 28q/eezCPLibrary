@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/BinaryXorMultiset.hpp
     title: "\u52D5\u7684 XOR \u6700\u5C0F\u30FB\u6700\u5927\uFF08\u591A\u91CD\u96C6\
       \u5408\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -23,15 +23,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/BinaryXorMultiset.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned Width = 64>\n\
-    class BinaryXorMultiset {\n    static_assert(1 <= Width && Width <= 64);\n   \
-    \ using Key = std::uint64_t;\n    using Count = std::uint64_t;\n    struct Node\
-    \ { std::size_t child[2]{}; Count count=0; };\n    std::vector<Node> nodes_{2};\
-    \ // zero is missing, one is the root\n    std::size_t free_ = 0;\n    static\
-    \ constexpr Key max_key = std::numeric_limits<Key>::max() >> (64-Width);\n\n \
-    \   static unsigned bit(Key x,int i) { return (x>>i)&1; }\n    static void check(Key\
+  bundledCode: "#line 2 \"daily/data-structure/BinaryXorMultiset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BinaryXorMultiset.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned\
+    \ Width = 64>\nclass BinaryXorMultiset {\n    static_assert(1 <= Width && Width\
+    \ <= 64);\n    using Key = std::uint64_t;\n    using Count = std::uint64_t;\n\
+    \    struct Node { std::size_t child[2]{}; Count count=0; };\n    std::vector<Node>\
+    \ nodes_{2}; // zero is missing, one is the root\n    std::size_t free_ = 0;\n\
+    \    static constexpr Key max_key = std::numeric_limits<Key>::max() >> (64-Width);\n\
+    \n    static unsigned bit(Key x,int i) { return (x>>i)&1; }\n    static void check(Key\
     \ x) {\n        if (x>max_key) throw std::out_of_range(\"key exceeds binary trie\
     \ width\");\n    }\n\n    std::size_t allocate() {\n        if (free_) {\n   \
     \         auto i=free_;\n            free_=nodes_[i].child[0];\n            nodes_[i]=Node{};\n\
@@ -61,9 +61,10 @@ data:
     \ true;\n    }\n\n    std::optional<Key> min_xor_key(Key x) const { return best(x,false);\
     \ }\n    std::optional<Key> max_xor_key(Key x) const { return best(x,true); }\n\
     };\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/IntervalCoverage.hpp\"\
-    \n#include <algorithm>\n#include <concepts>\n#line 7 \"daily/data-structure/IntervalCoverage.hpp\"\
-    \n#include <map>\n#line 9 \"daily/data-structure/IntervalCoverage.hpp\"\n#include\
-    \ <type_traits>\n#include <utility>\n#line 12 \"daily/data-structure/IntervalCoverage.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalCoverage.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#line 8 \"daily/data-structure/IntervalCoverage.hpp\"\
+    \n#include <map>\n#line 10 \"daily/data-structure/IntervalCoverage.hpp\"\n#include\
+    \ <type_traits>\n#include <utility>\n#line 13 \"daily/data-structure/IntervalCoverage.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<std::integral Int>\nrequires (!std::is_same_v<Int,\
     \ bool> && std::is_same_v<Int, std::remove_cv_t<Int>> && sizeof(Int) <= sizeof(std::uint64_t))\n\
     class IntervalCoverage {\n    using Count = std::uint64_t;\n    struct Node {\
@@ -103,10 +104,12 @@ data:
     \ (;;) {\n            count+=tree_[i].cover;\n            if (r-l==1) return count;\n\
     \            const auto m=l+(r-l)/2;\n            if (p<m) { i*=2; r=m; }\n  \
     \          else { i=2*i+1; l=m; }\n        }\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
-    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
-    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
+    #line 2 \"daily/data-structure/RankedMultiset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RankedMultiset.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
+    \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
+    \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
     \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
     \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
     \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
@@ -150,7 +153,7 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 11 \"daily/data-structure/RankedMultiset.hpp\"\n\nnamespace eez::daily {\n\n\
+    \ 12 \"daily/data-structure/RankedMultiset.hpp\"\n\nnamespace eez::daily {\n\n\
     template<class T>\nclass RankedMultiset {\n    using Count = std::uint64_t;\n\
     \    static std::vector<T> keys(std::vector<T> a) {\n        std::sort(a.begin(),a.end());\n\
     \        a.erase(std::unique(a.begin(),a.end(),[](const T& x,const T& y){return\
@@ -321,7 +324,7 @@ data:
   isVerificationFile: false
   path: tests/daily_coverage_and_multisets.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_coverage_and_multisets.cpp

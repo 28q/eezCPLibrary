@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/geometry/ActiveHull.hpp
     title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\
       \u89E3"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/geometry/ActiveHull.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/geometry/ActiveHull.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <numeric>\n\
     #include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Pre-register points, then toggle\
@@ -203,7 +203,7 @@ data:
   isVerificationFile: false
   path: tests/active_hull.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:21:15+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/active_hull.cpp

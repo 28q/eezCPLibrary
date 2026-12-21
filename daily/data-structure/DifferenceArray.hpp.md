@@ -10,43 +10,48 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/DifferenceArray.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass DifferenceArray {\n    std::vector<T> diff_;\n\npublic:\n    explicit\
-    \ DifferenceArray(std::size_t n) : diff_(n, T{}) {}\n    std::size_t size() const\
-    \ noexcept { return diff_.size(); }\n\n    void add(std::size_t l, std::size_t\
-    \ r, const T& value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
-    DifferenceArray range\");\n        if (l == r) return;\n        diff_[l] += value;\n\
-    \        if (r < size()) diff_[r] -= value;\n    }\n\n    std::vector<T> materialize()\
-    \ const {\n        auto result = diff_;\n        for (std::size_t i = 1; i < size();\
-    \ ++i) result[i] += result[i - 1];\n        return result;\n    }\n};\n\ntemplate<class\
-    \ T>\nclass DifferenceArray2D {\n    std::size_t w_;\n    std::vector<std::vector<T>>\
-    \ diff_;\n\npublic:\n    DifferenceArray2D(std::size_t h, std::size_t w) : w_(w),\
-    \ diff_(h) {\n        for (auto& row : diff_) row.resize(w_, T{});\n    }\n\n\
-    \    std::size_t height() const noexcept { return diff_.size(); }\n    std::size_t\
-    \ width() const noexcept { return w_; }\n\n    void add(std::size_t y0, std::size_t\
-    \ x0, std::size_t y1, std::size_t x1, const T& value) {\n        if (y0 > y1 ||\
-    \ x0 > x1 || y1 > height() || x1 > width())\n            throw std::out_of_range(\"\
-    DifferenceArray2D rectangle\");\n        if (y0 == y1 || x0 == x1) return;\n \
-    \       diff_[y0][x0] += value;\n        if (x1 < width()) diff_[y0][x1] -= value;\n\
-    \        if (y1 < height()) {\n            diff_[y1][x0] -= value;\n         \
-    \   if (x1 < width()) diff_[y1][x1] += value;\n        }\n    }\n\n    std::vector<std::vector<T>>\
-    \ materialize() const {\n        auto result = diff_;\n        for (std::size_t\
-    \ y = 0; y < height(); ++y)\n            for (std::size_t x = 1; x < width();\
-    \ ++x) result[y][x] += result[y][x - 1];\n        for (std::size_t y = 1; y <\
-    \ height(); ++y)\n            for (std::size_t x = 0; x < width(); ++x) result[y][x]\
-    \ += result[y - 1][x];\n        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass DifferenceArray {\n    std::vector<T>\
-    \ diff_;\n\npublic:\n    explicit DifferenceArray(std::size_t n) : diff_(n, T{})\
-    \ {}\n    std::size_t size() const noexcept { return diff_.size(); }\n\n    void\
-    \ add(std::size_t l, std::size_t r, const T& value) {\n        if (l > r || r\
-    \ > size()) throw std::out_of_range(\"DifferenceArray range\");\n        if (l\
-    \ == r) return;\n        diff_[l] += value;\n        if (r < size()) diff_[r]\
-    \ -= value;\n    }\n\n    std::vector<T> materialize() const {\n        auto result\
-    \ = diff_;\n        for (std::size_t i = 1; i < size(); ++i) result[i] += result[i\
-    \ - 1];\n        return result;\n    }\n};\n\ntemplate<class T>\nclass DifferenceArray2D\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DifferenceArray.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DifferenceArray.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DifferenceArray.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DifferenceArray.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass DifferenceArray {\n    std::vector<T> diff_;\n\
+    \npublic:\n    explicit DifferenceArray(std::size_t n) : diff_(n, T{}) {}\n  \
+    \  std::size_t size() const noexcept { return diff_.size(); }\n\n    void add(std::size_t\
+    \ l, std::size_t r, const T& value) {\n        if (l > r || r > size()) throw\
+    \ std::out_of_range(\"DifferenceArray range\");\n        if (l == r) return;\n\
+    \        diff_[l] += value;\n        if (r < size()) diff_[r] -= value;\n    }\n\
+    \n    std::vector<T> materialize() const {\n        auto result = diff_;\n   \
+    \     for (std::size_t i = 1; i < size(); ++i) result[i] += result[i - 1];\n \
+    \       return result;\n    }\n};\n\ntemplate<class T>\nclass DifferenceArray2D\
+    \ {\n    std::size_t w_;\n    std::vector<std::vector<T>> diff_;\n\npublic:\n\
+    \    DifferenceArray2D(std::size_t h, std::size_t w) : w_(w), diff_(h) {\n   \
+    \     for (auto& row : diff_) row.resize(w_, T{});\n    }\n\n    std::size_t height()\
+    \ const noexcept { return diff_.size(); }\n    std::size_t width() const noexcept\
+    \ { return w_; }\n\n    void add(std::size_t y0, std::size_t x0, std::size_t y1,\
+    \ std::size_t x1, const T& value) {\n        if (y0 > y1 || x0 > x1 || y1 > height()\
+    \ || x1 > width())\n            throw std::out_of_range(\"DifferenceArray2D rectangle\"\
+    );\n        if (y0 == y1 || x0 == x1) return;\n        diff_[y0][x0] += value;\n\
+    \        if (x1 < width()) diff_[y0][x1] -= value;\n        if (y1 < height())\
+    \ {\n            diff_[y1][x0] -= value;\n            if (x1 < width()) diff_[y1][x1]\
+    \ += value;\n        }\n    }\n\n    std::vector<std::vector<T>> materialize()\
+    \ const {\n        auto result = diff_;\n        for (std::size_t y = 0; y < height();\
+    \ ++y)\n            for (std::size_t x = 1; x < width(); ++x) result[y][x] +=\
+    \ result[y][x - 1];\n        for (std::size_t y = 1; y < height(); ++y)\n    \
+    \        for (std::size_t x = 0; x < width(); ++x) result[y][x] += result[y -\
+    \ 1][x];\n        return result;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DifferenceArray.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DifferenceArray.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass DifferenceArray {\n    std::vector<T> diff_;\n\
+    \npublic:\n    explicit DifferenceArray(std::size_t n) : diff_(n, T{}) {}\n  \
+    \  std::size_t size() const noexcept { return diff_.size(); }\n\n    void add(std::size_t\
+    \ l, std::size_t r, const T& value) {\n        if (l > r || r > size()) throw\
+    \ std::out_of_range(\"DifferenceArray range\");\n        if (l == r) return;\n\
+    \        diff_[l] += value;\n        if (r < size()) diff_[r] -= value;\n    }\n\
+    \n    std::vector<T> materialize() const {\n        auto result = diff_;\n   \
+    \     for (std::size_t i = 1; i < size(); ++i) result[i] += result[i - 1];\n \
+    \       return result;\n    }\n};\n\ntemplate<class T>\nclass DifferenceArray2D\
     \ {\n    std::size_t w_;\n    std::vector<std::vector<T>> diff_;\n\npublic:\n\
     \    DifferenceArray2D(std::size_t h, std::size_t w) : w_(w), diff_(h) {\n   \
     \     for (auto& row : diff_) row.resize(w_, T{});\n    }\n\n    std::size_t height()\
@@ -68,7 +73,7 @@ data:
   path: daily/data-structure/DifferenceArray.hpp
   requiredBy:
   - tests/daily_prefix_and_imos.cpp
-  timestamp: '2026-12-19 00:07:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DifferenceArray.hpp

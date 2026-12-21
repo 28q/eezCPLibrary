@@ -6,17 +6,19 @@ data:
     path: tests/daily_sparse_persistent_statistics.cpp
     title: tests/daily_sparse_persistent_statistics.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentUnionFind.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PersistentUnionFind\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentUnionFind.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentUnionFind.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PersistentUnionFind\
     \ {\n    using Index = std::uint32_t;\n    struct Node { Index child[2]{}; int\
     \ value = -1; };\n    std::vector<Node> nodes_{Node{}};\n    std::vector<Index>\
     \ roots_{0};\n    int n_;\n\n    void vertex(int x) const {\n        if (x < 0\
@@ -49,25 +51,26 @@ data:
     \ y);\n            p = write(p, 0, n_, x, sx + sy);\n            p = write(p,\
     \ 0, n_, y, x);\n        }\n        roots_.push_back(p);\n        return roots_.size()\
     \ - 1;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PersistentUnionFind {\n    using Index = std::uint32_t;\n    struct\
-    \ Node { Index child[2]{}; int value = -1; };\n    std::vector<Node> nodes_{Node{}};\n\
-    \    std::vector<Index> roots_{0};\n    int n_;\n\n    void vertex(int x) const\
-    \ {\n        if (x < 0 || x >= n_) throw std::out_of_range(\"PersistentUnionFind\
-    \ vertex\");\n    }\n    int read(Index p, int x) const {\n        int l = 0,\
-    \ r = n_;\n        while (p && r - l > 1) {\n            int m = l + (r - l) /\
-    \ 2;\n            if (x < m) { p = nodes_[p].child[0]; r = m; }\n            else\
-    \ { p = nodes_[p].child[1]; l = m; }\n        }\n        return nodes_[p].value;\n\
-    \    }\n    Index write(Index p, int l, int r, int x, int value) {\n        if\
-    \ (nodes_.size() > std::numeric_limits<Index>::max())\n            throw std::length_error(\"\
-    PersistentUnionFind node index\");\n        Node next = nodes_[p];\n        if\
-    \ (r - l == 1) next.value = value;\n        else {\n            int m = l + (r\
-    \ - l) / 2;\n            if (x < m) next.child[0] = write(next.child[0], l, m,\
-    \ x, value);\n            else next.child[1] = write(next.child[1], m, r, x, value);\n\
-    \        }\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n \
-    \           throw std::length_error(\"PersistentUnionFind node index\");\n   \
-    \     nodes_.push_back(next);\n        return static_cast<Index>(nodes_.size()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentUnionFind.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PersistentUnionFind\
+    \ {\n    using Index = std::uint32_t;\n    struct Node { Index child[2]{}; int\
+    \ value = -1; };\n    std::vector<Node> nodes_{Node{}};\n    std::vector<Index>\
+    \ roots_{0};\n    int n_;\n\n    void vertex(int x) const {\n        if (x < 0\
+    \ || x >= n_) throw std::out_of_range(\"PersistentUnionFind vertex\");\n    }\n\
+    \    int read(Index p, int x) const {\n        int l = 0, r = n_;\n        while\
+    \ (p && r - l > 1) {\n            int m = l + (r - l) / 2;\n            if (x\
+    \ < m) { p = nodes_[p].child[0]; r = m; }\n            else { p = nodes_[p].child[1];\
+    \ l = m; }\n        }\n        return nodes_[p].value;\n    }\n    Index write(Index\
+    \ p, int l, int r, int x, int value) {\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n\
+    \            throw std::length_error(\"PersistentUnionFind node index\");\n  \
+    \      Node next = nodes_[p];\n        if (r - l == 1) next.value = value;\n \
+    \       else {\n            int m = l + (r - l) / 2;\n            if (x < m) next.child[0]\
+    \ = write(next.child[0], l, m, x, value);\n            else next.child[1] = write(next.child[1],\
+    \ m, r, x, value);\n        }\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n\
+    \            throw std::length_error(\"PersistentUnionFind node index\");\n  \
+    \      nodes_.push_back(next);\n        return static_cast<Index>(nodes_.size()\
     \ - 1);\n    }\n    int root_in(Index p, int x) const {\n        int a;\n    \
     \    while ((a = read(p, x)) >= 0) x = a;\n        return x;\n    }\n\npublic:\n\
     \    using Version = std::size_t;\n    explicit PersistentUnionFind(int n) : n_(n)\
@@ -89,8 +92,8 @@ data:
   path: daily/data-structure/PersistentUnionFind.hpp
   requiredBy:
   - tests/daily_sparse_persistent_statistics.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp
 documentation_of: daily/data-structure/PersistentUnionFind.hpp

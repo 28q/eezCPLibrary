@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -13,30 +13,33 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/MaximumWeightHalfPlane.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MaximumWeightHalfPlane.hpp
+  bundledCode: "#line 2 \"daily/geometry/MaximumWeightHalfPlane.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/MaximumWeightHalfPlane.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/geometry/MaximumWeightHalfPlane.hpp\"\n#include <cstddef>\n#line\
-    \ 6 \"daily/geometry/MaximumWeightHalfPlane.hpp\"\n#include <limits>\n#include\
+    #line 5 \"daily/geometry/MaximumWeightHalfPlane.hpp\"\n#include <cstddef>\n#line\
+    \ 7 \"daily/geometry/MaximumWeightHalfPlane.hpp\"\n#include <limits>\n#include\
     \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nstruct HalfPlaneWeightPoint { IntPoint point; std::int64_t weight;\
     \ };\nenum class HalfPlaneEmptyPolicy { require_point, allow_empty };\n\nstruct\
@@ -88,19 +91,21 @@ data:
     \            l=r;\n        }\n    }\n    if (policy==HalfPlaneEmptyPolicy::allow_empty\
     \ && best->sum<0) return std::nullopt;\n    return best;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    struct HalfPlaneWeightPoint { IntPoint point; std::int64_t weight; };\nenum class\
-    \ HalfPlaneEmptyPolicy { require_point, allow_empty };\n\nstruct MaximumWeightHalfPlane\
-    \ {\n    std::int64_t sum;\n    IntPoint pivot,direction;\n    bool after; //\
-    \ rotate the directed line infinitesimally counterclockwise if true\n\n    //\
-    \ Only for coordinates in the same documented range and a returned witness.\n\
-    \    bool contains(IntPoint p) const {\n        if (p==pivot) return true;\n \
-    \       const auto x=p.x-pivot.x,y=p.y-pivot.y;\n        const auto d=direction.x*y-direction.y*x;\n\
-    \        if (d) return d>0;\n        return !after || direction.x*x+direction.y*y<0;\n\
-    \    }\n};\n\ninline std::optional<MaximumWeightHalfPlane> maximum_weight_half_plane(\n\
-    \    std::span<const HalfPlaneWeightPoint> input,\n    HalfPlaneEmptyPolicy policy=HalfPlaneEmptyPolicy::require_point)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MaximumWeightHalfPlane.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/MaximumWeightHalfPlane.hpp.html\n\
+    #include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct HalfPlaneWeightPoint\
+    \ { IntPoint point; std::int64_t weight; };\nenum class HalfPlaneEmptyPolicy {\
+    \ require_point, allow_empty };\n\nstruct MaximumWeightHalfPlane {\n    std::int64_t\
+    \ sum;\n    IntPoint pivot,direction;\n    bool after; // rotate the directed\
+    \ line infinitesimally counterclockwise if true\n\n    // Only for coordinates\
+    \ in the same documented range and a returned witness.\n    bool contains(IntPoint\
+    \ p) const {\n        if (p==pivot) return true;\n        const auto x=p.x-pivot.x,y=p.y-pivot.y;\n\
+    \        const auto d=direction.x*y-direction.y*x;\n        if (d) return d>0;\n\
+    \        return !after || direction.x*x+direction.y*y<0;\n    }\n};\n\ninline\
+    \ std::optional<MaximumWeightHalfPlane> maximum_weight_half_plane(\n    std::span<const\
+    \ HalfPlaneWeightPoint> input,\n    HalfPlaneEmptyPolicy policy=HalfPlaneEmptyPolicy::require_point)\
     \ {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    constexpr I bound=1000000000;\n\
     \    constexpr U max=std::numeric_limits<I>::max();\n    U pos=0,neg=0;\n    std::vector<HalfPlaneWeightPoint>\
     \ points(input.begin(),input.end());\n    for (auto [p,w]:points) {\n        if\
@@ -147,7 +152,7 @@ data:
   path: daily/geometry/MaximumWeightHalfPlane.hpp
   requiredBy:
   - tests/daily_maximum_weight_half_plane.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/MaximumWeightHalfPlane.hpp
@@ -181,6 +186,6 @@ int main() {
 ## 計算量
 
 入力件数を $N$、異なる点の個数を $U$ とする。
-時間 $O(N\log N+U^2\log(U+1))$、追加領域 $O(N)$。
+時間 $O(N\log N+U^2\log U)$、追加領域 $O(N)$。
 
 点を含む最適半平面の境界は、選んだ点の集合を変えずに少なくとも1点を通るまで移動できる。各支点を通る境界を回転し、点が出入りする向きと、その直後の向きを評価する。

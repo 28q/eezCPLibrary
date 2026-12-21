@@ -6,33 +6,35 @@ data:
     path: tests/travel_beats.cpp
     title: tests/travel_beats.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/data-structure/TravelBeats.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <climits>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\n// Current\
-    \ statistics and total L1 travel of the same indices throughout\n// the edit history.\
-    \ Only add, chmin, chmax; no assignment shortcut.\nclass TravelBeats {\n    using\
-    \ Int = std::int64_t;\n    using Wide = __int128_t;\n\npublic:\n    struct Stats\
-    \ {\n        int count = 0, low_count = 0, high_count = 0;\n        Int low =\
-    \ 0, high = 0;\n        Wide sum = 0, travel = 0;\n    };\n\nprivate:\n    struct\
-    \ Node {\n        Stats s;\n        // Next distinct values above low and below\
-    \ high (same if uniform).\n        Int next, prev;\n    };\n    struct Shift {\n\
-    \        Wide net = 0, distance = 0;\n        void append(Shift d) { net += d.net;\
-    \ distance += d.distance; }\n    };\n    using Action = std::array<Shift,3>; //\
-    \ old minimum, middle, maximum\n    enum class Op { add, cap, floor };\n    int\
-    \ n_ = 0;\n    std::uint32_t edits_ = 0;\n    std::vector<Node> node_;\n    std::vector<Action>\
-    \ pending_;\n\n    static Stats join(const Stats& a, const Stats& b) {\n     \
-    \   if (!a.count) return b;\n        if (!b.count) return a;\n        Stats t;\n\
-    \        t.count = a.count + b.count;\n        t.low = std::min(a.low, b.low);\n\
-    \        t.high = std::max(a.high, b.high);\n        t.low_count = (a.low == t.low\
-    \ ? a.low_count : 0) + (b.low == t.low ? b.low_count : 0);\n        t.high_count\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/TravelBeats.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/TravelBeats.hpp
+  bundledCode: "#line 2 \"fast/data-structure/TravelBeats.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/TravelBeats.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <climits>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Current statistics and total L1 travel of the same indices throughout\n\
+    // the edit history. Only add, chmin, chmax; no assignment shortcut.\nclass TravelBeats\
+    \ {\n    using Int = std::int64_t;\n    using Wide = __int128_t;\n\npublic:\n\
+    \    struct Stats {\n        int count = 0, low_count = 0, high_count = 0;\n \
+    \       Int low = 0, high = 0;\n        Wide sum = 0, travel = 0;\n    };\n\n\
+    private:\n    struct Node {\n        Stats s;\n        // Next distinct values\
+    \ above low and below high (same if uniform).\n        Int next, prev;\n    };\n\
+    \    struct Shift {\n        Wide net = 0, distance = 0;\n        void append(Shift\
+    \ d) { net += d.net; distance += d.distance; }\n    };\n    using Action = std::array<Shift,3>;\
+    \ // old minimum, middle, maximum\n    enum class Op { add, cap, floor };\n  \
+    \  int n_ = 0;\n    std::uint32_t edits_ = 0;\n    std::vector<Node> node_;\n\
+    \    std::vector<Action> pending_;\n\n    static Stats join(const Stats& a, const\
+    \ Stats& b) {\n        if (!a.count) return b;\n        if (!b.count) return a;\n\
+    \        Stats t;\n        t.count = a.count + b.count;\n        t.low = std::min(a.low,\
+    \ b.low);\n        t.high = std::max(a.high, b.high);\n        t.low_count = (a.low\
+    \ == t.low ? a.low_count : 0) + (b.low == t.low ? b.low_count : 0);\n        t.high_count\
     \ = (a.high == t.high ? a.high_count : 0) + (b.high == t.high ? b.high_count :\
     \ 0);\n        t.sum = a.sum+b.sum;\n        t.travel = a.travel+b.travel;\n \
     \       return t;\n    }\n    void pull(int i, int j) {\n        auto& t = node_[i];\n\
@@ -102,31 +104,32 @@ data:
     \ }\n    void chmax(int l,int r,Int x) { update(l,r,Op::floor,x); }\n    Stats\
     \ stats(int l,int r) {\n        bounds(l,r);\n        return l == r ? Stats{}\
     \ : read(0,0,0,n_,l,r);\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <climits>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Current statistics and total L1 travel of the same\
-    \ indices throughout\n// the edit history. Only add, chmin, chmax; no assignment\
-    \ shortcut.\nclass TravelBeats {\n    using Int = std::int64_t;\n    using Wide\
-    \ = __int128_t;\n\npublic:\n    struct Stats {\n        int count = 0, low_count\
-    \ = 0, high_count = 0;\n        Int low = 0, high = 0;\n        Wide sum = 0,\
-    \ travel = 0;\n    };\n\nprivate:\n    struct Node {\n        Stats s;\n     \
-    \   // Next distinct values above low and below high (same if uniform).\n    \
-    \    Int next, prev;\n    };\n    struct Shift {\n        Wide net = 0, distance\
-    \ = 0;\n        void append(Shift d) { net += d.net; distance += d.distance; }\n\
-    \    };\n    using Action = std::array<Shift,3>; // old minimum, middle, maximum\n\
-    \    enum class Op { add, cap, floor };\n    int n_ = 0;\n    std::uint32_t edits_\
-    \ = 0;\n    std::vector<Node> node_;\n    std::vector<Action> pending_;\n\n  \
-    \  static Stats join(const Stats& a, const Stats& b) {\n        if (!a.count)\
-    \ return b;\n        if (!b.count) return a;\n        Stats t;\n        t.count\
-    \ = a.count + b.count;\n        t.low = std::min(a.low, b.low);\n        t.high\
-    \ = std::max(a.high, b.high);\n        t.low_count = (a.low == t.low ? a.low_count\
-    \ : 0) + (b.low == t.low ? b.low_count : 0);\n        t.high_count = (a.high ==\
-    \ t.high ? a.high_count : 0) + (b.high == t.high ? b.high_count : 0);\n      \
-    \  t.sum = a.sum+b.sum;\n        t.travel = a.travel+b.travel;\n        return\
-    \ t;\n    }\n    void pull(int i, int j) {\n        auto& t = node_[i];\n    \
-    \    const auto& a = node_[i+1];\n        const auto& b = node_[j];\n        t.s\
-    \ = join(a.s,b.s);\n        t.next = t.s.high;\n        t.prev = t.s.low;\n  \
-    \      for (const auto* p : {&a,&b}) {\n            Int x = p->s.low > t.s.low\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/TravelBeats.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/TravelBeats.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <climits>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Current statistics and total L1 travel of the same indices throughout\n\
+    // the edit history. Only add, chmin, chmax; no assignment shortcut.\nclass TravelBeats\
+    \ {\n    using Int = std::int64_t;\n    using Wide = __int128_t;\n\npublic:\n\
+    \    struct Stats {\n        int count = 0, low_count = 0, high_count = 0;\n \
+    \       Int low = 0, high = 0;\n        Wide sum = 0, travel = 0;\n    };\n\n\
+    private:\n    struct Node {\n        Stats s;\n        // Next distinct values\
+    \ above low and below high (same if uniform).\n        Int next, prev;\n    };\n\
+    \    struct Shift {\n        Wide net = 0, distance = 0;\n        void append(Shift\
+    \ d) { net += d.net; distance += d.distance; }\n    };\n    using Action = std::array<Shift,3>;\
+    \ // old minimum, middle, maximum\n    enum class Op { add, cap, floor };\n  \
+    \  int n_ = 0;\n    std::uint32_t edits_ = 0;\n    std::vector<Node> node_;\n\
+    \    std::vector<Action> pending_;\n\n    static Stats join(const Stats& a, const\
+    \ Stats& b) {\n        if (!a.count) return b;\n        if (!b.count) return a;\n\
+    \        Stats t;\n        t.count = a.count + b.count;\n        t.low = std::min(a.low,\
+    \ b.low);\n        t.high = std::max(a.high, b.high);\n        t.low_count = (a.low\
+    \ == t.low ? a.low_count : 0) + (b.low == t.low ? b.low_count : 0);\n        t.high_count\
+    \ = (a.high == t.high ? a.high_count : 0) + (b.high == t.high ? b.high_count :\
+    \ 0);\n        t.sum = a.sum+b.sum;\n        t.travel = a.travel+b.travel;\n \
+    \       return t;\n    }\n    void pull(int i, int j) {\n        auto& t = node_[i];\n\
+    \        const auto& a = node_[i+1];\n        const auto& b = node_[j];\n    \
+    \    t.s = join(a.s,b.s);\n        t.next = t.s.high;\n        t.prev = t.s.low;\n\
+    \        for (const auto* p : {&a,&b}) {\n            Int x = p->s.low > t.s.low\
     \ ? p->s.low : p->next;\n            Int y = p->s.high < t.s.high ? p->s.high\
     \ : p->prev;\n            if (x > t.s.low) t.next = std::min(t.next,x);\n    \
     \        if (y < t.s.high) t.prev = std::max(t.prev,y);\n        }\n    }\n  \
@@ -195,8 +198,8 @@ data:
   path: fast/data-structure/TravelBeats.hpp
   requiredBy:
   - tests/travel_beats.cpp
-  timestamp: '2026-12-16 03:19:29+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-range-chmin-chmax-add-range-sum.test.cpp
 documentation_of: fast/data-structure/TravelBeats.hpp

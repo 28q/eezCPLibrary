@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/LongestIncreasingSubsequence.hpp
     title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
@@ -24,7 +24,7 @@ data:
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
     title: daily/algorithm/detail/SignedPrefixSum.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
@@ -36,13 +36,13 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/algorithm/LongestMonotoneSubsequenceCount.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class LisOrder { strict, nondecreasing };\nstruct LisResult {\n  \
-    \  std::vector<std::size_t> indices, ending_length;\n};\nnamespace lis_detail\
-    \ {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t> tails(const\
-    \ Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestMonotoneSubsequenceCount.hpp.html\n\
+    #line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
+    \ LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\nnamespace\
+    \ lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
+    \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
     \ t;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        auto before = [&](auto\
     \ x, auto y) { return less(a[x],a[y]); };\n        auto it = order == LisOrder::strict\
     \ ? std::lower_bound(t.begin(),t.end(),i,before)\n                           \
@@ -84,7 +84,7 @@ data:
     \       Entry add{best.length+1,best.length?best.count:one};\n        result.ending.push_back(add);\n\
     \        result.best=merge(result.best,add);\n        for (;p<=classes;p+=p&(0-p))\
     \ bit[p]=merge(bit[p],add);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html\n\
     #line 4 \"daily/algorithm/MoWithUpdates.hpp\"\n#include <cmath>\n#line 7 \"daily/algorithm/MoWithUpdates.hpp\"\
     \n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 11 \"daily/algorithm/MoWithUpdates.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t\
@@ -119,19 +119,19 @@ data:
     \ (l<a) { state.remove_left(l,T(current[l])); ++l; }\n        while (b<r) { --r;\
     \ state.remove_right(r,T(current[r])); }\n        state.answer(i);\n    }\n  \
     \  while (l<r) { --r; state.remove_right(r,T(current[r])); }\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 5 \"daily/algorithm/SubarrayFoldRuns.hpp\"\
-    \n#include <limits>\n#line 10 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each Run covers consecutive starting indices of suffixes\
-    \ ending at\n// the current right boundary. Op is applied in left-to-right order.\n\
-    template<class T,class Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns\
-    \ {\npublic:\n    struct Run { std::size_t first,last; T value; };\nprivate:\n\
-    \    [[no_unique_address]] Op op_;\n    [[no_unique_address]] Equal equal_;\n\
-    \    std::size_t n_=0;\n    std::vector<Run> runs_,scratch_;\npublic:\n    explicit\
-    \ SubarrayFoldRuns(Op op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal))\
-    \ {}\n    std::size_t size() const { return n_; }\n    std::span<const Run> runs()\
-    \ const & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n\
-    \    void append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
+    \ eez::daily\n#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayFoldRuns.hpp.html\n\
+    #line 5 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n#include <limits>\n#line 10\
+    \ \"daily/algorithm/SubarrayFoldRuns.hpp\"\n\nnamespace eez::daily {\n\n// Each\
+    \ Run covers consecutive starting indices of suffixes ending at\n// the current\
+    \ right boundary. Op is applied in left-to-right order.\ntemplate<class T,class\
+    \ Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n    struct\
+    \ Run { std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n  \
+    \  std::vector<Run> runs_,scratch_;\npublic:\n    explicit SubarrayFoldRuns(Op\
+    \ op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal)) {}\n   \
+    \ std::size_t size() const { return n_; }\n    std::span<const Run> runs() const\
+    \ & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n    void\
+    \ append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"subarray fold length\");\n        scratch_.clear();\n\
     \        auto push=[&](std::size_t l,std::size_t r,T x) {\n            if (!scratch_.empty()\
     \ && equal_(scratch_.back().value,x)) scratch_.back().last=r;\n            else\
@@ -140,26 +140,28 @@ data:
     \        runs_.swap(scratch_);\n        ++n_;\n    }\n    void clear() {\n   \
     \     n_=0;\n        runs_.clear();\n        scratch_.clear();\n    }\n};\n\n\
     } // namespace eez::daily\n#line 2 \"daily/algorithm/TopKSubarraySums.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\
-    \n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\nconstexpr\
-    \ I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\n\
-    inline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 && x\
-    \ < lo - y))\n        throw std::overflow_error(\"signed prefix sum\");\n    return\
-    \ x + y;\n}\n\n// Compares x-y to k without forming a potentially overflowing\
-    \ difference.\ninline bool difference_less(I x, I y, I k) {\n    if (y > 0 &&\
-    \ x < lo + y) return true;\n    if (y < 0 && x > hi + y) return false;\n    return\
-    \ x - y < k;\n}\ninline bool difference_greater(I x, I y, I k) {\n    if (y >\
-    \ 0 && x < lo + y) return false;\n    if (y < 0 && x > hi + y) return true;\n\
-    \    return x - y > k;\n}\ninline I checked_difference(I x, I y) {\n    if ((y\
-    \ > 0 && x < lo + y) || (y < 0 && x > hi + y))\n        throw std::overflow_error(\"\
-    signed subarray sum\");\n    return x - y;\n}\ninline std::vector<I> prefix(std::span<const\
-    \ I> a) {\n    std::vector<I> p{0};\n    for (auto x : a) p.push_back(checked_add(p.back(),\
-    \ x));\n    return p;\n}\n} // namespace eez::daily::signed_prefix_detail\n#line\
-    \ 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning O(1) static arg-extremum\
-    \ with stable ties.\n\n#line 5 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <bit>\n#line 9 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
-    \ <optional>\n#line 12 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
-    \ <type_traits>\n#line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/TopKSubarraySums.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #line 8 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n\nnamespace eez::daily::signed_prefix_detail\
+    \ {\nusing I = std::int64_t;\nconstexpr I lo = std::numeric_limits<I>::min(),\
+    \ hi = std::numeric_limits<I>::max();\n\ninline I checked_add(I x, I y) {\n  \
+    \  if ((y > 0 && x > hi - y) || (y < 0 && x < lo - y))\n        throw std::overflow_error(\"\
+    signed prefix sum\");\n    return x + y;\n}\n\n// Compares x-y to k without forming\
+    \ a potentially overflowing difference.\ninline bool difference_less(I x, I y,\
+    \ I k) {\n    if (y > 0 && x < lo + y) return true;\n    if (y < 0 && x > hi +\
+    \ y) return false;\n    return x - y < k;\n}\ninline bool difference_greater(I\
+    \ x, I y, I k) {\n    if (y > 0 && x < lo + y) return false;\n    if (y < 0 &&\
+    \ x > hi + y) return true;\n    return x - y > k;\n}\ninline I checked_difference(I\
+    \ x, I y) {\n    if ((y > 0 && x < lo + y) || (y < 0 && x > hi + y))\n       \
+    \ throw std::overflow_error(\"signed subarray sum\");\n    return x - y;\n}\n\
+    inline std::vector<I> prefix(std::span<const I> a) {\n    std::vector<I> p{0};\n\
+    \    for (auto x : a) p.push_back(checked_add(p.back(), x));\n    return p;\n\
+    }\n} // namespace eez::daily::signed_prefix_detail\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#line 6 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <bit>\n#line 10 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
+    \ <optional>\n#line 13 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
+    \ <type_traits>\n#line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\n\
     namespace eez::daily {\n\nenum class ExtremumTie { earliest, latest };\n\ntemplate<class\
     \ T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
     class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
@@ -411,7 +413,7 @@ data:
   isVerificationFile: false
   path: tests/daily_temporal_and_subarray_order.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_temporal_and_subarray_order.cpp

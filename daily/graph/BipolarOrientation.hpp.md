@@ -6,39 +6,40 @@ data:
     path: tests/bipolar_orientation.cpp
     title: tests/bipolar_orientation.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
     title: verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BipolarOrientation.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BipolarFailure\
-    \ {\n    enum class Kind { unreachable, articulation };\n    Kind kind;\n    int\
-    \ cut, first, second;\n};\n\nstruct BipolarOrientation {\n    std::vector<int>\
-    \ rank, order;\n    std::vector<std::optional<std::size_t>> lower_edge, higher_edge;\n\
-    \    std::optional<BipolarFailure> failure;\n};\n\ninline BipolarOrientation bipolar_orientation(\n\
-    \    int n, std::span<const std::pair<int, int>> edges, int s, int t) {\n    using\
-    \ Size = std::size_t;\n    if (n < 0) throw std::invalid_argument(\"negative bipolar\
-    \ graph size\");\n    const auto check = [&](int v) {\n        if (v < 0 || v\
-    \ >= n) throw std::out_of_range(\"bipolar vertex outside graph\");\n    };\n \
-    \   check(s); check(t);\n    if (s == t) throw std::invalid_argument(\"bipolar\
-    \ source and sink must differ\");\n    const auto fail = [](BipolarFailure::Kind\
-    \ kind, int cut, int a, int b) {\n        BipolarOrientation r;\n        r.failure\
-    \ = BipolarFailure{kind, cut, a, b};\n        return r;\n    };\n    if (edges.empty())\
-    \ return fail(BipolarFailure::Kind::unreachable, -1, s, t);\n\n    const Size\
-    \ virtual_st = edges.size();\n    struct Arc { int to; Size id; };\n    std::vector<std::vector<Arc>>\
-    \ adj(n);\n    adj[s].push_back({t, virtual_st});\n    adj[t].push_back({s, virtual_st});\n\
-    \    for (Size i = 0; i < edges.size(); ++i) {\n        const auto [u, v] = edges[i];\n\
-    \        check(u); check(v);\n        if (u == v) throw std::invalid_argument(\"\
-    bipolar orientation does not accept self-loops\");\n        adj[u].push_back({v,\
-    \ i});\n        adj[v].push_back({u, i});\n    }\n    constexpr Size none = std::numeric_limits<Size>::max();\n\
-    \    std::vector<int> pre(n, -1), low(n), parent(n, -1), preorder, dfs;\n    std::vector<Size>\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipolarOrientation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipolarOrientation.hpp
+  bundledCode: "#line 2 \"daily/graph/BipolarOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipolarOrientation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct BipolarFailure {\n    enum class Kind { unreachable,\
+    \ articulation };\n    Kind kind;\n    int cut, first, second;\n};\n\nstruct BipolarOrientation\
+    \ {\n    std::vector<int> rank, order;\n    std::vector<std::optional<std::size_t>>\
+    \ lower_edge, higher_edge;\n    std::optional<BipolarFailure> failure;\n};\n\n\
+    inline BipolarOrientation bipolar_orientation(\n    int n, std::span<const std::pair<int,\
+    \ int>> edges, int s, int t) {\n    using Size = std::size_t;\n    if (n < 0)\
+    \ throw std::invalid_argument(\"negative bipolar graph size\");\n    const auto\
+    \ check = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
+    bipolar vertex outside graph\");\n    };\n    check(s); check(t);\n    if (s ==\
+    \ t) throw std::invalid_argument(\"bipolar source and sink must differ\");\n \
+    \   const auto fail = [](BipolarFailure::Kind kind, int cut, int a, int b) {\n\
+    \        BipolarOrientation r;\n        r.failure = BipolarFailure{kind, cut,\
+    \ a, b};\n        return r;\n    };\n    if (edges.empty()) return fail(BipolarFailure::Kind::unreachable,\
+    \ -1, s, t);\n\n    const Size virtual_st = edges.size();\n    struct Arc { int\
+    \ to; Size id; };\n    std::vector<std::vector<Arc>> adj(n);\n    adj[s].push_back({t,\
+    \ virtual_st});\n    adj[t].push_back({s, virtual_st});\n    for (Size i = 0;\
+    \ i < edges.size(); ++i) {\n        const auto [u, v] = edges[i];\n        check(u);\
+    \ check(v);\n        if (u == v) throw std::invalid_argument(\"bipolar orientation\
+    \ does not accept self-loops\");\n        adj[u].push_back({v, i});\n        adj[v].push_back({u,\
+    \ i});\n    }\n    constexpr Size none = std::numeric_limits<Size>::max();\n \
+    \   std::vector<int> pre(n, -1), low(n), parent(n, -1), preorder, dfs;\n    std::vector<Size>\
     \ cursor(n), parent_edge(n, none);\n    const auto discover = [&](int v) {\n \
     \       pre[v] = low[v] = static_cast<int>(preorder.size());\n        preorder.push_back(v);\n\
     \        dfs.push_back(v);\n    };\n    discover(s);\n    while (!dfs.empty())\
@@ -70,10 +71,11 @@ data:
     \ std::swap(u, v);\n        if (!result.higher_edge[u]) result.higher_edge[u]\
     \ = i;\n        if (!result.lower_edge[v]) result.lower_edge[v] = i;\n    }\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct BipolarFailure {\n    enum class Kind { unreachable,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipolarOrientation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipolarOrientation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct BipolarFailure {\n    enum class Kind { unreachable,\
     \ articulation };\n    Kind kind;\n    int cut, first, second;\n};\n\nstruct BipolarOrientation\
     \ {\n    std::vector<int> rank, order;\n    std::vector<std::optional<std::size_t>>\
     \ lower_edge, higher_edge;\n    std::optional<BipolarFailure> failure;\n};\n\n\
@@ -130,8 +132,8 @@ data:
   path: daily/graph/BipolarOrientation.hpp
   requiredBy:
   - tests/bipolar_orientation.cpp
-  timestamp: '2026-12-16 02:45:47+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-st-numbering.test.cpp
 documentation_of: daily/graph/BipolarOrientation.hpp

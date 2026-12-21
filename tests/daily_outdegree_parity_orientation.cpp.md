@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/OutdegreeParityOrientation.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nenum class EdgeOrientation { Free,\
-    \ Forward, Backward };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation\
+  bundledCode: "#line 2 \"daily/graph/OutdegreeParityOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class EdgeOrientation\
+    \ { Free, Forward, Backward };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation\
     \ fixed=EdgeOrientation::Free; };\nstruct OutdegreeParityOrientation {\n    bool\
     \ feasible;\n    std::vector<bool> reversed;\n    // An entire free-edge component\
     \ with incompatible total parity.\n    std::vector<int> obstruction;\n};\n\ninline\
@@ -136,7 +136,7 @@ data:
   isVerificationFile: false
   path: tests/daily_outdegree_parity_orientation.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_outdegree_parity_orientation.cpp

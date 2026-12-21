@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/RangeLIS.hpp
     title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
       \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/SubunitMongeProduct.hpp
     title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\
       \ \u7A4D"
@@ -16,8 +16,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/RangeLIS.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/RangeLIS.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/RangeLIS.hpp.html\n\
+    #line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace subunit_monge_detail\
     \ {\nusing V = std::vector<int>;\n\n// For permutations split the inner coordinate,\
@@ -207,7 +207,7 @@ data:
   isVerificationFile: false
   path: tests/range_lis.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:07:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/range_lis.cpp

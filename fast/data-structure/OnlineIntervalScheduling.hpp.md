@@ -11,26 +11,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/data-structure/OnlineIntervalScheduling.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n// Based on \"Exact dynamic\
-    \ interval scheduling with polylogarithmic update time\"\n// (iwiwi/algorithm-proofs,\
-    \ problem 07). See docs/data-structure/OnlineIntervalScheduling.md.\n#include\
-    \ <algorithm>\n#include <cassert>\n#include <iterator>\n#include <limits>\n#include\
-    \ <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast {\n\n// Unweighted half-open intervals. No lookahead or endpoint registration.\n\
-    // Amortized O(log^3 N) per edit, O(1) count. N = number of inserts so far.\n\
-    class OnlineIntervalScheduling {\n    using Key = long long;\n    static constexpr\
-    \ Key bottom = std::numeric_limits<Key>::lowest();\n    static constexpr Key top\
-    \ = std::numeric_limits<Key>::max();\n\n    struct Value {\n        int count;\n\
-    \        Key finish; // zero-count runs stand for the identity\n    };\n\n   \
-    \ // Immutable AVL rope of runs, indexed by inclusive upper endpoint.\n    //\
-    \ A stamp >= the batch start certifies a witness for this batch.\n    struct Run;\n\
-    \    using Map = std::shared_ptr<const Run>;\n    struct Run {\n        Map l,\
-    \ r;\n        Key hi;\n        Value last;\n        int stamp, height;\n     \
-    \   Run(Key h, Value v, int s) : hi(h), last(v), stamp(s), height(1) {}\n    \
-    \    Run(Map a, Map b) : l(std::move(a)), r(std::move(b)), hi(r->hi),\n      \
-    \      last(r->last), stamp(std::max(l->stamp, r->stamp)),\n            height(1\
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OnlineIntervalScheduling.hpp
+  bundledCode: "#line 2 \"fast/data-structure/OnlineIntervalScheduling.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html\n\
+    // Based on \"Exact dynamic interval scheduling with polylogarithmic update time\"\
+    \n// (iwiwi/algorithm-proofs, problem 07). See docs/data-structure/OnlineIntervalScheduling.md.\n\
+    #include <algorithm>\n#include <cassert>\n#include <iterator>\n#include <limits>\n\
+    #include <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast {\n\n// Unweighted half-open intervals. No lookahead or\
+    \ endpoint registration.\n// Amortized O(log^3 N) per edit, O(1) count. N = number\
+    \ of inserts so far.\nclass OnlineIntervalScheduling {\n    using Key = long long;\n\
+    \    static constexpr Key bottom = std::numeric_limits<Key>::lowest();\n    static\
+    \ constexpr Key top = std::numeric_limits<Key>::max();\n\n    struct Value {\n\
+    \        int count;\n        Key finish; // zero-count runs stand for the identity\n\
+    \    };\n\n    // Immutable AVL rope of runs, indexed by inclusive upper endpoint.\n\
+    \    // A stamp >= the batch start certifies a witness for this batch.\n    struct\
+    \ Run;\n    using Map = std::shared_ptr<const Run>;\n    struct Run {\n      \
+    \  Map l, r;\n        Key hi;\n        Value last;\n        int stamp, height;\n\
+    \        Run(Key h, Value v, int s) : hi(h), last(v), stamp(s), height(1) {}\n\
+    \        Run(Map a, Map b) : l(std::move(a)), r(std::move(b)), hi(r->hi),\n  \
+    \          last(r->last), stamp(std::max(l->stamp, r->stamp)),\n            height(1\
     \ + std::max(l->height, r->height)) {}\n    };\n    static Map leaf(Key hi, Value\
     \ v = {0, 0}, int stamp = -1) {\n        return std::make_shared<Run>(hi, v, stamp);\n\
     \    }\n    static Map pair_map(const Map& a, const Map& b) {\n        return\
@@ -192,8 +192,9 @@ data:
     \        remove(*root, bottom, id, s, dirty);\n        update_answer();\n    \
     \    return true;\n    }\n    int count() const { return answer; }\n};\n\n} //\
     \ namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n//\
-    \ Based on \"Exact dynamic interval scheduling with polylogarithmic update time\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OnlineIntervalScheduling.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html\n\
+    // Based on \"Exact dynamic interval scheduling with polylogarithmic update time\"\
     \n// (iwiwi/algorithm-proofs, problem 07). See docs/data-structure/OnlineIntervalScheduling.md.\n\
     #include <algorithm>\n#include <cassert>\n#include <iterator>\n#include <limits>\n\
     #include <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
@@ -376,7 +377,7 @@ data:
   path: fast/data-structure/OnlineIntervalScheduling.hpp
   requiredBy:
   - tests/interval_scheduling.cpp
-  timestamp: '2026-12-21 14:26:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/OnlineIntervalScheduling.hpp

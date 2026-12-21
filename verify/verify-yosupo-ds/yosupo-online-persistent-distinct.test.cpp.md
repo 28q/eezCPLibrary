@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentDistinctRange.hpp
     title: "\u7167\u4F1A\u3092\u5148\u8AAD\u307F\u3057\u306A\u3044\u9759\u7684\u533A\
       \u9593\u306E\u7A2E\u985E\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_range_count_distinct
@@ -17,16 +17,17 @@ data:
     - https://judge.yosupo.jp/problem/static_range_count_distinct
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_range_count_distinct\"\
-    \n#line 2 \"daily/data-structure/PersistentDistinctRange.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PersistentDistinctRange {\n    using S=std::size_t;\n    using I=std::uint32_t;\n\
-    \    struct Node { I left=0,right=0,total=0; };\n    std::vector<Node> nodes_{Node{}};\n\
-    \    std::vector<I> roots_{0};\n    S n_;\n\n    I write(I p,S l,S r,S i,bool\
-    \ add) {\n        Node a=nodes_[p];\n        if(r-l==1)a.total=add;\n        else\
-    \ {\n            S m=l+(r-l)/2;\n            if(i<m)a.left=write(a.left,l,m,i,add);\n\
-    \            else a.right=write(a.right,m,r,i,add);\n            a.total=nodes_[a.left].total+nodes_[a.right].total;\n\
-    \        }\n        if(!a.total)return 0;\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
+    \n#line 2 \"daily/data-structure/PersistentDistinctRange.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentDistinctRange.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentDistinctRange {\n    using S=std::size_t;\n\
+    \    using I=std::uint32_t;\n    struct Node { I left=0,right=0,total=0; };\n\
+    \    std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n    S n_;\n\
+    \n    I write(I p,S l,S r,S i,bool add) {\n        Node a=nodes_[p];\n       \
+    \ if(r-l==1)a.total=add;\n        else {\n            S m=l+(r-l)/2;\n       \
+    \     if(i<m)a.left=write(a.left,l,m,i,add);\n            else a.right=write(a.right,m,r,i,add);\n\
+    \            a.total=nodes_[a.left].total+nodes_[a.right].total;\n        }\n\
+    \        if(!a.total)return 0;\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
     \ std::length_error(\"PersistentDistinctRange node index\");\n        nodes_.push_back(a);return\
     \ static_cast<I>(nodes_.size()-1);\n    }\n    I suffix(I p,S l,S r,S cut) const\
     \ {\n        if(!p||r<=cut)return 0;\n        if(cut<=l)return nodes_[p].total;\n\
@@ -63,8 +64,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp
 layout: document

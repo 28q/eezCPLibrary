@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ArgumentSort.hpp
     title: "\u6574\u6570\u70B9\u306E\u504F\u89D2\u30BD\u30FC\u30C8"
   - icon: ':warning:'
@@ -30,39 +30,42 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/ArgumentSort.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\n// Integer\
-    \ x,y in [-2e9,2e9]. Angle in (-pi,pi], and the origin has angle zero.\nstruct\
-    \ ArgumentLess {\n    template<class Point>\n    constexpr bool operator()(const\
-    \ Point& a, const Point& b) const {\n        auto sector = [](const auto& p) {\n\
-    \            if (p.y < 0) return 0;\n            if (p.y > 0) return 2;\n    \
-    \        return p.x < 0 ? 3 : 1;\n        };\n        const int x = sector(a),\
+  bundledCode: "#line 2 \"daily/geometry/ArgumentSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ArgumentSort.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Integer x,y in [-2e9,2e9]. Angle in (-pi,pi], and the origin has angle\
+    \ zero.\nstruct ArgumentLess {\n    template<class Point>\n    constexpr bool\
+    \ operator()(const Point& a, const Point& b) const {\n        auto sector = [](const\
+    \ auto& p) {\n            if (p.y < 0) return 0;\n            if (p.y > 0) return\
+    \ 2;\n            return p.x < 0 ? 3 : 1;\n        };\n        const int x = sector(a),\
     \ y = sector(b);\n        if (x != y) return x < y;\n        return std::int64_t(a.x)\
     \ * std::int64_t(b.y) > std::int64_t(a.y) * std::int64_t(b.x);\n    }\n};\n\n\
     template<class Point>\nvoid sort_by_argument(std::vector<Point>& p) {\n    std::stable_sort(p.begin(),\
-    \ p.end(), ArgumentLess{});\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/PlanarProjection.hpp\"\
-    \n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\
-    \nusing Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
-    \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
-    \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
-    \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
-    \    const auto u = unit_vector(b - a);\n    return a + dot(p - a, u) * u;\n}\n\
-    inline Point project_segment(Point p, Point a, Point b) {\n    const auto d =\
-    \ b - a;\n    const auto len = std::abs(d);\n    if (len == 0) return a;\n   \
-    \ const auto u = d / len;\n    const auto t = dot(p - a, u);\n    return t <=\
-    \ 0 ? a : t >= len ? b : a + t * u;\n}\ninline Point reflect_line(Point p, Point\
-    \ a, Point b) {\n    auto foot = project_line(p, a, b);\n    return foot + (foot\
-    \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
-    \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
-    \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/CircleTangents.hpp\"\
-    \n#include <cmath>\n#include <limits>\n#line 7 \"daily/geometry/CircleTangents.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/geometry/CircleTangents.hpp\"\n\nnamespace\
-    \ eez::daily::planar {\n\ninline constexpr long double tangent_eps = 64 * std::numeric_limits<long\
-    \ double>::epsilon();\n\nstruct CircleTangent {\n    Point first, second, normal;\n\
-    \    bool external;\n};\nstruct CommonTangents {\n    bool infinite;\n    std::vector<CircleTangent>\
+    \ p.end(), ArgumentLess{});\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/CircleTangents.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleTangents.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #line 4 \"daily/geometry/PlanarProjection.hpp\"\n#include <complex>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily::planar {\n\nusing Point = std::complex<long\
+    \ double>;\ninline long double dot(Point a, Point b) {\n    return a.real() *\
+    \ b.real() + a.imag() * b.imag();\n}\ninline long double cross(Point a, Point\
+    \ b) {\n    return a.real() * b.imag() - a.imag() * b.real();\n}\ninline Point\
+    \ unit_vector(Point a) {\n    auto len = std::abs(a);\n    if (len == 0) throw\
+    \ std::invalid_argument(\"zero planar direction\");\n    return a / len;\n}\n\
+    inline Point project_line(Point p, Point a, Point b) {\n    const auto u = unit_vector(b\
+    \ - a);\n    return a + dot(p - a, u) * u;\n}\ninline Point project_segment(Point\
+    \ p, Point a, Point b) {\n    const auto d = b - a;\n    const auto len = std::abs(d);\n\
+    \    if (len == 0) return a;\n    const auto u = d / len;\n    const auto t =\
+    \ dot(p - a, u);\n    return t <= 0 ? a : t >= len ? b : a + t * u;\n}\ninline\
+    \ Point reflect_line(Point p, Point a, Point b) {\n    auto foot = project_line(p,\
+    \ a, b);\n    return foot + (foot - p);\n}\ninline long double distance_line(Point\
+    \ p, Point a, Point b) {\n    return std::abs(cross(unit_vector(b - a), p - a));\n\
+    }\ninline long double distance_segment(Point p, Point a, Point b) {\n    return\
+    \ std::abs(p - project_segment(p, a, b));\n}\n\n} // namespace eez::daily::planar\n\
+    #line 5 \"daily/geometry/CircleTangents.hpp\"\n#include <cmath>\n#include <limits>\n\
+    #line 8 \"daily/geometry/CircleTangents.hpp\"\n#include <utility>\n#line 10 \"\
+    daily/geometry/CircleTangents.hpp\"\n\nnamespace eez::daily::planar {\n\ninline\
+    \ constexpr long double tangent_eps = 64 * std::numeric_limits<long double>::epsilon();\n\
+    \nstruct CircleTangent {\n    Point first, second, normal;\n    bool external;\n\
+    };\nstruct CommonTangents {\n    bool infinite;\n    std::vector<CircleTangent>\
     \ lines;\n};\n\nnamespace tangent_detail {\ninline void validate(long double r,\
     \ long double eps) {\n    if (!std::isfinite(r) || r <= 0 || !std::isfinite(eps)\
     \ || eps < 0 || eps >= 1)\n        throw std::invalid_argument(\"invalid tangent\
@@ -89,8 +92,9 @@ data:
     \     tangent_detail::normals(d, len, r - t, eps, [&](Point n) {\n           \
     \ lines.push_back({a + r * n, b + t * n, n, external});\n        });\n    }\n\
     \    return {false, std::move(lines)};\n}\n\n} // namespace eez::daily::planar\n\
-    #line 4 \"daily/geometry/ConvexPolygonClip.hpp\"\n#include <cstddef>\n#include\
-    \ <span>\n#line 8 \"daily/geometry/ConvexPolygonClip.hpp\"\n\nnamespace eez::daily::planar\
+    #line 2 \"daily/geometry/ConvexPolygonClip.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonClip.hpp.html\n\
+    #line 5 \"daily/geometry/ConvexPolygonClip.hpp\"\n#include <cstddef>\n#include\
+    \ <span>\n#line 9 \"daily/geometry/ConvexPolygonClip.hpp\"\n\nnamespace eez::daily::planar\
     \ {\n\n// Keep the left closed half-plane of a->b, expanded outward by 'expand'.\n\
     inline std::vector<Point> clip_left(std::span<const Point> polygon, Point a, Point\
     \ b,\n                                    long double expand = 0) {\n    const\
@@ -113,8 +117,10 @@ data:
     clipper needs three vertices\");\n    std::vector<Point> result(subject.begin(),\
     \ subject.end());\n    for (std::size_t i = 0; i < clipper.size() && !result.empty();\
     \ ++i)\n        result = clip_left(result, clipper[i], clipper[(i + 1) % clipper.size()]);\n\
-    \    return result;\n}\n\n} // namespace eez::daily::planar\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \    return result;\n}\n\n} // namespace eez::daily::planar\n#line 2 \"daily/geometry/OrthogonalCrossings.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalCrossings.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -161,7 +167,7 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 10 \"daily/geometry/OrthogonalCrossings.hpp\"\n\nnamespace eez::daily {\n\n\
+    \ 11 \"daily/geometry/OrthogonalCrossings.hpp\"\n\nnamespace eez::daily {\n\n\
     struct HorizontalSegment { std::int64_t y, x0, x1; };\nstruct VerticalSegment\
     \ { std::int64_t x, y0, y1; };\nstruct OrthogonalCrossings {\n    std::uint64_t\
     \ pairs;\n    std::vector<std::size_t> by_horizontal, by_vertical;\n};\n\nnamespace\
@@ -335,7 +341,7 @@ data:
   isVerificationFile: false
   path: tests/daily_spatial_tools.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_spatial_tools.cpp

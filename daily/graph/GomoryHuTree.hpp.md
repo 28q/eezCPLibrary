@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -17,8 +17,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/GomoryHuTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GomoryHuTree.hpp
+  bundledCode: "#line 2 \"daily/graph/GomoryHuTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/GomoryHuTree.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -74,7 +77,7 @@ data:
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
     \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"\
-    daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #line 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 6 \"daily/tree/TreePathLift.hpp\"\
     \n#include <optional>\n#include <span>\n#line 9 \"daily/tree/TreePathLift.hpp\"\
     \n#include <utility>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
@@ -133,7 +136,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 12 \"daily/graph/GomoryHuTree.hpp\"\n\nnamespace eez::daily {\nstruct UndirectedCutEdge\
+    #line 13 \"daily/graph/GomoryHuTree.hpp\"\n\nnamespace eez::daily {\nstruct UndirectedCutEdge\
     \ { int u,v; long long capacity; };\n\nclass GomoryHuTree {\n    using Label=std::pair<long\
     \ long,int>;\n    struct Min { Label operator()(Label a,Label b) const { return\
     \ std::min(a,b); } };\n    using Lift=TreePathLift<Label,Min>;\n    static constexpr\
@@ -173,20 +176,22 @@ data:
     \ side(n_);\n        std::vector<int> todo{a}; side[a]=true;\n        for (std::size_t\
     \ i=0;i<todo.size();++i)\n            for (int v:g[todo[i]]) if (!side[v]) { side[v]=true;\
     \ todo.push_back(v); }\n        return side;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"MaxFlow.hpp\"\n#include \"../tree/TreePathLift.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct UndirectedCutEdge { int u,v; long long capacity;\
-    \ };\n\nclass GomoryHuTree {\n    using Label=std::pair<long long,int>;\n    struct\
-    \ Min { Label operator()(Label a,Label b) const { return std::min(a,b); } };\n\
-    \    using Lift=TreePathLift<Label,Min>;\n    static constexpr Label identity{std::numeric_limits<long\
-    \ long>::max(),std::numeric_limits<int>::max()};\n    int n_;\n    std::vector<UndirectedCutEdge>\
-    \ tree_;\n    Lift index_;\n\n    static std::vector<UndirectedCutEdge> build(int\
-    \ n,std::span<const UndirectedCutEdge> edges) {\n        if (n<0) throw std::invalid_argument(\"\
-    negative cut tree size\");\n        long long total=0;\n        for (auto [a,b,c]:edges)\
-    \ {\n            if (a<0 || a>=n || b<0 || b>=n) throw std::out_of_range(\"cut\
-    \ tree edge\");\n            if (c<0) throw std::invalid_argument(\"negative cut\
-    \ capacity\");\n            if (a==b) continue;\n            if (c>std::numeric_limits<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GomoryHuTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/GomoryHuTree.hpp.html\n#include\
+    \ \"MaxFlow.hpp\"\n#include \"../tree/TreePathLift.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct UndirectedCutEdge { int u,v; long long capacity; };\n\nclass GomoryHuTree\
+    \ {\n    using Label=std::pair<long long,int>;\n    struct Min { Label operator()(Label\
+    \ a,Label b) const { return std::min(a,b); } };\n    using Lift=TreePathLift<Label,Min>;\n\
+    \    static constexpr Label identity{std::numeric_limits<long long>::max(),std::numeric_limits<int>::max()};\n\
+    \    int n_;\n    std::vector<UndirectedCutEdge> tree_;\n    Lift index_;\n\n\
+    \    static std::vector<UndirectedCutEdge> build(int n,std::span<const UndirectedCutEdge>\
+    \ edges) {\n        if (n<0) throw std::invalid_argument(\"negative cut tree size\"\
+    );\n        long long total=0;\n        for (auto [a,b,c]:edges) {\n         \
+    \   if (a<0 || a>=n || b<0 || b>=n) throw std::out_of_range(\"cut tree edge\"\
+    );\n            if (c<0) throw std::invalid_argument(\"negative cut capacity\"\
+    );\n            if (a==b) continue;\n            if (c>std::numeric_limits<long\
     \ long>::max()-total) throw std::overflow_error(\"cut capacity sum\");\n     \
     \       total+=c;\n        }\n        std::vector<int> parent(n,0);\n        std::vector<long\
     \ long> cut(n);\n        for (int s=1;s<n;++s) {\n            int t=parent[s];\n\
@@ -222,7 +227,7 @@ data:
   path: daily/graph/GomoryHuTree.hpp
   requiredBy:
   - tests/daily_graph_cuts_paths_cycles.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/GomoryHuTree.hpp

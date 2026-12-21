@@ -11,39 +11,39 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicClosestValuePair.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <memory>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass DynamicClosestValuePair\
-    \ {\n    using U = std::uint64_t;\npublic:\n    struct Pair {\n        U cost,\
-    \ first, second;\n    };\n    struct Result {\n        U count = 0;\n        std::optional<Pair>\
-    \ xor_pair, difference_pair;\n    };\n\n    DynamicClosestValuePair() = default;\n\
-    \    DynamicClosestValuePair(DynamicClosestValuePair&&) = default;\n    DynamicClosestValuePair&\
-    \ operator=(DynamicClosestValuePair&&) = default;\n\n    U size() const { return\
-    \ root_ ? root_->sum.result.count : 0; }\n    U count(U key) const {\n       \
-    \ const auto* p = root_.get();\n        while (p && p->key != key) p = (key <\
-    \ p->key ? p->left : p->right).get();\n        return p ? p->frequency : 0;\n\
-    \    }\n\n    void insert(U key, U frequency = 1) {\n        if (!frequency) return;\n\
-    \        if (frequency > std::numeric_limits<U>::max() - size())\n           \
-    \ throw std::overflow_error(\"DynamicClosestValuePair count\");\n        insert_impl(root_,\
-    \ key, frequency);\n    }\n\n    bool erase(U key, U frequency = 1) {\n      \
-    \  if (!frequency) return true;\n        return erase_impl(root_, key, frequency);\n\
-    \    }\n\n    Result all() const { return root_ ? root_->sum.result : Result{};\
-    \ }\n    Result query(U low, U high) const {\n        if (low > high) return {};\n\
-    \        return fold(root_.get(), low, high).result;\n    }\n\nprivate:\n    struct\
-    \ Summary {\n        Result result;\n        U low = 0, high = 0;\n    };\n\n\
-    \    static Summary one(U key, U frequency) {\n        Summary out;\n        out.low\
-    \ = out.high = key;\n        out.result.count = frequency;\n        if (frequency\
-    \ >= 2) out.result.xor_pair = out.result.difference_pair = Pair{0, key, key};\n\
-    \        return out;\n    }\n\n    static void relax(std::optional<Pair>& out,\
-    \ const Pair& p) {\n        if (!out || p.cost < out->cost || (p.cost == out->cost\
-    \ &&\n            (p.first < out->first || (p.first == out->first && p.second\
-    \ < out->second)))) out = p;\n    }\n\n    static Summary join(Summary left, const\
-    \ Summary& right) {\n        if (!left.result.count) return right;\n        if\
-    \ (!right.result.count) return left;\n        // The optimal pair uses two adjacent\
-    \ values in sorted multiset order.\n        relax(left.result.xor_pair, {left.high\
-    \ ^ right.low, left.high, right.low});\n        relax(left.result.difference_pair,\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicClosestValuePair.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicClosestValuePair.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicClosestValuePair.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicClosestValuePair.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\nclass DynamicClosestValuePair {\n    using U = std::uint64_t;\npublic:\n\
+    \    struct Pair {\n        U cost, first, second;\n    };\n    struct Result\
+    \ {\n        U count = 0;\n        std::optional<Pair> xor_pair, difference_pair;\n\
+    \    };\n\n    DynamicClosestValuePair() = default;\n    DynamicClosestValuePair(DynamicClosestValuePair&&)\
+    \ = default;\n    DynamicClosestValuePair& operator=(DynamicClosestValuePair&&)\
+    \ = default;\n\n    U size() const { return root_ ? root_->sum.result.count :\
+    \ 0; }\n    U count(U key) const {\n        const auto* p = root_.get();\n   \
+    \     while (p && p->key != key) p = (key < p->key ? p->left : p->right).get();\n\
+    \        return p ? p->frequency : 0;\n    }\n\n    void insert(U key, U frequency\
+    \ = 1) {\n        if (!frequency) return;\n        if (frequency > std::numeric_limits<U>::max()\
+    \ - size())\n            throw std::overflow_error(\"DynamicClosestValuePair count\"\
+    );\n        insert_impl(root_, key, frequency);\n    }\n\n    bool erase(U key,\
+    \ U frequency = 1) {\n        if (!frequency) return true;\n        return erase_impl(root_,\
+    \ key, frequency);\n    }\n\n    Result all() const { return root_ ? root_->sum.result\
+    \ : Result{}; }\n    Result query(U low, U high) const {\n        if (low > high)\
+    \ return {};\n        return fold(root_.get(), low, high).result;\n    }\n\nprivate:\n\
+    \    struct Summary {\n        Result result;\n        U low = 0, high = 0;\n\
+    \    };\n\n    static Summary one(U key, U frequency) {\n        Summary out;\n\
+    \        out.low = out.high = key;\n        out.result.count = frequency;\n  \
+    \      if (frequency >= 2) out.result.xor_pair = out.result.difference_pair =\
+    \ Pair{0, key, key};\n        return out;\n    }\n\n    static void relax(std::optional<Pair>&\
+    \ out, const Pair& p) {\n        if (!out || p.cost < out->cost || (p.cost ==\
+    \ out->cost &&\n            (p.first < out->first || (p.first == out->first &&\
+    \ p.second < out->second)))) out = p;\n    }\n\n    static Summary join(Summary\
+    \ left, const Summary& right) {\n        if (!left.result.count) return right;\n\
+    \        if (!right.result.count) return left;\n        // The optimal pair uses\
+    \ two adjacent values in sorted multiset order.\n        relax(left.result.xor_pair,\
+    \ {left.high ^ right.low, left.high, right.low});\n        relax(left.result.difference_pair,\
     \ {right.low - left.high, left.high, right.low});\n        if (right.result.xor_pair)\
     \ relax(left.result.xor_pair, *right.result.xor_pair);\n        if (right.result.difference_pair)\
     \ relax(left.result.difference_pair, *right.result.difference_pair);\n       \
@@ -92,9 +92,10 @@ data:
     \ low, high);\n        if (low <= p->key && p->key <= high) result = join(result,\
     \ one(p->key, p->frequency));\n        return join(result, fold(p->right.get(),\
     \ low, high));\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicClosestValuePair.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicClosestValuePair.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nclass DynamicClosestValuePair {\n    using U = std::uint64_t;\npublic:\n\
     \    struct Pair {\n        U cost, first, second;\n    };\n    struct Result\
     \ {\n        U count = 0;\n        std::optional<Pair> xor_pair, difference_pair;\n\
@@ -176,7 +177,7 @@ data:
   path: daily/data-structure/DynamicClosestValuePair.hpp
   requiredBy:
   - tests/daily_dynamic_closest_value_pair.cpp
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicClosestValuePair.hpp

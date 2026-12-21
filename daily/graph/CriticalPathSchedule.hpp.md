@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CriticalPathSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CriticalPathSchedule.hpp
+  bundledCode: "#line 2 \"daily/graph/CriticalPathSchedule.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CriticalPathSchedule.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,9 +42,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/CriticalPathSchedule.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/CriticalPathSchedule.hpp\"\
     \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #line 10 \"daily/graph/CriticalPathSchedule.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 11 \"daily/graph/CriticalPathSchedule.hpp\"\n\nnamespace eez::daily {\n\n\
     struct PrecedenceTask { std::uint64_t duration,release=0; };\nstruct PrecedenceLag\
     \ { int before,after; std::uint64_t lag=0; };\nstruct CriticalSchedule {\n   \
     \ std::uint64_t makespan;\n    std::vector<std::uint64_t> earliest,latest,slack;\n\
@@ -69,15 +72,17 @@ data:
     \        }\n        out.slack[u]=out.latest[u]-out.earliest[u];\n    }\n    for\
     \ (int u=last;u!=-1;u=pred[u]) out.critical_path.push_back(u);\n    std::reverse(out.critical_path.begin(),out.critical_path.end());\n\
     \    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceTask\
-    \ { std::uint64_t duration,release=0; };\nstruct PrecedenceLag { int before,after;\
-    \ std::uint64_t lag=0; };\nstruct CriticalSchedule {\n    std::uint64_t makespan;\n\
-    \    std::vector<std::uint64_t> earliest,latest,slack;\n    std::vector<int> critical_path;\n\
-    };\n\ninline CriticalSchedule critical_path_schedule(std::span<const PrecedenceTask>\
-    \ tasks,\n                                               std::span<const PrecedenceLag>\
-    \ edges) {\n    using W=std::uint64_t;\n    using Id=std::size_t;\n    if (tasks.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CriticalPathSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CriticalPathSchedule.hpp.html\n\
+    #include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceTask { std::uint64_t\
+    \ duration,release=0; };\nstruct PrecedenceLag { int before,after; std::uint64_t\
+    \ lag=0; };\nstruct CriticalSchedule {\n    std::uint64_t makespan;\n    std::vector<std::uint64_t>\
+    \ earliest,latest,slack;\n    std::vector<int> critical_path;\n};\n\ninline CriticalSchedule\
+    \ critical_path_schedule(std::span<const PrecedenceTask> tasks,\n            \
+    \                                   std::span<const PrecedenceLag> edges) {\n\
+    \    using W=std::uint64_t;\n    using Id=std::size_t;\n    if (tasks.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many precedence tasks\");\n    const int\
     \ n=static_cast<int>(tasks.size());\n    auto add=[](W a,W b) {\n        if (b>std::numeric_limits<W>::max()-a)\
     \ throw std::overflow_error(\"schedule time\");\n        return a+b;\n    };\n\
@@ -105,7 +110,7 @@ data:
   path: daily/graph/CriticalPathSchedule.hpp
   requiredBy:
   - tests/daily_graph_resilience_and_cover.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CriticalPathSchedule.hpp
@@ -133,7 +138,7 @@ title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA
 
 ## 計算量
 
-時間・領域 $O(1+N+M)$。トポロジカル順に最早開始を、逆順に最遅開始を計算する。前を選んだ情報から一つのクリティカルパスを復元できる。
+時間・領域 $O(N+M)$。トポロジカル順に最早開始を、逆順に最遅開始を計算する。前を選んだ情報から一つのクリティカルパスを復元できる。
 
 ```cpp
 #include "daily/graph/CriticalPathSchedule.hpp"

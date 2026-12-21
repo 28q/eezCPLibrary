@@ -12,18 +12,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/OnlineClosestEqualPair.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <functional>\n#include <iterator>\n#include\
-    \ <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Online point replacement and closest pair of equal keys in a range.\n\
-    // Only edges between consecutive occurrences of a key are needed.\ntemplate<class\
-    \ Key,class Less=std::less<Key>>\nclass OnlineClosestEqualPair {\n    struct Block\
-    \ { std::vector<int> order,best; };\n    std::vector<Key> values_;\n    std::map<Key,std::set<int>,Less>\
-    \ positions_;\n    int width_;\n    std::vector<int> prev_,next_;\n    std::vector<Block>\
-    \ blocks_;\n\n    static std::vector<Key> input(std::span<const Key> a) {\n  \
-    \      if (a.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
+  bundledCode: "#line 2 \"daily/data-structure/OnlineClosestEqualPair.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineClosestEqualPair.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <optional>\n\
+    #include <set>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Online point replacement and closest\
+    \ pair of equal keys in a range.\n// Only edges between consecutive occurrences\
+    \ of a key are needed.\ntemplate<class Key,class Less=std::less<Key>>\nclass OnlineClosestEqualPair\
+    \ {\n    struct Block { std::vector<int> order,best; };\n    std::vector<Key>\
+    \ values_;\n    std::map<Key,std::set<int>,Less> positions_;\n    int width_;\n\
+    \    std::vector<int> prev_,next_;\n    std::vector<Block> blocks_;\n\n    static\
+    \ std::vector<Key> input(std::span<const Key> a) {\n        if (a.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"closest equal length\");\n        return {a.begin(),a.end()};\n\
     \    }\n    static int block_width(int n,int b) {\n        if (b<0) throw std::invalid_argument(\"\
     closest equal block width\");\n        return b?b:std::max(1,static_cast<int>(std::sqrt(n)));\n\
@@ -174,7 +173,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_closest_equal_pair.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_closest_equal_pair.cpp

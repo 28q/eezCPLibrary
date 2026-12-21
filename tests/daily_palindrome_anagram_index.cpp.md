@@ -12,29 +12,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/PalindromeAnagramIndex.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <ranges>\n#include <stdexcept>\n\
-    #include <unordered_map>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PalindromeAnagramIndex {\npublic:\n    using U=std::uint64_t;\n \
-    \   using Window=std::pair<std::size_t,std::size_t>;\n    struct Summary { U count=0;\
-    \ std::optional<Window> longest; };\nprivate:\n    std::vector<U> prefix_;\n \
-    \   unsigned alphabet_=0;\n\n    template<bool OneOdd>\n    Summary summarize()\
-    \ const {\n        struct Seen { U count; std::size_t first; };\n        std::unordered_map<U,Seen>\
-    \ freq;\n        freq.reserve(prefix_.size());\n        freq.emplace(0,Seen{1,0});\n\
-    \        Summary out;\n        for (std::size_t r=1;r<prefix_.size();++r) {\n\
-    \            const auto value=prefix_[r];\n            auto test=[&](U mask) {\n\
-    \                const auto it=freq.find(mask);\n                if (it==freq.end())\
-    \ return;\n                out.count+=it->second.count;\n                const\
-    \ auto l=it->second.first;\n                if (!out.longest || r-l>out.longest->second-out.longest->first\
-    \ ||\n                    (r-l==out.longest->second-out.longest->first && l<out.longest->first))\n\
-    \                    out.longest=Window{l,r};\n            };\n            test(value);\n\
-    \            if constexpr (OneOdd)\n                for (unsigned i=0;i<alphabet_;++i)\
-    \ test(value^(U{1}<<i));\n            ++freq.try_emplace(value,Seen{0,r}).first->second.count;\n\
-    \        }\n        return out;\n    }\npublic:\n    template<class Seq,class\
-    \ Less=std::less<>>\n    explicit PalindromeAnagramIndex(const Seq& s,Less less={})\
-    \ {\n        static_assert(std::numeric_limits<std::size_t>::digits<=64);\n  \
-    \      using T=std::ranges::range_value_t<const Seq>;\n        const U n=s.size();\n\
+  bundledCode: "#line 2 \"daily/string/PalindromeAnagramIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PalindromeAnagramIndex.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <ranges>\n#include\
+    \ <stdexcept>\n#include <unordered_map>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PalindromeAnagramIndex {\npublic:\n    using\
+    \ U=std::uint64_t;\n    using Window=std::pair<std::size_t,std::size_t>;\n   \
+    \ struct Summary { U count=0; std::optional<Window> longest; };\nprivate:\n  \
+    \  std::vector<U> prefix_;\n    unsigned alphabet_=0;\n\n    template<bool OneOdd>\n\
+    \    Summary summarize() const {\n        struct Seen { U count; std::size_t first;\
+    \ };\n        std::unordered_map<U,Seen> freq;\n        freq.reserve(prefix_.size());\n\
+    \        freq.emplace(0,Seen{1,0});\n        Summary out;\n        for (std::size_t\
+    \ r=1;r<prefix_.size();++r) {\n            const auto value=prefix_[r];\n    \
+    \        auto test=[&](U mask) {\n                const auto it=freq.find(mask);\n\
+    \                if (it==freq.end()) return;\n                out.count+=it->second.count;\n\
+    \                const auto l=it->second.first;\n                if (!out.longest\
+    \ || r-l>out.longest->second-out.longest->first ||\n                    (r-l==out.longest->second-out.longest->first\
+    \ && l<out.longest->first))\n                    out.longest=Window{l,r};\n  \
+    \          };\n            test(value);\n            if constexpr (OneOdd)\n \
+    \               for (unsigned i=0;i<alphabet_;++i) test(value^(U{1}<<i));\n  \
+    \          ++freq.try_emplace(value,Seen{0,r}).first->second.count;\n        }\n\
+    \        return out;\n    }\npublic:\n    template<class Seq,class Less=std::less<>>\n\
+    \    explicit PalindromeAnagramIndex(const Seq& s,Less less={}) {\n        static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
+    \        using T=std::ranges::range_value_t<const Seq>;\n        const U n=s.size();\n\
     \        if (n==std::numeric_limits<std::size_t>::max())\n            throw std::length_error(\"\
     palindrome anagram text too large\");\n        if (n) {\n            const U a=n%2?n:n/2,b=n%2?n/2+1:n+1;\n\
     \            if (a>std::numeric_limits<U>::max()/b)\n                throw std::length_error(\"\
@@ -106,7 +106,7 @@ data:
   isVerificationFile: false
   path: tests/daily_palindrome_anagram_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_palindrome_anagram_index.cpp

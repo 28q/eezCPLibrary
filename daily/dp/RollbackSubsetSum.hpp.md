@@ -10,11 +10,38 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/RollbackSubsetSum.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass RollbackSubsetSum {\n    using U = std::uint64_t;\n  \
-    \  std::size_t limit_;\n    std::vector<U> words_;\n    std::vector<std::pair<std::size_t,U>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/RollbackSubsetSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/RollbackSubsetSum.hpp
+  bundledCode: "#line 2 \"daily/dp/RollbackSubsetSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/RollbackSubsetSum.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass RollbackSubsetSum {\n   \
+    \ using U = std::uint64_t;\n    std::size_t limit_;\n    std::vector<U> words_;\n\
+    \    std::vector<std::pair<std::size_t,U>> changed_;\n    std::vector<std::size_t>\
+    \ starts_;\npublic:\n    explicit RollbackSubsetSum(std::size_t limit) : limit_(limit),\
+    \ words_(limit/64 + 1) {\n        words_[0] = 1;\n    }\n    bool contains(std::size_t\
+    \ value) const noexcept {\n        return value <= limit_ && ((words_[value/64]\
+    \ >> (value%64)) & U{1});\n    }\n    std::size_t snapshot() const noexcept {\
+    \ return starts_.size(); }\n    void push(std::size_t value) {\n        starts_.push_back(changed_.size());\n\
+    \        if (!value || value > limit_) return;\n        const auto offset = value/64,\
+    \ shift = value%64;\n        const auto last_bit = limit_%64;\n        for (std::size_t\
+    \ i = words_.size(); i-- > offset;) {\n            auto x = words_[i - offset]\
+    \ << shift;\n            if (shift && i > offset) x |= words_[i - offset - 1]\
+    \ >> (64 - shift);\n            if (i + 1 == words_.size() && last_bit != 63)\n\
+    \                x &= (U{1} << (last_bit + 1)) - 1;\n            const auto next\
+    \ = words_[i] | x;\n            if (next != words_[i]) {\n                changed_.emplace_back(i,\
+    \ words_[i]);\n                words_[i] = next;\n            }\n        }\n \
+    \   }\n    void rollback(std::size_t checkpoint) {\n        if (checkpoint > snapshot())\
+    \ throw std::out_of_range(\"subset sum rollback\");\n        while (starts_.size()\
+    \ > checkpoint) {\n            while (changed_.size() > starts_.back()) {\n  \
+    \              const auto [i, value] = changed_.back();\n                words_[i]\
+    \ = value;\n                changed_.pop_back();\n            }\n            starts_.pop_back();\n\
+    \        }\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/RollbackSubsetSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/RollbackSubsetSum.hpp.html\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nclass RollbackSubsetSum {\n    using U\
+    \ = std::uint64_t;\n    std::size_t limit_;\n    std::vector<U> words_;\n    std::vector<std::pair<std::size_t,U>>\
     \ changed_;\n    std::vector<std::size_t> starts_;\npublic:\n    explicit RollbackSubsetSum(std::size_t\
     \ limit) : limit_(limit), words_(limit/64 + 1) {\n        words_[0] = 1;\n   \
     \ }\n    bool contains(std::size_t value) const noexcept {\n        return value\
@@ -35,35 +62,12 @@ data:
     \              const auto [i, value] = changed_.back();\n                words_[i]\
     \ = value;\n                changed_.pop_back();\n            }\n            starts_.pop_back();\n\
     \        }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass RollbackSubsetSum\
-    \ {\n    using U = std::uint64_t;\n    std::size_t limit_;\n    std::vector<U>\
-    \ words_;\n    std::vector<std::pair<std::size_t,U>> changed_;\n    std::vector<std::size_t>\
-    \ starts_;\npublic:\n    explicit RollbackSubsetSum(std::size_t limit) : limit_(limit),\
-    \ words_(limit/64 + 1) {\n        words_[0] = 1;\n    }\n    bool contains(std::size_t\
-    \ value) const noexcept {\n        return value <= limit_ && ((words_[value/64]\
-    \ >> (value%64)) & U{1});\n    }\n    std::size_t snapshot() const noexcept {\
-    \ return starts_.size(); }\n    void push(std::size_t value) {\n        starts_.push_back(changed_.size());\n\
-    \        if (!value || value > limit_) return;\n        const auto offset = value/64,\
-    \ shift = value%64;\n        const auto last_bit = limit_%64;\n        for (std::size_t\
-    \ i = words_.size(); i-- > offset;) {\n            auto x = words_[i - offset]\
-    \ << shift;\n            if (shift && i > offset) x |= words_[i - offset - 1]\
-    \ >> (64 - shift);\n            if (i + 1 == words_.size() && last_bit != 63)\n\
-    \                x &= (U{1} << (last_bit + 1)) - 1;\n            const auto next\
-    \ = words_[i] | x;\n            if (next != words_[i]) {\n                changed_.emplace_back(i,\
-    \ words_[i]);\n                words_[i] = next;\n            }\n        }\n \
-    \   }\n    void rollback(std::size_t checkpoint) {\n        if (checkpoint > snapshot())\
-    \ throw std::out_of_range(\"subset sum rollback\");\n        while (starts_.size()\
-    \ > checkpoint) {\n            while (changed_.size() > starts_.back()) {\n  \
-    \              const auto [i, value] = changed_.back();\n                words_[i]\
-    \ = value;\n                changed_.pop_back();\n            }\n            starts_.pop_back();\n\
-    \        }\n    }\n};\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/RollbackSubsetSum.hpp
   requiredBy:
   - tests/daily_signed_sequence_dp.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/RollbackSubsetSum.hpp

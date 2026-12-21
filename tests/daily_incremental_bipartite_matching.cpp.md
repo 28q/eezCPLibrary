@@ -12,9 +12,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalBipartiteMatching.hpp\"\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalMatchingInsertion\
+  bundledCode: "#line 2 \"daily/graph/IncrementalBipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBipartiteMatching.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalMatchingInsertion\
     \ { std::size_t edge_id; bool grew; };\nstruct IncrementalBipartiteCover { std::vector<int>\
     \ left,right; };\n\nclass IncrementalBipartiteMatching {\n    using Id = std::size_t;\n\
     \    static constexpr Id absent = std::numeric_limits<Id>::max();\n    std::vector<std::pair<int,int>>\
@@ -129,7 +129,7 @@ data:
   isVerificationFile: false
   path: tests/daily_incremental_bipartite_matching.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_incremental_bipartite_matching.cpp

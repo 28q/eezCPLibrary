@@ -6,50 +6,50 @@ data:
     path: tests/tree_distance_convolution.cpp
     title: tests/tree_distance_convolution.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
     title: verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/TreeDistanceConvolution.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Coefficient\
-    \ d is the sum of a[u]*b[v] over ordered pairs at distance d.\n// The callback\
-    \ computes the ordered bilinear convolution of its spans.\ntemplate<class T,class\
-    \ Convolution,class Add=std::plus<T>,class Sub=std::minus<T>>\nstd::vector<T>\
-    \ tree_distance_convolution(\n    std::span<const std::pair<int,int>> edges,std::span<const\
-    \ T> a,\n    std::span<const T> b,T zero,Convolution convolution,Add add={},Sub\
-    \ sub={}) {\n    if(a.size()!=b.size() || edges.size()!=(a.empty()?0:a.size()-1))\n\
-    \        throw std::invalid_argument(\"invalid tree distance convolution sizes\"\
-    );\n    if(a.size()>=std::size_t(std::numeric_limits<int>::max()))\n        throw\
-    \ std::length_error(\"tree distance convolution too large\");\n    const int n=int(a.size());\n\
-    \    if(!n) return {};\n\n    std::vector<std::vector<int>> graph(n);\n    for(auto\
-    \ [u,v]:edges) {\n        if(u<0 || u>=n || v<0 || v>=n || u==v)\n           \
-    \ throw std::invalid_argument(\"invalid tree edge\");\n        graph[u].push_back(v);\
-    \ graph[v].push_back(u);\n    }\n    {\n        std::vector<bool> seen(n);\n \
-    \       std::vector<int> queue{0};\n        seen[0]=true;\n        for(std::size_t\
-    \ i=0;i<queue.size();++i) for(int v:graph[queue[i]])\n            if(!seen[v])\
-    \ {seen[v]=true;queue.push_back(v);}\n        if(int(queue.size())!=n) throw std::invalid_argument(\"\
-    tree disconnected\");\n    }\n\n    std::vector<T> answer(n,zero);\n    std::vector<bool>\
-    \ removed(n);\n    std::vector<int> todo{0},order,parent(n),size(n);\n    struct\
-    \ Visit { int v,parent,depth; };\n    std::vector<Visit> stack;\n    std::vector<T>\
-    \ all_a,all_b,branch_a,branch_b;\n    auto append=[&](std::vector<T>& x,std::vector<T>&\
-    \ y,int d,int v) {\n        if(int(x.size())<=d) {x.resize(d+1,zero); y.resize(d+1,zero);}\n\
-    \        x[d]=add(x[d],a[v]); y[d]=add(y[d],b[v]);\n    };\n    auto fold=[&](const\
-    \ std::vector<T>& x,const std::vector<T>& y,\n                  std::size_t offset,bool\
-    \ subtract) {\n        auto c=convolution(std::span<const T>(x),std::span<const\
-    \ T>(y));\n        if(c.size()!=x.size()+y.size()-1)\n            throw std::length_error(\"\
-    invalid distance convolution length\");\n        for(std::size_t i=0;i<c.size()\
-    \ && i+offset<answer.size();++i) {\n            auto& cell=answer[i+offset];\n\
-    \            cell=subtract?sub(cell,c[i]):add(cell,c[i]);\n        }\n    };\n\
-    \    while(!todo.empty()) {\n        int root=todo.back();\n        todo.pop_back();\n\
-    \        parent[root]=-1;\n        order.clear(); order.push_back(root);\n   \
-    \     for(std::size_t i=0;i<order.size();++i) {\n            int u=order[i];\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceConvolution.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceConvolution.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeDistanceConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceConvolution.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Coefficient d is the sum of a[u]*b[v] over ordered\
+    \ pairs at distance d.\n// The callback computes the ordered bilinear convolution\
+    \ of its spans.\ntemplate<class T,class Convolution,class Add=std::plus<T>,class\
+    \ Sub=std::minus<T>>\nstd::vector<T> tree_distance_convolution(\n    std::span<const\
+    \ std::pair<int,int>> edges,std::span<const T> a,\n    std::span<const T> b,T\
+    \ zero,Convolution convolution,Add add={},Sub sub={}) {\n    if(a.size()!=b.size()\
+    \ || edges.size()!=(a.empty()?0:a.size()-1))\n        throw std::invalid_argument(\"\
+    invalid tree distance convolution sizes\");\n    if(a.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"tree distance convolution too large\");\n \
+    \   const int n=int(a.size());\n    if(!n) return {};\n\n    std::vector<std::vector<int>>\
+    \ graph(n);\n    for(auto [u,v]:edges) {\n        if(u<0 || u>=n || v<0 || v>=n\
+    \ || u==v)\n            throw std::invalid_argument(\"invalid tree edge\");\n\
+    \        graph[u].push_back(v); graph[v].push_back(u);\n    }\n    {\n       \
+    \ std::vector<bool> seen(n);\n        std::vector<int> queue{0};\n        seen[0]=true;\n\
+    \        for(std::size_t i=0;i<queue.size();++i) for(int v:graph[queue[i]])\n\
+    \            if(!seen[v]) {seen[v]=true;queue.push_back(v);}\n        if(int(queue.size())!=n)\
+    \ throw std::invalid_argument(\"tree disconnected\");\n    }\n\n    std::vector<T>\
+    \ answer(n,zero);\n    std::vector<bool> removed(n);\n    std::vector<int> todo{0},order,parent(n),size(n);\n\
+    \    struct Visit { int v,parent,depth; };\n    std::vector<Visit> stack;\n  \
+    \  std::vector<T> all_a,all_b,branch_a,branch_b;\n    auto append=[&](std::vector<T>&\
+    \ x,std::vector<T>& y,int d,int v) {\n        if(int(x.size())<=d) {x.resize(d+1,zero);\
+    \ y.resize(d+1,zero);}\n        x[d]=add(x[d],a[v]); y[d]=add(y[d],b[v]);\n  \
+    \  };\n    auto fold=[&](const std::vector<T>& x,const std::vector<T>& y,\n  \
+    \                std::size_t offset,bool subtract) {\n        auto c=convolution(std::span<const\
+    \ T>(x),std::span<const T>(y));\n        if(c.size()!=x.size()+y.size()-1)\n \
+    \           throw std::length_error(\"invalid distance convolution length\");\n\
+    \        for(std::size_t i=0;i<c.size() && i+offset<answer.size();++i) {\n   \
+    \         auto& cell=answer[i+offset];\n            cell=subtract?sub(cell,c[i]):add(cell,c[i]);\n\
+    \        }\n    };\n    while(!todo.empty()) {\n        int root=todo.back();\n\
+    \        todo.pop_back();\n        parent[root]=-1;\n        order.clear(); order.push_back(root);\n\
+    \        for(std::size_t i=0;i<order.size();++i) {\n            int u=order[i];\n\
     \            for(int v:graph[u]) if(!removed[v] && v!=parent[u]) {\n         \
     \       parent[v]=u;\n                order.push_back(v);\n            }\n   \
     \     }\n        const int total=int(order.size());\n        int c=root;\n   \
@@ -66,8 +66,9 @@ data:
     \ && w!=p) stack.push_back({w,u,d+1});\n            }\n            fold(branch_a,branch_b,2,true);\n\
     \        }\n        fold(all_a,all_b,0,false);\n    }\n    return answer;\n}\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceConvolution.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceConvolution.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Coefficient d is the sum of a[u]*b[v] over ordered\
     \ pairs at distance d.\n// The callback computes the ordered bilinear convolution\
@@ -121,8 +122,8 @@ data:
   path: daily/tree/TreeDistanceConvolution.hpp
   requiredBy:
   - tests/tree_distance_convolution.cpp
-  timestamp: '2026-12-16 00:17:01+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-frequency-table-of-tree-distance.test.cpp
 documentation_of: daily/tree/TreeDistanceConvolution.hpp

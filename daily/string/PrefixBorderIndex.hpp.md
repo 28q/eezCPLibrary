@@ -14,27 +14,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PrefixBorderIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Seq>\nstd::vector<std::size_t> prefix_function(const Seq& s) {\n    const std::size_t\
-    \ n = s.size();\n    std::vector<std::size_t> pi(n);\n    for (std::size_t i =\
-    \ 1; i < n; ++i) {\n        auto k = pi[i - 1];\n        while (k && !(s[i] ==\
-    \ s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n        pi[i] = k;\n\
-    \    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\nstd::vector<std::size_t>\
-    \ kmp_occurrences(const Text& text, const Pattern& pattern) {\n    const std::size_t\
-    \ n = text.size(), m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t>\
-    \ out(n + 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n  \
-    \      return out;\n    }\n    if (m > n) return {};\n    const auto pi = eez::daily::prefix_function(pattern);\n\
-    \    std::vector<std::size_t> out;\n    for (std::size_t i = 0, k = 0; i < n;\
-    \ ++i) {\n        while (k && !(text[i] == pattern[k])) k = pi[k - 1];\n     \
-    \   if (text[i] == pattern[k]) ++k;\n        if (k == m) {\n            out.push_back(i\
-    \ + 1 - m);\n            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\
-    \n} // namespace eez::daily\n#line 4 \"daily/string/PrefixBorderIndex.hpp\"\n\
-    #include <bit>\n#line 6 \"daily/string/PrefixBorderIndex.hpp\"\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#line 10 \"daily/string/PrefixBorderIndex.hpp\"\
+    - https://28q.github.io/eezCPLibrary/daily/string/PrefixBorderIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixBorderIndex.hpp
+  bundledCode: "#line 2 \"daily/string/PrefixBorderIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixBorderIndex.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const Seq&\
+    \ s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> pi(n);\n\
+    \    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n    \
+    \    while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n\
+    \        pi[i] = k;\n    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\n\
+    std::vector<std::size_t> kmp_occurrences(const Text& text, const Pattern& pattern)\
+    \ {\n    const std::size_t n = text.size(), m = pattern.size();\n    if (!m) {\n\
+    \        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
+    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
+    \ {};\n    const auto pi = eez::daily::prefix_function(pattern);\n    std::vector<std::size_t>\
+    \ out;\n    for (std::size_t i = 0, k = 0; i < n; ++i) {\n        while (k &&\
+    \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
+    \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
+    \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
+    #line 4 \"daily/string/PrefixBorderIndex.hpp\"\n#include <bit>\n#line 6 \"daily/string/PrefixBorderIndex.hpp\"\
+    \n#include <limits>\n#include <stdexcept>\n#include <utility>\n#line 10 \"daily/string/PrefixBorderIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass PrefixBorderIndex {\n    std::vector<std::vector<std::size_t>>\
     \ up_;\n    std::vector<std::size_t> depth_, occurrences_;\n    void check(std::size_t\
     \ n) const {\n        if (n >= depth_.size()) throw std::out_of_range(\"prefix\
@@ -66,11 +66,12 @@ data:
     \        if (up_[k - 1][n] != up_[k - 1][m]) {\n                n = up_[k - 1][n];\n\
     \                m = up_[k - 1][m];\n            }\n        return up_[0][n];\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"PrefixFunction.hpp\"\n#include <bit>\n#include <cstddef>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PrefixBorderIndex {\n    std::vector<std::vector<std::size_t>> up_;\n\
-    \    std::vector<std::size_t> depth_, occurrences_;\n    void check(std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixBorderIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PrefixBorderIndex.hpp.html\n\
+    #include \"PrefixFunction.hpp\"\n#include <bit>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass PrefixBorderIndex {\n    std::vector<std::vector<std::size_t>>\
+    \ up_;\n    std::vector<std::size_t> depth_, occurrences_;\n    void check(std::size_t\
     \ n) const {\n        if (n >= depth_.size()) throw std::out_of_range(\"prefix\
     \ length outside text\");\n    }\n    std::size_t climb(std::size_t n, std::size_t\
     \ k) const {\n        for (unsigned bit = 0; k; k >>= 1, ++bit)\n            if\
@@ -106,7 +107,7 @@ data:
   path: daily/string/PrefixBorderIndex.hpp
   requiredBy:
   - tests/daily_text_structure.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PrefixBorderIndex.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -16,7 +16,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/MinimumPatternWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumPatternWindow.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -69,9 +70,9 @@ data:
     \ > 1; --i) {\n            const auto u = bfs_[i - 1];\n            sum[nodes_[u].failure]\
     \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
     \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/string/MinimumPatternWindow.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/string/MinimumPatternWindow.hpp\"\
     \n#include <map>\n#include <optional>\n#include <set>\n#include <span>\n#line\
-    \ 13 \"daily/string/MinimumPatternWindow.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ 14 \"daily/string/MinimumPatternWindow.hpp\"\n\nnamespace eez::daily {\n\nstruct\
     \ PatternWindowRequirement { std::string_view pattern; std::size_t count; };\n\
     \ntemplate<std::size_t Sigma=26,class Alphabet=LowercaseAlphabet>\nclass MinimumPatternWindow\
     \ {\npublic:\n    using Window=std::pair<std::size_t,std::size_t>;\n\n    explicit\
@@ -222,7 +223,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_pattern_window.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_pattern_window.cpp

@@ -10,18 +10,20 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/KSmallestSum.hpp\"\n#include <cstddef>\n\
-    #include <iterator>\n#include <set>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T, class Sum = T>\nclass KSmallestSum {\n    std::multiset<T> lo_, hi_;\n  \
-    \  std::size_t k_;\n    Sum sum_{};\n\n    void balance() {\n        while (lo_.size()\
-    \ > k_) {\n            auto it = std::prev(lo_.end());\n            sum_ -= Sum(*it);\n\
-    \            hi_.insert(lo_.extract(it));\n        }\n        while (lo_.size()\
-    \ < k_ && !hi_.empty()) {\n            auto it = hi_.begin();\n            sum_\
-    \ += Sum(*it);\n            lo_.insert(hi_.extract(it));\n        }\n    }\n\n\
-    public:\n    explicit KSmallestSum(std::size_t k = 0) : k_(k) {}\n    std::size_t\
-    \ size() const { return lo_.size() + hi_.size(); }\n    std::size_t k() const\
-    \ { return k_; }\n    Sum sum() const { return sum_; }\n    void set_k(std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/KSmallestSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/KSmallestSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/KSmallestSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/KSmallestSum.hpp.html\n\
+    #include <cstddef>\n#include <iterator>\n#include <set>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Sum = T>\nclass KSmallestSum {\n    std::multiset<T>\
+    \ lo_, hi_;\n    std::size_t k_;\n    Sum sum_{};\n\n    void balance() {\n  \
+    \      while (lo_.size() > k_) {\n            auto it = std::prev(lo_.end());\n\
+    \            sum_ -= Sum(*it);\n            hi_.insert(lo_.extract(it));\n   \
+    \     }\n        while (lo_.size() < k_ && !hi_.empty()) {\n            auto it\
+    \ = hi_.begin();\n            sum_ += Sum(*it);\n            lo_.insert(hi_.extract(it));\n\
+    \        }\n    }\n\npublic:\n    explicit KSmallestSum(std::size_t k = 0) : k_(k)\
+    \ {}\n    std::size_t size() const { return lo_.size() + hi_.size(); }\n    std::size_t\
+    \ k() const { return k_; }\n    Sum sum() const { return sum_; }\n    void set_k(std::size_t\
     \ k) { k_ = k; balance(); }\n\n    void insert(const T& x) {\n        if (!lo_.empty()\
     \ && !(*std::prev(lo_.end()) < x)) {\n            lo_.insert(x);\n           \
     \ sum_ += Sum(x);\n        } else {\n            hi_.insert(x);\n        }\n \
@@ -31,13 +33,15 @@ data:
     \    }\n        if (auto it = hi_.find(x); it != hi_.end()) {\n            hi_.erase(it);\n\
     \            return true;\n        }\n        return false;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <iterator>\n#include <set>\n\n\
-    namespace eez::daily {\n\ntemplate<class T, class Sum = T>\nclass KSmallestSum\
-    \ {\n    std::multiset<T> lo_, hi_;\n    std::size_t k_;\n    Sum sum_{};\n\n\
-    \    void balance() {\n        while (lo_.size() > k_) {\n            auto it\
-    \ = std::prev(lo_.end());\n            sum_ -= Sum(*it);\n            hi_.insert(lo_.extract(it));\n\
-    \        }\n        while (lo_.size() < k_ && !hi_.empty()) {\n            auto\
-    \ it = hi_.begin();\n            sum_ += Sum(*it);\n            lo_.insert(hi_.extract(it));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/KSmallestSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/KSmallestSum.hpp.html\n\
+    #include <cstddef>\n#include <iterator>\n#include <set>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Sum = T>\nclass KSmallestSum {\n    std::multiset<T>\
+    \ lo_, hi_;\n    std::size_t k_;\n    Sum sum_{};\n\n    void balance() {\n  \
+    \      while (lo_.size() > k_) {\n            auto it = std::prev(lo_.end());\n\
+    \            sum_ -= Sum(*it);\n            hi_.insert(lo_.extract(it));\n   \
+    \     }\n        while (lo_.size() < k_ && !hi_.empty()) {\n            auto it\
+    \ = hi_.begin();\n            sum_ += Sum(*it);\n            lo_.insert(hi_.extract(it));\n\
     \        }\n    }\n\npublic:\n    explicit KSmallestSum(std::size_t k = 0) : k_(k)\
     \ {}\n    std::size_t size() const { return lo_.size() + hi_.size(); }\n    std::size_t\
     \ k() const { return k_; }\n    Sum sum() const { return sum_; }\n    void set_k(std::size_t\
@@ -55,7 +59,7 @@ data:
   path: daily/data-structure/KSmallestSum.hpp
   requiredBy:
   - tests/daily_range_queries_and_sets.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/KSmallestSum.hpp
@@ -80,5 +84,5 @@ $N$ は重複を含む要素数です。$k=0$ なら和は $0$、$k\ge N$ なら
 
 ## 計算量
 
-挿入・削除 $O(1+\log(N+1))$、和の取得 $O(1)$、領域 $O(N+1)$。
+挿入・削除 $O(\log(N+2))$、和の取得 $O(1)$、領域 $O(N)$。
 $k$ を $k'$ に変えるときは、$D=|\min(k',N)-\min(k,N)|$ として $O(1+D\log(N+1))$。

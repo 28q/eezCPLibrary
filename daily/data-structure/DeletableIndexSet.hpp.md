@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/DeletableIndexSet.hpp\"\n#include <cstddef>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass DeletableIndexSet {\n    using S=std::size_t;\n\
-    \    std::vector<S> parent_,weight_,first_,last_;\n    std::vector<bool> dead_;\n\
-    \    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DeletableIndexSet.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DeletableIndexSet.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DeletableIndexSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DeletableIndexSet.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DeletableIndexSet {\n   \
+    \ using S=std::size_t;\n    std::vector<S> parent_,weight_,first_,last_;\n   \
+    \ std::vector<bool> dead_;\n    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
     \        while(i!=p){S next=parent_[i];parent_[i]=p;i=next;}\n        return p;\n\
     \    }\n    void join(S a,S b){\n        a=root(a);b=root(b);if(a==b)return;\n\
     \        if(weight_[a]<weight_[b]){S c=a;a=b;b=c;}\n        parent_[b]=a;weight_[a]+=weight_[b];\n\
@@ -39,10 +41,12 @@ data:
     DeletableIndexSet range\");\n        S count=0;\n        for(S i=next(l);i<r;i=next(i)){erase(i);visit(i);++count;}\n\
     \        return count;\n    }\n    S erase_range(S l,S r){return erase_each(l,r,[](S){});}\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DeletableIndexSet\
-    \ {\n    using S=std::size_t;\n    std::vector<S> parent_,weight_,first_,last_;\n\
-    \    std::vector<bool> dead_;\n    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DeletableIndexSet.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DeletableIndexSet.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DeletableIndexSet {\n   \
+    \ using S=std::size_t;\n    std::vector<S> parent_,weight_,first_,last_;\n   \
+    \ std::vector<bool> dead_;\n    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
     \        while(i!=p){S next=parent_[i];parent_[i]=p;i=next;}\n        return p;\n\
     \    }\n    void join(S a,S b){\n        a=root(a);b=root(b);if(a==b)return;\n\
     \        if(weight_[a]<weight_[b]){S c=a;a=b;b=c;}\n        parent_[b]=a;weight_[a]+=weight_[b];\n\
@@ -71,7 +75,7 @@ data:
   path: daily/data-structure/DeletableIndexSet.hpp
   requiredBy:
   - tests/daily_version_bits_and_intervals.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DeletableIndexSet.hpp
@@ -96,4 +100,4 @@ title: "\u524A\u9664\u3060\u3051\u306E\u96C6\u5408\u306E\u524D\u5F8C\u63A2\u7D22
 
 ## 計算量
 
-構築・領域 $O(N+1)$。$N\ge1$ の削除と前後探索は償却 $O(\alpha(N))$。新たに $K$ 個削除する範囲操作は償却 $O((K+1)\alpha(N))$（コールバック自体の費用は別）。空の範囲でも最初の `next(l)` は行う。
+構築・領域 $O(N)$。$N\ge1$ の削除と前後探索は償却 $O(\alpha(N))$。新たに $K$ 個削除する範囲操作は償却 $O((K+1)\alpha(N))$（コールバック自体の費用は別）。空の範囲でも最初の `next(l)` は行う。

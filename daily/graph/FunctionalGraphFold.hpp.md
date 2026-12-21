@@ -18,25 +18,25 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/FunctionalGraphFold.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/FunctionalGraph.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass FunctionalGraph\
-    \ {\n    template<class, class> friend class FunctionalGraphFold;\n    using U\
-    \ = std::uint64_t;\n    using Size = std::size_t;\n    struct Vertex { int depth\
-    \ = 0, jump = 0, cycle = -1, pos = 0; };\n    std::vector<int> next_, cyclic_;\n\
-    \    std::vector<Vertex> data_;\n    std::vector<std::pair<int, int>> cycles_;\
-    \ // (offset, length) in successor order.\n    void check(int v) const {\n   \
-    \     if (v < 0 || static_cast<Size>(v) >= next_.size())\n            throw std::out_of_range(\"\
-    functional graph vertex outside graph\");\n    }\n\n    template<class Visit>\n\
-    \    int tail(int v, int target, Visit visit) const {\n        while (data_[v].depth\
-    \ > target) {\n            const int up = data_[v].jump;\n            bool block\
-    \ = data_[up].depth >= target;\n            visit(v, block);\n            v =\
-    \ block ? up : next_[v];\n        }\n        return v;\n    }\n    template<class\
-    \ BuildBlock>\n    FunctionalGraph(std::span<const int> successor, BuildBlock\
-    \ build) {\n        if (successor.size() > static_cast<Size>(std::numeric_limits<int>::max()))\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraphFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalGraphFold.hpp
+  bundledCode: "#line 2 \"daily/graph/FunctionalGraphFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraphFold.hpp.html\n\
+    #line 2 \"daily/graph/FunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
+    \    using U = std::uint64_t;\n    using Size = std::size_t;\n    struct Vertex\
+    \ { int depth = 0, jump = 0, cycle = -1, pos = 0; };\n    std::vector<int> next_,\
+    \ cyclic_;\n    std::vector<Vertex> data_;\n    std::vector<std::pair<int, int>>\
+    \ cycles_; // (offset, length) in successor order.\n    void check(int v) const\
+    \ {\n        if (v < 0 || static_cast<Size>(v) >= next_.size())\n            throw\
+    \ std::out_of_range(\"functional graph vertex outside graph\");\n    }\n\n   \
+    \ template<class Visit>\n    int tail(int v, int target, Visit visit) const {\n\
+    \        while (data_[v].depth > target) {\n            const int up = data_[v].jump;\n\
+    \            bool block = data_[up].depth >= target;\n            visit(v, block);\n\
+    \            v = block ? up : next_[v];\n        }\n        return v;\n    }\n\
+    \    template<class BuildBlock>\n    FunctionalGraph(std::span<const int> successor,\
+    \ BuildBlock build) {\n        if (successor.size() > static_cast<Size>(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"too many functional graph vertices\");\n\
     \        const int n = static_cast<int>(successor.size());\n        next_.assign(successor.begin(),\
     \ successor.end());\n        data_.resize(n);\n        std::vector<int> indegree(n),\
@@ -124,38 +124,39 @@ data:
     \  if (first < 0) return std::nullopt;\n        const auto& b = graph_.data_[target];\n\
     \        return Occurrences{U(first), b.depth ? U(0) : U(graph_.cycles_[b.cycle].second)};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"FunctionalGraph.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T, class Combine>\n\
-    class FunctionalGraphFold {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n\
-    \    std::vector<T> label_, aggregate_, seg_;\n    Size base_ = 1;\n    T id_;\n\
-    \    Combine combine_;\n\n    FunctionalGraph graph_;\n\n    T range(Size l, Size\
-    \ r) const {\n        T left = id_, right = id_;\n        for (l += base_, r +=\
-    \ base_; l < r; l /= 2, r /= 2) {\n            if (l % 2) left = combine_(left,\
-    \ seg_[l++]);\n            if (r % 2) right = combine_(seg_[--r], right);\n  \
-    \      }\n        return combine_(left, right);\n    }\n\n    T cyclic_fold(int\
-    \ start, int end, int at, int steps) const {\n        if (steps <= end - at) return\
-    \ range(at, at + steps);\n        return combine_(range(at, end), range(start,\
-    \ start + (steps - (end - at))));\n    }\n\npublic:\n    struct Occurrences {\
-    \ U first, period; };\n\n    FunctionalGraphFold(std::span<const int> successor,\
-    \ std::span<const T> labels,\n                        T identity, Combine combine)\n\
-    \        : label_(labels.begin(), successor.size() == labels.size() ? labels.end()\
-    \ :\n                 throw std::invalid_argument(\"functional graph needs one\
-    \ label per vertex\")),\n          aggregate_(labels.size(), identity),\n    \
-    \      id_(std::move(identity)), combine_(std::move(combine)),\n          graph_(successor,\n\
-    \                 [&](int v, int p, int a, bool block) {\n                   \
-    \  if (block) aggregate_[v] = combine_(combine_(label_[v], aggregate_[p]), aggregate_[a]);\n\
-    \                     else aggregate_[v] = label_[v];\n                 }) {\n\
-    \        // No padded cycle is needed for queries; power-of-two padding only backs\
-    \ the segment tree.\n        if (graph_.cyclic_.size() > seg_.max_size() / 4)\n\
-    \            throw std::length_error(\"functional graph cycle table too large\"\
-    );\n        while (base_ < graph_.cyclic_.size()) base_ *= 2;\n        seg_.assign(2\
-    \ * base_, id_);\n        for (Size i = 0; i < graph_.cyclic_.size(); ++i) seg_[base_\
-    \ + i] = label_[graph_.cyclic_[i]];\n        for (Size i = base_; --i;) seg_[i]\
-    \ = combine_(seg_[2 * i], seg_[2 * i + 1]);\n    }\n\n    int jump(int v, U steps)\
-    \ const { return graph_.jump(v, steps); }\n\n    T fold(int v, U steps) const\
-    \ {\n        graph_.check(v);\n        const U depth = graph_.data_[v].depth;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalGraphFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraphFold.hpp.html\n\
+    #include \"FunctionalGraph.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,\
+    \ class Combine>\nclass FunctionalGraphFold {\n    using U = std::uint64_t;\n\
+    \    using Size = std::size_t;\n    std::vector<T> label_, aggregate_, seg_;\n\
+    \    Size base_ = 1;\n    T id_;\n    Combine combine_;\n\n    FunctionalGraph\
+    \ graph_;\n\n    T range(Size l, Size r) const {\n        T left = id_, right\
+    \ = id_;\n        for (l += base_, r += base_; l < r; l /= 2, r /= 2) {\n    \
+    \        if (l % 2) left = combine_(left, seg_[l++]);\n            if (r % 2)\
+    \ right = combine_(seg_[--r], right);\n        }\n        return combine_(left,\
+    \ right);\n    }\n\n    T cyclic_fold(int start, int end, int at, int steps) const\
+    \ {\n        if (steps <= end - at) return range(at, at + steps);\n        return\
+    \ combine_(range(at, end), range(start, start + (steps - (end - at))));\n    }\n\
+    \npublic:\n    struct Occurrences { U first, period; };\n\n    FunctionalGraphFold(std::span<const\
+    \ int> successor, std::span<const T> labels,\n                        T identity,\
+    \ Combine combine)\n        : label_(labels.begin(), successor.size() == labels.size()\
+    \ ? labels.end() :\n                 throw std::invalid_argument(\"functional\
+    \ graph needs one label per vertex\")),\n          aggregate_(labels.size(), identity),\n\
+    \          id_(std::move(identity)), combine_(std::move(combine)),\n         \
+    \ graph_(successor,\n                 [&](int v, int p, int a, bool block) {\n\
+    \                     if (block) aggregate_[v] = combine_(combine_(label_[v],\
+    \ aggregate_[p]), aggregate_[a]);\n                     else aggregate_[v] = label_[v];\n\
+    \                 }) {\n        // No padded cycle is needed for queries; power-of-two\
+    \ padding only backs the segment tree.\n        if (graph_.cyclic_.size() > seg_.max_size()\
+    \ / 4)\n            throw std::length_error(\"functional graph cycle table too\
+    \ large\");\n        while (base_ < graph_.cyclic_.size()) base_ *= 2;\n     \
+    \   seg_.assign(2 * base_, id_);\n        for (Size i = 0; i < graph_.cyclic_.size();\
+    \ ++i) seg_[base_ + i] = label_[graph_.cyclic_[i]];\n        for (Size i = base_;\
+    \ --i;) seg_[i] = combine_(seg_[2 * i], seg_[2 * i + 1]);\n    }\n\n    int jump(int\
+    \ v, U steps) const { return graph_.jump(v, steps); }\n\n    T fold(int v, U steps)\
+    \ const {\n        graph_.check(v);\n        const U depth = graph_.data_[v].depth;\n\
     \        T result = id_;\n        auto visit = [&](int w, bool block) {\n    \
     \        result = combine_(result, block ? aggregate_[w] : label_[w]);\n     \
     \   };\n        if (steps <= depth) {\n            graph_.tail(v, static_cast<int>(depth\
@@ -180,7 +181,7 @@ data:
   requiredBy:
   - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FunctionalGraphFold.hpp
@@ -229,7 +230,7 @@ int main() {
 
 ## アルゴリズム・計算量
 
-頂点数 $N$ に対し、構築・領域は $O(N+1)$（値のコピー・代入と結合を定数時間とする）。入次数が0の頂点を順番に剥がすと閉路が残ります。
+頂点数 $N$ に対し、構築・領域は $O(N)$（値のコピー・代入と結合を定数時間とする）。入次数が0の頂点を順番に剥がすと閉路が残ります。
 閉路へ入る前の経路は、長さが等しい隣接ブロックを新しい1辺と合わせて
 長さ `2^h-1` のブロックに圧縮します（skew binary）。
 ジャンプで目標深さを越えるときだけ1辺進み、同じ高さのブロックを展開します。

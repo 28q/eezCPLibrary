@@ -37,18 +37,20 @@ data:
     path: tests/range_extremum_index.cpp
     title: tests/range_extremum_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/static_rmq.test.cpp
     title: verify/verify-yosupo-ds/static_rmq.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning\
-    \ O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeExtremumIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    #include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
     \ ExtremumTie { earliest, latest };\n\ntemplate<class T, class Compare = std::less<T>,\
     \ ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex {\n    static_assert(!std::is_same_v<T,\
@@ -97,25 +99,26 @@ data:
     \            const auto mid=choose(lift(top_[k][a+1]),lift(top_[k][b-(1<<k)]));\n\
     \            first=choose(first,mid);\n        }\n        return choose(first,last);\n\
     \    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Owning O(1) static arg-extremum with stable ties.\n\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstdint>\n#include <functional>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class ExtremumTie { earliest, latest };\n\ntemplate<class T, class\
-    \ Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex\
-    \ {\n    static_assert(!std::is_same_v<T, bool>, \"use a byte type instead of\
-    \ vector<bool>\");\n    static constexpr int block = 64;\n    std::vector<T> values_;\n\
-    \    [[no_unique_address]] Compare compare_;\n    std::vector<std::uint64_t> masks_;\n\
-    \    std::vector<std::vector<int>> top_;\n\n    // If equivalent, wins from the\
-    \ first/second range give the requested stable tie,\n    // even when two sparse\
-    \ intervals overlap: the common part selects identically.\n    int pick(int a,\
-    \ int b) const {\n        if constexpr (Tie == ExtremumTie::earliest)\n      \
-    \      return compare_(values_[b],values_[a]) ? b : a;\n        else\n       \
-    \     return compare_(values_[a],values_[b]) ? a : b;\n    }\n    int partial(int\
-    \ l, int r) const {\n        const auto mask = masks_[r] & (~std::uint64_t(0)\
-    \ << (l % block));\n        return r-r%block+std::countr_zero(mask);\n    }\n\n\
-    public:\n    explicit RangeExtremumIndex(std::vector<T> values = {}, Compare compare\
-    \ = Compare{})\n        : values_(std::move(values)), compare_(std::move(compare))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeExtremumIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    #include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
+    \ ExtremumTie { earliest, latest };\n\ntemplate<class T, class Compare = std::less<T>,\
+    \ ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex {\n    static_assert(!std::is_same_v<T,\
+    \ bool>, \"use a byte type instead of vector<bool>\");\n    static constexpr int\
+    \ block = 64;\n    std::vector<T> values_;\n    [[no_unique_address]] Compare\
+    \ compare_;\n    std::vector<std::uint64_t> masks_;\n    std::vector<std::vector<int>>\
+    \ top_;\n\n    // If equivalent, wins from the first/second range give the requested\
+    \ stable tie,\n    // even when two sparse intervals overlap: the common part\
+    \ selects identically.\n    int pick(int a, int b) const {\n        if constexpr\
+    \ (Tie == ExtremumTie::earliest)\n            return compare_(values_[b],values_[a])\
+    \ ? b : a;\n        else\n            return compare_(values_[a],values_[b]) ?\
+    \ a : b;\n    }\n    int partial(int l, int r) const {\n        const auto mask\
+    \ = masks_[r] & (~std::uint64_t(0) << (l % block));\n        return r-r%block+std::countr_zero(mask);\n\
+    \    }\n\npublic:\n    explicit RangeExtremumIndex(std::vector<T> values = {},\
+    \ Compare compare = Compare{})\n        : values_(std::move(values)), compare_(std::move(compare))\
     \ {\n        if (values_.size() > std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"range extremum index too large\");\n  \
     \      const int n = size();\n        masks_.resize(n);\n        if (n == 0) return;\n\
@@ -163,8 +166,8 @@ data:
   - tests/daily_string_matching.cpp
   - tests/range_extremum_index.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-16 03:37:51+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/static_rmq.test.cpp
 documentation_of: daily/data-structure/RangeExtremumIndex.hpp
@@ -188,7 +191,7 @@ title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D
 - `values()`：所有配列の読み取り専用ビュー。`size()`：配列長。
 
 各64要素ブロックの単調スタックをビット列で表し、
-ブロックをまたぐ照会は中間のブロックの疎テーブルと組み合わせる。比較を定数時間とすると照会は $O(1)$。$B=\lceil N/64\rceil$ として前処理・領域は $O(1+N+B\log(B+1))$。32ビット添字の範囲では疎テーブルの高さが固定なので $O(N+1)$。空列の構築は定数時間。
+ブロックをまたぐ照会は中間のブロックの疎テーブルと組み合わせる。比較を定数時間とすると照会は $O(1)$。$B=\lceil N/64\rceil$ として前処理・領域は $O(N+B\log(B+1))$。32ビット添字の範囲では疎テーブルの高さが固定なので $O(N)$。空列の構築は定数時間。
 
 ```cpp
 #include <cassert>

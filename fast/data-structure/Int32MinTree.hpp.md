@@ -9,28 +9,76 @@ data:
     path: tests/int32_min_tree.cpp
     title: tests/int32_min_tree.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
     title: verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "Traceback (most recent call last):\n  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/documentation/build.py\"\
-    , line 71, in _render_source_code_stat\n    bundled_code = language.bundle(stat.path,\
-    \ basedir=basedir, options={'include_paths': [basedir]}).decode()\n          \
-    \         ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\
-    \  File \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus.py\"\
-    , line 187, in bundle\n    bundler.update(path)\n    ~~~~~~~~~~~~~~^^^^^^\n  File\
-    \ \"/home/runner/.local/lib/python3.14/site-packages/onlinejudge_verify/languages/cplusplus_bundle.py\"\
-    , line 312, in update\n    raise BundleErrorAt(path, i + 1, \"#pragma once found\
-    \ in a non-first line\")\nonlinejudge_verify.languages.cplusplus_bundle.BundleErrorAt:\
-    \ fast/data-structure/Int32MinTree.hpp: line 2: #pragma once found in a non-first\
-    \ line\n"
-  code: "// eez CP Library: https://github.com/28q/eezCPLibrary\n#pragma once\n#ifndef\
-    \ __AVX2__\n#error \"Int32MinTree requires AVX2 (-mavx2).\"\n#endif\n#include\
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/Int32MinTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/Int32MinTree.hpp
+  bundledCode: "#line 2 \"fast/data-structure/Int32MinTree.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/Int32MinTree.hpp.html\n\
+    #ifndef __AVX2__\n#error \"Int32MinTree requires AVX2 (-mavx2).\"\n#endif\n#include\
+    \ <bit>\n#include <cassert>\n#include <climits>\n#include <stdexcept>\n#include\
+    \ <immintrin.h>\n#include <utility>\n#include <vector>\nnamespace eez::fast {\n\
+    class Int32MinTree {\n    static_assert(sizeof(int)==4);\n    struct alignas(32)\
+    \ Group { int x[8]; };\n    using V=__m256i;\n    int n_;\n    std::vector<std::vector<Group>>\
+    \ a_;\n    static V inf(){return _mm256_set1_epi32(INT_MAX);}\n    static V load(const\
+    \ Group& g){return _mm256_load_si256(reinterpret_cast<const V*>(&g));}\n    static\
+    \ int horizontal(V x){\n        __m128i v=_mm_min_epi32(_mm256_castsi256_si128(x),_mm256_extracti128_si256(x,1));\n\
+    \        v=_mm_min_epi32(v,_mm_shuffle_epi32(v,0x4e));\n        v=_mm_min_epi32(v,_mm_shuffle_epi32(v,0xb1));\n\
+    \        return _mm_cvtsi128_si32(v);\n    }\n    static V clip(V x,int lo,int\
+    \ hi){\n        const auto i=_mm256_setr_epi32(0,1,2,3,4,5,6,7);\n        auto\
+    \ ok=_mm256_and_si256(_mm256_cmpgt_epi32(i,_mm256_set1_epi32(lo-1)),\n       \
+    \                         _mm256_cmpgt_epi32(_mm256_set1_epi32(hi),i));\n    \
+    \    return _mm256_blendv_epi8(inf(),x,ok);\n    }\n    static unsigned less(V\
+    \ x,V threshold){return static_cast<unsigned>(_mm256_movemask_ps(_mm256_castsi256_ps(_mm256_cmpgt_epi32(threshold,x))));}\n\
+    \    static std::vector<Group> filled(unsigned n){\n        Group g{};\n     \
+    \   _mm256_store_si256(reinterpret_cast<V*>(&g),inf());\n        return std::vector<Group>(n,g);\n\
+    \    }\n    int descend(unsigned h,unsigned node,V bound,bool left)const {\n \
+    \       while(h){\n            const unsigned b=less(load(a_[--h][node]),bound);\n\
+    \            node=node*8+(left?std::countr_zero(b):std::bit_width(b)-1);\n   \
+    \     }\n        return static_cast<int>(node);\n    }\npublic:\n    explicit\
+    \ Int32MinTree(const std::vector<int>& v={}):n_(0){\n        if(v.size()>static_cast<unsigned>(INT_MAX))\
+    \ throw std::length_error(\"Int32MinTree size\");\n        n_=static_cast<int>(v.size());\n\
+    \        unsigned g=(v.size()+7)/8;\n        if(!g)return;\n        a_.push_back(filled(g));\n\
+    \        for(unsigned i=0;i<v.size();++i)a_[0][i/8].x[i%8]=v[i];\n        while(g>1){\n\
+    \            auto next=filled((g+7)/8);\n            for(unsigned i=0;i<g;++i)next[i/8].x[i%8]=horizontal(load(a_.back()[i]));\n\
+    \            g=(g+7)/8;\n            a_.push_back(std::move(next));\n        }\n\
+    \        top_=horizontal(load(a_.back()[0]));\n    }\n    int get(int i)const\
+    \ {assert(0<=i&&i<n_);return a_[0][i/8].x[i%8];}\n    int all_prod()const{return\
+    \ top_;}\n    void set(int i,int x){\n        assert(0<=i&&i<n_);\n        unsigned\
+    \ p=i;\n        for(unsigned h=0;h<a_.size();++h){\n            auto& g=a_[h][p/8];\n\
+    \            const int old=g.x[p%8];\n            if(old==x)return;\n        \
+    \    g.x[p%8]=x;p/=8;\n            const bool last=h+1==a_.size();\n         \
+    \   const int mn=last?top_:a_[h+1][p/8].x[p%8];\n            // If neither value\
+    \ contributes to the minimum, no ancestor changes.\n            if(x>=mn&&old>mn)return;\n\
+    \            x=x<mn?x:horizontal(load(g));\n        }\n        top_=x;\n    }\n\
+    \    int prod(int l,int r)const {\n        assert(0<=l&&l<=r&&r<=n_);\n      \
+    \  if(l==r)return INT_MAX;\n        if(l+1==r)return get(l);\n        V v=inf();\n\
+    \        unsigned x=l,y=r;\n        // Carry only complete groups up; accumulate\
+    \ fringe lanes in one vector.\n        for(unsigned h=0;x<y;++h){\n          \
+    \  const auto& a=a_[h];\n            if(x/8==(y-1)/8){\n                v=_mm256_min_epi32(v,clip(load(a[x/8]),x%8,(y-1)%8+1));\n\
+    \                break;\n            }\n            if(x%8)v=_mm256_min_epi32(v,clip(load(a[x/8]),x%8,8));\n\
+    \            if(y%8)v=_mm256_min_epi32(v,clip(load(a[y/8]),0,y%8));\n        \
+    \    x=(x+7)/8;y/=8;\n        }\n        return horizontal(v);\n    }\n    //\
+    \ Smallest i>=l with a[i]<bound, n if none.\n    int first_less(int l,int bound)const{\n\
+    \        assert(0<=l&&l<=n_);\n        if(l==n_)return n_;\n        auto b=_mm256_set1_epi32(bound);\n\
+    \        unsigned x=l;\n        for(unsigned h=0;h<a_.size();++h){\n         \
+    \   auto& a=a_[h];\n            if(x/8>=a.size())break;\n            if(unsigned\
+    \ mask=less(load(a[x/8]),b)&(255u<<(x%8)))return descend(h,(x&~7u)+std::countr_zero(mask),b,true);\n\
+    \            x=x/8+1;\n        }\n        return n_;\n    }\n    // Largest i<r\
+    \ with a[i]<bound, -1 if none.\n    int last_less(int r,int bound)const{\n   \
+    \     assert(0<=r&&r<=n_);\n        auto b=_mm256_set1_epi32(bound);\n       \
+    \ unsigned x=r;\n        for(unsigned h=0;x;++h){\n            auto& a=a_[h];\n\
+    \            const unsigned p=(x-1)/8, k=(x-1)%8+1;\n            if(unsigned mask=less(load(a[p]),b)&((1u<<k)-1))return\
+    \ descend(h,p*8+std::bit_width(mask)-1,b,false);\n            x=p;\n        }\n\
+    \        return -1;\n    }\nprivate:\n    int top_=INT_MAX;\n};\n}\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/Int32MinTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/Int32MinTree.hpp.html\n\
+    #ifndef __AVX2__\n#error \"Int32MinTree requires AVX2 (-mavx2).\"\n#endif\n#include\
     \ <bit>\n#include <cassert>\n#include <climits>\n#include <stdexcept>\n#include\
     \ <immintrin.h>\n#include <utility>\n#include <vector>\nnamespace eez::fast {\n\
     class Int32MinTree {\n    static_assert(sizeof(int)==4);\n    struct alignas(32)\
@@ -92,8 +140,8 @@ data:
   requiredBy:
   - benchmarks/point_segment_trees.cpp
   - tests/int32_min_tree.cpp
-  timestamp: '2026-12-18 18:04:05+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-staticrmq-int32-min-tree.test.cpp
 documentation_of: fast/data-structure/Int32MinTree.hpp

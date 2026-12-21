@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/LcsSingleEditSensitivity.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass LcsSingleEditSensitivity {\npublic:\n    LcsSingleEditSensitivity(std::string_view\
+  bundledCode: "#line 2 \"daily/string/LcsSingleEditSensitivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LcsSingleEditSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LcsSingleEditSensitivity {\npublic:\n    LcsSingleEditSensitivity(std::string_view\
     \ source,std::string_view target)\n        : n_(source.size()) {\n        const\
     \ Id m=target.size();\n        if (n_==std::numeric_limits<Id>::max() || m==std::numeric_limits<Id>::max()\
     \ ||\n            std::min(n_,m)>=std::numeric_limits<V>::max())\n           \
@@ -130,7 +130,7 @@ data:
   isVerificationFile: false
   path: tests/daily_lcs_single_edit_sensitivity.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_lcs_single_edit_sensitivity.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreePathIntersection.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathIntersection.hpp
+  bundledCode: "#line 2 \"daily/tree/TreePathIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathIntersection.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -73,8 +76,8 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/tree/TreePathIntersection.hpp\"\n#include <array>\n#include <cstdint>\n\
-    #line 7 \"daily/tree/TreePathIntersection.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 4 \"daily/tree/TreePathIntersection.hpp\"\n#include <array>\n#include <cstdint>\n\
+    #line 8 \"daily/tree/TreePathIntersection.hpp\"\n\nnamespace eez::daily {\n\n\
     // Endpoints are ordered along a -> b. A common singleton is returned twice.\n\
     template<class T,class Op>\nstd::optional<std::pair<int,int>> tree_path_intersection(\n\
     \    const TreePathLift<T,Op>& tree,int a,int b,int c,int d) {\n    const int\
@@ -87,9 +90,11 @@ data:
     \ continue;\n        if (from==-1 || av<lo) { from=v; lo=av; }\n        if (to==-1\
     \ || av>hi) { to=v; hi=av; }\n    }\n    if (from==-1) return std::nullopt;\n\
     \    return std::pair{from,to};\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TreePathLift.hpp\"\n#include <array>\n#include <cstdint>\n\
-    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\n// Endpoints\
-    \ are ordered along a -> b. A common singleton is returned twice.\ntemplate<class\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathIntersection.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreePathIntersection.hpp.html\n\
+    #include \"TreePathLift.hpp\"\n#include <array>\n#include <cstdint>\n#include\
+    \ <optional>\n#include <utility>\n\nnamespace eez::daily {\n\n// Endpoints are\
+    \ ordered along a -> b. A common singleton is returned twice.\ntemplate<class\
     \ T,class Op>\nstd::optional<std::pair<int,int>> tree_path_intersection(\n   \
     \ const TreePathLift<T,Op>& tree,int a,int b,int c,int d) {\n    const int r=tree.root(a);\n\
     \    if (r!=tree.root(b) || r!=tree.root(c) || r!=tree.root(d)) return std::nullopt;\n\
@@ -107,7 +112,7 @@ data:
   path: daily/tree/TreePathIntersection.hpp
   requiredBy:
   - tests/daily_graph_witnesses.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreePathIntersection.hpp

@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PrefixSum.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass PrefixSum {\n    std::vector<T> prefix_{T{}};\n\
-    \npublic:\n    template<class U>\n    explicit PrefixSum(const std::vector<U>&\
-    \ a) {\n        if (a.size() >= prefix_.max_size()) throw std::length_error(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PrefixSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PrefixSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PrefixSum.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass PrefixSum {\n    std::vector<T>\
+    \ prefix_{T{}};\n\npublic:\n    template<class U>\n    explicit PrefixSum(const\
+    \ std::vector<U>& a) {\n        if (a.size() >= prefix_.max_size()) throw std::length_error(\"\
     PrefixSum too large\");\n        prefix_.reserve(a.size() + 1);\n        for (const\
     \ auto& x : a) {\n            T next = prefix_.back();\n            next += T(x);\n\
     \            prefix_.push_back(next);\n        }\n    }\n\n    std::size_t size()\
@@ -48,18 +50,20 @@ data:
     \        right -= left;\n        return right;\n    }\n};\n\ntemplate<class T>\
     \ PrefixSum(const std::vector<T>&) -> PrefixSum<T>;\ntemplate<class T> PrefixSum2D(const\
     \ std::vector<std::vector<T>>&) -> PrefixSum2D<T>;\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass PrefixSum\
-    \ {\n    std::vector<T> prefix_{T{}};\n\npublic:\n    template<class U>\n    explicit\
-    \ PrefixSum(const std::vector<U>& a) {\n        if (a.size() >= prefix_.max_size())\
-    \ throw std::length_error(\"PrefixSum too large\");\n        prefix_.reserve(a.size()\
-    \ + 1);\n        for (const auto& x : a) {\n            T next = prefix_.back();\n\
-    \            next += T(x);\n            prefix_.push_back(next);\n        }\n\
-    \    }\n\n    std::size_t size() const noexcept { return prefix_.size() - 1; }\n\
-    \    T prefix_sum(std::size_t r) const { return prefix_.at(r); }\n\n    T sum(std::size_t\
-    \ l, std::size_t r) const {\n        if (l > r || r > size()) throw std::out_of_range(\"\
-    PrefixSum range\");\n        T result = prefix_[r];\n        result -= prefix_[l];\n\
-    \        return result;\n    }\n};\n\ntemplate<class T>\nclass PrefixSum2D {\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PrefixSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PrefixSum.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass PrefixSum {\n    std::vector<T>\
+    \ prefix_{T{}};\n\npublic:\n    template<class U>\n    explicit PrefixSum(const\
+    \ std::vector<U>& a) {\n        if (a.size() >= prefix_.max_size()) throw std::length_error(\"\
+    PrefixSum too large\");\n        prefix_.reserve(a.size() + 1);\n        for (const\
+    \ auto& x : a) {\n            T next = prefix_.back();\n            next += T(x);\n\
+    \            prefix_.push_back(next);\n        }\n    }\n\n    std::size_t size()\
+    \ const noexcept { return prefix_.size() - 1; }\n    T prefix_sum(std::size_t\
+    \ r) const { return prefix_.at(r); }\n\n    T sum(std::size_t l, std::size_t r)\
+    \ const {\n        if (l > r || r > size()) throw std::out_of_range(\"PrefixSum\
+    \ range\");\n        T result = prefix_[r];\n        result -= prefix_[l];\n \
+    \       return result;\n    }\n};\n\ntemplate<class T>\nclass PrefixSum2D {\n\
     \    std::size_t h_ = 0, w_ = 0;\n    std::vector<T> prefix_;\n\n    T at(std::size_t\
     \ y, std::size_t x) const { return prefix_[y * (w_ + 1) + x]; }\n\npublic:\n \
     \   template<class U>\n    explicit PrefixSum2D(const std::vector<std::vector<U>>&\
@@ -89,7 +93,7 @@ data:
   path: daily/data-structure/PrefixSum.hpp
   requiredBy:
   - tests/daily_prefix_and_imos.cpp
-  timestamp: '2026-12-19 00:07:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/PrefixSum.hpp

@@ -10,24 +10,27 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/RectangleUnionLatticeIndex.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass RectangleUnionLatticeIndex {\npublic:\n\
-    \    using I=std::int64_t;\n    using U=std::uint64_t;\n    using Point=std::pair<I,I>;\n\
-    \    struct Rectangle { I xl,xr,yl,yr; };\nprivate:\n    using Z=std::size_t;\n\
-    \    struct Node { Z left=0,right=0,cover=0; U length=0; };\n    struct Slab {\
-    \ I xl,xr; Z root; U before,after; };\n    std::vector<I> ys_;\n    std::vector<Node>\
-    \ tree_{Node{}};\n    std::vector<Slab> slabs_;\n\n    static U gap(I hi,I lo)\
-    \ { return U(hi)-U(lo); }\n    static I add(I lo,U offset) {\n        if (lo>=0)\
-    \ return lo+I(offset);\n        const U magnitude=0-U(lo);\n        return offset>=magnitude?I(offset-magnitude):lo+I(offset);\n\
-    \    }\n    Z change(Z v,Z l,Z r,Z a,Z b,bool start) {\n        if (b<=l || r<=a)\
-    \ return v;\n        auto node=tree_[v];\n        if (a<=l && r<=b) {\n      \
-    \      if (start) ++node.cover;\n            else --node.cover; // The corresponding\
-    \ start has the same canonical range.\n        } else {\n            const auto\
-    \ m=l+(r-l)/2;\n            node.left=change(node.left,l,m,a,b,start);\n     \
-    \       node.right=change(node.right,m,r,a,b,start);\n        }\n        node.length=node.cover?gap(ys_[r],ys_[l]):tree_[node.left].length+tree_[node.right].length;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/RectangleUnionLatticeIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RectangleUnionLatticeIndex.hpp
+  bundledCode: "#line 2 \"daily/geometry/RectangleUnionLatticeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/RectangleUnionLatticeIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass RectangleUnionLatticeIndex\
+    \ {\npublic:\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    using\
+    \ Point=std::pair<I,I>;\n    struct Rectangle { I xl,xr,yl,yr; };\nprivate:\n\
+    \    using Z=std::size_t;\n    struct Node { Z left=0,right=0,cover=0; U length=0;\
+    \ };\n    struct Slab { I xl,xr; Z root; U before,after; };\n    std::vector<I>\
+    \ ys_;\n    std::vector<Node> tree_{Node{}};\n    std::vector<Slab> slabs_;\n\n\
+    \    static U gap(I hi,I lo) { return U(hi)-U(lo); }\n    static I add(I lo,U\
+    \ offset) {\n        if (lo>=0) return lo+I(offset);\n        const U magnitude=0-U(lo);\n\
+    \        return offset>=magnitude?I(offset-magnitude):lo+I(offset);\n    }\n \
+    \   Z change(Z v,Z l,Z r,Z a,Z b,bool start) {\n        if (b<=l || r<=a) return\
+    \ v;\n        auto node=tree_[v];\n        if (a<=l && r<=b) {\n            if\
+    \ (start) ++node.cover;\n            else --node.cover; // The corresponding start\
+    \ has the same canonical range.\n        } else {\n            const auto m=l+(r-l)/2;\n\
+    \            node.left=change(node.left,l,m,a,b,start);\n            node.right=change(node.right,m,r,a,b,start);\n\
+    \        }\n        node.length=node.cover?gap(ys_[r],ys_[l]):tree_[node.left].length+tree_[node.right].length;\n\
     \        if (!node.cover && !node.left && !node.right) return 0;\n        tree_.push_back(node);\n\
     \        return tree_.size()-1;\n    }\n    U smaller_y(Z v,Z l,Z r,I y) const\
     \ {\n        if (!v || y<=ys_[l]) return 0;\n        const auto& node=tree_[v];\n\
@@ -73,9 +76,11 @@ data:
     \ Slab& slab){return slab.after<=k;});\n        const auto j=k-s.before,len=tree_[s.root].length;\n\
     \        return Point{add(s.xl,j/len),kth_y(s.root,j%len)};\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass RectangleUnionLatticeIndex\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RectangleUnionLatticeIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/RectangleUnionLatticeIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass RectangleUnionLatticeIndex\
     \ {\npublic:\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    using\
     \ Point=std::pair<I,I>;\n    struct Rectangle { I xl,xr,yl,yr; };\nprivate:\n\
     \    using Z=std::size_t;\n    struct Node { Z left=0,right=0,cover=0; U length=0;\
@@ -140,7 +145,7 @@ data:
   path: daily/geometry/RectangleUnionLatticeIndex.hpp
   requiredBy:
   - tests/daily_rectangle_union_lattice_index.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/RectangleUnionLatticeIndex.hpp

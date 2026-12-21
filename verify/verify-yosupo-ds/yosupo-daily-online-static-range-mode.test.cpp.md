@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeModeIndex.hpp
     title: "\u9759\u7684\u533A\u9593\u6700\u983B\u5024\uFF08\u7167\u4F1A\u306E\u4E8B\
       \u524D\u767B\u9332\u4E0D\u8981\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_range_mode_query
@@ -17,15 +17,15 @@ data:
     - https://judge.yosupo.jp/problem/static_range_mode_query
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_range_mode_query\"\n\
-    #line 2 \"daily/data-structure/RangeModeIndex.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <functional>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T, class Less = std::less<T>>\nclass RangeModeIndex {\n    using\
-    \ S = std::size_t;\n    Less less_;\n    S width_, blocks_;\n    std::vector<T>\
-    \ keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n    std::vector<std::vector<S>>\
-    \ positions_;\n\npublic:\n    struct Result { T value; S frequency; };\n\n   \
-    \ explicit RangeModeIndex(const std::vector<T>& a, Less less = {})\n        :\
-    \ less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
+    #line 2 \"daily/data-structure/RangeModeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModeIndex.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ RangeModeIndex {\n    using S = std::size_t;\n    Less less_;\n    S width_,\
+    \ blocks_;\n    std::vector<T> keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n\
+    \    std::vector<std::vector<S>> positions_;\n\npublic:\n    struct Result { T\
+    \ value; S frequency; };\n\n    explicit RangeModeIndex(const std::vector<T>&\
+    \ a, Less less = {})\n        : less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
     \ double>(a.size())))),\n          blocks_(a.size() / width_), keys_(a), ids_(a.size()),\
     \ occurrence_(a.size()) {\n        std::stable_sort(keys_.begin(), keys_.end(),\
     \ less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\n     \
@@ -84,8 +84,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp
 layout: document

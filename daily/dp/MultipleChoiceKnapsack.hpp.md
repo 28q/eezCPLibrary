@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/MultipleChoiceKnapsack.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct GroupedKnapsackItem { std::size_t\
-    \ weight;std::int64_t value; };\nstruct MultipleChoiceKnapsackResult {\n    std::int64_t\
-    \ value;\n    std::size_t weight;\n    std::vector<std::size_t> item;\n};\n\n\
-    inline std::optional<MultipleChoiceKnapsackResult> multiple_choice_knapsack(\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/MultipleChoiceKnapsack.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MultipleChoiceKnapsack.hpp
+  bundledCode: "#line 2 \"daily/dp/MultipleChoiceKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MultipleChoiceKnapsack.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GroupedKnapsackItem\
+    \ { std::size_t weight;std::int64_t value; };\nstruct MultipleChoiceKnapsackResult\
+    \ {\n    std::int64_t value;\n    std::size_t weight;\n    std::vector<std::size_t>\
+    \ item;\n};\n\ninline std::optional<MultipleChoiceKnapsackResult> multiple_choice_knapsack(\n\
     \    const std::vector<std::vector<GroupedKnapsackItem>>& groups,std::size_t capacity,bool\
     \ exact=false) {\n    using I=std::int64_t;\n    if (capacity==std::numeric_limits<std::size_t>::max())throw\
     \ std::length_error(\"grouped knapsack capacity\");\n    for(const auto& g:groups)if(g.empty())return\
@@ -36,15 +38,16 @@ data:
     \ result{*old[w],w,std::vector<std::size_t>(groups.size())};\n    for(auto i=groups.size();i--;){\n\
     \        const auto j=prev[i][w];\n        result.item[i]=j;w-=groups[i][j].weight;\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct GroupedKnapsackItem { std::size_t weight;std::int64_t value; };\n\
-    struct MultipleChoiceKnapsackResult {\n    std::int64_t value;\n    std::size_t\
-    \ weight;\n    std::vector<std::size_t> item;\n};\n\ninline std::optional<MultipleChoiceKnapsackResult>\
-    \ multiple_choice_knapsack(\n    const std::vector<std::vector<GroupedKnapsackItem>>&\
-    \ groups,std::size_t capacity,bool exact=false) {\n    using I=std::int64_t;\n\
-    \    if (capacity==std::numeric_limits<std::size_t>::max())throw std::length_error(\"\
-    grouped knapsack capacity\");\n    for(const auto& g:groups)if(g.empty())return\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MultipleChoiceKnapsack.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/MultipleChoiceKnapsack.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GroupedKnapsackItem\
+    \ { std::size_t weight;std::int64_t value; };\nstruct MultipleChoiceKnapsackResult\
+    \ {\n    std::int64_t value;\n    std::size_t weight;\n    std::vector<std::size_t>\
+    \ item;\n};\n\ninline std::optional<MultipleChoiceKnapsackResult> multiple_choice_knapsack(\n\
+    \    const std::vector<std::vector<GroupedKnapsackItem>>& groups,std::size_t capacity,bool\
+    \ exact=false) {\n    using I=std::int64_t;\n    if (capacity==std::numeric_limits<std::size_t>::max())throw\
+    \ std::length_error(\"grouped knapsack capacity\");\n    for(const auto& g:groups)if(g.empty())return\
     \ std::nullopt;\n    std::vector<std::optional<I>> old(capacity+1),next(capacity+1);\n\
     \    std::vector<std::vector<std::size_t>> prev(groups.size(),std::vector<std::size_t>(capacity+1));\n\
     \    old[0]=0;\n    const auto add=[](I x,I y){\n        if((y>0&&x>std::numeric_limits<I>::max()-y)||(y<0&&x<std::numeric_limits<I>::min()-y))\n\
@@ -66,7 +69,7 @@ data:
   path: daily/dp/MultipleChoiceKnapsack.hpp
   requiredBy:
   - tests/daily_cluster_and_ranked_assignment.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/MultipleChoiceKnapsack.hpp

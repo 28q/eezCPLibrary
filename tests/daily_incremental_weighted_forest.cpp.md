@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/IncrementalWeightedForest.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct WeightedForestDiameter { int u,v;\
-    \ std::int64_t distance; };\nstruct WeightedForestFarthest { int vertex; std::int64_t\
-    \ distance; };\n\n// Only links between distinct components. Existing edges never\
-    \ change.\nclass IncrementalWeightedForest {\n    using I = std::int64_t;\n  \
-    \  int columns;\n    std::vector<int> component,parent_size,level,up;\n    std::vector<I>\
+  bundledCode: "#line 2 \"daily/tree/IncrementalWeightedForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/IncrementalWeightedForest.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedForestDiameter\
+    \ { int u,v; std::int64_t distance; };\nstruct WeightedForestFarthest { int vertex;\
+    \ std::int64_t distance; };\n\n// Only links between distinct components. Existing\
+    \ edges never change.\nclass IncrementalWeightedForest {\n    using I = std::int64_t;\n\
+    \    int columns;\n    std::vector<int> component,parent_size,level,up;\n    std::vector<I>\
     \ depth,total;\n    std::vector<WeightedForestDiameter> diam;\n    std::vector<std::vector<std::pair<int,I>>>\
     \ adj;\n\n    static std::size_t valid(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
     negative incremental forest size\");\n        return static_cast<std::size_t>(n);\n\
@@ -146,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/daily_incremental_weighted_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_incremental_weighted_forest.cpp

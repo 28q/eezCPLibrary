@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/PrimePolynomial.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u5206\u89E3\u3068\u65E2\u7D04\
       \u6027"
@@ -12,34 +12,34 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/fps/PrimePolynomial.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <optional>\n#include <random>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Runtime prime field.\
-    \ Monic inputs and factors, low coefficients first.\n// Only discovery of equal-degree\
-    \ splits is randomized; verification is exact.\nclass PrimePolynomial {\npublic:\n\
-    \    using Poly = std::vector<int>;\n    struct Factor { Poly factor; int multiplicity;\
-    \ };\n\nprivate:\n    int p_;\n    using I = std::int64_t;\n    static int deg(const\
-    \ Poly& f) { return int(f.size()) - 1; }\n    static void trim(Poly& f) {\n  \
-    \      while (!f.empty() && !f.back()) f.pop_back();\n    }\n    bool valid(const\
-    \ Poly& f) const {\n        return !f.empty() && f.size() <= 4097 && f.back()\
-    \ == 1 &&\n               std::all_of(f.begin(), f.end(), [&](int x){ return 0\
-    \ <= x && x < p_; });\n    }\n    void check(const Poly& f) const {\n        if\
-    \ (f.size() > 4097) throw std::length_error(\"polynomial degree\");\n        if\
-    \ (!valid(f)) throw std::invalid_argument(\"expected a monic prime-field polynomial\"\
-    );\n    }\n    int sub(int x, int y) const { return x < y ? x + (p_ - y) : x -\
-    \ y; }\n    int mul(int x, int y) const { return int(I(x)*y % p_); }\n    Poly\
-    \ monic(Poly f) const {\n        if (f.empty() || f.back() == 1) return f;\n \
-    \       int x = f.back(), scale = 1;\n        for (int k = p_-2; k; k /= 2, x\
-    \ = mul(x,x))\n            if (k & 1) scale = mul(scale,x);\n        for (int&\
-    \ c : f) c = mul(c,scale);\n        return f;\n    }\n    // g is monic and nonzero.\
-    \ The quotient is requested only for exact divisions.\n    Poly divide(Poly a,\
-    \ const Poly& g, bool quotient = false) const {\n        int d = deg(g);\n   \
-    \     if (deg(a) < d) return quotient ? Poly{} : std::move(a);\n        Poly q;\n\
-    \        if (quotient) q.resize(a.size()-d);\n        for (int i = deg(a)-d; i\
-    \ >= 0; --i) {\n            int x = a[i+d];\n            if (quotient) q[i] =\
-    \ x;\n            if (x) for (int j = 0; j < d; ++j)\n                a[i+j] =\
-    \ sub(a[i+j],mul(x,g[j]));\n        }\n        if (quotient) return q;\n     \
-    \   a.resize(d);\n        trim(a);\n        return a;\n    }\n    Poly gcd(Poly\
+  bundledCode: "#line 2 \"fast/fps/PrimePolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/PrimePolynomial.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <optional>\n#include <random>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Runtime prime field. Monic inputs and factors, low coefficients first.\n\
+    // Only discovery of equal-degree splits is randomized; verification is exact.\n\
+    class PrimePolynomial {\npublic:\n    using Poly = std::vector<int>;\n    struct\
+    \ Factor { Poly factor; int multiplicity; };\n\nprivate:\n    int p_;\n    using\
+    \ I = std::int64_t;\n    static int deg(const Poly& f) { return int(f.size())\
+    \ - 1; }\n    static void trim(Poly& f) {\n        while (!f.empty() && !f.back())\
+    \ f.pop_back();\n    }\n    bool valid(const Poly& f) const {\n        return\
+    \ !f.empty() && f.size() <= 4097 && f.back() == 1 &&\n               std::all_of(f.begin(),\
+    \ f.end(), [&](int x){ return 0 <= x && x < p_; });\n    }\n    void check(const\
+    \ Poly& f) const {\n        if (f.size() > 4097) throw std::length_error(\"polynomial\
+    \ degree\");\n        if (!valid(f)) throw std::invalid_argument(\"expected a\
+    \ monic prime-field polynomial\");\n    }\n    int sub(int x, int y) const { return\
+    \ x < y ? x + (p_ - y) : x - y; }\n    int mul(int x, int y) const { return int(I(x)*y\
+    \ % p_); }\n    Poly monic(Poly f) const {\n        if (f.empty() || f.back()\
+    \ == 1) return f;\n        int x = f.back(), scale = 1;\n        for (int k =\
+    \ p_-2; k; k /= 2, x = mul(x,x))\n            if (k & 1) scale = mul(scale,x);\n\
+    \        for (int& c : f) c = mul(c,scale);\n        return f;\n    }\n    //\
+    \ g is monic and nonzero. The quotient is requested only for exact divisions.\n\
+    \    Poly divide(Poly a, const Poly& g, bool quotient = false) const {\n     \
+    \   int d = deg(g);\n        if (deg(a) < d) return quotient ? Poly{} : std::move(a);\n\
+    \        Poly q;\n        if (quotient) q.resize(a.size()-d);\n        for (int\
+    \ i = deg(a)-d; i >= 0; --i) {\n            int x = a[i+d];\n            if (quotient)\
+    \ q[i] = x;\n            if (x) for (int j = 0; j < d; ++j)\n                a[i+j]\
+    \ = sub(a[i+j],mul(x,g[j]));\n        }\n        if (quotient) return q;\n   \
+    \     a.resize(d);\n        trim(a);\n        return a;\n    }\n    Poly gcd(Poly\
     \ f, Poly g) const {\n        g = monic(std::move(g));\n        while (!g.empty())\
     \ {\n            Poly r = divide(std::move(f),g);\n            f = std::move(g);\n\
     \            g = monic(std::move(r));\n        }\n        return monic(std::move(f));\n\
@@ -200,7 +200,7 @@ data:
   isVerificationFile: false
   path: tests/prime_polynomial.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:40:08+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/prime_polynomial.cpp

@@ -11,17 +11,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/CanonicalPersistentArray.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CanonicalPersistentArray.hpp
   bundledCode: "#line 2 \"daily/data-structure/CanonicalPersistentArray.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <map>\n\
-    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Exact hash-free interning of\
-    \ immutable, fixed-coordinate arrays.\ntemplate<class T,class Less = std::less<>>\n\
-    class CanonicalPersistentArray {\npublic:\n    using Index = std::uint64_t;\n\n\
-    private:\n    using Id = std::size_t;\n\npublic:\n    class Version {\n      \
-    \  friend CanonicalPersistentArray;\n        const CanonicalPersistentArray* owner_\
-    \ = nullptr;\n        Id root_ = 0;\n        Version(const CanonicalPersistentArray*\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/CanonicalPersistentArray.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Exact hash-free\
+    \ interning of immutable, fixed-coordinate arrays.\ntemplate<class T,class Less\
+    \ = std::less<>>\nclass CanonicalPersistentArray {\npublic:\n    using Index =\
+    \ std::uint64_t;\n\nprivate:\n    using Id = std::size_t;\n\npublic:\n    class\
+    \ Version {\n        friend CanonicalPersistentArray;\n        const CanonicalPersistentArray*\
+    \ owner_ = nullptr;\n        Id root_ = 0;\n        Version(const CanonicalPersistentArray*\
     \ owner,Id root) : owner_(owner),root_(root) {}\n    public:\n        Version()\
     \ = default;\n        friend bool operator==(const Version&,const Version&) =\
     \ default;\n    };\n    struct MergeResult {\n        std::optional<Version> version;\n\
@@ -90,8 +91,9 @@ data:
     \        return {Version(this,meld(base.root_,left.root_,right.root_,0,n_,l,r)),std::nullopt};\n\
     \    }\n    MergeResult merge(Version base,Version left,Version right) {\n   \
     \     return merge(base,left,right,0,n_);\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CanonicalPersistentArray.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/CanonicalPersistentArray.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Exact hash-free\
     \ interning of immutable, fixed-coordinate arrays.\ntemplate<class T,class Less\
@@ -172,7 +174,7 @@ data:
   path: daily/data-structure/CanonicalPersistentArray.hpp
   requiredBy:
   - tests/daily_canonical_persistent_array.cpp
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/CanonicalPersistentArray.hpp
@@ -207,7 +209,7 @@ title: "\u5185\u5BB9\u306E\u7B49\u4FA1\u5224\u5B9A\u3068\u4E09\u8005\u30DE\u30FC
 
 ## 計算量
 
-$H=O(1+\log(N+1))$ を木の高さ、$M$ を現在までに保存した節点数とする。
+$H=O(\log(N+2))$ を木の高さ、$M$ を現在までに保存した節点数とする。
 版全体の等価判定は $O(1)$。一点取得・区間での最初の相違は $O(H)$。
 一点更新・区間上書き・区間コピーは償却 $O(H\log(M+1))$、追加節点は $O(H)$。空の区間では節点を追加しない。
 

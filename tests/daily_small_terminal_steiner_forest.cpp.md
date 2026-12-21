@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/SmallTerminalSteinerForest.hpp
     title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
       \u30FC\u68EE (SmallTerminalSteinerForest)"
@@ -16,9 +16,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+  bundledCode: "#line 2 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -40,10 +41,10 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
-    \n#include <bit>\n#line 6 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
-    \ <functional>\n#line 8 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
-    \ <optional>\n#include <queue>\n#include <span>\n#line 14 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
+    \n#include <bit>\n#line 7 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
+    \ <functional>\n#line 9 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
+    \ <optional>\n#include <queue>\n#include <span>\n#line 15 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
     \n\nnamespace eez::daily {\nstruct SteinerForestEdge { int u,v; std::uint64_t\
     \ weight; };\nstruct SmallTerminalSteinerForest { std::uint64_t weight; std::vector<std::size_t>\
     \ edges; };\n\ninline std::optional<SmallTerminalSteinerForest> minimum_small_terminal_steiner_forest(\n\
@@ -175,7 +176,7 @@ data:
   isVerificationFile: false
   path: tests/daily_small_terminal_steiner_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_small_terminal_steiner_forest.cpp

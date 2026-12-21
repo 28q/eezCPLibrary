@@ -10,18 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/MinimumTreePathStabbing.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct TreePathStabbing {\n    std::vector<int>\
-    \ vertices;\n    std::vector<std::size_t> disjoint_paths;\n};\n\ninline TreePathStabbing\
-    \ minimum_tree_path_stabbing(int n,std::span<const std::pair<int,int>> edges,\n\
-    \                                                  std::span<const std::pair<int,int>>\
-    \ paths) {\n    using Id=std::size_t;\n    if(n<0 || n==std::numeric_limits<int>::max())\
-    \ throw std::invalid_argument(\"invalid path-stabbing size\");\n    auto check=[&](int\
-    \ u){if(u<0||u>=n)throw std::out_of_range(\"path-stabbing vertex\");};\n    std::vector<std::vector<std::pair<int,Id>>>\
-    \ adj(n);\n    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];check(u);check(v);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/MinimumTreePathStabbing.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/MinimumTreePathStabbing.hpp
+  bundledCode: "#line 2 \"daily/tree/MinimumTreePathStabbing.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/MinimumTreePathStabbing.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreePathStabbing\
+    \ {\n    std::vector<int> vertices;\n    std::vector<std::size_t> disjoint_paths;\n\
+    };\n\ninline TreePathStabbing minimum_tree_path_stabbing(int n,std::span<const\
+    \ std::pair<int,int>> edges,\n                                               \
+    \   std::span<const std::pair<int,int>> paths) {\n    using Id=std::size_t;\n\
+    \    if(n<0 || n==std::numeric_limits<int>::max()) throw std::invalid_argument(\"\
+    invalid path-stabbing size\");\n    auto check=[&](int u){if(u<0||u>=n)throw std::out_of_range(\"\
+    path-stabbing vertex\");};\n    std::vector<std::vector<std::pair<int,Id>>> adj(n);\n\
+    \    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];check(u);check(v);\n\
     \        adj[u].emplace_back(v,i);adj[v].emplace_back(u,i);\n    }\n    std::vector<int>\
     \ root(n,-1),parent(n),depth(n),tin(n),tout(n);\n    std::vector<Id> incoming(n,edges.size());\n\
     \    int timer=0;\n    std::vector<std::pair<int,Id>> stack;\n    for(int s=0;s<n;++s)\
@@ -52,14 +55,16 @@ data:
     \ {\n            result.vertices.push_back(z);result.disjoint_paths.push_back(i);\n\
     \            add(tin[z],1);add(tout[z],-1);\n        }\n    }\n    return result;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct TreePathStabbing {\n    std::vector<int> vertices;\n    std::vector<std::size_t>\
-    \ disjoint_paths;\n};\n\ninline TreePathStabbing minimum_tree_path_stabbing(int\
-    \ n,std::span<const std::pair<int,int>> edges,\n                             \
-    \                     std::span<const std::pair<int,int>> paths) {\n    using\
-    \ Id=std::size_t;\n    if(n<0 || n==std::numeric_limits<int>::max()) throw std::invalid_argument(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/MinimumTreePathStabbing.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/MinimumTreePathStabbing.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreePathStabbing\
+    \ {\n    std::vector<int> vertices;\n    std::vector<std::size_t> disjoint_paths;\n\
+    };\n\ninline TreePathStabbing minimum_tree_path_stabbing(int n,std::span<const\
+    \ std::pair<int,int>> edges,\n                                               \
+    \   std::span<const std::pair<int,int>> paths) {\n    using Id=std::size_t;\n\
+    \    if(n<0 || n==std::numeric_limits<int>::max()) throw std::invalid_argument(\"\
     invalid path-stabbing size\");\n    auto check=[&](int u){if(u<0||u>=n)throw std::out_of_range(\"\
     path-stabbing vertex\");};\n    std::vector<std::vector<std::pair<int,Id>>> adj(n);\n\
     \    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];check(u);check(v);\n\
@@ -98,7 +103,7 @@ data:
   path: daily/tree/MinimumTreePathStabbing.hpp
   requiredBy:
   - tests/daily_rendezvous_and_routing.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/MinimumTreePathStabbing.hpp

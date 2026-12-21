@@ -12,12 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/ForwardJumpSequence.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T,class Op>\nclass ForwardJumpSequence {\n    using Index\
-    \ = std::size_t;\n    struct Shortcut {\n        Index destination,last,steps;\n\
+  bundledCode: "#line 2 \"daily/data-structure/ForwardJumpSequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/ForwardJumpSequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T,class Op>\nclass ForwardJumpSequence\
+    \ {\n    using Index = std::size_t;\n    struct Shortcut {\n        Index destination,last,steps;\n\
     \        T aggregate;\n    };\n\npublic:\n    struct Walk {\n        Index destination,steps;\n\
     \        std::optional<Index> last_source;\n        T aggregate;\n    };\n\n \
     \   ForwardJumpSequence(std::vector<Index> next,std::vector<T> label,Op op,T identity,\n\
@@ -189,7 +188,7 @@ data:
   isVerificationFile: false
   path: tests/daily_forward_jump_sequence.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_forward_jump_sequence.cpp

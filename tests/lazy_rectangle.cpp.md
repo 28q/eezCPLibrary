@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/LazyRectangle.hpp
     title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
   _extendedRequiredBy: []
@@ -11,14 +11,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Online insertion, permanent IDs, closed rectangles.\
-    \ Algebra supplies a\n// commutative monoid with a size-aware action. compose(newer,older)\
-    \ applies\n// older first; applying a tag to the empty set has no effect.\ntemplate<class\
-    \ Algebra,class Coord = std::int64_t>\nclass LazyRectangle {\n    static_assert(std::is_integral_v<Coord>);\n\
+  bundledCode: "#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/LazyRectangle.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online insertion,\
+    \ permanent IDs, closed rectangles. Algebra supplies a\n// commutative monoid\
+    \ with a size-aware action. compose(newer,older) applies\n// older first; applying\
+    \ a tag to the empty set has no effect.\ntemplate<class Algebra,class Coord =\
+    \ std::int64_t>\nclass LazyRectangle {\n    static_assert(std::is_integral_v<Coord>);\n\
     public:\n    using value_type = typename Algebra::value_type;\n    using action_type\
     \ = typename Algebra::action_type;\n    struct Point { Coord x,y; value_type value;\
     \ };\nprivate:\n    using T = value_type;\n    using F = action_type;\n    struct\
@@ -201,7 +201,7 @@ data:
   isVerificationFile: false
   path: tests/lazy_rectangle.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:58:19+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/lazy_rectangle.cpp

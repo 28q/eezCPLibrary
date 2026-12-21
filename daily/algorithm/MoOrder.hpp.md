@@ -10,7 +10,7 @@ data:
     path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
     title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u51FA\u73FE\u983B\u5EA6\
       \u5206\u5E03"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
@@ -40,23 +40,25 @@ data:
     path: tests/daily_partition_and_order.cpp
     title: tests/daily_partition_and_order.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include\
-    \ <cassert>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    inline std::vector<std::size_t> mo_order(int n, std::span<const std::pair<int,int>>\
-    \ ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t> order(ranges.size());\n\
-    \    if (order.empty()) return order;\n    for (auto [l, r] : ranges) {\n    \
-    \    assert(0 <= l && l <= r && r <= n);\n        (void)l; (void)r;\n    }\n \
-    \   std::iota(order.begin(), order.end(), std::size_t{0});\n    const int width\
-    \ = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MoOrder.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
+    \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
+    \ order(ranges.size());\n    if (order.empty()) return order;\n    for (auto [l,\
+    \ r] : ranges) {\n        assert(0 <= l && l <= r && r <= n);\n        (void)l;\
+    \ (void)r;\n    }\n    std::iota(order.begin(), order.end(), std::size_t{0});\n\
+    \    const int width = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
     \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
     \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
     \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
@@ -68,25 +70,27 @@ data:
     \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
     \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cassert>\n#include <cmath>\n\
-    #include <cstddef>\n#include <numeric>\n#include <span>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ninline std::vector<std::size_t>\
-    \ mo_order(int n, std::span<const std::pair<int,int>> ranges) {\n    assert(n\
-    \ >= 0);\n    std::vector<std::size_t> order(ranges.size());\n    if (order.empty())\
-    \ return order;\n    for (auto [l, r] : ranges) {\n        assert(0 <= l && l\
-    \ <= r && r <= n);\n        (void)l; (void)r;\n    }\n    std::iota(order.begin(),\
-    \ order.end(), std::size_t{0});\n    const int width = std::max(1, int(n / std::sqrt(static_cast<long\
-    \ double>(ranges.size()))));\n    std::sort(order.begin(), order.end(), [&](auto\
-    \ a, auto b) {\n        const auto [l, r] = ranges[a];\n        const auto [x,\
-    \ y] = ranges[b];\n        const int block = l / width;\n        if (block !=\
-    \ x / width) return block < x / width;\n        return block % 2 ? r > y : r <\
-    \ y;\n    });\n    return order;\n}\n\ntemplate<class State>\nvoid run_mo(int\
-    \ n, std::span<const std::pair<int,int>> ranges, State& state) {\n    int l =\
-    \ 0, r = 0;\n    for (auto i : mo_order(n, ranges)) {\n        const auto [ql,\
-    \ qr] = ranges[i];\n        while (l > ql) state.add_left(--l);\n        while\
-    \ (r < qr) state.add_right(r++);\n        while (l < ql) state.remove_left(l++);\n\
-    \        while (r > qr) state.remove_right(--r);\n        state.answer(i);\n \
-    \   }\n    while (l < r) state.remove_left(l++);\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MoOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n#include\
+    \ <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n#include\
+    \ <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
+    \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
+    \ order(ranges.size());\n    if (order.empty()) return order;\n    for (auto [l,\
+    \ r] : ranges) {\n        assert(0 <= l && l <= r && r <= n);\n        (void)l;\
+    \ (void)r;\n    }\n    std::iota(order.begin(), order.end(), std::size_t{0});\n\
+    \    const int width = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
+    \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
+    \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
+    \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
+    \        return block % 2 ? r > y : r < y;\n    });\n    return order;\n}\n\n\
+    template<class State>\nvoid run_mo(int n, std::span<const std::pair<int,int>>\
+    \ ranges, State& state) {\n    int l = 0, r = 0;\n    for (auto i : mo_order(n,\
+    \ ranges)) {\n        const auto [ql, qr] = ranges[i];\n        while (l > ql)\
+    \ state.add_left(--l);\n        while (r < qr) state.add_right(r++);\n       \
+    \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
+    \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
+    }\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/algorithm/MoOrder.hpp
@@ -102,8 +106,8 @@ data:
   - tests/daily_allocation_and_retro.cpp
   - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_partition_and_order.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 documentation_of: daily/algorithm/MoOrder.hpp

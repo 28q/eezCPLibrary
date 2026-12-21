@@ -15,13 +15,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/Rational64.hpp\"\n#include <compare>\n#include\
-    \ <concepts>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass Rational64\
-    \ {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    struct Wide {\
-    \ U hi,lo; friend auto operator<=>(Wide,Wide)=default; };\n    static constexpr\
-    \ U sign=U{1}<<63;\n    I n_=0;\n    U d_=1;\n\n    template<std::integral T>\n\
-    \    static constexpr bool neg(T x) {\n        if constexpr (std::signed_integral<T>)\
+  bundledCode: "#line 2 \"daily/math/Rational64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Rational64.hpp.html\n\
+    #include <compare>\n#include <concepts>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\nclass Rational64 {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
+    \    struct Wide { U hi,lo; friend auto operator<=>(Wide,Wide)=default; };\n \
+    \   static constexpr U sign=U{1}<<63;\n    I n_=0;\n    U d_=1;\n\n    template<std::integral\
+    \ T>\n    static constexpr bool neg(T x) {\n        if constexpr (std::signed_integral<T>)\
     \ return x<0;\n        return false;\n    }\n    template<std::integral T>\n \
     \   static constexpr U magnitude(T x) {\n        static_assert(sizeof(T)<=sizeof(U));\n\
     \        const auto u=static_cast<U>(x);\n        return neg(x)?U{0}-u:u;\n  \
@@ -76,8 +76,9 @@ data:
     \ }\n    constexpr Rational64& operator*=(Rational64 other) { return *this=*this*other;\
     \ }\n    constexpr Rational64& operator/=(Rational64 other) { return *this=*this/other;\
     \ }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/fps/PadeApproximant.hpp\"\
-    \n#include <cstddef>\n#line 4 \"daily/fps/PadeApproximant.hpp\"\n#include <optional>\n\
-    #include <span>\n#line 8 \"daily/fps/PadeApproximant.hpp\"\n#include <vector>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/PadeApproximant.hpp.html\n#include\
+    \ <cstddef>\n#line 5 \"daily/fps/PadeApproximant.hpp\"\n#include <optional>\n\
+    #include <span>\n#line 9 \"daily/fps/PadeApproximant.hpp\"\n#include <vector>\n\
     \nnamespace eez::daily {\n\ntemplate<class Field>\nstruct PadeApproximant {\n\
     \    std::vector<Field> numerator,denominator; // Low degree first; zero numerator\
     \ is empty.\n};\n\n// Find normalized Q(0)=1 with deg P<=L, deg Q<=M, and Q*f=P\
@@ -157,7 +158,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rational64.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rational64.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -16,23 +16,27 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PolygonLatticeRows.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonLatticeRows.hpp
+  bundledCode: "#line 2 \"daily/geometry/PolygonLatticeRows.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonLatticeRows.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#line 6 \"daily/geometry/IntegerGeometry.hpp\"\
     \n\nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\n\
     struct IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -52,9 +56,9 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 5 \"daily/geometry/PolygonLatticeRows.hpp\"\
-    \n#include <cstddef>\n#line 7 \"daily/geometry/PolygonLatticeRows.hpp\"\n#include\
-    \ <set>\n#include <span>\n#line 10 \"daily/geometry/PolygonLatticeRows.hpp\"\n\
+    \n} // namespace eez::daily\n#line 6 \"daily/geometry/PolygonLatticeRows.hpp\"\
+    \n#include <cstddef>\n#line 8 \"daily/geometry/PolygonLatticeRows.hpp\"\n#include\
+    \ <set>\n#include <span>\n#line 11 \"daily/geometry/PolygonLatticeRows.hpp\"\n\
     #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct PolygonLatticeRow {\n    std::vector<std::pair<std::int64_t,std::int64_t>>\
     \ intervals; // inclusive\n    std::uint64_t count=0;\n};\n\n// Simple rings with\
@@ -115,23 +119,25 @@ data:
     \                (void)row;\n                append(a,b);\n            }\n   \
     \     }\n        for (const auto& [a,b]:result.intervals) result.count+=static_cast<std::uint64_t>(b-a+1);\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../math/RationalCompare.hpp\"\n#include \"IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <set>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct PolygonLatticeRow {\n  \
-    \  std::vector<std::pair<std::int64_t,std::int64_t>> intervals; // inclusive\n\
-    \    std::uint64_t count=0;\n};\n\n// Simple rings with pairwise disjoint boundaries;\
-    \ filled by the even-odd rule.\ninline std::vector<PolygonLatticeRow>\npolygon_lattice_rows(std::span<const\
-    \ std::vector<IntPoint>> rings,\n                     std::span<const std::int64_t>\
-    \ heights) {\n    using I=std::int64_t;\n    using Id=std::size_t;\n    struct\
-    \ Edge { IntPoint low,high; };\n    struct Event { I y; Id edge; bool enter; };\n\
-    \    std::vector<Edge> edges;\n    std::vector<Event> events;\n    std::vector<std::tuple<I,I,I>>\
-    \ horizontal; // y, left, right; also singleton vertices\n    for (const auto&\
-    \ ring:rings) {\n        if (ring.size()<3) throw std::invalid_argument(\"polygon\
-    \ lattice rows need nondegenerate rings\");\n        for (const auto p:ring)\n\
-    \            if (p.x < -1000000000LL || p.x > 1000000000LL ||\n              \
-    \  p.y < -1000000000LL || p.y > 1000000000LL)\n                throw std::invalid_argument(\"\
-    polygon lattice rows coordinate outside [-1e9,1e9]\");\n        for (Id i=0,j=ring.size()-1;i<ring.size();j=i++)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonLatticeRows.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PolygonLatticeRows.hpp.html\n\
+    #include \"../math/RationalCompare.hpp\"\n#include \"IntegerGeometry.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct PolygonLatticeRow {\n    std::vector<std::pair<std::int64_t,std::int64_t>>\
+    \ intervals; // inclusive\n    std::uint64_t count=0;\n};\n\n// Simple rings with\
+    \ pairwise disjoint boundaries; filled by the even-odd rule.\ninline std::vector<PolygonLatticeRow>\n\
+    polygon_lattice_rows(std::span<const std::vector<IntPoint>> rings,\n         \
+    \            std::span<const std::int64_t> heights) {\n    using I=std::int64_t;\n\
+    \    using Id=std::size_t;\n    struct Edge { IntPoint low,high; };\n    struct\
+    \ Event { I y; Id edge; bool enter; };\n    std::vector<Edge> edges;\n    std::vector<Event>\
+    \ events;\n    std::vector<std::tuple<I,I,I>> horizontal; // y, left, right; also\
+    \ singleton vertices\n    for (const auto& ring:rings) {\n        if (ring.size()<3)\
+    \ throw std::invalid_argument(\"polygon lattice rows need nondegenerate rings\"\
+    );\n        for (const auto p:ring)\n            if (p.x < -1000000000LL || p.x\
+    \ > 1000000000LL ||\n                p.y < -1000000000LL || p.y > 1000000000LL)\n\
+    \                throw std::invalid_argument(\"polygon lattice rows coordinate\
+    \ outside [-1e9,1e9]\");\n        for (Id i=0,j=ring.size()-1;i<ring.size();j=i++)\
     \ {\n            auto a=ring[j],b=ring[i];\n            if (a==b) throw std::invalid_argument(\"\
     polygon lattice rows zero edge\");\n            horizontal.emplace_back(b.y,b.x,b.x);\n\
     \            if (a.y==b.y) horizontal.emplace_back(a.y,std::min(a.x,b.x),std::max(a.x,b.x));\n\
@@ -184,7 +190,7 @@ data:
   path: daily/geometry/PolygonLatticeRows.hpp
   requiredBy:
   - tests/daily_polygon_lattice_rows.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PolygonLatticeRows.hpp
@@ -225,4 +231,4 @@ int main() {
 水平辺と頂点の境界点を併合する。
 
 全辺数 $N$、問い合わせ数 $Q$、異なる問い合わせ行で処理する交点・境界情報の総数 $K$、返す区間数の合計 $R$ に対して、
-時間 $O((N+Q)\log(N+Q+1)+K+R)$、領域 $O(N+Q+R)$。整数演算は固定幅。
+時間 $O((N+Q)\log(N+Q)+K+R)$、領域 $O(N+Q+R)$。整数演算は固定幅。

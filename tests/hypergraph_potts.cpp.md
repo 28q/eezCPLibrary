@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/convolution/SetPartitions.hpp
     title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/HypergraphPotts.hpp
     title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
   _extendedRequiredBy: []
@@ -14,8 +14,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/HypergraphPotts.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/HypergraphPotts.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/HypergraphPotts.hpp.html\n\
+    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
     \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
@@ -222,7 +222,7 @@ data:
   isVerificationFile: false
   path: tests/hypergraph_potts.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:50:41+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/hypergraph_potts.cpp

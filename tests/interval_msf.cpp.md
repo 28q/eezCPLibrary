@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/IntervalMSF.hpp
     title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
   _extendedRequiredBy: []
@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/IntervalMSF.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/IntervalMSF.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::interval_msf\
     \ {\nstruct Edge { int u, v; long long weight; int l, r; };\nstruct Snapshot {\
@@ -167,7 +167,7 @@ data:
   isVerificationFile: false
   path: tests/interval_msf.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:48:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/interval_msf.cpp

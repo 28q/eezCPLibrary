@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -17,8 +17,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DAGMaximumWeightAntichain.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGMaximumWeightAntichain.hpp
+  bundledCode: "#line 2 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGMaximumWeightAntichain.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -74,7 +77,7 @@ data:
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
     \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"\
-    daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #line 5 \"daily/graph/TopologicalSort.hpp\"\n#include <functional>\n#line 8 \"\
     daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily {\nstruct TopologicalOrder\
     \ {\n    std::vector<int> order, cycle; // cycle omits the repeated closing vertex\n\
@@ -99,10 +102,10 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\
-    \n#include <cstdint>\n#line 7 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n\
-    #include <span>\n#line 9 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n#include\
-    \ <utility>\n#line 11 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n\nnamespace\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\
+    \n#include <cstdint>\n#line 8 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n\
+    #include <span>\n#line 10 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n#include\
+    \ <utility>\n#line 12 \"daily/graph/DAGMaximumWeightAntichain.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct DAGMaximumWeightAntichain { std::int64_t weight; std::vector<int>\
     \ vertices; };\n\n// Comparability is strict reachability in the input DAG, not\
     \ just adjacency.\ninline DAGMaximumWeightAntichain maximum_weight_dag_antichain(\n\
@@ -126,14 +129,15 @@ data:
     \ && from_source[v] && !from_source[n+v]) {\n        result.vertices.push_back(v);result.weight+=weight[v];\n\
     \    }\n    if(result.weight!=total-cut) throw std::logic_error(\"weighted antichain\
     \ cut invariant\");\n    return result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"MaxFlow.hpp\"\n#include \"TopologicalSort.hpp\"\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct DAGMaximumWeightAntichain { std::int64_t weight; std::vector<int> vertices;\
-    \ };\n\n// Comparability is strict reachability in the input DAG, not just adjacency.\n\
-    inline DAGMaximumWeightAntichain maximum_weight_dag_antichain(\n    std::span<const\
-    \ std::int64_t> weight,std::span<const std::pair<int,int>> edges) {\n    using\
-    \ I=std::int64_t;\n    if(weight.size()>static_cast<std::size_t>((std::numeric_limits<int>::max()-2)/2))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGMaximumWeightAntichain.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGMaximumWeightAntichain.hpp.html\n\
+    #include \"MaxFlow.hpp\"\n#include \"TopologicalSort.hpp\"\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct DAGMaximumWeightAntichain\
+    \ { std::int64_t weight; std::vector<int> vertices; };\n\n// Comparability is\
+    \ strict reachability in the input DAG, not just adjacency.\ninline DAGMaximumWeightAntichain\
+    \ maximum_weight_dag_antichain(\n    std::span<const std::int64_t> weight,std::span<const\
+    \ std::pair<int,int>> edges) {\n    using I=std::int64_t;\n    if(weight.size()>static_cast<std::size_t>((std::numeric_limits<int>::max()-2)/2))\n\
     \        throw std::length_error(\"weighted antichain graph size\");\n    const\
     \ int n=static_cast<int>(weight.size()),s=2*n,t=s+1;\n    I total=0;\n    for(I\
     \ w:weight) if(w>0) {\n        if(w>std::numeric_limits<I>::max()-total) throw\
@@ -159,7 +163,7 @@ data:
   path: daily/graph/DAGMaximumWeightAntichain.hpp
   requiredBy:
   - tests/daily_dag_maximum_weight_antichain.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DAGMaximumWeightAntichain.hpp

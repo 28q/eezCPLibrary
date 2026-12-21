@@ -10,19 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PosetZetaPlan.hpp\"\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass PosetZetaPlan {\n    using I=std::size_t;\n\
-    \    using U=std::uint64_t;\n    std::vector<std::vector<U>> later_;\n\n    template<class\
-    \ Visit>\n    void for_each_successor(I i,Visit&& visit) const {\n        for(I\
-    \ k=0;k<later_[i].size();++k)\n            for(auto w=later_[i][k];w;w&=w-1) visit(64*k+std::countr_zero(w));\n\
-    \    }\n\n    template<class T>\n    std::vector<T> copy(std::span<const T> f)\
-    \ const {\n        if(f.size()!=later_.size()) throw std::invalid_argument(\"\
-    poset value table length mismatch\");\n        return {f.begin(),f.end()};\n \
-    \   }\n\npublic:\n    // Input is topologically numbered; edges i -> j require\
-    \ i < j.\n    explicit PosetZetaPlan(const std::vector<std::vector<I>>& edges)\n\
-    \        : later_(edges.size(),std::vector<U>(edges.size()/64+(edges.size()%64!=0)))\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PosetZetaPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PosetZetaPlan.hpp
+  bundledCode: "#line 2 \"daily/math/PosetZetaPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PosetZetaPlan.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PosetZetaPlan\
+    \ {\n    using I=std::size_t;\n    using U=std::uint64_t;\n    std::vector<std::vector<U>>\
+    \ later_;\n\n    template<class Visit>\n    void for_each_successor(I i,Visit&&\
+    \ visit) const {\n        for(I k=0;k<later_[i].size();++k)\n            for(auto\
+    \ w=later_[i][k];w;w&=w-1) visit(64*k+std::countr_zero(w));\n    }\n\n    template<class\
+    \ T>\n    std::vector<T> copy(std::span<const T> f) const {\n        if(f.size()!=later_.size())\
+    \ throw std::invalid_argument(\"poset value table length mismatch\");\n      \
+    \  return {f.begin(),f.end()};\n    }\n\npublic:\n    // Input is topologically\
+    \ numbered; edges i -> j require i < j.\n    explicit PosetZetaPlan(const std::vector<std::vector<I>>&\
+    \ edges)\n        : later_(edges.size(),std::vector<U>(edges.size()/64+(edges.size()%64!=0)))\
     \ {\n        const auto n=edges.size();\n        for(auto i=n;i-- >0;) for(auto\
     \ j:edges[i]) {\n            if(j<=i || j>=n) throw std::invalid_argument(\"poset\
     \ edges must be topologically ordered\");\n            later_[i][j/64]|=U{1}<<(j%64);\n\
@@ -43,18 +45,19 @@ data:
     \ out=copy(f);\n        for(auto i=out.size();i-- >0;)\n            for_each_successor(i,[&](I\
     \ j){ out[i]=out[i]-out[j]; });\n        return out;\n    }\n};\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    class PosetZetaPlan {\n    using I=std::size_t;\n    using U=std::uint64_t;\n\
-    \    std::vector<std::vector<U>> later_;\n\n    template<class Visit>\n    void\
-    \ for_each_successor(I i,Visit&& visit) const {\n        for(I k=0;k<later_[i].size();++k)\n\
-    \            for(auto w=later_[i][k];w;w&=w-1) visit(64*k+std::countr_zero(w));\n\
-    \    }\n\n    template<class T>\n    std::vector<T> copy(std::span<const T> f)\
-    \ const {\n        if(f.size()!=later_.size()) throw std::invalid_argument(\"\
-    poset value table length mismatch\");\n        return {f.begin(),f.end()};\n \
-    \   }\n\npublic:\n    // Input is topologically numbered; edges i -> j require\
-    \ i < j.\n    explicit PosetZetaPlan(const std::vector<std::vector<I>>& edges)\n\
-    \        : later_(edges.size(),std::vector<U>(edges.size()/64+(edges.size()%64!=0)))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PosetZetaPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PosetZetaPlan.hpp.html\n#include\
+    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass PosetZetaPlan {\n    using\
+    \ I=std::size_t;\n    using U=std::uint64_t;\n    std::vector<std::vector<U>>\
+    \ later_;\n\n    template<class Visit>\n    void for_each_successor(I i,Visit&&\
+    \ visit) const {\n        for(I k=0;k<later_[i].size();++k)\n            for(auto\
+    \ w=later_[i][k];w;w&=w-1) visit(64*k+std::countr_zero(w));\n    }\n\n    template<class\
+    \ T>\n    std::vector<T> copy(std::span<const T> f) const {\n        if(f.size()!=later_.size())\
+    \ throw std::invalid_argument(\"poset value table length mismatch\");\n      \
+    \  return {f.begin(),f.end()};\n    }\n\npublic:\n    // Input is topologically\
+    \ numbered; edges i -> j require i < j.\n    explicit PosetZetaPlan(const std::vector<std::vector<I>>&\
+    \ edges)\n        : later_(edges.size(),std::vector<U>(edges.size()/64+(edges.size()%64!=0)))\
     \ {\n        const auto n=edges.size();\n        for(auto i=n;i-- >0;) for(auto\
     \ j:edges[i]) {\n            if(j<=i || j>=n) throw std::invalid_argument(\"poset\
     \ edges must be topologically ordered\");\n            later_[i][j/64]|=U{1}<<(j%64);\n\
@@ -80,7 +83,7 @@ data:
   path: daily/math/PosetZetaPlan.hpp
   requiredBy:
   - tests/daily_poset_codes_and_cholesky.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/PosetZetaPlan.hpp

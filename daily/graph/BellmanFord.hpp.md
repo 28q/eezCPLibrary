@@ -23,8 +23,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BellmanFord.hpp
+  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -65,7 +66,8 @@ data:
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
     \      }\n    return res;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BellmanFord.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -115,7 +117,7 @@ data:
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:15:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BellmanFord.hpp

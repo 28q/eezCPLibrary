@@ -6,68 +6,69 @@ data:
     path: tests/range_linear_min.cpp
     title: tests/range_linear_min.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
     title: verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/data-structure/RangeLinearMin.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::fast {\n\n// Add a*i+b to a half-open interval,\
-    \ or assign one position.\n// Find the leftmost minimum of value[i]+slope*i in\
-    \ any interval.\nclass RangeLinearMin {\npublic:\n    using Wide = __int128_t;\n\
-    \    struct Answer { Wide value; int index; };\n\nprivate:\n    // Every inner\
-    \ node stores only the endpoints of the lower bridge\n    // between its two children.\
-    \ The left child follows it in preorder.\n    struct Node {\n        Wide yl =\
-    \ 0, yr = 0, lazy_a = 0, lazy_b = 0;\n        int xl = 0, xr = 0, right = -1;\n\
-    \    };\n    struct Cursor { int id; Wide a = 0, b = 0; };\n    struct Sample\
-    \ { Wide rise, height; int run; };\n    std::vector<Node> tree_;\n    int n_;\n\
-    \    Wide budget_;\n\n    static Wide magnitude(Wide x) { return x < 0 ? -x :\
-    \ x; }\n    void check(int l,int r) const {\n        if (l < 0 || l > r || r >\
-    \ n_) throw std::out_of_range(\"interval\");\n    }\n    Cursor below(Cursor c,bool\
-    \ right) const {\n        const auto& p = tree_[c.id];\n        return {right\
-    \ ? p.right : c.id+1,c.a+p.lazy_a,c.b+p.lazy_b};\n    }\n    Wide left_y(Cursor\
-    \ c) const {\n        const auto& p = tree_[c.id];\n        return p.yl+c.a*p.xl+c.b;\n\
-    \    }\n    Sample sample(Cursor c,int split) const {\n        const auto& p =\
-    \ tree_[c.id];\n        const int d = p.xr-p.xl;\n        const Wide h = p.yr-p.yl+c.a*d;\n\
-    \        // At slope k=h/d its two endpoints both minimize y-k*x.\n        //\
-    \ Height is d times the supporting line's value at split.\n        return {h,left_y(c)*d+h*(split-p.xl),d};\n\
-    \    }\n    Wide at_leaf(Cursor c,const Sample& s,int split) const {\n       \
-    \ return left_y(c)*s.run+s.rise*(split-tree_[c.id].xl);\n    }\n    void bridge(int\
-    \ id,int split) {\n        auto& p = tree_[id];\n        Cursor l{id+1}, r{p.right};\n\
-    \        // At x=split, F(k)=min_j(y[j]+k*(split-j)) is strictly\n        // increasing\
-    \ on the left and nonincreasing on the right.\n        // Find their unique crossing,\
-    \ dropping one half at each step.\n        for (;;) {\n            const bool\
-    \ a = tree_[l.id].right < 0, b = tree_[r.id].right < 0;\n            if (a &&\
-    \ b) break;\n            if (a) {\n                auto y = sample(r,split);\n\
-    \                r = below(r,at_leaf(l,y,split) < y.height);\n            } else\
-    \ if (b) {\n                auto x = sample(l,split);\n                l = below(l,x.height\
-    \ < at_leaf(r,x,split));\n            } else {\n                auto x = sample(l,split),\
-    \ y = sample(r,split);\n                bool larger_slope = x.rise*y.run >= y.rise*x.run;\n\
-    \                bool lower_height = x.height*y.run < y.height*x.run;\n      \
-    \          if (larger_slope != lower_height) l = below(l,lower_height);\n    \
-    \            else r = below(r,lower_height);\n            }\n        }\n     \
-    \   p.xl = tree_[l.id].xl;\n        p.xr = tree_[r.id].xl;\n        p.yl = left_y(l);\n\
-    \        p.yr = left_y(r);\n    }\n    void build(int id,int l,int r,const std::vector<long\
-    \ long>& a) {\n        auto& p = tree_[id];\n        if (r-l == 1) {\n       \
-    \     p.xl = p.xr = l;\n            p.yl = p.yr = a[l];\n            return;\n\
-    \        }\n        int m = l+(r-l)/2;\n        p.right = id+2*(m-l);\n      \
-    \  build(id+1,l,m,a);\n        build(p.right,m,r,a);\n        bridge(id,m);\n\
-    \    }\n    void apply(int id,Wide a,Wide b) {\n        Node& p = tree_[id];\n\
-    \        p.yl += a*p.xl+b;\n        p.yr += a*p.xr+b;\n        if (p.right >=\
-    \ 0) {\n            p.lazy_a += a;\n            p.lazy_b += b;\n        }\n  \
-    \  }\n    void edit(int id,int l,int r,int lo,int hi,Wide a,Wide b,bool overwrite)\
-    \ {\n        Node& p = tree_[id];\n        if (lo <= l && r <= hi) {\n       \
-    \     if (overwrite) p.yl = p.yr = b;\n            else apply(id,a,b);\n     \
-    \       return;\n        }\n        int m = l+(r-l)/2;\n        if (p.lazy_a ||\
-    \ p.lazy_b) {\n            apply(id+1,p.lazy_a,p.lazy_b);\n            apply(p.right,p.lazy_a,p.lazy_b);\n\
-    \            p.lazy_a = p.lazy_b = 0;\n        }\n        if (lo < m) edit(id+1,l,m,lo,hi,a,b,overwrite);\n\
-    \        if (hi > m) edit(p.right,m,r,lo,hi,a,b,overwrite);\n        bridge(id,m);\n\
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/RangeLinearMin.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/RangeLinearMin.hpp
+  bundledCode: "#line 2 \"fast/data-structure/RangeLinearMin.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/RangeLinearMin.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Add a*i+b to a half-open interval, or assign one position.\n// Find\
+    \ the leftmost minimum of value[i]+slope*i in any interval.\nclass RangeLinearMin\
+    \ {\npublic:\n    using Wide = __int128_t;\n    struct Answer { Wide value; int\
+    \ index; };\n\nprivate:\n    // Every inner node stores only the endpoints of\
+    \ the lower bridge\n    // between its two children. The left child follows it\
+    \ in preorder.\n    struct Node {\n        Wide yl = 0, yr = 0, lazy_a = 0, lazy_b\
+    \ = 0;\n        int xl = 0, xr = 0, right = -1;\n    };\n    struct Cursor { int\
+    \ id; Wide a = 0, b = 0; };\n    struct Sample { Wide rise, height; int run; };\n\
+    \    std::vector<Node> tree_;\n    int n_;\n    Wide budget_;\n\n    static Wide\
+    \ magnitude(Wide x) { return x < 0 ? -x : x; }\n    void check(int l,int r) const\
+    \ {\n        if (l < 0 || l > r || r > n_) throw std::out_of_range(\"interval\"\
+    );\n    }\n    Cursor below(Cursor c,bool right) const {\n        const auto&\
+    \ p = tree_[c.id];\n        return {right ? p.right : c.id+1,c.a+p.lazy_a,c.b+p.lazy_b};\n\
+    \    }\n    Wide left_y(Cursor c) const {\n        const auto& p = tree_[c.id];\n\
+    \        return p.yl+c.a*p.xl+c.b;\n    }\n    Sample sample(Cursor c,int split)\
+    \ const {\n        const auto& p = tree_[c.id];\n        const int d = p.xr-p.xl;\n\
+    \        const Wide h = p.yr-p.yl+c.a*d;\n        // At slope k=h/d its two endpoints\
+    \ both minimize y-k*x.\n        // Height is d times the supporting line's value\
+    \ at split.\n        return {h,left_y(c)*d+h*(split-p.xl),d};\n    }\n    Wide\
+    \ at_leaf(Cursor c,const Sample& s,int split) const {\n        return left_y(c)*s.run+s.rise*(split-tree_[c.id].xl);\n\
+    \    }\n    void bridge(int id,int split) {\n        auto& p = tree_[id];\n  \
+    \      Cursor l{id+1}, r{p.right};\n        // At x=split, F(k)=min_j(y[j]+k*(split-j))\
+    \ is strictly\n        // increasing on the left and nonincreasing on the right.\n\
+    \        // Find their unique crossing, dropping one half at each step.\n    \
+    \    for (;;) {\n            const bool a = tree_[l.id].right < 0, b = tree_[r.id].right\
+    \ < 0;\n            if (a && b) break;\n            if (a) {\n               \
+    \ auto y = sample(r,split);\n                r = below(r,at_leaf(l,y,split) <\
+    \ y.height);\n            } else if (b) {\n                auto x = sample(l,split);\n\
+    \                l = below(l,x.height < at_leaf(r,x,split));\n            } else\
+    \ {\n                auto x = sample(l,split), y = sample(r,split);\n        \
+    \        bool larger_slope = x.rise*y.run >= y.rise*x.run;\n                bool\
+    \ lower_height = x.height*y.run < y.height*x.run;\n                if (larger_slope\
+    \ != lower_height) l = below(l,lower_height);\n                else r = below(r,lower_height);\n\
+    \            }\n        }\n        p.xl = tree_[l.id].xl;\n        p.xr = tree_[r.id].xl;\n\
+    \        p.yl = left_y(l);\n        p.yr = left_y(r);\n    }\n    void build(int\
+    \ id,int l,int r,const std::vector<long long>& a) {\n        auto& p = tree_[id];\n\
+    \        if (r-l == 1) {\n            p.xl = p.xr = l;\n            p.yl = p.yr\
+    \ = a[l];\n            return;\n        }\n        int m = l+(r-l)/2;\n      \
+    \  p.right = id+2*(m-l);\n        build(id+1,l,m,a);\n        build(p.right,m,r,a);\n\
+    \        bridge(id,m);\n    }\n    void apply(int id,Wide a,Wide b) {\n      \
+    \  Node& p = tree_[id];\n        p.yl += a*p.xl+b;\n        p.yr += a*p.xr+b;\n\
+    \        if (p.right >= 0) {\n            p.lazy_a += a;\n            p.lazy_b\
+    \ += b;\n        }\n    }\n    void edit(int id,int l,int r,int lo,int hi,Wide\
+    \ a,Wide b,bool overwrite) {\n        Node& p = tree_[id];\n        if (lo <=\
+    \ l && r <= hi) {\n            if (overwrite) p.yl = p.yr = b;\n            else\
+    \ apply(id,a,b);\n            return;\n        }\n        int m = l+(r-l)/2;\n\
+    \        if (p.lazy_a || p.lazy_b) {\n            apply(id+1,p.lazy_a,p.lazy_b);\n\
+    \            apply(p.right,p.lazy_a,p.lazy_b);\n            p.lazy_a = p.lazy_b\
+    \ = 0;\n        }\n        if (lo < m) edit(id+1,l,m,lo,hi,a,b,overwrite);\n \
+    \       if (hi > m) edit(p.right,m,r,lo,hi,a,b,overwrite);\n        bridge(id,m);\n\
     \    }\n    Answer query(Cursor c,int l,int r,int lo,int hi,Wide slope) const\
     \ {\n        if (lo <= l && r <= hi) {\n            while (tree_[c.id].right >=\
     \ 0) {\n                const auto& p = tree_[c.id];\n                c = below(c,p.yr-p.yl+(slope+c.a)*(p.xr-p.xl)\
@@ -92,24 +93,25 @@ data:
     \    }\n    std::optional<Answer> minimum(int l,int r,long long slope = 0) const\
     \ {\n        check(l,r);\n        if (l == r) return std::nullopt;\n        return\
     \ query({0},0,n_,l,r,slope);\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\
-    \n// Add a*i+b to a half-open interval, or assign one position.\n// Find the leftmost\
-    \ minimum of value[i]+slope*i in any interval.\nclass RangeLinearMin {\npublic:\n\
-    \    using Wide = __int128_t;\n    struct Answer { Wide value; int index; };\n\
-    \nprivate:\n    // Every inner node stores only the endpoints of the lower bridge\n\
-    \    // between its two children. The left child follows it in preorder.\n   \
-    \ struct Node {\n        Wide yl = 0, yr = 0, lazy_a = 0, lazy_b = 0;\n      \
-    \  int xl = 0, xr = 0, right = -1;\n    };\n    struct Cursor { int id; Wide a\
-    \ = 0, b = 0; };\n    struct Sample { Wide rise, height; int run; };\n    std::vector<Node>\
-    \ tree_;\n    int n_;\n    Wide budget_;\n\n    static Wide magnitude(Wide x)\
-    \ { return x < 0 ? -x : x; }\n    void check(int l,int r) const {\n        if\
-    \ (l < 0 || l > r || r > n_) throw std::out_of_range(\"interval\");\n    }\n \
-    \   Cursor below(Cursor c,bool right) const {\n        const auto& p = tree_[c.id];\n\
-    \        return {right ? p.right : c.id+1,c.a+p.lazy_a,c.b+p.lazy_b};\n    }\n\
-    \    Wide left_y(Cursor c) const {\n        const auto& p = tree_[c.id];\n   \
-    \     return p.yl+c.a*p.xl+c.b;\n    }\n    Sample sample(Cursor c,int split)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/RangeLinearMin.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/RangeLinearMin.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Add a*i+b to a half-open interval, or assign one position.\n// Find\
+    \ the leftmost minimum of value[i]+slope*i in any interval.\nclass RangeLinearMin\
+    \ {\npublic:\n    using Wide = __int128_t;\n    struct Answer { Wide value; int\
+    \ index; };\n\nprivate:\n    // Every inner node stores only the endpoints of\
+    \ the lower bridge\n    // between its two children. The left child follows it\
+    \ in preorder.\n    struct Node {\n        Wide yl = 0, yr = 0, lazy_a = 0, lazy_b\
+    \ = 0;\n        int xl = 0, xr = 0, right = -1;\n    };\n    struct Cursor { int\
+    \ id; Wide a = 0, b = 0; };\n    struct Sample { Wide rise, height; int run; };\n\
+    \    std::vector<Node> tree_;\n    int n_;\n    Wide budget_;\n\n    static Wide\
+    \ magnitude(Wide x) { return x < 0 ? -x : x; }\n    void check(int l,int r) const\
+    \ {\n        if (l < 0 || l > r || r > n_) throw std::out_of_range(\"interval\"\
+    );\n    }\n    Cursor below(Cursor c,bool right) const {\n        const auto&\
+    \ p = tree_[c.id];\n        return {right ? p.right : c.id+1,c.a+p.lazy_a,c.b+p.lazy_b};\n\
+    \    }\n    Wide left_y(Cursor c) const {\n        const auto& p = tree_[c.id];\n\
+    \        return p.yl+c.a*p.xl+c.b;\n    }\n    Sample sample(Cursor c,int split)\
     \ const {\n        const auto& p = tree_[c.id];\n        const int d = p.xr-p.xl;\n\
     \        const Wide h = p.yr-p.yl+c.a*d;\n        // At slope k=h/d its two endpoints\
     \ both minimize y-k*x.\n        // Height is d times the supporting line's value\
@@ -174,8 +176,8 @@ data:
   path: fast/data-structure/RangeLinearMin.hpp
   requiredBy:
   - tests/range_linear_min.cpp
-  timestamp: '2026-12-16 01:59:10+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-range-linear-add-range-min.test.cpp
 documentation_of: fast/data-structure/RangeLinearMin.hpp

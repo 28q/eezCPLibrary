@@ -15,7 +15,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"tests/lattice.cpp\"\n#include <chrono>\n#include <iostream>\n\
-    #line 2 \"fast/geometry/lattice.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"fast/geometry/lattice.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html\n\
     // C++20, GCC/Clang. All entry points are in namespace lattice.\n// Totals on\
     \ [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D),\
     \ quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.\n// Closed box: count_points(region,box),\
@@ -634,22 +634,23 @@ data:
     \ || !lin.units || lin.complement)\n        throw std::invalid_argument(\"expected\
     \ intersection of half-planes\");\n    return lin.solve<false>().count;\n}\n}\n\
     using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n#line 2\
-    \ \"geometry/lattice.hpp\"\n// Compatibility include. New code should include\
-    \ \"fast/geometry/lattice.hpp\" directly.\n#line 5 \"tests/lattice.cpp\"\n#include\
-    \ <cassert>\n#include <random>\n#line 8 \"tests/lattice.cpp\"\n\nusing namespace\
-    \ lattice;\n\ntemplate<class Test>\nSums brute(Box b, const Test& yes) {\n   \
-    \ Sums s;\n    for (ll x=b.xl; x<=b.xr; ++x)\n        for (ll y=b.yl; y<=b.yr;\
-    \ ++y)\n            if (yes(x,y)) s += {1,x,y};\n    return s;\n}\n\nvoid verify(const\
-    \ Region& f, Box b, const Sums& want, Engine engine=Engine::automatic) {\n   \
-    \ auto got = sum_points(f,b,engine);\n    assert(got.count==want.count && got.sum_x==want.sum_x\
-    \ && got.sum_y==want.sum_y);\n    assert(count_points(f,b,engine)==want.count);\n\
-    }\n\nint main() {\n    const auto x=X(), y=Y();\n    Box b{-13,13,-14,14};\n \
-    \   const auto disk=sq(x)+sq(y)<=81;\n    const auto ellipse=4*sq(x-1)+9*sq(y+2)<=144;\n\
-    \    const auto parabola=y<=sq(x-2)-4;\n    const auto hyperbola=sq(y)-sq(x)>=4;\n\
-    \    const auto f=(disk && !ellipse) || (parabola ^ hyperbola);\n    auto expected=brute(b,[](ll\
-    \ i,ll j) {\n        const bool d=i*i+j*j<=81, e=4*(i-1)*(i-1)+9*(j+2)*(j+2)<=144;\n\
-    \        const bool p=j<=(i-2)*(i-2)-4, h=j*j-i*i>=4;\n        return (d && !e)\
-    \ || (p!=h);\n    });\n    for (auto engine:{Engine::automatic,Engine::curves,Engine::columns})\
+    \ \"geometry/lattice.hpp\"\n// https://28q.github.io/eezCPLibrary/geometry/lattice.hpp.html\n\
+    // Compatibility include. New code should include \"fast/geometry/lattice.hpp\"\
+    \ directly.\n#line 5 \"tests/lattice.cpp\"\n#include <cassert>\n#include <random>\n\
+    #line 8 \"tests/lattice.cpp\"\n\nusing namespace lattice;\n\ntemplate<class Test>\n\
+    Sums brute(Box b, const Test& yes) {\n    Sums s;\n    for (ll x=b.xl; x<=b.xr;\
+    \ ++x)\n        for (ll y=b.yl; y<=b.yr; ++y)\n            if (yes(x,y)) s +=\
+    \ {1,x,y};\n    return s;\n}\n\nvoid verify(const Region& f, Box b, const Sums&\
+    \ want, Engine engine=Engine::automatic) {\n    auto got = sum_points(f,b,engine);\n\
+    \    assert(got.count==want.count && got.sum_x==want.sum_x && got.sum_y==want.sum_y);\n\
+    \    assert(count_points(f,b,engine)==want.count);\n}\n\nint main() {\n    const\
+    \ auto x=X(), y=Y();\n    Box b{-13,13,-14,14};\n    const auto disk=sq(x)+sq(y)<=81;\n\
+    \    const auto ellipse=4*sq(x-1)+9*sq(y+2)<=144;\n    const auto parabola=y<=sq(x-2)-4;\n\
+    \    const auto hyperbola=sq(y)-sq(x)>=4;\n    const auto f=(disk && !ellipse)\
+    \ || (parabola ^ hyperbola);\n    auto expected=brute(b,[](ll i,ll j) {\n    \
+    \    const bool d=i*i+j*j<=81, e=4*(i-1)*(i-1)+9*(j+2)*(j+2)<=144;\n        const\
+    \ bool p=j<=(i-2)*(i-2)-4, h=j*j-i*i>=4;\n        return (d && !e) || (p!=h);\n\
+    \    });\n    for (auto engine:{Engine::automatic,Engine::curves,Engine::columns})\
     \ verify(f,b,expected,engine);\n\n    const auto quotient=(x+2)/(x-1);\n    const\
     \ auto rational=(y<=quotient) && (y>=rat(-3,2));\n    verify(rational,b,brute(b,[](ll\
     \ i,ll j) {\n        return i!=1 && (i>1 ? j*(i-1)<=i+2 : j*(i-1)>=i+2) && 2*j>=-3;\n\
@@ -903,7 +904,7 @@ data:
   isVerificationFile: false
   path: tests/lattice.cpp
   requiredBy: []
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/lattice.cpp

@@ -6,22 +6,24 @@ data:
     path: tests/daily_lehmer_prime_counter.cpp
     title: tests/daily_lehmer_prime_counter.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp
     title: verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/LehmerPrimeCounter.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <unordered_map>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n    using P=std::uint32_t;\n\
-    \    static constexpr std::size_t phi_width=32768, phi_rows=64;\n    static constexpr\
-    \ std::array<U,7> period{1,2,6,30,210,2310,30030};\n    U max_;\n    std::size_t\
-    \ cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n    std::unordered_map<U,U>\
-    \ memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/LehmerPrimeCounter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/LehmerPrimeCounter.hpp
+  bundledCode: "#line 2 \"daily/math/LehmerPrimeCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/LehmerPrimeCounter.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n\
+    \    using P=std::uint32_t;\n    static constexpr std::size_t phi_width=32768,\
+    \ phi_rows=64;\n    static constexpr std::array<U,7> period{1,2,6,30,210,2310,30030};\n\
+    \    U max_;\n    std::size_t cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n\
+    \    std::unordered_map<U,U> memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z) --z;\n        while (z+1<=x/(z+1)) ++z;\n\
     \        return z;\n    }\n    static U icbrt(U x) {\n        U z=static_cast<U>(std::cbrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z/z) --z;\n        while (z+1<=x/(z+1)/(z+1))\
@@ -59,11 +61,13 @@ data:
     \ count outside universe\");\n        return count_impl(x);\n    }\n\n    U count_range(U\
     \ first,U last) {\n        if (last<first) return 0;\n        return count(last)-(first?count(first-1):0);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cmath>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass LehmerPrimeCounter {\n  \
-    \  using U=std::uint64_t;\n    using P=std::uint32_t;\n    static constexpr std::size_t\
-    \ phi_width=32768, phi_rows=64;\n    static constexpr std::array<U,7> period{1,2,6,30,210,2310,30030};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/LehmerPrimeCounter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/LehmerPrimeCounter.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n\
+    \    using P=std::uint32_t;\n    static constexpr std::size_t phi_width=32768,\
+    \ phi_rows=64;\n    static constexpr std::array<U,7> period{1,2,6,30,210,2310,30030};\n\
     \    U max_;\n    std::size_t cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n\
     \    std::unordered_map<U,U> memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z) --z;\n        while (z+1<=x/(z+1)) ++z;\n\
@@ -108,8 +112,8 @@ data:
   path: daily/math/LehmerPrimeCounter.hpp
   requiredBy:
   - tests/daily_lehmer_prime_counter.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp
 documentation_of: daily/math/LehmerPrimeCounter.hpp

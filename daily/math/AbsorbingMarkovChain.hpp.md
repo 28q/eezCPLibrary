@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/AbsorbingMarkovChain.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct MarkovTransition { std::size_t to; long double\
-    \ weight; };\nstruct MarkovHittingResult {\n    long double probability;\n   \
-    \ bool almost_sure;\n    std::optional<long double> conditional_steps;\n};\n\n\
-    // Stop immediately on any target. Empty/all-zero rows outside targets are traps.\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/AbsorbingMarkovChain.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/AbsorbingMarkovChain.hpp
+  bundledCode: "#line 2 \"daily/math/AbsorbingMarkovChain.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AbsorbingMarkovChain.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct MarkovTransition { std::size_t\
+    \ to; long double weight; };\nstruct MarkovHittingResult {\n    long double probability;\n\
+    \    bool almost_sure;\n    std::optional<long double> conditional_steps;\n};\n\
+    \n// Stop immediately on any target. Empty/all-zero rows outside targets are traps.\n\
     inline std::vector<MarkovHittingResult> absorbing_markov_chain(\n    const std::vector<std::vector<MarkovTransition>>&\
     \ edges,std::span<const std::size_t> targets,\n    long double pivot_tolerance=64*std::numeric_limits<long\
     \ double>::epsilon()) {\n    using I=std::size_t;\n    using R=long double;\n\
@@ -66,21 +68,22 @@ data:
     \   throw std::domain_error(\"unreliable Markov conditional time\");\n       \
     \ out[active[i]]={p[i],!bad[active[i]],std::max(R{1},conditional)};\n    }\n \
     \   return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct MarkovTransition\
-    \ { std::size_t to; long double weight; };\nstruct MarkovHittingResult {\n   \
-    \ long double probability;\n    bool almost_sure;\n    std::optional<long double>\
-    \ conditional_steps;\n};\n\n// Stop immediately on any target. Empty/all-zero\
-    \ rows outside targets are traps.\ninline std::vector<MarkovHittingResult> absorbing_markov_chain(\n\
-    \    const std::vector<std::vector<MarkovTransition>>& edges,std::span<const std::size_t>\
-    \ targets,\n    long double pivot_tolerance=64*std::numeric_limits<long double>::epsilon())\
-    \ {\n    using I=std::size_t;\n    using R=long double;\n    if(!(pivot_tolerance>=0\
-    \ && pivot_tolerance<1))\n        throw std::invalid_argument(\"invalid Markov\
-    \ pivot tolerance\");\n    const auto n=edges.size();\n    std::vector<bool> target(n),reach(n),bad(n);\n\
-    \    std::vector<std::vector<I>> rev(n);\n    std::vector<I> queue;\n    for(const\
-    \ auto x:targets) {\n        if(x>=n) throw std::invalid_argument(\"invalid Markov\
-    \ target\");\n        if(!target[x]) { target[x]=true;reach[x]=true;queue.push_back(x);\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AbsorbingMarkovChain.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/AbsorbingMarkovChain.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct MarkovTransition { std::size_t\
+    \ to; long double weight; };\nstruct MarkovHittingResult {\n    long double probability;\n\
+    \    bool almost_sure;\n    std::optional<long double> conditional_steps;\n};\n\
+    \n// Stop immediately on any target. Empty/all-zero rows outside targets are traps.\n\
+    inline std::vector<MarkovHittingResult> absorbing_markov_chain(\n    const std::vector<std::vector<MarkovTransition>>&\
+    \ edges,std::span<const std::size_t> targets,\n    long double pivot_tolerance=64*std::numeric_limits<long\
+    \ double>::epsilon()) {\n    using I=std::size_t;\n    using R=long double;\n\
+    \    if(!(pivot_tolerance>=0 && pivot_tolerance<1))\n        throw std::invalid_argument(\"\
+    invalid Markov pivot tolerance\");\n    const auto n=edges.size();\n    std::vector<bool>\
+    \ target(n),reach(n),bad(n);\n    std::vector<std::vector<I>> rev(n);\n    std::vector<I>\
+    \ queue;\n    for(const auto x:targets) {\n        if(x>=n) throw std::invalid_argument(\"\
+    invalid Markov target\");\n        if(!target[x]) { target[x]=true;reach[x]=true;queue.push_back(x);\
     \ }\n    }\n    for(I i=0;i<n;++i) for(const auto [j,w]:edges[i]) {\n        if(j>=n\
     \ || !(w>=0) || !std::isfinite(w)) throw std::invalid_argument(\"invalid Markov\
     \ transition\");\n        if(!target[i] && w>0 && i!=j) rev[j].push_back(i);\n\
@@ -126,7 +129,7 @@ data:
   path: daily/math/AbsorbingMarkovChain.hpp
   requiredBy:
   - tests/daily_periodic_and_radial.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/AbsorbingMarkovChain.hpp

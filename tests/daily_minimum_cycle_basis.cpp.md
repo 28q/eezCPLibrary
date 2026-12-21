@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -16,9 +16,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+  bundledCode: "#line 2 \"daily/graph/MinimumCycleBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCycleBasis.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -40,11 +41,11 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/MinimumCycleBasis.hpp\"\
-    \n#include <algorithm>\n#include <bit>\n#line 7 \"daily/graph/MinimumCycleBasis.hpp\"\
-    \n#include <functional>\n#line 9 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
-    \ <queue>\n#include <span>\n#line 12 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
-    \ <tuple>\n#line 15 \"daily/graph/MinimumCycleBasis.hpp\"\n\nnamespace eez::daily\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/MinimumCycleBasis.hpp\"\
+    \n#include <algorithm>\n#include <bit>\n#line 8 \"daily/graph/MinimumCycleBasis.hpp\"\
+    \n#include <functional>\n#line 10 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
+    \ <queue>\n#include <span>\n#line 13 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
+    \ <tuple>\n#line 16 \"daily/graph/MinimumCycleBasis.hpp\"\n\nnamespace eez::daily\
     \ {\nstruct CycleBasisEdge { int u,v; std::uint64_t weight; };\nstruct MinimumBasisCycle\
     \ {\n    std::uint64_t weight;\n    std::vector<int> vertices; // First vertex\
     \ is repeated at the end.\n    std::vector<std::size_t> edges;\n};\n\ninline std::vector<MinimumBasisCycle>\
@@ -172,7 +173,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_cycle_basis.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_cycle_basis.cpp

@@ -11,32 +11,34 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/MinimumSubsequenceWindow.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <optional>\n#include <string_view>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass MinimumSubsequenceWindow\
-    \ {\n    std::array<std::vector<std::size_t>, 256> positions_;\n    std::size_t\
-    \ m_;\npublic:\n    using Interval = std::pair<std::size_t, std::size_t>;\n  \
-    \  explicit MinimumSubsequenceWindow(std::string_view pattern) : m_(pattern.size())\
-    \ {\n        for (std::size_t i = m_; i > 0; --i)\n            positions_[static_cast<unsigned\
-    \ char>(pattern[i - 1])].push_back(i - 1);\n    }\n    // Shortest containing\
-    \ window, ties by smallest left endpoint; half-open.\n    std::optional<Interval>\
-    \ query(std::string_view text) const {\n        if (!m_) return Interval{0, 0};\n\
-    \        if (text.size() < m_) return std::nullopt;\n        constexpr auto missing\
-    \ = std::numeric_limits<std::size_t>::max();\n        std::vector<std::size_t>\
-    \ start(m_, missing);\n        std::optional<Interval> best;\n        for (std::size_t\
-    \ i = 0; i < text.size(); ++i) {\n            for (const auto j : positions_[static_cast<unsigned\
-    \ char>(text[i])]) {\n                if (j && start[j - 1] == missing) continue;\n\
-    \                start[j] = j ? start[j - 1] : i;\n                if (j + 1 !=\
-    \ m_) continue;\n                const auto l = start[j], r = i + 1;\n       \
-    \         if (r - l == m_) return Interval{l, r};\n                if (!best ||\
-    \ r - l < best->second - best->first ||\n                    (r - l == best->second\
-    \ - best->first && l < best->first))\n                    best = {l, r};\n   \
-    \         }\n        }\n        return best;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    - https://28q.github.io/eezCPLibrary/daily/string/MinimumSubsequenceWindow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumSubsequenceWindow.hpp
+  bundledCode: "#line 2 \"daily/string/MinimumSubsequenceWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumSubsequenceWindow.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass MinimumSubsequenceWindow {\n    std::array<std::vector<std::size_t>,\
+    \ 256> positions_;\n    std::size_t m_;\npublic:\n    using Interval = std::pair<std::size_t,\
+    \ std::size_t>;\n    explicit MinimumSubsequenceWindow(std::string_view pattern)\
+    \ : m_(pattern.size()) {\n        for (std::size_t i = m_; i > 0; --i)\n     \
+    \       positions_[static_cast<unsigned char>(pattern[i - 1])].push_back(i - 1);\n\
+    \    }\n    // Shortest containing window, ties by smallest left endpoint; half-open.\n\
+    \    std::optional<Interval> query(std::string_view text) const {\n        if\
+    \ (!m_) return Interval{0, 0};\n        if (text.size() < m_) return std::nullopt;\n\
+    \        constexpr auto missing = std::numeric_limits<std::size_t>::max();\n \
+    \       std::vector<std::size_t> start(m_, missing);\n        std::optional<Interval>\
+    \ best;\n        for (std::size_t i = 0; i < text.size(); ++i) {\n           \
+    \ for (const auto j : positions_[static_cast<unsigned char>(text[i])]) {\n   \
+    \             if (j && start[j - 1] == missing) continue;\n                start[j]\
+    \ = j ? start[j - 1] : i;\n                if (j + 1 != m_) continue;\n      \
+    \          const auto l = start[j], r = i + 1;\n                if (r - l == m_)\
+    \ return Interval{l, r};\n                if (!best || r - l < best->second -\
+    \ best->first ||\n                    (r - l == best->second - best->first &&\
+    \ l < best->first))\n                    best = {l, r};\n            }\n     \
+    \   }\n        return best;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumSubsequenceWindow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/MinimumSubsequenceWindow.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass MinimumSubsequenceWindow {\n    std::array<std::vector<std::size_t>,\
     \ 256> positions_;\n    std::size_t m_;\npublic:\n    using Interval = std::pair<std::size_t,\
     \ std::size_t>;\n    explicit MinimumSubsequenceWindow(std::string_view pattern)\
@@ -61,7 +63,7 @@ data:
   path: daily/string/MinimumSubsequenceWindow.hpp
   requiredBy:
   - tests/daily_text_selection.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/MinimumSubsequenceWindow.hpp

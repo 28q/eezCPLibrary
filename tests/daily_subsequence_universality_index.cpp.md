@@ -12,13 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/SubsequenceUniversalityIndex.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nclass SubsequenceUniversalityIndex {\n    std::string\
-    \ text_;\n    std::array<bool, 256> alphabet_{};\n    std::size_t sigma_ = 0;\n\
-    \    std::vector<std::vector<std::size_t>> jump_;\n    void check(std::size_t\
+  bundledCode: "#line 2 \"daily/string/SubsequenceUniversalityIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SubsequenceUniversalityIndex.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass SubsequenceUniversalityIndex\
+    \ {\n    std::string text_;\n    std::array<bool, 256> alphabet_{};\n    std::size_t\
+    \ sigma_ = 0;\n    std::vector<std::vector<std::size_t>> jump_;\n    void check(std::size_t\
     \ l, std::size_t r) const {\n        if (l > r || r > text_.size()) throw std::out_of_range(\"\
     subsequence universality interval\");\n    }\npublic:\n    SubsequenceUniversalityIndex(std::string_view\
     \ text, std::string_view alphabet) : text_(text) {\n        for (unsigned char\
@@ -113,7 +112,7 @@ data:
   isVerificationFile: false
   path: tests/daily_subsequence_universality_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_subsequence_universality_index.cpp

@@ -12,21 +12,21 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/ScaledPivotLU.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class ScaledLUStatus { ready,small_pivot,nonfinite_factor\
-    \ };\n\nclass ScaledPivotLU {\n    using R=long double;\n    using V=std::vector<R>;\n\
-    \    std::vector<V> lu_;\n    V scales_;\n    std::vector<std::size_t> permutation_;\n\
-    \    int permutation_sign_=1;\n    ScaledLUStatus status_=ScaledLUStatus::ready;\n\
-    \n    static bool finite(std::span<const R> x) {\n        return std::all_of(x.begin(),x.end(),[](R\
-    \ v){return std::isfinite(v);});\n    }\n    void validate_rhs(std::span<const\
-    \ R> rhs) const {\n        if (rhs.size()!=size()||!finite(rhs)) throw std::invalid_argument(\"\
-    invalid scaled LU RHS\");\n    }\n\npublic:\n    struct LogDeterminant { int sign;\
-    \ R log_abs; };\n\n    // Factor P*D^(-1)*A = L*U, where D contains original row\
-    \ max norms.\n    explicit ScaledPivotLU(std::vector<V> matrix,R pivot_tolerance=64*std::numeric_limits<R>::epsilon()):\n\
-    \        lu_(std::move(matrix)),scales_(size()),permutation_(size()) {\n     \
-    \   if (!(pivot_tolerance>=0&&pivot_tolerance<1)) throw std::invalid_argument(\"\
+  bundledCode: "#line 2 \"daily/linear-algebra/ScaledPivotLU.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/ScaledPivotLU.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
+    \ ScaledLUStatus { ready,small_pivot,nonfinite_factor };\n\nclass ScaledPivotLU\
+    \ {\n    using R=long double;\n    using V=std::vector<R>;\n    std::vector<V>\
+    \ lu_;\n    V scales_;\n    std::vector<std::size_t> permutation_;\n    int permutation_sign_=1;\n\
+    \    ScaledLUStatus status_=ScaledLUStatus::ready;\n\n    static bool finite(std::span<const\
+    \ R> x) {\n        return std::all_of(x.begin(),x.end(),[](R v){return std::isfinite(v);});\n\
+    \    }\n    void validate_rhs(std::span<const R> rhs) const {\n        if (rhs.size()!=size()||!finite(rhs))\
+    \ throw std::invalid_argument(\"invalid scaled LU RHS\");\n    }\n\npublic:\n\
+    \    struct LogDeterminant { int sign; R log_abs; };\n\n    // Factor P*D^(-1)*A\
+    \ = L*U, where D contains original row max norms.\n    explicit ScaledPivotLU(std::vector<V>\
+    \ matrix,R pivot_tolerance=64*std::numeric_limits<R>::epsilon()):\n        lu_(std::move(matrix)),scales_(size()),permutation_(size())\
+    \ {\n        if (!(pivot_tolerance>=0&&pivot_tolerance<1)) throw std::invalid_argument(\"\
     invalid scaled LU tolerance\");\n        std::iota(permutation_.begin(),permutation_.end(),std::size_t{0});\n\
     \        for (std::size_t i=0;i<size();++i) {\n            auto& row=lu_[i];\n\
     \            if (row.size()!=size()||!finite(row)) throw std::invalid_argument(\"\
@@ -147,7 +147,7 @@ data:
   isVerificationFile: false
   path: tests/daily_scaled_pivot_lu.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_scaled_pivot_lu.cpp

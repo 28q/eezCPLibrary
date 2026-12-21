@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':warning:'
@@ -10,7 +10,7 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/BareissDeterminant.hpp
     title: "\u5206\u6570\u3092\u4F7F\u308F\u306A\u3044\u6574\u6570\u884C\u5217\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -18,7 +18,7 @@ data:
     path: daily/math/FiniteDifferenceSum.hpp
     title: "\u6709\u9650\u5DEE\u5206\u306B\u3088\u308B\u591A\u9805\u5F0F\u306E\u533A\
       \u9593\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModularOrder.hpp
     title: "\u4E57\u6CD5\u4F4D\u6570\u30FB\u539F\u59CB\u6839"
   - icon: ':warning:'
@@ -32,12 +32,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/FiniteDifferenceSum.hpp\"\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass FiniteDifferenceSum {\n    std::vector<T> delta_,\
-    \ inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T> samples)\
-    \ {\n        const auto n = samples.size();\n        delta_.reserve(n);\n    \
-    \    for (std::size_t left = n; left > 0; --left) {\n            delta_.push_back(samples[0]);\n\
+  bundledCode: "#line 2 \"daily/math/FiniteDifferenceSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FiniteDifferenceSum.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FiniteDifferenceSum {\n \
+    \   std::vector<T> delta_, inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T>\
+    \ samples) {\n        const auto n = samples.size();\n        delta_.reserve(n);\n\
+    \        for (std::size_t left = n; left > 0; --left) {\n            delta_.push_back(samples[0]);\n\
     \            for (std::size_t i = 1; i < left; ++i) samples[i - 1] = samples[i]\
     \ - samples[i - 1];\n        }\n        if (n >= inverse_.max_size()) throw std::length_error(\"\
     too many finite differences\");\n        inverse_.assign(n + 1, T{1});\n     \
@@ -54,31 +54,32 @@ data:
     \        }\n        return result;\n    }\n\n    T sum(std::uint64_t l, std::uint64_t\
     \ r) const {\n        if (l > r) throw std::invalid_argument(\"reversed sum range\"\
     );\n        return prefix(r) - prefix(l);\n    }\n};\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/math/QuadraticSymbol.hpp\"\n\n#include <bit>\n#include <concepts>\n\
-    #line 7 \"daily/math/QuadraticSymbol.hpp\"\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// The denominator is positive and odd. Negative numerators are allowed.\n\
-    template<std::integral I>\nint jacobi_symbol(I numerator, std::uint64_t n) {\n\
-    \    using U = std::uint64_t;\n    if (!(n & 1)) throw std::invalid_argument(\"\
-    Jacobi denominator must be positive odd\");\n    U a = static_cast<U>(numerator)\
-    \ % n;\n    if constexpr (std::signed_integral<I>) if (numerator < 0) {\n    \
-    \    const U r = (U{0} - static_cast<U>(numerator)) % n;\n        a = r ? n -\
-    \ r : 0;\n    }\n    int sign = 1;\n    while (a) {\n        const auto z = std::countr_zero(a);\n\
-    \        a >>= z;\n        if ((z & 1) && ((n & 7) == 3 || (n & 7) == 5)) sign\
-    \ = -sign;\n        if ((a & 3) == 3 && (n & 3) == 3) sign = -sign;\n        std::swap(a,\
-    \ n);\n        a %= n;\n    }\n    return n == 1 ? sign : 0;\n}\n\ninline int\
-    \ kronecker_symbol(std::int64_t a, std::int64_t denominator) {\n    using U =\
-    \ std::uint64_t;\n    if (!denominator) return a == 1 || a == -1;\n    U n = static_cast<U>(denominator);\n\
-    \    int sign = 1;\n    if (denominator < 0) {\n        n = U{0} - n;\n      \
-    \  if (a < 0) sign = -sign;\n    }\n    const auto z = std::countr_zero(n);\n\
-    \    n >>= z;\n    if (z) {\n        const U r = static_cast<U>(a) & 7;\n    \
-    \    if (!(r & 1)) return 0;\n        if ((z & 1) && (r == 3 || r == 5)) sign\
-    \ = -sign;\n    }\n    return sign * jacobi_symbol(a, n);\n}\n\n}  // namespace\
-    \ eez::daily\n#line 2 \"daily/math/ModularOrder.hpp\"\n\n#include <algorithm>\n\
-    #line 5 \"daily/math/ModularOrder.hpp\"\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#line 11 \"daily/math/ModularOrder.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass ModularOrder {\n    using U = std::uint64_t;\n    U m_ = 1, phi_\
-    \ = 1;\n    std::vector<U> phi_factors_;\n    bool cyclic_ = true;\n\n    static\
-    \ U mul(U a, U b, U m) {\n        if (!a || b <= std::numeric_limits<U>::max()\
+    #line 2 \"daily/math/QuadraticSymbol.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSymbol.hpp.html\n\
+    \n#include <bit>\n#include <concepts>\n#line 8 \"daily/math/QuadraticSymbol.hpp\"\
+    \n#include <utility>\n\nnamespace eez::daily {\n\n// The denominator is positive\
+    \ and odd. Negative numerators are allowed.\ntemplate<std::integral I>\nint jacobi_symbol(I\
+    \ numerator, std::uint64_t n) {\n    using U = std::uint64_t;\n    if (!(n & 1))\
+    \ throw std::invalid_argument(\"Jacobi denominator must be positive odd\");\n\
+    \    U a = static_cast<U>(numerator) % n;\n    if constexpr (std::signed_integral<I>)\
+    \ if (numerator < 0) {\n        const U r = (U{0} - static_cast<U>(numerator))\
+    \ % n;\n        a = r ? n - r : 0;\n    }\n    int sign = 1;\n    while (a) {\n\
+    \        const auto z = std::countr_zero(a);\n        a >>= z;\n        if ((z\
+    \ & 1) && ((n & 7) == 3 || (n & 7) == 5)) sign = -sign;\n        if ((a & 3) ==\
+    \ 3 && (n & 3) == 3) sign = -sign;\n        std::swap(a, n);\n        a %= n;\n\
+    \    }\n    return n == 1 ? sign : 0;\n}\n\ninline int kronecker_symbol(std::int64_t\
+    \ a, std::int64_t denominator) {\n    using U = std::uint64_t;\n    if (!denominator)\
+    \ return a == 1 || a == -1;\n    U n = static_cast<U>(denominator);\n    int sign\
+    \ = 1;\n    if (denominator < 0) {\n        n = U{0} - n;\n        if (a < 0)\
+    \ sign = -sign;\n    }\n    const auto z = std::countr_zero(n);\n    n >>= z;\n\
+    \    if (z) {\n        const U r = static_cast<U>(a) & 7;\n        if (!(r & 1))\
+    \ return 0;\n        if ((z & 1) && (r == 3 || r == 5)) sign = -sign;\n    }\n\
+    \    return sign * jacobi_symbol(a, n);\n}\n\n}  // namespace eez::daily\n#line\
+    \ 2 \"daily/math/ModularOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModularOrder.hpp.html\n\
+    \n#include <algorithm>\n#line 6 \"daily/math/ModularOrder.hpp\"\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#line 12 \"daily/math/ModularOrder.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass ModularOrder {\n    using U = std::uint64_t;\n\
+    \    U m_ = 1, phi_ = 1;\n    std::vector<U> phi_factors_;\n    bool cyclic_ =\
+    \ true;\n\n    static U mul(U a, U b, U m) {\n        if (!a || b <= std::numeric_limits<U>::max()\
     \ / a) return a * b % m;\n        const auto add = [m](U x, U y) { return x <\
     \ m - y ? x + y : x - (m - y); };\n        U r = 0;\n        for (; b; b >>= 1,\
     \ a = add(a, a)) if (b & 1) r = add(r, a);\n        return r;\n    }\n\n    U\
@@ -113,15 +114,15 @@ data:
     \ return std::nullopt;\n        if (m_ <= 2) return m_ - 1;\n        for (U a\
     \ = 2; a < m_; ++a) if (order(a) == phi_) return a;\n        return std::nullopt;\n\
     \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/math/Factor64.hpp\"\
-    \n#include <array>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
-    \ std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\ninline\
-    \ constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a, U b,\
-    \ U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U a,\
-    \ U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n      \
-    \  if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s) {\n\
-    \    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n#line 4 \"\
+    daily/math/Factor64.hpp\"\n#include <array>\n#line 11 \"daily/math/Factor64.hpp\"\
+    \n\nnamespace eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\n\
+    inline constexpr std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,\
+    \ 37};\ninline constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U\
+    \ a, U b, U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U\
+    \ pow(U a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n\
+    \        if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U&\
+    \ s) {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
     }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
     \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
@@ -164,7 +165,8 @@ data:
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/linear-algebra/BareissDeterminant.hpp\"\
-    \n\n#line 7 \"daily/linear-algebra/BareissDeterminant.hpp\"\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BareissDeterminant.hpp.html\n\
+    \n#line 8 \"daily/linear-algebra/BareissDeterminant.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Exact integer determinant; intermediate multiply/subtract must fit T.\n\
     template<class T>\nT bareiss_determinant(std::vector<std::vector<T>> a) {\n  \
     \  const auto n = a.size();\n    for (const auto& row : a)\n        if (row.size()\
@@ -178,34 +180,35 @@ data:
     \            a[i][j] = (a[i][j] * pivot - a[i][k] * a[k][j]) / previous;\n   \
     \         a[i][k] = T{};\n        }\n        previous = pivot;\n    }\n    return\
     \ negate ? T{} - a.back().back() : a.back().back();\n}\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/dp/BitsetSubsetSum.hpp\"\n\n#line 11 \"daily/dp/BitsetSubsetSum.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass BitsetSubsetSum {\n    using U = std::uint64_t;\n\
-    \    using Size = std::size_t;\n    struct Step { Size from, id; };\n    Size\
-    \ limit_, count_ = 0;\n    std::vector<U> bits_;\n    std::vector<Step> via_;\n\
-    \npublic:\n    explicit BitsetSubsetSum(Size limit, bool keep_witness = false)\n\
-    \        : limit_(limit), bits_(limit / 64 + 1) {\n        if (keep_witness) {\n\
-    \            if (limit >= via_.max_size()) throw std::length_error(\"subset-sum\
-    \ witness table too large\");\n            via_.resize(limit + 1);\n        }\n\
-    \        bits_[0] = 1;\n    }\n\n    Size limit() const { return limit_; }\n \
-    \   bool possible(Size sum) const { return sum <= limit_ && (bits_[sum / 64] >>\
-    \ (sum % 64) & 1); }\n\n    Size add(Size weight) {\n        if (count_ == std::numeric_limits<Size>::max())\
-    \ throw std::length_error(\"too many weights\");\n        const auto id = count_++;\n\
-    \        if (!weight || weight > limit_) return id;\n        const Size whole\
-    \ = weight / 64, rem = weight % 64;\n        for (Size j = bits_.size(); j > whole;)\
-    \ {\n            --j;\n            U shift = bits_[j - whole] << rem;\n      \
-    \      if (rem && j > whole) shift |= bits_[j - whole - 1] >> (64 - rem);\n  \
-    \          if (j + 1 == bits_.size()) shift &= ~U{0} >> (63 - limit_ % 64);\n\
-    \            if (!via_.empty()) for (U x = shift & ~bits_[j]; x; x &= x - 1) {\n\
-    \                const Size sum = 64 * j + std::countr_zero(x);\n            \
-    \    via_[sum] = {sum - weight, id};\n            }\n            bits_[j] |= shift;\n\
-    \        }\n        return id;\n    }\n\n    std::optional<std::vector<Size>>\
-    \ witness(Size sum) const {\n        if (via_.empty()) throw std::logic_error(\"\
-    witness storage is disabled\");\n        if (!possible(sum)) return std::nullopt;\n\
-    \        std::vector<Size> ids;\n        while (sum) {\n            ids.push_back(via_[sum].id);\n\
-    \            sum = via_[sum].from;\n        }\n        // Each predecessor existed\
+    #line 2 \"daily/dp/BitsetSubsetSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BitsetSubsetSum.hpp.html\n\
+    \n#line 12 \"daily/dp/BitsetSubsetSum.hpp\"\n\nnamespace eez::daily {\n\nclass\
+    \ BitsetSubsetSum {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n\
+    \    struct Step { Size from, id; };\n    Size limit_, count_ = 0;\n    std::vector<U>\
+    \ bits_;\n    std::vector<Step> via_;\n\npublic:\n    explicit BitsetSubsetSum(Size\
+    \ limit, bool keep_witness = false)\n        : limit_(limit), bits_(limit / 64\
+    \ + 1) {\n        if (keep_witness) {\n            if (limit >= via_.max_size())\
+    \ throw std::length_error(\"subset-sum witness table too large\");\n         \
+    \   via_.resize(limit + 1);\n        }\n        bits_[0] = 1;\n    }\n\n    Size\
+    \ limit() const { return limit_; }\n    bool possible(Size sum) const { return\
+    \ sum <= limit_ && (bits_[sum / 64] >> (sum % 64) & 1); }\n\n    Size add(Size\
+    \ weight) {\n        if (count_ == std::numeric_limits<Size>::max()) throw std::length_error(\"\
+    too many weights\");\n        const auto id = count_++;\n        if (!weight ||\
+    \ weight > limit_) return id;\n        const Size whole = weight / 64, rem = weight\
+    \ % 64;\n        for (Size j = bits_.size(); j > whole;) {\n            --j;\n\
+    \            U shift = bits_[j - whole] << rem;\n            if (rem && j > whole)\
+    \ shift |= bits_[j - whole - 1] >> (64 - rem);\n            if (j + 1 == bits_.size())\
+    \ shift &= ~U{0} >> (63 - limit_ % 64);\n            if (!via_.empty()) for (U\
+    \ x = shift & ~bits_[j]; x; x &= x - 1) {\n                const Size sum = 64\
+    \ * j + std::countr_zero(x);\n                via_[sum] = {sum - weight, id};\n\
+    \            }\n            bits_[j] |= shift;\n        }\n        return id;\n\
+    \    }\n\n    std::optional<std::vector<Size>> witness(Size sum) const {\n   \
+    \     if (via_.empty()) throw std::logic_error(\"witness storage is disabled\"\
+    );\n        if (!possible(sum)) return std::nullopt;\n        std::vector<Size>\
+    \ ids;\n        while (sum) {\n            ids.push_back(via_[sum].id);\n    \
+    \        sum = via_[sum].from;\n        }\n        // Each predecessor existed\
     \ before its successor's item was inserted.\n        std::reverse(ids.begin(),\
     \ ids.end());\n        return ids;\n    }\n};\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #line 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
     \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
     using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
@@ -433,7 +436,7 @@ data:
   isVerificationFile: false
   path: tests/daily_exact_math.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_exact_math.cpp

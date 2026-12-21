@@ -11,15 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ShortestAbsentSubsequence.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <concepts>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <optional>\n#include <set>\n#include <span>\n#include <string>\n#include <string_view>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Alphabet is treated as a set. Return nullopt if it is empty.\ntemplate<std::integral\
-    \ T, std::integral U, std::size_t E, std::size_t F>\n    requires std::same_as<std::remove_cv_t<T>,\
-    \ std::remove_cv_t<U>>\nstd::optional<std::vector<std::remove_cv_t<T>>>\nshortest_absent_subsequence(std::span<T,\
+    - https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ShortestAbsentSubsequence.hpp
+  bundledCode: "#line 2 \"daily/string/ShortestAbsentSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <optional>\n#include <set>\n#include <span>\n#include\
+    \ <string>\n#include <string_view>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Alphabet is treated as a set.\
+    \ Return nullopt if it is empty.\ntemplate<std::integral T, std::integral U, std::size_t\
+    \ E, std::size_t F>\n    requires std::same_as<std::remove_cv_t<T>, std::remove_cv_t<U>>\n\
+    std::optional<std::vector<std::remove_cv_t<T>>>\nshortest_absent_subsequence(std::span<T,\
     \ E> text, std::span<U, F> alphabet) {\n    using V = std::remove_cv_t<T>;\n \
     \   const std::size_t n = text.size();\n    if (n == std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"text too large\");\n    std::vector<V> symbols(alphabet.begin(),\
@@ -44,9 +45,10 @@ data:
     \ alphabet.end());\n    const auto out = shortest_absent_subsequence(std::span(a),\
     \ std::span(b));\n    if (!out) return std::nullopt;\n    return std::string(out->begin(),\
     \ out->end());\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <optional>\n#include <set>\n#include <span>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ShortestAbsentSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <optional>\n#include <set>\n#include <span>\n#include\
     \ <string>\n#include <string_view>\n#include <type_traits>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Alphabet is treated as a set.\
     \ Return nullopt if it is empty.\ntemplate<std::integral T, std::integral U, std::size_t\
@@ -81,7 +83,7 @@ data:
   path: daily/string/ShortestAbsentSubsequence.hpp
   requiredBy:
   - tests/daily_text_indices.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ShortestAbsentSubsequence.hpp

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/Nimber64.hpp
     title: "64\u30D3\u30C3\u30C8 nimber \u306E\u7A4D\u3068\u4F53\u6F14\u7B97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/nim_product_64
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/nim_product_64
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/nim_product_64\"\n#line 2\
-    \ \"daily/math/Nimber64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/math/Nimber64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html\n\
     #include <array>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
     \nnamespace eez::daily {\nnamespace nimber64_detail {\nusing U = std::uint64_t;\n\
     \ntemplate<unsigned W>\nconstexpr U small(U a, U b) {\n    if constexpr (W ==\
@@ -83,8 +83,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:00:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
 layout: document

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -28,9 +28,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DynamicStringHash.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"daily/string/DynamicStringHash.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicStringHash.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -121,15 +121,15 @@ data:
     \  const auto mid = lo + (hi - lo) / 2 + 1;\n            if (probably_equal(l,\
     \ l + mid, a, a + mid)) lo = mid;\n            else hi = mid - 1;\n        }\n\
     \        return lo;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/GlobMatcher.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 10 \"daily/string/GlobMatcher.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass GlobMatcher {\n    using U = std::uint64_t;\n\
-    \    std::vector<U> star_, any_;\n    std::array<std::vector<U>, 256> literal_;\n\
-    \    std::size_t m_;\n    void close(std::vector<U>& state) const {\n        U\
-    \ carry = 0;\n        // No adjacent stars, so one epsilon step suffices.\n  \
-    \      for (std::size_t w = 0; w < state.size(); ++w) {\n            const U take\
-    \ = state[w] & star_[w];\n            state[w] |= (take << 1) | carry;\n     \
-    \       carry = take >> 63;\n        }\n    }\n    template<class Visit>\n   \
-    \ void scan(std::string_view text, Visit visit) const {\n        std::vector<U>\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/GlobMatcher.hpp.html\n#line\
+    \ 10 \"daily/string/GlobMatcher.hpp\"\n\nnamespace eez::daily {\n\nclass GlobMatcher\
+    \ {\n    using U = std::uint64_t;\n    std::vector<U> star_, any_;\n    std::array<std::vector<U>,\
+    \ 256> literal_;\n    std::size_t m_;\n    void close(std::vector<U>& state) const\
+    \ {\n        U carry = 0;\n        // No adjacent stars, so one epsilon step suffices.\n\
+    \        for (std::size_t w = 0; w < state.size(); ++w) {\n            const U\
+    \ take = state[w] & star_[w];\n            state[w] |= (take << 1) | carry;\n\
+    \            carry = take >> 63;\n        }\n    }\n    template<class Visit>\n\
+    \    void scan(std::string_view text, Visit visit) const {\n        std::vector<U>\
     \ state(star_.size()), next(state.size());\n        state[0] = 1;\n        close(state);\n\
     \        const auto accept = [&] { return bool((state[m_ / 64] >> (m_ % 64)) &\
     \ 1); };\n        visit(0, accept());\n        std::size_t len = 0;\n        for\
@@ -160,14 +160,14 @@ data:
     \ prefix_lengths(std::string_view text) const {\n        std::vector<std::size_t>\
     \ result;\n        scan(text, [&](std::size_t i, bool matched) { if (matched)\
     \ result.push_back(i); });\n        return result;\n    }\n};\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/string/SubsequenceOccurrenceRank.hpp\"\
-    \n#include <optional>\n#include <span>\n#line 9 \"daily/string/SubsequenceOccurrenceRank.hpp\"\
-    \n#include <string>\n#line 12 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n\
-    \nnamespace eez::daily {\n\nclass SubsequenceOccurrenceRank {\npublic:\n    struct\
-    \ Count {\n        std::uint64_t value = 0;\n        bool overflow = false;\n\
-    \        friend bool operator==(Count, Count) = default;\n    };\nprivate:\n \
-    \   static Count add(Count a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
+    \ eez::daily\n#line 2 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SubsequenceOccurrenceRank.hpp.html\n\
+    #line 6 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n#include <optional>\n\
+    #include <span>\n#line 9 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n#include\
+    \ <string>\n#line 12 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass SubsequenceOccurrenceRank {\npublic:\n    struct Count\
+    \ {\n        std::uint64_t value = 0;\n        bool overflow = false;\n      \
+    \  friend bool operator==(Count, Count) = default;\n    };\nprivate:\n    static\
+    \ Count add(Count a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
     \        if (a.overflow || b.overflow || b.value > max - a.value) return {max,\
     \ true};\n        return {a.value + b.value, false};\n    }\n    std::string text_,\
     \ pattern_;\n    std::vector<Count> ways_;\n    const Count& at(std::size_t i,\
@@ -200,24 +200,25 @@ data:
     \ return std::nullopt;\n            for (; i < end; ++i) if (text_[i] == pattern_[j])\
     \ out = add(out, at(i + 1, j + 1));\n            ++i;\n        }\n        return\
     \ out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/WordLadderIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/string/WordLadderIndex.hpp\"\
-    \n#include <functional>\n#line 11 \"daily/string/WordLadderIndex.hpp\"\n#include\
-    \ <unordered_map>\n#line 13 \"daily/string/WordLadderIndex.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass WordLadderIndex {\n    struct Key {\n        std::size_t\
-    \ a, b;\n        bool operator==(const Key&) const = default;\n    };\n    struct\
-    \ Hash {\n        std::size_t operator()(Key k) const {\n            return std::hash<std::size_t>{}(k.a)\
-    \ ^\n                (std::hash<std::size_t>{}(k.b) + std::size_t(0x9e3779b9u)\
-    \ + (k.a << 6) + (k.a >> 2));\n        }\n    };\n    std::vector<std::size_t>\
-    \ vertex_, id_;\n    std::vector<std::vector<std::size_t>> edges_, buckets_;\n\
-    public:\n    explicit WordLadderIndex(std::span<const std::string_view> words)\
-    \ {\n        if (words.empty()) return;\n        const auto len = words.front().size();\n\
-    \        if (len == std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
-    word length overflow\");\n        std::unordered_map<Key, std::size_t, Hash> trie,\
-    \ bucket_id;\n        std::unordered_map<std::size_t, std::size_t> unique;\n \
-    \       std::vector<std::size_t> pre(len + 1), suf(len + 1);\n        const auto\
-    \ append = [&](std::size_t v, unsigned char c) {\n            return trie.try_emplace(Key{v,\
-    \ c}, trie.size() + 2).first->second;\n        };\n        vertex_.reserve(words.size());\n\
-    \        for (std::size_t i = 0; i < words.size(); ++i) {\n            const auto\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/WordLadderIndex.hpp.html\n\
+    #line 5 \"daily/string/WordLadderIndex.hpp\"\n#include <functional>\n#line 11\
+    \ \"daily/string/WordLadderIndex.hpp\"\n#include <unordered_map>\n#line 13 \"\
+    daily/string/WordLadderIndex.hpp\"\n\nnamespace eez::daily {\n\nclass WordLadderIndex\
+    \ {\n    struct Key {\n        std::size_t a, b;\n        bool operator==(const\
+    \ Key&) const = default;\n    };\n    struct Hash {\n        std::size_t operator()(Key\
+    \ k) const {\n            return std::hash<std::size_t>{}(k.a) ^\n           \
+    \     (std::hash<std::size_t>{}(k.b) + std::size_t(0x9e3779b9u) + (k.a << 6) +\
+    \ (k.a >> 2));\n        }\n    };\n    std::vector<std::size_t> vertex_, id_;\n\
+    \    std::vector<std::vector<std::size_t>> edges_, buckets_;\npublic:\n    explicit\
+    \ WordLadderIndex(std::span<const std::string_view> words) {\n        if (words.empty())\
+    \ return;\n        const auto len = words.front().size();\n        if (len ==\
+    \ std::numeric_limits<std::size_t>::max()) throw std::length_error(\"word length\
+    \ overflow\");\n        std::unordered_map<Key, std::size_t, Hash> trie, bucket_id;\n\
+    \        std::unordered_map<std::size_t, std::size_t> unique;\n        std::vector<std::size_t>\
+    \ pre(len + 1), suf(len + 1);\n        const auto append = [&](std::size_t v,\
+    \ unsigned char c) {\n            return trie.try_emplace(Key{v, c}, trie.size()\
+    \ + 2).first->second;\n        };\n        vertex_.reserve(words.size());\n  \
+    \      for (std::size_t i = 0; i < words.size(); ++i) {\n            const auto\
     \ word = words[i];\n            if (word.size() != len) throw std::invalid_argument(\"\
     word ladder lengths differ\");\n            pre[0] = 0;\n            for (std::size_t\
     \ j = 0; j < len; ++j)\n                pre[j + 1] = append(pre[j], static_cast<unsigned\
@@ -469,7 +470,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_edits_and_ladders.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_edits_and_ladders.cpp

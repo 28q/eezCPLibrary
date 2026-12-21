@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/LargeTargetCoinChange.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n#include\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/LargeTargetCoinChange.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LargeTargetCoinChange.hpp
+  bundledCode: "#line 2 \"daily/optimization/LargeTargetCoinChange.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LargeTargetCoinChange.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class CoinChangeStatus\
     \ { Optimal, Impossible, OutsideBudget };\nstruct CoinChangeCount { CoinChangeStatus\
     \ status; std::uint64_t count=0; };\nstruct CoinChangePlan {\n    CoinChangeCount\
@@ -60,18 +62,20 @@ data:
     \                ++count[j];x-=coins_[j];\n            }\n        }\n        for(I\
     \ j=0;j<coins_.size();++j) if(count[j])\n            plan.denomination_counts.push_back({coins_[j]*gcd_,count[j]});\n\
     \        return plan;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <set>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class CoinChangeStatus { Optimal, Impossible, OutsideBudget };\nstruct\
-    \ CoinChangeCount { CoinChangeStatus status; std::uint64_t count=0; };\nstruct\
-    \ CoinChangePlan {\n    CoinChangeCount summary;\n    std::vector<std::pair<std::uint64_t,std::uint64_t>>\
-    \ denomination_counts;\n};\n\nclass LargeTargetCoinChange {\n    using U=std::uint64_t;\n\
-    \    using I=std::size_t;\n    static constexpr auto inf=std::numeric_limits<U>::max();\n\
-    \    struct Label { U deficit=inf, paid=inf; I coin=0; };\n    U gcd_=0,mod_=0;\n\
-    \    std::vector<U> coins_,dp_;\n    std::vector<I> choice_;\n    std::vector<Label>\
-    \ dist_;\n\npublic:\n    // small_limit is expressed in units of gcd(denominations).\n\
-    \    LargeTargetCoinChange(std::vector<U> denominations,I residue_budget=100000,I\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LargeTargetCoinChange.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/LargeTargetCoinChange.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class CoinChangeStatus\
+    \ { Optimal, Impossible, OutsideBudget };\nstruct CoinChangeCount { CoinChangeStatus\
+    \ status; std::uint64_t count=0; };\nstruct CoinChangePlan {\n    CoinChangeCount\
+    \ summary;\n    std::vector<std::pair<std::uint64_t,std::uint64_t>> denomination_counts;\n\
+    };\n\nclass LargeTargetCoinChange {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
+    \    static constexpr auto inf=std::numeric_limits<U>::max();\n    struct Label\
+    \ { U deficit=inf, paid=inf; I coin=0; };\n    U gcd_=0,mod_=0;\n    std::vector<U>\
+    \ coins_,dp_;\n    std::vector<I> choice_;\n    std::vector<Label> dist_;\n\n\
+    public:\n    // small_limit is expressed in units of gcd(denominations).\n   \
+    \ LargeTargetCoinChange(std::vector<U> denominations,I residue_budget=100000,I\
     \ small_limit=100000)\n        : coins_(std::move(denominations)) {\n        static_assert(std::numeric_limits<I>::digits<=64);\n\
     \        if(coins_.empty() || small_limit>=dp_.max_size()) throw std::invalid_argument(\"\
     invalid coin-change bounds\");\n        for(auto c:coins_) {\n            if(!c)\
@@ -113,7 +117,7 @@ data:
   path: daily/optimization/LargeTargetCoinChange.hpp
   requiredBy:
   - tests/daily_certificates_and_digits.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/LargeTargetCoinChange.hpp

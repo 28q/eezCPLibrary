@@ -11,26 +11,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SlidingWindowExtrema.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <deque>\n\
-    #include <functional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class WindowTie { first, last };\n\n// One index for each full window.\
-    \ less<> selects minima, greater<> maxima.\ntemplate<class Seq, class Better =\
-    \ std::less<>>\nstd::vector<std::size_t> sliding_argbest(const Seq& a, std::size_t\
-    \ width,\n                                          Better better = {}, WindowTie\
-    \ tie = WindowTie::first) {\n    if (!width) throw std::invalid_argument(\"window\
-    \ width must be positive\");\n    std::vector<std::size_t> out;\n    if (width\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SlidingWindowExtrema.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SlidingWindowExtrema.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SlidingWindowExtrema.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SlidingWindowExtrema.hpp.html\n\
+    #include <cstddef>\n#include <deque>\n#include <functional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class WindowTie { first, last\
+    \ };\n\n// One index for each full window. less<> selects minima, greater<> maxima.\n\
+    template<class Seq, class Better = std::less<>>\nstd::vector<std::size_t> sliding_argbest(const\
+    \ Seq& a, std::size_t width,\n                                          Better\
+    \ better = {}, WindowTie tie = WindowTie::first) {\n    if (!width) throw std::invalid_argument(\"\
+    window width must be positive\");\n    std::vector<std::size_t> out;\n    if (width\
     \ > a.size()) return out;\n    out.reserve(a.size()-width+1);\n    std::deque<std::size_t>\
     \ q;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        if (i>=width && q.front()==i-width)\
     \ q.pop_front();\n        while (!q.empty() && (tie == WindowTie::first ? better(a[i],a[q.back()])\n\
     \                                                       : !better(a[q.back()],a[i])))\
     \ q.pop_back();\n        q.push_back(i);\n        if (i>=width-1) out.push_back(q.front());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <deque>\n#include <functional>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nenum class WindowTie { first, last };\n\
-    \n// One index for each full window. less<> selects minima, greater<> maxima.\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SlidingWindowExtrema.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SlidingWindowExtrema.hpp.html\n\
+    #include <cstddef>\n#include <deque>\n#include <functional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class WindowTie { first, last\
+    \ };\n\n// One index for each full window. less<> selects minima, greater<> maxima.\n\
     template<class Seq, class Better = std::less<>>\nstd::vector<std::size_t> sliding_argbest(const\
     \ Seq& a, std::size_t width,\n                                          Better\
     \ better = {}, WindowTie tie = WindowTie::first) {\n    if (!width) throw std::invalid_argument(\"\
@@ -46,7 +47,7 @@ data:
   path: daily/algorithm/SlidingWindowExtrema.hpp
   requiredBy:
   - tests/daily_sequence.cpp
-  timestamp: '2026-12-18 18:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SlidingWindowExtrema.hpp

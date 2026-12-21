@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/PairXorOrder.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/PairXorOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/PairXorOrder.hpp
+  bundledCode: "#line 2 \"daily/algorithm/PairXorOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/PairXorOrder.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
@@ -79,11 +80,12 @@ data:
     \       while (r-l>1) {\n                const auto i=l+(r-l)/2;\n           \
     \     if (before(i)<=k) l=i; else r=i;\n            }\n            return Witness{out.value,sorted_[a+l].second,sorted_[a+l+1+k-before(l)].second};\n\
     \        }\n        return std::nullopt;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Order statistics on XORs of unordered pairs of distinct input positions.\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/PairXorOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/PairXorOrder.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Order statistics on XORs of unordered pairs of distinct input positions.\n\
     template<std::unsigned_integral UInt=std::uint64_t>\nrequires (!std::same_as<UInt,bool>\
     \ && std::numeric_limits<UInt>::digits<=64)\nclass PairXorOrder {\n    using I=std::size_t;\n\
     public:\n    using Count=std::uint64_t;\n    struct Witness {\n        UInt xor_value;\n\
@@ -151,7 +153,7 @@ data:
   path: daily/algorithm/PairXorOrder.hpp
   requiredBy:
   - tests/daily_pair_xor_order.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/PairXorOrder.hpp
@@ -178,7 +180,7 @@ XOR が指定値以下になる組の個数や、小さい方から $k$ 番目�
 
 ## 計算量
 
-$N$ 要素、$D$ 種類、$W$ ビットについて構築 $O(N\log(N+1))$、領域 $O(N+D+1)$。
+$N$ 要素、$D$ 種類、$W$ ビットについて構築 $O(N\log N)$、領域 $O(N)$。$N\le1$ の構築は定数時間。
 閾値・順位照会は最悪 $O(W(D+1))$、等しい値の組内で位置を特定する処理に $O(\log(N+1))$ を加える。
 圧縮二分トライを上位ビットから同時にたどる。選んだ XOR の上位ビットが固定されると、
 各値の上位ビット列に対応する相手は一意なので、候補の部分木の組を二次元に列挙する必要はない。

@@ -6,23 +6,26 @@ data:
     path: tests/daily_banded_and_counting.cpp
     title: tests/daily_banded_and_counting.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp
     title: verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/BernoulliNumbers.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nnamespace bernoulli_detail {\ntemplate<class F>\nF divide(const F& x,const\
-    \ F& y) {\n    if constexpr(requires { x/y; }) return x/y;\n    else return x*y.inv();\n\
-    }\n}  // namespace bernoulli_detail\n\n// Inv inverts the provided ordinary power\
-    \ series through n coefficients.\ntemplate<class F,class Inv>\nstd::vector<F>\
-    \ bernoulli_numbers(std::size_t n,Inv inv) {\n    if(!n) return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n\
-    \        throw std::length_error(\"Bernoulli coefficient count too large\");\n\
-    \    F fact{1};\n    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BernoulliNumbers.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BernoulliNumbers.hpp
+  bundledCode: "#line 2 \"daily/math/BernoulliNumbers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BernoulliNumbers.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nnamespace bernoulli_detail {\ntemplate<class F>\n\
+    F divide(const F& x,const F& y) {\n    if constexpr(requires { x/y; }) return\
+    \ x/y;\n    else return x*y.inv();\n}\n}  // namespace bernoulli_detail\n\n//\
+    \ Inv inverts the provided ordinary power series through n coefficients.\ntemplate<class\
+    \ F,class Inv>\nstd::vector<F> bernoulli_numbers(std::size_t n,Inv inv) {\n  \
+    \  if(!n) return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n   \
+    \     throw std::length_error(\"Bernoulli coefficient count too large\");\n  \
+    \  F fact{1};\n    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n\
     \    if(fact==F{0}) throw std::invalid_argument(\"need invertible n!\");\n   \
     \ std::vector<F> f(n,F{0});\n    F inverse=bernoulli_detail::divide(F{1},fact);\n\
     \    for(auto i=n;i>0;--i) {\n        f[i-1]=inverse;\n        inverse=inverse*static_cast<F>(i);\n\
@@ -39,19 +42,21 @@ data:
     \        }\n    }\n    const auto den=static_cast<F>(k+1);\n    if(den==F{0})\
     \ throw std::invalid_argument(\"nonunit Faulhaber denominator\");\n    return\
     \ bernoulli_detail::divide(acc*n,den);\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nnamespace bernoulli_detail {\n\
-    template<class F>\nF divide(const F& x,const F& y) {\n    if constexpr(requires\
-    \ { x/y; }) return x/y;\n    else return x*y.inv();\n}\n}  // namespace bernoulli_detail\n\
-    \n// Inv inverts the provided ordinary power series through n coefficients.\n\
-    template<class F,class Inv>\nstd::vector<F> bernoulli_numbers(std::size_t n,Inv\
-    \ inv) {\n    if(!n) return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n\
-    \        throw std::length_error(\"Bernoulli coefficient count too large\");\n\
-    \    F fact{1};\n    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n\
-    \    if(fact==F{0}) throw std::invalid_argument(\"need invertible n!\");\n   \
-    \ std::vector<F> f(n,F{0});\n    F inverse=bernoulli_detail::divide(F{1},fact);\n\
-    \    for(auto i=n;i>0;--i) {\n        f[i-1]=inverse;\n        inverse=inverse*static_cast<F>(i);\n\
-    \    }\n    auto a=inv(f,n);\n    if(a.size()!=n) throw std::invalid_argument(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BernoulliNumbers.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BernoulliNumbers.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nnamespace bernoulli_detail {\ntemplate<class F>\nF divide(const\
+    \ F& x,const F& y) {\n    if constexpr(requires { x/y; }) return x/y;\n    else\
+    \ return x*y.inv();\n}\n}  // namespace bernoulli_detail\n\n// Inv inverts the\
+    \ provided ordinary power series through n coefficients.\ntemplate<class F,class\
+    \ Inv>\nstd::vector<F> bernoulli_numbers(std::size_t n,Inv inv) {\n    if(!n)\
+    \ return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n        throw\
+    \ std::length_error(\"Bernoulli coefficient count too large\");\n    F fact{1};\n\
+    \    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n    if(fact==F{0})\
+    \ throw std::invalid_argument(\"need invertible n!\");\n    std::vector<F> f(n,F{0});\n\
+    \    F inverse=bernoulli_detail::divide(F{1},fact);\n    for(auto i=n;i>0;--i)\
+    \ {\n        f[i-1]=inverse;\n        inverse=inverse*static_cast<F>(i);\n   \
+    \ }\n    auto a=inv(f,n);\n    if(a.size()!=n) throw std::invalid_argument(\"\
     FPS inverse returned wrong length\");\n    fact=F{1};\n    for(std::size_t i=1;i<n;++i)\
     \ {\n        fact=fact*static_cast<F>(i);\n        a[i]=a[i]*fact;\n    }\n  \
     \  return a;\n}\n\n// Faulhaber query sum_{i=0}^{n-1} i^k; B is an ordinary Bernoulli\
@@ -69,8 +74,8 @@ data:
   path: daily/math/BernoulliNumbers.hpp
   requiredBy:
   - tests/daily_banded_and_counting.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-bernoulli-number.test.cpp
 documentation_of: daily/math/BernoulliNumbers.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/RollbackMo.hpp
     title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
       \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/RollbackMo.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/algorithm/RollbackMo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/RollbackMo.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <span>\n\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// State starts empty. answer(id) records the answer without changing the\n\
@@ -130,7 +130,7 @@ data:
   isVerificationFile: false
   path: tests/rollback_mo.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:33:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rollback_mo.cpp

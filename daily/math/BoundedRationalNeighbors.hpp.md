@@ -6,20 +6,21 @@ data:
     path: tests/bounded_rational_neighbors.cpp
     title: tests/bounded_rational_neighbors.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
     title: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstdint>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RationalFraction {\n\
-    \    std::uint64_t numerator,denominator;\n    friend bool operator==(RationalFraction,RationalFraction)=default;\n\
-    };\nstruct BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor\
+    - https://28q.github.io/eezCPLibrary/daily/math/BoundedRationalNeighbors.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BoundedRationalNeighbors.hpp
+  bundledCode: "#line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BoundedRationalNeighbors.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace\
+    \ eez::daily {\n\nstruct RationalFraction {\n    std::uint64_t numerator,denominator;\n\
+    \    friend bool operator==(RationalFraction,RationalFraction)=default;\n};\n\
+    struct BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor\
     \ and ceiling among positive reduced fractions with independent caps.\n// A missing\
     \ lower/upper neighbor is represented by 0/1 or 1/0 respectively.\ninline BoundedRationalNeighbors\
     \ bounded_rational_neighbors(\n    std::uint64_t x,std::uint64_t y,std::uint64_t\
@@ -39,12 +40,13 @@ data:
     \    // Every fraction strictly between adjacent bounds has numerator and\n  \
     \  // denominator at least those of their mediant.\n    return {lower,upper};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\nstruct RationalFraction {\n    std::uint64_t numerator,denominator;\n \
-    \   friend bool operator==(RationalFraction,RationalFraction)=default;\n};\nstruct\
-    \ BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor and\
-    \ ceiling among positive reduced fractions with independent caps.\n// A missing\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BoundedRationalNeighbors.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BoundedRationalNeighbors.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace\
+    \ eez::daily {\n\nstruct RationalFraction {\n    std::uint64_t numerator,denominator;\n\
+    \    friend bool operator==(RationalFraction,RationalFraction)=default;\n};\n\
+    struct BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor\
+    \ and ceiling among positive reduced fractions with independent caps.\n// A missing\
     \ lower/upper neighbor is represented by 0/1 or 1/0 respectively.\ninline BoundedRationalNeighbors\
     \ bounded_rational_neighbors(\n    std::uint64_t x,std::uint64_t y,std::uint64_t\
     \ max_p,std::uint64_t max_q) {\n    if(!x || !y || !max_p || !max_q)\n       \
@@ -68,8 +70,8 @@ data:
   path: daily/math/BoundedRationalNeighbors.hpp
   requiredBy:
   - tests/bounded_rational_neighbors.cpp
-  timestamp: '2026-12-16 00:31:51+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
 documentation_of: daily/math/BoundedRationalNeighbors.hpp

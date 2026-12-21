@@ -11,14 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/JohnsonShortestPaths.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Preprocess one potential, then query only the required\
-    \ source rows.\nclass JohnsonShortestPaths {\n    using Int=long long;\n    using\
-    \ Id=std::size_t;\n    static constexpr Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/JohnsonShortestPaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/JohnsonShortestPaths.hpp
+  bundledCode: "#line 2 \"daily/graph/JohnsonShortestPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/JohnsonShortestPaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Preprocess\
+    \ one potential, then query only the required source rows.\nclass JohnsonShortestPaths\
+    \ {\n    using Int=long long;\n    using Id=std::size_t;\n    static constexpr\
+    \ Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
     \    struct Arc { int to; Int reduced; Id id; };\n    std::vector<Int> h_;\n \
     \   std::vector<std::vector<Arc>> adj_;\n\n    static Int add(Int a,Int b) {\n\
     \        if ((b>0 && a>hi-b) || (b<0 && a<lo-b)) throw std::overflow_error(\"\
@@ -56,8 +57,9 @@ data:
     \   q.emplace(nd,v);\n                }\n            }\n        }\n        for\
     \ (Id v=0;v<adj_.size();++v) if (r.distance[v])\n            r.distance[v]=sub(add(*r.distance[v],h_[v]),h_[s]);\n\
     \        return r;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/JohnsonShortestPaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/JohnsonShortestPaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Preprocess\
     \ one potential, then query only the required source rows.\nclass JohnsonShortestPaths\
@@ -105,7 +107,7 @@ data:
   path: daily/graph/JohnsonShortestPaths.hpp
   requiredBy:
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/JohnsonShortestPaths.hpp

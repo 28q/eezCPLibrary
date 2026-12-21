@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
@@ -21,21 +21,25 @@ data:
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/KruskalForest.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#line 6 \"daily/data-structure/UnionFind.hpp\"\n#include\
-    \ <utility>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
-    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinimumSpanningForestCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumSpanningForestCount.hpp
+  bundledCode: "#line 2 \"daily/graph/MinimumSpanningForestCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumSpanningForestCount.hpp.html\n\
+    #line 2 \"daily/graph/KruskalForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 7 \"daily/data-structure/UnionFind.hpp\"\n#include <utility>\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
+    \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
     \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
     \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
     \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
@@ -55,7 +59,7 @@ data:
     private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
     \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -72,8 +76,9 @@ data:
     \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
     \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
     \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\
-    \n\n#include <cassert>\n#line 9 \"daily/linear-algebra/DenseMatrix.hpp\"\n\nnamespace\
+    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html\n\
+    \n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#line 10 \"daily/linear-algebra/DenseMatrix.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t rows_,\
     \ cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t n,\
     \ std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m &&\
@@ -99,8 +104,8 @@ data:
     \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
     \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
     \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <optional>\n#line 11 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \ r;\n}\n\n}  // namespace eez::daily\n#line 8 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \n#include <optional>\n#line 12 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct FieldReduction {\n   \
     \ DenseMatrix<T> matrix;\n    std::vector<std::size_t> pivots;\n    std::optional<T>\
     \ determinant;  // Present iff the coefficient block is square.\n};\n\ntemplate<class\
@@ -146,7 +151,7 @@ data:
     \ n);\n    if (r.pivots.size() != n) return std::nullopt;\n    DenseMatrix<T>\
     \ inv(n, n);\n    for (std::size_t i = 0; i < n; ++i)\n        for (std::size_t\
     \ j = 0; j < n; ++j) inv(i, j) = r.matrix(i, j + n);\n    return inv;\n}\n\n}\
-    \  // namespace eez::daily\n#line 10 \"daily/graph/MinimumSpanningForestCount.hpp\"\
+    \  // namespace eez::daily\n#line 11 \"daily/graph/MinimumSpanningForestCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class Field>\nstruct SpanningForestCount\
     \ { Field count; int components; };\n\n// Different input edge IDs distinguish\
     \ forests; each component must be spanned.\ntemplate<class Field>\nSpanningForestCount<Field>\
@@ -180,7 +185,9 @@ data:
     \        }\n        for (int v:roots) id[v]=-1;\n        for (Size i=l;i<r;++i)\
     \ global.merge(sorted[i].u,sorted[i].v);\n    }\n    return {count,static_cast<int>(global.component_count())};\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"KruskalForest.hpp\"\n#include \"../linear-algebra/FieldLinearSystem.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumSpanningForestCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinimumSpanningForestCount.hpp.html\n\
+    #include \"KruskalForest.hpp\"\n#include \"../linear-algebra/FieldLinearSystem.hpp\"\
     \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ Field>\nstruct SpanningForestCount { Field count; int components; };\n\n// Different\
@@ -224,8 +231,8 @@ data:
   path: daily/graph/MinimumSpanningForestCount.hpp
   requiredBy:
   - tests/daily_graph_optimal_certificates.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
 documentation_of: daily/graph/MinimumSpanningForestCount.hpp

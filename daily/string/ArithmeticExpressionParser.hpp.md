@@ -11,15 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ArithmeticExpressionParser.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <optional>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class ArithmeticTokenKind {\n    integer, identifier, add, subtract,\
-    \ multiply, divide, remainder, power, positive, negative\n};\nstruct ArithmeticToken\
-    \ { ArithmeticTokenKind kind; std::size_t begin, end; };\nstruct ArithmeticParse\
-    \ {\n    std::vector<ArithmeticToken> postfix;\n    std::optional<std::size_t>\
-    \ error_at;\n};\n\ninline ArithmeticParse parse_arithmetic_expression(std::string_view\
+    - https://28q.github.io/eezCPLibrary/daily/string/ArithmeticExpressionParser.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ArithmeticExpressionParser.hpp
+  bundledCode: "#line 2 \"daily/string/ArithmeticExpressionParser.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ArithmeticExpressionParser.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class ArithmeticTokenKind\
+    \ {\n    integer, identifier, add, subtract, multiply, divide, remainder, power,\
+    \ positive, negative\n};\nstruct ArithmeticToken { ArithmeticTokenKind kind; std::size_t\
+    \ begin, end; };\nstruct ArithmeticParse {\n    std::vector<ArithmeticToken> postfix;\n\
+    \    std::optional<std::size_t> error_at;\n};\n\ninline ArithmeticParse parse_arithmetic_expression(std::string_view\
     \ input) {\n    using K = ArithmeticTokenKind;\n    struct Op { bool parenthesis;\
     \ ArithmeticToken token; };\n    std::vector<Op> stack;\n    ArithmeticParse out;\n\
     \    const auto prec = [](K k) {\n        if (k == K::add || k == K::subtract)\
@@ -58,8 +58,9 @@ data:
     \  }\n    }\n    if (operand) return error(input.size());\n    while (!stack.empty())\
     \ {\n        if (stack.back().parenthesis) return error(stack.back().token.begin);\n\
     \        pop();\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <optional>\n#include <string_view>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ArithmeticExpressionParser.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ArithmeticExpressionParser.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <string_view>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nenum class ArithmeticTokenKind\
     \ {\n    integer, identifier, add, subtract, multiply, divide, remainder, power,\
     \ positive, negative\n};\nstruct ArithmeticToken { ArithmeticTokenKind kind; std::size_t\
@@ -108,7 +109,7 @@ data:
   path: daily/string/ArithmeticExpressionParser.hpp
   requiredBy:
   - tests/daily_text_arithmetic_and_cyclic.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ArithmeticExpressionParser.hpp

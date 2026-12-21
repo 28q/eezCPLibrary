@@ -11,10 +11,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrixExponential.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
+  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrixExponential.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrixExponential.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
     \ };\n\nstruct DenseMatrixExponential {\n    std::vector<std::vector<long double>>\
     \ value;\n    std::size_t required_squarings=0;\n    MatrixExponentialStatus status=MatrixExponentialStatus::arithmetic_failure;\n\
     };\n\n// Scaling and squaring with the [8/8] Pad\xE9 approximant on ||scaled A||_inf\
@@ -158,7 +158,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dense_matrix_exponential.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dense_matrix_exponential.cpp

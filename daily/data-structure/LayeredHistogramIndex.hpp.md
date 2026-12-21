@@ -11,32 +11,32 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/LayeredHistogramIndex.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <set>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass LayeredHistogramIndex {\n    using U = std::uint64_t;\n\
-    \    using Height = std::uint32_t;\n    using Len = std::uint32_t;\n\n    struct\
-    \ Run {\n        U count = 0;\n        Len prefix = 0, suffix = 0, length = 0,\
-    \ begin = 0;\n        void offer(Len candidate,Len start) {\n            if (candidate\
-    \ > length || (candidate == length && start < begin)) {\n                length\
-    \ = candidate;\n                begin = start;\n            }\n        }\n   \
-    \ };\n    struct Summary {\n        Len length = 0;\n        std::vector<Run>\
-    \ runs;\n        explicit Summary(unsigned k) : runs(k) {}\n        void append(const\
-    \ Summary& b) {\n            for (std::size_t i = 0; i < runs.size(); ++i) {\n\
-    \                auto& x = runs[i];\n                const auto& y = b.runs[i];\n\
-    \                x.count += y.count+U(x.suffix)*y.prefix;\n                x.offer(y.length,length+y.begin);\n\
-    \                x.offer(x.suffix+y.prefix,length-x.suffix);\n               \
-    \ x.prefix = x.prefix == length ? length+y.prefix : x.prefix;\n              \
-    \  x.suffix = y.suffix == b.length ? b.length+x.suffix : y.suffix;\n         \
-    \   }\n            length += b.length;\n        }\n    };\n\npublic:\n    struct\
-    \ Interval { std::size_t l,r; };\n    struct ThresholdResult { U count; std::optional<Interval>\
-    \ longest; };\n    struct Rectangle { U area; std::size_t l,r; Height height;\
-    \ };\n\n    explicit LayeredHistogramIndex(const std::vector<Height>& values,\n\
-    \            const std::vector<Height>& extra_heights = {},std::size_t block_size\
-    \ = 32) {\n        if (!block_size) throw std::invalid_argument(\"LayeredHistogramIndex\
-    \ block size\");\n        if (values.size() > std::numeric_limits<Len>::max())\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/LayeredHistogramIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/LayeredHistogramIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/LayeredHistogramIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LayeredHistogramIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass LayeredHistogramIndex {\n\
+    \    using U = std::uint64_t;\n    using Height = std::uint32_t;\n    using Len\
+    \ = std::uint32_t;\n\n    struct Run {\n        U count = 0;\n        Len prefix\
+    \ = 0, suffix = 0, length = 0, begin = 0;\n        void offer(Len candidate,Len\
+    \ start) {\n            if (candidate > length || (candidate == length && start\
+    \ < begin)) {\n                length = candidate;\n                begin = start;\n\
+    \            }\n        }\n    };\n    struct Summary {\n        Len length =\
+    \ 0;\n        std::vector<Run> runs;\n        explicit Summary(unsigned k) : runs(k)\
+    \ {}\n        void append(const Summary& b) {\n            for (std::size_t i\
+    \ = 0; i < runs.size(); ++i) {\n                auto& x = runs[i];\n         \
+    \       const auto& y = b.runs[i];\n                x.count += y.count+U(x.suffix)*y.prefix;\n\
+    \                x.offer(y.length,length+y.begin);\n                x.offer(x.suffix+y.prefix,length-x.suffix);\n\
+    \                x.prefix = x.prefix == length ? length+y.prefix : x.prefix;\n\
+    \                x.suffix = y.suffix == b.length ? b.length+x.suffix : y.suffix;\n\
+    \            }\n            length += b.length;\n        }\n    };\n\npublic:\n\
+    \    struct Interval { std::size_t l,r; };\n    struct ThresholdResult { U count;\
+    \ std::optional<Interval> longest; };\n    struct Rectangle { U area; std::size_t\
+    \ l,r; Height height; };\n\n    explicit LayeredHistogramIndex(const std::vector<Height>&\
+    \ values,\n            const std::vector<Height>& extra_heights = {},std::size_t\
+    \ block_size = 32) {\n        if (!block_size) throw std::invalid_argument(\"\
+    LayeredHistogramIndex block size\");\n        if (values.size() > std::numeric_limits<Len>::max())\n\
     \            throw std::length_error(\"LayeredHistogramIndex length\");\n    \
     \    std::set<Height> registered{0};\n        for (const auto* initial : {&values,&extra_heights})\n\
     \            for (const auto h : *initial) {\n                registered.insert(h);\n\
@@ -124,17 +124,18 @@ data:
     \            visit(2*p+1,m,b,l,r,out);\n        }\n    }\n    Summary query(std::size_t\
     \ l,std::size_t r) {\n        Summary out(k_);\n        visit(1,0,base_,l,r,out);\n\
     \        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass LayeredHistogramIndex {\n    using\
-    \ U = std::uint64_t;\n    using Height = std::uint32_t;\n    using Len = std::uint32_t;\n\
-    \n    struct Run {\n        U count = 0;\n        Len prefix = 0, suffix = 0,\
-    \ length = 0, begin = 0;\n        void offer(Len candidate,Len start) {\n    \
-    \        if (candidate > length || (candidate == length && start < begin)) {\n\
-    \                length = candidate;\n                begin = start;\n       \
-    \     }\n        }\n    };\n    struct Summary {\n        Len length = 0;\n  \
-    \      std::vector<Run> runs;\n        explicit Summary(unsigned k) : runs(k)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/LayeredHistogramIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/LayeredHistogramIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <set>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass LayeredHistogramIndex {\n\
+    \    using U = std::uint64_t;\n    using Height = std::uint32_t;\n    using Len\
+    \ = std::uint32_t;\n\n    struct Run {\n        U count = 0;\n        Len prefix\
+    \ = 0, suffix = 0, length = 0, begin = 0;\n        void offer(Len candidate,Len\
+    \ start) {\n            if (candidate > length || (candidate == length && start\
+    \ < begin)) {\n                length = candidate;\n                begin = start;\n\
+    \            }\n        }\n    };\n    struct Summary {\n        Len length =\
+    \ 0;\n        std::vector<Run> runs;\n        explicit Summary(unsigned k) : runs(k)\
     \ {}\n        void append(const Summary& b) {\n            for (std::size_t i\
     \ = 0; i < runs.size(); ++i) {\n                auto& x = runs[i];\n         \
     \       const auto& y = b.runs[i];\n                x.count += y.count+U(x.suffix)*y.prefix;\n\
@@ -240,7 +241,7 @@ data:
   path: daily/data-structure/LayeredHistogramIndex.hpp
   requiredBy:
   - tests/daily_layered_histogram_index.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/LayeredHistogramIndex.hpp

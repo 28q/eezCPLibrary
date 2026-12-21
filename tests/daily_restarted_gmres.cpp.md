@@ -11,13 +11,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/RestartedGMRES.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class GMRESStatus { converged,iteration_limit,breakdown };\nstruct GMRESOptions\
-    \ {\n    std::size_t restart=30,max_iterations=300;\n    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n\
-    };\nstruct GMRESResult {\n    std::vector<long double> x;\n    long double residual_norm;\n\
-    \    std::size_t iterations=0,applications=0;\n    GMRESStatus status=GMRESStatus::breakdown;\n\
+  bundledCode: "#line 2 \"daily/linear-algebra/RestartedGMRES.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RestartedGMRES.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class GMRESStatus { converged,iteration_limit,breakdown\
+    \ };\nstruct GMRESOptions {\n    std::size_t restart=30,max_iterations=300;\n\
+    \    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n};\nstruct GMRESResult\
+    \ {\n    std::vector<long double> x;\n    long double residual_norm;\n    std::size_t\
+    \ iterations=0,applications=0;\n    GMRESStatus status=GMRESStatus::breakdown;\n\
     };\n\ntemplate<class Apply>\nGMRESResult restarted_gmres(Apply&& apply,std::span<const\
     \ long double> b,\n                            GMRESOptions options={},std::span<const\
     \ long double> initial={}) {\n    using R=long double;\n    using V=std::vector<R>;\n\
@@ -147,7 +148,7 @@ data:
   isVerificationFile: false
   path: tests/daily_restarted_gmres.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_restarted_gmres.cpp

@@ -11,49 +11,51 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/dp/staircase_monge_envelope.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n// cost(row, column): rows are numbered\
-    \ by insertion from zero. Each row is\n// valid on [first, columns); first must\
-    \ be nondecreasing across insertions.\n// Wherever both rows are valid, if a newer\
-    \ row ties or beats an older one,\n// it must also tie or beat it at every greater\
-    \ column. Ties favor newer rows.\n// Existing valid costs and their order must\
-    \ remain unchanged.\ntemplate<class Cost>\nclass StaircaseMongeEnvelope {\n  \
-    \  using Id = std::size_t;\n    using Value = std::decay_t<std::invoke_result_t<const\
-    \ Cost&, Id, int>>;\n    struct Segment { int first; Id row; };\n    int columns_,\
-    \ last_ = 0;\n    Id rows_ = 0;\n    Cost cost_;\n    std::vector<Segment> segments_;\n\
-    \npublic:\n    StaircaseMongeEnvelope(int columns, Cost cost)\n        : columns_(columns),\
-    \ cost_(std::move(cost)) {\n        if (columns < 0) throw std::invalid_argument(\"\
-    negative column count\");\n    }\n\n    // Return the inserted row ID. Amortized\
-    \ O(log(columns + 1)) comparisons.\n    Id add(int first) {\n        if (first\
-    \ < last_ || first > columns_) throw std::out_of_range(\"invalid activation column\"\
-    );\n        const Id row = rows_;\n        auto accept_id = [&] { last_ = first;\
-    \ return rows_++; };\n        if (first == columns_) return accept_id();\n   \
-    \     auto wins = [&](Id old, int x) { return !(cost_(old, x) < cost_(row, x));\
-    \ };\n        if (!segments_.empty() && !wins(segments_.back().row, columns_ -\
-    \ 1)) return accept_id();\n\n        auto keep = segments_.size();\n        while\
-    \ (keep && first <= segments_[keep - 1].first &&\n               wins(segments_[keep\
-    \ - 1].row, segments_[keep - 1].first))\n            --keep;\n\n        int lo\
-    \ = first;\n        if (keep) {\n            const auto [start, old] = segments_[keep\
-    \ - 1];\n            lo = std::max(first, start);\n            // The new row\
-    \ wins at the horizon; any removed suffix could only\n            // have been\
-    \ better than this surviving old row on its segments.\n            int hi = columns_\
-    \ - 1;\n            while (lo < hi) {\n                const int mid = lo + (hi\
-    \ - lo) / 2;\n                if (wins(old, mid)) hi = mid;\n                else\
-    \ lo = mid + 1;\n            }\n        }\n        segments_.resize(keep);\n \
-    \       segments_.push_back({lo, row});\n        return accept_id();\n    }\n\n\
-    \    // Return (minimum cost, newest argmin), or nullopt if no active row.\n \
-    \   // O(log(rows + 1)) comparisons plus one cost evaluation.\n    std::optional<std::pair<Value,\
-    \ Id>> query(int column) const {\n        if (column < 0 || column >= columns_)\
-    \ throw std::out_of_range(\"column index\");\n        auto it = std::upper_bound(segments_.begin(),\
-    \ segments_.end(), column,\n                                   [](int x, Segment\
-    \ s) { return x < s.first; });\n        if (it == segments_.begin()) return std::nullopt;\n\
+    - https://28q.github.io/eezCPLibrary/daily/dp/staircase_monge_envelope.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/staircase_monge_envelope.hpp
+  bundledCode: "#line 2 \"daily/dp/staircase_monge_envelope.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/staircase_monge_envelope.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n// cost(row, column): rows are numbered by insertion from zero. Each row\
+    \ is\n// valid on [first, columns); first must be nondecreasing across insertions.\n\
+    // Wherever both rows are valid, if a newer row ties or beats an older one,\n\
+    // it must also tie or beat it at every greater column. Ties favor newer rows.\n\
+    // Existing valid costs and their order must remain unchanged.\ntemplate<class\
+    \ Cost>\nclass StaircaseMongeEnvelope {\n    using Id = std::size_t;\n    using\
+    \ Value = std::decay_t<std::invoke_result_t<const Cost&, Id, int>>;\n    struct\
+    \ Segment { int first; Id row; };\n    int columns_, last_ = 0;\n    Id rows_\
+    \ = 0;\n    Cost cost_;\n    std::vector<Segment> segments_;\n\npublic:\n    StaircaseMongeEnvelope(int\
+    \ columns, Cost cost)\n        : columns_(columns), cost_(std::move(cost)) {\n\
+    \        if (columns < 0) throw std::invalid_argument(\"negative column count\"\
+    );\n    }\n\n    // Return the inserted row ID. Amortized O(log(columns + 1))\
+    \ comparisons.\n    Id add(int first) {\n        if (first < last_ || first >\
+    \ columns_) throw std::out_of_range(\"invalid activation column\");\n        const\
+    \ Id row = rows_;\n        auto accept_id = [&] { last_ = first; return rows_++;\
+    \ };\n        if (first == columns_) return accept_id();\n        auto wins =\
+    \ [&](Id old, int x) { return !(cost_(old, x) < cost_(row, x)); };\n        if\
+    \ (!segments_.empty() && !wins(segments_.back().row, columns_ - 1)) return accept_id();\n\
+    \n        auto keep = segments_.size();\n        while (keep && first <= segments_[keep\
+    \ - 1].first &&\n               wins(segments_[keep - 1].row, segments_[keep -\
+    \ 1].first))\n            --keep;\n\n        int lo = first;\n        if (keep)\
+    \ {\n            const auto [start, old] = segments_[keep - 1];\n            lo\
+    \ = std::max(first, start);\n            // The new row wins at the horizon; any\
+    \ removed suffix could only\n            // have been better than this surviving\
+    \ old row on its segments.\n            int hi = columns_ - 1;\n            while\
+    \ (lo < hi) {\n                const int mid = lo + (hi - lo) / 2;\n         \
+    \       if (wins(old, mid)) hi = mid;\n                else lo = mid + 1;\n  \
+    \          }\n        }\n        segments_.resize(keep);\n        segments_.push_back({lo,\
+    \ row});\n        return accept_id();\n    }\n\n    // Return (minimum cost, newest\
+    \ argmin), or nullopt if no active row.\n    // O(log(rows + 1)) comparisons plus\
+    \ one cost evaluation.\n    std::optional<std::pair<Value, Id>> query(int column)\
+    \ const {\n        if (column < 0 || column >= columns_) throw std::out_of_range(\"\
+    column index\");\n        auto it = std::upper_bound(segments_.begin(), segments_.end(),\
+    \ column,\n                                   [](int x, Segment s) { return x\
+    \ < s.first; });\n        if (it == segments_.begin()) return std::nullopt;\n\
     \        const Id row = (--it)->row;\n        return std::pair<Value, Id>{cost_(row,\
     \ column), row};\n    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/staircase_monge_envelope.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/staircase_monge_envelope.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n// cost(row, column): rows are numbered by insertion from zero. Each row\
     \ is\n// valid on [first, columns); first must be nondecreasing across insertions.\n\
@@ -97,7 +99,7 @@ data:
   path: daily/dp/staircase_monge_envelope.hpp
   requiredBy:
   - tests/staircase_monge_envelope.cpp
-  timestamp: '2026-12-15 22:38:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/staircase_monge_envelope.hpp

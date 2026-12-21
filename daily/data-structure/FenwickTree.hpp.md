@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
   - icon: ':warning:'
@@ -13,14 +13,14 @@ data:
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
       \u7D71\u8A08"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OfflineDistinctCount.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/data-structure/OfflineDynamicRangeKth.hpp
     title: "\u70B9\u4EE3\u5165\u3092\u542B\u3080\u30AA\u30D5\u30E9\u30A4\u30F3\u533A\
       \u9593\u7B2Ck\u8981\u7D20"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OfflinePointRectangleSum.hpp
     title: "\u9759\u7684\u306A\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u548C"
   - icon: ':warning:'
@@ -134,75 +134,80 @@ data:
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
-    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
-    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
-    \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
-    \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
-    \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
-    \ tree_.size(); }\n    void add(size_type i, const T& value) {\n        if (i\
-    \ >= size()) throw std::out_of_range(\"Fenwick index\");\n        for (++i;;)\
-    \ {\n            tree_[i - 1] += value;\n            const auto step = lowbit(i);\n\
-    \            if (step > size() - i) break;\n            i += step;\n        }\n\
-    \    }\n    T prefix_sum(size_type r) const {\n        if (r > size()) throw std::out_of_range(\"\
-    Fenwick prefix\");\n        T result{};\n        for (; r; r -= lowbit(r)) result\
-    \ += tree_[r - 1];\n        return result;\n    }\n    T sum(size_type l, size_type\
-    \ r) const {\n        if (l > r) throw std::out_of_range(\"Fenwick range\");\n\
-    \        return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i)\
-    \ const {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
-    );\n        return sum(i, i + 1);\n    }\n    void set(size_type i, const T& value)\
-    \ { add(i, value - get(i)); }\n\n    // First i with prefix_sum(i+1) >= target;\
-    \ size() if none.\n    // Point values must all be nonnegative and prefix sums\
-    \ must not overflow.\n    size_type lower_bound(const T& target) const {\n   \
-    \     if (!(T{} < target)) return 0;\n        size_type i = 0;\n        T sum{};\n\
-    \        for (auto step = std::bit_floor(size()); step; step >>= 1) {\n      \
-    \      if (step > size() - i) continue;\n            T next = sum + tree_[i +\
-    \ step - 1];\n            if (next < target) {\n                i += step;\n \
-    \               sum = std::move(next);\n            }\n        }\n        return\
-    \ i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree {\n    static std::vector<T>\
-    \ differences(const std::vector<T>& a, bool weighted) {\n        std::vector<T>\
-    \ d = a;\n        for (std::size_t i = a.size(); i > 1; --i) d[i - 1] = a[i -\
-    \ 1] - a[i - 2];\n        if (weighted)\n            for (std::size_t i = 0; i\
-    \ < d.size(); ++i) d[i] = d[i] * T(i);\n        return d;\n    }\n    FenwickTree<T>\
-    \ diff_, weighted_;\n    void endpoint(std::size_t i, const T& value) {\n    \
-    \    if (i == size()) return;\n        diff_.add(i, value);\n        weighted_.add(i,\
-    \ value * T(i));\n    }\n\npublic:\n    using size_type = std::size_t;\n    explicit\
-    \ RangeFenwickTree(size_type n) : diff_(n), weighted_(n) {}\n    explicit RangeFenwickTree(const\
-    \ std::vector<T>& a)\n        : diff_(differences(a, false)), weighted_(differences(a,\
-    \ true)) {}\n    size_type size() const noexcept { return diff_.size(); }\n  \
-    \  void add(size_type l, size_type r, const T& value) {\n        if (l > r ||\
-    \ r > size()) throw std::out_of_range(\"RangeFenwick range\");\n        if (l\
-    \ == r) return;\n        endpoint(l, value);\n        if (r != size()) endpoint(r,\
-    \ T{} - value);\n    }\n    T prefix_sum(size_type r) const { return diff_.prefix_sum(r)\
-    \ * T(r) - weighted_.prefix_sum(r); }\n    T sum(size_type l, size_type r) const\
-    \ {\n        if (l > r) throw std::out_of_range(\"RangeFenwick range\");\n   \
-    \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
-    \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
-    \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t\
-    \ n) { return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FenwickTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree\
+    \ {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t n) {\
+    \ return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
+    \    explicit FenwickTree(size_type n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T>\
+    \ values) : tree_(std::move(values)) {\n        for (size_type i = 1; i <= size();\
+    \ ++i) {\n            const auto step = lowbit(i);\n            if (step <= size()\
+    \ - i) tree_[i + step - 1] += tree_[i - 1];\n        }\n    }\n    size_type size()\
+    \ const noexcept { return tree_.size(); }\n    void add(size_type i, const T&\
+    \ value) {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
+    );\n        for (++i;;) {\n            tree_[i - 1] += value;\n            const\
+    \ auto step = lowbit(i);\n            if (step > size() - i) break;\n        \
+    \    i += step;\n        }\n    }\n    T prefix_sum(size_type r) const {\n   \
+    \     if (r > size()) throw std::out_of_range(\"Fenwick prefix\");\n        T\
+    \ result{};\n        for (; r; r -= lowbit(r)) result += tree_[r - 1];\n     \
+    \   return result;\n    }\n    T sum(size_type l, size_type r) const {\n     \
+    \   if (l > r) throw std::out_of_range(\"Fenwick range\");\n        return prefix_sum(r)\
+    \ - prefix_sum(l);\n    }\n    T get(size_type i) const {\n        if (i >= size())\
+    \ throw std::out_of_range(\"Fenwick index\");\n        return sum(i, i + 1);\n\
+    \    }\n    void set(size_type i, const T& value) { add(i, value - get(i)); }\n\
+    \n    // First i with prefix_sum(i+1) >= target; size() if none.\n    // Point\
+    \ values must all be nonnegative and prefix sums must not overflow.\n    size_type\
+    \ lower_bound(const T& target) const {\n        if (!(T{} < target)) return 0;\n\
+    \        size_type i = 0;\n        T sum{};\n        for (auto step = std::bit_floor(size());\
+    \ step; step >>= 1) {\n            if (step > size() - i) continue;\n        \
+    \    T next = sum + tree_[i + step - 1];\n            if (next < target) {\n \
+    \               i += step;\n                sum = std::move(next);\n         \
+    \   }\n        }\n        return i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree\
+    \ {\n    static std::vector<T> differences(const std::vector<T>& a, bool weighted)\
+    \ {\n        std::vector<T> d = a;\n        for (std::size_t i = a.size(); i >\
+    \ 1; --i) d[i - 1] = a[i - 1] - a[i - 2];\n        if (weighted)\n           \
+    \ for (std::size_t i = 0; i < d.size(); ++i) d[i] = d[i] * T(i);\n        return\
+    \ d;\n    }\n    FenwickTree<T> diff_, weighted_;\n    void endpoint(std::size_t\
+    \ i, const T& value) {\n        if (i == size()) return;\n        diff_.add(i,\
+    \ value);\n        weighted_.add(i, value * T(i));\n    }\n\npublic:\n    using\
+    \ size_type = std::size_t;\n    explicit RangeFenwickTree(size_type n) : diff_(n),\
+    \ weighted_(n) {}\n    explicit RangeFenwickTree(const std::vector<T>& a)\n  \
+    \      : diff_(differences(a, false)), weighted_(differences(a, true)) {}\n  \
+    \  size_type size() const noexcept { return diff_.size(); }\n    void add(size_type\
+    \ l, size_type r, const T& value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        if (l == r) return;\n        endpoint(l, value);\n\
+    \        if (r != size()) endpoint(r, T{} - value);\n    }\n    T prefix_sum(size_type\
+    \ r) const { return diff_.prefix_sum(r) * T(r) - weighted_.prefix_sum(r); }\n\
+    \    T sum(size_type l, size_type r) const {\n        if (l > r) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        return prefix_sum(r) - prefix_sum(l);\n    }\n\
+    \    T get(size_type i) const {\n        if (i >= size()) throw std::out_of_range(\"\
+    RangeFenwick index\");\n        return sum(i, i + 1);\n    }\n};\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FenwickTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree\
+    \ {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t n) {\
+    \ return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
     \    explicit FenwickTree(size_type n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T>\
     \ values) : tree_(std::move(values)) {\n        for (size_type i = 1; i <= size();\
     \ ++i) {\n            const auto step = lowbit(i);\n            if (step <= size()\
@@ -290,8 +295,8 @@ data:
   - tests/daily_temporal_rank_ranges.cpp
   - tests/daily_palindrome_range_counts.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp

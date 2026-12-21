@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/KWayMerge.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <span>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n    struct Position\
-    \ { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/KWayMerge.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/KWayMerge.hpp
+  bundledCode: "#line 2 \"daily/algorithm/KWayMerge.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/KWayMerge.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n\
+    \    struct Position { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
     \ T>> sources_;\n    std::vector<Position> heap_;\n    Compare comp_;\n\n    auto\
     \ later() const {\n        return [this](Position a, Position b) {\n         \
     \   if (comp_(value(b), value(a))) return true;\n            if (comp_(value(a),\
@@ -35,17 +37,19 @@ data:
     \            heap_.push_back({i,j+1});\n            std::push_heap(heap_.begin(),\
     \ heap_.end(), later());\n        }\n        return head;\n    }\n};\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <functional>\n\
-    #include <optional>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class T, class Compare = std::less<>>\nclass\
-    \ KWayMerge {\npublic:\n    struct Position { std::size_t source, index; };\n\n\
-    private:\n    std::vector<std::span<const T>> sources_;\n    std::vector<Position>\
-    \ heap_;\n    Compare comp_;\n\n    auto later() const {\n        return [this](Position\
-    \ a, Position b) {\n            if (comp_(value(b), value(a))) return true;\n\
-    \            if (comp_(value(a), value(b))) return false;\n            return\
-    \ a.source > b.source;\n        };\n    }\n\npublic:\n    // The sorted underlying\
-    \ arrays are borrowed; only their views are copied.\n    explicit KWayMerge(std::vector<std::span<const\
-    \ T>> sources, Compare comp = {})\n        : sources_(std::move(sources)), comp_(std::move(comp))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/KWayMerge.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/KWayMerge.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n\
+    \    struct Position { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
+    \ T>> sources_;\n    std::vector<Position> heap_;\n    Compare comp_;\n\n    auto\
+    \ later() const {\n        return [this](Position a, Position b) {\n         \
+    \   if (comp_(value(b), value(a))) return true;\n            if (comp_(value(a),\
+    \ value(b))) return false;\n            return a.source > b.source;\n        };\n\
+    \    }\n\npublic:\n    // The sorted underlying arrays are borrowed; only their\
+    \ views are copied.\n    explicit KWayMerge(std::vector<std::span<const T>> sources,\
+    \ Compare comp = {})\n        : sources_(std::move(sources)), comp_(std::move(comp))\
     \ {\n        for (std::size_t i = 0; i < sources_.size(); ++i)\n            if\
     \ (!sources_[i].empty()) heap_.push_back({i,0});\n        std::make_heap(heap_.begin(),\
     \ heap_.end(), later());\n    }\n\n    bool empty() const { return heap_.empty();\
@@ -63,7 +67,7 @@ data:
   path: daily/algorithm/KWayMerge.hpp
   requiredBy:
   - tests/daily_offline_toolkit.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/KWayMerge.hpp

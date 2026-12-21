@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/FactorCavity.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/FactorCavity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/FactorCavity.hpp
+  bundledCode: "#line 2 \"fast/dp/FactorCavity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/FactorCavity.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <vector>\n\nnamespace eez::fast::factor {\ntemplate<class\
     \ T>\nstruct Factor {\n    std::vector<int> scope;\n    std::vector<T> values;\
@@ -92,7 +93,8 @@ data:
     \ i = 0; i <= n; ++i) visit(i,false);\n    out.total = msg[n].values.front();\n\
     \    for (int i = n; i >= 0; --i) visit(i,true);\n    return out;\n}\n} // namespace\
     \ eez::fast::factor\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/FactorCavity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/FactorCavity.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
     \ <type_traits>\n#include <vector>\n\nnamespace eez::fast::factor {\ntemplate<class\
     \ T>\nstruct Factor {\n    std::vector<int> scope;\n    std::vector<T> values;\
@@ -177,7 +179,7 @@ data:
   path: fast/dp/FactorCavity.hpp
   requiredBy:
   - tests/factor_cavity.cpp
-  timestamp: '2026-12-16 00:34:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/FactorCavity.hpp

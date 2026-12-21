@@ -11,16 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicWeightedQuantile.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <compare>\n#include <cstdint>\n#include <limits>\n\
-    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <string>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\n// Arbitrary signed 64-bit keys,\
-    \ positive integer masses, exact L1 cost.\nclass DynamicWeightedQuantile {\npublic:\n\
-    \    using Key=std::int64_t;\n    using Weight=std::uint64_t;\n    struct Cost\
-    \ {\n        std::uint64_t hi=0,lo=0;\n        auto operator<=>(const Cost&) const=default;\n\
-    \        std::string decimal() const {\n            std::array<std::uint32_t,4>\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicWeightedQuantile.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicWeightedQuantile.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicWeightedQuantile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicWeightedQuantile.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <compare>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <memory>\n#include <optional>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <utility>\n\nnamespace eez::daily {\n\
+    \n// Arbitrary signed 64-bit keys, positive integer masses, exact L1 cost.\nclass\
+    \ DynamicWeightedQuantile {\npublic:\n    using Key=std::int64_t;\n    using Weight=std::uint64_t;\n\
+    \    struct Cost {\n        std::uint64_t hi=0,lo=0;\n        auto operator<=>(const\
+    \ Cost&) const=default;\n        std::string decimal() const {\n            std::array<std::uint32_t,4>\
     \ words{std::uint32_t(lo),std::uint32_t(lo>>32),\n                           \
     \                  std::uint32_t(hi),std::uint32_t(hi>>32)};\n            std::string\
     \ out;\n            bool nonzero;\n            do {\n                std::uint64_t\
@@ -88,8 +88,9 @@ data:
     \        return plus(left,right);\n    }\n    Cost minimum_cost() const {\n  \
     \      const auto m=median_interval();\n        return m?absolute_cost(m->first):Cost{};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <bit>\n#include <compare>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicWeightedQuantile.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicWeightedQuantile.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <compare>\n#include\
     \ <cstdint>\n#include <limits>\n#include <memory>\n#include <optional>\n#include\
     \ <stdexcept>\n#include <string>\n#include <utility>\n\nnamespace eez::daily {\n\
     \n// Arbitrary signed 64-bit keys, positive integer masses, exact L1 cost.\nclass\
@@ -168,7 +169,7 @@ data:
   path: daily/data-structure/DynamicWeightedQuantile.hpp
   requiredBy:
   - tests/daily_dynamic_weighted_quantile.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicWeightedQuantile.hpp
@@ -201,7 +202,7 @@ title: "\u91CD\u307F\u4ED8\u304D\u9806\u4F4D\u30FB\u4E2D\u592E\u5024\u3068\u7D76
 
 ## 計算量
 
-座標のビット幅を $W$、正の重みを持つ座標数を $D$ とすると、各変更・照会は $O(1+\min(W,D))$、領域 $O(D+1)$。変更では前後の大きい方の $D$ を使う。
+座標のビット幅を $W$、正の重みを持つ座標数を $D$ とすると、各変更・照会は $O(1+\min(W,D))$、領域 $O(D)$。変更では前後の大きい方の $D$ を使う。
 総重みの取得、空集合への中央値・費用照会、範囲外の順位指定はいずれも $O(1)$。
 圧縮二分トライの各節点に重みと重み付き座標和を持たせる。
 距離は高々 $2^{64}-1$ なので、費用は総重みとの積の上界 $\left(2^{64}-1\right)^2$ を超えない。

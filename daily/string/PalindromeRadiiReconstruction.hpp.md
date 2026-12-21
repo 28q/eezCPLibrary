@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Manacher.hpp
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   _extendedRequiredBy:
@@ -17,10 +17,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/PalindromeRadiiReconstruction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRadiiReconstruction.hpp
+  bundledCode: "#line 2 \"daily/string/PalindromeRadiiReconstruction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PalindromeRadiiReconstruction.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -43,17 +46,17 @@ data:
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
     namespace eez::daily { using ::UnionFind; }\n#line 2 \"daily/string/Manacher.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cassert>\n#line 8 \"daily/string/Manacher.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass Manacher {\n    std::vector<std::size_t> odd_, even_;\n\n    template<bool\
-    \ Odd, class Seq>\n    static std::vector<std::size_t> radii(const Seq& s) {\n\
-    \        const std::size_t n = s.size();\n        std::vector<std::size_t> d(n);\n\
-    \        for (std::size_t i = 0, l = 0, r = 0; i < n; ++i) {\n            // [l,r)\
-    \ is the previously reached rightmost palindrome.\n            auto k = i < r\
-    \ ? std::min(r - i, d[l + (r - 1 - i) + !Odd]) : std::size_t{Odd};\n         \
-    \   while (k < i + Odd && k < n - i && s[i - k - !Odd] == s[i + k]) ++k;\n   \
-    \         d[i] = k;\n            if (i + k > r) {\n                l = i - (k\
-    \ - Odd);\n                r = i + k;\n            }\n        }\n        return\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n#include\
+    \ <algorithm>\n#include <cassert>\n#line 8 \"daily/string/Manacher.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t> odd_, even_;\n\
+    \n    template<bool Odd, class Seq>\n    static std::vector<std::size_t> radii(const\
+    \ Seq& s) {\n        const std::size_t n = s.size();\n        std::vector<std::size_t>\
+    \ d(n);\n        for (std::size_t i = 0, l = 0, r = 0; i < n; ++i) {\n       \
+    \     // [l,r) is the previously reached rightmost palindrome.\n            auto\
+    \ k = i < r ? std::min(r - i, d[l + (r - 1 - i) + !Odd]) : std::size_t{Odd};\n\
+    \            while (k < i + Odd && k < n - i && s[i - k - !Odd] == s[i + k]) ++k;\n\
+    \            d[i] = k;\n            if (i + k > r) {\n                l = i -\
+    \ (k - Odd);\n                r = i + k;\n            }\n        }\n        return\
     \ d;\n    }\n\npublic:\n    template<class Seq>\n    explicit Manacher(const Seq&\
     \ s) : odd_(radii<true>(s)), even_(radii<false>(s)) {}\n\n    const std::vector<std::size_t>&\
     \ odd() const { return odd_; }\n    const std::vector<std::size_t>& even() const\
@@ -66,8 +69,8 @@ data:
     \ l = i - (odd_[i] - 1);\n                r = i + odd_[i];\n            }\n  \
     \          if (even_[i] + even_[i] > r - l) {\n                l = i - even_[i];\n\
     \                r = i + even_[i];\n            }\n        }\n        return {l,\
-    \ r};\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/string/PalindromeRadiiReconstruction.hpp\"\
-    \n#include <optional>\n#include <span>\n#line 12 \"daily/string/PalindromeRadiiReconstruction.hpp\"\
+    \ r};\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/string/PalindromeRadiiReconstruction.hpp\"\
+    \n#include <optional>\n#include <span>\n#line 13 \"daily/string/PalindromeRadiiReconstruction.hpp\"\
     \n\nnamespace eez::daily {\n\n// Reconstructs integer labels realizing both exact\
     \ Manacher arrays, if possible.\ninline std::optional<std::vector<std::int32_t>>\n\
     reconstruct_palindrome_radii(std::span<const std::size_t> odd,\n             \
@@ -98,39 +101,40 @@ data:
     \    if (!std::equal(odd.begin(), odd.end(), check.odd().begin()) ||\n       \
     \ !std::equal(even.begin(), even.end(), check.even().begin())) return std::nullopt;\n\
     \    return word;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include \"Manacher.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Reconstructs integer labels realizing both exact\
-    \ Manacher arrays, if possible.\ninline std::optional<std::vector<std::int32_t>>\n\
-    reconstruct_palindrome_radii(std::span<const std::size_t> odd,\n             \
-    \               std::span<const std::size_t> even) {\n    const auto n = odd.size();\n\
-    \    if (even.size() != n) return std::nullopt;\n    if (n > std::size_t(std::numeric_limits<std::int32_t>::max()))\n\
-    \        throw std::length_error(\"palindrome radii reconstruction length\");\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        if (odd[i] == 0 || odd[i]\
-    \ > std::min(i + 1, n - i) ||\n            even[i] > std::min(i, n - i)) return\
-    \ std::nullopt;\n    }\n    UnionFind eq(static_cast<std::uint32_t>(n));\n   \
-    \ const auto constrain = [&]<bool Odd>(std::span<const std::size_t> rad) {\n \
-    \       for (std::size_t i = 0, l = 0, r = 0; i < n; ++i) {\n            auto\
-    \ k = std::size_t(Odd);\n            const auto target = rad[i];\n           \
-    \ if (i < r) {\n                const auto mirror = l + (r - 1 - i) + !Odd;\n\
-    \                k = std::min(r - i, rad[mirror]);\n                if (target\
-    \ < k) return false;\n                if (k < r - i) {\n                    //\
-    \ The reflected maximal palindrome ends strictly inside [l,r).\n             \
-    \       if (target != k) return false;\n                    continue;\n      \
-    \          }\n            }\n            for (; k < target; ++k)\n           \
-    \     eq.merge(static_cast<std::int32_t>(i - k - !Odd),\n                    \
-    \     static_cast<std::int32_t>(i + k));\n            if (i + target > r) {\n\
-    \                l = i - (target - Odd);\n                r = i + target;\n  \
-    \          }\n        }\n        return true;\n    };\n    if (!constrain.template\
-    \ operator()<true>(odd) ||\n        !constrain.template operator()<false>(even))\n\
-    \        return std::nullopt;\n\n    std::vector<std::int32_t> labels(n, -1),\
-    \ word(n);\n    std::int32_t next = 0;\n    for (std::size_t i = 0; i < n; ++i)\
-    \ {\n        auto& q = labels[eq.leader(static_cast<std::int32_t>(i))];\n    \
-    \    if (q < 0) q = next++;\n        word[i] = q;\n    }\n    const Manacher check(word);\n\
-    \    if (!std::equal(odd.begin(), odd.end(), check.odd().begin()) ||\n       \
-    \ !std::equal(even.begin(), even.end(), check.even().begin())) return std::nullopt;\n\
-    \    return word;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRadiiReconstruction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PalindromeRadiiReconstruction.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include \"Manacher.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Reconstructs integer labels realizing both exact Manacher\
+    \ arrays, if possible.\ninline std::optional<std::vector<std::int32_t>>\nreconstruct_palindrome_radii(std::span<const\
+    \ std::size_t> odd,\n                            std::span<const std::size_t>\
+    \ even) {\n    const auto n = odd.size();\n    if (even.size() != n) return std::nullopt;\n\
+    \    if (n > std::size_t(std::numeric_limits<std::int32_t>::max()))\n        throw\
+    \ std::length_error(\"palindrome radii reconstruction length\");\n    for (std::size_t\
+    \ i = 0; i < n; ++i) {\n        if (odd[i] == 0 || odd[i] > std::min(i + 1, n\
+    \ - i) ||\n            even[i] > std::min(i, n - i)) return std::nullopt;\n  \
+    \  }\n    UnionFind eq(static_cast<std::uint32_t>(n));\n    const auto constrain\
+    \ = [&]<bool Odd>(std::span<const std::size_t> rad) {\n        for (std::size_t\
+    \ i = 0, l = 0, r = 0; i < n; ++i) {\n            auto k = std::size_t(Odd);\n\
+    \            const auto target = rad[i];\n            if (i < r) {\n         \
+    \       const auto mirror = l + (r - 1 - i) + !Odd;\n                k = std::min(r\
+    \ - i, rad[mirror]);\n                if (target < k) return false;\n        \
+    \        if (k < r - i) {\n                    // The reflected maximal palindrome\
+    \ ends strictly inside [l,r).\n                    if (target != k) return false;\n\
+    \                    continue;\n                }\n            }\n           \
+    \ for (; k < target; ++k)\n                eq.merge(static_cast<std::int32_t>(i\
+    \ - k - !Odd),\n                         static_cast<std::int32_t>(i + k));\n\
+    \            if (i + target > r) {\n                l = i - (target - Odd);\n\
+    \                r = i + target;\n            }\n        }\n        return true;\n\
+    \    };\n    if (!constrain.template operator()<true>(odd) ||\n        !constrain.template\
+    \ operator()<false>(even))\n        return std::nullopt;\n\n    std::vector<std::int32_t>\
+    \ labels(n, -1), word(n);\n    std::int32_t next = 0;\n    for (std::size_t i\
+    \ = 0; i < n; ++i) {\n        auto& q = labels[eq.leader(static_cast<std::int32_t>(i))];\n\
+    \        if (q < 0) q = next++;\n        word[i] = q;\n    }\n    const Manacher\
+    \ check(word);\n    if (!std::equal(odd.begin(), odd.end(), check.odd().begin())\
+    \ ||\n        !std::equal(even.begin(), even.end(), check.even().begin())) return\
+    \ std::nullopt;\n    return word;\n}\n\n} // namespace eez::daily\n"
   dependsOn:
   - daily/data-structure/UnionFind.hpp
   - daily/string/Manacher.hpp
@@ -138,7 +142,7 @@ data:
   path: daily/string/PalindromeRadiiReconstruction.hpp
   requiredBy:
   - tests/daily_palindrome_radii_reconstruction.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PalindromeRadiiReconstruction.hpp

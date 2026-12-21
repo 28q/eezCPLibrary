@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/cycle_detection
@@ -19,7 +19,8 @@ data:
     - https://judge.yosupo.jp/problem/cycle_detection
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/cycle_detection\"\n#line 2\
-    \ \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/graph/DirectedSimpleCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedSimpleCycles.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
     \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
@@ -45,9 +46,9 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedSimpleCycles.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedSimpleCycles.hpp\"\
     \n#include <limits>\n#include <set>\n#include <span>\n#include <stdexcept>\n#line\
-    \ 10 \"daily/graph/DirectedSimpleCycles.hpp\"\n\nnamespace eez::daily {\n\n//\
+    \ 11 \"daily/graph/DirectedSimpleCycles.hpp\"\n\nnamespace eez::daily {\n\n//\
     \ Johnson's cycle listing; emit receives a non-closed vertex sequence.\n// Returning\
     \ false from emit stops immediately and the function returns false.\ntemplate<class\
     \ Emit>\nbool enumerate_directed_simple_cycles(std::vector<std::vector<int>> graph,Emit\
@@ -106,8 +107,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
 layout: document

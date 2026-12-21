@@ -6,19 +6,21 @@ data:
     path: tests/daily_ordered_query_structures.cpp
     title: tests/daily_ordered_query_structures.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/WaveletRangeSum.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Key, class Weight, class Less = std::less<Key>>\nclass WaveletRangeSum {\n \
-    \   using S = std::size_t;\n    struct Layer { std::vector<S> zero; std::vector<Weight>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletRangeSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/WaveletRangeSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/WaveletRangeSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletRangeSum.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <functional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\nclass WaveletRangeSum\
+    \ {\n    using S = std::size_t;\n    struct Layer { std::vector<S> zero; std::vector<Weight>\
     \ zero_weight; };\n    struct Item { S id; Weight weight; };\n    std::vector<Key>\
     \ keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight> prefix_, tail_;\n\
     \    [[no_unique_address]] Less less_;\n\n    S key_rank(const Key& key) const\
@@ -71,31 +73,33 @@ data:
     \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            }\n        }\n     \
     \   out += tail_[l+k] - tail_[l];\n        return out;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <functional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\n\
-    class WaveletRangeSum {\n    using S = std::size_t;\n    struct Layer { std::vector<S>\
-    \ zero; std::vector<Weight> zero_weight; };\n    struct Item { S id; Weight weight;\
-    \ };\n    std::vector<Key> keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight>\
-    \ prefix_, tail_;\n    [[no_unique_address]] Less less_;\n\n    S key_rank(const\
-    \ Key& key) const {\n        return static_cast<S>(std::lower_bound(keys_.begin(),\
-    \ keys_.end(), key, less_) - keys_.begin());\n    }\n    Weight less_than(S l,\
-    \ S r, S rank) const {\n        if (!rank) return Weight{};\n        if (rank\
-    \ == keys_.size()) return prefix_[r] - prefix_[l];\n        Weight out{};\n  \
-    \      for (S b = levels_.size(); b-- > 0;) {\n            const auto& a = levels_[b];\n\
-    \            if ((rank >> b) & 1) {\n                out += a.zero_weight[r] -\
-    \ a.zero_weight[l];\n                const S zeros = a.zero.back();\n        \
-    \        l = zeros + (l - a.zero[l]); r = zeros + (r - a.zero[r]);\n         \
-    \   } else { l = a.zero[l]; r = a.zero[r]; }\n        }\n        return out;\n\
-    \    }\n    void check(S l, S r) const {\n        if (l > r || r > size()) throw\
-    \ std::out_of_range(\"WaveletRangeSum index range\");\n    }\n\npublic:\n    WaveletRangeSum(const\
-    \ std::vector<Key>& keys, const std::vector<Weight>& weights, Less less = {})\n\
-    \        : keys_(keys), less_(std::move(less)) {\n        if (keys.size() != weights.size())\
-    \ throw std::invalid_argument(\"WaveletRangeSum lengths\");\n        if (weights.size()\
-    \ >= prefix_.max_size()) throw std::length_error(\"WaveletRangeSum length\");\n\
-    \        std::sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
-    \ keys_.end(), [&](const Key& a,const Key& b){\n            return !less_(a,b)\
-    \ && !less_(b,a);\n        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/WaveletRangeSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletRangeSum.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <functional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\nclass WaveletRangeSum\
+    \ {\n    using S = std::size_t;\n    struct Layer { std::vector<S> zero; std::vector<Weight>\
+    \ zero_weight; };\n    struct Item { S id; Weight weight; };\n    std::vector<Key>\
+    \ keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight> prefix_, tail_;\n\
+    \    [[no_unique_address]] Less less_;\n\n    S key_rank(const Key& key) const\
+    \ {\n        return static_cast<S>(std::lower_bound(keys_.begin(), keys_.end(),\
+    \ key, less_) - keys_.begin());\n    }\n    Weight less_than(S l, S r, S rank)\
+    \ const {\n        if (!rank) return Weight{};\n        if (rank == keys_.size())\
+    \ return prefix_[r] - prefix_[l];\n        Weight out{};\n        for (S b = levels_.size();\
+    \ b-- > 0;) {\n            const auto& a = levels_[b];\n            if ((rank\
+    \ >> b) & 1) {\n                out += a.zero_weight[r] - a.zero_weight[l];\n\
+    \                const S zeros = a.zero.back();\n                l = zeros + (l\
+    \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            } else { l = a.zero[l];\
+    \ r = a.zero[r]; }\n        }\n        return out;\n    }\n    void check(S l,\
+    \ S r) const {\n        if (l > r || r > size()) throw std::out_of_range(\"WaveletRangeSum\
+    \ index range\");\n    }\n\npublic:\n    WaveletRangeSum(const std::vector<Key>&\
+    \ keys, const std::vector<Weight>& weights, Less less = {})\n        : keys_(keys),\
+    \ less_(std::move(less)) {\n        if (keys.size() != weights.size()) throw std::invalid_argument(\"\
+    WaveletRangeSum lengths\");\n        if (weights.size() >= prefix_.max_size())\
+    \ throw std::length_error(\"WaveletRangeSum length\");\n        std::sort(keys_.begin(),\
+    \ keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\
+    \ [&](const Key& a,const Key& b){\n            return !less_(a,b) && !less_(b,a);\n\
+    \        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
     \        std::vector<Item> a;\n        a.reserve(keys.size());\n        prefix_.resize(keys.size()+1);\n\
     \        for (S i = 0; i < keys.size(); ++i) {\n            a.push_back({key_rank(keys[i]),\
     \ weights[i]});\n            prefix_[i+1] = prefix_[i]; prefix_[i+1] += weights[i];\n\
@@ -132,8 +136,8 @@ data:
   path: daily/data-structure/WaveletRangeSum.hpp
   requiredBy:
   - tests/daily_ordered_query_structures.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
 documentation_of: daily/data-structure/WaveletRangeSum.hpp
@@ -160,4 +164,4 @@ title: "\u30AD\u30FC\u3068\u91CD\u307F\u3092\u5206\u96E2\u3057\u305F Wavelet Mat
 
 ## 計算量
 
-長さ $N$、異なるキー数 $M$ とすると構築 $O(1+N\log(N+1))$、照会 $O(1+\log(M+1))$、領域 $O(1+N(1+\log(M+1)))$。比較・重みの処理を定数時間とする。`smallest_sum(l,r,0)` は範囲を検査した後、定数時間。
+長さ $N$、異なるキー数 $M$ とすると構築 $O(N\log N)$、照会 $O(\log(M+2))$、領域 $O(1+N(1+\log(M+1)))$。$N\le1$ の構築は定数時間。比較・重みの処理を定数時間とする。`smallest_sum(l,r,0)` は範囲を検査した後、定数時間。

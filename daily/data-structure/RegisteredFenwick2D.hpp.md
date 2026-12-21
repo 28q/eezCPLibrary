@@ -16,7 +16,7 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/OnlineRangeInversions.hpp
     title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u8EE2\u5012\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
       \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
@@ -36,29 +36,30 @@ data:
     path: tests/registered_fenwick2d.cpp
     title: tests/registered_fenwick2d.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// T is an additive abelian group with identity T{}.\ntemplate<class\
-    \ T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long long;\n   \
-    \ using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node {\n     \
-    \   std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n    std::vector<Point>\
-    \ points;\n    std::vector<Coord> xs;\n    std::vector<Node> nodes;\n\n    static\
-    \ std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\npublic:\n    explicit\
-    \ RegisteredFenwick2D(std::span<const Point> registered) {\n        points.assign(registered.begin(),registered.end());\n\
-    \        std::sort(points.begin(),points.end());\n        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RegisteredFenwick2D.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
+    \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
+    \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
+    \        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
     \        // Release input-duplicate capacity before keeping this table.\n    \
     \    std::vector<Point>(points).swap(points);\n        for (auto [x,y] : points)\n\
     \            if (xs.empty() || xs.back()!=x) xs.push_back(x);\n        nodes.resize(xs.size()+1);\n\
@@ -83,8 +84,9 @@ data:
     \ sum;\n    }\n\n    T rectangle(Coord l,Coord r,Coord d,Coord u) const {\n  \
     \      if (l>=r || d>=u) return T{};\n        return (prefix(r,u)-prefix(l,u))-(prefix(r,d)-prefix(l,d));\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RegisteredFenwick2D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
     \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
     \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
@@ -132,8 +134,8 @@ data:
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/registered_fenwick2d.cpp
   - tests/daily_dynamic_range_heavy_hitters.cpp
-  timestamp: '2026-12-15 22:53:57+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
@@ -179,8 +181,8 @@ int main() {
   幅または高さが正でなければ、境界の逆転も含め、例外ではなく `T{}` を定数時間で返す。
 
 入力座標数を N、重複を除いた点数を K とします。
-構築は $O(1+N\log(N+1))$ 時間、ピーク領域は $O(1+N+K\log(K+1))$。
-構築後は $O(1+K\log(K+1))$ 領域、更新・照会は $O(1+\log^2(K+1))$ 時間。
+構築は $O(N\log N)$ 時間、ピーク領域は $O(1+N+K\log(K+1))$。$N\le1$ の構築は定数時間。
+構築後は $O(1+K\log(K+1))$ 領域、更新・照会は $O(\log^2(K+2))$ 時間。
 座標同士の加減算はせず、大小比較だけで処理します。
 右端・上端は排他的。`LLONG_MAX` を片方の座標に持つ点は登録・加算できるが、`prefix` や `rectangle` でその点を含めることはできない。必要なら座標を順序保存で振り直す。
 

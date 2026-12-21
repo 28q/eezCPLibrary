@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/StampedArray.hpp\"\n#include <cassert>\n\
-    #include <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nclass StampedArray {\n    T initial_;\n\
-    \    std::vector<T> values_;\n    std::vector<std::size_t> index_, order_;\n \
-    \   std::size_t used_ = 0;\n\npublic:\n    explicit StampedArray(std::size_t n,\
-    \ T value = T{})\n        : initial_(std::move(value)), values_(n, initial_),\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/StampedArray.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StampedArray.hpp
+  bundledCode: "#line 2 \"daily/data-structure/StampedArray.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StampedArray.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass StampedArray\
+    \ {\n    T initial_;\n    std::vector<T> values_;\n    std::vector<std::size_t>\
+    \ index_, order_;\n    std::size_t used_ = 0;\n\npublic:\n    explicit StampedArray(std::size_t\
+    \ n, T value = T{})\n        : initial_(std::move(value)), values_(n, initial_),\
     \ index_(n), order_(n) {}\n\n    std::size_t size() const { return values_.size();\
     \ }\n    bool touched(std::size_t i) const {\n        assert(i < size());\n  \
     \      const auto p = index_[i];\n        return p < used_ && order_[p] == i;\n\
@@ -28,9 +30,11 @@ data:
     \ used_}; }\n    void reset() { used_ = 0; }\n    void reset(T value) {\n    \
     \    initial_ = std::move(value);\n        reset();\n    }\n};\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cassert>\n#include <cstddef>\n#include <span>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\n\
-    class StampedArray {\n    T initial_;\n    std::vector<T> values_;\n    std::vector<std::size_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StampedArray.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StampedArray.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass StampedArray\
+    \ {\n    T initial_;\n    std::vector<T> values_;\n    std::vector<std::size_t>\
     \ index_, order_;\n    std::size_t used_ = 0;\n\npublic:\n    explicit StampedArray(std::size_t\
     \ n, T value = T{})\n        : initial_(std::move(value)), values_(n, initial_),\
     \ index_(n), order_(n) {}\n\n    std::size_t size() const { return values_.size();\
@@ -49,7 +53,7 @@ data:
   path: daily/data-structure/StampedArray.hpp
   requiredBy:
   - tests/daily_rollback_queues_and_rank.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/StampedArray.hpp

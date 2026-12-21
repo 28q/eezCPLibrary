@@ -11,16 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/optimization/WeightedSlopeTrick.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstdint>\n\
-    #include <limits>\n#include <memory>\n#include <optional>\n#include <random>\n\
-    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass WeightedSlopeTrick\
-    \ {\npublic:\n    using Coord = long long;\n    using Mass = long long;\n    using\
-    \ Wide = __int128_t;\nprivate:\n    struct Node;\n    using Tree = std::unique_ptr<Node>;\n\
-    \    struct Node {\n        Wide x, lo, hi, sum, lazy=0;\n        Mass mass, weight;\n\
-    \        std::uint64_t priority;\n        Tree l,r;\n        Node(Wide key,Mass\
-    \ w,std::uint64_t p)\n            : x(key),lo(key),hi(key),sum(key*w),mass(w),weight(w),priority(p)\
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedSlopeTrick.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedSlopeTrick.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedSlopeTrick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedSlopeTrick.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <random>\n#include <stdexcept>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\nclass WeightedSlopeTrick {\npublic:\n    using Coord\
+    \ = long long;\n    using Mass = long long;\n    using Wide = __int128_t;\nprivate:\n\
+    \    struct Node;\n    using Tree = std::unique_ptr<Node>;\n    struct Node {\n\
+    \        Wide x, lo, hi, sum, lazy=0;\n        Mass mass, weight;\n        std::uint64_t\
+    \ priority;\n        Tree l,r;\n        Node(Wide key,Mass w,std::uint64_t p)\n\
+    \            : x(key),lo(key),hi(key),sum(key*w),mass(w),weight(w),priority(p)\
     \ {}\n    };\n    Tree left,right;\n    Wide best=0;\n    Mass used=0;\n    std::mt19937_64\
     \ rng;\n\n    static Mass mass(const Tree& t) { return t?t->mass:0; }\n    static\
     \ Wide sum(const Tree& t) { return t?t->sum:0; }\n    static void shift_tree(Tree&\
@@ -105,8 +106,9 @@ data:
     \ ||\n            __builtin_add_overflow(value,b,&value))\n            throw std::overflow_error(\"\
     evaluated slope trick value\");\n        return value;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedSlopeTrick.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedSlopeTrick.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
     #include <optional>\n#include <random>\n#include <stdexcept>\n#include <utility>\n\
     \nnamespace eez::daily {\n\nclass WeightedSlopeTrick {\npublic:\n    using Coord\
     \ = long long;\n    using Mass = long long;\n    using Wide = __int128_t;\nprivate:\n\
@@ -203,7 +205,7 @@ data:
   path: daily/optimization/WeightedSlopeTrick.hpp
   requiredBy:
   - tests/weighted_slope_trick.cpp
-  timestamp: '2026-12-15 23:01:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedSlopeTrick.hpp

@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/UnlabeledTreeCounts.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\ntemplate<class T>\nstruct UnlabeledTreeCounts { std::vector<T>\
-    \ rooted,unrooted; };\n\n// Counts unlabeled, unordered, nonempty trees by size.\
-    \ Divisions are exact or in a field.\ntemplate<class T>\nUnlabeledTreeCounts<T>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/UnlabeledTreeCounts.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/UnlabeledTreeCounts.hpp
+  bundledCode: "#line 2 \"daily/math/UnlabeledTreeCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/UnlabeledTreeCounts.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\ntemplate<class T>\nstruct UnlabeledTreeCounts\
+    \ { std::vector<T> rooted,unrooted; };\n\n// Counts unlabeled, unordered, nonempty\
+    \ trees by size. Divisions are exact or in a field.\ntemplate<class T>\nUnlabeledTreeCounts<T>\
     \ unlabeled_tree_counts(std::size_t n) {\n    if(n==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"tree count table too large\");\n    const auto divide=[](const\
     \ T& x,const T& d) {\n        if(d==T{0}) throw std::domain_error(\"invalid tree\
@@ -33,18 +35,19 @@ data:
     \        if(i%2==0) {\n            const auto s=t[i/2];\n            count=count-divide(s*(s-T{1}),T{2});\n\
     \        }\n        out.unrooted[i]=count;\n    }\n    return out;\n}\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
-    \ T>\nstruct UnlabeledTreeCounts { std::vector<T> rooted,unrooted; };\n\n// Counts\
-    \ unlabeled, unordered, nonempty trees by size. Divisions are exact or in a field.\n\
-    template<class T>\nUnlabeledTreeCounts<T> unlabeled_tree_counts(std::size_t n)\
-    \ {\n    if(n==std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
-    tree count table too large\");\n    const auto divide=[](const T& x,const T& d)\
-    \ {\n        if(d==T{0}) throw std::domain_error(\"invalid tree count denominator\"\
-    );\n        const T q=[&] {\n            if constexpr(requires { d.inv(); }) return\
-    \ x*d.inv();\n            else return x/d;\n        }();\n        if(!(q*d==x))\
-    \ throw std::domain_error(\"tree count requires exact division\");\n        return\
-    \ q;\n    };\n    UnlabeledTreeCounts<T> out{std::vector<T>(n+1,T{0}),std::vector<T>(n+1,T{0})};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/UnlabeledTreeCounts.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/UnlabeledTreeCounts.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\ntemplate<class T>\nstruct UnlabeledTreeCounts\
+    \ { std::vector<T> rooted,unrooted; };\n\n// Counts unlabeled, unordered, nonempty\
+    \ trees by size. Divisions are exact or in a field.\ntemplate<class T>\nUnlabeledTreeCounts<T>\
+    \ unlabeled_tree_counts(std::size_t n) {\n    if(n==std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"tree count table too large\");\n    const auto divide=[](const\
+    \ T& x,const T& d) {\n        if(d==T{0}) throw std::domain_error(\"invalid tree\
+    \ count denominator\");\n        const T q=[&] {\n            if constexpr(requires\
+    \ { d.inv(); }) return x*d.inv();\n            else return x/d;\n        }();\n\
+    \        if(!(q*d==x)) throw std::domain_error(\"tree count requires exact division\"\
+    );\n        return q;\n    };\n    UnlabeledTreeCounts<T> out{std::vector<T>(n+1,T{0}),std::vector<T>(n+1,T{0})};\n\
     \    if(!n) return out;\n    auto& t=out.rooted;\n    std::vector<T> b(n+1,T{0});\n\
     \    t[1]=T{1};\n    for(std::size_t i=1;i<=n;++i) {\n        if(i>1) {\n    \
     \        T s{0};\n            for(std::size_t k=1;k<i;++k) s=s+b[k]*t[i-k];\n\
@@ -60,7 +63,7 @@ data:
   path: daily/math/UnlabeledTreeCounts.hpp
   requiredBy:
   - tests/daily_poset_codes_and_cholesky.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/UnlabeledTreeCounts.hpp

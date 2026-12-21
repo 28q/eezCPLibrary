@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/StableMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/StableMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StableMatching.hpp
+  bundledCode: "#line 2 \"daily/graph/StableMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StableMatching.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct StableMatching {\n    std::vector<int> left_match,right_match;\n\
@@ -43,7 +44,8 @@ data:
     \ queue.push_back(other); }\n            r.left_match[u]=v; r.right_match[v]=u;\
     \ chosen[v]=k->second;\n            break;\n        }\n    }\n    return r;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StableMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/StableMatching.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \nstruct StableMatching {\n    std::vector<int> left_match,right_match;\n};\n\n\
@@ -79,7 +81,7 @@ data:
   path: daily/graph/StableMatching.hpp
   requiredBy:
   - tests/daily_constructive_graph.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/StableMatching.hpp

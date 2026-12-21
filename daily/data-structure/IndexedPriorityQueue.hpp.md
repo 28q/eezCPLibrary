@@ -16,9 +16,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n#include\
-    \ <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IndexedPriorityQueue.hpp
+  bundledCode: "#line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T, class Compare = std::less<T>>\nclass IndexedPriorityQueue {\n    static constexpr\
     \ auto missing = std::size_t(-1);\n    std::vector<std::optional<T>> key_;\n \
@@ -51,23 +53,25 @@ data:
     \ T> pop() {\n        const auto id = top_id();\n        T value = std::move(*key_[id]);\n\
     \        erase(id);\n        return {id, std::move(value)};\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cassert>\n#include <cstddef>\n#include <functional>\n\
-    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T, class Compare = std::less<T>>\nclass IndexedPriorityQueue\
-    \ {\n    static constexpr auto missing = std::size_t(-1);\n    std::vector<std::optional<T>>\
-    \ key_;\n    std::vector<std::size_t> heap_, pos_;\n    [[no_unique_address]]\
-    \ Compare less_;\n\n    bool earlier(std::size_t a, std::size_t b) const {\n \
-    \       a = heap_[a]; b = heap_[b];\n        if (less_(*key_[a], *key_[b])) return\
-    \ true;\n        return !less_(*key_[b], *key_[a]) && a < b;\n    }\n\n    void\
-    \ swap_at(std::size_t a, std::size_t b) {\n        std::swap(heap_[a], heap_[b]);\n\
-    \        pos_[heap_[a]] = a;\n        pos_[heap_[b]] = b;\n    }\n\n    void fix(std::size_t\
-    \ i) {\n        if (i && earlier(i, (i - 1) / 2)) {\n            do {\n      \
-    \          auto p = (i - 1) / 2;\n                swap_at(p, i);\n           \
-    \     i = p;\n            } while (i && earlier(i, (i - 1) / 2));\n        } else\
-    \ {\n            while (i < heap_.size() / 2) {\n                auto c = 2 *\
-    \ i + 1;\n                if (c + 1 < heap_.size() && earlier(c + 1, c)) ++c;\n\
-    \                if (!earlier(c, i)) break;\n                swap_at(i, c);\n\
-    \                i = c;\n            }\n        }\n    }\n\npublic:\n    explicit\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IndexedPriorityQueue.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T, class Compare = std::less<T>>\nclass IndexedPriorityQueue {\n    static constexpr\
+    \ auto missing = std::size_t(-1);\n    std::vector<std::optional<T>> key_;\n \
+    \   std::vector<std::size_t> heap_, pos_;\n    [[no_unique_address]] Compare less_;\n\
+    \n    bool earlier(std::size_t a, std::size_t b) const {\n        a = heap_[a];\
+    \ b = heap_[b];\n        if (less_(*key_[a], *key_[b])) return true;\n       \
+    \ return !less_(*key_[b], *key_[a]) && a < b;\n    }\n\n    void swap_at(std::size_t\
+    \ a, std::size_t b) {\n        std::swap(heap_[a], heap_[b]);\n        pos_[heap_[a]]\
+    \ = a;\n        pos_[heap_[b]] = b;\n    }\n\n    void fix(std::size_t i) {\n\
+    \        if (i && earlier(i, (i - 1) / 2)) {\n            do {\n             \
+    \   auto p = (i - 1) / 2;\n                swap_at(p, i);\n                i =\
+    \ p;\n            } while (i && earlier(i, (i - 1) / 2));\n        } else {\n\
+    \            while (i < heap_.size() / 2) {\n                auto c = 2 * i +\
+    \ 1;\n                if (c + 1 < heap_.size() && earlier(c + 1, c)) ++c;\n  \
+    \              if (!earlier(c, i)) break;\n                swap_at(i, c);\n  \
+    \              i = c;\n            }\n        }\n    }\n\npublic:\n    explicit\
     \ IndexedPriorityQueue(std::size_t n, Compare cmp = Compare{})\n        : key_(n),\
     \ pos_(n, missing), less_(std::move(cmp)) { heap_.reserve(n); }\n\n    std::size_t\
     \ size() const { return heap_.size(); }\n    bool empty() const { return heap_.empty();\
@@ -91,7 +95,7 @@ data:
   - daily/graph/ProductShortestPath.hpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_rollback_queues_and_rank.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/IndexedPriorityQueue.hpp

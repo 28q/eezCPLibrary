@@ -13,11 +13,11 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/PersistentRangeValueOrder.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PersistentRangeValueOrder {\n    using I = std::uint32_t;\npublic:\n\
-    \    using Key = std::int64_t;\n    class Version {\n        friend PersistentRangeValueOrder;\n\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRangeValueOrder.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentRangeValueOrder {\n    using I = std::uint32_t;\n\
+    public:\n    using Key = std::int64_t;\n    class Version {\n        friend PersistentRangeValueOrder;\n\
     \        const PersistentRangeValueOrder* owner_ = nullptr;\n        I root_ =\
     \ 0;\n        Version(const PersistentRangeValueOrder* owner,I root) : owner_(owner),root_(root)\
     \ {}\n    public:\n        Version() = default;\n        friend bool operator==(const\
@@ -232,7 +232,7 @@ data:
   isVerificationFile: false
   path: tests/daily_persistent_range_value_order.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_persistent_range_value_order.cpp

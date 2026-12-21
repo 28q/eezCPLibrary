@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TournamentHamiltonian.hpp\"\n#include <array>\n\
-    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// beats(a,b) represents one orientation for each\
-    \ distinct unordered pair.\ntemplate<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/TournamentHamiltonian.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/TournamentHamiltonian.hpp
+  bundledCode: "#line 2 \"daily/graph/TournamentHamiltonian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TournamentHamiltonian.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// beats(a,b) represents one orientation\
+    \ for each distinct unordered pair.\ntemplate<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int\
     \ n,Beats beats) {\n    if (n<0) throw std::invalid_argument(\"negative tournament\
     \ size\");\n    std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v)\
     \ {\n        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n     \
@@ -41,14 +43,15 @@ data:
     \ }\n        if (a==-1) return std::nullopt;\n        const std::array pair{a,b};\n\
     \        cycle.insert(cycle.begin()+1,pair.begin(),pair.end());\n        enter(a);\
     \ enter(b);\n    }\n    return cycle;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <cstddef>\n#include <optional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// beats(a,b)\
-    \ represents one orientation for each distinct unordered pair.\ntemplate<class\
-    \ Beats>\nstd::vector<int> tournament_hamiltonian_path(int n,Beats beats) {\n\
-    \    if (n<0) throw std::invalid_argument(\"negative tournament size\");\n   \
-    \ std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v) {\n\
-    \        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n         \
-    \   const auto mid=lo+(hi-lo)/2;\n            if (beats(path[mid],v)) lo=mid+1;\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/TournamentHamiltonian.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/TournamentHamiltonian.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// beats(a,b) represents one orientation\
+    \ for each distinct unordered pair.\ntemplate<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int\
+    \ n,Beats beats) {\n    if (n<0) throw std::invalid_argument(\"negative tournament\
+    \ size\");\n    std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v)\
+    \ {\n        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n     \
+    \       const auto mid=lo+(hi-lo)/2;\n            if (beats(path[mid],v)) lo=mid+1;\
     \ else hi=mid;\n        }\n        path.insert(path.begin()+lo,v);\n    }\n  \
     \  return path;\n}\n\ntemplate<class Beats>\nstd::optional<std::vector<int>> tournament_hamiltonian_cycle(int\
     \ n,Beats beats) {\n    const auto path=tournament_hamiltonian_path(n,[&](int\
@@ -76,7 +79,7 @@ data:
   path: daily/graph/TournamentHamiltonian.hpp
   requiredBy:
   - tests/daily_graph_games_and_forests.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/TournamentHamiltonian.hpp

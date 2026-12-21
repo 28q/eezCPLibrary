@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/LehmerPrimeCounter.hpp
     title: "Lehmer \u6CD5\u306B\u3088\u308B\u7D20\u6570\u306E\u500B\u6570"
   _extendedRequiredBy: []
@@ -11,14 +11,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/LehmerPrimeCounter.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <unordered_map>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n    using P=std::uint32_t;\n\
-    \    static constexpr std::size_t phi_width=32768, phi_rows=64;\n    static constexpr\
-    \ std::array<U,7> period{1,2,6,30,210,2310,30030};\n    U max_;\n    std::size_t\
-    \ cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n    std::unordered_map<U,U>\
-    \ memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
+  bundledCode: "#line 2 \"daily/math/LehmerPrimeCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/LehmerPrimeCounter.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n\
+    \    using P=std::uint32_t;\n    static constexpr std::size_t phi_width=32768,\
+    \ phi_rows=64;\n    static constexpr std::array<U,7> period{1,2,6,30,210,2310,30030};\n\
+    \    U max_;\n    std::size_t cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n\
+    \    std::unordered_map<U,U> memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z) --z;\n        while (z+1<=x/(z+1)) ++z;\n\
     \        return z;\n    }\n    static U icbrt(U x) {\n        U z=static_cast<U>(std::cbrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z/z) --z;\n        while (z+1<=x/(z+1)/(z+1))\
@@ -102,7 +102,7 @@ data:
   isVerificationFile: false
   path: tests/daily_lehmer_prime_counter.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_lehmer_prime_counter.cpp

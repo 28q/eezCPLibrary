@@ -6,27 +6,27 @@ data:
     path: tests/absolute_graph_center.cpp
     title: tests/absolute_graph_center.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
     title: verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/AbsoluteGraphCenter.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Center of\
-    \ a weighted undirected graph, including points inside edges.\nclass AbsoluteGraphCenter\
-    \ {\npublic:\n    using Weight=std::uint64_t;\n    using Wide=__uint128_t;\n \
-    \   struct Edge { int u,v; Weight weight; };\n    struct Center {\n        Wide\
-    \ twice_radius;\n        int vertex,edge; // edge == -1 at a vertex, vertex ==\
-    \ -1 inside an edge\n        Wide twice_offset; // measured from edges[edge].u\n\
-    \    };\n    struct Tree { Center center; std::vector<int> edges; };\n\nprivate:\n\
-    \    static constexpr Wide inf=~Wide(0);\n    using Item=std::pair<Wide,int>;\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/AbsoluteGraphCenter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/AbsoluteGraphCenter.hpp
+  bundledCode: "#line 2 \"daily/graph/AbsoluteGraphCenter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/AbsoluteGraphCenter.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Center of a weighted undirected graph, including\
+    \ points inside edges.\nclass AbsoluteGraphCenter {\npublic:\n    using Weight=std::uint64_t;\n\
+    \    using Wide=__uint128_t;\n    struct Edge { int u,v; Weight weight; };\n \
+    \   struct Center {\n        Wide twice_radius;\n        int vertex,edge; // edge\
+    \ == -1 at a vertex, vertex == -1 inside an edge\n        Wide twice_offset; //\
+    \ measured from edges[edge].u\n    };\n    struct Tree { Center center; std::vector<int>\
+    \ edges; };\n\nprivate:\n    static constexpr Wide inf=~Wide(0);\n    using Item=std::pair<Wide,int>;\n\
     \    using Adj=std::vector<std::vector<std::pair<int,int>>>;\n    std::vector<Edge>\
     \ edges;\n    Adj adj;\n    struct Search { std::vector<Wide> dist; std::vector<int>\
     \ parent; };\n\n    Search dijkstra(std::span<const Item> seeds,int scale) const\
@@ -88,8 +88,9 @@ data:
     \ ++roots;\n            else result.push_back(id);\n        }\n        if(roots==2)\
     \ result.push_back(c->edge);\n        return Tree{*c,std::move(result)};\n   \
     \ }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/AbsoluteGraphCenter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/AbsoluteGraphCenter.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Center of a weighted undirected graph, including\
@@ -165,8 +166,8 @@ data:
   path: daily/graph/AbsoluteGraphCenter.hpp
   requiredBy:
   - tests/absolute_graph_center.cpp
-  timestamp: '2026-12-16 00:05:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-minimum-diameter-spanning-tree.test.cpp
 documentation_of: daily/graph/AbsoluteGraphCenter.hpp

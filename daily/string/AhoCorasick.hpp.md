@@ -44,16 +44,17 @@ data:
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
     title: verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/AhoCorasick.hpp
+  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -107,7 +108,8 @@ data:
     \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
     \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/AhoCorasick.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n#include\
     \ <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
     \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -177,8 +179,8 @@ data:
   - tests/weighted_aho_corasick.cpp
   - tests/daily_text_selection.cpp
   - tests/daily_text_grammar_and_packing.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-aho-corasick.test.cpp
 documentation_of: daily/string/AhoCorasick.hpp

@@ -13,34 +13,37 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/InversionCount.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct InversionProfile {\n    std::uint64_t total = 0;\n    std::vector<std::size_t>\
-    \ greater_before, smaller_after;\n};\nnamespace inversion_detail {\ntemplate<bool\
-    \ profile, class Seq, class Less>\nInversionProfile solve(const Seq& a, Less less)\
-    \ {\n    const std::size_t n = a.size();\n    std::vector<std::size_t> id(n),\
-    \ tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
-    \ out;\n    if constexpr (profile) { out.greater_before.resize(n); out.smaller_after.resize(n);\
-    \ }\n    auto sort = [&](auto&& self, std::size_t l, std::size_t r) -> void {\n\
-    \        if (r-l < 2) return;\n        auto m = l+(r-l)/2;\n        self(self,l,m);\
-    \ self(self,m,r);\n        auto i=l, j=m;\n        for (auto k=l; k<r; ++k) {\n\
-    \            if (j<r && (i==m || less(a[id[j]],a[id[i]]))) {\n               \
-    \ out.total += m-i;\n                if constexpr (profile) out.greater_before[id[j]]\
-    \ += m-i;\n                tmp[k] = id[j++];\n            } else {\n         \
-    \       if constexpr (profile) out.smaller_after[id[i]] += j-m;\n            \
-    \    tmp[k] = id[i++];\n            }\n        }\n        for (auto k=l; k<r;\
-    \ ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return out;\n}\n} // namespace\
-    \ inversion_detail\n\ntemplate<class Seq, class Less = std::less<>>\nstd::uint64_t\
-    \ inversion_count(const Seq& a, Less less = {}) {\n    return inversion_detail::solve<false>(a,less).total;\n\
-    }\ntemplate<class Seq, class Less = std::less<>>\nInversionProfile inversion_profile(const\
-    \ Seq& a, Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/string/PalindromeAdjacentSwaps.hpp\"\
-    \n#include <algorithm>\n#include <concepts>\n#line 7 \"daily/string/PalindromeAdjacentSwaps.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/string/PalindromeAdjacentSwaps.hpp\"\n#include\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/PalindromeAdjacentSwaps.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeAdjacentSwaps.hpp
+  bundledCode: "#line 2 \"daily/string/PalindromeAdjacentSwaps.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PalindromeAdjacentSwaps.hpp.html\n\
+    #line 2 \"daily/algorithm/InversionCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/InversionCount.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct InversionProfile {\n   \
+    \ std::uint64_t total = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n\
+    };\nnamespace inversion_detail {\ntemplate<bool profile, class Seq, class Less>\n\
+    InversionProfile solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n\
+    \    std::vector<std::size_t> id(n), tmp(n);\n    std::iota(id.begin(), id.end(),\
+    \ std::size_t{0});\n    InversionProfile out;\n    if constexpr (profile) { out.greater_before.resize(n);\
+    \ out.smaller_after.resize(n); }\n    auto sort = [&](auto&& self, std::size_t\
+    \ l, std::size_t r) -> void {\n        if (r-l < 2) return;\n        auto m =\
+    \ l+(r-l)/2;\n        self(self,l,m); self(self,m,r);\n        auto i=l, j=m;\n\
+    \        for (auto k=l; k<r; ++k) {\n            if (j<r && (i==m || less(a[id[j]],a[id[i]])))\
+    \ {\n                out.total += m-i;\n                if constexpr (profile)\
+    \ out.greater_before[id[j]] += m-i;\n                tmp[k] = id[j++];\n     \
+    \       } else {\n                if constexpr (profile) out.smaller_after[id[i]]\
+    \ += j-m;\n                tmp[k] = id[i++];\n            }\n        }\n     \
+    \   for (auto k=l; k<r; ++k) id[k]=tmp[k];\n    };\n    sort(sort,0,n);\n    return\
+    \ out;\n}\n} // namespace inversion_detail\n\ntemplate<class Seq, class Less =\
+    \ std::less<>>\nstd::uint64_t inversion_count(const Seq& a, Less less = {}) {\n\
+    \    return inversion_detail::solve<false>(a,less).total;\n}\ntemplate<class Seq,\
+    \ class Less = std::less<>>\nInversionProfile inversion_profile(const Seq& a,\
+    \ Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n}\n\n\
+    } // namespace eez::daily\n#line 4 \"daily/string/PalindromeAdjacentSwaps.hpp\"\
+    \n#include <algorithm>\n#include <concepts>\n#line 8 \"daily/string/PalindromeAdjacentSwaps.hpp\"\
+    \n#include <limits>\n#line 10 \"daily/string/PalindromeAdjacentSwaps.hpp\"\n#include\
     \ <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#line 15 \"daily/string/PalindromeAdjacentSwaps.hpp\"\n\n\
+    #include <utility>\n#line 16 \"daily/string/PalindromeAdjacentSwaps.hpp\"\n\n\
     namespace eez::daily {\n\nstruct PalindromeAdjacentSwaps {\n    std::uint64_t\
     \ swaps;\n    std::vector<std::size_t> source_indices;\n};\n\nnamespace palindrome_swaps_detail\
     \ {\ntemplate<class Get>\nstd::optional<PalindromeAdjacentSwaps> solve(std::size_t\
@@ -63,14 +66,15 @@ data:
     \ T,std::size_t E>\nstd::optional<PalindromeAdjacentSwaps> palindrome_adjacent_swaps(std::span<T,E>\
     \ s) {\n    return palindrome_swaps_detail::solve(s.size(),[&](std::size_t i)\
     \ { return s[i]; });\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../algorithm/InversionCount.hpp\"\n#include <algorithm>\n\
-    #include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct PalindromeAdjacentSwaps {\n    std::uint64_t swaps;\n    std::vector<std::size_t>\
-    \ source_indices;\n};\n\nnamespace palindrome_swaps_detail {\ntemplate<class Get>\n\
-    std::optional<PalindromeAdjacentSwaps> solve(std::size_t n,Get get) {\n    using\
-    \ U=std::uint64_t;\n    static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeAdjacentSwaps.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PalindromeAdjacentSwaps.hpp.html\n\
+    #include \"../algorithm/InversionCount.hpp\"\n#include <algorithm>\n#include <concepts>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PalindromeAdjacentSwaps\
+    \ {\n    std::uint64_t swaps;\n    std::vector<std::size_t> source_indices;\n\
+    };\n\nnamespace palindrome_swaps_detail {\ntemplate<class Get>\nstd::optional<PalindromeAdjacentSwaps>\
+    \ solve(std::size_t n,Get get) {\n    using U=std::uint64_t;\n    static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
     \    if (n>1) {\n        const U a=n%2?n:n/2,b=n%2?(n-1)/2:n-1;\n        if (a>std::numeric_limits<U>::max()/b)\n\
     \            throw std::length_error(\"possible adjacent swap count exceeds uint64\"\
     );\n    }\n    std::vector<std::size_t> mate(n),ids(n);\n    std::iota(ids.begin(),ids.end(),std::size_t{0});\n\
@@ -95,7 +99,7 @@ data:
   path: daily/string/PalindromeAdjacentSwaps.hpp
   requiredBy:
   - tests/daily_palindrome_adjacent_swaps.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PalindromeAdjacentSwaps.hpp

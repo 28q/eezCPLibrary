@@ -12,17 +12,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/OfflineRangeMatchingPairs.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include\
-    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct RangeMatchingPairQuery { std::size_t a_l,a_r,b_l,b_r;\
-    \ };\n\n// Sum wa[i]*wb[j] over cross pairs with comparator-equivalent keys.\n\
-    // Vacant weight spans denote unit weights. Product order is A then B.\ntemplate<class\
-    \ Key,class Ring=std::uint64_t,class Less=std::less<Key>>\nstd::vector<Ring> offline_range_matching_pairs(\n\
-    \    std::span<const Key> a,std::span<const Key> b,std::span<const RangeMatchingPairQuery>\
-    \ queries,\n    std::span<const Ring> wa={},std::span<const Ring> wb={},Less less=Less{})\
-    \ {\n    using I=std::size_t;\n    const auto n=a.size(),m=b.size();\n    if (n>std::numeric_limits<std::uint32_t>::max()\
+  bundledCode: "#line 2 \"daily/algorithm/OfflineRangeMatchingPairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeMatchingPairs.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RangeMatchingPairQuery {\
+    \ std::size_t a_l,a_r,b_l,b_r; };\n\n// Sum wa[i]*wb[j] over cross pairs with\
+    \ comparator-equivalent keys.\n// Vacant weight spans denote unit weights. Product\
+    \ order is A then B.\ntemplate<class Key,class Ring=std::uint64_t,class Less=std::less<Key>>\n\
+    std::vector<Ring> offline_range_matching_pairs(\n    std::span<const Key> a,std::span<const\
+    \ Key> b,std::span<const RangeMatchingPairQuery> queries,\n    std::span<const\
+    \ Ring> wa={},std::span<const Ring> wb={},Less less=Less{}) {\n    using I=std::size_t;\n\
+    \    const auto n=a.size(),m=b.size();\n    if (n>std::numeric_limits<std::uint32_t>::max()\
     \ || m>std::numeric_limits<std::uint32_t>::max())\n        throw std::length_error(\"\
     range matching array length\");\n    if ((!wa.empty() && wa.size()!=n) || (!wb.empty()\
     \ && wb.size()!=m))\n        throw std::invalid_argument(\"range matching weight\
@@ -165,7 +165,7 @@ data:
   isVerificationFile: false
   path: tests/daily_offline_range_matching_pairs.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_offline_range_matching_pairs.cpp

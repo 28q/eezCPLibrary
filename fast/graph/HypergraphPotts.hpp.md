@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/convolution/SetPartitions.hpp
     title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
   _extendedRequiredBy:
@@ -9,17 +9,18 @@ data:
     path: tests/hypergraph_potts.cpp
     title: tests/hypergraph_potts.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/HypergraphPotts.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/HypergraphPotts.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/HypergraphPotts.hpp
+  bundledCode: "#line 2 \"fast/graph/HypergraphPotts.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/HypergraphPotts.hpp.html\n\
+    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
     \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
@@ -155,7 +156,8 @@ data:
     \ s < size; ++s)\n                if (s && !(s&bit)) table[s] += table[s|bit];\n\
     \        table[0] = table[1];\n        return table;\n    }\n};\n} // namespace\
     \ eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/HypergraphPotts.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/HypergraphPotts.hpp.html\n#include\
     \ \"../convolution/SetPartitions.hpp\"\n#include <cstddef>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// A nonempty\
     \ hyperedge (mask,w) multiplies a coloring's weight by\n// 1+w when it is monochromatic,\
@@ -205,8 +207,8 @@ data:
   path: fast/graph/HypergraphPotts.hpp
   requiredBy:
   - tests/hypergraph_potts.cpp
-  timestamp: '2026-12-16 01:50:41+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
 documentation_of: fast/graph/HypergraphPotts.hpp

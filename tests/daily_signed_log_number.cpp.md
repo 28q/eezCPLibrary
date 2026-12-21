@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/SignedLogNumber.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Stores sign and log(abs(value));\
-    \ zero has its own exact representation.\nclass SignedLogNumber {\n    using R=long\
-    \ double;\n    int sign_=0;\n    R logarithm_=0;\n\n    static SignedLogNumber\
-    \ pack(int sign,R logarithm) {\n        if (!std::isfinite(logarithm)) throw std::overflow_error(\"\
-    log magnitude out of range\");\n        SignedLogNumber out;\n        out.sign_=sign;\n\
-    \        out.logarithm_=logarithm;\n        return out;\n    }\n\npublic:\n  \
-    \  SignedLogNumber()=default;\n    explicit SignedLogNumber(R value) {\n     \
-    \   if (!std::isfinite(value)) throw std::invalid_argument(\"nonfinite signed\
-    \ log input\");\n        if (value!=0) {\n            sign_=value<0?-1:1;\n  \
-    \          logarithm_=std::log(std::abs(value));\n        }\n    }\n\n    static\
+  bundledCode: "#line 2 \"daily/math/SignedLogNumber.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SignedLogNumber.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <compare>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Stores sign\
+    \ and log(abs(value)); zero has its own exact representation.\nclass SignedLogNumber\
+    \ {\n    using R=long double;\n    int sign_=0;\n    R logarithm_=0;\n\n    static\
+    \ SignedLogNumber pack(int sign,R logarithm) {\n        if (!std::isfinite(logarithm))\
+    \ throw std::overflow_error(\"log magnitude out of range\");\n        SignedLogNumber\
+    \ out;\n        out.sign_=sign;\n        out.logarithm_=logarithm;\n        return\
+    \ out;\n    }\n\npublic:\n    SignedLogNumber()=default;\n    explicit SignedLogNumber(R\
+    \ value) {\n        if (!std::isfinite(value)) throw std::invalid_argument(\"\
+    nonfinite signed log input\");\n        if (value!=0) {\n            sign_=value<0?-1:1;\n\
+    \            logarithm_=std::log(std::abs(value));\n        }\n    }\n\n    static\
     \ SignedLogNumber from_log(int sign,R log_abs) {\n        if (sign<-1||sign>1||std::isnan(log_abs)||log_abs==std::numeric_limits<R>::infinity())\n\
     \            throw std::invalid_argument(\"invalid signed log representation\"\
     );\n        if (!sign||log_abs==-std::numeric_limits<R>::infinity()) return {};\n\
@@ -134,7 +134,7 @@ data:
   isVerificationFile: false
   path: tests/daily_signed_log_number.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_signed_log_number.cpp

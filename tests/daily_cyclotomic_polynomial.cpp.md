@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/fps/CyclotomicPolynomial.hpp
     title: "\u5186\u5206\u591A\u9805\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -18,13 +18,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/CyclotomicPolynomial.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Monic Phi_n coefficients, stored in increasing\
-    \ degree order. Only + and - are needed.\ntemplate<class Ring>\nstd::vector<Ring>\
-    \ cyclotomic_polynomial(std::uint32_t n,std::size_t max_degree=1000000) {\n  \
-    \  if (!n) throw std::invalid_argument(\"cyclotomic index must be positive\");\n\
-    \    std::vector<std::uint32_t> primes;\n    std::uint32_t remaining=n,phi=n;\n\
+  bundledCode: "#line 2 \"daily/fps/CyclotomicPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/CyclotomicPolynomial.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Monic Phi_n coefficients, stored\
+    \ in increasing degree order. Only + and - are needed.\ntemplate<class Ring>\n\
+    std::vector<Ring> cyclotomic_polynomial(std::uint32_t n,std::size_t max_degree=1000000)\
+    \ {\n    if (!n) throw std::invalid_argument(\"cyclotomic index must be positive\"\
+    );\n    std::vector<std::uint32_t> primes;\n    std::uint32_t remaining=n,phi=n;\n\
     \    for (std::uint32_t p=2;p<=remaining/p;++p) if (remaining%p==0) {\n      \
     \  primes.push_back(p);\n        phi-=phi/p;\n        do { remaining/=p; } while\
     \ (remaining%p==0);\n    }\n    if (remaining>1) {\n        primes.push_back(remaining);\n\
@@ -42,36 +42,37 @@ data:
     \        } else {\n            // Divide by 1-x^shift as a formal series, reading\
     \ reconstructed coefficients.\n            for (std::size_t i=shift;i<=degree;++i)\
     \ result[i]=result[i]+result[i-shift];\n        }\n    }\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#line 4 \"daily/math/ExtendedGcd.hpp\"\n#include\
-    \ <limits>\n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64\
-    \ extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
-    \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
-    \ min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\");\n    I r =\
-    \ a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0, v = 1;\n   \
-    \ while (s) {\n        const I q = r / s, rem = r % s;\n        const I nx = x\
-    \ - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u = nx;\n\
-    \        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ? -y : y};\n\
-    }\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t a, std::int64_t\
-    \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
-    \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
-    \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
-    \n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
-    #line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
-    \ 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
-    \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
-    public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
-    \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
-    \            auto r = static_cast<std::int64_t>(x) % static_cast<std::int64_t>(P);\n\
-    \            v_ = static_cast<std::uint32_t>(r < 0 ? r + P : r);\n        } else\
-    \ {\n            v_ = static_cast<std::uint64_t>(x) % P;\n        }\n    }\n \
-    \   static constexpr std::uint32_t modulus() { return P; }\n    constexpr std::uint32_t\
-    \ value() const { return v_; }\n    constexpr ModInt& operator+=(ModInt b) {\n\
-    \        const auto s = std::uint64_t(v_) + b.v_;\n        v_ = static_cast<std::uint32_t>(s\
-    \ < P ? s : s - P);\n        return *this;\n    }\n    constexpr ModInt& operator-=(ModInt\
-    \ b) {\n        v_ = v_ >= b.v_ ? v_ - b.v_ : P - (b.v_ - v_);\n        return\
-    \ *this;\n    }\n    constexpr ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
+    \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
+    \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
+    \ = nx;\n        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ?\
+    \ -y : y};\n}\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t\
+    \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
+    \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
+    \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
+    \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
+    \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
+    \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
+    \ % static_cast<std::int64_t>(P);\n            v_ = static_cast<std::uint32_t>(r\
+    \ < 0 ? r + P : r);\n        } else {\n            v_ = static_cast<std::uint64_t>(x)\
+    \ % P;\n        }\n    }\n    static constexpr std::uint32_t modulus() { return\
+    \ P; }\n    constexpr std::uint32_t value() const { return v_; }\n    constexpr\
+    \ ModInt& operator+=(ModInt b) {\n        const auto s = std::uint64_t(v_) + b.v_;\n\
+    \        v_ = static_cast<std::uint32_t>(s < P ? s : s - P);\n        return *this;\n\
+    \    }\n    constexpr ModInt& operator-=(ModInt b) {\n        v_ = v_ >= b.v_\
+    \ ? v_ - b.v_ : P - (b.v_ - v_);\n        return *this;\n    }\n    constexpr\
+    \ ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
     \ * b.v_ % P);\n        return *this;\n    }\n    constexpr ModInt pow(std::uint64_t\
     \ k) const {\n        ModInt a = *this, r = 1;\n        for (; k; k >>= 1, a *=\
     \ a) if (k & 1) r *= a;\n        return r;\n    }\n    ModInt inv() const {\n\
@@ -137,7 +138,7 @@ data:
   isVerificationFile: false
   path: tests/daily_cyclotomic_polynomial.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_cyclotomic_polynomial.cpp

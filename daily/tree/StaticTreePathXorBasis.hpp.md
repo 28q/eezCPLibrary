@@ -5,7 +5,7 @@ data:
     path: daily/linear-algebra/XorBasis.hpp
     title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
       \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -18,17 +18,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/StaticTreePathXorBasis.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/StaticTreePathXorBasis.hpp
+  bundledCode: "#line 2 \"daily/tree/StaticTreePathXorBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/StaticTreePathXorBasis.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -86,8 +88,9 @@ data:
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
     \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/linear-algebra/XorBasis.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/linear-algebra/XorBasis.hpp\"\
-    \n#include <cassert>\n#include <concepts>\n#include <cstdint>\n#line 9 \"daily/linear-algebra/XorBasis.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/XorBasis.hpp.html\n\
+    \n#line 5 \"daily/linear-algebra/XorBasis.hpp\"\n#include <cassert>\n#include\
+    \ <concepts>\n#include <cstdint>\n#line 9 \"daily/linear-algebra/XorBasis.hpp\"\
     \n#include <optional>\n#include <type_traits>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
     \ Word = std::uint64_t>\n    requires (!std::same_as<Word, bool> && std::same_as<Word,\
     \ std::remove_cv_t<Word>>)\nclass XorBasis {\n    static constexpr int bits =\
@@ -113,9 +116,9 @@ data:
     \ denote depths on the current history (not discarded branches).\n    int snapshot()\
     \ const { return count; }\n    void rollback(int token) {\n        assert(0 <=\
     \ token && token <= count);\n        while (count > token) pivot[inserted[--count]]\
-    \ = 0;\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/tree/StaticTreePathXorBasis.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/tree/StaticTreePathXorBasis.hpp\"\n#include\
-    \ <bit>\n#line 16 \"daily/tree/StaticTreePathXorBasis.hpp\"\n\nnamespace eez::daily\
+    \ = 0;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/tree/StaticTreePathXorBasis.hpp\"\
+    \n#include <algorithm>\n#line 7 \"daily/tree/StaticTreePathXorBasis.hpp\"\n#include\
+    \ <bit>\n#line 17 \"daily/tree/StaticTreePathXorBasis.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::unsigned_integral Word = std::uint64_t>\nrequires (!std::same_as<Word,bool>\
     \ && std::same_as<Word,std::remove_cv_t<Word>>)\nclass StaticTreePathXorBasis\
     \ {\n    static constexpr int bits = std::numeric_limits<Word>::digits;\n    struct\
@@ -156,7 +159,9 @@ data:
     \                if (b.pivot[i] && b.depth[i] >= lower) result.insert(b.pivot[i]);\n\
     \        };\n        add(u,bound);\n        if (v != ancestor) add(v,bound+1);\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include \"../linear-algebra/XorBasis.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/StaticTreePathXorBasis.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/StaticTreePathXorBasis.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include \"../linear-algebra/XorBasis.hpp\"\
     \n#include <algorithm>\n#include <array>\n#include <bit>\n#include <concepts>\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
@@ -207,7 +212,7 @@ data:
   path: daily/tree/StaticTreePathXorBasis.hpp
   requiredBy:
   - tests/daily_static_tree_path_xor_basis.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/StaticTreePathXorBasis.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/AffineResidueIndex.hpp
     title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
   _extendedRequiredBy: []
@@ -14,9 +14,10 @@ data:
   bundledCode: "#line 1 \"tests/affine_residue_index.cpp\"\n#include <algorithm>\n\
     #include <cassert>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
     #include <random>\n#include <utility>\n#include <vector>\n#line 2 \"daily/math/AffineResidueIndex.hpp\"\
-    \n// Exact order statistics of a finite affine sequence modulo a 64-bit integer.\n\
-    \n#line 7 \"daily/math/AffineResidueIndex.hpp\"\n#include <optional>\n#include\
-    \ <stdexcept>\n#line 10 \"daily/math/AffineResidueIndex.hpp\"\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html\n\
+    // Exact order statistics of a finite affine sequence modulo a 64-bit integer.\n\
+    \n#line 8 \"daily/math/AffineResidueIndex.hpp\"\n#include <optional>\n#include\
+    \ <stdexcept>\n#line 11 \"daily/math/AffineResidueIndex.hpp\"\n\nnamespace eez::daily\
     \ {\n\nclass AffineResidueIndex {\npublic:\n    using Word = std::uint64_t;\n\
     \    struct Hit { Word value, index; };\n    struct Occurrence { Word first, period,\
     \ count; };\n\n    AffineResidueIndex(Word n, Word m, Word a, Word b)\n      \
@@ -144,7 +145,7 @@ data:
   isVerificationFile: false
   path: tests/affine_residue_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:05:19+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/affine_residue_index.cpp

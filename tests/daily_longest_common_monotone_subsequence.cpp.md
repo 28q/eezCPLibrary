@@ -12,17 +12,17 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/algorithm/LongestCommonMonotoneSubsequence.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class CommonMonotoneOrder { strict,weak };\n\nnamespace common_monotone_detail\
-    \ {\ntemplate<class A,class B,class Less,class State,class Combine,class Match>\n\
-    State solve(const A& a,const B& b,CommonMonotoneOrder order,const Less& less,\n\
-    \            State initial,Combine combine,Match match) {\n    const auto n =\
-    \ std::size_t(a.size()), m = std::size_t(b.size());\n    if (!n || !m) return\
-    \ initial;\n    std::vector<State> dp(m,initial);\n    for (std::size_t i = 0;\
-    \ i < n; ++i) {\n        State best = initial;\n        for (std::size_t j = 0;\
-    \ j < m; ++j) {\n            if (less(b[j],a[i])) best = combine(best,dp[j]);\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestCommonMonotoneSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class CommonMonotoneOrder { strict,weak };\n\n\
+    namespace common_monotone_detail {\ntemplate<class A,class B,class Less,class\
+    \ State,class Combine,class Match>\nState solve(const A& a,const B& b,CommonMonotoneOrder\
+    \ order,const Less& less,\n            State initial,Combine combine,Match match)\
+    \ {\n    const auto n = std::size_t(a.size()), m = std::size_t(b.size());\n  \
+    \  if (!n || !m) return initial;\n    std::vector<State> dp(m,initial);\n    for\
+    \ (std::size_t i = 0; i < n; ++i) {\n        State best = initial;\n        for\
+    \ (std::size_t j = 0; j < m; ++j) {\n            if (less(b[j],a[i])) best = combine(best,dp[j]);\n\
     \            else if (!less(a[i],b[j])) {\n                auto previous = dp[j];\n\
     \                dp[j] = match(previous,best,i,j);\n                // Weak mode\
     \ may use b[j] for future columns, but only from the old row.\n              \
@@ -185,7 +185,7 @@ data:
   isVerificationFile: false
   path: tests/daily_longest_common_monotone_subsequence.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_longest_common_monotone_subsequence.cpp

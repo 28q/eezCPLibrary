@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -17,14 +17,15 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/virtual_forest.cpp\"\n#include <cassert>\n#include\
     \ <iostream>\n#include <numeric>\n#include <random>\n#line 2 \"daily/tree/VirtualForest.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #line 6 \"daily/tree/HeavyLightDecomposition.hpp\"\n#include <limits>\n#line 11\
-    \ \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool reversed;\
-    \ };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n    void\
-    \ check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/VirtualForest.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 6 \"daily/tree/HeavyLightDecomposition.hpp\"\n#include\
+    \ <limits>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r;\
+    \ bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
     \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
@@ -84,7 +85,7 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 10 \"daily/tree/VirtualForest.hpp\"\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 11 \"daily/tree/VirtualForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct VirtualForest {\n    std::vector<int> vertices,parent,terminal_index,order;\n\
     \n    template<class Emit>\n    void for_each_edge(Emit emit) const {\n      \
     \  for(int child:order)\n            if(const int p=parent[child];p>=0)\n    \
@@ -247,7 +248,7 @@ data:
   isVerificationFile: false
   path: tests/virtual_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:04:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/virtual_forest.cpp

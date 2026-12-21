@@ -6,35 +6,37 @@ data:
     path: tests/newton_basis_plan.cpp
     title: tests/newton_basis_plan.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
     title: verify/verify-yosupo-fps/newton_basis_plan.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
     title: verify/verify-yosupo-fps/newton_stirling_first.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
     title: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/NewtonBasisPlan.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,class Convolve>\n\
-    class NewtonBasisPlan {\n    using Poly=std::vector<T>;\n    using Span=std::span<const\
-    \ T>;\n    using S=std::size_t;\n    static constexpr S cutoff=32;\n    S n_;\n\
-    \    T zero_,one_;\n    [[no_unique_address]] Convolve convolve_;\n    std::vector<Poly>\
-    \ product_;\n\n    Poly multiply(Span a,Span b)const{\n        if(a.empty()||b.empty())return\
-    \ {};\n        const S lim=Poly().max_size();\n        if(b.size()>lim || a.size()>lim-(b.size()-1))\n\
-    \            throw std::length_error(\"Newton basis product too large\");\n  \
-    \      const S size=a.size()+b.size()-1;\n        if(std::min(a.size(),b.size())>cutoff){\n\
-    \            Poly r=convolve_(a,b);\n            if(r.size()!=size)throw std::length_error(\"\
-    incorrect Newton basis convolution length\");\n            return r;\n       \
-    \ }\n        Poly r(size,zero_);\n        for(S i=0;i<a.size();++i)for(S j=0;j<b.size();++j)\n\
-    \            r[i+j]=r[i+j]+a[i]*b[j];\n        return r;\n    }\n    void build(S\
-    \ v,Span nodes){\n        if(nodes.size()==1){product_[v]={zero_-nodes[0],one_};return;}\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/NewtonBasisPlan.hpp
+  bundledCode: "#line 2 \"daily/fps/NewtonBasisPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T,class Convolve>\nclass NewtonBasisPlan {\n    using Poly=std::vector<T>;\n\
+    \    using Span=std::span<const T>;\n    using S=std::size_t;\n    static constexpr\
+    \ S cutoff=32;\n    S n_;\n    T zero_,one_;\n    [[no_unique_address]] Convolve\
+    \ convolve_;\n    std::vector<Poly> product_;\n\n    Poly multiply(Span a,Span\
+    \ b)const{\n        if(a.empty()||b.empty())return {};\n        const S lim=Poly().max_size();\n\
+    \        if(b.size()>lim || a.size()>lim-(b.size()-1))\n            throw std::length_error(\"\
+    Newton basis product too large\");\n        const S size=a.size()+b.size()-1;\n\
+    \        if(std::min(a.size(),b.size())>cutoff){\n            Poly r=convolve_(a,b);\n\
+    \            if(r.size()!=size)throw std::length_error(\"incorrect Newton basis\
+    \ convolution length\");\n            return r;\n        }\n        Poly r(size,zero_);\n\
+    \        for(S i=0;i<a.size();++i)for(S j=0;j<b.size();++j)\n            r[i+j]=r[i+j]+a[i]*b[j];\n\
+    \        return r;\n    }\n    void build(S v,Span nodes){\n        if(nodes.size()==1){product_[v]={zero_-nodes[0],one_};return;}\n\
     \        const S m=nodes.size()/2;\n        build(2*v,nodes.first(m));build(2*v+1,nodes.subspan(m));\n\
     \        product_[v]=multiply(product_[2*v],product_[2*v+1]);\n    }\n    Poly\
     \ reciprocal(Span f,S size)const{\n        Poly h{one_};\n        while(h.size()<size){\n\
@@ -67,13 +69,15 @@ data:
     \        Poly out(n_,zero_);\n        if(n_)split(1,f,0,out);\n        return\
     \ out;\n    }\n    Poly to_monomial(Span coefficients)const{\n        auto f=padded(coefficients);\n\
     \        return n_?join(1,f):Poly{};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T,class Convolve>\nclass NewtonBasisPlan {\n    using Poly=std::vector<T>;\n\
-    \    using Span=std::span<const T>;\n    using S=std::size_t;\n    static constexpr\
-    \ S cutoff=32;\n    S n_;\n    T zero_,one_;\n    [[no_unique_address]] Convolve\
-    \ convolve_;\n    std::vector<Poly> product_;\n\n    Poly multiply(Span a,Span\
-    \ b)const{\n        if(a.empty()||b.empty())return {};\n        const S lim=Poly().max_size();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/NewtonBasisPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,class\
+    \ Convolve>\nclass NewtonBasisPlan {\n    using Poly=std::vector<T>;\n    using\
+    \ Span=std::span<const T>;\n    using S=std::size_t;\n    static constexpr S cutoff=32;\n\
+    \    S n_;\n    T zero_,one_;\n    [[no_unique_address]] Convolve convolve_;\n\
+    \    std::vector<Poly> product_;\n\n    Poly multiply(Span a,Span b)const{\n \
+    \       if(a.empty()||b.empty())return {};\n        const S lim=Poly().max_size();\n\
     \        if(b.size()>lim || a.size()>lim-(b.size()-1))\n            throw std::length_error(\"\
     Newton basis product too large\");\n        const S size=a.size()+b.size()-1;\n\
     \        if(std::min(a.size(),b.size())>cutoff){\n            Poly r=convolve_(a,b);\n\
@@ -118,8 +122,8 @@ data:
   path: daily/fps/NewtonBasisPlan.hpp
   requiredBy:
   - tests/newton_basis_plan.cpp
-  timestamp: '2026-12-16 22:55:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/newton_stirling_second.test.cpp
   - verify/verify-yosupo-fps/newton_basis_plan.test.cpp

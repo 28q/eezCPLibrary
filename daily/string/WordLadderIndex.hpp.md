@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/WordLadderIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/WordLadderIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/WordLadderIndex.hpp
+  bundledCode: "#line 2 \"daily/string/WordLadderIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WordLadderIndex.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
     #include <unordered_map>\n#include <vector>\n\nnamespace eez::daily {\n\nclass\
@@ -58,8 +59,9 @@ data:
     \ result{target};\n        for (auto v = parent[t]; v != s; v = parent[v]) result.push_back(id_[v]);\n\
     \        result.push_back(start);\n        std::reverse(result.begin(), result.end());\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/WordLadderIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/WordLadderIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
     #include <unordered_map>\n#include <vector>\n\nnamespace eez::daily {\n\nclass\
     \ WordLadderIndex {\n    struct Key {\n        std::size_t a, b;\n        bool\
@@ -109,7 +111,7 @@ data:
   path: daily/string/WordLadderIndex.hpp
   requiredBy:
   - tests/daily_text_edits_and_ladders.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/WordLadderIndex.hpp

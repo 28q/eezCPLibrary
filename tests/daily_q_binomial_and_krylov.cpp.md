@@ -5,14 +5,14 @@ data:
     path: daily/linear-algebra/MatrixKrylov.hpp
     title: "\u7DDA\u5F62\u5199\u50CF\u306EKrylov\u5217\u3068\u30D9\u30AF\u30C8\u30EB\
       \u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/GaussianBinomial.hpp
     title: "\u30AC\u30A6\u30B9\u4E8C\u9805\u4FC2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -22,15 +22,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/GaussianBinomial.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstd::vector<T>\
-    \ gaussian_binomial_row(std::size_t n,std::size_t max_k,const T& q,\n        \
-    \                             const T& zero,const T& one) {\n    if(n==std::numeric_limits<std::size_t>::max())\n\
-    \        throw std::length_error(\"q-binomial row too large\");\n    const auto\
-    \ k=std::min(n,max_k);\n    std::vector<T> row(k+1,zero), powers(k+1,one);\n \
-    \   for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n    row[0]=one;\n \
-    \   for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
+  bundledCode: "#line 2 \"daily/math/GaussianBinomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstd::vector<T> gaussian_binomial_row(std::size_t n,std::size_t max_k,const\
+    \ T& q,\n                                     const T& zero,const T& one) {\n\
+    \    if(n==std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
+    q-binomial row too large\");\n    const auto k=std::min(n,max_k);\n    std::vector<T>\
+    \ row(k+1,zero), powers(k+1,one);\n    for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n\
+    \    row[0]=one;\n    for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
     \    return row;\n}\n\nclass GaussianBinomialPrime {\n    using U=std::uint32_t;\n\
     \    using W=std::uint64_t;\n    U p_,q_;\n    std::size_t limit_,order_=0;\n\
     \    std::vector<U> f_,fi_,ordinary_,ordinary_inverse_;\n    U mul(U a,U b) const\
@@ -64,16 +64,17 @@ data:
     \     U upper=1;\n        if(order_){\n            upper=ordinary(n/order_,k/order_);\n\
     \            n%=order_;k%=order_;\n            if(k>n)return 0;\n        }\n \
     \       return mul(upper,mul(f_[n],mul(fi_[k],fi_[n-k])));\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 5 \"daily/linear-algebra/MatrixKrylov.hpp\"\n#include\
-    \ <span>\n#line 7 \"daily/linear-algebra/MatrixKrylov.hpp\"\n#include <utility>\n\
-    #line 9 \"daily/linear-algebra/MatrixKrylov.hpp\"\n\nnamespace eez::daily {\n\n\
-    template<class T>\nclass MatrixKrylov {\n    T zero_,one_;\n    std::size_t dimension_;\n\
-    \    std::vector<std::vector<T>> terms_;\n    std::vector<T> recurrence_;\n\n\
-    \    std::vector<T> reduce_product(const std::vector<T>& a,const std::vector<T>&\
-    \ b) const {\n        const auto d=a.size();\n        std::vector<T> c(d+d-1,zero_);\n\
-    \        for(std::size_t i=0;i<d;++i)\n            for(std::size_t j=0;j<d;++j)c[i+j]=c[i+j]+a[i]*b[j];\n\
-    \        for(std::size_t i=c.size();i-- >d;) {\n            const T x=c[i];\n\
-    \            for(std::size_t j=0;j<d;++j)c[i-d+j]=c[i-d+j]+x*recurrence_[j];\n\
+    \ namespace eez::daily\n#line 2 \"daily/linear-algebra/MatrixKrylov.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixKrylov.hpp.html\n\
+    #line 6 \"daily/linear-algebra/MatrixKrylov.hpp\"\n#include <span>\n#line 8 \"\
+    daily/linear-algebra/MatrixKrylov.hpp\"\n#include <utility>\n#line 10 \"daily/linear-algebra/MatrixKrylov.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass MatrixKrylov {\n    T zero_,one_;\n\
+    \    std::size_t dimension_;\n    std::vector<std::vector<T>> terms_;\n    std::vector<T>\
+    \ recurrence_;\n\n    std::vector<T> reduce_product(const std::vector<T>& a,const\
+    \ std::vector<T>& b) const {\n        const auto d=a.size();\n        std::vector<T>\
+    \ c(d+d-1,zero_);\n        for(std::size_t i=0;i<d;++i)\n            for(std::size_t\
+    \ j=0;j<d;++j)c[i+j]=c[i+j]+a[i]*b[j];\n        for(std::size_t i=c.size();i--\
+    \ >d;) {\n            const T x=c[i];\n            for(std::size_t j=0;j<d;++j)c[i-d+j]=c[i-d+j]+x*recurrence_[j];\n\
     \        }\n        return std::vector<T>(c.begin(),c.begin()+d);\n    }\npublic:\n\
     \    template<class Apply,class Inverse>\n    MatrixKrylov(std::span<const T>\
     \ start,const T& zero,const T& one,Apply apply,Inverse inv)\n        :zero_(zero),one_(one),dimension_(start.size())\
@@ -102,11 +103,13 @@ data:
     \            if(k)q=reduce_product(q,q);\n        }\n        std::vector<T> result(dimension_,zero_);\n\
     \        for(std::size_t i=0;i<d;++i)\n            for(std::size_t j=0;j<dimension_;++j)result[j]=result[j]+p[i]*terms_[i][j];\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -115,9 +118,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -245,7 +248,7 @@ data:
   isVerificationFile: false
   path: tests/daily_q_binomial_and_krylov.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_q_binomial_and_krylov.cpp

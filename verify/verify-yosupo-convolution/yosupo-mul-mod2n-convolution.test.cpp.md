@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -20,22 +20,22 @@ data:
     - https://judge.yosupo.jp/problem/mul_mod2n_convolution
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/mul_mod2n_convolution\"\n\
-    #define POW2\n#line 2 \"fast/convolution/ResidueProduct.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Convolution\
-    \ on the multiplicative monoid of Z / p^k Z (including zero).\n// Coefficients\
-    \ need a commutative semiring, F(0), and an ordinary linear\n// convolution callback.\
-    \ No division or subtraction is used here.\nclass ResidueProduct {\n    using\
-    \ I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n    template<class\
-    \ F> using Level = std::vector<Row<F>>;\n    template<class F> using Triangle\
-    \ = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_ = 1;\n    // Coordinates\
-    \ at valuation t: (sign, exponent in a cyclic subgroup).\n    std::vector<Level<int>>\
-    \ ids_;\n\n    static int power(I x, int e, int m) {\n        I a = 1;\n     \
-    \   for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n        return int(a);\n\
-    \    }\n    int generator() const {\n        if (p_ == 2) return 5;\n        int\
-    \ t = p_-1;\n        std::vector<int> primes;\n        for (int d = 2; I(d)*d\
-    \ <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n            do t\
-    \ /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
+    #define POW2\n#line 2 \"fast/convolution/ResidueProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/ResidueProduct.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Convolution on the multiplicative monoid of Z / p^k Z (including zero).\n\
+    // Coefficients need a commutative semiring, F(0), and an ordinary linear\n//\
+    \ convolution callback. No division or subtraction is used here.\nclass ResidueProduct\
+    \ {\n    using I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n\
+    \    template<class F> using Level = std::vector<Row<F>>;\n    template<class\
+    \ F> using Triangle = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_\
+    \ = 1;\n    // Coordinates at valuation t: (sign, exponent in a cyclic subgroup).\n\
+    \    std::vector<Level<int>> ids_;\n\n    static int power(I x, int e, int m)\
+    \ {\n        I a = 1;\n        for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n\
+    \        return int(a);\n    }\n    int generator() const {\n        if (p_ ==\
+    \ 2) return 5;\n        int t = p_-1;\n        std::vector<int> primes;\n    \
+    \    for (int d = 2; I(d)*d <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n\
+    \            do t /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
     \        for (int g = 2; ; ++g) {\n            bool ok = true;\n            for\
     \ (int d : primes) if (power(g,(p_-1)/d,p_) == 1) {\n                ok = false;\n\
     \                break;\n            }\n            if (ok) return k_ > 1 && power(g,p_-1,p_*p_)\
@@ -109,16 +109,16 @@ data:
     \ weights[ij mod n].\n    template<class F, class Conv>\n    Row<F> transpose(const\
     \ Row<F>& fixed, const Row<F>& weights, Conv conv) const {\n        return run(fixed,weights,conv,true);\n\
     \    }\n};\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/convolution/ntt998.hpp\"\
-    \n#include <bit>\n#include <concepts>\n#line 8 \"daily/convolution/ntt998.hpp\"\
-    \n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
+    \ 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n#line\
+    \ 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -187,7 +187,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:50:10+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp

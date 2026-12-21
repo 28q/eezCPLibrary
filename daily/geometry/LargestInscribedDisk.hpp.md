@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/LargestInscribedDisk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LargestInscribedDisk.hpp
+  bundledCode: "#line 2 \"daily/geometry/LargestInscribedDisk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/LargestInscribedDisk.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,9 +34,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/LargestInscribedDisk.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/LargestInscribedDisk.hpp\"\
     \n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include <queue>\n\
-    #include <span>\n#line 10 \"daily/geometry/LargestInscribedDisk.hpp\"\n\nnamespace\
+    #include <span>\n#line 11 \"daily/geometry/LargestInscribedDisk.hpp\"\n\nnamespace\
     \ eez::daily::planar {\n\nstruct InscribedDiskEstimate {\n    Point center;\n\
     \    long double radius,upper_estimate;\n    std::size_t evaluated_cells;\n  \
     \  bool converged;\n};\n\ninline InscribedDiskEstimate largest_inscribed_disk(std::span<const\
@@ -65,11 +68,13 @@ data:
     \        else{eval(l,r,b,y);eval(l,r,y,t);}\n    }\n    out.upper_estimate=q.empty()?out.radius:std::max(out.radius,q.top().upper);\n\
     \    out.converged=out.upper_estimate-out.radius<=radius_gap;\n    return out;\n\
     }\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <numeric>\n#include <queue>\n#include\
-    \ <span>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\nstruct InscribedDiskEstimate\
-    \ {\n    Point center;\n    long double radius,upper_estimate;\n    std::size_t\
-    \ evaluated_cells;\n    bool converged;\n};\n\ninline InscribedDiskEstimate largest_inscribed_disk(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LargestInscribedDisk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/LargestInscribedDisk.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <numeric>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    \nnamespace eez::daily::planar {\n\nstruct InscribedDiskEstimate {\n    Point\
+    \ center;\n    long double radius,upper_estimate;\n    std::size_t evaluated_cells;\n\
+    \    bool converged;\n};\n\ninline InscribedDiskEstimate largest_inscribed_disk(std::span<const\
     \ Point> polygon,\n    long double radius_gap,std::size_t max_cells=100'000){\n\
     \    if(polygon.size()<3||!std::isfinite(radius_gap)||radius_gap<=0||!max_cells)\n\
     \        throw std::invalid_argument(\"invalid inscribed disk arguments\");\n\
@@ -104,7 +109,7 @@ data:
   path: daily/geometry/LargestInscribedDisk.hpp
   requiredBy:
   - tests/daily_regions_and_alignment.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/LargestInscribedDisk.hpp

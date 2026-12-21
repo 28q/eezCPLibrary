@@ -15,16 +15,16 @@ data:
     - https://www.luogu.com.cn/problem/P2371.
   bundledCode: "#line 1 \"tests/additive_semigroup_luogu_p2371.cpp\"\n// Local verifier\
     \ for https://www.luogu.com.cn/problem/P2371.\n#line 2 \"daily/math/additive_semigroup.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <concepts>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n// Distinct sums of arbitrarily many copies of nonnegative\
-    \ generators, including 0.\nclass AdditiveSemigroup {\n    using I = std::int64_t;\n\
-    \    using U = std::uint64_t;\n    static constexpr U limit = std::numeric_limits<I>::max();\n\
-    \    static constexpr U inf = std::numeric_limits<U>::max();\n    U gcd_ = 0,\
-    \ mod_ = 0;\n    std::vector<U> dist_;\n\npublic:\n    // Space O(m), where m\
-    \ = min positive generator / gcd of generators.\n    // Choose only when m is\
-    \ small enough to allocate arrays of length m.\n    template<std::signed_integral\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/additive_semigroup.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n// Distinct sums of arbitrarily many\
+    \ copies of nonnegative generators, including 0.\nclass AdditiveSemigroup {\n\
+    \    using I = std::int64_t;\n    using U = std::uint64_t;\n    static constexpr\
+    \ U limit = std::numeric_limits<I>::max();\n    static constexpr U inf = std::numeric_limits<U>::max();\n\
+    \    U gcd_ = 0, mod_ = 0;\n    std::vector<U> dist_;\n\npublic:\n    // Space\
+    \ O(m), where m = min positive generator / gcd of generators.\n    // Choose only\
+    \ when m is small enough to allocate arrays of length m.\n    template<std::signed_integral\
     \ T = long long> requires (sizeof(T) <= sizeof(I))\n    explicit AdditiveSemigroup(const\
     \ std::vector<T>& generators) {\n        U smallest = inf;\n        for (I x :\
     \ generators) {\n            if (x < 0) throw std::invalid_argument(\"negative\
@@ -68,7 +68,7 @@ data:
   isVerificationFile: false
   path: tests/additive_semigroup_luogu_p2371.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:15:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/additive_semigroup_luogu_p2371.cpp

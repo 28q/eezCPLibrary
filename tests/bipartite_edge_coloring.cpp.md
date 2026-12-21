@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteEdgeColoring.hpp
     title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
       \u8272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatchingAnalysis.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
       \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
@@ -20,20 +20,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteEdgeColoring.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/BipartiteMatchingAnalysis.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching\
-    \ {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+  bundledCode: "#line 2 \"daily/graph/BipartiteEdgeColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteEdgeColoring.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatchingAnalysis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatchingAnalysis.hpp.html\n\
+    \n#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -259,7 +258,7 @@ data:
   isVerificationFile: false
   path: tests/bipartite_edge_coloring.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:27:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bipartite_edge_coloring.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/MinimumPatternWindow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumPatternWindow.hpp
+  bundledCode: "#line 2 \"daily/string/MinimumPatternWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumPatternWindow.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -68,9 +71,9 @@ data:
     \ > 1; --i) {\n            const auto u = bfs_[i - 1];\n            sum[nodes_[u].failure]\
     \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
     \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/string/MinimumPatternWindow.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/string/MinimumPatternWindow.hpp\"\
     \n#include <map>\n#include <optional>\n#include <set>\n#include <span>\n#line\
-    \ 13 \"daily/string/MinimumPatternWindow.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ 14 \"daily/string/MinimumPatternWindow.hpp\"\n\nnamespace eez::daily {\n\nstruct\
     \ PatternWindowRequirement { std::string_view pattern; std::size_t count; };\n\
     \ntemplate<std::size_t Sigma=26,class Alphabet=LowercaseAlphabet>\nclass MinimumPatternWindow\
     \ {\npublic:\n    using Window=std::pair<std::size_t,std::size_t>;\n\n    explicit\
@@ -116,11 +119,13 @@ data:
     \ out=x;\n    }\n};\n\nstruct MinimumPatternWindowByteAlphabet {\n    int operator()(char\
     \ c) const { return static_cast<unsigned char>(c); }\n};\nusing ByteMinimumPatternWindow=MinimumPatternWindow<256,MinimumPatternWindowByteAlphabet>;\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"AhoCorasick.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include <span>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct PatternWindowRequirement { std::string_view\
-    \ pattern; std::size_t count; };\n\ntemplate<std::size_t Sigma=26,class Alphabet=LowercaseAlphabet>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumPatternWindow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/MinimumPatternWindow.hpp.html\n\
+    #include \"AhoCorasick.hpp\"\n#include <cstddef>\n#include <limits>\n#include\
+    \ <map>\n#include <optional>\n#include <set>\n#include <span>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct PatternWindowRequirement { std::string_view pattern; std::size_t\
+    \ count; };\n\ntemplate<std::size_t Sigma=26,class Alphabet=LowercaseAlphabet>\n\
     class MinimumPatternWindow {\npublic:\n    using Window=std::pair<std::size_t,std::size_t>;\n\
     \n    explicit MinimumPatternWindow(std::span<const PatternWindowRequirement>\
     \ requirements,\n                                  Alphabet alphabet={})\n   \
@@ -171,7 +176,7 @@ data:
   path: daily/string/MinimumPatternWindow.hpp
   requiredBy:
   - tests/daily_minimum_pattern_window.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/MinimumPatternWindow.hpp
@@ -211,7 +216,7 @@ Aho–Corasick で右端順に照合する。パターンごとに必要数だ�
 現在の右端で全条件を満たせる最も右の左端は、残した各パターンの最古の開始位置の最小値。
 
 入力要件数 $W$ と総文字数 $L$、前処理後の状態数 $S$ とアルファベットサイズ $\Sigma$ に対し、構築時間 $O((L+W)\log(W+1)+S\Sigma)$。
-本文長 $N$、異なる正の要件数 $D$、一致イベント数 $E$ に対して、同時照会は $O(N+E\log(D+1)+D+1)$、個別照会は $O(N+E+D+1)$。
+本文長 $N$、異なる正の要件数 $D$、一致イベント数 $E$ に対して、同時照会は $O(N+E\log(D+1)+D+1)$、個別照会は $O(N+E+D)$。
 要件が空ならどちらの照会も定数時間で返す。追加領域は $O(1+D+\sum_i\min(c_i,e_i))$（$c_i$ は必要数、$e_i$ は本文での出現数）。必要数が巨大でもその分の領域を前もって確保しない。
 
 ## 検証問題

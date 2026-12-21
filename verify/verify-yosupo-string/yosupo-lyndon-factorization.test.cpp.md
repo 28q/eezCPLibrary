@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/LyndonFactorization.hpp
     title: "Lyndon \u5206\u89E3\u3068\u8F9E\u66F8\u9806\u6700\u5C0F\u306E\u5DE1\u56DE\
       \u30B7\u30D5\u30C8"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/lyndon_factorization
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/lyndon_factorization
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/lyndon_factorization\"\n#line\
-    \ 2 \"daily/string/LyndonFactorization.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/string/LyndonFactorization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LyndonFactorization.hpp.html\n\
     #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Seq, class Less = std::less<>>\nstd::vector<std::size_t>\
     \ lyndon_factor_boundaries(const Seq& s, Less less = {}) {\n    const std::size_t\
@@ -54,8 +54,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
 layout: document

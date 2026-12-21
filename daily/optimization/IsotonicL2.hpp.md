@@ -10,37 +10,42 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/IsotonicL2.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct IsotonicL2Block { std::size_t\
-    \ begin,end; long double value; };\nstruct IsotonicL2Result {\n    std::vector<long\
-    \ double> values;\n    std::vector<IsotonicL2Block> blocks;\n};\n\n// Weighted\
-    \ least squares subject to monotonicity.\ninline IsotonicL2Result isotonic_l2(std::span<const\
-    \ long double> values,\n    std::span<const long double> weights={},bool nondecreasing=true)\
-    \ {\n    if(!weights.empty() && weights.size()!=values.size())\n        throw\
-    \ std::invalid_argument(\"isotonic weight count mismatch\");\n    long double\
-    \ scale=weights.empty()?1:0;\n    for(const auto w:weights) {\n        if(!(w>0)\
-    \ || !std::isfinite(w)) throw std::invalid_argument(\"isotonic weights must be\
-    \ positive and finite\");\n        scale=std::max(scale,w);\n    }\n    struct\
-    \ Block { std::size_t begin,end;long double average,weight; };\n    std::vector<Block>\
-    \ stack;\n    for(std::size_t i=0;i<values.size();++i) {\n        if(!std::isfinite(values[i]))\
-    \ throw std::invalid_argument(\"nonfinite isotonic sample\");\n        const auto\
-    \ w=weights.empty()?1:weights[i]/scale;\n        if(w==0) throw std::underflow_error(\"\
-    isotonic weight ratio underflows\");\n        stack.push_back({i,i+1,values[i],w});\n\
-    \        while(stack.size()>1) {\n            const auto b=stack.back();\n   \
-    \         auto& a=stack[stack.size()-2];\n            if(nondecreasing?a.average<b.average:a.average>b.average)\
-    \ break;\n            const auto sum=a.weight+b.weight;\n            a.average=std::lerp(a.average,b.average,b.weight/sum);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL2.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IsotonicL2.hpp
+  bundledCode: "#line 2 \"daily/optimization/IsotonicL2.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL2.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct IsotonicL2Block\
+    \ { std::size_t begin,end; long double value; };\nstruct IsotonicL2Result {\n\
+    \    std::vector<long double> values;\n    std::vector<IsotonicL2Block> blocks;\n\
+    };\n\n// Weighted least squares subject to monotonicity.\ninline IsotonicL2Result\
+    \ isotonic_l2(std::span<const long double> values,\n    std::span<const long double>\
+    \ weights={},bool nondecreasing=true) {\n    if(!weights.empty() && weights.size()!=values.size())\n\
+    \        throw std::invalid_argument(\"isotonic weight count mismatch\");\n  \
+    \  long double scale=weights.empty()?1:0;\n    for(const auto w:weights) {\n \
+    \       if(!(w>0) || !std::isfinite(w)) throw std::invalid_argument(\"isotonic\
+    \ weights must be positive and finite\");\n        scale=std::max(scale,w);\n\
+    \    }\n    struct Block { std::size_t begin,end;long double average,weight; };\n\
+    \    std::vector<Block> stack;\n    for(std::size_t i=0;i<values.size();++i) {\n\
+    \        if(!std::isfinite(values[i])) throw std::invalid_argument(\"nonfinite\
+    \ isotonic sample\");\n        const auto w=weights.empty()?1:weights[i]/scale;\n\
+    \        if(w==0) throw std::underflow_error(\"isotonic weight ratio underflows\"\
+    );\n        stack.push_back({i,i+1,values[i],w});\n        while(stack.size()>1)\
+    \ {\n            const auto b=stack.back();\n            auto& a=stack[stack.size()-2];\n\
+    \            if(nondecreasing?a.average<b.average:a.average>b.average) break;\n\
+    \            const auto sum=a.weight+b.weight;\n            a.average=std::lerp(a.average,b.average,b.weight/sum);\n\
     \            a.weight=sum;\n            a.end=b.end;\n            stack.pop_back();\n\
     \        }\n    }\n    IsotonicL2Result result;\n    result.values.resize(values.size());result.blocks.reserve(stack.size());\n\
     \    for(const auto& b:stack) {\n        result.blocks.push_back({b.begin,b.end,b.average});\n\
     \        for(auto j=b.begin;j<b.end;++j) result.values[j]=b.average;\n    }\n\
     \    return result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct IsotonicL2Block { std::size_t begin,end; long double value; };\nstruct\
-    \ IsotonicL2Result {\n    std::vector<long double> values;\n    std::vector<IsotonicL2Block>\
-    \ blocks;\n};\n\n// Weighted least squares subject to monotonicity.\ninline IsotonicL2Result\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IsotonicL2.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL2.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct IsotonicL2Block\
+    \ { std::size_t begin,end; long double value; };\nstruct IsotonicL2Result {\n\
+    \    std::vector<long double> values;\n    std::vector<IsotonicL2Block> blocks;\n\
+    };\n\n// Weighted least squares subject to monotonicity.\ninline IsotonicL2Result\
     \ isotonic_l2(std::span<const long double> values,\n    std::span<const long double>\
     \ weights={},bool nondecreasing=true) {\n    if(!weights.empty() && weights.size()!=values.size())\n\
     \        throw std::invalid_argument(\"isotonic weight count mismatch\");\n  \
@@ -66,7 +71,7 @@ data:
   path: daily/optimization/IsotonicL2.hpp
   requiredBy:
   - tests/daily_lp_and_euclid.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/IsotonicL2.hpp

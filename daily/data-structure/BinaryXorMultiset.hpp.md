@@ -6,23 +6,25 @@ data:
     path: tests/daily_coverage_and_multisets.cpp
     title: tests/daily_coverage_and_multisets.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-mutable-set-xor-min.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-mutable-set-xor-min.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/BinaryXorMultiset.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned Width = 64>\n\
-    class BinaryXorMultiset {\n    static_assert(1 <= Width && Width <= 64);\n   \
-    \ using Key = std::uint64_t;\n    using Count = std::uint64_t;\n    struct Node\
-    \ { std::size_t child[2]{}; Count count=0; };\n    std::vector<Node> nodes_{2};\
-    \ // zero is missing, one is the root\n    std::size_t free_ = 0;\n    static\
-    \ constexpr Key max_key = std::numeric_limits<Key>::max() >> (64-Width);\n\n \
-    \   static unsigned bit(Key x,int i) { return (x>>i)&1; }\n    static void check(Key\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/BinaryXorMultiset.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BinaryXorMultiset.hpp
+  bundledCode: "#line 2 \"daily/data-structure/BinaryXorMultiset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BinaryXorMultiset.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned\
+    \ Width = 64>\nclass BinaryXorMultiset {\n    static_assert(1 <= Width && Width\
+    \ <= 64);\n    using Key = std::uint64_t;\n    using Count = std::uint64_t;\n\
+    \    struct Node { std::size_t child[2]{}; Count count=0; };\n    std::vector<Node>\
+    \ nodes_{2}; // zero is missing, one is the root\n    std::size_t free_ = 0;\n\
+    \    static constexpr Key max_key = std::numeric_limits<Key>::max() >> (64-Width);\n\
+    \n    static unsigned bit(Key x,int i) { return (x>>i)&1; }\n    static void check(Key\
     \ x) {\n        if (x>max_key) throw std::out_of_range(\"key exceeds binary trie\
     \ width\");\n    }\n\n    std::size_t allocate() {\n        if (free_) {\n   \
     \         auto i=free_;\n            free_=nodes_[i].child[0];\n            nodes_[i]=Node{};\n\
@@ -52,22 +54,24 @@ data:
     \ true;\n    }\n\n    std::optional<Key> min_xor_key(Key x) const { return best(x,false);\
     \ }\n    std::optional<Key> max_xor_key(Key x) const { return best(x,true); }\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<unsigned Width = 64>\nclass BinaryXorMultiset {\n    static_assert(1\
-    \ <= Width && Width <= 64);\n    using Key = std::uint64_t;\n    using Count =\
-    \ std::uint64_t;\n    struct Node { std::size_t child[2]{}; Count count=0; };\n\
-    \    std::vector<Node> nodes_{2}; // zero is missing, one is the root\n    std::size_t\
-    \ free_ = 0;\n    static constexpr Key max_key = std::numeric_limits<Key>::max()\
-    \ >> (64-Width);\n\n    static unsigned bit(Key x,int i) { return (x>>i)&1; }\n\
-    \    static void check(Key x) {\n        if (x>max_key) throw std::out_of_range(\"\
-    key exceeds binary trie width\");\n    }\n\n    std::size_t allocate() {\n   \
-    \     if (free_) {\n            auto i=free_;\n            free_=nodes_[i].child[0];\n\
-    \            nodes_[i]=Node{};\n            return i;\n        }\n        nodes_.emplace_back();\n\
-    \        return nodes_.size()-1;\n    }\n\n    bool remove(std::size_t i,Key x,int\
-    \ b) { // known to exist\n        if (b>=0) {\n            auto k=bit(x,b);\n\
-    \            if (remove(nodes_[i].child[k],x,b-1)) nodes_[i].child[k]=0;\n   \
-    \     }\n        if (--nodes_[i].count || i==1) return false;\n        nodes_[i].child[0]=free_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BinaryXorMultiset.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/BinaryXorMultiset.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned\
+    \ Width = 64>\nclass BinaryXorMultiset {\n    static_assert(1 <= Width && Width\
+    \ <= 64);\n    using Key = std::uint64_t;\n    using Count = std::uint64_t;\n\
+    \    struct Node { std::size_t child[2]{}; Count count=0; };\n    std::vector<Node>\
+    \ nodes_{2}; // zero is missing, one is the root\n    std::size_t free_ = 0;\n\
+    \    static constexpr Key max_key = std::numeric_limits<Key>::max() >> (64-Width);\n\
+    \n    static unsigned bit(Key x,int i) { return (x>>i)&1; }\n    static void check(Key\
+    \ x) {\n        if (x>max_key) throw std::out_of_range(\"key exceeds binary trie\
+    \ width\");\n    }\n\n    std::size_t allocate() {\n        if (free_) {\n   \
+    \         auto i=free_;\n            free_=nodes_[i].child[0];\n            nodes_[i]=Node{};\n\
+    \            return i;\n        }\n        nodes_.emplace_back();\n        return\
+    \ nodes_.size()-1;\n    }\n\n    bool remove(std::size_t i,Key x,int b) { // known\
+    \ to exist\n        if (b>=0) {\n            auto k=bit(x,b);\n            if\
+    \ (remove(nodes_[i].child[k],x,b-1)) nodes_[i].child[k]=0;\n        }\n      \
+    \  if (--nodes_[i].count || i==1) return false;\n        nodes_[i].child[0]=free_;\n\
     \        free_=i;\n        return true;\n    }\n\n    std::optional<Key> best(Key\
     \ x,bool maximize) const {\n        check(x);\n        if (!size()) return std::nullopt;\n\
     \        Key answer=0;\n        std::size_t i=1;\n        for (int b=Width-1;b>=0;--b)\
@@ -94,8 +98,8 @@ data:
   path: daily/data-structure/BinaryXorMultiset.hpp
   requiredBy:
   - tests/daily_coverage_and_multisets.cpp
-  timestamp: '2026-12-19 00:43:51+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-mutable-set-xor-min.test.cpp
 documentation_of: daily/data-structure/BinaryXorMultiset.hpp

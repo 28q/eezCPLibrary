@@ -10,15 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/SparseMaximumWeightRectangle.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct RectangleWeightPoint {\n    std::int64_t\
-    \ x,y,weight;\n};\nstruct SparseMaximumWeightRectangle {\n    std::int64_t sum,xmin,ymin,xmax,ymax;\n\
-    };\nenum class RectangleEmptyPolicy { require_point, allow_empty };\n\ninline\
-    \ std::optional<SparseMaximumWeightRectangle> sparse_maximum_weight_rectangle(\n\
-    \    std::span<const RectangleWeightPoint> points,\n    RectangleEmptyPolicy policy=RectangleEmptyPolicy::require_point)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/SparseMaximumWeightRectangle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SparseMaximumWeightRectangle.hpp
+  bundledCode: "#line 2 \"daily/geometry/SparseMaximumWeightRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SparseMaximumWeightRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RectangleWeightPoint {\n\
+    \    std::int64_t x,y,weight;\n};\nstruct SparseMaximumWeightRectangle {\n   \
+    \ std::int64_t sum,xmin,ymin,xmax,ymax;\n};\nenum class RectangleEmptyPolicy {\
+    \ require_point, allow_empty };\n\ninline std::optional<SparseMaximumWeightRectangle>\
+    \ sparse_maximum_weight_rectangle(\n    std::span<const RectangleWeightPoint>\
+    \ points,\n    RectangleEmptyPolicy policy=RectangleEmptyPolicy::require_point)\
     \ {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    if (points.empty())\
     \ return std::nullopt;\n    std::vector<I> xs,ys;\n    xs.reserve(points.size());\
     \ ys.reserve(points.size());\n    U pos=0,neg=0;\n    for (auto [x,y,w]:points)\
@@ -56,12 +59,14 @@ data:
     \            }\n        }\n    }\n    if (policy==RectangleEmptyPolicy::allow_empty\
     \ && answer->sum<0) return std::nullopt;\n    return answer;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangleWeightPoint\
-    \ {\n    std::int64_t x,y,weight;\n};\nstruct SparseMaximumWeightRectangle {\n\
-    \    std::int64_t sum,xmin,ymin,xmax,ymax;\n};\nenum class RectangleEmptyPolicy\
-    \ { require_point, allow_empty };\n\ninline std::optional<SparseMaximumWeightRectangle>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SparseMaximumWeightRectangle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/SparseMaximumWeightRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RectangleWeightPoint {\n\
+    \    std::int64_t x,y,weight;\n};\nstruct SparseMaximumWeightRectangle {\n   \
+    \ std::int64_t sum,xmin,ymin,xmax,ymax;\n};\nenum class RectangleEmptyPolicy {\
+    \ require_point, allow_empty };\n\ninline std::optional<SparseMaximumWeightRectangle>\
     \ sparse_maximum_weight_rectangle(\n    std::span<const RectangleWeightPoint>\
     \ points,\n    RectangleEmptyPolicy policy=RectangleEmptyPolicy::require_point)\
     \ {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    if (points.empty())\
@@ -106,7 +111,7 @@ data:
   path: daily/geometry/SparseMaximumWeightRectangle.hpp
   requiredBy:
   - tests/daily_sparse_maximum_weight_rectangle.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/SparseMaximumWeightRectangle.hpp

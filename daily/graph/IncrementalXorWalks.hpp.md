@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalXorWalks.hpp\"\n#include <bit>\n\
-    #include <concepts>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/IncrementalXorWalks.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalXorWalks.hpp
+  bundledCode: "#line 2 \"daily/graph/IncrementalXorWalks.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalXorWalks.hpp.html\n\
+    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
     \ Word>\nrequires (!std::same_as<Word,bool> && std::same_as<Word,std::remove_cv_t<Word>>)\n\
     struct XorWalkSpace {\n    Word offset;\n    std::vector<Word> pivots; // Nonzero\
     \ echelon rows, in decreasing leading-bit order.\n\n    int rank() const { return\
@@ -54,20 +56,21 @@ data:
     \ auto [a,x] = find(u);\n        const auto [b,y] = find(v);\n        if (a !=\
     \ b) return std::nullopt;\n        return XorWalkSpace<Word>{static_cast<Word>(x^y),basis[a]};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
-    \ <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<std::unsigned_integral Word>\nrequires (!std::same_as<Word,bool>\
-    \ && std::same_as<Word,std::remove_cv_t<Word>>)\nstruct XorWalkSpace {\n    Word\
-    \ offset;\n    std::vector<Word> pivots; // Nonzero echelon rows, in decreasing\
-    \ leading-bit order.\n\n    int rank() const { return static_cast<int>(pivots.size());\
-    \ }\n    Word minimum() const {\n        Word x = offset;\n        for (Word w\
-    \ : pivots) if ((x^w) < x) x ^= w;\n        return x;\n    }\n    Word maximum()\
-    \ const {\n        Word x = offset;\n        for (Word w : pivots) if ((x^w) >\
-    \ x) x ^= w;\n        return x;\n    }\n    bool contains(Word value) const {\n\
-    \        Word x = value^offset;\n        for (Word w : pivots) if ((x^w) < x)\
-    \ x ^= w;\n        return !x;\n    }\n    std::optional<Word> kth(Word k) const\
-    \ {\n        int r = rank();\n        if (r < std::numeric_limits<Word>::digits\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalXorWalks.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IncrementalXorWalks.hpp.html\n\
+    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
+    \ Word>\nrequires (!std::same_as<Word,bool> && std::same_as<Word,std::remove_cv_t<Word>>)\n\
+    struct XorWalkSpace {\n    Word offset;\n    std::vector<Word> pivots; // Nonzero\
+    \ echelon rows, in decreasing leading-bit order.\n\n    int rank() const { return\
+    \ static_cast<int>(pivots.size()); }\n    Word minimum() const {\n        Word\
+    \ x = offset;\n        for (Word w : pivots) if ((x^w) < x) x ^= w;\n        return\
+    \ x;\n    }\n    Word maximum() const {\n        Word x = offset;\n        for\
+    \ (Word w : pivots) if ((x^w) > x) x ^= w;\n        return x;\n    }\n    bool\
+    \ contains(Word value) const {\n        Word x = value^offset;\n        for (Word\
+    \ w : pivots) if ((x^w) < x) x ^= w;\n        return !x;\n    }\n    std::optional<Word>\
+    \ kth(Word k) const {\n        int r = rank();\n        if (r < std::numeric_limits<Word>::digits\
     \ && (k>>r)) return std::nullopt;\n        Word x = offset;\n        for (Word\
     \ w : pivots) {\n            const int b = std::bit_width(w)-1;\n            if\
     \ (((x>>b)^(k>>--r))&Word{1}) x ^= w;\n        }\n        return x;\n    }\n};\n\
@@ -102,7 +105,7 @@ data:
   path: daily/graph/IncrementalXorWalks.hpp
   requiredBy:
   - tests/daily_incremental_xor_walks.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/IncrementalXorWalks.hpp
@@ -126,7 +129,7 @@ title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B XOR \u6B69\u9053\u7A7A\
 
 ## 計算量
 
-追加 $O(B^2+\log(N+1))$、空間取得 $O(B+\log(N+1))$、空間内の検索 $O(B)$。スナップショットごとに $O(r+1)$ 領域（$r$ はそのランク）。構造本体の領域 $O(1+N+R)$。
+追加 $O(B^2+\log(N+1))$、空間取得 $O(B+\log(N+1))$、空間内の検索 $O(B)$。スナップショットごとに $O(r+1)$ 領域（$r$ はそのランク）。構造本体の領域 $O(N+R)$。
 $N$ は頂点数、$B$ は整数型のビット幅、$R$ は現在の全成分の XOR 基底のランクの総和（構造本体のみ）。 C++20、AVX2 不要です。
 
 連結成分ごとに代表点への XOR ポテンシャルを持つ。既に連結な頂点を結ぶ辺を加えると、木上の経路との XOR の差が新たな閉路基底の候補になる。

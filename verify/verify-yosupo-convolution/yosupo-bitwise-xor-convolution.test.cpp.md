@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/convolution/WalshHadamard.hpp
     title: "Walsh\u2013Hadamard \u5909\u63DB\u30FBXOR \u7573\u307F\u8FBC\u307F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy: []
@@ -19,10 +19,11 @@ data:
     - https://judge.yosupo.jp/problem/bitwise_xor_convolution
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/bitwise_xor_convolution\"\n\
-    #line 2 \"daily/convolution/WalshHadamard.hpp\"\n\n#include <bit>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Unnormalised\
-    \ transform (its square is N times the identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>&\
-    \ a) {\n    const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
+    #line 2 \"daily/convolution/WalshHadamard.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unnormalised transform (its square is N times the\
+    \ identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n  \
+    \  const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
     \ throw std::invalid_argument(\"WHT size must be a power of two\");\n    for (std::size_t\
     \ k = 1; k < n; k <<= 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k)\
     \ for (std::size_t j = 0; j < k; ++j) {\n            const T x = a[i + j], y =\
@@ -38,16 +39,17 @@ data:
     \ return a;\n    walsh_hadamard(a);\n    walsh_hadamard(b);\n    for (std::size_t\
     \ i = 0; i < a.size(); ++i) a[i] = a[i] * b[i];\n    inverse_walsh_hadamard(a);\n\
     \    return a;\n}\n\n}  // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #line 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
-    \n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
-    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
-    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
-    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
-    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
-    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
-    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
-    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#line 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n\
+    #line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#include <span>\n\
+    #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
+    using u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -116,7 +118,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp

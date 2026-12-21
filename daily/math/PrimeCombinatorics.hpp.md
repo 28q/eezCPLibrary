@@ -2,10 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SmallPrimeStirling.hpp
     title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
       \u306A Stirling \u6570"
@@ -22,36 +22,38 @@ data:
     path: verify/custom/atcoder-dp-y.cpp
     title: verify/custom/atcoder-dp-y.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
     title: verify/verify-yosupo-math/yosupo-stirling-first-small-prime.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
     title: verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n\n#include <cassert>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n\
-    \    using W = std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n\
-    \        if (p < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p\
-    \ % d == 0) return false;\n        return true;\n    }\n\n    U mul(U a, U b)\
-    \ const { return W(a) * b % p_; }\n    U power(U a, U e) const {\n        U r\
-    \ = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r = mul(r, a);\n\
-    \        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\npublic:\n\
-    \    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p) || n >=\
-    \ p) throw std::invalid_argument(\"need prime p and limit below p\");\n      \
-    \  if (n >= fact_.max_size()) throw std::length_error(\"factorial table too large\"\
-    );\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeCombinatorics.hpp
+  bundledCode: "#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass PrimeCombinatorics {\n  \
+    \  using U = std::uint32_t;\n    using W = std::uint64_t;\n\n    U p_;\n    static\
+    \ bool is_prime(U p) {\n        if (p < 2) return false;\n        for (U d = 2;\
+    \ d <= p / d; ++d) if (p % d == 0) return false;\n        return true;\n    }\n\
+    \n    U mul(U a, U b) const { return W(a) * b % p_; }\n    U power(U a, U e) const\
+    \ {\n        U r = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r\
+    \ = mul(r, a);\n        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\
+    \npublic:\n    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p)\
+    \ || n >= p) throw std::invalid_argument(\"need prime p and limit below p\");\n\
+    \        if (n >= fact_.max_size()) throw std::length_error(\"factorial table\
+    \ too large\");\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
     \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
     \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
     \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
@@ -67,18 +69,20 @@ data:
     \ n, U k) const {\n        if (k == 0) return 1;\n        if (n == 0) return 0;\n\
     \        assert(W(n) + k - 1 <= limit());\n        return choose(static_cast<U>(W(n)\
     \ + k - 1), k);\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeCombinatorics\
-    \ {\n    using U = std::uint32_t;\n    using W = std::uint64_t;\n\n    U p_;\n\
-    \    static bool is_prime(U p) {\n        if (p < 2) return false;\n        for\
-    \ (U d = 2; d <= p / d; ++d) if (p % d == 0) return false;\n        return true;\n\
-    \    }\n\n    U mul(U a, U b) const { return W(a) * b % p_; }\n    U power(U a,\
-    \ U e) const {\n        U r = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if\
-    \ (e & 1) r = mul(r, a);\n        return r;\n    }\n\n    std::vector<U> fact_,\
-    \ inv_fact_;\n\npublic:\n    PrimeCombinatorics(U p, U n) : p_(p) {\n        if\
-    \ (!is_prime(p) || n >= p) throw std::invalid_argument(\"need prime p and limit\
-    \ below p\");\n        if (n >= fact_.max_size()) throw std::length_error(\"factorial\
-    \ table too large\");\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeCombinatorics.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass PrimeCombinatorics {\n  \
+    \  using U = std::uint32_t;\n    using W = std::uint64_t;\n\n    U p_;\n    static\
+    \ bool is_prime(U p) {\n        if (p < 2) return false;\n        for (U d = 2;\
+    \ d <= p / d; ++d) if (p % d == 0) return false;\n        return true;\n    }\n\
+    \n    U mul(U a, U b) const { return W(a) * b % p_; }\n    U power(U a, U e) const\
+    \ {\n        U r = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r\
+    \ = mul(r, a);\n        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\
+    \npublic:\n    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p)\
+    \ || n >= p) throw std::invalid_argument(\"need prime p and limit below p\");\n\
+    \        if (n >= fact_.max_size()) throw std::length_error(\"factorial table\
+    \ too large\");\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
     \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
     \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
     \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
@@ -104,8 +108,8 @@ data:
   - tests/daily_math_fundamentals.cpp
   - tests/daily_small_prime_stirling.cpp
   - tests/daily_integer_and_sparse_tools.cpp
-  timestamp: '2026-12-19 00:12:14+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-stirling-second-small-prime.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-binomial-prefix.test.cpp

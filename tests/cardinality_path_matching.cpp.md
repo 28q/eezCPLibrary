@@ -12,16 +12,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/CardinalityPathMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <queue>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class MatchingTopology { path, cycle };\nenum class MatchingObjective\
-    \ { maximum, minimum };\n\nnamespace cardinality_matching_detail {\ninline std::vector<long\
-    \ long> path(std::span<const long long> w,\n                                 \
-    \  MatchingObjective objective) {\n    using W = long long;\n    const int n =\
-    \ int(w.size());\n    std::vector<W> value(n);\n    std::vector<int> prev(n),\
-    \ next(n);\n    std::vector<bool> live(n, true);\n    using Item = std::pair<W,int>;\n\
+  bundledCode: "#line 2 \"daily/graph/CardinalityPathMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CardinalityPathMatching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class MatchingTopology { path,\
+    \ cycle };\nenum class MatchingObjective { maximum, minimum };\n\nnamespace cardinality_matching_detail\
+    \ {\ninline std::vector<long long> path(std::span<const long long> w,\n      \
+    \                             MatchingObjective objective) {\n    using W = long\
+    \ long;\n    const int n = int(w.size());\n    std::vector<W> value(n);\n    std::vector<int>\
+    \ prev(n), next(n);\n    std::vector<bool> live(n, true);\n    using Item = std::pair<W,int>;\n\
     \    std::vector<Item> items;\n    items.reserve(n);\n    for (int i = 0; i <\
     \ n; ++i) {\n        prev[i] = i - 1;\n        next[i] = i + 1 == n ? -1 : i +\
     \ 1;\n        value[i] = objective == MatchingObjective::maximum ? w[i] : -w[i];\n\
@@ -122,7 +121,7 @@ data:
   isVerificationFile: false
   path: tests/cardinality_path_matching.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:25:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/cardinality_path_matching.cpp

@@ -31,16 +31,17 @@ data:
     path: verify/custom/cactus_path_fold.cpp
     title: verify/custom/cactus_path_fold.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BlockCutForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BlockCutForest.hpp
+  bundledCode: "#line 2 \"daily/graph/BlockCutForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_, cuts_;\n\
@@ -110,7 +111,8 @@ data:
     \ std::size_t>> out;\n        for (std::size_t i = 0; i < blocks_.size(); ++i)\n\
     \            for (int v : blocks_[i]) out.emplace_back(v, tin_.size() + i);\n\
     \        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BlockCutForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_, cuts_;\n\
@@ -193,8 +195,8 @@ data:
   - tests/cactus_path_fold.cpp
   - tests/block_cut_forest.cpp
   - tests/cactus_convex_flow.cpp
-  timestamp: '2026-12-16 01:29:28+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-biconnected-components.test.cpp
 documentation_of: daily/graph/BlockCutForest.hpp
@@ -244,7 +246,7 @@ int main() {
 
 前処理時間・領域は $O(N+M)$。DFS は再帰を使いません。
 `components()`、`is_articulation`、`components_without` は $O(1)$。`incidence_edges()` は $O(N+M)$。
-`connected_without` は削除点 $x$ の切断される DFS 子部分木の数を $S_x$ として $O(1+\log(S_x+1))$。異なる元成分の頂点対、端点自体の削除、削除点が別成分の場合は定数時間。
+`connected_without` は削除点 $x$ の切断される DFS 子部分木の数を $S_x$ として $O(\log(S_x+2))$。異なる元成分の頂点対、端点自体の削除、削除点が別成分の場合は定数時間。
 `low[child] >= tin[x]` を満たす子の DFS 部分木は、x の削除でそれぞれ別の成分になります。
 部分木の区間を二分探索し、区間外の頂点は同じ残り側として判定します。
 

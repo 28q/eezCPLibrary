@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/CholeskyFactor.hpp
     title: "Cholesky \u5206\u89E3\u3068\u968E\u6570 1 \u66F4\u65B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -29,26 +29,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/CholeskyFactor.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass CholeskyFactor {\n    using\
-    \ R=long double;\n    std::vector<std::vector<R>> l_;\n\npublic:\n    // Symmetric\
-    \ positive definite finite matrix. Pivot tolerance is after max-entry scaling.\n\
-    \    explicit CholeskyFactor(const std::vector<std::vector<R>>& a,R pivot_tolerance=0)\
-    \ : l_(a.size()) {\n        if(!(pivot_tolerance>=0 && pivot_tolerance<1)) throw\
-    \ std::invalid_argument(\"invalid Cholesky tolerance\");\n        const auto n=a.size();\n\
-    \        if(!n) return;\n        R scale=0;\n        for(const auto& row:a) {\n\
-    \            if(row.size()!=n) throw std::invalid_argument(\"Cholesky matrix must\
-    \ be square\");\n            for(auto x:row) {\n                if(!std::isfinite(x))\
-    \ throw std::invalid_argument(\"nonfinite Cholesky matrix\");\n              \
-    \  scale=std::max(scale,std::abs(x));\n            }\n        }\n        if(!scale)\
-    \ throw std::domain_error(\"Cholesky matrix must be positive definite\");\n  \
-    \      for(std::size_t i=0;i<n;++i) {\n            l_[i].resize(i+1);\n      \
-    \      for(std::size_t j=0;j<=i;++j) {\n                if(a[i][j]!=a[j][i]) throw\
-    \ std::invalid_argument(\"Cholesky matrix must be symmetric\");\n            \
-    \    auto v=a[i][j]/scale;\n                for(std::size_t k=0;k<j;++k) v=std::fma(-l_[i][k],l_[j][k],v);\n\
-    \                if(i==j && !(v>pivot_tolerance)) throw std::domain_error(\"nonpositive\
-    \ Cholesky pivot\");\n                l_[i][j]=i==j?std::sqrt(v):v/l_[j][j];\n\
+  bundledCode: "#line 2 \"daily/linear-algebra/CholeskyFactor.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/CholeskyFactor.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CholeskyFactor\
+    \ {\n    using R=long double;\n    std::vector<std::vector<R>> l_;\n\npublic:\n\
+    \    // Symmetric positive definite finite matrix. Pivot tolerance is after max-entry\
+    \ scaling.\n    explicit CholeskyFactor(const std::vector<std::vector<R>>& a,R\
+    \ pivot_tolerance=0) : l_(a.size()) {\n        if(!(pivot_tolerance>=0 && pivot_tolerance<1))\
+    \ throw std::invalid_argument(\"invalid Cholesky tolerance\");\n        const\
+    \ auto n=a.size();\n        if(!n) return;\n        R scale=0;\n        for(const\
+    \ auto& row:a) {\n            if(row.size()!=n) throw std::invalid_argument(\"\
+    Cholesky matrix must be square\");\n            for(auto x:row) {\n          \
+    \      if(!std::isfinite(x)) throw std::invalid_argument(\"nonfinite Cholesky\
+    \ matrix\");\n                scale=std::max(scale,std::abs(x));\n           \
+    \ }\n        }\n        if(!scale) throw std::domain_error(\"Cholesky matrix must\
+    \ be positive definite\");\n        for(std::size_t i=0;i<n;++i) {\n         \
+    \   l_[i].resize(i+1);\n            for(std::size_t j=0;j<=i;++j) {\n        \
+    \        if(a[i][j]!=a[j][i]) throw std::invalid_argument(\"Cholesky matrix must\
+    \ be symmetric\");\n                auto v=a[i][j]/scale;\n                for(std::size_t\
+    \ k=0;k<j;++k) v=std::fma(-l_[i][k],l_[j][k],v);\n                if(i==j && !(v>pivot_tolerance))\
+    \ throw std::domain_error(\"nonpositive Cholesky pivot\");\n                l_[i][j]=i==j?std::sqrt(v):v/l_[j][j];\n\
     \                if(!std::isfinite(l_[i][j])) throw std::overflow_error(\"Cholesky\
     \ factor overflows\");\n            }\n        }\n        const auto factor=std::sqrt(scale);\n\
     \        for(auto& row:l_) for(auto& v:row) v*=factor;\n        for(std::size_t\
@@ -82,11 +82,13 @@ data:
     \                x[i]=std::fma(-s,lower[i][k],c*x[i]);\n                if(!std::isfinite(lower[i][k])\
     \ || !std::isfinite(x[i])) return false;\n            }\n        }\n        l_.swap(lower);\n\
     \        return true;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -95,9 +97,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -126,8 +128,9 @@ data:
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
     \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/PosetZetaPlan.hpp\"\
-    \n#include <bit>\n#line 8 \"daily/math/PosetZetaPlan.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass PosetZetaPlan {\n    using I=std::size_t;\n    using U=std::uint64_t;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PosetZetaPlan.hpp.html\n#include\
+    \ <bit>\n#line 9 \"daily/math/PosetZetaPlan.hpp\"\n\nnamespace eez::daily {\n\n\
+    class PosetZetaPlan {\n    using I=std::size_t;\n    using U=std::uint64_t;\n\
     \    std::vector<std::vector<U>> later_;\n\n    template<class Visit>\n    void\
     \ for_each_successor(I i,Visit&& visit) const {\n        for(I k=0;k<later_[i].size();++k)\n\
     \            for(auto w=later_[i][k];w;w&=w-1) visit(64*k+std::countr_zero(w));\n\
@@ -156,8 +159,9 @@ data:
     \ T>\n    std::vector<T> upper_mobius(std::span<const T> f) const {\n        auto\
     \ out=copy(f);\n        for(auto i=out.size();i-- >0;)\n            for_each_successor(i,[&](I\
     \ j){ out[i]=out[i]-out[j]; });\n        return out;\n    }\n};\n}  // namespace\
-    \ eez::daily\n#line 5 \"daily/math/UnlabeledTreeCounts.hpp\"\n#include <utility>\n\
-    #line 7 \"daily/math/UnlabeledTreeCounts.hpp\"\n\nnamespace eez::daily {\ntemplate<class\
+    \ eez::daily\n#line 2 \"daily/math/UnlabeledTreeCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/UnlabeledTreeCounts.hpp.html\n\
+    #line 6 \"daily/math/UnlabeledTreeCounts.hpp\"\n#include <utility>\n#line 8 \"\
+    daily/math/UnlabeledTreeCounts.hpp\"\n\nnamespace eez::daily {\ntemplate<class\
     \ T>\nstruct UnlabeledTreeCounts { std::vector<T> rooted,unrooted; };\n\n// Counts\
     \ unlabeled, unordered, nonempty trees by size. Divisions are exact or in a field.\n\
     template<class T>\nUnlabeledTreeCounts<T> unlabeled_tree_counts(std::size_t n)\
@@ -177,20 +181,21 @@ data:
     \ {\n        auto count=t[i];\n        for(std::size_t a=1;a<i-a;++a) count=count-t[a]*t[i-a];\n\
     \        if(i%2==0) {\n            const auto s=t[i/2];\n            count=count-divide(s*(s-T{1}),T{2});\n\
     \        }\n        out.unrooted[i]=count;\n    }\n    return out;\n}\n}  // namespace\
-    \ eez::daily\n#line 6 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include\
-    \ <iterator>\n#line 8 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include\
-    \ <numeric>\n#line 12 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include\
-    \ <type_traits>\n#line 14 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n\
-    \nnamespace eez::daily {\ntemplate<class T>\nstruct LengthLimitedPrefixCode {\
-    \ std::vector<std::size_t> lengths;T weighted_length; };\n\n// Binary package-merge.\
-    \ Returns nullopt when the maximum length is infeasible.\ntemplate<class T>\n\
-    std::optional<LengthLimitedPrefixCode<T>> length_limited_prefix_code(\n    std::span<const\
-    \ T> weights,std::size_t max_length) {\n    using I=std::size_t;\n    const auto\
-    \ n=weights.size();\n    for(const auto& w:weights) {\n        if(w<T{0}) throw\
-    \ std::invalid_argument(\"prefix code weights must be nonnegative\");\n      \
-    \  if constexpr(std::is_floating_point_v<T>)\n            if(!std::isfinite(w))\
-    \ throw std::invalid_argument(\"nonfinite prefix code weight\");\n    }\n    LengthLimitedPrefixCode<T>\
-    \ out{std::vector<I>(n,0),T{0}};\n    if(n<=1) return out;\n    if(max_length<static_cast<I>(std::bit_width(n-1)))\
+    \ eez::daily\n#line 2 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LengthLimitedPrefixCode.hpp.html\n\
+    #line 7 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include <iterator>\n\
+    #line 9 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include <numeric>\n\
+    #line 13 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include <type_traits>\n\
+    #line 15 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n\nnamespace eez::daily\
+    \ {\ntemplate<class T>\nstruct LengthLimitedPrefixCode { std::vector<std::size_t>\
+    \ lengths;T weighted_length; };\n\n// Binary package-merge. Returns nullopt when\
+    \ the maximum length is infeasible.\ntemplate<class T>\nstd::optional<LengthLimitedPrefixCode<T>>\
+    \ length_limited_prefix_code(\n    std::span<const T> weights,std::size_t max_length)\
+    \ {\n    using I=std::size_t;\n    const auto n=weights.size();\n    for(const\
+    \ auto& w:weights) {\n        if(w<T{0}) throw std::invalid_argument(\"prefix\
+    \ code weights must be nonnegative\");\n        if constexpr(std::is_floating_point_v<T>)\n\
+    \            if(!std::isfinite(w)) throw std::invalid_argument(\"nonfinite prefix\
+    \ code weight\");\n    }\n    LengthLimitedPrefixCode<T> out{std::vector<I>(n,0),T{0}};\n\
+    \    if(n<=1) return out;\n    if(max_length<static_cast<I>(std::bit_width(n-1)))\
     \ return std::nullopt;\n    if(n>std::numeric_limits<I>::max()/2) throw std::length_error(\"\
     prefix code alphabet too large\");\n    const auto add=[](const T& a,const T&\
     \ b) {\n        if constexpr(std::is_integral_v<T>)\n            if(a>std::numeric_limits<T>::max()-b)\
@@ -400,7 +405,7 @@ data:
   isVerificationFile: false
   path: tests/daily_poset_codes_and_cholesky.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_poset_codes_and_cholesky.cpp

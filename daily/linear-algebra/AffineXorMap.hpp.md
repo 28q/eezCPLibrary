@@ -10,21 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorMap.hpp\"\n#include <array>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass AffineXorMap {\n    using U=std::uint64_t;\n    std::vector<U> columns_;\n\
-    \    U offset_;\n\n    bool fits(U x) const noexcept { return width()==64||(x>>width())==0;\
-    \ }\n    U linear(U x) const noexcept {\n        U y=0;\n        for (;x;x&=x-1)\
-    \ y^=columns_[std::countr_zero(x)];\n        return y;\n    }\n\n    struct Reduction\
-    \ {\n        std::array<U,64> pivot{},source{};\n        std::size_t rank=0;\n\
-    \    };\n\n    Reduction reduce() const noexcept {\n        Reduction r;\n   \
-    \     for (std::size_t i=0;i<width();++i) {\n            U x=columns_[i],witness=U{1}<<i;\n\
-    \            while (x) {\n                const auto p=std::bit_width(x)-1;\n\
-    \                if (r.pivot[p]) { x^=r.pivot[p];witness^=r.source[p]; }\n   \
-    \             else { r.pivot[p]=x;r.source[p]=witness;++r.rank;break; }\n    \
-    \        }\n        }\n        return r;\n    }\n\npublic:\n    // columns[i]\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorMap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorMap.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorMap.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass AffineXorMap {\n    using U=std::uint64_t;\n \
+    \   std::vector<U> columns_;\n    U offset_;\n\n    bool fits(U x) const noexcept\
+    \ { return width()==64||(x>>width())==0; }\n    U linear(U x) const noexcept {\n\
+    \        U y=0;\n        for (;x;x&=x-1) y^=columns_[std::countr_zero(x)];\n \
+    \       return y;\n    }\n\n    struct Reduction {\n        std::array<U,64> pivot{},source{};\n\
+    \        std::size_t rank=0;\n    };\n\n    Reduction reduce() const noexcept\
+    \ {\n        Reduction r;\n        for (std::size_t i=0;i<width();++i) {\n   \
+    \         U x=columns_[i],witness=U{1}<<i;\n            while (x) {\n        \
+    \        const auto p=std::bit_width(x)-1;\n                if (r.pivot[p]) {\
+    \ x^=r.pivot[p];witness^=r.source[p]; }\n                else { r.pivot[p]=x;r.source[p]=witness;++r.rank;break;\
+    \ }\n            }\n        }\n        return r;\n    }\n\npublic:\n    // columns[i]\
     \ is the image of the i-th one-hot bit under the linear part.\n    explicit AffineXorMap(std::vector<U>\
     \ columns,U offset=0):\n        columns_(std::move(columns)),offset_(offset) {\n\
     \        if (width()>64||!fits(offset_)) throw std::invalid_argument(\"invalid\
@@ -54,10 +56,12 @@ data:
     \             x^=r.pivot[p];\n                images[i]^=r.source[p];\n      \
     \      }\n        }\n        AffineXorMap inv(std::move(images));\n        inv.offset_=inv.linear(offset_);\n\
     \        return inv;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass AffineXorMap {\n    using U=std::uint64_t;\n\
-    \    std::vector<U> columns_;\n    U offset_;\n\n    bool fits(U x) const noexcept\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorMap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorMap.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass AffineXorMap {\n    using U=std::uint64_t;\n \
+    \   std::vector<U> columns_;\n    U offset_;\n\n    bool fits(U x) const noexcept\
     \ { return width()==64||(x>>width())==0; }\n    U linear(U x) const noexcept {\n\
     \        U y=0;\n        for (;x;x&=x-1) y^=columns_[std::countr_zero(x)];\n \
     \       return y;\n    }\n\n    struct Reduction {\n        std::array<U,64> pivot{},source{};\n\
@@ -101,7 +105,7 @@ data:
   path: daily/linear-algebra/AffineXorMap.hpp
   requiredBy:
   - tests/daily_affine_xor_map.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/AffineXorMap.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/tree/TourForest.hpp
     title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04"
   _extendedRequiredBy:
@@ -9,17 +9,18 @@ data:
     path: tests/dynamic_components.cpp
     title: tests/dynamic_components.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/DynamicComponents.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/tree/TourForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/DynamicComponents.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/DynamicComponents.hpp
+  bundledCode: "#line 2 \"fast/graph/DynamicComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/DynamicComponents.hpp.html\n\
+    #line 2 \"fast/tree/TourForest.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
     #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\n// Cyclic Euler tours with one value token per vertex\
@@ -218,66 +219,68 @@ data:
     \ value_type& x) { values_.set(v,x); }\n    value_type fold(int v) { return values_.fold(v);\
     \ }\n    void apply(int v,const action_type& f) { values_.apply(v,f); }\n};\n\
     } // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../tree/TourForest.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
-    \ <limits>\n#include <memory>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\n\n// Online undirected multigraph, stable\
-    \ insertion IDs. The spanning forest\n// uses Holm-de Lichtenberg-Thorup levels;\
-    \ vertex values live only in a\n// separate TourForest shadowing level zero, not\
-    \ in every search level.\ntemplate<class Algebra>\nclass DynamicComponents {\n\
-    public:\n    using value_type = typename Algebra::value_type;\n    using action_type\
-    \ = typename Algebra::action_type;\nprivate:\n    static constexpr int cap = std::numeric_limits<int>::max()/4;\n\
-    \    static constexpr int incident = 1, exact = 2;\n    struct Edge {\n      \
-    \  int end[2], level = 0, top = 0;\n        int prev[2] = {}, next[2] = {};\n\
-    \        int side(int v) const { return end[1] == v; }\n    };\n\n    // Compact\
-    \ Euler tours. A vertex stores its first exact-level nontree\n    // incidence;\
-    \ each directed token pair stores (-id or 0, lower-level pair).\n    // info =\
-    \ 4 * vertex count + OR of the two search flags in the subtree.\n    struct Level\
-    \ {\n        struct Node {\n            int child[2] = {}, up = 0, info = 4, key\
-    \ = 0;\n        };\n        static constexpr int shift = 10, block = 1<<shift;\n\
-    \        int n, used, spare = 0;\n        std::vector<std::unique_ptr<Node[]>>\
-    \ pages;\n        explicit Level(int size): n(size), used(n), pages((3*n>>shift)+1)\
-    \ {\n            ensure(0);\n            at(0).info = 0;\n        }\n        void\
-    \ ensure(int x) {\n            auto& p = pages[x>>shift];\n            if (!p)\
-    \ p = std::make_unique<Node[]>(block);\n        }\n        Node& at(int x) { return\
-    \ pages[x>>shift][x&(block-1)]; }\n        int mark(int x) {\n            int\
-    \ k = at(x).key;\n            return x <= n ? (k ? incident : 0) : (k < 0 ? exact\
-    \ : 0);\n        }\n        void pull(int x) {\n            Node& t = at(x);\n\
-    \            int a = at(t.child[0]).info, b = at(t.child[1]).info;\n         \
-    \   t.info = ((a&~3)+(b&~3)+(x<=n ? 4 : 0)) | ((a|b)&3) | mark(x);\n        }\n\
-    \        void attach(int x,int d,int y) {\n            at(x).child[d] = y;\n \
-    \           if (y) at(y).up = x;\n        }\n        int detach(int x,int d) {\n\
-    \            int y = std::exchange(at(x).child[d],0);\n            if (y) at(y).up\
-    \ = 0;\n            pull(x);\n            return y;\n        }\n        void rotate(int\
-    \ x) {\n            int p = at(x).up, g = at(p).up, d = at(p).child[1] == x;\n\
-    \            if (g) attach(g,at(g).child[1] == p,x);\n            else at(x).up\
-    \ = 0;\n            attach(p,d,at(x).child[1-d]);\n            attach(x,1-d,p);\n\
-    \            pull(p);\n            pull(x);\n        }\n        void splay(int\
-    \ x) {\n            ensure(x);\n            while (int p = at(x).up) {\n     \
-    \           if (int g = at(p).up) {\n                    bool same = (at(g).child[1]\
-    \ == p) == (at(p).child[1] == x);\n                    rotate(same ? p : x);\n\
-    \                }\n                rotate(x);\n            }\n        }\n   \
-    \     int start(int x) {\n            splay(x);\n            int y = detach(x,0);\n\
-    \            if (!y) return x;\n            while (at(x).child[1]) x = at(x).child[1];\n\
-    \            splay(x);\n            attach(x,1,y);\n            pull(x);\n   \
-    \         return x;\n        }\n        bool same(int x,int y) {\n           \
-    \ splay(x); splay(y);\n            return x == y || at(x).up;\n        }\n   \
-    \     int size(int x) {\n            splay(x);\n            return at(x).info>>2;\n\
-    \        }\n        int set_first(int x,int id) {\n            splay(x);\n   \
-    \         int old = std::exchange(at(x).key,id);\n            pull(x);\n     \
-    \       return old;\n        }\n        // Return a marked edge. Searching by\
-    \ descent ends in a splay too.\n        int find(int x,int flag) {\n         \
-    \   splay(x);\n            if (!(at(x).info&flag)) return 0;\n            while\
-    \ (mark(x) != flag) {\n                int a = at(x).child[0];\n             \
-    \   x = (at(a).info&flag) ? a : at(x).child[1];\n            }\n            splay(x);\n\
-    \            if (flag == incident) return at(x).key;\n            int id = -std::exchange(at(x).key,0);\n\
-    \            pull(x); // exact-level tree edge is about to be promoted\n     \
-    \       return id;\n        }\n        int link(int x,int y,int id,int lower)\
-    \ {\n            int t = spare;\n            if (t) spare = at(t).key;\n     \
-    \       else {\n                t = used+1;\n                ensure(t); ensure(t+1);\n\
-    \                used += 2;\n            }\n            at(t) = at(t+1) = Node{};\n\
-    \            at(t).key = -id;\n            at(t+1).key = lower;\n            attach(t,0,start(x));\n\
-    \            attach(t,1,start(y));\n            pull(t);\n            attach(t+1,0,t);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/DynamicComponents.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/DynamicComponents.hpp.html\n\
+    #include \"../tree/TourForest.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <limits>\n#include <memory>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Online undirected multigraph,\
+    \ stable insertion IDs. The spanning forest\n// uses Holm-de Lichtenberg-Thorup\
+    \ levels; vertex values live only in a\n// separate TourForest shadowing level\
+    \ zero, not in every search level.\ntemplate<class Algebra>\nclass DynamicComponents\
+    \ {\npublic:\n    using value_type = typename Algebra::value_type;\n    using\
+    \ action_type = typename Algebra::action_type;\nprivate:\n    static constexpr\
+    \ int cap = std::numeric_limits<int>::max()/4;\n    static constexpr int incident\
+    \ = 1, exact = 2;\n    struct Edge {\n        int end[2], level = 0, top = 0;\n\
+    \        int prev[2] = {}, next[2] = {};\n        int side(int v) const { return\
+    \ end[1] == v; }\n    };\n\n    // Compact Euler tours. A vertex stores its first\
+    \ exact-level nontree\n    // incidence; each directed token pair stores (-id\
+    \ or 0, lower-level pair).\n    // info = 4 * vertex count + OR of the two search\
+    \ flags in the subtree.\n    struct Level {\n        struct Node {\n         \
+    \   int child[2] = {}, up = 0, info = 4, key = 0;\n        };\n        static\
+    \ constexpr int shift = 10, block = 1<<shift;\n        int n, used, spare = 0;\n\
+    \        std::vector<std::unique_ptr<Node[]>> pages;\n        explicit Level(int\
+    \ size): n(size), used(n), pages((3*n>>shift)+1) {\n            ensure(0);\n \
+    \           at(0).info = 0;\n        }\n        void ensure(int x) {\n       \
+    \     auto& p = pages[x>>shift];\n            if (!p) p = std::make_unique<Node[]>(block);\n\
+    \        }\n        Node& at(int x) { return pages[x>>shift][x&(block-1)]; }\n\
+    \        int mark(int x) {\n            int k = at(x).key;\n            return\
+    \ x <= n ? (k ? incident : 0) : (k < 0 ? exact : 0);\n        }\n        void\
+    \ pull(int x) {\n            Node& t = at(x);\n            int a = at(t.child[0]).info,\
+    \ b = at(t.child[1]).info;\n            t.info = ((a&~3)+(b&~3)+(x<=n ? 4 : 0))\
+    \ | ((a|b)&3) | mark(x);\n        }\n        void attach(int x,int d,int y) {\n\
+    \            at(x).child[d] = y;\n            if (y) at(y).up = x;\n        }\n\
+    \        int detach(int x,int d) {\n            int y = std::exchange(at(x).child[d],0);\n\
+    \            if (y) at(y).up = 0;\n            pull(x);\n            return y;\n\
+    \        }\n        void rotate(int x) {\n            int p = at(x).up, g = at(p).up,\
+    \ d = at(p).child[1] == x;\n            if (g) attach(g,at(g).child[1] == p,x);\n\
+    \            else at(x).up = 0;\n            attach(p,d,at(x).child[1-d]);\n \
+    \           attach(x,1-d,p);\n            pull(p);\n            pull(x);\n   \
+    \     }\n        void splay(int x) {\n            ensure(x);\n            while\
+    \ (int p = at(x).up) {\n                if (int g = at(p).up) {\n            \
+    \        bool same = (at(g).child[1] == p) == (at(p).child[1] == x);\n       \
+    \             rotate(same ? p : x);\n                }\n                rotate(x);\n\
+    \            }\n        }\n        int start(int x) {\n            splay(x);\n\
+    \            int y = detach(x,0);\n            if (!y) return x;\n           \
+    \ while (at(x).child[1]) x = at(x).child[1];\n            splay(x);\n        \
+    \    attach(x,1,y);\n            pull(x);\n            return x;\n        }\n\
+    \        bool same(int x,int y) {\n            splay(x); splay(y);\n         \
+    \   return x == y || at(x).up;\n        }\n        int size(int x) {\n       \
+    \     splay(x);\n            return at(x).info>>2;\n        }\n        int set_first(int\
+    \ x,int id) {\n            splay(x);\n            int old = std::exchange(at(x).key,id);\n\
+    \            pull(x);\n            return old;\n        }\n        // Return a\
+    \ marked edge. Searching by descent ends in a splay too.\n        int find(int\
+    \ x,int flag) {\n            splay(x);\n            if (!(at(x).info&flag)) return\
+    \ 0;\n            while (mark(x) != flag) {\n                int a = at(x).child[0];\n\
+    \                x = (at(a).info&flag) ? a : at(x).child[1];\n            }\n\
+    \            splay(x);\n            if (flag == incident) return at(x).key;\n\
+    \            int id = -std::exchange(at(x).key,0);\n            pull(x); // exact-level\
+    \ tree edge is about to be promoted\n            return id;\n        }\n     \
+    \   int link(int x,int y,int id,int lower) {\n            int t = spare;\n   \
+    \         if (t) spare = at(t).key;\n            else {\n                t = used+1;\n\
+    \                ensure(t); ensure(t+1);\n                used += 2;\n       \
+    \     }\n            at(t) = at(t+1) = Node{};\n            at(t).key = -id;\n\
+    \            at(t+1).key = lower;\n            attach(t,0,start(x));\n       \
+    \     attach(t,1,start(y));\n            pull(t);\n            attach(t+1,0,t);\n\
     \            pull(t+1);\n            return t;\n        }\n        int cut(int\
     \ t) {\n            int lower = at(t+1).key;\n            start(t);\n        \
     \    splay(t+1);\n            detach(t+1,0);\n            detach(t+1,1);\n   \
@@ -348,8 +351,8 @@ data:
   path: fast/graph/DynamicComponents.hpp
   requiredBy:
   - tests/dynamic_components.cpp
-  timestamp: '2026-12-16 01:13:02+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
 documentation_of: fast/graph/DynamicComponents.hpp

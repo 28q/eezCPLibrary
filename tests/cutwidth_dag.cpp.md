@@ -12,26 +12,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/CutwidthDAG.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <climits>\n#include <map>\n#include <set>\n#include <type_traits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// Dynamic forward arcs, fixed vertex order. The cut after i counts every\n\
-    // active u->v with u <= i < v, including parallel and zero-weight arcs.\n// S::mul\
-    \ is ordered; S::add is commutative. Use exact, nonthrowing policies.\ntemplate<class\
-    \ S>\nclass CutwidthDAG {\npublic:\n    using value_type = std::remove_cvref_t<decltype(std::declval<const\
-    \ S&>().zero())>;\n    using T = value_type;\n    struct Edge { int id, u, v;\
-    \ T value; };\nprivate:\n    using List = std::vector<int>;\n    using Values\
-    \ = std::vector<T>;\n    struct Load { int net = 0, peak = 0; };\n    static Load\
-    \ append(Load a, Load b) {\n        return {a.net + b.net, std::max(a.peak, a.net\
-    \ + b.peak)};\n    }\n    struct Block {\n        // Rows: unit at first vertex,\
-    \ actual seeds, then incoming arc IDs.\n        // Columns: final vertex, then\
-    \ outgoing arc IDs (weight included).\n        List in, out;\n        Values mat;\n\
-    \        Load load;\n        int cols() const { return int(out.size())+1; }\n\
-    \        int rows() const { return int(in.size())+2; }\n        void reset(const\
-    \ T& zero) { mat.assign(std::size_t(rows())*cols(), zero); }\n        T at(int\
-    \ i, int j) const { return mat[i*cols()+j]; }\n    };\n\n    int n_, limit_;\n\
-    \    S op_;\n    std::vector<Block> tree_;\n    List leaf_;\n    Values vertex_,\
-    \ seed_;\n    std::vector<Values> weight_;\n    std::map<int,std::pair<int,int>>\
+  bundledCode: "#line 2 \"fast/dp/CutwidthDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/CutwidthDAG.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <climits>\n#include <map>\n\
+    #include <set>\n#include <type_traits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Dynamic forward arcs, fixed vertex\
+    \ order. The cut after i counts every\n// active u->v with u <= i < v, including\
+    \ parallel and zero-weight arcs.\n// S::mul is ordered; S::add is commutative.\
+    \ Use exact, nonthrowing policies.\ntemplate<class S>\nclass CutwidthDAG {\npublic:\n\
+    \    using value_type = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
+    \    using T = value_type;\n    struct Edge { int id, u, v; T value; };\nprivate:\n\
+    \    using List = std::vector<int>;\n    using Values = std::vector<T>;\n    struct\
+    \ Load { int net = 0, peak = 0; };\n    static Load append(Load a, Load b) {\n\
+    \        return {a.net + b.net, std::max(a.peak, a.net + b.peak)};\n    }\n  \
+    \  struct Block {\n        // Rows: unit at first vertex, actual seeds, then incoming\
+    \ arc IDs.\n        // Columns: final vertex, then outgoing arc IDs (weight included).\n\
+    \        List in, out;\n        Values mat;\n        Load load;\n        int cols()\
+    \ const { return int(out.size())+1; }\n        int rows() const { return int(in.size())+2;\
+    \ }\n        void reset(const T& zero) { mat.assign(std::size_t(rows())*cols(),\
+    \ zero); }\n        T at(int i, int j) const { return mat[i*cols()+j]; }\n   \
+    \ };\n\n    int n_, limit_;\n    S op_;\n    std::vector<Block> tree_;\n    List\
+    \ leaf_;\n    Values vertex_, seed_;\n    std::vector<Values> weight_;\n    std::map<int,std::pair<int,int>>\
     \ ends_;\n\n    void check(int x) const {\n        if (x < 0 || x >= n_) throw\
     \ std::out_of_range(\"CutwidthDAG: vertex\");\n    }\n    void validate(const\
     \ Edge& e) const {\n        check(e.u);\n        check(e.v);\n        if (e.u\
@@ -333,7 +333,7 @@ data:
   isVerificationFile: false
   path: tests/cutwidth_dag.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:42:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/cutwidth_dag.cpp

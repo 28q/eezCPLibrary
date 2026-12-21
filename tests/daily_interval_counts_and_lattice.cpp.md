@@ -7,11 +7,11 @@ data:
   - icon: ':warning:'
     path: daily/dp/WeightedNoncrossingMatching.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u975E\u4EA4\u5DEE\u30DE\u30C3\u30C1\u30F3\u30B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -19,17 +19,17 @@ data:
     path: daily/math/GaussLattice2D.hpp
     title: "\u4E8C\u6B21\u5143\u6574\u6570\u683C\u5B50\u306E\u6700\u77ED\u30FB\u6700\
       \u8FD1\u30D9\u30AF\u30C8\u30EB"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
     path: daily/math/SegmentedMultiplicativeValues.hpp
     title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
       \u6CD5\u7684\u95A2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SegmentedPrimeSieve.hpp
     title: "\u533A\u9593\u7BE9\u30FB\u5927\u304D\u3044\u533A\u9593\u306E\u7D20\u6570\
       \u5217\u6319"
@@ -40,11 +40,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/ArithmeticSubsequenceCounts.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Entries are counts by length; subsequences at different positions are distinct.\n\
-    template<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
+  bundledCode: "#line 2 \"daily/dp/ArithmeticSubsequenceCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/ArithmeticSubsequenceCounts.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
+    namespace eez::daily {\n\n// Entries are counts by length; subsequences at different\
+    \ positions are distinct.\ntemplate<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
     \ std::int64_t> values) {\n    using I=std::size_t;\n    struct Edge { bool negative;std::uint64_t\
     \ magnitude;I to,from; };\n    const auto n=values.size();\n    if(n==std::numeric_limits<I>::max())\
     \ throw std::length_error(\"arithmetic sequence too long\");\n    std::vector<T>\
@@ -65,9 +65,10 @@ data:
     \                to[k+1]=to[k+1]+from[k];\n                out[k+1]=out[k+1]+from[k];\n\
     \            }\n        }\n        for(auto i:active) ways[i].clear();\n     \
     \   active.clear();l=r;\n    }\n    return out;\n}\n}  // namespace eez::daily\n\
-    #line 3 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <functional>\n\
-    #line 5 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <optional>\n#line\
-    \ 7 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <utility>\n#line 9\
+    #line 2 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/WeightedNoncrossingMatching.hpp.html\n\
+    #line 4 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <functional>\n\
+    #line 6 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <optional>\n#line\
+    \ 8 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <utility>\n#line 10\
     \ \"daily/dp/WeightedNoncrossingMatching.hpp\"\n\nnamespace eez::daily {\ntemplate<class\
     \ T>\nstruct WeightedNoncrossingMatching {\n    T cost;\n    std::vector<std::pair<std::size_t,std::size_t>>\
     \ pairs;\n};\n\n// Weight returns std::optional<T> for each pair i<j; nullopt\
@@ -93,7 +94,7 @@ data:
     \        if(j==n) pending.push_back({l+1,r});\n        else {\n            out.pairs.push_back({l,j});\n\
     \            pending.push_back({j+1,r});\n            pending.push_back({l+1,j});\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"\
-    daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 8\
     \ \"daily/math/Factor64.hpp\"\n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\
     \n\nnamespace eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\n\
@@ -144,12 +145,13 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 4 \"daily/math/GaussLattice2D.hpp\"\
-    \n\nnamespace eez::daily {\n\n// All operations must be representable exactly\
-    \ in Z.\ntemplate<class Z>\nstruct LatticeVector2 {\n    Z x{},y{};\n    friend\
-    \ bool operator==(const LatticeVector2&,const LatticeVector2&)=default;\n    friend\
-    \ LatticeVector2 operator+(const LatticeVector2& a,const LatticeVector2& b) {\n\
-    \        return {a.x+b.x,a.y+b.y};\n    }\n    friend LatticeVector2 operator-(const\
+    \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/math/GaussLattice2D.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/GaussLattice2D.hpp.html\n#line\
+    \ 5 \"daily/math/GaussLattice2D.hpp\"\n\nnamespace eez::daily {\n\n// All operations\
+    \ must be representable exactly in Z.\ntemplate<class Z>\nstruct LatticeVector2\
+    \ {\n    Z x{},y{};\n    friend bool operator==(const LatticeVector2&,const LatticeVector2&)=default;\n\
+    \    friend LatticeVector2 operator+(const LatticeVector2& a,const LatticeVector2&\
+    \ b) {\n        return {a.x+b.x,a.y+b.y};\n    }\n    friend LatticeVector2 operator-(const\
     \ LatticeVector2& a,const LatticeVector2& b) {\n        return {a.x-b.x,a.y-b.y};\n\
     \    }\n    friend LatticeVector2 operator*(const LatticeVector2& a,const Z& b)\
     \ { return {a.x*b,a.y*b}; }\n    Z dot(const LatticeVector2& b) const { return\
@@ -176,12 +178,13 @@ data:
     \            const auto p=base+u_.vector*j;\n            return Closest{p,v_.coefficients*k+u_.coefficients*j,(x-p).norm2()};\n\
     \        };\n        auto a=at(floor);\n        if(num%den==Z{0}) return a;\n\
     \        auto b=at(floor+Z{1});\n        return b.squared_distance<a.squared_distance?b:a;\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n\
-    #line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2 \"\
+    daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -190,9 +193,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -220,8 +223,10 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\
-    \n\n#line 6 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/SegmentedMultiplicativeValues.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedMultiplicativeValues.hpp.html\n\
+    #line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#line 7 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
     \ constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n  \
     \  if (!k) throw std::invalid_argument(\"zero root exponent\");\n    if (k ==\
     \ 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n    if\
@@ -231,12 +236,13 @@ data:
     \ };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n\
     \    while (hi - lo > 1) {\n        const auto m = lo + (hi - lo) / 2;\n     \
     \   (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n\n#line 7 \"daily/math/SegmentedPrimeSieve.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t limit_;\n\
-    \    std::vector<std::uint32_t> primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t\
-    \ root_limit) : limit_(root_limit) {\n        using U = std::uint64_t;\n     \
-    \   std::vector<bool> composite;\n        if (U(limit_) >= composite.max_size())\
-    \ throw std::length_error(\"base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
+    #line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html\n\
+    \n#line 8 \"daily/math/SegmentedPrimeSieve.hpp\"\n\nnamespace eez::daily {\n\n\
+    class SegmentedPrimeSieve {\n    std::uint32_t limit_;\n    std::vector<std::uint32_t>\
+    \ primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t root_limit)\
+    \ : limit_(root_limit) {\n        using U = std::uint64_t;\n        std::vector<bool>\
+    \ composite;\n        if (U(limit_) >= composite.max_size()) throw std::length_error(\"\
+    base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
     \ + 1));\n        for (U p = 2; p <= limit_; ++p) {\n            if (composite[p])\
     \ continue;\n            primes_.push_back(static_cast<std::uint32_t>(p));\n \
     \           if (p > limit_ / p) continue;\n            for (U j = p * p; j <=\
@@ -259,7 +265,7 @@ data:
     \ lo, std::uint64_t hi) const {\n        const auto f = flags(lo, hi);\n     \
     \   std::vector<std::uint64_t> out;\n        for (std::size_t i = 0; i < f.size();\
     \ ++i) if (f[i]) out.push_back(lo + i);\n        return out;\n    }\n};\n\n} \
-    \ // namespace eez::daily\n#line 8 \"daily/math/SegmentedMultiplicativeValues.hpp\"\
+    \ // namespace eez::daily\n#line 9 \"daily/math/SegmentedMultiplicativeValues.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SegmentedMultiplicativeValues {\n    using\
     \ U=std::uint64_t;\n    std::uint32_t root_;\n    std::vector<std::uint32_t> primes_;\n\
     \n    std::size_t length(U lo,U hi) const {\n        if(lo>hi) return 0;\n   \
@@ -466,7 +472,7 @@ data:
   isVerificationFile: false
   path: tests/daily_interval_counts_and_lattice.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_interval_counts_and_lattice.cpp

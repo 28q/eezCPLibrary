@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -25,11 +25,11 @@ data:
     path: daily/string/RepeatedSubstringProfile.hpp
     title: "\u51FA\u73FE\u6570\u306E\u4E0B\u9650\u3054\u3068\u306E\u6700\u9577\u90E8\
       \u5206\u6587\u5B57\u5217"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/ZAlgorithm.hpp
     title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\
       \uFF08Z \u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF09"
@@ -40,23 +40,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/ApproximateDictionary.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass ApproximateDictionary {\n    struct Node {\n        std::vector<std::pair<unsigned\
-    \ char, std::size_t>> children;\n        std::vector<std::size_t> words;\n   \
-    \ };\n    std::vector<Node> nodes_{1};\npublic:\n    struct Hit { std::size_t\
-    \ id, distance; };\n    explicit ApproximateDictionary(std::span<const std::string_view>\
-    \ words) {\n        std::vector<std::size_t> ids(words.size()), path{0};\n   \
-    \     std::iota(ids.begin(), ids.end(), std::size_t{0});\n        std::sort(ids.begin(),\
-    \ ids.end(), [&](auto x, auto y) {\n            return words[x] == words[y] ?\
-    \ x < y : words[x] < words[y];\n        });\n        std::string_view previous;\n\
-    \        for (auto i : ids) {\n            const auto w = words[i];\n        \
-    \    std::size_t l = 0;\n            while (l < w.size() && l < previous.size()\
-    \ && w[l] == previous[l]) ++l;\n            path.resize(l + 1);\n            for\
-    \ (; l < w.size(); ++l) {\n                const auto child = nodes_.size();\n\
-    \                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
+  bundledCode: "#line 2 \"daily/string/ApproximateDictionary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ApproximateDictionary.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass ApproximateDictionary {\n\
+    \    struct Node {\n        std::vector<std::pair<unsigned char, std::size_t>>\
+    \ children;\n        std::vector<std::size_t> words;\n    };\n    std::vector<Node>\
+    \ nodes_{1};\npublic:\n    struct Hit { std::size_t id, distance; };\n    explicit\
+    \ ApproximateDictionary(std::span<const std::string_view> words) {\n        std::vector<std::size_t>\
+    \ ids(words.size()), path{0};\n        std::iota(ids.begin(), ids.end(), std::size_t{0});\n\
+    \        std::sort(ids.begin(), ids.end(), [&](auto x, auto y) {\n           \
+    \ return words[x] == words[y] ? x < y : words[x] < words[y];\n        });\n  \
+    \      std::string_view previous;\n        for (auto i : ids) {\n            const\
+    \ auto w = words[i];\n            std::size_t l = 0;\n            while (l < w.size()\
+    \ && l < previous.size() && w[l] == previous[l]) ++l;\n            path.resize(l\
+    \ + 1);\n            for (; l < w.size(); ++l) {\n                const auto child\
+    \ = nodes_.size();\n                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
     \ char>(w[l]), child);\n                nodes_.emplace_back();\n             \
     \   path.push_back(child);\n            }\n            nodes_[path.back()].words.push_back(i);\n\
     \            previous = w;\n        }\n    }\n    template<class Visit>\n    void\
@@ -91,10 +90,10 @@ data:
     \ limit) const {\n        std::vector<Hit> result;\n        for_each_within(pattern,\
     \ limit, [&](Hit hit) { result.push_back(hit); });\n        return result;\n \
     \   }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/PackedBinaryHamming.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/PackedBinaryHamming.hpp\"\
-    \n#include <bit>\n#line 6 \"daily/string/PackedBinaryHamming.hpp\"\n#include <cstdint>\n\
-    #include <optional>\n#line 11 \"daily/string/PackedBinaryHamming.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass PackedBinaryHamming {\n    using U = std::uint64_t;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/PackedBinaryHamming.hpp.html\n\
+    #line 4 \"daily/string/PackedBinaryHamming.hpp\"\n#include <bit>\n#line 6 \"daily/string/PackedBinaryHamming.hpp\"\
+    \n#include <cstdint>\n#include <optional>\n#line 11 \"daily/string/PackedBinaryHamming.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass PackedBinaryHamming {\n    using U = std::uint64_t;\n\
     \    std::size_t n_;\n    std::vector<U> a_;\n    void check(std::size_t p, std::size_t\
     \ len) const {\n        if (p > n_ || len > n_ - p) throw std::out_of_range(\"\
     packed binary substring\");\n    }\n    U block(std::size_t p) const {\n     \
@@ -132,20 +131,21 @@ data:
     \ len, [&](std::size_t i, U x) {\n            while (x) { result.push_back(i +\
     \ std::countr_zero(x)); x &= x - 1; }\n            return true;\n        });\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/PrefixCoverIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/ZAlgorithm.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/string/ZAlgorithm.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> z_algorithm(const\
-    \ Seq& s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
-    \ z(n);\n    if (!n) return z;\n    z[0] = n;\n    for (std::size_t i = 1, l =\
-    \ 0, r = 0; i < n; ++i) {\n        if (i < r) z[i] = std::min(r - i, z[i - l]);\n\
-    \        while (z[i] < n - i && s[z[i]] == s[i + z[i]]) ++z[i];\n        if (i\
-    \ + z[i] > r) {\n            l = i;\n            r = i + z[i];\n        }\n  \
-    \  }\n    return z;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/string/PrefixCoverIndex.hpp\"\
-    \n\nnamespace eez::daily {\n\n// A cover is a prefix whose complete occurrences\
-    \ cover the whole text.\nclass PrefixCoverIndex {\n    std::vector<std::size_t>\
-    \ z_, lengths_;\npublic:\n    template<class Seq>\n    explicit PrefixCoverIndex(const\
-    \ Seq& s) : z_(z_algorithm(s)) {\n        const auto n = z_.size();\n        if\
-    \ (!n) { lengths_.push_back(0); return; }\n        std::vector<std::size_t> first(n,\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/PrefixCoverIndex.hpp.html\n\
+    #line 2 \"daily/string/ZAlgorithm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html\n\
+    #line 6 \"daily/string/ZAlgorithm.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Seq>\nstd::vector<std::size_t> z_algorithm(const Seq& s) {\n    const std::size_t\
+    \ n = s.size();\n    std::vector<std::size_t> z(n);\n    if (!n) return z;\n \
+    \   z[0] = n;\n    for (std::size_t i = 1, l = 0, r = 0; i < n; ++i) {\n     \
+    \   if (i < r) z[i] = std::min(r - i, z[i - l]);\n        while (z[i] < n - i\
+    \ && s[z[i]] == s[i + z[i]]) ++z[i];\n        if (i + z[i] > r) {\n          \
+    \  l = i;\n            r = i + z[i];\n        }\n    }\n    return z;\n}\n\n}\
+    \ // namespace eez::daily\n#line 8 \"daily/string/PrefixCoverIndex.hpp\"\n\nnamespace\
+    \ eez::daily {\n\n// A cover is a prefix whose complete occurrences cover the\
+    \ whole text.\nclass PrefixCoverIndex {\n    std::vector<std::size_t> z_, lengths_;\n\
+    public:\n    template<class Seq>\n    explicit PrefixCoverIndex(const Seq& s)\
+    \ : z_(z_algorithm(s)) {\n        const auto n = z_.size();\n        if (!n) {\
+    \ lengths_.push_back(0); return; }\n        std::vector<std::size_t> first(n,\
     \ n), link(n, n), prev(n + 1), next(n);\n        for (std::size_t i = 1; i < n;\
     \ ++i) {\n            link[i] = first[z_[i]];\n            first[z_[i]] = i;\n\
     \            prev[i] = i - 1;\n        }\n        prev[n] = n - 1;\n        for\
@@ -162,60 +162,60 @@ data:
     \        std::vector<std::size_t> out;\n        for (std::size_t i = 0; i < z_.size();\
     \ ++i)\n            if (z_[i] >= length) out.push_back(i);\n        if (!length)\
     \ out.push_back(z_.size());\n        return out;\n    }\n};\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/PrefixSuffixPairs.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 5 \"daily/string/PrefixSuffixPairs.hpp\"\
-    \n#include <functional>\n#line 9 \"daily/string/PrefixSuffixPairs.hpp\"\n#include\
-    \ <unordered_map>\n#line 11 \"daily/string/PrefixSuffixPairs.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct PrefixSuffixPairInfo {\n    std::size_t count = 0;\n\
-    \    std::optional<std::size_t> earliest;\n};\n\ninline std::vector<PrefixSuffixPairInfo>\
-    \ prefix_suffix_pairs(std::span<const std::string_view> words) {\n    struct Key\
-    \ {\n        std::size_t parent;\n        unsigned pair;\n        bool operator==(const\
-    \ Key&) const = default;\n    };\n    struct Hash {\n        std::size_t operator()(Key\
-    \ k) const {\n            return std::hash<std::size_t>{}(k.parent) ^\n      \
-    \          (std::hash<unsigned>{}(k.pair) + std::size_t(0x9e3779b9u) + (k.parent\
-    \ << 6) + (k.parent >> 2));\n        }\n    };\n    std::unordered_map<Key, std::size_t,\
-    \ Hash> child;\n    std::vector<PrefixSuffixPairInfo> terminal(1), results;\n\
-    \    results.reserve(words.size());\n    for (std::size_t i = 0; i < words.size();\
-    \ ++i) {\n        auto one = terminal[0];\n        std::size_t v = 0;\n      \
-    \  const auto s = words[i];\n        for (std::size_t j = 0; j < s.size(); ++j)\
-    \ {\n            const auto a = static_cast<unsigned char>(s[j]), b = static_cast<unsigned\
-    \ char>(s[s.size() - 1 - j]);\n            const auto [it, fresh] = child.try_emplace(Key{v,\
-    \ (unsigned(a) << 8) | b}, terminal.size());\n            v = it->second;\n  \
-    \          if (fresh) terminal.emplace_back();\n            one.count += terminal[v].count;\n\
-    \            if (terminal[v].earliest && (!one.earliest || *terminal[v].earliest\
-    \ < *one.earliest))\n                one.earliest = terminal[v].earliest;\n  \
-    \      }\n        results.push_back(one);\n        ++terminal[v].count;\n    \
-    \    if (!terminal[v].earliest) terminal[v].earliest = i;\n    }\n    return results;\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/string/RepeatedSubstringProfile.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/data-structure/UnionFind.hpp\"\
-    \n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n),\
-    \ -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n\
-    \        while (parent_[x] >= 0) {\n            const auto p = parent_[x];\n \
-    \           if (parent_[p] >= 0) parent_[x] = parent_[p];\n            x = p;\n\
-    \        }\n        return x;\n    }\n    bool same(std::int32_t x, std::int32_t\
-    \ y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
-    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
-    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
-    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
-    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
-    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
-    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
-    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
-    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
-    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
-    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
-    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
-    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
-    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
-    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
-    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
-    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 6 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <concepts>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n  \
-    \  std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n \
-    \   std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ eez::daily\n#line 2 \"daily/string/PrefixSuffixPairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixSuffixPairs.hpp.html\n\
+    #line 5 \"daily/string/PrefixSuffixPairs.hpp\"\n#include <functional>\n#line 9\
+    \ \"daily/string/PrefixSuffixPairs.hpp\"\n#include <unordered_map>\n#line 11 \"\
+    daily/string/PrefixSuffixPairs.hpp\"\n\nnamespace eez::daily {\n\nstruct PrefixSuffixPairInfo\
+    \ {\n    std::size_t count = 0;\n    std::optional<std::size_t> earliest;\n};\n\
+    \ninline std::vector<PrefixSuffixPairInfo> prefix_suffix_pairs(std::span<const\
+    \ std::string_view> words) {\n    struct Key {\n        std::size_t parent;\n\
+    \        unsigned pair;\n        bool operator==(const Key&) const = default;\n\
+    \    };\n    struct Hash {\n        std::size_t operator()(Key k) const {\n  \
+    \          return std::hash<std::size_t>{}(k.parent) ^\n                (std::hash<unsigned>{}(k.pair)\
+    \ + std::size_t(0x9e3779b9u) + (k.parent << 6) + (k.parent >> 2));\n        }\n\
+    \    };\n    std::unordered_map<Key, std::size_t, Hash> child;\n    std::vector<PrefixSuffixPairInfo>\
+    \ terminal(1), results;\n    results.reserve(words.size());\n    for (std::size_t\
+    \ i = 0; i < words.size(); ++i) {\n        auto one = terminal[0];\n        std::size_t\
+    \ v = 0;\n        const auto s = words[i];\n        for (std::size_t j = 0; j\
+    \ < s.size(); ++j) {\n            const auto a = static_cast<unsigned char>(s[j]),\
+    \ b = static_cast<unsigned char>(s[s.size() - 1 - j]);\n            const auto\
+    \ [it, fresh] = child.try_emplace(Key{v, (unsigned(a) << 8) | b}, terminal.size());\n\
+    \            v = it->second;\n            if (fresh) terminal.emplace_back();\n\
+    \            one.count += terminal[v].count;\n            if (terminal[v].earliest\
+    \ && (!one.earliest || *terminal[v].earliest < *one.earliest))\n             \
+    \   one.earliest = terminal[v].earliest;\n        }\n        results.push_back(one);\n\
+    \        ++terminal[v].count;\n        if (!terminal[v].earliest) terminal[v].earliest\
+    \ = i;\n    }\n    return results;\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/string/RepeatedSubstringProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubstringProfile.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
+    \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 2 \"daily/string/SuffixIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\n\
+    #line 6 \"daily/string/SuffixIndex.hpp\"\n#include <concepts>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
     \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
     \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
     \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
@@ -502,7 +502,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_cover_and_fuzzy.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_cover_and_fuzzy.cpp

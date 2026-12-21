@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -16,10 +16,10 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/MexSet.hpp
     title: "\u591A\u91CD\u96C6\u5408\u306E mex"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OfflineDistinctCount.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u7570\u306A\u308B\u5024\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/WaveletMatrix.hpp
     title: "\u9759\u7684 Wavelet Matrix\uFF08\u533A\u9593\u9806\u4F4D\u30FB\u5EA6\u6570\
       \uFF09"
@@ -30,10 +30,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/IntervalSet.hpp\"\n#include <cassert>\n\
-    #include <concepts>\n#include <iterator>\n#include <map>\n#include <optional>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\ntemplate<std::integral Int>\n\
-    class IntervalSet {\n    // Maximal nonempty, disjoint, non-adjacent half-open\
+  bundledCode: "#line 2 \"daily/data-structure/IntervalSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalSet.hpp.html\n\
+    #include <cassert>\n#include <concepts>\n#include <iterator>\n#include <map>\n\
+    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<std::integral\
+    \ Int>\nclass IntervalSet {\n    // Maximal nonempty, disjoint, non-adjacent half-open\
     \ components.\n    std::map<Int, Int> ranges_;\n\npublic:\n    const std::map<Int,\
     \ Int>& intervals() const noexcept { return ranges_; }\n\n    std::optional<std::pair<Int,\
     \ Int>> component(Int x) const {\n        auto it = ranges_.upper_bound(x);\n\
@@ -55,7 +55,8 @@ data:
     \    if (a < l) ranges_.emplace_hint(it, a, l);\n            if (r < b) {\n  \
     \              ranges_.emplace_hint(it, r, b);\n                break;\n     \
     \       }\n        }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/KSmallestSum.hpp\"\
-    \n#include <cstddef>\n#line 4 \"daily/data-structure/KSmallestSum.hpp\"\n#include\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/KSmallestSum.hpp.html\n\
+    #include <cstddef>\n#line 5 \"daily/data-structure/KSmallestSum.hpp\"\n#include\
     \ <set>\n\nnamespace eez::daily {\n\ntemplate<class T, class Sum = T>\nclass KSmallestSum\
     \ {\n    std::multiset<T> lo_, hi_;\n    std::size_t k_;\n    Sum sum_{};\n\n\
     \    void balance() {\n        while (lo_.size() > k_) {\n            auto it\
@@ -73,22 +74,24 @@ data:
     \      lo_.erase(it);\n            balance();\n            return true;\n    \
     \    }\n        if (auto it = hi_.find(x); it != hi_.end()) {\n            hi_.erase(it);\n\
     \            return true;\n        }\n        return false;\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 4 \"daily/data-structure/MexSet.hpp\"\n#include\
-    \ <cstdint>\n#line 6 \"daily/data-structure/MexSet.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass MexSet {\n    std::map<std::int32_t, std::size_t> freq_;\n    IntervalSet<std::int64_t>\
-    \ present_;\n\n    static std::int64_t end_after(std::int32_t x) { return std::int64_t(x)\
-    \ + 1; }\n\npublic:\n    void insert(std::int32_t x) {\n        if (++freq_[x]\
-    \ == 1 && x >= 0) present_.add(x, end_after(x));\n    }\n\n    bool erase_one(std::int32_t\
-    \ x) {\n        const auto it = freq_.find(x);\n        if (it == freq_.end())\
-    \ return false;\n        if (--it->second == 0) {\n            freq_.erase(it);\n\
-    \            if (x >= 0) present_.erase(x, end_after(x));\n        }\n       \
-    \ return true;\n    }\n\n    std::size_t count(std::int32_t x) const {\n     \
-    \   const auto it = freq_.find(x);\n        return it == freq_.end() ? 0 : it->second;\n\
-    \    }\n\n    std::int64_t mex() const {\n        const auto& ranges = present_.intervals();\n\
-    \        return !ranges.empty() && ranges.begin()->first == 0 ? ranges.begin()->second\
-    \ : 0;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 4 \"daily/data-structure/FenwickTree.hpp\"\n#include <stdexcept>\n\
-    #line 6 \"daily/data-structure/FenwickTree.hpp\"\n#include <vector>\n\nnamespace\
+    \ namespace eez::daily\n#line 2 \"daily/data-structure/MexSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/MexSet.hpp.html\n\
+    #line 5 \"daily/data-structure/MexSet.hpp\"\n#include <cstdint>\n#line 7 \"daily/data-structure/MexSet.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass MexSet {\n    std::map<std::int32_t, std::size_t>\
+    \ freq_;\n    IntervalSet<std::int64_t> present_;\n\n    static std::int64_t end_after(std::int32_t\
+    \ x) { return std::int64_t(x) + 1; }\n\npublic:\n    void insert(std::int32_t\
+    \ x) {\n        if (++freq_[x] == 1 && x >= 0) present_.add(x, end_after(x));\n\
+    \    }\n\n    bool erase_one(std::int32_t x) {\n        const auto it = freq_.find(x);\n\
+    \        if (it == freq_.end()) return false;\n        if (--it->second == 0)\
+    \ {\n            freq_.erase(it);\n            if (x >= 0) present_.erase(x, end_after(x));\n\
+    \        }\n        return true;\n    }\n\n    std::size_t count(std::int32_t\
+    \ x) const {\n        const auto it = freq_.find(x);\n        return it == freq_.end()\
+    \ ? 0 : it->second;\n    }\n\n    std::int64_t mex() const {\n        const auto&\
+    \ ranges = present_.intervals();\n        return !ranges.empty() && ranges.begin()->first\
+    \ == 0 ? ranges.begin()->second : 0;\n    }\n};\n\n} // namespace eez::daily\n\
+    #line 2 \"daily/data-structure/OfflineDistinctCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineDistinctCount.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 5 \"daily/data-structure/FenwickTree.hpp\"\n#include <stdexcept>\n\
+    #line 7 \"daily/data-structure/FenwickTree.hpp\"\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -135,8 +138,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 5 \"daily/data-structure/OfflineDistinctCount.hpp\"\n#include <functional>\n\
-    #line 9 \"daily/data-structure/OfflineDistinctCount.hpp\"\n\nnamespace eez::daily\
+    \ 6 \"daily/data-structure/OfflineDistinctCount.hpp\"\n#include <functional>\n\
+    #line 10 \"daily/data-structure/OfflineDistinctCount.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T, class Compare = std::less<T>>\nstd::vector<std::size_t>\
     \ offline_distinct_count(\n    const std::vector<T>& a,\n    const std::vector<std::pair<std::size_t,\
     \ std::size_t>>& queries,\n    Compare compare = Compare{}) {\n    const auto\
@@ -152,7 +155,8 @@ data:
     \ 1]; id != end; id = next[id])\n            answer[id] = latest.sum(queries[id].first,\
     \ i + 1);\n    }\n    return answer; // Queries ending at zero are empty and initialized\
     \ to zero.\n}\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/WaveletMatrix.hpp\"\
-    \n#include <algorithm>\n#line 9 \"daily/data-structure/WaveletMatrix.hpp\"\n\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletMatrix.hpp.html\n\
+    #include <algorithm>\n#line 10 \"daily/data-structure/WaveletMatrix.hpp\"\n\n\
     namespace eez::daily {\n\ntemplate<class T>\nclass WaveletMatrix {\n    struct\
     \ Level {\n        std::vector<std::size_t> zeros;\n        std::size_t split;\n\
     \    };\n    std::vector<T> values_;\n    std::vector<Level> levels_;\n    std::size_t\
@@ -362,7 +366,7 @@ data:
   isVerificationFile: false
   path: tests/daily_range_queries_and_sets.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_range_queries_and_sets.cpp

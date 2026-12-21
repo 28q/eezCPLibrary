@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/MatrixFreeLSQR.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class LSQRStatus { residual_tolerance,stationary,iteration_limit,breakdown\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixFreeLSQR.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/MatrixFreeLSQR.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/MatrixFreeLSQR.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixFreeLSQR.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LSQRStatus { residual_tolerance,stationary,iteration_limit,breakdown\
     \ };\nstruct LSQROptions {\n    std::size_t max_iterations=300,residual_refresh=8;\n\
     \    long double relative_tolerance=1e-10L,absolute_residual=0,absolute_normal_residual=0;\n\
     };\nstruct LSQRResult {\n    std::vector<long double> x;\n    long double residual_norm,normal_residual_norm;\n\
@@ -80,9 +82,11 @@ data:
     \            if (!measure(candidate,r,g)) return out;\n            out.x=candidate;\n\
     \            if (done()||closed) return out;\n        }\n    }\n    out.status=LSQRStatus::iteration_limit;\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class LSQRStatus { residual_tolerance,stationary,iteration_limit,breakdown\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/MatrixFreeLSQR.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixFreeLSQR.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LSQRStatus { residual_tolerance,stationary,iteration_limit,breakdown\
     \ };\nstruct LSQROptions {\n    std::size_t max_iterations=300,residual_refresh=8;\n\
     \    long double relative_tolerance=1e-10L,absolute_residual=0,absolute_normal_residual=0;\n\
     };\nstruct LSQRResult {\n    std::vector<long double> x;\n    long double residual_norm,normal_residual_norm;\n\
@@ -153,7 +157,7 @@ data:
   path: daily/linear-algebra/MatrixFreeLSQR.hpp
   requiredBy:
   - tests/daily_matrix_free_lsqr.cpp
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/MatrixFreeLSQR.hpp

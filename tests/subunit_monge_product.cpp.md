@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/SubunitMongeProduct.hpp
     title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\
       \ \u7A4D"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace subunit_monge_detail\
     \ {\nusing V = std::vector<int>;\n\n// For permutations split the inner coordinate,\
@@ -153,7 +153,7 @@ data:
   isVerificationFile: false
   path: tests/subunit_monge_product.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:03:57+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/subunit_monge_product.cpp

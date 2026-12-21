@@ -5,17 +5,17 @@ data:
     path: daily/linear-algebra/BandedLinearSystem.hpp
     title: "\u5E2F\u884C\u5217\u306E\u884C\u5217\u5F0F\u3068\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/BernoulliNumbers.hpp
     title: "Bernoulli \u6570\u3068\u7D2F\u4E57\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -23,7 +23,7 @@ data:
     path: daily/math/JosephusSurvivor.hpp
     title: "\u30E8\u30BB\u30D5\u30B9\u554F\u984C\u306E\u6700\u5F8C\u306E\u751F\u5B58\
       \u8005"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -37,13 +37,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/BandedLinearSystem.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <iterator>\n#include <map>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Row i stores the clipped columns [max(0,i-lower),\
-    \ min(n,i+upper+1)).\ntemplate<class F>\nclass BandedLinearSystem {\n    struct\
-    \ Step {\n        std::size_t pivot = 0;\n        F inverse = F{0};\n        std::vector<F>\
-    \ factors;\n    };\n    std::vector<Step> steps_;\n    std::vector<std::map<std::size_t,F>>\
+  bundledCode: "#line 2 \"daily/linear-algebra/BandedLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BandedLinearSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <iterator>\n#include <map>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Row i stores the clipped columns\
+    \ [max(0,i-lower), min(n,i+upper+1)).\ntemplate<class F>\nclass BandedLinearSystem\
+    \ {\n    struct Step {\n        std::size_t pivot = 0;\n        F inverse = F{0};\n\
+    \        std::vector<F> factors;\n    };\n    std::vector<Step> steps_;\n    std::vector<std::map<std::size_t,F>>\
     \ u_;\n    F det_{1};\npublic:\n    BandedLinearSystem(const std::vector<std::vector<F>>&\
     \ rows, std::size_t lower, std::size_t upper)\n        : steps_(rows.size()),\
     \ u_(rows.size()) {\n        const auto n = rows.size();\n        const F zero{0};\n\
@@ -79,9 +79,10 @@ data:
     \ i=n;i-- >0;) {\n            for(auto t=std::next(u_[i].begin());t!=u_[i].end();++t)\n\
     \                b[i]=b[i]-t->second*b[t->first];\n            b[i]=b[i]*steps_[i].inverse;\n\
     \        }\n        return b;\n    }\n};\n}  // namespace eez::daily\n#line 2\
-    \ \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\
-    \n\n#include <cassert>\n#line 5 \"daily/linear-algebra/DenseMatrix.hpp\"\n#include\
-    \ <cstdint>\n#include <functional>\n#line 9 \"daily/linear-algebra/DenseMatrix.hpp\"\
+    \ \"daily/linear-algebra/FieldLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html\n\
+    \n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#line 6 \"daily/linear-algebra/DenseMatrix.hpp\"\n#include\
+    \ <cstdint>\n#include <functional>\n#line 10 \"daily/linear-algebra/DenseMatrix.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t\
     \ rows_, cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t\
     \ n, std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m\
@@ -107,8 +108,8 @@ data:
     \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
     \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
     \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <limits>\n#line 11 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
+    \ r;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \n#include <limits>\n#line 12 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
     \nnamespace eez::daily {\n\ntemplate<class T>\nstruct FieldReduction {\n    DenseMatrix<T>\
     \ matrix;\n    std::vector<std::size_t> pivots;\n    std::optional<T> determinant;\
     \  // Present iff the coefficient block is square.\n};\n\ntemplate<class T>\n\
@@ -154,19 +155,19 @@ data:
     \ n);\n    if (r.pivots.size() != n) return std::nullopt;\n    DenseMatrix<T>\
     \ inv(n, n);\n    for (std::size_t i = 0; i < n; ++i)\n        for (std::size_t\
     \ j = 0; j < n; ++j) inv(i, j) = r.matrix(i, j + n);\n    return inv;\n}\n\n}\
-    \  // namespace eez::daily\n#line 6 \"daily/math/BernoulliNumbers.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nnamespace bernoulli_detail {\ntemplate<class F>\nF divide(const\
-    \ F& x,const F& y) {\n    if constexpr(requires { x/y; }) return x/y;\n    else\
-    \ return x*y.inv();\n}\n}  // namespace bernoulli_detail\n\n// Inv inverts the\
-    \ provided ordinary power series through n coefficients.\ntemplate<class F,class\
-    \ Inv>\nstd::vector<F> bernoulli_numbers(std::size_t n,Inv inv) {\n    if(!n)\
-    \ return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n        throw\
-    \ std::length_error(\"Bernoulli coefficient count too large\");\n    F fact{1};\n\
-    \    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n    if(fact==F{0})\
-    \ throw std::invalid_argument(\"need invertible n!\");\n    std::vector<F> f(n,F{0});\n\
-    \    F inverse=bernoulli_detail::divide(F{1},fact);\n    for(auto i=n;i>0;--i)\
-    \ {\n        f[i-1]=inverse;\n        inverse=inverse*static_cast<F>(i);\n   \
-    \ }\n    auto a=inv(f,n);\n    if(a.size()!=n) throw std::invalid_argument(\"\
+    \  // namespace eez::daily\n#line 2 \"daily/math/BernoulliNumbers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BernoulliNumbers.hpp.html\n\
+    #line 7 \"daily/math/BernoulliNumbers.hpp\"\n\nnamespace eez::daily {\n\nnamespace\
+    \ bernoulli_detail {\ntemplate<class F>\nF divide(const F& x,const F& y) {\n \
+    \   if constexpr(requires { x/y; }) return x/y;\n    else return x*y.inv();\n\
+    }\n}  // namespace bernoulli_detail\n\n// Inv inverts the provided ordinary power\
+    \ series through n coefficients.\ntemplate<class F,class Inv>\nstd::vector<F>\
+    \ bernoulli_numbers(std::size_t n,Inv inv) {\n    if(!n) return {};\n    if(n==std::numeric_limits<std::size_t>::max())\n\
+    \        throw std::length_error(\"Bernoulli coefficient count too large\");\n\
+    \    F fact{1};\n    for(std::size_t i=2;i<=n;++i) fact=fact*static_cast<F>(i);\n\
+    \    if(fact==F{0}) throw std::invalid_argument(\"need invertible n!\");\n   \
+    \ std::vector<F> f(n,F{0});\n    F inverse=bernoulli_detail::divide(F{1},fact);\n\
+    \    for(auto i=n;i>0;--i) {\n        f[i-1]=inverse;\n        inverse=inverse*static_cast<F>(i);\n\
+    \    }\n    auto a=inv(f,n);\n    if(a.size()!=n) throw std::invalid_argument(\"\
     FPS inverse returned wrong length\");\n    fact=F{1};\n    for(std::size_t i=1;i<n;++i)\
     \ {\n        fact=fact*static_cast<F>(i);\n        a[i]=a[i]*fact;\n    }\n  \
     \  return a;\n}\n\n// Faulhaber query sum_{i=0}^{n-1} i^k; B is an ordinary Bernoulli\
@@ -178,8 +179,9 @@ data:
     );\n            choose=bernoulli_detail::divide(choose*static_cast<F>(k+1-i),den);\n\
     \        }\n    }\n    const auto den=static_cast<F>(k+1);\n    if(den==F{0})\
     \ throw std::invalid_argument(\"nonunit Faulhaber denominator\");\n    return\
-    \ bernoulli_detail::divide(acc*n,den);\n}\n}  // namespace eez::daily\n#line 5\
-    \ \"daily/math/JosephusSurvivor.hpp\"\n\nnamespace eez::daily {\n\n// Zero-based\
+    \ bernoulli_detail::divide(acc*n,den);\n}\n}  // namespace eez::daily\n#line 2\
+    \ \"daily/math/JosephusSurvivor.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/JosephusSurvivor.hpp.html\n\
+    #line 6 \"daily/math/JosephusSurvivor.hpp\"\n\nnamespace eez::daily {\n\n// Zero-based\
     \ survivor, first removal is at index (k-1) % n.\ninline std::uint64_t josephus_survivor(std::uint64_t\
     \ n, std::uint64_t k) {\n    using U=std::uint64_t;\n    if(!n || !k) throw std::invalid_argument(\"\
     Josephus size and step must be positive\");\n    if(k==1) return n-1;\n    std::vector<U>\
@@ -189,11 +191,12 @@ data:
     \ {\n        const auto m=*it, rem=m%k;\n        if(r<rem) r=m-(rem-r);\n    \
     \    else {\n            r-=rem;\n            r+=r/(k-1);\n        }\n    }\n\
     \    return r;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -202,9 +205,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -232,25 +235,27 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 7 \"daily/math/NecklaceBraceletCount.hpp\"\
-    \n\nnamespace eez::daily {\ntemplate<class C>\nstruct NecklaceBraceletCounts {\n\
-    \    C rotation_orbits, dihedral_orbits;\n};\n\n// Divide must divide the exact\
-    \ Burnside numerator by the supplied group order.\n// For modular counts, use\
-    \ an invertible group order or retain a multiple of it in the modulus.\ntemplate<class\
-    \ C,class Divide>\nNecklaceBraceletCounts<C> necklace_bracelet_count(std::uint64_t\
-    \ n,C colors,Divide divide) {\n    using U=std::uint64_t;\n    if(!n) return {C{1},C{1}};\n\
-    \    if(n>std::numeric_limits<U>::max()/2) throw std::length_error(\"dihedral\
-    \ order overflows\");\n    const auto power=[&colors](U e){\n        C a=colors,r{1};\n\
-    \        while(e) {\n            if(e&1) r=r*a;\n            e>>=1;\n        \
-    \    if(e) a=a*a;\n        }\n        return r;\n    };\n    std::vector<std::pair<U,U>>\
-    \ div{{1,1}}; // divisor and its totient\n    const auto add_prime=[&div](U p,U&\
-    \ rem) {\n        const auto base=div.size();\n        U q=1,phi=1;\n        do\
-    \ {\n            rem/=p;\n            phi*=q==1?p-1:p;\n            q*=p;\n  \
-    \          for(std::size_t i=0;i<base;++i)\n                div.push_back({div[i].first*q,div[i].second*phi});\n\
-    \        } while(rem%p==0);\n    };\n    auto rem=n;\n    if(rem%2==0) add_prime(2,rem);\n\
-    \    for(U p=3;p<=rem/p;p+=2) if(rem%p==0) add_prime(p,rem);\n    if(rem>1) add_prime(rem,rem);\n\
-    \    C rot{0};\n    for(const auto& [d,phi]:div) rot=rot+static_cast<C>(phi)*power(n/d);\n\
-    \    C refl = n%2 ? static_cast<C>(n)*power(n/2+1)\n                  : static_cast<C>(n/2)*(power(n/2)+power(n/2+1));\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/NecklaceBraceletCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/NecklaceBraceletCount.hpp.html\n\
+    #line 8 \"daily/math/NecklaceBraceletCount.hpp\"\n\nnamespace eez::daily {\ntemplate<class\
+    \ C>\nstruct NecklaceBraceletCounts {\n    C rotation_orbits, dihedral_orbits;\n\
+    };\n\n// Divide must divide the exact Burnside numerator by the supplied group\
+    \ order.\n// For modular counts, use an invertible group order or retain a multiple\
+    \ of it in the modulus.\ntemplate<class C,class Divide>\nNecklaceBraceletCounts<C>\
+    \ necklace_bracelet_count(std::uint64_t n,C colors,Divide divide) {\n    using\
+    \ U=std::uint64_t;\n    if(!n) return {C{1},C{1}};\n    if(n>std::numeric_limits<U>::max()/2)\
+    \ throw std::length_error(\"dihedral order overflows\");\n    const auto power=[&colors](U\
+    \ e){\n        C a=colors,r{1};\n        while(e) {\n            if(e&1) r=r*a;\n\
+    \            e>>=1;\n            if(e) a=a*a;\n        }\n        return r;\n\
+    \    };\n    std::vector<std::pair<U,U>> div{{1,1}}; // divisor and its totient\n\
+    \    const auto add_prime=[&div](U p,U& rem) {\n        const auto base=div.size();\n\
+    \        U q=1,phi=1;\n        do {\n            rem/=p;\n            phi*=q==1?p-1:p;\n\
+    \            q*=p;\n            for(std::size_t i=0;i<base;++i)\n            \
+    \    div.push_back({div[i].first*q,div[i].second*phi});\n        } while(rem%p==0);\n\
+    \    };\n    auto rem=n;\n    if(rem%2==0) add_prime(2,rem);\n    for(U p=3;p<=rem/p;p+=2)\
+    \ if(rem%p==0) add_prime(p,rem);\n    if(rem>1) add_prime(rem,rem);\n    C rot{0};\n\
+    \    for(const auto& [d,phi]:div) rot=rot+static_cast<C>(phi)*power(n/d);\n  \
+    \  C refl = n%2 ? static_cast<C>(n)*power(n/2+1)\n                  : static_cast<C>(n/2)*(power(n/2)+power(n/2+1));\n\
     \    return {divide(rot,n),divide(rot+refl,2*n)};\n}\n}  // namespace eez::daily\n\
     #line 11 \"tests/daily_banded_and_counting.cpp\"\n#include <numeric>\n#include\
     \ <random>\n#include <set>\n#line 15 \"tests/daily_banded_and_counting.cpp\"\n\
@@ -374,7 +379,7 @@ data:
   isVerificationFile: false
   path: tests/daily_banded_and_counting.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_banded_and_counting.cpp

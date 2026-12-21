@@ -13,26 +13,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MinimumCutLattice.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nclass MinimumCutLattice {\npublic:\n    using Wide=__int128_t;\n    struct\
-    \ Edge { int u,v; std::uint64_t capacity,flow; };\n    enum class Side { always_source,\
-    \ always_sink, free };\n    enum class Crossing { never, always, maybe };\n  \
-    \  struct Extremes { std::vector<std::uint8_t> minimum,maximum; };\nprivate:\n\
-    \    int s_,t_;\n    Wide value_=0;\n    std::vector<int> component_;\n    std::vector<std::vector<int>>\
-    \ dag_, reverse_;\n    std::vector<std::uint8_t> source_,sink_;\n    std::vector<std::optional<Crossing>>\
-    \ crossing_;\n\n    void check(int v) const {\n        if(v<0 || std::size_t(v)>=component_.size())\
-    \ throw std::out_of_range(\"cut vertex\");\n    }\n    static void close(const\
-    \ std::vector<std::vector<int>>& g,std::vector<std::uint8_t>& seen,\n        \
-    \              std::vector<int> todo) {\n        while(!todo.empty()) {\n    \
-    \        const int u=todo.back();todo.pop_back();\n            for(int v:g[u])\
-    \ if(!seen[v]) {seen[v]=true;todo.push_back(v);}\n        }\n    }\npublic:\n\
-    \    MinimumCutLattice(int n,int s,int t,std::span<const Edge> edges):s_(s),t_(t)\
-    \ {\n        if(n<2 || s<0 || s>=n || t<0 || t>=n || s==t)\n            throw\
-    \ std::invalid_argument(\"invalid cut terminals\");\n        if(edges.size()>std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"too many cut edges\");\n        component_.assign(n,-1);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinimumCutLattice.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCutLattice.hpp
+  bundledCode: "#line 2 \"daily/graph/MinimumCutLattice.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCutLattice.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nclass MinimumCutLattice {\npublic:\n    using Wide=__int128_t;\n\
+    \    struct Edge { int u,v; std::uint64_t capacity,flow; };\n    enum class Side\
+    \ { always_source, always_sink, free };\n    enum class Crossing { never, always,\
+    \ maybe };\n    struct Extremes { std::vector<std::uint8_t> minimum,maximum; };\n\
+    private:\n    int s_,t_;\n    Wide value_=0;\n    std::vector<int> component_;\n\
+    \    std::vector<std::vector<int>> dag_, reverse_;\n    std::vector<std::uint8_t>\
+    \ source_,sink_;\n    std::vector<std::optional<Crossing>> crossing_;\n\n    void\
+    \ check(int v) const {\n        if(v<0 || std::size_t(v)>=component_.size()) throw\
+    \ std::out_of_range(\"cut vertex\");\n    }\n    static void close(const std::vector<std::vector<int>>&\
+    \ g,std::vector<std::uint8_t>& seen,\n                      std::vector<int> todo)\
+    \ {\n        while(!todo.empty()) {\n            const int u=todo.back();todo.pop_back();\n\
+    \            for(int v:g[u]) if(!seen[v]) {seen[v]=true;todo.push_back(v);}\n\
+    \        }\n    }\npublic:\n    MinimumCutLattice(int n,int s,int t,std::span<const\
+    \ Edge> edges):s_(s),t_(t) {\n        if(n<2 || s<0 || s>=n || t<0 || t>=n ||\
+    \ s==t)\n            throw std::invalid_argument(\"invalid cut terminals\");\n\
+    \        if(edges.size()>std::size_t(std::numeric_limits<int>::max()))\n     \
+    \       throw std::length_error(\"too many cut edges\");\n        component_.assign(n,-1);\n\
     \        std::vector<std::vector<int>> g(n),rg(n);\n        std::vector<Wide>\
     \ balance(n);\n        const auto arc=[&](int u,int v){g[u].push_back(v);rg[v].push_back(u);};\n\
     \        for(auto e:edges) {\n            check(e.u);check(e.v);\n           \
@@ -87,14 +90,16 @@ data:
     \     for(std::size_t u=0;u<dag_.size();++u) if(state[u])\n            for(int\
     \ v:dag_[u]) if(!state[v]) return false;\n        return true;\n    }\n};\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nclass MinimumCutLattice {\npublic:\n\
-    \    using Wide=__int128_t;\n    struct Edge { int u,v; std::uint64_t capacity,flow;\
-    \ };\n    enum class Side { always_source, always_sink, free };\n    enum class\
-    \ Crossing { never, always, maybe };\n    struct Extremes { std::vector<std::uint8_t>\
-    \ minimum,maximum; };\nprivate:\n    int s_,t_;\n    Wide value_=0;\n    std::vector<int>\
-    \ component_;\n    std::vector<std::vector<int>> dag_, reverse_;\n    std::vector<std::uint8_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCutLattice.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinimumCutLattice.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nclass MinimumCutLattice {\npublic:\n    using Wide=__int128_t;\n\
+    \    struct Edge { int u,v; std::uint64_t capacity,flow; };\n    enum class Side\
+    \ { always_source, always_sink, free };\n    enum class Crossing { never, always,\
+    \ maybe };\n    struct Extremes { std::vector<std::uint8_t> minimum,maximum; };\n\
+    private:\n    int s_,t_;\n    Wide value_=0;\n    std::vector<int> component_;\n\
+    \    std::vector<std::vector<int>> dag_, reverse_;\n    std::vector<std::uint8_t>\
     \ source_,sink_;\n    std::vector<std::optional<Crossing>> crossing_;\n\n    void\
     \ check(int v) const {\n        if(v<0 || std::size_t(v)>=component_.size()) throw\
     \ std::out_of_range(\"cut vertex\");\n    }\n    static void close(const std::vector<std::vector<int>>&\
@@ -166,7 +171,7 @@ data:
   requiredBy:
   - verify/custom/minimum_cut_lattice.cpp
   - tests/minimum_cut_lattice.cpp
-  timestamp: '2026-12-16 04:26:14+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MinimumCutLattice.hpp

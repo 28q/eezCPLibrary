@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -9,7 +9,7 @@ data:
     path: daily/math/FornbergStencil.hpp
     title: "\u4E0D\u7B49\u9593\u9694\u7BC0\u70B9\u306E\u6709\u9650\u5DEE\u5206\u91CD\
       \u307F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -19,14 +19,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/FornbergStencil.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <concepts>\n#include <cstddef>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Derivative weights\
-    \ of the interpolating polynomial at a fixed point on distinct nodes.\ntemplate<class\
-    \ Field>\nclass FornbergStencil {\n    std::vector<std::vector<Field>> weights_;\n\
-    \n    static void check_finite(const Field& x) {\n        if constexpr (std::floating_point<Field>)\n\
-    \            if (!std::isfinite(x)) throw std::overflow_error(\"finite-difference\
-    \ weight or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const\
+  bundledCode: "#line 2 \"daily/math/FornbergStencil.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FornbergStencil.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Derivative weights of the interpolating polynomial at a fixed point\
+    \ on distinct nodes.\ntemplate<class Field>\nclass FornbergStencil {\n    std::vector<std::vector<Field>>\
+    \ weights_;\n\n    static void check_finite(const Field& x) {\n        if constexpr\
+    \ (std::floating_point<Field>)\n            if (!std::isfinite(x)) throw std::overflow_error(\"\
+    finite-difference weight or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const\
     \ Field> nodes,Field point,std::size_t order) {\n        const auto n=nodes.size();\n\
     \        if (!n||order>=n) throw std::invalid_argument(\"finite-difference stencil\
     \ order\");\n        if constexpr (std::floating_point<Field>) {\n           \
@@ -59,11 +59,13 @@ data:
     \ sample count\");\n        const auto w=weights(derivative);\n        Field result{};\n\
     \        for (std::size_t i=0;i<size();++i) result=result+w[i]*samples[i];\n \
     \       return result;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -72,9 +74,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/math/ModInt.hpp\"\
-    \n#include <istream>\n#include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/math/ModInt.hpp\"\
+    \n#include <istream>\n#include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
     \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
     \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
     \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
@@ -176,7 +178,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fornberg_stencil.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fornberg_stencil.cpp

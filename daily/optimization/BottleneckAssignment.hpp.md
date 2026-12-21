@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
@@ -14,19 +14,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n  \
-    \  // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/BottleneckAssignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/BottleneckAssignment.hpp
+  bundledCode: "#line 2 \"daily/optimization/BottleneckAssignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/BottleneckAssignment.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -66,9 +68,9 @@ data:
     \    for (int u=0;u<nl;++u) {\n        if (result.left_edge[u]!=-1) result.edge_ids.push_back(result.left_edge[u]);\n\
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 5 \"daily/optimization/BottleneckAssignment.hpp\"\
-    \n#include <cstdint>\n#line 7 \"daily/optimization/BottleneckAssignment.hpp\"\n\
-    #include <optional>\n#line 12 \"daily/optimization/BottleneckAssignment.hpp\"\n\
+    }\n\n} // namespace eez::daily\n#line 6 \"daily/optimization/BottleneckAssignment.hpp\"\
+    \n#include <cstdint>\n#line 8 \"daily/optimization/BottleneckAssignment.hpp\"\n\
+    #include <optional>\n#line 13 \"daily/optimization/BottleneckAssignment.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct BottleneckAssignmentEdge { int row,column;std::int64_t\
     \ cost; };\nstruct BottleneckAssignmentResult {\n    std::optional<std::int64_t>\
     \ maximum_cost;\n    std::vector<std::size_t> edge;\n};\n\ninline std::optional<BottleneckAssignmentResult>\
@@ -94,12 +96,14 @@ data:
     \        const auto m=lo+(hi-lo)/2;\n        if (try_cost(costs[m],false)) hi=m;\n\
     \        else lo=m+1;\n    }\n    return lo==costs.size()?std::nullopt:try_cost(costs[lo],true);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../graph/BipartiteMatching.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct BottleneckAssignmentEdge { int row,column;std::int64_t\
-    \ cost; };\nstruct BottleneckAssignmentResult {\n    std::optional<std::int64_t>\
-    \ maximum_cost;\n    std::vector<std::size_t> edge;\n};\n\ninline std::optional<BottleneckAssignmentResult>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/BottleneckAssignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/BottleneckAssignment.hpp.html\n\
+    #include \"../graph/BipartiteMatching.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BottleneckAssignmentEdge { int row,column;std::int64_t cost; };\n\
+    struct BottleneckAssignmentResult {\n    std::optional<std::int64_t> maximum_cost;\n\
+    \    std::vector<std::size_t> edge;\n};\n\ninline std::optional<BottleneckAssignmentResult>\
     \ bottleneck_assignment(\n    int rows,int cols,std::span<const BottleneckAssignmentEdge>\
     \ edges) {\n    if (rows<0 || cols<0) throw std::invalid_argument(\"negative bottleneck\
     \ assignment size\");\n    if (rows==std::numeric_limits<int>::max() ||\n    \
@@ -128,7 +132,7 @@ data:
   path: daily/optimization/BottleneckAssignment.hpp
   requiredBy:
   - tests/daily_density_and_scheduling.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/BottleneckAssignment.hpp

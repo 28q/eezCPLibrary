@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IntervalCoverage.hpp\"\n#include <algorithm>\n\
-    #include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <map>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::integral Int>\nrequires\
-    \ (!std::is_same_v<Int, bool> && std::is_same_v<Int, std::remove_cv_t<Int>> &&\
-    \ sizeof(Int) <= sizeof(std::uint64_t))\nclass IntervalCoverage {\n    using Count\
-    \ = std::uint64_t;\n    struct Node { Count cover = 0, peak = 0, length = 0; };\n\
-    \    std::vector<Int> xs_;\n    std::vector<Node> tree_;\n    std::map<std::pair<std::size_t,std::size_t>,Count>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalCoverage.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalCoverage.hpp
+  bundledCode: "#line 2 \"daily/data-structure/IntervalCoverage.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalCoverage.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::integral\
+    \ Int>\nrequires (!std::is_same_v<Int, bool> && std::is_same_v<Int, std::remove_cv_t<Int>>\
+    \ && sizeof(Int) <= sizeof(std::uint64_t))\nclass IntervalCoverage {\n    using\
+    \ Count = std::uint64_t;\n    struct Node { Count cover = 0, peak = 0, length\
+    \ = 0; };\n    std::vector<Int> xs_;\n    std::vector<Node> tree_;\n    std::map<std::pair<std::size_t,std::size_t>,Count>\
     \ intervals_;\n    Count size_ = 0;\n\n    std::size_t segments() const { return\
     \ xs_.empty() ? 0 : xs_.size()-1; }\n    std::size_t id(Int x) const {\n     \
     \   auto it = std::lower_bound(xs_.begin(),xs_.end(),x);\n        if (it == xs_.end()\
@@ -53,31 +55,32 @@ data:
     \ (;;) {\n            count+=tree_[i].cover;\n            if (r-l==1) return count;\n\
     \            const auto m=l+(r-l)/2;\n            if (p<m) { i*=2; r=m; }\n  \
     \          else { i=2*i+1; l=m; }\n        }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <concepts>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<std::integral Int>\nrequires (!std::is_same_v<Int, bool> && std::is_same_v<Int,\
-    \ std::remove_cv_t<Int>> && sizeof(Int) <= sizeof(std::uint64_t))\nclass IntervalCoverage\
-    \ {\n    using Count = std::uint64_t;\n    struct Node { Count cover = 0, peak\
-    \ = 0, length = 0; };\n    std::vector<Int> xs_;\n    std::vector<Node> tree_;\n\
-    \    std::map<std::pair<std::size_t,std::size_t>,Count> intervals_;\n    Count\
-    \ size_ = 0;\n\n    std::size_t segments() const { return xs_.empty() ? 0 : xs_.size()-1;\
-    \ }\n    std::size_t id(Int x) const {\n        auto it = std::lower_bound(xs_.begin(),xs_.end(),x);\n\
-    \        if (it == xs_.end() || *it != x) throw std::out_of_range(\"unregistered\
-    \ interval endpoint\");\n        return it-xs_.begin();\n    }\n\n    void update(std::size_t\
-    \ i,std::size_t l,std::size_t r,std::size_t ql,std::size_t qr,bool add) {\n  \
-    \      auto& here = tree_[i];\n        if (ql <= l && r <= qr) {\n           \
-    \ if (add) ++here.cover; else --here.cover;\n        } else {\n            auto\
-    \ m = l+(r-l)/2;\n            if (ql < m) update(2*i,l,m,ql,qr,add);\n       \
-    \     if (m < qr) update(2*i+1,m,r,ql,qr,add);\n        }\n        here.peak =\
-    \ here.cover;\n        if (r-l > 1) here.peak += std::max(tree_[2*i].peak,tree_[2*i+1].peak);\n\
-    \        here.length = here.cover ? Count(xs_[r])-Count(xs_[l]) : 0;\n       \
-    \ if (!here.cover && r-l > 1) here.length = tree_[2*i].length+tree_[2*i+1].length;\n\
-    \    }\n\npublic:\n    explicit IntervalCoverage(std::vector<Int> endpoints) :\
-    \ xs_(std::move(endpoints)) {\n        std::sort(xs_.begin(),xs_.end());\n   \
-    \     xs_.erase(std::unique(xs_.begin(),xs_.end()),xs_.end());\n        if (segments()\
-    \ > tree_.max_size()/4) throw std::length_error(\"too many intervals\");\n   \
-    \     tree_.resize(segments() ? 4*segments() : 2);\n    }\n\n    Count size()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalCoverage.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalCoverage.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::integral\
+    \ Int>\nrequires (!std::is_same_v<Int, bool> && std::is_same_v<Int, std::remove_cv_t<Int>>\
+    \ && sizeof(Int) <= sizeof(std::uint64_t))\nclass IntervalCoverage {\n    using\
+    \ Count = std::uint64_t;\n    struct Node { Count cover = 0, peak = 0, length\
+    \ = 0; };\n    std::vector<Int> xs_;\n    std::vector<Node> tree_;\n    std::map<std::pair<std::size_t,std::size_t>,Count>\
+    \ intervals_;\n    Count size_ = 0;\n\n    std::size_t segments() const { return\
+    \ xs_.empty() ? 0 : xs_.size()-1; }\n    std::size_t id(Int x) const {\n     \
+    \   auto it = std::lower_bound(xs_.begin(),xs_.end(),x);\n        if (it == xs_.end()\
+    \ || *it != x) throw std::out_of_range(\"unregistered interval endpoint\");\n\
+    \        return it-xs_.begin();\n    }\n\n    void update(std::size_t i,std::size_t\
+    \ l,std::size_t r,std::size_t ql,std::size_t qr,bool add) {\n        auto& here\
+    \ = tree_[i];\n        if (ql <= l && r <= qr) {\n            if (add) ++here.cover;\
+    \ else --here.cover;\n        } else {\n            auto m = l+(r-l)/2;\n    \
+    \        if (ql < m) update(2*i,l,m,ql,qr,add);\n            if (m < qr) update(2*i+1,m,r,ql,qr,add);\n\
+    \        }\n        here.peak = here.cover;\n        if (r-l > 1) here.peak +=\
+    \ std::max(tree_[2*i].peak,tree_[2*i+1].peak);\n        here.length = here.cover\
+    \ ? Count(xs_[r])-Count(xs_[l]) : 0;\n        if (!here.cover && r-l > 1) here.length\
+    \ = tree_[2*i].length+tree_[2*i+1].length;\n    }\n\npublic:\n    explicit IntervalCoverage(std::vector<Int>\
+    \ endpoints) : xs_(std::move(endpoints)) {\n        std::sort(xs_.begin(),xs_.end());\n\
+    \        xs_.erase(std::unique(xs_.begin(),xs_.end()),xs_.end());\n        if\
+    \ (segments() > tree_.max_size()/4) throw std::length_error(\"too many intervals\"\
+    );\n        tree_.resize(segments() ? 4*segments() : 2);\n    }\n\n    Count size()\
     \ const { return size_; }\n    Count union_length() const { return tree_[1].length;\
     \ }\n    Count max_overlap() const { return tree_[1].peak; }\n\n    void insert(Int\
     \ l,Int r) {\n        if (r < l) throw std::invalid_argument(\"reversed interval\"\
@@ -100,7 +103,7 @@ data:
   path: daily/data-structure/IntervalCoverage.hpp
   requiredBy:
   - tests/daily_coverage_and_multisets.cpp
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/IntervalCoverage.hpp
@@ -127,4 +130,4 @@ $l>r$ は `std::invalid_argument`、非空区間の未登録端点は `std::out_
 
 ## 計算量
 
-入力境界数 $P$（重複込み）、異なる登録境界数 $C$、異なる現在の区間数 $I$ とする。構築 $O(1+P\log(P+1))$、非空更新 $O(1+\log(C+1)+\log(I+1))$、点照会 $O(1+\log(C+1))$、全体照会 $O(1)$、領域 $O(1+P+I)$。
+入力境界数 $P$（重複込み）、異なる登録境界数 $C$、異なる現在の区間数 $I$ とする。構築 $O(1+P\log(P+1))$、非空更新 $O(1+\log(C+1)+\log(I+1))$、点照会 $O(\log(C+2))$、全体照会 $O(1)$、領域 $O(P+I)$。

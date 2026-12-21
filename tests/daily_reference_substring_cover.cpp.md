@@ -5,7 +5,7 @@ data:
     path: daily/string/ReferenceSubstringCover.hpp
     title: "\u53C2\u7167\u6587\u5B57\u5217\u306E\u9023\u7D9A\u533A\u9593\u306B\u3088\
       \u308B\u6700\u5C0F\u5206\u5272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -16,7 +16,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/ReferenceSubstringCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ReferenceSubstringCover.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -94,8 +95,8 @@ data:
     \    check_pos(l); check_pos(r); check_pos(a); check_pos(b);\n        if(l>r ||\
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 7 \"daily/string/ReferenceSubstringCover.hpp\"\
-    \n#include <iterator>\n#include <optional>\n#line 13 \"daily/string/ReferenceSubstringCover.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/string/ReferenceSubstringCover.hpp\"\
+    \n#include <iterator>\n#include <optional>\n#line 14 \"daily/string/ReferenceSubstringCover.hpp\"\
     \n\nnamespace eez::daily {\n\nclass ReferenceSubstringCover {\n    struct Run\
     \ { std::size_t base,length,document; bool reversed; };\n    std::vector<std::uint16_t>\
     \ corpus_;\n    std::vector<Run> runs_;\n    std::vector<int> sa_;\n\npublic:\n\
@@ -212,7 +213,7 @@ data:
   isVerificationFile: false
   path: tests/daily_reference_substring_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_reference_substring_cover.cpp

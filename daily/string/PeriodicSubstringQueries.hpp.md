@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Runs.hpp
     title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
       \ Lyndon \u63A5\u982D\u8F9E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -22,19 +22,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PeriodicSubstringQueries.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#line 2 \"daily/string/Runs.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    - https://28q.github.io/eezCPLibrary/daily/string/PeriodicSubstringQueries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PeriodicSubstringQueries.hpp
+  bundledCode: "#line 2 \"daily/string/PeriodicSubstringQueries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PeriodicSubstringQueries.hpp.html\n\
+    \n#line 2 \"daily/string/Runs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Runs.hpp.html\n\
+    \n#line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -172,22 +173,23 @@ data:
     \        throw std::length_error(\"periodic substring index too large\");\n  \
     \  auto runs=enumerate_runs(text);\n    return periodic_substring_queries(int(text.size()),runs,queries);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include \"Runs.hpp\"\n\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Precondition: runs contains the true maximal runs of the sequence.\n\
-    // Returns a covering run of minimum period when [l,r) has at least two\n// repetitions'\
-    \ worth of characters (length >= 2*period).\ninline std::vector<std::optional<Run>>\
-    \ periodic_substring_queries(\n    int n,std::span<const Run> runs,std::span<const\
-    \ std::pair<int,int>> queries) {\n    if(n<0) throw std::invalid_argument(\"negative\
-    \ sequence size\");\n    std::vector<int> right;\n    right.reserve(runs.size());\n\
-    \    for(auto [p,l,r]:runs) {\n        if(l<0 || l>r || r>n || p<=0 || p>(r-l)/2)\n\
-    \            throw std::invalid_argument(\"invalid run structure\");\n       \
-    \ right.push_back(r);\n    }\n    for(auto [l,r]:queries) if(l<0 || l>r || r>n)\n\
-    \        throw std::out_of_range(\"invalid substring range\");\n    std::sort(right.begin(),right.end());\n\
-    \    right.erase(std::unique(right.begin(),right.end()),right.end());\n    std::vector<std::size_t>\
-    \ rs(runs.size()),qs(queries.size());\n    std::iota(rs.begin(),rs.end(),std::size_t{0});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PeriodicSubstringQueries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PeriodicSubstringQueries.hpp.html\n\
+    \n#include \"Runs.hpp\"\n\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Precondition: runs contains the true maximal runs\
+    \ of the sequence.\n// Returns a covering run of minimum period when [l,r) has\
+    \ at least two\n// repetitions' worth of characters (length >= 2*period).\ninline\
+    \ std::vector<std::optional<Run>> periodic_substring_queries(\n    int n,std::span<const\
+    \ Run> runs,std::span<const std::pair<int,int>> queries) {\n    if(n<0) throw\
+    \ std::invalid_argument(\"negative sequence size\");\n    std::vector<int> right;\n\
+    \    right.reserve(runs.size());\n    for(auto [p,l,r]:runs) {\n        if(l<0\
+    \ || l>r || r>n || p<=0 || p>(r-l)/2)\n            throw std::invalid_argument(\"\
+    invalid run structure\");\n        right.push_back(r);\n    }\n    for(auto [l,r]:queries)\
+    \ if(l<0 || l>r || r>n)\n        throw std::out_of_range(\"invalid substring range\"\
+    );\n    std::sort(right.begin(),right.end());\n    right.erase(std::unique(right.begin(),right.end()),right.end());\n\
+    \    std::vector<std::size_t> rs(runs.size()),qs(queries.size());\n    std::iota(rs.begin(),rs.end(),std::size_t{0});\n\
     \    std::iota(qs.begin(),qs.end(),std::size_t{0});\n    std::sort(rs.begin(),rs.end(),[&](auto\
     \ a,auto b){return runs[a].left<runs[b].left;});\n    std::sort(qs.begin(),qs.end(),[&](auto\
     \ a,auto b){return queries[a].first<queries[b].first;});\n    const auto none=runs.size();\n\
@@ -216,7 +218,7 @@ data:
   requiredBy:
   - tests/periodic_substring_queries_example.cpp
   - tests/periodic_substring_queries.cpp
-  timestamp: '2026-12-16 00:09:56+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PeriodicSubstringQueries.hpp
@@ -259,5 +261,5 @@ title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092
 参考: [Bannai et al., The Runs Theorem §5](https://arxiv.org/abs/1406.0263)。
 
 run 数 R、問い合わせ数 Q に対し、事前列挙版は
-時間 $O((R+Q+1)\log(R+Q+2))$、追加領域 $O(1+R+Q)$。
+時間 $O((R+Q+1)\log(R+Q+2))$、追加領域 $O(R+Q)$。
 文字列を直接渡す版には run の列挙時間と領域が別にかかります。

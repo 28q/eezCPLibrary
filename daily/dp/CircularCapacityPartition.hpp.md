@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/CircularCapacityPartition.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass CircularCapacityPartition {\n  \
-    \  std::size_t n_;\n    bool possible_=true;\n    std::vector<std::vector<std::size_t>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/CircularCapacityPartition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/CircularCapacityPartition.hpp
+  bundledCode: "#line 2 \"daily/dp/CircularCapacityPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/CircularCapacityPartition.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CircularCapacityPartition\
+    \ {\n    std::size_t n_;\n    bool possible_=true;\n    std::vector<std::vector<std::size_t>>\
     \ jump_;\n    void check(std::size_t start)const{\n        if(start>=n_)throw\
     \ std::out_of_range(\"circular partition start\");\n    }\npublic:\n    CircularCapacityPartition(std::span<const\
     \ std::uint64_t> a,std::uint64_t capacity):n_(a.size()){\n        if(n_>(std::numeric_limits<std::size_t>::max()-1)/2)\n\
@@ -42,14 +44,15 @@ data:
     \        for(auto curr=start;curr<end;){\n            const auto after=std::min(end,jump_[0][curr]);\n\
     \            ans.push_back(after-curr);curr=after;\n        }\n        return\
     \ ans;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass CircularCapacityPartition {\n    std::size_t n_;\n    bool possible_=true;\n\
-    \    std::vector<std::vector<std::size_t>> jump_;\n    void check(std::size_t\
-    \ start)const{\n        if(start>=n_)throw std::out_of_range(\"circular partition\
-    \ start\");\n    }\npublic:\n    CircularCapacityPartition(std::span<const std::uint64_t>\
-    \ a,std::uint64_t capacity):n_(a.size()){\n        if(n_>(std::numeric_limits<std::size_t>::max()-1)/2)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/CircularCapacityPartition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/CircularCapacityPartition.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CircularCapacityPartition\
+    \ {\n    std::size_t n_;\n    bool possible_=true;\n    std::vector<std::vector<std::size_t>>\
+    \ jump_;\n    void check(std::size_t start)const{\n        if(start>=n_)throw\
+    \ std::out_of_range(\"circular partition start\");\n    }\npublic:\n    CircularCapacityPartition(std::span<const\
+    \ std::uint64_t> a,std::uint64_t capacity):n_(a.size()){\n        if(n_>(std::numeric_limits<std::size_t>::max()-1)/2)\n\
     \            throw std::length_error(\"circular partition size\");\n        for(auto\
     \ x:a)if(x>capacity){possible_=false;return;}\n        if(!n_)return;\n      \
     \  const auto end=2*n_;\n        jump_.emplace_back(end+1,end);\n        std::uint64_t\
@@ -78,7 +81,7 @@ data:
   path: daily/dp/CircularCapacityPartition.hpp
   requiredBy:
   - tests/daily_cyclic_and_interval_dp.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/CircularCapacityPartition.hpp

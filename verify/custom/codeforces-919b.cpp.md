@@ -15,8 +15,9 @@ data:
     - https://codeforces.com/problemset/problem/919/B
   bundledCode: "#line 1 \"verify/custom/codeforces-919b.cpp\"\n// Local sample verifier\
     \ for https://codeforces.com/problemset/problem/919/B\n#line 2 \"daily/dp/DigitSumIndex.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <vector>\n#include <algorithm>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/DigitSumIndex.hpp.html\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
+    \ <vector>\n#include <algorithm>\n#include <stdexcept>\n\nnamespace eez::daily\
     \ {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
     \    const U upper_;\n    const unsigned base_,sum_;\n    std::vector<unsigned>\
     \ digits_;\n    std::vector<std::vector<U>> free_,tight_;\n\n    static U sat_add(U\
@@ -64,7 +65,7 @@ data:
   isVerificationFile: false
   path: verify/custom/codeforces-919b.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/codeforces-919b.cpp

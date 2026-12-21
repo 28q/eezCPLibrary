@@ -13,13 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/BlockedStaticFold.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
-    \ T,class Op>\nclass BlockedStaticFold {\n    using S=std::size_t;\n    std::vector<T>\
-    \ a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>> table_;\n    [[no_unique_address]]\
-    \ Op op_;\n    S width_;\n\npublic:\n    explicit BlockedStaticFold(std::vector<T>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/BlockedStaticFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BlockedStaticFold.hpp
+  bundledCode: "#line 2 \"daily/data-structure/BlockedStaticFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BlockedStaticFold.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\ntemplate<class T,class Op>\nclass BlockedStaticFold {\n    using S=std::size_t;\n\
+    \    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>> table_;\n\
+    \    [[no_unique_address]] Op op_;\n    S width_;\n\npublic:\n    explicit BlockedStaticFold(std::vector<T>\
     \ a,Op op,S block_size=32)\n        : a_(std::move(a)),pre_(a_),suf_(a_),op_(std::move(op)),width_(block_size)\
     \ {\n        if (!width_) throw std::invalid_argument(\"zero fold block size\"\
     );\n        for (S l=0;l<a_.size();) {\n            const S r=l+std::min(width_,a_.size()-l);\n\
@@ -41,12 +43,14 @@ data:
     \        if (i==j) return op_(op_(suf_[l],blocks_[i]),pre_[r]);\n        const\
     \ auto& row=table_[std::bit_width(i^j)-1];\n        return op_(op_(suf_[l],op_(row[i],row[j])),pre_[r]);\n\
     \    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\ntemplate<class T,class Op>\nclass BlockedStaticFold\
-    \ {\n    using S=std::size_t;\n    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>>\
-    \ table_;\n    [[no_unique_address]] Op op_;\n    S width_;\n\npublic:\n    explicit\
-    \ BlockedStaticFold(std::vector<T> a,Op op,S block_size=32)\n        : a_(std::move(a)),pre_(a_),suf_(a_),op_(std::move(op)),width_(block_size)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BlockedStaticFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/BlockedStaticFold.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\ntemplate<class T,class Op>\nclass BlockedStaticFold {\n    using S=std::size_t;\n\
+    \    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>> table_;\n\
+    \    [[no_unique_address]] Op op_;\n    S width_;\n\npublic:\n    explicit BlockedStaticFold(std::vector<T>\
+    \ a,Op op,S block_size=32)\n        : a_(std::move(a)),pre_(a_),suf_(a_),op_(std::move(op)),width_(block_size)\
     \ {\n        if (!width_) throw std::invalid_argument(\"zero fold block size\"\
     );\n        for (S l=0;l<a_.size();) {\n            const S r=l+std::min(width_,a_.size()-l);\n\
     \            for (S i=l+1;i<r;++i) pre_[i]=op_(pre_[i-1],a_[i]);\n           \
@@ -72,7 +76,7 @@ data:
   path: daily/data-structure/BlockedStaticFold.hpp
   requiredBy:
   - tests/blocked_static_fold.cpp
-  timestamp: '2026-12-16 04:13:22+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-ds/blocked_static_fold.test.cpp

@@ -13,31 +13,35 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass RollbackUnionFind {\n    struct Change { int a, b, size_a, size_b;\
-    \ };\n    std::vector<int> parent_;\n    std::vector<Change> history_;\n    int\
-    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
-    \ throw std::invalid_argument(\"negative rollback DSU size\");\n        return\
-    \ std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int n) : parent_(checked(n),\
-    \ -1), components_(n) {}\n    int leader(int v) const {\n        while (parent_.at(v)\
-    \ >= 0) v = parent_[v];\n        return v;\n    }\n    bool same(int a, int b)\
-    \ const { return leader(a) == leader(b); }\n    int size(int v) const { return\
-    \ -parent_[leader(v)]; }\n    int component_count() const noexcept { return components_;\
-    \ }\n\n    bool merge(int a, int b) {\n        a = leader(a); b = leader(b);\n\
-    \        if (a == b) return false;\n        if (parent_[a] > parent_[b]) std::swap(a,\
-    \ b);\n        history_.push_back({a, b, parent_[a], parent_[b]});\n        parent_[a]\
-    \ += parent_[b];\n        parent_[b] = a;\n        --components_;\n        return\
-    \ true;\n    }\n    std::size_t snapshot() const noexcept { return history_.size();\
-    \ }\n    bool undo() {\n        if (history_.empty()) return false;\n        const\
-    \ auto [a, b, pa, pb] = history_.back();\n        history_.pop_back();\n     \
-    \   parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n        return\
-    \ true;\n    }\n    void rollback(std::size_t token) {\n        if (token > snapshot())\
-    \ throw std::out_of_range(\"rollback DSU depth\");\n        while (snapshot()\
-    \ > token) undo();\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\
-    \n#include <limits>\n#include <span>\n#line 9 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BatchEdgeFailureQuery { int a,b; std::vector<std::size_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BatchEdgeFailureConnectivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BatchEdgeFailureConnectivity.hpp
+  bundledCode: "#line 2 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BatchEdgeFailureConnectivity.hpp.html\n\
+    #line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass RollbackUnionFind {\n    struct Change { int\
+    \ a, b, size_a, size_b; };\n    std::vector<int> parent_;\n    std::vector<Change>\
+    \ history_;\n    int components_;\n\n    static std::size_t checked(int n) {\n\
+    \        if (n < 0) throw std::invalid_argument(\"negative rollback DSU size\"\
+    );\n        return std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n    int leader(int v) const\
+    \ {\n        while (parent_.at(v) >= 0) v = parent_[v];\n        return v;\n \
+    \   }\n    bool same(int a, int b) const { return leader(a) == leader(b); }\n\
+    \    int size(int v) const { return -parent_[leader(v)]; }\n    int component_count()\
+    \ const noexcept { return components_; }\n\n    bool merge(int a, int b) {\n \
+    \       a = leader(a); b = leader(b);\n        if (a == b) return false;\n   \
+    \     if (parent_[a] > parent_[b]) std::swap(a, b);\n        history_.push_back({a,\
+    \ b, parent_[a], parent_[b]});\n        parent_[a] += parent_[b];\n        parent_[b]\
+    \ = a;\n        --components_;\n        return true;\n    }\n    std::size_t snapshot()\
+    \ const noexcept { return history_.size(); }\n    bool undo() {\n        if (history_.empty())\
+    \ return false;\n        const auto [a, b, pa, pb] = history_.back();\n      \
+    \  history_.pop_back();\n        parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n\
+    \        return true;\n    }\n    void rollback(std::size_t token) {\n       \
+    \ if (token > snapshot()) throw std::out_of_range(\"rollback DSU depth\");\n \
+    \       while (snapshot() > token) undo();\n    }\n};\n\n} // namespace eez::daily\n\
+    #line 5 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n#include <limits>\n\
+    #include <span>\n#line 10 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n\n\
+    namespace eez::daily {\n\nstruct BatchEdgeFailureQuery { int a,b; std::vector<std::size_t>\
     \ removed_edges; };\nstruct BatchEdgeFailureAnswer { bool connected; int components,size_a,size_b;\
     \ };\n\n// Each query starts from the original undirected graph.\ninline std::vector<BatchEdgeFailureAnswer>\
     \ batch_edge_failure_connectivity(\n    int n,std::span<const std::pair<int,int>>\
@@ -67,11 +71,13 @@ data:
     \ a=queries[i].a,b=queries[i].b;\n            result[i]={uf.same(a,b),uf.component_count(),uf.size(a),uf.size(b)};\n\
     \        }\n        uf.rollback(saved);\n    };\n    solve(solve,1);\n    return\
     \ result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/RollbackUnionFind.hpp\"\n#include\
-    \ <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BatchEdgeFailureQuery\
-    \ { int a,b; std::vector<std::size_t> removed_edges; };\nstruct BatchEdgeFailureAnswer\
-    \ { bool connected; int components,size_a,size_b; };\n\n// Each query starts from\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BatchEdgeFailureConnectivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BatchEdgeFailureConnectivity.hpp.html\n\
+    #include \"../data-structure/RollbackUnionFind.hpp\"\n#include <cstddef>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct BatchEdgeFailureQuery { int a,b;\
+    \ std::vector<std::size_t> removed_edges; };\nstruct BatchEdgeFailureAnswer {\
+    \ bool connected; int components,size_a,size_b; };\n\n// Each query starts from\
     \ the original undirected graph.\ninline std::vector<BatchEdgeFailureAnswer> batch_edge_failure_connectivity(\n\
     \    int n,std::span<const std::pair<int,int>> edges,std::span<const BatchEdgeFailureQuery>\
     \ queries) {\n    using Size=std::size_t;\n    if (n<0) throw std::invalid_argument(\"\
@@ -106,7 +112,7 @@ data:
   path: daily/graph/BatchEdgeFailureConnectivity.hpp
   requiredBy:
   - tests/daily_graph_resilience_and_cover.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BatchEdgeFailureConnectivity.hpp
@@ -132,7 +138,7 @@ title: "\u8907\u6570\u8FBA\u3092\u540C\u6642\u306B\u9664\u3044\u305F\u9023\u7D50
 
 頂点数 $N$、辺数 $M$、質問数 $Q$、除去リストの総長 $R$、各照会内の重複を除いた総長 $D$ とする。
 $Q\geq 1$ の時間は $O(N+M+Q+R+(M+Q+D\log(Q+2))\log(N+2))$、領域は $O(N+M+Q+D\log(Q+2))$。
-$Q=0$ なら入力辺の検査だけを行い、時間 $O(M+1)$、追加領域 $O(1)$。一度も消されない辺を先に併合し、残りの有効質問区間をセグメント木に載せて巻き戻し Union–Find を使う。
+$Q=0$ なら入力辺の検査だけを行い、時間 $O(M)$、追加領域 $O(1)$。この検査は辺がなければ定数時間。一度も消されない辺を先に併合し、残りの有効質問区間をセグメント木に載せて巻き戻し Union–Find を使う。
 
 ```cpp
 #include "daily/graph/BatchEdgeFailureConnectivity.hpp"

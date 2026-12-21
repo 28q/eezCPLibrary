@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -21,19 +21,19 @@ data:
     path: daily/data-structure/ProgressionFenwick.hpp
     title: "\u7B49\u5DEE\u6570\u5217\u306E\u533A\u9593\u52A0\u7B97\u3068\u533A\u9593\
       \u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SparseAffineRangeSum.hpp
     title: "\u5DE8\u5927\u306A\u914D\u5217\u3078\u306E\u533A\u9593\u30A2\u30D5\u30A3\
       \u30F3\u5199\u50CF\u3068\u533A\u9593\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -43,64 +43,65 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
-    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
-    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
-    \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
-    \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
-    \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
-    \ tree_.size(); }\n    void add(size_type i, const T& value) {\n        if (i\
-    \ >= size()) throw std::out_of_range(\"Fenwick index\");\n        for (++i;;)\
-    \ {\n            tree_[i - 1] += value;\n            const auto step = lowbit(i);\n\
-    \            if (step > size() - i) break;\n            i += step;\n        }\n\
-    \    }\n    T prefix_sum(size_type r) const {\n        if (r > size()) throw std::out_of_range(\"\
-    Fenwick prefix\");\n        T result{};\n        for (; r; r -= lowbit(r)) result\
-    \ += tree_[r - 1];\n        return result;\n    }\n    T sum(size_type l, size_type\
-    \ r) const {\n        if (l > r) throw std::out_of_range(\"Fenwick range\");\n\
-    \        return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i)\
-    \ const {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
-    );\n        return sum(i, i + 1);\n    }\n    void set(size_type i, const T& value)\
-    \ { add(i, value - get(i)); }\n\n    // First i with prefix_sum(i+1) >= target;\
-    \ size() if none.\n    // Point values must all be nonnegative and prefix sums\
-    \ must not overflow.\n    size_type lower_bound(const T& target) const {\n   \
-    \     if (!(T{} < target)) return 0;\n        size_type i = 0;\n        T sum{};\n\
-    \        for (auto step = std::bit_floor(size()); step; step >>= 1) {\n      \
-    \      if (step > size() - i) continue;\n            T next = sum + tree_[i +\
-    \ step - 1];\n            if (next < target) {\n                i += step;\n \
-    \               sum = std::move(next);\n            }\n        }\n        return\
-    \ i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree {\n    static std::vector<T>\
-    \ differences(const std::vector<T>& a, bool weighted) {\n        std::vector<T>\
-    \ d = a;\n        for (std::size_t i = a.size(); i > 1; --i) d[i - 1] = a[i -\
-    \ 1] - a[i - 2];\n        if (weighted)\n            for (std::size_t i = 0; i\
-    \ < d.size(); ++i) d[i] = d[i] * T(i);\n        return d;\n    }\n    FenwickTree<T>\
-    \ diff_, weighted_;\n    void endpoint(std::size_t i, const T& value) {\n    \
-    \    if (i == size()) return;\n        diff_.add(i, value);\n        weighted_.add(i,\
-    \ value * T(i));\n    }\n\npublic:\n    using size_type = std::size_t;\n    explicit\
-    \ RangeFenwickTree(size_type n) : diff_(n), weighted_(n) {}\n    explicit RangeFenwickTree(const\
-    \ std::vector<T>& a)\n        : diff_(differences(a, false)), weighted_(differences(a,\
-    \ true)) {}\n    size_type size() const noexcept { return diff_.size(); }\n  \
-    \  void add(size_type l, size_type r, const T& value) {\n        if (l > r ||\
-    \ r > size()) throw std::out_of_range(\"RangeFenwick range\");\n        if (l\
-    \ == r) return;\n        endpoint(l, value);\n        if (r != size()) endpoint(r,\
-    \ T{} - value);\n    }\n    T prefix_sum(size_type r) const { return diff_.prefix_sum(r)\
-    \ * T(r) - weighted_.prefix_sum(r); }\n    T sum(size_type l, size_type r) const\
-    \ {\n        if (l > r) throw std::out_of_range(\"RangeFenwick range\");\n   \
-    \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
-    \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
-    \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 3 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include <algorithm>\n\
-    #line 5 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <span>\n#line 10 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\
-    \n#include <type_traits>\n#line 12 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\
-    \n#include <variant>\n#line 14 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct RangeKthQuery {std::size_t l,r,k;};\ntemplate<class\
-    \ T> struct RangeKthSet {std::size_t position;T key;};\ntemplate<class T> using\
-    \ RangeKthOperation=std::variant<RangeKthSet<T>,RangeKthQuery>;\n\ntemplate<class\
-    \ T,class Less=std::less<T>>\nstd::vector<T> offline_dynamic_range_kth(const std::vector<T>&\
-    \ initial,\n        std::span<const RangeKthOperation<std::type_identity_t<T>>>\
+  bundledCode: "#line 2 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineDynamicRangeKth.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree\
+    \ {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t n) {\
+    \ return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
+    \    explicit FenwickTree(size_type n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T>\
+    \ values) : tree_(std::move(values)) {\n        for (size_type i = 1; i <= size();\
+    \ ++i) {\n            const auto step = lowbit(i);\n            if (step <= size()\
+    \ - i) tree_[i + step - 1] += tree_[i - 1];\n        }\n    }\n    size_type size()\
+    \ const noexcept { return tree_.size(); }\n    void add(size_type i, const T&\
+    \ value) {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
+    );\n        for (++i;;) {\n            tree_[i - 1] += value;\n            const\
+    \ auto step = lowbit(i);\n            if (step > size() - i) break;\n        \
+    \    i += step;\n        }\n    }\n    T prefix_sum(size_type r) const {\n   \
+    \     if (r > size()) throw std::out_of_range(\"Fenwick prefix\");\n        T\
+    \ result{};\n        for (; r; r -= lowbit(r)) result += tree_[r - 1];\n     \
+    \   return result;\n    }\n    T sum(size_type l, size_type r) const {\n     \
+    \   if (l > r) throw std::out_of_range(\"Fenwick range\");\n        return prefix_sum(r)\
+    \ - prefix_sum(l);\n    }\n    T get(size_type i) const {\n        if (i >= size())\
+    \ throw std::out_of_range(\"Fenwick index\");\n        return sum(i, i + 1);\n\
+    \    }\n    void set(size_type i, const T& value) { add(i, value - get(i)); }\n\
+    \n    // First i with prefix_sum(i+1) >= target; size() if none.\n    // Point\
+    \ values must all be nonnegative and prefix sums must not overflow.\n    size_type\
+    \ lower_bound(const T& target) const {\n        if (!(T{} < target)) return 0;\n\
+    \        size_type i = 0;\n        T sum{};\n        for (auto step = std::bit_floor(size());\
+    \ step; step >>= 1) {\n            if (step > size() - i) continue;\n        \
+    \    T next = sum + tree_[i + step - 1];\n            if (next < target) {\n \
+    \               i += step;\n                sum = std::move(next);\n         \
+    \   }\n        }\n        return i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree\
+    \ {\n    static std::vector<T> differences(const std::vector<T>& a, bool weighted)\
+    \ {\n        std::vector<T> d = a;\n        for (std::size_t i = a.size(); i >\
+    \ 1; --i) d[i - 1] = a[i - 1] - a[i - 2];\n        if (weighted)\n           \
+    \ for (std::size_t i = 0; i < d.size(); ++i) d[i] = d[i] * T(i);\n        return\
+    \ d;\n    }\n    FenwickTree<T> diff_, weighted_;\n    void endpoint(std::size_t\
+    \ i, const T& value) {\n        if (i == size()) return;\n        diff_.add(i,\
+    \ value);\n        weighted_.add(i, value * T(i));\n    }\n\npublic:\n    using\
+    \ size_type = std::size_t;\n    explicit RangeFenwickTree(size_type n) : diff_(n),\
+    \ weighted_(n) {}\n    explicit RangeFenwickTree(const std::vector<T>& a)\n  \
+    \      : diff_(differences(a, false)), weighted_(differences(a, true)) {}\n  \
+    \  size_type size() const noexcept { return diff_.size(); }\n    void add(size_type\
+    \ l, size_type r, const T& value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        if (l == r) return;\n        endpoint(l, value);\n\
+    \        if (r != size()) endpoint(r, T{} - value);\n    }\n    T prefix_sum(size_type\
+    \ r) const { return diff_.prefix_sum(r) * T(r) - weighted_.prefix_sum(r); }\n\
+    \    T sum(size_type l, size_type r) const {\n        if (l > r) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        return prefix_sum(r) - prefix_sum(l);\n    }\n\
+    \    T get(size_type i) const {\n        if (i >= size()) throw std::out_of_range(\"\
+    RangeFenwick index\");\n        return sum(i, i + 1);\n    }\n};\n\n} // namespace\
+    \ eez::daily\n#line 4 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include\
+    \ <algorithm>\n#line 6 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include\
+    \ <cstdint>\n#include <functional>\n#include <limits>\n#include <span>\n#line\
+    \ 11 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include <type_traits>\n\
+    #line 13 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n#include <variant>\n\
+    #line 15 \"daily/data-structure/OfflineDynamicRangeKth.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct RangeKthQuery {std::size_t l,r,k;};\ntemplate<class T> struct RangeKthSet\
+    \ {std::size_t position;T key;};\ntemplate<class T> using RangeKthOperation=std::variant<RangeKthSet<T>,RangeKthQuery>;\n\
+    \ntemplate<class T,class Less=std::less<T>>\nstd::vector<T> offline_dynamic_range_kth(const\
+    \ std::vector<T>& initial,\n        std::span<const RangeKthOperation<std::type_identity_t<T>>>\
     \ operations, Less less={}) {\n    using S=std::size_t;\n    using I=std::int64_t;\n\
     \    struct Event {S left,right,k,id;int delta;}; // delta != 0: position, key,\
     \ _, _\n    if(initial.size()>static_cast<S>(std::numeric_limits<I>::max()))\n\
@@ -132,17 +133,20 @@ data:
     \        self(self,l,m,std::move(low),count_left);\n        self(self,m,r,std::move(high),query_count-count_left);\n\
     \    };\n    go(go,0,keys.size(),std::move(events),answers.size());\n    std::vector<T>\
     \ result;result.reserve(answers.size());\n    for(auto i:answers)result.push_back(keys[i]);\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\
-    \n\nnamespace eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t\
-    \ leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
-    \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
-    \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
-    \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
-    \    S identity_;\n    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\
-    \n    void pull(I k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n   \
-    \ void check(I l, I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"\
-    segment tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op\
-    \ op)\n        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/OfflineRangeMex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineRangeMex.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace\
+    \ segment_tree_detail {\ninline std::size_t leaves(std::size_t n) {\n    constexpr\
+    \ auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max() / 2);\n\
+    \    if (n > limit) throw std::length_error(\"segment tree size\");\n    return\
+    \ std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S, class Op>\n\
+    class SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n\
+    \    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\n    void pull(I\
+    \ k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n    void check(I l,\
+    \ I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"segment\
+    \ tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op op)\n\
+    \        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
     \          op_(std::move(op)), tree_(2 * base_, identity_) {}\n    SegmentTree(std::vector<S>\
     \ a, S identity, Op op)\n        : SegmentTree(a.size(), std::move(identity),\
     \ std::move(op)) {\n        for (I i = 0; i < n_; ++i) tree_[base_ + i] = std::move(a[i]);\n\
@@ -176,9 +180,9 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 4 \"daily/data-structure/OfflineRangeMex.hpp\"\
-    \n#include <concepts>\n#line 8 \"daily/data-structure/OfflineRangeMex.hpp\"\n\
-    #include <numeric>\n#line 13 \"daily/data-structure/OfflineRangeMex.hpp\"\n\n\
+    } // namespace eez::daily\n#line 5 \"daily/data-structure/OfflineRangeMex.hpp\"\
+    \n#include <concepts>\n#line 9 \"daily/data-structure/OfflineRangeMex.hpp\"\n\
+    #include <numeric>\n#line 14 \"daily/data-structure/OfflineRangeMex.hpp\"\n\n\
     namespace eez::daily {\n\ntemplate<std::integral T>\nstd::vector<std::size_t>\
     \ offline_range_mex(const std::vector<T>& a,\n    std::span<const std::pair<std::size_t,std::size_t>>\
     \ queries) {\n    using S=std::size_t;\n    if(a.size()==std::numeric_limits<S>::max())throw\
@@ -192,14 +196,15 @@ data:
     \ if(x<0)continue;\n            const auto u=static_cast<std::uintmax_t>(x);\n\
     \            if(u<=a.size())tree.set(static_cast<S>(u),right);\n        }\n  \
     \      answer[q]=tree.max_right(0,[&](S last){return last>l;});\n    }\n    return\
-    \ answer;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/data-structure/PersistentRankedMultiset.hpp\"\
-    \n#include <optional>\n#line 11 \"daily/data-structure/PersistentRankedMultiset.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Key,class Less=std::less<Key>>\n\
-    class PersistentRankedMultiset {\n    using S=std::size_t;\n    using I=std::uint32_t;\n\
-    \    using U=std::uint64_t;\n    struct Node{U count=0;I left=0,right=0;};\n \
-    \   std::vector<Key> keys_;\n    std::vector<Node> nodes_{Node{}};\n    std::vector<I>\
-    \ roots_{0};\n    [[no_unique_address]] Less less_;\n\n    S rank(const Key& key)const{return\
-    \ static_cast<S>(std::lower_bound(keys_.begin(),keys_.end(),key,less_)-keys_.begin());}\n\
+    \ answer;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/PersistentRankedMultiset.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRankedMultiset.hpp.html\n\
+    #line 8 \"daily/data-structure/PersistentRankedMultiset.hpp\"\n#include <optional>\n\
+    #line 12 \"daily/data-structure/PersistentRankedMultiset.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Key,class Less=std::less<Key>>\nclass PersistentRankedMultiset\
+    \ {\n    using S=std::size_t;\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
+    \    struct Node{U count=0;I left=0,right=0;};\n    std::vector<Key> keys_;\n\
+    \    std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n    [[no_unique_address]]\
+    \ Less less_;\n\n    S rank(const Key& key)const{return static_cast<S>(std::lower_bound(keys_.begin(),keys_.end(),key,less_)-keys_.begin());}\n\
     \    bool registered(S i,const Key& key)const{return i<keys_.size()&&!less_(key,keys_[i]);}\n\
     \    I save(Node a){\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
     \ std::length_error(\"PersistentRankedMultiset nodes\");\n        nodes_.push_back(a);return\
@@ -235,7 +240,8 @@ data:
     \ std::nullopt;\n        S l=0,r=keys_.size();\n        while(r-l>1){\n      \
     \      S m=l+(r-l)/2;auto x=nodes_[p].left;U c=nodes_[x].count;\n            if(k<c){p=x;r=m;}else{k-=c;p=nodes_[p].right;l=m;}\n\
     \        }\n        return keys_[l];\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 5 \"daily/data-structure/ProgressionFenwick.hpp\"\n\nnamespace eez::daily\
+    #line 2 \"daily/data-structure/ProgressionFenwick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/ProgressionFenwick.hpp.html\n\
+    #line 6 \"daily/data-structure/ProgressionFenwick.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// T is a commutative ring; T(i) represents i times the multiplicative\
     \ identity.\ntemplate<class T>\nclass ProgressionFenwick {\n    using S=std::size_t;\n\
     \    FenwickTree<T> quadratic_,linear_,constant_;\n    static T choose2(S x){\n\
@@ -252,7 +258,8 @@ data:
     ProgressionFenwick range\");\n        return prefix_sum(r)-prefix_sum(l);\n  \
     \  }\n    T get(S i) const{\n        if(i>=size())throw std::out_of_range(\"ProgressionFenwick\
     \ point\");\n        return sum(i,i+1);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 9 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n\nnamespace eez::daily\
+    #line 2 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseAffineRangeSum.hpp.html\n\
+    #line 10 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// The implicit array starts with a single uniform value.\ntemplate<class\
     \ T>\nclass SparseAffineRangeSum {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
     \    struct Affine {T a,b;};\n    using Tag=std::optional<Affine>;\n    struct\
@@ -289,8 +296,9 @@ data:
     \    }\n    T sum(U l,U r)const{\n        check(l,r);\n        return l==r?T{}:read(root_,0,n_,l,r,std::nullopt,initial_);\n\
     \    }\n    T get(U i)const{\n        if(i>=n_)throw std::out_of_range(\"SparseAffineRangeSum\
     \ point\");\n        return sum(i,i+1);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -302,9 +310,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/math/ModInt.hpp\"\
-    \n#include <istream>\n#include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/math/ModInt.hpp\"\
+    \n#include <istream>\n#include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
     \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
     \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
     \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
@@ -490,7 +498,7 @@ data:
   isVerificationFile: false
   path: tests/daily_temporal_rank_ranges.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_temporal_rank_ranges.cpp

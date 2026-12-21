@@ -11,22 +11,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/SmallTerminalTJoin.hpp\"\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TJoinEdge { int\
-    \ u,v; std::int64_t weight; };\nstruct TJoinResult { std::int64_t weight; std::vector<std::size_t>\
-    \ edges; };\n\n// The odd-degree vertices of the returned edge subset are exactly\
-    \ terminals.\ninline std::optional<TJoinResult> minimum_small_terminal_t_join(\n\
-    \    int n,std::span<const TJoinEdge> edges,std::span<const int> terminals) {\n\
-    \    using U=std::uint64_t;\n    using Id=std::size_t;\n    using Mask=std::uint32_t;\n\
-    \    constexpr U inf=std::numeric_limits<U>::max();\n    constexpr U max_cost=std::numeric_limits<std::int64_t>::max();\n\
-    \    if(n<0) throw std::invalid_argument(\"negative T-join vertex count\");\n\
-    \    if(terminals.size()>22) throw std::length_error(\"at most 22 T-join terminals\"\
-    );\n    auto check=[&](int v) {\n        if(v<0 || v>=n) throw std::out_of_range(\"\
-    T-join vertex\");\n    };\n    std::vector<bool> marked(n);\n    for(int v:terminals)\
-    \ {\n        check(v);\n        if(marked[v]) throw std::invalid_argument(\"duplicate\
-    \ T-join terminal\");\n        marked[v]=true;\n    }\n    U total=0;\n    std::vector<std::vector<Id>>\
+  bundledCode: "#line 2 \"daily/graph/SmallTerminalTJoin.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalTJoin.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct TJoinEdge { int u,v; std::int64_t weight; };\nstruct TJoinResult { std::int64_t\
+    \ weight; std::vector<std::size_t> edges; };\n\n// The odd-degree vertices of\
+    \ the returned edge subset are exactly terminals.\ninline std::optional<TJoinResult>\
+    \ minimum_small_terminal_t_join(\n    int n,std::span<const TJoinEdge> edges,std::span<const\
+    \ int> terminals) {\n    using U=std::uint64_t;\n    using Id=std::size_t;\n \
+    \   using Mask=std::uint32_t;\n    constexpr U inf=std::numeric_limits<U>::max();\n\
+    \    constexpr U max_cost=std::numeric_limits<std::int64_t>::max();\n    if(n<0)\
+    \ throw std::invalid_argument(\"negative T-join vertex count\");\n    if(terminals.size()>22)\
+    \ throw std::length_error(\"at most 22 T-join terminals\");\n    auto check=[&](int\
+    \ v) {\n        if(v<0 || v>=n) throw std::out_of_range(\"T-join vertex\");\n\
+    \    };\n    std::vector<bool> marked(n);\n    for(int v:terminals) {\n      \
+    \  check(v);\n        if(marked[v]) throw std::invalid_argument(\"duplicate T-join\
+    \ terminal\");\n        marked[v]=true;\n    }\n    U total=0;\n    std::vector<std::vector<Id>>\
     \ adj(n);\n    for(Id i=0;i<edges.size();++i) {\n        auto [u,v,w]=edges[i];check(u);check(v);\n\
     \        if(w<0) throw std::invalid_argument(\"negative T-join weight\");\n  \
     \      if(U(w)>max_cost-total) throw std::overflow_error(\"T-join input weight\
@@ -123,7 +124,7 @@ data:
   isVerificationFile: false
   path: tests/daily_small_terminal_t_join.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_small_terminal_t_join.cpp

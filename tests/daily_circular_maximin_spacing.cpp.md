@@ -12,19 +12,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/CircularMaximinSpacing.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass CircularMaximinSpacing {\npublic:\n    using\
-    \ U=std::uint64_t;\n    struct Result { U gap; std::vector<std::size_t> indices;\
-    \ };\nprivate:\n    using Z=std::size_t;\n    U circumference_;\n    std::vector<std::pair<U,Z>>\
-    \ order_;\n\n    // i<j<=i+n, i,j in the doubled index space, without doubling\
-    \ coordinates.\n    U distance(Z i,Z j) const {\n        const auto n=order_.size();\n\
-    \        const auto a=order_[i%n].first,b=order_[j%n].first;\n        return i/n==j/n?b-a:(circumference_-a)+b;\n\
-    \    }\n    std::vector<Z> successors(U gap) const {\n        const auto n=order_.size(),m=2*n;\n\
-    \        std::vector<Z> next(m,m);\n        for (Z i=0,j=0;i<m;++i) {\n      \
-    \      j=std::max(j,i+1);\n            while (j<m && j-i<n && distance(i,j)<gap)\
-    \ ++j;\n            next[i]=j;\n        }\n        return next;\n    }\n    std::optional<Z>\
+  bundledCode: "#line 2 \"daily/geometry/CircularMaximinSpacing.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircularMaximinSpacing.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass CircularMaximinSpacing {\n\
+    public:\n    using U=std::uint64_t;\n    struct Result { U gap; std::vector<std::size_t>\
+    \ indices; };\nprivate:\n    using Z=std::size_t;\n    U circumference_;\n   \
+    \ std::vector<std::pair<U,Z>> order_;\n\n    // i<j<=i+n, i,j in the doubled index\
+    \ space, without doubling coordinates.\n    U distance(Z i,Z j) const {\n    \
+    \    const auto n=order_.size();\n        const auto a=order_[i%n].first,b=order_[j%n].first;\n\
+    \        return i/n==j/n?b-a:(circumference_-a)+b;\n    }\n    std::vector<Z>\
+    \ successors(U gap) const {\n        const auto n=order_.size(),m=2*n;\n     \
+    \   std::vector<Z> next(m,m);\n        for (Z i=0,j=0;i<m;++i) {\n           \
+    \ j=std::max(j,i+1);\n            while (j<m && j-i<n && distance(i,j)<gap) ++j;\n\
+    \            next[i]=j;\n        }\n        return next;\n    }\n    std::optional<Z>\
     \ feasible(const std::vector<Z>& next,Z k,U gap) const {\n        const auto n=order_.size(),m=next.size();\n\
     \        std::vector<Z> first(m+1,m),sibling(m,m);\n        for (Z i=0;i<m;++i)\
     \ {\n            sibling[i]=first[next[i]];\n            first[next[i]]=i;\n \
@@ -115,7 +116,7 @@ data:
   isVerificationFile: false
   path: tests/daily_circular_maximin_spacing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_circular_maximin_spacing.cpp

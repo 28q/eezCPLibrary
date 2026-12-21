@@ -1,28 +1,28 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/DistinctSubstringIndex.hpp
     title: "\u7570\u306A\u308B\u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u30FB\
       \u8F9E\u66F8\u9806\u9806\u4F4D"
   - icon: ':warning:'
     path: daily/string/LZFactorization.hpp
     title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Manacher.hpp
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/MultiStringCommonSubstring.hpp
     title: "K \u672C\u4EE5\u4E0A\u306E\u6587\u5B57\u5217\u306B\u5171\u901A\u3059\u308B\
       \u6700\u9577\u90E8\u5206\u6587\u5B57\u5217"
   - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -37,17 +37,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DistinctSubstringIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+  bundledCode: "#line 2 \"daily/string/DistinctSubstringIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DistinctSubstringIndex.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -150,11 +150,11 @@ data:
     \        int sum = 0;\n        for (int i = 1; i <= size(); ++i) {\n         \
     \   sum += delta[i];\n            counts[i] = static_cast<std::uint64_t>(sum);\n\
     \        }\n        return counts;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 2 \"daily/string/LZFactorization.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning O(1) static\
-    \ arg-extremum with stable ties.\n\n#line 7 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <functional>\n#line 12 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <type_traits>\n#line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \ 2 \"daily/string/LZFactorization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LZFactorization.hpp.html\n\
+    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#line 8 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <functional>\n#line 13 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <type_traits>\n#line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nenum class ExtremumTie { earliest, latest };\n\n\
     template<class T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
     class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
@@ -240,7 +240,7 @@ data:
     \      auto [source, length] = previous(p, allow_overlap);\n            if (!length)\
     \ length = 1;\n            out.push_back({p, length, source});\n            p\
     \ += length;\n        }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/MultiStringCommonSubstring.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/string/MultiStringCommonSubstring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MultiStringCommonSubstring.hpp.html\n\
     #line 5 \"daily/string/MultiStringCommonSubstring.hpp\"\n#include <deque>\n#line\
     \ 11 \"daily/string/MultiStringCommonSubstring.hpp\"\n\nnamespace eez::daily {\n\
     \nstruct SharedSubstring {\n    int word = 0, start = 0, length = 0;\n};\n\n//\
@@ -274,8 +274,8 @@ data:
     \ = {id, p - starts[id], len};\n            }\n            if (--seen[owner[sa[l++]]]\
     \ == 0) --present;\n            if (!minima.empty() && minima.front() < l) minima.pop_front();\n\
     \        }\n    }\n    return best;\n}\n\n} // namespace eez::daily\n#line 2 \"\
-    daily/string/PalindromeRangeIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/Manacher.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/string/PalindromeRangeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeIndex.hpp.html\n\
+    #line 2 \"daily/string/Manacher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n\
     #line 4 \"daily/string/Manacher.hpp\"\n#include <cassert>\n#line 8 \"daily/string/Manacher.hpp\"\
     \n\nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t> odd_,\
     \ even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
@@ -324,9 +324,10 @@ data:
     \ {\n        const auto a = longest_odd(l, r), b = longest_even(l, r);\n     \
     \   return a.second - a.first >= b.second - b.first ? a : b;\n    }\n};\n\n} //\
     \ namespace eez::daily\n#line 2 \"daily/string/UniqueSubstringIndex.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 14 \"daily/string/UniqueSubstringIndex.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass UniqueSubstringIndex {\n    int n_;\n    std::vector<int>\
-    \ ends_;\n    RangeExtremumIndex<int> shortest_;\n\n    explicit UniqueSubstringIndex(const\
+    \ https://28q.github.io/eezCPLibrary/daily/string/UniqueSubstringIndex.hpp.html\n\
+    #line 14 \"daily/string/UniqueSubstringIndex.hpp\"\n\nnamespace eez::daily {\n\
+    \nclass UniqueSubstringIndex {\n    int n_;\n    std::vector<int> ends_;\n   \
+    \ RangeExtremumIndex<int> shortest_;\n\n    explicit UniqueSubstringIndex(const\
     \ SuffixIndex& index) : n_(index.size()) {\n        const auto adj = index.adjacent_lcp();\n\
     \        std::vector<int> lengths;\n        for (int i = 0; i < n_; ++i) {\n \
     \           const auto r = index.rank(i);\n            const auto len = 1 + std::max(r\
@@ -555,7 +556,7 @@ data:
   isVerificationFile: false
   path: tests/daily_substring_queries.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_substring_queries.cpp

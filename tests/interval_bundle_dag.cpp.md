@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/IntervalBundleDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/IntervalBundleDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/IntervalBundleDAG.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <map>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\n// Vertices 0..n-1, fixed arc i->i+1 of weight skip,\
@@ -194,7 +194,7 @@ data:
   isVerificationFile: false
   path: tests/interval_bundle_dag.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:33:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/interval_bundle_dag.cpp

@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/UndirectedShortestCycles.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct UndirectedCycleEdge { int u,v; std::uint64_t weight; };\nstruct\
-    \ MinimumUndirectedCycle {\n    std::uint64_t weight;\n    std::vector<int> vertices;\
-    \ // Starts and ends at the requested vertex.\n    std::vector<std::size_t> edge_ids;\n\
-    };\n\nclass UndirectedShortestCycles {\n    using W = std::uint64_t;\n    using\
-    \ Id = std::size_t;\n    using Label = std::tuple<W,Id,Id>; // distance, edge\
-    \ count, first incident edge ID\n    std::vector<UndirectedCycleEdge> edges;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/UndirectedShortestCycles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UndirectedShortestCycles.hpp
+  bundledCode: "#line 2 \"daily/graph/UndirectedShortestCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/UndirectedShortestCycles.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct UndirectedCycleEdge { int u,v; std::uint64_t weight;\
+    \ };\nstruct MinimumUndirectedCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+    \ vertices; // Starts and ends at the requested vertex.\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass UndirectedShortestCycles {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    using Label = std::tuple<W,Id,Id>; // distance,\
+    \ edge count, first incident edge ID\n    std::vector<UndirectedCycleEdge> edges;\n\
     \    std::vector<std::vector<Id>> graph;\n\n    static std::size_t checked(int\
     \ n) {\n        if (n < 0) throw std::invalid_argument(\"negative undirected shortest\
     \ cycle graph size\");\n        return n;\n    }\n    void check(int v) const\
@@ -68,24 +70,25 @@ data:
     \          const Id e = pred[b];\n            result.edge_ids.push_back(e); b\
     \ = other(e,b);\n        }\n        for (Id e : result.edge_ids) result.vertices.push_back(other(e,result.vertices.back()));\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct UndirectedCycleEdge { int\
-    \ u,v; std::uint64_t weight; };\nstruct MinimumUndirectedCycle {\n    std::uint64_t\
-    \ weight;\n    std::vector<int> vertices; // Starts and ends at the requested\
-    \ vertex.\n    std::vector<std::size_t> edge_ids;\n};\n\nclass UndirectedShortestCycles\
-    \ {\n    using W = std::uint64_t;\n    using Id = std::size_t;\n    using Label\
-    \ = std::tuple<W,Id,Id>; // distance, edge count, first incident edge ID\n   \
-    \ std::vector<UndirectedCycleEdge> edges;\n    std::vector<std::vector<Id>> graph;\n\
-    \n    static std::size_t checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative undirected shortest cycle graph size\");\n        return n;\n    }\n\
-    \    void check(int v) const {\n        if (v < 0 || static_cast<Id>(v) >= graph.size())\
-    \ throw std::out_of_range(\"cycle vertex\");\n    }\n    int other(Id e,int v)\
-    \ const {\n        const auto a = edges[e];\n        return v == a.u ? a.v : a.u;\n\
-    \    }\n\npublic:\n    UndirectedShortestCycles(int n,std::span<const UndirectedCycleEdge>\
-    \ input)\n        : edges(input.begin(),input.end()),graph(checked(n)) {\n   \
-    \     for (Id e = 0; e < edges.size(); ++e) {\n            const auto [u,v,w]\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UndirectedShortestCycles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/UndirectedShortestCycles.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct UndirectedCycleEdge { int u,v; std::uint64_t weight;\
+    \ };\nstruct MinimumUndirectedCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+    \ vertices; // Starts and ends at the requested vertex.\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass UndirectedShortestCycles {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    using Label = std::tuple<W,Id,Id>; // distance,\
+    \ edge count, first incident edge ID\n    std::vector<UndirectedCycleEdge> edges;\n\
+    \    std::vector<std::vector<Id>> graph;\n\n    static std::size_t checked(int\
+    \ n) {\n        if (n < 0) throw std::invalid_argument(\"negative undirected shortest\
+    \ cycle graph size\");\n        return n;\n    }\n    void check(int v) const\
+    \ {\n        if (v < 0 || static_cast<Id>(v) >= graph.size()) throw std::out_of_range(\"\
+    cycle vertex\");\n    }\n    int other(Id e,int v) const {\n        const auto\
+    \ a = edges[e];\n        return v == a.u ? a.v : a.u;\n    }\n\npublic:\n    UndirectedShortestCycles(int\
+    \ n,std::span<const UndirectedCycleEdge> input)\n        : edges(input.begin(),input.end()),graph(checked(n))\
+    \ {\n        for (Id e = 0; e < edges.size(); ++e) {\n            const auto [u,v,w]\
     \ = edges[e];\n            check(u); check(v);\n            graph[u].push_back(e);\n\
     \            if (u != v) graph[v].push_back(e);\n        }\n    }\n\n    std::optional<MinimumUndirectedCycle>\
     \ through(int source) const {\n        check(source);\n        constexpr W max\
@@ -130,7 +133,7 @@ data:
   path: daily/graph/UndirectedShortestCycles.hpp
   requiredBy:
   - tests/daily_undirected_shortest_cycles.cpp
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/UndirectedShortestCycles.hpp

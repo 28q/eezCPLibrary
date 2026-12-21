@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Eertree.hpp
     title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
   _extendedRequiredBy: []
@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/Eertree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/Eertree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html\n\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass Eertree {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\
@@ -133,7 +133,7 @@ data:
   isVerificationFile: false
   path: tests/eertree.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:12:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/eertree.cpp

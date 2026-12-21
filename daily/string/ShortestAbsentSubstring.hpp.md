@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -19,19 +19,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ShortestAbsentSubstring.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixTree.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    - https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubstring.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ShortestAbsentSubstring.hpp
+  bundledCode: "#line 2 \"daily/string/ShortestAbsentSubstring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubstring.hpp.html\n\
+    #line 2 \"daily/string/SuffixTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -170,13 +171,14 @@ data:
     \ && next(children[j]) < c) ++j;\n            if (j == children.size() || next(children[j])\
     \ != c) return lacking(c);\n            q.push_back({children[j++], i, c});\n\
     \        }\n    }\n    return std::nullopt;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SuffixTree.hpp\"\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <optional>\n#include <string>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\n// Among\
-    \ the shortest absent words, take the smallest in unsigned-byte order.\ninline\
-    \ std::optional<std::string> shortest_absent_substring(std::string_view text,\n\
-    \                                                            std::string_view\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ShortestAbsentSubstring.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubstring.hpp.html\n\
+    #include \"SuffixTree.hpp\"\n#include <algorithm>\n#include <array>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <optional>\n#include\
+    \ <string>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Among the shortest absent words, take the smallest in unsigned-byte\
+    \ order.\ninline std::optional<std::string> shortest_absent_substring(std::string_view\
+    \ text,\n                                                            std::string_view\
     \ alphabet) {\n    std::array<bool, 256> present{};\n    std::vector<unsigned\
     \ char> letters;\n    for (unsigned char c : alphabet) present[c] = true;\n  \
     \  for (unsigned c = 0; c < 256; ++c) if (present[c]) letters.push_back(static_cast<unsigned\
@@ -208,7 +210,7 @@ data:
   path: daily/string/ShortestAbsentSubstring.hpp
   requiredBy:
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ShortestAbsentSubstring.hpp

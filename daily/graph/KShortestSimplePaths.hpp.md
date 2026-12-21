@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/KShortestSimplePaths.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <set>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct SimplePathEdge\
-    \ { int from,to; std::int64_t weight; };\nstruct SimplePath {\n    std::int64_t\
-    \ weight;\n    std::vector<int> vertices;\n    std::vector<std::size_t> edges;\n\
-    };\n\n// Yen's algorithm, directed nonnegative graph. Equal weights have unspecified\
-    \ order.\ninline std::vector<SimplePath> k_shortest_simple_paths(\n    int n,std::span<const\
-    \ SimplePathEdge> edges,int source,int target,std::size_t k) {\n    using Id=std::size_t;\n\
-    \    using W=std::int64_t;\n    const auto max=std::numeric_limits<W>::max();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/KShortestSimplePaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KShortestSimplePaths.hpp
+  bundledCode: "#line 2 \"daily/graph/KShortestSimplePaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KShortestSimplePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <set>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct SimplePathEdge { int from,to; std::int64_t weight; };\nstruct SimplePath\
+    \ {\n    std::int64_t weight;\n    std::vector<int> vertices;\n    std::vector<std::size_t>\
+    \ edges;\n};\n\n// Yen's algorithm, directed nonnegative graph. Equal weights\
+    \ have unspecified order.\ninline std::vector<SimplePath> k_shortest_simple_paths(\n\
+    \    int n,std::span<const SimplePathEdge> edges,int source,int target,std::size_t\
+    \ k) {\n    using Id=std::size_t;\n    using W=std::int64_t;\n    const auto max=std::numeric_limits<W>::max();\n\
     \    if (n<0) throw std::invalid_argument(\"negative path graph size\");\n   \
     \ auto check=[&](int v) { if (v<0 || v>=n) throw std::out_of_range(\"simple path\
     \ vertex\"); };\n    check(source); check(target);\n    std::vector<std::vector<Id>>\
@@ -68,25 +70,27 @@ data:
     \        }\n        for (Id i=0;i<len;++i) blocked_vertex[base.vertices[i]]=false;\n\
     \        if (queue.empty()) break;\n        result.push_back(queue.top()); queue.pop();\n\
     \    }\n    return result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <set>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct SimplePathEdge { int from,to; std::int64_t weight; };\n\
-    struct SimplePath {\n    std::int64_t weight;\n    std::vector<int> vertices;\n\
-    \    std::vector<std::size_t> edges;\n};\n\n// Yen's algorithm, directed nonnegative\
-    \ graph. Equal weights have unspecified order.\ninline std::vector<SimplePath>\
-    \ k_shortest_simple_paths(\n    int n,std::span<const SimplePathEdge> edges,int\
-    \ source,int target,std::size_t k) {\n    using Id=std::size_t;\n    using W=std::int64_t;\n\
-    \    const auto max=std::numeric_limits<W>::max();\n    if (n<0) throw std::invalid_argument(\"\
-    negative path graph size\");\n    auto check=[&](int v) { if (v<0 || v>=n) throw\
-    \ std::out_of_range(\"simple path vertex\"); };\n    check(source); check(target);\n\
-    \    std::vector<std::vector<Id>> adj(n);\n    for (Id i=0;i<edges.size();++i)\
-    \ {\n        const auto [u,v,w]=edges[i];\n        check(u); check(v);\n     \
-    \   if (w<0) throw std::invalid_argument(\"simple path edge is negative\");\n\
-    \        adj[u].push_back(i);\n    }\n    if (!k) return {};\n    std::vector<bool>\
-    \ blocked_vertex(n),blocked_edge(edges.size());\n    auto shortest=[&](int start)->std::optional<SimplePath>\
-    \ {\n        using Item=std::pair<W,int>;\n        auto greater=[](const Item&\
-    \ a,const Item& b) { return a>b; };\n        std::priority_queue<Item,std::vector<Item>,decltype(greater)>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KShortestSimplePaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/KShortestSimplePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <set>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct SimplePathEdge { int from,to; std::int64_t weight; };\nstruct SimplePath\
+    \ {\n    std::int64_t weight;\n    std::vector<int> vertices;\n    std::vector<std::size_t>\
+    \ edges;\n};\n\n// Yen's algorithm, directed nonnegative graph. Equal weights\
+    \ have unspecified order.\ninline std::vector<SimplePath> k_shortest_simple_paths(\n\
+    \    int n,std::span<const SimplePathEdge> edges,int source,int target,std::size_t\
+    \ k) {\n    using Id=std::size_t;\n    using W=std::int64_t;\n    const auto max=std::numeric_limits<W>::max();\n\
+    \    if (n<0) throw std::invalid_argument(\"negative path graph size\");\n   \
+    \ auto check=[&](int v) { if (v<0 || v>=n) throw std::out_of_range(\"simple path\
+    \ vertex\"); };\n    check(source); check(target);\n    std::vector<std::vector<Id>>\
+    \ adj(n);\n    for (Id i=0;i<edges.size();++i) {\n        const auto [u,v,w]=edges[i];\n\
+    \        check(u); check(v);\n        if (w<0) throw std::invalid_argument(\"\
+    simple path edge is negative\");\n        adj[u].push_back(i);\n    }\n    if\
+    \ (!k) return {};\n    std::vector<bool> blocked_vertex(n),blocked_edge(edges.size());\n\
+    \    auto shortest=[&](int start)->std::optional<SimplePath> {\n        using\
+    \ Item=std::pair<W,int>;\n        auto greater=[](const Item& a,const Item& b)\
+    \ { return a>b; };\n        std::priority_queue<Item,std::vector<Item>,decltype(greater)>\
     \ queue(greater);\n        std::vector<W> dist(n);\n        std::vector<bool>\
     \ known(n);\n        std::vector<Id> prev(n,edges.size());\n        known[start]=true;\
     \ queue.emplace(0,start);\n        while (!queue.empty()) {\n            const\
@@ -129,7 +133,7 @@ data:
   path: daily/graph/KShortestSimplePaths.hpp
   requiredBy:
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/KShortestSimplePaths.hpp

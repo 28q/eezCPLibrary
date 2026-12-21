@@ -32,11 +32,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/BoundedILP2.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/BoundedILP2.hpp
+  bundledCode: "#line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -115,8 +116,9 @@ data:
     \ std::logic_error(\"BoundedILP2: invalid witness\");\n        return Solution{static_cast<long\
     \ long>(x), static_cast<long long>(y), x*px+y*py};\n    }\n    return std::nullopt;\n\
     }\n} // namespace eez::fast::ilp2\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/BoundedILP2.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
     #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
@@ -208,7 +210,7 @@ data:
   - tests/radical_classifier.cpp
   - tests/bounded_ilp2.cpp
   - tests/radical_grid.cpp
-  timestamp: '2026-12-15 23:22:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/optimization/BoundedILP2.hpp

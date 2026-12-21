@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/WildcardMatching.hpp
     title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u4ED8\u304D\u306E\u5B8C\u5168\
       \u4E00\u81F4"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/wildcard_pattern_matching
@@ -20,8 +20,8 @@ data:
     - https://judge.yosupo.jp/problem/wildcard_pattern_matching
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/wildcard_pattern_matching\"\
-    \n#line 2 \"daily/string/WildcardMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/string/WildcardMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -141,8 +141,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
 layout: document

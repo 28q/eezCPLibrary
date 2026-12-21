@@ -13,7 +13,8 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/minimum_cut_lattice.cpp\"\n#include <algorithm>\n\
     #include <iostream>\n#include <string>\n#line 2 \"daily/graph/MinimumCutLattice.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCutLattice.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\nclass MinimumCutLattice {\npublic:\n    using Wide=__int128_t;\n\
     \    struct Edge { int u,v; std::uint64_t capacity,flow; };\n    enum class Side\
@@ -122,7 +123,7 @@ data:
   isVerificationFile: false
   path: verify/custom/minimum_cut_lattice.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:26:14+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/minimum_cut_lattice.cpp

@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/EulerCompletion.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
       \u88DC\u5B8C\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/ForestPartition.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
       \u304D\u7DCF\u548C"
@@ -20,66 +20,67 @@ data:
     path: tests/minor_index.cpp
     title: tests/minor_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <climits>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Static rectangular matrix over an exact field. Deletes\
-    \ and additive edits\n// describe independent queries in ORIGINAL coordinates,\
-    \ not accumulated edits.\ntemplate<class F>\nclass MinorIndex {\n    static_assert(!std::is_same_v<F,bool>,\
-    \ \"use a field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
-    \    using Matrix = std::vector<Row>;\n    struct Edit { int row, col; F delta;\
-    \ };\n\nprivate:\n    // P A C = [ I B ; 0 0 ], with C gathering pivot columns\
-    \ then free columns.\n    // Q = C [ I -B ; 0 I ]. factor = 1/(det(P) det(Q)).\n\
-    \    int n_, m_, r_ = 0;\n    Matrix p_, reduced_;\n    std::vector<int> pivot_,\
-    \ free_;\n    F factor_ = F(1);\n\n    static int size_of(std::size_t n) {\n \
-    \       if (n > INT_MAX/4) throw std::length_error(\"MinorIndex dimension\");\n\
-    \        return int(n);\n    }\n    static void check(int x, int n) {\n      \
-    \  if (x < 0 || x >= n) throw std::out_of_range(\"MinorIndex coordinate\");\n\
-    \    }\n    static int parity(const std::vector<int>& ids, int n) {\n        int\
-    \ last = -1, odd = 0;\n        for (int x : ids) {\n            check(x,n);\n\
-    \            if (x <= last) throw std::invalid_argument(\"MinorIndex order\");\n\
-    \            odd ^= x & 1;\n            last = x;\n        }\n        return odd\
-    \ ^ ((int(ids.size()) >> 1) & 1); // sum(ids) + binomial(size,2)\n    }\n    F\
-    \ tail(int i, int h) const {\n        int row = pivot_[i], col = free_[h];\n \
-    \       return row < 0 ? F(i == col ? 1 : 0) : F(0)-reduced_[row][col];\n    }\n\
-    \    static F determinant(Matrix& a) {\n        F value(1);\n        int n = int(a.size());\n\
-    \        for (int j=0; j<n; ++j) {\n            int p = j;\n            while\
-    \ (p<n && a[p][j] == F(0)) ++p;\n            if (p == n) return F(0);\n      \
-    \      if (p != j) {\n                std::swap(a[j],a[p]);\n                value\
-    \ = F(0)-value;\n            }\n            value = value*a[j][j];\n         \
-    \   F inv = a[j][j].inv();\n            for (int i=j+1; i<n; ++i) if (!(a[i][j]\
-    \ == F(0))) {\n                F t = a[i][j]*inv;\n                for (int k=j+1;\
-    \ k<n; ++k) a[i][k] = a[i][k]-t*a[j][k];\n            }\n        }\n        return\
-    \ value;\n    }\n\npublic:\n    MinorIndex(int cols, Matrix a)\n        : n_(size_of(a.size())),\
-    \ m_(cols), reduced_(std::move(a)) {\n        if (m_ < 0) throw std::invalid_argument(\"\
-    MinorIndex columns\");\n        size_of(m_);\n        for (const auto& row : reduced_)\n\
-    \            if (row.size() != std::size_t(m_)) throw std::invalid_argument(\"\
-    MinorIndex shape\");\n        pivot_.assign(m_,-1);\n        p_.resize(n_);\n\
-    \        for (int i=0; i<n_; ++i) {\n            p_[i].assign(n_,F(0));\n    \
-    \        p_[i][i] = F(1);\n        }\n        for (int j=0; j<m_; ++j) {\n   \
-    \         int r = r_, u = r;\n            while (u<n_ && reduced_[u][j] == F(0))\
-    \ ++u;\n            if (u == n_) {\n                free_.push_back(j);\n    \
-    \            continue;\n            }\n            // The new pivot passes j-r\
-    \ free columns when brought to position r.\n            if (((j-r)&1) != (u!=r))\
-    \ factor_ = F(0)-factor_;\n            if (u != r) {\n                std::swap(reduced_[r],reduced_[u]);\n\
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/MinorIndex.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
+    #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
+    \ matrix over an exact field. Deletes and additive edits\n// describe independent\
+    \ queries in ORIGINAL coordinates, not accumulated edits.\ntemplate<class F>\n\
+    class MinorIndex {\n    static_assert(!std::is_same_v<F,bool>, \"use a field type,\
+    \ not bool\");\npublic:\n    using Row = std::vector<F>;\n    using Matrix = std::vector<Row>;\n\
+    \    struct Edit { int row, col; F delta; };\n\nprivate:\n    // P A C = [ I B\
+    \ ; 0 0 ], with C gathering pivot columns then free columns.\n    // Q = C [ I\
+    \ -B ; 0 I ]. factor = 1/(det(P) det(Q)).\n    int n_, m_, r_ = 0;\n    Matrix\
+    \ p_, reduced_;\n    std::vector<int> pivot_, free_;\n    F factor_ = F(1);\n\n\
+    \    static int size_of(std::size_t n) {\n        if (n > INT_MAX/4) throw std::length_error(\"\
+    MinorIndex dimension\");\n        return int(n);\n    }\n    static void check(int\
+    \ x, int n) {\n        if (x < 0 || x >= n) throw std::out_of_range(\"MinorIndex\
+    \ coordinate\");\n    }\n    static int parity(const std::vector<int>& ids, int\
+    \ n) {\n        int last = -1, odd = 0;\n        for (int x : ids) {\n       \
+    \     check(x,n);\n            if (x <= last) throw std::invalid_argument(\"MinorIndex\
+    \ order\");\n            odd ^= x & 1;\n            last = x;\n        }\n   \
+    \     return odd ^ ((int(ids.size()) >> 1) & 1); // sum(ids) + binomial(size,2)\n\
+    \    }\n    F tail(int i, int h) const {\n        int row = pivot_[i], col = free_[h];\n\
+    \        return row < 0 ? F(i == col ? 1 : 0) : F(0)-reduced_[row][col];\n   \
+    \ }\n    static F determinant(Matrix& a) {\n        F value(1);\n        int n\
+    \ = int(a.size());\n        for (int j=0; j<n; ++j) {\n            int p = j;\n\
+    \            while (p<n && a[p][j] == F(0)) ++p;\n            if (p == n) return\
+    \ F(0);\n            if (p != j) {\n                std::swap(a[j],a[p]);\n  \
+    \              value = F(0)-value;\n            }\n            value = value*a[j][j];\n\
+    \            F inv = a[j][j].inv();\n            for (int i=j+1; i<n; ++i) if\
+    \ (!(a[i][j] == F(0))) {\n                F t = a[i][j]*inv;\n               \
+    \ for (int k=j+1; k<n; ++k) a[i][k] = a[i][k]-t*a[j][k];\n            }\n    \
+    \    }\n        return value;\n    }\n\npublic:\n    MinorIndex(int cols, Matrix\
+    \ a)\n        : n_(size_of(a.size())), m_(cols), reduced_(std::move(a)) {\n  \
+    \      if (m_ < 0) throw std::invalid_argument(\"MinorIndex columns\");\n    \
+    \    size_of(m_);\n        for (const auto& row : reduced_)\n            if (row.size()\
+    \ != std::size_t(m_)) throw std::invalid_argument(\"MinorIndex shape\");\n   \
+    \     pivot_.assign(m_,-1);\n        p_.resize(n_);\n        for (int i=0; i<n_;\
+    \ ++i) {\n            p_[i].assign(n_,F(0));\n            p_[i][i] = F(1);\n \
+    \       }\n        for (int j=0; j<m_; ++j) {\n            int r = r_, u = r;\n\
+    \            while (u<n_ && reduced_[u][j] == F(0)) ++u;\n            if (u ==\
+    \ n_) {\n                free_.push_back(j);\n                continue;\n    \
+    \        }\n            // The new pivot passes j-r free columns when brought\
+    \ to position r.\n            if (((j-r)&1) != (u!=r)) factor_ = F(0)-factor_;\n\
+    \            if (u != r) {\n                std::swap(reduced_[r],reduced_[u]);\n\
     \                std::swap(p_[r],p_[u]);\n            }\n            auto& w =\
     \ reduced_[r];\n            factor_ = factor_*w[j];\n            F inv = w[j].inv();\n\
     \            for (int k=j; k<m_; ++k) w[k] = w[k]*inv;\n            for (auto&\
@@ -113,8 +114,9 @@ data:
     \ >= 0) z[h+i][w+j] = p_[pivot_[y]][x]*d;\n            }\n            if (j>=a)\
     \ z[h+b+j-a][w+j] = z[h+b+j-a][w+j]+F(1);\n        }\n        F result = factor_*determinant(z);\n\
     \        return odd ? F(0)-result : result;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/MinorIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
+    #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
     \ matrix over an exact field. Deletes and additive edits\n// describe independent\
     \ queries in ORIGINAL coordinates, not accumulated edits.\ntemplate<class F>\n\
@@ -197,8 +199,8 @@ data:
   - tests/euler_completion.cpp
   - tests/forest_partition.cpp
   - tests/minor_index.cpp
-  timestamp: '2026-12-16 02:17:11+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-counting-spanning-tree-undirected.test.cpp

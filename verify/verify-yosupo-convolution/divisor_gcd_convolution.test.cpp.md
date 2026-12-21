@@ -4,10 +4,10 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/convolution/DivisorConvolution.hpp
     title: "\u7D04\u6570\u5909\u63DB\u30FBGCD / LCM \u7573\u307F\u8FBC\u307F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -23,7 +23,7 @@ data:
     - https://judge.yosupo.jp/problem/gcd_convolution
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/gcd_convolution\"\n#include\
-    \ <iostream>\n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ <iostream>\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -78,8 +78,10 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 4 \"daily/convolution/DivisorConvolution.hpp\"\n\
-    #include <limits>\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \    return out;\n}\n}\n#line 2 \"daily/convolution/DivisorConvolution.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/DivisorConvolution.hpp.html\n\
+    #line 5 \"daily/convolution/DivisorConvolution.hpp\"\n#include <limits>\n#line\
+    \ 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#line 8 \"daily/math/Factor64.hpp\"\
     \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
     \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
@@ -130,7 +132,7 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 9 \"daily/convolution/DivisorConvolution.hpp\"\
+    \    return result;\n}\n} // namespace eez::daily\n#line 10 \"daily/convolution/DivisorConvolution.hpp\"\
     \n\nnamespace eez::daily {\nenum class DivisorFold { gcd, lcm };\n\n// gcd uses\
     \ upper (multiple) sums; lcm uses lower (divisor) sums.\ntemplate<bool Inverse=false,class\
     \ T>\nvoid divisor_transform(std::vector<T>& a,DivisorFold kind) {\n    using\
@@ -199,7 +201,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:17:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp

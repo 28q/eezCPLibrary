@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/NegativeEdgeSSSP.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/NegativeEdgeSSSP.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/NegativeEdgeSSSP.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <optional>\n#include <queue>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::negative_sssp {\n\
@@ -233,7 +233,7 @@ data:
   isVerificationFile: false
   path: tests/negative_edge_sssp.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:53:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/negative_edge_sssp.cpp

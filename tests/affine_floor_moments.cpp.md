@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/AffineFloorMoments.hpp
     title: "\u4E00\u6B21\u5E8A\u95A2\u6570\u306E\u30E2\u30FC\u30E1\u30F3\u30C8"
   _extendedRequiredBy: []
@@ -13,10 +13,11 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/affine_floor_moments.cpp\"\n#include <cassert>\n#include\
     \ <cstdint>\n#include <limits>\n#include <random>\n#include <stdexcept>\n#line\
-    \ 2 \"daily/math/AffineFloorMoments.hpp\"\n// First and quadratic moments of an\
-    \ affine floor sequence modulo any positive modulus.\n\n#line 6 \"daily/math/AffineFloorMoments.hpp\"\
-    \n#include <utility>\n\nnamespace eez::daily {\n\nstruct AffineFloorMoments {\n\
-    \    std::uint64_t sum, index_weighted, binomial, squares;\n};\n\nnamespace affine_floor_moments_detail\
+    \ 2 \"daily/math/AffineFloorMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AffineFloorMoments.hpp.html\n\
+    // First and quadratic moments of an affine floor sequence modulo any positive\
+    \ modulus.\n\n#line 7 \"daily/math/AffineFloorMoments.hpp\"\n#include <utility>\n\
+    \nnamespace eez::daily {\n\nstruct AffineFloorMoments {\n    std::uint64_t sum,\
+    \ index_weighted, binomial, squares;\n};\n\nnamespace affine_floor_moments_detail\
     \ {\nusing U = std::uint64_t;\nusing W = __int128_t;\nusing UW = __uint128_t;\n\
     \nclass Solver {\n    struct Three { U sum, weighted, binomial; };\n    U mod;\n\
     \n    U reduce(W x) const {\n        x %= W(mod);\n        return U(x < 0 ? x\
@@ -112,7 +113,7 @@ data:
   isVerificationFile: false
   path: tests/affine_floor_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:29:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/affine_floor_moments.cpp

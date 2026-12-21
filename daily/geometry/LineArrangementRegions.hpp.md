@@ -10,46 +10,51 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/LineArrangementRegions.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <set>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct IntegerPlaneLine {std::int64_t a,b,c;}; // ax+by+c = 0\nstruct LineArrangementRegionCounts\
-    \ {\n    std::uint64_t total;\n    std::vector<std::uint64_t> added;\n};\n\ninline\
-    \ LineArrangementRegionCounts line_arrangement_regions(std::span<const IntegerPlaneLine>\
-    \ lines){\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    using Key=std::tuple<I,I,I>;\n\
-    \    std::set<Key> unique;\n    LineArrangementRegionCounts out{1,{}};\n    out.added.reserve(lines.size());\n\
-    \    for(auto [a,b,c]:lines){\n        constexpr I lim=1'000'000'000;\n      \
-    \  if(a<-lim||a>lim||b<-lim||b>lim||c<-lim||c>lim||(!a&&!b))\n            throw\
-    \ std::invalid_argument(\"invalid integer plane line\");\n        const auto g=std::gcd(std::gcd(a,b),c);\n\
-    \        a/=g;b/=g;c/=g;\n        if(a<0||(!a&&b<0)){a=-a;b=-b;c=-c;}\n      \
-    \  auto [it,inserted]=unique.emplace(a,b,c);\n        if(!inserted){out.added.push_back(0);continue;}\n\
-    \        std::set<Key> points;\n        for(auto jt=unique.begin();jt!=unique.end();++jt){\n\
-    \            if(jt==it)continue;\n            auto [p,q,r]=*jt;\n            auto\
-    \ d=a*q-b*p;\n            if(!d)continue;\n            auto x=b*r-c*q,y=c*p-a*r;\n\
-    \            auto gcd=std::gcd(std::gcd(x,y),d);\n            if(d<0)gcd=-gcd;\n\
-    \            points.emplace(x/gcd,y/gcd,d/gcd);\n        }\n        if(points.size()>=std::numeric_limits<U>::max()-out.total)\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/LineArrangementRegions.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LineArrangementRegions.hpp
+  bundledCode: "#line 2 \"daily/geometry/LineArrangementRegions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/LineArrangementRegions.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct IntegerPlaneLine {std::int64_t a,b,c;}; // ax+by+c =\
+    \ 0\nstruct LineArrangementRegionCounts {\n    std::uint64_t total;\n    std::vector<std::uint64_t>\
+    \ added;\n};\n\ninline LineArrangementRegionCounts line_arrangement_regions(std::span<const\
+    \ IntegerPlaneLine> lines){\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
+    \    using Key=std::tuple<I,I,I>;\n    std::set<Key> unique;\n    LineArrangementRegionCounts\
+    \ out{1,{}};\n    out.added.reserve(lines.size());\n    for(auto [a,b,c]:lines){\n\
+    \        constexpr I lim=1'000'000'000;\n        if(a<-lim||a>lim||b<-lim||b>lim||c<-lim||c>lim||(!a&&!b))\n\
+    \            throw std::invalid_argument(\"invalid integer plane line\");\n  \
+    \      const auto g=std::gcd(std::gcd(a,b),c);\n        a/=g;b/=g;c/=g;\n    \
+    \    if(a<0||(!a&&b<0)){a=-a;b=-b;c=-c;}\n        auto [it,inserted]=unique.emplace(a,b,c);\n\
+    \        if(!inserted){out.added.push_back(0);continue;}\n        std::set<Key>\
+    \ points;\n        for(auto jt=unique.begin();jt!=unique.end();++jt){\n      \
+    \      if(jt==it)continue;\n            auto [p,q,r]=*jt;\n            auto d=a*q-b*p;\n\
+    \            if(!d)continue;\n            auto x=b*r-c*q,y=c*p-a*r;\n        \
+    \    auto gcd=std::gcd(std::gcd(x,y),d);\n            if(d<0)gcd=-gcd;\n     \
+    \       points.emplace(x/gcd,y/gcd,d/gcd);\n        }\n        if(points.size()>=std::numeric_limits<U>::max()-out.total)\n\
     \            throw std::overflow_error(\"line arrangement region count\");\n \
     \       const U n=U(points.size())+1;\n        out.total+=n;\n        out.added.push_back(n);\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <set>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct IntegerPlaneLine {std::int64_t\
-    \ a,b,c;}; // ax+by+c = 0\nstruct LineArrangementRegionCounts {\n    std::uint64_t\
-    \ total;\n    std::vector<std::uint64_t> added;\n};\n\ninline LineArrangementRegionCounts\
-    \ line_arrangement_regions(std::span<const IntegerPlaneLine> lines){\n    using\
-    \ I=std::int64_t;\n    using U=std::uint64_t;\n    using Key=std::tuple<I,I,I>;\n\
-    \    std::set<Key> unique;\n    LineArrangementRegionCounts out{1,{}};\n    out.added.reserve(lines.size());\n\
-    \    for(auto [a,b,c]:lines){\n        constexpr I lim=1'000'000'000;\n      \
-    \  if(a<-lim||a>lim||b<-lim||b>lim||c<-lim||c>lim||(!a&&!b))\n            throw\
-    \ std::invalid_argument(\"invalid integer plane line\");\n        const auto g=std::gcd(std::gcd(a,b),c);\n\
-    \        a/=g;b/=g;c/=g;\n        if(a<0||(!a&&b<0)){a=-a;b=-b;c=-c;}\n      \
-    \  auto [it,inserted]=unique.emplace(a,b,c);\n        if(!inserted){out.added.push_back(0);continue;}\n\
-    \        std::set<Key> points;\n        for(auto jt=unique.begin();jt!=unique.end();++jt){\n\
-    \            if(jt==it)continue;\n            auto [p,q,r]=*jt;\n            auto\
-    \ d=a*q-b*p;\n            if(!d)continue;\n            auto x=b*r-c*q,y=c*p-a*r;\n\
-    \            auto gcd=std::gcd(std::gcd(x,y),d);\n            if(d<0)gcd=-gcd;\n\
-    \            points.emplace(x/gcd,y/gcd,d/gcd);\n        }\n        if(points.size()>=std::numeric_limits<U>::max()-out.total)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LineArrangementRegions.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/LineArrangementRegions.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct IntegerPlaneLine {std::int64_t a,b,c;}; // ax+by+c =\
+    \ 0\nstruct LineArrangementRegionCounts {\n    std::uint64_t total;\n    std::vector<std::uint64_t>\
+    \ added;\n};\n\ninline LineArrangementRegionCounts line_arrangement_regions(std::span<const\
+    \ IntegerPlaneLine> lines){\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
+    \    using Key=std::tuple<I,I,I>;\n    std::set<Key> unique;\n    LineArrangementRegionCounts\
+    \ out{1,{}};\n    out.added.reserve(lines.size());\n    for(auto [a,b,c]:lines){\n\
+    \        constexpr I lim=1'000'000'000;\n        if(a<-lim||a>lim||b<-lim||b>lim||c<-lim||c>lim||(!a&&!b))\n\
+    \            throw std::invalid_argument(\"invalid integer plane line\");\n  \
+    \      const auto g=std::gcd(std::gcd(a,b),c);\n        a/=g;b/=g;c/=g;\n    \
+    \    if(a<0||(!a&&b<0)){a=-a;b=-b;c=-c;}\n        auto [it,inserted]=unique.emplace(a,b,c);\n\
+    \        if(!inserted){out.added.push_back(0);continue;}\n        std::set<Key>\
+    \ points;\n        for(auto jt=unique.begin();jt!=unique.end();++jt){\n      \
+    \      if(jt==it)continue;\n            auto [p,q,r]=*jt;\n            auto d=a*q-b*p;\n\
+    \            if(!d)continue;\n            auto x=b*r-c*q,y=c*p-a*r;\n        \
+    \    auto gcd=std::gcd(std::gcd(x,y),d);\n            if(d<0)gcd=-gcd;\n     \
+    \       points.emplace(x/gcd,y/gcd,d/gcd);\n        }\n        if(points.size()>=std::numeric_limits<U>::max()-out.total)\n\
     \            throw std::overflow_error(\"line arrangement region count\");\n \
     \       const U n=U(points.size())+1;\n        out.total+=n;\n        out.added.push_back(n);\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
@@ -58,7 +63,7 @@ data:
   path: daily/geometry/LineArrangementRegions.hpp
   requiredBy:
   - tests/daily_mesh_and_incidence.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/LineArrangementRegions.hpp

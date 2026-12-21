@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/WidthOrder.hpp
     title: "\u5E45\u5236\u9650\u4ED8\u304D\u6728\u5206\u89E3\u3068\u6D88\u53BB\u9806"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/tree_decomposition_width_2
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/tree_decomposition_width_2
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/tree_decomposition_width_2\"\
-    \n#line 2 \"fast/graph/WidthOrder.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/graph/WidthOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/WidthOrder.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::fast::width_order {\nenum class Status { found, impossible,\
@@ -139,8 +139,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:29:42+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
 layout: document

@@ -13,15 +13,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/DigitSumIndex.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <vector>\n#include\
-    \ <algorithm>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nclass DigitSumIndex\
-    \ {\n    using U=std::uint64_t;\n    using I=std::size_t;\n    const U upper_;\n\
-    \    const unsigned base_,sum_;\n    std::vector<unsigned> digits_;\n    std::vector<std::vector<U>>\
-    \ free_,tight_;\n\n    static U sat_add(U x,U y) {\n        constexpr auto max=std::numeric_limits<U>::max();\n\
-    \        return x>max-y?max:x+y;\n    }\n\npublic:\n    // Numbers in [0,upper]\
-    \ with the selected base-b digit sum, in numeric order.\n    DigitSumIndex(U upper,unsigned\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/DigitSumIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DigitSumIndex.hpp
+  bundledCode: "#line 2 \"daily/dp/DigitSumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DigitSumIndex.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <vector>\n#include <algorithm>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
+    \    const U upper_;\n    const unsigned base_,sum_;\n    std::vector<unsigned>\
+    \ digits_;\n    std::vector<std::vector<U>> free_,tight_;\n\n    static U sat_add(U\
+    \ x,U y) {\n        constexpr auto max=std::numeric_limits<U>::max();\n      \
+    \  return x>max-y?max:x+y;\n    }\n\npublic:\n    // Numbers in [0,upper] with\
+    \ the selected base-b digit sum, in numeric order.\n    DigitSumIndex(U upper,unsigned\
     \ base,unsigned digit_sum)\n        : upper_(upper),base_(base),sum_(digit_sum)\
     \ {\n        if(base<2 || base>36) throw std::invalid_argument(\"digit sum base\
     \ must be in [2,36]\");\n        for(auto x=upper;;x/=base) {\n            digits_.push_back(static_cast<unsigned>(x%base));\n\
@@ -49,14 +52,16 @@ data:
     \            for(unsigned d=0;d<c;++d) ans+=free_[i+1][remain-d];\n          \
     \  remain-=c;\n        }\n        if(remain) return std::nullopt;\n        return\
     \ ans;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <vector>\n#include <algorithm>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n\
-    \    using I=std::size_t;\n    const U upper_;\n    const unsigned base_,sum_;\n\
-    \    std::vector<unsigned> digits_;\n    std::vector<std::vector<U>> free_,tight_;\n\
-    \n    static U sat_add(U x,U y) {\n        constexpr auto max=std::numeric_limits<U>::max();\n\
-    \        return x>max-y?max:x+y;\n    }\n\npublic:\n    // Numbers in [0,upper]\
-    \ with the selected base-b digit sum, in numeric order.\n    DigitSumIndex(U upper,unsigned\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DigitSumIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/DigitSumIndex.hpp.html\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
+    \ <vector>\n#include <algorithm>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
+    \    const U upper_;\n    const unsigned base_,sum_;\n    std::vector<unsigned>\
+    \ digits_;\n    std::vector<std::vector<U>> free_,tight_;\n\n    static U sat_add(U\
+    \ x,U y) {\n        constexpr auto max=std::numeric_limits<U>::max();\n      \
+    \  return x>max-y?max:x+y;\n    }\n\npublic:\n    // Numbers in [0,upper] with\
+    \ the selected base-b digit sum, in numeric order.\n    DigitSumIndex(U upper,unsigned\
     \ base,unsigned digit_sum)\n        : upper_(upper),base_(base),sum_(digit_sum)\
     \ {\n        if(base<2 || base>36) throw std::invalid_argument(\"digit sum base\
     \ must be in [2,36]\");\n        for(auto x=upper;;x/=base) {\n            digits_.push_back(static_cast<unsigned>(x%base));\n\
@@ -90,7 +95,7 @@ data:
   requiredBy:
   - verify/custom/codeforces-919b.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/DigitSumIndex.hpp

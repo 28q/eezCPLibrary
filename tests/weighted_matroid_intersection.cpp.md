@@ -13,19 +13,19 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"fast/optimization/WeightedMatroidIntersection.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::matroid {\nstruct\
-    \ Exchange {\n    bool addable = false;\n    std::vector<int> remove;\n};\nstruct\
-    \ WeightedSet {\n    __int128_t weight;\n    std::vector<int> ids;\n};\n\n// Each\
-    \ oracle returns n rows for a common independent set I. For x outside I,\n// addable\
-    \ indicates I+x independent, else remove lists y in I with I-y+x\n// independent.\
-    \ All exchanges are implicit when addable is true.\ntemplate<class Oracle1, class\
-    \ Oracle2>\nstd::vector<WeightedSet> weighted_intersection(\n    const std::vector<long\
-    \ long>& weight, Oracle1 oracle1, Oracle2 oracle2,\n    int cap = std::numeric_limits<int>::max())\
-    \ {\n    if (cap < 0) throw std::invalid_argument(\"negative cardinality cap\"\
-    );\n    if (weight.size() > std::size_t(std::numeric_limits<int>::max()))\n  \
-    \      throw std::length_error(\"too many matroid elements\");\n    using Wide\
+    \ https://28q.github.io/eezCPLibrary/fast/optimization/WeightedMatroidIntersection.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::matroid\
+    \ {\nstruct Exchange {\n    bool addable = false;\n    std::vector<int> remove;\n\
+    };\nstruct WeightedSet {\n    __int128_t weight;\n    std::vector<int> ids;\n\
+    };\n\n// Each oracle returns n rows for a common independent set I. For x outside\
+    \ I,\n// addable indicates I+x independent, else remove lists y in I with I-y+x\n\
+    // independent. All exchanges are implicit when addable is true.\ntemplate<class\
+    \ Oracle1, class Oracle2>\nstd::vector<WeightedSet> weighted_intersection(\n \
+    \   const std::vector<long long>& weight, Oracle1 oracle1, Oracle2 oracle2,\n\
+    \    int cap = std::numeric_limits<int>::max()) {\n    if (cap < 0) throw std::invalid_argument(\"\
+    negative cardinality cap\");\n    if (weight.size() > std::size_t(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"too many matroid elements\");\n    using Wide\
     \ = __int128_t;\n    constexpr Wide inf = Wide(1) << 120;\n    const int n = static_cast<int>(weight.size());\n\
     \    std::vector<WeightedSet> history(1, WeightedSet{0, {}});\n    if (!cap ||\
     \ !n) return history;\n    std::vector<unsigned char> chosen(n), sink(n);\n  \
@@ -252,7 +252,7 @@ data:
   isVerificationFile: false
   path: tests/weighted_matroid_intersection.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:39:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/weighted_matroid_intersection.cpp

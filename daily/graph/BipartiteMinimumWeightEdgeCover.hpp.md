@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MinCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMinimumWeightEdgeCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMinimumWeightEdgeCover.hpp.html\n\
+    #line 2 \"daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass MinCostFlow {\n    using\
@@ -78,9 +81,9 @@ data:
     \  if (last && *last==marginal) curve.pop_back();\n            curve.push_back({f,cost});\n\
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
-    \ namespace eez::daily\n#line 5 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
-    \n#include <cstdint>\n#line 8 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
-    \n#include <span>\n#line 11 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \ namespace eez::daily\n#line 6 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \n#include <cstdint>\n#line 9 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \n#include <span>\n#line 12 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
     \n\nnamespace eez::daily {\nstruct WeightedEdgeCoverEdge { int left,right; std::int64_t\
     \ weight; };\nstruct BipartiteMinimumWeightEdgeCover { std::int64_t weight; std::vector<std::size_t>\
     \ edges; };\n\ninline std::optional<BipartiteMinimumWeightEdgeCover> minimum_weight_bipartite_edge_cover(\n\
@@ -110,15 +113,16 @@ data:
     \ return std::nullopt;\n    BipartiteMinimumWeightEdgeCover result{negative_cost+opt.cost,{}};\n\
     \    for(Id i=0;i<edges.size();++i)\n        if(edges[i].weight<0 || flow.edge(ids[i]).flow)\
     \ result.edges.push_back(i);\n    return result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"MinCostFlow.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct WeightedEdgeCoverEdge { int left,right; std::int64_t weight; };\nstruct\
-    \ BipartiteMinimumWeightEdgeCover { std::int64_t weight; std::vector<std::size_t>\
-    \ edges; };\n\ninline std::optional<BipartiteMinimumWeightEdgeCover> minimum_weight_bipartite_edge_cover(\n\
-    \    int nl,int nr,std::span<const WeightedEdgeCoverEdge> edges) {\n    using\
-    \ Id=std::size_t;\n    using I=std::int64_t;\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
-    negative edge cover size\");\n    if(nl>std::numeric_limits<int>::max()-nr-4)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMinimumWeightEdgeCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMinimumWeightEdgeCover.hpp.html\n\
+    #include \"MinCostFlow.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct WeightedEdgeCoverEdge\
+    \ { int left,right; std::int64_t weight; };\nstruct BipartiteMinimumWeightEdgeCover\
+    \ { std::int64_t weight; std::vector<std::size_t> edges; };\n\ninline std::optional<BipartiteMinimumWeightEdgeCover>\
+    \ minimum_weight_bipartite_edge_cover(\n    int nl,int nr,std::span<const WeightedEdgeCoverEdge>\
+    \ edges) {\n    using Id=std::size_t;\n    using I=std::int64_t;\n    if(nl<0\
+    \ || nr<0) throw std::invalid_argument(\"negative edge cover size\");\n    if(nl>std::numeric_limits<int>::max()-nr-4)\
     \ throw std::length_error(\"edge cover vertex count\");\n    constexpr I budget=std::numeric_limits<I>::max()/8;\n\
     \    const int n=nl+nr,s=n,t=n+1,x=n+2,y=n+3;\n    I magnitude=0,negative_cost=0;\n\
     \    std::vector<bool> incident(n),covered(n);\n    for(auto [l,r,w]:edges) {\n\
@@ -148,7 +152,7 @@ data:
   path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
   requiredBy:
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
@@ -174,8 +178,8 @@ title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F
 
 ## 計算量
 
-時間 $O((U+1)(N+M+1)\log(N+M+2))$、領域 $O(N+M+1)$。
-$N$ は左右の頂点数の和、$M$ は辺数、$U$ は負重みの辺だけでは覆えない頂点数です。補助フローの総流量は $U$。$U=0$ の場合や、検査後に孤立頂点を見つけた場合は時間 $O(N+M+1)$。 C++20、AVX2 不要です。
+時間 $O((U+1)(N+M)\log(N+M+2))$、領域 $O(N+M)$。
+$N$ は左右の頂点数の和、$M$ は辺数、$U$ は負重みの辺だけでは覆えない頂点数です。補助フローの総流量は $U$。$U=0$ の場合や、検査後に孤立頂点を見つけた場合は時間 $O(N+M)$。 C++20、AVX2 不要です。
 
 負重みの辺はすべて選び、残った頂点に必要な辺数の下限を最小費用循環で満たす。各入力辺の容量は 1。
 

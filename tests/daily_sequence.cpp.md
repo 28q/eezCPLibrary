@@ -11,7 +11,7 @@ data:
     path: daily/algorithm/LongestCommonSubsequence.hpp
     title: "\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\uFF08LCS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/LongestIncreasingSubsequence.hpp
     title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
@@ -30,36 +30,35 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/CoordinateCompression.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<>>\nclass\
-    \ CoordinateCompression {\n    std::vector<T> keys_;\n    Less less_;\npublic:\n\
-    \    explicit CoordinateCompression(std::vector<T> keys, Less less = {})\n   \
-    \     : keys_(std::move(keys)), less_(std::move(less)) {\n        std::sort(keys_.begin(),\
-    \ keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\
-    \ [&](const T& a, const T& b) {\n            return !less_(a,b) && !less_(b,a);\n\
-    \        }), keys_.end());\n    }\n    std::size_t size() const { return keys_.size();\
-    \ }\n    const std::vector<T>& values() const { return keys_; }\n    auto lower(const\
-    \ T& x) const -> std::size_t {\n        return std::lower_bound(keys_.begin(),\
-    \ keys_.end(), x, less_) - keys_.begin();\n    }\n    auto upper(const T& x) const\
-    \ -> std::size_t {\n        return std::upper_bound(keys_.begin(), keys_.end(),\
-    \ x, less_) - keys_.begin();\n    }\n    bool contains(const T& x) const {\n \
-    \       auto i = lower(x);\n        return i < size() && !less_(x, keys_[i]);\n\
-    \    }\n    std::size_t rank(const T& x) const {\n        auto i = lower(x);\n\
-    \        if (i == size() || less_(x, keys_[i])) throw std::out_of_range(\"unregistered\
-    \ coordinate\");\n        return i;\n    }\n    template<class Range>\n    std::vector<std::size_t>\
-    \ encode(const Range& a) const {\n        std::vector<std::size_t> out;\n    \
-    \    for (const auto& x : a) out.push_back(rank(x));\n        return out;\n  \
-    \  }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/InversionCount.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/algorithm/InversionCount.hpp\"\
-    \n#include <cstdint>\n#line 6 \"daily/algorithm/InversionCount.hpp\"\n#include\
-    \ <numeric>\n#line 8 \"daily/algorithm/InversionCount.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct InversionProfile {\n    std::uint64_t total = 0;\n    std::vector<std::size_t>\
-    \ greater_before, smaller_after;\n};\nnamespace inversion_detail {\ntemplate<bool\
-    \ profile, class Seq, class Less>\nInversionProfile solve(const Seq& a, Less less)\
-    \ {\n    const std::size_t n = a.size();\n    std::vector<std::size_t> id(n),\
-    \ tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
+  bundledCode: "#line 2 \"daily/algorithm/CoordinateCompression.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/CoordinateCompression.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T, class Less = std::less<>>\nclass CoordinateCompression {\n    std::vector<T>\
+    \ keys_;\n    Less less_;\npublic:\n    explicit CoordinateCompression(std::vector<T>\
+    \ keys, Less less = {})\n        : keys_(std::move(keys)), less_(std::move(less))\
+    \ {\n        std::sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
+    \ keys_.end(), [&](const T& a, const T& b) {\n            return !less_(a,b) &&\
+    \ !less_(b,a);\n        }), keys_.end());\n    }\n    std::size_t size() const\
+    \ { return keys_.size(); }\n    const std::vector<T>& values() const { return\
+    \ keys_; }\n    auto lower(const T& x) const -> std::size_t {\n        return\
+    \ std::lower_bound(keys_.begin(), keys_.end(), x, less_) - keys_.begin();\n  \
+    \  }\n    auto upper(const T& x) const -> std::size_t {\n        return std::upper_bound(keys_.begin(),\
+    \ keys_.end(), x, less_) - keys_.begin();\n    }\n    bool contains(const T& x)\
+    \ const {\n        auto i = lower(x);\n        return i < size() && !less_(x,\
+    \ keys_[i]);\n    }\n    std::size_t rank(const T& x) const {\n        auto i\
+    \ = lower(x);\n        if (i == size() || less_(x, keys_[i])) throw std::out_of_range(\"\
+    unregistered coordinate\");\n        return i;\n    }\n    template<class Range>\n\
+    \    std::vector<std::size_t> encode(const Range& a) const {\n        std::vector<std::size_t>\
+    \ out;\n        for (const auto& x : a) out.push_back(rank(x));\n        return\
+    \ out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/InversionCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/InversionCount.hpp.html\n\
+    #line 4 \"daily/algorithm/InversionCount.hpp\"\n#include <cstdint>\n#line 6 \"\
+    daily/algorithm/InversionCount.hpp\"\n#include <numeric>\n#line 8 \"daily/algorithm/InversionCount.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct InversionProfile {\n    std::uint64_t total\
+    \ = 0;\n    std::vector<std::size_t> greater_before, smaller_after;\n};\nnamespace\
+    \ inversion_detail {\ntemplate<bool profile, class Seq, class Less>\nInversionProfile\
+    \ solve(const Seq& a, Less less) {\n    const std::size_t n = a.size();\n    std::vector<std::size_t>\
+    \ id(n), tmp(n);\n    std::iota(id.begin(), id.end(), std::size_t{0});\n    InversionProfile\
     \ out;\n    if constexpr (profile) { out.greater_before.resize(n); out.smaller_after.resize(n);\
     \ }\n    auto sort = [&](auto&& self, std::size_t l, std::size_t r) -> void {\n\
     \        if (r-l < 2) return;\n        auto m = l+(r-l)/2;\n        self(self,l,m);\
@@ -75,11 +74,12 @@ data:
     }\ntemplate<class Seq, class Less = std::less<>>\nInversionProfile inversion_profile(const\
     \ Seq& a, Less less = {}) {\n    return inversion_detail::solve<true>(a,less);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\
-    \n\nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\n\
-    struct LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\n\
-    namespace lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
-    \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #line 7 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nenum class LisOrder { strict, nondecreasing };\nstruct LisResult {\n  \
+    \  std::vector<std::size_t> indices, ending_length;\n};\nnamespace lis_detail\
+    \ {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t> tails(const\
+    \ Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
     \ t;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        auto before = [&](auto\
     \ x, auto y) { return less(a[x],a[y]); };\n        auto it = order == LisOrder::strict\
     \ ? std::lower_bound(t.begin(),t.end(),i,before)\n                           \
@@ -97,8 +97,9 @@ data:
     \ });\n    if (!t.empty()) {\n        for (auto i=t.back(); i!=a.size(); i=prev[i])\
     \ out.indices.push_back(i);\n        std::reverse(out.indices.begin(),out.indices.end());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/LongestCommonSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/algorithm/LongestCommonSubsequence.hpp\"\
-    \n\nnamespace eez::daily {\n\nnamespace lcs_detail {\nusing Indices = std::vector<std::pair<std::size_t,std::size_t>>;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestCommonSubsequence.hpp.html\n\
+    #line 8 \"daily/algorithm/LongestCommonSubsequence.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nnamespace lcs_detail {\nusing Indices = std::vector<std::pair<std::size_t,std::size_t>>;\n\
     // Prefix lengths against the shorter sequence; backward scans compute suffixes.\n\
     template<class Match>\nstd::vector<std::size_t> row(std::size_t l, std::size_t\
     \ r, std::size_t p, std::size_t q,\n                             bool backward,\
@@ -128,27 +129,29 @@ data:
     \ m=b.size();\n    bool swap_axes=n<m;\n    auto match=[&](auto i,auto j){return\
     \ swap_axes ? eq(a[j],b[i]) : eq(a[i],b[j]);};\n    return lcs_detail::witness(std::max(n,m),std::min(n,m),match,swap_axes);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/SlidingWindowExtrema.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/algorithm/SlidingWindowExtrema.hpp\"\
-    \n#include <deque>\n#line 8 \"daily/algorithm/SlidingWindowExtrema.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nenum class WindowTie { first, last };\n\n// One index for each\
-    \ full window. less<> selects minima, greater<> maxima.\ntemplate<class Seq, class\
-    \ Better = std::less<>>\nstd::vector<std::size_t> sliding_argbest(const Seq& a,\
-    \ std::size_t width,\n                                          Better better\
-    \ = {}, WindowTie tie = WindowTie::first) {\n    if (!width) throw std::invalid_argument(\"\
-    window width must be positive\");\n    std::vector<std::size_t> out;\n    if (width\
-    \ > a.size()) return out;\n    out.reserve(a.size()-width+1);\n    std::deque<std::size_t>\
-    \ q;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        if (i>=width && q.front()==i-width)\
-    \ q.pop_front();\n        while (!q.empty() && (tie == WindowTie::first ? better(a[i],a[q.back()])\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/SlidingWindowExtrema.hpp.html\n\
+    #line 4 \"daily/algorithm/SlidingWindowExtrema.hpp\"\n#include <deque>\n#line\
+    \ 8 \"daily/algorithm/SlidingWindowExtrema.hpp\"\n\nnamespace eez::daily {\n\n\
+    enum class WindowTie { first, last };\n\n// One index for each full window. less<>\
+    \ selects minima, greater<> maxima.\ntemplate<class Seq, class Better = std::less<>>\n\
+    std::vector<std::size_t> sliding_argbest(const Seq& a, std::size_t width,\n  \
+    \                                        Better better = {}, WindowTie tie = WindowTie::first)\
+    \ {\n    if (!width) throw std::invalid_argument(\"window width must be positive\"\
+    );\n    std::vector<std::size_t> out;\n    if (width > a.size()) return out;\n\
+    \    out.reserve(a.size()-width+1);\n    std::deque<std::size_t> q;\n    for (std::size_t\
+    \ i=0; i<a.size(); ++i) {\n        if (i>=width && q.front()==i-width) q.pop_front();\n\
+    \        while (!q.empty() && (tie == WindowTie::first ? better(a[i],a[q.back()])\n\
     \                                                       : !better(a[q.back()],a[i])))\
     \ q.pop_back();\n        q.push_back(i);\n        if (i>=width-1) out.push_back(q.front());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/algorithm/MonotoneNeighbors.hpp\"\
-    \n#include <limits>\n#line 8 \"daily/algorithm/MonotoneNeighbors.hpp\"\n#include\
-    \ <type_traits>\n#line 10 \"daily/algorithm/MonotoneNeighbors.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nenum class NeighborSide { left, right };\nenum class NeighborOrder\
-    \ { strict, or_equal };\n\n// Missing neighbors use a.size(). better selects smaller\
-    \ or larger elements.\ntemplate<class Seq, class Better = std::less<>>\nstd::vector<std::size_t>\
-    \ nearest_better(const Seq& a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict,\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html\n\
+    #line 6 \"daily/algorithm/MonotoneNeighbors.hpp\"\n#include <limits>\n#line 8\
+    \ \"daily/algorithm/MonotoneNeighbors.hpp\"\n#include <type_traits>\n#line 10\
+    \ \"daily/algorithm/MonotoneNeighbors.hpp\"\n\nnamespace eez::daily {\n\nenum\
+    \ class NeighborSide { left, right };\nenum class NeighborOrder { strict, or_equal\
+    \ };\n\n// Missing neighbors use a.size(). better selects smaller or larger elements.\n\
+    template<class Seq, class Better = std::less<>>\nstd::vector<std::size_t> nearest_better(const\
+    \ Seq& a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict,\
     \ Better better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t>\
     \ ans(n,n), st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side\
     \ == NeighborSide::left ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict\
@@ -340,7 +343,7 @@ data:
   isVerificationFile: false
   path: tests/daily_sequence.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_sequence.cpp

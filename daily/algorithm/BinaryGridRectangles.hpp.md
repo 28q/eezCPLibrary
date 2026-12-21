@@ -11,14 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/BinaryGridRectangles.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nclass BinaryGridRectangles\
-    \ {\npublic:\n    struct Box {\n        std::size_t top = 0, left = 0, bottom\
-    \ = 0, right = 0;\n        std::uint64_t area() const {\n            return std::uint64_t(bottom\
-    \ - top) * std::uint64_t(right - left);\n        }\n        friend bool operator==(const\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/BinaryGridRectangles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/BinaryGridRectangles.hpp
+  bundledCode: "#line 2 \"daily/algorithm/BinaryGridRectangles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/BinaryGridRectangles.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass BinaryGridRectangles {\npublic:\n    struct\
+    \ Box {\n        std::size_t top = 0, left = 0, bottom = 0, right = 0;\n     \
+    \   std::uint64_t area() const {\n            return std::uint64_t(bottom - top)\
+    \ * std::uint64_t(right - left);\n        }\n        friend bool operator==(const\
     \ Box&, const Box&) = default;\n    };\n    struct Profile {\n        std::optional<std::uint64_t>\
     \ rectangle_count = 0, square_count = 0;\n        Box largest_rectangle, largest_square;\n\
     \        friend bool operator==(const Profile&, const Profile&) = default;\n \
@@ -63,14 +64,15 @@ data:
     \    Profile append_row(const Row& row) {\n        if (width() != row.size())\
     \ throw std::invalid_argument(\"grid row width\");\n        return append_mask([&](std::size_t\
     \ c) { return static_cast<bool>(row[c]); });\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass BinaryGridRectangles {\npublic:\n    struct Box {\n  \
-    \      std::size_t top = 0, left = 0, bottom = 0, right = 0;\n        std::uint64_t\
-    \ area() const {\n            return std::uint64_t(bottom - top) * std::uint64_t(right\
-    \ - left);\n        }\n        friend bool operator==(const Box&, const Box&)\
-    \ = default;\n    };\n    struct Profile {\n        std::optional<std::uint64_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/BinaryGridRectangles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/BinaryGridRectangles.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass BinaryGridRectangles {\npublic:\n    struct\
+    \ Box {\n        std::size_t top = 0, left = 0, bottom = 0, right = 0;\n     \
+    \   std::uint64_t area() const {\n            return std::uint64_t(bottom - top)\
+    \ * std::uint64_t(right - left);\n        }\n        friend bool operator==(const\
+    \ Box&, const Box&) = default;\n    };\n    struct Profile {\n        std::optional<std::uint64_t>\
     \ rectangle_count = 0, square_count = 0;\n        Box largest_rectangle, largest_square;\n\
     \        friend bool operator==(const Profile&, const Profile&) = default;\n \
     \   };\n\nprivate:\n    struct Bar { std::size_t left, height; };\n    static\
@@ -119,7 +121,7 @@ data:
   path: daily/algorithm/BinaryGridRectangles.hpp
   requiredBy:
   - tests/daily_binary_grid_rectangles.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/BinaryGridRectangles.hpp

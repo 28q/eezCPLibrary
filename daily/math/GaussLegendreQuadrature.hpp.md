@@ -10,21 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/GaussLegendreQuadrature.hpp\"\n#include <cmath>\n\
-    #include <cstddef>\n#include <limits>\n#include <numbers>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass GaussLegendreQuadrature {\n    std::vector<std::pair<long double,long\
-    \ double>> points_;\n\npublic:\n    // Ordered (node, weight) pairs for the interval\
-    \ [-1,1].\n    explicit GaussLegendreQuadrature(std::size_t order) {\n       \
-    \ if (order==0 || order>512) throw std::invalid_argument(\"quadrature order\"\
-    );\n        points_.resize(order);\n        auto eval=[&](long double x) {\n \
-    \           long double prev=1, curr=x;\n            for (std::size_t k=2;k<=order;++k)\
-    \ {\n                const auto next=((2*k-1)*x*curr-(k-1)*prev)/k;\n        \
-    \        prev=curr;\n                curr=next;\n            }\n            return\
-    \ std::pair{curr,order*(prev-x*curr)/(1-x*x)};\n        };\n        for (std::size_t\
-    \ i=0;i<(order+1)/2;++i) {\n            const bool center=i==order-1-i;\n    \
-    \        auto x=center?0.L:std::cos(std::numbers::pi_v<long double>*(i+0.75L)/(order+0.5L));\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/GaussLegendreQuadrature.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussLegendreQuadrature.hpp
+  bundledCode: "#line 2 \"daily/math/GaussLegendreQuadrature.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussLegendreQuadrature.hpp.html\n\
+    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numbers>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass GaussLegendreQuadrature {\n    std::vector<std::pair<long\
+    \ double,long double>> points_;\n\npublic:\n    // Ordered (node, weight) pairs\
+    \ for the interval [-1,1].\n    explicit GaussLegendreQuadrature(std::size_t order)\
+    \ {\n        if (order==0 || order>512) throw std::invalid_argument(\"quadrature\
+    \ order\");\n        points_.resize(order);\n        auto eval=[&](long double\
+    \ x) {\n            long double prev=1, curr=x;\n            for (std::size_t\
+    \ k=2;k<=order;++k) {\n                const auto next=((2*k-1)*x*curr-(k-1)*prev)/k;\n\
+    \                prev=curr;\n                curr=next;\n            }\n     \
+    \       return std::pair{curr,order*(prev-x*curr)/(1-x*x)};\n        };\n    \
+    \    for (std::size_t i=0;i<(order+1)/2;++i) {\n            const bool center=i==order-1-i;\n\
+    \            auto x=center?0.L:std::cos(std::numbers::pi_v<long double>*(i+0.75L)/(order+0.5L));\n\
     \            if (!center) {\n                bool stable=false;\n            \
     \    for (int iter=0;iter<64;++iter) {\n                    const auto [p,dp]=eval(x);\n\
     \                    const auto d=p/dp;\n                    x-=d;\n         \
@@ -44,9 +46,11 @@ data:
     \            const auto next=sum+term;\n            correction=(next-sum)-term;\n\
     \            sum=next;\n        }\n        return half*sum;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cmath>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <numbers>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass GaussLegendreQuadrature {\n    std::vector<std::pair<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussLegendreQuadrature.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/GaussLegendreQuadrature.hpp.html\n\
+    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numbers>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass GaussLegendreQuadrature {\n    std::vector<std::pair<long\
     \ double,long double>> points_;\n\npublic:\n    // Ordered (node, weight) pairs\
     \ for the interval [-1,1].\n    explicit GaussLegendreQuadrature(std::size_t order)\
     \ {\n        if (order==0 || order>512) throw std::invalid_argument(\"quadrature\
@@ -81,7 +85,7 @@ data:
   path: daily/math/GaussLegendreQuadrature.hpp
   requiredBy:
   - tests/daily_quadrature_hermite_obstacles.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/GaussLegendreQuadrature.hpp

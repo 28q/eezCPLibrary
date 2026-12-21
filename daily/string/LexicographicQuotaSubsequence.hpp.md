@@ -11,20 +11,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LexicographicQuotaSubsequence.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include\
-    \ <functional>\n#include <map>\n#include <optional>\n#include <span>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Choose exactly\
-    \ the requested multiplicities. Symbols with no quota are not selected.\n// Repeated\
-    \ quota entries are summed. Result is a list of positions, or no solution.\ntemplate<class\
-    \ T, class Compare = std::less<T>>\nstd::optional<std::vector<std::size_t>> lexicographic_quota_subsequence(\n\
-    \    std::span<const T> text, std::span<const std::pair<T, std::size_t>> quotas,\
-    \ Compare cmp = {}) {\n    struct Count { std::size_t quota = 0, remaining = 0,\
-    \ used = 0; };\n    std::map<T, Count, Compare> counts(cmp);\n    std::size_t\
-    \ total = 0;\n    for (const auto& [value, k] : quotas) {\n        if (k > text.size()\
-    \ - total) return std::nullopt;\n        if (k) counts[value].quota += k;\n  \
-    \      total += k;\n    }\n    if (!total) return std::vector<std::size_t>{};\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/LexicographicQuotaSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicQuotaSubsequence.hpp
+  bundledCode: "#line 2 \"daily/string/LexicographicQuotaSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicQuotaSubsequence.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Choose exactly the requested multiplicities. Symbols with no quota are\
+    \ not selected.\n// Repeated quota entries are summed. Result is a list of positions,\
+    \ or no solution.\ntemplate<class T, class Compare = std::less<T>>\nstd::optional<std::vector<std::size_t>>\
+    \ lexicographic_quota_subsequence(\n    std::span<const T> text, std::span<const\
+    \ std::pair<T, std::size_t>> quotas, Compare cmp = {}) {\n    struct Count { std::size_t\
+    \ quota = 0, remaining = 0, used = 0; };\n    std::map<T, Count, Compare> counts(cmp);\n\
+    \    std::size_t total = 0;\n    for (const auto& [value, k] : quotas) {\n   \
+    \     if (k > text.size() - total) return std::nullopt;\n        if (k) counts[value].quota\
+    \ += k;\n        total += k;\n    }\n    if (!total) return std::vector<std::size_t>{};\n\
     \    for (const auto& v : text)\n        if (const auto it = counts.find(v); it\
     \ != counts.end()) ++it->second.remaining;\n    for (const auto& [value, x] :\
     \ counts)\n        if (x.remaining < x.quota) return std::nullopt;\n    std::vector<std::pair<typename\
@@ -38,11 +38,12 @@ data:
     \       }\n        ++x.used;\n        stack.emplace_back(it, i);\n    }\n    std::vector<std::size_t>\
     \ out;\n    out.reserve(total);\n    for (const auto& [it, pos] : stack) out.push_back(pos);\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n#include\
-    \ <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    // Choose exactly the requested multiplicities. Symbols with no quota are not\
-    \ selected.\n// Repeated quota entries are summed. Result is a list of positions,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicQuotaSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LexicographicQuotaSubsequence.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Choose exactly the requested multiplicities. Symbols with no quota are\
+    \ not selected.\n// Repeated quota entries are summed. Result is a list of positions,\
     \ or no solution.\ntemplate<class T, class Compare = std::less<T>>\nstd::optional<std::vector<std::size_t>>\
     \ lexicographic_quota_subsequence(\n    std::span<const T> text, std::span<const\
     \ std::pair<T, std::size_t>> quotas, Compare cmp = {}) {\n    struct Count { std::size_t\
@@ -68,7 +69,7 @@ data:
   path: daily/string/LexicographicQuotaSubsequence.hpp
   requiredBy:
   - tests/daily_text_selection.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LexicographicQuotaSubsequence.hpp
@@ -105,4 +106,4 @@ int main() {
 ## 計算量
 
 列の長さ $N$、指定数 $Q$、異なる正の指定記号数 $D$、出力長 $K$ として、
-時間 $O((N+Q)\log(D+2))$、追加空間 $O(D+K+1)$。
+時間 $O((N+Q)\log(D+2))$、追加空間 $O(D+K)$。

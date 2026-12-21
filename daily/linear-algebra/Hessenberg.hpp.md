@@ -6,22 +6,23 @@ data:
     path: tests/hessenberg.cpp
     title: tests/hessenberg.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
     title: verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/linear-algebra/Hessenberg.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct HessenbergForm\
-    \ {\n    std::vector<T> matrix;               // Row-major H.\n    std::optional<std::vector<T>>\
-    \ basis;  // Row-major P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline\
-    \ void validate(std::size_t n, std::size_t count) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()\
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/Hessenberg.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/Hessenberg.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/Hessenberg.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/Hessenberg.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct HessenbergForm {\n    std::vector<T> matrix;\
+    \               // Row-major H.\n    std::optional<std::vector<T>> basis;  //\
+    \ Row-major P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline void validate(std::size_t\
+    \ n, std::size_t count) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()\
     \ / n) || n * n != count)\n        throw std::invalid_argument(\"Hessenberg input\
     \ must be square and row-major\");\n}\n} // namespace hessenberg_detail\n\ntemplate<class\
     \ T, class Inverse>\nHessenbergForm<T> upper_hessenberg(std::size_t n, std::span<const\
@@ -67,12 +68,13 @@ data:
     \ one, Inverse inverse) {\n    const auto h = upper_hessenberg<T>(n, matrix, zero,\
     \ one, std::move(inverse));\n    return hessenberg_characteristic_polynomial<T>(n,\
     \ h.matrix, zero, one);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T>\nstruct HessenbergForm {\n    std::vector<T> matrix;     \
-    \          // Row-major H.\n    std::optional<std::vector<T>> basis;  // Row-major\
-    \ P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline void validate(std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/Hessenberg.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/Hessenberg.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct HessenbergForm {\n    std::vector<T> matrix;\
+    \               // Row-major H.\n    std::optional<std::vector<T>> basis;  //\
+    \ Row-major P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline void validate(std::size_t\
     \ n, std::size_t count) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()\
     \ / n) || n * n != count)\n        throw std::invalid_argument(\"Hessenberg input\
     \ must be square and row-major\");\n}\n} // namespace hessenberg_detail\n\ntemplate<class\
@@ -124,8 +126,8 @@ data:
   path: daily/linear-algebra/Hessenberg.hpp
   requiredBy:
   - tests/hessenberg.cpp
-  timestamp: '2026-12-16 02:35:31+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-characteristic-polynomial.test.cpp
 documentation_of: daily/linear-algebra/Hessenberg.hpp

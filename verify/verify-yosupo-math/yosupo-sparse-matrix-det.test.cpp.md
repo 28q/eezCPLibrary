@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/BlackBoxDeterminant.hpp
     title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u304B\u3089\u306E\u8A3C\u660E\
       \u4ED8\u304D\u884C\u5217\u5F0F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sparse_matrix_det
@@ -20,34 +20,34 @@ data:
     - https://judge.yosupo.jp/problem/sparse_matrix_det
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sparse_matrix_det\"\n#line\
-    \ 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n#include <algorithm>\n#include\
-    \ <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast::black_box {\n// The random stream only affects\
-    \ whether a certificate is found.\n// apply must be one fixed linear map over\
-    \ the exact field F.\nenum class Status { invertible, singular, unknown };\ntemplate<class\
-    \ F> struct Certificate {\n    int n;\n    Status status;\n    F determinant;\n\
-    \    std::vector<F> kernel, diagonal, row, column, relation;\n};\n\nnamespace\
-    \ detail {\ntemplate<class F> using Vec = std::vector<F>;\ntemplate<class F, class\
-    \ Apply>\nVec<F> product(Apply& apply, const Vec<F>& x) {\n    Vec<F> y = apply(x);\n\
-    \    if (y.size() != x.size()) throw std::invalid_argument(\"matrix-vector dimension\"\
-    );\n    return y;\n}\ntemplate<class F>\nvoid scale(Vec<F>& x, const Vec<F>& d)\
-    \ {\n    for (std::size_t i = 0; i < x.size(); ++i) x[i] = x[i] * d[i];\n}\ntemplate<class\
-    \ F>\nbool zero(const Vec<F>& x) {\n    return std::all_of(x.begin(), x.end(),\
-    \ [](const F& a) { return a == F(0); });\n}\n\n// Berlekamp--Massey. Keep the\
-    \ order separately: trailing zero\n// feedback coefficients are meaningful for\
-    \ an initial transient.\ntemplate<class F>\nVec<F> minimal(const Vec<F>& s) {\n\
-    \    Vec<F> c{F(1)}, backup{F(1)};\n    F prev(1);\n    int len = 0, shift = 1;\n\
-    \    for (int r = 0; r < int(s.size()); ++r) {\n        F delta = s[r];\n    \
-    \    for (int j = 1; j <= len; ++j) delta = delta + c[j] * s[r-j];\n        if\
-    \ (delta == F(0)) { ++shift; continue; }\n        const F coeff = delta * prev.inv();\n\
-    \        const bool grow = 2 * len <= r;\n        Vec<F> old;\n        if (grow)\
-    \ old = c;\n        if (c.size() < backup.size() + shift)\n            c.resize(backup.size()\
-    \ + shift, F(0));\n        for (int j = 0; j < int(backup.size()); ++j)\n    \
-    \        c[j+shift] = c[j+shift] - coeff * backup[j];\n        if (grow) {\n \
-    \           len = r + 1 - len;\n            backup = std::move(old);\n       \
-    \     prev = delta;\n            shift = 1;\n        } else ++shift;\n    }\n\
-    \    c.resize(len + 1, F(0));\n    std::reverse(c.begin(), c.end());\n    return\
-    \ c;\n}\ntemplate<class F, class Apply>\nVec<F> polynomial(const Certificate<F>&\
+    \ 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/BlackBoxDeterminant.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast::black_box {\n//\
+    \ The random stream only affects whether a certificate is found.\n// apply must\
+    \ be one fixed linear map over the exact field F.\nenum class Status { invertible,\
+    \ singular, unknown };\ntemplate<class F> struct Certificate {\n    int n;\n \
+    \   Status status;\n    F determinant;\n    std::vector<F> kernel, diagonal, row,\
+    \ column, relation;\n};\n\nnamespace detail {\ntemplate<class F> using Vec = std::vector<F>;\n\
+    template<class F, class Apply>\nVec<F> product(Apply& apply, const Vec<F>& x)\
+    \ {\n    Vec<F> y = apply(x);\n    if (y.size() != x.size()) throw std::invalid_argument(\"\
+    matrix-vector dimension\");\n    return y;\n}\ntemplate<class F>\nvoid scale(Vec<F>&\
+    \ x, const Vec<F>& d) {\n    for (std::size_t i = 0; i < x.size(); ++i) x[i] =\
+    \ x[i] * d[i];\n}\ntemplate<class F>\nbool zero(const Vec<F>& x) {\n    return\
+    \ std::all_of(x.begin(), x.end(), [](const F& a) { return a == F(0); });\n}\n\n\
+    // Berlekamp--Massey. Keep the order separately: trailing zero\n// feedback coefficients\
+    \ are meaningful for an initial transient.\ntemplate<class F>\nVec<F> minimal(const\
+    \ Vec<F>& s) {\n    Vec<F> c{F(1)}, backup{F(1)};\n    F prev(1);\n    int len\
+    \ = 0, shift = 1;\n    for (int r = 0; r < int(s.size()); ++r) {\n        F delta\
+    \ = s[r];\n        for (int j = 1; j <= len; ++j) delta = delta + c[j] * s[r-j];\n\
+    \        if (delta == F(0)) { ++shift; continue; }\n        const F coeff = delta\
+    \ * prev.inv();\n        const bool grow = 2 * len <= r;\n        Vec<F> old;\n\
+    \        if (grow) old = c;\n        if (c.size() < backup.size() + shift)\n \
+    \           c.resize(backup.size() + shift, F(0));\n        for (int j = 0; j\
+    \ < int(backup.size()); ++j)\n            c[j+shift] = c[j+shift] - coeff * backup[j];\n\
+    \        if (grow) {\n            len = r + 1 - len;\n            backup = std::move(old);\n\
+    \            prev = delta;\n            shift = 1;\n        } else ++shift;\n\
+    \    }\n    c.resize(len + 1, F(0));\n    std::reverse(c.begin(), c.end());\n\
+    \    return c;\n}\ntemplate<class F, class Apply>\nVec<F> polynomial(const Certificate<F>&\
     \ c, Apply& apply) {\n    Vec<F> s(2*c.n, F(0)), x = c.column;\n    for (int k\
     \ = 0; k < 2*c.n; ++k) {\n        F t(0);\n        for (int i = 0; i < c.n; ++i)\
     \ t = t + c.row[i] * x[i];\n        s[k] = t;\n        if (k + 1 != 2*c.n) {\n\
@@ -100,7 +100,7 @@ data:
     \ apply, rhs);\n    const F a = F(0) - c.relation.front().inv();\n    for (auto&\
     \ t : x) t = t * a;\n    if (!(detail::product(apply, x) == rhs)) throw std::logic_error(\"\
     nonzero residual\");\n    return x;\n}\n} // namespace eez::fast::black_box\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
     #line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#include <span>\n\
     #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
@@ -181,8 +181,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:03:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
 layout: document

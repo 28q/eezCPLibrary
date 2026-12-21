@@ -6,19 +6,20 @@ data:
     path: tests/euler_product.cpp
     title: tests/euler_product.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
     title: verify/verify-yosupo-other/yosupo-partition-function.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
     title: verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/fps/EulerProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/fps/EulerProduct.hpp
+  bundledCode: "#line 2 \"fast/fps/EulerProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Capped Euler products G=product_i (1+z+...+z^cap)^multiplicity,\n//\
@@ -83,7 +84,8 @@ data:
     \        a.resize(n+1,F(0));\n        for (int d=1;d<=n;++d) {\n            for\
     \ (int j=d+d;j<=n;j+=d) a[j]=a[j]-a[d];\n            a[d]=a[d]*inv[d];\n     \
     \   }\n        return a;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/EulerProduct.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
     \n// Capped Euler products G=product_i (1+z+...+z^cap)^multiplicity,\n// z=x^weight,\
@@ -153,8 +155,8 @@ data:
   path: fast/fps/EulerProduct.hpp
   requiredBy:
   - tests/euler_product.cpp
-  timestamp: '2026-12-16 23:28:52+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-partition-function.test.cpp
   - verify/verify-yosupo-other/yosupo-sharp-p-subset-sum.test.cpp

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/AffineFloorMoments.hpp
     title: "\u4E00\u6B21\u5E8A\u95A2\u6570\u306E\u30E2\u30FC\u30E1\u30F3\u30C8"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_floor_of_linear
@@ -17,7 +17,8 @@ data:
   bundledCode: "#line 1 \"verify/verify-yosupo-math/affine_floor_moments.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_floor_of_linear\"\n\
     #include <iostream>\n#include <limits>\n#line 2 \"daily/math/AffineFloorMoments.hpp\"\
-    \n// First and quadratic moments of an affine floor sequence modulo any positive\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/AffineFloorMoments.hpp.html\n\
+    // First and quadratic moments of an affine floor sequence modulo any positive\
     \ modulus.\n\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\n\
     namespace eez::daily {\n\nstruct AffineFloorMoments {\n    std::uint64_t sum,\
     \ index_weighted, binomial, squares;\n};\n\nnamespace affine_floor_moments_detail\
@@ -78,8 +79,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/affine_floor_moments.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:29:00+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/affine_floor_moments.test.cpp
 layout: document

@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/convolution/RelaxedConvolution.hpp
     title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
       \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/exp_of_formal_power_series
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/exp_of_formal_power_series
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/exp_of_formal_power_series\"\
-    \n#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html\n\
     \n#include <cstddef>\n#include <functional>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Both input\
     \ streams are extended together. Returns c_t = sum_i a_i*b_(t-i)\n// on the push\
@@ -51,9 +51,9 @@ data:
     \            if(out.size()<end) out.resize(end,zero);\n            schedule(p,w,w,p-w);\n\
     \            if(w!=p-w) schedule(p,w,p-w,w);\n        }\n        return out[t];\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n\
-    #include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
     \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
     inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
     \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
@@ -129,8 +129,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:47:02+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
 layout: document

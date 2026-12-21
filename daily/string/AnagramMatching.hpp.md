@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/AnagramMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/AnagramMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/AnagramMatching.hpp
+  bundledCode: "#line 2 \"daily/string/AnagramMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AnagramMatching.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass AnagramMatching\
     \ {\n    std::array<std::size_t, 256> want_{};\n    std::size_t len_;\n    template<class\
@@ -37,9 +38,10 @@ data:
     \ result;\n        scan(text, [&](std::size_t i, std::size_t d) { if (d <= max_replacements)\
     \ result.push_back(i); });\n        return result;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass AnagramMatching\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/AnagramMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/AnagramMatching.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass AnagramMatching\
     \ {\n    std::array<std::size_t, 256> want_{};\n    std::size_t len_;\n    template<class\
     \ Visit>\n    void scan(std::string_view text, Visit visit) const {\n        if\
     \ (text.size() < len_) return;\n        if (!len_) {\n            if (text.size()\
@@ -67,7 +69,7 @@ data:
   path: daily/string/AnagramMatching.hpp
   requiredBy:
   - tests/daily_text_arithmetic_and_cyclic.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/AnagramMatching.hpp

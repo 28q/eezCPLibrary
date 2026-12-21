@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/HermitePointTree.hpp
     title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/multipoint_evaluation
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/multipoint_evaluation
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/multipoint_evaluation\"\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -74,28 +74,29 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"daily/fps/HermitePointTree.hpp\"\n// Product\
-    \ tree for exact multipoint Hasse jets and confluent interpolation.\n\n#line 9\
-    \ \"daily/fps/HermitePointTree.hpp\"\n#include <utility>\n#line 11 \"daily/fps/HermitePointTree.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T, class Convolve>\nclass HermitePointTree\
-    \ {\n    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n\
-    \    using Size = std::size_t;\n    static constexpr Size cutoff = 32;\n\npublic:\n\
-    \    struct Point { T x; Size multiplicity; };\n\nprivate:\n    std::vector<Point>\
-    \ points_;\n    std::vector<Size> offsets_;\n    std::vector<Poly> product_;\n\
-    \    T zero_, one_;\n    Convolve convolve_;\n\n    Poly multiply(Span a,Span\
-    \ b) const {\n        if (a.empty() || b.empty()) return {};\n        const Size\
-    \ limit=Poly().max_size();\n        if (b.size()>limit || a.size()>limit-(b.size()-1))\n\
-    \            throw std::length_error(\"Hermite convolution too large\");\n   \
-    \     const Size length=a.size()+b.size()-1;\n        if (std::min(a.size(),b.size())>cutoff)\
-    \ {\n            auto c=convolve_(a,b);\n            if (c.size()!=length) throw\
-    \ std::length_error(\"wrong Hermite convolution length\");\n            return\
-    \ c;\n        }\n        Poly c(length,zero_);\n        for (Size i=0;i<a.size();++i)\n\
-    \            for (Size j=0;j<b.size();++j) c[i+j]=c[i+j]+a[i]*b[j];\n        return\
-    \ c;\n    }\n\n    Poly linear_power(T c,Size n) const {\n        if (n==1) return\
-    \ {std::move(c),one_};\n        Poly ans{one_}, base{c,one_};\n        while (n)\
-    \ {\n            if (n&1) ans=multiply(ans,base);\n            n>>=1;\n      \
-    \      if (n) base=multiply(base,base);\n        }\n        return ans;\n    }\n\
-    \n    void build(Size v,Size l,Size r) {\n        if (r-l==1) {\n            product_[v]=linear_power(zero_-points_[l].x,points_[l].multiplicity);\n\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/HermitePointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html\n\
+    // Product tree for exact multipoint Hasse jets and confluent interpolation.\n\
+    \n#line 10 \"daily/fps/HermitePointTree.hpp\"\n#include <utility>\n#line 12 \"\
+    daily/fps/HermitePointTree.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class T,\
+    \ class Convolve>\nclass HermitePointTree {\n    using Poly = std::vector<T>;\n\
+    \    using Span = std::span<const T>;\n    using Size = std::size_t;\n    static\
+    \ constexpr Size cutoff = 32;\n\npublic:\n    struct Point { T x; Size multiplicity;\
+    \ };\n\nprivate:\n    std::vector<Point> points_;\n    std::vector<Size> offsets_;\n\
+    \    std::vector<Poly> product_;\n    T zero_, one_;\n    Convolve convolve_;\n\
+    \n    Poly multiply(Span a,Span b) const {\n        if (a.empty() || b.empty())\
+    \ return {};\n        const Size limit=Poly().max_size();\n        if (b.size()>limit\
+    \ || a.size()>limit-(b.size()-1))\n            throw std::length_error(\"Hermite\
+    \ convolution too large\");\n        const Size length=a.size()+b.size()-1;\n\
+    \        if (std::min(a.size(),b.size())>cutoff) {\n            auto c=convolve_(a,b);\n\
+    \            if (c.size()!=length) throw std::length_error(\"wrong Hermite convolution\
+    \ length\");\n            return c;\n        }\n        Poly c(length,zero_);\n\
+    \        for (Size i=0;i<a.size();++i)\n            for (Size j=0;j<b.size();++j)\
+    \ c[i+j]=c[i+j]+a[i]*b[j];\n        return c;\n    }\n\n    Poly linear_power(T\
+    \ c,Size n) const {\n        if (n==1) return {std::move(c),one_};\n        Poly\
+    \ ans{one_}, base{c,one_};\n        while (n) {\n            if (n&1) ans=multiply(ans,base);\n\
+    \            n>>=1;\n            if (n) base=multiply(base,base);\n        }\n\
+    \        return ans;\n    }\n\n    void build(Size v,Size l,Size r) {\n      \
+    \  if (r-l==1) {\n            product_[v]=linear_power(zero_-points_[l].x,points_[l].multiplicity);\n\
     \            return;\n        }\n        const Size m=l+(r-l)/2;\n        build(2*v,l,m);\n\
     \        build(2*v+1,m,r);\n        product_[v]=multiply(product_[2*v],product_[2*v+1]);\n\
     \    }\n\n    Poly reciprocal(Span a,T a0inv,Size n) const {\n        Poly h{std::move(a0inv)};\n\
@@ -207,8 +208,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:46:56+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
 layout: document

@@ -17,23 +17,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/SubsetZeta.hpp\"\n#include <bit>\n#include <cassert>\n\
-    #include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n// When superset\
-    \ is false, collect from subsets; otherwise collect from supersets.\ntemplate<class\
-    \ T>\nvoid subset_zeta(std::vector<T>& a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n\
-    \    for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
-    \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
-    \ j + bit; ++k)\n                if (superset) a[k] += a[k + bit];\n         \
-    \       else a[k + bit] += a[k];\n}\n\ntemplate<class T>\nvoid subset_mobius(std::vector<T>&\
-    \ a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n  \
-    \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
-    \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
-    \ j + bit; ++k)\n                if (superset) a[k] -= a[k + bit];\n         \
-    \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cassert>\n#include <cstddef>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n// When superset is false, collect from\
-    \ subsets; otherwise collect from supersets.\ntemplate<class T>\nvoid subset_zeta(std::vector<T>&\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubsetZeta.hpp
+  bundledCode: "#line 2 \"daily/dp/SubsetZeta.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html\n\
+    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <vector>\n\n\
+    namespace eez::daily {\n// When superset is false, collect from subsets; otherwise\
+    \ collect from supersets.\ntemplate<class T>\nvoid subset_zeta(std::vector<T>&\
     \ a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n  \
     \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
@@ -44,6 +34,21 @@ data:
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] -= a[k + bit];\n         \
     \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubsetZeta.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html\n#include <bit>\n\
+    #include <cassert>\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n// When superset is false, collect from subsets; otherwise collect from supersets.\n\
+    template<class T>\nvoid subset_zeta(std::vector<T>& a, bool superset = false)\
+    \ {\n    assert(std::has_single_bit(a.size()));\n    for (std::size_t bit = 1;\
+    \ bit < a.size(); bit <<= 1)\n        for (std::size_t j = 0; j < a.size(); j\
+    \ += bit * 2)\n            for (std::size_t k = j; k < j + bit; ++k)\n       \
+    \         if (superset) a[k] += a[k + bit];\n                else a[k + bit] +=\
+    \ a[k];\n}\n\ntemplate<class T>\nvoid subset_mobius(std::vector<T>& a, bool superset\
+    \ = false) {\n    assert(std::has_single_bit(a.size()));\n    for (std::size_t\
+    \ bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t j = 0; j < a.size();\
+    \ j += bit * 2)\n            for (std::size_t k = j; k < j + bit; ++k)\n     \
+    \           if (superset) a[k] -= a[k + bit];\n                else a[k + bit]\
+    \ -= a[k];\n}\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/SubsetZeta.hpp
@@ -51,7 +56,7 @@ data:
   - daily/convolution/SubsetIntersectionHistogram.hpp
   - tests/daily_dp_toolkit.cpp
   - tests/daily_quadratic_rank_and_symmetric.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/SubsetZeta.hpp

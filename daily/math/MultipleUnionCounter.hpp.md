@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/MultipleUnionCounter.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <map>\n#include <numeric>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Sparse inclusion-exclusion for the union of positive multiples.\ntemplate<class\
-    \ T>\nclass MultipleUnionCounter {\n    using U=std::uint64_t;\n    U limit_;\n\
-    \    std::map<U,T> coeff_;\n\npublic:\n    MultipleUnionCounter(std::vector<U>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/MultipleUnionCounter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultipleUnionCounter.hpp
+  bundledCode: "#line 2 \"daily/math/MultipleUnionCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MultipleUnionCounter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <map>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Sparse inclusion-exclusion for the union of positive\
+    \ multiples.\ntemplate<class T>\nclass MultipleUnionCounter {\n    using U=std::uint64_t;\n\
+    \    U limit_;\n    std::map<U,T> coeff_;\n\npublic:\n    MultipleUnionCounter(std::vector<U>\
     \ divisors,U max_query,std::size_t state_budget=100000)\n        : limit_(max_query)\
     \ {\n        if(!state_budget) throw std::invalid_argument(\"multiple union budget\
     \ must be positive\");\n        std::sort(divisors.begin(),divisors.end());\n\
@@ -44,24 +46,26 @@ data:
     \           if(l>x) break;\n            const auto q=x/l;\n            const T\
     \ triangular=q%2?T(q)*T(q/2+1):T(q/2)*(T(q)+T{1});\n            result=result+w*T(l)*triangular;\n\
     \        }\n        return result;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <map>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Sparse inclusion-exclusion for\
-    \ the union of positive multiples.\ntemplate<class T>\nclass MultipleUnionCounter\
-    \ {\n    using U=std::uint64_t;\n    U limit_;\n    std::map<U,T> coeff_;\n\n\
-    public:\n    MultipleUnionCounter(std::vector<U> divisors,U max_query,std::size_t\
-    \ state_budget=100000)\n        : limit_(max_query) {\n        if(!state_budget)\
-    \ throw std::invalid_argument(\"multiple union budget must be positive\");\n \
-    \       std::sort(divisors.begin(),divisors.end());\n        if(!divisors.empty()\
-    \ && !divisors.front()) throw std::invalid_argument(\"divisor must be positive\"\
-    );\n        const T zero{0};\n        std::vector<U> kept;\n        for(const\
-    \ auto d:divisors) {\n            if(d>limit_) break;\n            if(std::any_of(kept.begin(),kept.end(),[&](U\
-    \ c){return d%c==0;})) continue;\n            kept.push_back(d);\n           \
-    \ std::map<U,T> delta;\n            delta.emplace(d,T{1});\n            for(const\
-    \ auto& [l,w]:coeff_) {\n                const auto a=l/std::gcd(l,d);\n     \
-    \           if(a>limit_/d) continue;\n                auto [it,fresh]=delta.try_emplace(a*d,zero);\n\
-    \                (void)fresh;\n                it->second=it->second-w;\n    \
-    \        }\n            for(const auto& [l,w]:delta) {\n                if(w==zero)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultipleUnionCounter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/MultipleUnionCounter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <map>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Sparse inclusion-exclusion for the union of positive\
+    \ multiples.\ntemplate<class T>\nclass MultipleUnionCounter {\n    using U=std::uint64_t;\n\
+    \    U limit_;\n    std::map<U,T> coeff_;\n\npublic:\n    MultipleUnionCounter(std::vector<U>\
+    \ divisors,U max_query,std::size_t state_budget=100000)\n        : limit_(max_query)\
+    \ {\n        if(!state_budget) throw std::invalid_argument(\"multiple union budget\
+    \ must be positive\");\n        std::sort(divisors.begin(),divisors.end());\n\
+    \        if(!divisors.empty() && !divisors.front()) throw std::invalid_argument(\"\
+    divisor must be positive\");\n        const T zero{0};\n        std::vector<U>\
+    \ kept;\n        for(const auto d:divisors) {\n            if(d>limit_) break;\n\
+    \            if(std::any_of(kept.begin(),kept.end(),[&](U c){return d%c==0;}))\
+    \ continue;\n            kept.push_back(d);\n            std::map<U,T> delta;\n\
+    \            delta.emplace(d,T{1});\n            for(const auto& [l,w]:coeff_)\
+    \ {\n                const auto a=l/std::gcd(l,d);\n                if(a>limit_/d)\
+    \ continue;\n                auto [it,fresh]=delta.try_emplace(a*d,zero);\n  \
+    \              (void)fresh;\n                it->second=it->second-w;\n      \
+    \      }\n            for(const auto& [l,w]:delta) {\n                if(w==zero)\
     \ continue;\n                auto [it,fresh]=coeff_.try_emplace(l,zero);\n   \
     \             (void)fresh;\n                it->second=it->second+w;\n       \
     \         if(it->second==zero) coeff_.erase(it);\n            }\n            if(coeff_.size()>state_budget)\
@@ -81,7 +85,7 @@ data:
   path: daily/math/MultipleUnionCounter.hpp
   requiredBy:
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/MultipleUnionCounter.hpp

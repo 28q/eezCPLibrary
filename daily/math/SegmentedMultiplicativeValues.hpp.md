@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SegmentedPrimeSieve.hpp
     title: "\u533A\u9593\u7BE9\u30FB\u5927\u304D\u3044\u533A\u9593\u306E\u7D20\u6570\
       \u5217\u6319"
@@ -17,19 +17,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntegerKthRoot.hpp\"\n\n#include <bit>\n#include\
-    \ <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\ninline constexpr\
-    \ std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n    if (!k) throw\
-    \ std::invalid_argument(\"zero root exponent\");\n    if (k == 1 || x <= 1) return\
-    \ x;\n    const unsigned bits = std::bit_width(x);\n    if (k >= bits) return\
-    \ 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t p = 1;\n\
-    \        for (unsigned j = 0; j < k; ++j) {\n            if (p > x / a) return\
-    \ false;\n            p *= a;\n        }\n        return true;\n    };\n    std::uint64_t\
-    \ lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n    while (hi - lo >\
-    \ 1) {\n        const auto m = lo + (hi - lo) / 2;\n        (fits(m) ? lo : hi)\
-    \ = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n#line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\
-    \n\n#include <cstddef>\n#line 6 \"daily/math/SegmentedPrimeSieve.hpp\"\n#include\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SegmentedMultiplicativeValues.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SegmentedMultiplicativeValues.hpp
+  bundledCode: "#line 2 \"daily/math/SegmentedMultiplicativeValues.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedMultiplicativeValues.hpp.html\n\
+    #line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#include <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\ninline constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned\
+    \ k) {\n    if (!k) throw std::invalid_argument(\"zero root exponent\");\n   \
+    \ if (k == 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n\
+    \    if (k >= bits) return 1;\n    auto fits = [x, k](std::uint64_t a) {\n   \
+    \     std::uint64_t p = 1;\n        for (unsigned j = 0; j < k; ++j) {\n     \
+    \       if (p > x / a) return false;\n            p *= a;\n        }\n       \
+    \ return true;\n    };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits\
+    \ - 1) / k + 1);\n    while (hi - lo > 1) {\n        const auto m = lo + (hi -\
+    \ lo) / 2;\n        (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  //\
+    \ namespace eez::daily\n#line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html\n\
+    \n#include <cstddef>\n#line 7 \"daily/math/SegmentedPrimeSieve.hpp\"\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t\
     \ limit_;\n    std::vector<std::uint32_t> primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t\
     \ root_limit) : limit_(root_limit) {\n        using U = std::uint64_t;\n     \
@@ -57,7 +61,7 @@ data:
     \ lo, std::uint64_t hi) const {\n        const auto f = flags(lo, hi);\n     \
     \   std::vector<std::uint64_t> out;\n        for (std::size_t i = 0; i < f.size();\
     \ ++i) if (f[i]) out.push_back(lo + i);\n        return out;\n    }\n};\n\n} \
-    \ // namespace eez::daily\n#line 8 \"daily/math/SegmentedMultiplicativeValues.hpp\"\
+    \ // namespace eez::daily\n#line 9 \"daily/math/SegmentedMultiplicativeValues.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SegmentedMultiplicativeValues {\n    using\
     \ U=std::uint64_t;\n    std::uint32_t root_;\n    std::vector<std::uint32_t> primes_;\n\
     \n    std::size_t length(U lo,U hi) const {\n        if(lo>hi) return 0;\n   \
@@ -86,9 +90,11 @@ data:
     \ v,U p,unsigned e) {\n            auto& x=out[static_cast<std::size_t>(v-lo)];\n\
     \            x=x*prime_power(p,e);\n        });\n        return out;\n    }\n\
     };\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"IntegerKthRoot.hpp\"\n#include \"SegmentedPrimeSieve.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass SegmentedMultiplicativeValues {\n    using U=std::uint64_t;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SegmentedMultiplicativeValues.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SegmentedMultiplicativeValues.hpp.html\n\
+    #include \"IntegerKthRoot.hpp\"\n#include \"SegmentedPrimeSieve.hpp\"\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass SegmentedMultiplicativeValues {\n    using U=std::uint64_t;\n\
     \    std::uint32_t root_;\n    std::vector<std::uint32_t> primes_;\n\n    std::size_t\
     \ length(U lo,U hi) const {\n        if(lo>hi) return 0;\n        if(!lo) throw\
     \ std::invalid_argument(\"zero has no finite factorization\");\n        const\
@@ -123,7 +129,7 @@ data:
   path: daily/math/SegmentedMultiplicativeValues.hpp
   requiredBy:
   - tests/daily_interval_counts_and_lattice.cpp
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/SegmentedMultiplicativeValues.hpp

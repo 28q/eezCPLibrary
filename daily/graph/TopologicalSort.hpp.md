@@ -68,16 +68,17 @@ data:
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/TopologicalSort.hpp
+  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -102,7 +103,8 @@ data:
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
     }\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/TopologicalSort.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n#include\
     \ <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -151,8 +153,8 @@ data:
   - tests/daily_online_incremental_scc.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
 documentation_of: daily/graph/TopologicalSort.hpp

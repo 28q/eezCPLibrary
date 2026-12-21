@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/dp/RookPolynomial.hpp
     title: "Rook \u591A\u9805\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -18,15 +18,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/RookPolynomial.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Coefficient k is the total product\
-    \ of weights over placements of k nonattacking rooks.\n// Semiring multiplication\
-    \ must be commutative (the board may be transposed).\ntemplate<class Weight>\n\
-    std::vector<Weight> rook_polynomial(std::span<const Weight> board,std::size_t\
-    \ rows,\n                                    std::size_t cols,std::size_t max_states=1048576)\
-    \ {\n    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n      \
-    \  throw std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols)\
+  bundledCode: "#line 2 \"daily/dp/RookPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/RookPolynomial.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Coefficient k is the total product of weights over placements of k nonattacking\
+    \ rooks.\n// Semiring multiplication must be commutative (the board may be transposed).\n\
+    template<class Weight>\nstd::vector<Weight> rook_polynomial(std::span<const Weight>\
+    \ board,std::size_t rows,\n                                    std::size_t cols,std::size_t\
+    \ max_states=1048576) {\n    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n\
+    \        throw std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols)\
     \ throw std::invalid_argument(\"rook board shape\");\n    const auto width=std::min(rows,cols),height=std::max(rows,cols);\n\
     \    if (!width) return {Weight{1}};\n    if (width>=std::numeric_limits<std::size_t>::digits)\n\
     \        throw std::length_error(\"rook board mask width\");\n    const auto states=std::size_t{1}<<width,full=states-1;\n\
@@ -46,11 +46,12 @@ data:
     \    std::vector<Count> dp(cap+1);\n    dp[0]=Count{1};\n    for (std::size_t\
     \ i=0;i<row_lengths.size();++i)\n        for (auto k=std::min({i+1,cap,row_lengths[i]});k>0;--k)\n\
     \            dp[k]=dp[k]+dp[k-1]*Count(row_lengths[i]-(k-1));\n    return dp;\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
@@ -60,9 +61,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -165,7 +166,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rook_polynomial.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rook_polynomial.cpp

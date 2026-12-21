@@ -21,11 +21,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/BoundedKnapsack.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <deque>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct BoundedKnapsackItem { int weight,\
-    \ count; long long value; };\n\n// Maximum value for every upper-bound capacity,\
-    \ with an empty choice allowed.\ninline std::vector<long long> bounded_knapsack(const\
+  bundledCode: "#line 2 \"daily/dp/BoundedKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BoundedKnapsack.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <deque>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct BoundedKnapsackItem\
+    \ { int weight, count; long long value; };\n\n// Maximum value for every upper-bound\
+    \ capacity, with an empty choice allowed.\ninline std::vector<long long> bounded_knapsack(const\
     \ std::vector<BoundedKnapsackItem>& items, int capacity) {\n    if (capacity <\
     \ 0) throw std::invalid_argument(\"bounded knapsack capacity\");\n    std::vector<long\
     \ long> dp;\n    if (!std::in_range<std::size_t>(capacity) || static_cast<std::size_t>(capacity)\
@@ -46,58 +46,61 @@ data:
     \        };\n                while (!q.empty() && evaluate(q.back()) <= dp[j])\
     \ q.pop_back();\n                q.emplace_back(t, dp[j]);\n                dp[j]\
     \ = evaluate(q.front());\n            }\n        }\n    }\n    for (auto& d :\
-    \ dp) d += bonus;\n    return dp;\n}\n} // namespace eez::daily\n#line 5 \"daily/dp/DivideConquerDP.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Returns the leftmost minimum column of each row.\n\
-    // The leftmost minima must be nondecreasing in row order.\ntemplate<class Value>\n\
-    std::vector<int> monotone_row_minima(int rows, int cols, Value value) {\n    if\
-    \ (rows < 0 || cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"\
-    monotone row minima dimensions\");\n    std::vector<int> opt(rows);\n    const\
-    \ auto visit = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n\
-    \        if (top == bottom) return;\n        const int mid = top + (bottom - top)\
-    \ / 2;\n        int best = lo;\n        auto cost = value(mid, lo);\n        for\
-    \ (int k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n\
-    \            if (candidate < cost) {\n                cost = candidate;\n    \
-    \            best = k;\n            }\n        }\n        opt[mid] = best;\n \
-    \       self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
-    \ best, hi);\n    };\n    visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n\
-    } // namespace eez::daily\n#line 6 \"daily/dp/KnuthOptimization.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T> struct KnuthResult {\n    std::vector<std::vector<T>>\
-    \ dp;\n    std::vector<std::vector<int>> split;\n};\n\n// dp[l][r] = cost(l,r)\
-    \ + min_{l<k<r}(dp[l][k]+dp[k][r]); intervals [l,r).\n// Optimal split (leftmost\
-    \ tie) must satisfy the Knuth monotonicity property.\ntemplate<class T, class\
-    \ Cost>\nKnuthResult<T> knuth_optimization(int n, Cost cost) {\n    if (n < 0)\
-    \ throw std::invalid_argument(\"knuth size\");\n    const auto d = static_cast<std::size_t>(n)\
-    \ + 1;\n    KnuthResult<T> result{std::vector(d, std::vector<T>(d)),\n       \
-    \                    std::vector(d, std::vector<int>(d, -1))};\n    auto& [dp,\
-    \ opt] = result;\n    for (std::size_t l = 0; l + 1 < d; ++l) opt[l][l + 1] =\
-    \ static_cast<int>(l + 1);\n    for (std::size_t len = 2; len < d; ++len)\n  \
-    \      for (std::size_t l = 0; l + len < d; ++l) {\n            const std::size_t\
-    \ r = l + len;\n            int lo = std::max(static_cast<int>(l) + 1, opt[l][r\
-    \ - 1]);\n            const int hi = std::min(static_cast<int>(r) - 1, opt[l +\
-    \ 1][r]);\n            if (lo > hi) throw std::invalid_argument(\"empty Knuth\
-    \ split range\");\n            opt[l][r] = lo;\n            T best = dp[l][lo]\
-    \ + dp[lo][r];\n            for (int k = lo + 1; k <= hi; ++k) {\n           \
-    \     T v = dp[l][k] + dp[k][r];\n                if (v < best) {\n          \
-    \          best = v;\n                    opt[l][r] = k;\n                }\n\
-    \            }\n            dp[l][r] = best + cost(static_cast<int>(l), static_cast<int>(r));\n\
-    \        }\n    return result;\n}\n} // namespace eez::daily\n#line 3 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\
-    \n#include <cstdint>\n#line 5 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass MonotoneConvexHullTrick {\n    struct Line\
-    \ { std::int64_t a, b; std::size_t id; };\n    static constexpr std::int64_t limit\
-    \ = 1'000'000'000;\n    std::deque<Line> hull_;\n    std::size_t size_ = 0;\n\
-    \    std::optional<std::int64_t> last_x_;\n    static bool outside(std::int64_t\
-    \ x) { return x < -limit || x > limit; }\n    static std::int64_t eval(Line l,\
-    \ std::int64_t x) { return l.a * x + l.b; }\n    static bool redundant(Line x,\
-    \ Line y, Line z) {\n        return (y.b - x.b) * (y.a - z.a) >= (z.b - y.b) *\
-    \ (x.a - y.a);\n    }\n\npublic:\n    struct Minimum { std::int64_t value; std::size_t\
-    \ id; };\n\n    // Slopes must be nonincreasing. IDs follow order of insertion.\n\
-    \    std::size_t add(std::int64_t a, std::int64_t b) {\n        if (outside(a)\
-    \ || outside(b) || (!hull_.empty() && a > hull_.back().a))\n            throw\
-    \ std::invalid_argument(\"monotone CHT line\");\n        const Line line{a, b,\
-    \ size_++};\n        if (!hull_.empty() && a == hull_.back().a) {\n          \
-    \  if (b >= hull_.back().b) return line.id;\n            hull_.pop_back();\n \
-    \       }\n        while (hull_.size() >= 2 && redundant(hull_[hull_.size() -\
+    \ dp) d += bonus;\n    return dp;\n}\n} // namespace eez::daily\n#line 2 \"daily/dp/DivideConquerDP.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html\n#line\
+    \ 6 \"daily/dp/DivideConquerDP.hpp\"\n\nnamespace eez::daily {\n\n// Returns the\
+    \ leftmost minimum column of each row.\n// The leftmost minima must be nondecreasing\
+    \ in row order.\ntemplate<class Value>\nstd::vector<int> monotone_row_minima(int\
+    \ rows, int cols, Value value) {\n    if (rows < 0 || cols < 0 || (rows && !cols))\n\
+    \        throw std::invalid_argument(\"monotone row minima dimensions\");\n  \
+    \  std::vector<int> opt(rows);\n    const auto visit = [&](auto&& self, int top,\
+    \ int bottom, int lo, int hi) -> void {\n        if (top == bottom) return;\n\
+    \        const int mid = top + (bottom - top) / 2;\n        int best = lo;\n \
+    \       auto cost = value(mid, lo);\n        for (int k = lo + 1; k < hi; ++k)\
+    \ {\n            auto candidate = value(mid, k);\n            if (candidate <\
+    \ cost) {\n                cost = candidate;\n                best = k;\n    \
+    \        }\n        }\n        opt[mid] = best;\n        self(self, top, mid,\
+    \ lo, best + 1);\n        self(self, mid + 1, bottom, best, hi);\n    };\n   \
+    \ visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n} // namespace eez::daily\n\
+    #line 2 \"daily/dp/KnuthOptimization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/KnuthOptimization.hpp.html\n\
+    #line 7 \"daily/dp/KnuthOptimization.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T> struct KnuthResult {\n    std::vector<std::vector<T>> dp;\n    std::vector<std::vector<int>>\
+    \ split;\n};\n\n// dp[l][r] = cost(l,r) + min_{l<k<r}(dp[l][k]+dp[k][r]); intervals\
+    \ [l,r).\n// Optimal split (leftmost tie) must satisfy the Knuth monotonicity\
+    \ property.\ntemplate<class T, class Cost>\nKnuthResult<T> knuth_optimization(int\
+    \ n, Cost cost) {\n    if (n < 0) throw std::invalid_argument(\"knuth size\");\n\
+    \    const auto d = static_cast<std::size_t>(n) + 1;\n    KnuthResult<T> result{std::vector(d,\
+    \ std::vector<T>(d)),\n                           std::vector(d, std::vector<int>(d,\
+    \ -1))};\n    auto& [dp, opt] = result;\n    for (std::size_t l = 0; l + 1 < d;\
+    \ ++l) opt[l][l + 1] = static_cast<int>(l + 1);\n    for (std::size_t len = 2;\
+    \ len < d; ++len)\n        for (std::size_t l = 0; l + len < d; ++l) {\n     \
+    \       const std::size_t r = l + len;\n            int lo = std::max(static_cast<int>(l)\
+    \ + 1, opt[l][r - 1]);\n            const int hi = std::min(static_cast<int>(r)\
+    \ - 1, opt[l + 1][r]);\n            if (lo > hi) throw std::invalid_argument(\"\
+    empty Knuth split range\");\n            opt[l][r] = lo;\n            T best =\
+    \ dp[l][lo] + dp[lo][r];\n            for (int k = lo + 1; k <= hi; ++k) {\n \
+    \               T v = dp[l][k] + dp[k][r];\n                if (v < best) {\n\
+    \                    best = v;\n                    opt[l][r] = k;\n         \
+    \       }\n            }\n            dp[l][r] = best + cost(static_cast<int>(l),\
+    \ static_cast<int>(r));\n        }\n    return result;\n}\n} // namespace eez::daily\n\
+    #line 2 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MonotoneConvexHullTrick.hpp.html\n\
+    #line 4 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n#include <cstdint>\n\
+    #line 6 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass MonotoneConvexHullTrick {\n    struct Line { std::int64_t a, b; std::size_t\
+    \ id; };\n    static constexpr std::int64_t limit = 1'000'000'000;\n    std::deque<Line>\
+    \ hull_;\n    std::size_t size_ = 0;\n    std::optional<std::int64_t> last_x_;\n\
+    \    static bool outside(std::int64_t x) { return x < -limit || x > limit; }\n\
+    \    static std::int64_t eval(Line l, std::int64_t x) { return l.a * x + l.b;\
+    \ }\n    static bool redundant(Line x, Line y, Line z) {\n        return (y.b\
+    \ - x.b) * (y.a - z.a) >= (z.b - y.b) * (x.a - y.a);\n    }\n\npublic:\n    struct\
+    \ Minimum { std::int64_t value; std::size_t id; };\n\n    // Slopes must be nonincreasing.\
+    \ IDs follow order of insertion.\n    std::size_t add(std::int64_t a, std::int64_t\
+    \ b) {\n        if (outside(a) || outside(b) || (!hull_.empty() && a > hull_.back().a))\n\
+    \            throw std::invalid_argument(\"monotone CHT line\");\n        const\
+    \ Line line{a, b, size_++};\n        if (!hull_.empty() && a == hull_.back().a)\
+    \ {\n            if (b >= hull_.back().b) return line.id;\n            hull_.pop_back();\n\
+    \        }\n        while (hull_.size() >= 2 && redundant(hull_[hull_.size() -\
     \ 2], hull_.back(), line))\n            hull_.pop_back();\n        hull_.push_back(line);\n\
     \        return line.id;\n    }\n\n    // Query x values must be nondecreasing.\
     \ Equal values select the earliest ID.\n    std::optional<Minimum> query(std::int64_t\
@@ -217,7 +220,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dp_optimization.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dp_optimization.cpp

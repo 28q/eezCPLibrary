@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/fps_analytic998.cpp
+    title: benchmarks/fps_analytic998.cpp
+  - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
     title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
       \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
@@ -163,19 +166,42 @@ data:
     path: tests/daily_ring_and_combinatorics.cpp
     title: tests/daily_ring_and_combinatorics.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/TaylorShift.hpp\"\n#include <cstddef>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    // ascending coefficients of f(x+shift); convolution must return a full product\n\
-    // (it may omit trailing zeros). inv is called once, at (n-1)!.\ntemplate<class\
-    \ T, class Convolution, class Inverse>\nstd::vector<T> taylor_shift(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/TaylorShift.hpp
+  bundledCode: "#line 2 \"daily/fps/TaylorShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// ascending coefficients of f(x+shift); convolution\
+    \ must return a full product\n// (it may omit trailing zeros). inv is called once,\
+    \ at (n-1)!.\ntemplate<class T, class Convolution, class Inverse>\nstd::vector<T>\
+    \ taylor_shift(std::span<const T> f, const T& shift, const T& zero,\n        \
+    \                   const T& one, Convolution conv, Inverse inv) {\n    const\
+    \ std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
+    \ f.end());\n    std::vector<T> fact(n, one), ifact(n, one), a(n, zero), b(n,\
+    \ zero);\n    T integer = one;\n    for (std::size_t i=1; i<n; ++i) {\n      \
+    \  fact[i] = fact[i-1]*integer;\n        integer = integer + one;\n    }\n   \
+    \ if (fact.back() == zero) throw std::invalid_argument(\"Taylor shift requires\
+    \ invertible factorial\");\n    ifact.back() = inv(fact.back());\n    integer\
+    \ = integer - one;\n    for (std::size_t i=n-1; i>0; --i) {\n        ifact[i-1]\
+    \ = ifact[i]*integer;\n        integer = integer - one;\n    }\n    T power =\
+    \ one;\n    for (std::size_t i=0; i<n; ++i) {\n        a[n-1-i] = f[i]*fact[i];\n\
+    \        b[i] = power*ifact[i];\n        power = power*shift;\n    }\n    auto\
+    \ ab = conv(a, b);\n    for (std::size_t i=0; i<n; ++i)\n        a[i] = n-1-i\
+    \ < ab.size() ? ab[n-1-i]*ifact[i] : zero;\n    return a;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/TaylorShift.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html\n#include\
+    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// ascending coefficients of f(x+shift); convolution must return\
+    \ a full product\n// (it may omit trailing zeros). inv is called once, at (n-1)!.\n\
+    template<class T, class Convolution, class Inverse>\nstd::vector<T> taylor_shift(std::span<const\
     \ T> f, const T& shift, const T& zero,\n                           const T& one,\
     \ Convolution conv, Inverse inv) {\n    const std::size_t n = f.size();\n    if\
     \ (n <= 1) return std::vector<T>(f.begin(), f.end());\n    std::vector<T> fact(n,\
@@ -190,29 +216,11 @@ data:
     \    }\n    auto ab = conv(a, b);\n    for (std::size_t i=0; i<n; ++i)\n     \
     \   a[i] = n-1-i < ab.size() ? ab[n-1-i]*ifact[i] : zero;\n    return a;\n}\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// ascending coefficients of f(x+shift);\
-    \ convolution must return a full product\n// (it may omit trailing zeros). inv\
-    \ is called once, at (n-1)!.\ntemplate<class T, class Convolution, class Inverse>\n\
-    std::vector<T> taylor_shift(std::span<const T> f, const T& shift, const T& zero,\n\
-    \                           const T& one, Convolution conv, Inverse inv) {\n \
-    \   const std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
-    \ f.end());\n    std::vector<T> fact(n, one), ifact(n, one), a(n, zero), b(n,\
-    \ zero);\n    T integer = one;\n    for (std::size_t i=1; i<n; ++i) {\n      \
-    \  fact[i] = fact[i-1]*integer;\n        integer = integer + one;\n    }\n   \
-    \ if (fact.back() == zero) throw std::invalid_argument(\"Taylor shift requires\
-    \ invertible factorial\");\n    ifact.back() = inv(fact.back());\n    integer\
-    \ = integer - one;\n    for (std::size_t i=n-1; i>0; --i) {\n        ifact[i-1]\
-    \ = ifact[i]*integer;\n        integer = integer - one;\n    }\n    T power =\
-    \ one;\n    for (std::size_t i=0; i<n; ++i) {\n        a[n-1-i] = f[i]*fact[i];\n\
-    \        b[i] = power*ifact[i];\n        power = power*shift;\n    }\n    auto\
-    \ ab = conv(a, b);\n    for (std::size_t i=0; i<n; ++i)\n        a[i] = n-1-i\
-    \ < ab.size() ? ab[n-1-i]*ifact[i] : zero;\n    return a;\n}\n\n} // namespace\
-    \ eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/fps/TaylorShift.hpp
   requiredBy:
+  - benchmarks/fps_analytic998.cpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
@@ -255,8 +263,8 @@ data:
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
 documentation_of: daily/fps/TaylorShift.hpp

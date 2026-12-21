@@ -12,37 +12,36 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/CanonicalPrefixCode.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CanonicalPrefixCode\
-    \ {\npublic:\n    struct Code {\n        std::uint64_t value;\n        unsigned\
-    \ length;\n    };\n    struct BitStream {\n        std::vector<std::uint8_t> bytes;\n\
-    \        std::size_t bits = 0;\n    };\nprivate:\n    static constexpr auto none\
-    \ = std::numeric_limits<std::size_t>::max();\n    struct Node { std::array<std::size_t,\
-    \ 2> child{none, none}; std::size_t symbol = none; };\n    std::vector<Code> codes_;\n\
-    \    std::vector<Node> tree_{1};\npublic:\n    // Zero length excludes the symbol.\
-    \ Remaining code lengths are in [1,63].\n    explicit CanonicalPrefixCode(std::span<const\
-    \ unsigned> length) : codes_(length.size()) {\n        using U = std::uint64_t;\n\
-    \        std::array<U, 64> counts{}, next{};\n        for (unsigned x : length)\
-    \ {\n            if (x > 63) throw std::invalid_argument(\"canonical code length\
-    \ must be at most 63\");\n            if (x) ++counts[x];\n        }\n       \
-    \ for (unsigned k = 1; k <= 63; ++k) {\n            next[k] = (next[k - 1] + counts[k\
-    \ - 1]) << 1;\n            if (counts[k] > (U{1} << k) - next[k])\n          \
-    \      throw std::invalid_argument(\"oversubscribed canonical prefix code\");\n\
-    \        }\n        for (std::size_t i = 0; i < length.size(); ++i) if (const\
-    \ unsigned k = length[i]) {\n            const U x = next[k]++;\n            codes_[i]\
-    \ = {x, k};\n            std::size_t v = 0;\n            for (unsigned d = k;\
-    \ d > 0; --d) {\n                const bool b = (x >> (d - 1)) & 1;\n        \
-    \        auto j = tree_[v].child[b];\n                if (j == none) {\n     \
-    \               j = tree_.size();\n                    tree_[v].child[b] = j;\n\
-    \                    tree_.emplace_back();\n                }\n              \
-    \  v = j;\n            }\n            tree_[v].symbol = i;\n        }\n    }\n\
-    \    std::optional<Code> code(std::size_t symbol) const {\n        const auto\
-    \ x = codes_.at(symbol);\n        if (!x.length) return std::nullopt;\n      \
-    \  return x;\n    }\n    BitStream encode(std::span<const std::size_t> symbols)\
-    \ const {\n        BitStream out;\n        for (auto i : symbols) {\n        \
-    \    const auto c = code(i);\n            if (!c) throw std::invalid_argument(\"\
+  bundledCode: "#line 2 \"daily/string/CanonicalPrefixCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/CanonicalPrefixCode.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass CanonicalPrefixCode {\npublic:\n    struct Code\
+    \ {\n        std::uint64_t value;\n        unsigned length;\n    };\n    struct\
+    \ BitStream {\n        std::vector<std::uint8_t> bytes;\n        std::size_t bits\
+    \ = 0;\n    };\nprivate:\n    static constexpr auto none = std::numeric_limits<std::size_t>::max();\n\
+    \    struct Node { std::array<std::size_t, 2> child{none, none}; std::size_t symbol\
+    \ = none; };\n    std::vector<Code> codes_;\n    std::vector<Node> tree_{1};\n\
+    public:\n    // Zero length excludes the symbol. Remaining code lengths are in\
+    \ [1,63].\n    explicit CanonicalPrefixCode(std::span<const unsigned> length)\
+    \ : codes_(length.size()) {\n        using U = std::uint64_t;\n        std::array<U,\
+    \ 64> counts{}, next{};\n        for (unsigned x : length) {\n            if (x\
+    \ > 63) throw std::invalid_argument(\"canonical code length must be at most 63\"\
+    );\n            if (x) ++counts[x];\n        }\n        for (unsigned k = 1; k\
+    \ <= 63; ++k) {\n            next[k] = (next[k - 1] + counts[k - 1]) << 1;\n \
+    \           if (counts[k] > (U{1} << k) - next[k])\n                throw std::invalid_argument(\"\
+    oversubscribed canonical prefix code\");\n        }\n        for (std::size_t\
+    \ i = 0; i < length.size(); ++i) if (const unsigned k = length[i]) {\n       \
+    \     const U x = next[k]++;\n            codes_[i] = {x, k};\n            std::size_t\
+    \ v = 0;\n            for (unsigned d = k; d > 0; --d) {\n                const\
+    \ bool b = (x >> (d - 1)) & 1;\n                auto j = tree_[v].child[b];\n\
+    \                if (j == none) {\n                    j = tree_.size();\n   \
+    \                 tree_[v].child[b] = j;\n                    tree_.emplace_back();\n\
+    \                }\n                v = j;\n            }\n            tree_[v].symbol\
+    \ = i;\n        }\n    }\n    std::optional<Code> code(std::size_t symbol) const\
+    \ {\n        const auto x = codes_.at(symbol);\n        if (!x.length) return\
+    \ std::nullopt;\n        return x;\n    }\n    BitStream encode(std::span<const\
+    \ std::size_t> symbols) const {\n        BitStream out;\n        for (auto i :\
+    \ symbols) {\n            const auto c = code(i);\n            if (!c) throw std::invalid_argument(\"\
     symbol has no canonical code\");\n            if (c->length > none - out.bits)\
     \ throw std::length_error(\"bit stream too long\");\n            out.bits += c->length;\n\
     \        }\n        out.bytes.resize(out.bits / 8 + (out.bits % 8 != 0));\n  \
@@ -136,7 +135,7 @@ data:
   isVerificationFile: false
   path: tests/daily_canonical_prefix_code.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_canonical_prefix_code.cpp

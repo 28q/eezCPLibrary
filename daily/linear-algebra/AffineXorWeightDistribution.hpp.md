@@ -10,8 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorWeightDistribution.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorWeightDistribution.hpp
   bundledCode: "#line 2 \"daily/linear-algebra/AffineXorWeightDistribution.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorWeightDistribution.hpp.html\n\
     #include <array>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nnamespace xor_weight_detail\
     \ {\n\nusing U=std::uint64_t;\nusing I=std::int64_t;\n\n// Arithmetic modulo 2^128\
@@ -52,11 +55,13 @@ data:
     \ {\n            const auto old=row[j];\n            row[j]=row[j]-previous-row[j-1];\n\
     \            previous=old;\n        }\n    }\n    for (unsigned j=0;j<=width;++j)\
     \ result[j]=sums[j].divided(codim);\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cstdint>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
-    namespace xor_weight_detail {\n\nusing U=std::uint64_t;\nusing I=std::int64_t;\n\
-    \n// Arithmetic modulo 2^128 for signed 64-by-32-bit products.\nstruct Sum {\n\
-    \    U lo=0,hi=0;\n    void add_product(I a,I b) noexcept {\n        const U x=static_cast<U>(a<0?-a:a),y=static_cast<U>(b<0?-b:b);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorWeightDistribution.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorWeightDistribution.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nnamespace xor_weight_detail\
+    \ {\n\nusing U=std::uint64_t;\nusing I=std::int64_t;\n\n// Arithmetic modulo 2^128\
+    \ for signed 64-by-32-bit products.\nstruct Sum {\n    U lo=0,hi=0;\n    void\
+    \ add_product(I a,I b) noexcept {\n        const U x=static_cast<U>(a<0?-a:a),y=static_cast<U>(b<0?-b:b);\n\
     \        const U p0=(x&0xffffffffULL)*y,p1=(x>>32)*y;\n        const U low=p0+(p1<<32),high=(p1>>32)+(low<p0);\n\
     \        if ((a<0)==(b<0)) {\n            const U next=lo+low;\n            hi+=high+(next<lo);\n\
     \            lo=next;\n        } else {\n            hi-=high+(lo<low);\n    \
@@ -97,7 +102,7 @@ data:
   path: daily/linear-algebra/AffineXorWeightDistribution.hpp
   requiredBy:
   - tests/daily_affine_xor_weight.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/AffineXorWeightDistribution.hpp

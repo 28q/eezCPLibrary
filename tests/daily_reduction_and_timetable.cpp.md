@@ -8,7 +8,7 @@ data:
     path: daily/graph/ScheduledEarliestArrival.hpp
     title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9\
       \u5230\u7740 (ScheduledEarliestArrival)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -19,7 +19,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DAGTransitiveReduction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGTransitiveReduction.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -43,9 +44,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DAGTransitiveReduction.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DAGTransitiveReduction.hpp\"\
     \n#include <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#line 11 \"daily/graph/DAGTransitiveReduction.hpp\"\n\nnamespace\
+    #include <utility>\n#line 12 \"daily/graph/DAGTransitiveReduction.hpp\"\n\nnamespace\
     \ eez::daily {\n\ninline std::optional<std::vector<std::size_t>> dag_transitive_reduction(\n\
     \    int n,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
     \    using Word=std::uint64_t;\n    if(n<0) throw std::invalid_argument(\"negative\
@@ -74,19 +75,21 @@ data:
     \            }\n            reach[u]=seen|mask[u];\n        }\n        for(Id\
     \ j=0;j<width;++j) mask[targets[base+j]]=0;\n    }\n    std::vector<Id> result;\n\
     \    for(Id i=0;i<keep.size();++i) if(keep[i]) result.push_back(i);\n    return\
-    \ result;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/graph/ScheduledEarliestArrival.hpp\"\
-    \n#include <numeric>\n#line 11 \"daily/graph/ScheduledEarliestArrival.hpp\"\n\
-    #include <tuple>\n#line 14 \"daily/graph/ScheduledEarliestArrival.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct ScheduledTrip { int from,to; std::int64_t departure,arrival;\
-    \ };\n\nclass ScheduledEarliestArrival {\n    using I=std::int64_t;\n    using\
-    \ Id=std::size_t;\n    struct Link { int to; std::vector<Id> ordered,suffix_best;\
-    \ };\n    int n_;\n    std::vector<ScheduledTrip> trips_;\n    std::vector<std::vector<Link>>\
-    \ links_;\n\n    void check(int v) const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"\
-    scheduled route vertex\");\n    }\n\npublic:\n    class Paths {\n        friend\
-    \ class ScheduledEarliestArrival;\n        int source_;\n        std::vector<std::optional<I>>\
-    \ times_;\n        std::vector<int> parent_;\n        std::vector<Id> trip_;\n\
-    \n        Paths(int n,int s):source_(s),times_(n),parent_(n,-1),trip_(n) {}\n\n\
-    \    public:\n        std::optional<I> arrival(int target) const {return times_.at(target);}\n\
+    \ result;\n}\n\n}  // namespace eez::daily\n#line 2 \"daily/graph/ScheduledEarliestArrival.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/ScheduledEarliestArrival.hpp.html\n\
+    #line 7 \"daily/graph/ScheduledEarliestArrival.hpp\"\n#include <numeric>\n#line\
+    \ 12 \"daily/graph/ScheduledEarliestArrival.hpp\"\n#include <tuple>\n#line 15\
+    \ \"daily/graph/ScheduledEarliestArrival.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ ScheduledTrip { int from,to; std::int64_t departure,arrival; };\n\nclass ScheduledEarliestArrival\
+    \ {\n    using I=std::int64_t;\n    using Id=std::size_t;\n    struct Link { int\
+    \ to; std::vector<Id> ordered,suffix_best; };\n    int n_;\n    std::vector<ScheduledTrip>\
+    \ trips_;\n    std::vector<std::vector<Link>> links_;\n\n    void check(int v)\
+    \ const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"scheduled route\
+    \ vertex\");\n    }\n\npublic:\n    class Paths {\n        friend class ScheduledEarliestArrival;\n\
+    \        int source_;\n        std::vector<std::optional<I>> times_;\n       \
+    \ std::vector<int> parent_;\n        std::vector<Id> trip_;\n\n        Paths(int\
+    \ n,int s):source_(s),times_(n),parent_(n,-1),trip_(n) {}\n\n    public:\n   \
+    \     std::optional<I> arrival(int target) const {return times_.at(target);}\n\
     \        const std::vector<std::optional<I>>& arrivals() const {return times_;}\n\
     \        std::optional<std::vector<Id>> itinerary(int target) const {\n      \
     \      if(!arrival(target)) return std::nullopt;\n            std::vector<Id>\
@@ -215,7 +218,7 @@ data:
   isVerificationFile: false
   path: tests/daily_reduction_and_timetable.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_reduction_and_timetable.cpp

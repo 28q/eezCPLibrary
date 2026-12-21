@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence
   bundledCode: "#line 1 \"verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/kth_term_of_linearly_recurrent_sequence\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -74,10 +74,12 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 5 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\
-    #include <utility>\n#line 7 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\n\
-    namespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient\
-    \ ring.\ntemplate<class T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html\n\
+    #line 6 \"daily/fps/RationalFunctionCoefficient.hpp\"\n#include <utility>\n#line\
+    \ 8 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\nnamespace eez::daily {\n\n\
+    // [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient ring.\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
     \ p,std::vector<T> q,std::uint64_t n,\n                                  const\
     \ T& zero,Convolution conv,Inverse inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
     \ a.pop_back(); };\n    const auto extract=[&](const auto& a,std::size_t parity){\n\
@@ -115,8 +117,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
 layout: document

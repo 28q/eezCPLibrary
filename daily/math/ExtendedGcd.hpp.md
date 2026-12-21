@@ -10,7 +10,7 @@ data:
     path: daily/fps/ModFPS.hpp
     title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
       \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/PrimeFieldPolynomialRoots.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
   - icon: ':warning:'
@@ -19,7 +19,7 @@ data:
   - icon: ':warning:'
     path: daily/math/LinearDiophantineBox.hpp
     title: "\u9577\u65B9\u5F62\u5185\u306E\u4E00\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -146,69 +146,74 @@ data:
     path: verify/custom/cses-counting-tilings.cpp
     title: verify/custom/cses-counting-tilings.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
     title: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
-    );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
-    \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
-    \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
-    \ = nx;\n        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ?\
-    \ -y : y};\n}\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t\
-    \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
-    \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
-    \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t\
-    \ gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a, std::int64_t b)\
-    \ {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
-    );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
-    \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
-    \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
-    \ = nx;\n        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ?\
-    \ -y : y};\n}\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t\
-    \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
-    \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
-    \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n"
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ExtendedGcd.hpp
+  bundledCode: "#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    \nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline\
+    \ Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
+    \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
+    \ min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\");\n    I r =\
+    \ a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0, v = 1;\n   \
+    \ while (s) {\n        const I q = r / s, rem = r % s;\n        const I nx = x\
+    \ - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u = nx;\n\
+    \        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ? -y : y};\n\
+    }\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t a, std::int64_t\
+    \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
+    \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
+    \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
+    \n}  // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ExtendedGcd.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\n\
+    namespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline\
+    \ Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
+    \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
+    \ min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\");\n    I r =\
+    \ a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0, v = 1;\n   \
+    \ while (s) {\n        const I q = r / s, rem = r % s;\n        const I nx = x\
+    \ - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u = nx;\n\
+    \        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ? -y : y};\n\
+    }\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t a, std::int64_t\
+    \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
+    \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
+    \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
+    \n}  // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/ExtendedGcd.hpp
@@ -260,8 +265,8 @@ data:
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp

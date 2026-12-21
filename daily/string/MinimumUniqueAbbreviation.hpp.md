@@ -11,16 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/MinimumUniqueAbbreviation.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct UniqueAbbreviation {\n    std::uint32_t keep_mask;\n\
-    \    std::string text;\n};\n\n// Decimal omitted-run lengths count by digits,\
-    \ literal bytes count by one.\ninline std::optional<UniqueAbbreviation> minimum_unique_abbreviation(\n\
-    \    std::string_view target, std::span<const std::string_view> dictionary) {\n\
-    \    const auto n = target.size();\n    if (n > 22) throw std::length_error(\"\
+    - https://28q.github.io/eezCPLibrary/daily/string/MinimumUniqueAbbreviation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumUniqueAbbreviation.hpp
+  bundledCode: "#line 2 \"daily/string/MinimumUniqueAbbreviation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumUniqueAbbreviation.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct UniqueAbbreviation\
+    \ {\n    std::uint32_t keep_mask;\n    std::string text;\n};\n\n// Decimal omitted-run\
+    \ lengths count by digits, literal bytes count by one.\ninline std::optional<UniqueAbbreviation>\
+    \ minimum_unique_abbreviation(\n    std::string_view target, std::span<const std::string_view>\
+    \ dictionary) {\n    const auto n = target.size();\n    if (n > 22) throw std::length_error(\"\
     unique abbreviation target length exceeds 22\");\n    const auto full = (std::uint32_t{1}\
     \ << n) - 1;\n    std::vector<std::uint32_t> constraints;\n    for (auto word\
     \ : dictionary) if (word.size() == n) {\n        std::uint32_t diff = 0;\n   \
@@ -43,10 +43,11 @@ data:
     \            if (run) text += std::to_string(run);\n            text += target[i];\n\
     \            run = 0;\n        } else ++run;\n    if (run) text += std::to_string(run);\n\
     \    return UniqueAbbreviation{keep, std::move(text)};\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct UniqueAbbreviation\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumUniqueAbbreviation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/MinimumUniqueAbbreviation.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct UniqueAbbreviation\
     \ {\n    std::uint32_t keep_mask;\n    std::string text;\n};\n\n// Decimal omitted-run\
     \ lengths count by digits, literal bytes count by one.\ninline std::optional<UniqueAbbreviation>\
     \ minimum_unique_abbreviation(\n    std::string_view target, std::span<const std::string_view>\
@@ -78,7 +79,7 @@ data:
   path: daily/string/MinimumUniqueAbbreviation.hpp
   requiredBy:
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/MinimumUniqueAbbreviation.hpp

@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/ThompsonRegex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass ThompsonRegex {\n    using\
-    \ Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
+  bundledCode: "#line 2 \"daily/string/ThompsonRegex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ThompsonRegex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass ThompsonRegex\
+    \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
     \    enum class Kind { epsilon,byte,any,accept };\n    struct State { Kind kind;\
     \ Z x,y; unsigned char byte; };\n    struct Frag { Z first,last; };\n    std::vector<State>\
     \ states_;\n    Z start_=0,accept_=0;\n\n    Z state(Kind kind=Kind::epsilon,Z\
@@ -183,7 +183,7 @@ data:
   isVerificationFile: false
   path: tests/daily_thompson_regex.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_thompson_regex.cpp

@@ -32,8 +32,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/MinCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinCostFlow.hpp
+  bundledCode: "#line 2 \"daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass MinCostFlow {\n    using\
@@ -98,7 +99,8 @@ data:
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinCostFlow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass MinCostFlow {\n    using\
@@ -174,7 +176,7 @@ data:
   - tests/daily_graph_toolbox.cpp
   - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MinCostFlow.hpp

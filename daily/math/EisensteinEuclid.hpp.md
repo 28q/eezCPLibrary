@@ -10,19 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/EisensteinEuclid.hpp\"\n#include <stdexcept>\n\
-    #include <utility>\n\nnamespace eez::daily {\n// omega satisfies omega^2 + omega\
-    \ + 1 = 0. Z must hold all exact intermediates.\ntemplate<class Z>\nstruct EisensteinInteger\
-    \ {\n    Z a{},b{};\n    friend bool operator==(const EisensteinInteger&,const\
-    \ EisensteinInteger&)=default;\n    friend EisensteinInteger operator+(const EisensteinInteger&\
-    \ x,const EisensteinInteger& y) {\n        return {x.a+y.a,x.b+y.b};\n    }\n\
-    \    friend EisensteinInteger operator-(const EisensteinInteger& x,const EisensteinInteger&\
-    \ y) {\n        return {x.a-y.a,x.b-y.b};\n    }\n    friend EisensteinInteger\
-    \ operator*(const EisensteinInteger& x,const EisensteinInteger& y) {\n       \
-    \ return {x.a*y.a-x.b*y.b,x.a*y.b+x.b*y.a-x.b*y.b};\n    }\n    EisensteinInteger\
-    \ conjugate() const { return {a-b,-b}; }\n    Z norm() const { return a*a-a*b+b*b;\
-    \ }\n};\n\ntemplate<class Z>\nstd::pair<EisensteinInteger<Z>,EisensteinInteger<Z>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/EisensteinEuclid.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/EisensteinEuclid.hpp
+  bundledCode: "#line 2 \"daily/math/EisensteinEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/EisensteinEuclid.hpp.html\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n// omega satisfies\
+    \ omega^2 + omega + 1 = 0. Z must hold all exact intermediates.\ntemplate<class\
+    \ Z>\nstruct EisensteinInteger {\n    Z a{},b{};\n    friend bool operator==(const\
+    \ EisensteinInteger&,const EisensteinInteger&)=default;\n    friend EisensteinInteger\
+    \ operator+(const EisensteinInteger& x,const EisensteinInteger& y) {\n       \
+    \ return {x.a+y.a,x.b+y.b};\n    }\n    friend EisensteinInteger operator-(const\
+    \ EisensteinInteger& x,const EisensteinInteger& y) {\n        return {x.a-y.a,x.b-y.b};\n\
+    \    }\n    friend EisensteinInteger operator*(const EisensteinInteger& x,const\
+    \ EisensteinInteger& y) {\n        return {x.a*y.a-x.b*y.b,x.a*y.b+x.b*y.a-x.b*y.b};\n\
+    \    }\n    EisensteinInteger conjugate() const { return {a-b,-b}; }\n    Z norm()\
+    \ const { return a*a-a*b+b*b; }\n};\n\ntemplate<class Z>\nstd::pair<EisensteinInteger<Z>,EisensteinInteger<Z>>\
     \ eisenstein_divmod(\n    const EisensteinInteger<Z>& x,const EisensteinInteger<Z>&\
     \ y) {\n    using E=EisensteinInteger<Z>;\n    const Z den=y.norm();\n    if(den==Z{0})\
     \ throw std::domain_error(\"Eisenstein division by zero\");\n    const auto xy=x*y.conjugate();\n\
@@ -44,15 +46,17 @@ data:
     \    }\n    return {best,u*factor,v*factor};\n}\n\ntemplate<class Z>\nEisensteinInteger<Z>\
     \ eisenstein_gcd(EisensteinInteger<Z> x,EisensteinInteger<Z> y) {\n    return\
     \ eisenstein_extended_gcd(x,y).gcd;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n// omega satisfies omega^2 + omega + 1 = 0. Z must hold all exact intermediates.\n\
-    template<class Z>\nstruct EisensteinInteger {\n    Z a{},b{};\n    friend bool\
-    \ operator==(const EisensteinInteger&,const EisensteinInteger&)=default;\n   \
-    \ friend EisensteinInteger operator+(const EisensteinInteger& x,const EisensteinInteger&\
-    \ y) {\n        return {x.a+y.a,x.b+y.b};\n    }\n    friend EisensteinInteger\
-    \ operator-(const EisensteinInteger& x,const EisensteinInteger& y) {\n       \
-    \ return {x.a-y.a,x.b-y.b};\n    }\n    friend EisensteinInteger operator*(const\
-    \ EisensteinInteger& x,const EisensteinInteger& y) {\n        return {x.a*y.a-x.b*y.b,x.a*y.b+x.b*y.a-x.b*y.b};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/EisensteinEuclid.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/EisensteinEuclid.hpp.html\n#include\
+    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n// omega satisfies\
+    \ omega^2 + omega + 1 = 0. Z must hold all exact intermediates.\ntemplate<class\
+    \ Z>\nstruct EisensteinInteger {\n    Z a{},b{};\n    friend bool operator==(const\
+    \ EisensteinInteger&,const EisensteinInteger&)=default;\n    friend EisensteinInteger\
+    \ operator+(const EisensteinInteger& x,const EisensteinInteger& y) {\n       \
+    \ return {x.a+y.a,x.b+y.b};\n    }\n    friend EisensteinInteger operator-(const\
+    \ EisensteinInteger& x,const EisensteinInteger& y) {\n        return {x.a-y.a,x.b-y.b};\n\
+    \    }\n    friend EisensteinInteger operator*(const EisensteinInteger& x,const\
+    \ EisensteinInteger& y) {\n        return {x.a*y.a-x.b*y.b,x.a*y.b+x.b*y.a-x.b*y.b};\n\
     \    }\n    EisensteinInteger conjugate() const { return {a-b,-b}; }\n    Z norm()\
     \ const { return a*a-a*b+b*b; }\n};\n\ntemplate<class Z>\nstd::pair<EisensteinInteger<Z>,EisensteinInteger<Z>>\
     \ eisenstein_divmod(\n    const EisensteinInteger<Z>& x,const EisensteinInteger<Z>&\
@@ -81,7 +85,7 @@ data:
   path: daily/math/EisensteinEuclid.hpp
   requiredBy:
   - tests/daily_lp_and_euclid.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/EisensteinEuclid.hpp

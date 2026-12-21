@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
     path: daily/graph/MaximumDensitySubgraph.hpp
     title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ParetoShortestPaths.hpp
     title: "\u8CC7\u6E90\u5236\u7D04\u4ED8\u304D\u7D4C\u8DEF\u306E\u30D1\u30EC\u30FC\
       \u30C8\u6700\u77ED\u8DEF"
@@ -30,7 +30,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/MaximumDensitySubgraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaximumDensitySubgraph.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -85,9 +86,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
     daily/graph/MaximumDensitySubgraph.hpp\"\n#include <numeric>\n#include <span>\n\
-    #line 9 \"daily/graph/MaximumDensitySubgraph.hpp\"\n\nnamespace eez::daily {\n\
+    #line 10 \"daily/graph/MaximumDensitySubgraph.hpp\"\n\nnamespace eez::daily {\n\
     struct DensityEdge { int a,b; long long weight; };\nstruct DensitySubgraph { long\
     \ long numerator,denominator; std::vector<int> vertices; };\n\ninline DensitySubgraph\
     \ maximum_density_subgraph(int n,std::span<const DensityEdge> edges) {\n    using\
@@ -114,10 +115,12 @@ data:
     \   for (int v=0;v<n;++v) if (side[v]) best.vertices.push_back(v);\n        const\
     \ W count=static_cast<W>(best.vertices.size());\n        const W gcd=std::gcd(internal,count);\n\
     \        best.numerator=internal/gcd; best.denominator=count/gcd;\n    }\n   \
-    \ return best;\n}\n}  // namespace eez::daily\n#line 4 \"daily/graph/ParetoShortestPaths.hpp\"\
-    \n#include <cstdint>\n#include <functional>\n#include <iterator>\n#line 8 \"daily/graph/ParetoShortestPaths.hpp\"\
-    \n#include <map>\n#include <optional>\n#line 13 \"daily/graph/ParetoShortestPaths.hpp\"\
-    \n#include <tuple>\n#line 15 \"daily/graph/ParetoShortestPaths.hpp\"\n\nnamespace\
+    \ return best;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/ParetoShortestPaths.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/ParetoShortestPaths.hpp.html\n\
+    #line 5 \"daily/graph/ParetoShortestPaths.hpp\"\n#include <cstdint>\n#include\
+    \ <functional>\n#include <iterator>\n#line 9 \"daily/graph/ParetoShortestPaths.hpp\"\
+    \n#include <map>\n#include <optional>\n#line 14 \"daily/graph/ParetoShortestPaths.hpp\"\
+    \n#include <tuple>\n#line 16 \"daily/graph/ParetoShortestPaths.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct ParetoPathEdge { int from,to; std::uint64_t resource,cost;\
     \ };\nstruct ParetoPathChoice { std::uint64_t resource,cost; std::size_t handle;\
     \ };\nstruct ParetoRoute {\n    std::uint64_t resource,cost;\n    std::vector<int>\
@@ -160,15 +163,17 @@ data:
     \            if (labels_[i].edge!=nil) result.edges.push_back(labels_[i].edge);\n\
     \        }\n        std::reverse(result.vertices.begin(),result.vertices.end());\n\
     \        std::reverse(result.edges.begin(),result.edges.end());\n        return\
-    \ result;\n    }\n};\n}  // namespace eez::daily\n#line 8 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\
-    \n#include <utility>\n#line 10 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\
-    \n\nnamespace eez::daily {\nstruct SubtreeColorQuery { int vertex,threshold; };\n\
-    struct SubtreeColorStatistics { int at_least_threshold,distinct,max_frequency;\
-    \ };\n\ntemplate<class Key,class Less=std::less<Key>>\nstd::vector<SubtreeColorStatistics>\
-    \ offline_subtree_color_statistics(\n    std::span<const int> parent,const std::vector<Key>&\
-    \ colors,\n    std::span<const SubtreeColorQuery> queries,Less less={}) {\n  \
-    \  using Size=std::size_t;\n    if (parent.size()!=colors.size()) throw std::invalid_argument(\"\
-    subtree color array size\");\n    if (parent.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
+    \ result;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineSubtreeColorStatistics.hpp.html\n\
+    #line 9 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\n#include <utility>\n\
+    #line 11 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct SubtreeColorQuery { int vertex,threshold; };\nstruct SubtreeColorStatistics\
+    \ { int at_least_threshold,distinct,max_frequency; };\n\ntemplate<class Key,class\
+    \ Less=std::less<Key>>\nstd::vector<SubtreeColorStatistics> offline_subtree_color_statistics(\n\
+    \    std::span<const int> parent,const std::vector<Key>& colors,\n    std::span<const\
+    \ SubtreeColorQuery> queries,Less less={}) {\n    using Size=std::size_t;\n  \
+    \  if (parent.size()!=colors.size()) throw std::invalid_argument(\"subtree color\
+    \ array size\");\n    if (parent.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"subtree color vertices\");\n    const int n=static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> child(n);\n    std::vector<int> roots,order;\n\
     \    for (int v=0;v<n;++v) {\n        const int p=parent[v];\n        if (p< -1\
@@ -207,11 +212,12 @@ data:
     \                result[i]={k<=n ? at_least[k] : 0,at_least[1],max_frequency};\n\
     \            }\n            if (!f.keep) for (Size i=in[v];i<out[v];++i) update(order[i],false);\n\
     \            stack.pop_back();\n        }\n    }\n    return result;\n}\n}  //\
-    \ namespace eez::daily\n#line 9 \"daily/tree/TreeDistanceMoments.hpp\"\n\nnamespace\
-    \ eez::daily {\nstruct MomentTreeEdge { int u,v; std::int64_t length; };\n\ntemplate<class\
-    \ Ring>\nstd::vector<std::vector<Ring>> tree_distance_moments(\n    std::span<const\
-    \ Ring> mass,std::span<const MomentTreeEdge> edges,std::size_t degree) {\n   \
-    \ using Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
+    \ namespace eez::daily\n#line 2 \"daily/tree/TreeDistanceMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceMoments.hpp.html\n\
+    #line 10 \"daily/tree/TreeDistanceMoments.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ MomentTreeEdge { int u,v; std::int64_t length; };\n\ntemplate<class Ring>\n\
+    std::vector<std::vector<Ring>> tree_distance_moments(\n    std::span<const Ring>\
+    \ mass,std::span<const MomentTreeEdge> edges,std::size_t degree) {\n    using\
+    \ Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
     \ || degree==std::numeric_limits<Size>::max())\n        throw std::length_error(\"\
     tree moment size\");\n    const int n=static_cast<int>(mass.size());\n    std::vector<std::vector<std::pair<int,std::int64_t>>>\
     \ g(n);\n    for (auto [u,v,d]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n)\
@@ -238,10 +244,12 @@ data:
     \    }\n    auto answer=sub;\n    for (int v:order) if (parent[v]>=0) {\n    \
     \    translate(sub[v],upward[v]);\n        for (Size k=0;k<=degree;++k) other[k]=answer[parent[v]][k]-shift[k];\n\
     \        translate(other,upward[v]);\n        for (Size k=0;k<=degree;++k) answer[v][k]=sub[v][k]+shift[k];\n\
-    \    }\n    return answer;\n}\n}  // namespace eez::daily\n#line 11 \"daily/tree/TreeIndependentSetSensitivity.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TreeIndependentSet { std::int64_t weight; std::vector<int>\
-    \ vertices; };\n\nclass TreeIndependentSetSensitivity {\n    using Val=std::int64_t;\n\
-    \    std::vector<int> root_,parent_,order_;\n    std::vector<Val> down0_,down1_,all0_,all1_;\n\
+    \    }\n    return answer;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreeIndependentSetSensitivity.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeIndependentSetSensitivity.hpp.html\n\
+    #line 12 \"daily/tree/TreeIndependentSetSensitivity.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct TreeIndependentSet { std::int64_t weight; std::vector<int> vertices;\
+    \ };\n\nclass TreeIndependentSetSensitivity {\n    using Val=std::int64_t;\n \
+    \   std::vector<int> root_,parent_,order_;\n    std::vector<Val> down0_,down1_,all0_,all1_;\n\
     \    Val total_=0;\n    static Val add(Val a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b)\
     \ ||\n            (b<0 && a<std::numeric_limits<Val>::min()-b)) throw std::overflow_error(\"\
     independent set weight\");\n        return a+b;\n    }\n    void check(int v)\
@@ -466,7 +474,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_pareto_and_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_pareto_and_moments.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -10,18 +10,21 @@ data:
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DualSegmentTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DualSegmentTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DualSegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DualSegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -63,7 +66,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/DualSegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/data-structure/DualSegmentTree.hpp\"\
     \n#include <optional>\n\nnamespace eez::daily {\n\n// Range actions without an\
     \ aggregate; compose(newer, older) means newer after older.\ntemplate<class S,\
     \ class F, class Mapping, class Compose>\nclass DualSegmentTree {\n    using I\
@@ -93,22 +96,24 @@ data:
     \ class Compose>\nauto make_dual_segment_tree(std::vector<S> a, Mapping mapping,\
     \ Compose compose) {\n    return DualSegmentTree<S, F, Mapping, Compose>(std::move(a),\
     \ std::move(mapping), std::move(compose));\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SegmentTree.hpp\"\n#include <optional>\n\nnamespace\
-    \ eez::daily {\n\n// Range actions without an aggregate; compose(newer, older)\
-    \ means newer after older.\ntemplate<class S, class F, class Mapping, class Compose>\n\
-    class DualSegmentTree {\n    using I = std::size_t;\n    I base_;\n    std::vector<S>\
-    \ values_;\n    [[no_unique_address]] Mapping map_;\n    [[no_unique_address]]\
-    \ Compose compose_;\n    std::vector<std::optional<F>> tags_;\n\n    void cover(I\
-    \ k, const F& f) {\n        if (tags_[k]) tags_[k] = compose_(f, *tags_[k]);\n\
-    \        else tags_[k] = f;\n    }\n    void push(I k) {\n        if (!tags_[k])\
-    \ return;\n        cover(2 * k, *tags_[k]);\n        cover(2 * k + 1, *tags_[k]);\n\
-    \        tags_[k].reset();\n    }\n    void edit(I k, I a, I b, I l, I r, const\
-    \ F& f) {\n        if (r <= a || b <= l) return;\n        if (l <= a && b <= r)\
-    \ { cover(k, f); return; }\n        push(k);\n        const I m = a + (b - a)\
-    \ / 2;\n        edit(2 * k, a, m, l, r, f);\n        edit(2 * k + 1, m, b, l,\
-    \ r, f);\n    }\n\npublic:\n    DualSegmentTree(std::vector<S> a, Mapping mapping,\
-    \ Compose compose)\n        : base_(segment_tree_detail::leaves(a.size())), values_(std::move(a)),\n\
-    \          map_(std::move(mapping)), compose_(std::move(compose)), tags_(2 * base_)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DualSegmentTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DualSegmentTree.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <optional>\n\nnamespace eez::daily {\n\n\
+    // Range actions without an aggregate; compose(newer, older) means newer after\
+    \ older.\ntemplate<class S, class F, class Mapping, class Compose>\nclass DualSegmentTree\
+    \ {\n    using I = std::size_t;\n    I base_;\n    std::vector<S> values_;\n \
+    \   [[no_unique_address]] Mapping map_;\n    [[no_unique_address]] Compose compose_;\n\
+    \    std::vector<std::optional<F>> tags_;\n\n    void cover(I k, const F& f) {\n\
+    \        if (tags_[k]) tags_[k] = compose_(f, *tags_[k]);\n        else tags_[k]\
+    \ = f;\n    }\n    void push(I k) {\n        if (!tags_[k]) return;\n        cover(2\
+    \ * k, *tags_[k]);\n        cover(2 * k + 1, *tags_[k]);\n        tags_[k].reset();\n\
+    \    }\n    void edit(I k, I a, I b, I l, I r, const F& f) {\n        if (r <=\
+    \ a || b <= l) return;\n        if (l <= a && b <= r) { cover(k, f); return; }\n\
+    \        push(k);\n        const I m = a + (b - a) / 2;\n        edit(2 * k, a,\
+    \ m, l, r, f);\n        edit(2 * k + 1, m, b, l, r, f);\n    }\n\npublic:\n  \
+    \  DualSegmentTree(std::vector<S> a, Mapping mapping, Compose compose)\n     \
+    \   : base_(segment_tree_detail::leaves(a.size())), values_(std::move(a)),\n \
+    \         map_(std::move(mapping)), compose_(std::move(compose)), tags_(2 * base_)\
     \ {}\n\n    I size() const noexcept { return values_.size(); }\n    void apply(I\
     \ l, I r, const F& f) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
     dual segment tree range\");\n        if (l != r) edit(1, 0, base_, l, r, f);\n\
@@ -129,8 +134,8 @@ data:
   path: daily/data-structure/DualSegmentTree.hpp
   requiredBy:
   - tests/daily_standard_structures.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
 documentation_of: daily/data-structure/DualSegmentTree.hpp

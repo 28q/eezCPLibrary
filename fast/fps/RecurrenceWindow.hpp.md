@@ -6,28 +6,30 @@ data:
     path: tests/recurrence_window.cpp
     title: tests/recurrence_window.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
     title: verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/fps/RecurrenceWindow.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Reuse a fixed\
-    \ linear recurrence and window for many initial vectors,\n// or obtain a linear\
-    \ statistic of that window in the initial basis.\n// The caller provides a cyclic\
-    \ transform and its normalized inverse.\ntemplate<class F, class Transform>\n\
-    class RecurrenceWindow {\n    using Vec = std::vector<F>;\n    int d_, m_;\n \
-    \   Transform transform_;\n    Vec q_, window_;\n\n    void run(Vec& v, bool inverse)\
-    \ {\n        auto n = v.size();\n        transform_(v,inverse);\n        if (v.size()\
-    \ != n) throw std::invalid_argument(\"transform resized vector\");\n    }\n  \
-    \  static int length(int n) { return int(std::bit_ceil(unsigned(n))); }\n\n  \
-    \  // Take coefficients [l,l+n) by cyclic convolution; higher folded\n    // coefficients,\
-    \ if any, land strictly below l.\n    Vec middle(Vec a, Vec b, int l, int n) {\n\
-    \        int len = length(std::max({l+n,int(a.size()),int(b.size()),int(a.size()+b.size())-1-l}));\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/fps/RecurrenceWindow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/fps/RecurrenceWindow.hpp
+  bundledCode: "#line 2 \"fast/fps/RecurrenceWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/RecurrenceWindow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <climits>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Reuse a fixed linear recurrence and window for many initial vectors,\n\
+    // or obtain a linear statistic of that window in the initial basis.\n// The caller\
+    \ provides a cyclic transform and its normalized inverse.\ntemplate<class F, class\
+    \ Transform>\nclass RecurrenceWindow {\n    using Vec = std::vector<F>;\n    int\
+    \ d_, m_;\n    Transform transform_;\n    Vec q_, window_;\n\n    void run(Vec&\
+    \ v, bool inverse) {\n        auto n = v.size();\n        transform_(v,inverse);\n\
+    \        if (v.size() != n) throw std::invalid_argument(\"transform resized vector\"\
+    );\n    }\n    static int length(int n) { return int(std::bit_ceil(unsigned(n)));\
+    \ }\n\n    // Take coefficients [l,l+n) by cyclic convolution; higher folded\n\
+    \    // coefficients, if any, land strictly below l.\n    Vec middle(Vec a, Vec\
+    \ b, int l, int n) {\n        int len = length(std::max({l+n,int(a.size()),int(b.size()),int(a.size()+b.size())-1-l}));\n\
     \        a.resize(len,F(0)); b.resize(len,F(0));\n        run(a,false);\n    \
     \    run(b,false);\n        for (int j = 0; j < len; ++j) a[j] = a[j]*b[j];\n\
     \        run(a,true);\n        return Vec(a.begin()+l,a.begin()+l+n);\n    }\n\
@@ -72,14 +74,16 @@ data:
     \ initial gradient.\n        Vec v = middle(Vec(weights.rbegin(),weights.rend()),window_,m_-1,d_);\n\
     \        Vec x = middle(std::move(v),q_,0,d_);\n        std::reverse(x.begin(),x.end());\n\
     \        return x;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <climits>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Reuse a fixed linear recurrence and window for many\
-    \ initial vectors,\n// or obtain a linear statistic of that window in the initial\
-    \ basis.\n// The caller provides a cyclic transform and its normalized inverse.\n\
-    template<class F, class Transform>\nclass RecurrenceWindow {\n    using Vec =\
-    \ std::vector<F>;\n    int d_, m_;\n    Transform transform_;\n    Vec q_, window_;\n\
-    \n    void run(Vec& v, bool inverse) {\n        auto n = v.size();\n        transform_(v,inverse);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/RecurrenceWindow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/fps/RecurrenceWindow.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <climits>\n#include <cstdint>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
+    \n// Reuse a fixed linear recurrence and window for many initial vectors,\n//\
+    \ or obtain a linear statistic of that window in the initial basis.\n// The caller\
+    \ provides a cyclic transform and its normalized inverse.\ntemplate<class F, class\
+    \ Transform>\nclass RecurrenceWindow {\n    using Vec = std::vector<F>;\n    int\
+    \ d_, m_;\n    Transform transform_;\n    Vec q_, window_;\n\n    void run(Vec&\
+    \ v, bool inverse) {\n        auto n = v.size();\n        transform_(v,inverse);\n\
     \        if (v.size() != n) throw std::invalid_argument(\"transform resized vector\"\
     );\n    }\n    static int length(int n) { return int(std::bit_ceil(unsigned(n)));\
     \ }\n\n    // Take coefficients [l,l+n) by cyclic convolution; higher folded\n\
@@ -134,8 +138,8 @@ data:
   path: fast/fps/RecurrenceWindow.hpp
   requiredBy:
   - tests/recurrence_window.cpp
-  timestamp: '2026-12-16 03:27:22+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-consecutive-terms-of-linear-recurrent-sequence.test.cpp
 documentation_of: fast/fps/RecurrenceWindow.hpp

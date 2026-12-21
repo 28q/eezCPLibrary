@@ -13,42 +13,42 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <initializer_list>\n\
-    #include <iterator>\n#include <limits>\n#include <map>\n#include <set>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass DynamicSubarrayMultiplicityTotals {\npublic:\n    using Key = std::int64_t;\n\
-    \    using Count = std::uint64_t;\n\nprivate:\n    using Positions = std::set<std::size_t>;\n\
-    \    struct Group {\n        Positions positions;\n        std::vector<Count>\
-    \ totals;\n        explicit Group(std::size_t k) : totals(k) {}\n    };\n    std::vector<Key>\
-    \ values_;\n    std::size_t k_;\n    std::map<Key,Group> groups_;\n    std::vector<Count>\
-    \ totals_,before_,after_;\n\n    static std::size_t check_size(std::size_t n,std::size_t\
-    \ k) {\n        if (!k) throw std::invalid_argument(\"subarray multiplicity limit\"\
-    );\n        constexpr auto max = std::numeric_limits<Count>::max();\n        if\
-    \ (n > max-2 || n == std::numeric_limits<std::size_t>::max())\n            throw\
-    \ std::length_error(\"subarray multiplicity size\");\n        std::array<Count,3>\
-    \ factors{Count(n),Count(n)+1,Count(n)+2};\n        for (Count d : {Count{2},Count{3}})\
-    \ {\n            for (auto& x : factors) if (x%d == 0) { x /= d; break; }\n  \
-    \      }\n        Count size = 1;\n        for (auto x : factors) {\n        \
-    \    if (x && size > max/x) throw std::length_error(\"subarray multiplicity total\"\
-    );\n            size *= x;\n        }\n        return k;\n    }\n    void validate(std::size_t\
-    \ t,bool exact) const {\n        if (t == 0 || t > k_ || (exact && t == k_))\n\
-    \            throw std::out_of_range(\"subarray multiplicity threshold\");\n \
-    \   }\n    void anchor(const Positions& a,Positions::const_iterator i,std::vector<Count>&\
-    \ sums) const {\n        const auto previous = i == a.begin() ? 0 : *std::prev(i);\n\
-    \        const Count left_choices = *i-previous;\n        for (std::size_t t =\
-    \ 0; t < k_ && i != a.end(); ++t,++i)\n            sums[t] += left_choices*(size()+1-*i);\n\
-    \    }\n    void neighborhood(const Positions& a,std::size_t p,std::vector<Count>&\
-    \ out) const {\n        std::fill(out.begin(),out.end(),0);\n        auto begin\
-    \ = a.lower_bound(p), end = a.upper_bound(p);\n        // The first successor\
-    \ is affected because its preceding occurrence may change.\n        if (end !=\
-    \ a.end()) ++end;\n        for (std::size_t t = 1; t < k_ && begin != a.begin();\
-    \ ++t) --begin;\n        for (auto i = begin; i != end; ++i) anchor(a,i,out);\n\
-    \    }\n    void apply(Group& g) {\n        for (std::size_t t = 0; t < k_; ++t)\
-    \ {\n            // Modulo arithmetic also permits the transient state while moving\
-    \ an occurrence.\n            const auto d = after_[t]-before_[t];\n         \
-    \   g.totals[t] += d;\n            totals_[t] += d;\n        }\n    }\n    void\
-    \ insert(Key x,std::size_t p) {\n        auto [it,created] = groups_.try_emplace(x,k_);\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubarrayMultiplicityTotals.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <initializer_list>\n#include <iterator>\n#include <limits>\n#include\
+    \ <map>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass DynamicSubarrayMultiplicityTotals {\npublic:\n\
+    \    using Key = std::int64_t;\n    using Count = std::uint64_t;\n\nprivate:\n\
+    \    using Positions = std::set<std::size_t>;\n    struct Group {\n        Positions\
+    \ positions;\n        std::vector<Count> totals;\n        explicit Group(std::size_t\
+    \ k) : totals(k) {}\n    };\n    std::vector<Key> values_;\n    std::size_t k_;\n\
+    \    std::map<Key,Group> groups_;\n    std::vector<Count> totals_,before_,after_;\n\
+    \n    static std::size_t check_size(std::size_t n,std::size_t k) {\n        if\
+    \ (!k) throw std::invalid_argument(\"subarray multiplicity limit\");\n       \
+    \ constexpr auto max = std::numeric_limits<Count>::max();\n        if (n > max-2\
+    \ || n == std::numeric_limits<std::size_t>::max())\n            throw std::length_error(\"\
+    subarray multiplicity size\");\n        std::array<Count,3> factors{Count(n),Count(n)+1,Count(n)+2};\n\
+    \        for (Count d : {Count{2},Count{3}}) {\n            for (auto& x : factors)\
+    \ if (x%d == 0) { x /= d; break; }\n        }\n        Count size = 1;\n     \
+    \   for (auto x : factors) {\n            if (x && size > max/x) throw std::length_error(\"\
+    subarray multiplicity total\");\n            size *= x;\n        }\n        return\
+    \ k;\n    }\n    void validate(std::size_t t,bool exact) const {\n        if (t\
+    \ == 0 || t > k_ || (exact && t == k_))\n            throw std::out_of_range(\"\
+    subarray multiplicity threshold\");\n    }\n    void anchor(const Positions& a,Positions::const_iterator\
+    \ i,std::vector<Count>& sums) const {\n        const auto previous = i == a.begin()\
+    \ ? 0 : *std::prev(i);\n        const Count left_choices = *i-previous;\n    \
+    \    for (std::size_t t = 0; t < k_ && i != a.end(); ++t,++i)\n            sums[t]\
+    \ += left_choices*(size()+1-*i);\n    }\n    void neighborhood(const Positions&\
+    \ a,std::size_t p,std::vector<Count>& out) const {\n        std::fill(out.begin(),out.end(),0);\n\
+    \        auto begin = a.lower_bound(p), end = a.upper_bound(p);\n        // The\
+    \ first successor is affected because its preceding occurrence may change.\n \
+    \       if (end != a.end()) ++end;\n        for (std::size_t t = 1; t < k_ &&\
+    \ begin != a.begin(); ++t) --begin;\n        for (auto i = begin; i != end; ++i)\
+    \ anchor(a,i,out);\n    }\n    void apply(Group& g) {\n        for (std::size_t\
+    \ t = 0; t < k_; ++t) {\n            // Modulo arithmetic also permits the transient\
+    \ state while moving an occurrence.\n            const auto d = after_[t]-before_[t];\n\
+    \            g.totals[t] += d;\n            totals_[t] += d;\n        }\n    }\n\
+    \    void insert(Key x,std::size_t p) {\n        auto [it,created] = groups_.try_emplace(x,k_);\n\
     \        auto& g = it->second;\n        neighborhood(g.positions,p,before_);\n\
     \        try { g.positions.insert(p); }\n        catch (...) { if (created) groups_.erase(it);\
     \ throw; }\n        neighborhood(g.positions,p,after_);\n        apply(g);\n \
@@ -170,7 +170,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_subarray_multiplicity_totals.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_subarray_multiplicity_totals.cpp

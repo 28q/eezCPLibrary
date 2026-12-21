@@ -10,18 +10,20 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeTerminalMulticut.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <map>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct TerminalMulticutEdge { int u, v; long long cost; };\nstruct TerminalMulticut\
-    \ { long long cost = 0; std::vector<std::size_t> removed_edges; };\n\n// A label\
-    \ of -1 denotes a nonterminal. Terminals of one label need not be connected.\n\
-    inline TerminalMulticut minimum_tree_terminal_multicut(\n    std::span<const int>\
-    \ labels, std::span<const TerminalMulticutEdge> edges) {\n    if (labels.size()\
-    \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n        throw\
-    \ std::length_error(\"tree terminal multicut too large\");\n    const int n =\
-    \ static_cast<int>(labels.size());\n    const long long inf = std::numeric_limits<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeTerminalMulticut.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeTerminalMulticut.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeTerminalMulticut.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeTerminalMulticut.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct TerminalMulticutEdge { int u, v; long long\
+    \ cost; };\nstruct TerminalMulticut { long long cost = 0; std::vector<std::size_t>\
+    \ removed_edges; };\n\n// A label of -1 denotes a nonterminal. Terminals of one\
+    \ label need not be connected.\ninline TerminalMulticut minimum_tree_terminal_multicut(\n\
+    \    std::span<const int> labels, std::span<const TerminalMulticutEdge> edges)\
+    \ {\n    if (labels.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"tree terminal multicut too large\");\n    const\
+    \ int n = static_cast<int>(labels.size());\n    const long long inf = std::numeric_limits<long\
     \ long>::max();\n    long long total = 0;\n    std::vector<std::vector<std::pair<int,std::size_t>>>\
     \ neighbors(n);\n    for (std::size_t e = 0; e < edges.size(); ++e) {\n      \
     \  const auto [u,v,w] = edges[e];\n        if (u < 0 || u >= n || v < 0 || v >=\
@@ -60,10 +62,12 @@ data:
     \ {\n            chosen[v] = best_label[v];\n            answer.removed_edges.push_back(e);\n\
     \        } else {\n            chosen[v] = c;\n        }\n    }\n    return answer;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <map>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct TerminalMulticutEdge { int u, v;\
-    \ long long cost; };\nstruct TerminalMulticut { long long cost = 0; std::vector<std::size_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeTerminalMulticut.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeTerminalMulticut.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct TerminalMulticutEdge { int u, v; long long\
+    \ cost; };\nstruct TerminalMulticut { long long cost = 0; std::vector<std::size_t>\
     \ removed_edges; };\n\n// A label of -1 denotes a nonterminal. Terminals of one\
     \ label need not be connected.\ninline TerminalMulticut minimum_tree_terminal_multicut(\n\
     \    std::span<const int> labels, std::span<const TerminalMulticutEdge> edges)\
@@ -113,7 +117,7 @@ data:
   path: daily/tree/TreeTerminalMulticut.hpp
   requiredBy:
   - tests/daily_tree_terminal_multicut.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeTerminalMulticut.hpp

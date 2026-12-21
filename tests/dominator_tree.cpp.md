@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
   _extendedRequiredBy: []
@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -103,7 +103,7 @@ data:
   isVerificationFile: false
   path: tests/dominator_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:05:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/dominator_tree.cpp

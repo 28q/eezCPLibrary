@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/BareissDeterminant.hpp\"\n\n#include\
-    \ <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Exact integer determinant; intermediate multiply/subtract\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/BareissDeterminant.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BareissDeterminant.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/BareissDeterminant.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BareissDeterminant.hpp.html\n\
+    \n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Exact integer determinant; intermediate multiply/subtract\
     \ must fit T.\ntemplate<class T>\nT bareiss_determinant(std::vector<std::vector<T>>\
     \ a) {\n    const auto n = a.size();\n    for (const auto& row : a)\n        if\
     \ (row.size() != n) throw std::invalid_argument(\"determinant needs square matrix\"\
@@ -26,9 +28,11 @@ data:
     \            a[i][j] = (a[i][j] * pivot - a[i][k] * a[k][j]) / previous;\n   \
     \         a[i][k] = T{};\n        }\n        previous = pivot;\n    }\n    return\
     \ negate ? T{} - a.back().back() : a.back().back();\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Exact integer determinant; intermediate\
-    \ multiply/subtract must fit T.\ntemplate<class T>\nT bareiss_determinant(std::vector<std::vector<T>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BareissDeterminant.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/BareissDeterminant.hpp.html\n\
+    \n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Exact integer determinant; intermediate multiply/subtract\
+    \ must fit T.\ntemplate<class T>\nT bareiss_determinant(std::vector<std::vector<T>>\
     \ a) {\n    const auto n = a.size();\n    for (const auto& row : a)\n        if\
     \ (row.size() != n) throw std::invalid_argument(\"determinant needs square matrix\"\
     );\n    if (!n) return T{1};\n    bool negate = false;\n    T previous{1};\n \
@@ -45,7 +49,7 @@ data:
   path: daily/linear-algebra/BareissDeterminant.hpp
   requiredBy:
   - tests/daily_exact_math.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/BareissDeterminant.hpp

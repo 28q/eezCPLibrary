@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/GaussianEuclid.hpp
     title: "\u30AC\u30A6\u30B9\u6574\u6570\u306E\u9664\u7B97\u30FB\u6700\u5927\u516C\
       \u7D04\u6570\u30FBB\xE9zout \u4FC2\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/gcd_of_gaussian_integers
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/gcd_of_gaussian_integers
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/gcd_of_gaussian_integers\"\
-    \n#line 2 \"daily/math/GaussianEuclid.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/math/GaussianEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html\n\
     #include <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nstruct GaussianInteger {\n    std::int64_t real, imag;\n    friend constexpr\
     \ bool operator==(GaussianInteger, GaussianInteger) = default;\n};\n\nstruct GaussianBezout\
@@ -76,8 +76,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:27:44+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
 layout: document

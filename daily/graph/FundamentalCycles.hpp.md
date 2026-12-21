@@ -11,37 +11,37 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/FundamentalCycles.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass FundamentalCycles {\n    using Id=std::size_t;\n\
-    \    std::vector<std::pair<int,int>> edges_;\n    std::vector<int> parent_,depth_;\n\
-    \    std::vector<Id> incoming_,basis_;\n    std::vector<bool> tree_;\n    void\
-    \ check(int v) const {\n        if (v<0 || Id(v)>=parent_.size()) throw std::out_of_range(\"\
-    cycle-space vertex\");\n    }\n\npublic:\n    struct Cycle {\n        // The closing\
-    \ vertex is not repeated.\n        std::vector<int> vertices;\n        std::vector<Id>\
-    \ edges;\n    };\n\n    FundamentalCycles(int n,std::span<const std::pair<int,int>>\
-    \ edges)\n        :edges_(edges.begin(),edges.end()) {\n        if (n<0) throw\
-    \ std::invalid_argument(\"negative graph size\");\n        parent_.assign(n,-2);\
-    \ depth_.resize(n); incoming_.resize(n);\n        tree_.resize(edges.size());\n\
-    \        std::vector<std::vector<Id>> adjacency(n);\n        for (Id i=0;i<edges.size();++i)\
-    \ {\n            auto [u,v]=edges[i]; check(u); check(v);\n            adjacency[u].push_back(i);\
-    \ adjacency[v].push_back(i);\n        }\n        std::vector<int> queue;\n   \
-    \     for (int s=0;s<n;++s) if (parent_[s]==-2) {\n            parent_[s]=-1;\
-    \ queue.clear(); queue.push_back(s);\n            for (Id j=0;j<queue.size();++j)\
-    \ {\n                int u=queue[j];\n                for (Id i:adjacency[u])\
-    \ {\n                    auto [a,b]=edges[i];\n                    int v=u==a\
-    \ ? b:a;\n                    if (parent_[v]!=-2) continue;\n                \
-    \    parent_[v]=u; depth_[v]=depth_[u]+1; incoming_[v]=i;\n                  \
-    \  tree_[i]=true; queue.push_back(v);\n                }\n            }\n    \
-    \    }\n        for (Id i=0;i<edges.size();++i) if (!tree_[i]) basis_.push_back(i);\n\
-    \    }\n\n    const std::vector<Id>& basis_edges() const { return basis_; }\n\
-    \    bool is_tree_edge(Id e) const { return tree_.at(e); }\n\n    std::optional<Cycle>\
-    \ cycle(Id e) const {\n        if (is_tree_edge(e)) return std::nullopt;\n   \
-    \     auto [a,b]=edges_[e];\n        Cycle c{{a},{e}};\n        if (a==b) return\
-    \ c;\n        std::vector<int> right;\n        std::vector<Id> edges_right;\n\
-    \        int u=b,v=a;\n        while (u!=v) {\n            if (depth_[u]>=depth_[v])\
+    - https://28q.github.io/eezCPLibrary/daily/graph/FundamentalCycles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FundamentalCycles.hpp
+  bundledCode: "#line 2 \"daily/graph/FundamentalCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FundamentalCycles.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FundamentalCycles\
+    \ {\n    using Id=std::size_t;\n    std::vector<std::pair<int,int>> edges_;\n\
+    \    std::vector<int> parent_,depth_;\n    std::vector<Id> incoming_,basis_;\n\
+    \    std::vector<bool> tree_;\n    void check(int v) const {\n        if (v<0\
+    \ || Id(v)>=parent_.size()) throw std::out_of_range(\"cycle-space vertex\");\n\
+    \    }\n\npublic:\n    struct Cycle {\n        // The closing vertex is not repeated.\n\
+    \        std::vector<int> vertices;\n        std::vector<Id> edges;\n    };\n\n\
+    \    FundamentalCycles(int n,std::span<const std::pair<int,int>> edges)\n    \
+    \    :edges_(edges.begin(),edges.end()) {\n        if (n<0) throw std::invalid_argument(\"\
+    negative graph size\");\n        parent_.assign(n,-2); depth_.resize(n); incoming_.resize(n);\n\
+    \        tree_.resize(edges.size());\n        std::vector<std::vector<Id>> adjacency(n);\n\
+    \        for (Id i=0;i<edges.size();++i) {\n            auto [u,v]=edges[i]; check(u);\
+    \ check(v);\n            adjacency[u].push_back(i); adjacency[v].push_back(i);\n\
+    \        }\n        std::vector<int> queue;\n        for (int s=0;s<n;++s) if\
+    \ (parent_[s]==-2) {\n            parent_[s]=-1; queue.clear(); queue.push_back(s);\n\
+    \            for (Id j=0;j<queue.size();++j) {\n                int u=queue[j];\n\
+    \                for (Id i:adjacency[u]) {\n                    auto [a,b]=edges[i];\n\
+    \                    int v=u==a ? b:a;\n                    if (parent_[v]!=-2)\
+    \ continue;\n                    parent_[v]=u; depth_[v]=depth_[u]+1; incoming_[v]=i;\n\
+    \                    tree_[i]=true; queue.push_back(v);\n                }\n \
+    \           }\n        }\n        for (Id i=0;i<edges.size();++i) if (!tree_[i])\
+    \ basis_.push_back(i);\n    }\n\n    const std::vector<Id>& basis_edges() const\
+    \ { return basis_; }\n    bool is_tree_edge(Id e) const { return tree_.at(e);\
+    \ }\n\n    std::optional<Cycle> cycle(Id e) const {\n        if (is_tree_edge(e))\
+    \ return std::nullopt;\n        auto [a,b]=edges_[e];\n        Cycle c{{a},{e}};\n\
+    \        if (a==b) return c;\n        std::vector<int> right;\n        std::vector<Id>\
+    \ edges_right;\n        int u=b,v=a;\n        while (u!=v) {\n            if (depth_[u]>=depth_[v])\
     \ {\n                c.vertices.push_back(u); c.edges.push_back(incoming_[u]);\n\
     \                u=parent_[u];\n            } else {\n                right.push_back(v);\
     \ edges_right.push_back(incoming_[v]);\n                v=parent_[v];\n      \
@@ -49,9 +49,10 @@ data:
     \        c.vertices.pop_back(); // do not repeat a when the path closes\n    \
     \    c.edges.insert(c.edges.end(),edges_right.rbegin(),edges_right.rend());\n\
     \        return c;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FundamentalCycles\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FundamentalCycles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FundamentalCycles.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FundamentalCycles\
     \ {\n    using Id=std::size_t;\n    std::vector<std::pair<int,int>> edges_;\n\
     \    std::vector<int> parent_,depth_;\n    std::vector<Id> incoming_,basis_;\n\
     \    std::vector<bool> tree_;\n    void check(int v) const {\n        if (v<0\
@@ -90,7 +91,7 @@ data:
   path: daily/graph/FundamentalCycles.hpp
   requiredBy:
   - tests/daily_constructive_graph.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FundamentalCycles.hpp

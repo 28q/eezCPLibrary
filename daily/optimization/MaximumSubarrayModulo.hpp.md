@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <map>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace eez::daily {\n\n\
-    struct MaximumModuloSubarray {\n    std::uint64_t residue;\n    std::size_t left,right;\n\
-    };\n\ninline std::optional<MaximumModuloSubarray> maximum_subarray_modulo(\n \
-    \   std::span<const std::int64_t> a,std::uint64_t modulus) {\n    using U=std::uint64_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSubarrayModulo.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumSubarrayModulo.hpp
+  bundledCode: "#line 2 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSubarrayModulo.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace eez::daily\
+    \ {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t residue;\n    std::size_t\
+    \ left,right;\n};\n\ninline std::optional<MaximumModuloSubarray> maximum_subarray_modulo(\n\
+    \    std::span<const std::int64_t> a,std::uint64_t modulus) {\n    using U=std::uint64_t;\n\
     \    if(!modulus)throw std::invalid_argument(\"zero subarray modulus\");\n   \
     \ std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n    std::optional<MaximumModuloSubarray>\
     \ best;\n    for(std::size_t i=0;i<a.size();++i){\n        const auto value=a[i];\n\
@@ -29,17 +31,19 @@ data:
     \ it=prefix.upper_bound(p);\n        if(it!=prefix.end())offer(modulus-(it->first-p),it->second);\n\
     \        prefix.try_emplace(p,i+1);\n    }\n    return best;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <map>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace\
-    \ eez::daily {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t residue;\n\
-    \    std::size_t left,right;\n};\n\ninline std::optional<MaximumModuloSubarray>\
-    \ maximum_subarray_modulo(\n    std::span<const std::int64_t> a,std::uint64_t\
-    \ modulus) {\n    using U=std::uint64_t;\n    if(!modulus)throw std::invalid_argument(\"\
-    zero subarray modulus\");\n    std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n\
-    \    std::optional<MaximumModuloSubarray> best;\n    for(std::size_t i=0;i<a.size();++i){\n\
-    \        const auto value=a[i];\n        U x=value<0?(U{0}-U(value))%modulus:U(value)%modulus;\n\
-    \        if(value<0 && x)x=modulus-x;\n        p=x>=modulus-p?x-(modulus-p):x+p;\n\
-    \        const auto offer=[&](U residue,std::size_t l){\n            MaximumModuloSubarray\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumSubarrayModulo.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSubarrayModulo.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n\nnamespace eez::daily\
+    \ {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t residue;\n    std::size_t\
+    \ left,right;\n};\n\ninline std::optional<MaximumModuloSubarray> maximum_subarray_modulo(\n\
+    \    std::span<const std::int64_t> a,std::uint64_t modulus) {\n    using U=std::uint64_t;\n\
+    \    if(!modulus)throw std::invalid_argument(\"zero subarray modulus\");\n   \
+    \ std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n    std::optional<MaximumModuloSubarray>\
+    \ best;\n    for(std::size_t i=0;i<a.size();++i){\n        const auto value=a[i];\n\
+    \        U x=value<0?(U{0}-U(value))%modulus:U(value)%modulus;\n        if(value<0\
+    \ && x)x=modulus-x;\n        p=x>=modulus-p?x-(modulus-p):x+p;\n        const\
+    \ auto offer=[&](U residue,std::size_t l){\n            MaximumModuloSubarray\
     \ c{residue,l,i+1};\n            if(!best || residue>best->residue ||\n      \
     \          (residue==best->residue && std::tie(c.left,c.right)<std::tie(best->left,best->right)))\n\
     \                best=c;\n        };\n        offer(p,0);\n        const auto\
@@ -51,7 +55,7 @@ data:
   path: daily/optimization/MaximumSubarrayModulo.hpp
   requiredBy:
   - tests/daily_cyclic_and_interval_dp.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MaximumSubarrayModulo.hpp

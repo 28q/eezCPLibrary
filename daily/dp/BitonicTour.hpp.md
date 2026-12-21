@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/BitonicTour.hpp\"\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BitonicTourResult {\n  \
-    \  std::uint64_t cost;\n    std::vector<std::size_t> cycle; // starts at 0; return\
-    \ to 0 is implicit\n};\n\ntemplate<class Distance>\nBitonicTourResult bitonic_tour(std::size_t\
-    \ n,Distance distance) {\n    using U=std::uint64_t;\n    if(!n)return {0,{}};\n\
-    \    if(n==1)return {0,{0}};\n    const auto add=[](std::optional<U> x,U y)->std::optional<U>{\n\
-    \        if(!x || y>std::numeric_limits<U>::max()-*x)return std::nullopt;\n  \
-    \      return *x+y;\n    };\n    const U first=distance(0,1);\n    if(n==2){\n\
-    \        auto c=add(first,first);\n        if(!c)throw std::overflow_error(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/BitonicTour.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BitonicTour.hpp
+  bundledCode: "#line 2 \"daily/dp/BitonicTour.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BitonicTour.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BitonicTourResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
+    \ cycle; // starts at 0; return to 0 is implicit\n};\n\ntemplate<class Distance>\n\
+    BitonicTourResult bitonic_tour(std::size_t n,Distance distance) {\n    using U=std::uint64_t;\n\
+    \    if(!n)return {0,{}};\n    if(n==1)return {0,{0}};\n    const auto add=[](std::optional<U>\
+    \ x,U y)->std::optional<U>{\n        if(!x || y>std::numeric_limits<U>::max()-*x)return\
+    \ std::nullopt;\n        return *x+y;\n    };\n    const U first=distance(0,1);\n\
+    \    if(n==2){\n        auto c=add(first,first);\n        if(!c)throw std::overflow_error(\"\
     bitonic tour cost\");\n        return {*c,{0,1}};\n    }\n    std::vector<std::optional<U>>\
     \ dp(n);\n    std::vector<std::size_t> pred(n);\n    dp[0]=first;\n    for(std::size_t\
     \ r=2;r<n;++r){\n        std::optional<U> best;\n        const U consecutive=distance(r-1,r);\n\
@@ -35,16 +37,17 @@ data:
     \ ans{*cost,{}};\n    for(std::size_t v=0,p=n;ans.cycle.size()<n;){\n        ans.cycle.push_back(v);\n\
     \        const auto after=adj[v][0]==p?adj[v][1]:adj[v][0];\n        p=v;v=after;\n\
     \    }\n    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct BitonicTourResult {\n    std::uint64_t cost;\n\
-    \    std::vector<std::size_t> cycle; // starts at 0; return to 0 is implicit\n\
-    };\n\ntemplate<class Distance>\nBitonicTourResult bitonic_tour(std::size_t n,Distance\
-    \ distance) {\n    using U=std::uint64_t;\n    if(!n)return {0,{}};\n    if(n==1)return\
-    \ {0,{0}};\n    const auto add=[](std::optional<U> x,U y)->std::optional<U>{\n\
-    \        if(!x || y>std::numeric_limits<U>::max()-*x)return std::nullopt;\n  \
-    \      return *x+y;\n    };\n    const U first=distance(0,1);\n    if(n==2){\n\
-    \        auto c=add(first,first);\n        if(!c)throw std::overflow_error(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BitonicTour.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/BitonicTour.hpp.html\n#include\
+    \ <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BitonicTourResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
+    \ cycle; // starts at 0; return to 0 is implicit\n};\n\ntemplate<class Distance>\n\
+    BitonicTourResult bitonic_tour(std::size_t n,Distance distance) {\n    using U=std::uint64_t;\n\
+    \    if(!n)return {0,{}};\n    if(n==1)return {0,{0}};\n    const auto add=[](std::optional<U>\
+    \ x,U y)->std::optional<U>{\n        if(!x || y>std::numeric_limits<U>::max()-*x)return\
+    \ std::nullopt;\n        return *x+y;\n    };\n    const U first=distance(0,1);\n\
+    \    if(n==2){\n        auto c=add(first,first);\n        if(!c)throw std::overflow_error(\"\
     bitonic tour cost\");\n        return {*c,{0,1}};\n    }\n    std::vector<std::optional<U>>\
     \ dp(n);\n    std::vector<std::size_t> pred(n);\n    dp[0]=first;\n    for(std::size_t\
     \ r=2;r<n;++r){\n        std::optional<U> best;\n        const U consecutive=distance(r-1,r);\n\
@@ -64,7 +67,7 @@ data:
   path: daily/dp/BitonicTour.hpp
   requiredBy:
   - tests/daily_chain_and_anchored_plans.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/BitonicTour.hpp

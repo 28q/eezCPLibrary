@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/MinimaxSequencePartition.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct MinimaxSequencePartitionResult {\n    std::uint64_t\
-    \ maximum_sum;\n    std::vector<std::size_t> cuts; // includes 0 and N\n};\n\n\
-    inline MinimaxSequencePartitionResult minimax_sequence_partition(\n    std::span<const\
-    \ std::uint64_t> a, std::size_t k) {\n    const auto n = a.size();\n    if (k\
-    \ > n || (!k && n)) throw std::invalid_argument(\"minimax partition count\");\n\
-    \    if (!n) return {0, {0}};\n    auto lo = *std::max_element(a.begin(), a.end());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/MinimaxSequencePartition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MinimaxSequencePartition.hpp
+  bundledCode: "#line 2 \"daily/dp/MinimaxSequencePartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MinimaxSequencePartition.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MinimaxSequencePartitionResult\
+    \ {\n    std::uint64_t maximum_sum;\n    std::vector<std::size_t> cuts; // includes\
+    \ 0 and N\n};\n\ninline MinimaxSequencePartitionResult minimax_sequence_partition(\n\
+    \    std::span<const std::uint64_t> a, std::size_t k) {\n    const auto n = a.size();\n\
+    \    if (k > n || (!k && n)) throw std::invalid_argument(\"minimax partition count\"\
+    );\n    if (!n) return {0, {0}};\n    auto lo = *std::max_element(a.begin(), a.end());\n\
     \    const auto feasible = [&](std::uint64_t cap) {\n        std::size_t groups\
     \ = 1;\n        std::uint64_t sum = 0;\n        for (auto x : a) {\n         \
     \   if (x > cap) return false;\n            if (x > cap - sum) {\n           \
@@ -36,9 +38,11 @@ data:
     \ cuts.size() == n - i)) {\n            cuts.push_back(i);\n            sum =\
     \ 0;\n        }\n        sum += a[i];\n    }\n    cuts.push_back(n);\n    return\
     \ {lo, std::move(cuts)};\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MinimaxSequencePartitionResult\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MinimaxSequencePartition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/MinimaxSequencePartition.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MinimaxSequencePartitionResult\
     \ {\n    std::uint64_t maximum_sum;\n    std::vector<std::size_t> cuts; // includes\
     \ 0 and N\n};\n\ninline MinimaxSequencePartitionResult minimax_sequence_partition(\n\
     \    std::span<const std::uint64_t> a, std::size_t k) {\n    const auto n = a.size();\n\
@@ -65,7 +69,7 @@ data:
   path: daily/dp/MinimaxSequencePartition.hpp
   requiredBy:
   - tests/daily_partition_and_order.cpp
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/MinimaxSequencePartition.hpp

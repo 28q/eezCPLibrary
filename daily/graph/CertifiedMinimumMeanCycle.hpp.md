@@ -13,15 +13,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/CertifiedMinimumMeanCycle.hpp\"\n\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge {\n    int from,\
-    \ to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate {\n\
-    \    __int128 numerator;\n    int denominator;\n    std::vector<int> cycle;  //\
-    \ Original directed edge IDs, in traversal order.\n    std::vector<__int128> potential;\n\
-    };\n\ninline std::optional<MinimumMeanCycleCertificate> certified_minimum_mean_cycle(\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CertifiedMinimumMeanCycle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CertifiedMinimumMeanCycle.hpp
+  bundledCode: "#line 2 \"daily/graph/CertifiedMinimumMeanCycle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CertifiedMinimumMeanCycle.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge {\n    int\
+    \ from, to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate\
+    \ {\n    __int128 numerator;\n    int denominator;\n    std::vector<int> cycle;\
+    \  // Original directed edge IDs, in traversal order.\n    std::vector<__int128>\
+    \ potential;\n};\n\ninline std::optional<MinimumMeanCycleCertificate> certified_minimum_mean_cycle(\n\
     \    int n, std::span<const MeanCycleEdge> edges,\n    std::uint64_t max_relaxation_work\
     \ = std::numeric_limits<std::uint64_t>::max()) {\n    using Wide = __int128;\n\
     \    if (n < 0 || edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
@@ -113,10 +115,12 @@ data:
     \              parent_edge[v] = id;\n                stack.emplace_back(v, 0);\n\
     \            }\n        }\n    }\n    throw std::logic_error(\"minimum mean cycle\
     \ has no tight witness\");\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge\
-    \ {\n    int from, to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CertifiedMinimumMeanCycle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CertifiedMinimumMeanCycle.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge {\n    int\
+    \ from, to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate\
     \ {\n    __int128 numerator;\n    int denominator;\n    std::vector<int> cycle;\
     \  // Original directed edge IDs, in traversal order.\n    std::vector<__int128>\
     \ potential;\n};\n\ninline std::optional<MinimumMeanCycleCertificate> certified_minimum_mean_cycle(\n\
@@ -217,7 +221,7 @@ data:
   requiredBy:
   - verify/custom/certified_minimum_mean_cycle.cpp
   - tests/certified_minimum_mean_cycle.cpp
-  timestamp: '2026-12-16 23:31:57+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CertifiedMinimumMeanCycle.hpp
@@ -251,7 +255,7 @@ title: "\u6700\u5C0F\u5E73\u5747\u6709\u5411\u30B5\u30A4\u30AF\u30EB\u3068\u6700
   `5*頂点数*内部辺数` を予算から差し引き、足りなければ
   `std::length_error`（部分結果は返しません）。閉路のある成分すべてを調べるので、より良い平均の閉路が別成分で既に見つかっていても、重みが混在する成分は課金する。線形処理・メモリそのものの上限ではない。
 
-時間 $O(1+N+M+\sum_C N_CM_C)$、追加領域 $O(1+N+M)$。和は内部辺の重みが混在する強連結成分 $C$ に限り、$N_C,M_C$ はその成分の頂点数・内部辺数。
+時間 $O(N+M+\sum_C N_CM_C)$、追加領域 $O(N+M)$。和は内部辺の重みが混在する強連結成分 $C$ に限り、$N_C,M_C$ はその成分の頂点数・内部辺数。
 閉路のない成分と全内部辺が同じ重みの成分は線形に処理する。予算を 0 にしても、これらの線形処理は許される。
 重みの異なる巨大な強連結成分では二次以上になり得ます。
 

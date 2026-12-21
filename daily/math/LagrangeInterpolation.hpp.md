@@ -21,9 +21,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/LagrangeInterpolation.hpp\"\n\n#line 2 \"daily/math/BatchInverse.hpp\"\
-    \n\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/LagrangeInterpolation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/LagrangeInterpolation.hpp
+  bundledCode: "#line 2 \"daily/math/LagrangeInterpolation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/LagrangeInterpolation.hpp.html\n\
+    \n#line 2 \"daily/math/BatchInverse.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BatchInverse.hpp.html\n\
+    \n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace\
     \ batch_inverse_detail {\ntemplate<class T>\nT inverse_of(const T& x) {\n    if\
     \ constexpr (requires { x.inv(); }) return x.inv();\n    else return T{1} / x;\n\
     }\n}  // namespace batch_inverse_detail\n\n// Entries equal to zero stay zero.\
@@ -35,8 +38,8 @@ data:
     \    for (std::size_t i = n; i > 0; --i) {\n        const auto j = i - 1;\n  \
     \      if (a[j] == T{}) continue;\n        out[j] = out[j] * product;\n      \
     \  product = product * a[j];\n    }\n    return out;\n}\n\n}  // namespace eez::daily\n\
-    #line 5 \"daily/math/LagrangeInterpolation.hpp\"\n#include <stdexcept>\n#include\
-    \ <utility>\n#line 8 \"daily/math/LagrangeInterpolation.hpp\"\n\nnamespace eez::daily\
+    #line 6 \"daily/math/LagrangeInterpolation.hpp\"\n#include <stdexcept>\n#include\
+    \ <utility>\n#line 9 \"daily/math/LagrangeInterpolation.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nclass LagrangeInterpolation {\n    std::vector<T> x_,\
     \ weighted_;\npublic:\n    LagrangeInterpolation(std::vector<T> x, std::vector<T>\
     \ y)\n        : x_(std::move(x)), weighted_(std::move(y)) {\n        const auto\
@@ -68,32 +71,34 @@ data:
     \ * suffix * inv_fact[j] * inv_fact[k];\n        result = k & 1 ? result - term\
     \ : result + term;\n        suffix = suffix * (x - static_cast<T>(j));\n    }\n\
     \    return result;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include \"BatchInverse.hpp\"\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T>\nclass LagrangeInterpolation {\n    std::vector<T> x_, weighted_;\n\
-    public:\n    LagrangeInterpolation(std::vector<T> x, std::vector<T> y)\n     \
-    \   : x_(std::move(x)), weighted_(std::move(y)) {\n        const auto n = x_.size();\n\
-    \        if (weighted_.size() != n) throw std::invalid_argument(\"sample size\
-    \ mismatch\");\n        std::vector<T> denom(n, T{1});\n        for (std::size_t\
-    \ i = 0; i < n; ++i) {\n            for (std::size_t j = 0; j < i; ++j) {\n  \
-    \              const T d = x_[i] - x_[j];\n                if (d == T{}) throw\
-    \ std::invalid_argument(\"duplicate interpolation nodes\");\n                denom[i]\
-    \ = denom[i] * d;\n                denom[j] = denom[j] * (T{} - d);\n        \
-    \    }\n        }\n        const auto inv = batch_inverse(denom);\n        for\
-    \ (std::size_t i = 0; i < n; ++i) weighted_[i] = weighted_[i] * inv[i];\n    }\n\
-    \n    T eval(T x) const {\n        const auto n = x_.size();\n        std::vector<T>\
-    \ prefix(n, T{1});\n        for (std::size_t i = 1; i < n; ++i) prefix[i] = prefix[i\
-    \ - 1] * (x - x_[i - 1]);\n        T y{}, suffix{1};\n        for (std::size_t\
-    \ i = n; i > 0; --i) {\n            const auto j = i - 1;\n            y = y +\
-    \ weighted_[j] * prefix[j] * suffix;\n            suffix = suffix * (x - x_[j]);\n\
-    \        }\n        return y;\n    }\n};\n\n// Samples at 0, 1, ..., n-1 in an\
-    \ exact field.\ntemplate<class Seq>\nauto lagrange_consecutive(const Seq& y, typename\
-    \ Seq::value_type x) {\n    using T = typename Seq::value_type;\n    const std::size_t\
-    \ n = y.size();\n    if (!n) return T{};\n    std::vector<T> prefix(n, T{1}),\
-    \ inv_fact(n, T{1});\n    T fact{1};\n    for (std::size_t i = 1; i < n; ++i)\
-    \ {\n        fact = fact * static_cast<T>(i);\n        prefix[i] = prefix[i -\
-    \ 1] * (x - static_cast<T>(i - 1));\n    }\n    if (fact == T{}) throw std::invalid_argument(\"\
-    consecutive interpolation nodes repeat\");\n    inv_fact.back() = batch_inverse_detail::inverse_of(fact);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/LagrangeInterpolation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/LagrangeInterpolation.hpp.html\n\
+    \n#include \"BatchInverse.hpp\"\n#include <cstddef>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\n\
+    class LagrangeInterpolation {\n    std::vector<T> x_, weighted_;\npublic:\n  \
+    \  LagrangeInterpolation(std::vector<T> x, std::vector<T> y)\n        : x_(std::move(x)),\
+    \ weighted_(std::move(y)) {\n        const auto n = x_.size();\n        if (weighted_.size()\
+    \ != n) throw std::invalid_argument(\"sample size mismatch\");\n        std::vector<T>\
+    \ denom(n, T{1});\n        for (std::size_t i = 0; i < n; ++i) {\n           \
+    \ for (std::size_t j = 0; j < i; ++j) {\n                const T d = x_[i] - x_[j];\n\
+    \                if (d == T{}) throw std::invalid_argument(\"duplicate interpolation\
+    \ nodes\");\n                denom[i] = denom[i] * d;\n                denom[j]\
+    \ = denom[j] * (T{} - d);\n            }\n        }\n        const auto inv =\
+    \ batch_inverse(denom);\n        for (std::size_t i = 0; i < n; ++i) weighted_[i]\
+    \ = weighted_[i] * inv[i];\n    }\n\n    T eval(T x) const {\n        const auto\
+    \ n = x_.size();\n        std::vector<T> prefix(n, T{1});\n        for (std::size_t\
+    \ i = 1; i < n; ++i) prefix[i] = prefix[i - 1] * (x - x_[i - 1]);\n        T y{},\
+    \ suffix{1};\n        for (std::size_t i = n; i > 0; --i) {\n            const\
+    \ auto j = i - 1;\n            y = y + weighted_[j] * prefix[j] * suffix;\n  \
+    \          suffix = suffix * (x - x_[j]);\n        }\n        return y;\n    }\n\
+    };\n\n// Samples at 0, 1, ..., n-1 in an exact field.\ntemplate<class Seq>\nauto\
+    \ lagrange_consecutive(const Seq& y, typename Seq::value_type x) {\n    using\
+    \ T = typename Seq::value_type;\n    const std::size_t n = y.size();\n    if (!n)\
+    \ return T{};\n    std::vector<T> prefix(n, T{1}), inv_fact(n, T{1});\n    T fact{1};\n\
+    \    for (std::size_t i = 1; i < n; ++i) {\n        fact = fact * static_cast<T>(i);\n\
+    \        prefix[i] = prefix[i - 1] * (x - static_cast<T>(i - 1));\n    }\n   \
+    \ if (fact == T{}) throw std::invalid_argument(\"consecutive interpolation nodes\
+    \ repeat\");\n    inv_fact.back() = batch_inverse_detail::inverse_of(fact);\n\
     \    for (std::size_t i = n - 1; i > 0; --i) inv_fact[i - 1] = inv_fact[i] * static_cast<T>(i);\n\
     \    T result{}, suffix{1};\n    for (std::size_t i = n; i > 0; --i) {\n     \
     \   const auto j = i - 1, k = n - i;\n        const T term = y[j] * prefix[j]\
@@ -108,7 +113,7 @@ data:
   - daily/fps/PolynomialSamples.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/LagrangeInterpolation.hpp

@@ -6,31 +6,33 @@ data:
     path: tests/power_rope.cpp
     title: tests/power_rope.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
     title: verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
     title: verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/data-structure/PowerRope.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <limits>\n#include <memory>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Immutable\
-    \ compressed words. M::op(a,b) means a followed by b.\n// Every copy owns its\
-    \ root; the DAG can share both equal and reversed words.\ntemplate<class M>\n\
-    class PowerRope {\n    using U = std::uint64_t;\n    using T = typename M::T;\n\
-    \    static constexpr U limit = std::numeric_limits<U>::max();\n    struct Node;\n\
-    \    struct Ref {\n        std::shared_ptr<const Node> ptr;\n        bool rev\
-    \ = false;\n        U size() const { return ptr ? ptr->n : 0; }\n        int height()\
-    \ const { return ptr ? ptr->h : 0; }\n        const T& value() const {\n     \
-    \       return rev && ptr->h != 1 ? ptr->back : ptr->front;\n        }\n     \
-    \   const T& backward() const {\n            return rev || ptr->h == 1 ? ptr->front\
-    \ : ptr->back;\n        }\n        Ref flip() const { return {ptr,!rev}; }\n \
-    \       Ref left() const { return rev ? Ref{ptr->b,!ptr->rb} : Ref{ptr->a,ptr->ra};\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/PowerRope.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/PowerRope.hpp
+  bundledCode: "#line 2 \"fast/data-structure/PowerRope.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/PowerRope.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Immutable compressed words. M::op(a,b) means a followed by b.\n// Every\
+    \ copy owns its root; the DAG can share both equal and reversed words.\ntemplate<class\
+    \ M>\nclass PowerRope {\n    using U = std::uint64_t;\n    using T = typename\
+    \ M::T;\n    static constexpr U limit = std::numeric_limits<U>::max();\n    struct\
+    \ Node;\n    struct Ref {\n        std::shared_ptr<const Node> ptr;\n        bool\
+    \ rev = false;\n        U size() const { return ptr ? ptr->n : 0; }\n        int\
+    \ height() const { return ptr ? ptr->h : 0; }\n        const T& value() const\
+    \ {\n            return rev && ptr->h != 1 ? ptr->back : ptr->front;\n       \
+    \ }\n        const T& backward() const {\n            return rev || ptr->h ==\
+    \ 1 ? ptr->front : ptr->back;\n        }\n        Ref flip() const { return {ptr,!rev};\
+    \ }\n        Ref left() const { return rev ? Ref{ptr->b,!ptr->rb} : Ref{ptr->a,ptr->ra};\
     \ }\n        Ref right() const { return rev ? Ref{ptr->a,!ptr->ra} : Ref{ptr->b,ptr->rb};\
     \ }\n    };\n    struct Node {\n        std::shared_ptr<const Node> a, b;\n  \
     \      U n;\n        int h;\n        bool ra = false, rb = false;\n        //\
@@ -106,24 +108,26 @@ data:
     PowerRope: replace\");\n        return PowerRope(splice(root_,l,r,other.root_));\n\
     \    }\n    PowerRope assign(U l, U r, const T& x) const {\n        check(l,r);\n\
     \        return replace(l,r,run(x,r-l));\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Immutable compressed words. M::op(a,b) means a followed\
-    \ by b.\n// Every copy owns its root; the DAG can share both equal and reversed\
-    \ words.\ntemplate<class M>\nclass PowerRope {\n    using U = std::uint64_t;\n\
-    \    using T = typename M::T;\n    static constexpr U limit = std::numeric_limits<U>::max();\n\
-    \    struct Node;\n    struct Ref {\n        std::shared_ptr<const Node> ptr;\n\
-    \        bool rev = false;\n        U size() const { return ptr ? ptr->n : 0;\
-    \ }\n        int height() const { return ptr ? ptr->h : 0; }\n        const T&\
-    \ value() const {\n            return rev && ptr->h != 1 ? ptr->back : ptr->front;\n\
-    \        }\n        const T& backward() const {\n            return rev || ptr->h\
-    \ == 1 ? ptr->front : ptr->back;\n        }\n        Ref flip() const { return\
-    \ {ptr,!rev}; }\n        Ref left() const { return rev ? Ref{ptr->b,!ptr->rb}\
-    \ : Ref{ptr->a,ptr->ra}; }\n        Ref right() const { return rev ? Ref{ptr->a,!ptr->ra}\
-    \ : Ref{ptr->b,ptr->rb}; }\n    };\n    struct Node {\n        std::shared_ptr<const\
-    \ Node> a, b;\n        U n;\n        int h;\n        bool ra = false, rb = false;\n\
-    \        // Leaf back stores one symbol; its front stores the entire run.\n  \
-    \      T front, back;\n        Node(const T& x, U length) : n(length), h(1), front(power(x,n)),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/PowerRope.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/PowerRope.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Immutable compressed words. M::op(a,b) means a followed by b.\n// Every\
+    \ copy owns its root; the DAG can share both equal and reversed words.\ntemplate<class\
+    \ M>\nclass PowerRope {\n    using U = std::uint64_t;\n    using T = typename\
+    \ M::T;\n    static constexpr U limit = std::numeric_limits<U>::max();\n    struct\
+    \ Node;\n    struct Ref {\n        std::shared_ptr<const Node> ptr;\n        bool\
+    \ rev = false;\n        U size() const { return ptr ? ptr->n : 0; }\n        int\
+    \ height() const { return ptr ? ptr->h : 0; }\n        const T& value() const\
+    \ {\n            return rev && ptr->h != 1 ? ptr->back : ptr->front;\n       \
+    \ }\n        const T& backward() const {\n            return rev || ptr->h ==\
+    \ 1 ? ptr->front : ptr->back;\n        }\n        Ref flip() const { return {ptr,!rev};\
+    \ }\n        Ref left() const { return rev ? Ref{ptr->b,!ptr->rb} : Ref{ptr->a,ptr->ra};\
+    \ }\n        Ref right() const { return rev ? Ref{ptr->a,!ptr->ra} : Ref{ptr->b,ptr->rb};\
+    \ }\n    };\n    struct Node {\n        std::shared_ptr<const Node> a, b;\n  \
+    \      U n;\n        int h;\n        bool ra = false, rb = false;\n        //\
+    \ Leaf back stores one symbol; its front stores the entire run.\n        T front,\
+    \ back;\n        Node(const T& x, U length) : n(length), h(1), front(power(x,n)),\
     \ back(x) {}\n        Node(const Ref& x, const Ref& y)\n            : a(x.ptr),\
     \ b(y.ptr), n(x.size()+y.size()), h(1+std::max(x.height(),y.height())),\n    \
     \          ra(x.rev), rb(y.rev),\n              front(M::op(x.value(),y.value())),\
@@ -199,8 +203,8 @@ data:
   path: fast/data-structure/PowerRope.hpp
   requiredBy:
   - tests/power_rope.cpp
-  timestamp: '2026-12-16 04:33:02+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-range-set-range-composite.test.cpp
   - verify/verify-yosupo-ds/yosupo-point-set-range-composite-large-array.test.cpp

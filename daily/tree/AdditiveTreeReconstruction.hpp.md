@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/AdditiveTreeReconstruction.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct AdditiveTreeEdge { int u,v; std::uint64_t twice_length;\
-    \ };\nstruct AdditiveTree { int vertex_count; std::vector<AdditiveTreeEdge> edges;\
-    \ };\n\n// Labels 0..n-1 remain vertices; new unlabeled branch points follow them.\n\
-    inline std::optional<AdditiveTree> reconstruct_additive_tree(\n    std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/AdditiveTreeReconstruction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/AdditiveTreeReconstruction.hpp
+  bundledCode: "#line 2 \"daily/tree/AdditiveTreeReconstruction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/AdditiveTreeReconstruction.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct AdditiveTreeEdge { int u,v;\
+    \ std::uint64_t twice_length; };\nstruct AdditiveTree { int vertex_count; std::vector<AdditiveTreeEdge>\
+    \ edges; };\n\n// Labels 0..n-1 remain vertices; new unlabeled branch points follow\
+    \ them.\ninline std::optional<AdditiveTree> reconstruct_additive_tree(\n    std::span<const\
     \ std::vector<std::int64_t>> distance) {\n    using U=std::uint64_t;\n    using\
     \ Id=std::size_t;\n    if(distance.size()>static_cast<Id>(std::numeric_limits<int>::max()/2))\n\
     \        throw std::length_error(\"additive tree vertex count\");\n    const int\
@@ -52,14 +54,16 @@ data:
     \                queue.emplace_back(v,u);\n            }\n        }\n        for(int\
     \ v=0;v<s;++v) if(dist[v]!=2*U(distance[s][v])) return std::nullopt;\n    }\n\
     \    return out;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct AdditiveTreeEdge\
-    \ { int u,v; std::uint64_t twice_length; };\nstruct AdditiveTree { int vertex_count;\
-    \ std::vector<AdditiveTreeEdge> edges; };\n\n// Labels 0..n-1 remain vertices;\
-    \ new unlabeled branch points follow them.\ninline std::optional<AdditiveTree>\
-    \ reconstruct_additive_tree(\n    std::span<const std::vector<std::int64_t>> distance)\
-    \ {\n    using U=std::uint64_t;\n    using Id=std::size_t;\n    if(distance.size()>static_cast<Id>(std::numeric_limits<int>::max()/2))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/AdditiveTreeReconstruction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/AdditiveTreeReconstruction.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct AdditiveTreeEdge { int u,v;\
+    \ std::uint64_t twice_length; };\nstruct AdditiveTree { int vertex_count; std::vector<AdditiveTreeEdge>\
+    \ edges; };\n\n// Labels 0..n-1 remain vertices; new unlabeled branch points follow\
+    \ them.\ninline std::optional<AdditiveTree> reconstruct_additive_tree(\n    std::span<const\
+    \ std::vector<std::int64_t>> distance) {\n    using U=std::uint64_t;\n    using\
+    \ Id=std::size_t;\n    if(distance.size()>static_cast<Id>(std::numeric_limits<int>::max()/2))\n\
     \        throw std::length_error(\"additive tree vertex count\");\n    const int\
     \ n=static_cast<int>(distance.size());\n    for(const auto& row:distance) if(row.size()!=distance.size())\n\
     \        throw std::invalid_argument(\"additive tree matrix must be square\");\n\
@@ -97,7 +101,7 @@ data:
   path: daily/tree/AdditiveTreeReconstruction.hpp
   requiredBy:
   - tests/daily_additive_tree_reconstruction.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/AdditiveTreeReconstruction.hpp

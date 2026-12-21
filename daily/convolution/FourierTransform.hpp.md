@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/FourierTransform.hpp\"\n#include <bit>\n\
-    #include <cmath>\n#include <complex>\n#include <cstddef>\n#include <limits>\n\
-    #include <numbers>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nusing FourierComplex=std::complex<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/FourierTransform.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/FourierTransform.hpp
+  bundledCode: "#line 2 \"daily/convolution/FourierTransform.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/FourierTransform.hpp.html\n\
+    #include <bit>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing FourierComplex=std::complex<long\
     \ double>;\n\nnamespace fourier_detail {\ninline std::size_t padded_size(std::size_t\
     \ n) {\n    if(n>std::bit_floor(std::vector<FourierComplex>().max_size()))\n \
     \       throw std::length_error(\"Fourier transform padding exceeds vector capacity\"\
@@ -57,12 +59,14 @@ data:
     \    for(std::size_t i=0;i<m;++i) x[i]*=y[i];\n    fft_power_of_two(x,true);\n\
     \    std::vector<long double> out(n);\n    for(std::size_t i=0;i<n;++i) out[i]=x[i].real();\n\
     \    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cmath>\n#include <complex>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <numbers>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    using FourierComplex=std::complex<long double>;\n\nnamespace fourier_detail {\n\
-    inline std::size_t padded_size(std::size_t n) {\n    if(n>std::bit_floor(std::vector<FourierComplex>().max_size()))\n\
-    \        throw std::length_error(\"Fourier transform padding exceeds vector capacity\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/FourierTransform.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/FourierTransform.hpp.html\n\
+    #include <bit>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing FourierComplex=std::complex<long\
+    \ double>;\n\nnamespace fourier_detail {\ninline std::size_t padded_size(std::size_t\
+    \ n) {\n    if(n>std::bit_floor(std::vector<FourierComplex>().max_size()))\n \
+    \       throw std::length_error(\"Fourier transform padding exceeds vector capacity\"\
     );\n    return std::bit_ceil(n);\n}\n}  // namespace fourier_detail\n\ninline\
     \ void fft_power_of_two(std::span<FourierComplex> a,bool inverse=false) {\n  \
     \  const auto n=a.size();\n    if(!n) return;\n    if(!std::has_single_bit(n))\
@@ -107,7 +111,7 @@ data:
   path: daily/convolution/FourierTransform.hpp
   requiredBy:
   - tests/daily_sparse_and_spectrum.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/convolution/FourierTransform.hpp

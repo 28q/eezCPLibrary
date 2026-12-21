@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MaxCoverageByIntervals.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IntervalCoverageChoice\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MaxCoverageByIntervals.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaxCoverageByIntervals.hpp
+  bundledCode: "#line 2 \"daily/optimization/MaxCoverageByIntervals.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaxCoverageByIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IntervalCoverageChoice\
     \ {\n    std::uint64_t weight;\n    std::vector<std::size_t> indices;\n};\n\n\
     inline IntervalCoverageChoice max_coverage_by_intervals(\n    std::span<const\
     \ std::uint64_t> weights,\n    std::span<const std::pair<std::size_t,std::size_t>>\
@@ -50,12 +52,14 @@ data:
     \    while (last!=n) {\n        result.indices.push_back(a[last].id);\n      \
     \  last=parent[layer][last];\n        if (layer) --layer;\n    }\n    std::reverse(result.indices.begin(),result.indices.end());\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <deque>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct IntervalCoverageChoice {\n    std::uint64_t weight;\n    std::vector<std::size_t>\
-    \ indices;\n};\n\ninline IntervalCoverageChoice max_coverage_by_intervals(\n \
-    \   std::span<const std::uint64_t> weights,\n    std::span<const std::pair<std::size_t,std::size_t>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaxCoverageByIntervals.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MaxCoverageByIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IntervalCoverageChoice\
+    \ {\n    std::uint64_t weight;\n    std::vector<std::size_t> indices;\n};\n\n\
+    inline IntervalCoverageChoice max_coverage_by_intervals(\n    std::span<const\
+    \ std::uint64_t> weights,\n    std::span<const std::pair<std::size_t,std::size_t>>\
     \ intervals, std::size_t k) {\n    using U=std::uint64_t;\n    struct Interval\
     \ { std::size_t l,r,id; };\n    std::vector<Interval> a;\n    for (std::size_t\
     \ i=0;i<intervals.size();++i) {\n        const auto [l,r]=intervals[i];\n    \
@@ -93,7 +97,7 @@ data:
   path: daily/optimization/MaxCoverageByIntervals.hpp
   requiredBy:
   - tests/daily_density_and_scheduling.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MaxCoverageByIntervals.hpp

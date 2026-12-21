@@ -6,16 +6,18 @@ data:
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PotentialUnionFind.hpp\"\n#include\
-    \ <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PotentialUnionFind.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PotentialUnionFind.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PotentialUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PotentialUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// An accepted\
     \ constraint impose(u,v,x) means A_u = A_v * x.\ntemplate<class T, class Op, class\
     \ Inv, class Eq = std::equal_to<T>>\nclass PotentialUnionFind {\n    std::vector<int>\
@@ -41,20 +43,21 @@ data:
     \        }\n        parent_[rv] += parent_[ru];\n        parent_[ru] = rv;\n \
     \       link_[ru] = std::move(shift);\n        --components_;\n        return\
     \ true;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// An accepted constraint impose(u,v,x) means A_u = A_v * x.\ntemplate<class\
-    \ T, class Op, class Inv, class Eq = std::equal_to<T>>\nclass PotentialUnionFind\
-    \ {\n    std::vector<int> parent_;\n    std::vector<T> link_; // inverse(A_parent[v])\
-    \ * A_v\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]] Inv inv_;\n\
-    \    [[no_unique_address]] Eq eq_;\n    int components_;\n\n    static std::size_t\
-    \ checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"negative\
-    \ potential DSU size\");\n        return std::size_t(n);\n    }\n\npublic:\n \
-    \   PotentialUnionFind(int n, T identity, Op op, Inv inverse, Eq equal = {})\n\
-    \        : parent_(checked(n), -1), link_(parent_.size(), identity),\n       \
-    \   op_(std::move(op)), inv_(std::move(inverse)), eq_(std::move(equal)), components_(n)\
-    \ {}\n\n    int leader(int v) {\n        const int p = parent_.at(v);\n      \
-    \  if (p < 0) return v;\n        const int root = leader(p);\n        link_[v]\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PotentialUnionFind.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PotentialUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// An accepted\
+    \ constraint impose(u,v,x) means A_u = A_v * x.\ntemplate<class T, class Op, class\
+    \ Inv, class Eq = std::equal_to<T>>\nclass PotentialUnionFind {\n    std::vector<int>\
+    \ parent_;\n    std::vector<T> link_; // inverse(A_parent[v]) * A_v\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Inv inv_;\n    [[no_unique_address]] Eq eq_;\n\
+    \    int components_;\n\n    static std::size_t checked(int n) {\n        if (n\
+    \ < 0) throw std::invalid_argument(\"negative potential DSU size\");\n       \
+    \ return std::size_t(n);\n    }\n\npublic:\n    PotentialUnionFind(int n, T identity,\
+    \ Op op, Inv inverse, Eq equal = {})\n        : parent_(checked(n), -1), link_(parent_.size(),\
+    \ identity),\n          op_(std::move(op)), inv_(std::move(inverse)), eq_(std::move(equal)),\
+    \ components_(n) {}\n\n    int leader(int v) {\n        const int p = parent_.at(v);\n\
+    \        if (p < 0) return v;\n        const int root = leader(p);\n        link_[v]\
     \ = op_(link_[p], link_[v]);\n        return parent_[v] = root;\n    }\n    bool\
     \ same(int u, int v) { return leader(u) == leader(v); }\n    int size(int v) {\
     \ return -parent_[leader(v)]; }\n    int component_count() const noexcept { return\
@@ -73,8 +76,8 @@ data:
   path: daily/data-structure/PotentialUnionFind.hpp
   requiredBy:
   - tests/daily_standard_structures.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
 documentation_of: daily/data-structure/PotentialUnionFind.hpp

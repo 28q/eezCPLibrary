@@ -5,7 +5,7 @@ data:
     path: daily/geometry/GridRegionBoundary.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\
       \u659C\u3081\u63A5\u89E6"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -30,9 +30,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
+  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
     \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
     \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
     grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
@@ -55,8 +55,10 @@ data:
     \            v=advance(v,d);\n            for(int turn:{1,0,3}){\n           \
     \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
     \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
-    } // namespace eez::daily\n#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include\
-    \ <algorithm>\n#include <complex>\n#line 5 \"daily/geometry/PlanarProjection.hpp\"\
+    } // namespace eez::daily\n#line 2 \"daily/geometry/PolygonLineSection.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PolygonLineSection.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#line 6 \"daily/geometry/PlanarProjection.hpp\"\
     \n\nnamespace eez::daily::planar {\n\nusing Point = std::complex<long double>;\n\
     inline long double dot(Point a, Point b) {\n    return a.real() * b.real() + a.imag()\
     \ * b.imag();\n}\ninline long double cross(Point a, Point b) {\n    return a.real()\
@@ -72,8 +74,8 @@ data:
     \ + (foot - p);\n}\ninline long double distance_line(Point p, Point a, Point b)\
     \ {\n    return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double\
     \ distance_segment(Point p, Point a, Point b) {\n    return std::abs(p - project_segment(p,\
-    \ a, b));\n}\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/PolygonLineSection.hpp\"\
-    \n#include <cmath>\n#include <span>\n#line 9 \"daily/geometry/PolygonLineSection.hpp\"\
+    \ a, b));\n}\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/PolygonLineSection.hpp\"\
+    \n#include <cmath>\n#include <span>\n#line 10 \"daily/geometry/PolygonLineSection.hpp\"\
     \n\nnamespace eez::daily::planar {\n\n// Sorted closed intervals along line(t)=origin\
     \ + t*unit(direction).\ninline std::vector<std::pair<long double,long double>>\
     \ polygon_line_section(\n    std::span<const Point> polygon, Point origin, Point\
@@ -96,30 +98,33 @@ data:
     \    std::sort(pieces.begin(),pieces.end());\n    std::size_t n=0;\n    for(auto\
     \ p:pieces){\n        if(n!=0&&pieces[n-1].second>=p.first)pieces[n-1].second=std::max(pieces[n-1].second,p.second);\n\
     \        else pieces[n++]=p;\n    }\n    pieces.resize(n);\n    return pieces;\n\
-    }\n\n} // namespace eez::daily::planar\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint\
-    \ {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&, const\
-    \ IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint\
-    \ b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x\
-    \ - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint c) {\n\
-    \    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool\
-    \ on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b, p)\
-    \ == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
-    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
-    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
-    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
-    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
-    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
-    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
-    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
-    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
-    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
-    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
-    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 6 \"daily/geometry/SegmentIntersectionSweep.hpp\"\
-    \n#include <iterator>\n#include <optional>\n#include <set>\n#line 11 \"daily/geometry/SegmentIntersectionSweep.hpp\"\
-    \n#include <tuple>\n#line 14 \"daily/geometry/SegmentIntersectionSweep.hpp\"\n\
+    }\n\n} // namespace eez::daily::planar\n#line 2 \"daily/geometry/SegmentIntersectionSweep.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentIntersectionSweep.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
+    #line 7 \"daily/geometry/SegmentIntersectionSweep.hpp\"\n#include <iterator>\n\
+    #include <optional>\n#include <set>\n#line 12 \"daily/geometry/SegmentIntersectionSweep.hpp\"\
+    \n#include <tuple>\n#line 15 \"daily/geometry/SegmentIntersectionSweep.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct IntSegment { IntPoint a,b; };\n\n// Returns\
     \ any intersecting pair of closed segments, including touching or coincident ones.\n\
     inline std::optional<std::pair<std::size_t,std::size_t>>\nany_segment_intersection(std::span<const\
@@ -158,16 +163,18 @@ data:
     \ answer(*vertical,e.id);\n                vertical=e.id;\n                auto\
     \ it=active.lower_bound(Order::Height{s[e.id].a.y});\n                if(it!=active.end()&&hit(*it,e.id))return\
     \ answer(*it,e.id);\n            }\n        }while(i<events.size()&&events[i].x==x);\n\
-    \    }\n    return std::nullopt;\n}\n\n} // namespace eez::daily\n#line 10 \"\
-    daily/geometry/SquareCount2D.hpp\"\n\nnamespace eez::daily {\n\ninline std::uint64_t\
-    \ count_point_set_squares(std::span<const IntPoint> points){\n    std::vector<IntPoint>\
-    \ p(points.begin(),points.end());\n    std::sort(p.begin(),p.end());\n    p.erase(std::unique(p.begin(),p.end()),p.end());\n\
-    \    std::uint64_t count=0;\n    for(std::size_t i=0;i<p.size();++i)for(std::size_t\
-    \ j=i+1;j<p.size();++j){\n        const auto a=p[i],b=p[j];\n        for(auto\
-    \ sign:{-1,1}){\n            const auto x=sign*(a.y-b.y),y=sign*(b.x-a.x);\n \
-    \           const IntPoint c{b.x+x,b.y+y},d{a.x+x,a.y+y};\n            // Count\
-    \ only from the smallest vertex along its smaller adjacent vertex.\n         \
-    \   if(!(a<c&&b<d))continue;\n            if(!std::binary_search(p.begin(),p.end(),c)||!std::binary_search(p.begin(),p.end(),d))continue;\n\
+    \    }\n    return std::nullopt;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/SquareCount2D.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/SquareCount2D.hpp.html\n\
+    #line 11 \"daily/geometry/SquareCount2D.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \ std::uint64_t count_point_set_squares(std::span<const IntPoint> points){\n \
+    \   std::vector<IntPoint> p(points.begin(),points.end());\n    std::sort(p.begin(),p.end());\n\
+    \    p.erase(std::unique(p.begin(),p.end()),p.end());\n    std::uint64_t count=0;\n\
+    \    for(std::size_t i=0;i<p.size();++i)for(std::size_t j=i+1;j<p.size();++j){\n\
+    \        const auto a=p[i],b=p[j];\n        for(auto sign:{-1,1}){\n         \
+    \   const auto x=sign*(a.y-b.y),y=sign*(b.x-a.x);\n            const IntPoint\
+    \ c{b.x+x,b.y+y},d{a.x+x,a.y+y};\n            // Count only from the smallest\
+    \ vertex along its smaller adjacent vertex.\n            if(!(a<c&&b<d))continue;\n\
+    \            if(!std::binary_search(p.begin(),p.end(),c)||!std::binary_search(p.begin(),p.end(),d))continue;\n\
     \            if(count==std::numeric_limits<std::uint64_t>::max())throw std::overflow_error(\"\
     grid square count\");\n            ++count;\n        }\n    }\n    return count;\n\
     }\n\n} // namespace eez::daily\n#line 5 \"tests/daily_sweep_and_contours.cpp\"\
@@ -340,7 +347,7 @@ data:
   isVerificationFile: false
   path: tests/daily_sweep_and_contours.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_sweep_and_contours.cpp

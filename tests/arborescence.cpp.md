@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/maximal_minors.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
       \u62EC\u8A08\u7B97"
@@ -16,13 +16,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <stdexcept>\n#include <tuple>\n\
-    #include <utility>\n#include <vector>\n#line 2 \"daily/math/maximal_minors.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\n\nnamespace eez::daily\
-    \ {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A without column j).\n\
-    template<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
+  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html\n\
+    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
+    #line 2 \"daily/math/maximal_minors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\
+    \n\nnamespace eez::daily {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A\
+    \ without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
     \ a) {\n    using std::size_t;\n    const size_t m = a.size();\n    for (const\
     \ auto& row : a)\n        if (row.size() != m + 1) throw std::invalid_argument(\"\
     expected m x (m+1)\");\n    std::vector<size_t> col(m + 1);\n    std::iota(col.begin(),\
@@ -150,7 +149,7 @@ data:
   isVerificationFile: false
   path: tests/arborescence.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:15:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/arborescence.cpp

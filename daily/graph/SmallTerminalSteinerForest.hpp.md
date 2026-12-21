@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -10,17 +10,20 @@ data:
     path: tests/daily_small_terminal_steiner_forest.cpp
     title: tests/daily_small_terminal_steiner_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
     title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/SmallTerminalSteinerForest.hpp
+  bundledCode: "#line 2 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -42,10 +45,10 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
-    \n#include <bit>\n#line 6 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
-    \ <functional>\n#line 8 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
-    \ <optional>\n#include <queue>\n#include <span>\n#line 14 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
+    \n#include <bit>\n#line 7 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
+    \ <functional>\n#line 9 \"daily/graph/SmallTerminalSteinerForest.hpp\"\n#include\
+    \ <optional>\n#include <queue>\n#include <span>\n#line 15 \"daily/graph/SmallTerminalSteinerForest.hpp\"\
     \n\nnamespace eez::daily {\nstruct SteinerForestEdge { int u,v; std::uint64_t\
     \ weight; };\nstruct SmallTerminalSteinerForest { std::uint64_t weight; std::vector<std::size_t>\
     \ edges; };\n\ninline std::optional<SmallTerminalSteinerForest> minimum_small_terminal_steiner_forest(\n\
@@ -109,11 +112,13 @@ data:
     \ {\n        out.edges.push_back(i);out.weight+=edges[i].weight;\n    }\n    if(out.weight!=best.back())\
     \ throw std::logic_error(\"Steiner forest witness invariant\");\n    return out;\n\
     }\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct SteinerForestEdge\
-    \ { int u,v; std::uint64_t weight; };\nstruct SmallTerminalSteinerForest { std::uint64_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/SmallTerminalSteinerForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/SmallTerminalSteinerForest.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include <bit>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <optional>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct SteinerForestEdge { int u,v;\
+    \ std::uint64_t weight; };\nstruct SmallTerminalSteinerForest { std::uint64_t\
     \ weight; std::vector<std::size_t> edges; };\n\ninline std::optional<SmallTerminalSteinerForest>\
     \ minimum_small_terminal_steiner_forest(\n    int n,std::span<const SteinerForestEdge>\
     \ edges,std::span<const std::pair<int,int>> demands,\n    std::size_t max_states=2000000)\
@@ -181,8 +186,8 @@ data:
   path: daily/graph/SmallTerminalSteinerForest.hpp
   requiredBy:
   - tests/daily_small_terminal_steiner_forest.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
 documentation_of: daily/graph/SmallTerminalSteinerForest.hpp
@@ -211,7 +216,7 @@ title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA
 ## 計算量
 
 時間 $O(N3^K+2^K(N+M)\log(N+M+2)+3^G+P\alpha(N))$、領域 $O(N2^K+M+2^G)$。
-$N,M$ は頂点数・辺数、$K$ は実質的な要求端点数、$G$ は要求の推移的なグループ数、$P$ は重複と同一頂点の組も含む要求数。実質端点がなければ時間 $O(1+N+M+P)$、追加領域 $O(1+N+M)$ で返る。全端点を一つのグループとする場合は、[Library Checker: Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) に対応します。 C++20、AVX2 不要です。
+$N,M$ は頂点数・辺数、$K$ は実質的な要求端点数、$G$ は要求の推移的なグループ数、$P$ は重複と同一頂点の組も含む要求数。実質端点がなければ時間 $O(N+M+P)$、追加領域 $O(N+M)$ で返る。全端点を一つのグループとする場合は、[Library Checker: Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree) に対応します。 C++20、AVX2 不要です。
 
 連結を要求する頂点対をグループ化する。端点部分集合ごとの最小シュタイナー木を前処理し、どのグループを同じ木にまとめるかを部分集合 DP で決める。
 

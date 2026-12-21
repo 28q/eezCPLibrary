@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PerfectPowerPairs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PerfectPowerPairs.hpp
+  bundledCode: "#line 2 \"daily/math/PerfectPowerPairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PerfectPowerPairs.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -66,9 +69,9 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 5 \"daily/math/PerfectPowerPairs.hpp\"\
-    \n#include <limits>\n#include <map>\n#include <span>\n#line 9 \"daily/math/PerfectPowerPairs.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/math/PerfectPowerPairs.hpp\"\n\nnamespace\
+    \    return result;\n}\n} // namespace eez::daily\n#line 6 \"daily/math/PerfectPowerPairs.hpp\"\
+    \n#include <limits>\n#include <map>\n#include <span>\n#line 10 \"daily/math/PerfectPowerPairs.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/math/PerfectPowerPairs.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// Counts i<j whose product is a kth power of a signed integer,\
     \ including zero.\ninline std::uint64_t perfect_power_pairs(std::span<const std::int64_t>\
     \ a,unsigned k) {\n    using U=std::uint64_t;\n    using Key=std::vector<std::pair<U,unsigned>>;\n\
@@ -91,22 +94,23 @@ data:
     \           if(other!=seen.end()) add(other->second);\n                ++seen[{sign,it->second.first}];\n\
     \            }\n        }\n        ++prior;\n    }\n    return count;\n}\n}  //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include \"Factor64.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <map>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Counts i<j whose\
-    \ product is a kth power of a signed integer, including zero.\ninline std::uint64_t\
-    \ perfect_power_pairs(std::span<const std::int64_t> a,unsigned k) {\n    using\
-    \ U=std::uint64_t;\n    using Key=std::vector<std::pair<U,unsigned>>;\n    static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
-    \    if(!k) throw std::invalid_argument(\"perfect power exponent zero\");\n  \
-    \  std::map<U,std::pair<Key,Key>> cache;\n    std::map<std::pair<bool,Key>,U>\
-    \ seen;\n    U count=0,zeroes=0,prior=0;\n    const auto add=[&](U x) {\n    \
-    \    if(x>std::numeric_limits<U>::max()-count) throw std::overflow_error(\"perfect\
-    \ power pair count overflows\");\n        count+=x;\n    };\n    for(const auto\
-    \ x:a) {\n        if(k==1 || !x) { add(prior);++zeroes; }\n        else {\n  \
-    \          add(zeroes);\n            const bool sign=(x<0 && k%2==0);\n      \
-    \      const U m=x<0?U{0}-static_cast<U>(x):static_cast<U>(x);\n            if(k<=126\
-    \ || m==1) {\n                const auto [it,fresh]=cache.try_emplace(m);\n  \
-    \              if(fresh && m>1) {\n                    const auto p=factorize_64(m);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PerfectPowerPairs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PerfectPowerPairs.hpp.html\n\
+    #include \"Factor64.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Counts i<j whose product is a kth power\
+    \ of a signed integer, including zero.\ninline std::uint64_t perfect_power_pairs(std::span<const\
+    \ std::int64_t> a,unsigned k) {\n    using U=std::uint64_t;\n    using Key=std::vector<std::pair<U,unsigned>>;\n\
+    \    static_assert(std::numeric_limits<std::size_t>::digits<=64);\n    if(!k)\
+    \ throw std::invalid_argument(\"perfect power exponent zero\");\n    std::map<U,std::pair<Key,Key>>\
+    \ cache;\n    std::map<std::pair<bool,Key>,U> seen;\n    U count=0,zeroes=0,prior=0;\n\
+    \    const auto add=[&](U x) {\n        if(x>std::numeric_limits<U>::max()-count)\
+    \ throw std::overflow_error(\"perfect power pair count overflows\");\n       \
+    \ count+=x;\n    };\n    for(const auto x:a) {\n        if(k==1 || !x) { add(prior);++zeroes;\
+    \ }\n        else {\n            add(zeroes);\n            const bool sign=(x<0\
+    \ && k%2==0);\n            const U m=x<0?U{0}-static_cast<U>(x):static_cast<U>(x);\n\
+    \            if(k<=126 || m==1) {\n                const auto [it,fresh]=cache.try_emplace(m);\n\
+    \                if(fresh && m>1) {\n                    const auto p=factorize_64(m);\n\
     \                    for(std::size_t i=0;i<p.size();) {\n                    \
     \    auto j=i+1;\n                        while(j<p.size() && p[j]==p[i]) ++j;\n\
     \                        const auto r=static_cast<unsigned>(j-i)%k;\n        \
@@ -122,7 +126,7 @@ data:
   path: daily/math/PerfectPowerPairs.hpp
   requiredBy:
   - tests/daily_formal_and_tensor.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/PerfectPowerPairs.hpp

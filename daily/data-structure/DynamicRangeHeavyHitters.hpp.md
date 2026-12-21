@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
@@ -15,16 +15,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicRangeHeavyHitters.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicRangeHeavyHitters.hpp
   bundledCode: "#line 2 \"daily/data-structure/DynamicRangeHeavyHitters.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// T is an additive abelian group with identity T{}.\n\
-    template<class T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long\
-    \ long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node\
-    \ {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n  \
-    \  std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicRangeHeavyHitters.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
     \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
     \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
     \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
@@ -141,10 +142,11 @@ data:
     \        for (auto [key,_] : s.votes) {\n            const auto actual = frequency_id(a,b,key);\n\
     \            if (actual > floor) ans.push_back({keys_[key],actual});\n       \
     \ }\n        return ans;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"RegisteredFenwick2D.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicRangeHeavyHitters\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicRangeHeavyHitters.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicRangeHeavyHitters.hpp.html\n\
+    #include \"RegisteredFenwick2D.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicRangeHeavyHitters\
     \ {\npublic:\n    using Key = std::int64_t;\n    using Mass = std::uint64_t;\n\
     \    struct Item {\n        Key key;\n        Mass weight = 1;\n        friend\
     \ bool operator==(const Item&,const Item&) = default;\n    };\n    using Registration\
@@ -237,7 +239,7 @@ data:
   path: daily/data-structure/DynamicRangeHeavyHitters.hpp
   requiredBy:
   - tests/daily_dynamic_range_heavy_hitters.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicRangeHeavyHitters.hpp

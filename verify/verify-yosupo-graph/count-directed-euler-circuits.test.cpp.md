@@ -1,30 +1,30 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedEulerCircuitCount.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
       \u6570 (DirectedEulerCircuitCount)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/maximal_minors.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
       \u62EC\u8A08\u7B97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/counting_eulerian_circuits
@@ -32,9 +32,10 @@ data:
     - https://judge.yosupo.jp/problem/counting_eulerian_circuits
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/counting_eulerian_circuits\"\
-    \n#line 2 \"daily/graph/arborescence_weights.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/graph/DirectedEulerCircuitCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html\n\
+    #line 2 \"daily/graph/arborescence_weights.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html\n\
     #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
-    #line 2 \"daily/math/maximal_minors.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/math/maximal_minors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n\
     #include <cstddef>\n#include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\
     \n\nnamespace eez::daily {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A\
     \ without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
@@ -63,8 +64,8 @@ data:
     \ n || v < 0 || v >= n) throw std::invalid_argument(\"invalid endpoint\");\n \
     \       if (u == v) continue;\n        if (u < n - 1) a[u][u] += w;\n        if\
     \ (v < n - 1) a[v][u] -= w;\n    }\n    if (!n) return {};\n    return signed_maximal_minors(std::move(a));\n\
-    }\n} // namespace eez::daily\n#line 4 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
-    \n#include <limits>\n#include <span>\n#line 10 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
+    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
+    \n#include <limits>\n#include <span>\n#line 11 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class F>\nstruct DirectedEulerCircuitCount\
     \ {\n    bool exists;\n    F cyclic;\n    std::vector<F> by_start;\n};\n\n// The\
     \ edges are labelled by their input indices, including parallel edges and loops.\n\
@@ -88,11 +89,12 @@ data:
     \    F factorial_product(1);\n    for(int u:order) for(int k=2;k<out[u];++k) factorial_product*=F(k);\n\
     \    result.exists=true;\n    result.cyclic=tree[0]*factorial_product;\n    for(int\
     \ u:order) result.by_start[u]=result.cyclic*F(out[u]);\n    return result;\n}\n\
-    \n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
@@ -102,9 +104,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -154,8 +156,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:20:11+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
 layout: document

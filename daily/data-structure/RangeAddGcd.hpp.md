@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -18,58 +18,62 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
-    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
-    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
-    \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
-    \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
-    \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
-    \ tree_.size(); }\n    void add(size_type i, const T& value) {\n        if (i\
-    \ >= size()) throw std::out_of_range(\"Fenwick index\");\n        for (++i;;)\
-    \ {\n            tree_[i - 1] += value;\n            const auto step = lowbit(i);\n\
-    \            if (step > size() - i) break;\n            i += step;\n        }\n\
-    \    }\n    T prefix_sum(size_type r) const {\n        if (r > size()) throw std::out_of_range(\"\
-    Fenwick prefix\");\n        T result{};\n        for (; r; r -= lowbit(r)) result\
-    \ += tree_[r - 1];\n        return result;\n    }\n    T sum(size_type l, size_type\
-    \ r) const {\n        if (l > r) throw std::out_of_range(\"Fenwick range\");\n\
-    \        return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i)\
-    \ const {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
-    );\n        return sum(i, i + 1);\n    }\n    void set(size_type i, const T& value)\
-    \ { add(i, value - get(i)); }\n\n    // First i with prefix_sum(i+1) >= target;\
-    \ size() if none.\n    // Point values must all be nonnegative and prefix sums\
-    \ must not overflow.\n    size_type lower_bound(const T& target) const {\n   \
-    \     if (!(T{} < target)) return 0;\n        size_type i = 0;\n        T sum{};\n\
-    \        for (auto step = std::bit_floor(size()); step; step >>= 1) {\n      \
-    \      if (step > size() - i) continue;\n            T next = sum + tree_[i +\
-    \ step - 1];\n            if (next < target) {\n                i += step;\n \
-    \               sum = std::move(next);\n            }\n        }\n        return\
-    \ i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree {\n    static std::vector<T>\
-    \ differences(const std::vector<T>& a, bool weighted) {\n        std::vector<T>\
-    \ d = a;\n        for (std::size_t i = a.size(); i > 1; --i) d[i - 1] = a[i -\
-    \ 1] - a[i - 2];\n        if (weighted)\n            for (std::size_t i = 0; i\
-    \ < d.size(); ++i) d[i] = d[i] * T(i);\n        return d;\n    }\n    FenwickTree<T>\
-    \ diff_, weighted_;\n    void endpoint(std::size_t i, const T& value) {\n    \
-    \    if (i == size()) return;\n        diff_.add(i, value);\n        weighted_.add(i,\
-    \ value * T(i));\n    }\n\npublic:\n    using size_type = std::size_t;\n    explicit\
-    \ RangeFenwickTree(size_type n) : diff_(n), weighted_(n) {}\n    explicit RangeFenwickTree(const\
-    \ std::vector<T>& a)\n        : diff_(differences(a, false)), weighted_(differences(a,\
-    \ true)) {}\n    size_type size() const noexcept { return diff_.size(); }\n  \
-    \  void add(size_type l, size_type r, const T& value) {\n        if (l > r ||\
-    \ r > size()) throw std::out_of_range(\"RangeFenwick range\");\n        if (l\
-    \ == r) return;\n        endpoint(l, value);\n        if (r != size()) endpoint(r,\
-    \ T{} - value);\n    }\n    T prefix_sum(size_type r) const { return diff_.prefix_sum(r)\
-    \ * T(r) - weighted_.prefix_sum(r); }\n    T sum(size_type l, size_type r) const\
-    \ {\n        if (l > r) throw std::out_of_range(\"RangeFenwick range\");\n   \
-    \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
-    \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
-    \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 4 \"daily/data-structure/SegmentTree.hpp\"\n#include <limits>\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\
-    \n\nnamespace eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t\
-    \ leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeAddGcd.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeAddGcd.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeAddGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeAddGcd.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree\
+    \ {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t n) {\
+    \ return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
+    \    explicit FenwickTree(size_type n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T>\
+    \ values) : tree_(std::move(values)) {\n        for (size_type i = 1; i <= size();\
+    \ ++i) {\n            const auto step = lowbit(i);\n            if (step <= size()\
+    \ - i) tree_[i + step - 1] += tree_[i - 1];\n        }\n    }\n    size_type size()\
+    \ const noexcept { return tree_.size(); }\n    void add(size_type i, const T&\
+    \ value) {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
+    );\n        for (++i;;) {\n            tree_[i - 1] += value;\n            const\
+    \ auto step = lowbit(i);\n            if (step > size() - i) break;\n        \
+    \    i += step;\n        }\n    }\n    T prefix_sum(size_type r) const {\n   \
+    \     if (r > size()) throw std::out_of_range(\"Fenwick prefix\");\n        T\
+    \ result{};\n        for (; r; r -= lowbit(r)) result += tree_[r - 1];\n     \
+    \   return result;\n    }\n    T sum(size_type l, size_type r) const {\n     \
+    \   if (l > r) throw std::out_of_range(\"Fenwick range\");\n        return prefix_sum(r)\
+    \ - prefix_sum(l);\n    }\n    T get(size_type i) const {\n        if (i >= size())\
+    \ throw std::out_of_range(\"Fenwick index\");\n        return sum(i, i + 1);\n\
+    \    }\n    void set(size_type i, const T& value) { add(i, value - get(i)); }\n\
+    \n    // First i with prefix_sum(i+1) >= target; size() if none.\n    // Point\
+    \ values must all be nonnegative and prefix sums must not overflow.\n    size_type\
+    \ lower_bound(const T& target) const {\n        if (!(T{} < target)) return 0;\n\
+    \        size_type i = 0;\n        T sum{};\n        for (auto step = std::bit_floor(size());\
+    \ step; step >>= 1) {\n            if (step > size() - i) continue;\n        \
+    \    T next = sum + tree_[i + step - 1];\n            if (next < target) {\n \
+    \               i += step;\n                sum = std::move(next);\n         \
+    \   }\n        }\n        return i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree\
+    \ {\n    static std::vector<T> differences(const std::vector<T>& a, bool weighted)\
+    \ {\n        std::vector<T> d = a;\n        for (std::size_t i = a.size(); i >\
+    \ 1; --i) d[i - 1] = a[i - 1] - a[i - 2];\n        if (weighted)\n           \
+    \ for (std::size_t i = 0; i < d.size(); ++i) d[i] = d[i] * T(i);\n        return\
+    \ d;\n    }\n    FenwickTree<T> diff_, weighted_;\n    void endpoint(std::size_t\
+    \ i, const T& value) {\n        if (i == size()) return;\n        diff_.add(i,\
+    \ value);\n        weighted_.add(i, value * T(i));\n    }\n\npublic:\n    using\
+    \ size_type = std::size_t;\n    explicit RangeFenwickTree(size_type n) : diff_(n),\
+    \ weighted_(n) {}\n    explicit RangeFenwickTree(const std::vector<T>& a)\n  \
+    \      : diff_(differences(a, false)), weighted_(differences(a, true)) {}\n  \
+    \  size_type size() const noexcept { return diff_.size(); }\n    void add(size_type\
+    \ l, size_type r, const T& value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        if (l == r) return;\n        endpoint(l, value);\n\
+    \        if (r != size()) endpoint(r, T{} - value);\n    }\n    T prefix_sum(size_type\
+    \ r) const { return diff_.prefix_sum(r) * T(r) - weighted_.prefix_sum(r); }\n\
+    \    T sum(size_type l, size_type r) const {\n        if (l > r) throw std::out_of_range(\"\
+    RangeFenwick range\");\n        return prefix_sum(r) - prefix_sum(l);\n    }\n\
+    \    T get(size_type i) const {\n        if (i >= size()) throw std::out_of_range(\"\
+    RangeFenwick index\");\n        return sum(i, i + 1);\n    }\n};\n\n} // namespace\
+    \ eez::daily\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #line 5 \"daily/data-structure/SegmentTree.hpp\"\n#include <limits>\n#line 9 \"\
+    daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -111,9 +115,9 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 5 \"daily/data-structure/RangeAddGcd.hpp\"\n\
-    #include <cstdint>\n#line 7 \"daily/data-structure/RangeAddGcd.hpp\"\n#include\
-    \ <numeric>\n#line 10 \"daily/data-structure/RangeAddGcd.hpp\"\n\nnamespace eez::daily\
+    } // namespace eez::daily\n#line 6 \"daily/data-structure/RangeAddGcd.hpp\"\n\
+    #include <cstdint>\n#line 8 \"daily/data-structure/RangeAddGcd.hpp\"\n#include\
+    \ <numeric>\n#line 11 \"daily/data-structure/RangeAddGcd.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Updated array elements (not their differences) must stay in signed 64-bit\
     \ range.\nclass RangeAddGcd {\n    using S = std::size_t;\n    using V = std::int64_t;\n\
     \    using U = std::uint64_t;\n    struct Gcd { U operator()(U x, U y) const {\
@@ -141,35 +145,37 @@ data:
     \ throw std::out_of_range(\"RangeAddGcd range\");\n        return l == r ? U(0)\
     \ : std::gcd(magnitude(get(l)), magnitudes_.fold(l + 1, r));\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include \"FenwickTree.hpp\"\n#include \"SegmentTree.hpp\"\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Updated\
-    \ array elements (not their differences) must stay in signed 64-bit range.\nclass\
-    \ RangeAddGcd {\n    using S = std::size_t;\n    using V = std::int64_t;\n   \
-    \ using U = std::uint64_t;\n    struct Gcd { U operator()(U x, U y) const { return\
-    \ std::gcd(x, y); } };\n    FenwickTree<U> delta_;\n    SegmentTree<U, Gcd> magnitudes_;\n\
-    \    static constexpr U half = U(1) << 63;\n    static U key(V x) { return U(x)\
-    \ ^ half; }\n    static U magnitude(V x) { return x < 0 ? U(0) - U(x) : U(x);\
-    \ }\n    static U gap(U a, U b) { return a < b ? b - a : a - b; }\n    static\
-    \ std::vector<U> deltas(const std::vector<V>& a, bool abs) {\n        std::vector<U>\
-    \ v(a.size());\n        for (S i = 0; i < a.size(); ++i) {\n            U x =\
-    \ key(a[i]), y = i ? key(a[i - 1]) : 0;\n            v[i] = abs ? (i ? gap(x,\
-    \ y) : 0) : x - y;\n        }\n        return v;\n    }\n    void endpoint(S i,\
-    \ U x) {\n        if (i == size()) return;\n        delta_.add(i, x);\n    }\n\
-    \npublic:\n    explicit RangeAddGcd(const std::vector<V>& a)\n        : delta_(deltas(a,\
-    \ false)), magnitudes_(deltas(a, true), U(0), Gcd{}) {}\n    S size() const {\
-    \ return delta_.size(); }\n    V get(S i) const {\n        if (i >= size()) throw\
-    \ std::out_of_range(\"RangeAddGcd point\");\n        U x = delta_.prefix_sum(i\
-    \ + 1);\n        if (x >= half) return static_cast<V>(x - half);\n        return\
-    \ std::numeric_limits<V>::min() + static_cast<V>(x);\n    }\n    void add(S l,\
-    \ S r, V value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
-    RangeAddGcd range\");\n        if (l == r) return;\n        endpoint(l, U(value));\n\
-    \        endpoint(r, U(0) - U(value));\n        if (l) magnitudes_.set(l, gap(delta_.prefix_sum(l),\
-    \ delta_.prefix_sum(l + 1)));\n        if (r < size()) magnitudes_.set(r, gap(delta_.prefix_sum(r),\
-    \ delta_.prefix_sum(r + 1)));\n    }\n    U gcd(S l, S r) const {\n        if\
-    \ (l > r || r > size()) throw std::out_of_range(\"RangeAddGcd range\");\n    \
-    \    return l == r ? U(0) : std::gcd(magnitude(get(l)), magnitudes_.fold(l + 1,\
-    \ r));\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeAddGcd.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeAddGcd.hpp.html\n\
+    #include \"FenwickTree.hpp\"\n#include \"SegmentTree.hpp\"\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Updated array elements (not\
+    \ their differences) must stay in signed 64-bit range.\nclass RangeAddGcd {\n\
+    \    using S = std::size_t;\n    using V = std::int64_t;\n    using U = std::uint64_t;\n\
+    \    struct Gcd { U operator()(U x, U y) const { return std::gcd(x, y); } };\n\
+    \    FenwickTree<U> delta_;\n    SegmentTree<U, Gcd> magnitudes_;\n    static\
+    \ constexpr U half = U(1) << 63;\n    static U key(V x) { return U(x) ^ half;\
+    \ }\n    static U magnitude(V x) { return x < 0 ? U(0) - U(x) : U(x); }\n    static\
+    \ U gap(U a, U b) { return a < b ? b - a : a - b; }\n    static std::vector<U>\
+    \ deltas(const std::vector<V>& a, bool abs) {\n        std::vector<U> v(a.size());\n\
+    \        for (S i = 0; i < a.size(); ++i) {\n            U x = key(a[i]), y =\
+    \ i ? key(a[i - 1]) : 0;\n            v[i] = abs ? (i ? gap(x, y) : 0) : x - y;\n\
+    \        }\n        return v;\n    }\n    void endpoint(S i, U x) {\n        if\
+    \ (i == size()) return;\n        delta_.add(i, x);\n    }\n\npublic:\n    explicit\
+    \ RangeAddGcd(const std::vector<V>& a)\n        : delta_(deltas(a, false)), magnitudes_(deltas(a,\
+    \ true), U(0), Gcd{}) {}\n    S size() const { return delta_.size(); }\n    V\
+    \ get(S i) const {\n        if (i >= size()) throw std::out_of_range(\"RangeAddGcd\
+    \ point\");\n        U x = delta_.prefix_sum(i + 1);\n        if (x >= half) return\
+    \ static_cast<V>(x - half);\n        return std::numeric_limits<V>::min() + static_cast<V>(x);\n\
+    \    }\n    void add(S l, S r, V value) {\n        if (l > r || r > size()) throw\
+    \ std::out_of_range(\"RangeAddGcd range\");\n        if (l == r) return;\n   \
+    \     endpoint(l, U(value));\n        endpoint(r, U(0) - U(value));\n        if\
+    \ (l) magnitudes_.set(l, gap(delta_.prefix_sum(l), delta_.prefix_sum(l + 1)));\n\
+    \        if (r < size()) magnitudes_.set(r, gap(delta_.prefix_sum(r), delta_.prefix_sum(r\
+    \ + 1)));\n    }\n    U gcd(S l, S r) const {\n        if (l > r || r > size())\
+    \ throw std::out_of_range(\"RangeAddGcd range\");\n        return l == r ? U(0)\
+    \ : std::gcd(magnitude(get(l)), magnitudes_.fold(l + 1, r));\n    }\n};\n\n} //\
+    \ namespace eez::daily\n"
   dependsOn:
   - daily/data-structure/FenwickTree.hpp
   - daily/data-structure/SegmentTree.hpp
@@ -177,7 +183,7 @@ data:
   path: daily/data-structure/RangeAddGcd.hpp
   requiredBy:
   - tests/daily_sparse_persistent_statistics.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RangeAddGcd.hpp

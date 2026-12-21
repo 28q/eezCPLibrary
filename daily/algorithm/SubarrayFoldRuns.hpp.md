@@ -18,20 +18,21 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Each Run covers consecutive\
-    \ starting indices of suffixes ending at\n// the current right boundary. Op is\
-    \ applied in left-to-right order.\ntemplate<class T,class Op,class Equal=std::equal_to<T>>\n\
-    class SubarrayFoldRuns {\npublic:\n    struct Run { std::size_t first,last; T\
-    \ value; };\nprivate:\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]]\
-    \ Equal equal_;\n    std::size_t n_=0;\n    std::vector<Run> runs_,scratch_;\n\
-    public:\n    explicit SubarrayFoldRuns(Op op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal))\
-    \ {}\n    std::size_t size() const { return n_; }\n    std::span<const Run> runs()\
-    \ const & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n\
-    \    void append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayFoldRuns.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarrayFoldRuns.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayFoldRuns.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Each Run covers consecutive starting indices of suffixes ending at\n\
+    // the current right boundary. Op is applied in left-to-right order.\ntemplate<class\
+    \ T,class Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n\
+    \    struct Run { std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n  \
+    \  std::vector<Run> runs_,scratch_;\npublic:\n    explicit SubarrayFoldRuns(Op\
+    \ op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal)) {}\n   \
+    \ std::size_t size() const { return n_; }\n    std::span<const Run> runs() const\
+    \ & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n    void\
+    \ append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"subarray fold length\");\n        scratch_.clear();\n\
     \        auto push=[&](std::size_t l,std::size_t r,T x) {\n            if (!scratch_.empty()\
     \ && equal_(scratch_.back().value,x)) scratch_.back().last=r;\n            else\
@@ -40,11 +41,12 @@ data:
     \        runs_.swap(scratch_);\n        ++n_;\n    }\n    void clear() {\n   \
     \     n_=0;\n        runs_.clear();\n        scratch_.clear();\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Each Run covers consecutive starting indices of suffixes ending at\n// the\
-    \ current right boundary. Op is applied in left-to-right order.\ntemplate<class\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarrayFoldRuns.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayFoldRuns.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Each Run covers consecutive starting indices of suffixes ending at\n\
+    // the current right boundary. Op is applied in left-to-right order.\ntemplate<class\
     \ T,class Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n\
     \    struct Run { std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]]\
     \ Op op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n  \
@@ -68,7 +70,7 @@ data:
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SubarrayFoldRuns.hpp

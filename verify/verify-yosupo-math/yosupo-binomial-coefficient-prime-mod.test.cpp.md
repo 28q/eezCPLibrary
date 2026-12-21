@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod
@@ -16,19 +16,19 @@ data:
     - https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient_prime_mod\"\
-    \n\n#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n\n#include <cassert>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n \
-    \   using W = std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n \
-    \       if (p < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p\
-    \ % d == 0) return false;\n        return true;\n    }\n\n    U mul(U a, U b)\
-    \ const { return W(a) * b % p_; }\n    U power(U a, U e) const {\n        U r\
-    \ = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r = mul(r, a);\n\
-    \        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\npublic:\n\
-    \    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p) || n >=\
-    \ p) throw std::invalid_argument(\"need prime p and limit below p\");\n      \
-    \  if (n >= fact_.max_size()) throw std::length_error(\"factorial table too large\"\
-    );\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+    \n\n#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass PrimeCombinatorics {\n  \
+    \  using U = std::uint32_t;\n    using W = std::uint64_t;\n\n    U p_;\n    static\
+    \ bool is_prime(U p) {\n        if (p < 2) return false;\n        for (U d = 2;\
+    \ d <= p / d; ++d) if (p % d == 0) return false;\n        return true;\n    }\n\
+    \n    U mul(U a, U b) const { return W(a) * b % p_; }\n    U power(U a, U e) const\
+    \ {\n        U r = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r\
+    \ = mul(r, a);\n        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\
+    \npublic:\n    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p)\
+    \ || n >= p) throw std::invalid_argument(\"need prime p and limit below p\");\n\
+    \        if (n >= fact_.max_size()) throw std::length_error(\"factorial table\
+    \ too large\");\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
     \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
     \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
     \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
@@ -68,8 +68,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:12:14+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-binomial-coefficient-prime-mod.test.cpp
 layout: document

@@ -6,16 +6,17 @@ data:
     path: tests/edge_cut_index.cpp
     title: tests/edge_cut_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/EdgeCutIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/EdgeCutIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EdgeCutIndex.hpp
+  bundledCode: "#line 2 \"fast/graph/EdgeCutIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/EdgeCutIndex.hpp.html\n\
     #include <climits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Static undirected multigraph.\
     \ A nonempty signature consists of the fundamental\n// cycles through an edge.\
@@ -111,7 +112,8 @@ data:
     \ return false;\n        bool x = crosses(u,v,e), y = crosses(u,v,f);\n      \
     \  return !(x && bridge(e)) && !(y && bridge(f)) && !(x != y && cut_pair(e,f));\n\
     \    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EdgeCutIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/EdgeCutIndex.hpp.html\n#include\
     \ <climits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::fast {\n\n// Static undirected multigraph. A nonempty\
     \ signature consists of the fundamental\n// cycles through an edge. The algorithm\
@@ -212,8 +214,8 @@ data:
   path: fast/graph/EdgeCutIndex.hpp
   requiredBy:
   - tests/edge_cut_index.cpp
-  timestamp: '2026-12-16 02:29:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-three-edge-connected-components.test.cpp
 documentation_of: fast/graph/EdgeCutIndex.hpp

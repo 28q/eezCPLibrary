@@ -10,43 +10,48 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RationalReconstruction.hpp\"\n#include <cstdint>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\nstruct ReconstructedFraction {\n    std::int64_t numerator;\n    std::uint64_t\
-    \ denominator;\n};\n\n// Unique reduced a/b with |a|<=A, 1<=b<=B and a == residue*b\
-    \ (mod m).\n// Requires 2*A*B < m, and 1<=m<=INT64_MAX.\ninline std::optional<ReconstructedFraction>\
-    \ reconstruct_rational(\n    std::uint64_t residue, std::uint64_t m, std::uint64_t\
-    \ A, std::uint64_t B) {\n    using U = std::uint64_t;\n    using I = std::int64_t;\n\
-    \    if (!m || m > U(INT64_MAX) || !B || A > (m-1)/2/B)\n        throw std::invalid_argument(\"\
-    rational reconstruction requires 2*A*B < m\");\n    U old=m, r=residue%m;\n  \
-    \  I previous=0, t=1;\n    while (r>A) {\n        const U q=old/r;\n        const\
-    \ U remainder=old%r;\n        // Coefficients alternate signs and their magnitudes\
-    \ grow to at most m.\n        const I next=previous-I(q)*t;\n        old=r; r=remainder;\n\
-    \        previous=t; t=next;\n    }\n    const U b=t<0 ? U(-t) : U(t);\n    if\
-    \ (!b || b>B || std::gcd(r,b)!=1) return std::nullopt;\n    return ReconstructedFraction{t<0\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/RationalReconstruction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/RationalReconstruction.hpp
+  bundledCode: "#line 2 \"daily/math/RationalReconstruction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalReconstruction.hpp.html\n\
+    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    \nnamespace eez::daily {\n\nstruct ReconstructedFraction {\n    std::int64_t numerator;\n\
+    \    std::uint64_t denominator;\n};\n\n// Unique reduced a/b with |a|<=A, 1<=b<=B\
+    \ and a == residue*b (mod m).\n// Requires 2*A*B < m, and 1<=m<=INT64_MAX.\ninline\
+    \ std::optional<ReconstructedFraction> reconstruct_rational(\n    std::uint64_t\
+    \ residue, std::uint64_t m, std::uint64_t A, std::uint64_t B) {\n    using U =\
+    \ std::uint64_t;\n    using I = std::int64_t;\n    if (!m || m > U(INT64_MAX)\
+    \ || !B || A > (m-1)/2/B)\n        throw std::invalid_argument(\"rational reconstruction\
+    \ requires 2*A*B < m\");\n    U old=m, r=residue%m;\n    I previous=0, t=1;\n\
+    \    while (r>A) {\n        const U q=old/r;\n        const U remainder=old%r;\n\
+    \        // Coefficients alternate signs and their magnitudes grow to at most\
+    \ m.\n        const I next=previous-I(q)*t;\n        old=r; r=remainder;\n   \
+    \     previous=t; t=next;\n    }\n    const U b=t<0 ? U(-t) : U(t);\n    if (!b\
+    \ || b>B || std::gcd(r,b)!=1) return std::nullopt;\n    return ReconstructedFraction{t<0\
     \ ? -I(r) : I(r), b};\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct ReconstructedFraction\
-    \ {\n    std::int64_t numerator;\n    std::uint64_t denominator;\n};\n\n// Unique\
-    \ reduced a/b with |a|<=A, 1<=b<=B and a == residue*b (mod m).\n// Requires 2*A*B\
-    \ < m, and 1<=m<=INT64_MAX.\ninline std::optional<ReconstructedFraction> reconstruct_rational(\n\
-    \    std::uint64_t residue, std::uint64_t m, std::uint64_t A, std::uint64_t B)\
-    \ {\n    using U = std::uint64_t;\n    using I = std::int64_t;\n    if (!m ||\
-    \ m > U(INT64_MAX) || !B || A > (m-1)/2/B)\n        throw std::invalid_argument(\"\
-    rational reconstruction requires 2*A*B < m\");\n    U old=m, r=residue%m;\n  \
-    \  I previous=0, t=1;\n    while (r>A) {\n        const U q=old/r;\n        const\
-    \ U remainder=old%r;\n        // Coefficients alternate signs and their magnitudes\
-    \ grow to at most m.\n        const I next=previous-I(q)*t;\n        old=r; r=remainder;\n\
-    \        previous=t; t=next;\n    }\n    const U b=t<0 ? U(-t) : U(t);\n    if\
-    \ (!b || b>B || std::gcd(r,b)!=1) return std::nullopt;\n    return ReconstructedFraction{t<0\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/RationalReconstruction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/RationalReconstruction.hpp.html\n\
+    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    \nnamespace eez::daily {\n\nstruct ReconstructedFraction {\n    std::int64_t numerator;\n\
+    \    std::uint64_t denominator;\n};\n\n// Unique reduced a/b with |a|<=A, 1<=b<=B\
+    \ and a == residue*b (mod m).\n// Requires 2*A*B < m, and 1<=m<=INT64_MAX.\ninline\
+    \ std::optional<ReconstructedFraction> reconstruct_rational(\n    std::uint64_t\
+    \ residue, std::uint64_t m, std::uint64_t A, std::uint64_t B) {\n    using U =\
+    \ std::uint64_t;\n    using I = std::int64_t;\n    if (!m || m > U(INT64_MAX)\
+    \ || !B || A > (m-1)/2/B)\n        throw std::invalid_argument(\"rational reconstruction\
+    \ requires 2*A*B < m\");\n    U old=m, r=residue%m;\n    I previous=0, t=1;\n\
+    \    while (r>A) {\n        const U q=old/r;\n        const U remainder=old%r;\n\
+    \        // Coefficients alternate signs and their magnitudes grow to at most\
+    \ m.\n        const I next=previous-I(q)*t;\n        old=r; r=remainder;\n   \
+    \     previous=t; t=next;\n    }\n    const U b=t<0 ? U(-t) : U(t);\n    if (!b\
+    \ || b>B || std::gcd(r,b)!=1) return std::nullopt;\n    return ReconstructedFraction{t<0\
     \ ? -I(r) : I(r), b};\n}\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/RationalReconstruction.hpp
   requiredBy:
   - tests/daily_sparse_and_polynomial.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/RationalReconstruction.hpp

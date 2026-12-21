@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/GraphGameRetrograde.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nenum class GraphGameOutcome { draw,\
-    \ win, lose };\nstruct GraphGameState {\n    GraphGameOutcome outcome=GraphGameOutcome::draw;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/GraphGameRetrograde.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GraphGameRetrograde.hpp
+  bundledCode: "#line 2 \"daily/graph/GraphGameRetrograde.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/GraphGameRetrograde.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class GraphGameOutcome\
+    \ { draw, win, lose };\nstruct GraphGameState {\n    GraphGameOutcome outcome=GraphGameOutcome::draw;\n\
     \    int plies=-1;  // A winner minimizes termination time, a loser maximizes\
     \ it.\n    int next=-1;\n};\n\ninline std::vector<GraphGameState> solve_graph_game(const\
     \ std::vector<std::vector<int>>& graph) {\n    using Size=std::size_t;\n    if\
@@ -34,14 +36,16 @@ data:
     \  queue.push_back(u);\n            }\n        }\n    }\n    for (int u=0;u<n;++u)\
     \ if (ans[u].outcome==Outcome::draw)\n        for (int v:graph[u]) if (ans[v].outcome==Outcome::draw)\
     \ { ans[u].next=v; break; }\n    return ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    enum class GraphGameOutcome { draw, win, lose };\nstruct GraphGameState {\n  \
-    \  GraphGameOutcome outcome=GraphGameOutcome::draw;\n    int plies=-1;  // A winner\
-    \ minimizes termination time, a loser maximizes it.\n    int next=-1;\n};\n\n\
-    inline std::vector<GraphGameState> solve_graph_game(const std::vector<std::vector<int>>&\
-    \ graph) {\n    using Size=std::size_t;\n    if (graph.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"game graph size\");\n    const int n=static_cast<int>(graph.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GraphGameRetrograde.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/GraphGameRetrograde.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class GraphGameOutcome\
+    \ { draw, win, lose };\nstruct GraphGameState {\n    GraphGameOutcome outcome=GraphGameOutcome::draw;\n\
+    \    int plies=-1;  // A winner minimizes termination time, a loser maximizes\
+    \ it.\n    int next=-1;\n};\n\ninline std::vector<GraphGameState> solve_graph_game(const\
+    \ std::vector<std::vector<int>>& graph) {\n    using Size=std::size_t;\n    if\
+    \ (graph.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n        throw\
+    \ std::length_error(\"game graph size\");\n    const int n=static_cast<int>(graph.size());\n\
     \    using Outcome=GraphGameOutcome;\n    std::vector<GraphGameState> ans(n);\n\
     \    std::vector<std::vector<int>> reverse(n);\n    std::vector<Size> remaining(n);\n\
     \    std::vector<int> queue;\n    for (int u=0;u<n;++u) {\n        remaining[u]=graph[u].size();\n\
@@ -61,7 +65,7 @@ data:
   path: daily/graph/GraphGameRetrograde.hpp
   requiredBy:
   - tests/daily_graph_games_and_forests.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/GraphGameRetrograde.hpp

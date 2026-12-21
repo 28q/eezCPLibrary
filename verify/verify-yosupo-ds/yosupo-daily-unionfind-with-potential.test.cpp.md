@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PotentialUnionFind.hpp
     title: "\u91CD\u307F\u4ED8\u304D Union-Find\uFF08\u5DEE\u30FB\u76F8\u5BFE\u95A2\
       \u4FC2\u3068\u77DB\u76FE\u5224\u5B9A\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/unionfind_with_potential
@@ -17,16 +17,16 @@ data:
     - https://judge.yosupo.jp/problem/unionfind_with_potential
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/unionfind_with_potential\"\
-    \n#line 2 \"daily/data-structure/PotentialUnionFind.hpp\"\n#include <cstddef>\n\
-    #include <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// An accepted constraint impose(u,v,x)\
-    \ means A_u = A_v * x.\ntemplate<class T, class Op, class Inv, class Eq = std::equal_to<T>>\n\
-    class PotentialUnionFind {\n    std::vector<int> parent_;\n    std::vector<T>\
-    \ link_; // inverse(A_parent[v]) * A_v\n    [[no_unique_address]] Op op_;\n  \
-    \  [[no_unique_address]] Inv inv_;\n    [[no_unique_address]] Eq eq_;\n    int\
-    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
-    \ throw std::invalid_argument(\"negative potential DSU size\");\n        return\
-    \ std::size_t(n);\n    }\n\npublic:\n    PotentialUnionFind(int n, T identity,\
+    \n#line 2 \"daily/data-structure/PotentialUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PotentialUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// An accepted\
+    \ constraint impose(u,v,x) means A_u = A_v * x.\ntemplate<class T, class Op, class\
+    \ Inv, class Eq = std::equal_to<T>>\nclass PotentialUnionFind {\n    std::vector<int>\
+    \ parent_;\n    std::vector<T> link_; // inverse(A_parent[v]) * A_v\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Inv inv_;\n    [[no_unique_address]] Eq eq_;\n\
+    \    int components_;\n\n    static std::size_t checked(int n) {\n        if (n\
+    \ < 0) throw std::invalid_argument(\"negative potential DSU size\");\n       \
+    \ return std::size_t(n);\n    }\n\npublic:\n    PotentialUnionFind(int n, T identity,\
     \ Op op, Inv inverse, Eq equal = {})\n        : parent_(checked(n), -1), link_(parent_.size(),\
     \ identity),\n          op_(std::move(op)), inv_(std::move(inverse)), eq_(std::move(equal)),\
     \ components_(n) {}\n\n    int leader(int v) {\n        const int p = parent_.at(v);\n\
@@ -63,8 +63,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
 layout: document

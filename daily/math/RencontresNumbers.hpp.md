@@ -6,19 +6,21 @@ data:
     path: tests/daily_numeric_and_rencontres.cpp
     title: tests/daily_numeric_and_rencontres.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-montmort-number.test.cpp
     title: verify/verify-yosupo-math/yosupo-montmort-number.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RencontresNumbers.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n// T only needs addition, multiplication and a constructor from size_t.\n\
-    template<class T>\nstd::vector<T> derangement_numbers(std::size_t n) {\n    if\
-    \ (n == std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/RencontresNumbers.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/RencontresNumbers.hpp
+  bundledCode: "#line 2 \"daily/math/RencontresNumbers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RencontresNumbers.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// T only needs addition, multiplication and a constructor\
+    \ from size_t.\ntemplate<class T>\nstd::vector<T> derangement_numbers(std::size_t\
+    \ n) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
     derangement table too large\");\n    std::vector<T> d(n + 1, T{0});\n    d[0]\
     \ = T{1};\n    for (std::size_t i = 2; i <= n; ++i)\n        d[i] = static_cast<T>(i\
     \ - 1) * (d[i - 1] + d[i - 2]);\n    return d;\n}\n\n// Pascal update in one row;\
@@ -28,9 +30,11 @@ data:
     \ i = 1; i <= n; ++i)\n        for (auto j = i; j != 0; --j) ans[j] = ans[j] +\
     \ ans[j - 1];\n    for (std::size_t k = 0; k <= n; ++k) ans[k] = ans[k] * d[n\
     \ - k];\n    return ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n// T only needs addition, multiplication\
-    \ and a constructor from size_t.\ntemplate<class T>\nstd::vector<T> derangement_numbers(std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/RencontresNumbers.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/RencontresNumbers.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// T only needs addition, multiplication and a constructor\
+    \ from size_t.\ntemplate<class T>\nstd::vector<T> derangement_numbers(std::size_t\
     \ n) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
     derangement table too large\");\n    std::vector<T> d(n + 1, T{0});\n    d[0]\
     \ = T{1};\n    for (std::size_t i = 2; i <= n; ++i)\n        d[i] = static_cast<T>(i\
@@ -46,8 +50,8 @@ data:
   path: daily/math/RencontresNumbers.hpp
   requiredBy:
   - tests/daily_numeric_and_rencontres.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-montmort-number.test.cpp
 documentation_of: daily/math/RencontresNumbers.hpp

@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/LongestBudgetAlignment.hpp\"\n#include <algorithm>\n\
-    #include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n\nnamespace\
-    \ eez::daily {\n\nstruct LongestBudgetAlignment {\n    std::size_t first=0,second=0,length=0;\n\
+  bundledCode: "#line 2 \"daily/string/LongestBudgetAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LongestBudgetAlignment.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\nstruct LongestBudgetAlignment {\n    std::size_t first=0,second=0,length=0;\n\
     \    std::uint64_t cost=0;\n};\n\n// score(i,j) is a pure integer nonnegative\
     \ comparison cost, without insertions or deletions.\ntemplate<class Score>\nLongestBudgetAlignment\
     \ longest_budget_alignment(\n    std::size_t n,std::size_t m,std::uint64_t budget,Score&&\
@@ -93,7 +93,7 @@ data:
   isVerificationFile: false
   path: tests/daily_longest_budget_alignment.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_longest_budget_alignment.cpp

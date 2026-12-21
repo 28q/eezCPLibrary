@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy:
@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BridgeAugmentation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BridgeAugmentation.hpp
+  bundledCode: "#line 2 \"daily/graph/BridgeAugmentation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BridgeAugmentation.hpp.html\n\
+    #line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -58,7 +61,7 @@ data:
     \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
-    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/BridgeAugmentation.hpp\"\
+    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/BridgeAugmentation.hpp\"\
     \n\nnamespace eez::daily {\n\n// Connected input. Added edges may be parallel\
     \ to previous input edges.\ninline std::vector<std::pair<int,int>> augment_bridges(\n\
     \    int n,std::span<const std::pair<int,int>> edges) {\n    const Lowlink cut(n,edges);\n\
@@ -74,30 +77,31 @@ data:
     \ leaf.push_back(leaf.front());\n    const auto half=leaf.size()/2;\n    std::vector<std::pair<int,int>>\
     \ out;\n    for (std::size_t i=0;i<half;++i) out.emplace_back(leaf[i],leaf[i+half]);\n\
     \    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"Lowlink.hpp\"\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Connected input. Added edges may be parallel to previous input edges.\n\
-    inline std::vector<std::pair<int,int>> augment_bridges(\n    int n,std::span<const\
-    \ std::pair<int,int>> edges) {\n    const Lowlink cut(n,edges);\n    if (!n) return\
-    \ {};\n    const int k=static_cast<int>(cut.groups.size());\n    if (cut.bridge_forest.size()+1!=cut.groups.size())\n\
-    \        throw std::invalid_argument(\"bridge augmentation requires a connected\
-    \ graph\");\n    if (k==1) return {};\n    std::vector<std::vector<int>> adj(k);\n\
-    \    for (auto [u,v,id]:cut.bridge_forest) {\n        (void)id;\n        adj[u].push_back(v);\
-    \ adj[v].push_back(u);\n    }\n    std::vector<int> leaf;\n    std::vector<std::pair<int,int>>\
-    \ stack{{0,-1}};\n    while (!stack.empty()) {\n        const auto [u,p]=stack.back();\
-    \ stack.pop_back();\n        if (adj[u].size()==1) leaf.push_back(cut.groups[u].front());\n\
-    \        for (int v:adj[u]) if (v!=p) stack.emplace_back(v,u);\n    }\n    if\
-    \ (leaf.size()%2) leaf.push_back(leaf.front());\n    const auto half=leaf.size()/2;\n\
-    \    std::vector<std::pair<int,int>> out;\n    for (std::size_t i=0;i<half;++i)\
-    \ out.emplace_back(leaf[i],leaf[i+half]);\n    return out;\n}\n}  // namespace\
-    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BridgeAugmentation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BridgeAugmentation.hpp.html\n\
+    #include \"Lowlink.hpp\"\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Connected\
+    \ input. Added edges may be parallel to previous input edges.\ninline std::vector<std::pair<int,int>>\
+    \ augment_bridges(\n    int n,std::span<const std::pair<int,int>> edges) {\n \
+    \   const Lowlink cut(n,edges);\n    if (!n) return {};\n    const int k=static_cast<int>(cut.groups.size());\n\
+    \    if (cut.bridge_forest.size()+1!=cut.groups.size())\n        throw std::invalid_argument(\"\
+    bridge augmentation requires a connected graph\");\n    if (k==1) return {};\n\
+    \    std::vector<std::vector<int>> adj(k);\n    for (auto [u,v,id]:cut.bridge_forest)\
+    \ {\n        (void)id;\n        adj[u].push_back(v); adj[v].push_back(u);\n  \
+    \  }\n    std::vector<int> leaf;\n    std::vector<std::pair<int,int>> stack{{0,-1}};\n\
+    \    while (!stack.empty()) {\n        const auto [u,p]=stack.back(); stack.pop_back();\n\
+    \        if (adj[u].size()==1) leaf.push_back(cut.groups[u].front());\n      \
+    \  for (int v:adj[u]) if (v!=p) stack.emplace_back(v,u);\n    }\n    if (leaf.size()%2)\
+    \ leaf.push_back(leaf.front());\n    const auto half=leaf.size()/2;\n    std::vector<std::pair<int,int>>\
+    \ out;\n    for (std::size_t i=0;i<half;++i) out.emplace_back(leaf[i],leaf[i+half]);\n\
+    \    return out;\n}\n}  // namespace eez::daily\n"
   dependsOn:
   - daily/graph/Lowlink.hpp
   isVerificationFile: false
   path: daily/graph/BridgeAugmentation.hpp
   requiredBy:
   - tests/daily_graph_witnesses.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BridgeAugmentation.hpp

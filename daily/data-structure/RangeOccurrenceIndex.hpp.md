@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RangeOccurrenceIndex.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <functional>\n#include <numeric>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// One flat posting list per comparator-equivalence\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeOccurrenceIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeOccurrenceIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeOccurrenceIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeOccurrenceIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// One flat posting list per comparator-equivalence\
     \ class.\ntemplate<class T,class Compare=std::less<T>>\nclass RangeOccurrenceIndex\
     \ {\npublic:\n    using Index=std::size_t;\nprivate:\n    struct Entry { T key;\
     \ Index start; };\n    [[no_unique_address]] Compare compare_;\n    std::vector<Entry>\
@@ -50,8 +50,9 @@ data:
     \ }\n    std::optional<Index> previous(Index r,const T& key) const {\n       \
     \ auto p=positions(0,r,key);\n        return p.empty()?std::nullopt:std::optional<Index>(p.back());\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <numeric>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeOccurrenceIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeOccurrenceIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <numeric>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// One flat posting list per comparator-equivalence\
     \ class.\ntemplate<class T,class Compare=std::less<T>>\nclass RangeOccurrenceIndex\
@@ -92,7 +93,7 @@ data:
   path: daily/data-structure/RangeOccurrenceIndex.hpp
   requiredBy:
   - tests/daily_ranked_coverage_and_gaps.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RangeOccurrenceIndex.hpp
@@ -122,6 +123,6 @@ title: "\u6307\u5B9A\u5024\u304C\u73FE\u308C\u308B\u4F4D\u7F6E\u306E\u533A\u9593
 ## 計算量
 
 $N$ 要素、$D$ 個の異なる値、照会値の全体出現数 $F$ に対して
-構築 $O(1+N\log(N+1))$、領域 $O(1+N+D)$、各照会 $O(1+\log(D+1)+\log(F+1))$。空区間でも値の検索は行う。
+構築 $O(N\log N)$、領域 $O(N)$、各照会 $O(1+\log(D+1)+\log(F+1))$。$N\le1$ の構築は定数時間。空区間でも値の検索は行う。
 ビューを作った後の添字アクセスは $O(1)$、$K$ 要素の列挙は $O(K)$。
 値の比較・コピーは定数時間とする。

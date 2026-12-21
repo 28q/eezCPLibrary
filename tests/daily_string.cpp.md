@@ -1,13 +1,13 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Manacher.hpp
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   - icon: ':warning:'
     path: daily/string/PrefixFunction.hpp
     title: "\u63A5\u982D\u8F9E\u95A2\u6570\u3068 KMP \u6587\u5B57\u5217\u691C\u7D22"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/ZAlgorithm.hpp
     title: "\u5404\u4F4D\u7F6E\u3068\u63A5\u982D\u8F9E\u306E\u6700\u9577\u4E00\u81F4\
       \uFF08Z \u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF09"
@@ -18,7 +18,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/Manacher.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/Manacher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n\
     #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t>\
     \ odd_, even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
@@ -42,9 +42,9 @@ data:
     \          if (even_[i] + even_[i] > r - l) {\n                l = i - even_[i];\n\
     \                r = i + even_[i];\n            }\n        }\n        return {l,\
     \ r};\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/PrefixFunction.hpp\"\
-    \n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #line 4 \"daily/string/PrefixFunction.hpp\"\n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
     \ Seq& s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
     \ pi(n);\n    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n\
     \        while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k])\
@@ -58,7 +58,7 @@ data:
     \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
     \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
     \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/ZAlgorithm.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/string/ZAlgorithm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html\n\
     #line 6 \"daily/string/ZAlgorithm.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ Seq>\nstd::vector<std::size_t> z_algorithm(const Seq& s) {\n    const std::size_t\
     \ n = s.size();\n    std::vector<std::size_t> z(n);\n    if (!n) return z;\n \
@@ -168,7 +168,7 @@ data:
   isVerificationFile: false
   path: tests/daily_string.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:17:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_string.cpp

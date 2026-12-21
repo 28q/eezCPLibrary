@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IntervalOverlapIndex.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass IntervalOverlapIndex\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalOverlapIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalOverlapIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/IntervalOverlapIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalOverlapIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass IntervalOverlapIndex\
     \ {\npublic:\n    using Coord=std::int64_t;\n    using Id=std::size_t;\n    struct\
     \ Interval{Coord begin,end;Id id;};\n\nprivate:\n    using Key=std::pair<Coord,Id>;\n\
     \    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n \
@@ -55,14 +57,16 @@ data:
     \        return out;\n    }\n    std::optional<Interval> first_overlap(Coord l,Coord\
     \ r) const{\n        auto a=overlaps(l,r,1);return a.empty()?std::nullopt:std::optional<Interval>(a.front());\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <map>\n#include <memory>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass IntervalOverlapIndex {\npublic:\n    using Coord=std::int64_t;\n    using\
-    \ Id=std::size_t;\n    struct Interval{Coord begin,end;Id id;};\n\nprivate:\n\
-    \    using Key=std::pair<Coord,Id>;\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
-    \    struct Node {\n        Interval data;\n        Coord far;\n        std::uint64_t\
-    \ priority;\n        Ptr left,right;\n        Node(Interval d,std::uint64_t p):data(d),far(d.end),priority(p){}\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalOverlapIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalOverlapIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass IntervalOverlapIndex\
+    \ {\npublic:\n    using Coord=std::int64_t;\n    using Id=std::size_t;\n    struct\
+    \ Interval{Coord begin,end;Id id;};\n\nprivate:\n    using Key=std::pair<Coord,Id>;\n\
+    \    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n \
+    \       Interval data;\n        Coord far;\n        std::uint64_t priority;\n\
+    \        Ptr left,right;\n        Node(Interval d,std::uint64_t p):data(d),far(d.end),priority(p){}\n\
     \        Key key() const{return {data.begin,data.id};}\n    };\n    Ptr root_;\n\
     \    std::map<Id,Coord> starts_;\n    std::uint64_t seed_;\n    Id next_=0;\n\n\
     \    std::uint64_t priority(){\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n\
@@ -103,7 +107,7 @@ data:
   path: daily/data-structure/IntervalOverlapIndex.hpp
   requiredBy:
   - tests/daily_version_bits_and_intervals.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/IntervalOverlapIndex.hpp
@@ -128,5 +132,5 @@ title: "\u5897\u6E1B\u3059\u308B\u533A\u9593\u306E\u4EA4\u5DEE\u3092ID\u4ED8\u30
 
 ## 計算量
 
-有効区間数 $N$ で追加・削除は期待 $O(1+\log(N+1))$、実際に $K$ 件を返す照会は期待 $O((K+1)(1+\log(N+1)))$。空の照会区間や出力要求 0 は定数時間。
-領域は $O(N+1)$（出力を除く）。乱数木が偏ると更新・照会とも最悪 $O(N+1)$。固定 seed を狙った操作列に対して均衡は保証しません。
+有効区間数 $N$ で追加・削除は期待 $O(\log(N+2))$、実際に $K$ 件を返す照会は期待 $O((K+1)\log(N+2))$。空の照会区間や出力要求 0 は定数時間。
+領域は $O(N)$（出力を除く）。乱数木が偏ると更新・照会とも最悪 $O(N)$。固定 seed を狙った操作列に対して均衡は保証しません。

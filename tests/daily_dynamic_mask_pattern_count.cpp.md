@@ -12,21 +12,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicMaskPatternCount.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicMaskPatternCount {\n    using Mask = std::uint32_t;\n    using\
-    \ U = std::uint64_t;\npublic:\n    explicit DynamicMaskPatternCount(unsigned bits,\
-    \ std::span<const U> frequencies = {})\n        : bits_(bits), low_bits_(bits/2)\
-    \ {\n        if (bits > 22) throw std::invalid_argument(\"DynamicMaskPatternCount\
-    \ width\");\n        const Mask n = Mask{1} << bits_;\n        all_ = n-1;\n \
-    \       low_ = (Mask{1} << low_bits_)-1;\n        high_ = all_^low_;\n       \
-    \ if (!frequencies.empty() && frequencies.size() != n)\n            throw std::invalid_argument(\"\
-    DynamicMaskPatternCount frequencies\");\n        for (const U f : frequencies)\
-    \ {\n            if (f > std::numeric_limits<U>::max()-total_)\n             \
-    \   throw std::overflow_error(\"DynamicMaskPatternCount total\");\n          \
-    \  total_ += f;\n        }\n        exact_.resize(n);\n        if (!frequencies.empty())\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicMaskPatternCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicMaskPatternCount.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicMaskPatternCount {\n\
+    \    using Mask = std::uint32_t;\n    using U = std::uint64_t;\npublic:\n    explicit\
+    \ DynamicMaskPatternCount(unsigned bits, std::span<const U> frequencies = {})\n\
+    \        : bits_(bits), low_bits_(bits/2) {\n        if (bits > 22) throw std::invalid_argument(\"\
+    DynamicMaskPatternCount width\");\n        const Mask n = Mask{1} << bits_;\n\
+    \        all_ = n-1;\n        low_ = (Mask{1} << low_bits_)-1;\n        high_\
+    \ = all_^low_;\n        if (!frequencies.empty() && frequencies.size() != n)\n\
+    \            throw std::invalid_argument(\"DynamicMaskPatternCount frequencies\"\
+    );\n        for (const U f : frequencies) {\n            if (f > std::numeric_limits<U>::max()-total_)\n\
+    \                throw std::overflow_error(\"DynamicMaskPatternCount total\");\n\
+    \            total_ += f;\n        }\n        exact_.resize(n);\n        if (!frequencies.empty())\
     \ std::copy(frequencies.begin(),frequencies.end(),exact_.begin());\n        subsets_\
     \ = supersets_ = exact_;\n        if (!total_) return;\n        for (unsigned\
     \ bit = 0; bit < bits_; ++bit) {\n            const Mask b = Mask{1} << bit;\n\
@@ -187,7 +186,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_mask_pattern_count.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_mask_pattern_count.cpp

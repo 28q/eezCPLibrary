@@ -13,21 +13,22 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"verify/custom/bounded_affine_congruences.cpp\"\n#include\
-    \ <algorithm>\n#include <iostream>\n#include <string>\n#line 3 \"daily/math/BoundedAffineCongruences.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass BoundedAffineCongruences {\npublic:\n    using Count=__uint128_t;\n\
-    \    using Word=std::uint64_t;\n    using Signed=std::int64_t;\n    using Token=std::size_t;\n\
-    \    struct Progression {Signed first;Word period;Count count;};\nprivate:\n \
-    \   using W=__int128_t;\n    Progression current_{0,0,0};\n    std::vector<Progression>\
-    \ history_;\n\n    static Word norm(Signed x,Word m){\n        const W r=W(x)%W(m);\n\
-    \        return Word(r<0?r+m:r);\n    }\n    static Word mul(Word x,Word y,Word\
-    \ m){return Word(Count(x)*y%m);}\n    static Word sub(Word x,Word y,Word m){return\
-    \ x>=y?x-y:m-(y-x);}\n    static Word inverse(Word a,Word m){\n        Word r=m,s=a,u=0,v=1;\n\
-    \        while(s){\n            const Word t=sub(u,mul(r/s,v,m),m);\n        \
-    \    r%=s;std::swap(r,s);u=v;v=t;\n        }\n        return u;\n    }\n    void\
-    \ set(Progression p){history_.push_back(current_);current_=p;}\n    Signed at(Count\
-    \ i)const{\n        return Signed(W(current_.first)+W(Count(current_.period)*i));\n\
+    \ <algorithm>\n#include <iostream>\n#include <string>\n#line 2 \"daily/math/BoundedAffineCongruences.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/BoundedAffineCongruences.hpp.html\n\
+    #line 4 \"daily/math/BoundedAffineCongruences.hpp\"\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass BoundedAffineCongruences\
+    \ {\npublic:\n    using Count=__uint128_t;\n    using Word=std::uint64_t;\n  \
+    \  using Signed=std::int64_t;\n    using Token=std::size_t;\n    struct Progression\
+    \ {Signed first;Word period;Count count;};\nprivate:\n    using W=__int128_t;\n\
+    \    Progression current_{0,0,0};\n    std::vector<Progression> history_;\n\n\
+    \    static Word norm(Signed x,Word m){\n        const W r=W(x)%W(m);\n      \
+    \  return Word(r<0?r+m:r);\n    }\n    static Word mul(Word x,Word y,Word m){return\
+    \ Word(Count(x)*y%m);}\n    static Word sub(Word x,Word y,Word m){return x>=y?x-y:m-(y-x);}\n\
+    \    static Word inverse(Word a,Word m){\n        Word r=m,s=a,u=0,v=1;\n    \
+    \    while(s){\n            const Word t=sub(u,mul(r/s,v,m),m);\n            r%=s;std::swap(r,s);u=v;v=t;\n\
+    \        }\n        return u;\n    }\n    void set(Progression p){history_.push_back(current_);current_=p;}\n\
+    \    Signed at(Count i)const{\n        return Signed(W(current_.first)+W(Count(current_.period)*i));\n\
     \    }\n\npublic:\n    BoundedAffineCongruences(Signed lower,Signed upper){\n\
     \        if(lower<=upper){\n            const Count n=Count(W(upper)-lower)+1;\n\
     \            current_={lower,n>1?Word(1):Word(0),n};\n        }\n    }\n    Count\
@@ -100,7 +101,7 @@ data:
   isVerificationFile: false
   path: verify/custom/bounded_affine_congruences.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:09:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/bounded_affine_congruences.cpp

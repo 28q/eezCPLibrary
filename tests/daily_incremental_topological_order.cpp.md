@@ -5,7 +5,7 @@ data:
     path: daily/graph/IncrementalTopologicalOrder.hpp
     title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
       \u30B8\u30AB\u30EB\u9806\u5E8F (IncrementalTopologicalOrder)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -16,7 +16,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/IncrementalTopologicalOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalTopologicalOrder.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -40,8 +41,8 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 9 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
+    \n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 10 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct TopologicalInsertion {\n    bool accepted;\n\
     \    std::vector<int> cycle; // On rejection: u, v, ..., u for the proposed u\
     \ -> v.\n};\n\nclass IncrementalTopologicalOrder {\n    std::vector<std::vector<int>>\
@@ -156,7 +157,7 @@ data:
   isVerificationFile: false
   path: tests/daily_incremental_topological_order.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_incremental_topological_order.cpp

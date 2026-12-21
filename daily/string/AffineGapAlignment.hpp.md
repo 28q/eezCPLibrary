@@ -18,21 +18,21 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/AffineGapAlignment.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
-    \ AlignmentColumn { pair, first_only, second_only };\nstruct AffineGapCosts {\n\
-    \    std::uint64_t mismatch, open, extend;\n};\nstruct AffineGapAlignment {\n\
-    \    std::uint64_t cost;\n    std::vector<AlignmentColumn> columns;\n};\n\n//\
-    \ A consecutive gap of length l costs open+(l-1)*extend.\ninline AffineGapAlignment\
-    \ affine_gap_alignment(std::string_view a, std::string_view b,\n             \
-    \                                  AffineGapCosts c, bool traceback = true) {\n\
-    \    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n    constexpr\
-    \ U inf = std::numeric_limits<U>::max();\n    const std::size_t n = a.size(),\
-    \ m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open, c.extend});\n\
-    \    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
+    - https://28q.github.io/eezCPLibrary/daily/string/AffineGapAlignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/AffineGapAlignment.hpp
+  bundledCode: "#line 2 \"daily/string/AffineGapAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AffineGapAlignment.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class AlignmentColumn { pair, first_only, second_only\
+    \ };\nstruct AffineGapCosts {\n    std::uint64_t mismatch, open, extend;\n};\n\
+    struct AffineGapAlignment {\n    std::uint64_t cost;\n    std::vector<AlignmentColumn>\
+    \ columns;\n};\n\n// A consecutive gap of length l costs open+(l-1)*extend.\n\
+    inline AffineGapAlignment affine_gap_alignment(std::string_view a, std::string_view\
+    \ b,\n                                               AffineGapCosts c, bool traceback\
+    \ = true) {\n    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n\
+    \    constexpr U inf = std::numeric_limits<U>::max();\n    const std::size_t n\
+    \ = a.size(), m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open,\
+    \ c.extend});\n    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
     \ ||\n        (max_cost && (n > (inf - 1) / max_cost || m > (inf - 1) / max_cost\
     \ - n)))\n        throw std::length_error(\"affine alignment length/cost overflow\"\
     );\n    std::vector<unsigned char> table;\n    if (traceback) {\n        if (n\
@@ -63,10 +63,11 @@ data:
     \       if (state != 2) --i;\n            if (state != 1) --j;\n            state\
     \ = from;\n        }\n        std::reverse(out.columns.begin(), out.columns.end());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nenum class AlignmentColumn { pair, first_only, second_only\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/AffineGapAlignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/AffineGapAlignment.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class AlignmentColumn { pair, first_only, second_only\
     \ };\nstruct AffineGapCosts {\n    std::uint64_t mismatch, open, extend;\n};\n\
     struct AffineGapAlignment {\n    std::uint64_t cost;\n    std::vector<AlignmentColumn>\
     \ columns;\n};\n\n// A consecutive gap of length l costs open+(l-1)*extend.\n\
@@ -113,7 +114,7 @@ data:
   - daily/string/LocalAffineAlignment.hpp
   - tests/daily_text_toolbox.cpp
   - tests/daily_local_affine_alignment.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/AffineGapAlignment.hpp
@@ -147,4 +148,4 @@ int main() {
 ## 計算量
 
 長さを $N,M$ として、時間 $O((N+1)(M+1))$。
-両方が非空なら $O(NM)$、片方だけが空なら長い側に対して線形。追加空間は復元ありで DP 状態数に比例し、復元なしでは第2入力に対し $O(M+1)$。
+両方が非空なら $O(NM)$、片方だけが空なら長い側に対して線形。追加空間は復元ありで DP 状態数に比例し、復元なしでは第2入力に対し $O(M)$。

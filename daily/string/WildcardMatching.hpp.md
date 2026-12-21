@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy:
@@ -9,27 +9,27 @@ data:
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
     title: verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/WildcardMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    - https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/WildcardMatching.hpp
+  bundledCode: "#line 2 \"daily/string/WildcardMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -123,9 +123,10 @@ data:
     \   for (auto& z : score) z += sum;\n        }\n        for (std::size_t i = 0;\
     \ i < score.size(); ++i)\n            answer[i] = answer[i] && score[i] % ntt998::mod\
     \ == 0;\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../convolution/ntt998.hpp\"\n#include <algorithm>\n#include <array>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <string_view>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/WildcardMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html\n\
+    #include \"../convolution/ntt998.hpp\"\n#include <algorithm>\n#include <array>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <string_view>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nenum class WildcardSide { both,\
     \ pattern_only };\n\n// Returns one bit per possible alignment, including all\
     \ N+1 boundaries for an empty pattern.\ninline std::vector<bool> wildcard_matches(std::string_view\
@@ -178,8 +179,8 @@ data:
   path: daily/string/WildcardMatching.hpp
   requiredBy:
   - tests/daily_string_matching.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-wildcard-pattern-matching.test.cpp
 documentation_of: daily/string/WildcardMatching.hpp
@@ -217,7 +218,7 @@ int main() {
 
 $N=|S|$、$M=|P|$ とする。NTT を使うときの時間は $O((N+M)\log(N+M))$、空間は $O(N+M)$。
 通常の積の長さ $N+M-1$ は $2^{23}$ 以下。違反は `std::length_error`。
-非空パターンで $M\le N$ の場合、$M$ と開始位置数 $A=N-M+1$ の小さい方が8以下なら直接比較し、時間 $O(AM)$ で NTT 上限は使わない。空パターンは出力に $O(N+1)$、$M>N$ は定数時間。
+非空パターンで $M\le N$ の場合、$M$ と開始位置数 $A=N-M+1$ の小さい方が8以下なら直接比較し、時間 $O(AM)$ で NTT 上限は使わない。空パターンの出力は $N+1$ 件で、本文が非空なら $O(N)$ 時間、空なら定数時間。$M>N$ は定数時間。
 
 比較対象の両方が通常文字である位置ごとに、符号の差の二乗を加える。
 和が NTT の法未満になるよう、必要なら符号を桁に分ける。それぞれの和が 0 かを判定するため、ハッシュ衝突はない。

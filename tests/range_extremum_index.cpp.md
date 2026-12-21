@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
@@ -15,10 +15,11 @@ data:
   bundledCode: "#line 1 \"tests/range_extremum_index.cpp\"\n#include <cassert>\n#include\
     \ <functional>\n#include <iostream>\n#include <limits>\n#include <random>\n#include\
     \ <string>\n#include <utility>\n#include <vector>\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n// Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
-    #include <bit>\n#include <cstdint>\n#line 9 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    #include <bit>\n#include <cstdint>\n#line 10 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n#include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
-    #line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
+    #line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
     \ {\n\nenum class ExtremumTie { earliest, latest };\n\ntemplate<class T, class\
     \ Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex\
     \ {\n    static_assert(!std::is_same_v<T, bool>, \"use a byte type instead of\
@@ -125,7 +126,7 @@ data:
   isVerificationFile: false
   path: tests/range_extremum_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:37:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/range_extremum_index.cpp

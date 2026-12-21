@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -10,17 +10,18 @@ data:
     path: tests/modular_power_orbit.cpp
     title: tests/modular_power_orbit.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/ModularPowerOrbit.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/ModularPowerOrbit.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModularPowerOrbit.hpp
+  bundledCode: "#line 2 \"daily/math/ModularPowerOrbit.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModularPowerOrbit.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -119,22 +120,23 @@ data:
     \ unit_order_};\n            if (unit_order_ - i <= width_) break;\n         \
     \   x = mul(x, giant_, unit_modulus_);\n        }\n        return std::nullopt;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"Factor64.hpp\"\n#include <algorithm>\n#include <cstdint>\n#include <numeric>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass ModularPowerOrbit {\n    using U = std::uint64_t;\n\
-    \    using W = __uint128_t;\n    U modulus_, unit_modulus_, unit_order_ = 1;\n\
-    \    U width_ = 1, start_inverse_ = 0, giant_ = 0;\n    std::vector<U> prefix_;\n\
-    \    std::vector<std::pair<U, U>> babies_;\n\n    static U mul(U a, U b, U m)\
-    \ { return static_cast<U>(W(a) * b % m); }\n    static U power(U a, U n, U m)\
-    \ {\n        U r = 1;\n        for (; n; n >>= 1, a = mul(a, a, m))\n        \
-    \    if (n & 1) r = mul(r, a, m);\n        return r;\n    }\n    static U ceil_sqrt(U\
-    \ n) {\n        U l = 0, r = U(1) << 32;\n        while (r - l > 1) {\n      \
-    \      const U mid = l + (r - l) / 2;\n            if (W(mid) * mid >= n) r =\
-    \ mid;\n            else l = mid;\n        }\n        return r;\n    }\n\npublic:\n\
-    \    struct Occurrences { U first, period; };\n\n    // The baby table uses at\
-    \ most max_babies entries.\n    explicit ModularPowerOrbit(U base, U modulus,\
-    \ U max_babies = 1'000'000)\n        : modulus_(modulus), unit_modulus_(modulus)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModularPowerOrbit.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ModularPowerOrbit.hpp.html\n\
+    #include \"Factor64.hpp\"\n#include <algorithm>\n#include <cstdint>\n#include\
+    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nclass ModularPowerOrbit {\n    using U\
+    \ = std::uint64_t;\n    using W = __uint128_t;\n    U modulus_, unit_modulus_,\
+    \ unit_order_ = 1;\n    U width_ = 1, start_inverse_ = 0, giant_ = 0;\n    std::vector<U>\
+    \ prefix_;\n    std::vector<std::pair<U, U>> babies_;\n\n    static U mul(U a,\
+    \ U b, U m) { return static_cast<U>(W(a) * b % m); }\n    static U power(U a,\
+    \ U n, U m) {\n        U r = 1;\n        for (; n; n >>= 1, a = mul(a, a, m))\n\
+    \            if (n & 1) r = mul(r, a, m);\n        return r;\n    }\n    static\
+    \ U ceil_sqrt(U n) {\n        U l = 0, r = U(1) << 32;\n        while (r - l >\
+    \ 1) {\n            const U mid = l + (r - l) / 2;\n            if (W(mid) * mid\
+    \ >= n) r = mid;\n            else l = mid;\n        }\n        return r;\n  \
+    \  }\n\npublic:\n    struct Occurrences { U first, period; };\n\n    // The baby\
+    \ table uses at most max_babies entries.\n    explicit ModularPowerOrbit(U base,\
+    \ U modulus, U max_babies = 1'000'000)\n        : modulus_(modulus), unit_modulus_(modulus)\
     \ {\n        if (!modulus_ || !max_babies) throw std::invalid_argument(\"zero\
     \ modulus or baby table budget\");\n        base %= modulus_;\n        U actual\
     \ = 1 % modulus_;\n        for (U g = std::gcd(base, unit_modulus_); g > 1; g\
@@ -174,8 +176,8 @@ data:
   path: daily/math/ModularPowerOrbit.hpp
   requiredBy:
   - tests/modular_power_orbit.cpp
-  timestamp: '2026-12-16 01:20:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
 documentation_of: daily/math/ModularPowerOrbit.hpp

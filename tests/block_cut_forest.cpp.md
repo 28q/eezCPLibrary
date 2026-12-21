@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BlockCutForest.hpp
     title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
       \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BlockCutForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BlockCutForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_, cuts_;\n\
@@ -218,7 +218,7 @@ data:
   isVerificationFile: false
   path: tests/block_cut_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:29:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/block_cut_forest.cpp

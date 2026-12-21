@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/EulerProduct.hpp
     title: "\u6709\u9650 Euler \u7A4D\u3068\u9078\u629E\u6570\u306E\u611F\u5EA6"
   _extendedRequiredBy: []
@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/fps/EulerProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/fps/EulerProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/EulerProduct.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Capped Euler products G=product_i (1+z+...+z^cap)^multiplicity,\n//\
@@ -156,7 +156,7 @@ data:
   isVerificationFile: false
   path: tests/euler_product.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/euler_product.cpp

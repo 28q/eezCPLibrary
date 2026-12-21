@@ -10,22 +10,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/MatrixChainPlan.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct MatrixChainStep\
-    \ { std::size_t begin,split,end; };\nstruct MatrixChainPlan {\n    std::uint64_t\
-    \ cost;\n    std::vector<MatrixChainStep> steps;\n};\n\n// Matrix i has shape\
-    \ dimensions[i] x dimensions[i+1].\ninline std::optional<MatrixChainPlan> matrix_chain_plan(std::span<const\
-    \ std::uint64_t> dimensions) {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
-    \    constexpr auto max=std::numeric_limits<U>::max();\n    if(dimensions.empty())\
-    \ throw std::invalid_argument(\"matrix chain requires at least one dimension\"\
-    );\n    for(auto d:dimensions) if(!d) throw std::invalid_argument(\"matrix dimension\
-    \ must be positive\");\n    const auto n=dimensions.size()-1;\n    std::vector<std::vector<std::optional<U>>>\
-    \ dp(n+1,std::vector<std::optional<U>>(n+1));\n    std::vector<std::vector<I>>\
-    \ pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i) {\n        dp[i][i]=0;\n\
-    \        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len) for(I l=0;l<=n-len;++l)\
-    \ {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/MatrixChainPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MatrixChainPlan.hpp
+  bundledCode: "#line 2 \"daily/dp/MatrixChainPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MatrixChainPlan.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct MatrixChainStep { std::size_t begin,split,end; };\nstruct MatrixChainPlan\
+    \ {\n    std::uint64_t cost;\n    std::vector<MatrixChainStep> steps;\n};\n\n\
+    // Matrix i has shape dimensions[i] x dimensions[i+1].\ninline std::optional<MatrixChainPlan>\
+    \ matrix_chain_plan(std::span<const std::uint64_t> dimensions) {\n    using U=std::uint64_t;\n\
+    \    using I=std::size_t;\n    constexpr auto max=std::numeric_limits<U>::max();\n\
+    \    if(dimensions.empty()) throw std::invalid_argument(\"matrix chain requires\
+    \ at least one dimension\");\n    for(auto d:dimensions) if(!d) throw std::invalid_argument(\"\
+    matrix dimension must be positive\");\n    const auto n=dimensions.size()-1;\n\
+    \    std::vector<std::vector<std::optional<U>>> dp(n+1,std::vector<std::optional<U>>(n+1));\n\
+    \    std::vector<std::vector<I>> pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i)\
+    \ {\n        dp[i][i]=0;\n        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len)\
+    \ for(I l=0;l<=n-len;++l) {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
     \ continue;\n        const auto ac=dimensions[l]*dimensions[r];\n        for(auto\
     \ j=l+1;j<r;++j) {\n            if(!dp[l][j] || !dp[j][r] || ac>max/dimensions[j])\
     \ continue;\n            const auto op=ac*dimensions[j],x=*dp[l][j],y=*dp[j][r];\n\
@@ -38,21 +40,22 @@ data:
     \ out.steps.push_back({l,j,r});\n        else {\n            stack.push_back({l,r,true});\n\
     \            stack.push_back({j,r,false});\n            stack.push_back({l,j,false});\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct MatrixChainStep { std::size_t begin,split,end;\
-    \ };\nstruct MatrixChainPlan {\n    std::uint64_t cost;\n    std::vector<MatrixChainStep>\
-    \ steps;\n};\n\n// Matrix i has shape dimensions[i] x dimensions[i+1].\ninline\
-    \ std::optional<MatrixChainPlan> matrix_chain_plan(std::span<const std::uint64_t>\
-    \ dimensions) {\n    using U=std::uint64_t;\n    using I=std::size_t;\n    constexpr\
-    \ auto max=std::numeric_limits<U>::max();\n    if(dimensions.empty()) throw std::invalid_argument(\"\
-    matrix chain requires at least one dimension\");\n    for(auto d:dimensions) if(!d)\
-    \ throw std::invalid_argument(\"matrix dimension must be positive\");\n    const\
-    \ auto n=dimensions.size()-1;\n    std::vector<std::vector<std::optional<U>>>\
-    \ dp(n+1,std::vector<std::optional<U>>(n+1));\n    std::vector<std::vector<I>>\
-    \ pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i) {\n        dp[i][i]=0;\n\
-    \        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len) for(I l=0;l<=n-len;++l)\
-    \ {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MatrixChainPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/MatrixChainPlan.hpp.html\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct MatrixChainStep { std::size_t begin,split,end; };\nstruct MatrixChainPlan\
+    \ {\n    std::uint64_t cost;\n    std::vector<MatrixChainStep> steps;\n};\n\n\
+    // Matrix i has shape dimensions[i] x dimensions[i+1].\ninline std::optional<MatrixChainPlan>\
+    \ matrix_chain_plan(std::span<const std::uint64_t> dimensions) {\n    using U=std::uint64_t;\n\
+    \    using I=std::size_t;\n    constexpr auto max=std::numeric_limits<U>::max();\n\
+    \    if(dimensions.empty()) throw std::invalid_argument(\"matrix chain requires\
+    \ at least one dimension\");\n    for(auto d:dimensions) if(!d) throw std::invalid_argument(\"\
+    matrix dimension must be positive\");\n    const auto n=dimensions.size()-1;\n\
+    \    std::vector<std::vector<std::optional<U>>> dp(n+1,std::vector<std::optional<U>>(n+1));\n\
+    \    std::vector<std::vector<I>> pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i)\
+    \ {\n        dp[i][i]=0;\n        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len)\
+    \ for(I l=0;l<=n-len;++l) {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
     \ continue;\n        const auto ac=dimensions[l]*dimensions[r];\n        for(auto\
     \ j=l+1;j<r;++j) {\n            if(!dp[l][j] || !dp[j][r] || ac>max/dimensions[j])\
     \ continue;\n            const auto op=ac*dimensions[j],x=*dp[l][j],y=*dp[j][r];\n\
@@ -70,7 +73,7 @@ data:
   path: daily/dp/MatrixChainPlan.hpp
   requiredBy:
   - tests/daily_factorial_coprime_and_chain.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/MatrixChainPlan.hpp

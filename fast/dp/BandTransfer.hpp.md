@@ -6,16 +6,17 @@ data:
     path: tests/band_transfer.cpp
     title: tests/band_transfer.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
     title: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/BandTransfer.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/BandTransfer.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/BandTransfer.hpp
+  bundledCode: "#line 2 \"fast/dp/BandTransfer.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/BandTransfer.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::band {\n\ntemplate<class F>\nstruct Touch { int x,y; F\
@@ -111,7 +112,8 @@ data:
     \    std::vector<F> left(m,F(0));\n    left[0] = F(1);\n    return transfer(lower,upper,std::move(left),std::vector<F>(n+1,F(0)),\n\
     \                    {},std::move(convolution)).right.back();\n}\n\n} // namespace\
     \ eez::fast::band\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/BandTransfer.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/BandTransfer.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n#include\
     \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::band {\n\ntemplate<class F>\nstruct Touch { int x,y; F\
@@ -212,8 +214,8 @@ data:
   path: fast/dp/BandTransfer.hpp
   requiredBy:
   - tests/band_transfer.cpp
-  timestamp: '2026-12-16 02:47:23+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
 documentation_of: fast/dp/BandTransfer.hpp

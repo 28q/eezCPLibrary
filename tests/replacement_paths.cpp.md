@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/ReplacementPaths.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/ReplacementPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ReplacementPaths.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Fixed endpoints, positive-weight undirected multigraph.\n\
@@ -149,7 +149,7 @@ data:
   isVerificationFile: false
   path: tests/replacement_paths.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:22:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/replacement_paths.cpp

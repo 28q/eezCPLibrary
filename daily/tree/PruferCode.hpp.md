@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/PruferCode.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/PruferCode.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/PruferCode.hpp
+  bundledCode: "#line 2 \"daily/tree/PruferCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/PruferCode.hpp.html\n\
     #include <cstddef>\n#include <functional>\n#include <limits>\n#include <queue>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Vertices are 0 .. n-1. Trees with fewer than two\
@@ -40,7 +41,8 @@ data:
     \ leaves.pop();\n        edges.emplace_back(u,v);\n        if (--degree[v]==1)\
     \ leaves.push(v);\n    }\n    int u=leaves.top(); leaves.pop();\n    edges.emplace_back(u,leaves.top());\n\
     \    return edges;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/PruferCode.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/PruferCode.hpp.html\n#include\
     \ <cstddef>\n#include <functional>\n#include <limits>\n#include <queue>\n#include\
     \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\n// Vertices are 0 .. n-1. Trees with fewer than two vertices\
@@ -73,7 +75,7 @@ data:
   path: daily/tree/PruferCode.hpp
   requiredBy:
   - tests/daily_graph_toolbox.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/PruferCode.hpp

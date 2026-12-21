@@ -24,28 +24,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/WalshHadamard.hpp\"\n\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Unnormalised transform (its square is N times the identity).\ntemplate<class\
-    \ T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n = a.size();\n\
-    \    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
-    WHT size must be a power of two\");\n    for (std::size_t k = 1; k < n; k <<=\
-    \ 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k) for (std::size_t j\
-    \ = 0; j < k; ++j) {\n            const T x = a[i + j], y = a[i + k + j];\n  \
-    \          a[i + j] = x + y;\n            a[i + k + j] = x - y;\n        }\n \
-    \   }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>& a)\
-    \ {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n = static_cast<T>(a.size());\n\
-    \    if constexpr (requires { n.inv(); }) {\n        const auto scale = n.inv();\n\
-    \        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] * scale;\n   \
-    \ } else {\n        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] / n;\n\
-    \    }\n}\n\ntemplate<class T>\nstd::vector<T> xor_convolution(std::vector<T>\
-    \ a, std::vector<T> b) {\n    if (a.size() != b.size()) throw std::invalid_argument(\"\
-    XOR convolution size mismatch\");\n    if (a.empty()) return a;\n    walsh_hadamard(a);\n\
-    \    walsh_hadamard(b);\n    for (std::size_t i = 0; i < a.size(); ++i) a[i] =\
-    \ a[i] * b[i];\n    inverse_walsh_hadamard(a);\n    return a;\n}\n\n}  // namespace\
-    \ eez::daily\n#line 3 \"daily/convolution/EvenModXorConvolution.hpp\"\n\n#line\
-    \ 5 \"daily/convolution/EvenModXorConvolution.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <span>\n#line 10 \"daily/convolution/EvenModXorConvolution.hpp\"\
+  bundledCode: "#line 2 \"daily/convolution/EvenModXorConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/EvenModXorConvolution.hpp.html\n\
+    #line 2 \"daily/convolution/WalshHadamard.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unnormalised transform (its square is N times the\
+    \ identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n  \
+    \  const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
+    \ throw std::invalid_argument(\"WHT size must be a power of two\");\n    for (std::size_t\
+    \ k = 1; k < n; k <<= 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k)\
+    \ for (std::size_t j = 0; j < k; ++j) {\n            const T x = a[i + j], y =\
+    \ a[i + k + j];\n            a[i + j] = x + y;\n            a[i + k + j] = x -\
+    \ y;\n        }\n    }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>&\
+    \ a) {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n =\
+    \ static_cast<T>(a.size());\n    if constexpr (requires { n.inv(); }) {\n    \
+    \    const auto scale = n.inv();\n        for (std::size_t i = 0; i < a.size();\
+    \ ++i) a[i] = a[i] * scale;\n    } else {\n        for (std::size_t i = 0; i <\
+    \ a.size(); ++i) a[i] = a[i] / n;\n    }\n}\n\ntemplate<class T>\nstd::vector<T>\
+    \ xor_convolution(std::vector<T> a, std::vector<T> b) {\n    if (a.size() != b.size())\
+    \ throw std::invalid_argument(\"XOR convolution size mismatch\");\n    if (a.empty())\
+    \ return a;\n    walsh_hadamard(a);\n    walsh_hadamard(b);\n    for (std::size_t\
+    \ i = 0; i < a.size(); ++i) a[i] = a[i] * b[i];\n    inverse_walsh_hadamard(a);\n\
+    \    return a;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/convolution/EvenModXorConvolution.hpp\"\
+    \n\n#line 6 \"daily/convolution/EvenModXorConvolution.hpp\"\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#line 11 \"daily/convolution/EvenModXorConvolution.hpp\"\
     \n\nnamespace eez::daily {\nnamespace even_xor_detail {\n// The low 128 bits suffice\
     \ for the transform, including its exact final division.\nstruct Wide {\n    using\
     \ U=std::uint64_t;\n    U lo=0,hi=0;\n    friend Wide operator+(Wide a,Wide b)\
@@ -75,16 +76,17 @@ data:
     \ x[i]=x[i]*y[i];\n    walsh_hadamard(x);\n    for(std::size_t i=0;i<x.size();++i)\n\
     \        out[i]=((x[i].lo>>shift)|(x[i].hi<<(64-shift)))&mask;\n    return out;\n\
     }\n}  // namespace eez::daily\n#line 2 \"daily/math/BinaryExtensionField.hpp\"\
-    \n#include <array>\n#line 5 \"daily/math/BinaryExtensionField.hpp\"\n#include\
-    \ <optional>\n#line 7 \"daily/math/BinaryExtensionField.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Polynomial-basis GF(2^degree); the leading monomial of the modulus is\
-    \ implicit.\nclass BinaryExtensionField {\npublic:\n    using Word=std::uint64_t;\n\
-    private:\n    unsigned degree_;\n    Word lower_,mask_,top_;\n    std::array<Word,64>\
-    \ artin_basis_{},artin_witness_{};\n\n    static Word rem(Word a,Word b) {\n \
-    \       const auto db=std::bit_width(b);\n        for(auto da=std::bit_width(a);da>=db;da=std::bit_width(a))\n\
-    \            a^=b<<(da-db);\n        return a;\n    }\n    static Word gcd(Word\
-    \ a,Word b) {\n        while(b) { const auto r=rem(a,b);a=b;b=r; }\n        return\
-    \ a;\n    }\n\n    Word modulus_remainder(Word b) const {\n        if(b==1) return\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/BinaryExtensionField.hpp.html\n\
+    #include <array>\n#line 6 \"daily/math/BinaryExtensionField.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/BinaryExtensionField.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Polynomial-basis GF(2^degree); the leading monomial of the modulus is implicit.\n\
+    class BinaryExtensionField {\npublic:\n    using Word=std::uint64_t;\nprivate:\n\
+    \    unsigned degree_;\n    Word lower_,mask_,top_;\n    std::array<Word,64> artin_basis_{},artin_witness_{};\n\
+    \n    static Word rem(Word a,Word b) {\n        const auto db=std::bit_width(b);\n\
+    \        for(auto da=std::bit_width(a);da>=db;da=std::bit_width(a))\n        \
+    \    a^=b<<(da-db);\n        return a;\n    }\n    static Word gcd(Word a,Word\
+    \ b) {\n        while(b) { const auto r=rem(a,b);a=b;b=r; }\n        return a;\n\
+    \    }\n\n    Word modulus_remainder(Word b) const {\n        if(b==1) return\
     \ 0;\n        const auto lead=Word{1}<<(std::bit_width(b)-1);\n        Word x=1;\n\
     \        for(unsigned i=0;i<degree_;++i) {\n            x<<=1;\n            if(x&lead)\
     \ x^=b;\n        }\n        return x^rem(lower_,b);\n    }\n\n    Word times(Word\
@@ -121,14 +123,16 @@ data:
     \        while(a) {\n            const auto j=std::bit_width(a)-1;\n         \
     \   if(!artin_basis_[j]) return std::nullopt;\n            a^=artin_basis_[j];\n\
     \            x^=artin_witness_[j];\n        }\n        return x;\n    }\n};\n\
-    }  // namespace eez::daily\n#line 7 \"daily/optimization/CoinSystemCanonicality.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/optimization/CoinSystemCanonicality.hpp\"\
-    \n\nnamespace eez::daily {\nstruct CoinGreedyCounterexample {\n    std::uint64_t\
-    \ amount;\n    std::vector<std::uint64_t> greedy,better;\n};\n\n// Descending\
-    \ denominations ending in 1. Pearson's complete candidate family.\ninline std::optional<CoinGreedyCounterexample>\
-    \ coin_greedy_counterexample(\n    std::span<const std::uint64_t> coins) {\n \
-    \   using U=std::uint64_t;\n    if(coins.empty() || coins.back()!=1 || coins.front()>(U{1}<<63))\n\
-    \        throw std::invalid_argument(\"invalid denomination range\");\n    for(std::size_t\
+    }  // namespace eez::daily\n#line 2 \"daily/optimization/CoinSystemCanonicality.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/CoinSystemCanonicality.hpp.html\n\
+    #line 8 \"daily/optimization/CoinSystemCanonicality.hpp\"\n#include <utility>\n\
+    #line 10 \"daily/optimization/CoinSystemCanonicality.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct CoinGreedyCounterexample {\n    std::uint64_t amount;\n    std::vector<std::uint64_t>\
+    \ greedy,better;\n};\n\n// Descending denominations ending in 1. Pearson's complete\
+    \ candidate family.\ninline std::optional<CoinGreedyCounterexample> coin_greedy_counterexample(\n\
+    \    std::span<const std::uint64_t> coins) {\n    using U=std::uint64_t;\n   \
+    \ if(coins.empty() || coins.back()!=1 || coins.front()>(U{1}<<63))\n        throw\
+    \ std::invalid_argument(\"invalid denomination range\");\n    for(std::size_t\
     \ i=1;i<coins.size();++i)\n        if(coins[i-1]<=coins[i]) throw std::invalid_argument(\"\
     denominations must strictly decrease\");\n    std::vector<U> g(coins.size()),w(coins.size());\n\
     \    const auto greedy=[&](U x,std::vector<U>& out) {\n        U count=0;\n  \
@@ -141,8 +145,9 @@ data:
     \           for(auto k=j+1;k<coins.size();++k) g[k]=0;\n                return\
     \ CoinGreedyCounterexample{v,std::move(w),std::move(g)};\n            }\n    \
     \    }\n    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n#line\
-    \ 8 \"daily/optimization/ExactCoverDLX.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ ExactCoverDLX {\n    using I=std::size_t;\n    struct Link { I l,r,u,d,col,row;\
+    \ 2 \"daily/optimization/ExactCoverDLX.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/ExactCoverDLX.hpp.html\n\
+    #line 9 \"daily/optimization/ExactCoverDLX.hpp\"\n\nnamespace eez::daily {\n\n\
+    class ExactCoverDLX {\n    using I=std::size_t;\n    struct Link { I l,r,u,d,col,row;\
     \ };\n    std::vector<Link> link_;\n    std::vector<I> size_;\n\n    struct Search\
     \ {\n        std::vector<Link> a;\n        std::vector<I> size, path;\n\n    \
     \    void cover(I c) {\n            a[a[c].l].r=a[c].r; a[a[c].r].l=a[c].l;\n\
@@ -349,7 +354,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dyadic_field_and_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dyadic_field_and_cover.cpp

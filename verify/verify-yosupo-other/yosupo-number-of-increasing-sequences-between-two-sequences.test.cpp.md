@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/BandTransfer.hpp
     title: "\u5358\u8ABF\u5E2F\u306E\u683C\u5B50 DP \u3068\u758E\u306A\u70B9\u4F5C\
       \u7528"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences
   bundledCode: "#line 1 \"verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/number_of_increasing_sequences_between_two_sequences\"\
-    \n#line 2 \"fast/dp/BandTransfer.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/dp/BandTransfer.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/BandTransfer.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::band {\n\ntemplate<class F>\nstruct Touch { int x,y; F\
@@ -115,17 +115,17 @@ data:
     \ is [lo[i],hi[i]).\n    lower.insert(lower.begin(),0);\n    upper.push_back(m);\n\
     \    std::vector<F> left(m,F(0));\n    left[0] = F(1);\n    return transfer(lower,upper,std::move(left),std::vector<F>(n+1,F(0)),\n\
     \                    {},std::move(convolution)).right.back();\n}\n\n} // namespace\
-    \ eez::fast::band\n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 4 \"daily/convolution/ntt998.hpp\"\
-    \n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
-    \n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
-    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
-    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
-    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
-    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
-    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
-    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
-    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \ eez::fast::band\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
+    #line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#include <span>\n\
+    #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
+    using u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -190,8 +190,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:47:23+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-other/yosupo-number-of-increasing-sequences-between-two-sequences.test.cpp
 layout: document

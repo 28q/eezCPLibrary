@@ -6,46 +6,46 @@ data:
     path: tests/alternating_form.cpp
     title: tests/alternating_form.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/linear-algebra/AlternatingForm.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct AlternatingForm\
-    \ {\n    T pfaffian;\n    std::vector<T> pivots;\n    std::optional<std::vector<T>>\
-    \ basis; // Row-major Q, columns are the new basis.\n    std::size_t rank() const\
-    \ { return 2 * pivots.size(); }\n};\n\ntemplate<class T, class Inverse>\nAlternatingForm<T>\
-    \ reduce_alternating_form(\n    std::size_t n, std::span<const T> matrix, const\
-    \ T& zero, const T& one,\n    Inverse inverse, bool with_basis = false) {\n  \
-    \  using Size = std::size_t;\n    if ((n && n > std::numeric_limits<Size>::max()\
-    \ / n) || matrix.size() != n * n)\n        throw std::invalid_argument(\"alternating\
-    \ form needs a square row-major matrix\");\n    for (Size i = 0; i < n; ++i) {\n\
-    \        if (!(matrix[i * n + i] == zero)) throw std::invalid_argument(\"nonzero\
-    \ alternating diagonal\");\n        for (Size j = i + 1; j < n; ++j)\n       \
-    \     if (!(matrix[j * n + i] == zero - matrix[i * n + j]))\n                throw\
-    \ std::invalid_argument(\"alternating entries are not negatives across the diagonal\"\
-    );\n    }\n    AlternatingForm<T> result{one, {}, std::nullopt};\n    if (with_basis)\
-    \ {\n        result.basis.emplace(n * n, zero);\n        for (Size i = 0; i <\
-    \ n; ++i) (*result.basis)[i * n + i] = one;\n    }\n    std::vector<T> a(matrix.begin(),\
-    \ matrix.end()), u(n, zero), v(n, zero);\n    if (n % 2) result.pfaffian = zero;\n\
-    \    const auto permute = [&](Size x, Size y) {\n        if (x == y) return;\n\
-    \        for (Size j = 0; j < n; ++j) std::swap(a[x * n + j], a[y * n + j]);\n\
-    \        for (Size i = 0; i < n; ++i) std::swap(a[i * n + x], a[i * n + y]);\n\
-    \        if (result.basis)\n            for (Size i = 0; i < n; ++i)\n       \
-    \         std::swap((*result.basis)[i * n + x], (*result.basis)[i * n + y]);\n\
-    \        result.pfaffian = zero - result.pfaffian;\n    };\n    for (Size k =\
-    \ 0; k + 1 < n; k += 2) {\n        Size x = k, y = n;\n        for (; x + 1 <\
-    \ n; ++x) {\n            y = x + 1;\n            while (y < n && a[x * n + y]\
-    \ == zero) ++y;\n            if (y < n) break;\n        }\n        if (y == n)\
-    \ break;\n        permute(k, x);\n        permute(k + 1, y);\n        const T\
-    \ pivot = a[k * n + k + 1], inv = inverse(pivot);\n        result.pivots.push_back(pivot);\n\
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/AlternatingForm.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AlternatingForm.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/AlternatingForm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/AlternatingForm.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct AlternatingForm {\n    T pfaffian;\n    std::vector<T>\
+    \ pivots;\n    std::optional<std::vector<T>> basis; // Row-major Q, columns are\
+    \ the new basis.\n    std::size_t rank() const { return 2 * pivots.size(); }\n\
+    };\n\ntemplate<class T, class Inverse>\nAlternatingForm<T> reduce_alternating_form(\n\
+    \    std::size_t n, std::span<const T> matrix, const T& zero, const T& one,\n\
+    \    Inverse inverse, bool with_basis = false) {\n    using Size = std::size_t;\n\
+    \    if ((n && n > std::numeric_limits<Size>::max() / n) || matrix.size() != n\
+    \ * n)\n        throw std::invalid_argument(\"alternating form needs a square\
+    \ row-major matrix\");\n    for (Size i = 0; i < n; ++i) {\n        if (!(matrix[i\
+    \ * n + i] == zero)) throw std::invalid_argument(\"nonzero alternating diagonal\"\
+    );\n        for (Size j = i + 1; j < n; ++j)\n            if (!(matrix[j * n +\
+    \ i] == zero - matrix[i * n + j]))\n                throw std::invalid_argument(\"\
+    alternating entries are not negatives across the diagonal\");\n    }\n    AlternatingForm<T>\
+    \ result{one, {}, std::nullopt};\n    if (with_basis) {\n        result.basis.emplace(n\
+    \ * n, zero);\n        for (Size i = 0; i < n; ++i) (*result.basis)[i * n + i]\
+    \ = one;\n    }\n    std::vector<T> a(matrix.begin(), matrix.end()), u(n, zero),\
+    \ v(n, zero);\n    if (n % 2) result.pfaffian = zero;\n    const auto permute\
+    \ = [&](Size x, Size y) {\n        if (x == y) return;\n        for (Size j =\
+    \ 0; j < n; ++j) std::swap(a[x * n + j], a[y * n + j]);\n        for (Size i =\
+    \ 0; i < n; ++i) std::swap(a[i * n + x], a[i * n + y]);\n        if (result.basis)\n\
+    \            for (Size i = 0; i < n; ++i)\n                std::swap((*result.basis)[i\
+    \ * n + x], (*result.basis)[i * n + y]);\n        result.pfaffian = zero - result.pfaffian;\n\
+    \    };\n    for (Size k = 0; k + 1 < n; k += 2) {\n        Size x = k, y = n;\n\
+    \        for (; x + 1 < n; ++x) {\n            y = x + 1;\n            while (y\
+    \ < n && a[x * n + y] == zero) ++y;\n            if (y < n) break;\n        }\n\
+    \        if (y == n) break;\n        permute(k, x);\n        permute(k + 1, y);\n\
+    \        const T pivot = a[k * n + k + 1], inv = inverse(pivot);\n        result.pivots.push_back(pivot);\n\
     \        result.pfaffian = result.pfaffian * pivot;\n        for (Size j = k +\
     \ 2; j < n; ++j) {\n            u[j] = a[k * n + j] * inv;\n            v[j] =\
     \ a[(k + 1) * n + j] * inv;\n        }\n        if (result.basis) {\n        \
@@ -58,10 +58,11 @@ data:
     \             a[j * n + i] = zero - value;\n            }\n        // Earlier\
     \ rows are never read again by a pivot or Schur update.\n    }\n    if (result.rank()\
     \ != n) result.pfaffian = zero;\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T>\nstruct AlternatingForm {\n    T pfaffian;\n    std::vector<T>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AlternatingForm.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AlternatingForm.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct AlternatingForm {\n    T pfaffian;\n    std::vector<T>\
     \ pivots;\n    std::optional<std::vector<T>> basis; // Row-major Q, columns are\
     \ the new basis.\n    std::size_t rank() const { return 2 * pivots.size(); }\n\
     };\n\ntemplate<class T, class Inverse>\nAlternatingForm<T> reduce_alternating_form(\n\
@@ -105,8 +106,8 @@ data:
   path: daily/linear-algebra/AlternatingForm.hpp
   requiredBy:
   - tests/alternating_form.cpp
-  timestamp: '2026-12-16 02:15:04+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
 documentation_of: daily/linear-algebra/AlternatingForm.hpp

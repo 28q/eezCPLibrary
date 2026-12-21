@@ -11,24 +11,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/ParametricClosure.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::closure {\nstruct\
-    \ Item { long long profit, cost; };\nstruct Penalty { int from, to; long long\
-    \ cost; };\n\nstruct Threshold {\n    long long num, den;\n    // At an exact\
-    \ breakpoint choose the minimum or maximum optimal set.\n    bool selected(long\
-    \ long p, long long q = 1, bool include_ties = false) const {\n        if (q <=\
-    \ 0) throw std::invalid_argument(\"positive denominator required\");\n       \
-    \ const auto a = __int128_t(p) * den, b = __int128_t(num) * q;\n        return\
-    \ include_ties ? a <= b : a < b;\n    }\n};\n\nnamespace detail {\nusing Z = __int128_t;\n\
-    struct Link { int from, to; long long cost; }; // -1 for a hard implication\n\
-    struct Part { std::vector<int> ids; std::vector<Link> edges; };\n\n// Dinic with\
-    \ an explicit path stack, including the last residual BFS.\nclass Flow {\n   \
-    \ struct Arc { int to; std::size_t rev; Z cap; };\n    std::vector<std::vector<Arc>>\
-    \ g;\n    std::vector<std::size_t> next;\n    std::vector<int> level, path;\n\n\
-    \    bool bfs(int s, int t) {\n        std::fill(level.begin(),level.end(),-1);\n\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/ParametricClosure.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/ParametricClosure.hpp
+  bundledCode: "#line 2 \"fast/optimization/ParametricClosure.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ParametricClosure.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::closure {\nstruct Item { long long profit, cost; };\nstruct\
+    \ Penalty { int from, to; long long cost; };\n\nstruct Threshold {\n    long long\
+    \ num, den;\n    // At an exact breakpoint choose the minimum or maximum optimal\
+    \ set.\n    bool selected(long long p, long long q = 1, bool include_ties = false)\
+    \ const {\n        if (q <= 0) throw std::invalid_argument(\"positive denominator\
+    \ required\");\n        const auto a = __int128_t(p) * den, b = __int128_t(num)\
+    \ * q;\n        return include_ties ? a <= b : a < b;\n    }\n};\n\nnamespace\
+    \ detail {\nusing Z = __int128_t;\nstruct Link { int from, to; long long cost;\
+    \ }; // -1 for a hard implication\nstruct Part { std::vector<int> ids; std::vector<Link>\
+    \ edges; };\n\n// Dinic with an explicit path stack, including the last residual\
+    \ BFS.\nclass Flow {\n    struct Arc { int to; std::size_t rev; Z cap; };\n  \
+    \  std::vector<std::vector<Arc>> g;\n    std::vector<std::size_t> next;\n    std::vector<int>\
+    \ level, path;\n\n    bool bfs(int s, int t) {\n        std::fill(level.begin(),level.end(),-1);\n\
     \        path.assign(1,s);\n        level[s] = 0;\n        for (std::size_t i\
     \ = 0; i < path.size(); ++i) {\n            const int u = path[i];\n         \
     \   for (const auto& e : g[u]) if (e.cap && level[e.to] < 0) {\n             \
@@ -102,22 +102,23 @@ data:
     \ += e.cost;\n            }\n        }\n        todo.push_back(std::move(below));\n\
     \        todo.push_back(std::move(above));\n    }\n    return answer;\n}\n} //\
     \ namespace eez::fast::closure\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast::closure {\nstruct Item { long long profit, cost; };\nstruct Penalty\
-    \ { int from, to; long long cost; };\n\nstruct Threshold {\n    long long num,\
-    \ den;\n    // At an exact breakpoint choose the minimum or maximum optimal set.\n\
-    \    bool selected(long long p, long long q = 1, bool include_ties = false) const\
-    \ {\n        if (q <= 0) throw std::invalid_argument(\"positive denominator required\"\
-    );\n        const auto a = __int128_t(p) * den, b = __int128_t(num) * q;\n   \
-    \     return include_ties ? a <= b : a < b;\n    }\n};\n\nnamespace detail {\n\
-    using Z = __int128_t;\nstruct Link { int from, to; long long cost; }; // -1 for\
-    \ a hard implication\nstruct Part { std::vector<int> ids; std::vector<Link> edges;\
-    \ };\n\n// Dinic with an explicit path stack, including the last residual BFS.\n\
-    class Flow {\n    struct Arc { int to; std::size_t rev; Z cap; };\n    std::vector<std::vector<Arc>>\
-    \ g;\n    std::vector<std::size_t> next;\n    std::vector<int> level, path;\n\n\
-    \    bool bfs(int s, int t) {\n        std::fill(level.begin(),level.end(),-1);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/ParametricClosure.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/ParametricClosure.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::closure {\nstruct Item { long long profit, cost; };\nstruct\
+    \ Penalty { int from, to; long long cost; };\n\nstruct Threshold {\n    long long\
+    \ num, den;\n    // At an exact breakpoint choose the minimum or maximum optimal\
+    \ set.\n    bool selected(long long p, long long q = 1, bool include_ties = false)\
+    \ const {\n        if (q <= 0) throw std::invalid_argument(\"positive denominator\
+    \ required\");\n        const auto a = __int128_t(p) * den, b = __int128_t(num)\
+    \ * q;\n        return include_ties ? a <= b : a < b;\n    }\n};\n\nnamespace\
+    \ detail {\nusing Z = __int128_t;\nstruct Link { int from, to; long long cost;\
+    \ }; // -1 for a hard implication\nstruct Part { std::vector<int> ids; std::vector<Link>\
+    \ edges; };\n\n// Dinic with an explicit path stack, including the last residual\
+    \ BFS.\nclass Flow {\n    struct Arc { int to; std::size_t rev; Z cap; };\n  \
+    \  std::vector<std::vector<Arc>> g;\n    std::vector<std::size_t> next;\n    std::vector<int>\
+    \ level, path;\n\n    bool bfs(int s, int t) {\n        std::fill(level.begin(),level.end(),-1);\n\
     \        path.assign(1,s);\n        level[s] = 0;\n        for (std::size_t i\
     \ = 0; i < path.size(); ++i) {\n            const int u = path[i];\n         \
     \   for (const auto& e : g[u]) if (e.cap && level[e.to] < 0) {\n             \
@@ -196,7 +197,7 @@ data:
   path: fast/optimization/ParametricClosure.hpp
   requiredBy:
   - tests/parametric_closure.cpp
-  timestamp: '2026-12-15 23:44:13+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/optimization/ParametricClosure.hpp

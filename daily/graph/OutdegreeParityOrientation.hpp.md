@@ -17,11 +17,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/OutdegreeParityOrientation.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nenum class EdgeOrientation { Free,\
-    \ Forward, Backward };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OutdegreeParityOrientation.hpp
+  bundledCode: "#line 2 \"daily/graph/OutdegreeParityOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class EdgeOrientation\
+    \ { Free, Forward, Backward };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation\
     \ fixed=EdgeOrientation::Free; };\nstruct OutdegreeParityOrientation {\n    bool\
     \ feasible;\n    std::vector<bool> reversed;\n    // An entire free-edge component\
     \ with incompatible total parity.\n    std::vector<int> obstruction;\n};\n\ninline\
@@ -55,16 +57,18 @@ data:
     \ {\n    if(n<0) throw std::invalid_argument(\"negative parity orientation size\"\
     );\n    return orient_outdegree_parity(std::vector<unsigned char>(n),edges);\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    enum class EdgeOrientation { Free, Forward, Backward };\nstruct ParityOrientationEdge\
-    \ { int u,v; EdgeOrientation fixed=EdgeOrientation::Free; };\nstruct OutdegreeParityOrientation\
-    \ {\n    bool feasible;\n    std::vector<bool> reversed;\n    // An entire free-edge\
-    \ component with incompatible total parity.\n    std::vector<int> obstruction;\n\
-    };\n\ninline OutdegreeParityOrientation orient_outdegree_parity(\n    std::span<const\
-    \ unsigned char> desired,std::span<const ParityOrientationEdge> edges) {\n   \
-    \ using Id=std::size_t;\n    if(desired.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"parity orientation vertex count\");\n    const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OutdegreeParityOrientation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class EdgeOrientation\
+    \ { Free, Forward, Backward };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation\
+    \ fixed=EdgeOrientation::Free; };\nstruct OutdegreeParityOrientation {\n    bool\
+    \ feasible;\n    std::vector<bool> reversed;\n    // An entire free-edge component\
+    \ with incompatible total parity.\n    std::vector<int> obstruction;\n};\n\ninline\
+    \ OutdegreeParityOrientation orient_outdegree_parity(\n    std::span<const unsigned\
+    \ char> desired,std::span<const ParityOrientationEdge> edges) {\n    using Id=std::size_t;\n\
+    \    if(desired.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n   \
+    \     throw std::length_error(\"parity orientation vertex count\");\n    const\
     \ int n=static_cast<int>(desired.size());\n    std::vector<unsigned char> need(desired.begin(),desired.end());\n\
     \    for(auto x:need) if(x>1) throw std::invalid_argument(\"nonbinary outdegree\
     \ parity\");\n    std::vector<std::vector<Id>> graph(n);\n    std::vector<bool>\
@@ -98,7 +102,7 @@ data:
   - daily/graph/BoundedOutdegreeOrientation.hpp
   - tests/daily_outdegree_parity_orientation.cpp
   - tests/daily_bounded_outdegree_orientation.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/OutdegreeParityOrientation.hpp

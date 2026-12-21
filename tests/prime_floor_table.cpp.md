@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFloorTable.hpp
     title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
       \u304D\u7D2F\u7A4D\u548C"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/PrimeFloorTable.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/PrimeFloorTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nclass PrimeFloorTable {\n    using U = std::uint64_t;\n\
@@ -155,7 +155,7 @@ data:
   isVerificationFile: false
   path: tests/prime_floor_table.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:56:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/prime_floor_table.cpp

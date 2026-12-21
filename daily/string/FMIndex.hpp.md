@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/StaticBitVector.hpp
     title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -18,43 +18,45 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/FMIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector {\n    std::size_t\
-    \ n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t> prefix_;\n\
-    \n    static std::uint64_t mask(std::size_t n) {\n        return n == 64 ? ~std::uint64_t(0)\
-    \ : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n    explicit StaticBitVector(const\
-    \ std::vector<bool>& bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ %\
-    \ 64 != 0)), prefix_(words_.size() + 1) {\n        for (std::size_t i = 0; i <\
-    \ n_; ++i)\n            if (bits[i]) words_[i / 64] |= std::uint64_t(1) << (i\
-    \ % 64);\n        for (std::size_t i = 0; i < words_.size(); ++i)\n          \
-    \  prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n    }\n\n    std::size_t\
-    \ size() const { return n_; }\n    bool get(std::size_t i) const { assert(i <\
-    \ n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n    std::size_t rank(std::size_t\
-    \ r, bool bit = true) const {\n        assert(r <= n_);\n        auto ones = prefix_[r\
-    \ / 64];\n        if (r % 64) ones += std::popcount(words_[r / 64] & mask(r %\
-    \ 64));\n        return bit ? ones : r - ones;\n    }\n\n    std::size_t select(std::size_t\
-    \ k, bool bit = true) const {\n        if (k >= rank(n_, bit)) return n_;\n  \
-    \      auto before = [&](std::size_t b) {\n            const auto pos = b < words_.size()\
-    \ ? b * 64 : n_;\n            return bit ? prefix_[b] : pos - prefix_[b];\n  \
-    \      };\n        std::size_t lo = 0, hi = words_.size();\n        while (hi\
-    \ - lo > 1) {\n            const auto m = lo + (hi - lo) / 2;\n            if\
-    \ (before(m) <= k) lo = m; else hi = m;\n        }\n        auto w = bit ? words_[lo]\
-    \ : ~words_[lo] & mask(std::min<std::size_t>(64, n_ - lo * 64));\n        for\
-    \ (k -= before(lo); k; --k) w &= w - 1;\n        return lo * 64 + std::countr_zero(w);\n\
-    \    }\n\n    std::size_t next(std::size_t i, bool bit = true) const { return\
-    \ select(rank(i, bit), bit); }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 6 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <concepts>\n#line 9 \"daily/string/SuffixIndex.hpp\"\n#include <limits>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    - https://28q.github.io/eezCPLibrary/daily/string/FMIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/FMIndex.hpp
+  bundledCode: "#line 2 \"daily/string/FMIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/FMIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
+    \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
+    \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
+    \ == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n\
+    \    explicit StaticBitVector(const std::vector<bool>& bits)\n        : n_(bits.size()),\
+    \ words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size() + 1) {\n        for\
+    \ (std::size_t i = 0; i < n_; ++i)\n            if (bits[i]) words_[i / 64] |=\
+    \ std::uint64_t(1) << (i % 64);\n        for (std::size_t i = 0; i < words_.size();\
+    \ ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
+    \    }\n\n    std::size_t size() const { return n_; }\n    bool get(std::size_t\
+    \ i) const { assert(i < n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n  \
+    \  std::size_t rank(std::size_t r, bool bit = true) const {\n        assert(r\
+    \ <= n_);\n        auto ones = prefix_[r / 64];\n        if (r % 64) ones += std::popcount(words_[r\
+    \ / 64] & mask(r % 64));\n        return bit ? ones : r - ones;\n    }\n\n   \
+    \ std::size_t select(std::size_t k, bool bit = true) const {\n        if (k >=\
+    \ rank(n_, bit)) return n_;\n        auto before = [&](std::size_t b) {\n    \
+    \        const auto pos = b < words_.size() ? b * 64 : n_;\n            return\
+    \ bit ? prefix_[b] : pos - prefix_[b];\n        };\n        std::size_t lo = 0,\
+    \ hi = words_.size();\n        while (hi - lo > 1) {\n            const auto m\
+    \ = lo + (hi - lo) / 2;\n            if (before(m) <= k) lo = m; else hi = m;\n\
+    \        }\n        auto w = bit ? words_[lo] : ~words_[lo] & mask(std::min<std::size_t>(64,\
+    \ n_ - lo * 64));\n        for (k -= before(lo); k; --k) w &= w - 1;\n       \
+    \ return lo * 64 + std::countr_zero(w);\n    }\n\n    std::size_t next(std::size_t\
+    \ i, bool bit = true) const { return select(rank(i, bit), bit); }\n};\n\n} //\
+    \ namespace eez::daily\n#line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#line 6 \"daily/string/SuffixIndex.hpp\"\n#include <concepts>\n#line 9 \"daily/string/SuffixIndex.hpp\"\
+    \n#include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -173,7 +175,8 @@ data:
     \        const auto [l, r] = interval(p);\n        std::vector<std::size_t> out;\n\
     \        out.reserve(r - l);\n        for (auto row = l; row < r; ++row) out.push_back(locate(row));\n\
     \        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/FMIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/FMIndex.hpp.html\n#include\
     \ \"../data-structure/StaticBitVector.hpp\"\n#include \"SuffixIndex.hpp\"\n#include\
     \ <array>\n#include <cstddef>\n#include <stdexcept>\n#include <string_view>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FMIndex\
@@ -231,7 +234,7 @@ data:
   path: daily/string/FMIndex.hpp
   requiredBy:
   - tests/daily_text_indices.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/FMIndex.hpp

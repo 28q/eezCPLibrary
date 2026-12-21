@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -9,7 +9,7 @@ data:
     path: daily/geometry/GeometricMedian.hpp
     title: "\u5E73\u9762\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u5E7E\u4F55\u4E2D\u592E\
       \u5024"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -37,11 +37,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+  bundledCode: "#line 2 \"daily/geometry/GeometricMedian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GeometricMedian.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -54,9 +55,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/GeometricMedian.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/GeometricMedian.hpp\"\
     \n#include <cmath>\n#include <cstddef>\n#include <limits>\n#include <span>\n#line\
-    \ 9 \"daily/geometry/GeometricMedian.hpp\"\n\nnamespace eez::daily::planar {\n\
+    \ 10 \"daily/geometry/GeometricMedian.hpp\"\n\nnamespace eez::daily::planar {\n\
     \nstruct WeightedPlanarPoint { Point point; long double weight; };\nstruct GeometricMedianResult\
     \ {\n    Point point;\n    long double objective, gap_upper_estimate;\n    std::size_t\
     \ iterations;\n    bool converged;\n};\n\n// Modified Weiszfeld, with a subgradient\
@@ -90,7 +91,8 @@ data:
     \          correction+=v*a;\n            }\n        }\n        if(weight==0)return\
     \ out;\n        auto next=clamp(x+(correction/weight)*fraction);\n        if(next==x)return\
     \ out;\n        x=next;\n    }\n}\n\n} // namespace eez::daily::planar\n#line\
-    \ 7 \"daily/geometry/PolylineSimplification.hpp\"\n#include <utility>\n#include\
+    \ 2 \"daily/geometry/PolylineSimplification.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolylineSimplification.hpp.html\n\
+    #line 8 \"daily/geometry/PolylineSimplification.hpp\"\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily::planar {\n\nstruct SimplifiedPolyline {\n\
     \    std::vector<std::size_t> indices;\n    long double deviation_bound=0;\n};\n\
     \n// Iterative Ramer\u2013Douglas\u2013Peucker with farthest-vertex splitting.\n\
@@ -104,7 +106,9 @@ data:
     \        }\n        if(m>tolerance){todo.emplace_back(pick,r);todo.emplace_back(l,pick);}\n\
     \        else{\n            out.indices.push_back(r);\n            if(m>out.deviation_bound)out.deviation_bound=m;\n\
     \        }\n    }\n    return out;\n}\n\n} // namespace eez::daily::planar\n#line\
-    \ 3 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
+    \ 2 \"daily/geometry/ParallelogramCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ParallelogramCount.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
     \nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct\
     \ IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -124,9 +128,9 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 7 \"daily/geometry/ParallelogramCount.hpp\"\
-    \n#include <numeric>\n#line 10 \"daily/geometry/ParallelogramCount.hpp\"\n#include\
-    \ <tuple>\n#line 12 \"daily/geometry/ParallelogramCount.hpp\"\n\nnamespace eez::daily\
+    \n} // namespace eez::daily\n#line 8 \"daily/geometry/ParallelogramCount.hpp\"\
+    \n#include <numeric>\n#line 11 \"daily/geometry/ParallelogramCount.hpp\"\n#include\
+    \ <tuple>\n#line 13 \"daily/geometry/ParallelogramCount.hpp\"\n\nnamespace eez::daily\
     \ {\n\ninline std::uint64_t count_nondegenerate_parallelograms(std::span<const\
     \ IntPoint> points) {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
     \    std::vector<IntPoint> p(points.begin(),points.end());\n    std::sort(p.begin(),p.end());\n\
@@ -141,8 +145,10 @@ data:
     \      else if(d[i].dx!=d[i-1].dx||d[i].dy!=d[i-1].dy)run=i;\n        const U\
     \ add=run-start;\n        if(add>std::numeric_limits<U>::max()-ans)\n        \
     \    throw std::overflow_error(\"parallelogram count\");\n        ans+=add;\n\
-    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/RectangleOverlapCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/RectangleOverlapCount.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -189,7 +195,7 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 11 \"daily/geometry/RectangleOverlapCount.hpp\"\n\nnamespace eez::daily {\n\n\
+    \ 12 \"daily/geometry/RectangleOverlapCount.hpp\"\n\nnamespace eez::daily {\n\n\
     struct OverlapRectangle { std::int64_t xl,xr,yl,yr; };\nstruct RectangleOverlapCounts\
     \ {\n    std::uint64_t pairs;\n    std::vector<std::uint64_t> by_rectangle;\n\
     };\n\n// Half-open rectangles. Touching edges or vertices do not count.\ninline\
@@ -215,14 +221,16 @@ data:
     \         out.pairs+=v;out.by_rectangle[id]=v;\n            active.add(l,r,1);seen.add(l,r,1);\n\
     \            at_open[id]=seen.overlap(l,r);\n        }else{\n            out.by_rectangle[id]+=seen.overlap(l,r)-at_open[id];\n\
     \            active.add(l,r,U(0)-1);\n        }\n    }\n    return out;\n}\n\n\
-    } // namespace eez::daily\n#line 8 \"daily/geometry/RookGridShortestPaths.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass RookGridShortestPaths {\n    std::size_t h_,w_;\n\
-    \    std::vector<std::int32_t> dist_;\n    std::vector<std::size_t> parent_;\n\
-    \    std::size_t cell(std::size_t r,std::size_t c)const{\n        if(r>=h_||c>=w_)throw\
-    \ std::out_of_range(\"rook grid cell\");\n        return r*w_+c;\n    }\npublic:\n\
-    \    using Cell=std::pair<std::size_t,std::size_t>;\n\n    // True cells are passable.\
-    \ A move traverses any positive unobstructed axial distance.\n    RookGridShortestPaths(const\
-    \ std::vector<std::vector<bool>>& free,std::size_t r,std::size_t c)\n        :h_(free.size()),w_(free.empty()?0:free.front().size()){\n\
+    } // namespace eez::daily\n#line 2 \"daily/geometry/RookGridShortestPaths.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/RookGridShortestPaths.hpp.html\n\
+    #line 9 \"daily/geometry/RookGridShortestPaths.hpp\"\n\nnamespace eez::daily {\n\
+    \nclass RookGridShortestPaths {\n    std::size_t h_,w_;\n    std::vector<std::int32_t>\
+    \ dist_;\n    std::vector<std::size_t> parent_;\n    std::size_t cell(std::size_t\
+    \ r,std::size_t c)const{\n        if(r>=h_||c>=w_)throw std::out_of_range(\"rook\
+    \ grid cell\");\n        return r*w_+c;\n    }\npublic:\n    using Cell=std::pair<std::size_t,std::size_t>;\n\
+    \n    // True cells are passable. A move traverses any positive unobstructed axial\
+    \ distance.\n    RookGridShortestPaths(const std::vector<std::vector<bool>>& free,std::size_t\
+    \ r,std::size_t c)\n        :h_(free.size()),w_(free.empty()?0:free.front().size()){\n\
     \        if(!h_||!w_||h_>static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max())/w_)\n\
     \            throw std::invalid_argument(\"invalid rook grid dimensions\");\n\
     \        for(const auto& row:free)if(row.size()!=w_)throw std::invalid_argument(\"\
@@ -454,7 +462,7 @@ data:
   isVerificationFile: false
   path: tests/daily_plane_and_rook.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_plane_and_rook.cpp

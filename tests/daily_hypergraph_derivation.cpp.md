@@ -12,12 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/HypergraphDerivation.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DerivationRule\
-    \ {\n    int head;\n    std::uint64_t cost;\n    std::vector<int> premises;\n\
-    };\nenum class DerivationCost { sum, parallel_max };\nstruct HypergraphDerivation\
+  bundledCode: "#line 2 \"daily/graph/HypergraphDerivation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/HypergraphDerivation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct DerivationRule {\n    int head;\n    std::uint64_t cost;\n    std::vector<int>\
+    \ premises;\n};\nenum class DerivationCost { sum, parallel_max };\nstruct HypergraphDerivation\
     \ {\n    std::vector<std::optional<std::uint64_t>> cost;\n    std::vector<std::optional<std::size_t>>\
     \ chosen_rule;\n    std::vector<int> order; // Premises of each chosen rule precede\
     \ its head.\n};\n\n// One rule may require multiple copies of the same premise.\
@@ -116,7 +116,7 @@ data:
   isVerificationFile: false
   path: tests/daily_hypergraph_derivation.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_hypergraph_derivation.cpp

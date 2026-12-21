@@ -6,16 +6,17 @@ data:
     path: tests/chordal.cpp
     title: tests/chordal.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/Chordal.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/Chordal.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/Chordal.hpp
+  bundledCode: "#line 2 \"fast/graph/Chordal.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/Chordal.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\nclass Chordal {\n    using V = std::vector<int>;\n\
@@ -119,58 +120,58 @@ data:
     \ }\n            if (!hit) {\n                ans.ids.push_back(v);\n        \
     \        used[v] = 1;\n                ans.weight += weights[v];\n           \
     \ }\n        }\n        return ans;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast {\n\nclass Chordal {\n    using V = std::vector<int>;\n    using Graph\
-    \ = std::vector<V>;\n    V order_, hole_, color_, clique_, parent_;\n    Graph\
-    \ bags_;\n\n    // Only used on failure. Components of the as yet unchosen subgraph\n\
-    \    // at selection time v are subtrees of a reverse union forest.\n    static\
-    \ V obstruction(const Graph& g, const V& seq, const V& pos) {\n        int n =\
-    \ int(seq.size());\n        V dsu(n,-1), rep(n), size(n);\n        auto find =\
-    \ [&](int v) {\n            while (dsu[v]>=0) {\n                if (dsu[dsu[v]]>=0)\
-    \ dsu[v] = dsu[dsu[v]];\n                v = dsu[v];\n            }\n        \
-    \    return v;\n        };\n        Graph child(n);\n        for (int i=n-1; i>=0;\
-    \ --i) {\n            int v = seq[i], a = v;\n            for (int w : g[v]) if\
-    \ (pos[w] > i) {\n                int b = find(w);\n                if (a == b)\
-    \ continue;\n                child[v].push_back(rep[b]);\n                if (dsu[a]\
-    \ > dsu[b]) std::swap(a,b);\n                dsu[a] += dsu[b]; dsu[b] = a;\n \
-    \           }\n            rep[a] = v;\n            size[v] = -dsu[a];\n     \
-    \   }\n\n        // Distinct earlier neighbors of a subtree, minus internal vertices\n\
-    \        // having a later neighbor, gives its external boundary cardinality.\n\
-    \        V stack, post;\n        for (int v=0; v<n; ++v) if (dsu[v]<0) stack.push_back(rep[v]);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            post.push_back(v);\n            for (int w : child[v]) stack.push_back(w);\n\
-    \        }\n        std::reverse(post.begin(),post.end());\n        V bit(n+1),\
-    \ last(n), inside(n+1);\n        auto add = [&](int i,int d){ for (; i<=n; i+=i&-i)\
-    \ bit[i]+=d; };\n        auto sum = [&](int i){ int s=0; for (; i; i-=i&-i) s+=bit[i];\
-    \ return s; };\n        int first = n;\n        for (int i=1; i<=n; ++i) {\n \
-    \           int v = post[i-1], earlier = 0;\n            for (int w : g[v]) if\
-    \ (pos[w]<pos[v]) {\n                ++earlier;\n                if (last[w])\
-    \ add(last[w],-1);\n                add(i,1);\n                last[w] = i;\n\
-    \            }\n            inside[i] = inside[i-1]+(earlier < int(g[v].size()));\n\
-    \            int j = i-size[v];\n            int boundary = sum(i)-sum(j)-(inside[i]-inside[j]);\n\
-    \            if (boundary > earlier) first = std::min(first,pos[v]);\n       \
-    \ }\n        if (first == n) throw std::logic_error(\"Chordal boundary\");\n \
-    \       int p = seq[first], w = -1, u = -1;\n        V pred(n,-1), adj(n), queue{p};\n\
-    \        for (int v : g[p]) adj[v] = 1;\n        pred[p] = p;\n        for (int\
-    \ i=0; i<int(queue.size()) && u<0; ++i) {\n            int v = queue[i];\n   \
-    \         for (int x : g[v]) {\n                if (pos[x]<first) {\n        \
-    \            if (!adj[x]) { w = v; u = x; break; }\n                } else if\
-    \ (pred[x]<0) {\n                    pred[x] = v;\n                    queue.push_back(x);\n\
-    \                }\n            }\n        }\n        if (u<0) throw std::logic_error(\"\
-    Chordal path\");\n\n        // Here u is not adjacent to p but belongs to the\
-    \ clique boundary.\n        // MCS guarantees some earlier neighbor x of p is\
-    \ not adjacent to w.\n        std::fill(adj.begin(),adj.end(),0);\n        for\
-    \ (int v : g[w]) adj[v] = 1;\n        int x = -1;\n        for (int v : g[p])\
-    \ if (pos[v]<first && !adj[v]) { x = v; break; }\n        if (x<0) throw std::logic_error(\"\
-    Chordal witness\");\n        std::fill(adj.begin(),adj.end(),0);\n        for\
-    \ (int v : g[x]) adj[v] = 1;\n        V cycle{u};\n        for (int v=w;; v=pred[v])\
-    \ {\n            cycle.push_back(v);\n            if (adj[v]) break;\n       \
-    \ }\n        cycle.push_back(x);\n        return cycle;\n    }\n\npublic:\n  \
-    \  struct Solution {\n        __int128_t weight = 0;\n        V ids;\n       \
-    \ std::vector<long long> cover; // multiplicity of each elimination clique\n \
-    \   };\n\n    Chordal(int n,const std::vector<std::pair<int,int>>& edges) {\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/Chordal.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/Chordal.hpp.html\n#include <algorithm>\n\
+    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\nclass Chordal {\n    using V = std::vector<int>;\n    using Graph = std::vector<V>;\n\
+    \    V order_, hole_, color_, clique_, parent_;\n    Graph bags_;\n\n    // Only\
+    \ used on failure. Components of the as yet unchosen subgraph\n    // at selection\
+    \ time v are subtrees of a reverse union forest.\n    static V obstruction(const\
+    \ Graph& g, const V& seq, const V& pos) {\n        int n = int(seq.size());\n\
+    \        V dsu(n,-1), rep(n), size(n);\n        auto find = [&](int v) {\n   \
+    \         while (dsu[v]>=0) {\n                if (dsu[dsu[v]]>=0) dsu[v] = dsu[dsu[v]];\n\
+    \                v = dsu[v];\n            }\n            return v;\n        };\n\
+    \        Graph child(n);\n        for (int i=n-1; i>=0; --i) {\n            int\
+    \ v = seq[i], a = v;\n            for (int w : g[v]) if (pos[w] > i) {\n     \
+    \           int b = find(w);\n                if (a == b) continue;\n        \
+    \        child[v].push_back(rep[b]);\n                if (dsu[a] > dsu[b]) std::swap(a,b);\n\
+    \                dsu[a] += dsu[b]; dsu[b] = a;\n            }\n            rep[a]\
+    \ = v;\n            size[v] = -dsu[a];\n        }\n\n        // Distinct earlier\
+    \ neighbors of a subtree, minus internal vertices\n        // having a later neighbor,\
+    \ gives its external boundary cardinality.\n        V stack, post;\n        for\
+    \ (int v=0; v<n; ++v) if (dsu[v]<0) stack.push_back(rep[v]);\n        while (!stack.empty())\
+    \ {\n            int v = stack.back(); stack.pop_back();\n            post.push_back(v);\n\
+    \            for (int w : child[v]) stack.push_back(w);\n        }\n        std::reverse(post.begin(),post.end());\n\
+    \        V bit(n+1), last(n), inside(n+1);\n        auto add = [&](int i,int d){\
+    \ for (; i<=n; i+=i&-i) bit[i]+=d; };\n        auto sum = [&](int i){ int s=0;\
+    \ for (; i; i-=i&-i) s+=bit[i]; return s; };\n        int first = n;\n       \
+    \ for (int i=1; i<=n; ++i) {\n            int v = post[i-1], earlier = 0;\n  \
+    \          for (int w : g[v]) if (pos[w]<pos[v]) {\n                ++earlier;\n\
+    \                if (last[w]) add(last[w],-1);\n                add(i,1);\n  \
+    \              last[w] = i;\n            }\n            inside[i] = inside[i-1]+(earlier\
+    \ < int(g[v].size()));\n            int j = i-size[v];\n            int boundary\
+    \ = sum(i)-sum(j)-(inside[i]-inside[j]);\n            if (boundary > earlier)\
+    \ first = std::min(first,pos[v]);\n        }\n        if (first == n) throw std::logic_error(\"\
+    Chordal boundary\");\n        int p = seq[first], w = -1, u = -1;\n        V pred(n,-1),\
+    \ adj(n), queue{p};\n        for (int v : g[p]) adj[v] = 1;\n        pred[p] =\
+    \ p;\n        for (int i=0; i<int(queue.size()) && u<0; ++i) {\n            int\
+    \ v = queue[i];\n            for (int x : g[v]) {\n                if (pos[x]<first)\
+    \ {\n                    if (!adj[x]) { w = v; u = x; break; }\n             \
+    \   } else if (pred[x]<0) {\n                    pred[x] = v;\n              \
+    \      queue.push_back(x);\n                }\n            }\n        }\n    \
+    \    if (u<0) throw std::logic_error(\"Chordal path\");\n\n        // Here u is\
+    \ not adjacent to p but belongs to the clique boundary.\n        // MCS guarantees\
+    \ some earlier neighbor x of p is not adjacent to w.\n        std::fill(adj.begin(),adj.end(),0);\n\
+    \        for (int v : g[w]) adj[v] = 1;\n        int x = -1;\n        for (int\
+    \ v : g[p]) if (pos[v]<first && !adj[v]) { x = v; break; }\n        if (x<0) throw\
+    \ std::logic_error(\"Chordal witness\");\n        std::fill(adj.begin(),adj.end(),0);\n\
+    \        for (int v : g[x]) adj[v] = 1;\n        V cycle{u};\n        for (int\
+    \ v=w;; v=pred[v]) {\n            cycle.push_back(v);\n            if (adj[v])\
+    \ break;\n        }\n        cycle.push_back(x);\n        return cycle;\n    }\n\
+    \npublic:\n    struct Solution {\n        __int128_t weight = 0;\n        V ids;\n\
+    \        std::vector<long long> cover; // multiplicity of each elimination clique\n\
+    \    };\n\n    Chordal(int n,const std::vector<std::pair<int,int>>& edges) {\n\
     \        if (n<0) throw std::invalid_argument(\"Chordal size\");\n        if (n>INT_MAX/4)\
     \ throw std::length_error(\"Chordal size\");\n        Graph g(n);\n        for\
     \ (auto [u,v] : edges) {\n            if (u<0 || v<0 || u>=n || v>=n) throw std::out_of_range(\"\
@@ -228,8 +229,8 @@ data:
   path: fast/graph/Chordal.hpp
   requiredBy:
   - tests/chordal.cpp
-  timestamp: '2026-12-16 02:54:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
 documentation_of: fast/graph/Chordal.hpp

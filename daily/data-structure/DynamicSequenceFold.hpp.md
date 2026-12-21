@@ -6,21 +6,21 @@ data:
     path: tests/dynamic_sequence_fold.cpp
     title: tests/dynamic_sequence_fold.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicSequenceFold.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Implicit treap with ordered aggregates. Map(action,aggregate,length)\n//\
-    \ distributes over concatenation; Compose(newer,older) is newer after older.\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSequenceFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicSequenceFold.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicSequenceFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSequenceFold.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Implicit treap with ordered aggregates. Map(action,aggregate,length)\n\
+    // distributes over concatenation; Compose(newer,older) is newer after older.\n\
     template<class T,class Action,class Combine,class Map,class Compose>\nclass DynamicSequenceFold\
     \ {\n    struct Node {\n        T value,forward,backward;\n        std::optional<Action>\
     \ lazy;\n        std::uint64_t priority;\n        int left=0,right=0,size=1;\n\
@@ -97,8 +97,9 @@ data:
     \        if(l==r || k==l) return;\n        auto [a,rest]=split(root,l);\n    \
     \    auto [mid,b]=split(rest,r-l);\n        auto [head,tail]=split(merge(a,b),k);\n\
     \        root=merge(merge(head,mid),tail);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicSequenceFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSequenceFold.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Implicit treap with ordered aggregates. Map(action,aggregate,length)\n\
     // distributes over concatenation; Compose(newer,older) is newer after older.\n\
@@ -183,8 +184,8 @@ data:
   path: daily/data-structure/DynamicSequenceFold.hpp
   requiredBy:
   - tests/dynamic_sequence_fold.cpp
-  timestamp: '2026-12-16 00:50:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-dynamic-sequence-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/DynamicSequenceFold.hpp
@@ -241,7 +242,7 @@ identity は集約の単位元です。 `combine(lhs,rhs)` は左から右への
 公開操作は同じ列を更新し、過去の版や別の列との結合は扱わない。添字と列長は `int`。同時要素数が `INT_MAX - 1` を超える構築・挿入は `std::length_error`。
 
 暗黙 Treap を使い、初期構築は O(N)、各操作は独立な優先度のモデルで
-期待 $O(1+\log(N+1))$ 個のノードを処理する（挿入・削除での配列確保は償却）。
+期待 $O(\log(N+2))$ 個のノードを処理する（挿入・削除での配列確保は償却）。
 集約値や作用のコピー・合成・適用コストが定数でなければ、その費用を別に数える。
 最悪時間を保証しません。既定の seed は固定で、
 優先度列に合わせて操作が選ばれる場合は、既定 seed に依存しない値を指定してください。

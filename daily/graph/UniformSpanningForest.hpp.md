@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/UniformSpanningForest.hpp\"\n#include <cstddef>\n\
-    #include <random>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct UniformSpanningForest {\n\
-    \    std::vector<int> roots,parent;\n    std::vector<std::size_t> parent_edge,edges;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/UniformSpanningForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UniformSpanningForest.hpp
+  bundledCode: "#line 2 \"daily/graph/UniformSpanningForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/UniformSpanningForest.hpp.html\n\
+    #include <cstddef>\n#include <random>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct UniformSpanningForest\
+    \ {\n    std::vector<int> roots,parent;\n    std::vector<std::size_t> parent_edge,edges;\n\
     };\n\ntemplate<std::uniform_random_bit_generator RNG>\nUniformSpanningForest sample_uniform_spanning_forest(\n\
     \    int n,std::span<const std::pair<int,int>> edges,RNG& rng) {\n    using Id=std::size_t;\n\
     \    if(n<0) throw std::invalid_argument(\"negative spanning forest size\");\n\
@@ -43,18 +45,19 @@ data:
     \ {\n            const Id e=result.parent_edge[u];\n            result.parent[u]=other(e,u);\n\
     \            result.edges.push_back(e);fixed[u]=true;\n        }\n    }\n    return\
     \ result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <random>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct UniformSpanningForest {\n    std::vector<int> roots,parent;\n    std::vector<std::size_t>\
-    \ parent_edge,edges;\n};\n\ntemplate<std::uniform_random_bit_generator RNG>\n\
-    UniformSpanningForest sample_uniform_spanning_forest(\n    int n,std::span<const\
-    \ std::pair<int,int>> edges,RNG& rng) {\n    using Id=std::size_t;\n    if(n<0)\
-    \ throw std::invalid_argument(\"negative spanning forest size\");\n    const Id\
-    \ nil=edges.size();\n    std::vector<std::vector<Id>> adjacency(n);\n    for(Id\
-    \ i=0;i<edges.size();++i) {\n        auto [u,v]=edges[i];\n        if(u<0 || u>=n\
-    \ || v<0 || v>=n) throw std::out_of_range(\"spanning forest edge\");\n       \
-    \ if(u!=v) {adjacency[u].push_back(i);adjacency[v].push_back(i);}\n    }\n   \
-    \ auto other=[&](Id e,int u){return edges[e].first==u?edges[e].second:edges[e].first;};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UniformSpanningForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/UniformSpanningForest.hpp.html\n\
+    #include <cstddef>\n#include <random>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct UniformSpanningForest\
+    \ {\n    std::vector<int> roots,parent;\n    std::vector<std::size_t> parent_edge,edges;\n\
+    };\n\ntemplate<std::uniform_random_bit_generator RNG>\nUniformSpanningForest sample_uniform_spanning_forest(\n\
+    \    int n,std::span<const std::pair<int,int>> edges,RNG& rng) {\n    using Id=std::size_t;\n\
+    \    if(n<0) throw std::invalid_argument(\"negative spanning forest size\");\n\
+    \    const Id nil=edges.size();\n    std::vector<std::vector<Id>> adjacency(n);\n\
+    \    for(Id i=0;i<edges.size();++i) {\n        auto [u,v]=edges[i];\n        if(u<0\
+    \ || u>=n || v<0 || v>=n) throw std::out_of_range(\"spanning forest edge\");\n\
+    \        if(u!=v) {adjacency[u].push_back(i);adjacency[v].push_back(i);}\n   \
+    \ }\n    auto other=[&](Id e,int u){return edges[e].first==u?edges[e].second:edges[e].first;};\n\
     \    UniformSpanningForest result{{},std::vector<int>(n,-1),std::vector<Id>(n,nil),{}};\n\
     \    std::vector<bool> seen(n),fixed(n);\n    std::vector<int> queue;\n    for(int\
     \ s=0;s<n;++s) if(!seen[s]) {\n        queue.assign(1,s);seen[s]=fixed[s]=true;result.roots.push_back(s);\n\
@@ -80,7 +83,7 @@ data:
   path: daily/graph/UniformSpanningForest.hpp
   requiredBy:
   - tests/daily_uniform_spanning_forest.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/UniformSpanningForest.hpp

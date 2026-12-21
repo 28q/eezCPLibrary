@@ -12,22 +12,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/QuadraticWordWrap.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct QuadraticWordWrap {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
-    \ boundaries;\n};\n\n// Word widths, fixed inter-word gap, and line capacity are\
-    \ measured in the same units.\ninline std::optional<QuadraticWordWrap>\nquadratic_word_wrap(std::span<const\
-    \ std::uint32_t> words,std::uint32_t width,\n                    std::uint32_t\
-    \ gap=1,bool last_line_free=true) {\n    using I=std::size_t;\n    using U=std::uint64_t;\n\
-    \    constexpr I limit=2000000;\n    if (width>limit || gap>limit) throw std::invalid_argument(\"\
-    quadratic wrap width or gap exceeds 2000000\");\n    const I n=words.size();\n\
-    \    if (n>limit) throw std::length_error(\"quadratic wrap needs at most 2000000\
-    \ words\");\n    if (!n) return QuadraticWordWrap{0,{0}};\n    std::vector<U>\
-    \ x(n+1),dp(n+1);\n    std::vector<I> parent(n+1);\n    for (I i=0;i<n;++i) {\n\
-    \        if (words[i]>width) return std::nullopt;\n        x[i+1]=x[i]+words[i]+gap;\n\
-    \    }\n    const U capacity=U(width)+gap;\n    const I none=n+1;\n    std::vector<I>\
-    \ tree(4*(n+1),none);\n    const auto value=[&](I i,I j) {\n        const U unused=x[i]+capacity-x[j];\
+  bundledCode: "#line 2 \"daily/string/QuadraticWordWrap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/QuadraticWordWrap.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct QuadraticWordWrap {\n    std::uint64_t cost;\n\
+    \    std::vector<std::size_t> boundaries;\n};\n\n// Word widths, fixed inter-word\
+    \ gap, and line capacity are measured in the same units.\ninline std::optional<QuadraticWordWrap>\n\
+    quadratic_word_wrap(std::span<const std::uint32_t> words,std::uint32_t width,\n\
+    \                    std::uint32_t gap=1,bool last_line_free=true) {\n    using\
+    \ I=std::size_t;\n    using U=std::uint64_t;\n    constexpr I limit=2000000;\n\
+    \    if (width>limit || gap>limit) throw std::invalid_argument(\"quadratic wrap\
+    \ width or gap exceeds 2000000\");\n    const I n=words.size();\n    if (n>limit)\
+    \ throw std::length_error(\"quadratic wrap needs at most 2000000 words\");\n \
+    \   if (!n) return QuadraticWordWrap{0,{0}};\n    std::vector<U> x(n+1),dp(n+1);\n\
+    \    std::vector<I> parent(n+1);\n    for (I i=0;i<n;++i) {\n        if (words[i]>width)\
+    \ return std::nullopt;\n        x[i+1]=x[i]+words[i]+gap;\n    }\n    const U\
+    \ capacity=U(width)+gap;\n    const I none=n+1;\n    std::vector<I> tree(4*(n+1),none);\n\
+    \    const auto value=[&](I i,I j) {\n        const U unused=x[i]+capacity-x[j];\
     \ // only called over the feasible interval of line i\n        return std::pair{dp[i]+unused*unused,i};\n\
     \    };\n    const auto better=[&](I a,I b,I j) { return a!=none && (b==none ||\
     \ value(a,j)<value(b,j)); };\n\n    // Inside a covered segment, all candidates\
@@ -119,7 +120,7 @@ data:
   isVerificationFile: false
   path: tests/daily_quadratic_word_wrap.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_quadratic_word_wrap.cpp

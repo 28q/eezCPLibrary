@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/BoundedRationalNeighbors.hpp
     title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
       \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstdint>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RationalFraction {\n\
-    \    std::uint64_t numerator,denominator;\n    friend bool operator==(RationalFraction,RationalFraction)=default;\n\
-    };\nstruct BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor\
+  bundledCode: "#line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BoundedRationalNeighbors.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace\
+    \ eez::daily {\n\nstruct RationalFraction {\n    std::uint64_t numerator,denominator;\n\
+    \    friend bool operator==(RationalFraction,RationalFraction)=default;\n};\n\
+    struct BoundedRationalNeighbors { RationalFraction lower,upper; };\n\n// Floor\
     \ and ceiling among positive reduced fractions with independent caps.\n// A missing\
     \ lower/upper neighbor is represented by 0/1 or 1/0 respectively.\ninline BoundedRationalNeighbors\
     \ bounded_rational_neighbors(\n    std::uint64_t x,std::uint64_t y,std::uint64_t\
@@ -106,7 +106,7 @@ data:
   isVerificationFile: false
   path: tests/bounded_rational_neighbors.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:31:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bounded_rational_neighbors.cpp

@@ -12,17 +12,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/DegreeBoundedTreeSubgraph.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct TreeDegreeBounds { int lower=0,upper=std::numeric_limits<int>::max();\
-    \ };\nstruct TreeDegreeEdge { int u,v; std::int64_t weight; };\nenum class TreeDegreeObjective\
-    \ { Maximize, Minimize };\nstruct DegreeBoundedTreeSubgraph {\n    std::int64_t\
-    \ weight;\n    std::vector<std::size_t> edges;\n    std::vector<int> degree;\n\
-    };\n\ninline std::optional<DegreeBoundedTreeSubgraph> degree_bounded_tree_subgraph(\n\
-    \    std::span<const TreeDegreeBounds> bounds,std::span<const TreeDegreeEdge>\
-    \ edges,\n    TreeDegreeObjective objective=TreeDegreeObjective::Maximize) {\n\
-    \    using I=std::int64_t;\n    using Id=std::size_t;\n    using Cost=std::optional<I>;\n\
+  bundledCode: "#line 2 \"daily/tree/DegreeBoundedTreeSubgraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DegreeBoundedTreeSubgraph.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreeDegreeBounds\
+    \ { int lower=0,upper=std::numeric_limits<int>::max(); };\nstruct TreeDegreeEdge\
+    \ { int u,v; std::int64_t weight; };\nenum class TreeDegreeObjective { Maximize,\
+    \ Minimize };\nstruct DegreeBoundedTreeSubgraph {\n    std::int64_t weight;\n\
+    \    std::vector<std::size_t> edges;\n    std::vector<int> degree;\n};\n\ninline\
+    \ std::optional<DegreeBoundedTreeSubgraph> degree_bounded_tree_subgraph(\n   \
+    \ std::span<const TreeDegreeBounds> bounds,std::span<const TreeDegreeEdge> edges,\n\
+    \    TreeDegreeObjective objective=TreeDegreeObjective::Maximize) {\n    using\
+    \ I=std::int64_t;\n    using Id=std::size_t;\n    using Cost=std::optional<I>;\n\
     \    constexpr I max=std::numeric_limits<I>::max();\n    if(bounds.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"bounded degree forest size\");\n    const int\
     \ n=static_cast<int>(bounds.size());\n    for(auto [low,high]:bounds) if(low<0\
@@ -154,7 +155,7 @@ data:
   isVerificationFile: false
   path: tests/daily_degree_bounded_tree_subgraph.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_degree_bounded_tree_subgraph.cpp

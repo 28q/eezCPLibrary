@@ -10,18 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/TensorGridInterpolation.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class F>\nclass TensorGridInterpolation\
-    \ {\n    std::vector<std::vector<F>> nodes_,weight_;\n    std::vector<F> grid_;\n\
-    \n    static F unit_inverse(F x) {\n        if(x==F{0}) throw std::invalid_argument(\"\
-    duplicate tensor interpolation node\");\n        const F u=[&] {\n           \
-    \ if constexpr(requires { x.inv(); }) return x.inv();\n            else return\
-    \ F{1}/x;\n        }();\n        if(!(x*u==F{1})) throw std::invalid_argument(\"\
-    nonunit tensor node difference\");\n        return u;\n    }\n\npublic:\n    struct\
-    \ ValueGradient { F value; std::vector<F> gradient; };\n\n    TensorGridInterpolation(std::vector<std::vector<F>>\
-    \ nodes,std::vector<F> grid)\n        : nodes_(std::move(nodes)),weight_(nodes_.size()),grid_(std::move(grid))\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/TensorGridInterpolation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/TensorGridInterpolation.hpp
+  bundledCode: "#line 2 \"daily/math/TensorGridInterpolation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/TensorGridInterpolation.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ F>\nclass TensorGridInterpolation {\n    std::vector<std::vector<F>> nodes_,weight_;\n\
+    \    std::vector<F> grid_;\n\n    static F unit_inverse(F x) {\n        if(x==F{0})\
+    \ throw std::invalid_argument(\"duplicate tensor interpolation node\");\n    \
+    \    const F u=[&] {\n            if constexpr(requires { x.inv(); }) return x.inv();\n\
+    \            else return F{1}/x;\n        }();\n        if(!(x*u==F{1})) throw\
+    \ std::invalid_argument(\"nonunit tensor node difference\");\n        return u;\n\
+    \    }\n\npublic:\n    struct ValueGradient { F value; std::vector<F> gradient;\
+    \ };\n\n    TensorGridInterpolation(std::vector<std::vector<F>> nodes,std::vector<F>\
+    \ grid)\n        : nodes_(std::move(nodes)),weight_(nodes_.size()),grid_(std::move(grid))\
     \ {\n        std::size_t volume=1;\n        for(const auto& x:nodes_) {\n    \
     \        if(x.empty()) throw std::invalid_argument(\"empty interpolation axis\"\
     );\n            if(x.size()>std::numeric_limits<std::size_t>::max()/volume)\n\
@@ -53,15 +56,17 @@ data:
     \            for(auto a=d;a-- >0;) {\n                out.gradient[a]=out.gradient[a]+left[a]*deriv[a][idx[a]]*right;\n\
     \                right=right*val[a][idx[a]];\n            }\n        }\n     \
     \   return out;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class F>\nclass TensorGridInterpolation {\n    std::vector<std::vector<F>>\
-    \ nodes_,weight_;\n    std::vector<F> grid_;\n\n    static F unit_inverse(F x)\
-    \ {\n        if(x==F{0}) throw std::invalid_argument(\"duplicate tensor interpolation\
-    \ node\");\n        const F u=[&] {\n            if constexpr(requires { x.inv();\
-    \ }) return x.inv();\n            else return F{1}/x;\n        }();\n        if(!(x*u==F{1}))\
-    \ throw std::invalid_argument(\"nonunit tensor node difference\");\n        return\
-    \ u;\n    }\n\npublic:\n    struct ValueGradient { F value; std::vector<F> gradient;\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/TensorGridInterpolation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/TensorGridInterpolation.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ F>\nclass TensorGridInterpolation {\n    std::vector<std::vector<F>> nodes_,weight_;\n\
+    \    std::vector<F> grid_;\n\n    static F unit_inverse(F x) {\n        if(x==F{0})\
+    \ throw std::invalid_argument(\"duplicate tensor interpolation node\");\n    \
+    \    const F u=[&] {\n            if constexpr(requires { x.inv(); }) return x.inv();\n\
+    \            else return F{1}/x;\n        }();\n        if(!(x*u==F{1})) throw\
+    \ std::invalid_argument(\"nonunit tensor node difference\");\n        return u;\n\
+    \    }\n\npublic:\n    struct ValueGradient { F value; std::vector<F> gradient;\
     \ };\n\n    TensorGridInterpolation(std::vector<std::vector<F>> nodes,std::vector<F>\
     \ grid)\n        : nodes_(std::move(nodes)),weight_(nodes_.size()),grid_(std::move(grid))\
     \ {\n        std::size_t volume=1;\n        for(const auto& x:nodes_) {\n    \
@@ -100,7 +105,7 @@ data:
   path: daily/math/TensorGridInterpolation.hpp
   requiredBy:
   - tests/daily_formal_and_tensor.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/TensorGridInterpolation.hpp
@@ -126,7 +131,7 @@ title: "\u76F4\u7A4D\u683C\u5B50\u304B\u3089\u306E\u591A\u5909\u6570\u88DC\u9593
 
 ## 計算量
 
-構築 \(O(V+\sum_i n_i^2)\)、照会 $O((D+1)V+\sum_i n_i)$（0軸では定数時間）、領域 \(O(V+\sum_i n_i)\)。
+構築 \(O(V+\sum_i n_i^2)\)、照会 $O(DV)$（0軸では定数時間）、領域 \(O(V+\sum_i n_i)\)。各軸の標本数 $n_i$ は $V$ 以下。
 
 ## 使用例
 

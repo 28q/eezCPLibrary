@@ -29,23 +29,24 @@ data:
     path: tests/relaxed_convolution.cpp
     title: tests/relaxed_convolution.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include <functional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Both input streams are extended together. Returns\
-    \ c_t = sum_i a_i*b_(t-i)\n// on the push at timestamp t. The block backend must\
-    \ preserve operand order.\ntemplate<class T,class Convolution,class Add=std::plus<T>,class\
-    \ Multiply=std::multiplies<T>>\nclass RelaxedConvolution {\n    T zero;\n    [[no_unique_address]]\
-    \ Convolution convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
+    - https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/RelaxedConvolution.hpp
+  bundledCode: "#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Both input\
+    \ streams are extended together. Returns c_t = sum_i a_i*b_(t-i)\n// on the push\
+    \ at timestamp t. The block backend must preserve operand order.\ntemplate<class\
+    \ T,class Convolution,class Add=std::plus<T>,class Multiply=std::multiplies<T>>\n\
+    class RelaxedConvolution {\n    T zero;\n    [[no_unique_address]] Convolution\
+    \ convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
     \ Multiply mul;\n    std::vector<T> a,b,out;\n\n    void accumulate(std::size_t\
     \ i,const T& x) { out[i]=add(out[i],x); }\n\n    void schedule(std::size_t p,std::size_t\
     \ w,std::size_t x,std::size_t y) {\n        if(w<=32) {\n            for(std::size_t\
@@ -69,8 +70,9 @@ data:
     \            if(out.size()<end) out.resize(end,zero);\n            schedule(p,w,w,p-w);\n\
     \            if(w!=p-w) schedule(p,w,p-w,w);\n        }\n        return out[t];\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <functional>\n#include <span>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/RelaxedConvolution.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Both input\
     \ streams are extended together. Returns c_t = sum_i a_i*b_(t-i)\n// on the push\
     \ at timestamp t. The block backend must preserve operand order.\ntemplate<class\
@@ -111,8 +113,8 @@ data:
   - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-15 23:47:02+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series.test.cpp
 documentation_of: daily/convolution/RelaxedConvolution.hpp

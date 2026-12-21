@@ -14,20 +14,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class NeighborSide { left,\
-    \ right };\nenum class NeighborOrder { strict, or_equal };\n\n// Missing neighbors\
-    \ use a.size(). better selects smaller or larger elements.\ntemplate<class Seq,\
-    \ class Better = std::less<>>\nstd::vector<std::size_t> nearest_better(const Seq&\
-    \ a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict, Better\
-    \ better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t> ans(n,n),\
-    \ st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side == NeighborSide::left\
-    \ ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict ?\
-    \ !better(a[st.back()],a[i])\n                                               \
-    \              : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/BinaryGridRectangles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/BinaryGridRectangles.hpp
+  bundledCode: "#line 2 \"daily/geometry/BinaryGridRectangles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/BinaryGridRectangles.hpp.html\n\
+    #line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class NeighborSide { left, right };\nenum class NeighborOrder { strict,\
+    \ or_equal };\n\n// Missing neighbors use a.size(). better selects smaller or\
+    \ larger elements.\ntemplate<class Seq, class Better = std::less<>>\nstd::vector<std::size_t>\
+    \ nearest_better(const Seq& a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict,\
+    \ Better better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t>\
+    \ ans(n,n), st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side\
+    \ == NeighborSide::left ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict\
+    \ ? !better(a[st.back()],a[i])\n                                             \
+    \                : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
     \ ans[i]=st.back();\n        st.push_back(i);\n    }\n    return ans;\n}\n\nstruct\
     \ HistogramRectangle {\n    std::size_t left=0, right=0;  // half-open [left,right)\n\
     \    std::uint64_t height=0, area=0;\n};\ntemplate<class Seq>\nHistogramRectangle\
@@ -43,7 +45,7 @@ data:
     \ if (h[i]<0) throw std::invalid_argument(\"negative height\");\n        while\
     \ (!st.empty() && h[st.back()]>=h[i]) flush(i);\n        st.push_back(i);\n  \
     \  }\n    while (!st.empty()) flush(h.size());\n    return ans;\n}\n\n} // namespace\
-    \ eez::daily\n#line 8 \"daily/geometry/BinaryGridRectangles.hpp\"\n\nnamespace\
+    \ eez::daily\n#line 9 \"daily/geometry/BinaryGridRectangles.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct BinaryGridRectangleStats {\n    std::uint64_t count =\
     \ 0, max_area = 0;\n    std::size_t top = 0, bottom = 0, left = 0, right = 0;\n\
     };\n\ninline BinaryGridRectangleStats binary_grid_rectangles(\n    const std::vector<std::vector<bool>>&\
@@ -67,28 +69,29 @@ data:
     \          ans.top = i+1-r.height;\n            ans.bottom = i+1;\n          \
     \  ans.left = r.left;\n            ans.right = r.right;\n        }\n    }\n  \
     \  return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../algorithm/MonotoneNeighbors.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct BinaryGridRectangleStats {\n    std::uint64_t\
-    \ count = 0, max_area = 0;\n    std::size_t top = 0, bottom = 0, left = 0, right\
-    \ = 0;\n};\n\ninline BinaryGridRectangleStats binary_grid_rectangles(\n    const\
-    \ std::vector<std::vector<bool>>& cells) {\n    using U = std::uint64_t;\n   \
-    \ constexpr U max = std::numeric_limits<U>::max();\n    const auto w = cells.empty()\
-    \ ? 0 : cells[0].size();\n    std::vector<U> heights(w);\n    struct Run { U height,\
-    \ width; };\n    std::vector<Run> stack;\n    stack.reserve(w);\n    BinaryGridRectangleStats\
-    \ ans;\n    for (std::size_t i = 0; i < cells.size(); ++i) {\n        if (cells[i].size()\
-    \ != w) throw std::invalid_argument(\"ragged binary grid\");\n        stack.clear();\n\
-    \        U endings = 0;\n        for (std::size_t j = 0; j < w; ++j) {\n     \
-    \       const U h = heights[j] = cells[i][j] ? heights[j] + 1 : 0;\n         \
-    \   U width = 1;\n            while (!stack.empty() && stack.back().height >=\
-    \ h) {\n                auto [old_height, old_width] = stack.back();\n       \
-    \         stack.pop_back();\n                endings -= old_height * old_width;\n\
-    \                width += old_width;\n            }\n            if (h && width\
-    \ > (max-endings)/h)\n                throw std::overflow_error(\"binary grid\
-    \ rectangle count overflow\");\n            endings += h*width;\n            if\
-    \ (ans.count > max-endings)\n                throw std::overflow_error(\"binary\
-    \ grid rectangle count overflow\");\n            ans.count += endings;\n     \
-    \       stack.push_back({h, width});\n        }\n        auto r = largest_histogram_rectangle(heights);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/BinaryGridRectangles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/BinaryGridRectangles.hpp.html\n\
+    #include \"../algorithm/MonotoneNeighbors.hpp\"\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct BinaryGridRectangleStats {\n    std::uint64_t count =\
+    \ 0, max_area = 0;\n    std::size_t top = 0, bottom = 0, left = 0, right = 0;\n\
+    };\n\ninline BinaryGridRectangleStats binary_grid_rectangles(\n    const std::vector<std::vector<bool>>&\
+    \ cells) {\n    using U = std::uint64_t;\n    constexpr U max = std::numeric_limits<U>::max();\n\
+    \    const auto w = cells.empty() ? 0 : cells[0].size();\n    std::vector<U> heights(w);\n\
+    \    struct Run { U height, width; };\n    std::vector<Run> stack;\n    stack.reserve(w);\n\
+    \    BinaryGridRectangleStats ans;\n    for (std::size_t i = 0; i < cells.size();\
+    \ ++i) {\n        if (cells[i].size() != w) throw std::invalid_argument(\"ragged\
+    \ binary grid\");\n        stack.clear();\n        U endings = 0;\n        for\
+    \ (std::size_t j = 0; j < w; ++j) {\n            const U h = heights[j] = cells[i][j]\
+    \ ? heights[j] + 1 : 0;\n            U width = 1;\n            while (!stack.empty()\
+    \ && stack.back().height >= h) {\n                auto [old_height, old_width]\
+    \ = stack.back();\n                stack.pop_back();\n                endings\
+    \ -= old_height * old_width;\n                width += old_width;\n          \
+    \  }\n            if (h && width > (max-endings)/h)\n                throw std::overflow_error(\"\
+    binary grid rectangle count overflow\");\n            endings += h*width;\n  \
+    \          if (ans.count > max-endings)\n                throw std::overflow_error(\"\
+    binary grid rectangle count overflow\");\n            ans.count += endings;\n\
+    \            stack.push_back({h, width});\n        }\n        auto r = largest_histogram_rectangle(heights);\n\
     \        if (r.area > ans.max_area) {\n            ans.max_area = r.area;\n  \
     \          ans.top = i+1-r.height;\n            ans.bottom = i+1;\n          \
     \  ans.left = r.left;\n            ans.right = r.right;\n        }\n    }\n  \
@@ -99,7 +102,7 @@ data:
   path: daily/geometry/BinaryGridRectangles.hpp
   requiredBy:
   - tests/daily_grid_and_lattice.cpp
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/BinaryGridRectangles.hpp

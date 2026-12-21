@@ -11,7 +11,7 @@ data:
     path: daily/math/MonotoneCubicSpline.hpp
     title: "\u5358\u8ABF\u6027\u3092\u4FDD\u3064\u533A\u5206\u4E09\u6B21\u88DC\u9593\
       \ (PCHIP)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/RencontresNumbers.hpp
     title: "\u5B8C\u5168\u9806\u5217\u3068\u4E0D\u52D5\u70B9\u306E\u500B\u6570"
   _extendedRequiredBy: []
@@ -21,23 +21,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/LeastSquaresQR.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct LeastSquaresResult {\n    std::vector<long double> x;\n    std::size_t\
-    \ rank;\n    long double residual_norm;\n};\n\n// Pivoted Householder QR. In rank-deficient\
-    \ problems, free pivot coordinates are set to zero.\ninline LeastSquaresResult\
-    \ least_squares_qr(\n    std::vector<std::vector<long double>> a, std::vector<long\
-    \ double> b,\n    long double relative_tolerance = 64 * std::numeric_limits<long\
-    \ double>::epsilon()) {\n    const auto m = a.size(), n = m ? a[0].size() : 0;\n\
-    \    if (b.size() != m || !(relative_tolerance >= 0 && relative_tolerance < 1))\n\
-    \        throw std::invalid_argument(\"invalid least-squares data\");\n    long\
-    \ double scale = 0, rhs_scale = 0;\n    for (const auto& row : a) {\n        if\
-    \ (row.size() != n) throw std::invalid_argument(\"ragged matrix\");\n        for\
-    \ (const auto x : row) {\n            if (!std::isfinite(x)) throw std::invalid_argument(\"\
-    nonfinite matrix\");\n            scale = std::max(scale, std::abs(x));\n    \
-    \    }\n    }\n    for (const auto x : b) {\n        if (!std::isfinite(x)) throw\
-    \ std::invalid_argument(\"nonfinite rhs\");\n        rhs_scale = std::max(rhs_scale,\
+  bundledCode: "#line 2 \"daily/linear-algebra/LeastSquaresQR.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LeastSquaresQR.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct LeastSquaresResult {\n    std::vector<long double>\
+    \ x;\n    std::size_t rank;\n    long double residual_norm;\n};\n\n// Pivoted\
+    \ Householder QR. In rank-deficient problems, free pivot coordinates are set to\
+    \ zero.\ninline LeastSquaresResult least_squares_qr(\n    std::vector<std::vector<long\
+    \ double>> a, std::vector<long double> b,\n    long double relative_tolerance\
+    \ = 64 * std::numeric_limits<long double>::epsilon()) {\n    const auto m = a.size(),\
+    \ n = m ? a[0].size() : 0;\n    if (b.size() != m || !(relative_tolerance >= 0\
+    \ && relative_tolerance < 1))\n        throw std::invalid_argument(\"invalid least-squares\
+    \ data\");\n    long double scale = 0, rhs_scale = 0;\n    for (const auto& row\
+    \ : a) {\n        if (row.size() != n) throw std::invalid_argument(\"ragged matrix\"\
+    );\n        for (const auto x : row) {\n            if (!std::isfinite(x)) throw\
+    \ std::invalid_argument(\"nonfinite matrix\");\n            scale = std::max(scale,\
+    \ std::abs(x));\n        }\n    }\n    for (const auto x : b) {\n        if (!std::isfinite(x))\
+    \ throw std::invalid_argument(\"nonfinite rhs\");\n        rhs_scale = std::max(rhs_scale,\
     \ std::abs(x));\n    }\n    if (scale != 0) for (auto& row : a) for (auto& x :\
     \ row) x /= scale;\n    if (rhs_scale != 0) for (auto& x : b) x /= rhs_scale;\n\
     \    std::vector<std::size_t> p(n);\n    std::iota(p.begin(), p.end(), std::size_t{0});\n\
@@ -69,19 +69,20 @@ data:
     \   for (auto i = r; i < m; ++i) residual = std::hypot(residual, b[i]);\n    residual\
     \ *= rhs_scale;\n    if (!std::isfinite(residual)) throw std::overflow_error(\"\
     least-squares residual overflows\");\n    return {std::move(x), r, residual};\n\
-    }\n}  // namespace eez::daily\n#line 9 \"daily/math/AdaptiveSimpson.hpp\"\n\n\
-    namespace eez::daily {\nstruct AdaptiveSimpsonResult {\n    long double value,\
-    \ estimated_error;\n    std::size_t evaluations;\n    bool converged;\n};\n\n\
-    // Local Richardson difference is an estimator, not a certified error bound.\n\
-    template<class F>\nAdaptiveSimpsonResult adaptive_simpson(\n    F&& f, long double\
-    \ l, long double r, long double absolute_tolerance,\n    std::size_t max_evaluations\
-    \ = 100001, unsigned max_depth = 40) {\n    if (!std::isfinite(l) || !std::isfinite(r)\
-    \ || !std::isfinite(absolute_tolerance)\n        || absolute_tolerance <= 0 ||\
-    \ max_evaluations < 3)\n        throw std::invalid_argument(\"invalid adaptive\
-    \ Simpson data\");\n    if (l == r) return {0, 0, 0, true};\n    const auto sign\
-    \ = l < r ? 1 : -1;\n    if (sign < 0) std::swap(l, r);\n    const auto midpoint\
-    \ = std::midpoint(l, r);\n    const auto eval = [&f](long double x) {\n      \
-    \  const long double y = f(x);\n        if (!std::isfinite(y)) throw std::domain_error(\"\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/AdaptiveSimpson.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/AdaptiveSimpson.hpp.html\n#line\
+    \ 10 \"daily/math/AdaptiveSimpson.hpp\"\n\nnamespace eez::daily {\nstruct AdaptiveSimpsonResult\
+    \ {\n    long double value, estimated_error;\n    std::size_t evaluations;\n \
+    \   bool converged;\n};\n\n// Local Richardson difference is an estimator, not\
+    \ a certified error bound.\ntemplate<class F>\nAdaptiveSimpsonResult adaptive_simpson(\n\
+    \    F&& f, long double l, long double r, long double absolute_tolerance,\n  \
+    \  std::size_t max_evaluations = 100001, unsigned max_depth = 40) {\n    if (!std::isfinite(l)\
+    \ || !std::isfinite(r) || !std::isfinite(absolute_tolerance)\n        || absolute_tolerance\
+    \ <= 0 || max_evaluations < 3)\n        throw std::invalid_argument(\"invalid\
+    \ adaptive Simpson data\");\n    if (l == r) return {0, 0, 0, true};\n    const\
+    \ auto sign = l < r ? 1 : -1;\n    if (sign < 0) std::swap(l, r);\n    const auto\
+    \ midpoint = std::midpoint(l, r);\n    const auto eval = [&f](long double x) {\n\
+    \        const long double y = f(x);\n        if (!std::isfinite(y)) throw std::domain_error(\"\
     nonfinite integrand sample\");\n        return y;\n    };\n    const auto panel\
     \ = [](long double a, long double b, long double fa,\n                       \
     \   long double fm, long double fb) {\n        const auto value = (b - a) * (fa\
@@ -110,24 +111,26 @@ data:
     \ + 1});\n            stack.push_back({a, x, m, fa, fx, mid, left, tol / 2, depth\
     \ + 1});\n        }\n    }\n    if (!std::isfinite(result.value)) throw std::overflow_error(\"\
     Simpson result overflows\");\n    result.value *= sign;\n    return result;\n\
-    }\n}  // namespace eez::daily\n#line 8 \"daily/math/MonotoneCubicSpline.hpp\"\n\
-    \nnamespace eez::daily {\nclass MonotoneCubicSpline {\n    std::vector<long double>\
-    \ x_, y_, d_;\n\n    static bool same_sign(long double a, long double b) {\n \
-    \       return a != 0 && b != 0 && std::signbit(a) == std::signbit(b);\n    }\n\
-    \n    static long double endpoint(long double a, long double b, long double h,\
-    \ long double k) {\n        if (a == 0) return 0;\n        const auto scale =\
-    \ std::max(h, k);\n        const auto w = (h / scale) / (h / scale + k / scale);\n\
-    \        const auto d = a + w * a - w * b;\n        if (!same_sign(a, d)) return\
-    \ 0;\n        if (!same_sign(a, b) && std::abs(d) / 3 > std::abs(a)) return 3\
-    \ * a;\n        return d;\n    }\n\n    std::size_t interval(long double x) const\
-    \ {\n        if (!std::isfinite(x) || x < x_.front() || x > x_.back())\n     \
-    \       throw std::out_of_range(\"spline argument outside knots\");\n        return\
-    \ x == x_.back() ? x_.size() - 2\n            : std::upper_bound(x_.begin(), x_.end(),\
-    \ x) - x_.begin() - 1;\n    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long\
-    \ double> x, std::vector<long double> y)\n        : x_(std::move(x)), y_(std::move(y)),\
-    \ d_(x_.size()) {\n        const auto n = x_.size();\n        if (n < 2 || n !=\
-    \ y_.size()) throw std::invalid_argument(\"invalid spline knots\");\n        for\
-    \ (std::size_t i = 0; i < n; ++i)\n            if (!std::isfinite(x_[i]) || !std::isfinite(y_[i])\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/MonotoneCubicSpline.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/MonotoneCubicSpline.hpp.html\n\
+    #line 9 \"daily/math/MonotoneCubicSpline.hpp\"\n\nnamespace eez::daily {\nclass\
+    \ MonotoneCubicSpline {\n    std::vector<long double> x_, y_, d_;\n\n    static\
+    \ bool same_sign(long double a, long double b) {\n        return a != 0 && b !=\
+    \ 0 && std::signbit(a) == std::signbit(b);\n    }\n\n    static long double endpoint(long\
+    \ double a, long double b, long double h, long double k) {\n        if (a == 0)\
+    \ return 0;\n        const auto scale = std::max(h, k);\n        const auto w\
+    \ = (h / scale) / (h / scale + k / scale);\n        const auto d = a + w * a -\
+    \ w * b;\n        if (!same_sign(a, d)) return 0;\n        if (!same_sign(a, b)\
+    \ && std::abs(d) / 3 > std::abs(a)) return 3 * a;\n        return d;\n    }\n\n\
+    \    std::size_t interval(long double x) const {\n        if (!std::isfinite(x)\
+    \ || x < x_.front() || x > x_.back())\n            throw std::out_of_range(\"\
+    spline argument outside knots\");\n        return x == x_.back() ? x_.size() -\
+    \ 2\n            : std::upper_bound(x_.begin(), x_.end(), x) - x_.begin() - 1;\n\
+    \    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long double> x, std::vector<long\
+    \ double> y)\n        : x_(std::move(x)), y_(std::move(y)), d_(x_.size()) {\n\
+    \        const auto n = x_.size();\n        if (n < 2 || n != y_.size()) throw\
+    \ std::invalid_argument(\"invalid spline knots\");\n        for (std::size_t i\
+    \ = 0; i < n; ++i)\n            if (!std::isfinite(x_[i]) || !std::isfinite(y_[i])\
     \ || (i && x_[i] <= x_[i - 1]))\n                throw std::invalid_argument(\"\
     invalid spline knots\");\n        std::vector<long double> h(n - 1), s(n - 1);\n\
     \        for (std::size_t i = 0; i + 1 < n; ++i) {\n            h[i] = x_[i +\
@@ -159,31 +162,33 @@ data:
     \ auto result = d_[i]*(1-t)*(1-t) + d_[i+1]*t*t\n                          + (s\
     \ - d_[i]/3 - d_[i+1]/3) * (6*t*(1-t));\n        if (!std::isfinite(result)) throw\
     \ std::overflow_error(\"spline derivative overflows\");\n        return result;\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 6 \"daily/math/RencontresNumbers.hpp\"\
-    \n\nnamespace eez::daily {\n// T only needs addition, multiplication and a constructor\
-    \ from size_t.\ntemplate<class T>\nstd::vector<T> derangement_numbers(std::size_t\
-    \ n) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
-    derangement table too large\");\n    std::vector<T> d(n + 1, T{0});\n    d[0]\
-    \ = T{1};\n    for (std::size_t i = 2; i <= n; ++i)\n        d[i] = static_cast<T>(i\
-    \ - 1) * (d[i - 1] + d[i - 2]);\n    return d;\n}\n\n// Pascal update in one row;\
-    \ works without factorial division over arbitrary rings.\ntemplate<class T>\n\
-    std::vector<T> rencontres_numbers(std::size_t n) {\n    const auto d = derangement_numbers<T>(n);\n\
-    \    std::vector<T> ans(n + 1, T{0});\n    ans[0] = T{1};\n    for (std::size_t\
-    \ i = 1; i <= n; ++i)\n        for (auto j = i; j != 0; --j) ans[j] = ans[j] +\
-    \ ans[j - 1];\n    for (std::size_t k = 0; k <= n; ++k) ans[k] = ans[k] * d[n\
-    \ - k];\n    return ans;\n}\n}  // namespace eez::daily\n#line 6 \"tests/daily_numeric_and_rencontres.cpp\"\
-    \n#include <cassert>\n#line 9 \"tests/daily_numeric_and_rencontres.cpp\"\n#include\
-    \ <random>\n#line 11 \"tests/daily_numeric_and_rencontres.cpp\"\n\nusing namespace\
-    \ eez::daily;\n\nint main() {\n    std::mt19937 rng(1783);\n    for (int test=0;\
-    \ test<1000; ++test) {\n        const auto m = 4 + rng()%15, n = 1 + rng()%4;\n\
-    \        std::vector<std::vector<long double>> a(m, std::vector<long double>(n));\n\
-    \        std::vector<long double> b(m);\n        for (auto& row : a) for (auto&\
-    \ x : row) x = static_cast<int>(rng()%101)-50;\n        for (auto& x : b) x =\
-    \ static_cast<int>(rng()%21)-10;\n        const auto sol = least_squares_qr(a,\
-    \ b);\n        assert(sol.rank == n);\n        std::vector<long double> residual(m);\n\
-    \        for (std::size_t i=0; i<m; ++i)\n            residual[i] = std::inner_product(a[i].begin(),\
-    \ a[i].end(), sol.x.begin(), -b[i]);\n        const auto norm = std::sqrt(std::inner_product(residual.begin(),\
-    \ residual.end(), residual.begin(), 0.0L));\n        assert(std::abs(norm-sol.residual_norm)<1e-10L);\n\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/RencontresNumbers.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/RencontresNumbers.hpp.html\n\
+    #line 7 \"daily/math/RencontresNumbers.hpp\"\n\nnamespace eez::daily {\n// T only\
+    \ needs addition, multiplication and a constructor from size_t.\ntemplate<class\
+    \ T>\nstd::vector<T> derangement_numbers(std::size_t n) {\n    if (n == std::numeric_limits<std::size_t>::max())\n\
+    \        throw std::length_error(\"derangement table too large\");\n    std::vector<T>\
+    \ d(n + 1, T{0});\n    d[0] = T{1};\n    for (std::size_t i = 2; i <= n; ++i)\n\
+    \        d[i] = static_cast<T>(i - 1) * (d[i - 1] + d[i - 2]);\n    return d;\n\
+    }\n\n// Pascal update in one row; works without factorial division over arbitrary\
+    \ rings.\ntemplate<class T>\nstd::vector<T> rencontres_numbers(std::size_t n)\
+    \ {\n    const auto d = derangement_numbers<T>(n);\n    std::vector<T> ans(n +\
+    \ 1, T{0});\n    ans[0] = T{1};\n    for (std::size_t i = 1; i <= n; ++i)\n  \
+    \      for (auto j = i; j != 0; --j) ans[j] = ans[j] + ans[j - 1];\n    for (std::size_t\
+    \ k = 0; k <= n; ++k) ans[k] = ans[k] * d[n - k];\n    return ans;\n}\n}  // namespace\
+    \ eez::daily\n#line 6 \"tests/daily_numeric_and_rencontres.cpp\"\n#include <cassert>\n\
+    #line 9 \"tests/daily_numeric_and_rencontres.cpp\"\n#include <random>\n#line 11\
+    \ \"tests/daily_numeric_and_rencontres.cpp\"\n\nusing namespace eez::daily;\n\n\
+    int main() {\n    std::mt19937 rng(1783);\n    for (int test=0; test<1000; ++test)\
+    \ {\n        const auto m = 4 + rng()%15, n = 1 + rng()%4;\n        std::vector<std::vector<long\
+    \ double>> a(m, std::vector<long double>(n));\n        std::vector<long double>\
+    \ b(m);\n        for (auto& row : a) for (auto& x : row) x = static_cast<int>(rng()%101)-50;\n\
+    \        for (auto& x : b) x = static_cast<int>(rng()%21)-10;\n        const auto\
+    \ sol = least_squares_qr(a, b);\n        assert(sol.rank == n);\n        std::vector<long\
+    \ double> residual(m);\n        for (std::size_t i=0; i<m; ++i)\n            residual[i]\
+    \ = std::inner_product(a[i].begin(), a[i].end(), sol.x.begin(), -b[i]);\n    \
+    \    const auto norm = std::sqrt(std::inner_product(residual.begin(), residual.end(),\
+    \ residual.begin(), 0.0L));\n        assert(std::abs(norm-sol.residual_norm)<1e-10L);\n\
     \        for (std::size_t j=0; j<n; ++j) {\n            long double dot=0;\n \
     \           for (std::size_t i=0; i<m; ++i) dot+=a[i][j]*residual[i];\n      \
     \      assert(std::abs(dot)<1e-9L);\n        }\n    }\n    const auto dep = least_squares_qr({\
@@ -290,7 +295,7 @@ data:
   isVerificationFile: false
   path: tests/daily_numeric_and_rencontres.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_numeric_and_rencontres.cpp

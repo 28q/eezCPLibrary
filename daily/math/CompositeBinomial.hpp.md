@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -10,27 +10,30 @@ data:
     path: tests/composite_binomial.cpp
     title: tests/composite_binomial.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
     title: verify/verify-yosupo-math/binomial_coefficient.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/CompositeBinomial.hpp\"\n// Reusable binomial\
-    \ coefficient plan for an arbitrary positive modulus.\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 8\
-    \ \"daily/math/Factor64.hpp\"\n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\
-    \n\nnamespace eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\n\
-    inline constexpr std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,\
-    \ 37};\ninline constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U\
-    \ a, U b, U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U\
-    \ pow(U a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n\
-    \        if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U&\
-    \ s) {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/CompositeBinomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/CompositeBinomial.hpp
+  bundledCode: "#line 2 \"daily/math/CompositeBinomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/CompositeBinomial.hpp.html\n\
+    // Reusable binomial coefficient plan for an arbitrary positive modulus.\n\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n#line 4 \"\
+    daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 8 \"daily/math/Factor64.hpp\"\
+    \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
+    \ std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\ninline\
+    \ constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a, U b,\
+    \ U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U a,\
+    \ U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n      \
+    \  if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s) {\n\
+    \    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
     }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
     \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
@@ -72,7 +75,7 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 11 \"daily/math/CompositeBinomial.hpp\"\
+    \    return result;\n}\n} // namespace eez::daily\n#line 12 \"daily/math/CompositeBinomial.hpp\"\
     \n\nnamespace eez::daily {\n\nclass CompositeBinomial {\npublic:\n    using Word\
     \ = std::uint64_t;\n\n    explicit CompositeBinomial(Word modulus, std::size_t\
     \ table_budget = 1'000'000,\n                               Word fallback_limit\
@@ -130,49 +133,50 @@ data:
     \ / c.q) & 1) result = mul(result, c.unit.back(), c.q);\n            result =\
     \ mul(result, table[n % c.q], c.q);\n            n /= c.p;\n        }\n      \
     \  return result;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// Reusable binomial coefficient plan for an arbitrary positive\
-    \ modulus.\n\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n#include \"Factor64.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass CompositeBinomial {\npublic:\n    using Word\
-    \ = std::uint64_t;\n\n    explicit CompositeBinomial(Word modulus, std::size_t\
-    \ table_budget = 1'000'000,\n                               Word fallback_limit\
-    \ = 100'000)\n        : modulus_(modulus), fallback_limit_(fallback_limit) {\n\
-    \        if (modulus == 0) throw std::invalid_argument(\"zero binomial modulus\"\
-    );\n        const auto primes = factorize_64(modulus);\n        for (std::size_t\
-    \ i = 0; i < primes.size();) {\n            const Word p = primes[i];\n      \
-    \      Word q = 1;\n            unsigned e = 0;\n            do {\n          \
-    \      q *= p; // Always divides modulus.\n                ++e;\n            }\
-    \ while (++i < primes.size() && primes[i] == p);\n            const Word other\
-    \ = modulus / q;\n            // The CRT multiplier is 1 modulo q and 0 modulo\
-    \ every other part.\n            Part part{p, q, other * power(other % q, q -\
-    \ q/p - 1, q), e, {}, {}};\n            if (q <= table_budget && q <= part.unit.max_size())\
-    \ {\n                table_budget -= std::size_t(q);\n                part.unit.assign(std::size_t(q),\
-    \ 1);\n                part.inverse_unit.assign(std::size_t(q), 1);\n        \
-    \        for (Word j = 1; j < q; ++j)\n                    part.unit[j] = j %\
-    \ p == 0 ? part.unit[j-1] : mul(part.unit[j-1], j, q);\n                // All\
-    \ units pair with their inverses, except the self-inverses.\n                part.inverse_unit.back()\
-    \ = part.unit.back();\n                for (Word j = q - 1; j != 0; --j)\n   \
-    \                 part.inverse_unit[j-1] = j % p == 0\n                      \
-    \  ? part.inverse_unit[j] : mul(part.inverse_unit[j], j, q);\n            }\n\
-    \            parts_.push_back(std::move(part));\n        }\n    }\n\n    [[nodiscard]]\
-    \ Word modulus() const { return modulus_; }\n\n    [[nodiscard]] Word choose(Word\
-    \ n, Word k) const {\n        if (k > n || modulus_ == 1) return 0;\n        k\
-    \ = std::min(k, n - k);\n        if (k == 0) return 1;\n        Word answer =\
-    \ 0;\n        for (const auto& c : parts_) {\n            // The p-adic exponent\
-    \ is nonnegative, independently of the unit part.\n            const Word exponent\
-    \ = valuation(n, c.p)\n                - valuation(k, c.p) - valuation(n-k, c.p);\n\
-    \            if (exponent >= c.e) continue;\n            Word unit;\n        \
-    \    if (!c.unit.empty()) {\n                unit = stripped(n, c, c.unit);\n\
-    \                unit = mul(unit, stripped(k, c, c.inverse_unit), c.q);\n    \
-    \            unit = mul(unit, stripped(n-k, c, c.inverse_unit), c.q);\n      \
-    \      } else {\n                if (k > fallback_limit_)\n                  \
-    \  throw std::length_error(\"binomial fallback step limit exceeded\");\n     \
-    \           Word numerator = 1, denominator = 1;\n                for (Word i\
-    \ = 1; i <= k; ++i) {\n                    Word a = n-k+i, b = i;\n          \
-    \          while (a % c.p == 0) a /= c.p;\n                    while (b % c.p\
-    \ == 0) b /= c.p;\n                    numerator = mul(numerator, a, c.q);\n \
-    \                   denominator = mul(denominator, b, c.q);\n                }\n\
-    \                unit = mul(numerator, power(denominator, c.q-c.q/c.p-1, c.q),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/CompositeBinomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/CompositeBinomial.hpp.html\n\
+    // Reusable binomial coefficient plan for an arbitrary positive modulus.\n\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#include \"Factor64.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass CompositeBinomial {\npublic:\n    using Word = std::uint64_t;\n\
+    \n    explicit CompositeBinomial(Word modulus, std::size_t table_budget = 1'000'000,\n\
+    \                               Word fallback_limit = 100'000)\n        : modulus_(modulus),\
+    \ fallback_limit_(fallback_limit) {\n        if (modulus == 0) throw std::invalid_argument(\"\
+    zero binomial modulus\");\n        const auto primes = factorize_64(modulus);\n\
+    \        for (std::size_t i = 0; i < primes.size();) {\n            const Word\
+    \ p = primes[i];\n            Word q = 1;\n            unsigned e = 0;\n     \
+    \       do {\n                q *= p; // Always divides modulus.\n           \
+    \     ++e;\n            } while (++i < primes.size() && primes[i] == p);\n   \
+    \         const Word other = modulus / q;\n            // The CRT multiplier is\
+    \ 1 modulo q and 0 modulo every other part.\n            Part part{p, q, other\
+    \ * power(other % q, q - q/p - 1, q), e, {}, {}};\n            if (q <= table_budget\
+    \ && q <= part.unit.max_size()) {\n                table_budget -= std::size_t(q);\n\
+    \                part.unit.assign(std::size_t(q), 1);\n                part.inverse_unit.assign(std::size_t(q),\
+    \ 1);\n                for (Word j = 1; j < q; ++j)\n                    part.unit[j]\
+    \ = j % p == 0 ? part.unit[j-1] : mul(part.unit[j-1], j, q);\n               \
+    \ // All units pair with their inverses, except the self-inverses.\n         \
+    \       part.inverse_unit.back() = part.unit.back();\n                for (Word\
+    \ j = q - 1; j != 0; --j)\n                    part.inverse_unit[j-1] = j % p\
+    \ == 0\n                        ? part.inverse_unit[j] : mul(part.inverse_unit[j],\
+    \ j, q);\n            }\n            parts_.push_back(std::move(part));\n    \
+    \    }\n    }\n\n    [[nodiscard]] Word modulus() const { return modulus_; }\n\
+    \n    [[nodiscard]] Word choose(Word n, Word k) const {\n        if (k > n ||\
+    \ modulus_ == 1) return 0;\n        k = std::min(k, n - k);\n        if (k ==\
+    \ 0) return 1;\n        Word answer = 0;\n        for (const auto& c : parts_)\
+    \ {\n            // The p-adic exponent is nonnegative, independently of the unit\
+    \ part.\n            const Word exponent = valuation(n, c.p)\n               \
+    \ - valuation(k, c.p) - valuation(n-k, c.p);\n            if (exponent >= c.e)\
+    \ continue;\n            Word unit;\n            if (!c.unit.empty()) {\n    \
+    \            unit = stripped(n, c, c.unit);\n                unit = mul(unit,\
+    \ stripped(k, c, c.inverse_unit), c.q);\n                unit = mul(unit, stripped(n-k,\
+    \ c, c.inverse_unit), c.q);\n            } else {\n                if (k > fallback_limit_)\n\
+    \                    throw std::length_error(\"binomial fallback step limit exceeded\"\
+    );\n                Word numerator = 1, denominator = 1;\n                for\
+    \ (Word i = 1; i <= k; ++i) {\n                    Word a = n-k+i, b = i;\n  \
+    \                  while (a % c.p == 0) a /= c.p;\n                    while (b\
+    \ % c.p == 0) b /= c.p;\n                    numerator = mul(numerator, a, c.q);\n\
+    \                    denominator = mul(denominator, b, c.q);\n               \
+    \ }\n                unit = mul(numerator, power(denominator, c.q-c.q/c.p-1, c.q),\
     \ c.q);\n            }\n            const Word residue = mul(unit, power(c.p,\
     \ exponent, c.q), c.q);\n            answer = Word((Wide(answer) + mul(residue,\
     \ c.crt, modulus_)) % modulus_);\n        }\n        return answer;\n    }\n\n\
@@ -196,8 +200,8 @@ data:
   path: daily/math/CompositeBinomial.hpp
   requiredBy:
   - tests/composite_binomial.cpp
-  timestamp: '2026-12-16 03:17:48+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/binomial_coefficient.test.cpp
 documentation_of: daily/math/CompositeBinomial.hpp

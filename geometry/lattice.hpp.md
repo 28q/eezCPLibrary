@@ -13,14 +13,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"geometry/lattice.hpp\"\n// Compatibility include. New code\
-    \ should include \"fast/geometry/lattice.hpp\" directly.\n#line 2 \"fast/geometry/lattice.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n// C++20, GCC/Clang.\
-    \ All entry points are in namespace lattice.\n// Totals on [l,r): floor_sum(l,r,a,b,m),\
-    \ floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m),\
-    \ convex_floor_sum.\n// Closed box: count_points(region,box), sum_points(region,box),\
-    \ contains.\n// Example: auto x=X(), y=Y(); auto region=(y<=sqrt_expr(2)*x)&&(x>0);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/geometry/lattice.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/geometry/lattice.hpp
+  bundledCode: "#line 2 \"geometry/lattice.hpp\"\n// https://28q.github.io/eezCPLibrary/geometry/lattice.hpp.html\n\
+    // Compatibility include. New code should include \"fast/geometry/lattice.hpp\"\
+    \ directly.\n#line 2 \"fast/geometry/lattice.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html\n\
+    // C++20, GCC/Clang. All entry points are in namespace lattice.\n// Totals on\
+    \ [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D),\
+    \ quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.\n// Closed box: count_points(region,box),\
+    \ sum_points(region,box), contains.\n// Example: auto x=X(), y=Y(); auto region=(y<=sqrt_expr(2)*x)&&(x>0);\n\
     // See docs/geometry/lattice.md for the API, exactness and numeric limits.\n#include\
     \ <algorithm>\n#include <array>\n#include <climits>\n#include <ostream>\n#include\
     \ <cstdint>\n#include <compare>\n#include <limits>\n#include <numeric>\n#include\
@@ -634,9 +636,11 @@ data:
     \ 0;\n    b.check();\n    detail::Linear lin(b);\n    if(!lin.compile(detail::Program(f,b))\
     \ || !lin.units || lin.complement)\n        throw std::invalid_argument(\"expected\
     \ intersection of half-planes\");\n    return lin.solve<false>().count;\n}\n}\n\
-    using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n#line 4\
+    using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n#line 5\
     \ \"geometry/lattice.hpp\"\n"
-  code: '#pragma once
+  code: '#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/geometry/lattice.hpp
+
+    // https://28q.github.io/eezCPLibrary/geometry/lattice.hpp.html
 
     // Compatibility include. New code should include "fast/geometry/lattice.hpp"
     directly.
@@ -650,7 +654,7 @@ data:
   path: geometry/lattice.hpp
   requiredBy:
   - tests/lattice.cpp
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: geometry/lattice.hpp

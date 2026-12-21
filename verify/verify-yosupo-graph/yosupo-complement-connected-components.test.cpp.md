@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ComplementGraph.hpp
     title: "\u88DC\u30B0\u30E9\u30D5\u306E BFS\u30FB\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/connected_components_of_complement_graph
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/connected_components_of_complement_graph
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/connected_components_of_complement_graph\"\
-    \n#line 2 \"daily/graph/ComplementGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/graph/ComplementGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ComplementGraph.hpp.html\n\
     #include <cstddef>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The input\
     \ describes the original graph, not its potentially dense complement.\nclass ComplementGraph\
@@ -72,8 +72,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:27:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
 layout: document

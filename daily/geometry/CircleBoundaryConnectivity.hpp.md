@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -17,10 +17,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/CircleBoundaryConnectivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleBoundaryConnectivity.hpp
+  bundledCode: "#line 2 \"daily/geometry/CircleBoundaryConnectivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleBoundaryConnectivity.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -43,7 +46,8 @@ data:
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
     namespace eez::daily { using ::UnionFind; }\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#line 6 \"daily/geometry/IntegerGeometry.hpp\"\
     \n\nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\n\
     struct IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -63,9 +67,9 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 8 \"daily/geometry/CircleBoundaryConnectivity.hpp\"\
+    \n} // namespace eez::daily\n#line 9 \"daily/geometry/CircleBoundaryConnectivity.hpp\"\
     \n#include <numeric>\n#include <optional>\n#include <set>\n#include <span>\n#line\
-    \ 15 \"daily/geometry/CircleBoundaryConnectivity.hpp\"\n\nnamespace eez::daily\
+    \ 16 \"daily/geometry/CircleBoundaryConnectivity.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct IntegerBoundaryCircle { IntPoint center; std::uint32_t radius; };\n\
     \nclass CircleBoundaryConnectivity {\npublic:\n    explicit CircleBoundaryConnectivity(std::span<const\
     \ IntegerBoundaryCircle> circles) {\n        const Id n=circles.size();\n    \
@@ -119,7 +123,9 @@ data:
     \ U d=squared_distance(a.center,b.center);\n        const U lo=std::max(a.radius,b.radius)-std::min(a.radius,b.radius),hi=U(a.radius)+b.radius;\n\
     \        return lo*lo<=d && (hi>std::numeric_limits<std::uint32_t>::max() || d<=hi*hi);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include \"IntegerGeometry.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleBoundaryConnectivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/CircleBoundaryConnectivity.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include \"IntegerGeometry.hpp\"\
     \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <numeric>\n#include <optional>\n#include <set>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
@@ -183,7 +189,7 @@ data:
   path: daily/geometry/CircleBoundaryConnectivity.hpp
   requiredBy:
   - tests/daily_circle_boundary_connectivity.cpp
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/CircleBoundaryConnectivity.hpp
@@ -219,7 +225,7 @@ int main() {
 
 円の $x$ 方向の射影が重なる組だけを調べる。円周の交差は距離の二乗と半径の和・差の二乗で判定し、Union-Find で採用した辺だけを保存する。
 
-円の個数 $N$、射影が重なる組数 $K$ に対して構築時間 $O(N\log(N+1)+K\alpha(N))$、領域 $O(N)$。
+円の個数 $N$、射影が重なる組数 $K$ に対して構築時間 $O(N\log N+K\alpha(N))$、領域 $O(N)$。
 円番号での判定は $O(1)$、点の円周特定は $O(N)$、経路の復元は出力長に比例する。
 
 ## 検証問題

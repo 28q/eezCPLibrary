@@ -6,20 +6,22 @@ data:
     path: tests/cyclic_blocks.cpp
     title: tests/cyclic_blocks.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/CyclicBlocks.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n// Deterministic decomposition over\
-    \ an exact field. No factorization and\n// no assumption that the matrix is cyclic\
-    \ or that the field is large.\ntemplate<class F>\nclass CyclicBlocks {\npublic:\n\
-    \    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/CyclicBlocks.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/CyclicBlocks.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Deterministic\
+    \ decomposition over an exact field. No factorization and\n// no assumption that\
+    \ the matrix is cyclic or that the field is large.\ntemplate<class F>\nclass CyclicBlocks\
+    \ {\npublic:\n    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
     \nprivate:\n    int n_ = 0;\n    Matrix s_, inv_, blocks_;\n    Vector minimum_{F(1)};\n\
     \n    static Vector zero(int n) { return Vector(n,F(0)); }\n    static Matrix\
     \ zeros(int n,int m) { return Matrix(n,zero(m)); }\n    static Matrix identity(int\
@@ -146,22 +148,23 @@ data:
     \             F last=x.back();\n                for (int i=d-1;i>0;--i) x[i]=x[i-1]-last*f[i];\n\
     \                x[0]=F(0)-last*f[0];\n            }\n            pos+=d;\n  \
     \      }\n        return product(s_,a);\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n// Deterministic decomposition over an exact field. No factorization and\n\
-    // no assumption that the matrix is cyclic or that the field is large.\ntemplate<class\
-    \ F>\nclass CyclicBlocks {\npublic:\n    using Vector = std::vector<F>;\n    using\
-    \ Matrix = std::vector<Vector>;\n\nprivate:\n    int n_ = 0;\n    Matrix s_, inv_,\
-    \ blocks_;\n    Vector minimum_{F(1)};\n\n    static Vector zero(int n) { return\
-    \ Vector(n,F(0)); }\n    static Matrix zeros(int n,int m) { return Matrix(n,zero(m));\
-    \ }\n    static Matrix identity(int n) {\n        Matrix a = zeros(n,n);\n   \
-    \     for (int i=0; i<n; ++i) a[i][i]=F(1);\n        return a;\n    }\n    static\
-    \ void axpy(Vector& v, const Vector& a, F c) {\n        if (c == F(0)) return;\n\
-    \        for (std::size_t i=0; i<a.size(); ++i) v[i]=v[i]+c*a[i];\n    }\n   \
-    \ static Vector times(const Matrix& a, const Vector& v) {\n        Vector y =\
-    \ zero(int(a.size()));\n        for (std::size_t i=0; i<a.size(); ++i)\n     \
-    \       for (std::size_t j=0; j<v.size(); ++j) y[i]=y[i]+a[i][j]*v[j];\n     \
-    \   return y;\n    }\n    static Matrix product(const Matrix& a, const Matrix&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/CyclicBlocks.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Deterministic\
+    \ decomposition over an exact field. No factorization and\n// no assumption that\
+    \ the matrix is cyclic or that the field is large.\ntemplate<class F>\nclass CyclicBlocks\
+    \ {\npublic:\n    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
+    \nprivate:\n    int n_ = 0;\n    Matrix s_, inv_, blocks_;\n    Vector minimum_{F(1)};\n\
+    \n    static Vector zero(int n) { return Vector(n,F(0)); }\n    static Matrix\
+    \ zeros(int n,int m) { return Matrix(n,zero(m)); }\n    static Matrix identity(int\
+    \ n) {\n        Matrix a = zeros(n,n);\n        for (int i=0; i<n; ++i) a[i][i]=F(1);\n\
+    \        return a;\n    }\n    static void axpy(Vector& v, const Vector& a, F\
+    \ c) {\n        if (c == F(0)) return;\n        for (std::size_t i=0; i<a.size();\
+    \ ++i) v[i]=v[i]+c*a[i];\n    }\n    static Vector times(const Matrix& a, const\
+    \ Vector& v) {\n        Vector y = zero(int(a.size()));\n        for (std::size_t\
+    \ i=0; i<a.size(); ++i)\n            for (std::size_t j=0; j<v.size(); ++j) y[i]=y[i]+a[i][j]*v[j];\n\
+    \        return y;\n    }\n    static Matrix product(const Matrix& a, const Matrix&\
     \ b) {\n        if (a.empty()) return {};\n        Matrix c = zeros(int(a.size()),int(b[0].size()));\n\
     \        for (std::size_t i=0; i<a.size(); ++i)\n            for (std::size_t\
     \ j=0; j<b.size(); ++j) axpy(c[i],b[j],a[i][j]);\n        return c;\n    }\n \
@@ -283,8 +286,8 @@ data:
   path: fast/linear-algebra/CyclicBlocks.hpp
   requiredBy:
   - tests/cyclic_blocks.cpp
-  timestamp: '2026-12-16 04:11:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/CyclicBlocks.hpp

@@ -5,7 +5,7 @@ data:
     path: daily/geometry/GridRegionBoundary.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\
       \u659C\u3081\u63A5\u89E6"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -17,10 +17,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalPolygonBoolean.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/OrthogonalPolygonBoolean.hpp
+  bundledCode: "#line 2 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalPolygonBoolean.hpp.html\n\
+    #line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
     \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
     \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
     grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
@@ -43,8 +46,9 @@ data:
     \            v=advance(v,d);\n            for(int turn:{1,0,3}){\n           \
     \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
     \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
-    } // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include\
-    \ <algorithm>\n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\
+    } // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#line 6 \"daily/geometry/IntegerGeometry.hpp\"\
     \n\nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\n\
     struct IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -64,8 +68,8 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 8 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\
-    \n#include <span>\n#line 12 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\n\n\
+    \n} // namespace eez::daily\n#line 9 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\
+    \n#include <span>\n#line 13 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\n\n\
     namespace eez::daily {\n\nenum class OrthogonalBoolean : unsigned {\n    intersection=8,\
     \ combine=14, difference=2, reverse_difference=4, symmetric_difference=6\n};\n\
     struct OrthogonalBooleanResult {\n    std::uint64_t area=0,perimeter=0;\n    std::vector<std::vector<IntPoint>>\
@@ -106,10 +110,12 @@ data:
     \            if(len>lim-out.perimeter)throw std::overflow_error(\"orthogonal boolean\
     \ perimeter\");\n            out.perimeter+=len;\n            prev=p;\n      \
     \  }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"GridRegionBoundary.hpp\"\n#include \"IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class OrthogonalBoolean : unsigned {\n    intersection=8,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/OrthogonalPolygonBoolean.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalPolygonBoolean.hpp.html\n\
+    #include \"GridRegionBoundary.hpp\"\n#include \"IntegerGeometry.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nenum class OrthogonalBoolean : unsigned {\n    intersection=8,\
     \ combine=14, difference=2, reverse_difference=4, symmetric_difference=6\n};\n\
     struct OrthogonalBooleanResult {\n    std::uint64_t area=0,perimeter=0;\n    std::vector<std::vector<IntPoint>>\
     \ contours;\n};\n\n// Even/odd fill for each polygon set. Output is regularized:\
@@ -156,7 +162,7 @@ data:
   path: daily/geometry/OrthogonalPolygonBoolean.hpp
   requiredBy:
   - tests/daily_curve_and_box.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/OrthogonalPolygonBoolean.hpp

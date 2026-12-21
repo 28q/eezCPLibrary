@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -20,10 +20,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/DivisorConvolution.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/DivisorConvolution.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/DivisorConvolution.hpp
+  bundledCode: "#line 2 \"daily/convolution/DivisorConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/DivisorConvolution.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#line 8 \"daily/math/Factor64.hpp\"\
     \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
     \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
@@ -74,7 +76,7 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 9 \"daily/convolution/DivisorConvolution.hpp\"\
+    \    return result;\n}\n} // namespace eez::daily\n#line 10 \"daily/convolution/DivisorConvolution.hpp\"\
     \n\nnamespace eez::daily {\nenum class DivisorFold { gcd, lcm };\n\n// gcd uses\
     \ upper (multiple) sums; lcm uses lower (divisor) sums.\ntemplate<bool Inverse=false,class\
     \ T>\nvoid divisor_transform(std::vector<T>& a,DivisorFold kind) {\n    using\
@@ -122,19 +124,21 @@ data:
     \       transform(b,kind);\n        for(S i=0;i<a.size();++i) a[i]=a[i]*b[i];\n\
     \        transform<true>(a,kind);\n        return a;\n    }\n};\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n#include \"../math/Factor64.hpp\"\
-    \n\nnamespace eez::daily {\nenum class DivisorFold { gcd, lcm };\n\n// gcd uses\
-    \ upper (multiple) sums; lcm uses lower (divisor) sums.\ntemplate<bool Inverse=false,class\
-    \ T>\nvoid divisor_transform(std::vector<T>& a,DivisorFold kind) {\n    using\
-    \ S=std::size_t;\n    const S n=a.size();\n    std::vector<bool> composite(n);\n\
-    \    for (S p=2;p && p<=n;++p) if(!composite[p-1]) {\n        if(p<=n/p) for(S\
-    \ i=p*p;;i+=p) {\n            composite[i-1]=true;\n            if(n-i<p) break;\n\
-    \        }\n        const bool lower=kind==DivisorFold::lcm;\n        const auto\
-    \ step=[&](S i) {\n            const S x=lower?i*p-1:i-1,y=lower?i-1:i*p-1;\n\
-    \            if constexpr(Inverse) a[x]=a[x]-a[y];\n            else a[x]=a[x]+a[y];\n\
-    \        };\n        if(lower!=Inverse) for(S i=1;i<=n/p;++i) step(i);\n     \
-    \   else for(S i=n/p;i>0;--i) step(i);\n    }\n}\n\ntemplate<class T>\nstd::vector<T>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/DivisorConvolution.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/DivisorConvolution.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n#include \"../math/Factor64.hpp\"\n\nnamespace\
+    \ eez::daily {\nenum class DivisorFold { gcd, lcm };\n\n// gcd uses upper (multiple)\
+    \ sums; lcm uses lower (divisor) sums.\ntemplate<bool Inverse=false,class T>\n\
+    void divisor_transform(std::vector<T>& a,DivisorFold kind) {\n    using S=std::size_t;\n\
+    \    const S n=a.size();\n    std::vector<bool> composite(n);\n    for (S p=2;p\
+    \ && p<=n;++p) if(!composite[p-1]) {\n        if(p<=n/p) for(S i=p*p;;i+=p) {\n\
+    \            composite[i-1]=true;\n            if(n-i<p) break;\n        }\n \
+    \       const bool lower=kind==DivisorFold::lcm;\n        const auto step=[&](S\
+    \ i) {\n            const S x=lower?i*p-1:i-1,y=lower?i-1:i*p-1;\n           \
+    \ if constexpr(Inverse) a[x]=a[x]-a[y];\n            else a[x]=a[x]+a[y];\n  \
+    \      };\n        if(lower!=Inverse) for(S i=1;i<=n/p;++i) step(i);\n       \
+    \ else for(S i=n/p;i>0;--i) step(i);\n    }\n}\n\ntemplate<class T>\nstd::vector<T>\
     \ divisor_convolution(std::vector<T> a,std::vector<T> b,DivisorFold kind) {\n\
     \    if(a.size()!=b.size()) throw std::invalid_argument(\"unequal dense divisor\
     \ widths\");\n    divisor_transform(a,kind);\n    divisor_transform(b,kind);\n\
@@ -177,7 +181,7 @@ data:
   path: daily/convolution/DivisorConvolution.hpp
   requiredBy:
   - tests/divisor_convolution.cpp
-  timestamp: '2026-12-16 04:17:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp

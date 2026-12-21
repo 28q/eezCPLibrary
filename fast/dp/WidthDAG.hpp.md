@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/WidthDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/WidthDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/WidthDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n// A fixed simple DAG in topological numbering, with\
@@ -161,17 +162,18 @@ data:
     \ = std::move(sum);\n                }\n                f.swap(tmp);\n       \
     \         a = p;\n            }\n        }\n        return answer;\n    }\n};\n\
     } // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// A fixed simple DAG in topological numbering, with\
-    \ an independent\n// elimination order of small filled width. Multiplication follows\
-    \ the path.\ntemplate<class Semiring>\nclass WidthDAG {\npublic:\n    using value_type\
-    \ = typename Semiring::value_type;\n    struct Edge { int from, to; value_type\
-    \ weight; };\n\nprivate:\n    using T = value_type;\n    static_assert(!std::is_same_v<T,bool>,\
-    \ \"use an integer or wrapper for Boolean values\");\n    using V = std::vector<int>;\n\
-    \    using Row = std::vector<T>;\n    using Triple = std::array<int,3>;\n    struct\
-    \ Node {\n        int parent = -1, depth = 0, head = -1;\n        Triple child{-1,-1,-1};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/WidthDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html\n#include <algorithm>\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// A fixed simple DAG in topological numbering, with an independent\n// elimination\
+    \ order of small filled width. Multiplication follows the path.\ntemplate<class\
+    \ Semiring>\nclass WidthDAG {\npublic:\n    using value_type = typename Semiring::value_type;\n\
+    \    struct Edge { int from, to; value_type weight; };\n\nprivate:\n    using\
+    \ T = value_type;\n    static_assert(!std::is_same_v<T,bool>, \"use an integer\
+    \ or wrapper for Boolean values\");\n    using V = std::vector<int>;\n    using\
+    \ Row = std::vector<T>;\n    using Triple = std::array<int,3>;\n    struct Node\
+    \ {\n        int parent = -1, depth = 0, head = -1;\n        Triple child{-1,-1,-1};\n\
     \        V bag, up; // bag[0..up.size()) = exported vertices, mapped to parent\n\
     \        Row matrix;\n        int size() const { return int(bag.size()); }\n \
     \       int find(int u) const { return int(std::find(bag.begin(),bag.end(),u)-bag.begin());\
@@ -315,7 +317,7 @@ data:
   path: fast/dp/WidthDAG.hpp
   requiredBy:
   - tests/width_dag.cpp
-  timestamp: '2026-12-16 00:19:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/WidthDAG.hpp

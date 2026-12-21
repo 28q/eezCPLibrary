@@ -14,21 +14,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/AffineGapAlignment.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
-    \ AlignmentColumn { pair, first_only, second_only };\nstruct AffineGapCosts {\n\
-    \    std::uint64_t mismatch, open, extend;\n};\nstruct AffineGapAlignment {\n\
-    \    std::uint64_t cost;\n    std::vector<AlignmentColumn> columns;\n};\n\n//\
-    \ A consecutive gap of length l costs open+(l-1)*extend.\ninline AffineGapAlignment\
-    \ affine_gap_alignment(std::string_view a, std::string_view b,\n             \
-    \                                  AffineGapCosts c, bool traceback = true) {\n\
-    \    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n    constexpr\
-    \ U inf = std::numeric_limits<U>::max();\n    const std::size_t n = a.size(),\
-    \ m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open, c.extend});\n\
-    \    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/LocalAffineAlignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LocalAffineAlignment.hpp
+  bundledCode: "#line 2 \"daily/string/LocalAffineAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LocalAffineAlignment.hpp.html\n\
+    #line 2 \"daily/string/AffineGapAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AffineGapAlignment.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class AlignmentColumn { pair, first_only, second_only\
+    \ };\nstruct AffineGapCosts {\n    std::uint64_t mismatch, open, extend;\n};\n\
+    struct AffineGapAlignment {\n    std::uint64_t cost;\n    std::vector<AlignmentColumn>\
+    \ columns;\n};\n\n// A consecutive gap of length l costs open+(l-1)*extend.\n\
+    inline AffineGapAlignment affine_gap_alignment(std::string_view a, std::string_view\
+    \ b,\n                                               AffineGapCosts c, bool traceback\
+    \ = true) {\n    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n\
+    \    constexpr U inf = std::numeric_limits<U>::max();\n    const std::size_t n\
+    \ = a.size(), m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open,\
+    \ c.extend});\n    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
     \ ||\n        (max_cost && (n > (inf - 1) / max_cost || m > (inf - 1) / max_cost\
     \ - n)))\n        throw std::length_error(\"affine alignment length/cost overflow\"\
     );\n    std::vector<unsigned char> table;\n    if (traceback) {\n        if (n\
@@ -58,8 +60,8 @@ data:
     \          out.columns.push_back(static_cast<AlignmentColumn>(state));\n     \
     \       if (state != 2) --i;\n            if (state != 1) --j;\n            state\
     \ = from;\n        }\n        std::reverse(out.columns.begin(), out.columns.end());\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 9 \"daily/string/LocalAffineAlignment.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/string/LocalAffineAlignment.hpp\"\n\nnamespace\
+    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 10 \"daily/string/LocalAffineAlignment.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/string/LocalAffineAlignment.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct LocalAffineScore {\n    std::int64_t match=2,mismatch=-1;\n\
     \    std::int64_t operator()(unsigned char a,unsigned char b) const {\n      \
     \  return a==b ? match : mismatch;\n    }\n};\nstruct LocalAffineGaps {\n    std::int64_t\
@@ -109,12 +111,14 @@ data:
     \  if (type!=2) --i;\n            if (type!=1) --j;\n            type=pred;\n\
     \        }\n        std::reverse(out.columns.begin(),out.columns.end());\n   \
     \ }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"AffineGapAlignment.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct LocalAffineScore {\n    std::int64_t match=2,mismatch=-1;\n    std::int64_t\
-    \ operator()(unsigned char a,unsigned char b) const {\n        return a==b ? match\
-    \ : mismatch;\n    }\n};\nstruct LocalAffineGaps {\n    std::int64_t first_open=2,first_extend=1,second_open=2,second_extend=1;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LocalAffineAlignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LocalAffineAlignment.hpp.html\n\
+    #include \"AffineGapAlignment.hpp\"\n#include <algorithm>\n#include <array>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LocalAffineScore\
+    \ {\n    std::int64_t match=2,mismatch=-1;\n    std::int64_t operator()(unsigned\
+    \ char a,unsigned char b) const {\n        return a==b ? match : mismatch;\n \
+    \   }\n};\nstruct LocalAffineGaps {\n    std::int64_t first_open=2,first_extend=1,second_open=2,second_extend=1;\n\
     };\nstruct LocalAffineAlignment {\n    std::int64_t score=0;\n    std::pair<std::size_t,std::size_t>\
     \ first_range{},second_range{};\n    std::vector<AlignmentColumn> columns;\n};\n\
     \ntemplate<class PairScore=LocalAffineScore>\nLocalAffineAlignment local_affine_alignment(std::string_view\
@@ -166,7 +170,7 @@ data:
   path: daily/string/LocalAffineAlignment.hpp
   requiredBy:
   - tests/daily_local_affine_alignment.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LocalAffineAlignment.hpp

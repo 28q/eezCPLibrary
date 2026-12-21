@@ -5,7 +5,7 @@ data:
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
       \u6210\u3068\u9006\u50CF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -16,9 +16,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/ClampedWalkIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"daily/data-structure/ClampedWalkIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/ClampedWalkIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -237,7 +237,7 @@ data:
   isVerificationFile: false
   path: tests/daily_clamped_walk.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_clamped_walk.cpp

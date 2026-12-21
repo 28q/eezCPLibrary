@@ -6,50 +6,51 @@ data:
     path: tests/common_interval_index.cpp
     title: tests/common_interval_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
     title: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/tree/CommonIntervalIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Half-open position intervals whose values are consecutive\
-    \ in every row.\n// The rows need not include the identity permutation.\nclass\
-    \ CommonIntervalIndex {\npublic:\n    struct Node {\n        int l,r,parent;\n\
-    \        bool linear;\n        std::vector<int> children;\n    };\nprivate:\n\
-    \    int n_ = 0;\n    std::vector<Node> nodes_;\n    std::vector<long long> starts_,\
-    \ ends_, above_;\n    std::vector<int> boundary_;\n\n    // At a fixed right endpoint,\
-    \ store sum(max - min - length + 1)\n    // over rows for each possible left endpoint.\
-    \ Zero means common.\n    struct Gaps {\n        int n;\n        std::vector<long\
-    \ long> mn, tag;\n        explicit Gaps(int n_): n(n_),mn(4*n),tag(4*n) {}\n \
-    \       void add(int a,int b,long long x,int p,int l,int r) {\n            if\
-    \ (a <= l && r <= b) {\n                mn[p] += x;\n                tag[p] +=\
-    \ x;\n                return;\n            }\n            int mid = (l+r)/2;\n\
-    \            if (a < mid) add(a,b,x,2*p,l,mid);\n            if (b > mid) add(a,b,x,2*p+1,mid,r);\n\
-    \            mn[p] = tag[p]+std::min(mn[2*p],mn[2*p+1]);\n        }\n        void\
-    \ add(int a,int b,long long x) {\n            if (a < b) add(a,b,x,1,0,n);\n \
-    \       }\n        int last(int stop,int p,int l,int r,long long shift) const\
-    \ {\n            if (l >= stop || mn[p]+shift > 0) return -1;\n            if\
-    \ (r-l == 1) return l;\n            int mid = (l+r)/2;\n            shift += tag[p];\n\
-    \            int z = last(stop,2*p+1,mid,r,shift);\n            return z == -1\
-    \ ? last(stop,2*p,l,mid,shift) : z;\n        }\n        int last(int stop) const\
-    \ { return last(stop,1,0,n,0); }\n    };\n\n    void decompose(const std::vector<std::vector<int>>&\
-    \ rows) {\n        Gaps gaps(n_);\n        const int k = int(rows.size());\n \
-    \       std::vector<std::vector<int>> low(k),high(k);\n        std::vector<int>\
-    \ roots;\n        // roots are the maximal common intervals of the processed prefix.\n\
-    \        for (int i = 0; i < n_; ++i) {\n            gaps.add(0,i,-k);\n     \
-    \       for (int j = 0; j < k; ++j) {\n                auto extend = [&](std::vector<int>&\
-    \ s,bool max) {\n                    const auto& a = rows[j];\n              \
-    \      while (!s.empty() && (max ? a[s.back()] < a[i] : a[s.back()] > a[i])) {\n\
-    \                        int q = s.back();\n                        s.pop_back();\n\
-    \                        gaps.add(s.empty() ? 0 : s.back()+1,q+1,max ? a[i]-a[q]\
-    \ : a[q]-a[i]);\n                    }\n                    s.push_back(i);\n\
-    \                };\n                extend(low[j],false);\n                extend(high[j],true);\n\
+    - https://28q.github.io/eezCPLibrary/fast/tree/CommonIntervalIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/tree/CommonIntervalIndex.hpp
+  bundledCode: "#line 2 \"fast/tree/CommonIntervalIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/CommonIntervalIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Half-open\
+    \ position intervals whose values are consecutive in every row.\n// The rows need\
+    \ not include the identity permutation.\nclass CommonIntervalIndex {\npublic:\n\
+    \    struct Node {\n        int l,r,parent;\n        bool linear;\n        std::vector<int>\
+    \ children;\n    };\nprivate:\n    int n_ = 0;\n    std::vector<Node> nodes_;\n\
+    \    std::vector<long long> starts_, ends_, above_;\n    std::vector<int> boundary_;\n\
+    \n    // At a fixed right endpoint, store sum(max - min - length + 1)\n    //\
+    \ over rows for each possible left endpoint. Zero means common.\n    struct Gaps\
+    \ {\n        int n;\n        std::vector<long long> mn, tag;\n        explicit\
+    \ Gaps(int n_): n(n_),mn(4*n),tag(4*n) {}\n        void add(int a,int b,long long\
+    \ x,int p,int l,int r) {\n            if (a <= l && r <= b) {\n              \
+    \  mn[p] += x;\n                tag[p] += x;\n                return;\n      \
+    \      }\n            int mid = (l+r)/2;\n            if (a < mid) add(a,b,x,2*p,l,mid);\n\
+    \            if (b > mid) add(a,b,x,2*p+1,mid,r);\n            mn[p] = tag[p]+std::min(mn[2*p],mn[2*p+1]);\n\
+    \        }\n        void add(int a,int b,long long x) {\n            if (a < b)\
+    \ add(a,b,x,1,0,n);\n        }\n        int last(int stop,int p,int l,int r,long\
+    \ long shift) const {\n            if (l >= stop || mn[p]+shift > 0) return -1;\n\
+    \            if (r-l == 1) return l;\n            int mid = (l+r)/2;\n       \
+    \     shift += tag[p];\n            int z = last(stop,2*p+1,mid,r,shift);\n  \
+    \          return z == -1 ? last(stop,2*p,l,mid,shift) : z;\n        }\n     \
+    \   int last(int stop) const { return last(stop,1,0,n,0); }\n    };\n\n    void\
+    \ decompose(const std::vector<std::vector<int>>& rows) {\n        Gaps gaps(n_);\n\
+    \        const int k = int(rows.size());\n        std::vector<std::vector<int>>\
+    \ low(k),high(k);\n        std::vector<int> roots;\n        // roots are the maximal\
+    \ common intervals of the processed prefix.\n        for (int i = 0; i < n_; ++i)\
+    \ {\n            gaps.add(0,i,-k);\n            for (int j = 0; j < k; ++j) {\n\
+    \                auto extend = [&](std::vector<int>& s,bool max) {\n         \
+    \           const auto& a = rows[j];\n                    while (!s.empty() &&\
+    \ (max ? a[s.back()] < a[i] : a[s.back()] > a[i])) {\n                       \
+    \ int q = s.back();\n                        s.pop_back();\n                 \
+    \       gaps.add(s.empty() ? 0 : s.back()+1,q+1,max ? a[i]-a[q] : a[q]-a[i]);\n\
+    \                    }\n                    s.push_back(i);\n                };\n\
+    \                extend(low[j],false);\n                extend(high[j],true);\n\
     \            }\n            int v = int(nodes_.size());\n            nodes_.push_back({i,i+1,-1,true,{}});\n\
     \            while (!roots.empty()) {\n                int l = gaps.last(nodes_[v].l);\n\
     \                if (l < 0) break;\n                int u = roots.back();\n  \
@@ -123,12 +124,13 @@ data:
     \ both outer endpoints.\n            auto [v,i,j] = span(l-1,r+1);\n         \
     \   const auto& x = nodes_[v];\n            ans += above_[v]+(x.linear ? 1LL*(i+1)*(int(x.children.size())-j)\
     \ : 1);\n        }\n        return ans;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Half-open position\
-    \ intervals whose values are consecutive in every row.\n// The rows need not include\
-    \ the identity permutation.\nclass CommonIntervalIndex {\npublic:\n    struct\
-    \ Node {\n        int l,r,parent;\n        bool linear;\n        std::vector<int>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/tree/CommonIntervalIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/tree/CommonIntervalIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Half-open\
+    \ position intervals whose values are consecutive in every row.\n// The rows need\
+    \ not include the identity permutation.\nclass CommonIntervalIndex {\npublic:\n\
+    \    struct Node {\n        int l,r,parent;\n        bool linear;\n        std::vector<int>\
     \ children;\n    };\nprivate:\n    int n_ = 0;\n    std::vector<Node> nodes_;\n\
     \    std::vector<long long> starts_, ends_, above_;\n    std::vector<int> boundary_;\n\
     \n    // At a fixed right endpoint, store sum(max - min - length + 1)\n    //\
@@ -236,8 +238,8 @@ data:
   path: fast/tree/CommonIntervalIndex.hpp
   requiredBy:
   - tests/common_interval_index.cpp
-  timestamp: '2026-12-16 01:02:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
 documentation_of: fast/tree/CommonIntervalIndex.hpp

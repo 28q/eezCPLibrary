@@ -11,32 +11,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/MultisetPermutation.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct CappedPermutationCount {\n    std::uint64_t value;\n    bool exceeds;\
-    \ // true iff the exact result is strictly larger than the cap\n};\n\ntemplate<class\
-    \ T, class Less = std::less<T>>\nclass MultisetPermutation {\n    using U = std::uint64_t;\n\
-    \    using Size = std::size_t;\n    static constexpr U max = std::numeric_limits<U>::max();\n\
-    \    Less less_;\n    std::vector<T> keys_;\n    std::vector<Size> counts_;\n\
-    \    Size n_;\n\n    static CappedPermutationCount ways(const std::vector<Size>&\
-    \ counts, U cap) {\n        if (!cap) return {0, true};\n        U result = 1;\n\
-    \        Size seen = 0;\n        for (const auto c : counts) {\n            const\
-    \ auto n = seen + c, k = std::min(c, seen);\n            const auto limit = cap\
-    \ / result;\n            U comb = 1;\n            for (Size i = 1; i <= k; ++i)\
-    \ {\n                const auto num = n - i + 1, g = std::gcd(num, i);\n     \
-    \           // After cancellation, the remaining denominator divides the previous\
-    \ binomial.\n                comb /= i / g;\n                if (comb > limit\
-    \ / (num / g)) return {cap, true};\n                comb *= num / g;\n       \
-    \     }\n            result *= comb;\n            seen = n;\n        }\n     \
-    \   return {result, false};\n    }\n\npublic:\n    explicit MultisetPermutation(std::vector<T>\
-    \ pool, Less less = {})\n        : less_(std::move(less)), n_(pool.size()) {\n\
-    \        std::sort(pool.begin(), pool.end(), less_);\n        for (auto&& x :\
-    \ pool) {\n            if (keys_.empty() || less_(keys_.back(), x)) {\n      \
-    \          keys_.push_back(std::move(x));\n                counts_.push_back(1);\n\
-    \            } else ++counts_.back();\n        }\n    }\n\n    CappedPermutationCount\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MultisetPermutation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MultisetPermutation.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MultisetPermutation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MultisetPermutation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct CappedPermutationCount {\n\
+    \    std::uint64_t value;\n    bool exceeds; // true iff the exact result is strictly\
+    \ larger than the cap\n};\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ MultisetPermutation {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n\
+    \    static constexpr U max = std::numeric_limits<U>::max();\n    Less less_;\n\
+    \    std::vector<T> keys_;\n    std::vector<Size> counts_;\n    Size n_;\n\n \
+    \   static CappedPermutationCount ways(const std::vector<Size>& counts, U cap)\
+    \ {\n        if (!cap) return {0, true};\n        U result = 1;\n        Size\
+    \ seen = 0;\n        for (const auto c : counts) {\n            const auto n =\
+    \ seen + c, k = std::min(c, seen);\n            const auto limit = cap / result;\n\
+    \            U comb = 1;\n            for (Size i = 1; i <= k; ++i) {\n      \
+    \          const auto num = n - i + 1, g = std::gcd(num, i);\n               \
+    \ // After cancellation, the remaining denominator divides the previous binomial.\n\
+    \                comb /= i / g;\n                if (comb > limit / (num / g))\
+    \ return {cap, true};\n                comb *= num / g;\n            }\n     \
+    \       result *= comb;\n            seen = n;\n        }\n        return {result,\
+    \ false};\n    }\n\npublic:\n    explicit MultisetPermutation(std::vector<T> pool,\
+    \ Less less = {})\n        : less_(std::move(less)), n_(pool.size()) {\n     \
+    \   std::sort(pool.begin(), pool.end(), less_);\n        for (auto&& x : pool)\
+    \ {\n            if (keys_.empty() || less_(keys_.back(), x)) {\n            \
+    \    keys_.push_back(std::move(x));\n                counts_.push_back(1);\n \
+    \           } else ++counts_.back();\n        }\n    }\n\n    CappedPermutationCount\
     \ count(U cap = max) const { return ways(counts_, cap); }\n\n    std::optional<std::vector<T>>\
     \ kth(U k) const {\n        auto counts = counts_;\n        std::vector<T> out;\n\
     \        out.reserve(n_);\n        while (out.size() < n_) {\n            bool\
@@ -61,8 +62,9 @@ data:
     \ block.value;\n                out.exceeds = block.exceeds;\n            }\n\
     \            --counts[i];\n        }\n        return out;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MultisetPermutation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MultisetPermutation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <numeric>\n#include <optional>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nstruct CappedPermutationCount {\n\
     \    std::uint64_t value;\n    bool exceeds; // true iff the exact result is strictly\
@@ -115,7 +117,7 @@ data:
   path: daily/algorithm/MultisetPermutation.hpp
   requiredBy:
   - tests/daily_string_combinatorial.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/MultisetPermutation.hpp

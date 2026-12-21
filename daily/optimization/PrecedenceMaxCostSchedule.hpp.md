@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/PrecedenceMaxCostSchedule.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceScheduleResult {\n  \
-    \  std::optional<std::int64_t> maximum_cost; // empty iff there are no jobs\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/PrecedenceMaxCostSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/PrecedenceMaxCostSchedule.hpp
+  bundledCode: "#line 2 \"daily/optimization/PrecedenceMaxCostSchedule.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/PrecedenceMaxCostSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceScheduleResult\
+    \ {\n    std::optional<std::int64_t> maximum_cost; // empty iff there are no jobs\n\
     \    std::vector<std::size_t> order;\n    std::vector<std::uint64_t> completion;\n\
     };\n\n// A precedence edge (a,b) requires a to precede b. penalty(i,t) is nondecreasing\
     \ in t.\ntemplate<class Penalty>\nstd::optional<PrecedenceScheduleResult> precedence_max_cost_schedule(\n\
@@ -39,9 +41,11 @@ data:
     \        if (!result.maximum_cost || *result.maximum_cost<best) result.maximum_cost=best;\n\
     \        now-=duration[i];\n        for (auto p : predecessors[i]) if (!--outdegree[p])\
     \ sinks.push_back(p);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceScheduleResult\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/PrecedenceMaxCostSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/PrecedenceMaxCostSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct PrecedenceScheduleResult\
     \ {\n    std::optional<std::int64_t> maximum_cost; // empty iff there are no jobs\n\
     \    std::vector<std::size_t> order;\n    std::vector<std::uint64_t> completion;\n\
     };\n\n// A precedence edge (a,b) requires a to precede b. penalty(i,t) is nondecreasing\
@@ -71,7 +75,7 @@ data:
   path: daily/optimization/PrecedenceMaxCostSchedule.hpp
   requiredBy:
   - tests/daily_assignment_and_schedules.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/PrecedenceMaxCostSchedule.hpp

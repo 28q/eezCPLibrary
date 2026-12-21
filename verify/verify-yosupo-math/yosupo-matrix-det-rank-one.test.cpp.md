@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/RankOneMatrix.hpp
     title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\u6570\
       \u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/matrix_det
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/matrix_det
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/matrix_det\"\n\n#line 2 \"\
-    daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -76,13 +76,14 @@ data:
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
     \    return out;\n}\n}\n#line 2 \"fast/linear-algebra/RankOneMatrix.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"fast/linear-algebra/RankOneMatrix.hpp\"\
-    \n#include <limits>\n#include <optional>\n#line 7 \"fast/linear-algebra/RankOneMatrix.hpp\"\
-    \n#include <type_traits>\n#include <utility>\n#line 10 \"fast/linear-algebra/RankOneMatrix.hpp\"\
-    \n\nnamespace eez::fast {\n// Over a commutative field F. The characteristic may\
-    \ be two.\n// Invariants: L A R^T = diag(I_rank, 0), factor = 1 / (det L det R).\n\
-    template<class F>\nclass RankOneMatrix {\n    static_assert(!std::is_same_v<F,\
-    \ bool>, \"use an exact field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
+    \ https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html\n\
+    #line 4 \"fast/linear-algebra/RankOneMatrix.hpp\"\n#include <limits>\n#include\
+    \ <optional>\n#line 7 \"fast/linear-algebra/RankOneMatrix.hpp\"\n#include <type_traits>\n\
+    #include <utility>\n#line 10 \"fast/linear-algebra/RankOneMatrix.hpp\"\n\nnamespace\
+    \ eez::fast {\n// Over a commutative field F. The characteristic may be two.\n\
+    // Invariants: L A R^T = diag(I_rank, 0), factor = 1 / (det L det R).\ntemplate<class\
+    \ F>\nclass RankOneMatrix {\n    static_assert(!std::is_same_v<F, bool>, \"use\
+    \ an exact field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
     \    using Matrix = std::vector<Row>;\n\nprivate:\n    int n, r = 0;\n    Matrix\
     \ L, R;\n    F factor = F(1);\n\n    static int checked(std::size_t z) {\n   \
     \     if (z > std::size_t(std::numeric_limits<int>::max()))\n            throw\
@@ -167,8 +168,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:57:35+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
 layout: document

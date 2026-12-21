@@ -11,24 +11,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ApproximateDictionary.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass ApproximateDictionary {\n    struct Node {\n        std::vector<std::pair<unsigned\
-    \ char, std::size_t>> children;\n        std::vector<std::size_t> words;\n   \
-    \ };\n    std::vector<Node> nodes_{1};\npublic:\n    struct Hit { std::size_t\
-    \ id, distance; };\n    explicit ApproximateDictionary(std::span<const std::string_view>\
-    \ words) {\n        std::vector<std::size_t> ids(words.size()), path{0};\n   \
-    \     std::iota(ids.begin(), ids.end(), std::size_t{0});\n        std::sort(ids.begin(),\
-    \ ids.end(), [&](auto x, auto y) {\n            return words[x] == words[y] ?\
-    \ x < y : words[x] < words[y];\n        });\n        std::string_view previous;\n\
-    \        for (auto i : ids) {\n            const auto w = words[i];\n        \
-    \    std::size_t l = 0;\n            while (l < w.size() && l < previous.size()\
-    \ && w[l] == previous[l]) ++l;\n            path.resize(l + 1);\n            for\
-    \ (; l < w.size(); ++l) {\n                const auto child = nodes_.size();\n\
-    \                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
+    - https://28q.github.io/eezCPLibrary/daily/string/ApproximateDictionary.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ApproximateDictionary.hpp
+  bundledCode: "#line 2 \"daily/string/ApproximateDictionary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ApproximateDictionary.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass ApproximateDictionary {\n\
+    \    struct Node {\n        std::vector<std::pair<unsigned char, std::size_t>>\
+    \ children;\n        std::vector<std::size_t> words;\n    };\n    std::vector<Node>\
+    \ nodes_{1};\npublic:\n    struct Hit { std::size_t id, distance; };\n    explicit\
+    \ ApproximateDictionary(std::span<const std::string_view> words) {\n        std::vector<std::size_t>\
+    \ ids(words.size()), path{0};\n        std::iota(ids.begin(), ids.end(), std::size_t{0});\n\
+    \        std::sort(ids.begin(), ids.end(), [&](auto x, auto y) {\n           \
+    \ return words[x] == words[y] ? x < y : words[x] < words[y];\n        });\n  \
+    \      std::string_view previous;\n        for (auto i : ids) {\n            const\
+    \ auto w = words[i];\n            std::size_t l = 0;\n            while (l < w.size()\
+    \ && l < previous.size() && w[l] == previous[l]) ++l;\n            path.resize(l\
+    \ + 1);\n            for (; l < w.size(); ++l) {\n                const auto child\
+    \ = nodes_.size();\n                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
     \ char>(w[l]), child);\n                nodes_.emplace_back();\n             \
     \   path.push_back(child);\n            }\n            nodes_[path.back()].words.push_back(i);\n\
     \            previous = w;\n        }\n    }\n    template<class Visit>\n    void\
@@ -63,22 +63,23 @@ data:
     \ limit) const {\n        std::vector<Hit> result;\n        for_each_within(pattern,\
     \ limit, [&](Hit hit) { result.push_back(hit); });\n        return result;\n \
     \   }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass ApproximateDictionary {\n    struct\
-    \ Node {\n        std::vector<std::pair<unsigned char, std::size_t>> children;\n\
-    \        std::vector<std::size_t> words;\n    };\n    std::vector<Node> nodes_{1};\n\
-    public:\n    struct Hit { std::size_t id, distance; };\n    explicit ApproximateDictionary(std::span<const\
-    \ std::string_view> words) {\n        std::vector<std::size_t> ids(words.size()),\
-    \ path{0};\n        std::iota(ids.begin(), ids.end(), std::size_t{0});\n     \
-    \   std::sort(ids.begin(), ids.end(), [&](auto x, auto y) {\n            return\
-    \ words[x] == words[y] ? x < y : words[x] < words[y];\n        });\n        std::string_view\
-    \ previous;\n        for (auto i : ids) {\n            const auto w = words[i];\n\
-    \            std::size_t l = 0;\n            while (l < w.size() && l < previous.size()\
-    \ && w[l] == previous[l]) ++l;\n            path.resize(l + 1);\n            for\
-    \ (; l < w.size(); ++l) {\n                const auto child = nodes_.size();\n\
-    \                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ApproximateDictionary.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ApproximateDictionary.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass ApproximateDictionary {\n\
+    \    struct Node {\n        std::vector<std::pair<unsigned char, std::size_t>>\
+    \ children;\n        std::vector<std::size_t> words;\n    };\n    std::vector<Node>\
+    \ nodes_{1};\npublic:\n    struct Hit { std::size_t id, distance; };\n    explicit\
+    \ ApproximateDictionary(std::span<const std::string_view> words) {\n        std::vector<std::size_t>\
+    \ ids(words.size()), path{0};\n        std::iota(ids.begin(), ids.end(), std::size_t{0});\n\
+    \        std::sort(ids.begin(), ids.end(), [&](auto x, auto y) {\n           \
+    \ return words[x] == words[y] ? x < y : words[x] < words[y];\n        });\n  \
+    \      std::string_view previous;\n        for (auto i : ids) {\n            const\
+    \ auto w = words[i];\n            std::size_t l = 0;\n            while (l < w.size()\
+    \ && l < previous.size() && w[l] == previous[l]) ++l;\n            path.resize(l\
+    \ + 1);\n            for (; l < w.size(); ++l) {\n                const auto child\
+    \ = nodes_.size();\n                nodes_[path.back()].children.emplace_back(static_cast<unsigned\
     \ char>(w[l]), child);\n                nodes_.emplace_back();\n             \
     \   path.push_back(child);\n            }\n            nodes_[path.back()].words.push_back(i);\n\
     \            previous = w;\n        }\n    }\n    template<class Visit>\n    void\
@@ -118,7 +119,7 @@ data:
   path: daily/string/ApproximateDictionary.hpp
   requiredBy:
   - tests/daily_text_cover_and_fuzzy.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ApproximateDictionary.hpp
@@ -151,5 +152,5 @@ int main() {
 
 ## 計算量
 
-辞書の総長 $L$、語数 $W$、最長語長 $H$ に対して構築時間 $O(L+W(H+1)\log(W+1))$、空間 $O(L+W+1)$。
+辞書の総長 $L$、語数 $W$、最長語長 $H$ に対して構築時間 $O(L+W(H+1)\log(W+1))$、空間 $O(L+W)$。
 照会語長 $M$、帯の幅 $B=\min(M+1,2K+1)$、調べる辺数 $V$、結果数 $A$ に対して照会時間 $O((V+1)B+A)$、作業空間 $O((H+1)B)$。

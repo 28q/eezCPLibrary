@@ -17,15 +17,17 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/binary_quadratic_cut.cpp\"\n#include <cassert>\n#include\
     \ <random>\n#define EEZ_BINARY_CUT_TEST\n#line 1 \"verify/custom/binary_quadratic_cut.cpp\"\
-    \n#include <algorithm>\n#include <iostream>\n#include <string>\n#line 3 \"daily/optimization/BinaryQuadraticCut.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
-    namespace eez::daily {\nclass BinaryQuadraticCut {\npublic:\n    using Wide=__int128_t;\n\
-    \    struct Term {int u,v; std::int64_t coefficient;};\n    struct Arc {int from,to;\
-    \ Wide capacity;};\n    struct Result {\n        Wide twice_lower_bound;\n   \
-    \     std::vector<int> labels; // -1 means unknown.\n        std::optional<Wide>\
-    \ exact_value;\n    };\nprivate:\n    int n_,s_,t_;\n    bool lifted_=false;\n\
-    \    Wide offset_;\n    std::vector<Arc> arcs_;\n\npublic:\n    BinaryQuadraticCut(std::span<const\
+    \n#include <algorithm>\n#include <iostream>\n#include <string>\n#line 2 \"daily/optimization/BinaryQuadraticCut.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/BinaryQuadraticCut.hpp.html\n\
+    #line 4 \"daily/optimization/BinaryQuadraticCut.hpp\"\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
+    class BinaryQuadraticCut {\npublic:\n    using Wide=__int128_t;\n    struct Term\
+    \ {int u,v; std::int64_t coefficient;};\n    struct Arc {int from,to; Wide capacity;};\n\
+    \    struct Result {\n        Wide twice_lower_bound;\n        std::vector<int>\
+    \ labels; // -1 means unknown.\n        std::optional<Wide> exact_value;\n   \
+    \ };\nprivate:\n    int n_,s_,t_;\n    bool lifted_=false;\n    Wide offset_;\n\
+    \    std::vector<Arc> arcs_;\n\npublic:\n    BinaryQuadraticCut(std::span<const\
     \ std::int64_t> unary,std::span<const Term> terms,\n                       std::int64_t\
     \ constant=0):offset_(constant) {\n        constexpr auto lim=std::size_t(std::numeric_limits<int>::max());\n\
     \        if(unary.size()>(lim-2)/2 || terms.size()>lim)\n            throw std::length_error(\"\
@@ -161,7 +163,7 @@ data:
   isVerificationFile: false
   path: tests/binary_quadratic_cut.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:14:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/binary_quadratic_cut.cpp

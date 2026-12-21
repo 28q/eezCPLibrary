@@ -15,11 +15,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+  bundledCode: "#line 2 \"daily/geometry/PolygonMassProperties.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonMassProperties.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -32,9 +33,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 3 \"daily/geometry/PolygonMassProperties.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/PolygonMassProperties.hpp\"\
     \n#include <array>\n#include <cmath>\n#include <cstddef>\n#include <span>\n#line\
-    \ 8 \"daily/geometry/PolygonMassProperties.hpp\"\n\nnamespace eez::daily::planar\
+    \ 9 \"daily/geometry/PolygonMassProperties.hpp\"\n\nnamespace eez::daily::planar\
     \ {\n\nstruct PolygonMassProperties {\n    long double area;\n    Point centroid;\n\
     \    long double xx,xy,yy; // centered area integrals of x*x, x*y, y*y\n};\n\n\
     inline PolygonMassProperties polygon_mass_properties(std::span<const Point> outer,\n\
@@ -145,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/daily_polygon_mass_properties.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_polygon_mass_properties.cpp

@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/DegreeTwoKernel.hpp\"\n#include <cstddef>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct KernelChainLocation { std::size_t\
-    \ chain,offset; };\nstruct DegreeTwoChain {\n    int from,to; // kernel vertex\
-    \ IDs\n    std::vector<int> vertices; // original vertices in traversal order\n\
-    \    std::vector<std::size_t> edges; // original edge IDs in the same order\n\
-    };\nstruct DegreeTwoKernel {\n    std::vector<int> kernel_to_original,original_to_kernel;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DegreeTwoKernel.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DegreeTwoKernel.hpp
+  bundledCode: "#line 2 \"daily/graph/DegreeTwoKernel.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DegreeTwoKernel.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct KernelChainLocation\
+    \ { std::size_t chain,offset; };\nstruct DegreeTwoChain {\n    int from,to; //\
+    \ kernel vertex IDs\n    std::vector<int> vertices; // original vertices in traversal\
+    \ order\n    std::vector<std::size_t> edges; // original edge IDs in the same\
+    \ order\n};\nstruct DegreeTwoKernel {\n    std::vector<int> kernel_to_original,original_to_kernel;\n\
     \    std::vector<DegreeTwoChain> chains;\n    std::vector<std::optional<KernelChainLocation>>\
     \ suppressed_vertex;\n    std::vector<KernelChainLocation> edge_location;\n};\n\
     \n// Suppress every nonprotected degree-two vertex; loops contribute two to degree.\n\
@@ -50,28 +52,29 @@ data:
     \ emit one closed chain.\n    for (int v = 0; v < n; ++v) if (result.original_to_kernel[v]\
     \ < 0 && !used[graph[v][0]]) {\n        keep(v);\n        walk(v,graph[v][0]);\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct KernelChainLocation { std::size_t chain,offset; };\nstruct DegreeTwoChain\
-    \ {\n    int from,to; // kernel vertex IDs\n    std::vector<int> vertices; //\
-    \ original vertices in traversal order\n    std::vector<std::size_t> edges; //\
-    \ original edge IDs in the same order\n};\nstruct DegreeTwoKernel {\n    std::vector<int>\
-    \ kernel_to_original,original_to_kernel;\n    std::vector<DegreeTwoChain> chains;\n\
-    \    std::vector<std::optional<KernelChainLocation>> suppressed_vertex;\n    std::vector<KernelChainLocation>\
-    \ edge_location;\n};\n\n// Suppress every nonprotected degree-two vertex; loops\
-    \ contribute two to degree.\ninline DegreeTwoKernel degree_two_kernel(int n,std::span<const\
-    \ std::pair<int,int>> edges,\n                                         std::span<const\
-    \ int> protected_vertices = {}) {\n    using Id = std::size_t;\n    if (n < 0)\
-    \ throw std::invalid_argument(\"negative degree-two kernel size\");\n    auto\
-    \ check = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
-    degree-two kernel vertex\");\n    };\n    std::vector<std::vector<Id>> graph(n);\n\
-    \    for (Id e = 0; e < edges.size(); ++e) {\n        const auto [u,v] = edges[e];\n\
-    \        check(u); check(v);\n        graph[u].push_back(e); graph[v].push_back(e);\n\
-    \    }\n    std::vector<bool> protect(n),used(edges.size());\n    for (int v :\
-    \ protected_vertices) { check(v); protect[v] = true; }\n    DegreeTwoKernel result;\n\
-    \    result.original_to_kernel.assign(n,-1);\n    result.suppressed_vertex.resize(n);\n\
-    \    result.edge_location.resize(edges.size());\n    auto keep = [&](int v) {\n\
-    \        result.original_to_kernel[v] = static_cast<int>(result.kernel_to_original.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DegreeTwoKernel.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DegreeTwoKernel.hpp.html\n#include\
+    \ <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct KernelChainLocation\
+    \ { std::size_t chain,offset; };\nstruct DegreeTwoChain {\n    int from,to; //\
+    \ kernel vertex IDs\n    std::vector<int> vertices; // original vertices in traversal\
+    \ order\n    std::vector<std::size_t> edges; // original edge IDs in the same\
+    \ order\n};\nstruct DegreeTwoKernel {\n    std::vector<int> kernel_to_original,original_to_kernel;\n\
+    \    std::vector<DegreeTwoChain> chains;\n    std::vector<std::optional<KernelChainLocation>>\
+    \ suppressed_vertex;\n    std::vector<KernelChainLocation> edge_location;\n};\n\
+    \n// Suppress every nonprotected degree-two vertex; loops contribute two to degree.\n\
+    inline DegreeTwoKernel degree_two_kernel(int n,std::span<const std::pair<int,int>>\
+    \ edges,\n                                         std::span<const int> protected_vertices\
+    \ = {}) {\n    using Id = std::size_t;\n    if (n < 0) throw std::invalid_argument(\"\
+    negative degree-two kernel size\");\n    auto check = [&](int v) {\n        if\
+    \ (v < 0 || v >= n) throw std::out_of_range(\"degree-two kernel vertex\");\n \
+    \   };\n    std::vector<std::vector<Id>> graph(n);\n    for (Id e = 0; e < edges.size();\
+    \ ++e) {\n        const auto [u,v] = edges[e];\n        check(u); check(v);\n\
+    \        graph[u].push_back(e); graph[v].push_back(e);\n    }\n    std::vector<bool>\
+    \ protect(n),used(edges.size());\n    for (int v : protected_vertices) { check(v);\
+    \ protect[v] = true; }\n    DegreeTwoKernel result;\n    result.original_to_kernel.assign(n,-1);\n\
+    \    result.suppressed_vertex.resize(n);\n    result.edge_location.resize(edges.size());\n\
+    \    auto keep = [&](int v) {\n        result.original_to_kernel[v] = static_cast<int>(result.kernel_to_original.size());\n\
     \        result.kernel_to_original.push_back(v);\n    };\n    for (int v = 0;\
     \ v < n; ++v)\n        if (graph[v].size() != 2 || protect[v]) keep(v);\n    auto\
     \ walk = [&](int start,Id e) {\n        const Id id = result.chains.size();\n\
@@ -94,7 +97,7 @@ data:
   path: daily/graph/DegreeTwoKernel.hpp
   requiredBy:
   - tests/daily_degree_two_kernel.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DegreeTwoKernel.hpp

@@ -15,12 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/LatticeIndex2.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"fast/optimization/BoundedILP2.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::ilp2\
-    \ {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+  bundledCode: "#line 2 \"fast/optimization/LatticeIndex2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/LatticeIndex2.hpp.html\n\
+    #line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -338,7 +337,7 @@ data:
   isVerificationFile: false
   path: tests/lattice_index2.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:24:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/lattice_index2.cpp

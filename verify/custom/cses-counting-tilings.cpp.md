@@ -5,11 +5,11 @@ data:
     path: daily/dp/GridDimerCover.hpp
     title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u91CD\u307F\u4ED8\u304D\
       \u30C9\u30DF\u30CE\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -22,8 +22,9 @@ data:
     - https://cses.fi/problemset/task/2181/
   bundledCode: "#line 1 \"verify/custom/cses-counting-tilings.cpp\"\n// Local sample\
     \ verifier for https://cses.fi/problemset/task/2181/\n#line 2 \"daily/dp/GridDimerCover.hpp\"\
-    \n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string>\n\
-    #include <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement { Monomer,\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/GridDimerCover.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement { Monomer,\
     \ Horizontal, Vertical };\n\n// Blocked cells are '#'; all other cells must be\
     \ covered by a weighted piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const\
     \ std::vector<std::string>& grid,Weight weight,\n                            const\
@@ -52,11 +53,12 @@ data:
     \ntemplate<class T>\nT count_domino_tilings(const std::vector<std::string>& grid,std::size_t\
     \ state_budget=1<<20) {\n    return weighted_grid_dimer_cover<T>(grid,[](std::size_t,std::size_t,GridDimerPlacement\
     \ p) {\n        return p==GridDimerPlacement::Monomer?T{0}:T{1};\n    },T{0},T{1},state_budget);\n\
-    }\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
@@ -66,9 +68,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -118,7 +120,7 @@ data:
   isVerificationFile: false
   path: verify/custom/cses-counting-tilings.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/cses-counting-tilings.cpp

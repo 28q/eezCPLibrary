@@ -12,15 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/InversionClassPermutations.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass InversionClassPermutations\
-    \ {\npublic:\n    using Rank = std::uint64_t;\n\nprivate:\n    struct Wide { Rank\
-    \ hi = 0, lo = 0; };\n    static Wide add(Wide a, Wide b) {\n        const auto\
-    \ lo = a.lo+b.lo;\n        return {a.hi+b.hi+(lo<a.lo),lo};\n    }\n    static\
-    \ Wide subtract(Wide a, Wide b) {\n        return {a.hi-b.hi-(a.lo<b.lo),a.lo-b.lo};\n\
+  bundledCode: "#line 2 \"daily/algorithm/InversionClassPermutations.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/InversionClassPermutations.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass InversionClassPermutations {\npublic:\n    using Rank = std::uint64_t;\n\
+    \nprivate:\n    struct Wide { Rank hi = 0, lo = 0; };\n    static Wide add(Wide\
+    \ a, Wide b) {\n        const auto lo = a.lo+b.lo;\n        return {a.hi+b.hi+(lo<a.lo),lo};\n\
+    \    }\n    static Wide subtract(Wide a, Wide b) {\n        return {a.hi-b.hi-(a.lo<b.lo),a.lo-b.lo};\n\
     \    }\n    static Wide cap(Wide a) { return a.hi ? Wide{1,0} : a; }\n    std::size_t\
     \ n_, target_ = 0;\n    bool mirror_ = false;\n    std::vector<std::vector<Wide>>\
     \ prefix_;\n\n    static Rank max_inversions(std::size_t n) {\n        return\
@@ -200,7 +199,7 @@ data:
   isVerificationFile: false
   path: tests/daily_inversion_class_permutations.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_inversion_class_permutations.cpp

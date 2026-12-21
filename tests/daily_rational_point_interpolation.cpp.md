@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/fps/RationalPointInterpolation.hpp
     title: "\u6709\u7406\u95A2\u6570\u306E\u70B9\u88DC\u9593"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -18,27 +18,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/RationalPointInterpolation.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Field>\nstruct RationalPointInterpolant {\n    std::vector<Field> numerator,denominator;\
-    \ // Low degree first, denominator monic.\n};\n\n// Exact-field interpolation\
-    \ with distinct x and degree bounds p+q<n.\ntemplate<class Field>\nstd::optional<RationalPointInterpolant<Field>>\
-    \ rational_point_interpolation(\n    std::span<const Field> x,std::span<const\
-    \ Field> y,std::size_t p,std::size_t q) {\n    const auto n=x.size();\n    if\
-    \ (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"rational interpolation\
-    \ dimensions\");\n    using Poly=std::vector<Field>;\n    auto trim=[](Poly& f)\
-    \ { while (!f.empty()&&f.back()==Field{}) f.pop_back(); };\n    auto evaluate=[](const\
-    \ Poly& f,const Field& a) {\n        Field value{};\n        for (std::size_t\
-    \ i=f.size();i>0;--i) value=value*a+f[i-1];\n        return value;\n    };\n \
-    \   Poly vanishing{Field{1}},values(n);\n    for (std::size_t i=0;i<n;++i) {\n\
-    \        const Field gap=evaluate(vanishing,x[i]);\n        if (gap==Field{})\
-    \ throw std::invalid_argument(\"repeated rational interpolation point\");\n  \
-    \      const Field c=(y[i]-evaluate(values,x[i]))/gap;\n        for (std::size_t\
-    \ j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n        vanishing.push_back(Field{});\n\
-    \        for (std::size_t j=vanishing.size()-1;j>0;--j)\n            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n\
-    \        vanishing[0]=Field{}-vanishing[0]*x[i];\n    }\n    trim(values);\n \
-    \   if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
+  bundledCode: "#line 2 \"daily/fps/RationalPointInterpolation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/RationalPointInterpolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Field>\nstruct RationalPointInterpolant {\n    std::vector<Field>\
+    \ numerator,denominator; // Low degree first, denominator monic.\n};\n\n// Exact-field\
+    \ interpolation with distinct x and degree bounds p+q<n.\ntemplate<class Field>\n\
+    std::optional<RationalPointInterpolant<Field>> rational_point_interpolation(\n\
+    \    std::span<const Field> x,std::span<const Field> y,std::size_t p,std::size_t\
+    \ q) {\n    const auto n=x.size();\n    if (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"\
+    rational interpolation dimensions\");\n    using Poly=std::vector<Field>;\n  \
+    \  auto trim=[](Poly& f) { while (!f.empty()&&f.back()==Field{}) f.pop_back();\
+    \ };\n    auto evaluate=[](const Poly& f,const Field& a) {\n        Field value{};\n\
+    \        for (std::size_t i=f.size();i>0;--i) value=value*a+f[i-1];\n        return\
+    \ value;\n    };\n    Poly vanishing{Field{1}},values(n);\n    for (std::size_t\
+    \ i=0;i<n;++i) {\n        const Field gap=evaluate(vanishing,x[i]);\n        if\
+    \ (gap==Field{}) throw std::invalid_argument(\"repeated rational interpolation\
+    \ point\");\n        const Field c=(y[i]-evaluate(values,x[i]))/gap;\n       \
+    \ for (std::size_t j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n       \
+    \ vanishing.push_back(Field{});\n        for (std::size_t j=vanishing.size()-1;j>0;--j)\n\
+    \            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n        vanishing[0]=Field{}-vanishing[0]*x[i];\n\
+    \    }\n    trim(values);\n    if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
     \    Poly prev=std::move(vanishing),r=std::move(values),prev_s,s{Field{1}};\n\
     \    while (r.size()-1>p) {\n        const Field inv=Field{1}/r.back();\n    \
     \    const auto count=prev.size()-r.size()+1;\n        Poly next_s=std::move(prev_s);\n\
@@ -52,12 +52,13 @@ data:
     \ return std::nullopt;\n    for (const auto& a:x) if (evaluate(s,a)==Field{})\
     \ return std::nullopt;\n    const Field scale=Field{1}/s.back();\n    for (auto&\
     \ c:r) c=c*scale;\n    for (auto& c:s) c=c*scale;\n    return RationalPointInterpolant<Field>{std::move(r),std::move(s)};\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#include <limits>\n#line 7\
-    \ \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
-    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
-    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -66,9 +67,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -189,7 +190,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rational_point_interpolation.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rational_point_interpolation.cpp

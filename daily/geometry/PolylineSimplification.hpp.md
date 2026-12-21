@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PolylineSimplification.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolylineSimplification.hpp
+  bundledCode: "#line 2 \"daily/geometry/PolylineSimplification.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolylineSimplification.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,8 +34,8 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 3 \"daily/geometry/PolylineSimplification.hpp\"\
-    \n#include <cmath>\n#include <cstddef>\n#include <span>\n#line 7 \"daily/geometry/PolylineSimplification.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/PolylineSimplification.hpp\"\
+    \n#include <cmath>\n#include <cstddef>\n#include <span>\n#line 8 \"daily/geometry/PolylineSimplification.hpp\"\
     \n#include <utility>\n#include <vector>\n\nnamespace eez::daily::planar {\n\n\
     struct SimplifiedPolyline {\n    std::vector<std::size_t> indices;\n    long double\
     \ deviation_bound=0;\n};\n\n// Iterative Ramer\u2013Douglas\u2013Peucker with\
@@ -47,17 +50,19 @@ data:
     \        }\n        if(m>tolerance){todo.emplace_back(pick,r);todo.emplace_back(l,pick);}\n\
     \        else{\n            out.indices.push_back(r);\n            if(m>out.deviation_bound)out.deviation_bound=m;\n\
     \        }\n    }\n    return out;\n}\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <cmath>\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily::planar {\n\nstruct SimplifiedPolyline {\n\
-    \    std::vector<std::size_t> indices;\n    long double deviation_bound=0;\n};\n\
-    \n// Iterative Ramer\u2013Douglas\u2013Peucker with farthest-vertex splitting.\n\
-    inline SimplifiedPolyline simplify_polyline(std::span<const Point> p,long double\
-    \ tolerance) {\n    if(!std::isfinite(tolerance)||tolerance<0) throw std::invalid_argument(\"\
-    invalid polyline tolerance\");\n    if(p.empty())return {};\n    SimplifiedPolyline\
-    \ out{{0},0};\n    if(p.size()==1)return out;\n    std::vector<std::pair<std::size_t,std::size_t>>\
-    \ todo{{0,p.size()-1}};\n    while(!todo.empty()){\n        auto [l,r]=todo.back();todo.pop_back();\n\
-    \        auto pick=l;\n        long double m=0;\n        for(auto i=l+1;i<r;++i){\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolylineSimplification.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PolylineSimplification.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <cmath>\n#include <cstddef>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily::planar {\n\nstruct SimplifiedPolyline {\n    std::vector<std::size_t>\
+    \ indices;\n    long double deviation_bound=0;\n};\n\n// Iterative Ramer\u2013\
+    Douglas\u2013Peucker with farthest-vertex splitting.\ninline SimplifiedPolyline\
+    \ simplify_polyline(std::span<const Point> p,long double tolerance) {\n    if(!std::isfinite(tolerance)||tolerance<0)\
+    \ throw std::invalid_argument(\"invalid polyline tolerance\");\n    if(p.empty())return\
+    \ {};\n    SimplifiedPolyline out{{0},0};\n    if(p.size()==1)return out;\n  \
+    \  std::vector<std::pair<std::size_t,std::size_t>> todo{{0,p.size()-1}};\n   \
+    \ while(!todo.empty()){\n        auto [l,r]=todo.back();todo.pop_back();\n   \
+    \     auto pick=l;\n        long double m=0;\n        for(auto i=l+1;i<r;++i){\n\
     \            auto d=distance_segment(p[i],p[l],p[r]);\n            if(d>m){m=d;pick=i;}\n\
     \        }\n        if(m>tolerance){todo.emplace_back(pick,r);todo.emplace_back(l,pick);}\n\
     \        else{\n            out.indices.push_back(r);\n            if(m>out.deviation_bound)out.deviation_bound=m;\n\
@@ -68,7 +73,7 @@ data:
   path: daily/geometry/PolylineSimplification.hpp
   requiredBy:
   - tests/daily_plane_and_rook.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PolylineSimplification.hpp

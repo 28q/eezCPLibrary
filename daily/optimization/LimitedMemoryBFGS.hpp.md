@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/LimitedMemoryBFGS.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <deque>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/LimitedMemoryBFGS.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LimitedMemoryBFGS.hpp
+  bundledCode: "#line 2 \"daily/optimization/LimitedMemoryBFGS.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LimitedMemoryBFGS.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <deque>\n\
+    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
     \ };\nstruct LBFGSOptions {\n    std::size_t memory=8,max_iterations=300,max_backtracks=40;\n\
     \    long double gradient_tolerance=1e-8L,initial_step=1,armijo=1e-4L;\n};\nstruct\
     \ LBFGSEvaluation {\n    long double value;\n    std::vector<long double> gradient;\n\
@@ -81,9 +83,11 @@ data:
     \                }\n            }\n        }\n        out.x.swap(trial);\n   \
     \     current=std::move(next);\n        out.value=current.value;\n        out.gradient_norm=next_norm;\n\
     \        ++out.iterations;\n    }\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <deque>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LimitedMemoryBFGS.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/LimitedMemoryBFGS.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <deque>\n\
+    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
     \ };\nstruct LBFGSOptions {\n    std::size_t memory=8,max_iterations=300,max_backtracks=40;\n\
     \    long double gradient_tolerance=1e-8L,initial_step=1,armijo=1e-4L;\n};\nstruct\
     \ LBFGSEvaluation {\n    long double value;\n    std::vector<long double> gradient;\n\
@@ -155,7 +159,7 @@ data:
   path: daily/optimization/LimitedMemoryBFGS.hpp
   requiredBy:
   - tests/daily_limited_memory_bfgs.cpp
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/LimitedMemoryBFGS.hpp
@@ -187,7 +191,7 @@ title: "\u7121\u5236\u7D04\u306E\u5C40\u6240\u6700\u5C0F\u5316 L-BFGS"
 ## 計算量
 
 変数数 \\(N\\)、保存する履歴数 \\(M\\)、直線探索一方向の試行上限 \\(B\\) として、
-一更新の付帯処理は \\(O(N(M+B+1))\\)、保存領域 \\(O(N(M+1))\\)。
+一更新の付帯処理は \\(O(N(M+B))\\)、保存領域 \\(O(N(M+1))\\)。
 評価関数は一更新で最大 \\(2B\\) 回（履歴を捨てて最急降下で再試行する場合を含む）。
 初期点の評価は一回。
 

@@ -6,16 +6,17 @@ data:
     path: tests/rollback_mo.cpp
     title: tests/rollback_mo.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/RollbackMo.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/RollbackMo.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/RollbackMo.hpp
+  bundledCode: "#line 2 \"daily/algorithm/RollbackMo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/RollbackMo.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <span>\n\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// State starts empty. answer(id) records the answer without changing the\n\
@@ -41,7 +42,8 @@ data:
     \ = state.snapshot();\n        for (int i = boundary; i > q.l;) state.add_left(--i);\n\
     \        state.answer(q.id);\n        state.rollback(suffix);\n    }\n    state.rollback(empty);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/RollbackMo.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/RollbackMo.hpp.html\n\n\
     #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <span>\n\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// State starts empty. answer(id) records the answer without changing the\n\
@@ -72,8 +74,8 @@ data:
   path: daily/algorithm/RollbackMo.hpp
   requiredBy:
   - tests/rollback_mo.cpp
-  timestamp: '2026-12-15 22:33:04+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
 documentation_of: daily/algorithm/RollbackMo.hpp

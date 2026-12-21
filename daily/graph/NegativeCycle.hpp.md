@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/NegativeCycle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/NegativeCycle.hpp
+  bundledCode: "#line 2 \"daily/graph/NegativeCycle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/NegativeCycle.hpp.html\n\
+    #line 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -54,8 +57,8 @@ data:
     \ i = 0; i < affected.size(); ++i)\n        for (int v : adj[affected[i]])\n \
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
-    \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/graph/NegativeCycle.hpp\"\
-    \n#include <optional>\n#line 10 \"daily/graph/NegativeCycle.hpp\"\n\nnamespace\
+    \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/graph/NegativeCycle.hpp\"\
+    \n#include <optional>\n#line 11 \"daily/graph/NegativeCycle.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct NegativeCycleWitness {\n    std::vector<int> vertices;\
     \ // Closed: vertices.front() == vertices.back().\n    std::vector<std::size_t>\
     \ edges;\n};\n\n// All vertices are initially reachable from a virtual source\
@@ -78,18 +81,20 @@ data:
     \ out.vertices.push_back(last);\n    } while (last!=start);\n    std::reverse(out.edges.begin(),out.edges.end());\n\
     \    std::reverse(out.vertices.begin(),out.vertices.end());\n    return out;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"BellmanFord.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct NegativeCycleWitness\
-    \ {\n    std::vector<int> vertices; // Closed: vertices.front() == vertices.back().\n\
-    \    std::vector<std::size_t> edges;\n};\n\n// All vertices are initially reachable\
-    \ from a virtual source at cost zero.\ninline std::optional<NegativeCycleWitness>\
-    \ find_negative_cycle(\n    int n,std::span<const BellmanFordEdge> edges) {\n\
-    \    using Size=std::size_t;\n    if (n<0) throw std::invalid_argument(\"negative\
-    \ graph size\");\n    for (auto [u,v,w]:edges) {\n        (void)w;\n        if\
-    \ (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"negative cycle vertex\"\
-    );\n    }\n    if (!n) return std::nullopt;\n    std::vector<long long> dist(n,0);\n\
-    \    std::vector<Size> prev(n,edges.size());\n    int last=-1;\n    for (int round=0;round<n;++round)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/NegativeCycle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/NegativeCycle.hpp.html\n#include\
+    \ \"BellmanFord.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct NegativeCycleWitness {\n    std::vector<int>\
+    \ vertices; // Closed: vertices.front() == vertices.back().\n    std::vector<std::size_t>\
+    \ edges;\n};\n\n// All vertices are initially reachable from a virtual source\
+    \ at cost zero.\ninline std::optional<NegativeCycleWitness> find_negative_cycle(\n\
+    \    int n,std::span<const BellmanFordEdge> edges) {\n    using Size=std::size_t;\n\
+    \    if (n<0) throw std::invalid_argument(\"negative graph size\");\n    for (auto\
+    \ [u,v,w]:edges) {\n        (void)w;\n        if (u<0 || u>=n || v<0 || v>=n)\
+    \ throw std::out_of_range(\"negative cycle vertex\");\n    }\n    if (!n) return\
+    \ std::nullopt;\n    std::vector<long long> dist(n,0);\n    std::vector<Size>\
+    \ prev(n,edges.size());\n    int last=-1;\n    for (int round=0;round<n;++round)\
     \ {\n        last=-1;\n        for (Size i=0;i<edges.size();++i) {\n         \
     \   const auto [u,v,w]=edges[i];\n            if (w>0 && dist[u]>std::numeric_limits<long\
     \ long>::max()-w) continue;\n            if (w<0 && dist[u]<std::numeric_limits<long\
@@ -108,7 +113,7 @@ data:
   path: daily/graph/NegativeCycle.hpp
   requiredBy:
   - tests/daily_graph_witnesses.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/NegativeCycle.hpp
@@ -131,7 +136,7 @@ title: "\u8CA0\u9589\u8DEF\u306E\u5FA9\u5143"
 
 ## 計算量
 
-最悪時間 $O(NM+N+1)$、追加領域 $O(N+1)$。辺を一巡して一度も更新がなければその時点で終了する。仮想始点を設け、$N$ 回目の緩和で更新した頂点から先行辺を遡って閉路を抽出する。
+最悪時間 $O(NM+N)$、追加領域 $O(N)$。辺を一巡して一度も更新がなければその時点で終了する。仮想始点を設け、$N$ 回目の緩和で更新した頂点から先行辺を遡って閉路を抽出する。
 
 ```cpp
 #include "daily/graph/NegativeCycle.hpp"

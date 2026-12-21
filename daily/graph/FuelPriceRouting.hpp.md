@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/FuelPriceRouting.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct FuelRoad\
-    \ { int source,target; std::size_t consumption; };\nstruct FuelAction {\n    enum\
-    \ Kind { Buy, Travel };\n    Kind kind;\n    int vertex; // Vertex at which the\
-    \ action begins.\n    std::size_t road; // Input ID for Travel; road_count for\
-    \ Buy.\n    std::size_t amount; // Quantity bought or consumed.\n};\nstruct FuelRoute\
-    \ {\n    std::uint64_t cost;\n    std::size_t final_fuel;\n    std::vector<FuelAction>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/FuelPriceRouting.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FuelPriceRouting.hpp
+  bundledCode: "#line 2 \"daily/graph/FuelPriceRouting.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FuelPriceRouting.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct FuelRoad { int source,target; std::size_t consumption; };\nstruct FuelAction\
+    \ {\n    enum Kind { Buy, Travel };\n    Kind kind;\n    int vertex; // Vertex\
+    \ at which the action begins.\n    std::size_t road; // Input ID for Travel; road_count\
+    \ for Buy.\n    std::size_t amount; // Quantity bought or consumed.\n};\nstruct\
+    \ FuelRoute {\n    std::uint64_t cost;\n    std::size_t final_fuel;\n    std::vector<FuelAction>\
     \ actions;\n};\n\ninline std::optional<FuelRoute> minimum_fuel_route(std::span<const\
     \ std::uint64_t> price,\n    std::span<const FuelRoad> roads,std::size_t capacity,int\
     \ source,int target,\n    std::size_t initial_fuel=0,std::size_t required_fuel=0)\
@@ -54,22 +56,23 @@ data:
     \            relax(s+1,cost+price[v],missing);\n        for(Id i:out[v]) {\n \
     \           const auto [u,to,w]=roads[i];(void)u;\n            if(w<=load) relax(Id(to)*width+load-w,cost,i);\n\
     \        }\n    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct FuelRoad { int source,target; std::size_t consumption;\
-    \ };\nstruct FuelAction {\n    enum Kind { Buy, Travel };\n    Kind kind;\n  \
-    \  int vertex; // Vertex at which the action begins.\n    std::size_t road; //\
-    \ Input ID for Travel; road_count for Buy.\n    std::size_t amount; // Quantity\
-    \ bought or consumed.\n};\nstruct FuelRoute {\n    std::uint64_t cost;\n    std::size_t\
-    \ final_fuel;\n    std::vector<FuelAction> actions;\n};\n\ninline std::optional<FuelRoute>\
-    \ minimum_fuel_route(std::span<const std::uint64_t> price,\n    std::span<const\
-    \ FuelRoad> roads,std::size_t capacity,int source,int target,\n    std::size_t\
-    \ initial_fuel=0,std::size_t required_fuel=0) {\n    using Id=std::size_t;\n \
-    \   using Cost=std::uint64_t;\n    const Id n=price.size(), bound=std::numeric_limits<Id>::max();\n\
-    \    if(n>static_cast<Id>(std::numeric_limits<int>::max()) || capacity==bound\
-    \ || (n && capacity+1>bound/n))\n        throw std::length_error(\"too many fuel\
-    \ states\");\n    auto check=[&](int v) {\n        if(v<0 || static_cast<Id>(v)>=n)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FuelPriceRouting.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FuelPriceRouting.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct FuelRoad { int source,target; std::size_t consumption; };\nstruct FuelAction\
+    \ {\n    enum Kind { Buy, Travel };\n    Kind kind;\n    int vertex; // Vertex\
+    \ at which the action begins.\n    std::size_t road; // Input ID for Travel; road_count\
+    \ for Buy.\n    std::size_t amount; // Quantity bought or consumed.\n};\nstruct\
+    \ FuelRoute {\n    std::uint64_t cost;\n    std::size_t final_fuel;\n    std::vector<FuelAction>\
+    \ actions;\n};\n\ninline std::optional<FuelRoute> minimum_fuel_route(std::span<const\
+    \ std::uint64_t> price,\n    std::span<const FuelRoad> roads,std::size_t capacity,int\
+    \ source,int target,\n    std::size_t initial_fuel=0,std::size_t required_fuel=0)\
+    \ {\n    using Id=std::size_t;\n    using Cost=std::uint64_t;\n    const Id n=price.size(),\
+    \ bound=std::numeric_limits<Id>::max();\n    if(n>static_cast<Id>(std::numeric_limits<int>::max())\
+    \ || capacity==bound || (n && capacity+1>bound/n))\n        throw std::length_error(\"\
+    too many fuel states\");\n    auto check=[&](int v) {\n        if(v<0 || static_cast<Id>(v)>=n)\
     \ throw std::out_of_range(\"fuel route vertex\");\n    };\n    check(source);check(target);\n\
     \    if(initial_fuel>capacity || required_fuel>capacity) throw std::invalid_argument(\"\
     fuel outside tank\");\n    const Id width=capacity+1,missing=roads.size(),states=n*width;\n\
@@ -102,7 +105,7 @@ data:
   path: daily/graph/FuelPriceRouting.hpp
   requiredBy:
   - tests/daily_rendezvous_and_routing.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FuelPriceRouting.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
@@ -14,19 +14,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n  \
-    \  // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/ForestListEdgeColoring.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/ForestListEdgeColoring.hpp
+  bundledCode: "#line 2 \"daily/tree/ForestListEdgeColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/ForestListEdgeColoring.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -66,9 +68,9 @@ data:
     \    for (int u=0;u<nl;++u) {\n        if (result.left_edge[u]!=-1) result.edge_ids.push_back(result.left_edge[u]);\n\
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 5 \"daily/tree/ForestListEdgeColoring.hpp\"\
-    \n#include <cstdint>\n#line 7 \"daily/tree/ForestListEdgeColoring.hpp\"\n#include\
-    \ <optional>\n#line 12 \"daily/tree/ForestListEdgeColoring.hpp\"\n\nnamespace\
+    }\n\n} // namespace eez::daily\n#line 6 \"daily/tree/ForestListEdgeColoring.hpp\"\
+    \n#include <cstdint>\n#line 8 \"daily/tree/ForestListEdgeColoring.hpp\"\n#include\
+    \ <optional>\n#line 13 \"daily/tree/ForestListEdgeColoring.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// Each edge is assigned one of its listed colors; incident\
     \ edges have distinct colors.\ninline std::optional<std::vector<std::int64_t>>\
     \ color_forest_edges_from_lists(\n    int n,std::span<const std::pair<int,int>>\
@@ -128,18 +130,20 @@ data:
     );\n        for(int id:local->matching.edge_ids) {\n            const auto [i,j]=local->candidate[id];\n\
     \            output[children[u][i]]=local->palette[j];\n        }\n    }\n   \
     \ return output;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../graph/BipartiteMatching.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Each edge is assigned one of its listed colors;\
-    \ incident edges have distinct colors.\ninline std::optional<std::vector<std::int64_t>>\
-    \ color_forest_edges_from_lists(\n    int n,std::span<const std::pair<int,int>>\
-    \ edges,\n    std::span<const std::vector<std::int64_t>> allowed) {\n    using\
-    \ Id=std::size_t;\n    using Color=std::int64_t;\n    if(n<0 || edges.size()!=allowed.size())\
-    \ throw std::invalid_argument(\"forest list coloring size\");\n    const Id nil=edges.size();\n\
-    \    std::vector<std::vector<Id>> adj(n),children(n);\n    for(Id id=0;id<edges.size();++id)\
-    \ {\n        const auto [u,v]=edges[id];\n        if(u<0 || u>=n || v<0 || v>=n)\
-    \ throw std::out_of_range(\"forest list coloring endpoint\");\n        adj[u].push_back(id);adj[v].push_back(id);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/ForestListEdgeColoring.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/ForestListEdgeColoring.hpp.html\n\
+    #include \"../graph/BipartiteMatching.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Each edge is assigned one of its listed colors; incident edges have\
+    \ distinct colors.\ninline std::optional<std::vector<std::int64_t>> color_forest_edges_from_lists(\n\
+    \    int n,std::span<const std::pair<int,int>> edges,\n    std::span<const std::vector<std::int64_t>>\
+    \ allowed) {\n    using Id=std::size_t;\n    using Color=std::int64_t;\n    if(n<0\
+    \ || edges.size()!=allowed.size()) throw std::invalid_argument(\"forest list coloring\
+    \ size\");\n    const Id nil=edges.size();\n    std::vector<std::vector<Id>> adj(n),children(n);\n\
+    \    for(Id id=0;id<edges.size();++id) {\n        const auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"forest list\
+    \ coloring endpoint\");\n        adj[u].push_back(id);adj[v].push_back(id);\n\
     \    }\n    std::vector<bool> seen(n);\n    std::vector<int> order;\n    std::vector<Id>\
     \ incoming(n,nil);\n    for(int s=0;s<n;++s) if(!seen[s]) {\n        const Id\
     \ start=order.size();\n        order.push_back(s);seen[s]=true;\n        for(Id\
@@ -196,7 +200,7 @@ data:
   path: daily/tree/ForestListEdgeColoring.hpp
   requiredBy:
   - tests/daily_forest_list_edge_coloring.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/ForestListEdgeColoring.hpp

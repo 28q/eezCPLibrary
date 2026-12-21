@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/BandedLinearSystem.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <iterator>\n#include <map>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Row i stores the clipped columns [max(0,i-lower),\
-    \ min(n,i+upper+1)).\ntemplate<class F>\nclass BandedLinearSystem {\n    struct\
-    \ Step {\n        std::size_t pivot = 0;\n        F inverse = F{0};\n        std::vector<F>\
-    \ factors;\n    };\n    std::vector<Step> steps_;\n    std::vector<std::map<std::size_t,F>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/BandedLinearSystem.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BandedLinearSystem.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/BandedLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BandedLinearSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <iterator>\n#include <map>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Row i stores the clipped columns\
+    \ [max(0,i-lower), min(n,i+upper+1)).\ntemplate<class F>\nclass BandedLinearSystem\
+    \ {\n    struct Step {\n        std::size_t pivot = 0;\n        F inverse = F{0};\n\
+    \        std::vector<F> factors;\n    };\n    std::vector<Step> steps_;\n    std::vector<std::map<std::size_t,F>>\
     \ u_;\n    F det_{1};\npublic:\n    BandedLinearSystem(const std::vector<std::vector<F>>&\
     \ rows, std::size_t lower, std::size_t upper)\n        : steps_(rows.size()),\
     \ u_(rows.size()) {\n        const auto n = rows.size();\n        const F zero{0};\n\
@@ -53,20 +55,21 @@ data:
     \ i=n;i-- >0;) {\n            for(auto t=std::next(u_[i].begin());t!=u_[i].end();++t)\n\
     \                b[i]=b[i]-t->second*b[t->first];\n            b[i]=b[i]*steps_[i].inverse;\n\
     \        }\n        return b;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <iterator>\n\
-    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Row i stores the\
-    \ clipped columns [max(0,i-lower), min(n,i+upper+1)).\ntemplate<class F>\nclass\
-    \ BandedLinearSystem {\n    struct Step {\n        std::size_t pivot = 0;\n  \
-    \      F inverse = F{0};\n        std::vector<F> factors;\n    };\n    std::vector<Step>\
-    \ steps_;\n    std::vector<std::map<std::size_t,F>> u_;\n    F det_{1};\npublic:\n\
-    \    BandedLinearSystem(const std::vector<std::vector<F>>& rows, std::size_t lower,\
-    \ std::size_t upper)\n        : steps_(rows.size()), u_(rows.size()) {\n     \
-    \   const auto n = rows.size();\n        const F zero{0};\n        for (std::size_t\
-    \ i=0; i<n; ++i) {\n            const auto begin = i - std::min(i,lower), end\
-    \ = i + 1 + std::min(n-i-1,upper);\n            if (rows[i].size() != end-begin)\
-    \ throw std::invalid_argument(\"incorrect band row length\");\n            for\
-    \ (std::size_t j=begin; j<end; ++j)\n                if (!(rows[i][j-begin]==zero))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BandedLinearSystem.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/BandedLinearSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <iterator>\n#include <map>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Row i stores the clipped columns\
+    \ [max(0,i-lower), min(n,i+upper+1)).\ntemplate<class F>\nclass BandedLinearSystem\
+    \ {\n    struct Step {\n        std::size_t pivot = 0;\n        F inverse = F{0};\n\
+    \        std::vector<F> factors;\n    };\n    std::vector<Step> steps_;\n    std::vector<std::map<std::size_t,F>>\
+    \ u_;\n    F det_{1};\npublic:\n    BandedLinearSystem(const std::vector<std::vector<F>>&\
+    \ rows, std::size_t lower, std::size_t upper)\n        : steps_(rows.size()),\
+    \ u_(rows.size()) {\n        const auto n = rows.size();\n        const F zero{0};\n\
+    \        for (std::size_t i=0; i<n; ++i) {\n            const auto begin = i -\
+    \ std::min(i,lower), end = i + 1 + std::min(n-i-1,upper);\n            if (rows[i].size()\
+    \ != end-begin) throw std::invalid_argument(\"incorrect band row length\");\n\
+    \            for (std::size_t j=begin; j<end; ++j)\n                if (!(rows[i][j-begin]==zero))\
     \ u_[i].emplace_hint(u_[i].end(),j,rows[i][j-begin]);\n        }\n        for\
     \ (std::size_t i=0; i<n; ++i) {\n            const auto end = i+1+std::min(n-i-1,lower);\n\
     \            auto p=i;\n            while(p<end && !u_[p].contains(i)) ++p;\n\
@@ -100,7 +103,7 @@ data:
   path: daily/linear-algebra/BandedLinearSystem.hpp
   requiredBy:
   - tests/daily_banded_and_counting.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/BandedLinearSystem.hpp

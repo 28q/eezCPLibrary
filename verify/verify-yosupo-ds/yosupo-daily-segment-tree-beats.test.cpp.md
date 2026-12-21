@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTreeBeats.hpp
     title: "\u533A\u9593 min\u30FBmax\u30FB\u52A0\u7B97\u66F4\u65B0\u3068\u533A\u9593\
       \u96C6\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum
@@ -17,18 +17,18 @@ data:
     - https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_chmin_chmax_add_range_sum\"\
-    \n#line 2 \"daily/data-structure/SegmentTreeBeats.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// All signed arithmetic intermediates,\
-    \ including lazy propagation, must fit long long.\nclass SegmentTreeBeats {\n\
-    \    using V = long long;\n    using S = std::size_t;\n    struct Node {\n   \
-    \     V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V> lo2, hi2;\n\
-    \        S nlo = 0, nhi = 0;\n    };\n    S n_;\n    std::vector<Node> t_;\n \
-    \   static std::optional<V> next_min(std::optional<V> a, std::optional<V> b) {\n\
-    \        return !a ? b : !b ? a : std::optional<V>(std::min(*a, *b));\n    }\n\
-    \    static std::optional<V> next_max(std::optional<V> a, std::optional<V> b)\
-    \ {\n        return !a ? b : !b ? a : std::optional<V>(std::max(*a, *b));\n  \
-    \  }\n    void pull(S p) {\n        const auto& a = t_[p * 2];\n        const\
+    \n#line 2 \"daily/data-structure/SegmentTreeBeats.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTreeBeats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// All signed\
+    \ arithmetic intermediates, including lazy propagation, must fit long long.\n\
+    class SegmentTreeBeats {\n    using V = long long;\n    using S = std::size_t;\n\
+    \    struct Node {\n        V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V>\
+    \ lo2, hi2;\n        S nlo = 0, nhi = 0;\n    };\n    S n_;\n    std::vector<Node>\
+    \ t_;\n    static std::optional<V> next_min(std::optional<V> a, std::optional<V>\
+    \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::min(*a, *b));\n\
+    \    }\n    static std::optional<V> next_max(std::optional<V> a, std::optional<V>\
+    \ b) {\n        return !a ? b : !b ? a : std::optional<V>(std::max(*a, *b));\n\
+    \    }\n    void pull(S p) {\n        const auto& a = t_[p * 2];\n        const\
     \ auto& b = t_[p * 2 + 1];\n        auto& c = t_[p];\n        c.sum = a.sum +\
     \ b.sum;\n        c.lo = std::min(a.lo, b.lo);\n        c.hi = std::max(a.hi,\
     \ b.hi);\n        c.nlo = (a.lo == c.lo ? a.nlo : 0) + (b.lo == c.lo ? b.nlo :\
@@ -107,8 +107,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-segment-tree-beats.test.cpp
 layout: document

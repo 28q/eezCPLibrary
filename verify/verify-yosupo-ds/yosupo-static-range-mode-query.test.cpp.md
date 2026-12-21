@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/RollbackMo.hpp
     title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
       \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_range_mode_query
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/static_range_mode_query
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_range_mode_query\"\n\
-    #line 2 \"daily/algorithm/RollbackMo.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/algorithm/RollbackMo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/RollbackMo.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <span>\n\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// State starts empty. answer(id) records the answer without changing the\n\
@@ -88,8 +88,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:33:04+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp
 layout: document

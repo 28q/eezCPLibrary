@@ -6,21 +6,23 @@ data:
     path: tests/word_subsequences.cpp
     title: tests/word_subsequences.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
     title: verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/string/WordSubsequences.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Distinct nonempty subsequence words accepted by\
-    \ a weighted deterministic\n// automaton. The representative of each word is its\
-    \ greedy embedding.\ntemplate<class S>\nclass WordSubsequences {\npublic:\n  \
-    \  using T = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/string/WordSubsequences.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/string/WordSubsequences.hpp
+  bundledCode: "#line 2 \"fast/string/WordSubsequences.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/WordSubsequences.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Distinct nonempty subsequence\
+    \ words accepted by a weighted deterministic\n// automaton. The representative\
+    \ of each word is its greedy embedding.\ntemplate<class S>\nclass WordSubsequences\
+    \ {\npublic:\n    using T = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
     \    using Count = __uint128_t;\n    struct Profile { Count count; T total; };\n\
     \    struct Step { int to; T weight; }; // -1 means no transition\nprivate:\n\
     \    static constexpr Count cap = Count(1)<<64;\n    struct Node {\n        std::uint64_t\
@@ -111,18 +113,20 @@ data:
     \            indices.push_back(pos-1);\n            if (final_[q]) {\n       \
     \         if (!rank) return indices;\n                --rank;\n            }\n\
     \            v = root(pos,q);\n        }\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Distinct\
-    \ nonempty subsequence words accepted by a weighted deterministic\n// automaton.\
-    \ The representative of each word is its greedy embedding.\ntemplate<class S>\n\
-    class WordSubsequences {\npublic:\n    using T = std::remove_cvref_t<decltype(std::declval<const\
-    \ S&>().zero())>;\n    using Count = __uint128_t;\n    struct Profile { Count\
-    \ count; T total; };\n    struct Step { int to; T weight; }; // -1 means no transition\n\
-    private:\n    static constexpr Count cap = Count(1)<<64;\n    struct Node {\n\
-    \        std::uint64_t count;\n        int left, right; // negative left encodes\
-    \ saturation; leaf right is pos+1\n    };\n    S op_;\n    int n_, q_, sigma_;\n\
-    \    std::vector<int> letters_, root_;\n    std::vector<Step> step_;\n    std::vector<std::optional<T>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/string/WordSubsequences.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/string/WordSubsequences.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Distinct nonempty subsequence\
+    \ words accepted by a weighted deterministic\n// automaton. The representative\
+    \ of each word is its greedy embedding.\ntemplate<class S>\nclass WordSubsequences\
+    \ {\npublic:\n    using T = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
+    \    using Count = __uint128_t;\n    struct Profile { Count count; T total; };\n\
+    \    struct Step { int to; T weight; }; // -1 means no transition\nprivate:\n\
+    \    static constexpr Count cap = Count(1)<<64;\n    struct Node {\n        std::uint64_t\
+    \ count;\n        int left, right; // negative left encodes saturation; leaf right\
+    \ is pos+1\n    };\n    S op_;\n    int n_, q_, sigma_;\n    std::vector<int>\
+    \ letters_, root_;\n    std::vector<Step> step_;\n    std::vector<std::optional<T>>\
     \ final_;\n    std::vector<Node> tree_;\n    std::vector<T> sum_;\n\n    void\
     \ check(int pos,int q) const {\n        if (pos < 0 || pos > n_ || q < 0 || q\
     \ >= q_)\n            throw std::out_of_range(\"WordSubsequences: position or\
@@ -212,8 +216,8 @@ data:
   path: fast/string/WordSubsequences.hpp
   requiredBy:
   - tests/word_subsequences.cpp
-  timestamp: '2026-12-16 22:36:18+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-number-of-subsequences-word.test.cpp
 documentation_of: fast/string/WordSubsequences.hpp

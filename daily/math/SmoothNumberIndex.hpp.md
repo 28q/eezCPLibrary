@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/SmoothNumberIndex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass SmoothNumberIndex {\n   \
-    \ using U=std::uint64_t;\n    U limit_;\n    std::vector<U> left_,right_;\n\n\
-    \    static void append_prime(std::vector<U>& products,U prime,U limit,std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SmoothNumberIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SmoothNumberIndex.hpp
+  bundledCode: "#line 2 \"daily/math/SmoothNumberIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SmoothNumberIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SmoothNumberIndex\
+    \ {\n    using U=std::uint64_t;\n    U limit_;\n    std::vector<U> left_,right_;\n\
+    \n    static void append_prime(std::vector<U>& products,U prime,U limit,std::size_t\
     \ max_products) {\n        const auto n=products.size();\n        for (std::size_t\
     \ i=0;i<n;++i)\n            for (U x=products[i];x<=limit/prime;) {\n        \
     \        x*=prime;\n                if (products.size()==max_products) throw std::length_error(\"\
@@ -42,16 +44,18 @@ data:
     \        U l=1,r=limit_;\n        while (l<r) {\n            const auto m=l+(r-l)/2;\n\
     \            if (count_leq(m)>rank) r=m;\n            else l=m+1;\n        }\n\
     \        return l;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SmoothNumberIndex {\n    using U=std::uint64_t;\n    U limit_;\n\
-    \    std::vector<U> left_,right_;\n\n    static void append_prime(std::vector<U>&\
-    \ products,U prime,U limit,std::size_t max_products) {\n        const auto n=products.size();\n\
-    \        for (std::size_t i=0;i<n;++i)\n            for (U x=products[i];x<=limit/prime;)\
-    \ {\n                x*=prime;\n                if (products.size()==max_products)\
-    \ throw std::length_error(\"smooth product budget\");\n                products.push_back(x);\n\
-    \            }\n    }\n\npublic:\n    // All supplied generators must be prime;\
-    \ testing primality is the caller's responsibility.\n    SmoothNumberIndex(std::vector<U>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SmoothNumberIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SmoothNumberIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SmoothNumberIndex\
+    \ {\n    using U=std::uint64_t;\n    U limit_;\n    std::vector<U> left_,right_;\n\
+    \n    static void append_prime(std::vector<U>& products,U prime,U limit,std::size_t\
+    \ max_products) {\n        const auto n=products.size();\n        for (std::size_t\
+    \ i=0;i<n;++i)\n            for (U x=products[i];x<=limit/prime;) {\n        \
+    \        x*=prime;\n                if (products.size()==max_products) throw std::length_error(\"\
+    smooth product budget\");\n                products.push_back(x);\n          \
+    \  }\n    }\n\npublic:\n    // All supplied generators must be prime; testing\
+    \ primality is the caller's responsibility.\n    SmoothNumberIndex(std::vector<U>\
     \ primes,U limit,std::size_t max_products=1000000):limit_(limit) {\n        std::sort(primes.begin(),primes.end());\n\
     \        primes.erase(std::unique(primes.begin(),primes.end()),primes.end());\n\
     \        if (!primes.empty()&&primes.front()<2) throw std::invalid_argument(\"\
@@ -77,7 +81,7 @@ data:
   path: daily/math/SmoothNumberIndex.hpp
   requiredBy:
   - tests/daily_fraction_free_smooth_chebyshev.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/SmoothNumberIndex.hpp

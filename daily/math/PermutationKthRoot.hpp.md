@@ -13,20 +13,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PermutationKthRoot.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Returns any q satisfying q^k=p, where p uses zero-based images.\ninline\
-    \ std::optional<std::vector<std::size_t>> permutation_kth_root(\n    std::span<const\
-    \ std::size_t> p,std::uint64_t k) {\n    using I=std::size_t;\n    using U=std::uint64_t;\n\
-    \    static_assert(std::numeric_limits<I>::digits<=64);\n    if(p.size()==std::numeric_limits<I>::max())\
-    \ throw std::length_error(\"permutation too large\");\n    const auto n=p.size();\n\
-    \    std::vector<bool> seen(n,false);\n    for(const auto i:p) {\n        if(i>=n\
-    \ || seen[i]) throw std::invalid_argument(\"invalid permutation image\");\n  \
-    \      seen[i]=true;\n    }\n    if(!k) {\n        for(I i=0;i<n;++i) if(p[i]!=i)\
-    \ return std::nullopt;\n        return std::vector<I>(p.begin(),p.end());\n  \
-    \  }\n    if(k==1) return std::vector<I>(p.begin(),p.end());\n    seen.assign(n,false);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PermutationKthRoot.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PermutationKthRoot.hpp
+  bundledCode: "#line 2 \"daily/math/PermutationKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PermutationKthRoot.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Returns any q satisfying q^k=p, where p uses zero-based\
+    \ images.\ninline std::optional<std::vector<std::size_t>> permutation_kth_root(\n\
+    \    std::span<const std::size_t> p,std::uint64_t k) {\n    using I=std::size_t;\n\
+    \    using U=std::uint64_t;\n    static_assert(std::numeric_limits<I>::digits<=64);\n\
+    \    if(p.size()==std::numeric_limits<I>::max()) throw std::length_error(\"permutation\
+    \ too large\");\n    const auto n=p.size();\n    std::vector<bool> seen(n,false);\n\
+    \    for(const auto i:p) {\n        if(i>=n || seen[i]) throw std::invalid_argument(\"\
+    invalid permutation image\");\n        seen[i]=true;\n    }\n    if(!k) {\n  \
+    \      for(I i=0;i<n;++i) if(p[i]!=i) return std::nullopt;\n        return std::vector<I>(p.begin(),p.end());\n\
+    \    }\n    if(k==1) return std::vector<I>(p.begin(),p.end());\n    seen.assign(n,false);\n\
     \    std::vector<std::vector<I>> heads(n+1);\n    for(I i=0;i<n;++i) if(!seen[i])\
     \ {\n        I v=i,len=0;\n        do { seen[v]=true;++len;v=p[v]; } while(v!=i);\n\
     \        heads[len].push_back(i);\n    }\n    std::vector<I> q(n),cycle;\n   \
@@ -41,12 +43,14 @@ data:
     \                }\n            }\n            for(I j=0;j+1<cycle.size();++j)\
     \ q[cycle[j]]=cycle[j+1];\n            q[cycle.back()]=cycle[0];\n        }\n\
     \    }\n    return q;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Returns any q satisfying q^k=p,\
-    \ where p uses zero-based images.\ninline std::optional<std::vector<std::size_t>>\
-    \ permutation_kth_root(\n    std::span<const std::size_t> p,std::uint64_t k) {\n\
-    \    using I=std::size_t;\n    using U=std::uint64_t;\n    static_assert(std::numeric_limits<I>::digits<=64);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PermutationKthRoot.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PermutationKthRoot.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Returns any q satisfying q^k=p, where p uses zero-based\
+    \ images.\ninline std::optional<std::vector<std::size_t>> permutation_kth_root(\n\
+    \    std::span<const std::size_t> p,std::uint64_t k) {\n    using I=std::size_t;\n\
+    \    using U=std::uint64_t;\n    static_assert(std::numeric_limits<I>::digits<=64);\n\
     \    if(p.size()==std::numeric_limits<I>::max()) throw std::length_error(\"permutation\
     \ too large\");\n    const auto n=p.size();\n    std::vector<bool> seen(n,false);\n\
     \    for(const auto i:p) {\n        if(i>=n || seen[i]) throw std::invalid_argument(\"\
@@ -73,7 +77,7 @@ data:
   requiredBy:
   - verify/custom/codeforces-612e.cpp
   - tests/daily_rank_carry_and_convex.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/PermutationKthRoot.hpp

@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/QuotientAlgebra.hpp
     title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums
@@ -19,25 +19,25 @@ data:
     - https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/dirichlet_inverse_and_prefix_sums\"\
-    \n#define INVERSE\n#line 2 \"fast/math/QuotientAlgebra.hpp\"\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\n// Prefix\
-    \ tables indexed by the increasing distinct positive quotients of n.\n// Multiplication\
-    \ is Dirichlet convolution, not entrywise multiplication.\n// The coefficient\
-    \ ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra {\n  \
-    \  using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n    int\
-    \ low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const Vec& a)\
-    \ const {\n        if (a.size() != std::size_t(size()))\n            throw std::invalid_argument(\"\
-    QuotientAlgebra: shape\");\n    }\n    template<bool Reverse>\n    static T mul(const\
-    \ T& a,const T& b) {\n        if constexpr (Reverse) return b*a;\n        else\
-    \ return a*b;\n    }\n    // g is either the other operand or the output currently\
-    \ being solved.\n    template<bool Solve, bool Reverse>\n    Vec run(const Vec&\
-    \ f,const Vec& rhs,const T& unit) const {\n        check(f);\n        check(rhs);\n\
-    \        if constexpr (Solve) {\n            if (!(unit*f[0] == T(1)) || !(f[0]*unit\
-    \ == T(1)))\n                throw std::invalid_argument(\"QuotientAlgebra: inverse\"\
-    );\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)), out(size(),T(0));\n\
-    \        for (int i = 1; i <= low_; ++i) {\n            a[i] = i == 1 ? f[0] :\
-    \ f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n  \
-    \      }\n        // Sieve small coefficients. For division, b[i] first holds\n\
+    \n#define INVERSE\n#line 2 \"fast/math/QuotientAlgebra.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Prefix tables indexed by the increasing distinct positive quotients\
+    \ of n.\n// Multiplication is Dirichlet convolution, not entrywise multiplication.\n\
+    // The coefficient ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra\
+    \ {\n    using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n\
+    \    int low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const\
+    \ Vec& a) const {\n        if (a.size() != std::size_t(size()))\n            throw\
+    \ std::invalid_argument(\"QuotientAlgebra: shape\");\n    }\n    template<bool\
+    \ Reverse>\n    static T mul(const T& a,const T& b) {\n        if constexpr (Reverse)\
+    \ return b*a;\n        else return a*b;\n    }\n    // g is either the other operand\
+    \ or the output currently being solved.\n    template<bool Solve, bool Reverse>\n\
+    \    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {\n        check(f);\n\
+    \        check(rhs);\n        if constexpr (Solve) {\n            if (!(unit*f[0]\
+    \ == T(1)) || !(f[0]*unit == T(1)))\n                throw std::invalid_argument(\"\
+    QuotientAlgebra: inverse\");\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)),\
+    \ out(size(),T(0));\n        for (int i = 1; i <= low_; ++i) {\n            a[i]\
+    \ = i == 1 ? f[0] : f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n\
+    \        }\n        // Sieve small coefficients. For division, b[i] first holds\n\
     \        // the unaccounted part of the right hand side, then becomes g(i).\n\
     \        for (int i = 1; i <= low_; ++i) {\n            int end = low_/i;\n  \
     \          if constexpr (Solve) {\n                b[i] = mul<Reverse>(unit,b[i]);\n\
@@ -78,16 +78,16 @@ data:
     \ Vec& h,const T& unit) const {\n        return run<true,true>(f,h,unit);\n  \
     \  }\n    Vec inverse(const Vec& f,const T& unit) const {\n        return solve_left(f,Vec(size(),T(1)),unit);\n\
     \    }\n};\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#line 8 \"daily/convolution/ntt998.hpp\"\
-    \n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#line\
+    \ 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -156,8 +156,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:27:12+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-dirichlet-inverse-and-prefix-sums.test.cpp
 layout: document

@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteColoring.hpp\"\n#include <algorithm>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteColoring {\n  \
-    \  std::vector<int> color;                 // present on success\n    std::vector<int>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteColoring.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteColoring\
+    \ {\n    std::vector<int> color;                 // present on success\n    std::vector<int>\
     \ odd_vertices, odd_edges; // cyclic order on failure\n    bool bipartite() const\
     \ { return odd_edges.empty(); }\n};\n\ninline BipartiteColoring bipartite_coloring(int\
     \ n, std::span<const std::pair<int,int>> edges) {\n    if (n < 0) throw std::invalid_argument(\"\
@@ -40,15 +42,16 @@ data:
     \                    ans.odd_edges.push_back(id); ans.color.clear();\n       \
     \             return ans;\n                }\n            }\n        }\n    }\n\
     \    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct BipartiteColoring {\n    std::vector<int> color;               \
-    \  // present on success\n    std::vector<int> odd_vertices, odd_edges; // cyclic\
-    \ order on failure\n    bool bipartite() const { return odd_edges.empty(); }\n\
-    };\n\ninline BipartiteColoring bipartite_coloring(int n, std::span<const std::pair<int,int>>\
-    \ edges) {\n    if (n < 0) throw std::invalid_argument(\"negative graph size\"\
-    );\n    if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n   \
-    \     throw std::length_error(\"too many graph edges\");\n    std::vector<std::vector<std::pair<int,int>>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteColoring.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteColoring\
+    \ {\n    std::vector<int> color;                 // present on success\n    std::vector<int>\
+    \ odd_vertices, odd_edges; // cyclic order on failure\n    bool bipartite() const\
+    \ { return odd_edges.empty(); }\n};\n\ninline BipartiteColoring bipartite_coloring(int\
+    \ n, std::span<const std::pair<int,int>> edges) {\n    if (n < 0) throw std::invalid_argument(\"\
+    negative graph size\");\n    if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"too many graph edges\");\n    std::vector<std::vector<std::pair<int,int>>>\
     \ adj(n);\n    for (int id = 0; id < int(edges.size()); ++id) {\n        auto\
     \ [u, v] = edges[id];\n        if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
     graph endpoint\");\n        adj[u].push_back({v, id}); adj[v].push_back({u, id});\n\
@@ -74,7 +77,7 @@ data:
   path: daily/graph/BipartiteColoring.hpp
   requiredBy:
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-18 18:14:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BipartiteColoring.hpp

@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/BucketMultiset.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T, class Less = std::less<T>>\nclass BucketMultiset {\n    using S = std::size_t;\n\
-    \    Less less_;\n    S n_ = 0, base_ = 0, width_ = 1;\n    std::vector<std::vector<T>>\
-    \ buckets_;\n\n    bool eq(const T& a, const T& b) const { return !less_(a, b)\
-    \ && !less_(b, a); }\n\n    void reset(std::vector<T> sorted) {\n        base_\
-    \ = n_;\n        width_ = 1 + static_cast<S>(std::sqrt(static_cast<long double>(n_)));\n\
-    \        buckets_.clear();\n        for (S i = 0; i < n_;) {\n            S end\
-    \ = i + std::min(width_, n_ - i);\n            auto& b = buckets_.emplace_back();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/BucketMultiset.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BucketMultiset.hpp
+  bundledCode: "#line 2 \"daily/data-structure/BucketMultiset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BucketMultiset.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass BucketMultiset {\n\
+    \    using S = std::size_t;\n    Less less_;\n    S n_ = 0, base_ = 0, width_\
+    \ = 1;\n    std::vector<std::vector<T>> buckets_;\n\n    bool eq(const T& a, const\
+    \ T& b) const { return !less_(a, b) && !less_(b, a); }\n\n    void reset(std::vector<T>\
+    \ sorted) {\n        base_ = n_;\n        width_ = 1 + static_cast<S>(std::sqrt(static_cast<long\
+    \ double>(n_)));\n        buckets_.clear();\n        for (S i = 0; i < n_;) {\n\
+    \            S end = i + std::min(width_, n_ - i);\n            auto& b = buckets_.emplace_back();\n\
     \            b.reserve(end - i);\n            for (; i < end; ++i) b.push_back(std::move(sorted[i]));\n\
     \        }\n    }\n    void rebuild() {\n        std::vector<T> sorted;\n    \
     \    sorted.reserve(n_);\n        for (auto& b : buckets_)\n            for (auto&&\
@@ -57,17 +59,18 @@ data:
     \ lower_bound(const T& x) const { return kth(rank(x)); }\n    std::optional<T>\
     \ upper_bound(const T& x) const { return kth(upper_rank(x)); }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <functional>\n#include <optional>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
-    \ BucketMultiset {\n    using S = std::size_t;\n    Less less_;\n    S n_ = 0,\
-    \ base_ = 0, width_ = 1;\n    std::vector<std::vector<T>> buckets_;\n\n    bool\
-    \ eq(const T& a, const T& b) const { return !less_(a, b) && !less_(b, a); }\n\n\
-    \    void reset(std::vector<T> sorted) {\n        base_ = n_;\n        width_\
-    \ = 1 + static_cast<S>(std::sqrt(static_cast<long double>(n_)));\n        buckets_.clear();\n\
-    \        for (S i = 0; i < n_;) {\n            S end = i + std::min(width_, n_\
-    \ - i);\n            auto& b = buckets_.emplace_back();\n            b.reserve(end\
-    \ - i);\n            for (; i < end; ++i) b.push_back(std::move(sorted[i]));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/BucketMultiset.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/BucketMultiset.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass BucketMultiset {\n\
+    \    using S = std::size_t;\n    Less less_;\n    S n_ = 0, base_ = 0, width_\
+    \ = 1;\n    std::vector<std::vector<T>> buckets_;\n\n    bool eq(const T& a, const\
+    \ T& b) const { return !less_(a, b) && !less_(b, a); }\n\n    void reset(std::vector<T>\
+    \ sorted) {\n        base_ = n_;\n        width_ = 1 + static_cast<S>(std::sqrt(static_cast<long\
+    \ double>(n_)));\n        buckets_.clear();\n        for (S i = 0; i < n_;) {\n\
+    \            S end = i + std::min(width_, n_ - i);\n            auto& b = buckets_.emplace_back();\n\
+    \            b.reserve(end - i);\n            for (; i < end; ++i) b.push_back(std::move(sorted[i]));\n\
     \        }\n    }\n    void rebuild() {\n        std::vector<T> sorted;\n    \
     \    sorted.reserve(n_);\n        for (auto& b : buckets_)\n            for (auto&&\
     \ x : b) sorted.push_back(std::move(x));\n        reset(std::move(sorted));\n\
@@ -108,7 +111,7 @@ data:
   path: daily/data-structure/BucketMultiset.hpp
   requiredBy:
   - tests/daily_range_collections.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/BucketMultiset.hpp
@@ -133,4 +136,4 @@ title: "\u672A\u767B\u9332\u306E\u30AD\u30FC\u3092\u6271\u3046\u9806\u4F4D\u4ED8
 ## 計算量
 
 初期配列からの構築は安定ソート。$N\ge2$ で補助メモリを確保できれば $O(N\log N)$ 比較、確保できない場合の標準上界は $O(N\log^2 N)$ 比較。空からは $O(1)$。
-現在の要素数を $N$ として照会・更新は $O(1+\sqrt N)$（更新は償却）、領域 $O(N+1)$。更新時に全体を再配置する場合は、その一回は $O(N+1)$。
+現在の要素数を $N$ として照会・更新は $O(\sqrt N)$（更新は償却）、領域 $O(N)$。空のときはいずれも定数。更新時に全体を再配置する場合は、その一回は $O(N)$。

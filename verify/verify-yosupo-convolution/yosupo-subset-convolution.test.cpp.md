@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/subset_convolution
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/subset_convolution\"\n\n#line\
-    \ 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -75,16 +75,17 @@ data:
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
     \    return out;\n}\n}\n#line 2 \"daily/convolution/subset_convolution.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/convolution/subset_convolution.hpp\"\
-    \n\nnamespace eez::daily {\n// h[S] = sum_{T subset S} f[T] * g[S ^ T], in that\
-    \ multiplication order.\n// Tables index subsets by bitmask. Equal empty tables\
-    \ return an empty table.\n// F is a ring (zero F(0), +=, -=, *) and need not have\
-    \ commutative multiplication.\ntemplate<class F>\nstd::vector<F> subset_convolution(const\
-    \ std::vector<F>& f, const std::vector<F>& g) {\n    using Size = std::size_t;\n\
-    \    const Size m = f.size();\n    if (m != g.size() || (m && !std::has_single_bit(m)))\n\
-    \        throw std::invalid_argument(\"expected equal power-of-two table sizes\"\
-    );\n    if (!m) return {};\n    const int n = std::bit_width(m) - 1, stride =\
-    \ n + 1;\n    std::vector<F> a, b;\n    if (m > a.max_size() / stride) throw std::length_error(\"\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/subset_convolution.hpp.html\n\
+    #line 8 \"daily/convolution/subset_convolution.hpp\"\n\nnamespace eez::daily {\n\
+    // h[S] = sum_{T subset S} f[T] * g[S ^ T], in that multiplication order.\n//\
+    \ Tables index subsets by bitmask. Equal empty tables return an empty table.\n\
+    // F is a ring (zero F(0), +=, -=, *) and need not have commutative multiplication.\n\
+    template<class F>\nstd::vector<F> subset_convolution(const std::vector<F>& f,\
+    \ const std::vector<F>& g) {\n    using Size = std::size_t;\n    const Size m\
+    \ = f.size();\n    if (m != g.size() || (m && !std::has_single_bit(m)))\n    \
+    \    throw std::invalid_argument(\"expected equal power-of-two table sizes\");\n\
+    \    if (!m) return {};\n    const int n = std::bit_width(m) - 1, stride = n +\
+    \ 1;\n    std::vector<F> a, b;\n    if (m > a.max_size() / stride) throw std::length_error(\"\
     subset table too large\");\n    a.assign(m * stride, F(0));\n    b.assign(m *\
     \ stride, F(0));\n    std::vector<unsigned char> rank(m);\n    for (Size s = 0;\
     \ s < m; ++s) {\n        rank[s] = std::popcount(s);\n        a[s * stride + rank[s]]\
@@ -127,7 +128,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:45:15+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/yosupo-subset-convolution.test.cpp

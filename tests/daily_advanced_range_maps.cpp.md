@@ -5,11 +5,11 @@ data:
     path: daily/data-structure/DenseSegmentTree2D.hpp
     title: "\u70B9\u4EE3\u5165\u4ED8\u304D\u306E\u5BC6\u306A\u9577\u65B9\u5F62\u96C6\
       \u7D04"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OrderedFoldMap.hpp
     title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D\
       \u533A\u9593\u7A4D\u30DE\u30C3\u30D7"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentDistinctRange.hpp
     title: "\u7167\u4F1A\u3092\u5148\u8AAD\u307F\u3057\u306A\u3044\u9759\u7684\u533A\
       \u9593\u306E\u7A2E\u985E\u6570"
@@ -17,7 +17,7 @@ data:
     path: daily/data-structure/RollbackLazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\u306E\u7BC4\u56F2\u66F4\
       \u65B0\u3092\u5DFB\u304D\u623B\u3059"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -32,10 +32,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+  bundledCode: "#line 2 \"daily/data-structure/DenseSegmentTree2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DenseSegmentTree2D.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -77,7 +78,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 7 \"daily/data-structure/DenseSegmentTree2D.hpp\"\
+    } // namespace eez::daily\n#line 8 \"daily/data-structure/DenseSegmentTree2D.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T,class Op>\nclass DenseSegmentTree2D\
     \ {\n    using S=std::size_t;\n    S h_,w_,ybase_,xbase_,stride_;\n    T id_;\n\
     \    [[no_unique_address]] Op op_;\n    std::vector<T> a_;\n\n    S i(S y,S x)\
@@ -107,8 +108,9 @@ data:
     \ id_;\n        T acc=id_;\n        for(y0+=ybase_,y1+=ybase_;y0<y1;y0>>=1,y1>>=1){\n\
     \            if(y0&1)acc=op_(acc,row(y0++,x0,x1));\n            if(y1&1)acc=op_(acc,row(--y1,x0,x1));\n\
     \        }\n        return acc;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 3 \"daily/data-structure/OrderedFoldMap.hpp\"\n#include <cstdint>\n#include\
-    \ <functional>\n#include <memory>\n#include <optional>\n#line 8 \"daily/data-structure/OrderedFoldMap.hpp\"\
+    \ 2 \"daily/data-structure/OrderedFoldMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OrderedFoldMap.hpp.html\n\
+    #line 4 \"daily/data-structure/OrderedFoldMap.hpp\"\n#include <cstdint>\n#include\
+    \ <functional>\n#include <memory>\n#include <optional>\n#line 9 \"daily/data-structure/OrderedFoldMap.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class Key,class T,class Op,class Less=std::less<Key>>\n\
     class OrderedFoldMap {\n    using S=std::size_t;\n    struct Node;\n    using\
     \ Ptr=std::unique_ptr<Node>;\n    struct Node{\n        Key key;\n        T value,fold;\n\
@@ -159,8 +161,9 @@ data:
     \ op_(from(p->left,lo),op_(p->value,before(p->right,hi)));\n        }\n      \
     \  return id_;\n    }\n    T all_fold() const {return fold(root_);}\n};\n\n} //\
     \ namespace eez::daily\n#line 2 \"daily/data-structure/PersistentDistinctRange.hpp\"\
-    \n#include <algorithm>\n#line 7 \"daily/data-structure/PersistentDistinctRange.hpp\"\
-    \n#include <numeric>\n#line 10 \"daily/data-structure/PersistentDistinctRange.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentDistinctRange.hpp.html\n\
+    #include <algorithm>\n#line 8 \"daily/data-structure/PersistentDistinctRange.hpp\"\
+    \n#include <numeric>\n#line 11 \"daily/data-structure/PersistentDistinctRange.hpp\"\
     \n\nnamespace eez::daily {\n\nclass PersistentDistinctRange {\n    using S=std::size_t;\n\
     \    using I=std::uint32_t;\n    struct Node { I left=0,right=0,total=0; };\n\
     \    std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n    S n_;\n\
@@ -186,7 +189,8 @@ data:
     \ size() const { return n_; }\n    S count(S l,S r) const {\n        if(l>r||r>n_)throw\
     \ std::out_of_range(\"PersistentDistinctRange range\");\n        return l==r ?\
     \ 0 : suffix(roots_[r],0,n_,l);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 8 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\n\nnamespace eez::daily\
+    \ 2 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLazySegmentTree.hpp.html\n\
+    #line 9 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T,class Action,class Op,class Map,class Compose>\nclass\
     \ RollbackLazySegmentTree {\n    using S=std::size_t;\n    using Tag=std::optional<Action>;\n\
     \    struct Node {T value;Tag pending;};\n    struct Change {S p;Node old;};\n\
@@ -225,7 +229,8 @@ data:
     RollbackLazySegmentTree point\");\n        assign(1,0,base_,i,value);\n    }\n\
     \    T fold(S l,S r) const {check(l,r);return l==r?id_:read(1,0,base_,l,r,std::nullopt);}\n\
     \    T all_fold() const {return tree_[1].value;}\n};\n\n} // namespace eez::daily\n\
-    #line 8 \"daily/data-structure/SparseBitPaint.hpp\"\n\nnamespace eez::daily {\n\
+    #line 2 \"daily/data-structure/SparseBitPaint.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseBitPaint.hpp.html\n\
+    #line 9 \"daily/data-structure/SparseBitPaint.hpp\"\n\nnamespace eez::daily {\n\
     \nclass SparseBitPaint {\n    using U=std::uint64_t;\n    using S=std::size_t;\n\
     \    struct Node { S a=0,b=0; U ones=0; bool flipped=false; };\n    U n_;\n  \
     \  S root_=0;\n    std::vector<Node> nodes_{2};\n    std::vector<S> free_;\n\n\
@@ -410,7 +415,7 @@ data:
   isVerificationFile: false
   path: tests/daily_advanced_range_maps.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_advanced_range_maps.cpp

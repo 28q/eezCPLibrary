@@ -10,20 +10,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/BitsetSubsetSum.hpp\"\n\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass BitsetSubsetSum {\n    using U = std::uint64_t;\n    using Size =\
-    \ std::size_t;\n    struct Step { Size from, id; };\n    Size limit_, count_ =\
-    \ 0;\n    std::vector<U> bits_;\n    std::vector<Step> via_;\n\npublic:\n    explicit\
-    \ BitsetSubsetSum(Size limit, bool keep_witness = false)\n        : limit_(limit),\
-    \ bits_(limit / 64 + 1) {\n        if (keep_witness) {\n            if (limit\
-    \ >= via_.max_size()) throw std::length_error(\"subset-sum witness table too large\"\
-    );\n            via_.resize(limit + 1);\n        }\n        bits_[0] = 1;\n  \
-    \  }\n\n    Size limit() const { return limit_; }\n    bool possible(Size sum)\
-    \ const { return sum <= limit_ && (bits_[sum / 64] >> (sum % 64) & 1); }\n\n \
-    \   Size add(Size weight) {\n        if (count_ == std::numeric_limits<Size>::max())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/BitsetSubsetSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BitsetSubsetSum.hpp
+  bundledCode: "#line 2 \"daily/dp/BitsetSubsetSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BitsetSubsetSum.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass BitsetSubsetSum {\n    using U = std::uint64_t;\n\
+    \    using Size = std::size_t;\n    struct Step { Size from, id; };\n    Size\
+    \ limit_, count_ = 0;\n    std::vector<U> bits_;\n    std::vector<Step> via_;\n\
+    \npublic:\n    explicit BitsetSubsetSum(Size limit, bool keep_witness = false)\n\
+    \        : limit_(limit), bits_(limit / 64 + 1) {\n        if (keep_witness) {\n\
+    \            if (limit >= via_.max_size()) throw std::length_error(\"subset-sum\
+    \ witness table too large\");\n            via_.resize(limit + 1);\n        }\n\
+    \        bits_[0] = 1;\n    }\n\n    Size limit() const { return limit_; }\n \
+    \   bool possible(Size sum) const { return sum <= limit_ && (bits_[sum / 64] >>\
+    \ (sum % 64) & 1); }\n\n    Size add(Size weight) {\n        if (count_ == std::numeric_limits<Size>::max())\
     \ throw std::length_error(\"too many weights\");\n        const auto id = count_++;\n\
     \        if (!weight || weight > limit_) return id;\n        const Size whole\
     \ = weight / 64, rem = weight % 64;\n        for (Size j = bits_.size(); j > whole;)\
@@ -40,18 +42,20 @@ data:
     \            sum = via_[sum].from;\n        }\n        // Each predecessor existed\
     \ before its successor's item was inserted.\n        std::reverse(ids.begin(),\
     \ ids.end());\n        return ids;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass BitsetSubsetSum {\n    using\
-    \ U = std::uint64_t;\n    using Size = std::size_t;\n    struct Step { Size from,\
-    \ id; };\n    Size limit_, count_ = 0;\n    std::vector<U> bits_;\n    std::vector<Step>\
-    \ via_;\n\npublic:\n    explicit BitsetSubsetSum(Size limit, bool keep_witness\
-    \ = false)\n        : limit_(limit), bits_(limit / 64 + 1) {\n        if (keep_witness)\
-    \ {\n            if (limit >= via_.max_size()) throw std::length_error(\"subset-sum\
-    \ witness table too large\");\n            via_.resize(limit + 1);\n        }\n\
-    \        bits_[0] = 1;\n    }\n\n    Size limit() const { return limit_; }\n \
-    \   bool possible(Size sum) const { return sum <= limit_ && (bits_[sum / 64] >>\
-    \ (sum % 64) & 1); }\n\n    Size add(Size weight) {\n        if (count_ == std::numeric_limits<Size>::max())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BitsetSubsetSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/BitsetSubsetSum.hpp.html\n\n#include\
+    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass BitsetSubsetSum {\n    using U = std::uint64_t;\n    using\
+    \ Size = std::size_t;\n    struct Step { Size from, id; };\n    Size limit_, count_\
+    \ = 0;\n    std::vector<U> bits_;\n    std::vector<Step> via_;\n\npublic:\n  \
+    \  explicit BitsetSubsetSum(Size limit, bool keep_witness = false)\n        :\
+    \ limit_(limit), bits_(limit / 64 + 1) {\n        if (keep_witness) {\n      \
+    \      if (limit >= via_.max_size()) throw std::length_error(\"subset-sum witness\
+    \ table too large\");\n            via_.resize(limit + 1);\n        }\n      \
+    \  bits_[0] = 1;\n    }\n\n    Size limit() const { return limit_; }\n    bool\
+    \ possible(Size sum) const { return sum <= limit_ && (bits_[sum / 64] >> (sum\
+    \ % 64) & 1); }\n\n    Size add(Size weight) {\n        if (count_ == std::numeric_limits<Size>::max())\
     \ throw std::length_error(\"too many weights\");\n        const auto id = count_++;\n\
     \        if (!weight || weight > limit_) return id;\n        const Size whole\
     \ = weight / 64, rem = weight % 64;\n        for (Size j = bits_.size(); j > whole;)\
@@ -73,7 +77,7 @@ data:
   path: daily/dp/BitsetSubsetSum.hpp
   requiredBy:
   - tests/daily_exact_math.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/BitsetSubsetSum.hpp

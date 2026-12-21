@@ -15,10 +15,10 @@ data:
   - icon: ':warning:'
     path: daily/graph/KCoreDecomposition.hpp
     title: "k-core \u3068\u9000\u5316\u9806\u5E8F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -26,7 +26,7 @@ data:
     path: daily/tree/TreePathDifference.hpp
     title: "\u6728\u306E\u30D1\u30B9\u4E00\u62EC\u52A0\u7B97\uFF08\u6728\u30A4\u30E2\
       \u30B9\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -37,7 +37,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -78,11 +78,11 @@ data:
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
     \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/BoundedFlow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/MaxFlow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/graph/MaxFlow.hpp\"\
-    \n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Dinic's algorithm with an explicit DFS stack.\nclass MaxFlow {\n   \
-    \ struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/BoundedFlow.hpp.html\n#line\
+    \ 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
+    #line 6 \"daily/graph/MaxFlow.hpp\"\n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Dinic's algorithm with an explicit DFS stack.\n\
+    class MaxFlow {\n    struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
     \ adj_;\n    std::vector<Arc> arcs_;\n\n    void check(int v) const {\n      \
     \  if (v < 0 || static_cast<std::size_t>(v) >= adj_.size())\n            throw\
     \ std::out_of_range(\"max-flow vertex\");\n    }\n\npublic:\n    struct Edge {\
@@ -165,12 +165,13 @@ data:
     \ throw std::length_error(\"circulation too large\");\n    std::vector<long long>\
     \ d(n);\n    d[s]=value; d[t]=-value;\n    return bounded_circulation(n,edges,d);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/JohnsonShortestPaths.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/JohnsonShortestPaths.hpp\"\
-    \n#include <functional>\n#line 11 \"daily/graph/JohnsonShortestPaths.hpp\"\n#include\
-    \ <utility>\n#line 13 \"daily/graph/JohnsonShortestPaths.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Preprocess one potential, then query only the required source rows.\n\
-    class JohnsonShortestPaths {\n    using Int=long long;\n    using Id=std::size_t;\n\
-    \    static constexpr Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/JohnsonShortestPaths.hpp.html\n\
+    #line 5 \"daily/graph/JohnsonShortestPaths.hpp\"\n#include <functional>\n#line\
+    \ 11 \"daily/graph/JohnsonShortestPaths.hpp\"\n#include <utility>\n#line 13 \"\
+    daily/graph/JohnsonShortestPaths.hpp\"\n\nnamespace eez::daily {\n\n// Preprocess\
+    \ one potential, then query only the required source rows.\nclass JohnsonShortestPaths\
+    \ {\n    using Int=long long;\n    using Id=std::size_t;\n    static constexpr\
+    \ Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
     \    struct Arc { int to; Int reduced; Id id; };\n    std::vector<Int> h_;\n \
     \   std::vector<std::vector<Arc>> adj_;\n\n    static Int add(Int a,Int b) {\n\
     \        if ((b>0 && a>hi-b) || (b<0 && a<lo-b)) throw std::overflow_error(\"\
@@ -208,11 +209,12 @@ data:
     \   q.emplace(nd,v);\n                }\n            }\n        }\n        for\
     \ (Id v=0;v<adj_.size();++v) if (r.distance[v])\n            r.distance[v]=sub(add(*r.distance[v],h_[v]),h_[s]);\n\
     \        return r;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/KCoreDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 9 \"daily/graph/KCoreDecomposition.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct KCoreDecomposition {\n    std::vector<int>\
-    \ core,order;\n    int degeneracy=0;\n};\n\ninline KCoreDecomposition k_core_decomposition(\n\
-    \    int n,std::span<const std::pair<int,int>> edges) {\n    if (n<0) throw std::invalid_argument(\"\
-    negative graph size\");\n    if (edges.size()>std::size_t(std::numeric_limits<int>::max()/2))\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/KCoreDecomposition.hpp.html\n\
+    #line 9 \"daily/graph/KCoreDecomposition.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ KCoreDecomposition {\n    std::vector<int> core,order;\n    int degeneracy=0;\n\
+    };\n\ninline KCoreDecomposition k_core_decomposition(\n    int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    if (n<0) throw std::invalid_argument(\"negative\
+    \ graph size\");\n    if (edges.size()>std::size_t(std::numeric_limits<int>::max()/2))\n\
     \        throw std::length_error(\"too many core decomposition edges\");\n   \
     \ std::vector<std::vector<int>> adj(n);\n    for (auto [u,v]:edges) {\n      \
     \  if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"core decomposition\
@@ -227,11 +229,11 @@ data:
     \ {\n            const int j=first[d[v]]++, w=order[j];\n            std::swap(order[pos[v]],order[j]);\
     \ std::swap(pos[v],pos[w]);\n            --d[v];\n        }\n        r.degeneracy=std::max(r.degeneracy,d[u]);\n\
     \    }\n    return r;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreePathDifference.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\
-    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
-    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathDifference.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment\
+    \ { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
     \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
@@ -313,18 +315,18 @@ data:
     \       auto d=collect(de_);\n        std::vector<T> answer;\n        answer.reserve(edge_child_.size());\n\
     \        for (int u:edge_child_) answer.push_back(std::move(d[u]));\n        return\
     \ answer;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/tree/TreePathLift.hpp\"\
-    \n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Binary lifting with an independently labelled value in each edge direction.\n\
-    template<class T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int\
-    \ a,b; T a_to_b,b_to_a; };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int>\
-    \ component_,depth_;\n    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>>\
-    \ asc_,desc_;\n\n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
-    \ throw std::out_of_range(\"tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int\
-    \ n,std::span<const Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n\
-    \        :one_(std::move(one)),op_(std::move(op)) {\n        using Id=std::size_t;\n\
-    \        if (n<0) throw std::invalid_argument(\"negative forest size\");\n   \
-    \     const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n#line\
+    \ 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Binary lifting with an independently labelled\
+    \ value in each edge direction.\ntemplate<class T,class Op>\nclass TreePathLift\
+    \ {\npublic:\n    struct Edge { int a,b; T a_to_b,b_to_a; };\n\nprivate:\n   \
+    \ T one_;\n    Op op_;\n    std::vector<int> component_,depth_;\n    std::vector<std::vector<int>>\
+    \ up_;\n    std::vector<std::vector<T>> asc_,desc_;\n\n    void check(int v) const\
+    \ {\n        if (v<0 || std::size_t(v)>=depth_.size()) throw std::out_of_range(\"\
+    tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int n,std::span<const\
+    \ Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n        :one_(std::move(one)),op_(std::move(op))\
+    \ {\n        using Id=std::size_t;\n        if (n<0) throw std::invalid_argument(\"\
+    negative forest size\");\n        const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
     \        component_.assign(n,-1); depth_.assign(n,0);\n        up_.assign(levels,std::vector<int>(n));\n\
     \        asc_.assign(levels,std::vector<T>(n,one_));\n        desc_.assign(levels,std::vector<T>(n,one_));\n\
     \        std::vector<std::vector<Id>> adj(n);\n        for (Id i=0;i<edges.size();++i)\
@@ -614,7 +616,7 @@ data:
   isVerificationFile: false
   path: tests/daily_structured_graph.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_structured_graph.cpp

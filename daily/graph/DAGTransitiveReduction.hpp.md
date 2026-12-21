@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DAGTransitiveReduction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGTransitiveReduction.hpp
+  bundledCode: "#line 2 \"daily/graph/DAGTransitiveReduction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGTransitiveReduction.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,9 +42,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DAGTransitiveReduction.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DAGTransitiveReduction.hpp\"\
     \n#include <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#line 11 \"daily/graph/DAGTransitiveReduction.hpp\"\n\nnamespace\
+    #include <utility>\n#line 12 \"daily/graph/DAGTransitiveReduction.hpp\"\n\nnamespace\
     \ eez::daily {\n\ninline std::optional<std::vector<std::size_t>> dag_transitive_reduction(\n\
     \    int n,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
     \    using Word=std::uint64_t;\n    if(n<0) throw std::invalid_argument(\"negative\
@@ -71,18 +74,19 @@ data:
     \ j=0;j<width;++j) mask[targets[base+j]]=0;\n    }\n    std::vector<Id> result;\n\
     \    for(Id i=0;i<keep.size();++i) if(keep[i]) result.push_back(i);\n    return\
     \ result;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ninline std::optional<std::vector<std::size_t>> dag_transitive_reduction(\n \
-    \   int n,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
-    \    using Word=std::uint64_t;\n    if(n<0) throw std::invalid_argument(\"negative\
-    \ DAG vertex count\");\n    std::vector<std::vector<int>> g(n);\n    std::vector<std::vector<Id>>\
-    \ outgoing(n);\n    for(Id i=0;i<edges.size();++i) {\n        auto [u,v]=edges[i];\n\
-    \        if(u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"DAG endpoint\"\
-    );\n        g[u].push_back(v);outgoing[u].push_back(i);\n    }\n    const auto\
-    \ topo=topological_sort(g);\n    if(!topo.acyclic()) return std::nullopt;\n  \
-    \  std::vector<int> number(n);\n    for(int i=0;i<n;++i) number[topo.order[i]]=i;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGTransitiveReduction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGTransitiveReduction.hpp.html\n\
+    #include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ninline std::optional<std::vector<std::size_t>>\
+    \ dag_transitive_reduction(\n    int n,std::span<const std::pair<int,int>> edges)\
+    \ {\n    using Id=std::size_t;\n    using Word=std::uint64_t;\n    if(n<0) throw\
+    \ std::invalid_argument(\"negative DAG vertex count\");\n    std::vector<std::vector<int>>\
+    \ g(n);\n    std::vector<std::vector<Id>> outgoing(n);\n    for(Id i=0;i<edges.size();++i)\
+    \ {\n        auto [u,v]=edges[i];\n        if(u<0 || u>=n || v<0 || v>=n) throw\
+    \ std::out_of_range(\"DAG endpoint\");\n        g[u].push_back(v);outgoing[u].push_back(i);\n\
+    \    }\n    const auto topo=topological_sort(g);\n    if(!topo.acyclic()) return\
+    \ std::nullopt;\n    std::vector<int> number(n);\n    for(int i=0;i<n;++i) number[topo.order[i]]=i;\n\
     \    std::vector<int> indegree(n);\n    for(auto& row:outgoing) {\n        std::sort(row.begin(),row.end(),[&](Id\
     \ a,Id b) {\n            return std::pair{number[edges[a].second],a}<std::pair{number[edges[b].second],b};\n\
     \        });\n        row.erase(std::unique(row.begin(),row.end(),[&](Id a,Id\
@@ -109,7 +113,7 @@ data:
   path: daily/graph/DAGTransitiveReduction.hpp
   requiredBy:
   - tests/daily_reduction_and_timetable.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DAGTransitiveReduction.hpp

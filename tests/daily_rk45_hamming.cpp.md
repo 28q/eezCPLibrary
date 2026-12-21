@@ -15,15 +15,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/AdaptiveRK45.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct RK45Options {\n    long double initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n\
-    \    std::size_t max_attempts=100000;\n};\n\nenum class RK45Status { reached_end,\
-    \ attempt_limit, step_underflow, nonfinite };\n\nstruct RK45Solution {\n    long\
-    \ double time;\n    std::vector<long double> state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n\
-    \    RK45Status status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative)\
-    \ fills the entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
+  bundledCode: "#line 2 \"daily/math/AdaptiveRK45.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AdaptiveRK45.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RK45Options {\n    long\
+    \ double initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n    std::size_t max_attempts=100000;\n\
+    };\n\nenum class RK45Status { reached_end, attempt_limit, step_underflow, nonfinite\
+    \ };\n\nstruct RK45Solution {\n    long double time;\n    std::vector<long double>\
+    \ state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n    RK45Status\
+    \ status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative) fills the\
+    \ entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
     \ f,long double start,long double end,\n                           std::vector<long\
     \ double> state,RK45Options options={}) {\n    using R=long double;\n    using\
     \ V=std::vector<R>;\n    if (!std::isfinite(start)||!std::isfinite(end)||\n  \
@@ -66,8 +67,8 @@ data:
     \ } else ++out.rejected;\n        const R factor=error==0?5.L:std::clamp(0.9L*std::pow(error,-0.2L),0.2L,5.L);\n\
     \        h=std::min(std::numeric_limits<R>::max(),std::abs(dt)*factor);\n    }\n\
     \    out.status=RK45Status::attempt_limit;\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/ExtendedHammingCode.hpp\"\n#include <bit>\n\
-    #include <cstdint>\n#include <optional>\n#line 6 \"daily/math/ExtendedHammingCode.hpp\"\
+    \ eez::daily\n#line 2 \"daily/math/ExtendedHammingCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedHammingCode.hpp.html\n\
+    #include <bit>\n#include <cstdint>\n#include <optional>\n#line 7 \"daily/math/ExtendedHammingCode.hpp\"\
     \n\nnamespace eez::daily {\n\nclass ExtendedHammingCode {\n    using U=std::uint64_t;\n\
     \    unsigned data_bits_,body_bits_;\n\n    static unsigned syndrome(U word) noexcept\
     \ {\n        unsigned s=0;\n        for (;word;word&=word-1) s^=static_cast<unsigned>(std::countr_zero(word))+1;\n\
@@ -204,7 +205,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rk45_hamming.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rk45_hamming.cpp

@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -26,17 +26,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/EqualDistanceTreeVertices.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/EqualDistanceTreeVertices.hpp
+  bundledCode: "#line 2 \"daily/tree/EqualDistanceTreeVertices.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/EqualDistanceTreeVertices.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -94,8 +96,9 @@ data:
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
     \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreeDiameter.hpp\"\
-    \n#include <algorithm>\n#include <cstdint>\n#line 9 \"daily/tree/TreeDiameter.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n#include\
+    \ <algorithm>\n#include <cstdint>\n#line 10 \"daily/tree/TreeDiameter.hpp\"\n\n\
+    namespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
     \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
     \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
     };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
@@ -123,7 +126,8 @@ data:
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
     \    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -170,7 +174,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
     \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
     \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
     \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
@@ -192,8 +197,8 @@ data:
     private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
     \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 9 \"daily/tree/EqualDistanceTreeVertices.hpp\"\
-    \n#include <optional>\n#line 14 \"daily/tree/EqualDistanceTreeVertices.hpp\"\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 10 \"daily/tree/EqualDistanceTreeVertices.hpp\"\
+    \n#include <optional>\n#line 15 \"daily/tree/EqualDistanceTreeVertices.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct EquidistantTreeResult { int count; std::uint64_t\
     \ mass; std::optional<int> midpoint; };\n\nclass EqualDistanceTreeVertices {\n\
     \    using D = std::int64_t;\n    using W = std::uint64_t;\n    struct Compressed\
@@ -259,8 +264,10 @@ data:
     \        const auto [c,w] = side(m,u);\n        const auto [d,z] = side(m,v);\n\
     \        return {n-c-d,total-w-z,representative[m]};\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include \"TreeDiameter.hpp\"\
-    \n#include \"../data-structure/FenwickTree.hpp\"\n#include \"../data-structure/UnionFind.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/EqualDistanceTreeVertices.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/EqualDistanceTreeVertices.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include \"TreeDiameter.hpp\"\n#include\
+    \ \"../data-structure/FenwickTree.hpp\"\n#include \"../data-structure/UnionFind.hpp\"\
     \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct EquidistantTreeResult { int count; std::uint64_t\
@@ -337,7 +344,7 @@ data:
   path: daily/tree/EqualDistanceTreeVertices.hpp
   requiredBy:
   - tests/daily_equal_distance_tree_vertices.cpp
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/EqualDistanceTreeVertices.hpp
@@ -361,7 +368,7 @@ title: "\u6728\u306E\u4E8C\u9802\u70B9\u304B\u3089\u7B49\u8DDD\u96E2\u306B\u3042
 ## 計算量
 
 元の頂点数を $N$、0 長辺縮約後の頂点数を $C$ とする。非空木で構築 $O(N\alpha(N))$、領域 $O(N)$。
-照会 $O(1+\log^2(C+1))$、重み更新 $O(1+\log(C+1))$。同じ縮約頂点への照会は $O(1)$。空木には有効な頂点照会・更新はない。
+照会 $O(\log^2(C+1))$、重み更新 $O(\log(C+1))$。同じ縮約頂点への照会は $O(1)$。空木には有効な頂点照会・更新はない。
 
 長さ 0 の辺を縮約する。二頂点間のパスの中点が頂点なら、そこから双方へ向かう二方向の成分を除く。中点が正長の辺の内部なら該当する頂点はない。
 

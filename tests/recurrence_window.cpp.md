@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/RecurrenceWindow.hpp
     title: "\u7DDA\u5F62\u6F38\u5316\u5F0F\u306E\u9023\u7D9A\u9805\u3068\u8EE2\u7F6E"
   _extendedRequiredBy: []
@@ -14,20 +14,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/fps/RecurrenceWindow.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Reuse a fixed\
-    \ linear recurrence and window for many initial vectors,\n// or obtain a linear\
-    \ statistic of that window in the initial basis.\n// The caller provides a cyclic\
-    \ transform and its normalized inverse.\ntemplate<class F, class Transform>\n\
-    class RecurrenceWindow {\n    using Vec = std::vector<F>;\n    int d_, m_;\n \
-    \   Transform transform_;\n    Vec q_, window_;\n\n    void run(Vec& v, bool inverse)\
-    \ {\n        auto n = v.size();\n        transform_(v,inverse);\n        if (v.size()\
-    \ != n) throw std::invalid_argument(\"transform resized vector\");\n    }\n  \
-    \  static int length(int n) { return int(std::bit_ceil(unsigned(n))); }\n\n  \
-    \  // Take coefficients [l,l+n) by cyclic convolution; higher folded\n    // coefficients,\
-    \ if any, land strictly below l.\n    Vec middle(Vec a, Vec b, int l, int n) {\n\
-    \        int len = length(std::max({l+n,int(a.size()),int(b.size()),int(a.size()+b.size())-1-l}));\n\
+  bundledCode: "#line 2 \"fast/fps/RecurrenceWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/RecurrenceWindow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <climits>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Reuse a fixed linear recurrence and window for many initial vectors,\n\
+    // or obtain a linear statistic of that window in the initial basis.\n// The caller\
+    \ provides a cyclic transform and its normalized inverse.\ntemplate<class F, class\
+    \ Transform>\nclass RecurrenceWindow {\n    using Vec = std::vector<F>;\n    int\
+    \ d_, m_;\n    Transform transform_;\n    Vec q_, window_;\n\n    void run(Vec&\
+    \ v, bool inverse) {\n        auto n = v.size();\n        transform_(v,inverse);\n\
+    \        if (v.size() != n) throw std::invalid_argument(\"transform resized vector\"\
+    );\n    }\n    static int length(int n) { return int(std::bit_ceil(unsigned(n)));\
+    \ }\n\n    // Take coefficients [l,l+n) by cyclic convolution; higher folded\n\
+    \    // coefficients, if any, land strictly below l.\n    Vec middle(Vec a, Vec\
+    \ b, int l, int n) {\n        int len = length(std::max({l+n,int(a.size()),int(b.size()),int(a.size()+b.size())-1-l}));\n\
     \        a.resize(len,F(0)); b.resize(len,F(0));\n        run(a,false);\n    \
     \    run(b,false);\n        for (int j = 0; j < len; ++j) a[j] = a[j]*b[j];\n\
     \        run(a,true);\n        return Vec(a.begin()+l,a.begin()+l+n);\n    }\n\
@@ -72,16 +72,16 @@ data:
     \ initial gradient.\n        Vec v = middle(Vec(weights.rbegin(),weights.rend()),window_,m_-1,d_);\n\
     \        Vec x = middle(std::move(v),q_,0,d_);\n        std::reverse(x.begin(),x.end());\n\
     \        return x;\n    }\n};\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/convolution/ntt998.hpp\"\
-    \n#include <concepts>\n#include <cstddef>\n#line 8 \"daily/convolution/ntt998.hpp\"\
-    \n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
+    \ 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n#include <cstddef>\n\
+    #line 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -189,7 +189,7 @@ data:
   isVerificationFile: false
   path: tests/recurrence_window.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:27:22+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/recurrence_window.cpp

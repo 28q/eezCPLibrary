@@ -11,31 +11,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/KCoreDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct KCoreDecomposition {\n    std::vector<int>\
-    \ core,order;\n    int degeneracy=0;\n};\n\ninline KCoreDecomposition k_core_decomposition(\n\
-    \    int n,std::span<const std::pair<int,int>> edges) {\n    if (n<0) throw std::invalid_argument(\"\
-    negative graph size\");\n    if (edges.size()>std::size_t(std::numeric_limits<int>::max()/2))\n\
-    \        throw std::length_error(\"too many core decomposition edges\");\n   \
-    \ std::vector<std::vector<int>> adj(n);\n    for (auto [u,v]:edges) {\n      \
-    \  if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"core decomposition\
-    \ vertex\");\n        if (u==v) throw std::invalid_argument(\"core decomposition\
-    \ self-loop\");\n        adj[u].push_back(v); adj[v].push_back(u);\n    }\n  \
-    \  KCoreDecomposition r{std::vector<int>(n),std::vector<int>(n)};\n    auto& d=r.core;\
-    \ auto& order=r.order;\n    int max_deg=0;\n    for (int u=0;u<n;++u) { d[u]=int(adj[u].size());\
-    \ max_deg=std::max(max_deg,d[u]); }\n    std::vector<int> first(std::size_t(max_deg)+1),pos(n);\n\
-    \    for (int x:d) ++first[x];\n    for (int x=0,i=0;x<=max_deg;++x) { int count=first[x];\
-    \ first[x]=i; i+=count; }\n    auto next=first;\n    for (int u=0;u<n;++u) { pos[u]=next[d[u]]++;\
-    \ order[pos[u]]=u; }\n    for (int u:order) {\n        for (int v:adj[u]) if (d[v]>d[u])\
-    \ {\n            const int j=first[d[v]]++, w=order[j];\n            std::swap(order[pos[v]],order[j]);\
+    - https://28q.github.io/eezCPLibrary/daily/graph/KCoreDecomposition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KCoreDecomposition.hpp
+  bundledCode: "#line 2 \"daily/graph/KCoreDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KCoreDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct KCoreDecomposition\
+    \ {\n    std::vector<int> core,order;\n    int degeneracy=0;\n};\n\ninline KCoreDecomposition\
+    \ k_core_decomposition(\n    int n,std::span<const std::pair<int,int>> edges)\
+    \ {\n    if (n<0) throw std::invalid_argument(\"negative graph size\");\n    if\
+    \ (edges.size()>std::size_t(std::numeric_limits<int>::max()/2))\n        throw\
+    \ std::length_error(\"too many core decomposition edges\");\n    std::vector<std::vector<int>>\
+    \ adj(n);\n    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n)\
+    \ throw std::out_of_range(\"core decomposition vertex\");\n        if (u==v) throw\
+    \ std::invalid_argument(\"core decomposition self-loop\");\n        adj[u].push_back(v);\
+    \ adj[v].push_back(u);\n    }\n    KCoreDecomposition r{std::vector<int>(n),std::vector<int>(n)};\n\
+    \    auto& d=r.core; auto& order=r.order;\n    int max_deg=0;\n    for (int u=0;u<n;++u)\
+    \ { d[u]=int(adj[u].size()); max_deg=std::max(max_deg,d[u]); }\n    std::vector<int>\
+    \ first(std::size_t(max_deg)+1),pos(n);\n    for (int x:d) ++first[x];\n    for\
+    \ (int x=0,i=0;x<=max_deg;++x) { int count=first[x]; first[x]=i; i+=count; }\n\
+    \    auto next=first;\n    for (int u=0;u<n;++u) { pos[u]=next[d[u]]++; order[pos[u]]=u;\
+    \ }\n    for (int u:order) {\n        for (int v:adj[u]) if (d[v]>d[u]) {\n  \
+    \          const int j=first[d[v]]++, w=order[j];\n            std::swap(order[pos[v]],order[j]);\
     \ std::swap(pos[v],pos[w]);\n            --d[v];\n        }\n        r.degeneracy=std::max(r.degeneracy,d[u]);\n\
     \    }\n    return r;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct KCoreDecomposition\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KCoreDecomposition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/KCoreDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct KCoreDecomposition\
     \ {\n    std::vector<int> core,order;\n    int degeneracy=0;\n};\n\ninline KCoreDecomposition\
     \ k_core_decomposition(\n    int n,std::span<const std::pair<int,int>> edges)\
     \ {\n    if (n<0) throw std::invalid_argument(\"negative graph size\");\n    if\
@@ -59,7 +61,7 @@ data:
   path: daily/graph/KCoreDecomposition.hpp
   requiredBy:
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/KCoreDecomposition.hpp

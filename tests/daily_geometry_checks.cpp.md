@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -25,28 +25,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+  bundledCode: "#line 2 \"daily/geometry/ConvexHull.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/geometry/ConvexHull.hpp\"\n#include <cstddef>\n#include <vector>\n\
+    #line 5 \"daily/geometry/ConvexHull.hpp\"\n#include <cstddef>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Counterclockwise from the lexicographic minimum,\
     \ without a repeated endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint>\
     \ p, bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
@@ -59,15 +60,18 @@ data:
     \        }\n        h.push_back(x);\n    };\n    for (auto x : p) add(x, 0);\n\
     \    const auto start = h.size() - 1;\n    for (std::size_t i = p.size() - 1;\
     \ i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n    return h;\n}\n\n}\
-    \ // namespace eez::daily\n#line 3 \"daily/geometry/PlanarProjection.hpp\"\n#include\
-    \ <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\nusing Point\
-    \ = std::complex<long double>;\ninline long double dot(Point a, Point b) {\n \
-    \   return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long double cross(Point\
-    \ a, Point b) {\n    return a.real() * b.imag() - a.imag() * b.real();\n}\ninline\
-    \ Point unit_vector(Point a) {\n    auto len = std::abs(a);\n    if (len == 0)\
-    \ throw std::invalid_argument(\"zero planar direction\");\n    return a / len;\n\
-    }\ninline Point project_line(Point p, Point a, Point b) {\n    const auto u =\
-    \ unit_vector(b - a);\n    return a + dot(p - a, u) * u;\n}\ninline Point project_segment(Point\
+    \ // namespace eez::daily\n#line 2 \"daily/geometry/MinimumAreaEnclosingRectangle.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/MinimumAreaEnclosingRectangle.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #line 4 \"daily/geometry/PlanarProjection.hpp\"\n#include <complex>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily::planar {\n\nusing Point = std::complex<long\
+    \ double>;\ninline long double dot(Point a, Point b) {\n    return a.real() *\
+    \ b.real() + a.imag() * b.imag();\n}\ninline long double cross(Point a, Point\
+    \ b) {\n    return a.real() * b.imag() - a.imag() * b.real();\n}\ninline Point\
+    \ unit_vector(Point a) {\n    auto len = std::abs(a);\n    if (len == 0) throw\
+    \ std::invalid_argument(\"zero planar direction\");\n    return a / len;\n}\n\
+    inline Point project_line(Point p, Point a, Point b) {\n    const auto u = unit_vector(b\
+    \ - a);\n    return a + dot(p - a, u) * u;\n}\ninline Point project_segment(Point\
     \ p, Point a, Point b) {\n    const auto d = b - a;\n    const auto len = std::abs(d);\n\
     \    if (len == 0) return a;\n    const auto u = d / len;\n    const auto t =\
     \ dot(p - a, u);\n    return t <= 0 ? a : t >= len ? b : a + t * u;\n}\ninline\
@@ -76,8 +80,8 @@ data:
     \ p, Point a, Point b) {\n    return std::abs(cross(unit_vector(b - a), p - a));\n\
     }\ninline long double distance_segment(Point p, Point a, Point b) {\n    return\
     \ std::abs(p - project_segment(p, a, b));\n}\n\n} // namespace eez::daily::planar\n\
-    #line 4 \"daily/geometry/MinimumAreaEnclosingRectangle.hpp\"\n#include <array>\n\
-    #include <cmath>\n#line 7 \"daily/geometry/MinimumAreaEnclosingRectangle.hpp\"\
+    #line 5 \"daily/geometry/MinimumAreaEnclosingRectangle.hpp\"\n#include <array>\n\
+    #include <cmath>\n#line 8 \"daily/geometry/MinimumAreaEnclosingRectangle.hpp\"\
     \n#include <limits>\n#include <optional>\n#include <span>\n\nnamespace eez::daily\
     \ {\n\nstruct EnclosingRectangle {\n    long double area;\n    std::array<planar::Point,4>\
     \ corners; // CCW, with repetitions for degenerate results\n    std::size_t edge;\n\
@@ -103,11 +107,13 @@ data:
     \        const auto rect_area=(right-left)*top/d2;\n        if(rect_area<best.area){\n\
     \            auto u=a+d*(left/d2), v=a+d*(right/d2);\n            auto height=Point(-d.imag(),d.real())*(top/d2);\n\
     \            best={rect_area,{u,v,v+height,u+height},i};\n        }\n    }\n \
-    \   return best;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/PolygonSimplicity.hpp\"\
-    \n\nnamespace eez::daily {\n\nenum class PolygonSimplicityKind { simple, too_few_vertices,\
-    \ zero_edge, edge_conflict };\nstruct PolygonSimplicityResult {\n    PolygonSimplicityKind\
-    \ kind;\n    std::size_t first=0, second=0;\n};\n\n// No repeated closing vertex.\
-    \ Edge i runs from i to (i+1) mod N.\ninline PolygonSimplicityResult polygon_simplicity(std::span<const\
+    \   return best;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/PolygonSimplicity.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonSimplicity.hpp.html\n\
+    #line 6 \"daily/geometry/PolygonSimplicity.hpp\"\n\nnamespace eez::daily {\n\n\
+    enum class PolygonSimplicityKind { simple, too_few_vertices, zero_edge, edge_conflict\
+    \ };\nstruct PolygonSimplicityResult {\n    PolygonSimplicityKind kind;\n    std::size_t\
+    \ first=0, second=0;\n};\n\n// No repeated closing vertex. Edge i runs from i\
+    \ to (i+1) mod N.\ninline PolygonSimplicityResult polygon_simplicity(std::span<const\
     \ IntPoint> p) {\n    using K=PolygonSimplicityKind;\n    const auto n=p.size();\n\
     \    if(n<3)return {K::too_few_vertices};\n    for(std::size_t i=0;i<n;++i)\n\
     \        if(p[i]==p[(i+1)%n])return {K::zero_edge,i,i};\n    for(std::size_t i=0;i<n;++i)for(std::size_t\
@@ -221,7 +227,7 @@ data:
   isVerificationFile: false
   path: tests/daily_geometry_checks.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_geometry_checks.cpp

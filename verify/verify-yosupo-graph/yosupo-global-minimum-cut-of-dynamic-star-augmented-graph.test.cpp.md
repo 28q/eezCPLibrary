@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/DynamicStarCut.hpp
     title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
       \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/global_minimum_cut_of_dynamic_star_augmented_graph\"\
-    \n#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/DynamicStarCut.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Undirected nonnegative graph with one extra hub. Only spokes may change.\n\
@@ -147,8 +147,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:52:22+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
 layout: document

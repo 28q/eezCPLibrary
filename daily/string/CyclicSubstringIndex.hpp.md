@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -15,18 +15,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/CyclicSubstringIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    - https://28q.github.io/eezCPLibrary/daily/string/CyclicSubstringIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/CyclicSubstringIndex.hpp
+  bundledCode: "#line 2 \"daily/string/CyclicSubstringIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/CyclicSubstringIndex.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -129,38 +130,40 @@ data:
     \ - order_.begin())};\n    }\n    std::span<const int> occurrences(std::string_view\
     \ p) const {\n        const auto [l, r] = interval(p);\n        return rotation_order().subspan(l,\
     \ r - l);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CyclicSubstringIndex\
-    \ {\n    std::string s_;\n    std::vector<int> order_, classes_;\n    // Compare\
-    \ a length-n rotation to the first |p| bytes of the pattern.\n    int compare_prefix(int\
-    \ i, std::string_view p) const {\n        std::size_t j = static_cast<std::size_t>(i);\n\
-    \        for (unsigned char c : p) {\n            const auto v = static_cast<unsigned\
-    \ char>(s_[j]);\n            if (c != v) return v < c ? -1 : 1;\n            if\
-    \ (++j == s_.size()) j = 0;\n        }\n        return 0;\n    }\npublic:\n  \
-    \  explicit CyclicSubstringIndex(std::string_view s) {\n        if (s.size() >\
-    \ std::size_t((std::numeric_limits<int>::max() - 1) / 2))\n            throw std::length_error(\"\
-    cyclic substring index too large\");\n        s_ = s;\n        const int n = int(s.size());\n\
-    \        if (!n) return;\n        std::string doubled(s);\n        doubled.append(s);\n\
-    \        const SuffixIndex suffix(doubled);\n        order_.reserve(n);\n    \
-    \    classes_.resize(n);\n        for (int p : suffix.suffix_array()) if (p <\
-    \ n) order_.push_back(p);\n        for (int l = 0, cls = 0; l < n; ++cls) {\n\
-    \            int r = l + 1;\n            while (r < n && suffix.lce(order_[l],\
-    \ order_[r]) >= n) ++r;\n            for (int i = l; i < r; ++i) classes_[order_[i]]\
-    \ = cls;\n            std::sort(order_.begin() + l, order_.begin() + r);\n   \
-    \         l = r;\n        }\n    }\n    std::size_t size() const { return s_.size();\
-    \ }\n    std::span<const int> rotation_order() const { return order_; }\n    int\
-    \ compare_rotations(int i, int j) const {\n        const int a = classes_.at(i),\
-    \ b = classes_.at(j);\n        return (a > b) - (a < b);\n    }\n    std::pair<std::size_t,\
-    \ std::size_t> interval(std::string_view p) const {\n        const std::size_t\
-    \ n = size();\n        if (!n) return {0, 0};\n        for (std::size_t i = n;\
-    \ i < p.size(); ++i)\n            if (p[i] != p[i - n]) return {0, 0};\n     \
-    \   p = p.substr(0, n);\n        const auto l = std::lower_bound(order_.begin(),\
-    \ order_.end(), p,\n            [&](int i, std::string_view q) { return compare_prefix(i,\
-    \ q) < 0; });\n        const auto r = std::upper_bound(l, order_.end(), p,\n \
-    \           [&](std::string_view q, int i) { return compare_prefix(i, q) > 0;\
-    \ });\n        return {static_cast<std::size_t>(l - order_.begin()), static_cast<std::size_t>(r\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/CyclicSubstringIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/CyclicSubstringIndex.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <string>\n#include\
+    \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass CyclicSubstringIndex {\n    std::string s_;\n    std::vector<int>\
+    \ order_, classes_;\n    // Compare a length-n rotation to the first |p| bytes\
+    \ of the pattern.\n    int compare_prefix(int i, std::string_view p) const {\n\
+    \        std::size_t j = static_cast<std::size_t>(i);\n        for (unsigned char\
+    \ c : p) {\n            const auto v = static_cast<unsigned char>(s_[j]);\n  \
+    \          if (c != v) return v < c ? -1 : 1;\n            if (++j == s_.size())\
+    \ j = 0;\n        }\n        return 0;\n    }\npublic:\n    explicit CyclicSubstringIndex(std::string_view\
+    \ s) {\n        if (s.size() > std::size_t((std::numeric_limits<int>::max() -\
+    \ 1) / 2))\n            throw std::length_error(\"cyclic substring index too large\"\
+    );\n        s_ = s;\n        const int n = int(s.size());\n        if (!n) return;\n\
+    \        std::string doubled(s);\n        doubled.append(s);\n        const SuffixIndex\
+    \ suffix(doubled);\n        order_.reserve(n);\n        classes_.resize(n);\n\
+    \        for (int p : suffix.suffix_array()) if (p < n) order_.push_back(p);\n\
+    \        for (int l = 0, cls = 0; l < n; ++cls) {\n            int r = l + 1;\n\
+    \            while (r < n && suffix.lce(order_[l], order_[r]) >= n) ++r;\n   \
+    \         for (int i = l; i < r; ++i) classes_[order_[i]] = cls;\n           \
+    \ std::sort(order_.begin() + l, order_.begin() + r);\n            l = r;\n   \
+    \     }\n    }\n    std::size_t size() const { return s_.size(); }\n    std::span<const\
+    \ int> rotation_order() const { return order_; }\n    int compare_rotations(int\
+    \ i, int j) const {\n        const int a = classes_.at(i), b = classes_.at(j);\n\
+    \        return (a > b) - (a < b);\n    }\n    std::pair<std::size_t, std::size_t>\
+    \ interval(std::string_view p) const {\n        const std::size_t n = size();\n\
+    \        if (!n) return {0, 0};\n        for (std::size_t i = n; i < p.size();\
+    \ ++i)\n            if (p[i] != p[i - n]) return {0, 0};\n        p = p.substr(0,\
+    \ n);\n        const auto l = std::lower_bound(order_.begin(), order_.end(), p,\n\
+    \            [&](int i, std::string_view q) { return compare_prefix(i, q) < 0;\
+    \ });\n        const auto r = std::upper_bound(l, order_.end(), p,\n         \
+    \   [&](std::string_view q, int i) { return compare_prefix(i, q) > 0; });\n  \
+    \      return {static_cast<std::size_t>(l - order_.begin()), static_cast<std::size_t>(r\
     \ - order_.begin())};\n    }\n    std::span<const int> occurrences(std::string_view\
     \ p) const {\n        const auto [l, r] = interval(p);\n        return rotation_order().subspan(l,\
     \ r - l);\n    }\n};\n\n} // namespace eez::daily\n"
@@ -170,7 +173,7 @@ data:
   path: daily/string/CyclicSubstringIndex.hpp
   requiredBy:
   - tests/daily_text_arithmetic_and_cyclic.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/CyclicSubstringIndex.hpp

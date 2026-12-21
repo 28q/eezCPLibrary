@@ -10,8 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
   bundledCode: "#line 2 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp.html\n\
     #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass SymmetricTridiagonalSpectrum {\n    std::vector<long\
@@ -45,17 +48,19 @@ data:
     \ r=mid;\n            else l=mid;\n        }\n        const auto x=std::midpoint(l,r)*scale_;\n\
     \        if(!std::isfinite(x)) throw std::overflow_error(\"tridiagonal eigenvalue\
     \ overflows\");\n        return x;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass SymmetricTridiagonalSpectrum\
-    \ {\n    std::vector<long double> diag_,off_;\n    long double scale_=0;\n\n \
-    \   std::size_t count_scaled(long double x) const {\n        constexpr auto tiny=4*std::numeric_limits<long\
-    \ double>::min();\n        std::size_t count=0;\n        long double pivot=1;\n\
-    \        for(std::size_t i=0;i<diag_.size();++i) {\n            auto d=diag_[i]-x;\n\
-    \            if(i) d-=(off_[i-1]/pivot)*off_[i-1];\n            if(std::abs(d)<tiny)\
-    \ d=d>0?tiny:-tiny;\n            count+=d<0;\n            pivot=d;\n        }\n\
-    \        return count;\n    }\n\npublic:\n    SymmetricTridiagonalSpectrum(std::vector<long\
-    \ double> diagonal,std::vector<long double> off_diagonal)\n        : diag_(std::move(diagonal)),off_(std::move(off_diagonal))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SymmetricTridiagonalSpectrum {\n    std::vector<long\
+    \ double> diag_,off_;\n    long double scale_=0;\n\n    std::size_t count_scaled(long\
+    \ double x) const {\n        constexpr auto tiny=4*std::numeric_limits<long double>::min();\n\
+    \        std::size_t count=0;\n        long double pivot=1;\n        for(std::size_t\
+    \ i=0;i<diag_.size();++i) {\n            auto d=diag_[i]-x;\n            if(i)\
+    \ d-=(off_[i-1]/pivot)*off_[i-1];\n            if(std::abs(d)<tiny) d=d>0?tiny:-tiny;\n\
+    \            count+=d<0;\n            pivot=d;\n        }\n        return count;\n\
+    \    }\n\npublic:\n    SymmetricTridiagonalSpectrum(std::vector<long double> diagonal,std::vector<long\
+    \ double> off_diagonal)\n        : diag_(std::move(diagonal)),off_(std::move(off_diagonal))\
     \ {\n        if(off_.size()!=(diag_.empty()?0:diag_.size()-1))\n            throw\
     \ std::invalid_argument(\"tridiagonal spectrum shape mismatch\");\n        for(auto\
     \ v:diag_) {\n            if(!std::isfinite(v)) throw std::invalid_argument(\"\
@@ -83,7 +88,7 @@ data:
   path: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
   requiredBy:
   - tests/daily_sparse_and_spectrum.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp

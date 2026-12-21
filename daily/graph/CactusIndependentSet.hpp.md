@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BlockCutForest.hpp
     title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
       \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BlockCutForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CactusIndependentSet.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusIndependentSet.hpp
+  bundledCode: "#line 2 \"daily/graph/CactusIndependentSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CactusIndependentSet.hpp.html\n\
+    #line 2 \"daily/graph/BlockCutForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_, cuts_;\n\
@@ -84,9 +87,9 @@ data:
     \ std::size_t>> incidence_edges() const {\n        std::vector<std::pair<std::size_t,\
     \ std::size_t>> out;\n        for (std::size_t i = 0; i < blocks_.size(); ++i)\n\
     \            for (int v : blocks_[i]) out.emplace_back(v, tin_.size() + i);\n\
-    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/graph/CactusIndependentSet.hpp\"\
-    \n#include <array>\n#line 7 \"daily/graph/CactusIndependentSet.hpp\"\n#include\
-    \ <optional>\n#line 12 \"daily/graph/CactusIndependentSet.hpp\"\n\nnamespace eez::daily\
+    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/graph/CactusIndependentSet.hpp\"\
+    \n#include <array>\n#line 8 \"daily/graph/CactusIndependentSet.hpp\"\n#include\
+    \ <optional>\n#line 13 \"daily/graph/CactusIndependentSet.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct CactusIndependentSet { long long weight = 0; std::vector<int> vertices;\
     \ };\n\n// A pin is -1 (free), 0 (excluded), or 1 (selected).\ninline std::optional<CactusIndependentSet>\
     \ maximum_cactus_independent_set(\n    std::span<const long long> weights,std::span<const\
@@ -161,18 +164,20 @@ data:
     \ u) {\n            solve_block(b,use,&chosen);\n            for (Id i = 0; i\
     \ < child[b].size(); ++i) todo.emplace_back(child[b][i],chosen[i]);\n        }\n\
     \    }\n    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"BlockCutForest.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct CactusIndependentSet { long long weight = 0; std::vector<int>\
-    \ vertices; };\n\n// A pin is -1 (free), 0 (excluded), or 1 (selected).\ninline\
-    \ std::optional<CactusIndependentSet> maximum_cactus_independent_set(\n    std::span<const\
-    \ long long> weights,std::span<const std::pair<int,int>> edges,\n    std::span<const\
-    \ int> pins = {}) {\n    using I = long long;\n    using U = unsigned long long;\n\
-    \    using Id = std::size_t;\n    using Pair = std::array<I,2>;\n    constexpr\
-    \ I absent = std::numeric_limits<I>::min();\n    constexpr U limit = static_cast<U>(std::numeric_limits<I>::max());\n\
-    \    if (weights.size() > static_cast<Id>(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"cactus independent set size\");\n    if (!pins.empty()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusIndependentSet.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CactusIndependentSet.hpp.html\n\
+    #include \"BlockCutForest.hpp\"\n#include <algorithm>\n#include <array>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct CactusIndependentSet { long long weight = 0; std::vector<int> vertices;\
+    \ };\n\n// A pin is -1 (free), 0 (excluded), or 1 (selected).\ninline std::optional<CactusIndependentSet>\
+    \ maximum_cactus_independent_set(\n    std::span<const long long> weights,std::span<const\
+    \ std::pair<int,int>> edges,\n    std::span<const int> pins = {}) {\n    using\
+    \ I = long long;\n    using U = unsigned long long;\n    using Id = std::size_t;\n\
+    \    using Pair = std::array<I,2>;\n    constexpr I absent = std::numeric_limits<I>::min();\n\
+    \    constexpr U limit = static_cast<U>(std::numeric_limits<I>::max());\n    if\
+    \ (weights.size() > static_cast<Id>(std::numeric_limits<int>::max()))\n      \
+    \  throw std::length_error(\"cactus independent set size\");\n    if (!pins.empty()\
     \ && pins.size() != weights.size())\n        throw std::invalid_argument(\"cactus\
     \ independent set pins size\");\n    const int n = static_cast<int>(weights.size());\n\
     \    std::vector<bool> loop(n);\n    std::vector<std::pair<int,int>> nonloop;\n\
@@ -244,7 +249,7 @@ data:
   path: daily/graph/CactusIndependentSet.hpp
   requiredBy:
   - tests/daily_cactus_independent_set.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CactusIndependentSet.hpp

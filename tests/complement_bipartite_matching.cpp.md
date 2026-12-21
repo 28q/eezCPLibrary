@@ -12,13 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/complement_bipartite_matching.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct ComplementBipartiteMatching {\n \
-    \   int size = 0;\n    std::vector<int> left, right; // partner on the other side,\
-    \ or -1\n};\n\n// Every pair of left/right vertices is allowed, except the listed\
-    \ pairs.\n// Duplicate forbidden pairs have no effect.\ninline ComplementBipartiteMatching\
+  bundledCode: "#line 2 \"daily/graph/complement_bipartite_matching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/complement_bipartite_matching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct ComplementBipartiteMatching\
+    \ {\n    int size = 0;\n    std::vector<int> left, right; // partner on the other\
+    \ side, or -1\n};\n\n// Every pair of left/right vertices is allowed, except the\
+    \ listed pairs.\n// Duplicate forbidden pairs have no effect.\ninline ComplementBipartiteMatching\
     \ complement_bipartite_matching(\n    int l, int r, const std::vector<std::pair<int,\
     \ int>>& forbidden) {\n    if (l < 0 || r < 0) throw std::invalid_argument(\"\
     negative side size\");\n    std::vector<std::vector<int>> blocked(l);\n    for\
@@ -162,7 +161,7 @@ data:
   isVerificationFile: false
   path: tests/complement_bipartite_matching.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:50:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/complement_bipartite_matching.cpp

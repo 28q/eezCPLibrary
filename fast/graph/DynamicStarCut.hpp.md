@@ -6,16 +6,17 @@ data:
     path: tests/dynamic_star_cut.cpp
     title: tests/dynamic_star_cut.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
     title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/DynamicStarCut.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/DynamicStarCut.hpp
+  bundledCode: "#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/DynamicStarCut.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Undirected nonnegative graph with one extra hub. Only spokes may change.\n\
@@ -124,7 +125,8 @@ data:
     \ ans.reserve(shore_size());\n        int l = nodes_[best_[1].id].in;\n      \
     \  for (int i = l; i < l+2*shore_size()-1; ++i)\n            if (order_[i] < int(spoke_.size()))\
     \ ans.push_back(order_[i]);\n        return ans;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/DynamicStarCut.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/DynamicStarCut.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
     \n// Undirected nonnegative graph with one extra hub. Only spokes may change.\n\
@@ -238,8 +240,8 @@ data:
   path: fast/graph/DynamicStarCut.hpp
   requiredBy:
   - tests/dynamic_star_cut.cpp
-  timestamp: '2026-12-16 00:52:22+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
 documentation_of: fast/graph/DynamicStarCut.hpp

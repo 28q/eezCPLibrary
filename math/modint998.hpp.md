@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/modint998.hpp
     title: modint998
   _extendedRequiredBy: []
@@ -10,50 +10,52 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"math/modint998.hpp\"\n// Compatibility include. New code\
-    \ should include \"fast/math/modint998.hpp\" directly.\n#line 1 \"fast/math/modint998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\r\n#ifndef EEZCP_MATH_MODINT998_HPP\r\
-    \n#define EEZCP_MATH_MODINT998_HPP\r\n\r\n#include <bit>\r\n#include <cassert>\r\
-    \n#include <cstdint>\r\n#include <iostream>\r\n#include <type_traits>\r\n\r\n\
-    struct modint998 {\r\n    using u32 = std::uint32_t;\r\n    using i32 = std::int32_t;\r\
-    \n    using u64 = std::uint64_t;\r\n\r\n    static constexpr u32 MOD = 998244353u;\r\
-    \n    static constexpr u32 MOD2 = MOD * 2;\r\n    static constexpr u32 primitive_root\
-    \ = 3;\r\n    static constexpr int max_power_of_two = 23;\r\n\r\nprivate:\r\n\
-    \    static constexpr u32 R = 3296722945u;\r\n    static constexpr u32 N2 = 932051910u;\r\
-    \n\r\n    struct montgomery_tag {};\r\n\r\n    constexpr modint998(u32 x, montgomery_tag)\
-    \ : a(x) {}\r\n\r\n    static constexpr u32 reduce(u64 x) {\r\n        return\
-    \ static_cast<u32>(\r\n            (x + u64(static_cast<u32>(x) * u32(-R)) * MOD)\
-    \ >> 32\r\n        );\r\n    }\r\n\r\npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD\
-    \ < (u32(1) << 30));\r\n    static_assert((MOD & 1) != 0);\r\n    static_assert(R\
-    \ * MOD == 1);\r\n\r\n    constexpr modint998() : a(0) {}\r\n\r\n    template\
-    \ <class T, std::enable_if_t<std::is_integral_v<T> &&\r\n                    \
-    \                    std::is_signed_v<T>, int> = 0>\r\n    constexpr modint998(T\
-    \ x) : a(0) {\r\n        const std::int64_t y =\r\n            static_cast<std::int64_t>(x)\
-    \ % std::int64_t(MOD) + MOD;\r\n        a = reduce(u64(y) * N2);\r\n    }\r\n\r\
-    \n    template <class T, std::enable_if_t<std::is_integral_v<T> &&\r\n       \
-    \                                 std::is_unsigned_v<T>, int> = 0>\r\n    constexpr\
-    \ modint998(T x)\r\n        : a(reduce(((u64(x) % MOD) + MOD) * N2)) {}\r\n\r\n\
-    \    static constexpr modint998 raw(u32 x) {\r\n        return modint998(reduce(u64(x)\
-    \ * N2), montgomery_tag{});\r\n    }\r\n\r\n    static constexpr modint998 montgomery_raw(u32\
-    \ x) {\r\n        return modint998(x, montgomery_tag{});\r\n    }\r\n\r\n    static\
-    \ constexpr u32 mod() { return MOD; }\r\n    static constexpr u32 get_mod() {\
-    \ return MOD; }\r\n\r\n    constexpr u32 val() const {\r\n        const u32 x\
-    \ = reduce(a);\r\n        return x >= MOD ? x - MOD : x;\r\n    }\r\n\r\n    constexpr\
-    \ u32 get() const { return val(); }\r\n\r\n    constexpr modint998& operator+=(const\
-    \ modint998& rhs) {\r\n        a += rhs.a - MOD2;\r\n        if (i32(a) < 0) a\
-    \ += MOD2;\r\n        return *this;\r\n    }\r\n\r\n    constexpr modint998& operator-=(const\
-    \ modint998& rhs) {\r\n        a -= rhs.a;\r\n        if (i32(a) < 0) a += MOD2;\r\
-    \n        return *this;\r\n    }\r\n\r\n    constexpr modint998& operator*=(const\
-    \ modint998& rhs) {\r\n        a = reduce(u64(a) * rhs.a);\r\n        return *this;\r\
-    \n    }\r\n\r\n    constexpr modint998& operator/=(const modint998& rhs) {\r\n\
-    \        return *this *= rhs.inv();\r\n    }\r\n\r\n    constexpr modint998 operator+()\
-    \ const { return *this; }\r\n    constexpr modint998 operator-() const { return\
-    \ modint998() - *this; }\r\n\r\n    friend constexpr modint998 operator+(modint998\
-    \ lhs,\r\n                                          const modint998& rhs) {\r\n\
-    \        return lhs += rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator-(modint998\
-    \ lhs,\r\n                                          const modint998& rhs) {\r\n\
-    \        return lhs -= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator*(modint998\
+    links:
+    - https://28q.github.io/eezCPLibrary/math/modint998.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/math/modint998.hpp
+  bundledCode: "#line 2 \"math/modint998.hpp\"\n// https://28q.github.io/eezCPLibrary/math/modint998.hpp.html\n\
+    // Compatibility include. New code should include \"fast/math/modint998.hpp\"\
+    \ directly.\n#line 1 \"fast/math/modint998.hpp\"\n\n\n\r\n#include <bit>\r\n#include\
+    \ <cassert>\r\n#include <cstdint>\r\n#include <iostream>\r\n#include <type_traits>\r\
+    \n\r\nstruct modint998 {\r\n    using u32 = std::uint32_t;\r\n    using i32 =\
+    \ std::int32_t;\r\n    using u64 = std::uint64_t;\r\n\r\n    static constexpr\
+    \ u32 MOD = 998244353u;\r\n    static constexpr u32 MOD2 = MOD * 2;\r\n    static\
+    \ constexpr u32 primitive_root = 3;\r\n    static constexpr int max_power_of_two\
+    \ = 23;\r\n\r\nprivate:\r\n    static constexpr u32 R = 3296722945u;\r\n    static\
+    \ constexpr u32 N2 = 932051910u;\r\n\r\n    struct montgomery_tag {};\r\n\r\n\
+    \    constexpr modint998(u32 x, montgomery_tag) : a(x) {}\r\n\r\n    static constexpr\
+    \ u32 reduce(u64 x) {\r\n        return static_cast<u32>(\r\n            (x +\
+    \ u64(static_cast<u32>(x) * u32(-R)) * MOD) >> 32\r\n        );\r\n    }\r\n\r\
+    \npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD < (u32(1) << 30));\r\n  \
+    \  static_assert((MOD & 1) != 0);\r\n    static_assert(R * MOD == 1);\r\n\r\n\
+    \    constexpr modint998() : a(0) {}\r\n\r\n    template <class T, std::enable_if_t<std::is_integral_v<T>\
+    \ &&\r\n                                        std::is_signed_v<T>, int> = 0>\r\
+    \n    constexpr modint998(T x) : a(0) {\r\n        const std::int64_t y =\r\n\
+    \            static_cast<std::int64_t>(x) % std::int64_t(MOD) + MOD;\r\n     \
+    \   a = reduce(u64(y) * N2);\r\n    }\r\n\r\n    template <class T, std::enable_if_t<std::is_integral_v<T>\
+    \ &&\r\n                                        std::is_unsigned_v<T>, int> =\
+    \ 0>\r\n    constexpr modint998(T x)\r\n        : a(reduce(((u64(x) % MOD) + MOD)\
+    \ * N2)) {}\r\n\r\n    static constexpr modint998 raw(u32 x) {\r\n        return\
+    \ modint998(reduce(u64(x) * N2), montgomery_tag{});\r\n    }\r\n\r\n    static\
+    \ constexpr modint998 montgomery_raw(u32 x) {\r\n        return modint998(x, montgomery_tag{});\r\
+    \n    }\r\n\r\n    static constexpr u32 mod() { return MOD; }\r\n    static constexpr\
+    \ u32 get_mod() { return MOD; }\r\n\r\n    constexpr u32 val() const {\r\n   \
+    \     const u32 x = reduce(a);\r\n        return x >= MOD ? x - MOD : x;\r\n \
+    \   }\r\n\r\n    constexpr u32 get() const { return val(); }\r\n\r\n    constexpr\
+    \ modint998& operator+=(const modint998& rhs) {\r\n        a += rhs.a - MOD2;\r\
+    \n        if (i32(a) < 0) a += MOD2;\r\n        return *this;\r\n    }\r\n\r\n\
+    \    constexpr modint998& operator-=(const modint998& rhs) {\r\n        a -= rhs.a;\r\
+    \n        if (i32(a) < 0) a += MOD2;\r\n        return *this;\r\n    }\r\n\r\n\
+    \    constexpr modint998& operator*=(const modint998& rhs) {\r\n        a = reduce(u64(a)\
+    \ * rhs.a);\r\n        return *this;\r\n    }\r\n\r\n    constexpr modint998&\
+    \ operator/=(const modint998& rhs) {\r\n        return *this *= rhs.inv();\r\n\
+    \    }\r\n\r\n    constexpr modint998 operator+() const { return *this; }\r\n\
+    \    constexpr modint998 operator-() const { return modint998() - *this; }\r\n\
+    \r\n    friend constexpr modint998 operator+(modint998 lhs,\r\n              \
+    \                            const modint998& rhs) {\r\n        return lhs +=\
+    \ rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator-(modint998 lhs,\r\
+    \n                                          const modint998& rhs) {\r\n      \
+    \  return lhs -= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator*(modint998\
     \ lhs,\r\n                                          const modint998& rhs) {\r\n\
     \        return lhs *= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator/(modint998\
     \ lhs,\r\n                                          const modint998& rhs) {\r\n\
@@ -114,9 +116,10 @@ data:
     \     std::int64_t value;\r\n        is >> value;\r\n        x = modint998(value);\r\
     \n        return is;\r\n    }\r\n};\r\n\r\nstatic_assert(sizeof(modint998) ==\
     \ 4);\r\nstatic_assert(std::is_trivially_copyable_v<modint998>);\r\n\r\nusing\
-    \ mint998 = modint998;\r\n\r\n#endif  // EEZCP_MATH_MODINT998_HPP\r\n#line 4 \"\
-    math/modint998.hpp\"\n"
-  code: '#pragma once
+    \ mint998 = modint998;\r\n\r\n\n#line 5 \"math/modint998.hpp\"\n"
+  code: '#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/math/modint998.hpp
+
+    // https://28q.github.io/eezCPLibrary/math/modint998.hpp.html
 
     // Compatibility include. New code should include "fast/math/modint998.hpp" directly.
 
@@ -128,7 +131,7 @@ data:
   isVerificationFile: false
   path: math/modint998.hpp
   requiredBy: []
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: math/modint998.hpp

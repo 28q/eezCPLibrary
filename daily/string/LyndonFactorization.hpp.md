@@ -6,37 +6,38 @@ data:
     path: tests/daily_string_combinatorial.cpp
     title: tests/daily_string_combinatorial.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
     title: verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LyndonFactorization.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Seq, class Less\
-    \ = std::less<>>\nstd::vector<std::size_t> lyndon_factor_boundaries(const Seq&\
-    \ s, Less less = {}) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
-    \ cuts{0};\n    for (std::size_t i = 0; i < n;) {\n        auto j = i + 1, k =\
-    \ i;\n        while (j < n && !less(s[j], s[k])) {\n            k = less(s[k],\
-    \ s[j]) ? i : k + 1;\n            ++j;\n        }\n        const auto len = j\
-    \ - k;\n        while (i <= k) {\n            i += len;\n            cuts.push_back(i);\n\
-    \        }\n    }\n    return cuts;\n}\n\nstruct CyclicRotation {\n    std::size_t\
-    \ start = 0;\n    std::size_t period = 0;\n};\n\ntemplate<class Seq, class Less\
-    \ = std::less<>>\nCyclicRotation minimal_cyclic_rotation(const Seq& s, Less less\
-    \ = {}) {\n    const std::size_t n = s.size();\n    const auto at = [&](std::size_t\
-    \ i) -> decltype(auto) { return s[i < n ? i : i - n]; };\n    CyclicRotation out;\n\
-    \    // Duval's algorithm on the virtual concatenation S + S.\n    for (std::size_t\
-    \ i = 0; i < n;) {\n        out.start = i;\n        auto j = i + 1, k = i;\n \
-    \       while (j < n + n && !less(at(j), at(k))) {\n            k = less(at(k),\
-    \ at(j)) ? i : k + 1;\n            ++j;\n        }\n        out.period = j - k;\n\
-    \        while (i <= k) i += out.period;\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
+    - https://28q.github.io/eezCPLibrary/daily/string/LyndonFactorization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LyndonFactorization.hpp
+  bundledCode: "#line 2 \"daily/string/LyndonFactorization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LyndonFactorization.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Seq, class Less = std::less<>>\nstd::vector<std::size_t>\
+    \ lyndon_factor_boundaries(const Seq& s, Less less = {}) {\n    const std::size_t\
+    \ n = s.size();\n    std::vector<std::size_t> cuts{0};\n    for (std::size_t i\
+    \ = 0; i < n;) {\n        auto j = i + 1, k = i;\n        while (j < n && !less(s[j],\
+    \ s[k])) {\n            k = less(s[k], s[j]) ? i : k + 1;\n            ++j;\n\
+    \        }\n        const auto len = j - k;\n        while (i <= k) {\n      \
+    \      i += len;\n            cuts.push_back(i);\n        }\n    }\n    return\
+    \ cuts;\n}\n\nstruct CyclicRotation {\n    std::size_t start = 0;\n    std::size_t\
+    \ period = 0;\n};\n\ntemplate<class Seq, class Less = std::less<>>\nCyclicRotation\
+    \ minimal_cyclic_rotation(const Seq& s, Less less = {}) {\n    const std::size_t\
+    \ n = s.size();\n    const auto at = [&](std::size_t i) -> decltype(auto) { return\
+    \ s[i < n ? i : i - n]; };\n    CyclicRotation out;\n    // Duval's algorithm\
+    \ on the virtual concatenation S + S.\n    for (std::size_t i = 0; i < n;) {\n\
+    \        out.start = i;\n        auto j = i + 1, k = i;\n        while (j < n\
+    \ + n && !less(at(j), at(k))) {\n            k = less(at(k), at(j)) ? i : k +\
+    \ 1;\n            ++j;\n        }\n        out.period = j - k;\n        while\
+    \ (i <= k) i += out.period;\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LyndonFactorization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LyndonFactorization.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Seq, class Less = std::less<>>\nstd::vector<std::size_t>\
     \ lyndon_factor_boundaries(const Seq& s, Less less = {}) {\n    const std::size_t\
     \ n = s.size();\n    std::vector<std::size_t> cuts{0};\n    for (std::size_t i\
@@ -59,8 +60,8 @@ data:
   path: daily/string/LyndonFactorization.hpp
   requiredBy:
   - tests/daily_string_combinatorial.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-lyndon-factorization.test.cpp
 documentation_of: daily/string/LyndonFactorization.hpp

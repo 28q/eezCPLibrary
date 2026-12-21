@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/SmithNormalForm.hpp\"\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Int>\nstruct SmithNormalForm {\n  \
-    \  std::vector<Int> diagonal;\n    std::optional<std::vector<std::vector<Int>>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/SmithNormalForm.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SmithNormalForm.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/SmithNormalForm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SmithNormalForm.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nstruct SmithNormalForm\
+    \ {\n    std::vector<Int> diagonal;\n    std::optional<std::vector<std::vector<Int>>>\
     \ left,right;\n};\n\n// Integer Euclidean division and exact arithmetic. With\
     \ witnesses U*A*V=D.\ntemplate<class Int>\nSmithNormalForm<Int> smith_normal_form(std::vector<std::vector<Int>>\
     \ a,\n                                      std::size_t columns,bool witnesses=false)\
@@ -49,9 +51,11 @@ data:
     \            for(auto& x:a[k])x=-x;\n            if(witnesses)for(auto& x:(*result.left)[k])x=-x;\n\
     \        }\n        result.diagonal.push_back(a[k][k]);\n    }\n    result.diagonal.resize(n<m?n:m,zero);\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Int>\nstruct SmithNormalForm {\n    std::vector<Int> diagonal;\n    std::optional<std::vector<std::vector<Int>>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SmithNormalForm.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SmithNormalForm.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nstruct SmithNormalForm\
+    \ {\n    std::vector<Int> diagonal;\n    std::optional<std::vector<std::vector<Int>>>\
     \ left,right;\n};\n\n// Integer Euclidean division and exact arithmetic. With\
     \ witnesses U*A*V=D.\ntemplate<class Int>\nSmithNormalForm<Int> smith_normal_form(std::vector<std::vector<Int>>\
     \ a,\n                                      std::size_t columns,bool witnesses=false)\
@@ -91,7 +95,7 @@ data:
   path: daily/linear-algebra/SmithNormalForm.hpp
   requiredBy:
   - tests/daily_exact_structure.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/SmithNormalForm.hpp

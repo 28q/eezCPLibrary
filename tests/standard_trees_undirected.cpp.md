@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -9,7 +9,7 @@ data:
     path: daily/graph/BipartiteColoring.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\
       \u9589\u8DEF\u306E\u5FA9\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
@@ -17,7 +17,7 @@ data:
     path: daily/tree/CentroidDecomposition.hpp
     title: "\u91CD\u5FC3\u5206\u89E3\uFF08\u91CD\u5FC3\u6728\u30FB\u91CD\u5FC3\u7956\
       \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -30,25 +30,26 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/standard_trees_undirected.cpp\"\n#include <algorithm>\n\
     #include <bit>\n#include <cassert>\n#include <cstdint>\n#include <iostream>\n\
-    #include <limits>\n#include <numeric>\n#include <random>\n#line 5 \"daily/tree/TreeDiameter.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
-    \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
-    \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
-    };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
-    inline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge> edges)\
-    \ {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n        throw\
-    \ std::invalid_argument(\"expected a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
-    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
-    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
-    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
-    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
-    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
-    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
-    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
-    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
-    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
-    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    #include <limits>\n#include <numeric>\n#include <random>\n#line 2 \"daily/tree/TreeDiameter.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n#line\
+    \ 6 \"daily/tree/TreeDiameter.hpp\"\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
+    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
+    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
+    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
+    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
+    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
+    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
+    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
+    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
+    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
+    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
+    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
+    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
+    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
+    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
+    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
+    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -59,13 +60,15 @@ data:
     \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/tree/CentroidDecomposition.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i] is the original-tree\
-    \ distance to the\n// centroid ancestor at depth i (if distances were requested).\n\
-    struct CentroidDecomposition {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>>\
-    \ dist;\n\n    CentroidDecomposition(int n, std::span<const std::pair<int,int>>\
-    \ edges,\n                          bool store_distances = false) {\n        if\
-    \ (n < 0 || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/tree/CentroidDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #line 8 \"daily/tree/CentroidDecomposition.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Unweighted forest. dist[v][i] is the original-tree distance to the\n// centroid\
+    \ ancestor at depth i (if distances were requested).\nstruct CentroidDecomposition\
+    \ {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>> dist;\n\
+    \n    CentroidDecomposition(int n, std::span<const std::pair<int,int>> edges,\n\
+    \                          bool store_distances = false) {\n        if (n < 0\
+    \ || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
     expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
     \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
     \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
@@ -96,14 +99,16 @@ data:
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
-    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/BipartiteColoring.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BipartiteColoring {\n    std::vector<int>\
-    \ color;                 // present on success\n    std::vector<int> odd_vertices,\
-    \ odd_edges; // cyclic order on failure\n    bool bipartite() const { return odd_edges.empty();\
-    \ }\n};\n\ninline BipartiteColoring bipartite_coloring(int n, std::span<const\
-    \ std::pair<int,int>> edges) {\n    if (n < 0) throw std::invalid_argument(\"\
-    negative graph size\");\n    if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"too many graph edges\");\n    std::vector<std::vector<std::pair<int,int>>>\
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/BipartiteColoring.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html\n\
+    #line 9 \"daily/graph/BipartiteColoring.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ BipartiteColoring {\n    std::vector<int> color;                 // present\
+    \ on success\n    std::vector<int> odd_vertices, odd_edges; // cyclic order on\
+    \ failure\n    bool bipartite() const { return odd_edges.empty(); }\n};\n\ninline\
+    \ BipartiteColoring bipartite_coloring(int n, std::span<const std::pair<int,int>>\
+    \ edges) {\n    if (n < 0) throw std::invalid_argument(\"negative graph size\"\
+    );\n    if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n   \
+    \     throw std::length_error(\"too many graph edges\");\n    std::vector<std::vector<std::pair<int,int>>>\
     \ adj(n);\n    for (int id = 0; id < int(edges.size()); ++id) {\n        auto\
     \ [u, v] = edges[id];\n        if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
     graph endpoint\");\n        adj[u].push_back({v, id}); adj[v].push_back({u, id});\n\
@@ -123,9 +128,11 @@ data:
     \                    ans.odd_edges.insert(ans.odd_edges.end(), re.rbegin(), re.rend());\n\
     \                    ans.odd_edges.push_back(id); ans.color.clear();\n       \
     \             return ans;\n                }\n            }\n        }\n    }\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 4 \"daily/graph/KruskalForest.hpp\"\
-    \n#include <functional>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include\
-    \ <cstddef>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/KruskalForest.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n#line\
+    \ 5 \"daily/graph/KruskalForest.hpp\"\n#include <functional>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
     \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
     \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
     \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
@@ -147,7 +154,7 @@ data:
     private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
     \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -378,7 +385,7 @@ data:
   isVerificationFile: false
   path: tests/standard_trees_undirected.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:18:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/standard_trees_undirected.cpp

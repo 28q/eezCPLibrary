@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
       \u306A\u7D44\u6570"
@@ -13,25 +13,27 @@ data:
     path: tests/daily_math_fundamentals.cpp
     title: tests/daily_math_fundamentals.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PrimeSieve.hpp\"\n\n#include <cassert>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve {\n    std::vector<std::uint32_t>\
-    \ least_, primes_;\n\npublic:\n    explicit PrimeSieve(std::uint32_t n) {\n  \
-    \      if (n >= least_.max_size()) throw std::length_error(\"prime sieve too large\"\
-    );\n        least_.resize(std::size_t(n) + 1);\n        if (n >= 1) least_[1]\
-    \ = 1;\n        for (std::uint64_t i = 2; i <= n; ++i) {\n            const auto\
-    \ x = static_cast<std::uint32_t>(i);\n            if (!least_[x]) {\n        \
-    \        least_[x] = x;\n                primes_.push_back(x);\n            }\n\
-    \            for (auto p : primes_) {\n                const std::uint64_t y =\
-    \ i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeSieve.hpp
+  bundledCode: "#line 2 \"daily/math/PrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve\
+    \ {\n    std::vector<std::uint32_t> least_, primes_;\n\npublic:\n    explicit\
+    \ PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size()) throw std::length_error(\"\
+    prime sieve too large\");\n        least_.resize(std::size_t(n) + 1);\n      \
+    \  if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2; i <= n; ++i)\
+    \ {\n            const auto x = static_cast<std::uint32_t>(i);\n            if\
+    \ (!least_[x]) {\n                least_[x] = x;\n                primes_.push_back(x);\n\
+    \            }\n            for (auto p : primes_) {\n                const std::uint64_t\
+    \ y = i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
     \                if (p == least_[x]) break;\n            }\n        }\n    }\n\
     \n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
     \ - 1); }\n    const std::vector<std::uint32_t>& primes() const { return primes_;\
@@ -53,18 +55,20 @@ data:
     \ p = least_[x];\n            const auto q = x / p;\n            mu[x] = least_[q]\
     \ == p ? 0 : -mu[q];\n        }\n        return mu;\n    }\n};\n\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PrimeSieve {\n    std::vector<std::uint32_t> least_, primes_;\n\n\
-    public:\n    explicit PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size())\
-    \ throw std::length_error(\"prime sieve too large\");\n        least_.resize(std::size_t(n)\
-    \ + 1);\n        if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2;\
-    \ i <= n; ++i) {\n            const auto x = static_cast<std::uint32_t>(i);\n\
-    \            if (!least_[x]) {\n                least_[x] = x;\n             \
-    \   primes_.push_back(x);\n            }\n            for (auto p : primes_) {\n\
-    \                const std::uint64_t y = i * p;\n                if (y > n) break;\n\
-    \                least_[y] = p;\n                if (p == least_[x]) break;\n\
-    \            }\n        }\n    }\n\n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeSieve.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html\n\n#include\
+    \ <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve {\n\
+    \    std::vector<std::uint32_t> least_, primes_;\n\npublic:\n    explicit PrimeSieve(std::uint32_t\
+    \ n) {\n        if (n >= least_.max_size()) throw std::length_error(\"prime sieve\
+    \ too large\");\n        least_.resize(std::size_t(n) + 1);\n        if (n >=\
+    \ 1) least_[1] = 1;\n        for (std::uint64_t i = 2; i <= n; ++i) {\n      \
+    \      const auto x = static_cast<std::uint32_t>(i);\n            if (!least_[x])\
+    \ {\n                least_[x] = x;\n                primes_.push_back(x);\n \
+    \           }\n            for (auto p : primes_) {\n                const std::uint64_t\
+    \ y = i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
+    \                if (p == least_[x]) break;\n            }\n        }\n    }\n\
+    \n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
     \ - 1); }\n    const std::vector<std::uint32_t>& primes() const { return primes_;\
     \ }\n    std::uint32_t least_factor(std::uint32_t x) const {\n        assert(x\
     \ <= limit());\n        return least_[x];\n    }\n    bool is_prime(std::uint32_t\
@@ -91,8 +95,8 @@ data:
   - daily/math/CoprimeRectangleCounter.hpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
-  timestamp: '2026-12-19 00:12:14+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
 documentation_of: daily/math/PrimeSieve.hpp

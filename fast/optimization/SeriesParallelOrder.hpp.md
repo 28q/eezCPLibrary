@@ -6,23 +6,23 @@ data:
     path: tests/series_parallel_order.cpp
     title: tests/series_parallel_order.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
     title: verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/SeriesParallelOrder.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <climits>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::series_order {\n\n// ID n+i for the\
-    \ i-th join. Series requires every left job before every right job.\nstruct Join\
-    \ {\n    int left, right;\n    bool series;\n};\n\ntemplate<class B>\nstruct Plan\
-    \ {\n    std::vector<int> order, cuts;\n    std::optional<B> total;\n};\n\n//\
-    \ Minimize sum_{i before j} d[i] * c[j]. Initial costs 0, d >= 0.\n// Require\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/SeriesParallelOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/SeriesParallelOrder.hpp
+  bundledCode: "#line 2 \"fast/optimization/SeriesParallelOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/SeriesParallelOrder.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::series_order\
+    \ {\n\n// ID n+i for the i-th join. Series requires every left job before every\
+    \ right job.\nstruct Join {\n    int left, right;\n    bool series;\n};\n\ntemplate<class\
+    \ B>\nstruct Plan {\n    std::vector<int> order, cuts;\n    std::optional<B> total;\n\
+    };\n\n// Minimize sum_{i before j} d[i] * c[j]. Initial costs 0, d >= 0.\n// Require\
     \ sum abs(c), sum d <= LLONG_MAX; signed c and zero durations are OK.\nstruct\
     \ Inversion {\n    long long c, d;\n    __int128_t cost = 0;\n};\nstruct InversionRule\
     \ {\n    bool before(const Inversion& a, const Inversion& b) const {\n       \
@@ -116,9 +116,10 @@ data:
     \        if (p >= 0 && !--degree[p]) ready.push_back(p);\n    }\n    if (int(ready.size())\
     \ != n) throw std::invalid_argument(\"series_order cycle\");\n    return schedule(std::move(jobs),joins,std::move(op));\n\
     }\n\n} // namespace eez::fast::series_order\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <climits>\n#include <cstdint>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::series_order\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/SeriesParallelOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/SeriesParallelOrder.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::series_order\
     \ {\n\n// ID n+i for the i-th join. Series requires every left job before every\
     \ right job.\nstruct Join {\n    int left, right;\n    bool series;\n};\n\ntemplate<class\
     \ B>\nstruct Plan {\n    std::vector<int> order, cuts;\n    std::optional<B> total;\n\
@@ -221,8 +222,8 @@ data:
   path: fast/optimization/SeriesParallelOrder.hpp
   requiredBy:
   - tests/series_parallel_order.cpp
-  timestamp: '2026-12-16 02:13:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-rooted-tree-topological-order-with-minimum-inversions.test.cpp
 documentation_of: fast/optimization/SeriesParallelOrder.hpp

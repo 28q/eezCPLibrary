@@ -10,35 +10,40 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/KSmallestSubsetSums.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Enumerates by multiplicity of index subsets. Includes\
-    \ the empty subset.\ninline std::vector<std::int64_t> k_smallest_subset_sums(const\
-    \ std::vector<std::int64_t>& a,\n                                            \
-    \            std::size_t k) {\n    if (k == 0) return {};\n    constexpr auto\
-    \ max = std::uint64_t(std::numeric_limits<std::int64_t>::max());\n    std::uint64_t\
-    \ neg = 0, pos = 0;\n    std::vector<std::uint64_t> cost;\n    cost.reserve(a.size());\n\
-    \    for (auto x : a) {\n        auto mag = x < 0 ? std::uint64_t(-(x + 1)) +\
-    \ 1 : std::uint64_t(x);\n        auto& total = x < 0 ? neg : pos;\n        auto\
-    \ limit = x < 0 ? max + 1 : max;\n        if (mag > limit - total) throw std::overflow_error(\"\
-    subset sums outside int64\");\n        total += mag;\n        cost.push_back(mag);\n\
-    \    }\n    const auto apply = [&](std::uint64_t diff) {\n        return diff\
-    \ >= neg ? static_cast<std::int64_t>(diff - neg)\n                           :\
-    \ -1 - static_cast<std::int64_t>(neg - diff - 1);\n    };\n    std::vector<std::int64_t>\
-    \ out{apply(0)};\n    if (cost.empty() || k == 1) return out;\n    std::sort(cost.begin(),\
-    \ cost.end());\n    using State = std::pair<std::uint64_t, std::size_t>;\n   \
-    \ std::priority_queue<State, std::vector<State>, std::greater<>> queue;\n    queue.emplace(cost[0],0);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/KSmallestSubsetSums.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KSmallestSubsetSums.hpp
+  bundledCode: "#line 2 \"daily/optimization/KSmallestSubsetSums.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/KSmallestSubsetSums.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Enumerates by multiplicity of\
+    \ index subsets. Includes the empty subset.\ninline std::vector<std::int64_t>\
+    \ k_smallest_subset_sums(const std::vector<std::int64_t>& a,\n               \
+    \                                         std::size_t k) {\n    if (k == 0) return\
+    \ {};\n    constexpr auto max = std::uint64_t(std::numeric_limits<std::int64_t>::max());\n\
+    \    std::uint64_t neg = 0, pos = 0;\n    std::vector<std::uint64_t> cost;\n \
+    \   cost.reserve(a.size());\n    for (auto x : a) {\n        auto mag = x < 0\
+    \ ? std::uint64_t(-(x + 1)) + 1 : std::uint64_t(x);\n        auto& total = x <\
+    \ 0 ? neg : pos;\n        auto limit = x < 0 ? max + 1 : max;\n        if (mag\
+    \ > limit - total) throw std::overflow_error(\"subset sums outside int64\");\n\
+    \        total += mag;\n        cost.push_back(mag);\n    }\n    const auto apply\
+    \ = [&](std::uint64_t diff) {\n        return diff >= neg ? static_cast<std::int64_t>(diff\
+    \ - neg)\n                           : -1 - static_cast<std::int64_t>(neg - diff\
+    \ - 1);\n    };\n    std::vector<std::int64_t> out{apply(0)};\n    if (cost.empty()\
+    \ || k == 1) return out;\n    std::sort(cost.begin(), cost.end());\n    using\
+    \ State = std::pair<std::uint64_t, std::size_t>;\n    std::priority_queue<State,\
+    \ std::vector<State>, std::greater<>> queue;\n    queue.emplace(cost[0],0);\n\
     \    while (out.size() < k && !queue.empty()) {\n        auto [d,i] = queue.top();\n\
     \        queue.pop();\n        out.push_back(apply(d));\n        if (i + 1 < cost.size())\
     \ {\n            queue.emplace(d + cost[i + 1], i + 1);\n            queue.emplace(d\
     \ - cost[i] + cost[i + 1], i + 1);\n        }\n    }\n    return out;\n}\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <queue>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Enumerates\
-    \ by multiplicity of index subsets. Includes the empty subset.\ninline std::vector<std::int64_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KSmallestSubsetSums.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/KSmallestSubsetSums.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Enumerates by multiplicity of\
+    \ index subsets. Includes the empty subset.\ninline std::vector<std::int64_t>\
     \ k_smallest_subset_sums(const std::vector<std::int64_t>& a,\n               \
     \                                         std::size_t k) {\n    if (k == 0) return\
     \ {};\n    constexpr auto max = std::uint64_t(std::numeric_limits<std::int64_t>::max());\n\
@@ -64,7 +69,7 @@ data:
   path: daily/optimization/KSmallestSubsetSums.hpp
   requiredBy:
   - tests/daily_greedy_optimization.cpp
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/KSmallestSubsetSums.hpp

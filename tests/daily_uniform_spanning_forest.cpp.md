@@ -11,10 +11,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/UniformSpanningForest.hpp\"\n#include <cstddef>\n\
-    #include <random>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct UniformSpanningForest {\n\
-    \    std::vector<int> roots,parent;\n    std::vector<std::size_t> parent_edge,edges;\n\
+  bundledCode: "#line 2 \"daily/graph/UniformSpanningForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/UniformSpanningForest.hpp.html\n\
+    #include <cstddef>\n#include <random>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct UniformSpanningForest\
+    \ {\n    std::vector<int> roots,parent;\n    std::vector<std::size_t> parent_edge,edges;\n\
     };\n\ntemplate<std::uniform_random_bit_generator RNG>\nUniformSpanningForest sample_uniform_spanning_forest(\n\
     \    int n,std::span<const std::pair<int,int>> edges,RNG& rng) {\n    using Id=std::size_t;\n\
     \    if(n<0) throw std::invalid_argument(\"negative spanning forest size\");\n\
@@ -138,7 +138,7 @@ data:
   isVerificationFile: false
   path: tests/daily_uniform_spanning_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_uniform_spanning_forest.cpp

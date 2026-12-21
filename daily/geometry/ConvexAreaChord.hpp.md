@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -13,29 +13,32 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ConvexAreaChord.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexAreaChord.hpp
+  bundledCode: "#line 2 \"daily/geometry/ConvexAreaChord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexAreaChord.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/geometry/ConvexAreaChord.hpp\"\n#include <cstddef>\n#line 6 \"\
+    #line 5 \"daily/geometry/ConvexAreaChord.hpp\"\n#include <cstddef>\n#line 7 \"\
     daily/geometry/ConvexAreaChord.hpp\"\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nstruct ConvexAreaChord\
     \ {\n    std::size_t first, last;\n    std::uint64_t area_twice, polygon_area_twice;\n\
@@ -68,12 +71,14 @@ data:
     \            ++j;\n        }\n        consider(i,j,area);\n        if (j>i+2)\
     \ consider(i,j-1,area-triangle(i,j-1,j));\n        area-=triangle(i,i+1,j);\n\
     \    }\n    return best;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nstruct ConvexAreaChord\
-    \ {\n    std::size_t first, last;\n    std::uint64_t area_twice, polygon_area_twice;\n\
-    \    std::uint64_t error_whole;\n    std::uint32_t error_numerator, error_denominator;\n\
-    };\n\n// Polygon vertices in cyclic order, either orientation, no repeated vertices.\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexAreaChord.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ConvexAreaChord.hpp.html\n\
+    #include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n\nnamespace eez::daily {\n\nstruct ConvexAreaChord {\n    std::size_t\
+    \ first, last;\n    std::uint64_t area_twice, polygon_area_twice;\n    std::uint64_t\
+    \ error_whole;\n    std::uint32_t error_numerator, error_denominator;\n};\n\n\
+    // Polygon vertices in cyclic order, either orientation, no repeated vertices.\n\
     // Collinear consecutive vertices are allowed; both returned pieces have positive\
     \ area.\ninline std::optional<ConvexAreaChord>\nclosest_convex_area_chord(std::span<const\
     \ IntPoint> polygon, std::uint32_t numerator,\n                         std::uint32_t\
@@ -107,7 +112,7 @@ data:
   path: daily/geometry/ConvexAreaChord.hpp
   requiredBy:
   - tests/daily_convex_area_chord.cpp
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/ConvexAreaChord.hpp

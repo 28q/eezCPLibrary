@@ -6,16 +6,17 @@ data:
     path: tests/interval_msf.cpp
     title: tests/interval_msf.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/IntervalMSF.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/IntervalMSF.hpp
+  bundledCode: "#line 2 \"fast/graph/IntervalMSF.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::interval_msf\
     \ {\nstruct Edge { int u, v; long long weight; int l, r; };\nstruct Snapshot {\
@@ -77,7 +78,8 @@ data:
     \        self(self,l,t,first,a,std::move(left),base);\n        self(self,t,r,b,last,std::move(right),base);\n\
     \    };\n    rec(rec,0,times,events.begin(),events.end(),std::move(all),Snapshot{0,n});\n\
     \    return out;\n}\n} // namespace eez::fast::interval_msf\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/IntervalMSF.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::interval_msf\
     \ {\nstruct Edge { int u, v; long long weight; int l, r; };\nstruct Snapshot {\
@@ -144,8 +146,8 @@ data:
   path: fast/graph/IntervalMSF.hpp
   requiredBy:
   - tests/interval_msf.cpp
-  timestamp: '2026-12-16 00:48:11+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
 documentation_of: fast/graph/IntervalMSF.hpp

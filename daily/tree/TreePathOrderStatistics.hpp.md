@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -10,15 +10,18 @@ data:
     path: tests/daily_graph_cuts_paths_cycles.cpp
     title: tests/daily_graph_cuts_paths_cycles.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
     title: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathOrderStatistics.hpp
+  bundledCode: "#line 2 \"daily/tree/TreePathOrderStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -76,8 +79,8 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 5 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#include\
-    \ <limits>\n#line 12 \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily\
+    #line 6 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#include\
+    \ <limits>\n#line 13 \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics\
     \ {\n    using Size=std::size_t;\n    struct Unit { char operator()(char,char)\
     \ const { return 0; } };\n    using Lift=TreePathLift<char,Unit>;\n    struct\
@@ -131,10 +134,12 @@ data:
     \ Four a=child(*f,false);\n            const int c=count(a);\n            if (k<c)\
     \ { *f=a; r=mid; }\n            else { k-=c; *f=child(*f,true); l=mid; }\n   \
     \     }\n        return keys_[l];\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TreePathLift.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathOrderStatistics.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html\n\
+    #include \"TreePathLift.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <functional>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics\
     \ {\n    using Size=std::size_t;\n    struct Unit { char operator()(char,char)\
     \ const { return 0; } };\n    using Lift=TreePathLift<char,Unit>;\n    struct\
     \ Node { Size left=0,right=0; int count=0; };\n    std::vector<Key> keys_;\n \
@@ -193,8 +198,8 @@ data:
   path: daily/tree/TreePathOrderStatistics.hpp
   requiredBy:
   - tests/daily_graph_cuts_paths_cycles.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
 documentation_of: daily/tree/TreePathOrderStatistics.hpp

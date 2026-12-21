@@ -10,16 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/SimplexProjection.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nnamespace simplex_projection_detail\
-    \ {\n\nusing R=long double;\nusing V=std::vector<R>;\n\ninline void validate(std::span<const\
-    \ R> y,R mass) {\n    if (!std::isfinite(mass)||mass<0||\n        !std::all_of(y.begin(),y.end(),[](R\
-    \ x){return std::isfinite(x);}))\n        throw std::invalid_argument(\"invalid\
-    \ projection input\");\n}\n\ninline V project(std::span<const R> y,R mass) {\n\
-    \    V out(y.size());\n    if (!mass) return out;\n    if (y.empty()) throw std::invalid_argument(\"\
-    positive mass needs a coordinate\");\n    V sorted(y.begin(),y.end());\n    std::sort(sorted.begin(),sorted.end(),std::greater<R>{});\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/SimplexProjection.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimplexProjection.hpp
+  bundledCode: "#line 2 \"daily/optimization/SimplexProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/SimplexProjection.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nnamespace simplex_projection_detail {\n\nusing R=long double;\nusing V=std::vector<R>;\n\
+    \ninline void validate(std::span<const R> y,R mass) {\n    if (!std::isfinite(mass)||mass<0||\n\
+    \        !std::all_of(y.begin(),y.end(),[](R x){return std::isfinite(x);}))\n\
+    \        throw std::invalid_argument(\"invalid projection input\");\n}\n\ninline\
+    \ V project(std::span<const R> y,R mass) {\n    V out(y.size());\n    if (!mass)\
+    \ return out;\n    if (y.empty()) throw std::invalid_argument(\"positive mass\
+    \ needs a coordinate\");\n    V sorted(y.begin(),y.end());\n    std::sort(sorted.begin(),sorted.end(),std::greater<R>{});\n\
     \    R remaining=mass;\n    std::size_t active=1;\n    while (active<sorted.size())\
     \ {\n        const R gap=sorted[active-1]-sorted[active],width=static_cast<R>(active);\n\
     \        if (gap!=0) {\n            if (!(gap<remaining/width)) break;\n     \
@@ -41,15 +44,17 @@ data:
     \    if (inside) return {y.begin(),y.end()};\n    auto out=simplex_projection_detail::project(z,radius);\n\
     \    for (std::size_t i=0;i<y.size();++i) out[i]=std::copysign(out[i],y[i]);\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <functional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\nnamespace simplex_projection_detail {\n\nusing R=long\
-    \ double;\nusing V=std::vector<R>;\n\ninline void validate(std::span<const R>\
-    \ y,R mass) {\n    if (!std::isfinite(mass)||mass<0||\n        !std::all_of(y.begin(),y.end(),[](R\
-    \ x){return std::isfinite(x);}))\n        throw std::invalid_argument(\"invalid\
-    \ projection input\");\n}\n\ninline V project(std::span<const R> y,R mass) {\n\
-    \    V out(y.size());\n    if (!mass) return out;\n    if (y.empty()) throw std::invalid_argument(\"\
-    positive mass needs a coordinate\");\n    V sorted(y.begin(),y.end());\n    std::sort(sorted.begin(),sorted.end(),std::greater<R>{});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimplexProjection.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/SimplexProjection.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nnamespace simplex_projection_detail {\n\nusing R=long double;\nusing V=std::vector<R>;\n\
+    \ninline void validate(std::span<const R> y,R mass) {\n    if (!std::isfinite(mass)||mass<0||\n\
+    \        !std::all_of(y.begin(),y.end(),[](R x){return std::isfinite(x);}))\n\
+    \        throw std::invalid_argument(\"invalid projection input\");\n}\n\ninline\
+    \ V project(std::span<const R> y,R mass) {\n    V out(y.size());\n    if (!mass)\
+    \ return out;\n    if (y.empty()) throw std::invalid_argument(\"positive mass\
+    \ needs a coordinate\");\n    V sorted(y.begin(),y.end());\n    std::sort(sorted.begin(),sorted.end(),std::greater<R>{});\n\
     \    R remaining=mass;\n    std::size_t active=1;\n    while (active<sorted.size())\
     \ {\n        const R gap=sorted[active-1]-sorted[active],width=static_cast<R>(active);\n\
     \        if (gap!=0) {\n            if (!(gap<remaining/width)) break;\n     \
@@ -76,7 +81,7 @@ data:
   path: daily/optimization/SimplexProjection.hpp
   requiredBy:
   - tests/daily_simplex_projection.cpp
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/SimplexProjection.hpp

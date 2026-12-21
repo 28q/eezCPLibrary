@@ -6,18 +6,20 @@ data:
     path: tests/multiplicative_floor_table.cpp
     title: tests/multiplicative_floor_table.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
     title: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/MultiplicativeFloorTable.hpp\"\n// Summatory\
-    \ multiplicative functions on every floor quotient of a fixed N.\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass MultiplicativeFloorTable\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultiplicativeFloorTable.hpp
+  bundledCode: "#line 2 \"daily/math/MultiplicativeFloorTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html\n\
+    // Summatory multiplicative functions on every floor quotient of a fixed N.\n\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass MultiplicativeFloorTable\
     \ {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n    U n_, root_,\
     \ high_;\n    T zero_;\n    std::vector<T> sum_;\n\n    static U isqrt(U n) {\n\
     \        U lo=0, hi=U(1)<<32;\n        while (hi-lo>1) {\n            const U\
@@ -59,19 +61,21 @@ data:
     \        const U i=n_/v;\n        if (i==0 || i>high_ || n_/i!=v)\n          \
     \  throw std::out_of_range(\"value is not a multiplicative floor table quotient\"\
     );\n        return sum_[i-1];\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Summatory multiplicative functions on every floor quotient\
-    \ of a fixed N.\n\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass MultiplicativeFloorTable {\n    using U = std::uint64_t;\n    using\
-    \ Size = std::size_t;\n    U n_, root_, high_;\n    T zero_;\n    std::vector<T>\
-    \ sum_;\n\n    static U isqrt(U n) {\n        U lo=0, hi=U(1)<<32;\n        while\
-    \ (hi-lo>1) {\n            const U mid=lo+(hi-lo)/2;\n            if (mid<=n/mid)\
-    \ lo=mid;\n            else hi=mid;\n        }\n        return lo;\n    }\n\n\
-    public:\n    // prime_power(p,e,p^e) is f(p^e); prime_prefix(v) is sum_{p<=v}\
-    \ f(p).\n    template<class Power, class Prefix>\n    MultiplicativeFloorTable(U\
-    \ n,T zero,T one,Power prime_power,Prefix prime_prefix,\n                    \
-    \         Size max_entries=4'000'000)\n        : n_(n),root_(isqrt(n)),high_(n/(root_+1)),zero_(std::move(zero))\
-    \ {\n        const U total=high_+root_;\n        if (total>max_entries || total>sum_.max_size())\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultiplicativeFloorTable.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html\n\
+    // Summatory multiplicative functions on every floor quotient of a fixed N.\n\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass MultiplicativeFloorTable\
+    \ {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n    U n_, root_,\
+    \ high_;\n    T zero_;\n    std::vector<T> sum_;\n\n    static U isqrt(U n) {\n\
+    \        U lo=0, hi=U(1)<<32;\n        while (hi-lo>1) {\n            const U\
+    \ mid=lo+(hi-lo)/2;\n            if (mid<=n/mid) lo=mid;\n            else hi=mid;\n\
+    \        }\n        return lo;\n    }\n\npublic:\n    // prime_power(p,e,p^e)\
+    \ is f(p^e); prime_prefix(v) is sum_{p<=v} f(p).\n    template<class Power, class\
+    \ Prefix>\n    MultiplicativeFloorTable(U n,T zero,T one,Power prime_power,Prefix\
+    \ prime_prefix,\n                             Size max_entries=4'000'000)\n  \
+    \      : n_(n),root_(isqrt(n)),high_(n/(root_+1)),zero_(std::move(zero)) {\n \
+    \       const U total=high_+root_;\n        if (total>max_entries || total>sum_.max_size())\n\
     \            throw std::length_error(\"multiplicative floor table budget exceeded\"\
     );\n        sum_.reserve(Size(total));\n        for (U i=1;i<=high_;++i) sum_.push_back(prime_prefix(n_/i));\n\
     \        for (U v=root_;v;--v) sum_.push_back(v==1 ? zero_ : prime_prefix(v));\n\
@@ -108,8 +112,8 @@ data:
   path: daily/math/MultiplicativeFloorTable.hpp
   requiredBy:
   - tests/multiplicative_floor_table.cpp
-  timestamp: '2026-12-16 03:41:52+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
 documentation_of: daily/math/MultiplicativeFloorTable.hpp

@@ -10,10 +10,54 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/HeldKarp.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct HeldKarpResult\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/HeldKarp.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/HeldKarp.hpp
+  bundledCode: "#line 2 \"daily/dp/HeldKarp.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/HeldKarp.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct HeldKarpResult {\n    long long cost;\n    std::vector<int> path;\n\
+    };\n\n// Dense directed nonnegative cost matrix; inf means absent. Cycle includes\
+    \ its repeated start.\ninline std::optional<HeldKarpResult> held_karp(const std::vector<std::vector<long\
+    \ long>>& cost,\n                                               int start, int\
+    \ finish = -1, bool cycle = false) {\n    if (cost.empty() || cost.size() > 22)\
+    \ throw std::invalid_argument(\"held_karp vertex count\");\n    const int n =\
+    \ static_cast<int>(cost.size());\n    constexpr auto inf = std::numeric_limits<long\
+    \ long>::max();\n    if (start < 0 || start >= n || finish < -1 || finish >= n\
+    \ || (cycle && finish != -1))\n        throw std::invalid_argument(\"held_karp\
+    \ terminals\");\n    for (const auto& row : cost) {\n        if (row.size() !=\
+    \ cost.size() ||\n            !std::all_of(row.begin(), row.end(), [](long long\
+    \ x) { return x >= 0; }))\n            throw std::invalid_argument(\"held_karp\
+    \ costs\");\n    }\n    if (n == 1) return HeldKarpResult{0, cycle ? std::vector<int>{start,\
+    \ start} : std::vector<int>{start}};\n    if (n >= std::numeric_limits<std::size_t>::digits)\
+    \ throw std::length_error(\"held_karp states\");\n    const auto states = std::size_t{1}\
+    \ << n, first = std::size_t{1} << start;\n    if (!cycle && finish == start) return\
+    \ std::nullopt;\n    if (states > std::vector<long long>{}.max_size() / n) throw\
+    \ std::length_error(\"held_karp table\");\n    std::vector<long long> dp(states\
+    \ * n, inf);\n    std::vector<signed char> parent(states * n, -1);\n    auto id\
+    \ = [n](std::size_t mask, int v) { return mask * n + v; };\n    dp[id(first, start)]\
+    \ = 0;\n    for (std::size_t mask = first; mask < states; ++mask) if (mask & first)\n\
+    \        for (int v = 0; v < n; ++v) {\n            const auto d = dp[id(mask,\
+    \ v)];\n            if (d == inf) continue;\n            for (int w = 0; w < n;\
+    \ ++w) {\n                const auto bit = std::size_t{1} << w;\n            \
+    \    if ((mask & bit) || cost[v][w] >= inf - d) continue;\n                const\
+    \ auto at = id(mask | bit, w);\n                if (d + cost[v][w] < dp[at]) {\n\
+    \                    dp[at] = d + cost[v][w];\n                    parent[at]\
+    \ = static_cast<signed char>(v);\n                }\n            }\n        }\n\
+    \    int last = -1;\n    long long best = inf;\n    for (int v = 0; v < n; ++v)\
+    \ {\n        if (finish != -1 && finish != v) continue;\n        auto d = dp[id(states\
+    \ - 1, v)];\n        if (d == inf) continue;\n        if (cycle) {\n         \
+    \   if (cost[v][start] >= inf - d) continue;\n            d += cost[v][start];\n\
+    \        }\n        if (d < best) best = d, last = v;\n    }\n    if (last ==\
+    \ -1) return std::nullopt;\n    std::vector<int> path;\n    if (cycle) path.push_back(start);\n\
+    \    for (auto mask = states - 1; last != -1;) {\n        path.push_back(last);\n\
+    \        const int prev = parent[id(mask, last)];\n        mask ^= std::size_t{1}\
+    \ << last;\n        last = prev;\n    }\n    std::reverse(path.begin(), path.end());\n\
+    \    return HeldKarpResult{best, std::move(path)};\n}\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/HeldKarp.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/HeldKarp.hpp.html\n#include <algorithm>\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct HeldKarpResult\
     \ {\n    long long cost;\n    std::vector<int> path;\n};\n\n// Dense directed\
     \ nonnegative cost matrix; inf means absent. Cycle includes its repeated start.\n\
     inline std::optional<HeldKarpResult> held_karp(const std::vector<std::vector<long\
@@ -52,52 +96,12 @@ data:
     \        const int prev = parent[id(mask, last)];\n        mask ^= std::size_t{1}\
     \ << last;\n        last = prev;\n    }\n    std::reverse(path.begin(), path.end());\n\
     \    return HeldKarpResult{best, std::move(path)};\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct HeldKarpResult {\n    long long cost;\n    std::vector<int>\
-    \ path;\n};\n\n// Dense directed nonnegative cost matrix; inf means absent. Cycle\
-    \ includes its repeated start.\ninline std::optional<HeldKarpResult> held_karp(const\
-    \ std::vector<std::vector<long long>>& cost,\n                               \
-    \                int start, int finish = -1, bool cycle = false) {\n    if (cost.empty()\
-    \ || cost.size() > 22) throw std::invalid_argument(\"held_karp vertex count\"\
-    );\n    const int n = static_cast<int>(cost.size());\n    constexpr auto inf =\
-    \ std::numeric_limits<long long>::max();\n    if (start < 0 || start >= n || finish\
-    \ < -1 || finish >= n || (cycle && finish != -1))\n        throw std::invalid_argument(\"\
-    held_karp terminals\");\n    for (const auto& row : cost) {\n        if (row.size()\
-    \ != cost.size() ||\n            !std::all_of(row.begin(), row.end(), [](long\
-    \ long x) { return x >= 0; }))\n            throw std::invalid_argument(\"held_karp\
-    \ costs\");\n    }\n    if (n == 1) return HeldKarpResult{0, cycle ? std::vector<int>{start,\
-    \ start} : std::vector<int>{start}};\n    if (n >= std::numeric_limits<std::size_t>::digits)\
-    \ throw std::length_error(\"held_karp states\");\n    const auto states = std::size_t{1}\
-    \ << n, first = std::size_t{1} << start;\n    if (!cycle && finish == start) return\
-    \ std::nullopt;\n    if (states > std::vector<long long>{}.max_size() / n) throw\
-    \ std::length_error(\"held_karp table\");\n    std::vector<long long> dp(states\
-    \ * n, inf);\n    std::vector<signed char> parent(states * n, -1);\n    auto id\
-    \ = [n](std::size_t mask, int v) { return mask * n + v; };\n    dp[id(first, start)]\
-    \ = 0;\n    for (std::size_t mask = first; mask < states; ++mask) if (mask & first)\n\
-    \        for (int v = 0; v < n; ++v) {\n            const auto d = dp[id(mask,\
-    \ v)];\n            if (d == inf) continue;\n            for (int w = 0; w < n;\
-    \ ++w) {\n                const auto bit = std::size_t{1} << w;\n            \
-    \    if ((mask & bit) || cost[v][w] >= inf - d) continue;\n                const\
-    \ auto at = id(mask | bit, w);\n                if (d + cost[v][w] < dp[at]) {\n\
-    \                    dp[at] = d + cost[v][w];\n                    parent[at]\
-    \ = static_cast<signed char>(v);\n                }\n            }\n        }\n\
-    \    int last = -1;\n    long long best = inf;\n    for (int v = 0; v < n; ++v)\
-    \ {\n        if (finish != -1 && finish != v) continue;\n        auto d = dp[id(states\
-    \ - 1, v)];\n        if (d == inf) continue;\n        if (cycle) {\n         \
-    \   if (cost[v][start] >= inf - d) continue;\n            d += cost[v][start];\n\
-    \        }\n        if (d < best) best = d, last = v;\n    }\n    if (last ==\
-    \ -1) return std::nullopt;\n    std::vector<int> path;\n    if (cycle) path.push_back(start);\n\
-    \    for (auto mask = states - 1; last != -1;) {\n        path.push_back(last);\n\
-    \        const int prev = parent[id(mask, last)];\n        mask ^= std::size_t{1}\
-    \ << last;\n        last = prev;\n    }\n    std::reverse(path.begin(), path.end());\n\
-    \    return HeldKarpResult{best, std::move(path)};\n}\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/HeldKarp.hpp
   requiredBy:
   - tests/daily_dp_toolkit.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/HeldKarp.hpp

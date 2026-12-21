@@ -10,23 +10,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MaximumSumRectangle.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct SumRectangle {\n    std::int64_t sum;\n    std::size_t top, left,\
-    \ bottom, right; // half-open\n};\n\ninline std::optional<SumRectangle> maximum_sum_rectangle(\n\
-    \    const std::vector<std::vector<std::int64_t>>& a) {\n    if (a.empty()) return\
-    \ std::nullopt;\n    const auto h=a.size(), w=a.front().size();\n    for (const\
-    \ auto& row:a)\n        if (row.size()!=w) throw std::invalid_argument(\"ragged\
-    \ sum rectangle grid\");\n    if (!w) return std::nullopt;\n    const bool flipped=h>w;\n\
-    \    const auto short_axis=std::min(h,w), long_axis=std::max(h,w);\n    using\
-    \ I = std::int64_t;\n    const auto add=[](I x,I y) {\n        if ((y>0 && x>std::numeric_limits<I>::max()-y)\
-    \ ||\n            (y<0 && x<std::numeric_limits<I>::min()-y))\n            throw\
-    \ std::overflow_error(\"rectangle sum\");\n        return x+y;\n    };\n    std::vector<I>\
-    \ line(long_axis);\n    std::optional<SumRectangle> best;\n    const auto tie=[](const\
-    \ SumRectangle& b) { return std::tie(b.top,b.left,b.bottom,b.right); };\n    for\
-    \ (std::size_t l=0;l<short_axis;++l) {\n        std::fill(line.begin(),line.end(),0);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSumRectangle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumSumRectangle.hpp
+  bundledCode: "#line 2 \"daily/optimization/MaximumSumRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSumRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct SumRectangle {\n    std::int64_t sum;\n   \
+    \ std::size_t top, left, bottom, right; // half-open\n};\n\ninline std::optional<SumRectangle>\
+    \ maximum_sum_rectangle(\n    const std::vector<std::vector<std::int64_t>>& a)\
+    \ {\n    if (a.empty()) return std::nullopt;\n    const auto h=a.size(), w=a.front().size();\n\
+    \    for (const auto& row:a)\n        if (row.size()!=w) throw std::invalid_argument(\"\
+    ragged sum rectangle grid\");\n    if (!w) return std::nullopt;\n    const bool\
+    \ flipped=h>w;\n    const auto short_axis=std::min(h,w), long_axis=std::max(h,w);\n\
+    \    using I = std::int64_t;\n    const auto add=[](I x,I y) {\n        if ((y>0\
+    \ && x>std::numeric_limits<I>::max()-y) ||\n            (y<0 && x<std::numeric_limits<I>::min()-y))\n\
+    \            throw std::overflow_error(\"rectangle sum\");\n        return x+y;\n\
+    \    };\n    std::vector<I> line(long_axis);\n    std::optional<SumRectangle>\
+    \ best;\n    const auto tie=[](const SumRectangle& b) { return std::tie(b.top,b.left,b.bottom,b.right);\
+    \ };\n    for (std::size_t l=0;l<short_axis;++l) {\n        std::fill(line.begin(),line.end(),0);\n\
     \        for (std::size_t r=l;r<short_axis;++r) {\n            I sum=0;\n    \
     \        std::size_t from=0;\n            for (std::size_t i=0;i<long_axis;++i)\
     \ {\n                line[i]=add(line[i],flipped?a[i][r]:a[r][i]);\n         \
@@ -35,10 +37,12 @@ data:
     \                               :SumRectangle{sum,l,from,r+1,i+1};\n         \
     \       if (!best || best->sum<sum || (best->sum==sum && tie(c)<tie(*best))) best=c;\n\
     \            }\n        }\n    }\n    return best;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <tuple>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct SumRectangle {\n    std::int64_t\
-    \ sum;\n    std::size_t top, left, bottom, right; // half-open\n};\n\ninline std::optional<SumRectangle>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumSumRectangle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSumRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct SumRectangle {\n    std::int64_t sum;\n   \
+    \ std::size_t top, left, bottom, right; // half-open\n};\n\ninline std::optional<SumRectangle>\
     \ maximum_sum_rectangle(\n    const std::vector<std::vector<std::int64_t>>& a)\
     \ {\n    if (a.empty()) return std::nullopt;\n    const auto h=a.size(), w=a.front().size();\n\
     \    for (const auto& row:a)\n        if (row.size()!=w) throw std::invalid_argument(\"\
@@ -63,7 +67,7 @@ data:
   path: daily/optimization/MaximumSumRectangle.hpp
   requiredBy:
   - tests/daily_geometric_and_sequence_optimization.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MaximumSumRectangle.hpp

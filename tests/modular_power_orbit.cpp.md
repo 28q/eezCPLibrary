@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModularPowerOrbit.hpp
     title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
   _extendedRequiredBy: []
@@ -15,8 +15,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/ModularPowerOrbit.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/ModularPowerOrbit.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModularPowerOrbit.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -195,7 +195,7 @@ data:
   isVerificationFile: false
   path: tests/modular_power_orbit.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:20:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/modular_power_orbit.cpp

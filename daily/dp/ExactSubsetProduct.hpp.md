@@ -10,20 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/ExactSubsetProduct.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct ExactSubsetProduct {\n    std::uint64_t count=0;\n  \
-    \  std::optional<std::vector<std::size_t>> indices;\n};\n\ninline ExactSubsetProduct\
-    \ exact_subset_product(std::span<const std::uint64_t> values,\n              \
-    \                                 std::uint64_t target) {\n    using U=std::uint64_t;\n\
-    \    if (values.size()>=std::numeric_limits<U>::digits)\n        throw std::length_error(\"\
-    subset product count can exceed uint64_t\");\n    if (!target) {\n        std::size_t\
-    \ nonzero=0, first_zero=values.size();\n        for (std::size_t i=0;i<values.size();++i)\
-    \ {\n            if (values[i]) ++nonzero;\n            else if (first_zero==values.size())\
-    \ first_zero=i;\n        }\n        if (first_zero==values.size()) return {};\n\
-    \        return {(U{1}<<values.size())-(U{1}<<nonzero),std::vector<std::size_t>{first_zero}};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/ExactSubsetProduct.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/ExactSubsetProduct.hpp
+  bundledCode: "#line 2 \"daily/dp/ExactSubsetProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/ExactSubsetProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct ExactSubsetProduct {\n    std::uint64_t\
+    \ count=0;\n    std::optional<std::vector<std::size_t>> indices;\n};\n\ninline\
+    \ ExactSubsetProduct exact_subset_product(std::span<const std::uint64_t> values,\n\
+    \                                               std::uint64_t target) {\n    using\
+    \ U=std::uint64_t;\n    if (values.size()>=std::numeric_limits<U>::digits)\n \
+    \       throw std::length_error(\"subset product count can exceed uint64_t\");\n\
+    \    if (!target) {\n        std::size_t nonzero=0, first_zero=values.size();\n\
+    \        for (std::size_t i=0;i<values.size();++i) {\n            if (values[i])\
+    \ ++nonzero;\n            else if (first_zero==values.size()) first_zero=i;\n\
+    \        }\n        if (first_zero==values.size()) return {};\n        return\
+    \ {(U{1}<<values.size())-(U{1}<<nonzero),std::vector<std::size_t>{first_zero}};\n\
     \    }\n    struct State { U count; U previous; std::size_t picked; };\n    std::map<U,State>\
     \ states;\n    states.emplace(1,State{1,0,0});\n    for (std::size_t i=0;i<values.size();++i)\
     \ {\n        const auto v=values[i];\n        if (!v||target%v) continue;\n  \
@@ -39,15 +42,17 @@ data:
     \        out.indices->push_back(state.picked);\n        p=state.previous;\n  \
     \  }\n    // Reverse the witness so that indices are in input order.\n    std::reverse(out.indices->begin(),out.indices->end());\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <map>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ExactSubsetProduct\
-    \ {\n    std::uint64_t count=0;\n    std::optional<std::vector<std::size_t>> indices;\n\
-    };\n\ninline ExactSubsetProduct exact_subset_product(std::span<const std::uint64_t>\
-    \ values,\n                                               std::uint64_t target)\
-    \ {\n    using U=std::uint64_t;\n    if (values.size()>=std::numeric_limits<U>::digits)\n\
-    \        throw std::length_error(\"subset product count can exceed uint64_t\"\
-    );\n    if (!target) {\n        std::size_t nonzero=0, first_zero=values.size();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/ExactSubsetProduct.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/ExactSubsetProduct.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct ExactSubsetProduct {\n    std::uint64_t\
+    \ count=0;\n    std::optional<std::vector<std::size_t>> indices;\n};\n\ninline\
+    \ ExactSubsetProduct exact_subset_product(std::span<const std::uint64_t> values,\n\
+    \                                               std::uint64_t target) {\n    using\
+    \ U=std::uint64_t;\n    if (values.size()>=std::numeric_limits<U>::digits)\n \
+    \       throw std::length_error(\"subset product count can exceed uint64_t\");\n\
+    \    if (!target) {\n        std::size_t nonzero=0, first_zero=values.size();\n\
     \        for (std::size_t i=0;i<values.size();++i) {\n            if (values[i])\
     \ ++nonzero;\n            else if (first_zero==values.size()) first_zero=i;\n\
     \        }\n        if (first_zero==values.size()) return {};\n        return\
@@ -72,7 +77,7 @@ data:
   path: daily/dp/ExactSubsetProduct.hpp
   requiredBy:
   - tests/daily_subset_product_bracketed_root.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/ExactSubsetProduct.hpp

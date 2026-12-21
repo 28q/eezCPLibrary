@@ -10,16 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/EulerianNumbers.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Entry k counts permutations of n elements with exactly k descents.\ntemplate<class\
-    \ T>\nstd::vector<T> eulerian_numbers(std::size_t n) {\n    if(!n) return {T{1}};\n\
-    \    if(n==std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
-    Eulerian row too large\");\n    std::vector<T> a(n,T{0});\n    a[0]=T{1};\n  \
-    \  for(std::size_t i=2;i<=n;++i)\n        for(auto k=i;k-- >1;)\n            a[k]=static_cast<T>(k+1)*a[k]+static_cast<T>(i-k)*a[k-1];\n\
-    \    return a;\n}\n\n// A(n,k) is coefficient k+1 of (1-x)^(n+1) * sum_{j>=0}\
-    \ j^n*x^j.\ntemplate<class F,class Multiply>\nstd::vector<F> eulerian_numbers_fast(std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/EulerianNumbers.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/EulerianNumbers.hpp
+  bundledCode: "#line 2 \"daily/math/EulerianNumbers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/EulerianNumbers.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Entry k counts permutations of n elements with\
+    \ exactly k descents.\ntemplate<class T>\nstd::vector<T> eulerian_numbers(std::size_t\
+    \ n) {\n    if(!n) return {T{1}};\n    if(n==std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"Eulerian row too large\");\n    std::vector<T> a(n,T{0});\n\
+    \    a[0]=T{1};\n    for(std::size_t i=2;i<=n;++i)\n        for(auto k=i;k-- >1;)\n\
+    \            a[k]=static_cast<T>(k+1)*a[k]+static_cast<T>(i-k)*a[k-1];\n    return\
+    \ a;\n}\n\n// A(n,k) is coefficient k+1 of (1-x)^(n+1) * sum_{j>=0} j^n*x^j.\n\
+    template<class F,class Multiply>\nstd::vector<F> eulerian_numbers_fast(std::size_t\
     \ n,Multiply multiply) {\n    if(!n) return {F{1}};\n    if(n>std::numeric_limits<std::size_t>::max()-2)\
     \ throw std::length_error(\"Eulerian row too large\");\n    const auto inv=[](F\
     \ x) {\n        if(x==F{0}) throw std::domain_error(\"Eulerian factorial is not\
@@ -35,10 +38,12 @@ data:
     \           if(k) x=x*x;\n        }\n        b[i]=r;\n    }\n    auto z=multiply(a,b);\n\
     \    z.resize(n+1,F{0});\n    std::vector<F> out(z.begin()+1,z.end());\n    return\
     \ out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Entry k counts permutations\
-    \ of n elements with exactly k descents.\ntemplate<class T>\nstd::vector<T> eulerian_numbers(std::size_t\
-    \ n) {\n    if(!n) return {T{1}};\n    if(n==std::numeric_limits<std::size_t>::max())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/EulerianNumbers.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/EulerianNumbers.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Entry k counts permutations of n elements with exactly k\
+    \ descents.\ntemplate<class T>\nstd::vector<T> eulerian_numbers(std::size_t n)\
+    \ {\n    if(!n) return {T{1}};\n    if(n==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"Eulerian row too large\");\n    std::vector<T> a(n,T{0});\n\
     \    a[0]=T{1};\n    for(std::size_t i=2;i<=n;++i)\n        for(auto k=i;k-- >1;)\n\
     \            a[k]=static_cast<T>(k+1)*a[k]+static_cast<T>(i-k)*a[k-1];\n    return\
@@ -64,7 +69,7 @@ data:
   path: daily/math/EulerianNumbers.hpp
   requiredBy:
   - tests/daily_counts_and_cg.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/EulerianNumbers.hpp

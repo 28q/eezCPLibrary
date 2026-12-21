@@ -12,57 +12,56 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/ProximityKnapsack.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <map>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::bounded_knapsack\
-    \ {\n\nstruct Item { int weight; long long value,limit; };\nstruct Solution {\
-    \ __int128_t value; std::vector<long long> take; };\n\nnamespace detail {\nusing\
-    \ Wide = __int128_t;\nconstexpr Wide absent = -(Wide(1)<<126);\nstruct Piece {\
-    \ int id; long long count; Wide gain; };\nstruct Group { int weight; std::vector<Piece>\
-    \ pieces; };\nusing Groups = std::vector<Group>;\n\ninline std::vector<Wide> costs(const\
-    \ Groups& g,int l,int r,int cap) {\n    std::vector<Wide> a(cap+1,absent), b(cap+1);\n\
-    \    a[0] = 0;\n    for (int j = l; j < r; ++j) {\n        int w = g[j].weight;\n\
-    \        if (w > cap) continue;\n        // In a fixed weight group the best k\
-    \ copies are the first k.\n        std::vector<Wide> gain{0};\n        int remaining\
-    \ = cap/w;\n        for (const auto& t : g[j].pieces) {\n            int num =\
-    \ int(std::min<long long>(remaining,t.count));\n            remaining -= num;\n\
-    \            for (int i = 0; i < num; ++i) gain.push_back(gain.back()+t.gain);\n\
-    \            if (!remaining) break;\n        }\n        int k = int(gain.size())-1;\n\
-    \        for (int s = 0; s < w; ++s) {\n            // Within one residue: max_i\
-    \ a[i] + gain[x-i]. Concavity\n            // makes the first maximizing i monotone\
-    \ in x. An unreachable\n            // row uses its first legal column as the\
-    \ tie-breaking argmax.\n            auto rec = [&](auto&& self,int p,int q,int\
-    \ lo,int hi)->void {\n                if (p > q) return;\n                int\
-    \ x = p+(q-p)/2;\n                int best = std::max(lo,x-k);\n             \
-    \   Wide score = absent;\n                for (int i = best; i <= std::min(hi,x);\
-    \ ++i) {\n                    Wide prev = a[s+i*w];\n                    if (prev\
-    \ == absent) continue;\n                    Wide z = prev+gain[x-i];\n       \
-    \             if (z > score) { score = z; best = i; }\n                }\n   \
-    \             b[s+x*w] = score;\n                self(self,p,x-1,lo,best);\n \
-    \               self(self,x+1,q,best,hi);\n            };\n            int end\
-    \ = (cap-s)/w;\n            rec(rec,0,end,0,end);\n        }\n        a.swap(b);\n\
-    \    }\n    return a;\n}\n\n// Recompute left/right tables only to the required\
-    \ exact subtotal.\n// Parent workspaces are released before recursing on either\
-    \ half.\ninline void recover(const Groups& g,int l,int r,int target,int sign,\n\
-    \                    std::vector<long long>& take) {\n    if (!target) return;\n\
-    \    if (r-l == 1) {\n        int left = target/g[l].weight;\n        for (const\
-    \ auto& t : g[l].pieces) {\n            int n = int(std::min<long long>(left,t.count));\n\
-    \            take[t.id] += sign*n;\n            left -= n;\n            if (!left)\
-    \ break;\n        }\n        return;\n    }\n    int m = l+(r-l)/2, split = 0;\n\
-    \    {\n        auto a = costs(g,l,m,target), b = costs(g,m,r,target);\n     \
-    \   Wide best = absent;\n        for (int i = 0; i <= target; ++i) {\n       \
-    \     if (a[i] == absent || b[target-i] == absent) continue;\n            Wide\
-    \ z = a[i]+b[target-i];\n            if (z > best) { best = z; split = i; }\n\
-    \        }\n    }\n    recover(g,l,m,split,sign,take);\n    recover(g,m,r,target-split,sign,take);\n\
-    }\n} // namespace detail\n\n// Maximize sum(value * count) subject to total weight\
-    \ <= capacity (or ==\n// when exact). The state limit caps the number of entries\
-    \ in ONE DP row.\ninline std::optional<Solution> solve(long long capacity,const\
-    \ std::vector<Item>& items,\n                                     bool exact =\
-    \ false,int state_limit = 2000001) {\n    using detail::Wide;\n    if (capacity\
-    \ < 0 || state_limit <= 0) throw std::invalid_argument(\"capacity or budget\"\
-    );\n    if (items.size() >= std::size_t(std::numeric_limits<int>::max()))\n  \
-    \      throw std::length_error(\"too many items\");\n    std::vector<Item> all\
+  bundledCode: "#line 2 \"fast/optimization/ProximityKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ProximityKnapsack.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast::bounded_knapsack {\n\nstruct Item {\
+    \ int weight; long long value,limit; };\nstruct Solution { __int128_t value; std::vector<long\
+    \ long> take; };\n\nnamespace detail {\nusing Wide = __int128_t;\nconstexpr Wide\
+    \ absent = -(Wide(1)<<126);\nstruct Piece { int id; long long count; Wide gain;\
+    \ };\nstruct Group { int weight; std::vector<Piece> pieces; };\nusing Groups =\
+    \ std::vector<Group>;\n\ninline std::vector<Wide> costs(const Groups& g,int l,int\
+    \ r,int cap) {\n    std::vector<Wide> a(cap+1,absent), b(cap+1);\n    a[0] = 0;\n\
+    \    for (int j = l; j < r; ++j) {\n        int w = g[j].weight;\n        if (w\
+    \ > cap) continue;\n        // In a fixed weight group the best k copies are the\
+    \ first k.\n        std::vector<Wide> gain{0};\n        int remaining = cap/w;\n\
+    \        for (const auto& t : g[j].pieces) {\n            int num = int(std::min<long\
+    \ long>(remaining,t.count));\n            remaining -= num;\n            for (int\
+    \ i = 0; i < num; ++i) gain.push_back(gain.back()+t.gain);\n            if (!remaining)\
+    \ break;\n        }\n        int k = int(gain.size())-1;\n        for (int s =\
+    \ 0; s < w; ++s) {\n            // Within one residue: max_i a[i] + gain[x-i].\
+    \ Concavity\n            // makes the first maximizing i monotone in x. An unreachable\n\
+    \            // row uses its first legal column as the tie-breaking argmax.\n\
+    \            auto rec = [&](auto&& self,int p,int q,int lo,int hi)->void {\n \
+    \               if (p > q) return;\n                int x = p+(q-p)/2;\n     \
+    \           int best = std::max(lo,x-k);\n                Wide score = absent;\n\
+    \                for (int i = best; i <= std::min(hi,x); ++i) {\n            \
+    \        Wide prev = a[s+i*w];\n                    if (prev == absent) continue;\n\
+    \                    Wide z = prev+gain[x-i];\n                    if (z > score)\
+    \ { score = z; best = i; }\n                }\n                b[s+x*w] = score;\n\
+    \                self(self,p,x-1,lo,best);\n                self(self,x+1,q,best,hi);\n\
+    \            };\n            int end = (cap-s)/w;\n            rec(rec,0,end,0,end);\n\
+    \        }\n        a.swap(b);\n    }\n    return a;\n}\n\n// Recompute left/right\
+    \ tables only to the required exact subtotal.\n// Parent workspaces are released\
+    \ before recursing on either half.\ninline void recover(const Groups& g,int l,int\
+    \ r,int target,int sign,\n                    std::vector<long long>& take) {\n\
+    \    if (!target) return;\n    if (r-l == 1) {\n        int left = target/g[l].weight;\n\
+    \        for (const auto& t : g[l].pieces) {\n            int n = int(std::min<long\
+    \ long>(left,t.count));\n            take[t.id] += sign*n;\n            left -=\
+    \ n;\n            if (!left) break;\n        }\n        return;\n    }\n    int\
+    \ m = l+(r-l)/2, split = 0;\n    {\n        auto a = costs(g,l,m,target), b =\
+    \ costs(g,m,r,target);\n        Wide best = absent;\n        for (int i = 0; i\
+    \ <= target; ++i) {\n            if (a[i] == absent || b[target-i] == absent)\
+    \ continue;\n            Wide z = a[i]+b[target-i];\n            if (z > best)\
+    \ { best = z; split = i; }\n        }\n    }\n    recover(g,l,m,split,sign,take);\n\
+    \    recover(g,m,r,target-split,sign,take);\n}\n} // namespace detail\n\n// Maximize\
+    \ sum(value * count) subject to total weight <= capacity (or ==\n// when exact).\
+    \ The state limit caps the number of entries in ONE DP row.\ninline std::optional<Solution>\
+    \ solve(long long capacity,const std::vector<Item>& items,\n                 \
+    \                    bool exact = false,int state_limit = 2000001) {\n    using\
+    \ detail::Wide;\n    if (capacity < 0 || state_limit <= 0) throw std::invalid_argument(\"\
+    capacity or budget\");\n    if (items.size() >= std::size_t(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"too many items\");\n    std::vector<Item> all\
     \ = items;\n    if (!exact) all.push_back({1,0,capacity});\n    std::vector<int>\
     \ ids;\n    int w = 1;\n    for (int i = 0; i < int(all.size()); ++i) {\n    \
     \    if (all[i].weight <= 0 || all[i].limit < 0)\n            throw std::invalid_argument(\"\
@@ -180,7 +179,7 @@ data:
   isVerificationFile: false
   path: tests/proximity_knapsack.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:27:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/proximity_knapsack.cpp

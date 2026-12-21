@@ -11,17 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/CardinalityPathMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <queue>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class MatchingTopology { path, cycle };\nenum class MatchingObjective\
-    \ { maximum, minimum };\n\nnamespace cardinality_matching_detail {\ninline std::vector<long\
-    \ long> path(std::span<const long long> w,\n                                 \
-    \  MatchingObjective objective) {\n    using W = long long;\n    const int n =\
-    \ int(w.size());\n    std::vector<W> value(n);\n    std::vector<int> prev(n),\
-    \ next(n);\n    std::vector<bool> live(n, true);\n    using Item = std::pair<W,int>;\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/CardinalityPathMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CardinalityPathMatching.hpp
+  bundledCode: "#line 2 \"daily/graph/CardinalityPathMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CardinalityPathMatching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class MatchingTopology { path,\
+    \ cycle };\nenum class MatchingObjective { maximum, minimum };\n\nnamespace cardinality_matching_detail\
+    \ {\ninline std::vector<long long> path(std::span<const long long> w,\n      \
+    \                             MatchingObjective objective) {\n    using W = long\
+    \ long;\n    const int n = int(w.size());\n    std::vector<W> value(n);\n    std::vector<int>\
+    \ prev(n), next(n);\n    std::vector<bool> live(n, true);\n    using Item = std::pair<W,int>;\n\
     \    std::vector<Item> items;\n    items.reserve(n);\n    for (int i = 0; i <\
     \ n; ++i) {\n        prev[i] = i - 1;\n        next[i] = i + 1 == n ? -1 : i +\
     \ 1;\n        value[i] = objective == MatchingObjective::maximum ? w[i] : -w[i];\n\
@@ -59,8 +59,9 @@ data:
     \        else if (objective == MatchingObjective::maximum)\n            result[k+1]\
     \ = std::max(result[k+1], candidate);\n        else result[k+1] = std::min(result[k+1],\
     \ candidate);\n    }\n    return result;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CardinalityPathMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CardinalityPathMatching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nenum class MatchingTopology { path,\
     \ cycle };\nenum class MatchingObjective { maximum, minimum };\n\nnamespace cardinality_matching_detail\
@@ -110,7 +111,7 @@ data:
   path: daily/graph/CardinalityPathMatching.hpp
   requiredBy:
   - tests/cardinality_path_matching.cpp
-  timestamp: '2026-12-15 22:25:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CardinalityPathMatching.hpp
@@ -177,4 +178,4 @@ std::vector<long long> cardinality_path_matching(
 この仮の位置を選ぶことが、中央の 1 個を両隣の 2 個に置き換える操作に対応します。
 最小化は符号を反転して処理し、サイクルは先頭を選ぶかどうかでパスに分けます。
 
-要素数 $N\ge1$ に対して時間 $O(N\log(N+1))$、領域 $O(N)$。空入力は定数時間・領域。C++20 で動作し、AVX2 は不要です。
+要素数 $N\ge1$ に対して時間 $O(N\log N)$、領域 $O(N)$。空入力は定数時間・領域。C++20 で動作し、AVX2 は不要です。

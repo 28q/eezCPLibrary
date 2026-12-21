@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/RegularSubstringProfile.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct RegularSubstringProfile {\n    std::uint64_t total = 0;\n    std::vector<std::uint64_t>\
-    \ ending_at, by_final_state;\n    std::optional<std::pair<std::size_t,std::size_t>>\
+  bundledCode: "#line 2 \"daily/string/RegularSubstringProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RegularSubstringProfile.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RegularSubstringProfile {\n    std::uint64_t\
+    \ total = 0;\n    std::vector<std::uint64_t> ending_at, by_final_state;\n    std::optional<std::pair<std::size_t,std::size_t>>\
     \ shortest, longest;\n};\n\ntemplate<class Seq, class Step, class Accept>\nRegularSubstringProfile\n\
     regular_substring_profile(const Seq& text, std::size_t states, std::size_t initial,\n\
     \                          Step step, Accept accept, std::uint64_t mod) {\n  \
@@ -126,7 +126,7 @@ data:
   isVerificationFile: false
   path: tests/daily_regular_substring_profile.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_regular_substring_profile.cpp

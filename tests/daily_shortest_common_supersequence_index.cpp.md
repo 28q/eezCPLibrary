@@ -12,10 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/ShortestCommonSupersequenceIndex.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class T, class Compare = std::less<>>\nclass\
+  bundledCode: "#line 2 \"daily/string/ShortestCommonSupersequenceIndex.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/string/ShortestCommonSupersequenceIndex.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T, class Compare = std::less<>>\nclass\
     \ ShortestCommonSupersequenceIndex {\npublic:\n    struct Count {\n        std::uint64_t\
     \ value;\n        bool saturated; // true only when the exact count is greater\
     \ than UINT64_MAX\n    };\n\n    ShortestCommonSupersequenceIndex(std::vector<T>\
@@ -173,7 +174,7 @@ data:
   isVerificationFile: false
   path: tests/daily_shortest_common_supersequence_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_shortest_common_supersequence_index.cpp

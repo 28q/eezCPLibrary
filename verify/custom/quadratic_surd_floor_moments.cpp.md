@@ -14,16 +14,16 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/quadratic_surd_floor_moments.cpp\"\n#include\
     \ <cstdint>\n#include <iostream>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// Exact non-modular floor\
-    \ moments over Q(sqrt(D)) with caller-chosen integer storage.\n\n#include <cstddef>\n\
-    #line 6 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Int>\nclass QuadraticSurdFloorMoments {\npublic:\n    struct Surd { Int a,b,c;\
-    \ };\n    struct Result { Int sum,index_weighted,binomial,squares; };\n\n    explicit\
-    \ QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)), root_(0)\
-    \ {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic radicand\"\
-    );\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n    }\n\n  \
-    \  [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
+    #line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html\n\
+    // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer\
+    \ storage.\n\n#include <cstddef>\n#line 7 \"daily/math/QuadraticSurdFloorMoments.hpp\"\
+    \n#include <limits>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Int>\nclass QuadraticSurdFloorMoments {\npublic:\n    struct\
+    \ Surd { Int a,b,c; };\n    struct Result { Int sum,index_weighted,binomial,squares;\
+    \ };\n\n    explicit QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)),\
+    \ root_(0) {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic\
+    \ radicand\");\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n\
+    \    }\n\n    [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
     \ }\n\n    [[nodiscard]] Result moments(std::uint64_t n,const Surd& alpha,const\
     \ Surd& beta) const {\n        const Surd a=input(alpha), b=input(beta);\n   \
     \     const Three t=recurse(n,a,b);\n        return {t.sum,t.weighted,t.binomial,2*t.binomial+t.sum};\n\
@@ -84,7 +84,7 @@ data:
   isVerificationFile: false
   path: verify/custom/quadratic_surd_floor_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:03:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/quadratic_surd_floor_moments.cpp

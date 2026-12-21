@@ -13,16 +13,17 @@ data:
     path: tests/eertree.cpp
     title: tests/eertree.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
     title: verify/verify-yosupo-string/yosupo-eertree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/Eertree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/Eertree.hpp
+  bundledCode: "#line 2 \"daily/string/Eertree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html\n\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass Eertree {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\
@@ -67,9 +68,10 @@ data:
     \  if (x==inf) return std::nullopt;\n        return x;\n    }\n    bool factorable(int\
     \ prefix,int k) const {\n        const auto& p=dp.at(prefix);\n        return\
     \ 0<=k && k<=prefix && p[k%2]<=k;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/Eertree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html\n\n#include\
+    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass Eertree {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\
     \nprivate:\n    static constexpr int inf=std::numeric_limits<int>::max();\n  \
     \  using Parts=std::array<int,2>;\n    struct Node {\n        int len, suffix,\
@@ -119,8 +121,8 @@ data:
   - daily/string/WeightedPalindromePartition.hpp
   - tests/daily_weighted_palindrome_partition.cpp
   - tests/eertree.cpp
-  timestamp: '2026-12-15 23:12:05+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-eertree.test.cpp
 documentation_of: daily/string/Eertree.hpp

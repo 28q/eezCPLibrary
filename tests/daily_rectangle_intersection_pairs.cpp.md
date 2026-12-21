@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+  bundledCode: "#line 2 \"daily/geometry/RectangleIntersectionPairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/RectangleIntersectionPairs.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -60,11 +61,11 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/geometry/RectangleIntersectionPairs.hpp\"\
-    \n#include <algorithm>\n#line 5 \"daily/geometry/RectangleIntersectionPairs.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/geometry/RectangleIntersectionPairs.hpp\"\
+    \n#include <algorithm>\n#line 6 \"daily/geometry/RectangleIntersectionPairs.hpp\"\
     \n#include <cstdint>\n#include <functional>\n#include <queue>\n#include <span>\n\
-    #line 10 \"daily/geometry/RectangleIntersectionPairs.hpp\"\n#include <type_traits>\n\
-    #line 13 \"daily/geometry/RectangleIntersectionPairs.hpp\"\n\nnamespace eez::daily\
+    #line 11 \"daily/geometry/RectangleIntersectionPairs.hpp\"\n#include <type_traits>\n\
+    #line 14 \"daily/geometry/RectangleIntersectionPairs.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct IntersectionRectangle { std::int64_t xl,xr,yl,yr; };\nenum class\
     \ RectangleIntersectionMode { closed, positive_area };\n\n// emit(i,j) with i<j.\
     \ Stop with a false return from emit; void always continues.\ntemplate<class Emit>\n\
@@ -155,7 +156,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rectangle_intersection_pairs.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rectangle_intersection_pairs.cpp

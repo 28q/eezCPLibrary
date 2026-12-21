@@ -10,16 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/SemiringPowerSums.hpp\"\n#include <cstdint>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct SemiringPowerSums\
-    \ {\n    T power,sum,index_sum;\n};\n\n// Computes A^n, sum A^i and sum i*A^i\
-    \ for 0<=i<n. scale(x,k) means k-fold addition.\ntemplate<class T,class Add,class\
-    \ Multiply,class Scale>\nSemiringPowerSums<T> semiring_power_sums(const T& base,std::uint64_t\
-    \ n,const T& one,const T& zero,\n                                        Add add,Multiply\
-    \ multiply,Scale scale) {\n    using S=SemiringPowerSums<T>;\n    const auto append=[&](const\
-    \ S& a,const S& b,std::uint64_t length_a) {\n        return S{multiply(a.power,b.power),\n\
-    \                 add(a.sum,multiply(a.power,b.sum)),\n                 add(a.index_sum,multiply(a.power,add(b.index_sum,scale(b.sum,length_a))))};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/SemiringPowerSums.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SemiringPowerSums.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/SemiringPowerSums.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SemiringPowerSums.hpp.html\n\
+    #include <cstdint>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstruct SemiringPowerSums {\n    T power,sum,index_sum;\n};\n\n// Computes\
+    \ A^n, sum A^i and sum i*A^i for 0<=i<n. scale(x,k) means k-fold addition.\ntemplate<class\
+    \ T,class Add,class Multiply,class Scale>\nSemiringPowerSums<T> semiring_power_sums(const\
+    \ T& base,std::uint64_t n,const T& one,const T& zero,\n                      \
+    \                  Add add,Multiply multiply,Scale scale) {\n    using S=SemiringPowerSums<T>;\n\
+    \    const auto append=[&](const S& a,const S& b,std::uint64_t length_a) {\n \
+    \       return S{multiply(a.power,b.power),\n                 add(a.sum,multiply(a.power,b.sum)),\n\
+    \                 add(a.index_sum,multiply(a.power,add(b.index_sum,scale(b.sum,length_a))))};\n\
     \    };\n    S out{one,zero,zero},block{base,one,zero};\n    std::uint64_t done=0,width=1;\n\
     \    while(n) {\n        if(n&1) { out=append(out,block,done);done+=width; }\n\
     \        n>>=1;\n        if(n) { block=append(block,block,width);width*=2; }\n\
@@ -30,15 +33,17 @@ data:
     \            if(k&1) result=add(result,x);\n            k>>=1;\n            if(k)\
     \ x=add(x,x);\n        }\n        return result;\n    };\n    return semiring_power_sums(base,n,one,zero,add,multiply,scale);\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nstruct SemiringPowerSums {\n    T power,sum,index_sum;\n\
-    };\n\n// Computes A^n, sum A^i and sum i*A^i for 0<=i<n. scale(x,k) means k-fold\
-    \ addition.\ntemplate<class T,class Add,class Multiply,class Scale>\nSemiringPowerSums<T>\
-    \ semiring_power_sums(const T& base,std::uint64_t n,const T& one,const T& zero,\n\
-    \                                        Add add,Multiply multiply,Scale scale)\
-    \ {\n    using S=SemiringPowerSums<T>;\n    const auto append=[&](const S& a,const\
-    \ S& b,std::uint64_t length_a) {\n        return S{multiply(a.power,b.power),\n\
-    \                 add(a.sum,multiply(a.power,b.sum)),\n                 add(a.index_sum,multiply(a.power,add(b.index_sum,scale(b.sum,length_a))))};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SemiringPowerSums.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SemiringPowerSums.hpp.html\n\
+    #include <cstdint>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstruct SemiringPowerSums {\n    T power,sum,index_sum;\n};\n\n// Computes\
+    \ A^n, sum A^i and sum i*A^i for 0<=i<n. scale(x,k) means k-fold addition.\ntemplate<class\
+    \ T,class Add,class Multiply,class Scale>\nSemiringPowerSums<T> semiring_power_sums(const\
+    \ T& base,std::uint64_t n,const T& one,const T& zero,\n                      \
+    \                  Add add,Multiply multiply,Scale scale) {\n    using S=SemiringPowerSums<T>;\n\
+    \    const auto append=[&](const S& a,const S& b,std::uint64_t length_a) {\n \
+    \       return S{multiply(a.power,b.power),\n                 add(a.sum,multiply(a.power,b.sum)),\n\
+    \                 add(a.index_sum,multiply(a.power,add(b.index_sum,scale(b.sum,length_a))))};\n\
     \    };\n    S out{one,zero,zero},block{base,one,zero};\n    std::uint64_t done=0,width=1;\n\
     \    while(n) {\n        if(n&1) { out=append(out,block,done);done+=width; }\n\
     \        n>>=1;\n        if(n) { block=append(block,block,width);width*=2; }\n\
@@ -54,7 +59,7 @@ data:
   path: daily/linear-algebra/SemiringPowerSums.hpp
   requiredBy:
   - tests/daily_counts_and_cg.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/SemiringPowerSums.hpp

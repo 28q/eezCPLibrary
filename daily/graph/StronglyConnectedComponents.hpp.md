@@ -9,7 +9,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DirectedShortestCycles.hpp
     title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
   - icon: ':warning:'
@@ -19,7 +19,7 @@ data:
     path: daily/graph/DirectedWalkPeriod.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u9589\u6B69\u9053\u9577\u306E\u5468\
       \u671F\u3068\u5270\u4F59 (DirectedWalkPeriod)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
@@ -30,7 +30,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/StrongConnectivityAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u5F37\u9023\u7D50\u5316"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/logic/TwoSat.hpp
     title: "2-SAT \u306E\u5145\u8DB3\u5224\u5B9A\u3068\u5272\u308A\u5F53\u3066\u306E\
       \u5FA9\u5143"
@@ -65,44 +65,44 @@ data:
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
     title: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
     title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
     title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    - https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StronglyConnectedComponents.hpp
+  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -111,25 +111,26 @@ data:
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
     }\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge between\
-    \ distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\ninline\
-    \ SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int n =\
-    \ static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n   \
-    \ for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n   \
-    \ std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char> seen(n);\n\
-    \    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s])\
-    \ {\n        seen[s] = 1; stack.push_back(s);\n        while (!stack.empty())\
-    \ {\n            int v = stack.back();\n            if (next[v] == g[v].size())\
-    \ { order.push_back(v); stack.pop_back(); }\n            else if (int u = g[v][next[v]++];\
-    \ !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n            }\n\
-    \        }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n\
-    \    for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StronglyConnectedComponents.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -161,8 +162,8 @@ data:
   - tests/daily_graph_queries_and_order.cpp
   - tests/daily_directed_core.cpp
   - tests/daily_directed_walk_period.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp

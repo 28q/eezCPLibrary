@@ -11,21 +11,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicFrequencySpectrum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicFrequencySpectrum.hpp
   bundledCode: "#line 2 \"daily/data-structure/DynamicFrequencySpectrum.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <map>\n#include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Multiset with online keys; the\
-    \ histogram is indexed by frequencies,\n// not by key values. Zero-frequency keys\
-    \ are not stored.\ntemplate<class Key,class Less=std::less<Key>>\nclass DynamicFrequencySpectrum\
-    \ {\npublic:\n    using Count=std::size_t;\n    struct Mode { Count frequency;\
-    \ Key key; };\nprivate:\n    struct Order {\n        using is_transparent=void;\n\
-    \        [[no_unique_address]] Less less;\n        bool operator()(const Mode&\
-    \ a,const Mode& b) const {\n            if (a.frequency!=b.frequency) return a.frequency>b.frequency;\n\
-    \            return less(a.key,b.key);\n        }\n        bool operator()(const\
-    \ Mode& a,Count b) const { return a.frequency>b; }\n        bool operator()(Count\
-    \ a,const Mode& b) const { return a>b.frequency; }\n    };\n    using Counts=std::map<Key,Count,Less>;\n\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicFrequencySpectrum.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Multiset with online keys; the histogram is indexed by frequencies,\n// not\
+    \ by key values. Zero-frequency keys are not stored.\ntemplate<class Key,class\
+    \ Less=std::less<Key>>\nclass DynamicFrequencySpectrum {\npublic:\n    using Count=std::size_t;\n\
+    \    struct Mode { Count frequency; Key key; };\nprivate:\n    struct Order {\n\
+    \        using is_transparent=void;\n        [[no_unique_address]] Less less;\n\
+    \        bool operator()(const Mode& a,const Mode& b) const {\n            if\
+    \ (a.frequency!=b.frequency) return a.frequency>b.frequency;\n            return\
+    \ less(a.key,b.key);\n        }\n        bool operator()(const Mode& a,Count b)\
+    \ const { return a.frequency>b; }\n        bool operator()(Count a,const Mode&\
+    \ b) const { return a>b.frequency; }\n    };\n    using Counts=std::map<Key,Count,Less>;\n\
     \    Count capacity_,size_=0;\n    std::uint64_t pairs_=0;\n    Counts counts_;\n\
     \    std::set<Mode,Order> ranked_;\n    std::vector<std::uint32_t> bit_;\n\n \
     \   static Count check(Count limit) {\n        if (limit>std::numeric_limits<std::uint32_t>::max()\
@@ -78,34 +80,36 @@ data:
     \ }\n    // h is feasible iff prefix(h-1)+(h-1) < distinct().\n    Count h_index()\
     \ const { return distinct()?first_prefix(distinct(),true):0; }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include\
-    \ <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Multiset\
-    \ with online keys; the histogram is indexed by frequencies,\n// not by key values.\
-    \ Zero-frequency keys are not stored.\ntemplate<class Key,class Less=std::less<Key>>\n\
-    class DynamicFrequencySpectrum {\npublic:\n    using Count=std::size_t;\n    struct\
-    \ Mode { Count frequency; Key key; };\nprivate:\n    struct Order {\n        using\
-    \ is_transparent=void;\n        [[no_unique_address]] Less less;\n        bool\
-    \ operator()(const Mode& a,const Mode& b) const {\n            if (a.frequency!=b.frequency)\
-    \ return a.frequency>b.frequency;\n            return less(a.key,b.key);\n   \
-    \     }\n        bool operator()(const Mode& a,Count b) const { return a.frequency>b;\
-    \ }\n        bool operator()(Count a,const Mode& b) const { return a>b.frequency;\
-    \ }\n    };\n    using Counts=std::map<Key,Count,Less>;\n    Count capacity_,size_=0;\n\
-    \    std::uint64_t pairs_=0;\n    Counts counts_;\n    std::set<Mode,Order> ranked_;\n\
-    \    std::vector<std::uint32_t> bit_;\n\n    static Count check(Count limit) {\n\
-    \        if (limit>std::numeric_limits<std::uint32_t>::max() || limit==std::numeric_limits<Count>::max())\n\
-    \            throw std::length_error(\"frequency spectrum capacity\");\n     \
-    \   return limit;\n    }\n    static Count lowbit(Count p) { return p&(0-p); }\n\
-    \    static std::uint64_t choose_two(Count f) {\n        return f?std::uint64_t(f)*(f-1)/2:0;\n\
-    \    }\n    void change_bin(Count p,bool add) {\n        // Called only for positive\
-    \ frequencies.\n        for (;;) {\n            if (add) ++bit_[p]; else --bit_[p];\n\
-    \            const auto step=lowbit(p);\n            if (step>capacity_-p) break;\n\
-    \            p+=step;\n        }\n    }\n    Count prefix(Count p) const {\n \
-    \       Count sum=0;\n        for(;p;p-=lowbit(p)) sum+=bit_[p];\n        return\
-    \ sum;\n    }\n    Count first_prefix(Count want,bool biased) const {\n      \
-    \  Count p=0;\n        std::uint64_t sum=0;\n        for (auto step=std::bit_floor(capacity_);step;step/=2)\
-    \ {\n            if (step>capacity_-p) continue;\n            const auto q=p+step;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicFrequencySpectrum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicFrequencySpectrum.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Multiset with online keys; the histogram is indexed by frequencies,\n// not\
+    \ by key values. Zero-frequency keys are not stored.\ntemplate<class Key,class\
+    \ Less=std::less<Key>>\nclass DynamicFrequencySpectrum {\npublic:\n    using Count=std::size_t;\n\
+    \    struct Mode { Count frequency; Key key; };\nprivate:\n    struct Order {\n\
+    \        using is_transparent=void;\n        [[no_unique_address]] Less less;\n\
+    \        bool operator()(const Mode& a,const Mode& b) const {\n            if\
+    \ (a.frequency!=b.frequency) return a.frequency>b.frequency;\n            return\
+    \ less(a.key,b.key);\n        }\n        bool operator()(const Mode& a,Count b)\
+    \ const { return a.frequency>b; }\n        bool operator()(Count a,const Mode&\
+    \ b) const { return a>b.frequency; }\n    };\n    using Counts=std::map<Key,Count,Less>;\n\
+    \    Count capacity_,size_=0;\n    std::uint64_t pairs_=0;\n    Counts counts_;\n\
+    \    std::set<Mode,Order> ranked_;\n    std::vector<std::uint32_t> bit_;\n\n \
+    \   static Count check(Count limit) {\n        if (limit>std::numeric_limits<std::uint32_t>::max()\
+    \ || limit==std::numeric_limits<Count>::max())\n            throw std::length_error(\"\
+    frequency spectrum capacity\");\n        return limit;\n    }\n    static Count\
+    \ lowbit(Count p) { return p&(0-p); }\n    static std::uint64_t choose_two(Count\
+    \ f) {\n        return f?std::uint64_t(f)*(f-1)/2:0;\n    }\n    void change_bin(Count\
+    \ p,bool add) {\n        // Called only for positive frequencies.\n        for\
+    \ (;;) {\n            if (add) ++bit_[p]; else --bit_[p];\n            const auto\
+    \ step=lowbit(p);\n            if (step>capacity_-p) break;\n            p+=step;\n\
+    \        }\n    }\n    Count prefix(Count p) const {\n        Count sum=0;\n \
+    \       for(;p;p-=lowbit(p)) sum+=bit_[p];\n        return sum;\n    }\n    Count\
+    \ first_prefix(Count want,bool biased) const {\n        Count p=0;\n        std::uint64_t\
+    \ sum=0;\n        for (auto step=std::bit_floor(capacity_);step;step/=2) {\n \
+    \           if (step>capacity_-p) continue;\n            const auto q=p+step;\n\
     \            const auto next=sum+bit_[q];\n            if (next+(biased?q:0)<want)\
     \ { p=q; sum=next; }\n        }\n        return p+1;\n    }\n    void replace(typename\
     \ Counts::iterator it,const Key& key,Count value) {\n        const auto old=it==counts_.end()?0:it->second;\n\
@@ -148,7 +152,7 @@ data:
   path: daily/data-structure/DynamicFrequencySpectrum.hpp
   requiredBy:
   - tests/daily_dynamic_frequency_spectrum.cpp
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicFrequencySpectrum.hpp
@@ -178,9 +182,9 @@ title: "\u52D5\u7684\u591A\u91CD\u96C6\u5408\u306E\u983B\u5EA6\u5206\u5E03\u3068
 
 ## 計算量
 
-上限を $C$、現在の種類数を $D$ とする。構築 $O(C+1)$、領域 $O(C+D+1)$。
-更新は $O(1+\log(C+1)+\log(D+1))$、頻度分布・順位・H-index の照会は $O(1+\log(C+1))$。
-変更なしや削除失敗では頻度木を更新しない。指定値の頻度は $O(1+\log(D+1))$、最頻値、総出現数、種類数、組数、二乗和は $O(1)$。指定頻度の列挙は $O(1+\log(D+1)+K)$（$K$ 個を出力）。
+上限を $C$、現在の種類数を $D$ とする。構築 $O(C)$、領域 $O(C+D)$。
+更新は $O(1+\log(C+1)+\log(D+1))$、頻度分布・順位・H-index の照会は $O(\log(C+2))$。
+変更なしや削除失敗では頻度木を更新しない。指定値の頻度は $O(\log(D+2))$、最頻値、総出現数、種類数、組数、二乗和は $O(1)$。指定頻度の列挙は $O(\log(D+2)+K)$（$K$ 個を出力）。
 値の比較・コピーを定数時間とする。
 
 頻度 $h$ 未満の値の種類数を $P(h-1)$ とすると、H-index の条件は $P(h-1)+(h-1)<D$。

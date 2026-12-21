@@ -16,11 +16,11 @@ data:
     - https://judge.yosupo.jp/problem/convolution_mod_2_64
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/convolution_mod_2_64\"\n#include\
-    \ <iostream>\n#line 2 \"fast/convolution/Convolution64.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace\
-    \ convolution64_detail {\nusing U=std::uint64_t;\nusing W=__uint128_t;\nusing\
-    \ F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
+    \ <iostream>\n#line 2 \"fast/convolution/Convolution64.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
+    \ W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
     constexpr W product=W(p01)*p2;\nconstexpr S max_length=S(1)<<23;\nstatic_assert(W(max_length)*(W(0xffffffff)*0xffffffff)<product);\n\
     \ntemplate<U P>\nconstexpr F power(U x,U n){\n    U out=1;\n    while(n){if(n&1)out=out*x%P;x=x*x%P;n>>=1;}\n\
     \    return F(out);\n}\ntemplate<U P,U G>\nstd::vector<F> roots(S n){\n    std::vector<F>\
@@ -96,7 +96,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:02:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/convolution64_convolution_mod_2_64.test.cpp

@@ -6,25 +6,26 @@ data:
     path: tests/hafnian_minors.cpp
     title: tests/hafnian_minors.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
     title: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\ntemplate<class T>\nstruct HafnianResult {\n    T value;\n    std::vector<std::vector<T>>\
-    \ minors; // [i][j] = hafnian without i,j, or 0 if i=j\n};\n\nnamespace hafnian_detail\
-    \ {\ntemplate<class T,bool Differentiate>\nclass Solver {\n    using Row = std::vector<T>;\n\
-    \    struct Level { Row edge, adjoint; };\n    const int n, stride; // highest\
-    \ needed degree n/2-1\n    std::vector<Level> stack;\n\n    // Slot 0 is the prefactor.\
-    \ Deleting the last pair leaves a prefix.\n    static int id(int i,int j) { return\
-    \ 1 + j*(j-1)/2 + i; } // i < j\n    static int slots(int r) { return 1 + r*(r-1)/2;\
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/HafnianMinors.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::fast {\ntemplate<class T>\nstruct HafnianResult\
+    \ {\n    T value;\n    std::vector<std::vector<T>> minors; // [i][j] = hafnian\
+    \ without i,j, or 0 if i=j\n};\n\nnamespace hafnian_detail {\ntemplate<class T,bool\
+    \ Differentiate>\nclass Solver {\n    using Row = std::vector<T>;\n    struct\
+    \ Level { Row edge, adjoint; };\n    const int n, stride; // highest needed degree\
+    \ n/2-1\n    std::vector<Level> stack;\n\n    // Slot 0 is the prefactor. Deleting\
+    \ the last pair leaves a prefix.\n    static int id(int i,int j) { return 1 +\
+    \ j*(j-1)/2 + i; } // i < j\n    static int slots(int r) { return 1 + r*(r-1)/2;\
     \ }\n\n    T recurse(int depth) {\n        Level& cur = stack[depth];\n      \
     \  T* a = cur.edge.data();\n        T* grad = cur.adjoint.data();\n        const\
     \ int r = n-2*depth;\n        if constexpr (Differentiate) std::fill(cur.adjoint.begin(),cur.adjoint.end(),T(0));\n\
@@ -85,8 +86,9 @@ data:
     }\n\ntemplate<class T>\nHafnianResult<T> hafnian_minors(const std::vector<std::vector<T>>&\
     \ a) {\n    if (a.size() > 60) throw std::length_error(\"matrix too large\");\n\
     \    return hafnian_detail::Solver<T,true>(a).run();\n}\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/HafnianMinors.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <vector>\n\nnamespace eez::fast {\ntemplate<class T>\nstruct HafnianResult\
     \ {\n    T value;\n    std::vector<std::vector<T>> minors; // [i][j] = hafnian\
     \ without i,j, or 0 if i=j\n};\n\nnamespace hafnian_detail {\ntemplate<class T,bool\
@@ -160,8 +162,8 @@ data:
   path: fast/linear-algebra/HafnianMinors.hpp
   requiredBy:
   - tests/hafnian_minors.cpp
-  timestamp: '2026-12-16 00:40:36+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
 documentation_of: fast/linear-algebra/HafnianMinors.hpp

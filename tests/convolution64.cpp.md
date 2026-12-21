@@ -13,6 +13,7 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/convolution64.cpp\"\n#include <cassert>\n#include\
     \ <limits>\n#include <random>\n#line 2 \"fast/convolution/Convolution64.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
@@ -111,7 +112,7 @@ data:
   isVerificationFile: false
   path: tests/convolution64.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:02:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/convolution64.cpp

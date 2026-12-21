@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/LinearConsistencyPlan.hpp
     title: "\u53F3\u8FBA\u3092\u53D6\u308A\u66FF\u3048\u308B\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F\u3068\u77DB\u76FE\u8A3C\u660E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/system_of_linear_equations
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/system_of_linear_equations
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/system_of_linear_equations\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -75,16 +75,18 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 5 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\
-    \n#include <utility>\n#line 7 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class F>\nstruct LinearConsistencyResult\
-    \ {\n    bool consistent;\n    std::vector<F> particular,contradiction;\n};\n\n\
-    // Exact field. Reuses the same row operations for many right-hand sides.\ntemplate<class\
-    \ F>\nclass LinearConsistencyPlan {\n    using I=std::size_t;\n    using Row=std::vector<F>;\n\
-    \    I cols_;\n    std::vector<Row> rref_, transform_;\n    std::vector<I> pivots_;\n\
-    \n    static F invert(F x) {\n        if constexpr(requires { x.inv(); }) return\
-    \ x.inv();\n        else return F{1}/x;\n    }\n\npublic:\n    LinearConsistencyPlan(I\
-    \ cols,std::vector<Row> a)\n        : cols_(cols),rref_(std::move(a)),transform_(rref_.size(),Row(rref_.size(),F{0}))\
+    \    return out;\n}\n}\n#line 2 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LinearConsistencyPlan.hpp.html\n\
+    #line 6 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\n#include <utility>\n\
+    #line 8 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class F>\nstruct LinearConsistencyResult {\n    bool consistent;\n\
+    \    std::vector<F> particular,contradiction;\n};\n\n// Exact field. Reuses the\
+    \ same row operations for many right-hand sides.\ntemplate<class F>\nclass LinearConsistencyPlan\
+    \ {\n    using I=std::size_t;\n    using Row=std::vector<F>;\n    I cols_;\n \
+    \   std::vector<Row> rref_, transform_;\n    std::vector<I> pivots_;\n\n    static\
+    \ F invert(F x) {\n        if constexpr(requires { x.inv(); }) return x.inv();\n\
+    \        else return F{1}/x;\n    }\n\npublic:\n    LinearConsistencyPlan(I cols,std::vector<Row>\
+    \ a)\n        : cols_(cols),rref_(std::move(a)),transform_(rref_.size(),Row(rref_.size(),F{0}))\
     \ {\n        const auto m=rref_.size();\n        for(I i=0;i<m;++i) {\n      \
     \      if(rref_[i].size()!=cols_) throw std::invalid_argument(\"ragged linear\
     \ consistency matrix\");\n            transform_[i][i]=F{1};\n        }\n    \
@@ -145,8 +147,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp
 layout: document

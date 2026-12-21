@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PlanarRigidAlignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PlanarRigidAlignment.hpp
+  bundledCode: "#line 2 \"daily/geometry/PlanarRigidAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarRigidAlignment.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,8 +34,8 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/PlanarRigidAlignment.hpp\"\
-    \n#include <cmath>\n#include <cstddef>\n#include <span>\n#line 8 \"daily/geometry/PlanarRigidAlignment.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/PlanarRigidAlignment.hpp\"\
+    \n#include <cmath>\n#include <cstddef>\n#include <span>\n#line 9 \"daily/geometry/PlanarRigidAlignment.hpp\"\
     \n\nnamespace eez::daily::planar {\n\nstruct PlanarAlignmentPair {Point source,target;long\
     \ double weight=1;};\nstruct PlanarRigidTransform {\n    Point unit_rotation,\
     \ translation;\n    bool reflected;\n    long double weighted_squared_error;\n\
@@ -53,15 +56,17 @@ data:
     \ t=(anchor_q+q)-r*orient(anchor_p+p);\n    long double err=0;\n    for(const\
     \ auto& [a,b,w]:pairs)\n        err+=w*std::norm(r*orient((a-anchor_p)-p)-((b-anchor_q)-q));\n\
     \    return {r,t,reflected,err};\n}\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\nnamespace\
-    \ eez::daily::planar {\n\nstruct PlanarAlignmentPair {Point source,target;long\
-    \ double weight=1;};\nstruct PlanarRigidTransform {\n    Point unit_rotation,\
-    \ translation;\n    bool reflected;\n    long double weighted_squared_error;\n\
-    \    Point apply(Point p)const{return unit_rotation*(reflected?std::conj(p):p)+translation;}\n\
-    };\n\ninline PlanarRigidTransform planar_rigid_alignment(std::span<const PlanarAlignmentPair>\
-    \ pairs,\n                                                   bool allow_reflection=false){\n\
-    \    long double total=0;\n    Point p{},q{},anchor_p{},anchor_q{};\n    for(const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PlanarRigidAlignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PlanarRigidAlignment.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <span>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct PlanarAlignmentPair {Point source,target;long double weight=1;};\n\
+    struct PlanarRigidTransform {\n    Point unit_rotation, translation;\n    bool\
+    \ reflected;\n    long double weighted_squared_error;\n    Point apply(Point p)const{return\
+    \ unit_rotation*(reflected?std::conj(p):p)+translation;}\n};\n\ninline PlanarRigidTransform\
+    \ planar_rigid_alignment(std::span<const PlanarAlignmentPair> pairs,\n       \
+    \                                            bool allow_reflection=false){\n \
+    \   long double total=0;\n    Point p{},q{},anchor_p{},anchor_q{};\n    for(const\
     \ auto& [a,b,w]:pairs){\n        const auto valid=[](Point x){return std::abs(x.real())<=1e12L&&std::abs(x.imag())<=1e12L;};\n\
     \        if(!valid(a)||!valid(b)||!(0<=w&&w<=1e12L))throw std::invalid_argument(\"\
     invalid alignment data\");\n        if(w==0)continue;\n        if(total==0){anchor_p=a;anchor_q=b;}\n\
@@ -81,7 +86,7 @@ data:
   path: daily/geometry/PlanarRigidAlignment.hpp
   requiredBy:
   - tests/daily_regions_and_alignment.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PlanarRigidAlignment.hpp

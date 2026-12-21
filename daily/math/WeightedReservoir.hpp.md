@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/WeightedReservoir.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <random>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Mergeable\
-    \ exponential-race sample without replacement. IDs must be globally unique.\n\
-    class WeightedReservoir {\n    using R=long double;\n    using Id=std::uint64_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/WeightedReservoir.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/WeightedReservoir.hpp
+  bundledCode: "#line 2 \"daily/math/WeightedReservoir.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/WeightedReservoir.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <random>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Mergeable exponential-race sample without replacement. IDs must be globally\
+    \ unique.\nclass WeightedReservoir {\n    using R=long double;\n    using Id=std::uint64_t;\n\
     \    struct Entry {\n        R key;\n        Id id;\n        bool operator<(const\
     \ Entry& other) const noexcept {\n            return key<other.key||(key==other.key&&id<other.id);\n\
     \        }\n    };\n\n    std::size_t capacity_;\n    std::vector<Entry> heap_;\n\
@@ -46,19 +48,21 @@ data:
     \    std::sort(entries.begin(),entries.end());\n        std::vector<Id> ids;\n\
     \        ids.reserve(entries.size());\n        for (const auto e:entries) ids.push_back(e.id);\n\
     \        return ids;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <random>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Mergeable exponential-race sample without replacement.\
-    \ IDs must be globally unique.\nclass WeightedReservoir {\n    using R=long double;\n\
-    \    using Id=std::uint64_t;\n    struct Entry {\n        R key;\n        Id id;\n\
-    \        bool operator<(const Entry& other) const noexcept {\n            return\
-    \ key<other.key||(key==other.key&&id<other.id);\n        }\n    };\n\n    std::size_t\
-    \ capacity_;\n    std::vector<Entry> heap_;\n\n    static void check_weight(R\
-    \ weight) {\n        if (!std::isfinite(weight)||!(weight>=0))\n            throw\
-    \ std::invalid_argument(\"invalid reservoir weight\");\n    }\n\n    bool keep(Entry\
-    \ e) {\n        if (!capacity_) return false;\n        if (heap_.size()==capacity_)\
-    \ {\n            if (!(e<heap_.front())) return false;\n            std::pop_heap(heap_.begin(),heap_.end());\n\
-    \            heap_.back()=e;\n        } else heap_.push_back(e);\n        std::push_heap(heap_.begin(),heap_.end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/WeightedReservoir.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/WeightedReservoir.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <random>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Mergeable exponential-race sample without replacement. IDs must be globally\
+    \ unique.\nclass WeightedReservoir {\n    using R=long double;\n    using Id=std::uint64_t;\n\
+    \    struct Entry {\n        R key;\n        Id id;\n        bool operator<(const\
+    \ Entry& other) const noexcept {\n            return key<other.key||(key==other.key&&id<other.id);\n\
+    \        }\n    };\n\n    std::size_t capacity_;\n    std::vector<Entry> heap_;\n\
+    \n    static void check_weight(R weight) {\n        if (!std::isfinite(weight)||!(weight>=0))\n\
+    \            throw std::invalid_argument(\"invalid reservoir weight\");\n    }\n\
+    \n    bool keep(Entry e) {\n        if (!capacity_) return false;\n        if\
+    \ (heap_.size()==capacity_) {\n            if (!(e<heap_.front())) return false;\n\
+    \            std::pop_heap(heap_.begin(),heap_.end());\n            heap_.back()=e;\n\
+    \        } else heap_.push_back(e);\n        std::push_heap(heap_.begin(),heap_.end());\n\
     \        return true;\n    }\n\n    bool positive_item(Id id,R weight,R unit)\
     \ {\n        return keep({std::log(-std::log(unit))-std::log(weight),id});\n \
     \   }\n\npublic:\n    explicit WeightedReservoir(std::size_t k):capacity_(k) {}\n\
@@ -85,7 +89,7 @@ data:
   path: daily/math/WeightedReservoir.hpp
   requiredBy:
   - tests/daily_weighted_reservoir.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/WeightedReservoir.hpp
@@ -119,8 +123,7 @@ sample は 52 ビットの整数一様乱数を使い、実装は浮動小数点
 
 ## 計算量
 
-容量 \\(K\\) として、追加 \\(O(1+\log(K+1))\\)、結合と順序付き取得は
-\\(O(K(1+\log(K+1)))\\)、保存 \\(O(K)\\)。
+容量 $K\ge2$ で、追加は償却 $O(\log K)$、結合と順序付き取得は $O(K\log K)$、保存領域は $O(K)$。$K\le1$ ではいずれも定数。
 
 重み \\(w_i>0\\) の要素に \\(-\log(u_i)/w_i\\) を割り当て、最小の \\(K\\) 個を残す。
 独立な指数分布の競争により、次の要素は残りの重みに比例して選ばれる。

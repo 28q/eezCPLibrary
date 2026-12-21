@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
@@ -14,25 +14,29 @@ data:
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// T is an additive abelian group with identity T{}.\ntemplate<class\
-    \ T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long long;\n   \
-    \ using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node {\n     \
-    \   std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n    std::vector<Point>\
-    \ points;\n    std::vector<Coord> xs;\n    std::vector<Node> nodes;\n\n    static\
-    \ std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\npublic:\n    explicit\
-    \ RegisteredFenwick2D(std::span<const Point> registered) {\n        points.assign(registered.begin(),registered.end());\n\
-    \        std::sort(points.begin(),points.end());\n        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredRectangleAddSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RegisteredRectangleAddSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredRectangleAddSum.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
+    \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
+    \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
+    \        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
     \        // Release input-duplicate capacity before keeping this table.\n    \
     \    std::vector<Point>(points).swap(points);\n        for (auto [x,y] : points)\n\
     \            if (xs.empty() || xs.back()!=x) xs.push_back(x);\n        nodes.resize(xs.size()+1);\n\
@@ -57,18 +61,19 @@ data:
     \ sum;\n    }\n\n    T rectangle(Coord l,Coord r,Coord d,Coord u) const {\n  \
     \      if (l>=r || d>=u) return T{};\n        return (prefix(r,u)-prefix(l,u))-(prefix(r,d)-prefix(l,d));\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n#include <array>\n#line 8 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n#include <stdexcept>\n#line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle\
-    \ { Coord left,bottom,right,top; };\ntemplate<class Coord,class T>\nstruct WeightedRectangle\
-    \ { HalfOpenRectangle<Coord> box; T weight; };\n\n// Sum over the intersection\
-    \ of every update and each query, measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)).\
-    \ T is a commutative ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T>\
-    \ separable_rectangle_sum(\n    std::span<const WeightedRectangle<Coord,T>> updates,\n\
-    \    std::span<const HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T\
-    \ zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right };\n\
-    \    struct Event { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\n#include <array>\n\
+    #line 8 \"daily/data-structure/SeparableRectangleSum.hpp\"\n#include <stdexcept>\n\
+    #line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top;\
+    \ };\ntemplate<class Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord>\
+    \ box; T weight; };\n\n// Sum over the intersection of every update and each query,\
+    \ measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)). T is a commutative\
+    \ ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T> separable_rectangle_sum(\n\
+    \    std::span<const WeightedRectangle<Coord,T>> updates,\n    std::span<const\
+    \ HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T zero=T{}) {\n\
+    \    enum Kind { query_left,query_right,add_left,add_right };\n    struct Event\
+    \ { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
     \    std::vector<Event> events;\n    std::vector<Coord> ys;\n    auto nonempty=[](const\
     \ HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left || b.top<b.bottom)\n\
     \            throw std::invalid_argument(\"inverted rectangle\");\n        return\
@@ -99,10 +104,10 @@ data:
     \ : a+delta;\n        } else {\n            const auto& item=updates[e.index];\n\
     \            const T w=e.kind==add_left ? item.weight : zero-item.weight;\n  \
     \          add(item.box.bottom,x,w);\n            add(item.box.top,x,zero-w);\n\
-    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 6\
+    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 7\
     \ \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <optional>\n\
-    #line 8 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <tuple>\n\
-    #line 10 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
+    #line 9 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <tuple>\n\
+    #line 11 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Ring weights; updates apply to integer lattice points of a half-open\
     \ rectangle.\ntemplate<class T>\nclass RegisteredRectangleAddSum {\n    using\
     \ C=long long;\n    struct Moment {\n        T w{},wx{},wy{},wxy{};\n        friend\
@@ -135,8 +140,10 @@ data:
     \ }\n    T sum(const Rectangle& r) const {\n        if(!nonempty(r))return T{};\n\
     \        return (prefix(r.right,r.top)-prefix(r.left,r.top))\n             - (prefix(r.right,r.bottom)-prefix(r.left,r.bottom));\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"RegisteredFenwick2D.hpp\"\n#include \"SeparableRectangleSum.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RegisteredRectangleAddSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredRectangleAddSum.hpp.html\n\
+    #include \"RegisteredFenwick2D.hpp\"\n#include \"SeparableRectangleSum.hpp\"\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
     #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\n// Ring weights;\
     \ updates apply to integer lattice points of a half-open rectangle.\ntemplate<class\
     \ T>\nclass RegisteredRectangleAddSum {\n    using C=long long;\n    struct Moment\
@@ -177,8 +184,8 @@ data:
   path: daily/data-structure/RegisteredRectangleAddSum.hpp
   requiredBy:
   - tests/daily_rank_inversion_rectangle.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
 documentation_of: daily/data-structure/RegisteredRectangleAddSum.hpp
@@ -205,4 +212,4 @@ title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C
 
 入力の登録件数を $P$（重複・空領域を含む）、異なる非空長方形を $R$ 件、その四隅の異なる座標対を $K$ 個とする。
 前計算 $O(1+P\log(P+1))$、領域 $O(1+P+K\log(K+1))$。
-有効な長方形への加算は登録の検索 $O(1+\log(R+1))$ と四隅への更新 $O(1+\log^2(K+1))$。照会は $O(1+\log^2(K+1))$、空領域の加算・長方形和は定数時間。
+有効な長方形への加算は登録の検索 $O(\log(R+2))$ と四隅への更新 $O(\log^2(K+2))$。照会は $O(\log^2(K+2))$、空領域の加算・長方形和は定数時間。

@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/Montgomery64.hpp\"\n#include <cstdint>\n#include\
-    \ <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nclass Montgomery64\
-    \ {\n    using U=std::uint64_t;\n    struct Wide { U hi,lo; };\n    U m_,neg_inverse_=1,radix2_=0,one_=0;\n\
-    \n    static constexpr Wide wide_product(U x,U y) noexcept {\n        const U\
-    \ x0=static_cast<std::uint32_t>(x),y0=static_cast<std::uint32_t>(y);\n       \
-    \ const U z=x0*y0,t=(x>>32)*y0+(z>>32);\n        const U s=x0*(y>>32)+static_cast<std::uint32_t>(t);\n\
+  bundledCode: "#line 2 \"daily/math/Montgomery64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Montgomery64.hpp.html\n\
+    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\nclass Montgomery64 {\n    using U=std::uint64_t;\n    struct Wide { U hi,lo;\
+    \ };\n    U m_,neg_inverse_=1,radix2_=0,one_=0;\n\n    static constexpr Wide wide_product(U\
+    \ x,U y) noexcept {\n        const U x0=static_cast<std::uint32_t>(x),y0=static_cast<std::uint32_t>(y);\n\
+    \        const U z=x0*y0,t=(x>>32)*y0+(z>>32);\n        const U s=x0*(y>>32)+static_cast<std::uint32_t>(t);\n\
     \        return {(x>>32)*(y>>32)+(t>>32)+(s>>32),(s<<32)|static_cast<std::uint32_t>(z)};\n\
     \    }\n\n    constexpr U reduce(Wide x) const noexcept {\n        const auto\
     \ offset=wide_product(x.lo*neg_inverse_,m_);\n        const bool carry=x.lo+offset.lo<x.lo;\n\
@@ -115,7 +115,7 @@ data:
   isVerificationFile: false
   path: tests/daily_montgomery64.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_montgomery64.cpp

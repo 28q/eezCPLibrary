@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/LongestBudgetAlignment.hpp\"\n#include <algorithm>\n\
-    #include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n\nnamespace\
-    \ eez::daily {\n\nstruct LongestBudgetAlignment {\n    std::size_t first=0,second=0,length=0;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/LongestBudgetAlignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LongestBudgetAlignment.hpp
+  bundledCode: "#line 2 \"daily/string/LongestBudgetAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LongestBudgetAlignment.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\nstruct LongestBudgetAlignment {\n    std::size_t first=0,second=0,length=0;\n\
     \    std::uint64_t cost=0;\n};\n\n// score(i,j) is a pure integer nonnegative\
     \ comparison cost, without insertions or deletions.\ntemplate<class Score>\nLongestBudgetAlignment\
     \ longest_budget_alignment(\n    std::size_t n,std::size_t m,std::uint64_t budget,Score&&\
@@ -36,14 +38,15 @@ data:
     \ A& a,const B& b,std::uint64_t budget) {\n    return longest_budget_alignment(a.size(),b.size(),budget,[&](std::size_t\
     \ i,std::size_t j) {\n        return !(a[i]==b[j]);\n    });\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <concepts>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\nstruct LongestBudgetAlignment\
-    \ {\n    std::size_t first=0,second=0,length=0;\n    std::uint64_t cost=0;\n};\n\
-    \n// score(i,j) is a pure integer nonnegative comparison cost, without insertions\
-    \ or deletions.\ntemplate<class Score>\nLongestBudgetAlignment longest_budget_alignment(\n\
-    \    std::size_t n,std::size_t m,std::uint64_t budget,Score&& score) {\n    using\
-    \ Z=std::size_t;\n    using U=std::uint64_t;\n    using Cost=std::remove_cvref_t<decltype(score(Z{},Z{}))>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LongestBudgetAlignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LongestBudgetAlignment.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\nstruct LongestBudgetAlignment {\n    std::size_t first=0,second=0,length=0;\n\
+    \    std::uint64_t cost=0;\n};\n\n// score(i,j) is a pure integer nonnegative\
+    \ comparison cost, without insertions or deletions.\ntemplate<class Score>\nLongestBudgetAlignment\
+    \ longest_budget_alignment(\n    std::size_t n,std::size_t m,std::uint64_t budget,Score&&\
+    \ score) {\n    using Z=std::size_t;\n    using U=std::uint64_t;\n    using Cost=std::remove_cvref_t<decltype(score(Z{},Z{}))>;\n\
     \    static_assert(std::integral<Cost> && std::numeric_limits<Cost>::digits<=64);\n\
     \    LongestBudgetAlignment best;\n    if (!n || !m) return best;\n    auto cost=[&](Z\
     \ i,Z j) {\n        const Cost w=score(i,j);\n        if constexpr (std::signed_integral<Cost>)\n\
@@ -66,7 +69,7 @@ data:
   path: daily/string/LongestBudgetAlignment.hpp
   requiredBy:
   - tests/daily_longest_budget_alignment.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LongestBudgetAlignment.hpp

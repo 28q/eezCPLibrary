@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SegmentedPrimeSieve.hpp
     title: "\u533A\u9593\u7BE9\u30FB\u5927\u304D\u3044\u533A\u9593\u306E\u7D20\u6570\
       \u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/enumerate_primes
@@ -17,13 +17,13 @@ data:
     - https://judge.yosupo.jp/problem/enumerate_primes
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/enumerate_primes\"\n#line\
-    \ 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n\n#include <cstddef>\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SegmentedPrimeSieve\
-    \ {\n    std::uint32_t limit_;\n    std::vector<std::uint32_t> primes_;\n\npublic:\n\
-    \    explicit SegmentedPrimeSieve(std::uint32_t root_limit) : limit_(root_limit)\
-    \ {\n        using U = std::uint64_t;\n        std::vector<bool> composite;\n\
-    \        if (U(limit_) >= composite.max_size()) throw std::length_error(\"base\
-    \ sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
+    \ 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t limit_;\n\
+    \    std::vector<std::uint32_t> primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t\
+    \ root_limit) : limit_(root_limit) {\n        using U = std::uint64_t;\n     \
+    \   std::vector<bool> composite;\n        if (U(limit_) >= composite.max_size())\
+    \ throw std::length_error(\"base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
     \ + 1));\n        for (U p = 2; p <= limit_; ++p) {\n            if (composite[p])\
     \ continue;\n            primes_.push_back(static_cast<std::uint32_t>(p));\n \
     \           if (p > limit_ / p) continue;\n            for (U j = p * p; j <=\
@@ -71,8 +71,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
 layout: document

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy:
@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/StrongOrientation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StrongOrientation.hpp
+  bundledCode: "#line 2 \"daily/graph/StrongOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StrongOrientation.hpp.html\n\
+    #line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -58,8 +61,8 @@ data:
     \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
-    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/graph/StrongOrientation.hpp\"\
-    \n#include <optional>\n#line 8 \"daily/graph/StrongOrientation.hpp\"\n\nnamespace\
+    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/graph/StrongOrientation.hpp\"\
+    \n#include <optional>\n#line 9 \"daily/graph/StrongOrientation.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// The output at index i is an orientation of input edge i.\n\
     inline std::optional<std::vector<std::pair<int,int>>> strong_orientation(\n  \
     \  int n,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
@@ -75,9 +78,11 @@ data:
     \        const int v=u==a ? b : a;\n        out[id]={u,v};\n        if (!seen[v])\
     \ { seen[v]=true; stack.emplace_back(v,0); }\n    }\n    return out;\n}\n}  //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include \"Lowlink.hpp\"\n#include <cstddef>\n#include <optional>\n\
-    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// The output at index i is an orientation of input edge i.\ninline std::optional<std::vector<std::pair<int,int>>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StrongOrientation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/StrongOrientation.hpp.html\n\
+    #include \"Lowlink.hpp\"\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The output\
+    \ at index i is an orientation of input edge i.\ninline std::optional<std::vector<std::pair<int,int>>>\
     \ strong_orientation(\n    int n,std::span<const std::pair<int,int>> edges) {\n\
     \    using Id=std::size_t;\n    Lowlink cut(n,edges);\n    if (cut.groups.size()>1)\
     \ return std::nullopt; // bridge or disconnected\n    std::vector<std::pair<int,int>>\
@@ -97,7 +102,7 @@ data:
   path: daily/graph/StrongOrientation.hpp
   requiredBy:
   - tests/daily_graph_witnesses.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/StrongOrientation.hpp

@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/LazyRectangle.hpp
     title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/modint998.hpp
     title: modint998
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/dynamic_point_set_rectangle_affine_rectangle_sum\"\
-    \n#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/LazyRectangle.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online insertion,\
@@ -112,24 +112,23 @@ data:
     \ ans;\n    }\n    void apply(Coord xl,Coord yl,Coord xr,Coord yr,const F& f)\
     \ {\n        if (xl <= xr && yl <= yr)\n            for (auto& b : blocks_) if\
     \ (b.n) update(b,1,{xl,yl,xr,yr},f);\n    }\n};\n} // namespace eez::fast\n#line\
-    \ 1 \"fast/math/modint998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\r\
-    \n#ifndef EEZCP_MATH_MODINT998_HPP\r\n#define EEZCP_MATH_MODINT998_HPP\r\n\r\n\
-    #line 6 \"fast/math/modint998.hpp\"\n#include <cassert>\r\n#line 8 \"fast/math/modint998.hpp\"\
-    \n#include <iostream>\r\n#line 10 \"fast/math/modint998.hpp\"\n\r\nstruct modint998\
-    \ {\r\n    using u32 = std::uint32_t;\r\n    using i32 = std::int32_t;\r\n   \
-    \ using u64 = std::uint64_t;\r\n\r\n    static constexpr u32 MOD = 998244353u;\r\
-    \n    static constexpr u32 MOD2 = MOD * 2;\r\n    static constexpr u32 primitive_root\
-    \ = 3;\r\n    static constexpr int max_power_of_two = 23;\r\n\r\nprivate:\r\n\
-    \    static constexpr u32 R = 3296722945u;\r\n    static constexpr u32 N2 = 932051910u;\r\
-    \n\r\n    struct montgomery_tag {};\r\n\r\n    constexpr modint998(u32 x, montgomery_tag)\
-    \ : a(x) {}\r\n\r\n    static constexpr u32 reduce(u64 x) {\r\n        return\
-    \ static_cast<u32>(\r\n            (x + u64(static_cast<u32>(x) * u32(-R)) * MOD)\
-    \ >> 32\r\n        );\r\n    }\r\n\r\npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD\
-    \ < (u32(1) << 30));\r\n    static_assert((MOD & 1) != 0);\r\n    static_assert(R\
-    \ * MOD == 1);\r\n\r\n    constexpr modint998() : a(0) {}\r\n\r\n    template\
-    \ <class T, std::enable_if_t<std::is_integral_v<T> &&\r\n                    \
-    \                    std::is_signed_v<T>, int> = 0>\r\n    constexpr modint998(T\
-    \ x) : a(0) {\r\n        const std::int64_t y =\r\n            static_cast<std::int64_t>(x)\
+    \ 1 \"fast/math/modint998.hpp\"\n\n\n\r\n#line 5 \"fast/math/modint998.hpp\"\n\
+    #include <cassert>\r\n#line 7 \"fast/math/modint998.hpp\"\n#include <iostream>\r\
+    \n#line 9 \"fast/math/modint998.hpp\"\n\r\nstruct modint998 {\r\n    using u32\
+    \ = std::uint32_t;\r\n    using i32 = std::int32_t;\r\n    using u64 = std::uint64_t;\r\
+    \n\r\n    static constexpr u32 MOD = 998244353u;\r\n    static constexpr u32 MOD2\
+    \ = MOD * 2;\r\n    static constexpr u32 primitive_root = 3;\r\n    static constexpr\
+    \ int max_power_of_two = 23;\r\n\r\nprivate:\r\n    static constexpr u32 R = 3296722945u;\r\
+    \n    static constexpr u32 N2 = 932051910u;\r\n\r\n    struct montgomery_tag {};\r\
+    \n\r\n    constexpr modint998(u32 x, montgomery_tag) : a(x) {}\r\n\r\n    static\
+    \ constexpr u32 reduce(u64 x) {\r\n        return static_cast<u32>(\r\n      \
+    \      (x + u64(static_cast<u32>(x) * u32(-R)) * MOD) >> 32\r\n        );\r\n\
+    \    }\r\n\r\npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD < (u32(1) <<\
+    \ 30));\r\n    static_assert((MOD & 1) != 0);\r\n    static_assert(R * MOD ==\
+    \ 1);\r\n\r\n    constexpr modint998() : a(0) {}\r\n\r\n    template <class T,\
+    \ std::enable_if_t<std::is_integral_v<T> &&\r\n                              \
+    \          std::is_signed_v<T>, int> = 0>\r\n    constexpr modint998(T x) : a(0)\
+    \ {\r\n        const std::int64_t y =\r\n            static_cast<std::int64_t>(x)\
     \ % std::int64_t(MOD) + MOD;\r\n        a = reduce(u64(y) * N2);\r\n    }\r\n\r\
     \n    template <class T, std::enable_if_t<std::is_integral_v<T> &&\r\n       \
     \                                 std::is_unsigned_v<T>, int> = 0>\r\n    constexpr\
@@ -214,9 +213,7 @@ data:
     \     std::int64_t value;\r\n        is >> value;\r\n        x = modint998(value);\r\
     \n        return is;\r\n    }\r\n};\r\n\r\nstatic_assert(sizeof(modint998) ==\
     \ 4);\r\nstatic_assert(std::is_trivially_copyable_v<modint998>);\r\n\r\nusing\
-    \ mint998 = modint998;\r\n\r\n#endif  // EEZCP_MATH_MODINT998_HPP\r\n#line 4 \"\
-    verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp\"\
-    \n#include <iostream>\n#line 7 \"verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp\"\
+    \ mint998 = modint998;\r\n\r\n\n#line 7 \"verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp\"\
     \nstruct Affine{\n using value_type=modint998;using action_type=std::pair<modint998,modint998>;\n\
     \ modint998 identity()const{return 0;}\n modint998 combine(modint998 a,modint998\
     \ b)const{return a+b;}\n modint998 apply(action_type f,modint998 a,int n)const{return\
@@ -250,8 +247,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:58:19+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
 layout: document

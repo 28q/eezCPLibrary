@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/RangeStableSort.hpp
     title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
       \u304D\u96C6\u7D04"
@@ -12,54 +12,54 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/data-structure/RangeStableSort.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <iterator>\n#include <limits>\n\
-    #include <map>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::fast {\n\n// Sort any subrange stably by signed key and fold in\
-    \ current sequence order.\n// No coordinate registration, commutativity or idempotence\
-    \ is needed.\ntemplate<class Monoid>\nclass RangeStableSort {\npublic:\n    using\
-    \ Value = typename Monoid::value_type;\n    using Key = std::int64_t;\n    using\
-    \ Item = std::pair<Key,Value>;\n\nprivate:\n    struct Cell {\n        Value value,\
-    \ sum;\n        int left = -1, right = -1, height = 1, count = 1;\n    };\n  \
-    \  struct Node {\n        Key key;             // representative key of this prefix\n\
-    \        int bit, child[2];   // at bit=-1, child[0] is an equal-key AVL\n   \
-    \     int count;\n        Value sum[2];        // both key directions; neither\
-    \ reverses ties\n    };\n    struct Block { int root; bool desc; };\n    using\
-    \ Blocks = std::map<int,Block>;\n\n    Monoid op_;\n    std::vector<Cell> cells_;\n\
-    \    std::vector<Node> nodes_;\n    std::vector<int> free_;\n    Blocks blocks_;\n\
-    \    int base_ = 1;\n    std::vector<Value> tree_;\n\n    Value join(const Value&\
-    \ a,const Value& b) const { return op_.combine(a,b); }\n    void check(int l,int\
-    \ r) const {\n        if (l < 0 || l > r || r > size()) throw std::out_of_range(\"\
-    interval\");\n    }\n    void index(int i) const {\n        if (i < 0 || i >=\
-    \ size()) throw std::out_of_range(\"position\");\n    }\n\n    // Equal keys keep\
-    \ a sequence, not a single accumulated value: a\n    // subsequent operation can\
-    \ cut through the middle of a tie.\n    int height(int x) const { return x < 0\
-    \ ? 0 : cells_[x].height; }\n    int count(int x) const { return x < 0 ? 0 : cells_[x].count;\
-    \ }\n    void pull(int x) {\n        auto& a = cells_[x];\n        a.height =\
-    \ 1+std::max(height(a.left),height(a.right));\n        a.count = 1+count(a.left)+count(a.right);\n\
-    \        a.sum = a.value;\n        if (a.left >= 0) a.sum = join(cells_[a.left].sum,a.sum);\n\
-    \        if (a.right >= 0) a.sum = join(a.sum,cells_[a.right].sum);\n    }\n \
-    \   int right_rot(int x) {\n        int y = cells_[x].left;\n        cells_[x].left\
-    \ = cells_[y].right;\n        cells_[y].right = x;\n        pull(x);\n       \
-    \ pull(y);\n        return y;\n    }\n    int left_rot(int x) {\n        int y\
-    \ = cells_[x].right;\n        cells_[x].right = cells_[y].left;\n        cells_[y].left\
-    \ = x;\n        pull(x);\n        pull(y);\n        return y;\n    }\n    int\
-    \ balance(int x) {\n        auto& a = cells_[x];\n        if (height(a.left) >\
-    \ height(a.right)+1) {\n            auto& b = cells_[a.left];\n            if\
-    \ (height(b.left) < height(b.right)) a.left = left_rot(a.left);\n            return\
-    \ right_rot(x);\n        }\n        if (height(a.right) > height(a.left)+1) {\n\
-    \            auto& b = cells_[a.right];\n            if (height(b.right) < height(b.left))\
-    \ a.right = right_rot(a.right);\n            return left_rot(x);\n        }\n\
-    \        pull(x);\n        return x;\n    }\n    int glue(int x,int p,int y) {\n\
-    \        if (height(x) > height(y)+1) {\n            cells_[x].right = glue(cells_[x].right,p,y);\n\
-    \            return balance(x);\n        }\n        if (height(y) > height(x)+1)\
-    \ {\n            cells_[y].left = glue(x,p,cells_[y].left);\n            return\
-    \ balance(y);\n        }\n        cells_[p].left = x;\n        cells_[p].right\
-    \ = y;\n        pull(p);\n        return p;\n    }\n    std::pair<int,int> divide(int\
-    \ x,int k) {\n        if (!k) return {-1,x};\n        if (k == count(x)) return\
-    \ {x,-1};\n        int a = cells_[x].left, b = cells_[x].right;\n        if (k\
-    \ <= count(a)) {\n            auto [l,r] = divide(a,k);\n            return {l,glue(r,x,b)};\n\
+  bundledCode: "#line 2 \"fast/data-structure/RangeStableSort.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/RangeStableSort.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Sort any\
+    \ subrange stably by signed key and fold in current sequence order.\n// No coordinate\
+    \ registration, commutativity or idempotence is needed.\ntemplate<class Monoid>\n\
+    class RangeStableSort {\npublic:\n    using Value = typename Monoid::value_type;\n\
+    \    using Key = std::int64_t;\n    using Item = std::pair<Key,Value>;\n\nprivate:\n\
+    \    struct Cell {\n        Value value, sum;\n        int left = -1, right =\
+    \ -1, height = 1, count = 1;\n    };\n    struct Node {\n        Key key;    \
+    \         // representative key of this prefix\n        int bit, child[2];   //\
+    \ at bit=-1, child[0] is an equal-key AVL\n        int count;\n        Value sum[2];\
+    \        // both key directions; neither reverses ties\n    };\n    struct Block\
+    \ { int root; bool desc; };\n    using Blocks = std::map<int,Block>;\n\n    Monoid\
+    \ op_;\n    std::vector<Cell> cells_;\n    std::vector<Node> nodes_;\n    std::vector<int>\
+    \ free_;\n    Blocks blocks_;\n    int base_ = 1;\n    std::vector<Value> tree_;\n\
+    \n    Value join(const Value& a,const Value& b) const { return op_.combine(a,b);\
+    \ }\n    void check(int l,int r) const {\n        if (l < 0 || l > r || r > size())\
+    \ throw std::out_of_range(\"interval\");\n    }\n    void index(int i) const {\n\
+    \        if (i < 0 || i >= size()) throw std::out_of_range(\"position\");\n  \
+    \  }\n\n    // Equal keys keep a sequence, not a single accumulated value: a\n\
+    \    // subsequent operation can cut through the middle of a tie.\n    int height(int\
+    \ x) const { return x < 0 ? 0 : cells_[x].height; }\n    int count(int x) const\
+    \ { return x < 0 ? 0 : cells_[x].count; }\n    void pull(int x) {\n        auto&\
+    \ a = cells_[x];\n        a.height = 1+std::max(height(a.left),height(a.right));\n\
+    \        a.count = 1+count(a.left)+count(a.right);\n        a.sum = a.value;\n\
+    \        if (a.left >= 0) a.sum = join(cells_[a.left].sum,a.sum);\n        if\
+    \ (a.right >= 0) a.sum = join(a.sum,cells_[a.right].sum);\n    }\n    int right_rot(int\
+    \ x) {\n        int y = cells_[x].left;\n        cells_[x].left = cells_[y].right;\n\
+    \        cells_[y].right = x;\n        pull(x);\n        pull(y);\n        return\
+    \ y;\n    }\n    int left_rot(int x) {\n        int y = cells_[x].right;\n   \
+    \     cells_[x].right = cells_[y].left;\n        cells_[y].left = x;\n       \
+    \ pull(x);\n        pull(y);\n        return y;\n    }\n    int balance(int x)\
+    \ {\n        auto& a = cells_[x];\n        if (height(a.left) > height(a.right)+1)\
+    \ {\n            auto& b = cells_[a.left];\n            if (height(b.left) < height(b.right))\
+    \ a.left = left_rot(a.left);\n            return right_rot(x);\n        }\n  \
+    \      if (height(a.right) > height(a.left)+1) {\n            auto& b = cells_[a.right];\n\
+    \            if (height(b.right) < height(b.left)) a.right = right_rot(a.right);\n\
+    \            return left_rot(x);\n        }\n        pull(x);\n        return\
+    \ x;\n    }\n    int glue(int x,int p,int y) {\n        if (height(x) > height(y)+1)\
+    \ {\n            cells_[x].right = glue(cells_[x].right,p,y);\n            return\
+    \ balance(x);\n        }\n        if (height(y) > height(x)+1) {\n           \
+    \ cells_[y].left = glue(x,p,cells_[y].left);\n            return balance(y);\n\
+    \        }\n        cells_[p].left = x;\n        cells_[p].right = y;\n      \
+    \  pull(p);\n        return p;\n    }\n    std::pair<int,int> divide(int x,int\
+    \ k) {\n        if (!k) return {-1,x};\n        if (k == count(x)) return {x,-1};\n\
+    \        int a = cells_[x].left, b = cells_[x].right;\n        if (k <= count(a))\
+    \ {\n            auto [l,r] = divide(a,k);\n            return {l,glue(r,x,b)};\n\
     \        }\n        auto [l,r] = divide(b,k-count(a)-1);\n        return {glue(a,x,l),r};\n\
     \    }\n    int concat(int a,int b) {\n        auto [rest,p] = divide(a,count(a)-1);\n\
     \        return glue(rest,p,b);\n    }\n    Value tied(int x,int l,int r) const\
@@ -213,7 +213,7 @@ data:
   isVerificationFile: false
   path: tests/range_stable_sort.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:54:48+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/range_stable_sort.cpp

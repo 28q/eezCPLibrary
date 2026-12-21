@@ -6,16 +6,17 @@ data:
     path: tests/daily_graph_toolbox.cpp
     title: tests/daily_graph_toolbox.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/ComplementGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/ComplementGraph.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ComplementGraph.hpp
+  bundledCode: "#line 2 \"daily/graph/ComplementGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ComplementGraph.hpp.html\n\
     #include <cstddef>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The input\
     \ describes the original graph, not its potentially dense complement.\nclass ComplementGraph\
@@ -51,7 +52,8 @@ data:
     \ rest, stamp, [&](int u, int v) {\n            b.distance[v] = b.distance[u]\
     \ + 1;\n            b.parent[v] = u;\n        });\n        return b;\n    }\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ComplementGraph.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ComplementGraph.hpp.html\n#include\
     \ <cstddef>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The input describes\
     \ the original graph, not its potentially dense complement.\nclass ComplementGraph\
@@ -92,8 +94,8 @@ data:
   path: daily/graph/ComplementGraph.hpp
   requiredBy:
   - tests/daily_graph_toolbox.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-complement-connected-components.test.cpp
 documentation_of: daily/graph/ComplementGraph.hpp

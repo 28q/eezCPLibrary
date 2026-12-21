@@ -18,38 +18,39 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/linear-algebra/XorBasis.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cassert>\n\
-    #include <concepts>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <type_traits>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
-    \ Word = std::uint64_t>\n    requires (!std::same_as<Word, bool> && std::same_as<Word,\
-    \ std::remove_cv_t<Word>>)\nclass XorBasis {\n    static constexpr int bits =\
-    \ std::numeric_limits<Word>::digits;\n    std::array<Word, bits> pivot{};\n  \
-    \  std::array<int, bits> inserted{};\n    int count = 0;\n\n    static bool bit(Word\
-    \ x, int k) { return (x >> k) & Word(1); }\n\npublic:\n    int rank() const {\
-    \ return count; }\n\n    bool insert(Word x) {\n        for (int i = bits; i--\
-    \ > 0;) if (bit(x, i)) {\n            if (pivot[i]) x ^= pivot[i];\n         \
-    \   else {\n                pivot[i] = x;\n                inserted[count++] =\
-    \ i;\n                return true;\n            }\n        }\n        return false;\n\
-    \    }\n    Word minimum(Word offset = 0) const {\n        for (int i = bits;\
-    \ i-- > 0;)\n            if (bit(offset, i)) offset ^= pivot[i];\n        return\
-    \ offset;\n    }\n    Word maximum(Word offset = 0) const {\n        for (int\
-    \ i = bits; i-- > 0;)\n            if (!bit(offset, i)) offset ^= pivot[i];\n\
-    \        return offset;\n    }\n    bool contains(Word x) const { return minimum(x)\
-    \ == 0; }\n\n    // k is the zero-based index of a distinct value in offset XOR\
-    \ span.\n    std::optional<Word> kth(Word offset, Word k) const {\n        if\
-    \ (count < bits && (k >> count) != 0) return std::nullopt;\n        int r = count;\n\
-    \        for (int i = bits; i-- > 0;) if (pivot[i]) {\n            // After assigning\
-    \ higher pivots, this pivot splits the remaining\n            // values equally\
-    \ into the 0-bit and 1-bit halves.\n            if (bit(offset, i) != bit(k, --r))\
-    \ offset ^= pivot[i];\n        }\n        return offset;\n    }\n\n    // Tokens\
-    \ denote depths on the current history (not discarded branches).\n    int snapshot()\
-    \ const { return count; }\n    void rollback(int token) {\n        assert(0 <=\
-    \ token && token <= count);\n        while (count > token) pivot[inserted[--count]]\
-    \ = 0;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <array>\n#include <cassert>\n#include <concepts>\n#include <cstdint>\n\
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/XorBasis.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/XorBasis.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/XorBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/XorBasis.hpp.html\n\
+    \n#include <array>\n#include <cassert>\n#include <concepts>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <type_traits>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<std::unsigned_integral Word = std::uint64_t>\n    requires (!std::same_as<Word,\
+    \ bool> && std::same_as<Word, std::remove_cv_t<Word>>)\nclass XorBasis {\n   \
+    \ static constexpr int bits = std::numeric_limits<Word>::digits;\n    std::array<Word,\
+    \ bits> pivot{};\n    std::array<int, bits> inserted{};\n    int count = 0;\n\n\
+    \    static bool bit(Word x, int k) { return (x >> k) & Word(1); }\n\npublic:\n\
+    \    int rank() const { return count; }\n\n    bool insert(Word x) {\n       \
+    \ for (int i = bits; i-- > 0;) if (bit(x, i)) {\n            if (pivot[i]) x ^=\
+    \ pivot[i];\n            else {\n                pivot[i] = x;\n             \
+    \   inserted[count++] = i;\n                return true;\n            }\n    \
+    \    }\n        return false;\n    }\n    Word minimum(Word offset = 0) const\
+    \ {\n        for (int i = bits; i-- > 0;)\n            if (bit(offset, i)) offset\
+    \ ^= pivot[i];\n        return offset;\n    }\n    Word maximum(Word offset =\
+    \ 0) const {\n        for (int i = bits; i-- > 0;)\n            if (!bit(offset,\
+    \ i)) offset ^= pivot[i];\n        return offset;\n    }\n    bool contains(Word\
+    \ x) const { return minimum(x) == 0; }\n\n    // k is the zero-based index of\
+    \ a distinct value in offset XOR span.\n    std::optional<Word> kth(Word offset,\
+    \ Word k) const {\n        if (count < bits && (k >> count) != 0) return std::nullopt;\n\
+    \        int r = count;\n        for (int i = bits; i-- > 0;) if (pivot[i]) {\n\
+    \            // After assigning higher pivots, this pivot splits the remaining\n\
+    \            // values equally into the 0-bit and 1-bit halves.\n            if\
+    \ (bit(offset, i) != bit(k, --r)) offset ^= pivot[i];\n        }\n        return\
+    \ offset;\n    }\n\n    // Tokens denote depths on the current history (not discarded\
+    \ branches).\n    int snapshot() const { return count; }\n    void rollback(int\
+    \ token) {\n        assert(0 <= token && token <= count);\n        while (count\
+    \ > token) pivot[inserted[--count]] = 0;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/XorBasis.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/XorBasis.hpp.html\n\
+    \n#include <array>\n#include <cassert>\n#include <concepts>\n#include <cstdint>\n\
     #include <limits>\n#include <optional>\n#include <type_traits>\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::unsigned_integral Word = std::uint64_t>\n    requires (!std::same_as<Word,\
     \ bool> && std::same_as<Word, std::remove_cv_t<Word>>)\nclass XorBasis {\n   \
@@ -83,7 +84,7 @@ data:
   - daily/tree/StaticTreePathXorBasis.hpp
   - tests/xor_basis.cpp
   - tests/daily_static_tree_path_xor_basis.cpp
-  timestamp: '2026-12-15 22:44:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/XorBasis.hpp

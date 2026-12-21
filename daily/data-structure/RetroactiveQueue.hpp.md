@@ -11,44 +11,45 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RetroactiveQueue.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass RetroactiveQueue\
-    \ {\npublic:\n    enum class Event { empty, enqueue, dequeue };\n\nprivate:\n\
-    \    struct Summary {\n        std::size_t pushes = 0, pops = 0, need = 0;\n \
-    \   };\n    std::size_t n_, base_ = 1;\n    std::vector<std::optional<T>> values_;\n\
-    \    std::vector<Summary> tree_;\n\n    static Summary join(Summary a, Summary\
-    \ b) {\n        // Apart from a's own requirements, the queue after a must have\
-    \ b.need items.\n        const auto want = a.pops + b.need;\n        return {a.pushes\
-    \ + b.pushes, a.pops + b.pops,\n                std::max(a.need, want > a.pushes\
-    \ ? want - a.pushes : 0)};\n    }\n    void edit(std::size_t i, Summary s) {\n\
-    \        auto p = base_ + i;\n        tree_[p] = s;\n        while ((p /= 2) !=\
-    \ 0) tree_[p] = join(tree_[2*p], tree_[2*p+1]);\n    }\n    Summary prefix(std::size_t\
-    \ t) const {\n        if (t > n_) throw std::out_of_range(\"queue prefix\");\n\
-    \        Summary left, right;\n        for (auto l = base_, r = base_ + t; l <\
-    \ r; l /= 2, r /= 2) {\n            if (l % 2 != 0) left = join(left, tree_[l++]);\n\
-    \            if (r % 2 != 0) right = join(tree_[--r], right);\n        }\n   \
-    \     return join(left, right);\n    }\n    std::size_t select_event(std::size_t\
-    \ k, bool push) const {\n        std::size_t p = 1;\n        while (p < base_)\
-    \ {\n            p *= 2;\n            const auto left = push ? tree_[p].pushes\
-    \ : tree_[p].pops;\n            if (k >= left) {\n                k -= left;\n\
-    \                ++p;\n            }\n        }\n        return p - base_;\n \
-    \   }\n\npublic:\n    explicit RetroactiveQueue(std::size_t slots) : n_(slots),\
-    \ values_(slots) {\n        while (base_ < n_) {\n            if (base_ > tree_.max_size()/2)\
-    \ throw std::length_error(\"queue slots\");\n            base_ *= 2;\n       \
-    \ }\n        if (base_ > tree_.max_size()/2) throw std::length_error(\"queue slots\"\
-    );\n        tree_.resize(2*base_);\n    }\n\n    std::size_t slots() const { return\
-    \ n_; }\n    Event event(std::size_t i) const {\n        if (i >= n_) throw std::out_of_range(\"\
-    queue slot\");\n        const auto s = tree_[base_+i];\n        return s.pushes\
-    \ ? Event::enqueue : s.pops ? Event::dequeue : Event::empty;\n    }\n    const\
-    \ T* pushed_value(std::size_t i) const {\n        return event(i) == Event::enqueue\
-    \ ? std::addressof(*values_[i]) : nullptr;\n    }\n\n    template<class... Args>\n\
-    \    bool emplace_enqueue(std::size_t i, Args&&... args) {\n        if (event(i)\
-    \ != Event::empty) return false;\n        values_[i].emplace(std::forward<Args>(args)...);\n\
-    \        edit(i, {1, 0, 0});\n        return true;\n    }\n    bool insert_dequeue(std::size_t\
-    \ i) {\n        if (event(i) != Event::empty) return false;\n        edit(i, {0,\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveQueue.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactiveQueue.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RetroactiveQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveQueue.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <memory>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass RetroactiveQueue {\npublic:\n    enum class Event\
+    \ { empty, enqueue, dequeue };\n\nprivate:\n    struct Summary {\n        std::size_t\
+    \ pushes = 0, pops = 0, need = 0;\n    };\n    std::size_t n_, base_ = 1;\n  \
+    \  std::vector<std::optional<T>> values_;\n    std::vector<Summary> tree_;\n\n\
+    \    static Summary join(Summary a, Summary b) {\n        // Apart from a's own\
+    \ requirements, the queue after a must have b.need items.\n        const auto\
+    \ want = a.pops + b.need;\n        return {a.pushes + b.pushes, a.pops + b.pops,\n\
+    \                std::max(a.need, want > a.pushes ? want - a.pushes : 0)};\n \
+    \   }\n    void edit(std::size_t i, Summary s) {\n        auto p = base_ + i;\n\
+    \        tree_[p] = s;\n        while ((p /= 2) != 0) tree_[p] = join(tree_[2*p],\
+    \ tree_[2*p+1]);\n    }\n    Summary prefix(std::size_t t) const {\n        if\
+    \ (t > n_) throw std::out_of_range(\"queue prefix\");\n        Summary left, right;\n\
+    \        for (auto l = base_, r = base_ + t; l < r; l /= 2, r /= 2) {\n      \
+    \      if (l % 2 != 0) left = join(left, tree_[l++]);\n            if (r % 2 !=\
+    \ 0) right = join(tree_[--r], right);\n        }\n        return join(left, right);\n\
+    \    }\n    std::size_t select_event(std::size_t k, bool push) const {\n     \
+    \   std::size_t p = 1;\n        while (p < base_) {\n            p *= 2;\n   \
+    \         const auto left = push ? tree_[p].pushes : tree_[p].pops;\n        \
+    \    if (k >= left) {\n                k -= left;\n                ++p;\n    \
+    \        }\n        }\n        return p - base_;\n    }\n\npublic:\n    explicit\
+    \ RetroactiveQueue(std::size_t slots) : n_(slots), values_(slots) {\n        while\
+    \ (base_ < n_) {\n            if (base_ > tree_.max_size()/2) throw std::length_error(\"\
+    queue slots\");\n            base_ *= 2;\n        }\n        if (base_ > tree_.max_size()/2)\
+    \ throw std::length_error(\"queue slots\");\n        tree_.resize(2*base_);\n\
+    \    }\n\n    std::size_t slots() const { return n_; }\n    Event event(std::size_t\
+    \ i) const {\n        if (i >= n_) throw std::out_of_range(\"queue slot\");\n\
+    \        const auto s = tree_[base_+i];\n        return s.pushes ? Event::enqueue\
+    \ : s.pops ? Event::dequeue : Event::empty;\n    }\n    const T* pushed_value(std::size_t\
+    \ i) const {\n        return event(i) == Event::enqueue ? std::addressof(*values_[i])\
+    \ : nullptr;\n    }\n\n    template<class... Args>\n    bool emplace_enqueue(std::size_t\
+    \ i, Args&&... args) {\n        if (event(i) != Event::empty) return false;\n\
+    \        values_[i].emplace(std::forward<Args>(args)...);\n        edit(i, {1,\
+    \ 0, 0});\n        return true;\n    }\n    bool insert_dequeue(std::size_t i)\
+    \ {\n        if (event(i) != Event::empty) return false;\n        edit(i, {0,\
     \ 1, 1});\n        if (!tree_[1].need) return true;\n        edit(i, {});\n  \
     \      return false;\n    }\n    bool erase(std::size_t i) {\n        const auto\
     \ e = event(i);\n        if (e == Event::empty) return false;\n        edit(i,\
@@ -68,11 +69,12 @@ data:
     \ t) const {\n        const auto s = prefix(t);\n        if (s.pushes == s.pops)\
     \ return std::nullopt;\n        return select_event(s.pushes - 1, true);\n   \
     \ }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <memory>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T>\nclass RetroactiveQueue {\npublic:\n    enum class Event {\
-    \ empty, enqueue, dequeue };\n\nprivate:\n    struct Summary {\n        std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactiveQueue.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveQueue.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <memory>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass RetroactiveQueue {\npublic:\n    enum class Event\
+    \ { empty, enqueue, dequeue };\n\nprivate:\n    struct Summary {\n        std::size_t\
     \ pushes = 0, pops = 0, need = 0;\n    };\n    std::size_t n_, base_ = 1;\n  \
     \  std::vector<std::optional<T>> values_;\n    std::vector<Summary> tree_;\n\n\
     \    static Summary join(Summary a, Summary b) {\n        // Apart from a's own\
@@ -129,7 +131,7 @@ data:
   path: daily/data-structure/RetroactiveQueue.hpp
   requiredBy:
   - tests/daily_retroactive_queue.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RetroactiveQueue.hpp

@@ -11,24 +11,25 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalPriorityIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineIntervalPriorityIndex.hpp
   bundledCode: "#line 2 \"daily/data-structure/OnlineIntervalPriorityIndex.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
-    \ <memory>\n#include <numeric>\n#include <optional>\n#include <queue>\n#include\
-    \ <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<bool Maximize = false>\nclass OnlineIntervalPriorityIndex\
-    \ {\npublic:\n    using Coord = std::int64_t;\n    using Priority = std::int64_t;\n\
-    \    using Id = std::size_t;\n    struct Interval { Coord left,right; Priority\
-    \ priority; };\n    struct Hit {\n        Priority priority;\n        Id id;\n\
-    \        friend bool operator==(const Hit&,const Hit&) = default;\n    };\n\n\
-    private:\n    using U = std::uint64_t;\n    static constexpr auto last_ = std::numeric_limits<U>::max();\n\
-    \    struct Order {\n        bool operator()(Hit a,Hit b) const noexcept {\n \
-    \           if (a.priority != b.priority)\n                return Maximize ? a.priority\
-    \ > b.priority : a.priority < b.priority;\n            return a.id < b.id;\n \
-    \       }\n    };\n    using Items = std::set<Hit,Order>;\n    struct Node {\n\
-    \        std::unique_ptr<Node> left,right;\n        Items items;\n    };\n   \
-    \ using Ptr = std::unique_ptr<Node>;\n    Ptr root_;\n    std::map<Id,Interval>\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalPriorityIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <memory>\n#include <numeric>\n#include <optional>\n#include\
+    \ <queue>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<bool Maximize = false>\nclass\
+    \ OnlineIntervalPriorityIndex {\npublic:\n    using Coord = std::int64_t;\n  \
+    \  using Priority = std::int64_t;\n    using Id = std::size_t;\n    struct Interval\
+    \ { Coord left,right; Priority priority; };\n    struct Hit {\n        Priority\
+    \ priority;\n        Id id;\n        friend bool operator==(const Hit&,const Hit&)\
+    \ = default;\n    };\n\nprivate:\n    using U = std::uint64_t;\n    static constexpr\
+    \ auto last_ = std::numeric_limits<U>::max();\n    struct Order {\n        bool\
+    \ operator()(Hit a,Hit b) const noexcept {\n            if (a.priority != b.priority)\n\
+    \                return Maximize ? a.priority > b.priority : a.priority < b.priority;\n\
+    \            return a.id < b.id;\n        }\n    };\n    using Items = std::set<Hit,Order>;\n\
+    \    struct Node {\n        std::unique_ptr<Node> left,right;\n        Items items;\n\
+    \    };\n    using Ptr = std::unique_ptr<Node>;\n    Ptr root_;\n    std::map<Id,Interval>\
     \ active_;\n    Id next_ = 0;\n\n    static U encode(Coord x) { return U(x)^(U{1}<<63);\
     \ }\n    static void add(Ptr& p,U l,U r,U x,U y,Hit h) {\n        if (!p) p =\
     \ std::make_unique<Node>();\n        if (x <= l && r <= y) {\n            p->items.insert(h);\n\
@@ -80,9 +81,10 @@ data:
     \        heap.pop();\n            out.push_back(*h.it);\n            ++h.it;\n\
     \            if (h.it != h.end) heap.push(h);\n        }\n        return out;\n\
     \    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <map>\n#include <memory>\n#include <numeric>\n#include <optional>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineIntervalPriorityIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalPriorityIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <memory>\n#include <numeric>\n#include <optional>\n#include\
     \ <queue>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\ntemplate<bool Maximize = false>\nclass\
     \ OnlineIntervalPriorityIndex {\npublic:\n    using Coord = std::int64_t;\n  \
@@ -152,7 +154,7 @@ data:
   path: daily/data-structure/OnlineIntervalPriorityIndex.hpp
   requiredBy:
   - tests/daily_online_interval_priority_index.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OnlineIntervalPriorityIndex.hpp
@@ -185,7 +187,7 @@ title: "\u70B9\u3092\u542B\u3080\u533A\u9593\u306E\u512A\u5148\u9806\u4F4D"
 
 更新前後の登録区間数の最大を $N$、座標木の根から葉までの節点数を $H$（高々 $65$）とする。
 
-- 成功する追加・削除・優先度変更：$O(H\log(N+1))$。ID 検索、存在しない ID の指定、変更不要の優先度更新は $O(1+\log(N+1))$。
+- 成功する追加・削除・優先度変更：$O(H\log(N+1))$。ID 検索、存在しない ID の指定、変更不要の優先度更新は $O(\log(N+2))$。
 - 個数と最優先の照会：$O(H)$。
 - 先頭 $k$ 件の取得：$O(H+k\log(H+1))$。ここで $k$ は実際の出力件数。要求件数が $0$ なら木を探索せず $O(1)$。
 - 領域：$O(NH)$。各区間は複数の節点に登録されるため、区間数が多く座標範囲も広い場合はメモリに注意。

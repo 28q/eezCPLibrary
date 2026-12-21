@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
@@ -19,14 +19,14 @@ data:
     path: daily/math/EulerianNumbers.hpp
     title: "\u4E0B\u964D\u6570\u3054\u3068\u306E\u9806\u5217\u6570 (Eulerian \u6570\
       )"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PartialBellPolynomials.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
       \u3042\u308B\u96C6\u5408\u5206\u5272"
@@ -37,7 +37,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -92,10 +92,12 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 3 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
-    \n#include <cmath>\n#line 5 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
-    \n#include <limits>\n#line 8 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
-    \n#include <utility>\n#line 10 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
+    \    return out;\n}\n}\n#line 2 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PreconditionedConjugateGradient.hpp.html\n\
+    #line 4 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\n#include\
+    \ <cmath>\n#line 6 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
+    \n#include <limits>\n#line 9 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
+    \n#include <utility>\n#line 11 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
     \n\nnamespace eez::daily {\nenum class ConjugateGradientStatus { Converged, IterationLimit,\
     \ Breakdown };\nstruct ConjugateGradientOptions {\n    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n\
     \    std::size_t max_iterations=1000,residual_refresh=64;\n};\nstruct ConjugateGradientResult\
@@ -147,7 +149,8 @@ data:
     \ b,\n    ConjugateGradientOptions options={},std::span<const long double> initial={})\
     \ {\n    return preconditioned_conjugate_gradient(std::move(apply),\n        [](std::span<const\
     \ long double> x) { return x; },b,options,initial);\n}\n\n}  // namespace eez::daily\n\
-    #line 4 \"daily/linear-algebra/SemiringPowerSums.hpp\"\n\nnamespace eez::daily\
+    #line 2 \"daily/linear-algebra/SemiringPowerSums.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SemiringPowerSums.hpp.html\n\
+    #line 5 \"daily/linear-algebra/SemiringPowerSums.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nstruct SemiringPowerSums {\n    T power,sum,index_sum;\n\
     };\n\n// Computes A^n, sum A^i and sum i*A^i for 0<=i<n. scale(x,k) means k-fold\
     \ addition.\ntemplate<class T,class Add,class Multiply,class Scale>\nSemiringPowerSums<T>\
@@ -165,15 +168,16 @@ data:
     \ scale=[&](T x,std::uint64_t k) {\n        T result=zero;\n        while(k) {\n\
     \            if(k&1) result=add(result,x);\n            k>>=1;\n            if(k)\
     \ x=add(x,x);\n        }\n        return result;\n    };\n    return semiring_power_sums(base,n,one,zero,add,multiply,scale);\n\
-    }\n}  // namespace eez::daily\n#line 6 \"daily/math/EulerianNumbers.hpp\"\n\n\
-    namespace eez::daily {\n\n// Entry k counts permutations of n elements with exactly\
-    \ k descents.\ntemplate<class T>\nstd::vector<T> eulerian_numbers(std::size_t\
-    \ n) {\n    if(!n) return {T{1}};\n    if(n==std::numeric_limits<std::size_t>::max())\
-    \ throw std::length_error(\"Eulerian row too large\");\n    std::vector<T> a(n,T{0});\n\
-    \    a[0]=T{1};\n    for(std::size_t i=2;i<=n;++i)\n        for(auto k=i;k-- >1;)\n\
-    \            a[k]=static_cast<T>(k+1)*a[k]+static_cast<T>(i-k)*a[k-1];\n    return\
-    \ a;\n}\n\n// A(n,k) is coefficient k+1 of (1-x)^(n+1) * sum_{j>=0} j^n*x^j.\n\
-    template<class F,class Multiply>\nstd::vector<F> eulerian_numbers_fast(std::size_t\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/EulerianNumbers.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/EulerianNumbers.hpp.html\n#line\
+    \ 7 \"daily/math/EulerianNumbers.hpp\"\n\nnamespace eez::daily {\n\n// Entry k\
+    \ counts permutations of n elements with exactly k descents.\ntemplate<class T>\n\
+    std::vector<T> eulerian_numbers(std::size_t n) {\n    if(!n) return {T{1}};\n\
+    \    if(n==std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
+    Eulerian row too large\");\n    std::vector<T> a(n,T{0});\n    a[0]=T{1};\n  \
+    \  for(std::size_t i=2;i<=n;++i)\n        for(auto k=i;k-- >1;)\n            a[k]=static_cast<T>(k+1)*a[k]+static_cast<T>(i-k)*a[k-1];\n\
+    \    return a;\n}\n\n// A(n,k) is coefficient k+1 of (1-x)^(n+1) * sum_{j>=0}\
+    \ j^n*x^j.\ntemplate<class F,class Multiply>\nstd::vector<F> eulerian_numbers_fast(std::size_t\
     \ n,Multiply multiply) {\n    if(!n) return {F{1}};\n    if(n>std::numeric_limits<std::size_t>::max()-2)\
     \ throw std::length_error(\"Eulerian row too large\");\n    const auto inv=[](F\
     \ x) {\n        if(x==F{0}) throw std::domain_error(\"Eulerian factorial is not\
@@ -188,12 +192,13 @@ data:
     \       for(auto k=n;k;) {\n            if(k&1) r=r*x;\n            k>>=1;\n \
     \           if(k) x=x*x;\n        }\n        b[i]=r;\n    }\n    auto z=multiply(a,b);\n\
     \    z.resize(n+1,F{0});\n    std::vector<F> out(z.begin()+1,z.end());\n    return\
-    \ out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line\
-    \ 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 5 \"daily/math/ExtendedGcd.hpp\"\n\
-    #include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \ out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -202,9 +207,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/math/ModInt.hpp\"\
-    \n#include <istream>\n#include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/math/ModInt.hpp\"\
+    \n#include <istream>\n#include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
     \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
     \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
     \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
@@ -231,26 +236,28 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 10 \"daily/fps/FormalPowerSeries.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Convolution accepts two spans and returns their\
-    \ ordinary product.\ntemplate<class F,class Convolution>\nclass FormalPowerSeries\
-    \ {\npublic:\n    using Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n\
-    \    static std::size_t grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m);\
-    \ }\n\n    static F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"\
-    zero FPS denominator\");\n        const F inv=[&] {\n            if constexpr(requires\
-    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
-    \        if(!(a*inv==F{1})) throw std::domain_error(\"FPS denominator is not a\
-    \ unit\");\n        return inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t\
-    \ k) {\n        F r{1};\n        while(k) {\n            if(k&1) r=r*a;\n    \
-    \        k>>=1;\n            if(k) a=a*a;\n        }\n        return r;\n    }\n\
-    \n    static Poly integer_inverses(std::size_t n) {\n        Poly r(n,F{1});\n\
-    \        if(n<=1) return r;\n        for(std::size_t i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n\
-    \        auto inv=inv_unit(r.back());\n        for(auto i=n-1;i>0;--i) {\n   \
-    \         r[i]=r[i-1]*inv;\n            inv=inv*static_cast<F>(i);\n        }\n\
-    \        return r;\n    }\n\n    Poly log_with(std::span<const F> a,std::span<const\
-    \ F> divisions,std::size_t n) {\n        Poly result(n,F{0});\n        if(n<=1)\
-    \ return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n    \
-    \    for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/PartialBellPolynomials.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PartialBellPolynomials.hpp.html\n\
+    #line 2 \"daily/fps/FormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html\n\
+    #line 11 \"daily/fps/FormalPowerSeries.hpp\"\n\nnamespace eez::daily {\n\n// Convolution\
+    \ accepts two spans and returns their ordinary product.\ntemplate<class F,class\
+    \ Convolution>\nclass FormalPowerSeries {\npublic:\n    using Poly=std::vector<F>;\n\
+    private:\n    Convolution conv_;\n    static std::size_t grow(std::size_t m,std::size_t\
+    \ n) { return m+std::min(m,n-m); }\n\n    static F inv_unit(F a) {\n        if(a==F{0})\
+    \ throw std::domain_error(\"zero FPS denominator\");\n        const F inv=[&]\
+    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
+    \     else return F{1}/a;\n        }();\n        if(!(a*inv==F{1})) throw std::domain_error(\"\
+    FPS denominator is not a unit\");\n        return inv;\n    }\n\n    static F\
+    \ scalar_power(F a,std::uint64_t k) {\n        F r{1};\n        while(k) {\n \
+    \           if(k&1) r=r*a;\n            k>>=1;\n            if(k) a=a*a;\n   \
+    \     }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
+    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
+    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
+    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
+    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
+    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
+    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
+    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
@@ -311,7 +318,7 @@ data:
     \            auto t=multiply(src,inverse(g,m),m);\n            for(std::size_t\
     \ i=0;i<m;++i) t[i]=(t[i]+(i<g.size()?g[i]:F{0}))*half;\n            g=std::move(t);\n\
     \        }\n        std::copy(g.begin(),g.end(),result.begin()+v/2);\n       \
-    \ return result;\n    }\n};\n}  // namespace eez::daily\n#line 10 \"daily/math/PartialBellPolynomials.hpp\"\
+    \ return result;\n    }\n};\n}  // namespace eez::daily\n#line 11 \"daily/math/PartialBellPolynomials.hpp\"\
     \n\nnamespace eez::daily {\n\n// table[m][k] counts weighted partitions of m labels\
     \ into exactly k blocks.\n// weights[j-1] is the multiplicative weight for a block\
     \ of size j.\ntemplate<class T>\nstd::vector<std::vector<T>> partial_bell_polynomials(std::span<const\
@@ -535,7 +542,7 @@ data:
   isVerificationFile: false
   path: tests/daily_counts_and_cg.cpp
   requiredBy: []
-  timestamp: '2026-12-20 03:47:08+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_counts_and_cg.cpp

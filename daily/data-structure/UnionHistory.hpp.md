@@ -11,27 +11,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/UnionHistory.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <bit>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Prefix 0 has no edges. Every attempted\
-    \ union consumes a prefix step.\nclass UnionHistory {\n    int n_, attempts_;\n\
-    \    std::vector<std::vector<int>> up;\n    std::vector<int> time, sizes, depth,\
-    \ root;\n\n    void check_vertex(int v) const {\n        if (v < 0 || v >= n_)\
-    \ throw std::out_of_range(\"invalid vertex\");\n    }\n\npublic:\n    UnionHistory(int\
-    \ n, std::span<const std::pair<int,int>> attempts)\n        : n_(n), attempts_(0)\
-    \ {\n        if (n < 0) throw std::invalid_argument(\"negative vertex count\"\
-    );\n        if (n > std::numeric_limits<int>::max()/2 ||\n            attempts.size()\
-    \ > std::size_t(std::numeric_limits<int>::max()))\n            throw std::length_error(\"\
-    union history too large\");\n        attempts_ = int(attempts.size());\n     \
-    \   std::vector<int> parent(n,-1), node(n);\n        up.emplace_back(n,-1);\n\
-    \        time.assign(n,0);\n        sizes.assign(n,1);\n        for (int v=0;\
-    \ v<n; ++v) node[v]=v;\n        auto leader = [&](int v) {\n            int r=v;\n\
-    \            while (parent[r]>=0) r=parent[r];\n            while (v!=r) {\n \
-    \               int p=parent[v]; parent[v]=r; v=p;\n            }\n          \
-    \  return r;\n        };\n        for (int i=0; i<attempts_; ++i) {\n        \
-    \    auto [u,v]=attempts[i];\n            check_vertex(u); check_vertex(v);\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/UnionHistory.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/UnionHistory.hpp
+  bundledCode: "#line 2 \"daily/data-structure/UnionHistory.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionHistory.hpp.html\n\
+    \n#include <bit>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Prefix 0 has no edges. Every attempted union consumes a prefix step.\nclass\
+    \ UnionHistory {\n    int n_, attempts_;\n    std::vector<std::vector<int>> up;\n\
+    \    std::vector<int> time, sizes, depth, root;\n\n    void check_vertex(int v)\
+    \ const {\n        if (v < 0 || v >= n_) throw std::out_of_range(\"invalid vertex\"\
+    );\n    }\n\npublic:\n    UnionHistory(int n, std::span<const std::pair<int,int>>\
+    \ attempts)\n        : n_(n), attempts_(0) {\n        if (n < 0) throw std::invalid_argument(\"\
+    negative vertex count\");\n        if (n > std::numeric_limits<int>::max()/2 ||\n\
+    \            attempts.size() > std::size_t(std::numeric_limits<int>::max()))\n\
+    \            throw std::length_error(\"union history too large\");\n        attempts_\
+    \ = int(attempts.size());\n        std::vector<int> parent(n,-1), node(n);\n \
+    \       up.emplace_back(n,-1);\n        time.assign(n,0);\n        sizes.assign(n,1);\n\
+    \        for (int v=0; v<n; ++v) node[v]=v;\n        auto leader = [&](int v)\
+    \ {\n            int r=v;\n            while (parent[r]>=0) r=parent[r];\n   \
+    \         while (v!=r) {\n                int p=parent[v]; parent[v]=r; v=p;\n\
+    \            }\n            return r;\n        };\n        for (int i=0; i<attempts_;\
+    \ ++i) {\n            auto [u,v]=attempts[i];\n            check_vertex(u); check_vertex(v);\n\
     \            int a=leader(u), b=leader(v);\n            if (a==b) continue;\n\
     \            if (parent[a]>parent[b]) std::swap(a,b);\n            const int created=int(time.size());\n\
     \            up[0][node[a]]=up[0][node[b]]=created;\n            up[0].push_back(-1);\n\
@@ -58,8 +58,9 @@ data:
     \ k-- > 0;)\n            if (up[k][u]!=up[k][v]) {\n                u=up[k][u];\n\
     \                v=up[k][v];\n            }\n        return time[up[0][u]];\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <bit>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/UnionHistory.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/UnionHistory.hpp.html\n\
+    \n#include <bit>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \n// Prefix 0 has no edges. Every attempted union consumes a prefix step.\nclass\
     \ UnionHistory {\n    int n_, attempts_;\n    std::vector<std::vector<int>> up;\n\
@@ -108,7 +109,7 @@ data:
   path: daily/data-structure/UnionHistory.hpp
   requiredBy:
   - tests/union_history.cpp
-  timestamp: '2026-12-15 22:49:25+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/UnionHistory.hpp

@@ -21,7 +21,7 @@ data:
     path: daily/string/LzwCompression.hpp
     title: "\u8F9E\u66F8\u4E0A\u9650\u4ED8\u304DLZW\u306E\u7B26\u53F7\u5316\u3068\u5FA9\
       \u53F7"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -32,7 +32,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AnagramMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/AnagramMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AnagramMatching.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass AnagramMatching\
     \ {\n    std::array<std::size_t, 256> want_{};\n    std::size_t len_;\n    template<class\
@@ -56,14 +56,14 @@ data:
     \ text, std::size_t max_replacements = 0) const {\n        std::vector<std::size_t>\
     \ result;\n        scan(text, [&](std::size_t i, std::size_t d) { if (d <= max_replacements)\
     \ result.push_back(i); });\n        return result;\n    }\n};\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/ArithmeticExpressionParser.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/ArithmeticExpressionParser.hpp\"\
-    \n#include <optional>\n#line 6 \"daily/string/ArithmeticExpressionParser.hpp\"\
-    \n#include <utility>\n#line 8 \"daily/string/ArithmeticExpressionParser.hpp\"\n\
-    \nnamespace eez::daily {\n\nenum class ArithmeticTokenKind {\n    integer, identifier,\
-    \ add, subtract, multiply, divide, remainder, power, positive, negative\n};\n\
-    struct ArithmeticToken { ArithmeticTokenKind kind; std::size_t begin, end; };\n\
-    struct ArithmeticParse {\n    std::vector<ArithmeticToken> postfix;\n    std::optional<std::size_t>\
+    \ eez::daily\n#line 2 \"daily/string/ArithmeticExpressionParser.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ArithmeticExpressionParser.hpp.html\n\
+    #line 4 \"daily/string/ArithmeticExpressionParser.hpp\"\n#include <optional>\n\
+    #line 6 \"daily/string/ArithmeticExpressionParser.hpp\"\n#include <utility>\n\
+    #line 8 \"daily/string/ArithmeticExpressionParser.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nenum class ArithmeticTokenKind {\n    integer, identifier, add, subtract,\
+    \ multiply, divide, remainder, power, positive, negative\n};\nstruct ArithmeticToken\
+    \ { ArithmeticTokenKind kind; std::size_t begin, end; };\nstruct ArithmeticParse\
+    \ {\n    std::vector<ArithmeticToken> postfix;\n    std::optional<std::size_t>\
     \ error_at;\n};\n\ninline ArithmeticParse parse_arithmetic_expression(std::string_view\
     \ input) {\n    using K = ArithmeticTokenKind;\n    struct Op { bool parenthesis;\
     \ ArithmeticToken token; };\n    std::vector<Op> stack;\n    ArithmeticParse out;\n\
@@ -103,7 +103,7 @@ data:
     \  }\n    }\n    if (operand) return error(input.size());\n    while (!stack.empty())\
     \ {\n        if (stack.back().parenthesis) return error(stack.back().token.begin);\n\
     \        pop();\n    }\n    return out;\n}\n\n} // namespace eez::daily\n#line\
-    \ 2 \"daily/string/BalancedParenthesesRank.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/string/BalancedParenthesesRank.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/BalancedParenthesesRank.hpp.html\n\
     #line 4 \"daily/string/BalancedParenthesesRank.hpp\"\n#include <cstdint>\n#line\
     \ 8 \"daily/string/BalancedParenthesesRank.hpp\"\n#include <string>\n#line 12\
     \ \"daily/string/BalancedParenthesesRank.hpp\"\n\nnamespace eez::daily {\n\nclass\
@@ -145,9 +145,9 @@ data:
     \            if (left.overflow || k < left.value) { out.push_back('('); ++o; }\n\
     \            else { k -= left.value; out.push_back(')'); ++c; }\n        }\n \
     \       return out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/CyclicSubstringIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 10 \"daily/string/SuffixIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/CyclicSubstringIndex.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#line 10 \"daily/string/SuffixIndex.hpp\"\
     \n#include <numeric>\n#include <span>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
     \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
@@ -256,29 +256,30 @@ data:
     \ - order_.begin())};\n    }\n    std::span<const int> occurrences(std::string_view\
     \ p) const {\n        const auto [l, r] = interval(p);\n        return rotation_order().subspan(l,\
     \ r - l);\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/LzwCompression.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 11 \"daily/string/LzwCompression.hpp\"\
-    \n#include <unordered_map>\n#line 13 \"daily/string/LzwCompression.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Codes are integers, not a GIF/TIFF bitstream. The dictionary\
-    \ stops growing at limit.\ninline std::vector<std::uint32_t> lzw_encode(std::string_view\
-    \ text, std::uint32_t limit = 65536) {\n    if (limit < 256) throw std::invalid_argument(\"\
-    LZW limit is below byte alphabet\");\n    std::vector<std::uint32_t> out;\n  \
-    \  if (text.empty()) return out;\n    std::unordered_map<std::uint64_t, std::uint32_t>\
-    \ transitions;\n    std::uint32_t code = static_cast<unsigned char>(text.front()),\
-    \ next = 256;\n    for (std::size_t i = 1; i < text.size(); ++i) {\n        const\
-    \ auto c = static_cast<unsigned char>(text[i]);\n        const auto key = (std::uint64_t(code)\
-    \ << 8) | c;\n        if (const auto it = transitions.find(key); it != transitions.end())\
-    \ code = it->second;\n        else {\n            out.push_back(code);\n     \
-    \       if (next < limit) transitions.emplace(key, next++);\n            code\
-    \ = c;\n        }\n    }\n    out.push_back(code);\n    return out;\n}\n\ninline\
-    \ std::optional<std::string> lzw_decode(std::span<const std::uint32_t> codes,\n\
-    \    std::uint32_t limit = 65536, std::size_t max_output = std::numeric_limits<std::size_t>::max())\
-    \ {\n    if (limit < 256) throw std::invalid_argument(\"LZW limit is below byte\
-    \ alphabet\");\n    if (codes.empty()) return std::string{};\n    if (codes.front()\
-    \ >= 256) return std::nullopt;\n    struct Entry { std::uint32_t parent; unsigned\
-    \ char tail, first; std::size_t length; };\n    std::vector<Entry> dict;\n   \
-    \ std::string out;\n    const auto emit = [&](std::uint32_t code) {\n        const\
-    \ auto len = code < 256 ? 1 : dict[code - 256].length;\n        if (len > max_output\
-    \ - out.size() || len > out.max_size() - out.size()) return false;\n        const\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/LzwCompression.hpp.html\n\
+    #line 11 \"daily/string/LzwCompression.hpp\"\n#include <unordered_map>\n#line\
+    \ 13 \"daily/string/LzwCompression.hpp\"\n\nnamespace eez::daily {\n\n// Codes\
+    \ are integers, not a GIF/TIFF bitstream. The dictionary stops growing at limit.\n\
+    inline std::vector<std::uint32_t> lzw_encode(std::string_view text, std::uint32_t\
+    \ limit = 65536) {\n    if (limit < 256) throw std::invalid_argument(\"LZW limit\
+    \ is below byte alphabet\");\n    std::vector<std::uint32_t> out;\n    if (text.empty())\
+    \ return out;\n    std::unordered_map<std::uint64_t, std::uint32_t> transitions;\n\
+    \    std::uint32_t code = static_cast<unsigned char>(text.front()), next = 256;\n\
+    \    for (std::size_t i = 1; i < text.size(); ++i) {\n        const auto c = static_cast<unsigned\
+    \ char>(text[i]);\n        const auto key = (std::uint64_t(code) << 8) | c;\n\
+    \        if (const auto it = transitions.find(key); it != transitions.end()) code\
+    \ = it->second;\n        else {\n            out.push_back(code);\n          \
+    \  if (next < limit) transitions.emplace(key, next++);\n            code = c;\n\
+    \        }\n    }\n    out.push_back(code);\n    return out;\n}\n\ninline std::optional<std::string>\
+    \ lzw_decode(std::span<const std::uint32_t> codes,\n    std::uint32_t limit =\
+    \ 65536, std::size_t max_output = std::numeric_limits<std::size_t>::max()) {\n\
+    \    if (limit < 256) throw std::invalid_argument(\"LZW limit is below byte alphabet\"\
+    );\n    if (codes.empty()) return std::string{};\n    if (codes.front() >= 256)\
+    \ return std::nullopt;\n    struct Entry { std::uint32_t parent; unsigned char\
+    \ tail, first; std::size_t length; };\n    std::vector<Entry> dict;\n    std::string\
+    \ out;\n    const auto emit = [&](std::uint32_t code) {\n        const auto len\
+    \ = code < 256 ? 1 : dict[code - 256].length;\n        if (len > max_output -\
+    \ out.size() || len > out.max_size() - out.size()) return false;\n        const\
     \ auto start = out.size();\n        out.resize(start + len);\n        auto at\
     \ = out.size();\n        while (code >= 256) {\n            const auto& node =\
     \ dict[code - 256];\n            out[--at] = static_cast<char>(node.tail);\n \
@@ -552,7 +553,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_arithmetic_and_cyclic.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_arithmetic_and_cyclic.cpp

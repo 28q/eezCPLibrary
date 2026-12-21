@@ -12,7 +12,7 @@ data:
   - icon: ':warning:'
     path: daily/data-structure/RangeModuloSum.hpp
     title: "\u533A\u9593\u5270\u4F59\u66F4\u65B0\u3068\u533A\u9593\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
@@ -27,14 +27,14 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/OfflineDynamicDistinctCount.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// T is an additive abelian group with identity T{}.\n\
-    template<class T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long\
-    \ long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node\
-    \ {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n  \
-    \  std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineDynamicDistinctCount.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
     \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
     \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
     \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
@@ -109,8 +109,8 @@ data:
     \            else {\n                const auto [l,r]=std::get<Query>(e);\n  \
     \              ans.push_back(bit.rectangle(l,r,-1,l));\n            }\n      \
     \  return ans;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/PersistentArray.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstdint>\n\
-    #include <memory>\n#include <optional>\n#line 8 \"daily/data-structure/PersistentArray.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentArray.hpp.html\n\
+    #include <cstdint>\n#include <memory>\n#include <optional>\n#line 8 \"daily/data-structure/PersistentArray.hpp\"\
     \n\nnamespace eez::daily {\n\n// Immutable array; copying a handle does not copy\
     \ elements.\ntemplate<class T>\nclass PersistentArray {\npublic:\n    using Index=std::uint64_t;\n\
     private:\n    struct Node;\n    using Ptr=std::shared_ptr<const Node>;\n    struct\
@@ -150,14 +150,15 @@ data:
     \ other,Emit emit) const {\n        check(l,r);\n        if (n_!=other.n_) throw\
     \ std::invalid_argument(\"PersistentArray length\");\n        if (l<r) diff(root_,other.root_,0,n_,l,r,emit);\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RangeModuloSum.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/data-structure/RangeModuloSum.hpp\"\
-    \n#include <concepts>\n#line 7 \"daily/data-structure/RangeModuloSum.hpp\"\n#include\
-    \ <limits>\n#line 10 \"daily/data-structure/RangeModuloSum.hpp\"\n#include <type_traits>\n\
-    #line 12 \"daily/data-structure/RangeModuloSum.hpp\"\n\nnamespace eez::daily {\n\
-    \n// Nonnegative unsigned cells and positive divisors. Sum is computed\n// in\
-    \ the chosen unsigned accumulator's modular arithmetic.\ntemplate<std::unsigned_integral\
-    \ UInt=std::uint64_t,std::unsigned_integral Sum=std::uint64_t>\nrequires (!std::same_as<UInt,bool>\
-    \ && !std::same_as<Sum,bool> &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModuloSum.hpp.html\n\
+    #line 4 \"daily/data-structure/RangeModuloSum.hpp\"\n#include <concepts>\n#line\
+    \ 7 \"daily/data-structure/RangeModuloSum.hpp\"\n#include <limits>\n#line 10 \"\
+    daily/data-structure/RangeModuloSum.hpp\"\n#include <type_traits>\n#line 12 \"\
+    daily/data-structure/RangeModuloSum.hpp\"\n\nnamespace eez::daily {\n\n// Nonnegative\
+    \ unsigned cells and positive divisors. Sum is computed\n// in the chosen unsigned\
+    \ accumulator's modular arithmetic.\ntemplate<std::unsigned_integral UInt=std::uint64_t,std::unsigned_integral\
+    \ Sum=std::uint64_t>\nrequires (!std::same_as<UInt,bool> && !std::same_as<Sum,bool>\
+    \ &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
     class RangeModuloSum {\n    struct Node { UInt max{}; Sum sum{}; };\n    std::size_t\
     \ n_,base_=1;\n    std::vector<Node> tree_;\n    void pull(std::size_t p) {\n\
     \        const auto& a=tree_[p*2]; const auto& b=tree_[p*2+1];\n        tree_[p]={std::max(a.max,b.max),static_cast<Sum>(a.sum+b.sum)};\n\
@@ -183,7 +184,7 @@ data:
     \   Sum result=0;\n        for (l+=base_,r+=base_;l<r;l/=2,r/=2) {\n         \
     \   if (l%2) result+=tree_[l++].sum;\n            if (r%2) result+=tree_[--r].sum;\n\
     \        }\n        return result;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 2 \"daily/data-structure/StaticRangeXorBasis.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/data-structure/StaticRangeXorBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeXorBasis.hpp.html\n\
     #include <array>\n#include <bit>\n#line 11 \"daily/data-structure/StaticRangeXorBasis.hpp\"\
     \n\nnamespace eez::daily {\n\n// Position-prioritized elimination; every suffix\
     \ of an indexed prefix\n// keeps a spanning basis by discarding pivots earlier\
@@ -378,7 +379,7 @@ data:
   isVerificationFile: false
   path: tests/daily_distinct_modulo_snapshots.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_distinct_modulo_snapshots.cpp

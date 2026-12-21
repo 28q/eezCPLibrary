@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RollbackLiChao.hpp
     title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D Li Chao \u6728 (RollbackLiChao)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/segment_add_get_min
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/segment_add_get_min
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/segment_add_get_min\"\n#line\
-    \ 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html\n\
     \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Lines over a fixed discrete domain. Ties prefer the smallest line ID.\n\
@@ -101,8 +101,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:42:09+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
 layout: document

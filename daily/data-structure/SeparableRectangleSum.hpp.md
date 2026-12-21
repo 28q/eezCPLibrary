@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
       \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
@@ -13,39 +13,40 @@ data:
     path: tests/separable_rectangle_sum.cpp
     title: tests/separable_rectangle_sum.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <array>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle\
-    \ { Coord left,bottom,right,top; };\ntemplate<class Coord,class T>\nstruct WeightedRectangle\
-    \ { HalfOpenRectangle<Coord> box; T weight; };\n\n// Sum over the intersection\
-    \ of every update and each query, measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)).\
-    \ T is a commutative ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T>\
-    \ separable_rectangle_sum(\n    std::span<const WeightedRectangle<Coord,T>> updates,\n\
-    \    std::span<const HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T\
-    \ zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right };\n\
-    \    struct Event { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
-    \    std::vector<Event> events;\n    std::vector<Coord> ys;\n    auto nonempty=[](const\
-    \ HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left || b.top<b.bottom)\n\
-    \            throw std::invalid_argument(\"inverted rectangle\");\n        return\
-    \ b.left<b.right && b.bottom<b.top;\n    };\n    for(std::size_t i=0;i<updates.size();++i)\
-    \ {\n        const auto& b=updates[i].box;\n        if(!nonempty(b)) continue;\n\
-    \        events.push_back({b.left,i,add_left});\n        events.push_back({b.right,i,add_right});\n\
-    \        ys.push_back(b.bottom); ys.push_back(b.top);\n    }\n    for(std::size_t\
-    \ i=0;i<queries.size();++i) {\n        const auto& b=queries[i];\n        if(!nonempty(b))\
-    \ continue;\n        events.push_back({b.left,i,query_left});\n        events.push_back({b.right,i,query_right});\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SeparableRectangleSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top; };\ntemplate<class\
+    \ Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord> box; T weight;\
+    \ };\n\n// Sum over the intersection of every update and each query, measured\
+    \ by\n// (F(right)-F(left)) * (G(top)-G(bottom)). T is a commutative ring.\ntemplate<class\
+    \ Coord,class T,class F,class G>\nstd::vector<T> separable_rectangle_sum(\n  \
+    \  std::span<const WeightedRectangle<Coord,T>> updates,\n    std::span<const HalfOpenRectangle<Coord>>\
+    \ queries,\n    F x_prefix,G y_prefix,T zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right\
+    \ };\n    struct Event { Coord x; std::size_t index; Kind kind; };\n    using\
+    \ Moments=std::array<T,4>;\n    std::vector<Event> events;\n    std::vector<Coord>\
+    \ ys;\n    auto nonempty=[](const HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left\
+    \ || b.top<b.bottom)\n            throw std::invalid_argument(\"inverted rectangle\"\
+    );\n        return b.left<b.right && b.bottom<b.top;\n    };\n    for(std::size_t\
+    \ i=0;i<updates.size();++i) {\n        const auto& b=updates[i].box;\n       \
+    \ if(!nonempty(b)) continue;\n        events.push_back({b.left,i,add_left});\n\
+    \        events.push_back({b.right,i,add_right});\n        ys.push_back(b.bottom);\
+    \ ys.push_back(b.top);\n    }\n    for(std::size_t i=0;i<queries.size();++i) {\n\
+    \        const auto& b=queries[i];\n        if(!nonempty(b)) continue;\n     \
+    \   events.push_back({b.left,i,query_left});\n        events.push_back({b.right,i,query_right});\n\
     \    }\n    std::sort(events.begin(),events.end(),[](const Event& a,const Event&\
     \ b) {\n        if(a.x<b.x) return true;\n        if(b.x<a.x) return false;\n\
     \        return a.kind<b.kind; // query uses only updates at strictly smaller\
@@ -68,8 +69,9 @@ data:
     \            const T w=e.kind==add_left ? item.weight : zero-item.weight;\n  \
     \          add(item.box.bottom,x,w);\n            add(item.box.top,x,zero-w);\n\
     \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <span>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SeparableRectangleSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top; };\ntemplate<class\
     \ Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord> box; T weight;\
@@ -118,8 +120,8 @@ data:
   - daily/data-structure/RegisteredRectangleAddSum.hpp
   - tests/separable_rectangle_sum.cpp
   - tests/daily_rank_inversion_rectangle.cpp
-  timestamp: '2026-12-16 00:00:40+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-rectangle-add-rectangle-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
@@ -174,5 +176,5 @@ T は加減乗算ができる可換環で、zero は加法単位元です。
 縦方向の Fenwick 木に 4 種の係数を足します。
 同じ横座標の問い合わせは加算より先に処理します。
 加算数 U と問い合わせ数 Q の合計を N として、
-$O(1+N\log(N+1))$ 時間・$O(1+N)$ 領域を使う。座標比較・環演算が定数時間の場合の値。
+$O(N\log N)$ 時間・$O(N)$ 領域を使う。$N\le1$ なら定数時間。座標比較・環演算が定数時間の場合の値。
 空の長方形は F・G を呼ばない。空でない加算・照会それぞれ一件につき F を2回、G を4回呼ぶ。各呼び出しの計算費用は上の時間に別途加える。C++20 で動作し、SIMD は不要です。

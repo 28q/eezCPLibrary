@@ -12,23 +12,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/EulerTourForest.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
-    \ <optional>\n#include <random>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Vertex-valued undirected\
-    \ forest; topology changes are independent of all query roots.\ntemplate<class\
-    \ T>\nclass EulerTourForest {\npublic:\n    struct Summary { int size; T sum;\
-    \ };\nprivate:\n    struct Node {\n        T value{},sum{},lazy{};\n        std::uint64_t\
-    \ priority = 0;\n        int left = 0,right = 0,parent = 0,tokens = 0,vertices\
-    \ = 0;\n        bool vertex = false,pending = false;\n    };\n    std::vector<Node>\
-    \ node{Node{}};\n    std::vector<int> free_markers;\n    std::map<std::pair<int,int>,std::pair<int,int>>\
-    \ edge;\n    int vertices;\n    std::uint64_t state;\n\n    static int checked(std::size_t\
-    \ n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max())/3)\n\
-    \            throw std::length_error(\"Euler tour forest too large\");\n     \
-    \   return static_cast<int>(n);\n    }\n    int id(int v) const {\n        if\
-    \ (v < 0 || v >= vertices) throw std::out_of_range(\"Euler tour forest vertex\"\
-    );\n        return v+1;\n    }\n    std::uint64_t random() {\n        auto z =\
-    \ (state += UINT64_C(0x9e3779b97f4a7c15));\n        z = (z^(z>>30))*UINT64_C(0xbf58476d1ce4e5b9);\n\
+  bundledCode: "#line 2 \"daily/tree/EulerTourForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/EulerTourForest.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <random>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Vertex-valued undirected forest; topology changes are independent of all\
+    \ query roots.\ntemplate<class T>\nclass EulerTourForest {\npublic:\n    struct\
+    \ Summary { int size; T sum; };\nprivate:\n    struct Node {\n        T value{},sum{},lazy{};\n\
+    \        std::uint64_t priority = 0;\n        int left = 0,right = 0,parent =\
+    \ 0,tokens = 0,vertices = 0;\n        bool vertex = false,pending = false;\n \
+    \   };\n    std::vector<Node> node{Node{}};\n    std::vector<int> free_markers;\n\
+    \    std::map<std::pair<int,int>,std::pair<int,int>> edge;\n    int vertices;\n\
+    \    std::uint64_t state;\n\n    static int checked(std::size_t n) {\n       \
+    \ if (n > static_cast<std::size_t>(std::numeric_limits<int>::max())/3)\n     \
+    \       throw std::length_error(\"Euler tour forest too large\");\n        return\
+    \ static_cast<int>(n);\n    }\n    int id(int v) const {\n        if (v < 0 ||\
+    \ v >= vertices) throw std::out_of_range(\"Euler tour forest vertex\");\n    \
+    \    return v+1;\n    }\n    std::uint64_t random() {\n        auto z = (state\
+    \ += UINT64_C(0x9e3779b97f4a7c15));\n        z = (z^(z>>30))*UINT64_C(0xbf58476d1ce4e5b9);\n\
     \        z = (z^(z>>27))*UINT64_C(0x94d049bb133111eb);\n        return z^(z>>31);\n\
     \    }\n    int new_node(bool v,const T& x) {\n        int i;\n        if (!v\
     \ && !free_markers.empty()) {\n            i = free_markers.back(); free_markers.pop_back();\n\
@@ -180,7 +181,7 @@ data:
   isVerificationFile: false
   path: tests/daily_euler_tour_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_euler_tour_forest.cpp

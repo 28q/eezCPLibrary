@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/OfflineLifetimes.hpp
     title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
       \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RollbackPotentialDSU.hpp
     title: "\u975E\u53EF\u63DB\u30DD\u30C6\u30F3\u30B7\u30E3\u30EB\u5236\u7D04\u306E\
       \u30ED\u30FC\u30EB\u30D0\u30C3\u30AF Union-Find (RollbackPotentialDSU)"
@@ -16,21 +16,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackPotentialDSU.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Constraints A_u = A_v * x in\
-    \ an arbitrary group, not necessarily abelian.\ntemplate<class T,class Op,class\
-    \ Inv,class Eq=std::equal_to<T>>\nclass RollbackPotentialDSU {\n    struct Change\
-    \ {\n        int winner, loser, parent_winner, parent_loser, bad_count;\n    \
-    \    bool bad_winner;\n    };\n    T id;\n    [[no_unique_address]] Op op;\n \
-    \   [[no_unique_address]] Inv inv;\n    [[no_unique_address]] Eq eq;\n    std::vector<int>\
-    \ parent;\n    std::vector<T> link;\n    std::vector<bool> bad;\n    std::vector<Change>\
-    \ history;\n    int bad_count=0;\n\n    static std::size_t valid_size(int n) {\n\
-    \        if (n<0) throw std::invalid_argument(\"negative DSU size\");\n      \
-    \  return std::size_t(n);\n    }\n    // link[v] = inverse(A_parent[v]) * A_v.\
-    \ Prepend while climbing.\n    std::pair<int,T> locate(int v) const {\n      \
-    \  T p=id;\n        while (parent.at(v)>=0) {\n            p=op(link[v],p);\n\
+  bundledCode: "#line 2 \"daily/data-structure/RollbackPotentialDSU.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackPotentialDSU.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Constraints\
+    \ A_u = A_v * x in an arbitrary group, not necessarily abelian.\ntemplate<class\
+    \ T,class Op,class Inv,class Eq=std::equal_to<T>>\nclass RollbackPotentialDSU\
+    \ {\n    struct Change {\n        int winner, loser, parent_winner, parent_loser,\
+    \ bad_count;\n        bool bad_winner;\n    };\n    T id;\n    [[no_unique_address]]\
+    \ Op op;\n    [[no_unique_address]] Inv inv;\n    [[no_unique_address]] Eq eq;\n\
+    \    std::vector<int> parent;\n    std::vector<T> link;\n    std::vector<bool>\
+    \ bad;\n    std::vector<Change> history;\n    int bad_count=0;\n\n    static std::size_t\
+    \ valid_size(int n) {\n        if (n<0) throw std::invalid_argument(\"negative\
+    \ DSU size\");\n        return std::size_t(n);\n    }\n    // link[v] = inverse(A_parent[v])\
+    \ * A_v. Prepend while climbing.\n    std::pair<int,T> locate(int v) const {\n\
+    \        T p=id;\n        while (parent.at(v)>=0) {\n            p=op(link[v],p);\n\
     \            v=parent[v];\n        }\n        return {v,std::move(p)};\n    }\n\
     \    void remember(int a,int b) {\n        history.push_back({a,b,parent[a],b<0?0:parent[b],bad_count,bad[a]});\n\
     \    }\n\npublic:\n    RollbackPotentialDSU(int n,T identity,Op multiply,Inv inverse,Eq\
@@ -59,7 +58,7 @@ data:
     \    std::optional<T> relation(int u,int v) const {\n        auto [ru,U]=locate(u);\n\
     \        auto [rv,V]=locate(v);\n        if (ru!=rv || bad[ru]) return std::nullopt;\n\
     \        return op(inv(V),U);\n    }\n};\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/algorithm/OfflineLifetimes.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/algorithm/OfflineLifetimes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html\n\
     \n#include <cassert>\n#line 6 \"daily/algorithm/OfflineLifetimes.hpp\"\n#include\
     \ <span>\n#line 8 \"daily/algorithm/OfflineLifetimes.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct Lifetime { int begin, end, id; };\n\n// At each time t, calls answer(t)\
@@ -172,7 +171,7 @@ data:
   isVerificationFile: false
   path: tests/rollback_potential_dsu.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:24:02+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rollback_potential_dsu.cpp

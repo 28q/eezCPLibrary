@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathOrderStatistics.hpp
     title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_kth_smallest
@@ -20,7 +20,8 @@ data:
     - https://judge.yosupo.jp/problem/range_kth_smallest
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_kth_smallest\"\n#line\
-    \ 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/tree/TreePathOrderStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -78,8 +79,8 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 5 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#include\
-    \ <limits>\n#line 12 \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily\
+    #line 6 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#include\
+    \ <limits>\n#line 13 \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics\
     \ {\n    using Size=std::size_t;\n    struct Unit { char operator()(char,char)\
     \ const { return 0; } };\n    using Lift=TreePathLift<char,Unit>;\n    struct\
@@ -154,8 +155,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
 layout: document

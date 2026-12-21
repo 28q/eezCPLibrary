@@ -11,18 +11,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/SpliceableRunSequence.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <atomic>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\n\
-    namespace eez::daily {\n\n// Mutable run-length sequence. One treap node per maximal\
-    \ run.\ntemplate<class T,class Equal=std::equal_to<T>>\nclass SpliceableRunSequence\
-    \ {\npublic:\n    using Index=std::uint64_t;\n    struct Run { Index l,r; T value;\
-    \ };\nprivate:\n    struct Best { Index pos=0,len=0; };\n    struct Node;\n  \
-    \  using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        T value;\n   \
-    \     Index len,total,priority,runs=1;\n        Best best;\n        Ptr left,right;\n\
-    \        Node(const T& x,Index n,Index p):value(x),len(n),total(n),priority(p),best{0,n}\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/SpliceableRunSequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SpliceableRunSequence.hpp
+  bundledCode: "#line 2 \"daily/data-structure/SpliceableRunSequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SpliceableRunSequence.hpp.html\n\
+    #include <algorithm>\n#include <atomic>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Mutable run-length sequence.\
+    \ One treap node per maximal run.\ntemplate<class T,class Equal=std::equal_to<T>>\n\
+    class SpliceableRunSequence {\npublic:\n    using Index=std::uint64_t;\n    struct\
+    \ Run { Index l,r; T value; };\nprivate:\n    struct Best { Index pos=0,len=0;\
+    \ };\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node\
+    \ {\n        T value;\n        Index len,total,priority,runs=1;\n        Best\
+    \ best;\n        Ptr left,right;\n        Node(const T& x,Index n,Index p):value(x),len(n),total(n),priority(p),best{0,n}\
     \ {}\n    };\n    [[no_unique_address]] Equal eq_;\n    Index state_;\n    Ptr\
     \ root_;\n    inline static std::atomic<Index> next_{0xbea4eae3ad13f321ULL};\n\
     \    static constexpr Index step=0x9e3779b97f4a7c15ULL;\n    static Index hash(Index\
@@ -110,8 +110,9 @@ data:
     \        return Run{q.pos,q.pos+q.len,at(q.pos)};\n    }\n    template<class Emit>\n\
     \    void visit_runs(Index l,Index r,Emit emit) const {\n        check(l,r);\n\
     \        if (l<r) visit(root_,0,l,r,emit);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <atomic>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SpliceableRunSequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/SpliceableRunSequence.hpp.html\n\
+    #include <algorithm>\n#include <atomic>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n\nnamespace eez::daily {\n\n// Mutable run-length sequence.\
     \ One treap node per maximal run.\ntemplate<class T,class Equal=std::equal_to<T>>\n\
@@ -212,7 +213,7 @@ data:
   path: daily/data-structure/SpliceableRunSequence.hpp
   requiredBy:
   - tests/daily_spliced_runs_and_thresholds.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/SpliceableRunSequence.hpp
@@ -240,8 +241,8 @@ title: "\u540C\u5024\u306E\u9023\u7D9A\u533A\u9593\u3092\u5727\u7E2E\u3059\u308B
 
 ## 計算量
 
-操作対象の列の連続区間数の合計を $R$ とする。領域 $O(R+1)$。
-長さ・区間数の照会は $O(1)$、切り貼り・照会・変更に必要な木操作は期待 $O(1+\log(R+1))$。
+操作対象の列の連続区間数の合計を $R$ とする。領域 $O(R)$。
+長さ・区間数の照会は $O(1)$、切り貼り・照会・変更に必要な木操作は期待 $O(\log(R+2))$。
 変更で捨てる区間の解放は個数に比例し、生成された区間数に対して償却できる。
-列挙は出力件数を $K$ として期待 $O(1+\log(R+1)+K)$。
-値の操作は定数時間とする。木が偏る場合は最悪 $O(R+1)$。
+列挙は出力件数を $K$ として期待 $O(\log(R+2)+K)$。
+値の操作は定数時間とする。木が偏る場合は最悪 $O(R)$。

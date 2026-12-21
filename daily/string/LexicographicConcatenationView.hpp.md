@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LexicographicConcatenationView.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass LexicographicConcatenationView\
+    - https://28q.github.io/eezCPLibrary/daily/string/LexicographicConcatenationView.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicConcatenationView.hpp
+  bundledCode: "#line 2 \"daily/string/LexicographicConcatenationView.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicConcatenationView.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass LexicographicConcatenationView\
     \ {\n    std::vector<std::string_view> words_;\n    std::vector<std::size_t> order_,\
     \ offsets_;\n    std::vector<std::pair<std::size_t, std::size_t>> groups_;\n\n\
     \    static int compare(std::string_view a, std::string_view b) {\n        if\
@@ -55,10 +55,11 @@ data:
     \ end = std::min(r, offsets_[i + 1]);\n            s.append(words_[order_[i]].substr(l\
     \ - offsets_[i], end - l));\n            l = end;\n        }\n        return s;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass LexicographicConcatenationView\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicConcatenationView.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LexicographicConcatenationView.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass LexicographicConcatenationView\
     \ {\n    std::vector<std::string_view> words_;\n    std::vector<std::size_t> order_,\
     \ offsets_;\n    std::vector<std::pair<std::size_t, std::size_t>> groups_;\n\n\
     \    static int compare(std::string_view a, std::string_view b) {\n        if\
@@ -102,7 +103,7 @@ data:
   path: daily/string/LexicographicConcatenationView.hpp
   requiredBy:
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LexicographicConcatenationView.hpp

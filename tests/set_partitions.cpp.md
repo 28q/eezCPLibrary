@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/convolution/SetPartitions.hpp
     title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
   _extendedRequiredBy: []
@@ -11,12 +11,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/convolution/SetPartitions.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::set_partitions {\nnamespace detail {\n\
-    using Size = std::size_t;\n\ntemplate<class T>\nint dimension(const std::vector<T>&\
-    \ f) {\n    static_assert(!std::is_same_v<T,bool>);\n    if (!std::has_single_bit(f.size()))\n\
+  bundledCode: "#line 2 \"fast/convolution/SetPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
+    \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
+    \ std::vector<T>& f) {\n    static_assert(!std::is_same_v<T,bool>);\n    if (!std::has_single_bit(f.size()))\n\
     \        throw std::invalid_argument(\"expected power-of-two table\");\n    return\
     \ int(std::bit_width(f.size()))-1;\n}\n\n// Subset convolution by one fixed highest-bit\
     \ slice, shared by the\n// different coefficient shifts at this level. Reversing\
@@ -183,7 +182,7 @@ data:
   isVerificationFile: false
   path: tests/set_partitions.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:23:23+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/set_partitions.cpp

@@ -6,27 +6,28 @@ data:
     path: tests/rank_one_matrix.cpp
     title: tests/rank_one_matrix.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/linear-algebra/RankOneMatrix.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n// Over a commutative field F. The\
-    \ characteristic may be two.\n// Invariants: L A R^T = diag(I_rank, 0), factor\
-    \ = 1 / (det L det R).\ntemplate<class F>\nclass RankOneMatrix {\n    static_assert(!std::is_same_v<F,\
-    \ bool>, \"use an exact field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
-    \    using Matrix = std::vector<Row>;\n\nprivate:\n    int n, r = 0;\n    Matrix\
-    \ L, R;\n    F factor = F(1);\n\n    static int checked(std::size_t z) {\n   \
-    \     if (z > std::size_t(std::numeric_limits<int>::max()))\n            throw\
-    \ std::length_error(\"matrix dimension too large\");\n        return static_cast<int>(z);\n\
-    \    }\n    void check(int i) const {\n        if (i < 0 || i >= n) throw std::out_of_range(\"\
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/RankOneMatrix.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/RankOneMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Over a commutative field F. The characteristic may be two.\n// Invariants:\
+    \ L A R^T = diag(I_rank, 0), factor = 1 / (det L det R).\ntemplate<class F>\n\
+    class RankOneMatrix {\n    static_assert(!std::is_same_v<F, bool>, \"use an exact\
+    \ field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n    using\
+    \ Matrix = std::vector<Row>;\n\nprivate:\n    int n, r = 0;\n    Matrix L, R;\n\
+    \    F factor = F(1);\n\n    static int checked(std::size_t z) {\n        if (z\
+    \ > std::size_t(std::numeric_limits<int>::max()))\n            throw std::length_error(\"\
+    matrix dimension too large\");\n        return static_cast<int>(z);\n    }\n \
+    \   void check(int i) const {\n        if (i < 0 || i >= n) throw std::out_of_range(\"\
     matrix index\");\n    }\n    void check(const Row& v) const {\n        if (v.size()\
     \ != std::size_t(n)) throw std::invalid_argument(\"matrix dimension mismatch\"\
     );\n    }\n    static void scale(Row& a, F c) {\n        for (auto& v : a) v =\
@@ -84,9 +85,10 @@ data:
     \        if (r != n) return std::nullopt;\n        F value(0);\n        for (int\
     \ t = 0; t < n; ++t) value = value+R[t][i]*L[t][j];\n        return value;\n \
     \   }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/RankOneMatrix.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n// Over a commutative field F. The characteristic may be two.\n// Invariants:\
     \ L A R^T = diag(I_rank, 0), factor = 1 / (det L det R).\ntemplate<class F>\n\
     class RankOneMatrix {\n    static_assert(!std::is_same_v<F, bool>, \"use an exact\
@@ -158,8 +160,8 @@ data:
   path: fast/linear-algebra/RankOneMatrix.hpp
   requiredBy:
   - tests/rank_one_matrix.cpp
-  timestamp: '2026-12-15 23:57:35+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-matrix-det-rank-one.test.cpp
 documentation_of: fast/linear-algebra/RankOneMatrix.hpp

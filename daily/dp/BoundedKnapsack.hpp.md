@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/BoundedKnapsack.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <deque>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct BoundedKnapsackItem { int weight,\
-    \ count; long long value; };\n\n// Maximum value for every upper-bound capacity,\
-    \ with an empty choice allowed.\ninline std::vector<long long> bounded_knapsack(const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/BoundedKnapsack.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BoundedKnapsack.hpp
+  bundledCode: "#line 2 \"daily/dp/BoundedKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/BoundedKnapsack.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <deque>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct BoundedKnapsackItem\
+    \ { int weight, count; long long value; };\n\n// Maximum value for every upper-bound\
+    \ capacity, with an empty choice allowed.\ninline std::vector<long long> bounded_knapsack(const\
     \ std::vector<BoundedKnapsackItem>& items, int capacity) {\n    if (capacity <\
     \ 0) throw std::invalid_argument(\"bounded knapsack capacity\");\n    std::vector<long\
     \ long> dp;\n    if (!std::in_range<std::size_t>(capacity) || static_cast<std::size_t>(capacity)\
@@ -37,18 +39,20 @@ data:
     \ q.pop_back();\n                q.emplace_back(t, dp[j]);\n                dp[j]\
     \ = evaluate(q.front());\n            }\n        }\n    }\n    for (auto& d :\
     \ dp) d += bonus;\n    return dp;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <deque>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct BoundedKnapsackItem { int weight, count; long long value; };\n\n//\
-    \ Maximum value for every upper-bound capacity, with an empty choice allowed.\n\
-    inline std::vector<long long> bounded_knapsack(const std::vector<BoundedKnapsackItem>&\
-    \ items, int capacity) {\n    if (capacity < 0) throw std::invalid_argument(\"\
-    bounded knapsack capacity\");\n    std::vector<long long> dp;\n    if (!std::in_range<std::size_t>(capacity)\
-    \ || static_cast<std::size_t>(capacity) >= dp.max_size())\n        throw std::length_error(\"\
-    bounded knapsack capacity\");\n    const auto c = static_cast<std::size_t>(capacity);\n\
-    \    dp.resize(c + 1);\n    long long bonus = 0;\n    for (auto [weight, count,\
-    \ value] : items) {\n        if (weight < 0 || count < 0) throw std::invalid_argument(\"\
-    bounded knapsack item\");\n        if (count == 0 || value <= 0 || weight > capacity)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BoundedKnapsack.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/BoundedKnapsack.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <deque>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct BoundedKnapsackItem\
+    \ { int weight, count; long long value; };\n\n// Maximum value for every upper-bound\
+    \ capacity, with an empty choice allowed.\ninline std::vector<long long> bounded_knapsack(const\
+    \ std::vector<BoundedKnapsackItem>& items, int capacity) {\n    if (capacity <\
+    \ 0) throw std::invalid_argument(\"bounded knapsack capacity\");\n    std::vector<long\
+    \ long> dp;\n    if (!std::in_range<std::size_t>(capacity) || static_cast<std::size_t>(capacity)\
+    \ >= dp.max_size())\n        throw std::length_error(\"bounded knapsack capacity\"\
+    );\n    const auto c = static_cast<std::size_t>(capacity);\n    dp.resize(c +\
+    \ 1);\n    long long bonus = 0;\n    for (auto [weight, count, value] : items)\
+    \ {\n        if (weight < 0 || count < 0) throw std::invalid_argument(\"bounded\
+    \ knapsack item\");\n        if (count == 0 || value <= 0 || weight > capacity)\
     \ continue;\n        if (weight == 0) {\n            bonus += value * count;\n\
     \            continue;\n        }\n        const auto w = static_cast<std::size_t>(weight);\n\
     \        const auto limit = static_cast<std::size_t>(std::min(count, capacity));\n\
@@ -67,7 +71,7 @@ data:
   path: daily/dp/BoundedKnapsack.hpp
   requiredBy:
   - tests/daily_dp_optimization.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/BoundedKnapsack.hpp

@@ -1,22 +1,22 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OrderedFoldMap.hpp
     title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D\
       \u533A\u9593\u7A4D\u30DE\u30C3\u30D7"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/point_set_range_composite
@@ -24,13 +24,14 @@ data:
     - https://judge.yosupo.jp/problem/point_set_range_composite
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/point_set_range_composite\"\
-    \n#line 2 \"daily/data-structure/OrderedFoldMap.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <functional>\n#include <memory>\n#include <optional>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\ntemplate<class Key,class T,class Op,class\
-    \ Less=std::less<Key>>\nclass OrderedFoldMap {\n    using S=std::size_t;\n   \
-    \ struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node{\n     \
-    \   Key key;\n        T value,fold;\n        std::uint64_t priority;\n       \
-    \ S size=1;\n        Ptr left,right;\n        Node(Key k,T v,std::uint64_t p):key(std::move(k)),value(std::move(v)),fold(value),priority(p){}\n\
+    \n#line 2 \"daily/data-structure/OrderedFoldMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OrderedFoldMap.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <memory>\n\
+    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Key,class T,class Op,class Less=std::less<Key>>\nclass OrderedFoldMap {\n  \
+    \  using S=std::size_t;\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
+    \    struct Node{\n        Key key;\n        T value,fold;\n        std::uint64_t\
+    \ priority;\n        S size=1;\n        Ptr left,right;\n        Node(Key k,T\
+    \ v,std::uint64_t p):key(std::move(k)),value(std::move(v)),fold(value),priority(p){}\n\
     \    };\n    Ptr root_;\n    T id_;\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]]\
     \ Less less_;\n    std::uint64_t seed_;\n\n    std::uint64_t priority(){\n   \
     \     auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n\
@@ -75,8 +76,9 @@ data:
     \            else if(!less_(p->key,hi))p=p->left.get();\n            else return\
     \ op_(from(p->left,lo),op_(p->value,before(p->right,hi)));\n        }\n      \
     \  return id_;\n    }\n    T all_fold() const {return fold(root_);}\n};\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#line 4 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\
+    \ namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
     \n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t\
     \ gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a, std::int64_t b)\
     \ {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
@@ -89,9 +91,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -148,8 +150,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
 layout: document

@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/CircleTangents.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleTangents.hpp
+  bundledCode: "#line 2 \"daily/geometry/CircleTangents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleTangents.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,8 +34,8 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/CircleTangents.hpp\"\
-    \n#include <cmath>\n#include <limits>\n#line 7 \"daily/geometry/CircleTangents.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/CircleTangents.hpp\"\
+    \n#include <cmath>\n#include <limits>\n#line 8 \"daily/geometry/CircleTangents.hpp\"\
     \n#include <utility>\n#include <vector>\n\nnamespace eez::daily::planar {\n\n\
     inline constexpr long double tangent_eps = 64 * std::numeric_limits<long double>::epsilon();\n\
     \nstruct CircleTangent {\n    Point first, second, normal;\n    bool external;\n\
@@ -63,44 +66,46 @@ data:
     \     tangent_detail::normals(d, len, r - t, eps, [&](Point n) {\n           \
     \ lines.push_back({a + r * n, b + t * n, n, external});\n        });\n    }\n\
     \    return {false, std::move(lines)};\n}\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily::planar {\n\ninline constexpr long double tangent_eps\
-    \ = 64 * std::numeric_limits<long double>::epsilon();\n\nstruct CircleTangent\
-    \ {\n    Point first, second, normal;\n    bool external;\n};\nstruct CommonTangents\
-    \ {\n    bool infinite;\n    std::vector<CircleTangent> lines;\n};\n\nnamespace\
-    \ tangent_detail {\ninline void validate(long double r, long double eps) {\n \
-    \   if (!std::isfinite(r) || r <= 0 || !std::isfinite(eps) || eps < 0 || eps >=\
-    \ 1)\n        throw std::invalid_argument(\"invalid tangent radius or epsilon\"\
-    );\n}\ntemplate<class Add>\nvoid normals(Point d, long double len, long double\
-    \ delta, long double eps, Add add) {\n    const auto gap = len - std::abs(delta),\
-    \ tol = eps * std::max(len, std::abs(delta));\n    if (gap < -tol) return;\n \
-    \   const auto u = d / len;\n    if (gap <= tol) { add(delta < 0 ? -u : u); return;\
-    \ }\n    const auto q = delta / len;\n    const auto h = std::sqrt((gap / len)\
-    \ * (1 + std::abs(q)));\n    const Point v{-u.imag(), u.real()};\n    add(q *\
-    \ u - h * v);\n    add(q * u + h * v);\n}\n} // namespace tangent_detail\n\ninline\
-    \ std::vector<Point> tangent_points(Point center, long double radius, Point source,\n\
-    \                                          long double eps = tangent_eps) {\n\
-    \    tangent_detail::validate(radius, eps);\n    const auto d = source - center;\n\
-    \    const auto len = std::abs(d);\n    std::vector<Point> points;\n    if (len\
-    \ != 0) tangent_detail::normals(d, len, radius, eps, [&](Point n) {\n        points.push_back(center\
-    \ + radius * n);\n    });\n    return points;\n}\n\n// Tangent line represented\
-    \ by the first contact and unit normal.\ninline CommonTangents common_tangents(Point\
-    \ a, long double r, Point b, long double s,\n                                \
-    \      long double eps = tangent_eps) {\n    tangent_detail::validate(r, eps);\n\
-    \    tangent_detail::validate(s, eps);\n    const auto d = b - a;\n    const auto\
-    \ len = std::abs(d);\n    if (len == 0) return {r == s, {}};\n    std::vector<CircleTangent>\
-    \ lines;\n    for (bool external : {true, false}) {\n        const auto t = external\
-    \ ? s : -s;\n        tangent_detail::normals(d, len, r - t, eps, [&](Point n)\
-    \ {\n            lines.push_back({a + r * n, b + t * n, n, external});\n     \
-    \   });\n    }\n    return {false, std::move(lines)};\n}\n\n} // namespace eez::daily::planar\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleTangents.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/CircleTangents.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily::planar {\n\ninline constexpr long double tangent_eps = 64 * std::numeric_limits<long\
+    \ double>::epsilon();\n\nstruct CircleTangent {\n    Point first, second, normal;\n\
+    \    bool external;\n};\nstruct CommonTangents {\n    bool infinite;\n    std::vector<CircleTangent>\
+    \ lines;\n};\n\nnamespace tangent_detail {\ninline void validate(long double r,\
+    \ long double eps) {\n    if (!std::isfinite(r) || r <= 0 || !std::isfinite(eps)\
+    \ || eps < 0 || eps >= 1)\n        throw std::invalid_argument(\"invalid tangent\
+    \ radius or epsilon\");\n}\ntemplate<class Add>\nvoid normals(Point d, long double\
+    \ len, long double delta, long double eps, Add add) {\n    const auto gap = len\
+    \ - std::abs(delta), tol = eps * std::max(len, std::abs(delta));\n    if (gap\
+    \ < -tol) return;\n    const auto u = d / len;\n    if (gap <= tol) { add(delta\
+    \ < 0 ? -u : u); return; }\n    const auto q = delta / len;\n    const auto h\
+    \ = std::sqrt((gap / len) * (1 + std::abs(q)));\n    const Point v{-u.imag(),\
+    \ u.real()};\n    add(q * u - h * v);\n    add(q * u + h * v);\n}\n} // namespace\
+    \ tangent_detail\n\ninline std::vector<Point> tangent_points(Point center, long\
+    \ double radius, Point source,\n                                          long\
+    \ double eps = tangent_eps) {\n    tangent_detail::validate(radius, eps);\n  \
+    \  const auto d = source - center;\n    const auto len = std::abs(d);\n    std::vector<Point>\
+    \ points;\n    if (len != 0) tangent_detail::normals(d, len, radius, eps, [&](Point\
+    \ n) {\n        points.push_back(center + radius * n);\n    });\n    return points;\n\
+    }\n\n// Tangent line represented by the first contact and unit normal.\ninline\
+    \ CommonTangents common_tangents(Point a, long double r, Point b, long double\
+    \ s,\n                                      long double eps = tangent_eps) {\n\
+    \    tangent_detail::validate(r, eps);\n    tangent_detail::validate(s, eps);\n\
+    \    const auto d = b - a;\n    const auto len = std::abs(d);\n    if (len ==\
+    \ 0) return {r == s, {}};\n    std::vector<CircleTangent> lines;\n    for (bool\
+    \ external : {true, false}) {\n        const auto t = external ? s : -s;\n   \
+    \     tangent_detail::normals(d, len, r - t, eps, [&](Point n) {\n           \
+    \ lines.push_back({a + r * n, b + t * n, n, external});\n        });\n    }\n\
+    \    return {false, std::move(lines)};\n}\n\n} // namespace eez::daily::planar\n"
   dependsOn:
   - daily/geometry/PlanarProjection.hpp
   isVerificationFile: false
   path: daily/geometry/CircleTangents.hpp
   requiredBy:
   - tests/daily_spatial_tools.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/CircleTangents.hpp

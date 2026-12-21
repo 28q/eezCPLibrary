@@ -5,7 +5,7 @@ data:
     path: daily/linear-algebra/PatersonStockmeyer.hpp
     title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
       \u4FA1"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   _extendedRequiredBy: []
@@ -15,19 +15,21 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/IntegerKthRoot.hpp\"\n\n#include <bit>\n#include\
-    \ <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\ninline constexpr\
-    \ std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n    if (!k) throw\
-    \ std::invalid_argument(\"zero root exponent\");\n    if (k == 1 || x <= 1) return\
-    \ x;\n    const unsigned bits = std::bit_width(x);\n    if (k >= bits) return\
-    \ 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t p = 1;\n\
-    \        for (unsigned j = 0; j < k; ++j) {\n            if (p > x / a) return\
-    \ false;\n            p *= a;\n        }\n        return true;\n    };\n    std::uint64_t\
-    \ lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n    while (hi - lo >\
-    \ 1) {\n        const auto m = lo + (hi - lo) / 2;\n        (fits(m) ? lo : hi)\
-    \ = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n#line 3 \"daily/linear-algebra/PatersonStockmeyer.hpp\"\
+  bundledCode: "#line 2 \"daily/linear-algebra/PatersonStockmeyer.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PatersonStockmeyer.hpp.html\n\
+    #line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#include <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\ninline constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned\
+    \ k) {\n    if (!k) throw std::invalid_argument(\"zero root exponent\");\n   \
+    \ if (k == 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n\
+    \    if (k >= bits) return 1;\n    auto fits = [x, k](std::uint64_t a) {\n   \
+    \     std::uint64_t p = 1;\n        for (unsigned j = 0; j < k; ++j) {\n     \
+    \       if (p > x / a) return false;\n            p *= a;\n        }\n       \
+    \ return true;\n    };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits\
+    \ - 1) / k + 1);\n    while (hi - lo > 1) {\n        const auto m = lo + (hi -\
+    \ lo) / 2;\n        (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  //\
+    \ namespace eez::daily\n#line 4 \"daily/linear-algebra/PatersonStockmeyer.hpp\"\
     \n#include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
-    #line 8 \"daily/linear-algebra/PatersonStockmeyer.hpp\"\n#include <utility>\n\
+    #line 9 \"daily/linear-algebra/PatersonStockmeyer.hpp\"\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Value is an associative algebra\
     \ element. Multiplication is ordered: left * right.\ntemplate<class Value,class\
     \ Multiply>\nclass PatersonStockmeyer {\n    std::size_t max_terms_,block_;\n\
@@ -131,7 +133,7 @@ data:
   isVerificationFile: false
   path: tests/daily_paterson_stockmeyer.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_paterson_stockmeyer.cpp

@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -32,11 +32,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/GridIndependentSets.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// True cells may be selected. Counts all sets without an orthogonal adjacency.\n\
-    template<class Count>\nCount grid_independent_sets(const std::vector<std::vector<bool>>&\
-    \ permitted,Count one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
+  bundledCode: "#line 2 \"daily/dp/GridIndependentSets.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/GridIndependentSets.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// True cells may be selected. Counts all sets without\
+    \ an orthogonal adjacency.\ntemplate<class Count>\nCount grid_independent_sets(const\
+    \ std::vector<std::vector<bool>>& permitted,Count one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
     \    for (const auto& row:permitted) if (row.size()!=w) throw std::invalid_argument(\"\
     ragged independent-set grid\");\n    if (!h || !w) return one;\n    const auto\
     \ width=std::min(h,w),height=std::max(h,w);\n    if (width>20) throw std::length_error(\"\
@@ -49,9 +49,12 @@ data:
     \            for (std::size_t s=0;s<size;++s)\n                if (s&bit) z[s]+=z[s^bit];\n\
     \        for (auto s:row_masks) dp[s]=((s&allowed)==s)?z[(size-1)^s]:Count{};\n\
     \    }\n    Count ans{};\n    for (auto s:row_masks) ans+=dp[s];\n    return ans;\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#line 4 \"daily/data-structure/SegmentTree.hpp\"\n#include <limits>\n\
-    #line 6 \"daily/data-structure/SegmentTree.hpp\"\n#include <utility>\n#line 8\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/MinSumOfSegmentMaxima.hpp.html\n\
+    #line 2 \"daily/data-structure/LazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#line 5 \"daily/data-structure/SegmentTree.hpp\"\n#include <limits>\n\
+    #line 7 \"daily/data-structure/SegmentTree.hpp\"\n#include <utility>\n#line 9\
     \ \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace\
     \ segment_tree_detail {\ninline std::size_t leaves(std::size_t n) {\n    constexpr\
     \ auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max() / 2);\n\
@@ -96,7 +99,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/LazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\
     \n#include <optional>\n\nnamespace eez::daily {\n\n// compose(newer, older) applies\
     \ older first, then newer.\ntemplate<class S, class F, class Op, class Mapping,\
     \ class Compose>\nclass LazySegmentTree {\n    using I = std::size_t;\n    I n_,\
@@ -162,9 +165,9 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 5 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\
-    \n#include <cstdint>\n#line 8 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\n#include\
-    \ <span>\n#line 12 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\n\nnamespace eez::daily\
+    }\n\n} // namespace eez::daily\n#line 6 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\
+    \n#include <cstdint>\n#line 9 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\n#include\
+    \ <span>\n#line 13 \"daily/dp/MinSumOfSegmentMaxima.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct SegmentMaximaPartition {\n    std::int64_t cost;\n    std::vector<std::size_t>\
     \ cuts;\n};\n\ninline std::optional<SegmentMaximaPartition> min_sum_of_segment_maxima(\n\
     \    std::span<const std::int64_t> a,std::size_t groups,\n    std::size_t min_length=1,std::size_t\
@@ -195,17 +198,18 @@ data:
     \ return std::nullopt;\n    SegmentMaximaPartition result{*old[n],{n}};\n    for\
     \ (auto t=groups,r=n;t--;) {\n        r=prev[t][r];\n        result.cuts.push_back(r);\n\
     \    }\n    std::reverse(result.cuts.begin(),result.cuts.end());\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 12 \"daily/optimization/IdenticalMachineMakespan.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct MachineMakespanResult {\n    std::uint64_t\
-    \ makespan;\n    std::vector<std::vector<std::size_t>> jobs;\n};\n\ninline std::optional<MachineMakespanResult>\
-    \ identical_machine_makespan(\n    std::span<const std::uint64_t> duration,std::size_t\
-    \ machines) {\n    using U=std::uint64_t;\n    const auto n=duration.size();\n\
-    \    if (!n) return MachineMakespanResult{0,{}};\n    if (!machines) return std::nullopt;\n\
-    \    machines=std::min(machines,n);\n    if (machines==n) {\n        MachineMakespanResult\
-    \ result{*std::max_element(duration.begin(),duration.end()),{}};\n        for\
-    \ (std::size_t i=0;i<n;++i) result.jobs.push_back({i});\n        return result;\n\
-    \    }\n    if (n>17) throw std::length_error(\"identical-machine subset DP size\"\
-    );\n    U total=0;\n    for(auto x:duration){\n        if(x>std::numeric_limits<U>::max()-total)throw\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/IdenticalMachineMakespan.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/IdenticalMachineMakespan.hpp.html\n\
+    #line 13 \"daily/optimization/IdenticalMachineMakespan.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct MachineMakespanResult {\n    std::uint64_t makespan;\n    std::vector<std::vector<std::size_t>>\
+    \ jobs;\n};\n\ninline std::optional<MachineMakespanResult> identical_machine_makespan(\n\
+    \    std::span<const std::uint64_t> duration,std::size_t machines) {\n    using\
+    \ U=std::uint64_t;\n    const auto n=duration.size();\n    if (!n) return MachineMakespanResult{0,{}};\n\
+    \    if (!machines) return std::nullopt;\n    machines=std::min(machines,n);\n\
+    \    if (machines==n) {\n        MachineMakespanResult result{*std::max_element(duration.begin(),duration.end()),{}};\n\
+    \        for (std::size_t i=0;i<n;++i) result.jobs.push_back({i});\n        return\
+    \ result;\n    }\n    if (n>17) throw std::length_error(\"identical-machine subset\
+    \ DP size\");\n    U total=0;\n    for(auto x:duration){\n        if(x>std::numeric_limits<U>::max()-total)throw\
     \ std::overflow_error(\"total task duration\");\n        total+=x;\n    }\n  \
     \  const auto size=std::size_t{1}<<n;\n    std::vector<U> load(size);\n    for\
     \ (std::size_t s=1;s<size;++s)\n        load[s]=load[s&(s-1)]+duration[std::countr_zero(s)];\n\
@@ -222,9 +226,11 @@ data:
     \    for (auto t=machines,s=size-1;t--;) {\n        const auto sub=choice[t][s];\n\
     \        s^=sub;\n        std::vector<std::size_t> group;\n        for (auto j=sub;j;j&=j-1)group.push_back(std::countr_zero(j));\n\
     \        result.jobs.push_back(std::move(group));\n    }\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 5 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\
-    \n#include <functional>\n#include <queue>\n#line 11 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct ParallelUnitJob { std::int64_t release,deadline;\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/ParallelUnitJobSchedule.hpp.html\n\
+    #line 6 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\n#include <functional>\n\
+    #include <queue>\n#line 12 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\n\
+    \nnamespace eez::daily {\n\nstruct ParallelUnitJob { std::int64_t release,deadline;\
     \ };\nstruct ScheduledUnitJob { std::size_t id,machine;std::int64_t start; };\n\
     \ninline std::vector<ScheduledUnitJob> parallel_unit_job_schedule(\n    std::span<const\
     \ ParallelUnitJob> jobs,std::size_t machines) {\n    using I=std::int64_t;\n \
@@ -380,7 +386,7 @@ data:
   isVerificationFile: false
   path: tests/daily_profiles_and_bounded_partitions.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_profiles_and_bounded_partitions.cpp

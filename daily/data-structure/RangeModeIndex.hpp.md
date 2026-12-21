@@ -6,23 +6,25 @@ data:
     path: tests/daily_range_collections.cpp
     title: tests/daily_range_collections.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RangeModeIndex.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass RangeModeIndex {\n\
-    \    using S = std::size_t;\n    Less less_;\n    S width_, blocks_;\n    std::vector<T>\
-    \ keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n    std::vector<std::vector<S>>\
-    \ positions_;\n\npublic:\n    struct Result { T value; S frequency; };\n\n   \
-    \ explicit RangeModeIndex(const std::vector<T>& a, Less less = {})\n        :\
-    \ less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModeIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeModeIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeModeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModeIndex.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ RangeModeIndex {\n    using S = std::size_t;\n    Less less_;\n    S width_,\
+    \ blocks_;\n    std::vector<T> keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n\
+    \    std::vector<std::vector<S>> positions_;\n\npublic:\n    struct Result { T\
+    \ value; S frequency; };\n\n    explicit RangeModeIndex(const std::vector<T>&\
+    \ a, Less less = {})\n        : less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
     \ double>(a.size())))),\n          blocks_(a.size() / width_), keys_(a), ids_(a.size()),\
     \ occurrence_(a.size()) {\n        std::stable_sort(keys_.begin(), keys_.end(),\
     \ less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\n     \
@@ -60,20 +62,22 @@ data:
     \            for (S i = r; i > hi * width_;) consider(--i, false);\n        }\
     \ else {\n            for (S i = l; i < r; ++i) consider(i, true);\n        }\n\
     \        return Result{keys_[best], count};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T, class Less =\
-    \ std::less<T>>\nclass RangeModeIndex {\n    using S = std::size_t;\n    Less\
-    \ less_;\n    S width_, blocks_;\n    std::vector<T> keys_;\n    std::vector<S>\
-    \ ids_, occurrence_, mode_;\n    std::vector<std::vector<S>> positions_;\n\npublic:\n\
-    \    struct Result { T value; S frequency; };\n\n    explicit RangeModeIndex(const\
-    \ std::vector<T>& a, Less less = {})\n        : less_(std::move(less)), width_(1\
-    \ + static_cast<S>(std::sqrt(static_cast<long double>(a.size())))),\n        \
-    \  blocks_(a.size() / width_), keys_(a), ids_(a.size()), occurrence_(a.size())\
-    \ {\n        std::stable_sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
-    \ keys_.end(),\n            [&](const T& a, const T& b) { return !less_(a, b)\
-    \ && !less_(b, a); }), keys_.end());\n        positions_.resize(keys_.size());\n\
-    \        for (S i = 0; i < a.size(); ++i) {\n            ids_[i] = static_cast<S>(std::lower_bound(keys_.begin(),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeModeIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModeIndex.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ RangeModeIndex {\n    using S = std::size_t;\n    Less less_;\n    S width_,\
+    \ blocks_;\n    std::vector<T> keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n\
+    \    std::vector<std::vector<S>> positions_;\n\npublic:\n    struct Result { T\
+    \ value; S frequency; };\n\n    explicit RangeModeIndex(const std::vector<T>&\
+    \ a, Less less = {})\n        : less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
+    \ double>(a.size())))),\n          blocks_(a.size() / width_), keys_(a), ids_(a.size()),\
+    \ occurrence_(a.size()) {\n        std::stable_sort(keys_.begin(), keys_.end(),\
+    \ less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\n     \
+    \       [&](const T& a, const T& b) { return !less_(a, b) && !less_(b, a); }),\
+    \ keys_.end());\n        positions_.resize(keys_.size());\n        for (S i =\
+    \ 0; i < a.size(); ++i) {\n            ids_[i] = static_cast<S>(std::lower_bound(keys_.begin(),\
     \ keys_.end(), a[i], less_) - keys_.begin());\n            occurrence_[i] = positions_[ids_[i]].size();\n\
     \            positions_[ids_[i]].push_back(i);\n        }\n        if (blocks_\
     \ && blocks_ > mode_.max_size() / blocks_) throw std::length_error(\"RangeModeIndex\"\
@@ -110,8 +114,8 @@ data:
   path: daily/data-structure/RangeModeIndex.hpp
   requiredBy:
   - tests/daily_range_collections.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-online-static-range-mode.test.cpp
 documentation_of: daily/data-structure/RangeModeIndex.hpp

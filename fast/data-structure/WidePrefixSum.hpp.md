@@ -9,20 +9,22 @@ data:
     path: tests/wide_prefix_sum.cpp
     title: tests/wide_prefix_sum.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
     title: verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/data-structure/WidePrefixSum.hpp\"\n#include <array>\n\
-    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <vector>\n\
-    #if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast {\n\
-    \n// Point addition and half-open range sums modulo 2^32/2^64.\n// Store each\
-    \ node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/WidePrefixSum.hpp
+  bundledCode: "#line 2 \"fast/data-structure/WidePrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace\
+    \ eez::fast {\n\n// Point addition and half-open range sums modulo 2^32/2^64.\n\
+    // Store each node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
     \ U = std::uint64_t>\nclass WidePrefixSum {\n    static_assert(std::is_same_v<U,\
     \ std::uint32_t> || std::is_same_v<U, std::uint64_t>);\n    static constexpr unsigned\
     \ B = 64 / sizeof(U);\n    static constexpr unsigned LOG = B == 8 ? 3 : 4;\n \
@@ -90,12 +92,14 @@ data:
     \        U left=0,right=0;\n        visit(levels, [&]<unsigned L>() {\n      \
     \      left+=get_level<L>(static_cast<unsigned>(l));\n            right+=get_level<L>(static_cast<unsigned>(r));\n\
     \        });\n        return right-left;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cassert>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <type_traits>\n#include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n\
-    #endif\n\nnamespace eez::fast {\n\n// Point addition and half-open range sums\
-    \ modulo 2^32/2^64.\n// Store each node's *exclusive* child prefixes in one aligned\
-    \ cache line.\ntemplate<class U = std::uint64_t>\nclass WidePrefixSum {\n    static_assert(std::is_same_v<U,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/WidePrefixSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace\
+    \ eez::fast {\n\n// Point addition and half-open range sums modulo 2^32/2^64.\n\
+    // Store each node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
+    \ U = std::uint64_t>\nclass WidePrefixSum {\n    static_assert(std::is_same_v<U,\
     \ std::uint32_t> || std::is_same_v<U, std::uint64_t>);\n    static constexpr unsigned\
     \ B = 64 / sizeof(U);\n    static constexpr unsigned LOG = B == 8 ? 3 : 4;\n \
     \   static constexpr int MAX_LEVELS = (31 + LOG - 1) / LOG;\n    struct alignas(64)\
@@ -168,8 +172,8 @@ data:
   requiredBy:
   - benchmarks/wide_prefix_sum.cpp
   - tests/wide_prefix_sum.cpp
-  timestamp: '2026-12-18 18:09:50+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-point-add-range-sum-wide.test.cpp
 documentation_of: fast/data-structure/WidePrefixSum.hpp

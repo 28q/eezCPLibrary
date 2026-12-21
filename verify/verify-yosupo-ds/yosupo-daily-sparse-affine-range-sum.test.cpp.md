@@ -1,22 +1,22 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SparseAffineRangeSum.hpp
     title: "\u5DE8\u5927\u306A\u914D\u5217\u3078\u306E\u533A\u9593\u30A2\u30D5\u30A3\
       \u30F3\u5199\u50CF\u3068\u533A\u9593\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_affine_range_sum_large_array
@@ -24,21 +24,21 @@ data:
     - https://judge.yosupo.jp/problem/range_affine_range_sum_large_array
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_affine_range_sum_large_array\"\
-    \n#line 2 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The implicit\
-    \ array starts with a single uniform value.\ntemplate<class T>\nclass SparseAffineRangeSum\
-    \ {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n    struct Affine\
-    \ {T a,b;};\n    using Tag=std::optional<Affine>;\n    struct Node {T sum,fill;Tag\
-    \ lazy;I left=0,right=0;};\n    U n_;\n    T initial_;\n    std::vector<Node>\
-    \ nodes_;\n\n    static Affine compose(const Affine& newer,const Affine& older){\n\
-    \        return {newer.a*older.a,newer.a*older.b+newer.b};\n    }\n    static\
-    \ Tag join(const Tag& newer,const Tag& older){\n        return newer&&older ?\
-    \ Tag(compose(*newer,*older)) : (newer?newer:older);\n    }\n    static T map(const\
-    \ Affine& f,const T& v,U len){return f.a*v+f.b*T(len);}\n    static T point(const\
-    \ Affine& f,const T& v){return f.a*v+f.b;}\n    I make(U len,const T& fill){\n\
-    \        if(nodes_.size()>std::numeric_limits<I>::max())throw std::length_error(\"\
-    SparseAffineRangeSum nodes\");\n        nodes_.push_back({fill*T(len),fill,std::nullopt});return\
+    \n#line 2 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseAffineRangeSum.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// The implicit array starts with a single uniform value.\ntemplate<class\
+    \ T>\nclass SparseAffineRangeSum {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
+    \    struct Affine {T a,b;};\n    using Tag=std::optional<Affine>;\n    struct\
+    \ Node {T sum,fill;Tag lazy;I left=0,right=0;};\n    U n_;\n    T initial_;\n\
+    \    std::vector<Node> nodes_;\n\n    static Affine compose(const Affine& newer,const\
+    \ Affine& older){\n        return {newer.a*older.a,newer.a*older.b+newer.b};\n\
+    \    }\n    static Tag join(const Tag& newer,const Tag& older){\n        return\
+    \ newer&&older ? Tag(compose(*newer,*older)) : (newer?newer:older);\n    }\n \
+    \   static T map(const Affine& f,const T& v,U len){return f.a*v+f.b*T(len);}\n\
+    \    static T point(const Affine& f,const T& v){return f.a*v+f.b;}\n    I make(U\
+    \ len,const T& fill){\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
+    \ std::length_error(\"SparseAffineRangeSum nodes\");\n        nodes_.push_back({fill*T(len),fill,std::nullopt});return\
     \ static_cast<I>(nodes_.size()-1);\n    }\n    void cover(I p,U len,const Affine&\
     \ f){\n        auto& a=nodes_[p];\n        a.sum=map(f,a.sum,len);\n        if(a.left||a.right)a.lazy=join(Tag(f),a.lazy);\n\
     \        else a.fill=point(f,a.fill);\n    }\n    void push(I p,U left,U right){\n\
@@ -63,8 +63,9 @@ data:
     \    }\n    T sum(U l,U r)const{\n        check(l,r);\n        return l==r?T{}:read(root_,0,n_,l,r,std::nullopt,initial_);\n\
     \    }\n    T get(U i)const{\n        if(i>=n_)throw std::out_of_range(\"SparseAffineRangeSum\
     \ point\");\n        return sum(i,i+1);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -76,9 +77,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -128,8 +129,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
 layout: document

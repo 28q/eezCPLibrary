@@ -10,20 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/IntervalGraphColoring.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct ColorInterval { std::int64_t left,right; };\nenum class IntervalOverlap\
-    \ { HalfOpen, Closed };\nstruct IntervalGraphColoring {\n    std::size_t color_count;\n\
-    \    std::vector<std::size_t> color,clique;\n    std::optional<std::int64_t> overlap_point;\n\
-    };\n\n// Half-open empty intervals are isolated graph vertices.\ninline IntervalGraphColoring\
-    \ color_interval_graph(std::span<const ColorInterval> intervals,\n    IntervalOverlap\
-    \ mode=IntervalOverlap::HalfOpen) {\n    using Id=std::size_t;\n    using I=std::int64_t;\n\
-    \    using Room=std::pair<I,Id>;\n    for(auto [l,r]:intervals) if(r<l) throw\
-    \ std::invalid_argument(\"reversed color interval\");\n    const bool closed=mode==IntervalOverlap::Closed;\n\
-    \    std::vector<Id> order(intervals.size());std::iota(order.begin(),order.end(),Id{0});\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/IntervalGraphColoring.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IntervalGraphColoring.hpp
+  bundledCode: "#line 2 \"daily/graph/IntervalGraphColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IntervalGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <numeric>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\nstruct ColorInterval { std::int64_t left,right; };\nenum class\
+    \ IntervalOverlap { HalfOpen, Closed };\nstruct IntervalGraphColoring {\n    std::size_t\
+    \ color_count;\n    std::vector<std::size_t> color,clique;\n    std::optional<std::int64_t>\
+    \ overlap_point;\n};\n\n// Half-open empty intervals are isolated graph vertices.\n\
+    inline IntervalGraphColoring color_interval_graph(std::span<const ColorInterval>\
+    \ intervals,\n    IntervalOverlap mode=IntervalOverlap::HalfOpen) {\n    using\
+    \ Id=std::size_t;\n    using I=std::int64_t;\n    using Room=std::pair<I,Id>;\n\
+    \    for(auto [l,r]:intervals) if(r<l) throw std::invalid_argument(\"reversed\
+    \ color interval\");\n    const bool closed=mode==IntervalOverlap::Closed;\n \
+    \   std::vector<Id> order(intervals.size());std::iota(order.begin(),order.end(),Id{0});\n\
     \    std::sort(order.begin(),order.end(),[&](Id i,Id j) {\n        const auto\
     \ [li,ri]=intervals[i];const auto [lj,rj]=intervals[j];\n        return std::tuple{li,ri,i}<std::tuple{lj,rj,j};\n\
     \    });\n    std::priority_queue<Room,std::vector<Room>,std::greater<Room>> occupied;\n\
@@ -40,16 +43,18 @@ data:
     \            if(l<=t && (closed?t<=r:t<r)) ans.clique.push_back(i);\n        }\n\
     \    } else if(!intervals.empty()) {\n        ans.color_count=1;\n        ans.clique.push_back(0);\n\
     \    }\n    return ans;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct ColorInterval { std::int64_t\
-    \ left,right; };\nenum class IntervalOverlap { HalfOpen, Closed };\nstruct IntervalGraphColoring\
-    \ {\n    std::size_t color_count;\n    std::vector<std::size_t> color,clique;\n\
-    \    std::optional<std::int64_t> overlap_point;\n};\n\n// Half-open empty intervals\
-    \ are isolated graph vertices.\ninline IntervalGraphColoring color_interval_graph(std::span<const\
-    \ ColorInterval> intervals,\n    IntervalOverlap mode=IntervalOverlap::HalfOpen)\
-    \ {\n    using Id=std::size_t;\n    using I=std::int64_t;\n    using Room=std::pair<I,Id>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IntervalGraphColoring.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IntervalGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <numeric>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\nstruct ColorInterval { std::int64_t left,right; };\nenum class\
+    \ IntervalOverlap { HalfOpen, Closed };\nstruct IntervalGraphColoring {\n    std::size_t\
+    \ color_count;\n    std::vector<std::size_t> color,clique;\n    std::optional<std::int64_t>\
+    \ overlap_point;\n};\n\n// Half-open empty intervals are isolated graph vertices.\n\
+    inline IntervalGraphColoring color_interval_graph(std::span<const ColorInterval>\
+    \ intervals,\n    IntervalOverlap mode=IntervalOverlap::HalfOpen) {\n    using\
+    \ Id=std::size_t;\n    using I=std::int64_t;\n    using Room=std::pair<I,Id>;\n\
     \    for(auto [l,r]:intervals) if(r<l) throw std::invalid_argument(\"reversed\
     \ color interval\");\n    const bool closed=mode==IntervalOverlap::Closed;\n \
     \   std::vector<Id> order(intervals.size());std::iota(order.begin(),order.end(),Id{0});\n\
@@ -74,7 +79,7 @@ data:
   path: daily/graph/IntervalGraphColoring.hpp
   requiredBy:
   - tests/daily_interval_graph_coloring.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/IntervalGraphColoring.hpp

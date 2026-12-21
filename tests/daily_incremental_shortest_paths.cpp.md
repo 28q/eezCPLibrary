@@ -12,15 +12,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalShortestPaths.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalShortestArc\
-    \ { int from,to; std::uint64_t weight; };\nstruct IncrementalShortestMetric {\
-    \ std::uint64_t distance; int hops; };\nstruct IncrementalShortestWalk {\n   \
-    \ IncrementalShortestMetric metric;\n    std::vector<std::size_t> edge_ids;\n\
-    };\n\nclass IncrementalShortestPaths {\n    using W = std::uint64_t;\n    using\
-    \ Id = std::size_t;\n    struct Entry { W distance = 0; Id edge = 0; int hops\
-    \ = -1,next = -1; };\n    static constexpr W max = std::numeric_limits<W>::max();\n\
+  bundledCode: "#line 2 \"daily/graph/IncrementalShortestPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalShortestPaths.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct IncrementalShortestArc { int from,to; std::uint64_t weight; };\n\
+    struct IncrementalShortestMetric { std::uint64_t distance; int hops; };\nstruct\
+    \ IncrementalShortestWalk {\n    IncrementalShortestMetric metric;\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass IncrementalShortestPaths {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    struct Entry { W distance = 0; Id edge = 0;\
+    \ int hops = -1,next = -1; };\n    static constexpr W max = std::numeric_limits<W>::max();\n\
     \    int n;\n    Id next_id = 0;\n    std::vector<Entry> d, column, row;\n\n \
     \   void check(int v) const {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
     incremental shortest path vertex\");\n    }\n    Entry& at(int u,int v) { return\
@@ -137,7 +137,7 @@ data:
   isVerificationFile: false
   path: tests/daily_incremental_shortest_paths.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_incremental_shortest_paths.cpp

@@ -18,20 +18,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class NeighborSide { left,\
-    \ right };\nenum class NeighborOrder { strict, or_equal };\n\n// Missing neighbors\
-    \ use a.size(). better selects smaller or larger elements.\ntemplate<class Seq,\
-    \ class Better = std::less<>>\nstd::vector<std::size_t> nearest_better(const Seq&\
-    \ a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict, Better\
-    \ better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t> ans(n,n),\
-    \ st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side == NeighborSide::left\
-    \ ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict ?\
-    \ !better(a[st.back()],a[i])\n                                               \
-    \              : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MonotoneNeighbors.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class NeighborSide { left, right };\nenum class NeighborOrder { strict,\
+    \ or_equal };\n\n// Missing neighbors use a.size(). better selects smaller or\
+    \ larger elements.\ntemplate<class Seq, class Better = std::less<>>\nstd::vector<std::size_t>\
+    \ nearest_better(const Seq& a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict,\
+    \ Better better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t>\
+    \ ans(n,n), st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side\
+    \ == NeighborSide::left ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict\
+    \ ? !better(a[st.back()],a[i])\n                                             \
+    \                : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
     \ ans[i]=st.back();\n        st.push_back(i);\n    }\n    return ans;\n}\n\nstruct\
     \ HistogramRectangle {\n    std::size_t left=0, right=0;  // half-open [left,right)\n\
     \    std::uint64_t height=0, area=0;\n};\ntemplate<class Seq>\nHistogramRectangle\
@@ -48,9 +48,10 @@ data:
     \ (!st.empty() && h[st.back()]>=h[i]) flush(i);\n        st.push_back(i);\n  \
     \  }\n    while (!st.empty()) flush(h.size());\n    return ans;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MonotoneNeighbors.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nenum class NeighborSide { left, right };\nenum class NeighborOrder { strict,\
     \ or_equal };\n\n// Missing neighbors use a.size(). better selects smaller or\
     \ larger elements.\ntemplate<class Seq, class Better = std::less<>>\nstd::vector<std::size_t>\
@@ -83,7 +84,7 @@ data:
   - daily/geometry/BinaryGridRectangles.hpp
   - tests/daily_sequence.cpp
   - tests/daily_grid_and_lattice.cpp
-  timestamp: '2026-12-18 18:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneNeighbors.hpp

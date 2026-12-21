@@ -11,13 +11,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OfflineIntervalScheduling.hpp
   bundledCode: "#line 2 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n\n// Record edits in chronological\
-    \ order, then solve all snapshots together.\n// O(Q log^2 Q) total time, O(Q)\
-    \ space. No endpoint compression by the caller.\nclass OfflineIntervalScheduling\
+    \ https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Record edits\
+    \ in chronological order, then solve all snapshots together.\n// O(Q log^2 Q)\
+    \ total time, O(Q) space. No endpoint compression by the caller.\nclass OfflineIntervalScheduling\
     \ {\n    struct Job { long long l, r; int first, past; };\n    std::vector<Job>\
     \ jobs;\n    int edits = 0;\n    static constexpr int live = std::numeric_limits<int>::max();\n\
     \n    // Implicit splay storing the projection of the parent's candidate list.\n\
@@ -99,11 +100,12 @@ data:
     \            all.push_back({i, p});\n            ends.push_back(jobs[i].r);\n\
     \        }\n        std::vector<int> ans(edits);\n        divide(0, edits, all,\
     \ ans);\n        return ans;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Record edits in\
-    \ chronological order, then solve all snapshots together.\n// O(Q log^2 Q) total\
-    \ time, O(Q) space. No endpoint compression by the caller.\nclass OfflineIntervalScheduling\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OfflineIntervalScheduling.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Record edits\
+    \ in chronological order, then solve all snapshots together.\n// O(Q log^2 Q)\
+    \ total time, O(Q) space. No endpoint compression by the caller.\nclass OfflineIntervalScheduling\
     \ {\n    struct Job { long long l, r; int first, past; };\n    std::vector<Job>\
     \ jobs;\n    int edits = 0;\n    static constexpr int live = std::numeric_limits<int>::max();\n\
     \n    // Implicit splay storing the projection of the parent's candidate list.\n\
@@ -190,7 +192,7 @@ data:
   path: fast/data-structure/OfflineIntervalScheduling.hpp
   requiredBy:
   - tests/interval_scheduling.cpp
-  timestamp: '2026-12-21 14:26:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/OfflineIntervalScheduling.hpp

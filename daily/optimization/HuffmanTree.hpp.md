@@ -10,21 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/HuffmanTree.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <queue>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct HuffmanTree {\n    static constexpr auto none = std::numeric_limits<std::size_t>::max();\n\
-    \    struct Node { std::uint64_t weight; std::size_t left = none, right = none;\
-    \ };\n    std::vector<Node> nodes;\n    std::vector<std::size_t> length;\n   \
-    \ std::size_t root = none;\n    std::uint64_t cost = 0;\n};\n\n// Leaf i is the\
-    \ i-th symbol. Internal nodes are appended in merge order.\ninline HuffmanTree\
-    \ huffman_tree(const std::vector<std::uint64_t>& weights) {\n    HuffmanTree out;\n\
-    \    using Entry = std::pair<std::uint64_t, std::size_t>;\n    std::vector<Entry>\
-    \ leaves;\n    leaves.reserve(weights.size());\n    if (weights.size() > (out.nodes.max_size()\
-    \ + 1) / 2)\n        throw std::length_error(\"Huffman tree too large\");\n  \
-    \  if (!weights.empty()) out.nodes.reserve(weights.size() * 2 - 1);\n    for (std::size_t\
-    \ i = 0; i < weights.size(); ++i) {\n        leaves.emplace_back(weights[i],i);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/HuffmanTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/HuffmanTree.hpp
+  bundledCode: "#line 2 \"daily/optimization/HuffmanTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/HuffmanTree.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct HuffmanTree {\n    static constexpr auto none\
+    \ = std::numeric_limits<std::size_t>::max();\n    struct Node { std::uint64_t\
+    \ weight; std::size_t left = none, right = none; };\n    std::vector<Node> nodes;\n\
+    \    std::vector<std::size_t> length;\n    std::size_t root = none;\n    std::uint64_t\
+    \ cost = 0;\n};\n\n// Leaf i is the i-th symbol. Internal nodes are appended in\
+    \ merge order.\ninline HuffmanTree huffman_tree(const std::vector<std::uint64_t>&\
+    \ weights) {\n    HuffmanTree out;\n    using Entry = std::pair<std::uint64_t,\
+    \ std::size_t>;\n    std::vector<Entry> leaves;\n    leaves.reserve(weights.size());\n\
+    \    if (weights.size() > (out.nodes.max_size() + 1) / 2)\n        throw std::length_error(\"\
+    Huffman tree too large\");\n    if (!weights.empty()) out.nodes.reserve(weights.size()\
+    \ * 2 - 1);\n    for (std::size_t i = 0; i < weights.size(); ++i) {\n        leaves.emplace_back(weights[i],i);\n\
     \        out.nodes.push_back({weights[i]});\n    }\n    std::priority_queue<Entry,\
     \ std::vector<Entry>, std::greater<>> queue(std::greater<>{}, std::move(leaves));\n\
     \    constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n    while\
@@ -38,14 +40,16 @@ data:
     \ {\n        auto node = out.nodes[i];\n        depth[node.left] = depth[node.right]\
     \ = depth[i] + 1;\n    }\n    out.length.assign(depth.begin(), depth.begin() +\
     \ weights.size());\n    return out;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct HuffmanTree {\n    static\
-    \ constexpr auto none = std::numeric_limits<std::size_t>::max();\n    struct Node\
-    \ { std::uint64_t weight; std::size_t left = none, right = none; };\n    std::vector<Node>\
-    \ nodes;\n    std::vector<std::size_t> length;\n    std::size_t root = none;\n\
-    \    std::uint64_t cost = 0;\n};\n\n// Leaf i is the i-th symbol. Internal nodes\
-    \ are appended in merge order.\ninline HuffmanTree huffman_tree(const std::vector<std::uint64_t>&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/HuffmanTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/HuffmanTree.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct HuffmanTree {\n    static constexpr auto none\
+    \ = std::numeric_limits<std::size_t>::max();\n    struct Node { std::uint64_t\
+    \ weight; std::size_t left = none, right = none; };\n    std::vector<Node> nodes;\n\
+    \    std::vector<std::size_t> length;\n    std::size_t root = none;\n    std::uint64_t\
+    \ cost = 0;\n};\n\n// Leaf i is the i-th symbol. Internal nodes are appended in\
+    \ merge order.\ninline HuffmanTree huffman_tree(const std::vector<std::uint64_t>&\
     \ weights) {\n    HuffmanTree out;\n    using Entry = std::pair<std::uint64_t,\
     \ std::size_t>;\n    std::vector<Entry> leaves;\n    leaves.reserve(weights.size());\n\
     \    if (weights.size() > (out.nodes.max_size() + 1) / 2)\n        throw std::length_error(\"\
@@ -69,7 +73,7 @@ data:
   path: daily/optimization/HuffmanTree.hpp
   requiredBy:
   - tests/daily_greedy_optimization.cpp
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/HuffmanTree.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/Hessenberg.hpp
     title: "\u4E0A\u30D8\u30C3\u30BB\u30F3\u30D9\u30EB\u30B0\u76F8\u4F3C\u5909\u63DB\
       \u3068\u7279\u6027\u591A\u9805\u5F0F"
@@ -12,13 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/Hessenberg.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct HessenbergForm\
-    \ {\n    std::vector<T> matrix;               // Row-major H.\n    std::optional<std::vector<T>>\
-    \ basis;  // Row-major P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline\
-    \ void validate(std::size_t n, std::size_t count) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()\
+  bundledCode: "#line 2 \"daily/linear-algebra/Hessenberg.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/Hessenberg.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct HessenbergForm {\n    std::vector<T> matrix;\
+    \               // Row-major H.\n    std::optional<std::vector<T>> basis;  //\
+    \ Row-major P; A*P = P*H.\n};\n\nnamespace hessenberg_detail {\ninline void validate(std::size_t\
+    \ n, std::size_t count) {\n    if ((n && n > std::numeric_limits<std::size_t>::max()\
     \ / n) || n * n != count)\n        throw std::invalid_argument(\"Hessenberg input\
     \ must be square and row-major\");\n}\n} // namespace hessenberg_detail\n\ntemplate<class\
     \ T, class Inverse>\nHessenbergForm<T> upper_hessenberg(std::size_t n, std::span<const\
@@ -181,7 +181,7 @@ data:
   isVerificationFile: false
   path: tests/hessenberg.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:35:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/hessenberg.cpp

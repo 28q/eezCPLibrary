@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -16,7 +16,7 @@ data:
     path: daily/geometry/Geometry3D.hpp
     title: "3\u6B21\u5143\u306E\u5916\u7A4D\u30FB\u4F53\u7A4D\u3068\u5E73\u9762\u306E\
       \u4EA4\u5DEE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -42,19 +42,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/CircleIntersection.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <limits>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\nstruct RealPoint { long double x, y; };\nstruct Circle\
-    \ { RealPoint center; long double radius; };\nenum class IntersectionCount { none,\
-    \ one, two, coincident };\nstruct CircleIntersection {\n    IntersectionCount\
-    \ count;\n    std::array<RealPoint, 2> points{};\n};\n\nnamespace circle_intersection_detail\
-    \ {\ninline CircleIntersection chord(RealPoint p, RealPoint normal, long double\
-    \ half, bool tangent) {\n    if (tangent) return {IntersectionCount::one, {p,\
-    \ p}};\n    return {IntersectionCount::two, {{{p.x - half * normal.x, p.y - half\
-    \ * normal.y},\n                                      {p.x + half * normal.x,\
-    \ p.y + half * normal.y}}}};\n}\ninline void validate(Circle c, long double eps)\
-    \ {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps) ||\
-    \ eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
+  bundledCode: "#line 2 \"daily/geometry/DiskUnionMeasure.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/DiskUnionMeasure.hpp.html\n\
+    #line 2 \"daily/geometry/CircleIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint { long double\
+    \ x, y; };\nstruct Circle { RealPoint center; long double radius; };\nenum class\
+    \ IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
+    \ {\n    IntersectionCount count;\n    std::array<RealPoint, 2> points{};\n};\n\
+    \nnamespace circle_intersection_detail {\ninline CircleIntersection chord(RealPoint\
+    \ p, RealPoint normal, long double half, bool tangent) {\n    if (tangent) return\
+    \ {IntersectionCount::one, {p, p}};\n    return {IntersectionCount::two, {{{p.x\
+    \ - half * normal.x, p.y - half * normal.y},\n                               \
+    \       {p.x + half * normal.x, p.y + half * normal.y}}}};\n}\ninline void validate(Circle\
+    \ c, long double eps) {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps)\
+    \ || eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
     );\n}\n}\n\ninline constexpr long double circle_intersection_epsilon =\n    64\
     \ * std::numeric_limits<long double>::epsilon();\n\n// Intersection with the infinite\
     \ line through distinct points a and b.\ninline CircleIntersection intersect_circle_line(Circle\
@@ -84,7 +85,8 @@ data:
     \    auto half = tangent ? 0 : std::sqrt((outer * (sum + d)) * ((inner / d) *\
     \ ((d + diff) / d))) / 2;\n    return chord(mid, {-v.y, v.x}, half, tangent);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#line 6 \"daily/data-structure/UnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#line 7 \"daily/data-structure/UnionFind.hpp\"\
     \n#include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
@@ -107,8 +109,8 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 9 \"daily/geometry/DiskUnionMeasure.hpp\"\
-    \n#include <numbers>\n#include <span>\n#line 14 \"daily/geometry/DiskUnionMeasure.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 10 \"daily/geometry/DiskUnionMeasure.hpp\"\
+    \n#include <numbers>\n#include <span>\n#line 15 \"daily/geometry/DiskUnionMeasure.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct DiskUnionMeasure {long double area,perimeter;};\n\
     \ninline DiskUnionMeasure disk_union_measure(std::span<const Circle> circles){\n\
     \    constexpr auto pi=std::numbers::pi_v<long double>;\n    constexpr auto full=2*pi;\n\
@@ -143,44 +145,47 @@ data:
     \        };\n        std::sort(covered.begin(),covered.end());\n        long double\
     \ end=0;\n        for(auto [l,h]:covered){add_arc(end,l);end=std::max(end,h);}\n\
     \        add_arc(end,full);\n    }\n    return {std::max(0.L,area),perimeter};\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint\
-    \ {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&, const\
-    \ IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint\
-    \ b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x\
-    \ - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint c) {\n\
-    \    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool\
-    \ on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b, p)\
-    \ == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
-    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
-    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
-    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
-    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
-    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
-    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
-    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
-    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
-    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
-    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
-    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 9 \"daily/geometry/SimplePolygon.hpp\"\n\n\
-    namespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
-    \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
-    \ ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b\
-    \ = p[i];\n        const auto v = a.x * b.y - a.y * b.x;\n        if ((v > 0 &&\
-    \ sum > std::numeric_limits<std::int64_t>::max() - v) ||\n            (v < 0 &&\
-    \ sum < std::numeric_limits<std::int64_t>::min() - v))\n            throw std::overflow_error(\"\
-    polygon signed area prefix overflows\");\n        sum += v;\n    }\n    return\
-    \ sum;\n}\n\nenum class PolygonLocation { outside, boundary, inside };\ninline\
-    \ PolygonLocation polygon_location(std::span<const IntPoint> p, IntPoint q) {\n\
-    \    bool inside = false;\n    for (std::size_t i = 0, j = p.empty() ? 0 : p.size()\
-    \ - 1; i < p.size(); j = i++) {\n        auto a = p[j], b = p[i];\n        if\
-    \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
-    \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
-    \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 7 \"daily/geometry/PolygonVisibilityPath.hpp\"\
-    \n#include <optional>\n#line 11 \"daily/geometry/PolygonVisibilityPath.hpp\"\n\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/PolygonVisibilityPath.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonVisibilityPath.hpp.html\n\
+    #line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
+    #line 10 \"daily/geometry/SimplePolygon.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \ std::int64_t signed_area_twice(std::span<const IntPoint> p) {\n    std::int64_t\
+    \ sum = 0;\n    for (std::size_t i = 0, j = p.empty() ? 0 : p.size() - 1; i <\
+    \ p.size(); j = i++) {\n        const auto a = p[j], b = p[i];\n        const\
+    \ auto v = a.x * b.y - a.y * b.x;\n        if ((v > 0 && sum > std::numeric_limits<std::int64_t>::max()\
+    \ - v) ||\n            (v < 0 && sum < std::numeric_limits<std::int64_t>::min()\
+    \ - v))\n            throw std::overflow_error(\"polygon signed area prefix overflows\"\
+    );\n        sum += v;\n    }\n    return sum;\n}\n\nenum class PolygonLocation\
+    \ { outside, boundary, inside };\ninline PolygonLocation polygon_location(std::span<const\
+    \ IntPoint> p, IntPoint q) {\n    bool inside = false;\n    for (std::size_t i\
+    \ = 0, j = p.empty() ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        auto\
+    \ a = p[j], b = p[i];\n        if (on_segment(a, b, q)) return PolygonLocation::boundary;\n\
+    \        if (a.y > b.y) std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y\
+    \ && cross(a, b, q) > 0) inside = !inside;\n    }\n    return inside ? PolygonLocation::inside\
+    \ : PolygonLocation::outside;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/geometry/PolygonVisibilityPath.hpp\"\
+    \n#include <optional>\n#line 12 \"daily/geometry/PolygonVisibilityPath.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct PolygonVisibilityPath {\n    long double length;\n\
     \    std::vector<IntPoint> points;\n};\n\n// Closed simple polygon, including\
     \ travel along its boundary.\ninline std::optional<PolygonVisibilityPath> shortest_path_in_simple_polygon(\n\
@@ -215,34 +220,36 @@ data:
     \        }\n    }\n    if(d[dst]==infinity)return std::nullopt;\n    PolygonVisibilityPath\
     \ out{d[dst],{}};\n    for(auto v=dst;v!=total;v=prev[v])out.points.push_back(p[v]);\n\
     \    std::reverse(out.points.begin(),out.points.end());\n    return out;\n}\n\n\
-    } // namespace eez::daily\n#line 5 \"daily/geometry/Geometry3D.hpp\"\n\nnamespace\
-    \ eez::daily::geo3d {\n\nstruct Vec {\n    long double x,y,z;\n    friend Vec\
-    \ operator+(Vec a, Vec b) { return {a.x+b.x,a.y+b.y,a.z+b.z}; }\n    friend Vec\
-    \ operator-(Vec a, Vec b) { return {a.x-b.x,a.y-b.y,a.z-b.z}; }\n    friend Vec\
-    \ operator*(Vec a, long double k) { return {a.x*k,a.y*k,a.z*k}; }\n    friend\
-    \ Vec operator/(Vec a, long double k) { return {a.x/k,a.y/k,a.z/k}; }\n};\ninline\
-    \ long double dot(Vec a, Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z; }\ninline Vec\
-    \ cross(Vec a, Vec b) { return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};\
-    \ }\ninline long double norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline\
-    \ long double volume_six(Vec a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a);\
-    \ }\n\nstruct Plane { Vec point, normal; };\nstruct Line { Vec point, direction;\
-    \ };\nenum class Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind;\
-    \ Vec point; long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line\
-    \ line; };\ninline constexpr long double axis_eps = 64 * std::numeric_limits<long\
-    \ double>::epsilon();\n\nnamespace detail {\ninline Vec unit(Vec v) {\n    const\
-    \ auto d = norm(v);\n    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"\
-    invalid 3D direction\");\n    return v / d;\n}\ninline void tolerances(long double\
-    \ linear, long double angular) {\n    if (!std::isfinite(linear) || linear < 0\
-    \ || !std::isfinite(angular) || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"\
-    invalid geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit\
-    \ intersect_line_plane(Line l, Plane p, long double distance_eps = 0,\n      \
-    \                                   long double angular_eps = axis_eps) {\n  \
-    \  detail::tolerances(distance_eps, angular_eps);\n    auto n = detail::unit(p.normal),\
-    \ d = detail::unit(l.direction);\n    const auto offset = dot(n,p.point-l.point),\
-    \ speed = dot(n,d);\n    if (std::abs(speed) <= angular_eps)\n        return {std::abs(offset)\
-    \ <= distance_eps ? Hit::contained : Hit::none,{},0};\n    const auto len = offset\
-    \ / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n}\n\
-    \ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
+    } // namespace eez::daily\n#line 2 \"daily/geometry/SphereIntersections.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/SphereIntersections.hpp.html\n\
+    #line 2 \"daily/geometry/Geometry3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/Geometry3D.hpp.html\n\
+    #line 6 \"daily/geometry/Geometry3D.hpp\"\n\nnamespace eez::daily::geo3d {\n\n\
+    struct Vec {\n    long double x,y,z;\n    friend Vec operator+(Vec a, Vec b) {\
+    \ return {a.x+b.x,a.y+b.y,a.z+b.z}; }\n    friend Vec operator-(Vec a, Vec b)\
+    \ { return {a.x-b.x,a.y-b.y,a.z-b.z}; }\n    friend Vec operator*(Vec a, long\
+    \ double k) { return {a.x*k,a.y*k,a.z*k}; }\n    friend Vec operator/(Vec a, long\
+    \ double k) { return {a.x/k,a.y/k,a.z/k}; }\n};\ninline long double dot(Vec a,\
+    \ Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z; }\ninline Vec cross(Vec a, Vec b) {\
+    \ return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x}; }\ninline long double\
+    \ norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline long double volume_six(Vec\
+    \ a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a); }\n\nstruct Plane\
+    \ { Vec point, normal; };\nstruct Line { Vec point, direction; };\nenum class\
+    \ Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind; Vec point;\
+    \ long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line line; };\n\
+    inline constexpr long double axis_eps = 64 * std::numeric_limits<long double>::epsilon();\n\
+    \nnamespace detail {\ninline Vec unit(Vec v) {\n    const auto d = norm(v);\n\
+    \    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"invalid 3D\
+    \ direction\");\n    return v / d;\n}\ninline void tolerances(long double linear,\
+    \ long double angular) {\n    if (!std::isfinite(linear) || linear < 0 || !std::isfinite(angular)\
+    \ || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"invalid\
+    \ geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit intersect_line_plane(Line\
+    \ l, Plane p, long double distance_eps = 0,\n                                \
+    \         long double angular_eps = axis_eps) {\n    detail::tolerances(distance_eps,\
+    \ angular_eps);\n    auto n = detail::unit(p.normal), d = detail::unit(l.direction);\n\
+    \    const auto offset = dot(n,p.point-l.point), speed = dot(n,d);\n    if (std::abs(speed)\
+    \ <= angular_eps)\n        return {std::abs(offset) <= distance_eps ? Hit::contained\
+    \ : Hit::none,{},0};\n    const auto len = offset / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n\
+    }\n\ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
     \ distance_eps = 0) {\n    detail::tolerances(distance_eps,0);\n    auto n = detail::unit(p.normal);\n\
     \    const auto x = dot(n,a-p.point), y = dot(n,b-p.point);\n    const bool on_a\
     \ = std::abs(x) <= distance_eps, on_b = std::abs(y) <= distance_eps;\n    if (on_a\
@@ -257,7 +264,7 @@ data:
     \ = dot(m,b.point-a.point);\n    if (len <= angular_eps)\n        return {std::abs(off)\
     \ <= distance_eps ? Hit::contained : Hit::none,{}};\n    d = d / len;\n    return\
     \ {Hit::unique,{a.point+cross(d,n)*(off/len),d}};\n}\n\n} // namespace eez::daily::geo3d\n\
-    #line 7 \"daily/geometry/SphereIntersections.hpp\"\n\nnamespace eez::daily::geo3d\
+    #line 8 \"daily/geometry/SphereIntersections.hpp\"\n\nnamespace eez::daily::geo3d\
     \ {\n\nstruct Sphere {Vec center; long double radius;};\nenum class SphereIntersectionKind\
     \ {none,point,two_points,circle,coincident};\nstruct SphereLineIntersection {\n\
     \    SphereIntersectionKind kind;\n    std::array<Vec,2> points{};\n};\nstruct\
@@ -287,18 +294,19 @@ data:
     \        auto t=(inner<outer&&s>r)?-r:r;\n        return {K::point,a.center+n*t};\n\
     \    }\n    auto x=((r-s)/d*(r+s)+d)/2;\n    auto diff=std::abs(r-s);\n    auto\
     \ radius=std::sqrt(outer*(r+s+d)*(inner/d)*((d+diff)/d))/2;\n    return {K::circle,a.center+n*x,n,radius};\n\
-    }\n\n} // namespace eez::daily::geo3d\n#line 7 \"daily/geometry/SphericalPolygonMeasure.hpp\"\
-    \n\nnamespace eez::daily::spherical {\nusing geo3d::Vec;\n\nstruct SphericalPolygonMeasure\
-    \ {long double signed_area_steradians, angular_perimeter;};\n\n// Simple minor-arc\
-    \ polygon lying in the open hemisphere with given center direction.\ninline SphericalPolygonMeasure\
-    \ spherical_polygon_measure(std::span<const Vec> polygon,Vec hemisphere){\n  \
-    \  const auto axis=geo3d::detail::unit(hemisphere);\n    std::vector<Vec> p;\n\
-    \    p.reserve(polygon.size());\n    for(auto x:polygon){\n        x=geo3d::detail::unit(x);\n\
-    \        if(dot(x,axis)<=0)throw std::invalid_argument(\"vertex outside open hemisphere\"\
-    );\n        p.push_back(x);\n    }\n    SphericalPolygonMeasure out{0,0};\n  \
-    \  if(p.empty())return out;\n    const auto anchor=p.front();\n    for(std::size_t\
-    \ i=0;i<p.size();++i){\n        auto a=p[i],b=p[(i+1)%p.size()];\n        auto\
-    \ n=cross(a,b);\n        out.angular_perimeter+=std::atan2(norm(n),dot(a,b));\n\
+    }\n\n} // namespace eez::daily::geo3d\n#line 2 \"daily/geometry/SphericalPolygonMeasure.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/SphericalPolygonMeasure.hpp.html\n\
+    #line 8 \"daily/geometry/SphericalPolygonMeasure.hpp\"\n\nnamespace eez::daily::spherical\
+    \ {\nusing geo3d::Vec;\n\nstruct SphericalPolygonMeasure {long double signed_area_steradians,\
+    \ angular_perimeter;};\n\n// Simple minor-arc polygon lying in the open hemisphere\
+    \ with given center direction.\ninline SphericalPolygonMeasure spherical_polygon_measure(std::span<const\
+    \ Vec> polygon,Vec hemisphere){\n    const auto axis=geo3d::detail::unit(hemisphere);\n\
+    \    std::vector<Vec> p;\n    p.reserve(polygon.size());\n    for(auto x:polygon){\n\
+    \        x=geo3d::detail::unit(x);\n        if(dot(x,axis)<=0)throw std::invalid_argument(\"\
+    vertex outside open hemisphere\");\n        p.push_back(x);\n    }\n    SphericalPolygonMeasure\
+    \ out{0,0};\n    if(p.empty())return out;\n    const auto anchor=p.front();\n\
+    \    for(std::size_t i=0;i<p.size();++i){\n        auto a=p[i],b=p[(i+1)%p.size()];\n\
+    \        auto n=cross(a,b);\n        out.angular_perimeter+=std::atan2(norm(n),dot(a,b));\n\
     \        if(i>0&&i+1<p.size())\n            out.signed_area_steradians+=2*std::atan2(dot(anchor,n),\n\
     \                1+dot(anchor,a)+dot(a,b)+dot(b,anchor));\n    }\n    return out;\n\
     }\n\n} // namespace eez::daily::spherical\n#line 5 \"tests/daily_solid_and_visibility.cpp\"\
@@ -475,7 +483,7 @@ data:
   isVerificationFile: false
   path: tests/daily_solid_and_visibility.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_solid_and_visibility.cpp

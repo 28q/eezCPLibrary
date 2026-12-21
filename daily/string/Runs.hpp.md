@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -20,17 +20,18 @@ data:
     path: tests/runs.cpp
     title: tests/runs.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
     title: verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/Runs.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    \n#line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/Runs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/Runs.hpp
+  bundledCode: "#line 2 \"daily/string/Runs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Runs.hpp.html\n\
+    \n#line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -143,13 +144,14 @@ data:
     \ i=text.rbegin();i!=text.rend();++i) reversed.push_back(Value(*i));\n    SuffixIndex\
     \ rev{std::span<const Value>(reversed)};\n    return runs_detail::enumerate(rev,[&](bool\
     \ desc){return SuffixIndex(text,desc);});\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include \"SuffixIndex.hpp\"\n\n#include <algorithm>\n#include <compare>\n#include\
-    \ <concepts>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <string>\n#include <string_view>\n#include <type_traits>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct Run {\n    int period,left,right;\n    auto\
-    \ operator<=>(const Run&) const = default;\n};\n\n// Longest Lyndon word starting\
-    \ at each position, in the index's symbol order.\ninline std::vector<int> lyndon_prefix_lengths(const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/Runs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/Runs.hpp.html\n\n#include \"\
+    SuffixIndex.hpp\"\n\n#include <algorithm>\n#include <compare>\n#include <concepts>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <string>\n\
+    #include <string_view>\n#include <type_traits>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct Run {\n    int period,left,right;\n    auto operator<=>(const\
+    \ Run&) const = default;\n};\n\n// Longest Lyndon word starting at each position,\
+    \ in the index's symbol order.\ninline std::vector<int> lyndon_prefix_lengths(const\
     \ SuffixIndex& index) {\n    const int n=index.size();\n    const auto rank=index.inverse_ranks();\n\
     \    std::vector<int> lengths(n),stack{n}; // sentinel is smaller than any suffix\n\
     \    for(int i=n;i-- > 0;) {\n        while(stack.back()!=n && rank[stack.back()]>rank[i])\
@@ -187,8 +189,8 @@ data:
   - tests/periodic_substring_queries_example.cpp
   - tests/periodic_substring_queries.cpp
   - tests/runs.cpp
-  timestamp: '2026-12-15 23:55:34+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-run-enumerate.test.cpp
 documentation_of: daily/string/Runs.hpp

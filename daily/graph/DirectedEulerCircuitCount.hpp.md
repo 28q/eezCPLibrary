@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/maximal_minors.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
       \u62EC\u8A08\u7B97"
@@ -14,21 +14,23 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <stdexcept>\n#include <tuple>\n\
-    #include <utility>\n#include <vector>\n#line 2 \"daily/math/maximal_minors.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\n\nnamespace eez::daily\
-    \ {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A without column j).\n\
-    template<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedEulerCircuitCount.hpp
+  bundledCode: "#line 2 \"daily/graph/DirectedEulerCircuitCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html\n\
+    #line 2 \"daily/graph/arborescence_weights.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html\n\
+    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
+    #line 2 \"daily/math/maximal_minors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\
+    \n\nnamespace eez::daily {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A\
+    \ without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
     \ a) {\n    using std::size_t;\n    const size_t m = a.size();\n    for (const\
     \ auto& row : a)\n        if (row.size() != m + 1) throw std::invalid_argument(\"\
     expected m x (m+1)\");\n    std::vector<size_t> col(m + 1);\n    std::iota(col.begin(),\
@@ -54,8 +56,8 @@ data:
     \ n || v < 0 || v >= n) throw std::invalid_argument(\"invalid endpoint\");\n \
     \       if (u == v) continue;\n        if (u < n - 1) a[u][u] += w;\n        if\
     \ (v < n - 1) a[v][u] -= w;\n    }\n    if (!n) return {};\n    return signed_maximal_minors(std::move(a));\n\
-    }\n} // namespace eez::daily\n#line 4 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
-    \n#include <limits>\n#include <span>\n#line 10 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
+    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
+    \n#include <limits>\n#include <span>\n#line 11 \"daily/graph/DirectedEulerCircuitCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class F>\nstruct DirectedEulerCircuitCount\
     \ {\n    bool exists;\n    F cyclic;\n    std::vector<F> by_start;\n};\n\n// The\
     \ edges are labelled by their input indices, including parallel edges and loops.\n\
@@ -80,12 +82,14 @@ data:
     \    result.exists=true;\n    result.cyclic=tree[0]*factorial_product;\n    for(int\
     \ u:order) result.by_start[u]=result.cyclic*F(out[u]);\n    return result;\n}\n\
     \n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"arborescence_weights.hpp\"\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class F>\n\
-    struct DirectedEulerCircuitCount {\n    bool exists;\n    F cyclic;\n    std::vector<F>\
-    \ by_start;\n};\n\n// The edges are labelled by their input indices, including\
-    \ parallel edges and loops.\ntemplate<class F>\nDirectedEulerCircuitCount<F> count_directed_euler_circuits(int\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedEulerCircuitCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html\n\
+    #include \"arborescence_weights.hpp\"\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class F>\nstruct DirectedEulerCircuitCount\
+    \ {\n    bool exists;\n    F cyclic;\n    std::vector<F> by_start;\n};\n\n// The\
+    \ edges are labelled by their input indices, including parallel edges and loops.\n\
+    template<class F>\nDirectedEulerCircuitCount<F> count_directed_euler_circuits(int\
     \ n,std::span<const std::pair<int,int>> edges) {\n    if(n<0) throw std::invalid_argument(\"\
     negative directed Euler size\");\n    if(edges.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many directed Euler edges\");\n    std::vector<std::vector<int>>\
@@ -113,8 +117,8 @@ data:
   path: daily/graph/DirectedEulerCircuitCount.hpp
   requiredBy:
   - tests/daily_capacity_and_euler.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
 documentation_of: daily/graph/DirectedEulerCircuitCount.hpp
@@ -143,7 +147,7 @@ title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF
 ## 計算量
 
 時間 $O(N+M+K^3)$、領域 $O(N+M+K^2)$。
-$N$ は頂点数、$M$ は辺数、$K$ は辺に接する頂点数。体の演算を定数時間とする。辺なし・存在条件不成立では行列を作らず時間・領域 $O(1+N+M)$。 C++20、AVX2 不要です。
+$N$ は頂点数、$M$ は辺数、$K$ は辺に接する頂点数。体の演算を定数時間とする。辺なし・存在条件不成立では行列を作らず時間・領域 $O(N+M)$。 C++20、AVX2 不要です。
 
 オイラー閉路の存在を検査して、BEST 定理で最後に使う出辺の木と、それ以外の出辺の順序を数える。
 

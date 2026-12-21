@@ -11,19 +11,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicIntervalScheduling.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicIntervalScheduling.hpp
   bundledCode: "#line 2 \"daily/data-structure/DynamicIntervalScheduling.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cassert>\n#include <cmath>\n#include <numeric>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Maximum number of disjoint active\
-    \ intervals contained in [l, r).\n// IDs are input positions. Touching endpoints\
-    \ are compatible.\nclass DynamicIntervalScheduling {\n    using Time = long long;\n\
-    \    struct Entry {\n        Time start, end;\n        int id, next, length;\n\
-    \        Time finish;\n    };\n    std::vector<std::pair<Time, Time>> jobs;\n\
-    \    std::vector<int> order, block;\n    std::vector<char> active;\n    int width;\n\
-    \    std::vector<std::vector<Entry>> blocks;\n\n    void rebuild(int b) {\n  \
-    \      auto& a = blocks[b];\n        a.clear();\n        const int first = b *\
-    \ width;\n        const int size = std::min(width, int(order.size()) - first);\n\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicIntervalScheduling.hpp.html\n\
+    \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <numeric>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Maximum\
+    \ number of disjoint active intervals contained in [l, r).\n// IDs are input positions.\
+    \ Touching endpoints are compatible.\nclass DynamicIntervalScheduling {\n    using\
+    \ Time = long long;\n    struct Entry {\n        Time start, end;\n        int\
+    \ id, next, length;\n        Time finish;\n    };\n    std::vector<std::pair<Time,\
+    \ Time>> jobs;\n    std::vector<int> order, block;\n    std::vector<char> active;\n\
+    \    int width;\n    std::vector<std::vector<Entry>> blocks;\n\n    void rebuild(int\
+    \ b) {\n        auto& a = blocks[b];\n        a.clear();\n        const int first\
+    \ = b * width;\n        const int size = std::min(width, int(order.size()) - first);\n\
     \        for (int k = first; k < first + size; ++k) {\n            int id = order[k];\n\
     \            auto [s, e] = jobs[id];\n            // An earlier finish with a\
     \ later/equal start dominates this job.\n            if (active[id] && (a.empty()\
@@ -62,8 +63,9 @@ data:
     \ count(Time l, Time r) const { return query(l, r, nullptr); }\n\n    std::vector<int>\
     \ select(Time l, Time r) const {\n        std::vector<int> ids;\n        query(l,\
     \ r, &ids);\n        return ids;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <numeric>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicIntervalScheduling.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicIntervalScheduling.hpp.html\n\
+    \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <numeric>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Maximum\
     \ number of disjoint active intervals contained in [l, r).\n// IDs are input positions.\
     \ Touching endpoints are compatible.\nclass DynamicIntervalScheduling {\n    using\
@@ -116,7 +118,7 @@ data:
   path: daily/data-structure/DynamicIntervalScheduling.hpp
   requiredBy:
   - tests/dynamic_interval_scheduling.cpp
-  timestamp: '2026-12-15 22:15:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicIntervalScheduling.hpp

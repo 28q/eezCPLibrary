@@ -14,35 +14,38 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/Geometry3D.hpp\"\n#include <cmath>\n#include\
-    \ <limits>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d {\n\nstruct Vec\
-    \ {\n    long double x,y,z;\n    friend Vec operator+(Vec a, Vec b) { return {a.x+b.x,a.y+b.y,a.z+b.z};\
-    \ }\n    friend Vec operator-(Vec a, Vec b) { return {a.x-b.x,a.y-b.y,a.z-b.z};\
-    \ }\n    friend Vec operator*(Vec a, long double k) { return {a.x*k,a.y*k,a.z*k};\
-    \ }\n    friend Vec operator/(Vec a, long double k) { return {a.x/k,a.y/k,a.z/k};\
-    \ }\n};\ninline long double dot(Vec a, Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z;\
-    \ }\ninline Vec cross(Vec a, Vec b) { return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};\
-    \ }\ninline long double norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline\
-    \ long double volume_six(Vec a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a);\
-    \ }\n\nstruct Plane { Vec point, normal; };\nstruct Line { Vec point, direction;\
-    \ };\nenum class Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind;\
-    \ Vec point; long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line\
-    \ line; };\ninline constexpr long double axis_eps = 64 * std::numeric_limits<long\
-    \ double>::epsilon();\n\nnamespace detail {\ninline Vec unit(Vec v) {\n    const\
-    \ auto d = norm(v);\n    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"\
-    invalid 3D direction\");\n    return v / d;\n}\ninline void tolerances(long double\
-    \ linear, long double angular) {\n    if (!std::isfinite(linear) || linear < 0\
-    \ || !std::isfinite(angular) || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"\
-    invalid geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit\
-    \ intersect_line_plane(Line l, Plane p, long double distance_eps = 0,\n      \
-    \                                   long double angular_eps = axis_eps) {\n  \
-    \  detail::tolerances(distance_eps, angular_eps);\n    auto n = detail::unit(p.normal),\
-    \ d = detail::unit(l.direction);\n    const auto offset = dot(n,p.point-l.point),\
-    \ speed = dot(n,d);\n    if (std::abs(speed) <= angular_eps)\n        return {std::abs(offset)\
-    \ <= distance_eps ? Hit::contained : Hit::none,{},0};\n    const auto len = offset\
-    \ / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n}\n\
-    \ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/SphericalArcs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SphericalArcs.hpp
+  bundledCode: "#line 2 \"daily/geometry/SphericalArcs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SphericalArcs.hpp.html\n\
+    #line 2 \"daily/geometry/Geometry3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/Geometry3D.hpp.html\n\
+    #include <cmath>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
+    \ {\n\nstruct Vec {\n    long double x,y,z;\n    friend Vec operator+(Vec a, Vec\
+    \ b) { return {a.x+b.x,a.y+b.y,a.z+b.z}; }\n    friend Vec operator-(Vec a, Vec\
+    \ b) { return {a.x-b.x,a.y-b.y,a.z-b.z}; }\n    friend Vec operator*(Vec a, long\
+    \ double k) { return {a.x*k,a.y*k,a.z*k}; }\n    friend Vec operator/(Vec a, long\
+    \ double k) { return {a.x/k,a.y/k,a.z/k}; }\n};\ninline long double dot(Vec a,\
+    \ Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z; }\ninline Vec cross(Vec a, Vec b) {\
+    \ return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x}; }\ninline long double\
+    \ norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline long double volume_six(Vec\
+    \ a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a); }\n\nstruct Plane\
+    \ { Vec point, normal; };\nstruct Line { Vec point, direction; };\nenum class\
+    \ Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind; Vec point;\
+    \ long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line line; };\n\
+    inline constexpr long double axis_eps = 64 * std::numeric_limits<long double>::epsilon();\n\
+    \nnamespace detail {\ninline Vec unit(Vec v) {\n    const auto d = norm(v);\n\
+    \    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"invalid 3D\
+    \ direction\");\n    return v / d;\n}\ninline void tolerances(long double linear,\
+    \ long double angular) {\n    if (!std::isfinite(linear) || linear < 0 || !std::isfinite(angular)\
+    \ || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"invalid\
+    \ geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit intersect_line_plane(Line\
+    \ l, Plane p, long double distance_eps = 0,\n                                \
+    \         long double angular_eps = axis_eps) {\n    detail::tolerances(distance_eps,\
+    \ angular_eps);\n    auto n = detail::unit(p.normal), d = detail::unit(l.direction);\n\
+    \    const auto offset = dot(n,p.point-l.point), speed = dot(n,d);\n    if (std::abs(speed)\
+    \ <= angular_eps)\n        return {std::abs(offset) <= distance_eps ? Hit::contained\
+    \ : Hit::none,{},0};\n    const auto len = offset / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n\
+    }\n\ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
     \ distance_eps = 0) {\n    detail::tolerances(distance_eps,0);\n    auto n = detail::unit(p.normal);\n\
     \    const auto x = dot(n,a-p.point), y = dot(n,b-p.point);\n    const bool on_a\
     \ = std::abs(x) <= distance_eps, on_b = std::abs(y) <= distance_eps;\n    if (on_a\
@@ -57,7 +60,7 @@ data:
     \ = dot(m,b.point-a.point);\n    if (len <= angular_eps)\n        return {std::abs(off)\
     \ <= distance_eps ? Hit::contained : Hit::none,{}};\n    d = d / len;\n    return\
     \ {Hit::unique,{a.point+cross(d,n)*(off/len),d}};\n}\n\n} // namespace eez::daily::geo3d\n\
-    #line 4 \"daily/geometry/SphericalArcs.hpp\"\n#include <numbers>\n#line 6 \"daily/geometry/SphericalArcs.hpp\"\
+    #line 5 \"daily/geometry/SphericalArcs.hpp\"\n#include <numbers>\n#line 7 \"daily/geometry/SphericalArcs.hpp\"\
     \n#include <vector>\n\nnamespace eez::daily::spherical {\nusing geo3d::Vec;\n\n\
     inline Vec from_latitude_longitude(long double lat,long double lon) {\n    auto\
     \ c=std::cos(lat);\n    return {c*std::cos(lon),c*std::sin(lon),std::sin(lat)};\n\
@@ -100,10 +103,12 @@ data:
     \                if (signed_angle(p)>signed_angle(to)) to=p;\n            }\n\
     \            return {from,to};\n        }\n    }\n    return out;\n}\n\n} // namespace\
     \ eez::daily::spherical\n"
-  code: "#pragma once\n#include \"Geometry3D.hpp\"\n#include <cmath>\n#include <numbers>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::spherical {\n\
-    using geo3d::Vec;\n\ninline Vec from_latitude_longitude(long double lat,long double\
-    \ lon) {\n    auto c=std::cos(lat);\n    return {c*std::cos(lon),c*std::sin(lon),std::sin(lat)};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SphericalArcs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/SphericalArcs.hpp.html\n\
+    #include \"Geometry3D.hpp\"\n#include <cmath>\n#include <numbers>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily::spherical {\nusing geo3d::Vec;\n\n\
+    inline Vec from_latitude_longitude(long double lat,long double lon) {\n    auto\
+    \ c=std::cos(lat);\n    return {c*std::cos(lon),c*std::sin(lon),std::sin(lat)};\n\
     }\ninline long double angular_distance(Vec a,Vec b) {\n    auto u=geo3d::detail::unit(a),\
     \ v=geo3d::detail::unit(b);\n    return std::atan2(norm(cross(u,v)),dot(u,v));\n\
     }\n\nnamespace detail {\nstruct Arc {Vec a,b,n; long double length;};\ninline\
@@ -149,7 +154,7 @@ data:
   path: daily/geometry/SphericalArcs.hpp
   requiredBy:
   - tests/daily_convex_and_boundary.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/SphericalArcs.hpp

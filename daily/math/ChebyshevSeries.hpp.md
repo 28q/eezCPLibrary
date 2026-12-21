@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ChebyshevSeries.hpp\"\n#include <cmath>\n#include\
-    \ <cstddef>\n#include <numbers>\n#include <numeric>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass ChebyshevSeries\
-    \ {\n    long double a_,b_,half_;\n    std::vector<long double> c_;\n\npublic:\n\
-    \    // Coefficients of sum_k c[k] T_k(t), with t linearly mapped from [a,b] to\
-    \ [-1,1].\n    ChebyshevSeries(long double a,long double b,std::vector<long double>\
-    \ coefficients):\n        a_(a),b_(b),half_(std::midpoint(-a,b)),c_(std::move(coefficients))\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ChebyshevSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ChebyshevSeries.hpp
+  bundledCode: "#line 2 \"daily/math/ChebyshevSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ChebyshevSeries.hpp.html\n\
+    #include <cmath>\n#include <cstddef>\n#include <numbers>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass ChebyshevSeries {\n    long double a_,b_,half_;\n    std::vector<long\
+    \ double> c_;\n\npublic:\n    // Coefficients of sum_k c[k] T_k(t), with t linearly\
+    \ mapped from [a,b] to [-1,1].\n    ChebyshevSeries(long double a,long double\
+    \ b,std::vector<long double> coefficients):\n        a_(a),b_(b),half_(std::midpoint(-a,b)),c_(std::move(coefficients))\
     \ {\n        if (!std::isfinite(a)||!std::isfinite(b)||!(a<b)||!(half_>0))\n \
     \           throw std::invalid_argument(\"invalid Chebyshev interval\");\n   \
     \     for (const auto c:c_)\n            if (!std::isfinite(c)) throw std::invalid_argument(\"\
@@ -48,12 +50,14 @@ data:
     \ double>(k)*c_[k];\n            next2=next;\n            next=d[k-1];\n     \
     \   }\n        d[0]*=0.5L;\n        for (auto& v:d) v/=half_;\n        return\
     \ {a_,b_,std::move(d)};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass ChebyshevSeries {\n    long double a_,b_,half_;\n\
-    \    std::vector<long double> c_;\n\npublic:\n    // Coefficients of sum_k c[k]\
-    \ T_k(t), with t linearly mapped from [a,b] to [-1,1].\n    ChebyshevSeries(long\
-    \ double a,long double b,std::vector<long double> coefficients):\n        a_(a),b_(b),half_(std::midpoint(-a,b)),c_(std::move(coefficients))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ChebyshevSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ChebyshevSeries.hpp.html\n#include\
+    \ <cmath>\n#include <cstddef>\n#include <numbers>\n#include <numeric>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass ChebyshevSeries {\n    long double a_,b_,half_;\n    std::vector<long\
+    \ double> c_;\n\npublic:\n    // Coefficients of sum_k c[k] T_k(t), with t linearly\
+    \ mapped from [a,b] to [-1,1].\n    ChebyshevSeries(long double a,long double\
+    \ b,std::vector<long double> coefficients):\n        a_(a),b_(b),half_(std::midpoint(-a,b)),c_(std::move(coefficients))\
     \ {\n        if (!std::isfinite(a)||!std::isfinite(b)||!(a<b)||!(half_>0))\n \
     \           throw std::invalid_argument(\"invalid Chebyshev interval\");\n   \
     \     for (const auto c:c_)\n            if (!std::isfinite(c)) throw std::invalid_argument(\"\
@@ -89,7 +93,7 @@ data:
   path: daily/math/ChebyshevSeries.hpp
   requiredBy:
   - tests/daily_fraction_free_smooth_chebyshev.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/ChebyshevSeries.hpp

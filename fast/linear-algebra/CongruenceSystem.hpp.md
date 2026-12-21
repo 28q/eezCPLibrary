@@ -6,27 +6,28 @@ data:
     path: tests/congruence_system.cpp
     title: tests/congruence_system.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n\n// Integer linear systems A x =\
-    \ b modulo M, with arbitrary positive M.\n// Keep U A V = D diagonal, not necessarily\
-    \ in Smith divisibility order.\n// All row and column operations are unimodular;\
-    \ no factorization is needed.\nclass CongruenceSystem {\n    using I = long long;\n\
-    \    using Wide = __int128_t;\n    using Row = std::vector<I>;\n    using Matrix\
-    \ = std::vector<Row>;\n    struct Triple { I gcd,u,v; };\n    struct Pivot { I\
-    \ g,inv; };\n    I mod_, det_;\n    int n_, m_;\n    Matrix u_, vt_;\n    std::vector<Pivot>\
-    \ diag_;\n\n    static Triple bezout(I a,I b) {\n        Wide s = 1, t = 0, u\
-    \ = 0, v = 1;\n        while (b) {\n            I q = a/b;\n            a = std::exchange(b,a%b);\n\
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/CongruenceSystem.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/CongruenceSystem.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CongruenceSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Integer linear systems A x = b modulo M, with arbitrary positive M.\n\
+    // Keep U A V = D diagonal, not necessarily in Smith divisibility order.\n// All\
+    \ row and column operations are unimodular; no factorization is needed.\nclass\
+    \ CongruenceSystem {\n    using I = long long;\n    using Wide = __int128_t;\n\
+    \    using Row = std::vector<I>;\n    using Matrix = std::vector<Row>;\n    struct\
+    \ Triple { I gcd,u,v; };\n    struct Pivot { I g,inv; };\n    I mod_, det_;\n\
+    \    int n_, m_;\n    Matrix u_, vt_;\n    std::vector<Pivot> diag_;\n\n    static\
+    \ Triple bezout(I a,I b) {\n        Wide s = 1, t = 0, u = 0, v = 1;\n       \
+    \ while (b) {\n            I q = a/b;\n            a = std::exchange(b,a%b);\n\
     \            s = std::exchange(u,s-q*u);\n            t = std::exchange(v,t-q*v);\n\
     \        }\n        return {a,I(s),I(t)};\n    }\n    I reduce(Wide x) const {\n\
     \        I r = mod_ <= std::numeric_limits<int>::max() ? I(x)%mod_ : I(x%mod_);\n\
@@ -106,24 +107,26 @@ data:
     \        return ans;\n    }\n    long long determinant() const {\n        if (n_\
     \ != m_) throw std::invalid_argument(\"nonsquare\");\n        return det_;\n \
     \   }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
-    \n// Integer linear systems A x = b modulo M, with arbitrary positive M.\n// Keep\
-    \ U A V = D diagonal, not necessarily in Smith divisibility order.\n// All row\
-    \ and column operations are unimodular; no factorization is needed.\nclass CongruenceSystem\
-    \ {\n    using I = long long;\n    using Wide = __int128_t;\n    using Row = std::vector<I>;\n\
-    \    using Matrix = std::vector<Row>;\n    struct Triple { I gcd,u,v; };\n   \
-    \ struct Pivot { I g,inv; };\n    I mod_, det_;\n    int n_, m_;\n    Matrix u_,\
-    \ vt_;\n    std::vector<Pivot> diag_;\n\n    static Triple bezout(I a,I b) {\n\
-    \        Wide s = 1, t = 0, u = 0, v = 1;\n        while (b) {\n            I\
-    \ q = a/b;\n            a = std::exchange(b,a%b);\n            s = std::exchange(u,s-q*u);\n\
-    \            t = std::exchange(v,t-q*v);\n        }\n        return {a,I(s),I(t)};\n\
-    \    }\n    I reduce(Wide x) const {\n        I r = mod_ <= std::numeric_limits<int>::max()\
-    \ ? I(x)%mod_ : I(x%mod_);\n        return r < 0 ? r+mod_ : r;\n    }\n    Pivot\
-    \ info(I a) const {\n        auto [g,u,v] = bezout(a,mod_);\n        return {g,reduce(u)};\n\
-    \    }\n    I quotient(I b,Pivot a) const {\n        // gcd divides b; inv * pivot\
-    \ = gcd (mod M).\n        return reduce(Wide(b/a.g)*a.inv);\n    }\n    void subtract(Row&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/CongruenceSystem.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/CongruenceSystem.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Integer linear systems A x = b modulo M, with arbitrary positive M.\n\
+    // Keep U A V = D diagonal, not necessarily in Smith divisibility order.\n// All\
+    \ row and column operations are unimodular; no factorization is needed.\nclass\
+    \ CongruenceSystem {\n    using I = long long;\n    using Wide = __int128_t;\n\
+    \    using Row = std::vector<I>;\n    using Matrix = std::vector<Row>;\n    struct\
+    \ Triple { I gcd,u,v; };\n    struct Pivot { I g,inv; };\n    I mod_, det_;\n\
+    \    int n_, m_;\n    Matrix u_, vt_;\n    std::vector<Pivot> diag_;\n\n    static\
+    \ Triple bezout(I a,I b) {\n        Wide s = 1, t = 0, u = 0, v = 1;\n       \
+    \ while (b) {\n            I q = a/b;\n            a = std::exchange(b,a%b);\n\
+    \            s = std::exchange(u,s-q*u);\n            t = std::exchange(v,t-q*v);\n\
+    \        }\n        return {a,I(s),I(t)};\n    }\n    I reduce(Wide x) const {\n\
+    \        I r = mod_ <= std::numeric_limits<int>::max() ? I(x)%mod_ : I(x%mod_);\n\
+    \        return r < 0 ? r+mod_ : r;\n    }\n    Pivot info(I a) const {\n    \
+    \    auto [g,u,v] = bezout(a,mod_);\n        return {g,reduce(u)};\n    }\n  \
+    \  I quotient(I b,Pivot a) const {\n        // gcd divides b; inv * pivot = gcd\
+    \ (mod M).\n        return reduce(Wide(b/a.g)*a.inv);\n    }\n    void subtract(Row&\
     \ target,const Row& pivot,I q,int start = 0) const {\n        for (int j = start;\
     \ j < int(target.size()); ++j)\n            target[j] = reduce(target[j]-Wide(q)*pivot[j]);\n\
     \    }\n    struct PairOp { I u,v,s,t; };\n    static PairOp gcd_op(I a,I b) {\n\
@@ -201,8 +204,8 @@ data:
   path: fast/linear-algebra/CongruenceSystem.hpp
   requiredBy:
   - tests/congruence_system.cpp
-  timestamp: '2026-12-16 01:18:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
 documentation_of: fast/linear-algebra/CongruenceSystem.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/LongestIncreasingSubsequence.hpp
     title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
@@ -15,15 +15,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/LongestMonotoneSubsequenceCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   bundledCode: "#line 2 \"daily/algorithm/LongestMonotoneSubsequenceCount.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class LisOrder { strict, nondecreasing };\nstruct LisResult {\n  \
-    \  std::vector<std::size_t> indices, ending_length;\n};\nnamespace lis_detail\
-    \ {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t> tails(const\
-    \ Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestMonotoneSubsequenceCount.hpp.html\n\
+    #line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
+    \ LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\nnamespace\
+    \ lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
+    \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
     \ t;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        auto before = [&](auto\
     \ x, auto y) { return less(a[x],a[y]); };\n        auto it = order == LisOrder::strict\
     \ ? std::lower_bound(t.begin(),t.end(),i,before)\n                           \
@@ -65,10 +66,11 @@ data:
     \       Entry add{best.length+1,best.length?best.count:one};\n        result.ending.push_back(add);\n\
     \        result.best=merge(result.best,add);\n        for (;p<=classes;p+=p&(0-p))\
     \ bit[p]=merge(bit[p],add);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"LongestIncreasingSubsequence.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <numeric>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Count>\nstruct MonotoneLengthCount\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestMonotoneSubsequenceCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestMonotoneSubsequenceCount.hpp.html\n\
+    #include \"LongestIncreasingSubsequence.hpp\"\n#include <algorithm>\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Count>\nstruct MonotoneLengthCount\
     \ {\n    std::size_t length=0;\n    Count count{};\n    bool operator==(const\
     \ MonotoneLengthCount&) const=default;\n};\ntemplate<class Count>\nstruct MonotoneSubsequenceCounts\
     \ {\n    MonotoneLengthCount<Count> best;\n    std::vector<MonotoneLengthCount<Count>>\
@@ -96,7 +98,7 @@ data:
   path: daily/algorithm/LongestMonotoneSubsequenceCount.hpp
   requiredBy:
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/LongestMonotoneSubsequenceCount.hpp

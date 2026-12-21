@@ -5,7 +5,7 @@ data:
     path: daily/geometry/CirclePolygonArea.hpp
     title: "\u5186\u677F\u3068\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5171\u901A\u9762\
       \u7A4D"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
@@ -16,7 +16,7 @@ data:
     path: daily/geometry/Geometry3D.hpp
     title: "3\u6B21\u5143\u306E\u5916\u7A4D\u30FB\u4F53\u7A4D\u3068\u5E73\u9762\u306E\
       \u4EA4\u5DEE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -37,11 +37,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+  bundledCode: "#line 2 \"daily/geometry/CirclePolygonArea.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CirclePolygonArea.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -54,9 +55,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/CirclePolygonArea.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/CirclePolygonArea.hpp\"\
     \n#include <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n\
-    #include <span>\n#line 10 \"daily/geometry/CirclePolygonArea.hpp\"\n\nnamespace\
+    #include <span>\n#line 11 \"daily/geometry/CirclePolygonArea.hpp\"\n\nnamespace\
     \ eez::daily::planar {\n\n// Polygon in cyclic order, either orientation. Returns\
     \ a nonnegative area.\ninline long double circle_polygon_area(\n    std::span<const\
     \ Point> polygon, Point center, long double radius) {\n    if (!std::isfinite(radius)\
@@ -78,31 +79,33 @@ data:
     \                auto next=sum+(z-compensation);\n                compensation=(next-sum)-(z-compensation);\n\
     \                sum=next;\n            }\n        }\n        a=b;\n    }\n  \
     \  return std::min(std::abs(sum)/2,std::numbers::pi_v<long double>*radius*radius);\n\
-    }\n\n} // namespace eez::daily::planar\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each\
-    \ coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x,\
-    \ y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
-    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
-    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
-    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
-    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
-    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
-    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
-    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
-    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
-    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
-    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
-    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
-    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
-    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
-    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
-    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
-    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
-    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 5 \"daily/geometry/ConvexHull.hpp\"\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Counterclockwise from the lexicographic minimum, without a repeated\
-    \ endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint> p,\
-    \ bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
+    }\n\n} // namespace eez::daily::planar\n#line 2 \"daily/geometry/ConvexHull.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html\n#line\
+    \ 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
+    \nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct\
+    \ IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
+    \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
+    \ IntPoint b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y)\
+    \ * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint\
+    \ c) {\n    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr\
+    \ bool on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b,\
+    \ p) == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
+    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
+    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
+    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
+    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
+    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
+    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
+    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
+    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
+    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
+    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
+    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
+    \n} // namespace eez::daily\n#line 6 \"daily/geometry/ConvexHull.hpp\"\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Counterclockwise from the lexicographic\
+    \ minimum, without a repeated endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint>\
+    \ p, bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
     \ p.end()), p.end());\n    if (p.size() < 3) return p;\n    if (keep_collinear\
     \ &&\n        std::all_of(p.begin(), p.end(), [&](IntPoint x) { return cross(p.front(),\
     \ p.back(), x) == 0; }))\n        return p;\n    std::vector<IntPoint> h;\n  \
@@ -112,12 +115,14 @@ data:
     \        }\n        h.push_back(x);\n    };\n    for (auto x : p) add(x, 0);\n\
     \    const auto start = h.size() - 1;\n    for (std::size_t i = p.size() - 1;\
     \ i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n    return h;\n}\n\n}\
-    \ // namespace eez::daily\n#line 7 \"daily/geometry/ConvexMinkowski.hpp\"\n#include\
-    \ <tuple>\n#line 9 \"daily/geometry/ConvexMinkowski.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Each operand is a point, segment, or strictly convex CCW polygon. Coordinates\
-    \ in \xB15e8.\ninline std::vector<IntPoint> convex_minkowski_sum(\n    std::span<const\
-    \ IntPoint> a, std::span<const IntPoint> b) {\n    if (a.empty() || b.empty())\
-    \ return {};\n    const auto xy_add = [](IntPoint p, IntPoint q) { return IntPoint{p.x+q.x,p.y+q.y};\
+    \ // namespace eez::daily\n#line 2 \"daily/geometry/ConvexMinkowski.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/geometry/ConvexMinkowski.hpp.html\n\
+    #line 8 \"daily/geometry/ConvexMinkowski.hpp\"\n#include <tuple>\n#line 10 \"\
+    daily/geometry/ConvexMinkowski.hpp\"\n\nnamespace eez::daily {\n\n// Each operand\
+    \ is a point, segment, or strictly convex CCW polygon. Coordinates in \xB15e8.\n\
+    inline std::vector<IntPoint> convex_minkowski_sum(\n    std::span<const IntPoint>\
+    \ a, std::span<const IntPoint> b) {\n    if (a.empty() || b.empty()) return {};\n\
+    \    const auto xy_add = [](IntPoint p, IntPoint q) { return IntPoint{p.x+q.x,p.y+q.y};\
     \ };\n    const auto start = [](std::span<const IntPoint> p) -> std::size_t {\n\
     \        for (auto q : p)\n            if (q.x < -500'000'000 || q.x > 500'000'000\
     \ ||\n                q.y < -500'000'000 || q.y > 500'000'000)\n             \
@@ -140,13 +145,15 @@ data:
     \        const int t=i==na?-1:j==nb?1:turn(u,v);\n        IntPoint d{};\n    \
     \    if (t>=0) {d=xy_add(d,u);++i;}\n        if (t<=0) {d=xy_add(d,v);++j;}\n\
     \        if (i<na || j<nb) r.push_back(xy_add(r.back(),d));\n    }\n    return\
-    \ r;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/geometry/PolygonBoundaryIndex.hpp\"\
-    \n#include <optional>\n#line 10 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n\n\
-    namespace eez::daily::planar {\n\nstruct BoundaryPosition {\n    Point point;\n\
-    \    std::size_t edge;\n    long double offset, distance;\n};\n\nclass PolygonBoundaryIndex\
-    \ {\n    std::vector<Point> p_;\n    std::vector<long double> pref_{0};\n\npublic:\n\
-    \    explicit PolygonBoundaryIndex(std::span<const Point> points)\n        : p_(points.begin(),points.end())\
-    \ {\n        for (std::size_t i=0;i<p_.size();++i) {\n            auto length=std::abs(p_[(i+1)%p_.size()]-p_[i]);\n\
+    \ r;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/PolygonBoundaryIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonBoundaryIndex.hpp.html\n\
+    #line 7 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n#include <optional>\n#line\
+    \ 11 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct BoundaryPosition {\n    Point point;\n    std::size_t edge;\n  \
+    \  long double offset, distance;\n};\n\nclass PolygonBoundaryIndex {\n    std::vector<Point>\
+    \ p_;\n    std::vector<long double> pref_{0};\n\npublic:\n    explicit PolygonBoundaryIndex(std::span<const\
+    \ Point> points)\n        : p_(points.begin(),points.end()) {\n        for (std::size_t\
+    \ i=0;i<p_.size();++i) {\n            auto length=std::abs(p_[(i+1)%p_.size()]-p_[i]);\n\
     \            auto x=pref_.back()+length;\n            if (!std::isfinite(x) ||\
     \ x<=pref_.back())\n                throw std::invalid_argument(\"invalid polygon\
     \ boundary edge\");\n            pref_.push_back(x);\n        }\n    }\n    long\
@@ -163,8 +170,10 @@ data:
     \            auto d=std::abs(q-foot);\n            if (best && best->distance<=d)\
     \ continue;\n            auto s=foot==b?pref_[i+1]:pref_[i]+(pref_[i+1]-pref_[i])*(std::abs(foot-a)/std::abs(b-a));\n\
     \            best=BoundaryPosition{foot,i,s>=perimeter()?0:s,d};\n        }\n\
-    \        return best;\n    }\n};\n\n} // namespace eez::daily::planar\n#line 3\
-    \ \"daily/geometry/Geometry3D.hpp\"\n#include <limits>\n#line 5 \"daily/geometry/Geometry3D.hpp\"\
+    \        return best;\n    }\n};\n\n} // namespace eez::daily::planar\n#line 2\
+    \ \"daily/geometry/SphericalArcs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SphericalArcs.hpp.html\n\
+    #line 2 \"daily/geometry/Geometry3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/Geometry3D.hpp.html\n\
+    #line 4 \"daily/geometry/Geometry3D.hpp\"\n#include <limits>\n#line 6 \"daily/geometry/Geometry3D.hpp\"\
     \n\nnamespace eez::daily::geo3d {\n\nstruct Vec {\n    long double x,y,z;\n  \
     \  friend Vec operator+(Vec a, Vec b) { return {a.x+b.x,a.y+b.y,a.z+b.z}; }\n\
     \    friend Vec operator-(Vec a, Vec b) { return {a.x-b.x,a.y-b.y,a.z-b.z}; }\n\
@@ -206,7 +215,7 @@ data:
     \ = dot(m,b.point-a.point);\n    if (len <= angular_eps)\n        return {std::abs(off)\
     \ <= distance_eps ? Hit::contained : Hit::none,{}};\n    d = d / len;\n    return\
     \ {Hit::unique,{a.point+cross(d,n)*(off/len),d}};\n}\n\n} // namespace eez::daily::geo3d\n\
-    #line 7 \"daily/geometry/SphericalArcs.hpp\"\n\nnamespace eez::daily::spherical\
+    #line 8 \"daily/geometry/SphericalArcs.hpp\"\n\nnamespace eez::daily::spherical\
     \ {\nusing geo3d::Vec;\n\ninline Vec from_latitude_longitude(long double lat,long\
     \ double lon) {\n    auto c=std::cos(lat);\n    return {c*std::cos(lon),c*std::sin(lon),std::sin(lat)};\n\
     }\ninline long double angular_distance(Vec a,Vec b) {\n    auto u=geo3d::detail::unit(a),\
@@ -418,7 +427,7 @@ data:
   isVerificationFile: false
   path: tests/daily_convex_and_boundary.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_convex_and_boundary.cpp

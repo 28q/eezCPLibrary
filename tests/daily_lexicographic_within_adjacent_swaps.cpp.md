@@ -12,10 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/LexicographicWithinAdjacentSwaps.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t> indices;\n\
+  bundledCode: "#line 2 \"daily/string/LexicographicWithinAdjacentSwaps.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/string/LexicographicWithinAdjacentSwaps.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t> indices;\n\
     \    std::uint64_t swaps_used = 0;\n};\n\n// Lexicographically smallest order\
     \ reachable within the given unit-cost swap budget.\ntemplate<class Seq, class\
     \ Compare = std::less<>>\nLexicographicAdjacentSwapOrder\nlexicographic_within_adjacent_swaps(const\
@@ -132,7 +133,7 @@ data:
   isVerificationFile: false
   path: tests/daily_lexicographic_within_adjacent_swaps.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_lexicographic_within_adjacent_swaps.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/ReferenceSubstringCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ReferenceSubstringCover.hpp
+  bundledCode: "#line 2 \"daily/string/ReferenceSubstringCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ReferenceSubstringCover.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -93,8 +96,8 @@ data:
     \    check_pos(l); check_pos(r); check_pos(a); check_pos(b);\n        if(l>r ||\
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 7 \"daily/string/ReferenceSubstringCover.hpp\"\
-    \n#include <iterator>\n#include <optional>\n#line 13 \"daily/string/ReferenceSubstringCover.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/string/ReferenceSubstringCover.hpp\"\
+    \n#include <iterator>\n#include <optional>\n#line 14 \"daily/string/ReferenceSubstringCover.hpp\"\
     \n\nnamespace eez::daily {\n\nclass ReferenceSubstringCover {\n    struct Run\
     \ { std::size_t base,length,document; bool reversed; };\n    std::vector<std::uint16_t>\
     \ corpus_;\n    std::vector<Run> runs_;\n    std::vector<int> sa_;\n\npublic:\n\
@@ -133,28 +136,29 @@ data:
     \            if (!p) return std::nullopt;\n            target.remove_prefix(p->end-p->begin);\n\
     \            out.push_back(*p);\n        }\n        return out;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <iterator>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass ReferenceSubstringCover {\n\
-    \    struct Run { std::size_t base,length,document; bool reversed; };\n    std::vector<std::uint16_t>\
-    \ corpus_;\n    std::vector<Run> runs_;\n    std::vector<int> sa_;\n\npublic:\n\
-    \    struct Piece { std::size_t document,begin,end; bool reversed; };\n\n    explicit\
-    \ ReferenceSubstringCover(std::span<const std::string_view> documents,\n     \
-    \                                bool allow_reverse=false) {\n        constexpr\
-    \ auto cap=std::size_t(std::numeric_limits<int>::max())-1;\n        const std::size_t\
-    \ copies=allow_reverse?2:1;\n        std::size_t n=0;\n        for (auto s:documents)\
-    \ {\n            if (s.size()>=(cap-n)/copies) throw std::length_error(\"reference\
-    \ corpus too large\");\n            n+=copies*(s.size()+1);\n        }\n     \
-    \   corpus_.reserve(n);\n        runs_.reserve(copies*documents.size());\n   \
-    \     auto append=[&](std::string_view s,std::size_t doc,bool rev) {\n       \
-    \     runs_.push_back({corpus_.size(),s.size(),doc,rev});\n            for (std::size_t\
-    \ i=0;i<s.size();++i) {\n                const auto c=static_cast<unsigned char>(s[rev?s.size()-1-i:i]);\n\
-    \                corpus_.push_back(unsigned(c)+1);\n            }\n          \
-    \  corpus_.push_back(0);\n        };\n        for (std::size_t i=0;i<documents.size();++i)\
-    \ {\n            append(documents[i],i,false);\n            if (allow_reverse)\
-    \ append(documents[i],i,true);\n        }\n        const SuffixIndex index{std::span(corpus_)};\n\
-    \        sa_.assign(index.suffix_array().begin(),index.suffix_array().end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ReferenceSubstringCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ReferenceSubstringCover.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <iterator>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass ReferenceSubstringCover {\n    struct Run { std::size_t\
+    \ base,length,document; bool reversed; };\n    std::vector<std::uint16_t> corpus_;\n\
+    \    std::vector<Run> runs_;\n    std::vector<int> sa_;\n\npublic:\n    struct\
+    \ Piece { std::size_t document,begin,end; bool reversed; };\n\n    explicit ReferenceSubstringCover(std::span<const\
+    \ std::string_view> documents,\n                                     bool allow_reverse=false)\
+    \ {\n        constexpr auto cap=std::size_t(std::numeric_limits<int>::max())-1;\n\
+    \        const std::size_t copies=allow_reverse?2:1;\n        std::size_t n=0;\n\
+    \        for (auto s:documents) {\n            if (s.size()>=(cap-n)/copies) throw\
+    \ std::length_error(\"reference corpus too large\");\n            n+=copies*(s.size()+1);\n\
+    \        }\n        corpus_.reserve(n);\n        runs_.reserve(copies*documents.size());\n\
+    \        auto append=[&](std::string_view s,std::size_t doc,bool rev) {\n    \
+    \        runs_.push_back({corpus_.size(),s.size(),doc,rev});\n            for\
+    \ (std::size_t i=0;i<s.size();++i) {\n                const auto c=static_cast<unsigned\
+    \ char>(s[rev?s.size()-1-i:i]);\n                corpus_.push_back(unsigned(c)+1);\n\
+    \            }\n            corpus_.push_back(0);\n        };\n        for (std::size_t\
+    \ i=0;i<documents.size();++i) {\n            append(documents[i],i,false);\n \
+    \           if (allow_reverse) append(documents[i],i,true);\n        }\n     \
+    \   const SuffixIndex index{std::span(corpus_)};\n        sa_.assign(index.suffix_array().begin(),index.suffix_array().end());\n\
     \    }\n    std::optional<Piece> longest_prefix(std::string_view pattern) const\
     \ {\n        auto lo=sa_.begin(),hi=sa_.end();\n        std::size_t length=0;\n\
     \        if (lo==hi) return std::nullopt;\n        for (unsigned char c:pattern)\
@@ -180,7 +184,7 @@ data:
   path: daily/string/ReferenceSubstringCover.hpp
   requiredBy:
   - tests/daily_reference_substring_cover.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ReferenceSubstringCover.hpp

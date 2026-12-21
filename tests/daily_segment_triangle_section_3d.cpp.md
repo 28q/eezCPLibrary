@@ -12,9 +12,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/SegmentTriangleSection3D.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
+  bundledCode: "#line 2 \"daily/geometry/SegmentTriangleSection3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
     \ {\n\nstruct IntegerPoint3D { std::int64_t x,y,z; };\nstruct SectionParameter3D\
     \ { std::uint64_t numerator,denominator; };\nstruct SegmentTriangleInterval3D\
     \ { SectionParameter3D first,last; };\n\nnamespace segment_triangle_detail {\n\
@@ -156,7 +156,7 @@ data:
   isVerificationFile: false
   path: tests/daily_segment_triangle_section_3d.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_segment_triangle_section_3d.cpp

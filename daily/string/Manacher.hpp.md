@@ -26,16 +26,17 @@ data:
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
     title: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/Manacher.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/Manacher.hpp
+  bundledCode: "#line 2 \"daily/string/Manacher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n\
     #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t>\
     \ odd_, even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
@@ -59,7 +60,8 @@ data:
     \          if (even_[i] + even_[i] > r - l) {\n                l = i - even_[i];\n\
     \                r = i + even_[i];\n            }\n        }\n        return {l,\
     \ r};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/Manacher.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n#include\
     \ <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t>\
     \ odd_, even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
@@ -94,8 +96,8 @@ data:
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_string.cpp
   - tests/daily_palindrome_range_counts.cpp
-  timestamp: '2026-12-19 00:17:26+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
 documentation_of: daily/string/Manacher.hpp

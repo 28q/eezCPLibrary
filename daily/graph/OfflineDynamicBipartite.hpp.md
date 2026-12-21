@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/OfflineDynamicBipartite.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct ActiveBipartiteEdge { std::int64_t begin,end;\
-    \ int u,v; };\nstruct TemporalParityQuery { std::int64_t time; int u=-1,v=-1;\
-    \ };\nenum class ParityStatus { not_queried, disconnected, inconsistent, same,\
-    \ opposite };\nstruct TemporalBipartiteAnswer {\n    int components,non_bipartite;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicBipartite.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OfflineDynamicBipartite.hpp
+  bundledCode: "#line 2 \"daily/graph/OfflineDynamicBipartite.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicBipartite.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct ActiveBipartiteEdge { std::int64_t\
+    \ begin,end; int u,v; };\nstruct TemporalParityQuery { std::int64_t time; int\
+    \ u=-1,v=-1; };\nenum class ParityStatus { not_queried, disconnected, inconsistent,\
+    \ same, opposite };\nstruct TemporalBipartiteAnswer {\n    int components,non_bipartite;\n\
     \    ParityStatus relation;\n    bool bipartite() const { return non_bipartite==0;\
     \ }\n};\n\ninline std::vector<TemporalBipartiteAnswer> offline_dynamic_bipartite(\n\
     \    int n,std::span<const ActiveBipartiteEdge> edges,std::span<const TemporalParityQuery>\
@@ -64,12 +66,14 @@ data:
     \            components=h.prev_components; broken=h.prev_broken;\n           \
     \ if (h.child!=-1) { parent[h.child]=h.child; parity[h.child]=0; }\n        }\n\
     \    };\n    dfs(dfs,1);\n    return ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ActiveBipartiteEdge\
-    \ { std::int64_t begin,end; int u,v; };\nstruct TemporalParityQuery { std::int64_t\
-    \ time; int u=-1,v=-1; };\nenum class ParityStatus { not_queried, disconnected,\
-    \ inconsistent, same, opposite };\nstruct TemporalBipartiteAnswer {\n    int components,non_bipartite;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OfflineDynamicBipartite.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicBipartite.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct ActiveBipartiteEdge { std::int64_t\
+    \ begin,end; int u,v; };\nstruct TemporalParityQuery { std::int64_t time; int\
+    \ u=-1,v=-1; };\nenum class ParityStatus { not_queried, disconnected, inconsistent,\
+    \ same, opposite };\nstruct TemporalBipartiteAnswer {\n    int components,non_bipartite;\n\
     \    ParityStatus relation;\n    bool bipartite() const { return non_bipartite==0;\
     \ }\n};\n\ninline std::vector<TemporalBipartiteAnswer> offline_dynamic_bipartite(\n\
     \    int n,std::span<const ActiveBipartiteEdge> edges,std::span<const TemporalParityQuery>\
@@ -121,7 +125,7 @@ data:
   path: daily/graph/OfflineDynamicBipartite.hpp
   requiredBy:
   - tests/daily_graph_cuts_paths_cycles.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/OfflineDynamicBipartite.hpp
@@ -151,7 +155,7 @@ title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224
 照会を同時刻のものも含めて時刻順に並べ、辺の有効区間をセグメント木の基本区間に分解した登録件数を $A$ とする。どの照会時刻にも有効でない辺は登録されない。
 
 - $Q>0$：時間 $O(N+(M+Q)\log(Q+1)+(A+B)\log(N+2))$、領域 $O(N+Q+A)$。$A=O(M\log(Q+1))$。
-- $Q=0$：頂点数と辺の検査のみ。時間 $O(M+1)$、追加領域 $O(1)$。
+- $Q=0$：頂点数と辺の検査のみ。時間 $O(M)$、追加領域 $O(1)$。この検査は辺がなければ定数時間。
 
 時刻のセグメント木をたどりながら、パリティ付き Union–Find を巻き戻す。
 

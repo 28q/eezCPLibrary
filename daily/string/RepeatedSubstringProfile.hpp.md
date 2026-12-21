@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -19,10 +19,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/RepeatedSubstringProfile.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubstringProfile.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubstringProfile.hpp
+  bundledCode: "#line 2 \"daily/string/RepeatedSubstringProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubstringProfile.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
@@ -46,8 +47,8 @@ data:
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
     namespace eez::daily { using ::UnionFind; }\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 10 \"daily/string/SuffixIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#line 10 \"daily/string/SuffixIndex.hpp\"\
     \n#include <numeric>\n#include <span>\n#line 13 \"daily/string/SuffixIndex.hpp\"\
     \n#include <string_view>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace\
     \ eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n  \
@@ -152,8 +153,9 @@ data:
     \ return std::nullopt;\n        const auto [rank, len] = best_[k];\n        const\
     \ int start = suffixes_[rank];\n        return std::pair{start, start + len};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../data-structure/UnionFind.hpp\"\n#include \"SuffixIndex.hpp\"\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubstringProfile.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubstringProfile.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include \"SuffixIndex.hpp\"\n#include\
     \ <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
     \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
@@ -190,7 +192,7 @@ data:
   path: daily/string/RepeatedSubstringProfile.hpp
   requiredBy:
   - tests/daily_text_cover_and_fuzzy.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/RepeatedSubstringProfile.hpp

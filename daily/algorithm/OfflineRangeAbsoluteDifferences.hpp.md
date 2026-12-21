@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
@@ -19,10 +19,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeAbsoluteDifferences.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
   bundledCode: "#line 2 \"daily/algorithm/OfflineRangeAbsoluteDifferences.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/MoOrder.hpp\"\
-    \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeAbsoluteDifferences.hpp.html\n\
+    #line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
     \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
@@ -41,18 +43,19 @@ data:
     \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
     \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/algorithm/MoWithUpdates.hpp\"\
-    \n#include <stdexcept>\n#line 11 \"daily/algorithm/MoWithUpdates.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t time; //\
-    \ use the first 'time' assignments\n};\ntemplate<class T>\nstruct MoPointAssignment\
-    \ { int index; T value; };\n\n// State initially represents the empty range. Adds/removes\
-    \ get actions in\n// their boundary order; replace is called only for an active\
-    \ index.\ntemplate<class T,class State>\nvoid run_mo_with_updates(std::span<const\
-    \ T> initial,std::span<const MoPointAssignment<T>> changes,\n                \
-    \         std::span<const TimedRange> queries,State& state,int block_size=0) {\n\
-    \    if (!std::in_range<int>(initial.size())) throw std::length_error(\"Mo array\
-    \ length\");\n    const int n=static_cast<int>(initial.size());\n    if (block_size<0)\
-    \ throw std::invalid_argument(\"Mo block size\");\n    if (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html\n\
+    #line 8 \"daily/algorithm/MoWithUpdates.hpp\"\n#include <stdexcept>\n#line 11\
+    \ \"daily/algorithm/MoWithUpdates.hpp\"\n\nnamespace eez::daily {\n\nstruct TimedRange\
+    \ {\n    int l,r;\n    std::size_t time; // use the first 'time' assignments\n\
+    };\ntemplate<class T>\nstruct MoPointAssignment { int index; T value; };\n\n//\
+    \ State initially represents the empty range. Adds/removes get actions in\n//\
+    \ their boundary order; replace is called only for an active index.\ntemplate<class\
+    \ T,class State>\nvoid run_mo_with_updates(std::span<const T> initial,std::span<const\
+    \ MoPointAssignment<T>> changes,\n                         std::span<const TimedRange>\
+    \ queries,State& state,int block_size=0) {\n    if (!std::in_range<int>(initial.size()))\
+    \ throw std::length_error(\"Mo array length\");\n    const int n=static_cast<int>(initial.size());\n\
+    \    if (block_size<0) throw std::invalid_argument(\"Mo block size\");\n    if\
+    \ (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
     \    for (const auto& [i,value]:changes) {\n        if (i<0 || i>=n) throw std::out_of_range(\"\
     Mo update index\");\n    }\n    for (auto [l,r,t]:queries)\n        if (l<0 ||\
     \ l>r || r>n || t>changes.size()) throw std::out_of_range(\"Mo query\");\n   \
@@ -155,30 +158,32 @@ data:
     \ e;\n        e.reserve(edits.size());\n        for (auto [i,x] : edits) e.push_back({i,code(x)});\n\
     \        run_mo_with_updates<std::size_t>(a,e,queries,state);\n    }\n    return\
     \ result;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"MoOrder.hpp\"\n#include \"MoWithUpdates.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RangeAbsoluteCost\
-    \ {\n    std::uint64_t hi = 0,lo = 0;\n    friend bool operator==(const RangeAbsoluteCost&,const\
-    \ RangeAbsoluteCost&) = default;\n    std::string decimal() const {\n        std::array<std::uint32_t,4>\
-    \ a{std::uint32_t(lo),std::uint32_t(lo>>32),\n                               \
-    \     std::uint32_t(hi),std::uint32_t(hi>>32)};\n        std::string out;\n  \
-    \      bool nonzero;\n        do {\n            std::uint64_t carry = 0;\n   \
-    \         nonzero = false;\n            for (auto i = a.size(); i--;) {\n    \
-    \            const auto v = (carry<<32)|a[i];\n                a[i] = std::uint32_t(v/10);\n\
-    \                carry = v%10;\n                nonzero |= (a[i] != 0);\n    \
-    \        }\n            out.push_back(char('0'+carry));\n        } while (nonzero);\n\
-    \        std::reverse(out.begin(),out.end());\n        return out;\n    }\n};\n\
-    \nstruct RangeAbsoluteDifferences {\n    RangeAbsoluteCost pair_sum, minimum_l1;\n\
-    \    std::optional<std::int64_t> lower_median,upper_median;\n    friend bool operator==(const\
-    \ RangeAbsoluteDifferences&,const RangeAbsoluteDifferences&) = default;\n};\n\n\
-    namespace range_absolute_detail {\nusing Key = std::int64_t;\nusing U = std::uint64_t;\n\
-    using Cost = RangeAbsoluteCost;\ninline U encode(Key x) { return U(x)^(U{1}<<63);\
-    \ }\n\ninline Cost add(Cost a,Cost b) {\n    const auto lo = a.lo+b.lo;\n    return\
-    \ {a.hi+b.hi+(lo<a.lo),lo};\n}\ninline Cost sub(Cost a,Cost b) {\n    return {a.hi-b.hi-(a.lo<b.lo),a.lo-b.lo};\n\
-    }\n// c is a window size, bounded by INT32_MAX.\ninline Cost mul(U x,U c) {\n\
-    \    const auto a = U(std::uint32_t(x))*c,b = (x>>32)*c;\n    return add({0,a},{b>>32,b<<32});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeAbsoluteDifferences.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeAbsoluteDifferences.hpp.html\n\
+    #include \"MoOrder.hpp\"\n#include \"MoWithUpdates.hpp\"\n#include <algorithm>\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <string>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    struct RangeAbsoluteCost {\n    std::uint64_t hi = 0,lo = 0;\n    friend bool\
+    \ operator==(const RangeAbsoluteCost&,const RangeAbsoluteCost&) = default;\n \
+    \   std::string decimal() const {\n        std::array<std::uint32_t,4> a{std::uint32_t(lo),std::uint32_t(lo>>32),\n\
+    \                                    std::uint32_t(hi),std::uint32_t(hi>>32)};\n\
+    \        std::string out;\n        bool nonzero;\n        do {\n            std::uint64_t\
+    \ carry = 0;\n            nonzero = false;\n            for (auto i = a.size();\
+    \ i--;) {\n                const auto v = (carry<<32)|a[i];\n                a[i]\
+    \ = std::uint32_t(v/10);\n                carry = v%10;\n                nonzero\
+    \ |= (a[i] != 0);\n            }\n            out.push_back(char('0'+carry));\n\
+    \        } while (nonzero);\n        std::reverse(out.begin(),out.end());\n  \
+    \      return out;\n    }\n};\n\nstruct RangeAbsoluteDifferences {\n    RangeAbsoluteCost\
+    \ pair_sum, minimum_l1;\n    std::optional<std::int64_t> lower_median,upper_median;\n\
+    \    friend bool operator==(const RangeAbsoluteDifferences&,const RangeAbsoluteDifferences&)\
+    \ = default;\n};\n\nnamespace range_absolute_detail {\nusing Key = std::int64_t;\n\
+    using U = std::uint64_t;\nusing Cost = RangeAbsoluteCost;\ninline U encode(Key\
+    \ x) { return U(x)^(U{1}<<63); }\n\ninline Cost add(Cost a,Cost b) {\n    const\
+    \ auto lo = a.lo+b.lo;\n    return {a.hi+b.hi+(lo<a.lo),lo};\n}\ninline Cost sub(Cost\
+    \ a,Cost b) {\n    return {a.hi-b.hi-(a.lo<b.lo),a.lo-b.lo};\n}\n// c is a window\
+    \ size, bounded by INT32_MAX.\ninline Cost mul(U x,U c) {\n    const auto a =\
+    \ U(std::uint32_t(x))*c,b = (x>>32)*c;\n    return add({0,a},{b>>32,b<<32});\n\
     }\nstruct Fenwick {\n    struct Moment { std::size_t count = 0; Cost sum; };\n\
     \    std::vector<Moment> bit;\n    explicit Fenwick(std::size_t n) : bit(n+1)\
     \ {}\n    static std::size_t lowbit(std::size_t x) { return x&(0-x); }\n    Moment\
@@ -242,7 +247,7 @@ data:
   path: daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
   requiredBy:
   - tests/daily_offline_range_absolute_differences.cpp
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
@@ -276,8 +281,8 @@ title: "\u70B9\u7F6E\u63DB\u4ED8\u304D\u533A\u9593\u306E\u5168\u30DA\u30A2\u7D76
 値の圧縮に $O((N+U)\log(N+U+1))$、照会の整列に $O(Q\log(Q+1))$ を使う。
 通常の領域は $O(N+U+Q)$。照会がなければ列長と置換位置だけを検査し、値の圧縮や Mo の準備は行わない（時間 $O(U+1)$、追加領域 $O(1)$）。
 
-Mo の端点や、区間内で値が変わる時刻を一つ動かすたびに $O(1+\log(K+1))$。区間外や同じ値への置換に相当する時刻移動は定数時間。
-照会結果の取り出しも $O(1+\log(K+1))$。空区間の結果取得は定数時間。
+Mo の端点や、区間内で値が変わる時刻を一つ動かすたびに $O(\log(K+2))$。区間外や同じ値への置換に相当する時刻移動は定数時間。
+照会結果の取り出しも $O(\log(K+2))$。空区間の結果取得は定数時間。
 置換がなければ二次元の Mo 順、置換があれば時刻を含む三次元の Mo 順で処理する。
 $N,U,Q$ が同程度で大きい場合、三次元の移動回数は $O(N^{5/3})$。
 

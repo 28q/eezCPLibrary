@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/HierarchicalDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/HierarchicalDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/HierarchicalDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/HierarchicalDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/HierarchicalDAG.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Ordered vertices form the leaves of a fixed full binary tree.\n// Every\
@@ -116,7 +117,8 @@ data:
     \    }\n\n    T dp(int t) const {\n        vertex(t);\n        T result=op_.mul(data_[t].seed,data_[t].weight);\n\
     \        V col=terminal(t);\n        while (tree_[t].parent!=-1) lift_end(t,col,&result);\n\
     \        return result;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/HierarchicalDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/HierarchicalDAG.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Ordered vertices form the leaves of a fixed full binary tree.\n// Every\
@@ -225,7 +227,7 @@ data:
   path: fast/dp/HierarchicalDAG.hpp
   requiredBy:
   - tests/hierarchical_dag.cpp
-  timestamp: '2026-12-16 23:12:34+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/HierarchicalDAG.hpp

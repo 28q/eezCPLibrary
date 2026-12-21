@@ -12,22 +12,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/convolution/ResidueProduct.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Convolution\
-    \ on the multiplicative monoid of Z / p^k Z (including zero).\n// Coefficients\
-    \ need a commutative semiring, F(0), and an ordinary linear\n// convolution callback.\
-    \ No division or subtraction is used here.\nclass ResidueProduct {\n    using\
-    \ I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n    template<class\
-    \ F> using Level = std::vector<Row<F>>;\n    template<class F> using Triangle\
-    \ = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_ = 1;\n    // Coordinates\
-    \ at valuation t: (sign, exponent in a cyclic subgroup).\n    std::vector<Level<int>>\
-    \ ids_;\n\n    static int power(I x, int e, int m) {\n        I a = 1;\n     \
-    \   for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n        return int(a);\n\
-    \    }\n    int generator() const {\n        if (p_ == 2) return 5;\n        int\
-    \ t = p_-1;\n        std::vector<int> primes;\n        for (int d = 2; I(d)*d\
-    \ <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n            do t\
-    \ /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
+  bundledCode: "#line 2 \"fast/convolution/ResidueProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/ResidueProduct.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Convolution on the multiplicative monoid of Z / p^k Z (including zero).\n\
+    // Coefficients need a commutative semiring, F(0), and an ordinary linear\n//\
+    \ convolution callback. No division or subtraction is used here.\nclass ResidueProduct\
+    \ {\n    using I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n\
+    \    template<class F> using Level = std::vector<Row<F>>;\n    template<class\
+    \ F> using Triangle = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_\
+    \ = 1;\n    // Coordinates at valuation t: (sign, exponent in a cyclic subgroup).\n\
+    \    std::vector<Level<int>> ids_;\n\n    static int power(I x, int e, int m)\
+    \ {\n        I a = 1;\n        for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n\
+    \        return int(a);\n    }\n    int generator() const {\n        if (p_ ==\
+    \ 2) return 5;\n        int t = p_-1;\n        std::vector<int> primes;\n    \
+    \    for (int d = 2; I(d)*d <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n\
+    \            do t /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
     \        for (int g = 2; ; ++g) {\n            bool ok = true;\n            for\
     \ (int d : primes) if (power(g,(p_-1)/d,p_) == 1) {\n                ok = false;\n\
     \                break;\n            }\n            if (ok) return k_ > 1 && power(g,p_-1,p_*p_)\
@@ -149,7 +149,7 @@ data:
   isVerificationFile: false
   path: tests/residue_product.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:50:10+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/residue_product.cpp

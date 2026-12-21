@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
@@ -19,10 +19,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/OfflineRangeFrequencyProfile.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/MoOrder.hpp\"\
-    \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeFrequencyProfile.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeFrequencyProfile.hpp
+  bundledCode: "#line 2 \"daily/algorithm/OfflineRangeFrequencyProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeFrequencyProfile.hpp.html\n\
+    #line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
     \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
@@ -41,18 +42,19 @@ data:
     \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
     \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/algorithm/MoWithUpdates.hpp\"\
-    \n#include <stdexcept>\n#line 11 \"daily/algorithm/MoWithUpdates.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t time; //\
-    \ use the first 'time' assignments\n};\ntemplate<class T>\nstruct MoPointAssignment\
-    \ { int index; T value; };\n\n// State initially represents the empty range. Adds/removes\
-    \ get actions in\n// their boundary order; replace is called only for an active\
-    \ index.\ntemplate<class T,class State>\nvoid run_mo_with_updates(std::span<const\
-    \ T> initial,std::span<const MoPointAssignment<T>> changes,\n                \
-    \         std::span<const TimedRange> queries,State& state,int block_size=0) {\n\
-    \    if (!std::in_range<int>(initial.size())) throw std::length_error(\"Mo array\
-    \ length\");\n    const int n=static_cast<int>(initial.size());\n    if (block_size<0)\
-    \ throw std::invalid_argument(\"Mo block size\");\n    if (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html\n\
+    #line 8 \"daily/algorithm/MoWithUpdates.hpp\"\n#include <stdexcept>\n#line 11\
+    \ \"daily/algorithm/MoWithUpdates.hpp\"\n\nnamespace eez::daily {\n\nstruct TimedRange\
+    \ {\n    int l,r;\n    std::size_t time; // use the first 'time' assignments\n\
+    };\ntemplate<class T>\nstruct MoPointAssignment { int index; T value; };\n\n//\
+    \ State initially represents the empty range. Adds/removes get actions in\n//\
+    \ their boundary order; replace is called only for an active index.\ntemplate<class\
+    \ T,class State>\nvoid run_mo_with_updates(std::span<const T> initial,std::span<const\
+    \ MoPointAssignment<T>> changes,\n                         std::span<const TimedRange>\
+    \ queries,State& state,int block_size=0) {\n    if (!std::in_range<int>(initial.size()))\
+    \ throw std::length_error(\"Mo array length\");\n    const int n=static_cast<int>(initial.size());\n\
+    \    if (block_size<0) throw std::invalid_argument(\"Mo block size\");\n    if\
+    \ (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
     \    for (const auto& [i,value]:changes) {\n        if (i<0 || i>=n) throw std::out_of_range(\"\
     Mo update index\");\n    }\n    for (auto [l,r,t]:queries)\n        if (l<0 ||\
     \ l>r || r>n || t>changes.size()) throw std::out_of_range(\"Mo query\");\n   \
@@ -142,11 +144,12 @@ data:
     \ edits;\n        edits.reserve(changes.size());\n        for (const auto& c :\
     \ changes) edits.push_back({c.index,code(c.value)});\n        run_mo_with_updates<std::size_t>(a,edits,ranges,state);\n\
     \    }\n    return ans;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"MoOrder.hpp\"\n#include \"MoWithUpdates.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RangeFrequencyQuery\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeFrequencyProfile.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeFrequencyProfile.hpp.html\n\
+    #include \"MoOrder.hpp\"\n#include \"MoWithUpdates.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RangeFrequencyQuery\
     \ {\n    TimedRange range;  // [l,r) after the first time assignments.\n    std::size_t\
     \ min_frequency = 1;\n    std::size_t max_frequency = std::numeric_limits<std::size_t>::max();\n\
     \    std::optional<std::size_t> kth_rank = std::nullopt;  // 0 = largest positive\
@@ -217,7 +220,7 @@ data:
   path: daily/algorithm/OfflineRangeFrequencyProfile.hpp
   requiredBy:
   - tests/daily_offline_range_frequency_profile.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/OfflineRangeFrequencyProfile.hpp

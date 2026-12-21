@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/MultiplicativeFloorTable.hpp
     title: "\u4E57\u6CD5\u7684\u95A2\u6570\u306E\u5546\u5217\u7D2F\u7A4D\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFloorTable.hpp
     title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
       \u304D\u7D2F\u7A4D\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_multiplicative_function
@@ -21,8 +21,9 @@ data:
   bundledCode: "#line 1 \"verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_multiplicative_function\"\
     \n#include <cstdint>\n#include <iostream>\n#line 2 \"daily/math/MultiplicativeFloorTable.hpp\"\
-    \n// Summatory multiplicative functions on every floor quotient of a fixed N.\n\
-    \n#include <cstddef>\n#line 6 \"daily/math/MultiplicativeFloorTable.hpp\"\n#include\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html\n\
+    // Summatory multiplicative functions on every floor quotient of a fixed N.\n\n\
+    #include <cstddef>\n#line 7 \"daily/math/MultiplicativeFloorTable.hpp\"\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \ntemplate<class T>\nclass MultiplicativeFloorTable {\n    using U = std::uint64_t;\n\
     \    using Size = std::size_t;\n    U n_, root_, high_;\n    T zero_;\n    std::vector<T>\
@@ -65,7 +66,7 @@ data:
     \        const U i=n_/v;\n        if (i==0 || i>high_ || n_/i!=v)\n          \
     \  throw std::out_of_range(\"value is not a multiplicative floor table quotient\"\
     );\n        return sum_[i-1];\n    }\n};\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/math/PrimeFloorTable.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/math/PrimeFloorTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html\n\
     #include <algorithm>\n#line 6 \"daily/math/PrimeFloorTable.hpp\"\n#include <span>\n\
     #line 10 \"daily/math/PrimeFloorTable.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T>\nclass PrimeFloorTable {\n    using U = std::uint64_t;\n    using Size =\
@@ -144,8 +145,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:41:52+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
 layout: document

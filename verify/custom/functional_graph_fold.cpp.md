@@ -16,24 +16,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/FunctionalGraphFold.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/FunctionalGraph.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass FunctionalGraph\
-    \ {\n    template<class, class> friend class FunctionalGraphFold;\n    using U\
-    \ = std::uint64_t;\n    using Size = std::size_t;\n    struct Vertex { int depth\
-    \ = 0, jump = 0, cycle = -1, pos = 0; };\n    std::vector<int> next_, cyclic_;\n\
-    \    std::vector<Vertex> data_;\n    std::vector<std::pair<int, int>> cycles_;\
-    \ // (offset, length) in successor order.\n    void check(int v) const {\n   \
-    \     if (v < 0 || static_cast<Size>(v) >= next_.size())\n            throw std::out_of_range(\"\
-    functional graph vertex outside graph\");\n    }\n\n    template<class Visit>\n\
-    \    int tail(int v, int target, Visit visit) const {\n        while (data_[v].depth\
-    \ > target) {\n            const int up = data_[v].jump;\n            bool block\
-    \ = data_[up].depth >= target;\n            visit(v, block);\n            v =\
-    \ block ? up : next_[v];\n        }\n        return v;\n    }\n    template<class\
-    \ BuildBlock>\n    FunctionalGraph(std::span<const int> successor, BuildBlock\
-    \ build) {\n        if (successor.size() > static_cast<Size>(std::numeric_limits<int>::max()))\n\
+  bundledCode: "#line 2 \"daily/graph/FunctionalGraphFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraphFold.hpp.html\n\
+    #line 2 \"daily/graph/FunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
+    \    using U = std::uint64_t;\n    using Size = std::size_t;\n    struct Vertex\
+    \ { int depth = 0, jump = 0, cycle = -1, pos = 0; };\n    std::vector<int> next_,\
+    \ cyclic_;\n    std::vector<Vertex> data_;\n    std::vector<std::pair<int, int>>\
+    \ cycles_; // (offset, length) in successor order.\n    void check(int v) const\
+    \ {\n        if (v < 0 || static_cast<Size>(v) >= next_.size())\n            throw\
+    \ std::out_of_range(\"functional graph vertex outside graph\");\n    }\n\n   \
+    \ template<class Visit>\n    int tail(int v, int target, Visit visit) const {\n\
+    \        while (data_[v].depth > target) {\n            const int up = data_[v].jump;\n\
+    \            bool block = data_[up].depth >= target;\n            visit(v, block);\n\
+    \            v = block ? up : next_[v];\n        }\n        return v;\n    }\n\
+    \    template<class BuildBlock>\n    FunctionalGraph(std::span<const int> successor,\
+    \ BuildBlock build) {\n        if (successor.size() > static_cast<Size>(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"too many functional graph vertices\");\n\
     \        const int n = static_cast<int>(successor.size());\n        next_.assign(successor.begin(),\
     \ successor.end());\n        data_.resize(n);\n        std::vector<int> indegree(n),\
@@ -163,7 +162,7 @@ data:
   isVerificationFile: false
   path: verify/custom/functional_graph_fold.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:23:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/functional_graph_fold.cpp

@@ -14,10 +14,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SubarraySumThreshold.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySumThreshold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarraySumThreshold.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SubarraySumThreshold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySumThreshold.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
     constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
     \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
@@ -62,18 +63,20 @@ data:
     \            const auto old=result.longest;\n            if (!old || r-l>old->r-old->l\
     \ || (r-l==old->r-old->l && l<old->l))\n                result.longest=SubarrayThresholdWitness{l,r};\n\
     \        }\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"detail/SignedPrefixSum.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <deque>\n#include <optional>\n#include <span>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nenum class SumThreshold { at_least,at_most };\nstruct SubarrayThresholdWitness\
-    \ {\n    std::size_t l,r;\n    bool operator==(const SubarrayThresholdWitness&)\
-    \ const=default;\n};\nstruct SubarrayThresholdExtrema {\n    std::optional<SubarrayThresholdWitness>\
-    \ shortest,longest;\n};\n\n// Nonempty intervals satisfying the inclusive bound.\
-    \ A tie in length\n// goes to the earliest interval. Only prefix sums must fit\
-    \ int64_t.\ninline SubarrayThresholdExtrema subarray_sum_threshold(\n    std::span<const\
-    \ std::int64_t> a,std::int64_t k,SumThreshold bound=SumThreshold::at_least) {\n\
-    \    const auto p=signed_prefix_detail::prefix(a);\n    const bool lower=bound==SumThreshold::at_least;\n\
-    \    auto good=[&](std::size_t l,std::size_t r) {\n        return lower?!signed_prefix_detail::difference_less(p[r],p[l],k)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarraySumThreshold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySumThreshold.hpp.html\n\
+    #include \"detail/SignedPrefixSum.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
+    #include <deque>\n#include <optional>\n#include <span>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nenum class SumThreshold { at_least,at_most };\nstruct\
+    \ SubarrayThresholdWitness {\n    std::size_t l,r;\n    bool operator==(const\
+    \ SubarrayThresholdWitness&) const=default;\n};\nstruct SubarrayThresholdExtrema\
+    \ {\n    std::optional<SubarrayThresholdWitness> shortest,longest;\n};\n\n// Nonempty\
+    \ intervals satisfying the inclusive bound. A tie in length\n// goes to the earliest\
+    \ interval. Only prefix sums must fit int64_t.\ninline SubarrayThresholdExtrema\
+    \ subarray_sum_threshold(\n    std::span<const std::int64_t> a,std::int64_t k,SumThreshold\
+    \ bound=SumThreshold::at_least) {\n    const auto p=signed_prefix_detail::prefix(a);\n\
+    \    const bool lower=bound==SumThreshold::at_least;\n    auto good=[&](std::size_t\
+    \ l,std::size_t r) {\n        return lower?!signed_prefix_detail::difference_less(p[r],p[l],k)\n\
     \                    :!signed_prefix_detail::difference_greater(p[r],p[l],k);\n\
     \    };\n    auto better=[&](auto x,auto y) { return lower?p[x]<p[y]:p[x]>p[y];\
     \ };\n    SubarrayThresholdExtrema result;\n    {\n        std::deque<std::size_t>\
@@ -98,7 +101,7 @@ data:
   path: daily/algorithm/SubarraySumThreshold.hpp
   requiredBy:
   - tests/daily_spliced_runs_and_thresholds.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SubarraySumThreshold.hpp

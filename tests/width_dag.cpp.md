@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/WidthDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/WidthDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n// A fixed simple DAG in topological numbering, with\
@@ -291,7 +291,7 @@ data:
   isVerificationFile: false
   path: tests/width_dag.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:19:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/width_dag.cpp

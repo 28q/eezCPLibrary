@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/RegularSubstringProfile.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct RegularSubstringProfile {\n    std::uint64_t total = 0;\n    std::vector<std::uint64_t>\
-    \ ending_at, by_final_state;\n    std::optional<std::pair<std::size_t,std::size_t>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/RegularSubstringProfile.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/RegularSubstringProfile.hpp
+  bundledCode: "#line 2 \"daily/string/RegularSubstringProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RegularSubstringProfile.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RegularSubstringProfile {\n    std::uint64_t\
+    \ total = 0;\n    std::vector<std::uint64_t> ending_at, by_final_state;\n    std::optional<std::pair<std::size_t,std::size_t>>\
     \ shortest, longest;\n};\n\ntemplate<class Seq, class Step, class Accept>\nRegularSubstringProfile\n\
     regular_substring_profile(const Seq& text, std::size_t states, std::size_t initial,\n\
     \                          Step step, Accept accept, std::uint64_t mod) {\n  \
@@ -46,26 +48,28 @@ data:
     \                update(out.longest,v.first,i+1,true);\n                update(out.shortest,v.last,i+1,false);\n\
     \            }\n        }\n        out.total=add(out.total,out.ending_at[i]);\n\
     \        current.swap(next);\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct RegularSubstringProfile\
-    \ {\n    std::uint64_t total = 0;\n    std::vector<std::uint64_t> ending_at, by_final_state;\n\
-    \    std::optional<std::pair<std::size_t,std::size_t>> shortest, longest;\n};\n\
-    \ntemplate<class Seq, class Step, class Accept>\nRegularSubstringProfile\nregular_substring_profile(const\
-    \ Seq& text, std::size_t states, std::size_t initial,\n                      \
-    \    Step step, Accept accept, std::uint64_t mod) {\n    using Id = std::size_t;\n\
-    \    using U = std::uint64_t;\n    if (initial >= states || mod == 0) throw std::invalid_argument(\"\
-    invalid regular substring profile DFA or modulus\");\n    constexpr Id absent\
-    \ = std::numeric_limits<Id>::max();\n    struct Group { U count = 0; Id first\
-    \ = absent, last = 0; };\n    std::vector<Group> current(states), next(states);\n\
-    \    std::vector<bool> accepting(states);\n    for (Id q=0;q<states;++q) accepting[q]=accept(q);\n\
-    \    RegularSubstringProfile out;\n    const Id n = text.size();\n    out.ending_at.resize(n);\n\
-    \    out.by_final_state.resize(states);\n    const auto add=[&](U a,U b) { return\
-    \ a>=mod-b ? a-(mod-b) : a+b; };\n    const auto update=[](auto& result, Id l,\
-    \ Id r, bool longest) {\n        if (result) {\n            const Id old=result->second-result->first,\
-    \ len=r-l;\n            if (len==old ? l>=result->first : (longest ? len<old :\
-    \ len>old)) return;\n        }\n        result.emplace(l,r);\n    };\n\n    for\
-    \ (Id i=0;i<n;++i) {\n        auto& start=current[initial];\n        start.count=add(start.count,U(1)%mod);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RegularSubstringProfile.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/RegularSubstringProfile.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RegularSubstringProfile {\n    std::uint64_t\
+    \ total = 0;\n    std::vector<std::uint64_t> ending_at, by_final_state;\n    std::optional<std::pair<std::size_t,std::size_t>>\
+    \ shortest, longest;\n};\n\ntemplate<class Seq, class Step, class Accept>\nRegularSubstringProfile\n\
+    regular_substring_profile(const Seq& text, std::size_t states, std::size_t initial,\n\
+    \                          Step step, Accept accept, std::uint64_t mod) {\n  \
+    \  using Id = std::size_t;\n    using U = std::uint64_t;\n    if (initial >= states\
+    \ || mod == 0) throw std::invalid_argument(\"invalid regular substring profile\
+    \ DFA or modulus\");\n    constexpr Id absent = std::numeric_limits<Id>::max();\n\
+    \    struct Group { U count = 0; Id first = absent, last = 0; };\n    std::vector<Group>\
+    \ current(states), next(states);\n    std::vector<bool> accepting(states);\n \
+    \   for (Id q=0;q<states;++q) accepting[q]=accept(q);\n    RegularSubstringProfile\
+    \ out;\n    const Id n = text.size();\n    out.ending_at.resize(n);\n    out.by_final_state.resize(states);\n\
+    \    const auto add=[&](U a,U b) { return a>=mod-b ? a-(mod-b) : a+b; };\n   \
+    \ const auto update=[](auto& result, Id l, Id r, bool longest) {\n        if (result)\
+    \ {\n            const Id old=result->second-result->first, len=r-l;\n       \
+    \     if (len==old ? l>=result->first : (longest ? len<old : len>old)) return;\n\
+    \        }\n        result.emplace(l,r);\n    };\n\n    for (Id i=0;i<n;++i) {\n\
+    \        auto& start=current[initial];\n        start.count=add(start.count,U(1)%mod);\n\
     \        if (start.first==absent) start.first=i;\n        start.last=i;\n    \
     \    std::fill(next.begin(),next.end(),Group{});\n        for (Id q=0;q<states;++q)\
     \ {\n            const auto& from=current[q];\n            if (from.first==absent)\
@@ -85,7 +89,7 @@ data:
   path: daily/string/RegularSubstringProfile.hpp
   requiredBy:
   - tests/daily_regular_substring_profile.cpp
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/RegularSubstringProfile.hpp

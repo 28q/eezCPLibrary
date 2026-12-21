@@ -6,16 +6,17 @@ data:
     path: tests/nimber64.cpp
     title: tests/nimber64.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
     title: verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/Nimber64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/Nimber64.hpp
+  bundledCode: "#line 2 \"daily/math/Nimber64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html\n\
     #include <array>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
     \nnamespace eez::daily {\nnamespace nimber64_detail {\nusing U = std::uint64_t;\n\
     \ntemplate<unsigned W>\nconstexpr U small(U a, U b) {\n    if constexpr (W ==\
@@ -67,9 +68,10 @@ data:
     cannot invert zero nimber\");\n        return pow(std::numeric_limits<std::uint64_t>::max()\
     \ - 1);\n    }\n    friend Nimber64 operator/(Nimber64 a, Nimber64 b) { return\
     \ a * b.inv(); }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace\
-    \ eez::daily {\nnamespace nimber64_detail {\nusing U = std::uint64_t;\n\ntemplate<unsigned\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/Nimber64.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html\n#include <array>\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\nnamespace nimber64_detail {\nusing U = std::uint64_t;\n\ntemplate<unsigned\
     \ W>\nconstexpr U small(U a, U b) {\n    if constexpr (W == 1) return a & b;\n\
     \    else {\n        constexpr unsigned h = W / 2;\n        constexpr U mask =\
     \ (U(1) << h) - 1;\n        const U a0 = a & mask, a1 = a >> h, b0 = b & mask,\
@@ -124,8 +126,8 @@ data:
   path: daily/math/Nimber64.hpp
   requiredBy:
   - tests/nimber64.cpp
-  timestamp: '2026-12-16 02:00:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-nim-product-64.test.cpp
 documentation_of: daily/math/Nimber64.hpp

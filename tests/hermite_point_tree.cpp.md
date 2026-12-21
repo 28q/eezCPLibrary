@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/HermitePointTree.hpp
     title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   _extendedRequiredBy: []
@@ -17,9 +17,10 @@ data:
   bundledCode: "#line 1 \"tests/hermite_point_tree.cpp\"\n#include <algorithm>\n#include\
     \ <array>\n#include <cassert>\n#include <iostream>\n#include <random>\n#include\
     \ <span>\n#include <stdexcept>\n#include <vector>\n#line 2 \"daily/fps/HermitePointTree.hpp\"\
-    \n// Product tree for exact multipoint Hasse jets and confluent interpolation.\n\
-    \n#line 5 \"daily/fps/HermitePointTree.hpp\"\n#include <bit>\n#include <cstddef>\n\
-    #line 9 \"daily/fps/HermitePointTree.hpp\"\n#include <utility>\n#line 11 \"daily/fps/HermitePointTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html\n\
+    // Product tree for exact multipoint Hasse jets and confluent interpolation.\n\
+    \n#line 6 \"daily/fps/HermitePointTree.hpp\"\n#include <bit>\n#include <cstddef>\n\
+    #line 10 \"daily/fps/HermitePointTree.hpp\"\n#include <utility>\n#line 12 \"daily/fps/HermitePointTree.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T, class Convolve>\nclass HermitePointTree\
     \ {\n    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n\
     \    using Size = std::size_t;\n    static constexpr Size cutoff = 32;\n\npublic:\n\
@@ -122,10 +123,10 @@ data:
     \                f.resize(m,zero_);\n                local[i]=shifted(f,zero_-points_[i].x);\n\
     \            }\n        }\n        return recover(1,0,size(),local);\n    }\n\
     };\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/convolution/ntt998.hpp\"\
-    \n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n\
-    #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
-    using u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    \ https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
+    \ 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
+    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
     inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
     \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
     \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
@@ -295,7 +296,7 @@ data:
   isVerificationFile: false
   path: tests/hermite_point_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:46:56+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/hermite_point_tree.cpp

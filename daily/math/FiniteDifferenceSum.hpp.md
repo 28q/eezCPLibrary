@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/FiniteDifferenceSum.hpp\"\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass FiniteDifferenceSum {\n    std::vector<T> delta_,\
-    \ inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T> samples)\
-    \ {\n        const auto n = samples.size();\n        delta_.reserve(n);\n    \
-    \    for (std::size_t left = n; left > 0; --left) {\n            delta_.push_back(samples[0]);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/FiniteDifferenceSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/FiniteDifferenceSum.hpp
+  bundledCode: "#line 2 \"daily/math/FiniteDifferenceSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FiniteDifferenceSum.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FiniteDifferenceSum {\n \
+    \   std::vector<T> delta_, inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T>\
+    \ samples) {\n        const auto n = samples.size();\n        delta_.reserve(n);\n\
+    \        for (std::size_t left = n; left > 0; --left) {\n            delta_.push_back(samples[0]);\n\
     \            for (std::size_t i = 1; i < left; ++i) samples[i - 1] = samples[i]\
     \ - samples[i - 1];\n        }\n        if (n >= inverse_.max_size()) throw std::length_error(\"\
     too many finite differences\");\n        inverse_.assign(n + 1, T{1});\n     \
@@ -33,9 +35,11 @@ data:
     \        }\n        return result;\n    }\n\n    T sum(std::uint64_t l, std::uint64_t\
     \ r) const {\n        if (l > r) throw std::invalid_argument(\"reversed sum range\"\
     );\n        return prefix(r) - prefix(l);\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FiniteDifferenceSum\
-    \ {\n    std::vector<T> delta_, inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/FiniteDifferenceSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/FiniteDifferenceSum.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FiniteDifferenceSum {\n \
+    \   std::vector<T> delta_, inverse_;\npublic:\n    explicit FiniteDifferenceSum(std::vector<T>\
     \ samples) {\n        const auto n = samples.size();\n        delta_.reserve(n);\n\
     \        for (std::size_t left = n; left > 0; --left) {\n            delta_.push_back(samples[0]);\n\
     \            for (std::size_t i = 1; i < left; ++i) samples[i - 1] = samples[i]\
@@ -59,7 +63,7 @@ data:
   path: daily/math/FiniteDifferenceSum.hpp
   requiredBy:
   - tests/daily_exact_math.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/FiniteDifferenceSum.hpp

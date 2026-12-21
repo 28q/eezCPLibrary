@@ -14,37 +14,40 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/DivideConquerDP.hpp\"\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Returns the leftmost\
-    \ minimum column of each row.\n// The leftmost minima must be nondecreasing in\
-    \ row order.\ntemplate<class Value>\nstd::vector<int> monotone_row_minima(int\
-    \ rows, int cols, Value value) {\n    if (rows < 0 || cols < 0 || (rows && !cols))\n\
-    \        throw std::invalid_argument(\"monotone row minima dimensions\");\n  \
-    \  std::vector<int> opt(rows);\n    const auto visit = [&](auto&& self, int top,\
-    \ int bottom, int lo, int hi) -> void {\n        if (top == bottom) return;\n\
-    \        const int mid = top + (bottom - top) / 2;\n        int best = lo;\n \
-    \       auto cost = value(mid, lo);\n        for (int k = lo + 1; k < hi; ++k)\
-    \ {\n            auto candidate = value(mid, k);\n            if (candidate <\
-    \ cost) {\n                cost = candidate;\n                best = k;\n    \
-    \        }\n        }\n        opt[mid] = best;\n        self(self, top, mid,\
-    \ lo, best + 1);\n        self(self, mid + 1, bottom, best, hi);\n    };\n   \
-    \ visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n} // namespace eez::daily\n\
-    #line 3 \"daily/optimization/WeightedLineKMedian.hpp\"\n#include <algorithm>\n\
-    #line 5 \"daily/optimization/WeightedLineKMedian.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#line 11 \"daily/optimization/WeightedLineKMedian.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct WeightedLinePoint { std::int64_t position,weight;\
-    \ };\nstruct WeightedLineKMedianResult {\n    std::int64_t cost;\n    std::vector<std::int64_t>\
-    \ centers;\n    std::vector<std::size_t> cluster;\n};\n\ninline std::optional<WeightedLineKMedianResult>\
-    \ weighted_line_k_median(\n    std::span<const WeightedLinePoint> points,std::size_t\
-    \ k) {\n    using I=std::int64_t;\n    constexpr I bound=1'000'000'000;\n    if(points.empty())\
-    \ return WeightedLineKMedianResult{0,{},{}};\n    if(!k) return std::nullopt;\n\
-    \    if(points.size()>1'000'000)throw std::length_error(\"line k-median point\
-    \ count\");\n    struct Item {I x,w;std::size_t id;};\n    std::vector<Item> a;\n\
-    \    I total=0;\n    for(std::size_t i=0;i<points.size();++i){\n        auto [x,w]=points[i];\n\
-    \        if(x<-bound || x>bound || w<0 || w>bound-total)\n            throw std::out_of_range(\"\
-    line k-median data bound\");\n        total+=w;a.push_back({x,w,i});\n    }\n\
-    \    std::sort(a.begin(),a.end(),[](auto x,auto y){return x.x==y.x?x.id<y.id:x.x<y.x;});\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedLineKMedian.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedLineKMedian.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedLineKMedian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedLineKMedian.hpp.html\n\
+    #line 2 \"daily/dp/DivideConquerDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Returns the leftmost minimum column of each row.\n// The leftmost minima\
+    \ must be nondecreasing in row order.\ntemplate<class Value>\nstd::vector<int>\
+    \ monotone_row_minima(int rows, int cols, Value value) {\n    if (rows < 0 ||\
+    \ cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"monotone\
+    \ row minima dimensions\");\n    std::vector<int> opt(rows);\n    const auto visit\
+    \ = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n        if\
+    \ (top == bottom) return;\n        const int mid = top + (bottom - top) / 2;\n\
+    \        int best = lo;\n        auto cost = value(mid, lo);\n        for (int\
+    \ k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n  \
+    \          if (candidate < cost) {\n                cost = candidate;\n      \
+    \          best = k;\n            }\n        }\n        opt[mid] = best;\n   \
+    \     self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
+    \ best, hi);\n    };\n    visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n\
+    } // namespace eez::daily\n#line 4 \"daily/optimization/WeightedLineKMedian.hpp\"\
+    \n#include <algorithm>\n#line 6 \"daily/optimization/WeightedLineKMedian.hpp\"\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #line 12 \"daily/optimization/WeightedLineKMedian.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct WeightedLinePoint { std::int64_t position,weight; };\nstruct WeightedLineKMedianResult\
+    \ {\n    std::int64_t cost;\n    std::vector<std::int64_t> centers;\n    std::vector<std::size_t>\
+    \ cluster;\n};\n\ninline std::optional<WeightedLineKMedianResult> weighted_line_k_median(\n\
+    \    std::span<const WeightedLinePoint> points,std::size_t k) {\n    using I=std::int64_t;\n\
+    \    constexpr I bound=1'000'000'000;\n    if(points.empty()) return WeightedLineKMedianResult{0,{},{}};\n\
+    \    if(!k) return std::nullopt;\n    if(points.size()>1'000'000)throw std::length_error(\"\
+    line k-median point count\");\n    struct Item {I x,w;std::size_t id;};\n    std::vector<Item>\
+    \ a;\n    I total=0;\n    for(std::size_t i=0;i<points.size();++i){\n        auto\
+    \ [x,w]=points[i];\n        if(x<-bound || x>bound || w<0 || w>bound-total)\n\
+    \            throw std::out_of_range(\"line k-median data bound\");\n        total+=w;a.push_back({x,w,i});\n\
+    \    }\n    std::sort(a.begin(),a.end(),[](auto x,auto y){return x.x==y.x?x.id<y.id:x.x<y.x;});\n\
     \    const int n=static_cast<int>(a.size()),groups=static_cast<int>(std::min(k,a.size()));\n\
     \    std::vector<I> w(n+1),p(n+1);\n    for(int i=0;i<n;++i){w[i+1]=w[i]+a[i].w;p[i+1]=p[i]+a[i].x*a[i].w;}\n\
     \    const auto median=[&](int l,int r){\n        auto mass=w[r]-w[l];\n     \
@@ -64,11 +67,13 @@ data:
     \    for(int t=groups,r=n;t--;){\n        const int l=cut[t][r];\n        ans.centers[t]=a[median(l,r)].x;\n\
     \        for(int j=l;j<r;++j)ans.cluster[a[j].id]=t;\n        r=l;\n    }\n  \
     \  return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../dp/DivideConquerDP.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct WeightedLinePoint { std::int64_t position,weight; };\nstruct WeightedLineKMedianResult\
-    \ {\n    std::int64_t cost;\n    std::vector<std::int64_t> centers;\n    std::vector<std::size_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedLineKMedian.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedLineKMedian.hpp.html\n\
+    #include \"../dp/DivideConquerDP.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedLinePoint\
+    \ { std::int64_t position,weight; };\nstruct WeightedLineKMedianResult {\n   \
+    \ std::int64_t cost;\n    std::vector<std::int64_t> centers;\n    std::vector<std::size_t>\
     \ cluster;\n};\n\ninline std::optional<WeightedLineKMedianResult> weighted_line_k_median(\n\
     \    std::span<const WeightedLinePoint> points,std::size_t k) {\n    using I=std::int64_t;\n\
     \    constexpr I bound=1'000'000'000;\n    if(points.empty()) return WeightedLineKMedianResult{0,{},{}};\n\
@@ -103,7 +108,7 @@ data:
   path: daily/optimization/WeightedLineKMedian.hpp
   requiredBy:
   - tests/daily_cluster_and_ranked_assignment.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedLineKMedian.hpp

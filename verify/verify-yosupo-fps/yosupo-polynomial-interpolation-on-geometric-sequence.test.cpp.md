@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/GeometricPolynomial.hpp
     title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
       \u9805\u5F0F\u88DC\u9593"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/polynomial_interpolation_on_geometric_sequence\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -75,14 +75,13 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"daily/fps/GeometricPolynomial.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/fps/GeometricPolynomial.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/fps/GeometricPolynomial.hpp\"\n\nnamespace\
-    \ eez::daily {\nnamespace geometric_polynomial_detail {\nusing Size = std::size_t;\n\
-    \ntemplate<class T, class Inverse>\nT unit(const T& x, Inverse& inverse) {\n \
-    \   const auto r = inverse(x);\n    if (!r) throw std::invalid_argument(\"geometric\
-    \ polynomial needs an invertible coefficient\");\n    return *r;\n}\n\ninline\
-    \ Size sum_minus_one(Size a, Size b) {\n    if (a > std::numeric_limits<Size>::max()\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/GeometricPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/GeometricPolynomial.hpp.html\n\
+    #line 5 \"daily/fps/GeometricPolynomial.hpp\"\n#include <limits>\n#line 9 \"daily/fps/GeometricPolynomial.hpp\"\
+    \n\nnamespace eez::daily {\nnamespace geometric_polynomial_detail {\nusing Size\
+    \ = std::size_t;\n\ntemplate<class T, class Inverse>\nT unit(const T& x, Inverse&\
+    \ inverse) {\n    const auto r = inverse(x);\n    if (!r) throw std::invalid_argument(\"\
+    geometric polynomial needs an invertible coefficient\");\n    return *r;\n}\n\n\
+    inline Size sum_minus_one(Size a, Size b) {\n    if (a > std::numeric_limits<Size>::max()\
     \ - (b - 1))\n        throw std::length_error(\"geometric polynomial convolution\
     \ is too large\");\n    return a + (b - 1);\n}\n\ntemplate<class T, class Convolve>\n\
     std::vector<T> checked_convolution(std::span<const T> a, std::span<const T> b,\n\
@@ -171,8 +170,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:56:28+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-polynomial-interpolation-on-geometric-sequence.test.cpp
 layout: document

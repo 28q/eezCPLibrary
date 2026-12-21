@@ -1,21 +1,21 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerPartitions.hpp
     title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/partition_function
@@ -23,15 +23,15 @@ data:
     - https://judge.yosupo.jp/problem/partition_function
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/partition_function\"\n#line\
-    \ 2 \"daily/math/IntegerPartitions.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Result[s] is the number of partitions of s with each part <= max_part.\n\
-    template<class T>\nstd::vector<T> integer_partitions(std::size_t n, std::size_t\
-    \ max_part,\n                                  const T& zero, const T& one) {\n\
-    \    if (n == std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
-    partition table size overflows\");\n    std::vector<T> p(n+1, zero);\n    p[0]\
-    \ = one;\n    for (std::size_t part=1; part<=std::min(n, max_part); ++part)\n\
-    \        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
+    \ 2 \"daily/math/IntegerPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Result[s] is the number of partitions\
+    \ of s with each part <= max_part.\ntemplate<class T>\nstd::vector<T> integer_partitions(std::size_t\
+    \ n, std::size_t max_part,\n                                  const T& zero, const\
+    \ T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw\
+    \ std::length_error(\"partition table size overflows\");\n    std::vector<T> p(n+1,\
+    \ zero);\n    p[0] = one;\n    for (std::size_t part=1; part<=std::min(n, max_part);\
+    \ ++part)\n        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
     \    return p;\n}\n\n// Result[s] is the unrestricted partition count p(s), using\
     \ Euler's\n// pentagonal recurrence. Unlike the bounded version, requires subtraction.\n\
     template<class T>\nstd::vector<T> partition_numbers(std::size_t n, const T& zero,\
@@ -55,9 +55,10 @@ data:
     \ count and largest part.\n    for (std::size_t k=1; k<=kmax; ++k) {\n       \
     \ for (std::size_t s=k; s<=n-k; ++s) p[s] = p[s]+p[s-k];\n        result[k] =\
     \ p[n-k];\n    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include\
-    \ <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line\
-    \ 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -69,9 +70,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -119,8 +120,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:55:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
 layout: document

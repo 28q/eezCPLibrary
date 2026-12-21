@@ -24,9 +24,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MinimumMonotoneChainCover.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct MonotoneChainCover {\n    std::vector<std::vector<std::size_t>>\
+  bundledCode: "#line 2 \"daily/algorithm/MinimumMonotoneChainCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumMonotoneChainCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct MonotoneChainCover {\n    std::vector<std::vector<std::size_t>>\
     \ chains;\n    std::vector<std::size_t> obstruction;\n};\n\ntemplate<class Sequence,class\
     \ Compare=std::less<>>\nMonotoneChainCover minimum_monotone_chain_cover(\n   \
     \ const Sequence& a,bool strict=false,Compare less={}) {\n    MonotoneChainCover\
@@ -40,8 +40,9 @@ data:
     \  }\n    if(!tail.empty())for(auto i=tail.back();i!=a.size();i=prev[i])ans.obstruction.push_back(i);\n\
     \    std::reverse(ans.obstruction.begin(),ans.obstruction.end());\n    return\
     \ ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/dp/BitonicTour.hpp\"\n\
-    #include <array>\n#line 4 \"daily/dp/BitonicTour.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <stdexcept>\n#line 9 \"daily/dp/BitonicTour.hpp\"\
+    // https://28q.github.io/eezCPLibrary/daily/dp/BitonicTour.hpp.html\n#include\
+    \ <array>\n#line 5 \"daily/dp/BitonicTour.hpp\"\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <stdexcept>\n#line 10 \"daily/dp/BitonicTour.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct BitonicTourResult {\n    std::uint64_t cost;\n\
     \    std::vector<std::size_t> cycle; // starts at 0; return to 0 is implicit\n\
     };\n\ntemplate<class Distance>\nBitonicTourResult bitonic_tour(std::size_t n,Distance\
@@ -63,11 +64,12 @@ data:
     \  else{l=pred[r];connect(l,r);}\n    }\n    connect(0,1);\n    BitonicTourResult\
     \ ans{*cost,{}};\n    for(std::size_t v=0,p=n;ans.cycle.size()<n;){\n        ans.cycle.push_back(v);\n\
     \        const auto after=adj[v][0]==p?adj[v][1]:adj[v][0];\n        p=v;v=after;\n\
-    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/dp/KDisjointSubarrayPlan.hpp\"\
-    \n#include <deque>\n#line 8 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n#include <span>\n\
-    #line 10 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n#include <utility>\n#line 12\
-    \ \"daily/dp/KDisjointSubarrayPlan.hpp\"\n\nnamespace eez::daily {\n\nstruct DisjointSubarrayPlan\
-    \ {\n    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
+    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/dp/KDisjointSubarrayPlan.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/KDisjointSubarrayPlan.hpp.html\n\
+    #line 6 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n#include <deque>\n#line 9 \"daily/dp/KDisjointSubarrayPlan.hpp\"\
+    \n#include <span>\n#line 11 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n#include <utility>\n\
+    #line 13 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct DisjointSubarrayPlan {\n    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
     \ intervals;\n};\n\ninline std::optional<DisjointSubarrayPlan> k_disjoint_subarray_plan(\n\
     \    std::span<const std::int64_t> a,std::size_t count,std::size_t min_length=1,\n\
     \    std::size_t max_length=std::numeric_limits<std::size_t>::max(),std::size_t\
@@ -95,18 +97,19 @@ data:
     \    DisjointSubarrayPlan out{*old[n],{}};\n    for(auto t=count,r=n;t--;){\n\
     \        while(take[t][r]==n)--r;\n        const auto l=take[t][r];\n        out.intervals.emplace_back(l,r);r=before(l);\n\
     \    }\n    std::reverse(out.intervals.begin(),out.intervals.end());\n    return\
-    \ out;\n}\n\n} // namespace eez::daily\n#line 11 \"daily/dp/MultistageSwitchingPlan.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct MultistageSwitchingPlan {\n    std::int64_t\
-    \ cost;\n    std::vector<std::size_t> states;\n};\n\ninline std::optional<MultistageSwitchingPlan>\
-    \ multistage_switching_plan(\n    std::span<const std::int64_t> positions,\n \
-    \   const std::vector<std::vector<std::optional<std::int64_t>>>& fees,\n    std::span<const\
-    \ std::uint64_t> rates) {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
-    \    const auto k=positions.size(),t=fees.size();\n    if(rates.size()!=(t?t-1:0))throw\
-    \ std::invalid_argument(\"switching rate count\");\n    if(!std::is_sorted(positions.begin(),positions.end()))throw\
-    \ std::invalid_argument(\"unsorted switching positions\");\n    for(const auto&\
-    \ row:fees)if(row.size()!=k)throw std::invalid_argument(\"ragged switching fees\"\
-    );\n    if(!t)return MultistageSwitchingPlan{0,{}};\n    if(!k)return std::nullopt;\n\
-    \    const auto add=[](I a,I b){\n        if((b>0&&a>std::numeric_limits<I>::max()-b)||(b<0&&a<std::numeric_limits<I>::min()-b))\n\
+    \ out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/dp/MultistageSwitchingPlan.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/MultistageSwitchingPlan.hpp.html\n\
+    #line 12 \"daily/dp/MultistageSwitchingPlan.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct MultistageSwitchingPlan {\n    std::int64_t cost;\n    std::vector<std::size_t>\
+    \ states;\n};\n\ninline std::optional<MultistageSwitchingPlan> multistage_switching_plan(\n\
+    \    std::span<const std::int64_t> positions,\n    const std::vector<std::vector<std::optional<std::int64_t>>>&\
+    \ fees,\n    std::span<const std::uint64_t> rates) {\n    using I=std::int64_t;\n\
+    \    using U=std::uint64_t;\n    const auto k=positions.size(),t=fees.size();\n\
+    \    if(rates.size()!=(t?t-1:0))throw std::invalid_argument(\"switching rate count\"\
+    );\n    if(!std::is_sorted(positions.begin(),positions.end()))throw std::invalid_argument(\"\
+    unsorted switching positions\");\n    for(const auto& row:fees)if(row.size()!=k)throw\
+    \ std::invalid_argument(\"ragged switching fees\");\n    if(!t)return MultistageSwitchingPlan{0,{}};\n\
+    \    if(!k)return std::nullopt;\n    const auto add=[](I a,I b){\n        if((b>0&&a>std::numeric_limits<I>::max()-b)||(b<0&&a<std::numeric_limits<I>::min()-b))\n\
     \            throw std::overflow_error(\"switching total cost\");\n        return\
     \ a+b;\n    };\n    // Compute signed cost plus an unsigned move cost without\
     \ requiring\n    // the move cost itself to fit in a signed integer.\n    const\
@@ -285,7 +288,7 @@ data:
   isVerificationFile: false
   path: tests/daily_chain_and_anchored_plans.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_chain_and_anchored_plans.cpp

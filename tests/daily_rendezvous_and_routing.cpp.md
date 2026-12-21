@@ -24,7 +24,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/FunctionalGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/FunctionalRendezvous.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalRendezvous.hpp.html\n\
+    #line 2 \"daily/graph/FunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
@@ -80,9 +81,9 @@ data:
     \ || tail(from, b.depth, [](int,bool){}) != target) return -1;\n            return\
     \ a.depth - b.depth;\n        }\n        const U len = cycles_[a.cycle].second;\n\
     \        return static_cast<int>(U(a.depth) + (U(b.pos) + len - a.pos) % len);\n\
-    \    }\n};\n} // namespace eez::daily\n#line 3 \"daily/graph/FunctionalRendezvous.hpp\"\
-    \n#include <algorithm>\n#line 5 \"daily/graph/FunctionalRendezvous.hpp\"\n#include\
-    \ <numeric>\n#include <optional>\n#line 10 \"daily/graph/FunctionalRendezvous.hpp\"\
+    \    }\n};\n} // namespace eez::daily\n#line 4 \"daily/graph/FunctionalRendezvous.hpp\"\
+    \n#include <algorithm>\n#line 6 \"daily/graph/FunctionalRendezvous.hpp\"\n#include\
+    \ <numeric>\n#include <optional>\n#line 11 \"daily/graph/FunctionalRendezvous.hpp\"\
     \n\nnamespace eez::daily {\nstruct RendezvousMeeting { std::uint64_t round; int\
     \ vertex; };\n\nclass FunctionalRendezvous {\n    using U=std::uint64_t;\n   \
     \ using I=std::int64_t;\n    FunctionalGraph graph_;\n    std::vector<int> phase_;\n\
@@ -114,21 +115,23 @@ data:
     \        const I lower=static_cast<I>(std::max(enter_u,enter_v));\n        const\
     \ I t=lower+mod(t0-lower,period);\n        const I pos=mod(mod(pu,l)+aa*(t%l),l);\n\
     \        return RendezvousMeeting{U(t),cycle[static_cast<std::size_t>(pos)]};\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 5 \"daily/graph/FuelPriceRouting.hpp\"\
-    \n#include <functional>\n#line 8 \"daily/graph/FuelPriceRouting.hpp\"\n#include\
-    \ <queue>\n#line 13 \"daily/graph/FuelPriceRouting.hpp\"\n\nnamespace eez::daily\
-    \ {\nstruct FuelRoad { int source,target; std::size_t consumption; };\nstruct\
-    \ FuelAction {\n    enum Kind { Buy, Travel };\n    Kind kind;\n    int vertex;\
-    \ // Vertex at which the action begins.\n    std::size_t road; // Input ID for\
-    \ Travel; road_count for Buy.\n    std::size_t amount; // Quantity bought or consumed.\n\
-    };\nstruct FuelRoute {\n    std::uint64_t cost;\n    std::size_t final_fuel;\n\
-    \    std::vector<FuelAction> actions;\n};\n\ninline std::optional<FuelRoute> minimum_fuel_route(std::span<const\
-    \ std::uint64_t> price,\n    std::span<const FuelRoad> roads,std::size_t capacity,int\
-    \ source,int target,\n    std::size_t initial_fuel=0,std::size_t required_fuel=0)\
-    \ {\n    using Id=std::size_t;\n    using Cost=std::uint64_t;\n    const Id n=price.size(),\
-    \ bound=std::numeric_limits<Id>::max();\n    if(n>static_cast<Id>(std::numeric_limits<int>::max())\
-    \ || capacity==bound || (n && capacity+1>bound/n))\n        throw std::length_error(\"\
-    too many fuel states\");\n    auto check=[&](int v) {\n        if(v<0 || static_cast<Id>(v)>=n)\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/graph/FuelPriceRouting.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/FuelPriceRouting.hpp.html\n\
+    #line 6 \"daily/graph/FuelPriceRouting.hpp\"\n#include <functional>\n#line 9 \"\
+    daily/graph/FuelPriceRouting.hpp\"\n#include <queue>\n#line 14 \"daily/graph/FuelPriceRouting.hpp\"\
+    \n\nnamespace eez::daily {\nstruct FuelRoad { int source,target; std::size_t consumption;\
+    \ };\nstruct FuelAction {\n    enum Kind { Buy, Travel };\n    Kind kind;\n  \
+    \  int vertex; // Vertex at which the action begins.\n    std::size_t road; //\
+    \ Input ID for Travel; road_count for Buy.\n    std::size_t amount; // Quantity\
+    \ bought or consumed.\n};\nstruct FuelRoute {\n    std::uint64_t cost;\n    std::size_t\
+    \ final_fuel;\n    std::vector<FuelAction> actions;\n};\n\ninline std::optional<FuelRoute>\
+    \ minimum_fuel_route(std::span<const std::uint64_t> price,\n    std::span<const\
+    \ FuelRoad> roads,std::size_t capacity,int source,int target,\n    std::size_t\
+    \ initial_fuel=0,std::size_t required_fuel=0) {\n    using Id=std::size_t;\n \
+    \   using Cost=std::uint64_t;\n    const Id n=price.size(), bound=std::numeric_limits<Id>::max();\n\
+    \    if(n>static_cast<Id>(std::numeric_limits<int>::max()) || capacity==bound\
+    \ || (n && capacity+1>bound/n))\n        throw std::length_error(\"too many fuel\
+    \ states\");\n    auto check=[&](int v) {\n        if(v<0 || static_cast<Id>(v)>=n)\
     \ throw std::out_of_range(\"fuel route vertex\");\n    };\n    check(source);check(target);\n\
     \    if(initial_fuel>capacity || required_fuel>capacity) throw std::invalid_argument(\"\
     fuel outside tank\");\n    const Id width=capacity+1,missing=roads.size(),states=n*width;\n\
@@ -156,12 +159,14 @@ data:
     \            relax(s+1,cost+price[v],missing);\n        for(Id i:out[v]) {\n \
     \           const auto [u,to,w]=roads[i];(void)u;\n            if(w<=load) relax(Id(to)*width+load-w,cost,i);\n\
     \        }\n    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n#line\
-    \ 3 \"daily/tree/MinimumTreePathStabbing.hpp\"\n#include <bit>\n#line 12 \"daily/tree/MinimumTreePathStabbing.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TreePathStabbing {\n    std::vector<int> vertices;\n\
-    \    std::vector<std::size_t> disjoint_paths;\n};\n\ninline TreePathStabbing minimum_tree_path_stabbing(int\
-    \ n,std::span<const std::pair<int,int>> edges,\n                             \
-    \                     std::span<const std::pair<int,int>> paths) {\n    using\
-    \ Id=std::size_t;\n    if(n<0 || n==std::numeric_limits<int>::max()) throw std::invalid_argument(\"\
+    \ 2 \"daily/tree/MinimumTreePathStabbing.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/MinimumTreePathStabbing.hpp.html\n\
+    #line 4 \"daily/tree/MinimumTreePathStabbing.hpp\"\n#include <bit>\n#line 13 \"\
+    daily/tree/MinimumTreePathStabbing.hpp\"\n\nnamespace eez::daily {\nstruct TreePathStabbing\
+    \ {\n    std::vector<int> vertices;\n    std::vector<std::size_t> disjoint_paths;\n\
+    };\n\ninline TreePathStabbing minimum_tree_path_stabbing(int n,std::span<const\
+    \ std::pair<int,int>> edges,\n                                               \
+    \   std::span<const std::pair<int,int>> paths) {\n    using Id=std::size_t;\n\
+    \    if(n<0 || n==std::numeric_limits<int>::max()) throw std::invalid_argument(\"\
     invalid path-stabbing size\");\n    auto check=[&](int u){if(u<0||u>=n)throw std::out_of_range(\"\
     path-stabbing vertex\");};\n    std::vector<std::vector<std::pair<int,Id>>> adj(n);\n\
     \    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];check(u);check(v);\n\
@@ -339,7 +344,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rendezvous_and_routing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rendezvous_and_routing.cpp

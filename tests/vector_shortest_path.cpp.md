@@ -12,41 +12,40 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/VectorShortestPath.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <set>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::vector_shortest_path\
-    \ {\n\nusing Point = std::vector<long long>;\nusing Wide = __int128_t;\nstruct\
-    \ Move { Point delta; long long cost; };\nenum class Method { trivial, independent_axes,\
-    \ elimination, enumeration, grid, residue, doubling, none };\nenum class Status\
-    \ { optimal, unreachable, outside_budget, overflow };\nstruct Result {\n    Status\
-    \ status;\n    Wide cost; // valid only for optimal\n    Method method;\n};\n\
-    struct Options {\n    std::uint64_t work_limit = 500000000;\n    std::size_t memory_bytes\
-    \ = 128u << 20; // estimated solver scratch, excluding input/normalization\n};\n\
-    \nnamespace detail {\nusing U = __uint128_t;\nusing Vec = std::vector<Wide>;\n\
-    using Size = std::size_t;\nstruct Step { Vec v; Wide c; };\nconstexpr U inf =\
-    \ ~U(0), large = U(1) << 127;\ninline U plus_cost(U a, U b) {\n    if (a == inf\
-    \ || b == inf) return inf;\n    if (a >= large || b >= large) return large;\n\
-    \    return std::min(large, a + b);\n}\ninline Result answer(U d, Method m) {\n\
-    \    if (d == inf) return {Status::unreachable, 0, m};\n    if (d >= large) return\
-    \ {Status::overflow, 0, m};\n    return {Status::optimal, Wide(d), m};\n}\nconstexpr\
-    \ Result skip{Status::outside_budget, 0, Method::none};\ninline Wide mag(Wide\
-    \ a) { return a < 0 ? -a : a; }\ninline Wide gcd(Wide a, Wide b) {\n    while\
-    \ (b) { Wide r = a % b; a = b; b = r; }\n    return a;\n}\ninline Wide floor_div(Wide\
-    \ a, Wide b) { return a / b - (a % b < 0); }\ninline int bits(Wide a) {\n    int\
-    \ n = 0;\n    while (a) { a >>= 1; ++n; }\n    return n;\n}\n\n// Track all integer\
-    \ solutions as x + sum t_i * basis[i]. Unimodular\n// column operations consume\
-    \ one parameter per independent equation.\nstruct TooWide {};\ninline Wide combine(Wide\
-    \ a, Wide x, Wide b, Wide y) {\n    Wide p, q, z;\n    if (__builtin_mul_overflow(a,\
-    \ x, &p) || __builtin_mul_overflow(b, y, &q) ||\n        __builtin_add_overflow(p,\
-    \ q, &z) || z == std::numeric_limits<Wide>::min())\n        throw TooWide{};\n\
-    \    return z;\n}\ninline Result eliminate(const Vec& b, const std::vector<Step>&\
-    \ a) {\n    constexpr Method method = Method::elimination;\n    const Size m =\
-    \ a.size();\n    Vec x(m);\n    std::vector<Vec> basis(m, Vec(m));\n    for (Size\
-    \ i = 0; i < m; ++i) basis[i][i] = 1;\n    for (Size j = 0; j < b.size(); ++j)\
-    \ {\n        auto dot = [&](const Vec& u) {\n            Wide z = 0;\n       \
-    \     for (Size i = 0; i < m; ++i) z = combine(1, z, a[i].v[j], u[i]);\n     \
-    \       return z;\n        };\n        Wide rhs = combine(1, b[j], -1, dot(x));\n\
+  bundledCode: "#line 2 \"fast/optimization/VectorShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/VectorShortestPath.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::fast::vector_shortest_path {\n\nusing Point = std::vector<long\
+    \ long>;\nusing Wide = __int128_t;\nstruct Move { Point delta; long long cost;\
+    \ };\nenum class Method { trivial, independent_axes, elimination, enumeration,\
+    \ grid, residue, doubling, none };\nenum class Status { optimal, unreachable,\
+    \ outside_budget, overflow };\nstruct Result {\n    Status status;\n    Wide cost;\
+    \ // valid only for optimal\n    Method method;\n};\nstruct Options {\n    std::uint64_t\
+    \ work_limit = 500000000;\n    std::size_t memory_bytes = 128u << 20; // estimated\
+    \ solver scratch, excluding input/normalization\n};\n\nnamespace detail {\nusing\
+    \ U = __uint128_t;\nusing Vec = std::vector<Wide>;\nusing Size = std::size_t;\n\
+    struct Step { Vec v; Wide c; };\nconstexpr U inf = ~U(0), large = U(1) << 127;\n\
+    inline U plus_cost(U a, U b) {\n    if (a == inf || b == inf) return inf;\n  \
+    \  if (a >= large || b >= large) return large;\n    return std::min(large, a +\
+    \ b);\n}\ninline Result answer(U d, Method m) {\n    if (d == inf) return {Status::unreachable,\
+    \ 0, m};\n    if (d >= large) return {Status::overflow, 0, m};\n    return {Status::optimal,\
+    \ Wide(d), m};\n}\nconstexpr Result skip{Status::outside_budget, 0, Method::none};\n\
+    inline Wide mag(Wide a) { return a < 0 ? -a : a; }\ninline Wide gcd(Wide a, Wide\
+    \ b) {\n    while (b) { Wide r = a % b; a = b; b = r; }\n    return a;\n}\ninline\
+    \ Wide floor_div(Wide a, Wide b) { return a / b - (a % b < 0); }\ninline int bits(Wide\
+    \ a) {\n    int n = 0;\n    while (a) { a >>= 1; ++n; }\n    return n;\n}\n\n\
+    // Track all integer solutions as x + sum t_i * basis[i]. Unimodular\n// column\
+    \ operations consume one parameter per independent equation.\nstruct TooWide {};\n\
+    inline Wide combine(Wide a, Wide x, Wide b, Wide y) {\n    Wide p, q, z;\n   \
+    \ if (__builtin_mul_overflow(a, x, &p) || __builtin_mul_overflow(b, y, &q) ||\n\
+    \        __builtin_add_overflow(p, q, &z) || z == std::numeric_limits<Wide>::min())\n\
+    \        throw TooWide{};\n    return z;\n}\ninline Result eliminate(const Vec&\
+    \ b, const std::vector<Step>& a) {\n    constexpr Method method = Method::elimination;\n\
+    \    const Size m = a.size();\n    Vec x(m);\n    std::vector<Vec> basis(m, Vec(m));\n\
+    \    for (Size i = 0; i < m; ++i) basis[i][i] = 1;\n    for (Size j = 0; j < b.size();\
+    \ ++j) {\n        auto dot = [&](const Vec& u) {\n            Wide z = 0;\n  \
+    \          for (Size i = 0; i < m; ++i) z = combine(1, z, a[i].v[j], u[i]);\n\
+    \            return z;\n        };\n        Wide rhs = combine(1, b[j], -1, dot(x));\n\
     \        Wide g = basis.empty() ? 0 : dot(basis[0]);\n        for (Size i = 1;\
     \ i < basis.size(); ++i) {\n            Wide h = dot(basis[i]);\n            if\
     \ (!h) continue;\n            Wide r = mag(g), s = mag(h), u = 1, v = 0, p = 0,\
@@ -378,7 +377,7 @@ data:
   isVerificationFile: false
   path: tests/vector_shortest_path.cpp
   requiredBy: []
-  timestamp: '2026-12-21 13:15:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/vector_shortest_path.cpp

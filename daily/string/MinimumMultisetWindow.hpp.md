@@ -10,28 +10,31 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/MinimumMultisetWindow.hpp\"\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <map>\n#include <optional>\n\
-    #include <ranges>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Token,class Less=std::less<Token>>\n\
-    class MinimumMultisetWindow {\npublic:\n    using Window=std::pair<std::size_t,std::size_t>;\n\
-    private:\n    using Z=std::size_t;\n    struct Bucket {\n        Z need=0,filled=0,head=0;\n\
-    \        std::vector<Z> recent;\n    };\n    std::map<Token,Bucket,Less> buckets_;\n\
-    \    std::set<Z> frontiers_;\n    Z processed_=0;\n    std::optional<Window> best_;\n\
-    \npublic:\n    template<class Seq>\n    explicit MinimumMultisetWindow(const Seq&\
-    \ requirements,Less less={}) : buckets_(std::move(less)) {\n        for (const\
-    \ auto& value:requirements) {\n            auto& need=buckets_[value].need;\n\
-    \            if (need==std::numeric_limits<Z>::max()) throw std::length_error(\"\
-    window quota too large\");\n            ++need;\n        }\n        for (auto&\
-    \ [key,b]:buckets_) b.recent.resize(b.need);\n        if (buckets_.empty()) best_=Window{0,0};\n\
-    \    }\n    void reset() {\n        processed_=0;\n        frontiers_.clear();\n\
-    \        for (auto& [key,b]:buckets_) b.head=b.filled=0;\n        best_.reset();\n\
-    \        if (buckets_.empty()) best_=Window{0,0};\n    }\n    Z processed() const\
-    \ { return processed_; }\n    std::optional<Window> best() const { return best_;\
-    \ }\n\n    std::optional<Window> push(const Token& value) {\n        if (processed_==std::numeric_limits<Z>::max())\n\
-    \            throw std::length_error(\"window input stream too long\");\n    \
-    \    const auto i=processed_++;\n        if (buckets_.empty()) return Window{processed_,processed_};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/MinimumMultisetWindow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumMultisetWindow.hpp
+  bundledCode: "#line 2 \"daily/string/MinimumMultisetWindow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumMultisetWindow.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <map>\n\
+    #include <optional>\n#include <ranges>\n#include <set>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Token,class Less=std::less<Token>>\nclass MinimumMultisetWindow {\npublic:\n\
+    \    using Window=std::pair<std::size_t,std::size_t>;\nprivate:\n    using Z=std::size_t;\n\
+    \    struct Bucket {\n        Z need=0,filled=0,head=0;\n        std::vector<Z>\
+    \ recent;\n    };\n    std::map<Token,Bucket,Less> buckets_;\n    std::set<Z>\
+    \ frontiers_;\n    Z processed_=0;\n    std::optional<Window> best_;\n\npublic:\n\
+    \    template<class Seq>\n    explicit MinimumMultisetWindow(const Seq& requirements,Less\
+    \ less={}) : buckets_(std::move(less)) {\n        for (const auto& value:requirements)\
+    \ {\n            auto& need=buckets_[value].need;\n            if (need==std::numeric_limits<Z>::max())\
+    \ throw std::length_error(\"window quota too large\");\n            ++need;\n\
+    \        }\n        for (auto& [key,b]:buckets_) b.recent.resize(b.need);\n  \
+    \      if (buckets_.empty()) best_=Window{0,0};\n    }\n    void reset() {\n \
+    \       processed_=0;\n        frontiers_.clear();\n        for (auto& [key,b]:buckets_)\
+    \ b.head=b.filled=0;\n        best_.reset();\n        if (buckets_.empty()) best_=Window{0,0};\n\
+    \    }\n    Z processed() const { return processed_; }\n    std::optional<Window>\
+    \ best() const { return best_; }\n\n    std::optional<Window> push(const Token&\
+    \ value) {\n        if (processed_==std::numeric_limits<Z>::max())\n         \
+    \   throw std::length_error(\"window input stream too long\");\n        const\
+    \ auto i=processed_++;\n        if (buckets_.empty()) return Window{processed_,processed_};\n\
     \        auto it=buckets_.find(value);\n        if (it!=buckets_.end()) {\n  \
     \          auto& b=it->second;\n            if (b.filled<b.need) {\n         \
     \       b.recent[b.filled++]=i;\n                if (b.filled==b.need) frontiers_.insert(b.recent.front());\n\
@@ -44,27 +47,29 @@ data:
     \ out;\n    }\n};\n\ntemplate<class Seq,class Less=std::less<std::ranges::range_value_t<const\
     \ Seq>>>\nMinimumMultisetWindow(const Seq&,Less={}) -> MinimumMultisetWindow<std::ranges::range_value_t<const\
     \ Seq>,Less>;\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <ranges>\n#include <set>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class Token,class Less=std::less<Token>>\nclass MinimumMultisetWindow\
-    \ {\npublic:\n    using Window=std::pair<std::size_t,std::size_t>;\nprivate:\n\
-    \    using Z=std::size_t;\n    struct Bucket {\n        Z need=0,filled=0,head=0;\n\
-    \        std::vector<Z> recent;\n    };\n    std::map<Token,Bucket,Less> buckets_;\n\
-    \    std::set<Z> frontiers_;\n    Z processed_=0;\n    std::optional<Window> best_;\n\
-    \npublic:\n    template<class Seq>\n    explicit MinimumMultisetWindow(const Seq&\
-    \ requirements,Less less={}) : buckets_(std::move(less)) {\n        for (const\
-    \ auto& value:requirements) {\n            auto& need=buckets_[value].need;\n\
-    \            if (need==std::numeric_limits<Z>::max()) throw std::length_error(\"\
-    window quota too large\");\n            ++need;\n        }\n        for (auto&\
-    \ [key,b]:buckets_) b.recent.resize(b.need);\n        if (buckets_.empty()) best_=Window{0,0};\n\
-    \    }\n    void reset() {\n        processed_=0;\n        frontiers_.clear();\n\
-    \        for (auto& [key,b]:buckets_) b.head=b.filled=0;\n        best_.reset();\n\
-    \        if (buckets_.empty()) best_=Window{0,0};\n    }\n    Z processed() const\
-    \ { return processed_; }\n    std::optional<Window> best() const { return best_;\
-    \ }\n\n    std::optional<Window> push(const Token& value) {\n        if (processed_==std::numeric_limits<Z>::max())\n\
-    \            throw std::length_error(\"window input stream too long\");\n    \
-    \    const auto i=processed_++;\n        if (buckets_.empty()) return Window{processed_,processed_};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumMultisetWindow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/MinimumMultisetWindow.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <map>\n\
+    #include <optional>\n#include <ranges>\n#include <set>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Token,class Less=std::less<Token>>\nclass MinimumMultisetWindow {\npublic:\n\
+    \    using Window=std::pair<std::size_t,std::size_t>;\nprivate:\n    using Z=std::size_t;\n\
+    \    struct Bucket {\n        Z need=0,filled=0,head=0;\n        std::vector<Z>\
+    \ recent;\n    };\n    std::map<Token,Bucket,Less> buckets_;\n    std::set<Z>\
+    \ frontiers_;\n    Z processed_=0;\n    std::optional<Window> best_;\n\npublic:\n\
+    \    template<class Seq>\n    explicit MinimumMultisetWindow(const Seq& requirements,Less\
+    \ less={}) : buckets_(std::move(less)) {\n        for (const auto& value:requirements)\
+    \ {\n            auto& need=buckets_[value].need;\n            if (need==std::numeric_limits<Z>::max())\
+    \ throw std::length_error(\"window quota too large\");\n            ++need;\n\
+    \        }\n        for (auto& [key,b]:buckets_) b.recent.resize(b.need);\n  \
+    \      if (buckets_.empty()) best_=Window{0,0};\n    }\n    void reset() {\n \
+    \       processed_=0;\n        frontiers_.clear();\n        for (auto& [key,b]:buckets_)\
+    \ b.head=b.filled=0;\n        best_.reset();\n        if (buckets_.empty()) best_=Window{0,0};\n\
+    \    }\n    Z processed() const { return processed_; }\n    std::optional<Window>\
+    \ best() const { return best_; }\n\n    std::optional<Window> push(const Token&\
+    \ value) {\n        if (processed_==std::numeric_limits<Z>::max())\n         \
+    \   throw std::length_error(\"window input stream too long\");\n        const\
+    \ auto i=processed_++;\n        if (buckets_.empty()) return Window{processed_,processed_};\n\
     \        auto it=buckets_.find(value);\n        if (it!=buckets_.end()) {\n  \
     \          auto& b=it->second;\n            if (b.filled<b.need) {\n         \
     \       b.recent[b.filled++]=i;\n                if (b.filled==b.need) frontiers_.insert(b.recent.front());\n\
@@ -82,7 +87,7 @@ data:
   path: daily/string/MinimumMultisetWindow.hpp
   requiredBy:
   - tests/daily_minimum_multiset_window.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/MinimumMultisetWindow.hpp

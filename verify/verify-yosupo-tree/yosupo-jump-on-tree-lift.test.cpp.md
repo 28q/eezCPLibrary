@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/jump_on_tree
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/jump_on_tree
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/jump_on_tree\"\n#line 2 \"\
-    daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -96,8 +96,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
 layout: document

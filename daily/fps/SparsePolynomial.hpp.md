@@ -10,19 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/SparsePolynomial.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass SparsePolynomial {\npublic:\n\
-    \    using U=std::uint64_t;\n    using Term=std::pair<U,T>;\nprivate:\n    T zero_,one_;\n\
-    \    std::vector<Term> terms_;\n    T pow(T x,U e) const {\n        T q=one_;\n\
-    \        while(e){\n            if(e&1)q=q*x;\n            e>>=1;\n          \
-    \  if(e)x=x*x;\n        }\n        return q;\n    }\npublic:\n    SparsePolynomial(std::vector<Term>\
-    \ terms,const T& zero,const T& one)\n        :zero_(zero),one_(one) {\n      \
-    \  std::sort(terms.begin(),terms.end(),[](const Term& a,const Term& b){return\
-    \ a.first<b.first;});\n        for(std::size_t i=0;i<terms.size();){\n       \
-    \     const U degree=terms[i].first;\n            T sum=std::move(terms[i].second);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/SparsePolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparsePolynomial.hpp
+  bundledCode: "#line 2 \"daily/fps/SparsePolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparsePolynomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass SparsePolynomial\
+    \ {\npublic:\n    using U=std::uint64_t;\n    using Term=std::pair<U,T>;\nprivate:\n\
+    \    T zero_,one_;\n    std::vector<Term> terms_;\n    T pow(T x,U e) const {\n\
+    \        T q=one_;\n        while(e){\n            if(e&1)q=q*x;\n           \
+    \ e>>=1;\n            if(e)x=x*x;\n        }\n        return q;\n    }\npublic:\n\
+    \    SparsePolynomial(std::vector<Term> terms,const T& zero,const T& one)\n  \
+    \      :zero_(zero),one_(one) {\n        std::sort(terms.begin(),terms.end(),[](const\
+    \ Term& a,const Term& b){return a.first<b.first;});\n        for(std::size_t i=0;i<terms.size();){\n\
+    \            const U degree=terms[i].first;\n            T sum=std::move(terms[i].second);\n\
     \            for(++i;i<terms.size()&&terms[i].first==degree;++i)sum=sum+terms[i].second;\n\
     \            if(!(sum==zero_))terms_.emplace_back(degree,std::move(sum));\n  \
     \      }\n    }\n    const std::vector<Term>& terms() const{return terms_;}\n\
@@ -48,15 +50,17 @@ data:
     \                enter(r.i,r.j+1);\n            }while(!q.empty()&&q.top().degree==e);\n\
     \            if(!(sum==zero_))out.terms_.emplace_back(e,std::move(sum));\n   \
     \     }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass SparsePolynomial {\npublic:\n    using U=std::uint64_t;\n    using\
-    \ Term=std::pair<U,T>;\nprivate:\n    T zero_,one_;\n    std::vector<Term> terms_;\n\
-    \    T pow(T x,U e) const {\n        T q=one_;\n        while(e){\n          \
-    \  if(e&1)q=q*x;\n            e>>=1;\n            if(e)x=x*x;\n        }\n   \
-    \     return q;\n    }\npublic:\n    SparsePolynomial(std::vector<Term> terms,const\
-    \ T& zero,const T& one)\n        :zero_(zero),one_(one) {\n        std::sort(terms.begin(),terms.end(),[](const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparsePolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/SparsePolynomial.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass SparsePolynomial\
+    \ {\npublic:\n    using U=std::uint64_t;\n    using Term=std::pair<U,T>;\nprivate:\n\
+    \    T zero_,one_;\n    std::vector<Term> terms_;\n    T pow(T x,U e) const {\n\
+    \        T q=one_;\n        while(e){\n            if(e&1)q=q*x;\n           \
+    \ e>>=1;\n            if(e)x=x*x;\n        }\n        return q;\n    }\npublic:\n\
+    \    SparsePolynomial(std::vector<Term> terms,const T& zero,const T& one)\n  \
+    \      :zero_(zero),one_(one) {\n        std::sort(terms.begin(),terms.end(),[](const\
     \ Term& a,const Term& b){return a.first<b.first;});\n        for(std::size_t i=0;i<terms.size();){\n\
     \            const U degree=terms[i].first;\n            T sum=std::move(terms[i].second);\n\
     \            for(++i;i<terms.size()&&terms[i].first==degree;++i)sum=sum+terms[i].second;\n\
@@ -89,7 +93,7 @@ data:
   path: daily/fps/SparsePolynomial.hpp
   requiredBy:
   - tests/daily_integer_and_sparse_tools.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/SparsePolynomial.hpp

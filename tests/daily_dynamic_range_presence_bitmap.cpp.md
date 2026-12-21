@@ -13,30 +13,31 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/DynamicRangePresenceBitmap.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicRangePresenceBitmap\
-    \ {\npublic:\n    using Value = std::int64_t;\n\nprivate:\n    using Word = std::uint64_t;\n\
-    \    static Word mask(std::size_t k) { return k == 64 ? ~Word{0} : (Word{1}<<k)-1;\
-    \ }\n    static Word bit(std::size_t i) { return Word{1}<<(i%64); }\n\npublic:\n\
-    \    class Snapshot {\n        friend DynamicRangePresenceBitmap;\n        std::size_t\
-    \ universe_;\n        std::vector<Word> words_;\n        std::vector<std::size_t>\
-    \ before_;\n        Snapshot(std::size_t u,std::vector<Word> words)\n        \
-    \    : universe_(u),words_(std::move(words)),before_(words_.size()+1) {\n    \
-    \        for (std::size_t i = 0; i < words_.size(); ++i)\n                before_[i+1]\
-    \ = before_[i]+std::popcount(words_[i]);\n        }\n        std::size_t edge(std::size_t\
-    \ w) const { return w >= words_.size() ? universe_ : 64*w; }\n        std::optional<std::size_t>\
-    \ select(std::size_t k,bool present) const {\n            const auto prefix =\
-    \ [&](std::size_t w) {\n                return present ? before_[w] : edge(w)-before_[w];\n\
-    \            };\n            if (k >= prefix(words_.size())) return std::nullopt;\n\
-    \            std::size_t l = 0,r = words_.size();\n            while (r-l > 1)\
-    \ {\n                const auto m = l+(r-l)/2;\n                if (prefix(m)\
-    \ <= k) l = m;\n                else r = m;\n            }\n            auto w\
-    \ = present ? words_[l] : (~words_[l] & mask(edge(l+1)-edge(l)));\n          \
-    \  for (k -= prefix(l); k; --k) w &= w-1;\n            return 64*l+std::countr_zero(w);\n\
-    \        }\n\n    public:\n        std::size_t universe() const { return universe_;\
-    \ }\n        bool contains(std::size_t x) const { return x < universe_ && (words_[x/64]&bit(x));\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicRangePresenceBitmap.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass DynamicRangePresenceBitmap {\npublic:\n    using Value = std::int64_t;\n\
+    \nprivate:\n    using Word = std::uint64_t;\n    static Word mask(std::size_t\
+    \ k) { return k == 64 ? ~Word{0} : (Word{1}<<k)-1; }\n    static Word bit(std::size_t\
+    \ i) { return Word{1}<<(i%64); }\n\npublic:\n    class Snapshot {\n        friend\
+    \ DynamicRangePresenceBitmap;\n        std::size_t universe_;\n        std::vector<Word>\
+    \ words_;\n        std::vector<std::size_t> before_;\n        Snapshot(std::size_t\
+    \ u,std::vector<Word> words)\n            : universe_(u),words_(std::move(words)),before_(words_.size()+1)\
+    \ {\n            for (std::size_t i = 0; i < words_.size(); ++i)\n           \
+    \     before_[i+1] = before_[i]+std::popcount(words_[i]);\n        }\n       \
+    \ std::size_t edge(std::size_t w) const { return w >= words_.size() ? universe_\
+    \ : 64*w; }\n        std::optional<std::size_t> select(std::size_t k,bool present)\
+    \ const {\n            const auto prefix = [&](std::size_t w) {\n            \
+    \    return present ? before_[w] : edge(w)-before_[w];\n            };\n     \
+    \       if (k >= prefix(words_.size())) return std::nullopt;\n            std::size_t\
+    \ l = 0,r = words_.size();\n            while (r-l > 1) {\n                const\
+    \ auto m = l+(r-l)/2;\n                if (prefix(m) <= k) l = m;\n          \
+    \      else r = m;\n            }\n            auto w = present ? words_[l] :\
+    \ (~words_[l] & mask(edge(l+1)-edge(l)));\n            for (k -= prefix(l); k;\
+    \ --k) w &= w-1;\n            return 64*l+std::countr_zero(w);\n        }\n\n\
+    \    public:\n        std::size_t universe() const { return universe_; }\n   \
+    \     bool contains(std::size_t x) const { return x < universe_ && (words_[x/64]&bit(x));\
     \ }\n        std::size_t rank_present(std::size_t r) const {\n            if (r\
     \ > universe_) throw std::out_of_range(\"presence value range\");\n          \
     \  const auto i = r/64;\n            return before_[i] + (r%64 ? std::popcount(words_[i]&mask(r%64))\
@@ -231,7 +232,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_range_presence_bitmap.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_range_presence_bitmap.cpp

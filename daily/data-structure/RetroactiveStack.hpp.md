@@ -11,16 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RetroactiveStack.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// One push/pop/no-op per slot. A pop on an empty stack does nothing.\n\
-    template<class T>\nclass RetroactiveStack {\n    struct Summary { std::size_t\
-    \ pops=0,pushes=0; };\n    std::size_t n_,base_=1;\n    std::vector<std::optional<T>>\
-    \ value_;\n    std::vector<Summary> tree_;\n    static Summary join(Summary a,Summary\
-    \ b) {\n        auto canceled=std::min(a.pushes,b.pops);\n        return {a.pops+(b.pops-canceled),(a.pushes-canceled)+b.pushes};\n\
-    \    }\n    void check_slot(std::size_t i) const {\n        if (i>=n_) throw std::out_of_range(\"\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveStack.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactiveStack.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RetroactiveStack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveStack.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// One push/pop/no-op per slot.\
+    \ A pop on an empty stack does nothing.\ntemplate<class T>\nclass RetroactiveStack\
+    \ {\n    struct Summary { std::size_t pops=0,pushes=0; };\n    std::size_t n_,base_=1;\n\
+    \    std::vector<std::optional<T>> value_;\n    std::vector<Summary> tree_;\n\
+    \    static Summary join(Summary a,Summary b) {\n        auto canceled=std::min(a.pushes,b.pops);\n\
+    \        return {a.pops+(b.pops-canceled),(a.pushes-canceled)+b.pushes};\n   \
+    \ }\n    void check_slot(std::size_t i) const {\n        if (i>=n_) throw std::out_of_range(\"\
     stack slot\");\n    }\n    void check_prefix(std::size_t t) const {\n        if\
     \ (t>n_) throw std::out_of_range(\"stack prefix\");\n    }\n    void edit(std::size_t\
     \ i,Summary x) {\n        auto p=base_+i;\n        tree_[p]=x;\n        while\
@@ -51,8 +52,9 @@ data:
     \ if (i==n_) return std::nullopt;\n        return i;\n    }\n    std::optional<T>\
     \ kth(std::size_t t,std::size_t k=0) const {\n        auto i=kth_slot(t,k);\n\
     \        return i?value_[*i]:std::nullopt;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RetroactiveStack.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveStack.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// One push/pop/no-op per slot.\
     \ A pop on an empty stack does nothing.\ntemplate<class T>\nclass RetroactiveStack\
     \ {\n    struct Summary { std::size_t pops=0,pushes=0; };\n    std::size_t n_,base_=1;\n\
@@ -95,7 +97,7 @@ data:
   path: daily/data-structure/RetroactiveStack.hpp
   requiredBy:
   - tests/daily_allocation_and_retro.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RetroactiveStack.hpp
@@ -124,5 +126,5 @@ title: "\u904E\u53BB\u306E\u64CD\u4F5C\u3092\u5909\u66F4\u3067\u304D\u308B\u30B9
 
 ## 計算量
 
-$N$ 時刻について初期化・領域 $O(N)$、各操作 $O(1+\log(N+1))$。
+$N$ 時刻について初期化・領域 $O(N)$、各操作 $O(\log(N+2))$。
 値のコピーを定数時間とする。

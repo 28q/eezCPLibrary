@@ -13,13 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/RectangularPermanent.hpp\"\n// Rectangular\
-    \ permanent and optionally every formal entry derivative, division-free.\n\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nstruct RectangularPermanent {\n    T value;\n    std::vector<T> gradient;\
-    \ // row-major, empty if not requested\n};\n\ntemplate<class T>\n[[nodiscard]]\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RectangularPermanent.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/RectangularPermanent.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html\n\
+    // Rectangular permanent and optionally every formal entry derivative, division-free.\n\
+    \n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct RectangularPermanent {\n    T value;\n    std::vector<T>\
+    \ gradient; // row-major, empty if not requested\n};\n\ntemplate<class T>\n[[nodiscard]]\
     \ RectangularPermanent<T> rectangular_permanent(\n        std::size_t rows,std::size_t\
     \ cols,std::span<const T> matrix,T zero,T one,\n        bool with_gradient=false,std::uint64_t\
     \ work_budget=std::uint64_t(1)<<26) {\n    using U=std::uint64_t;\n    using Size=std::size_t;\n\
@@ -60,16 +62,17 @@ data:
     \               current[i]=pending[j*rows+i]+current[i];\n                }\n\
     \            if (carry<cols)\n                for (Size i=0;i<rows;++i) pending[carry*rows+i]=current[i];\n\
     \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Rectangular permanent and optionally every formal entry\
-    \ derivative, division-free.\n\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nstruct RectangularPermanent {\n \
-    \   T value;\n    std::vector<T> gradient; // row-major, empty if not requested\n\
-    };\n\ntemplate<class T>\n[[nodiscard]] RectangularPermanent<T> rectangular_permanent(\n\
-    \        std::size_t rows,std::size_t cols,std::span<const T> matrix,T zero,T\
-    \ one,\n        bool with_gradient=false,std::uint64_t work_budget=std::uint64_t(1)<<26)\
-    \ {\n    using U=std::uint64_t;\n    using Size=std::size_t;\n    if (cols &&\
-    \ rows>std::numeric_limits<Size>::max()/cols)\n        throw std::length_error(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RectangularPermanent.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html\n\
+    // Rectangular permanent and optionally every formal entry derivative, division-free.\n\
+    \n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct RectangularPermanent {\n    T value;\n    std::vector<T>\
+    \ gradient; // row-major, empty if not requested\n};\n\ntemplate<class T>\n[[nodiscard]]\
+    \ RectangularPermanent<T> rectangular_permanent(\n        std::size_t rows,std::size_t\
+    \ cols,std::span<const T> matrix,T zero,T one,\n        bool with_gradient=false,std::uint64_t\
+    \ work_budget=std::uint64_t(1)<<26) {\n    using U=std::uint64_t;\n    using Size=std::size_t;\n\
+    \    if (cols && rows>std::numeric_limits<Size>::max()/cols)\n        throw std::length_error(\"\
     rectangular permanent shape overflow\");\n    const Size entries=rows*cols;\n\
     \    if (matrix.size()!=entries) throw std::invalid_argument(\"wrong rectangular\
     \ matrix size\");\n    if (rows==0) return {one,{}};\n    if (rows>cols) return\
@@ -112,7 +115,7 @@ data:
   requiredBy:
   - verify/custom/rectangular_permanent.cpp
   - tests/rectangular_permanent.cpp
-  timestamp: '2026-12-16 04:07:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/RectangularPermanent.hpp

@@ -10,22 +10,27 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntervalWalkCount.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n\nnamespace eez::daily {\n// Number of\
-    \ +/-1 walks from a to b in [0,h]. choose receives only in-range arguments.\n\
-    template<class T,class Choose>\nT interval_walk_count(std::int64_t n,std::int64_t\
-    \ h,std::int64_t a,std::int64_t b,Choose choose) {\n    constexpr auto limit=std::numeric_limits<std::int64_t>::max()/4;\n\
-    \    if(n<0 || n>limit || h<0 || h>limit || a<0 || a>h || b<0 || b>h)\n      \
-    \  throw std::invalid_argument(\"invalid interval walk dimensions\");\n    if(h==0)\
-    \ return n==0?T{1}:T{0};\n    if(b-a>n || a-b>n || (n+b-a)%2!=0) return T{0};\n\
-    \    const auto period=h+2;\n    const auto sum=[&](std::int64_t u) {\n      \
-    \  T ans{0};\n        u%=period;\n        if(u<0) u+=period;\n        for(;u<=n;u+=period)\
-    \ ans=ans+choose(n,u);\n        return ans;\n    };\n    return sum((n+b-a)/2)-sum((n+b+a+2)/2);\n\
-    }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n// Number of +/-1 walks from a to b in [0,h]. choose\
-    \ receives only in-range arguments.\ntemplate<class T,class Choose>\nT interval_walk_count(std::int64_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/IntervalWalkCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntervalWalkCount.hpp
+  bundledCode: "#line 2 \"daily/math/IntervalWalkCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntervalWalkCount.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n// Number of +/-1 walks from a to b in [0,h]. choose receives only in-range\
+    \ arguments.\ntemplate<class T,class Choose>\nT interval_walk_count(std::int64_t\
+    \ n,std::int64_t h,std::int64_t a,std::int64_t b,Choose choose) {\n    constexpr\
+    \ auto limit=std::numeric_limits<std::int64_t>::max()/4;\n    if(n<0 || n>limit\
+    \ || h<0 || h>limit || a<0 || a>h || b<0 || b>h)\n        throw std::invalid_argument(\"\
+    invalid interval walk dimensions\");\n    if(h==0) return n==0?T{1}:T{0};\n  \
+    \  if(b-a>n || a-b>n || (n+b-a)%2!=0) return T{0};\n    const auto period=h+2;\n\
+    \    const auto sum=[&](std::int64_t u) {\n        T ans{0};\n        u%=period;\n\
+    \        if(u<0) u+=period;\n        for(;u<=n;u+=period) ans=ans+choose(n,u);\n\
+    \        return ans;\n    };\n    return sum((n+b-a)/2)-sum((n+b+a+2)/2);\n}\n\
+    }  // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntervalWalkCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/IntervalWalkCount.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n// Number of +/-1 walks from a to b in [0,h]. choose receives only in-range\
+    \ arguments.\ntemplate<class T,class Choose>\nT interval_walk_count(std::int64_t\
     \ n,std::int64_t h,std::int64_t a,std::int64_t b,Choose choose) {\n    constexpr\
     \ auto limit=std::numeric_limits<std::int64_t>::max()/4;\n    if(n<0 || n>limit\
     \ || h<0 || h>limit || a<0 || a>h || b<0 || b>h)\n        throw std::invalid_argument(\"\
@@ -40,7 +45,7 @@ data:
   path: daily/math/IntervalWalkCount.hpp
   requiredBy:
   - tests/daily_exact_walk_and_ring.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/IntervalWalkCount.hpp

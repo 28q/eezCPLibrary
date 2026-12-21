@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/RingKaratsuba.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace ring_karatsuba_detail\
-    \ {\ntemplate<class R>\nstd::vector<R> square_size(std::span<const R> a,std::span<const\
-    \ R> b,const R& zero) {\n    const auto n=a.size();\n    std::vector<R> out(2*n,zero);\n\
-    \    if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n            for(std::size_t\
-    \ j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n        return out;\n    }\n    const\
-    \ auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n    auto\
-    \ high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/RingKaratsuba.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/RingKaratsuba.hpp
+  bundledCode: "#line 2 \"daily/convolution/RingKaratsuba.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/RingKaratsuba.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    namespace ring_karatsuba_detail {\ntemplate<class R>\nstd::vector<R> square_size(std::span<const\
+    \ R> a,std::span<const R> b,const R& zero) {\n    const auto n=a.size();\n   \
+    \ std::vector<R> out(2*n,zero);\n    if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n\
+    \            for(std::size_t j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n     \
+    \   return out;\n    }\n    const auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n\
+    \    auto high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
     \    for(std::size_t i=0;i<h;++i) {\n        x[i]=a[i]+a[i+h];\n        y[i]=b[i]+b[i+h];\n\
     \    }\n    const auto mid=square_size<R>(x,y,zero);\n    for(std::size_t i=0;i<n;++i)\
     \ {\n        out[i]=out[i]+low[i];\n        out[h+i]=out[h+i]+(mid[i]-low[i]-high[i]);\n\
@@ -42,15 +44,16 @@ data:
     \                                   :ring_karatsuba_detail::square_size<R>(y,x,zero);\n\
     \        for(std::size_t j=0;j<len+shorter-1;++j) out[i+j]=out[i+j]+prod[j];\n\
     \        i+=len;\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nnamespace ring_karatsuba_detail {\ntemplate<class R>\n\
-    std::vector<R> square_size(std::span<const R> a,std::span<const R> b,const R&\
-    \ zero) {\n    const auto n=a.size();\n    std::vector<R> out(2*n,zero);\n   \
-    \ if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n            for(std::size_t\
-    \ j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n        return out;\n    }\n    const\
-    \ auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n    auto\
-    \ high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/RingKaratsuba.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/RingKaratsuba.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    namespace ring_karatsuba_detail {\ntemplate<class R>\nstd::vector<R> square_size(std::span<const\
+    \ R> a,std::span<const R> b,const R& zero) {\n    const auto n=a.size();\n   \
+    \ std::vector<R> out(2*n,zero);\n    if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n\
+    \            for(std::size_t j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n     \
+    \   return out;\n    }\n    const auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n\
+    \    auto high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
     \    for(std::size_t i=0;i<h;++i) {\n        x[i]=a[i]+a[i+h];\n        y[i]=b[i]+b[i+h];\n\
     \    }\n    const auto mid=square_size<R>(x,y,zero);\n    for(std::size_t i=0;i<n;++i)\
     \ {\n        out[i]=out[i]+low[i];\n        out[h+i]=out[h+i]+(mid[i]-low[i]-high[i]);\n\
@@ -78,7 +81,7 @@ data:
   path: daily/convolution/RingKaratsuba.hpp
   requiredBy:
   - tests/daily_exact_walk_and_ring.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/convolution/RingKaratsuba.hpp

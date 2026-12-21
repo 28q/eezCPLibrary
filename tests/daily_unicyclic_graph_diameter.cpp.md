@@ -5,7 +5,7 @@ data:
     path: daily/graph/UnicyclicGraphDiameter.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5358\u9589\u8DEF\u30B0\u30E9\u30D5\u306E\u76F4\
       \u5F84 (UnicyclicGraphDiameter)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -16,25 +16,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/TreeDiameter.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
-    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
-    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
-    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
-    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
-    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
-    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
-    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
-    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
-    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
-    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
-    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
-    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
-    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
-    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
-    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
-    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+  bundledCode: "#line 2 \"daily/graph/UnicyclicGraphDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/UnicyclicGraphDiameter.hpp.html\n\
+    #line 2 \"daily/tree/TreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter\
+    \ {\n    std::int64_t length = 0, radius = 0;\n    std::vector<int> path, centers;\n\
+    \    std::vector<std::int64_t> eccentricity;\n};\n\n// Nonnegative lengths. A\
+    \ zero-edge path is allowed; centers are vertices.\ninline TreeDiameter tree_diameter(int\
+    \ n, std::span<const TreeLengthEdge> edges) {\n    if (n < 0 || edges.size() !=\
+    \ (n ? std::size_t(n - 1) : 0))\n        throw std::invalid_argument(\"expected\
+    \ a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
+    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
+    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
+    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
+    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
+    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
+    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
+    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
+    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
+    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -45,9 +47,9 @@ data:
     \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 4 \"daily/graph/UnicyclicGraphDiameter.hpp\"\
-    \n#include <cstddef>\n#line 6 \"daily/graph/UnicyclicGraphDiameter.hpp\"\n#include\
-    \ <deque>\n#line 12 \"daily/graph/UnicyclicGraphDiameter.hpp\"\n\nnamespace eez::daily\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/graph/UnicyclicGraphDiameter.hpp\"\
+    \n#include <cstddef>\n#line 7 \"daily/graph/UnicyclicGraphDiameter.hpp\"\n#include\
+    \ <deque>\n#line 13 \"daily/graph/UnicyclicGraphDiameter.hpp\"\n\nnamespace eez::daily\
     \ {\nstruct UnicyclicGraphDiameter {\n    std::int64_t distance;\n    int from,to;\n\
     \    std::vector<int> vertices;\n    std::vector<std::size_t> edges;\n};\n\n//\
     \ The diameter is the maximum shortest-path distance, not the longest simple path.\n\
@@ -175,7 +177,7 @@ data:
   isVerificationFile: false
   path: tests/daily_unicyclic_graph_diameter.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_unicyclic_graph_diameter.cpp

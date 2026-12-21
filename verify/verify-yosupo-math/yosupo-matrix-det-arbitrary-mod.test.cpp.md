@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/CongruenceSystem.hpp
     title: "\u4EFB\u610F\u6CD5\u306E\u9023\u7ACB\u4E00\u6B21\u5408\u540C\u5F0F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/matrix_det_arbitrary_mod\"\
-    \n#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/linear-algebra/CongruenceSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CongruenceSystem.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Integer linear systems A x = b modulo M, with arbitrary positive M.\n\
@@ -122,8 +122,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:18:49+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-matrix-det-arbitrary-mod.test.cpp
 layout: document

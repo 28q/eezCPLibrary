@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/PermutationGroup.hpp
     title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
       \u7D22\u5F15"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/math/PermutationGroup.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/math/PermutationGroup.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html\n\
     #include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Deterministic stabilizer chain for permutations on [0,n).\n// Composition\
@@ -228,7 +228,7 @@ data:
   isVerificationFile: false
   path: tests/permutation_group.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:37:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/permutation_group.cpp

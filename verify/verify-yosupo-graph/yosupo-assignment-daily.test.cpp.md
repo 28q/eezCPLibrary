@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/assignment
@@ -16,7 +16,8 @@ data:
     - https://judge.yosupo.jp/problem/assignment
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/assignment\"\n#line 2 \"daily/optimization/RectangularAssignment.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
     \ {\n    std::int64_t cost = 0;\n    std::vector<std::size_t> column;\n    std::vector<std::int64_t>\
     \ row_dual, column_dual;\n};\n\n// Complete N\xD7M cost matrix (N<=M): choose\
@@ -68,8 +69,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
 layout: document

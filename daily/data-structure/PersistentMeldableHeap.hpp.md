@@ -11,25 +11,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/PersistentMeldableHeap.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include\
-    \ <functional>\n#include <limits>\n#include <memory>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,class\
-    \ Compare=std::less<T>>\nclass PersistentMeldableHeap {\n    using ID=std::size_t;\n\
-    \    struct Node { T value; ID left=0,right=0; unsigned rank=1; };\n    struct\
-    \ Arena {\n        Compare cmp;\n        std::vector<Node> nodes;\n        explicit\
-    \ Arena(Compare c):cmp(std::move(c)) {}\n        unsigned rank(ID id) const {\
-    \ return id?get(id).rank:0; }\n        const Node& get(ID id) const { return nodes[id-1];\
-    \ }\n        ID add(Node n) { nodes.push_back(std::move(n)); return nodes.size();\
-    \ }\n        ID join(ID a,ID b) {\n            if (!a || !b) return a?a:b;\n \
-    \           if (cmp(get(b).value,get(a).value)) std::swap(a,b);\n            auto\
-    \ copy=get(a);\n            copy.right=join(copy.right,b);\n            if (rank(copy.left)<rank(copy.right))\
-    \ std::swap(copy.left,copy.right);\n            copy.rank=rank(copy.right)+1;\n\
-    \            return add(std::move(copy));\n        }\n    };\n    std::shared_ptr<Arena>\
-    \ arena_;\n    ID root_=0;\n    std::size_t size_=0;\n    PersistentMeldableHeap(std::shared_ptr<Arena>\
-    \ a,ID root,std::size_t n)\n        :arena_(std::move(a)),root_(root),size_(n)\
-    \ {}\npublic:\n    explicit PersistentMeldableHeap(Compare cmp=Compare{}):arena_(std::make_shared<Arena>(std::move(cmp)))\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentMeldableHeap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentMeldableHeap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentMeldableHeap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentMeldableHeap.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <memory>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T,class Compare=std::less<T>>\nclass PersistentMeldableHeap\
+    \ {\n    using ID=std::size_t;\n    struct Node { T value; ID left=0,right=0;\
+    \ unsigned rank=1; };\n    struct Arena {\n        Compare cmp;\n        std::vector<Node>\
+    \ nodes;\n        explicit Arena(Compare c):cmp(std::move(c)) {}\n        unsigned\
+    \ rank(ID id) const { return id?get(id).rank:0; }\n        const Node& get(ID\
+    \ id) const { return nodes[id-1]; }\n        ID add(Node n) { nodes.push_back(std::move(n));\
+    \ return nodes.size(); }\n        ID join(ID a,ID b) {\n            if (!a ||\
+    \ !b) return a?a:b;\n            if (cmp(get(b).value,get(a).value)) std::swap(a,b);\n\
+    \            auto copy=get(a);\n            copy.right=join(copy.right,b);\n \
+    \           if (rank(copy.left)<rank(copy.right)) std::swap(copy.left,copy.right);\n\
+    \            copy.rank=rank(copy.right)+1;\n            return add(std::move(copy));\n\
+    \        }\n    };\n    std::shared_ptr<Arena> arena_;\n    ID root_=0;\n    std::size_t\
+    \ size_=0;\n    PersistentMeldableHeap(std::shared_ptr<Arena> a,ID root,std::size_t\
+    \ n)\n        :arena_(std::move(a)),root_(root),size_(n) {}\npublic:\n    explicit\
+    \ PersistentMeldableHeap(Compare cmp=Compare{}):arena_(std::make_shared<Arena>(std::move(cmp)))\
     \ {}\n    bool empty() const { return !size_; }\n    std::size_t size() const\
     \ { return size_; }\n    std::size_t allocated_nodes() const { return arena_->nodes.size();\
     \ }\n    PersistentMeldableHeap empty_version() const { return PersistentMeldableHeap(arena_,0,0);\
@@ -47,12 +48,13 @@ data:
     \ arenas\");\n        if (other.size_>std::numeric_limits<std::size_t>::max()-size_)\
     \ throw std::overflow_error(\"heap size\");\n        return PersistentMeldableHeap(arena_,arena_->join(root_,other.root_),size_+other.size_);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <memory>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T,class Compare=std::less<T>>\nclass PersistentMeldableHeap {\n\
-    \    using ID=std::size_t;\n    struct Node { T value; ID left=0,right=0; unsigned\
-    \ rank=1; };\n    struct Arena {\n        Compare cmp;\n        std::vector<Node>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentMeldableHeap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentMeldableHeap.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <memory>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T,class Compare=std::less<T>>\nclass PersistentMeldableHeap\
+    \ {\n    using ID=std::size_t;\n    struct Node { T value; ID left=0,right=0;\
+    \ unsigned rank=1; };\n    struct Arena {\n        Compare cmp;\n        std::vector<Node>\
     \ nodes;\n        explicit Arena(Compare c):cmp(std::move(c)) {}\n        unsigned\
     \ rank(ID id) const { return id?get(id).rank:0; }\n        const Node& get(ID\
     \ id) const { return nodes[id-1]; }\n        ID add(Node n) { nodes.push_back(std::move(n));\
@@ -87,7 +89,7 @@ data:
   path: daily/data-structure/PersistentMeldableHeap.hpp
   requiredBy:
   - tests/daily_allocation_and_retro.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/PersistentMeldableHeap.hpp
@@ -115,6 +117,6 @@ title: "\u5206\u5C90\u3068\u4F75\u5408\u304C\u3067\u304D\u308B\u6C38\u7D9A\u512A
 
 ## 計算量
 
-演算対象の要素数の合計を $M$ とすると、併合・追加・先頭削除は償却 $O(1+\log(M+1))$（アリーナの拡張を含む）。新規ノード数も同じ上界。空の版との同一アリーナ内の併合ではノード追加なしで $O(1)$。
+演算対象の要素数の合計を $M$ とすると、併合・追加・先頭削除は償却 $O(\log(M+2))$（アリーナの拡張を含む）。新規ノード数も同じ上界。空の版との同一アリーナ内の併合ではノード追加なしで $O(1)$。
 版のコピー構築と照会は $O(1)$（比較・値コピー・移動を定数時間とする）。
 同じアリーナの最後のハンドルを破棄、または別アリーナの版で上書きすると全構築ノードを解放する。この場合は解放するノード数に比例した破棄費用がかかる。

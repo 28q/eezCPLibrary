@@ -4,10 +4,10 @@ data:
   - icon: ':warning:'
     path: daily/convolution/FourierTransform.hpp
     title: "\u4EFB\u610F\u9577\u306E\u8907\u7D20\u96E2\u6563 Fourier \u5909\u63DB"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/PolynomialProductMany.hpp
     title: "\u591A\u9805\u5F0F\u5217\u306E\u4E00\u62EC\u7A4D"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/SparseFormalPowerSeries.hpp
     title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
       \u6570\u306E\u6F14\u7B97"
@@ -15,11 +15,11 @@ data:
     path: daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp
     title: "\u5B9F\u5BFE\u79F0\u4E09\u91CD\u5BFE\u89D2\u884C\u5217\u306E\u56FA\u6709\
       \u5024"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -29,10 +29,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/FourierTransform.hpp\"\n#include <bit>\n\
-    #include <cmath>\n#include <complex>\n#include <cstddef>\n#include <limits>\n\
-    #include <numbers>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nusing FourierComplex=std::complex<long\
+  bundledCode: "#line 2 \"daily/convolution/FourierTransform.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/FourierTransform.hpp.html\n\
+    #include <bit>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing FourierComplex=std::complex<long\
     \ double>;\n\nnamespace fourier_detail {\ninline std::size_t padded_size(std::size_t\
     \ n) {\n    if(n>std::bit_floor(std::vector<FourierComplex>().max_size()))\n \
     \       throw std::length_error(\"Fourier transform padding exceeds vector capacity\"\
@@ -75,8 +75,9 @@ data:
     \    for(std::size_t i=0;i<m;++i) x[i]*=y[i];\n    fft_power_of_two(x,true);\n\
     \    std::vector<long double> out(n);\n    for(std::size_t i=0;i<n;++i) out[i]=x[i].real();\n\
     \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/fps/PolynomialProductMany.hpp\"\
-    \n#include <algorithm>\n#line 5 \"daily/fps/PolynomialProductMany.hpp\"\n#include\
-    \ <map>\n#line 9 \"daily/fps/PolynomialProductMany.hpp\"\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialProductMany.hpp.html\n\
+    #include <algorithm>\n#line 6 \"daily/fps/PolynomialProductMany.hpp\"\n#include\
+    \ <map>\n#line 10 \"daily/fps/PolynomialProductMany.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// The coefficient ring must be commutative: factors may be reordered.\n\
     template<class F,class Multiply>\nstd::vector<F> polynomial_product_many(std::vector<std::vector<F>>\
     \ factors,Multiply multiply,\n    std::size_t limit=std::numeric_limits<std::size_t>::max())\
@@ -93,45 +94,47 @@ data:
     \        const auto size=c.size();\n        pending.emplace(size,std::move(c));\n\
     \    }\n    auto p=std::move(pending.begin()->second);\n    if(!(scale==F{1}))\
     \ for(auto& x:p) x=x*scale;\n    return p;\n}\n}  // namespace eez::daily\n#line\
-    \ 4 \"daily/fps/SparseFormalPowerSeries.hpp\"\n#include <cstdint>\n#include <optional>\n\
-    #line 10 \"daily/fps/SparseFormalPowerSeries.hpp\"\n\nnamespace eez::daily {\n\
-    \ntemplate<class F>\nclass SparseFormalPowerSeries {\npublic:\n    using Term=std::pair<std::size_t,F>;\n\
-    \    using Poly=std::vector<F>;\nprivate:\n    std::vector<Term> terms_;\n\n \
-    \   static F invert(F a) {\n        if(a==F{0}) throw std::domain_error(\"zero\
-    \ sparse FPS denominator\");\n        const F b=[&] {\n            if constexpr(requires\
-    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
-    \        if(!(a*b==F{1})) throw std::domain_error(\"nonunit sparse FPS denominator\"\
-    );\n        return b;\n    }\n    static Poly inverse_integers(std::size_t n)\
-    \ {\n        Poly t(n,F{1});\n        if(n<=1) return t;\n        for(std::size_t\
-    \ i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n        auto u=invert(t.back());\n\
-    \        for(auto i=n-1;i>0;--i) {\n            t[i]=t[i-1]*u;\n            u=u*static_cast<F>(i);\n\
-    \        }\n        return t;\n    }\n\n    F constant() const { return !terms_.empty()\
-    \ && !terms_.front().first ? terms_.front().second : F{0}; }\n\n    Poly shifted_power(F\
-    \ alpha,F value,std::size_t n) const {\n        const auto d=terms_.front().first;\n\
-    \        if(terms_.size()==1 || terms_[1].first-d>=n) {\n            Poly g(n,F{0});g[0]=value;return\
-    \ g;\n        }\n        const auto scale=invert(terms_.front().second);\n   \
-    \     const auto div=inverse_integers(n);\n        std::vector<Term> coeff;\n\
-    \        std::vector<F> weighted;\n        for(std::size_t j=1;j<terms_.size();++j)\
-    \ {\n            const auto [i,x]=terms_[j];\n            if(i-d>=n) break;\n\
-    \            coeff.push_back({i-d,x*scale});\n            weighted.push_back(static_cast<F>(i-d)*(alpha+F{1}));\n\
-    \        }\n        Poly g(n,F{0});\n        g[0]=value;\n        for(std::size_t\
-    \ i=1;i<n;++i) {\n            const auto deg=static_cast<F>(i);\n            F\
-    \ s{0};\n            for(std::size_t j=0;j<coeff.size();++j) {\n             \
-    \   const auto [q,x]=coeff[j];\n                if(q>i) break;\n             \
-    \   s=s+(weighted[j]-deg)*x*g[i-q];\n            }\n            g[i]=s*div[i];\n\
-    \        }\n        return g;\n    }\npublic:\n    explicit SparseFormalPowerSeries(std::span<const\
-    \ Term> terms) {\n        for(std::size_t i=0;i<terms.size();++i) {\n        \
-    \    if(i && terms[i-1].first>=terms[i].first)\n                throw std::invalid_argument(\"\
-    sparse FPS terms must strictly increase\");\n            if(!(terms[i].second==F{0}))\
-    \ terms_.push_back(terms[i]);\n        }\n    }\n\n    Poly inverse(std::size_t\
-    \ n) const {\n        if(!n) return {};\n        const auto c=invert(constant());\n\
-    \        Poly g(n,F{0});\n        g[0]=c;\n        for(std::size_t i=1;i<n;++i)\
-    \ {\n            F s{0};\n            for(std::size_t j=1;j<terms_.size();++j)\
-    \ {\n                const auto [q,x]=terms_[j];\n                if(q>i) break;\n\
-    \                s=s+x*g[i-q];\n            }\n            g[i]=(F{0}-s)*c;\n\
-    \        }\n        return g;\n    }\n\n    Poly logarithm(std::size_t n) const\
-    \ {\n        if(!n) return {};\n        if(!(constant()==F{1})) throw std::invalid_argument(\"\
-    sparse FPS log needs constant one\");\n        Poly out(n,F{0});\n        if(terms_.size()==1\
+    \ 2 \"daily/fps/SparseFormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparseFormalPowerSeries.hpp.html\n\
+    #line 5 \"daily/fps/SparseFormalPowerSeries.hpp\"\n#include <cstdint>\n#include\
+    \ <optional>\n#line 11 \"daily/fps/SparseFormalPowerSeries.hpp\"\n\nnamespace\
+    \ eez::daily {\n\ntemplate<class F>\nclass SparseFormalPowerSeries {\npublic:\n\
+    \    using Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\nprivate:\n\
+    \    std::vector<Term> terms_;\n\n    static F invert(F a) {\n        if(a==F{0})\
+    \ throw std::domain_error(\"zero sparse FPS denominator\");\n        const F b=[&]\
+    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
+    \     else return F{1}/a;\n        }();\n        if(!(a*b==F{1})) throw std::domain_error(\"\
+    nonunit sparse FPS denominator\");\n        return b;\n    }\n    static Poly\
+    \ inverse_integers(std::size_t n) {\n        Poly t(n,F{1});\n        if(n<=1)\
+    \ return t;\n        for(std::size_t i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n\
+    \        auto u=invert(t.back());\n        for(auto i=n-1;i>0;--i) {\n       \
+    \     t[i]=t[i-1]*u;\n            u=u*static_cast<F>(i);\n        }\n        return\
+    \ t;\n    }\n\n    F constant() const { return !terms_.empty() && !terms_.front().first\
+    \ ? terms_.front().second : F{0}; }\n\n    Poly shifted_power(F alpha,F value,std::size_t\
+    \ n) const {\n        const auto d=terms_.front().first;\n        if(terms_.size()==1\
+    \ || terms_[1].first-d>=n) {\n            Poly g(n,F{0});g[0]=value;return g;\n\
+    \        }\n        const auto scale=invert(terms_.front().second);\n        const\
+    \ auto div=inverse_integers(n);\n        std::vector<Term> coeff;\n        std::vector<F>\
+    \ weighted;\n        for(std::size_t j=1;j<terms_.size();++j) {\n            const\
+    \ auto [i,x]=terms_[j];\n            if(i-d>=n) break;\n            coeff.push_back({i-d,x*scale});\n\
+    \            weighted.push_back(static_cast<F>(i-d)*(alpha+F{1}));\n        }\n\
+    \        Poly g(n,F{0});\n        g[0]=value;\n        for(std::size_t i=1;i<n;++i)\
+    \ {\n            const auto deg=static_cast<F>(i);\n            F s{0};\n    \
+    \        for(std::size_t j=0;j<coeff.size();++j) {\n                const auto\
+    \ [q,x]=coeff[j];\n                if(q>i) break;\n                s=s+(weighted[j]-deg)*x*g[i-q];\n\
+    \            }\n            g[i]=s*div[i];\n        }\n        return g;\n   \
+    \ }\npublic:\n    explicit SparseFormalPowerSeries(std::span<const Term> terms)\
+    \ {\n        for(std::size_t i=0;i<terms.size();++i) {\n            if(i && terms[i-1].first>=terms[i].first)\n\
+    \                throw std::invalid_argument(\"sparse FPS terms must strictly\
+    \ increase\");\n            if(!(terms[i].second==F{0})) terms_.push_back(terms[i]);\n\
+    \        }\n    }\n\n    Poly inverse(std::size_t n) const {\n        if(!n) return\
+    \ {};\n        const auto c=invert(constant());\n        Poly g(n,F{0});\n   \
+    \     g[0]=c;\n        for(std::size_t i=1;i<n;++i) {\n            F s{0};\n \
+    \           for(std::size_t j=1;j<terms_.size();++j) {\n                const\
+    \ auto [q,x]=terms_[j];\n                if(q>i) break;\n                s=s+x*g[i-q];\n\
+    \            }\n            g[i]=(F{0}-s)*c;\n        }\n        return g;\n \
+    \   }\n\n    Poly logarithm(std::size_t n) const {\n        if(!n) return {};\n\
+    \        if(!(constant()==F{1})) throw std::invalid_argument(\"sparse FPS log\
+    \ needs constant one\");\n        Poly out(n,F{0});\n        if(terms_.size()==1\
     \ || terms_[1].first>=n) return out;\n        const auto div=inverse_integers(n);\n\
     \        Poly d(n,F{0});\n        for(const auto& [q,x]:terms_) if(q && q<n) d[q]=static_cast<F>(q)*x;\n\
     \        for(std::size_t i=1;i<n;++i) {\n            for(std::size_t j=1;j<terms_.size();++j)\
@@ -161,10 +164,12 @@ data:
     \ auto [v,c]=terms_.front();\n        if(v&1) return std::nullopt;\n        const\
     \ auto s=choose(c);\n        if(!s || !((*s)*(*s)==c)) return std::nullopt;\n\
     \        auto g=shifted_power(invert(F{2}),*s,n-v);\n        std::copy(g.begin(),g.end(),out.begin()+v/2);\n\
-    \        return out;\n    }\n};\n}  // namespace eez::daily\n#line 6 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\
-    \n#include <numeric>\n#line 10 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass SymmetricTridiagonalSpectrum {\n    std::vector<long\
-    \ double> diag_,off_;\n    long double scale_=0;\n\n    std::size_t count_scaled(long\
+    \        return out;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp.html\n\
+    #line 7 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\n#include <numeric>\n\
+    #line 11 \"daily/linear-algebra/SymmetricTridiagonalSpectrum.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass SymmetricTridiagonalSpectrum {\n    std::vector<long double>\
+    \ diag_,off_;\n    long double scale_=0;\n\n    std::size_t count_scaled(long\
     \ double x) const {\n        constexpr auto tiny=4*std::numeric_limits<long double>::min();\n\
     \        std::size_t count=0;\n        long double pivot=1;\n        for(std::size_t\
     \ i=0;i<diag_.size();++i) {\n            auto d=diag_[i]-x;\n            if(i)\
@@ -194,8 +199,9 @@ data:
     \ r=mid;\n            else l=mid;\n        }\n        const auto x=std::midpoint(l,r)*scale_;\n\
     \        if(!std::isfinite(x)) throw std::overflow_error(\"tridiagonal eigenvalue\
     \ overflows\");\n        return x;\n    }\n};\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -207,9 +213,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -410,7 +416,7 @@ data:
   isVerificationFile: false
   path: tests/daily_sparse_and_spectrum.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_sparse_and_spectrum.cpp

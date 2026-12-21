@@ -10,15 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SparseBitPaint.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass SparseBitPaint {\n    using\
-    \ U=std::uint64_t;\n    using S=std::size_t;\n    struct Node { S a=0,b=0; U ones=0;\
-    \ bool flipped=false; };\n    U n_;\n    S root_=0;\n    std::vector<Node> nodes_{2};\n\
-    \    std::vector<S> free_;\n\n    S reserve(Node node) {\n        if(free_.empty()){nodes_.push_back(node);return\
-    \ nodes_.size()-1;}\n        S p=free_.back();free_.pop_back();nodes_[p]=node;return\
-    \ p;\n    }\n    void destroy(S p) {\n        if(p<2)return;\n        destroy(nodes_[p].a);destroy(nodes_[p].b);free_.push_back(p);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/SparseBitPaint.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SparseBitPaint.hpp
+  bundledCode: "#line 2 \"daily/data-structure/SparseBitPaint.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseBitPaint.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SparseBitPaint\
+    \ {\n    using U=std::uint64_t;\n    using S=std::size_t;\n    struct Node { S\
+    \ a=0,b=0; U ones=0; bool flipped=false; };\n    U n_;\n    S root_=0;\n    std::vector<Node>\
+    \ nodes_{2};\n    std::vector<S> free_;\n\n    S reserve(Node node) {\n      \
+    \  if(free_.empty()){nodes_.push_back(node);return nodes_.size()-1;}\n       \
+    \ S p=free_.back();free_.pop_back();nodes_[p]=node;return p;\n    }\n    void\
+    \ destroy(S p) {\n        if(p<2)return;\n        destroy(nodes_[p].a);destroy(nodes_[p].b);free_.push_back(p);\n\
     \    }\n    S invert(S p,U len) {\n        if(p<2)return 1-p;\n        nodes_[p].ones=len-nodes_[p].ones;\n\
     \        nodes_[p].flipped=!nodes_[p].flipped;\n        return p;\n    }\n   \
     \ U ones(S p,U len) const { return p==0 ? 0 : p==1 ? len : nodes_[p].ones; }\n\
@@ -48,14 +51,16 @@ data:
     \ select(U k,bool bit=true) const {\n        const U all=ones(root_,n_);\n   \
     \     if(k>=(bit?all:n_-all))return std::nullopt;\n        return select(root_,0,n_,k,bit,false);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SparseBitPaint {\n    using U=std::uint64_t;\n    using S=std::size_t;\n\
-    \    struct Node { S a=0,b=0; U ones=0; bool flipped=false; };\n    U n_;\n  \
-    \  S root_=0;\n    std::vector<Node> nodes_{2};\n    std::vector<S> free_;\n\n\
-    \    S reserve(Node node) {\n        if(free_.empty()){nodes_.push_back(node);return\
-    \ nodes_.size()-1;}\n        S p=free_.back();free_.pop_back();nodes_[p]=node;return\
-    \ p;\n    }\n    void destroy(S p) {\n        if(p<2)return;\n        destroy(nodes_[p].a);destroy(nodes_[p].b);free_.push_back(p);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SparseBitPaint.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/SparseBitPaint.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SparseBitPaint\
+    \ {\n    using U=std::uint64_t;\n    using S=std::size_t;\n    struct Node { S\
+    \ a=0,b=0; U ones=0; bool flipped=false; };\n    U n_;\n    S root_=0;\n    std::vector<Node>\
+    \ nodes_{2};\n    std::vector<S> free_;\n\n    S reserve(Node node) {\n      \
+    \  if(free_.empty()){nodes_.push_back(node);return nodes_.size()-1;}\n       \
+    \ S p=free_.back();free_.pop_back();nodes_[p]=node;return p;\n    }\n    void\
+    \ destroy(S p) {\n        if(p<2)return;\n        destroy(nodes_[p].a);destroy(nodes_[p].b);free_.push_back(p);\n\
     \    }\n    S invert(S p,U len) {\n        if(p<2)return 1-p;\n        nodes_[p].ones=len-nodes_[p].ones;\n\
     \        nodes_[p].flipped=!nodes_[p].flipped;\n        return p;\n    }\n   \
     \ U ones(S p,U len) const { return p==0 ? 0 : p==1 ? len : nodes_[p].ones; }\n\
@@ -90,7 +95,7 @@ data:
   path: daily/data-structure/SparseBitPaint.hpp
   requiredBy:
   - tests/daily_advanced_range_maps.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/SparseBitPaint.hpp
@@ -114,5 +119,5 @@ title: "\u5E83\u3044\u5EA7\u6A19\u306E\u533A\u9593\u5857\u308A\u66FF\u3048\u30FB
 
 ## 計算量
 
-照会は $O(1+\log(N+1))$。更新も操作列全体で償却 $O(1+\log(N+1))$。
-一度の塗りつぶしで大量のノードを回収することがあるので、単発の最悪時間は回収数に比例して追加される。確保したノード枠数を $P$ として保持領域は $O(P+1)$、再帰スタックは最大 $O(1+\log(N+1))$。
+照会は $O(\log(N+2))$。更新も操作列全体で償却 $O(\log(N+2))$。
+一度の塗りつぶしで大量のノードを回収することがあるので、単発の最悪時間は回収数に比例して追加される。確保したノード枠数を $P$ として保持領域は $O(P)$、再帰スタックは最大 $O(\log(N+2))$。

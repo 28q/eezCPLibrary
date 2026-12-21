@@ -17,10 +17,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridRegionBoundary.hpp
+  bundledCode: "#line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
     \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
     \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
     grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
@@ -44,11 +46,12 @@ data:
     \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
     \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>; // (row,column), row\
-    \ grows with y\n\n// Contours oriented with occupied cells on the left. At diagonal\
-    \ contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridRegionBoundary.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
+    \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
+    \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
     grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
     \ auto h=occupied.size(), w=occupied.empty()?0:occupied.front().size();\n    constexpr\
     \ auto limit=std::numeric_limits<std::size_t>::max();\n    if(w==limit||h==limit||h+1>limit/(w+1))throw\
@@ -77,7 +80,7 @@ data:
   - daily/geometry/OrthogonalPolygonBoolean.hpp
   - tests/daily_curve_and_box.cpp
   - tests/daily_sweep_and_contours.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/GridRegionBoundary.hpp

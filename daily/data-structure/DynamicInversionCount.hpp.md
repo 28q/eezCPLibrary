@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
@@ -14,18 +14,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// T is an additive abelian group with identity T{}.\ntemplate<class\
-    \ T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long long;\n   \
-    \ using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node {\n     \
-    \   std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n    std::vector<Point>\
-    \ points;\n    std::vector<Coord> xs;\n    std::vector<Node> nodes;\n\n    static\
-    \ std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\npublic:\n    explicit\
-    \ RegisteredFenwick2D(std::span<const Point> registered) {\n        points.assign(registered.begin(),registered.end());\n\
-    \        std::sort(points.begin(),points.end());\n        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicInversionCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicInversionCount.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicInversionCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicInversionCount.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
+    \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
+    \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
+    \        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
     \        // Release input-duplicate capacity before keeping this table.\n    \
     \    std::vector<Point>(points).swap(points);\n        for (auto [x,y] : points)\n\
     \            if (xs.empty() || xs.back()!=x) xs.push_back(x);\n        nodes.resize(xs.size()+1);\n\
@@ -49,9 +52,9 @@ data:
     \            for (; j; j-=lowbit(j)) sum=sum+bit[j];\n        }\n        return\
     \ sum;\n    }\n\n    T rectangle(Coord l,Coord r,Coord d,Coord u) const {\n  \
     \      if (l>=r || d>=u) return T{};\n        return (prefix(r,u)-prefix(l,u))-(prefix(r,d)-prefix(l,d));\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/data-structure/DynamicInversionCount.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/data-structure/DynamicInversionCount.hpp\"\
     \n#include <cstdint>\n#include <functional>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#line 12 \"daily/data-structure/DynamicInversionCount.hpp\"\
+    #include <stdexcept>\n#line 13 \"daily/data-structure/DynamicInversionCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class Key,class Less = std::less<Key>>\n\
     class DynamicInversionCount {\n    using S=std::size_t;\n    using I=long long;\n\
     \    using Table=RegisteredFenwick2D<I>;\n    std::vector<Key> keys_;\n    std::vector<I>\
@@ -91,15 +94,16 @@ data:
     \ true;\n        total_-=contribution(i,old);\n        table_->add(x,old,-1);\n\
     \        total_+=contribution(i,k);\n        table_->add(x,k,1);\n        current_[i]=k;\n\
     \        return true;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"RegisteredFenwick2D.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Key,class Less = std::less<Key>>\n\
-    class DynamicInversionCount {\n    using S=std::size_t;\n    using I=long long;\n\
-    \    using Table=RegisteredFenwick2D<I>;\n    std::vector<Key> keys_;\n    std::vector<I>\
-    \ current_;\n    std::vector<std::vector<I>> allowed_;\n    std::optional<Table>\
-    \ table_;\n    I total_=0;\n    [[no_unique_address]] Less less_;\n\n    I rank(const\
-    \ Key& x) const {\n        return static_cast<I>(std::lower_bound(keys_.begin(),keys_.end(),x,less_)-keys_.begin());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicInversionCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicInversionCount.hpp.html\n\
+    #include \"RegisteredFenwick2D.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Key,class Less = std::less<Key>>\nclass DynamicInversionCount\
+    \ {\n    using S=std::size_t;\n    using I=long long;\n    using Table=RegisteredFenwick2D<I>;\n\
+    \    std::vector<Key> keys_;\n    std::vector<I> current_;\n    std::vector<std::vector<I>>\
+    \ allowed_;\n    std::optional<Table> table_;\n    I total_=0;\n    [[no_unique_address]]\
+    \ Less less_;\n\n    I rank(const Key& x) const {\n        return static_cast<I>(std::lower_bound(keys_.begin(),keys_.end(),x,less_)-keys_.begin());\n\
     \    }\n    void index(S i) const { if(i>=current_.size())throw std::out_of_range(\"\
     DynamicInversionCount index\"); }\n    // Earlier keys strictly greater, and later\
     \ keys strictly less.\n    I contribution(S i,I key) const {\n        const auto\
@@ -139,7 +143,7 @@ data:
   path: daily/data-structure/DynamicInversionCount.hpp
   requiredBy:
   - tests/daily_rank_inversion_rectangle.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicInversionCount.hpp

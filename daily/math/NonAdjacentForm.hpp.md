@@ -10,14 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/NonAdjacentForm.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct SignedBinaryDigit\
-    \ {\n    unsigned bit;\n    std::int64_t digit;\n};\n\n// n=sum(digit*2^bit),\
-    \ nonzero digits separated by at least width positions.\ninline std::vector<SignedBinaryDigit>\
-    \ non_adjacent_form(std::uint64_t n,unsigned width=2) {\n    using U=std::uint64_t;\n\
-    \    using I=std::int64_t;\n    if(width<2 || width>64) throw std::invalid_argument(\"\
-    invalid signed binary window width\");\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/NonAdjacentForm.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/NonAdjacentForm.hpp
+  bundledCode: "#line 2 \"daily/math/NonAdjacentForm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/NonAdjacentForm.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct SignedBinaryDigit {\n    unsigned bit;\n    std::int64_t digit;\n\
+    };\n\n// n=sum(digit*2^bit), nonzero digits separated by at least width positions.\n\
+    inline std::vector<SignedBinaryDigit> non_adjacent_form(std::uint64_t n,unsigned\
+    \ width=2) {\n    using U=std::uint64_t;\n    using I=std::int64_t;\n    if(width<2\
+    \ || width>64) throw std::invalid_argument(\"invalid signed binary window width\"\
+    );\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
     \    std::vector<SignedBinaryDigit> out;\n    for(unsigned bit=0;n;++bit) {\n\
     \        if(!(n&1)) { n>>=1;continue; }\n        const auto r=n&mask;\n      \
     \  if(r<half) {\n            out.push_back({bit,static_cast<I>(r)});\n       \
@@ -25,13 +28,15 @@ data:
     \            out.push_back({bit,-static_cast<I>(magnitude)});\n            //\
     \ n and magnitude are odd; their sum may require a 65th bit.\n            n=(n>>1)+(magnitude>>1)+1;\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct SignedBinaryDigit {\n    unsigned bit;\n    std::int64_t\
-    \ digit;\n};\n\n// n=sum(digit*2^bit), nonzero digits separated by at least width\
-    \ positions.\ninline std::vector<SignedBinaryDigit> non_adjacent_form(std::uint64_t\
-    \ n,unsigned width=2) {\n    using U=std::uint64_t;\n    using I=std::int64_t;\n\
-    \    if(width<2 || width>64) throw std::invalid_argument(\"invalid signed binary\
-    \ window width\");\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/NonAdjacentForm.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/NonAdjacentForm.hpp.html\n#include\
+    \ <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct SignedBinaryDigit {\n    unsigned bit;\n    std::int64_t digit;\n};\n\n\
+    // n=sum(digit*2^bit), nonzero digits separated by at least width positions.\n\
+    inline std::vector<SignedBinaryDigit> non_adjacent_form(std::uint64_t n,unsigned\
+    \ width=2) {\n    using U=std::uint64_t;\n    using I=std::int64_t;\n    if(width<2\
+    \ || width>64) throw std::invalid_argument(\"invalid signed binary window width\"\
+    );\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
     \    std::vector<SignedBinaryDigit> out;\n    for(unsigned bit=0;n;++bit) {\n\
     \        if(!(n&1)) { n>>=1;continue; }\n        const auto r=n&mask;\n      \
     \  if(r<half) {\n            out.push_back({bit,static_cast<I>(r)});\n       \
@@ -44,7 +49,7 @@ data:
   path: daily/math/NonAdjacentForm.hpp
   requiredBy:
   - tests/daily_certificates_and_digits.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/NonAdjacentForm.hpp

@@ -6,20 +6,22 @@ data:
     path: tests/daily_exact_math.cpp
     title: tests/daily_exact_math.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
     title: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ModularOrder.hpp\"\n\n#include <algorithm>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass ModularOrder {\n    using U = std::uint64_t;\n    U m_ = 1, phi_\
-    \ = 1;\n    std::vector<U> phi_factors_;\n    bool cyclic_ = true;\n\n    static\
-    \ U mul(U a, U b, U m) {\n        if (!a || b <= std::numeric_limits<U>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ModularOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModularOrder.hpp
+  bundledCode: "#line 2 \"daily/math/ModularOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModularOrder.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass ModularOrder {\n    using U = std::uint64_t;\n\
+    \    U m_ = 1, phi_ = 1;\n    std::vector<U> phi_factors_;\n    bool cyclic_ =\
+    \ true;\n\n    static U mul(U a, U b, U m) {\n        if (!a || b <= std::numeric_limits<U>::max()\
     \ / a) return a * b % m;\n        const auto add = [m](U x, U y) { return x <\
     \ m - y ? x + y : x - (m - y); };\n        U r = 0;\n        for (; b; b >>= 1,\
     \ a = add(a, a)) if (b & 1) r = add(r, a);\n        return r;\n    }\n\n    U\
@@ -54,32 +56,33 @@ data:
     \ return std::nullopt;\n        if (m_ <= 2) return m_ - 1;\n        for (U a\
     \ = 2; a < m_; ++a) if (order(a) == phi_) return a;\n        return std::nullopt;\n\
     \    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass ModularOrder {\n    using\
-    \ U = std::uint64_t;\n    U m_ = 1, phi_ = 1;\n    std::vector<U> phi_factors_;\n\
-    \    bool cyclic_ = true;\n\n    static U mul(U a, U b, U m) {\n        if (!a\
-    \ || b <= std::numeric_limits<U>::max() / a) return a * b % m;\n        const\
-    \ auto add = [m](U x, U y) { return x < m - y ? x + y : x - (m - y); };\n    \
-    \    U r = 0;\n        for (; b; b >>= 1, a = add(a, a)) if (b & 1) r = add(r,\
-    \ a);\n        return r;\n    }\n\n    U power(U a, U k) const {\n        U r\
-    \ = 1 % m_;\n        for (; k; k >>= 1, a = mul(a, a, m_)) if (k & 1) r = mul(r,\
-    \ a, m_);\n        return r;\n    }\n\n    static std::vector<U> trial(U n) {\n\
-    \        std::vector<U> f;\n        for (U p = 2; p <= n / p; ++p) if (n % p ==\
-    \ 0) {\n            f.push_back(p);\n            do { n /= p; } while (n % p ==\
-    \ 0);\n        }\n        if (n > 1) f.push_back(n);\n        return f;\n    }\n\
-    \n    static void normalize(std::vector<U>& f, U n) {\n        std::sort(f.begin(),\
-    \ f.end());\n        f.erase(std::unique(f.begin(), f.end()), f.end());\n    \
-    \    for (const auto p : f) {\n            if (p < 2 || n % p) throw std::invalid_argument(\"\
-    invalid factor list\");\n            do { n /= p; } while (n % p == 0);\n    \
-    \    }\n        if (n != 1) throw std::invalid_argument(\"incomplete factor list\"\
-    );\n    }\n\n    void setup(std::vector<U> f) {\n        if (!m_) throw std::invalid_argument(\"\
-    zero modulus\");\n        normalize(f, m_);\n        phi_ = m_;\n        for (U\
-    \ p : f) phi_ -= phi_ / p;\n        cyclic_ = m_ <= 2 || m_ == 4\n           \
-    \    || (f.size() == 1 && f[0] != 2)\n               || (f.size() == 2 && f[0]\
-    \ == 2 && m_ % 4 == 2);\n    }\n\npublic:\n    // Trial division; this overload\
-    \ covers the standard 32-bit use case.\n    explicit ModularOrder(U modulus) :\
-    \ m_(modulus) {\n        if (m_ > std::numeric_limits<std::uint32_t>::max())\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModularOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ModularOrder.hpp.html\n\n#include\
+    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass ModularOrder {\n    using U = std::uint64_t;\n\
+    \    U m_ = 1, phi_ = 1;\n    std::vector<U> phi_factors_;\n    bool cyclic_ =\
+    \ true;\n\n    static U mul(U a, U b, U m) {\n        if (!a || b <= std::numeric_limits<U>::max()\
+    \ / a) return a * b % m;\n        const auto add = [m](U x, U y) { return x <\
+    \ m - y ? x + y : x - (m - y); };\n        U r = 0;\n        for (; b; b >>= 1,\
+    \ a = add(a, a)) if (b & 1) r = add(r, a);\n        return r;\n    }\n\n    U\
+    \ power(U a, U k) const {\n        U r = 1 % m_;\n        for (; k; k >>= 1, a\
+    \ = mul(a, a, m_)) if (k & 1) r = mul(r, a, m_);\n        return r;\n    }\n\n\
+    \    static std::vector<U> trial(U n) {\n        std::vector<U> f;\n        for\
+    \ (U p = 2; p <= n / p; ++p) if (n % p == 0) {\n            f.push_back(p);\n\
+    \            do { n /= p; } while (n % p == 0);\n        }\n        if (n > 1)\
+    \ f.push_back(n);\n        return f;\n    }\n\n    static void normalize(std::vector<U>&\
+    \ f, U n) {\n        std::sort(f.begin(), f.end());\n        f.erase(std::unique(f.begin(),\
+    \ f.end()), f.end());\n        for (const auto p : f) {\n            if (p < 2\
+    \ || n % p) throw std::invalid_argument(\"invalid factor list\");\n          \
+    \  do { n /= p; } while (n % p == 0);\n        }\n        if (n != 1) throw std::invalid_argument(\"\
+    incomplete factor list\");\n    }\n\n    void setup(std::vector<U> f) {\n    \
+    \    if (!m_) throw std::invalid_argument(\"zero modulus\");\n        normalize(f,\
+    \ m_);\n        phi_ = m_;\n        for (U p : f) phi_ -= phi_ / p;\n        cyclic_\
+    \ = m_ <= 2 || m_ == 4\n               || (f.size() == 1 && f[0] != 2)\n     \
+    \          || (f.size() == 2 && f[0] == 2 && m_ % 4 == 2);\n    }\n\npublic:\n\
+    \    // Trial division; this overload covers the standard 32-bit use case.\n \
+    \   explicit ModularOrder(U modulus) : m_(modulus) {\n        if (m_ > std::numeric_limits<std::uint32_t>::max())\n\
     \            throw std::invalid_argument(\"supply factors for a modulus larger\
     \ than uint32_t\");\n        setup(trial(m_));\n        phi_factors_ = trial(phi_);\n\
     \    }\n\n    // Lists must consist of primes and may contain repetitions.\n \
@@ -99,8 +102,8 @@ data:
   path: daily/math/ModularOrder.hpp
   requiredBy:
   - tests/daily_exact_math.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
 documentation_of: daily/math/ModularOrder.hpp

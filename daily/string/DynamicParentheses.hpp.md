@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/DynamicParentheses.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/DynamicParentheses.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicParentheses.hpp
+  bundledCode: "#line 2 \"daily/string/DynamicParentheses.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicParentheses.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -92,16 +93,17 @@ data:
     \ auto j = tree_.min_left(i, [](Summary s) { return !s.unmatched_open; });\n \
     \       if (!j) return std::nullopt;\n        return j - 1;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../data-structure/SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass DynamicParentheses {\npublic:\n    struct Summary\
-    \ {\n        std::size_t unmatched_open, unmatched_close;\n        bool balanced()\
-    \ const { return !unmatched_open && !unmatched_close; }\n    };\nprivate:\n  \
-    \  struct Join {\n        Summary operator()(Summary a, Summary b) const {\n \
-    \           const auto k = std::min(a.unmatched_open, b.unmatched_close);\n  \
-    \          return {a.unmatched_open - k + b.unmatched_open,\n                \
-    \    a.unmatched_close + b.unmatched_close - k};\n        }\n    };\n    static\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicParentheses.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DynamicParentheses.hpp.html\n\
+    #include \"../data-structure/SegmentTree.hpp\"\n#include <algorithm>\n#include\
+    \ <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicParentheses {\npublic:\n\
+    \    struct Summary {\n        std::size_t unmatched_open, unmatched_close;\n\
+    \        bool balanced() const { return !unmatched_open && !unmatched_close; }\n\
+    \    };\nprivate:\n    struct Join {\n        Summary operator()(Summary a, Summary\
+    \ b) const {\n            const auto k = std::min(a.unmatched_open, b.unmatched_close);\n\
+    \            return {a.unmatched_open - k + b.unmatched_open,\n              \
+    \      a.unmatched_close + b.unmatched_close - k};\n        }\n    };\n    static\
     \ Summary encode(char c) {\n        if (c == '(') return {1, 0};\n        if (c\
     \ == ')') return {0, 1};\n        throw std::invalid_argument(\"expected a parenthesis\"\
     );\n    }\n    static std::vector<Summary> encode(std::string_view s) {\n    \
@@ -128,7 +130,7 @@ data:
   path: daily/string/DynamicParentheses.hpp
   requiredBy:
   - tests/daily_text_selection.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DynamicParentheses.hpp

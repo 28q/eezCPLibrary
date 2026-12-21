@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/AffineResidueIndex.hpp
     title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/min_of_mod_of_linear
@@ -16,12 +16,12 @@ data:
     - https://judge.yosupo.jp/problem/min_of_mod_of_linear
   bundledCode: "#line 1 \"verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/min_of_mod_of_linear\"\n#include\
-    \ <iostream>\n#line 2 \"daily/math/AffineResidueIndex.hpp\"\n// Exact order statistics\
-    \ of a finite affine sequence modulo a 64-bit integer.\n\n#include <algorithm>\n\
-    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\nclass AffineResidueIndex {\npublic:\n\
-    \    using Word = std::uint64_t;\n    struct Hit { Word value, index; };\n   \
-    \ struct Occurrence { Word first, period, count; };\n\n    AffineResidueIndex(Word\
+    \ <iostream>\n#line 2 \"daily/math/AffineResidueIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html\n\
+    // Exact order statistics of a finite affine sequence modulo a 64-bit integer.\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nclass AffineResidueIndex\
+    \ {\npublic:\n    using Word = std::uint64_t;\n    struct Hit { Word value, index;\
+    \ };\n    struct Occurrence { Word first, period, count; };\n\n    AffineResidueIndex(Word\
     \ n, Word m, Word a, Word b)\n        : n_(n), m_(m), a_(a), b_(b) {\n       \
     \ if (m == 0) throw std::invalid_argument(\"AffineResidueIndex: zero modulus\"\
     );\n        a_ %= m;\n        b_ %= m;\n    }\n\n    [[nodiscard]] Word size()\
@@ -80,8 +80,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:05:19+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/min_of_mod_of_linear.test.cpp
 layout: document

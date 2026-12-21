@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/IncrementalTopologicalOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalTopologicalOrder.hpp
+  bundledCode: "#line 2 \"daily/graph/IncrementalTopologicalOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalTopologicalOrder.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,8 +42,8 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 9 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
+    \n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 10 \"daily/graph/IncrementalTopologicalOrder.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct TopologicalInsertion {\n    bool accepted;\n\
     \    std::vector<int> cycle; // On rejection: u, v, ..., u for the proposed u\
     \ -> v.\n};\n\nclass IncrementalTopologicalOrder {\n    std::vector<std::vector<int>>\
@@ -89,14 +92,15 @@ data:
     \ = false;\n            position_[x] = slots[i++]; permutation[position_[x]] =\
     \ x;\n        }\n        add(u,v);\n        return {true,{}};\n    }\n};\n\n}\
     \ // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct TopologicalInsertion {\n    bool\
-    \ accepted;\n    std::vector<int> cycle; // On rejection: u, v, ..., u for the\
-    \ proposed u -> v.\n};\n\nclass IncrementalTopologicalOrder {\n    std::vector<std::vector<int>>\
-    \ out,in;\n    std::vector<int> permutation,position_,pred;\n    std::vector<bool>\
-    \ forward_mark,backward_mark;\n    std::vector<int> forward,backward,slots;\n\n\
-    \    static std::size_t checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalTopologicalOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IncrementalTopologicalOrder.hpp.html\n\
+    #include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct TopologicalInsertion {\n    bool accepted;\n    std::vector<int>\
+    \ cycle; // On rejection: u, v, ..., u for the proposed u -> v.\n};\n\nclass IncrementalTopologicalOrder\
+    \ {\n    std::vector<std::vector<int>> out,in;\n    std::vector<int> permutation,position_,pred;\n\
+    \    std::vector<bool> forward_mark,backward_mark;\n    std::vector<int> forward,backward,slots;\n\
+    \n    static std::size_t checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
     negative topological order size\");\n        return n;\n    }\n    void check(int\
     \ v) const {\n        if (v < 0 || static_cast<std::size_t>(v) >= out.size())\n\
     \            throw std::out_of_range(\"incremental topological vertex\");\n  \
@@ -145,7 +149,7 @@ data:
   path: daily/graph/IncrementalTopologicalOrder.hpp
   requiredBy:
   - tests/daily_incremental_topological_order.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/IncrementalTopologicalOrder.hpp
@@ -168,7 +172,7 @@ title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED
 
 ## 計算量
 
-構築 $O(1+N+M)$、前向き追加は償却 $O(1)$、逆向き追加は償却 $O(E_A+A\log(A+2))$、領域 $O(1+N+M)$。
+構築 $O(N+M)$、前向き追加は償却 $O(1)$、逆向き追加は償却 $O(E_A+A\log(A+2))$、領域 $O(N+M)$。
 $N$ は頂点数、$M$ は現在の辺数、$A$ は探索で到達した頂点数、$E_A$ はその操作で走査した辺数。成功追加の上界は隣接配列の再確保について償却（ある一回の再確保では既存要素のコピーが発生し得る）。拒否された逆向き追加ではソートせず、探索と閉路復元に $O(E_A+A)$。自己ループの拒否は定数時間。順序の参照と順位取得は定数時間。 C++20、AVX2 不要です。
 
 前向きの辺はそのまま追加する。逆向きの辺では、両端の間の順位に探索を絞り、終点から出る道と始点へ入る道を調べる。閉路がなければ探索で見つかった頂点だけを置き換える。[Pearce–Kelly の手法](https://www.doc.ic.ac.uk/~phjk/Publications/DynamicTopoSortAlg-JEA-07.pdf)。

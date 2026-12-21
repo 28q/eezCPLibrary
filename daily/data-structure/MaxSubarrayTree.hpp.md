@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -18,11 +18,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/MaxSubarrayTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/MaxSubarrayTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/MaxSubarrayTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/MaxSubarrayTree.hpp.html\n\
+    #line 2 \"daily/data-structure/LazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -64,7 +68,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/LazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\
     \n#include <optional>\n\nnamespace eez::daily {\n\n// compose(newer, older) applies\
     \ older first, then newer.\ntemplate<class S, class F, class Op, class Mapping,\
     \ class Compose>\nclass LazySegmentTree {\n    using I = std::size_t;\n    I n_,\
@@ -130,12 +134,12 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 4 \"daily/data-structure/MaxSubarrayTree.hpp\"\
-    \n#include <cstdint>\n#line 6 \"daily/data-structure/MaxSubarrayTree.hpp\"\n#include\
-    \ <tuple>\n#line 9 \"daily/data-structure/MaxSubarrayTree.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n    using I=std::int64_t;\n\
-    \npublic:\n    struct Interval {I sum;S left,right;};\n\nprivate:\n    struct\
-    \ Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I sum=0;Extrema\
+    }\n\n} // namespace eez::daily\n#line 5 \"daily/data-structure/MaxSubarrayTree.hpp\"\
+    \n#include <cstdint>\n#line 7 \"daily/data-structure/MaxSubarrayTree.hpp\"\n#include\
+    \ <tuple>\n#line 10 \"daily/data-structure/MaxSubarrayTree.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n    using\
+    \ I=std::int64_t;\n\npublic:\n    struct Interval {I sum;S left,right;};\n\nprivate:\n\
+    \    struct Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I sum=0;Extrema\
     \ max{},min{};};\n    static Interval shifted(Interval x,S p){x.left+=p;x.right+=p;return\
     \ x;}\n    static Interval choose(Interval a,Interval b,bool max) {\n        if(a.sum!=b.sum)return\
     \ (max ? a.sum>b.sum : a.sum<b.sum)?a:b;\n        return std::tie(a.left,a.right)<std::tie(b.left,b.right)?a:b;\n\
@@ -164,12 +168,14 @@ data:
     \ l,S r){\n        auto d=tree_.fold(l,r);\n        if(!d.size)return std::nullopt;\n\
     \        return Result{d.sum,shifted(d.max.sub,l),shifted(d.min.sub,l)};\n   \
     \ }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"LazySegmentTree.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <optional>\n#include <tuple>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n\
-    \    using I=std::int64_t;\n\npublic:\n    struct Interval {I sum;S left,right;};\n\
-    \nprivate:\n    struct Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I\
-    \ sum=0;Extrema max{},min{};};\n    static Interval shifted(Interval x,S p){x.left+=p;x.right+=p;return\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/MaxSubarrayTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/MaxSubarrayTree.hpp.html\n\
+    #include \"LazySegmentTree.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <optional>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n    using\
+    \ I=std::int64_t;\n\npublic:\n    struct Interval {I sum;S left,right;};\n\nprivate:\n\
+    \    struct Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I sum=0;Extrema\
+    \ max{},min{};};\n    static Interval shifted(Interval x,S p){x.left+=p;x.right+=p;return\
     \ x;}\n    static Interval choose(Interval a,Interval b,bool max) {\n        if(a.sum!=b.sum)return\
     \ (max ? a.sum>b.sum : a.sum<b.sum)?a:b;\n        return std::tie(a.left,a.right)<std::tie(b.left,b.right)?a:b;\n\
     \    }\n    static Extrema combine(const Data& a,const Data& b,Extrema x,Extrema\
@@ -204,7 +210,7 @@ data:
   path: daily/data-structure/MaxSubarrayTree.hpp
   requiredBy:
   - tests/daily_version_bits_and_intervals.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/MaxSubarrayTree.hpp
@@ -229,4 +235,4 @@ title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F
 
 ## 計算量
 
-構築と領域は $O(N+1)$。点代入・符号反転・照会は $O(\log(N+1))$（$N\ge1$）。有効な空区間の照会・反転は定数時間。
+構築と領域は $O(N)$。点代入・符号反転・照会は $O(\log(N+1))$（$N\ge1$）。有効な空区間の照会・反転は定数時間。

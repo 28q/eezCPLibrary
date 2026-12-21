@@ -10,22 +10,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/MonotoneCubicSpline.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nclass MonotoneCubicSpline {\n   \
-    \ std::vector<long double> x_, y_, d_;\n\n    static bool same_sign(long double\
-    \ a, long double b) {\n        return a != 0 && b != 0 && std::signbit(a) == std::signbit(b);\n\
-    \    }\n\n    static long double endpoint(long double a, long double b, long double\
-    \ h, long double k) {\n        if (a == 0) return 0;\n        const auto scale\
-    \ = std::max(h, k);\n        const auto w = (h / scale) / (h / scale + k / scale);\n\
-    \        const auto d = a + w * a - w * b;\n        if (!same_sign(a, d)) return\
-    \ 0;\n        if (!same_sign(a, b) && std::abs(d) / 3 > std::abs(a)) return 3\
-    \ * a;\n        return d;\n    }\n\n    std::size_t interval(long double x) const\
-    \ {\n        if (!std::isfinite(x) || x < x_.front() || x > x_.back())\n     \
-    \       throw std::out_of_range(\"spline argument outside knots\");\n        return\
-    \ x == x_.back() ? x_.size() - 2\n            : std::upper_bound(x_.begin(), x_.end(),\
-    \ x) - x_.begin() - 1;\n    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/MonotoneCubicSpline.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/MonotoneCubicSpline.hpp
+  bundledCode: "#line 2 \"daily/math/MonotoneCubicSpline.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MonotoneCubicSpline.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass MonotoneCubicSpline\
+    \ {\n    std::vector<long double> x_, y_, d_;\n\n    static bool same_sign(long\
+    \ double a, long double b) {\n        return a != 0 && b != 0 && std::signbit(a)\
+    \ == std::signbit(b);\n    }\n\n    static long double endpoint(long double a,\
+    \ long double b, long double h, long double k) {\n        if (a == 0) return 0;\n\
+    \        const auto scale = std::max(h, k);\n        const auto w = (h / scale)\
+    \ / (h / scale + k / scale);\n        const auto d = a + w * a - w * b;\n    \
+    \    if (!same_sign(a, d)) return 0;\n        if (!same_sign(a, b) && std::abs(d)\
+    \ / 3 > std::abs(a)) return 3 * a;\n        return d;\n    }\n\n    std::size_t\
+    \ interval(long double x) const {\n        if (!std::isfinite(x) || x < x_.front()\
+    \ || x > x_.back())\n            throw std::out_of_range(\"spline argument outside\
+    \ knots\");\n        return x == x_.back() ? x_.size() - 2\n            : std::upper_bound(x_.begin(),\
+    \ x_.end(), x) - x_.begin() - 1;\n    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long\
     \ double> x, std::vector<long double> y)\n        : x_(std::move(x)), y_(std::move(y)),\
     \ d_(x_.size()) {\n        const auto n = x_.size();\n        if (n < 2 || n !=\
     \ y_.size()) throw std::invalid_argument(\"invalid spline knots\");\n        for\
@@ -62,21 +64,22 @@ data:
     \ - d_[i]/3 - d_[i+1]/3) * (6*t*(1-t));\n        if (!std::isfinite(result)) throw\
     \ std::overflow_error(\"spline derivative overflows\");\n        return result;\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nclass MonotoneCubicSpline {\n    std::vector<long double> x_, y_, d_;\n\n\
-    \    static bool same_sign(long double a, long double b) {\n        return a !=\
-    \ 0 && b != 0 && std::signbit(a) == std::signbit(b);\n    }\n\n    static long\
-    \ double endpoint(long double a, long double b, long double h, long double k)\
-    \ {\n        if (a == 0) return 0;\n        const auto scale = std::max(h, k);\n\
-    \        const auto w = (h / scale) / (h / scale + k / scale);\n        const\
-    \ auto d = a + w * a - w * b;\n        if (!same_sign(a, d)) return 0;\n     \
-    \   if (!same_sign(a, b) && std::abs(d) / 3 > std::abs(a)) return 3 * a;\n   \
-    \     return d;\n    }\n\n    std::size_t interval(long double x) const {\n  \
-    \      if (!std::isfinite(x) || x < x_.front() || x > x_.back())\n           \
-    \ throw std::out_of_range(\"spline argument outside knots\");\n        return\
-    \ x == x_.back() ? x_.size() - 2\n            : std::upper_bound(x_.begin(), x_.end(),\
-    \ x) - x_.begin() - 1;\n    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MonotoneCubicSpline.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/MonotoneCubicSpline.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass MonotoneCubicSpline\
+    \ {\n    std::vector<long double> x_, y_, d_;\n\n    static bool same_sign(long\
+    \ double a, long double b) {\n        return a != 0 && b != 0 && std::signbit(a)\
+    \ == std::signbit(b);\n    }\n\n    static long double endpoint(long double a,\
+    \ long double b, long double h, long double k) {\n        if (a == 0) return 0;\n\
+    \        const auto scale = std::max(h, k);\n        const auto w = (h / scale)\
+    \ / (h / scale + k / scale);\n        const auto d = a + w * a - w * b;\n    \
+    \    if (!same_sign(a, d)) return 0;\n        if (!same_sign(a, b) && std::abs(d)\
+    \ / 3 > std::abs(a)) return 3 * a;\n        return d;\n    }\n\n    std::size_t\
+    \ interval(long double x) const {\n        if (!std::isfinite(x) || x < x_.front()\
+    \ || x > x_.back())\n            throw std::out_of_range(\"spline argument outside\
+    \ knots\");\n        return x == x_.back() ? x_.size() - 2\n            : std::upper_bound(x_.begin(),\
+    \ x_.end(), x) - x_.begin() - 1;\n    }\n\npublic:\n    MonotoneCubicSpline(std::vector<long\
     \ double> x, std::vector<long double> y)\n        : x_(std::move(x)), y_(std::move(y)),\
     \ d_(x_.size()) {\n        const auto n = x_.size();\n        if (n < 2 || n !=\
     \ y_.size()) throw std::invalid_argument(\"invalid spline knots\");\n        for\
@@ -118,7 +121,7 @@ data:
   path: daily/math/MonotoneCubicSpline.hpp
   requiredBy:
   - tests/daily_numeric_and_rencontres.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/MonotoneCubicSpline.hpp

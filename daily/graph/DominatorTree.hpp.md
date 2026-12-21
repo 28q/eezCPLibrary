@@ -28,16 +28,17 @@ data:
     path: verify/custom/directed_vertex_failure_scc.cpp
     title: verify/custom/directed_vertex_failure_scc.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DominatorTree.hpp
+  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -70,10 +71,11 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DominatorTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\n#include\
+    \ <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
     \ vertices map to -1. Vertices are indexed from zero.\ninline std::vector<int>\
     \ dominator_tree(const std::vector<std::vector<int>>& graph,\n               \
     \                       int root) {\n    assert(graph.size() < std::size_t(std::numeric_limits<int>::max()));\n\
@@ -115,8 +117,8 @@ data:
   - tests/directed_vertex_failure_scc.cpp
   - tests/daily_directed_strong_bridges.cpp
   - tests/daily_graph_constrained_spanning.cpp
-  timestamp: '2026-12-15 23:05:30+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dominator-tree.test.cpp
 documentation_of: daily/graph/DominatorTree.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/DynamicStringHash.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/DynamicStringHash.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicStringHash.hpp
+  bundledCode: "#line 2 \"daily/string/DynamicStringHash.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicStringHash.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -109,33 +110,34 @@ data:
     \  const auto mid = lo + (hi - lo) / 2 + 1;\n            if (probably_equal(l,\
     \ l + mid, a, a + mid)) lo = mid;\n            else hi = mid - 1;\n        }\n\
     \        return lo;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../data-structure/SegmentTree.hpp\"\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicStringHash {\npublic:\n    using Residues = std::array<std::uint64_t,\
-    \ 2>;\n    static constexpr Residues moduli{1000000007, 1000000009};\n    struct\
-    \ Hash {\n        std::size_t length = 0;\n        Residues value{};\n       \
-    \ friend bool operator==(const Hash&, const Hash&) = default;\n    };\n    struct\
-    \ Summary { Hash forward, reverse; };\nprivate:\n    static constexpr Residues\
-    \ default_base{911382323, 972663749};\n    struct Join {\n        std::shared_ptr<const\
-    \ std::vector<Residues>> power;\n        Hash merge(Hash a, Hash b) const {\n\
-    \            for (unsigned k = 0; k < 2; ++k)\n                a.value[k] = (a.value[k]\
-    \ * (*power)[b.length][k] + b.value[k]) % moduli[k];\n            a.length +=\
-    \ b.length;\n            return a;\n        }\n        Summary operator()(Summary\
-    \ a, Summary b) const {\n            return {merge(a.forward, b.forward), merge(b.reverse,\
-    \ a.reverse)};\n        }\n    };\n    static Summary item(unsigned char x) {\n\
-    \        const std::uint64_t c = std::uint64_t(x) + 1;\n        const Hash h{1,\
-    \ {c, c}};\n        return {h, h};\n    }\n    static std::vector<Summary> leaves(std::string_view\
-    \ text) {\n        std::vector<Summary> a;\n        a.reserve(text.size());\n\
-    \        for (unsigned char x : text) a.push_back(item(x));\n        return a;\n\
-    \    }\n    static Join join(std::size_t n, Residues b) {\n        for (unsigned\
-    \ k = 0; k < 2; ++k)\n            if (b[k] < 2 || b[k] > moduli[k] - 2) throw\
-    \ std::invalid_argument(\"rolling hash base out of range\");\n        if (n ==\
-    \ std::numeric_limits<std::size_t>::max()) throw std::length_error(\"hash length\
-    \ overflow\");\n        auto p = std::make_shared<std::vector<Residues>>(n + 1);\n\
-    \        (*p)[0] = {1, 1};\n        for (std::size_t i = 1; i <= n; ++i)\n   \
-    \         for (unsigned k = 0; k < 2; ++k) (*p)[i][k] = (*p)[i - 1][k] * b[k]\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicStringHash.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DynamicStringHash.hpp.html\n\
+    #include \"../data-structure/SegmentTree.hpp\"\n#include <algorithm>\n#include\
+    \ <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <memory>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass DynamicStringHash {\npublic:\n    using Residues\
+    \ = std::array<std::uint64_t, 2>;\n    static constexpr Residues moduli{1000000007,\
+    \ 1000000009};\n    struct Hash {\n        std::size_t length = 0;\n        Residues\
+    \ value{};\n        friend bool operator==(const Hash&, const Hash&) = default;\n\
+    \    };\n    struct Summary { Hash forward, reverse; };\nprivate:\n    static\
+    \ constexpr Residues default_base{911382323, 972663749};\n    struct Join {\n\
+    \        std::shared_ptr<const std::vector<Residues>> power;\n        Hash merge(Hash\
+    \ a, Hash b) const {\n            for (unsigned k = 0; k < 2; ++k)\n         \
+    \       a.value[k] = (a.value[k] * (*power)[b.length][k] + b.value[k]) % moduli[k];\n\
+    \            a.length += b.length;\n            return a;\n        }\n       \
+    \ Summary operator()(Summary a, Summary b) const {\n            return {merge(a.forward,\
+    \ b.forward), merge(b.reverse, a.reverse)};\n        }\n    };\n    static Summary\
+    \ item(unsigned char x) {\n        const std::uint64_t c = std::uint64_t(x) +\
+    \ 1;\n        const Hash h{1, {c, c}};\n        return {h, h};\n    }\n    static\
+    \ std::vector<Summary> leaves(std::string_view text) {\n        std::vector<Summary>\
+    \ a;\n        a.reserve(text.size());\n        for (unsigned char x : text) a.push_back(item(x));\n\
+    \        return a;\n    }\n    static Join join(std::size_t n, Residues b) {\n\
+    \        for (unsigned k = 0; k < 2; ++k)\n            if (b[k] < 2 || b[k] >\
+    \ moduli[k] - 2) throw std::invalid_argument(\"rolling hash base out of range\"\
+    );\n        if (n == std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
+    hash length overflow\");\n        auto p = std::make_shared<std::vector<Residues>>(n\
+    \ + 1);\n        (*p)[0] = {1, 1};\n        for (std::size_t i = 1; i <= n; ++i)\n\
+    \            for (unsigned k = 0; k < 2; ++k) (*p)[i][k] = (*p)[i - 1][k] * b[k]\
     \ % moduli[k];\n        return {p};\n    }\n    SegmentTree<Summary, Join> tree_;\n\
     \    void check(std::size_t l, std::size_t r) const {\n        if (l > r || r\
     \ > size()) throw std::out_of_range(\"string hash range\");\n    }\npublic:\n\
@@ -161,7 +163,7 @@ data:
   path: daily/string/DynamicStringHash.hpp
   requiredBy:
   - tests/daily_text_edits_and_ladders.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DynamicStringHash.hpp

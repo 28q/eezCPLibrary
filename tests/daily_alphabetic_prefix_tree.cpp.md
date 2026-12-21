@@ -12,22 +12,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AlphabeticPrefixTree.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass AlphabeticPrefixTree {\npublic:\n    static\
-    \ constexpr auto npos=std::numeric_limits<std::size_t>::max();\n    struct Node\
-    \ { std::size_t left=npos,right=npos,parent=npos; };\n\n    explicit AlphabeticPrefixTree(std::span<const\
-    \ std::uint64_t> weights) {\n        const Id n=weights.size();\n        if (!n)\
-    \ return;\n        if (n>nodes_.max_size()/2+1) throw std::length_error(\"alphabetic\
-    \ prefix tree size\");\n        depths_.resize(n);\n        nodes_.resize(n);\n\
-    \        nodes_.reserve(n+(n-1));\n        if (n==1) {root_=0;return;}\n     \
-    \   constexpr auto max=std::numeric_limits<U>::max();\n        U total=0;\n  \
-    \      struct Item { U weight; Id id; };\n        std::vector<Item> items;\n \
-    \       items.reserve(n);\n        for (Id i=0;i<n;++i) {\n            if (weights[i]>max-total)\
-    \ throw std::overflow_error(\"alphabetic prefix tree cost overflow\");\n     \
-    \       total+=weights[i];\n            items.push_back({weights[i],i});\n   \
-    \     }\n        std::vector<std::pair<Id,Id>> aux;\n        aux.reserve(n-1);\n\
+  bundledCode: "#line 2 \"daily/string/AlphabeticPrefixTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AlphabeticPrefixTree.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass AlphabeticPrefixTree {\n\
+    public:\n    static constexpr auto npos=std::numeric_limits<std::size_t>::max();\n\
+    \    struct Node { std::size_t left=npos,right=npos,parent=npos; };\n\n    explicit\
+    \ AlphabeticPrefixTree(std::span<const std::uint64_t> weights) {\n        const\
+    \ Id n=weights.size();\n        if (!n) return;\n        if (n>nodes_.max_size()/2+1)\
+    \ throw std::length_error(\"alphabetic prefix tree size\");\n        depths_.resize(n);\n\
+    \        nodes_.resize(n);\n        nodes_.reserve(n+(n-1));\n        if (n==1)\
+    \ {root_=0;return;}\n        constexpr auto max=std::numeric_limits<U>::max();\n\
+    \        U total=0;\n        struct Item { U weight; Id id; };\n        std::vector<Item>\
+    \ items;\n        items.reserve(n);\n        for (Id i=0;i<n;++i) {\n        \
+    \    if (weights[i]>max-total) throw std::overflow_error(\"alphabetic prefix tree\
+    \ cost overflow\");\n            total+=weights[i];\n            items.push_back({weights[i],i});\n\
+    \        }\n        std::vector<std::pair<Id,Id>> aux;\n        aux.reserve(n-1);\n\
     \        // Garsia\u2013Wachs first phase, with implicit +infinity sentinels.\n\
     \        while (items.size()>1) {\n            Id i=0;\n            while (i+2<items.size()\
     \ && items[i].weight>items[i+2].weight) ++i;\n            const auto x=items[i],y=items[i+1];\n\
@@ -148,7 +148,7 @@ data:
   isVerificationFile: false
   path: tests/daily_alphabetic_prefix_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_alphabetic_prefix_tree.cpp

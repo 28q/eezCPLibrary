@@ -5,7 +5,7 @@ data:
     path: daily/math/BernsteinPolynomial.hpp
     title: "Bernstein \u57FA\u5E95\u306E\u591A\u9805\u5F0F\u30FB\u90E8\u5206\u533A\
       \u9593\u5206\u5272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -13,7 +13,7 @@ data:
     path: daily/math/IntegerAliasSampler.hpp
     title: "\u6574\u6570\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u96E2\u6563\u30B5\
       \u30F3\u30D7\u30EA\u30F3\u30B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -23,17 +23,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/IntegerAliasSampler.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <random>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass IntegerAliasSampler {\n    using U=std::uint64_t;\n    struct Mass { std::size_t\
-    \ units; U rest; }; // units * total_ + rest\n    struct Bucket { U cut; std::size_t\
-    \ fallback; };\n    U total_=0;\n    std::vector<Bucket> buckets_;\n\n    Mass\
-    \ add(Mass a,Mass b) const noexcept {\n        a.units+=b.units;\n        if (a.rest>=total_-b.rest)\
-    \ {\n            a.rest-=total_-b.rest;\n            ++a.units;\n        } else\
-    \ a.rest+=b.rest;\n        return a;\n    }\n\n    Mass scale(U weight,std::size_t\
-    \ n) const noexcept {\n        // Use ordinary division whenever the scaled numerator\
-    \ fits.\n        if (std::in_range<U>(n) &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
+  bundledCode: "#line 2 \"daily/math/IntegerAliasSampler.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerAliasSampler.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IntegerAliasSampler {\n    using U=std::uint64_t;\n\
+    \    struct Mass { std::size_t units; U rest; }; // units * total_ + rest\n  \
+    \  struct Bucket { U cut; std::size_t fallback; };\n    U total_=0;\n    std::vector<Bucket>\
+    \ buckets_;\n\n    Mass add(Mass a,Mass b) const noexcept {\n        a.units+=b.units;\n\
+    \        if (a.rest>=total_-b.rest) {\n            a.rest-=total_-b.rest;\n  \
+    \          ++a.units;\n        } else a.rest+=b.rest;\n        return a;\n   \
+    \ }\n\n    Mass scale(U weight,std::size_t n) const noexcept {\n        // Use\
+    \ ordinary division whenever the scaled numerator fits.\n        if (std::in_range<U>(n)\
+    \ &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
     \ {\n            const U p=weight*static_cast<U>(n);\n            return {static_cast<std::size_t>(p/total_),p%total_};\n\
     \        }\n        Mass ans{0,0},x{weight==total_?1U:0U,weight==total_?U{0}:weight};\n\
     \        for (;n;n>>=1) {\n            if (n&1) ans=add(ans,x);\n            if\
@@ -64,15 +65,16 @@ data:
     \ sample(URBG& engine) const {\n        const auto column=std::uniform_int_distribution<std::size_t>(0,size()-1)(engine);\n\
     \        const auto ticket=std::uniform_int_distribution<U>(0,total_-1)(engine);\n\
     \        return pick(column,ticket);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/math/BernsteinPolynomial.hpp\"\n#include <algorithm>\n#line 8\
-    \ \"daily/math/BernsteinPolynomial.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Field>\nclass BernsteinPolynomial {\n    std::vector<Field> b_;\n    using Poly=BernsteinPolynomial;\n\
-    \n    static void blend(std::vector<Field>& row,std::size_t width,const Field&\
-    \ t) {\n        const Field s=Field{1}-t;\n        for (std::size_t i=0;i+1<width;++i)\
-    \ row[i]=s*row[i]+t*row[i+1];\n    }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field>\
-    \ b):b_(std::move(b)) {\n        if (b_.empty()) throw std::invalid_argument(\"\
-    Bernstein needs at least one coefficient\");\n    }\n\n    // The basis degree\
-    \ n is the number of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
+    #line 2 \"daily/math/BernsteinPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BernsteinPolynomial.hpp.html\n\
+    #include <algorithm>\n#line 9 \"daily/math/BernsteinPolynomial.hpp\"\n\nnamespace\
+    \ eez::daily {\n\ntemplate<class Field>\nclass BernsteinPolynomial {\n    std::vector<Field>\
+    \ b_;\n    using Poly=BernsteinPolynomial;\n\n    static void blend(std::vector<Field>&\
+    \ row,std::size_t width,const Field& t) {\n        const Field s=Field{1}-t;\n\
+    \        for (std::size_t i=0;i+1<width;++i) row[i]=s*row[i]+t*row[i+1];\n   \
+    \ }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field> b):b_(std::move(b))\
+    \ {\n        if (b_.empty()) throw std::invalid_argument(\"Bernstein needs at\
+    \ least one coefficient\");\n    }\n\n    // The basis degree n is the number\
+    \ of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
     \ Field> power) {\n        if (power.empty()) throw std::invalid_argument(\"Bernstein\
     \ needs at least one coefficient\");\n        const auto n=power.size()-1;\n \
     \       std::vector<Field> b(power.size()),inv(n+1);\n        for (std::size_t\
@@ -101,11 +103,13 @@ data:
     \ contains every p(t), 0<=t<=1.\n    std::pair<Field,Field> coefficient_bounds()\
     \ const {\n        const auto [l,r]=std::minmax_element(b_.begin(),b_.end());\n\
     \        return {*l,*r};\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -114,9 +118,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -276,7 +280,7 @@ data:
   isVerificationFile: false
   path: tests/daily_alias_bernstein.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_alias_bernstein.cpp

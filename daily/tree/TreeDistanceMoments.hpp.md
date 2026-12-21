@@ -10,13 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeDistanceMoments.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct MomentTreeEdge\
-    \ { int u,v; std::int64_t length; };\n\ntemplate<class Ring>\nstd::vector<std::vector<Ring>>\
-    \ tree_distance_moments(\n    std::span<const Ring> mass,std::span<const MomentTreeEdge>\
-    \ edges,std::size_t degree) {\n    using Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceMoments.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceMoments.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeDistanceMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceMoments.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct MomentTreeEdge { int u,v; std::int64_t length; };\n\ntemplate<class Ring>\n\
+    std::vector<std::vector<Ring>> tree_distance_moments(\n    std::span<const Ring>\
+    \ mass,std::span<const MomentTreeEdge> edges,std::size_t degree) {\n    using\
+    \ Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
     \ || degree==std::numeric_limits<Size>::max())\n        throw std::length_error(\"\
     tree moment size\");\n    const int n=static_cast<int>(mass.size());\n    std::vector<std::vector<std::pair<int,std::int64_t>>>\
     \ g(n);\n    for (auto [u,v,d]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n)\
@@ -44,12 +47,14 @@ data:
     \    translate(sub[v],upward[v]);\n        for (Size k=0;k<=degree;++k) other[k]=answer[parent[v]][k]-shift[k];\n\
     \        translate(other,upward[v]);\n        for (Size k=0;k<=degree;++k) answer[v][k]=sub[v][k]+shift[k];\n\
     \    }\n    return answer;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct MomentTreeEdge { int u,v; std::int64_t length;\
-    \ };\n\ntemplate<class Ring>\nstd::vector<std::vector<Ring>> tree_distance_moments(\n\
-    \    std::span<const Ring> mass,std::span<const MomentTreeEdge> edges,std::size_t\
-    \ degree) {\n    using Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceMoments.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceMoments.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct MomentTreeEdge { int u,v; std::int64_t length; };\n\ntemplate<class Ring>\n\
+    std::vector<std::vector<Ring>> tree_distance_moments(\n    std::span<const Ring>\
+    \ mass,std::span<const MomentTreeEdge> edges,std::size_t degree) {\n    using\
+    \ Size=std::size_t;\n    if (mass.size()>static_cast<Size>(std::numeric_limits<int>::max())\
     \ || degree==std::numeric_limits<Size>::max())\n        throw std::length_error(\"\
     tree moment size\");\n    const int n=static_cast<int>(mass.size());\n    std::vector<std::vector<std::pair<int,std::int64_t>>>\
     \ g(n);\n    for (auto [u,v,d]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n)\
@@ -82,7 +87,7 @@ data:
   path: daily/tree/TreeDistanceMoments.hpp
   requiredBy:
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeDistanceMoments.hpp

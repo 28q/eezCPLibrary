@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/GlobalMinCut.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/GlobalMinCut.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GlobalMinCut.hpp
+  bundledCode: "#line 2 \"daily/graph/GlobalMinCut.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/GlobalMinCut.hpp.html\n\
     #include <cstddef>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \nstruct GlobalCutEdge { int a,b; long long weight; };\nstruct GlobalMinCut {\
@@ -45,7 +46,8 @@ data:
     \ active.pop_back();\n                break;\n            }\n            used[v]=true;\
     \ prev=v;\n            for (int u:active) if (!used[u]) weight[u]+=w[v][u];\n\
     \        }\n    }\n    return best;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GlobalMinCut.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/GlobalMinCut.hpp.html\n#include\
     \ <cstddef>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \nstruct GlobalCutEdge { int a,b; long long weight; };\nstruct GlobalMinCut {\
@@ -83,7 +85,7 @@ data:
   path: daily/graph/GlobalMinCut.hpp
   requiredBy:
   - tests/daily_graph_toolbox.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/GlobalMinCut.hpp

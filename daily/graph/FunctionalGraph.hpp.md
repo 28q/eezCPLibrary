@@ -28,8 +28,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/FunctionalGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalGraph.hpp
+  bundledCode: "#line 2 \"daily/graph/FunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
@@ -86,7 +87,8 @@ data:
     \ a.depth - b.depth;\n        }\n        const U len = cycles_[a.cycle].second;\n\
     \        return static_cast<int>(U(a.depth) + (U(b.pos) + len - a.pos) % len);\n\
     \    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalGraph.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n#include\
     \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
@@ -153,7 +155,7 @@ data:
   - tests/functional_graph_fold.cpp
   - tests/daily_rendezvous_and_routing.cpp
   - tests/daily_directed_core.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FunctionalGraph.hpp

@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalBipartiteMatching.hpp\"\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalMatchingInsertion\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBipartiteMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalBipartiteMatching.hpp
+  bundledCode: "#line 2 \"daily/graph/IncrementalBipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBipartiteMatching.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalMatchingInsertion\
     \ { std::size_t edge_id; bool grew; };\nstruct IncrementalBipartiteCover { std::vector<int>\
     \ left,right; };\n\nclass IncrementalBipartiteMatching {\n    using Id = std::size_t;\n\
     \    static constexpr Id absent = std::numeric_limits<Id>::max();\n    std::vector<std::pair<int,int>>\
@@ -64,31 +66,32 @@ data:
     \ answer.left.push_back(static_cast<int>(u));\n        for (Id v = 0; v < mate_r.size();\
     \ ++v)\n            if (seen_r[v] == epoch) answer.right.push_back(static_cast<int>(v));\n\
     \        return answer;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct IncrementalMatchingInsertion { std::size_t edge_id; bool grew; };\n\
-    struct IncrementalBipartiteCover { std::vector<int> left,right; };\n\nclass IncrementalBipartiteMatching\
-    \ {\n    using Id = std::size_t;\n    static constexpr Id absent = std::numeric_limits<Id>::max();\n\
-    \    std::vector<std::pair<int,int>> edges;\n    std::vector<std::vector<Id>>\
-    \ adjacency;\n    std::vector<int> mate_l,mate_r,frontier,roots;\n    std::vector<Id>\
-    \ matched,pred,seen_l,seen_r,root_slot;\n    Id epoch = 1;\n    int cardinality\
-    \ = 0;\n\n    static std::size_t checked(int size) {\n        if (size < 0) throw\
-    \ std::invalid_argument(\"negative bipartite matching side size\");\n        return\
-    \ size;\n    }\n    void check_left(int v) const {\n        if (v < 0 || static_cast<Id>(v)\
-    \ >= mate_l.size())\n            throw std::out_of_range(\"incremental matching\
-    \ left vertex\");\n    }\n    void check_right(int v) const {\n        if (v <\
-    \ 0 || static_cast<Id>(v) >= mate_r.size())\n            throw std::out_of_range(\"\
-    incremental matching right vertex\");\n    }\n    bool reachable(int u) const\
-    \ { return mate_l[u] < 0 || seen_l[u] == epoch; }\n    void remove_root(int u)\
-    \ {\n        const Id slot = root_slot[u];\n        roots[slot] = roots.back();\n\
-    \        root_slot[roots[slot]] = slot;\n        roots.pop_back(); root_slot[u]\
-    \ = absent;\n    }\n    int visit_right(Id id,int v) {\n        if (seen_r[v]\
-    \ == epoch) return -1;\n        seen_r[v] = epoch; pred[v] = id;\n        const\
-    \ int u = mate_r[v];\n        if (u < 0) return v;\n        if (!reachable(u))\
-    \ { seen_l[u] = epoch; frontier.push_back(u); }\n        return -1;\n    }\n \
-    \   int explore() {\n        for (Id i = 0; i < frontier.size(); ++i) {\n    \
-    \        const int u = frontier[i];\n            for (Id e : adjacency[u]) if\
-    \ (e != matched[u]) {\n                const int v = visit_right(e,edges[e].second);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalBipartiteMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBipartiteMatching.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalMatchingInsertion\
+    \ { std::size_t edge_id; bool grew; };\nstruct IncrementalBipartiteCover { std::vector<int>\
+    \ left,right; };\n\nclass IncrementalBipartiteMatching {\n    using Id = std::size_t;\n\
+    \    static constexpr Id absent = std::numeric_limits<Id>::max();\n    std::vector<std::pair<int,int>>\
+    \ edges;\n    std::vector<std::vector<Id>> adjacency;\n    std::vector<int> mate_l,mate_r,frontier,roots;\n\
+    \    std::vector<Id> matched,pred,seen_l,seen_r,root_slot;\n    Id epoch = 1;\n\
+    \    int cardinality = 0;\n\n    static std::size_t checked(int size) {\n    \
+    \    if (size < 0) throw std::invalid_argument(\"negative bipartite matching side\
+    \ size\");\n        return size;\n    }\n    void check_left(int v) const {\n\
+    \        if (v < 0 || static_cast<Id>(v) >= mate_l.size())\n            throw\
+    \ std::out_of_range(\"incremental matching left vertex\");\n    }\n    void check_right(int\
+    \ v) const {\n        if (v < 0 || static_cast<Id>(v) >= mate_r.size())\n    \
+    \        throw std::out_of_range(\"incremental matching right vertex\");\n   \
+    \ }\n    bool reachable(int u) const { return mate_l[u] < 0 || seen_l[u] == epoch;\
+    \ }\n    void remove_root(int u) {\n        const Id slot = root_slot[u];\n  \
+    \      roots[slot] = roots.back();\n        root_slot[roots[slot]] = slot;\n \
+    \       roots.pop_back(); root_slot[u] = absent;\n    }\n    int visit_right(Id\
+    \ id,int v) {\n        if (seen_r[v] == epoch) return -1;\n        seen_r[v] =\
+    \ epoch; pred[v] = id;\n        const int u = mate_r[v];\n        if (u < 0) return\
+    \ v;\n        if (!reachable(u)) { seen_l[u] = epoch; frontier.push_back(u); }\n\
+    \        return -1;\n    }\n    int explore() {\n        for (Id i = 0; i < frontier.size();\
+    \ ++i) {\n            const int u = frontier[i];\n            for (Id e : adjacency[u])\
+    \ if (e != matched[u]) {\n                const int v = visit_right(e,edges[e].second);\n\
     \                if (v >= 0) return v;\n            }\n        }\n        return\
     \ -1;\n    }\n    void rebuild() {\n        ++epoch;\n        frontier = roots;\
     \ // Skip free left vertices that have no edges.\n        if (explore() >= 0)\
@@ -122,7 +125,7 @@ data:
   path: daily/graph/IncrementalBipartiteMatching.hpp
   requiredBy:
   - tests/daily_incremental_bipartite_matching.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/IncrementalBipartiteMatching.hpp
@@ -146,7 +149,7 @@ title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u4E8C\u90E8\u6700\u5927
 
 ## 計算量
 
-全追加の時間 $O((N+M)(F+1))$、最小被覆 $O(N+1)$、領域 $O(1+N+M)$。左右とも頂点がない場合の初期化・空被覆の取得は定数時間。
+全追加の時間 $O((N+M)(F+1))$、最小被覆 $O(N)$、領域 $O(N+M)$。左右とも頂点がない場合の初期化・空被覆の取得は定数時間。
 $N$ は左右あわせた頂点数、$M$ は辺追加数、$F$ は最終的な最大マッチングの辺数。サイズ・マッチ相手の取得は定数時間。 C++20、AVX2 不要です。
 
 未マッチの左頂点から、交互パスで到達できる頂点を記憶する。辺を追加しても増加パスが見つからなければ探索結果を使い回し、見つかれば一度だけ反転して探索状態を作り直す。

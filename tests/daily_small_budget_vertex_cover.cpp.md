@@ -12,32 +12,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/SmallBudgetVertexCover.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Return a\
-    \ minimum-cardinality cover if it fits the supplied budget.\ninline std::optional<std::vector<int>>\
-    \ minimum_vertex_cover_with_budget(\n    int n, std::span<const std::pair<int,int>>\
-    \ input, int budget) {\n    if (n < 0 || budget < 0) throw std::invalid_argument(\"\
-    negative vertex cover size or budget\");\n    budget = std::min(n,budget);\n \
-    \   if (budget > 64) throw std::length_error(\"vertex cover budget above 64\"\
-    );\n    std::vector<std::vector<int>> rows(n);\n    std::vector<int> forced;\n\
-    \    std::vector<bool> picked(n);\n    for (auto [u,v] : input) {\n        if\
-    \ (u < 0 || u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"\
-    vertex cover endpoint\");\n        if (u == v) {\n            if (!picked[u])\
-    \ { picked[u] = true; forced.push_back(u); }\n        } else {\n            if\
-    \ (u > v) std::swap(u,v);\n            rows[u].push_back(v);\n        }\n    }\n\
-    \    if (static_cast<int>(forced.size()) > budget) return std::nullopt;\n    std::vector<std::pair<int,int>>\
-    \ edges;\n    std::vector<int> seen(n,-1);\n    for (int u = 0; u < n; ++u) if\
-    \ (!picked[u]) {\n        for (int v : rows[u]) if (!picked[v] && seen[v] != u)\
-    \ {\n            seen[v] = u; edges.emplace_back(u,v);\n        }\n    }\n\n \
-    \   std::vector<int> degree(n);\n    std::vector<bool> matched(n);\n    std::vector<int>\
-    \ chosen = forced;\n    auto search = [&](auto&& self,int left) -> bool {\n  \
-    \      std::fill(degree.begin(),degree.end(),0);\n        std::fill(matched.begin(),matched.end(),false);\n\
-    \        int lower = 0;\n        for (auto [u,v] : edges) if (!picked[u] && !picked[v])\
-    \ {\n            ++degree[u]; ++degree[v];\n            if (!matched[u] && !matched[v])\
-    \ {\n                matched[u] = matched[v] = true;\n                if (++lower\
-    \ > left) return false;\n            }\n        }\n        if (!lower) return\
-    \ true;\n        const int pivot = static_cast<int>(std::max_element(degree.begin(),degree.end())-degree.begin());\n\
+  bundledCode: "#line 2 \"daily/graph/SmallBudgetVertexCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SmallBudgetVertexCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Return a minimum-cardinality cover if it fits the supplied budget.\n\
+    inline std::optional<std::vector<int>> minimum_vertex_cover_with_budget(\n   \
+    \ int n, std::span<const std::pair<int,int>> input, int budget) {\n    if (n <\
+    \ 0 || budget < 0) throw std::invalid_argument(\"negative vertex cover size or\
+    \ budget\");\n    budget = std::min(n,budget);\n    if (budget > 64) throw std::length_error(\"\
+    vertex cover budget above 64\");\n    std::vector<std::vector<int>> rows(n);\n\
+    \    std::vector<int> forced;\n    std::vector<bool> picked(n);\n    for (auto\
+    \ [u,v] : input) {\n        if (u < 0 || u >= n || v < 0 || v >= n)\n        \
+    \    throw std::out_of_range(\"vertex cover endpoint\");\n        if (u == v)\
+    \ {\n            if (!picked[u]) { picked[u] = true; forced.push_back(u); }\n\
+    \        } else {\n            if (u > v) std::swap(u,v);\n            rows[u].push_back(v);\n\
+    \        }\n    }\n    if (static_cast<int>(forced.size()) > budget) return std::nullopt;\n\
+    \    std::vector<std::pair<int,int>> edges;\n    std::vector<int> seen(n,-1);\n\
+    \    for (int u = 0; u < n; ++u) if (!picked[u]) {\n        for (int v : rows[u])\
+    \ if (!picked[v] && seen[v] != u) {\n            seen[v] = u; edges.emplace_back(u,v);\n\
+    \        }\n    }\n\n    std::vector<int> degree(n);\n    std::vector<bool> matched(n);\n\
+    \    std::vector<int> chosen = forced;\n    auto search = [&](auto&& self,int\
+    \ left) -> bool {\n        std::fill(degree.begin(),degree.end(),0);\n       \
+    \ std::fill(matched.begin(),matched.end(),false);\n        int lower = 0;\n  \
+    \      for (auto [u,v] : edges) if (!picked[u] && !picked[v]) {\n            ++degree[u];\
+    \ ++degree[v];\n            if (!matched[u] && !matched[v]) {\n              \
+    \  matched[u] = matched[v] = true;\n                if (++lower > left) return\
+    \ false;\n            }\n        }\n        if (!lower) return true;\n       \
+    \ const int pivot = static_cast<int>(std::max_element(degree.begin(),degree.end())-degree.begin());\n\
     \        const int d = degree[pivot];\n        auto take_one = [&](int u) {\n\
     \            picked[u] = true; chosen.push_back(u);\n            if (self(self,left-1))\
     \ return true;\n            chosen.pop_back(); picked[u] = false;\n          \
@@ -107,7 +108,7 @@ data:
   isVerificationFile: false
   path: tests/daily_small_budget_vertex_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_small_budget_vertex_cover.cpp

@@ -19,9 +19,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/SubarraySumThreshold.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"daily/algorithm/SubarraySumThreshold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySumThreshold.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
     constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
     \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
@@ -66,7 +66,7 @@ data:
     \            const auto old=result.longest;\n            if (!old || r-l>old->r-old->l\
     \ || (r-l==old->r-old->l && l<old->l))\n                result.longest=SubarrayThresholdWitness{l,r};\n\
     \        }\n    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/data-structure/SpliceableRunSequence.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/data-structure/SpliceableRunSequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SpliceableRunSequence.hpp.html\n\
     #include <algorithm>\n#include <atomic>\n#line 6 \"daily/data-structure/SpliceableRunSequence.hpp\"\
     \n#include <functional>\n#line 8 \"daily/data-structure/SpliceableRunSequence.hpp\"\
     \n#include <memory>\n#line 11 \"daily/data-structure/SpliceableRunSequence.hpp\"\
@@ -307,7 +307,7 @@ data:
   isVerificationFile: false
   path: tests/daily_spliced_runs_and_thresholds.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_spliced_runs_and_thresholds.cpp

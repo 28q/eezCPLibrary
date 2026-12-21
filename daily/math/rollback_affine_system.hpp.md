@@ -11,32 +11,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/rollback_affine_system.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n// Exact field: F(0), F(1), ==, -=, *=, *, -, inv() (on nonzero elements).\n\
-    template<class F>\nclass RollbackAffineSystem {\n    using Size = std::size_t;\n\
-    \    // A nonempty row i has implicit unit coefficient for variable i,\n    //\
-    \ with coefficients for variables 0..i-1 followed by the RHS.\n    std::vector<std::vector<F>>\
-    \ pivot_;\n    std::vector<int> history_;\n    Size conflicts_ = 0;\n    int rank_\
-    \ = 0;\n    static constexpr int dependent = -1, conflict = -2;\n\n    void check(Size\
-    \ size) const {\n        if (size != pivot_.size()) throw std::invalid_argument(\"\
-    wrong number of coefficients\");\n    }\n\n    void eliminate(std::vector<F>&\
-    \ a, F& rhs, int i) const {\n        const auto& p = pivot_[i];\n        for (int\
-    \ j = 0; j < i; ++j) a[j] -= a[i] * p[j];\n        rhs -= a[i] * p.back();\n \
-    \   }\n\npublic:\n    explicit RollbackAffineSystem(int variables) {\n       \
-    \ if (variables < 0) throw std::invalid_argument(\"negative number of variables\"\
-    );\n        pivot_.resize(variables);\n    }\n\n    // Add the equality a*x =\
-    \ rhs. O(d^2) field operations for d variables.\n    void add(std::vector<F> a,\
-    \ F rhs) {\n        check(a.size());\n        for (int i = static_cast<int>(a.size());\
-    \ i-- > 0;) {\n            if (a[i] == F(0)) continue;\n            if (!pivot_[i].empty())\
-    \ {\n                eliminate(a, rhs, i);\n                continue;\n      \
-    \      }\n            const F inv = a[i].inv();\n            for (int j = 0; j\
-    \ < i; ++j) a[j] *= inv;\n            rhs *= inv;\n            // Allocate a short\
-    \ row so stored pivot i occupies O(i+1).\n            std::vector<F> row(a.begin(),\
-    \ a.begin() + i);\n            row.push_back(std::move(rhs));\n            history_.push_back(i);\n\
-    \            pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/rollback_affine_system.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/rollback_affine_system.hpp
+  bundledCode: "#line 2 \"daily/math/rollback_affine_system.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/rollback_affine_system.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n// Exact field: F(0), F(1), ==, -=,\
+    \ *=, *, -, inv() (on nonzero elements).\ntemplate<class F>\nclass RollbackAffineSystem\
+    \ {\n    using Size = std::size_t;\n    // A nonempty row i has implicit unit\
+    \ coefficient for variable i,\n    // with coefficients for variables 0..i-1 followed\
+    \ by the RHS.\n    std::vector<std::vector<F>> pivot_;\n    std::vector<int> history_;\n\
+    \    Size conflicts_ = 0;\n    int rank_ = 0;\n    static constexpr int dependent\
+    \ = -1, conflict = -2;\n\n    void check(Size size) const {\n        if (size\
+    \ != pivot_.size()) throw std::invalid_argument(\"wrong number of coefficients\"\
+    );\n    }\n\n    void eliminate(std::vector<F>& a, F& rhs, int i) const {\n  \
+    \      const auto& p = pivot_[i];\n        for (int j = 0; j < i; ++j) a[j] -=\
+    \ a[i] * p[j];\n        rhs -= a[i] * p.back();\n    }\n\npublic:\n    explicit\
+    \ RollbackAffineSystem(int variables) {\n        if (variables < 0) throw std::invalid_argument(\"\
+    negative number of variables\");\n        pivot_.resize(variables);\n    }\n\n\
+    \    // Add the equality a*x = rhs. O(d^2) field operations for d variables.\n\
+    \    void add(std::vector<F> a, F rhs) {\n        check(a.size());\n        for\
+    \ (int i = static_cast<int>(a.size()); i-- > 0;) {\n            if (a[i] == F(0))\
+    \ continue;\n            if (!pivot_[i].empty()) {\n                eliminate(a,\
+    \ rhs, i);\n                continue;\n            }\n            const F inv\
+    \ = a[i].inv();\n            for (int j = 0; j < i; ++j) a[j] *= inv;\n      \
+    \      rhs *= inv;\n            // Allocate a short row so stored pivot i occupies\
+    \ O(i+1).\n            std::vector<F> row(a.begin(), a.begin() + i);\n       \
+    \     row.push_back(std::move(rhs));\n            history_.push_back(i);\n   \
+    \         pivot_[i] = std::move(row);\n            ++rank_;\n            return;\n\
     \        }\n        bool bad = !(rhs == F(0));\n        history_.push_back(bad\
     \ ? conflict : dependent);\n        conflicts_ += bad;\n    }\n\n    // Use a\
     \ checkpoint on the current history, not from a discarded branch.\n    Size snapshot()\
@@ -62,10 +63,11 @@ data:
     \  x[i] = pivot_[i].back();\n            for (Size j = 0; j < i; ++j) x[i] -=\
     \ pivot_[i][j] * x[j];\n        }\n        return x;\n    }\n};\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n// Exact field: F(0), F(1), ==, -=, *=,\
-    \ *, -, inv() (on nonzero elements).\ntemplate<class F>\nclass RollbackAffineSystem\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/rollback_affine_system.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/rollback_affine_system.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n// Exact field: F(0), F(1), ==, -=,\
+    \ *=, *, -, inv() (on nonzero elements).\ntemplate<class F>\nclass RollbackAffineSystem\
     \ {\n    using Size = std::size_t;\n    // A nonempty row i has implicit unit\
     \ coefficient for variable i,\n    // with coefficients for variables 0..i-1 followed\
     \ by the RHS.\n    std::vector<std::vector<F>> pivot_;\n    std::vector<int> history_;\n\
@@ -117,7 +119,7 @@ data:
   path: daily/math/rollback_affine_system.hpp
   requiredBy:
   - tests/rollback_affine_system.cpp
-  timestamp: '2026-12-15 22:26:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/rollback_affine_system.hpp

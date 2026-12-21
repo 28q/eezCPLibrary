@@ -11,10 +11,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/OnlineWeightedCovariance.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <optional>\n#include <utility>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n\nclass OnlineWeightedCovariance {\n    using R=long\
-    \ double;\n\npublic:\n    struct Moments { R variance_x,variance_y,covariance;\
+  bundledCode: "#line 2 \"daily/math/OnlineWeightedCovariance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/OnlineWeightedCovariance.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <optional>\n#include <utility>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nclass OnlineWeightedCovariance\
+    \ {\n    using R=long double;\n\npublic:\n    struct Moments { R variance_x,variance_y,covariance;\
     \ };\n\nprivate:\n    R weight_=0,x_=0,y_=0,bias_=0;\n    Moments m_{0,0,0};\n\
     \n    static R scaled_difference(R a,R b,R scale) {\n        const R d=a-b;\n\
     \        return std::isfinite(d)?d*scale:a*scale-b*scale;\n    }\n    static bool\
@@ -131,7 +131,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_weighted_covariance.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_weighted_covariance.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/MultiplicativeFloorTable.hpp
     title: "\u4E57\u6CD5\u7684\u95A2\u6570\u306E\u5546\u5217\u7D2F\u7A4D\u548C"
   _extendedRequiredBy: []
@@ -14,9 +14,10 @@ data:
   bundledCode: "#line 1 \"tests/multiplicative_floor_table.cpp\"\n#include <cassert>\n\
     #include <cstdint>\n#include <iostream>\n#include <limits>\n#include <random>\n\
     #include <stdexcept>\n#include <vector>\n#line 2 \"daily/math/MultiplicativeFloorTable.hpp\"\
-    \n// Summatory multiplicative functions on every floor quotient of a fixed N.\n\
-    \n#include <cstddef>\n#line 7 \"daily/math/MultiplicativeFloorTable.hpp\"\n#include\
-    \ <utility>\n#line 9 \"daily/math/MultiplicativeFloorTable.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativeFloorTable.hpp.html\n\
+    // Summatory multiplicative functions on every floor quotient of a fixed N.\n\n\
+    #include <cstddef>\n#line 8 \"daily/math/MultiplicativeFloorTable.hpp\"\n#include\
+    \ <utility>\n#line 10 \"daily/math/MultiplicativeFloorTable.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass MultiplicativeFloorTable {\n    using\
     \ U = std::uint64_t;\n    using Size = std::size_t;\n    U n_, root_, high_;\n\
     \    T zero_;\n    std::vector<T> sum_;\n\n    static U isqrt(U n) {\n       \
@@ -123,7 +124,7 @@ data:
   isVerificationFile: false
   path: tests/multiplicative_floor_table.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:41:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/multiplicative_floor_table.cpp

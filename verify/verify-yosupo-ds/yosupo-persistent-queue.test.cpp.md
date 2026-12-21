@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentFoldDeque.hpp
     title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04\u304C\u3067\u304D\u308B\u5B8C\u5168\
       \u6C38\u7D9A deque (PersistentFoldDeque)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/persistent_queue
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/persistent_queue
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/persistent_queue\"\n#line\
-    \ 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentFoldDeque.hpp.html\n\
     \n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Fully persistent deque over\
     \ a (possibly noncommutative) monoid.\n// Version 0 is empty. Every update appends\
@@ -105,8 +105,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:30:52+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
 layout: document

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -22,22 +22,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\
+  bundledCode: "#line 2 \"daily/geometry/PolygonLatticeRows.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonLatticeRows.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#line 6 \"daily/geometry/IntegerGeometry.hpp\"\
     \n\nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\n\
     struct IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -57,9 +59,9 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 5 \"daily/geometry/PolygonLatticeRows.hpp\"\
-    \n#include <cstddef>\n#line 7 \"daily/geometry/PolygonLatticeRows.hpp\"\n#include\
-    \ <set>\n#include <span>\n#line 10 \"daily/geometry/PolygonLatticeRows.hpp\"\n\
+    \n} // namespace eez::daily\n#line 6 \"daily/geometry/PolygonLatticeRows.hpp\"\
+    \n#include <cstddef>\n#line 8 \"daily/geometry/PolygonLatticeRows.hpp\"\n#include\
+    \ <set>\n#include <span>\n#line 11 \"daily/geometry/PolygonLatticeRows.hpp\"\n\
     #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct PolygonLatticeRow {\n    std::vector<std::pair<std::int64_t,std::int64_t>>\
     \ intervals; // inclusive\n    std::uint64_t count=0;\n};\n\n// Simple rings with\
@@ -119,12 +121,13 @@ data:
     \                ++i;\n            } else {\n                const auto [row,a,b]=horizontal[wall++];\n\
     \                (void)row;\n                append(a,b);\n            }\n   \
     \     }\n        for (const auto& [a,b]:result.intervals) result.count+=static_cast<std::uint64_t>(b-a+1);\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/SimplePolygon.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/geometry/SimplePolygon.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const IntPoint>\
-    \ p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty() ?\
-    \ 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b =\
-    \ p[i];\n        const auto v = a.x * b.y - a.y * b.x;\n        if ((v > 0 &&\
+    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/SimplePolygon.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 6 \"daily/geometry/SimplePolygon.hpp\"\n#include <limits>\n#line 10 \"daily/geometry/SimplePolygon.hpp\"\
+    \n\nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
+    \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
+    \ ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b\
+    \ = p[i];\n        const auto v = a.x * b.y - a.y * b.x;\n        if ((v > 0 &&\
     \ sum > std::numeric_limits<std::int64_t>::max() - v) ||\n            (v < 0 &&\
     \ sum < std::numeric_limits<std::int64_t>::min() - v))\n            throw std::overflow_error(\"\
     polygon signed area prefix overflows\");\n        sum += v;\n    }\n    return\
@@ -231,7 +234,7 @@ data:
   isVerificationFile: false
   path: tests/daily_polygon_lattice_rows.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_polygon_lattice_rows.cpp

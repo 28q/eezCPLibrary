@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -18,17 +18,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeTransport.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeTransport.hpp
+  bundledCode: "#line 2 \"daily/tree/DynamicTreeTransport.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeTransport.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -86,8 +88,9 @@ data:
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
     \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreeDiameter.hpp\"\
-    \n#include <algorithm>\n#include <cstdint>\n#line 9 \"daily/tree/TreeDiameter.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n#include\
+    \ <algorithm>\n#include <cstdint>\n#line 10 \"daily/tree/TreeDiameter.hpp\"\n\n\
+    namespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
     \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
     \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
     };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
@@ -114,7 +117,7 @@ data:
     \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 11 \"daily/tree/DynamicTreeTransport.hpp\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 12 \"daily/tree/DynamicTreeTransport.hpp\"\
     \n\nnamespace eez::daily {\n\n// Positive balances are outbound supply. Each edge\
     \ carries the unique net flow.\nclass DynamicTreeTransport {\n    using I = long\
     \ long;\n    using U = unsigned long long;\n    struct Block {\n        I lazy\
@@ -185,18 +188,20 @@ data:
     \        balance[u] = nu; balance[v] = nv;\n        tree.for_each_path(u,a,[&](auto\
     \ s) { range_add(s.l,s.r,delta); },true);\n        tree.for_each_path(v,a,[&](auto\
     \ s) { range_add(s.l,s.r,-delta); },true);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include \"TreeDiameter.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Positive balances are outbound supply. Each edge carries the unique\
-    \ net flow.\nclass DynamicTreeTransport {\n    using I = long long;\n    using\
-    \ U = unsigned long long;\n    struct Block {\n        I lazy = 0, value = 0;\n\
-    \        std::vector<I> sorted, mass, moment;\n    };\n    HeavyLightDecomposition\
-    \ tree;\n    std::vector<I> balance, flow, length;\n    std::vector<int> edge_position;\n\
-    \    std::vector<bool> edge_up;\n    std::vector<Block> blocks;\n    std::size_t\
-    \ stride;\n    I score = 0;\n    U bound = 0, used = 0;\n\n    static U magnitude(I\
-    \ a) { return a >= 0 ? static_cast<U>(a) : U{0}-static_cast<U>(a); }\n    static\
-    \ int checked_size(std::size_t n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeTransport.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeTransport.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include \"TreeDiameter.hpp\"\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Positive balances are outbound supply. Each edge carries the unique net flow.\n\
+    class DynamicTreeTransport {\n    using I = long long;\n    using U = unsigned\
+    \ long long;\n    struct Block {\n        I lazy = 0, value = 0;\n        std::vector<I>\
+    \ sorted, mass, moment;\n    };\n    HeavyLightDecomposition tree;\n    std::vector<I>\
+    \ balance, flow, length;\n    std::vector<int> edge_position;\n    std::vector<bool>\
+    \ edge_up;\n    std::vector<Block> blocks;\n    std::size_t stride;\n    I score\
+    \ = 0;\n    U bound = 0, used = 0;\n\n    static U magnitude(I a) { return a >=\
+    \ 0 ? static_cast<U>(a) : U{0}-static_cast<U>(a); }\n    static int checked_size(std::size_t\
+    \ n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"dynamic tree transport size\");\n     \
     \   return static_cast<int>(n);\n    }\n    static std::vector<std::pair<int,int>>\
     \ endpoints(std::span<const TreeLengthEdge> edges) {\n        std::vector<std::pair<int,int>>\
@@ -265,7 +270,7 @@ data:
   path: daily/tree/DynamicTreeTransport.hpp
   requiredBy:
   - tests/daily_dynamic_tree_transport.cpp
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/DynamicTreeTransport.hpp

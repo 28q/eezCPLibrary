@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/OfflineSubtreeColorStatistics.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineSubtreeColorStatistics.hpp
+  bundledCode: "#line 2 \"daily/tree/OfflineSubtreeColorStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineSubtreeColorStatistics.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\nstruct SubtreeColorQuery { int vertex,threshold; };\n\
     struct SubtreeColorStatistics { int at_least_threshold,distinct,max_frequency;\
@@ -60,10 +62,12 @@ data:
     \            }\n            if (!f.keep) for (Size i=in[v];i<out[v];++i) update(order[i],false);\n\
     \            stack.pop_back();\n        }\n    }\n    return result;\n}\n}  //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <functional>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct SubtreeColorQuery { int vertex,threshold;\
-    \ };\nstruct SubtreeColorStatistics { int at_least_threshold,distinct,max_frequency;\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineSubtreeColorStatistics.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/OfflineSubtreeColorStatistics.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct SubtreeColorQuery { int vertex,threshold; };\n\
+    struct SubtreeColorStatistics { int at_least_threshold,distinct,max_frequency;\
     \ };\n\ntemplate<class Key,class Less=std::less<Key>>\nstd::vector<SubtreeColorStatistics>\
     \ offline_subtree_color_statistics(\n    std::span<const int> parent,const std::vector<Key>&\
     \ colors,\n    std::span<const SubtreeColorQuery> queries,Less less={}) {\n  \
@@ -113,7 +117,7 @@ data:
   path: daily/tree/OfflineSubtreeColorStatistics.hpp
   requiredBy:
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/OfflineSubtreeColorStatistics.hpp

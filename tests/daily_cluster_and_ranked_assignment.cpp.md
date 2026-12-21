@@ -13,7 +13,7 @@ data:
     path: daily/optimization/KBestAssignments.hpp
     title: "\u8CBB\u7528\u306E\u5C0F\u3055\u3044\u9806\u306B\u5217\u6319\u3059\u308B\
       \u9577\u65B9\u5F62\u5272\u5F53"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   - icon: ':warning:'
@@ -31,12 +31,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/MultipleChoiceKnapsack.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct GroupedKnapsackItem { std::size_t\
-    \ weight;std::int64_t value; };\nstruct MultipleChoiceKnapsackResult {\n    std::int64_t\
-    \ value;\n    std::size_t weight;\n    std::vector<std::size_t> item;\n};\n\n\
-    inline std::optional<MultipleChoiceKnapsackResult> multiple_choice_knapsack(\n\
+  bundledCode: "#line 2 \"daily/dp/MultipleChoiceKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MultipleChoiceKnapsack.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GroupedKnapsackItem\
+    \ { std::size_t weight;std::int64_t value; };\nstruct MultipleChoiceKnapsackResult\
+    \ {\n    std::int64_t value;\n    std::size_t weight;\n    std::vector<std::size_t>\
+    \ item;\n};\n\ninline std::optional<MultipleChoiceKnapsackResult> multiple_choice_knapsack(\n\
     \    const std::vector<std::vector<GroupedKnapsackItem>>& groups,std::size_t capacity,bool\
     \ exact=false) {\n    using I=std::int64_t;\n    if (capacity==std::numeric_limits<std::size_t>::max())throw\
     \ std::length_error(\"grouped knapsack capacity\");\n    for(const auto& g:groups)if(g.empty())return\
@@ -55,8 +55,10 @@ data:
     \    }\n    if(!old[w])return std::nullopt;\n    MultipleChoiceKnapsackResult\
     \ result{*old[w],w,std::vector<std::size_t>(groups.size())};\n    for(auto i=groups.size();i--;){\n\
     \        const auto j=prev[i][w];\n        result.item[i]=j;w-=groups[i][j].weight;\n\
-    \    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/RectangularAssignment.hpp\"\
-    \n#include <algorithm>\n#line 8 \"daily/optimization/RectangularAssignment.hpp\"\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/KBestAssignments.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/KBestAssignments.hpp.html\n\
+    #line 2 \"daily/optimization/RectangularAssignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #include <algorithm>\n#line 9 \"daily/optimization/RectangularAssignment.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult {\n    std::int64_t\
     \ cost = 0;\n    std::vector<std::size_t> column;\n    std::vector<std::int64_t>\
     \ row_dual, column_dual;\n};\n\n// Complete N\xD7M cost matrix (N<=M): choose\
@@ -86,9 +88,9 @@ data:
     \    for (std::size_t j=1;j<=m;++j) if (owner[j]) {\n        const auto i=owner[j]-1;\n\
     \        result.column[i]=j-1;\n        result.cost+=cost[i][j-1];\n    }\n  \
     \  result.row_dual.assign(u.begin()+1,u.end());\n    result.column_dual.assign(v.begin()+1,v.end());\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/optimization/KBestAssignments.hpp\"\
-    \n#include <queue>\n#line 10 \"daily/optimization/KBestAssignments.hpp\"\n#include\
-    \ <utility>\n#line 12 \"daily/optimization/KBestAssignments.hpp\"\n\nnamespace\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 9 \"daily/optimization/KBestAssignments.hpp\"\
+    \n#include <queue>\n#line 11 \"daily/optimization/KBestAssignments.hpp\"\n#include\
+    \ <utility>\n#line 13 \"daily/optimization/KBestAssignments.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct RankedAssignment {\n    std::int64_t cost;\n    std::vector<std::size_t>\
     \ column;\n};\n\n// Murty partitioning: the child reuses the fixed prefix and\
     \ excludes one\n// more column on its first free row.\ninline std::vector<RankedAssignment>\
@@ -125,12 +127,14 @@ data:
     \ child=solve(node.best.column,p,std::move(banned)))q.push(std::move(*child));\n\
     \            }\n        }\n        result.push_back(std::move(node.best));\n \
     \       if(result.size()==k)break;\n    }\n    return result;\n}\n\n} // namespace\
-    \ eez::daily\n#line 3 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n\
-    #include <bit>\n#line 8 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n\
-    #include <span>\n#line 10 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\
-    \n#include <tuple>\n#line 12 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct ReleasedCompletionJob { std::uint64_t release,duration,weight;\
-    \ };\nstruct ReleasedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
+    \ eez::daily\n#line 2 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/ReleasedWeightedCompletion.hpp.html\n\
+    #line 4 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n#include <bit>\n\
+    #line 9 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n#include <span>\n\
+    #line 11 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n#include <tuple>\n\
+    #line 13 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct ReleasedCompletionJob { std::uint64_t release,duration,weight; };\n\
+    struct ReleasedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
     \ order;\n    std::vector<std::uint64_t> completion;\n};\n\ninline ReleasedCompletionResult\
     \ released_weighted_completion(\n    std::span<const ReleasedCompletionJob> jobs)\
     \ {\n    using U=std::uint64_t;\n    constexpr U max=std::numeric_limits<U>::max();\n\
@@ -158,33 +162,35 @@ data:
     \    ReleasedCompletionResult result{pool[i].cost,{},std::vector<U>(n)};\n   \
     \ for(;i;i=pool[i].prev){\n        const auto p=pool[i];\n        result.order.push_back(p.last);result.completion[p.last]=p.finish;\n\
     \    }\n    std::reverse(result.order.begin(),result.order.end());\n    return\
-    \ result;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/dp/DivideConquerDP.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Returns the leftmost minimum column of each row.\n\
-    // The leftmost minima must be nondecreasing in row order.\ntemplate<class Value>\n\
-    std::vector<int> monotone_row_minima(int rows, int cols, Value value) {\n    if\
-    \ (rows < 0 || cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"\
-    monotone row minima dimensions\");\n    std::vector<int> opt(rows);\n    const\
-    \ auto visit = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n\
-    \        if (top == bottom) return;\n        const int mid = top + (bottom - top)\
-    \ / 2;\n        int best = lo;\n        auto cost = value(mid, lo);\n        for\
-    \ (int k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n\
-    \            if (candidate < cost) {\n                cost = candidate;\n    \
-    \            best = k;\n            }\n        }\n        opt[mid] = best;\n \
-    \       self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
-    \ best, hi);\n    };\n    visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n\
-    } // namespace eez::daily\n#line 11 \"daily/optimization/WeightedLineKMedian.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct WeightedLinePoint { std::int64_t position,weight;\
-    \ };\nstruct WeightedLineKMedianResult {\n    std::int64_t cost;\n    std::vector<std::int64_t>\
-    \ centers;\n    std::vector<std::size_t> cluster;\n};\n\ninline std::optional<WeightedLineKMedianResult>\
-    \ weighted_line_k_median(\n    std::span<const WeightedLinePoint> points,std::size_t\
-    \ k) {\n    using I=std::int64_t;\n    constexpr I bound=1'000'000'000;\n    if(points.empty())\
-    \ return WeightedLineKMedianResult{0,{},{}};\n    if(!k) return std::nullopt;\n\
-    \    if(points.size()>1'000'000)throw std::length_error(\"line k-median point\
-    \ count\");\n    struct Item {I x,w;std::size_t id;};\n    std::vector<Item> a;\n\
-    \    I total=0;\n    for(std::size_t i=0;i<points.size();++i){\n        auto [x,w]=points[i];\n\
-    \        if(x<-bound || x>bound || w<0 || w>bound-total)\n            throw std::out_of_range(\"\
-    line k-median data bound\");\n        total+=w;a.push_back({x,w,i});\n    }\n\
-    \    std::sort(a.begin(),a.end(),[](auto x,auto y){return x.x==y.x?x.id<y.id:x.x<y.x;});\n\
+    \ result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/WeightedLineKMedian.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedLineKMedian.hpp.html\n\
+    #line 2 \"daily/dp/DivideConquerDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html\n\
+    #line 6 \"daily/dp/DivideConquerDP.hpp\"\n\nnamespace eez::daily {\n\n// Returns\
+    \ the leftmost minimum column of each row.\n// The leftmost minima must be nondecreasing\
+    \ in row order.\ntemplate<class Value>\nstd::vector<int> monotone_row_minima(int\
+    \ rows, int cols, Value value) {\n    if (rows < 0 || cols < 0 || (rows && !cols))\n\
+    \        throw std::invalid_argument(\"monotone row minima dimensions\");\n  \
+    \  std::vector<int> opt(rows);\n    const auto visit = [&](auto&& self, int top,\
+    \ int bottom, int lo, int hi) -> void {\n        if (top == bottom) return;\n\
+    \        const int mid = top + (bottom - top) / 2;\n        int best = lo;\n \
+    \       auto cost = value(mid, lo);\n        for (int k = lo + 1; k < hi; ++k)\
+    \ {\n            auto candidate = value(mid, k);\n            if (candidate <\
+    \ cost) {\n                cost = candidate;\n                best = k;\n    \
+    \        }\n        }\n        opt[mid] = best;\n        self(self, top, mid,\
+    \ lo, best + 1);\n        self(self, mid + 1, bottom, best, hi);\n    };\n   \
+    \ visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n} // namespace eez::daily\n\
+    #line 12 \"daily/optimization/WeightedLineKMedian.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct WeightedLinePoint { std::int64_t position,weight; };\nstruct WeightedLineKMedianResult\
+    \ {\n    std::int64_t cost;\n    std::vector<std::int64_t> centers;\n    std::vector<std::size_t>\
+    \ cluster;\n};\n\ninline std::optional<WeightedLineKMedianResult> weighted_line_k_median(\n\
+    \    std::span<const WeightedLinePoint> points,std::size_t k) {\n    using I=std::int64_t;\n\
+    \    constexpr I bound=1'000'000'000;\n    if(points.empty()) return WeightedLineKMedianResult{0,{},{}};\n\
+    \    if(!k) return std::nullopt;\n    if(points.size()>1'000'000)throw std::length_error(\"\
+    line k-median point count\");\n    struct Item {I x,w;std::size_t id;};\n    std::vector<Item>\
+    \ a;\n    I total=0;\n    for(std::size_t i=0;i<points.size();++i){\n        auto\
+    \ [x,w]=points[i];\n        if(x<-bound || x>bound || w<0 || w>bound-total)\n\
+    \            throw std::out_of_range(\"line k-median data bound\");\n        total+=w;a.push_back({x,w,i});\n\
+    \    }\n    std::sort(a.begin(),a.end(),[](auto x,auto y){return x.x==y.x?x.id<y.id:x.x<y.x;});\n\
     \    const int n=static_cast<int>(a.size()),groups=static_cast<int>(std::min(k,a.size()));\n\
     \    std::vector<I> w(n+1),p(n+1);\n    for(int i=0;i<n;++i){w[i+1]=w[i]+a[i].w;p[i+1]=p[i]+a[i].x*a[i].w;}\n\
     \    const auto median=[&](int l,int r){\n        auto mass=w[r]-w[l];\n     \
@@ -341,7 +347,7 @@ data:
   isVerificationFile: false
   path: tests/daily_cluster_and_ranked_assignment.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_cluster_and_ranked_assignment.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
@@ -15,22 +15,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/StringSetLCP.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning O(1) static\
-    \ arg-extremum with stable ties.\n\n#include <algorithm>\n#include <bit>\n#include\
-    \ <cstdint>\n#include <functional>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nenum class ExtremumTie { earliest, latest\
-    \ };\n\ntemplate<class T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
-    class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
-    \ a byte type instead of vector<bool>\");\n    static constexpr int block = 64;\n\
-    \    std::vector<T> values_;\n    [[no_unique_address]] Compare compare_;\n  \
-    \  std::vector<std::uint64_t> masks_;\n    std::vector<std::vector<int>> top_;\n\
-    \n    // If equivalent, wins from the first/second range give the requested stable\
-    \ tie,\n    // even when two sparse intervals overlap: the common part selects\
-    \ identically.\n    int pick(int a, int b) const {\n        if constexpr (Tie\
-    \ == ExtremumTie::earliest)\n            return compare_(values_[b],values_[a])\
+    - https://28q.github.io/eezCPLibrary/daily/string/StringSetLCP.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/StringSetLCP.hpp
+  bundledCode: "#line 2 \"daily/string/StringSetLCP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StringSetLCP.hpp.html\n\
+    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    #include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
+    \ ExtremumTie { earliest, latest };\n\ntemplate<class T, class Compare = std::less<T>,\
+    \ ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex {\n    static_assert(!std::is_same_v<T,\
+    \ bool>, \"use a byte type instead of vector<bool>\");\n    static constexpr int\
+    \ block = 64;\n    std::vector<T> values_;\n    [[no_unique_address]] Compare\
+    \ compare_;\n    std::vector<std::uint64_t> masks_;\n    std::vector<std::vector<int>>\
+    \ top_;\n\n    // If equivalent, wins from the first/second range give the requested\
+    \ stable tie,\n    // even when two sparse intervals overlap: the common part\
+    \ selects identically.\n    int pick(int a, int b) const {\n        if constexpr\
+    \ (Tie == ExtremumTie::earliest)\n            return compare_(values_[b],values_[a])\
     \ ? b : a;\n        else\n            return compare_(values_[a],values_[b]) ?\
     \ a : b;\n    }\n    int partial(int l, int r) const {\n        const auto mask\
     \ = masks_[r] & (~std::uint64_t(0) << (l % block));\n        return r-r%block+std::countr_zero(mask);\n\
@@ -109,7 +110,8 @@ data:
     \ / 2 + 1;\n            if (lcp(id, order_[mid]) >= length) lo = mid;\n      \
     \      else hi = mid - 1;\n        }\n        return {left, lo + 1};\n    }\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/StringSetLCP.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/StringSetLCP.hpp.html\n#include\
     \ \"../data-structure/RangeExtremumIndex.hpp\"\n#include <algorithm>\n#include\
     \ <cstddef>\n#include <functional>\n#include <limits>\n#include <numeric>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
@@ -157,7 +159,7 @@ data:
   path: daily/string/StringSetLCP.hpp
   requiredBy:
   - tests/daily_string_matching.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/StringSetLCP.hpp

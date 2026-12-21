@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/ForestLabeling.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/ForestLabeling.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/ForestLabeling.hpp
+  bundledCode: "#line 2 \"daily/tree/ForestLabeling.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/ForestLabeling.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\
     \nstruct ForestLabelEdge {\n    int u,v;\n    std::vector<std::vector<ForestLabelCost>>\
     \ cost; // Label at u, then label at v.\n};\nstruct ForestLabelingResult {\n \
     \   std::int64_t cost;\n    std::vector<std::size_t> labels;\n    std::vector<std::vector<ForestLabelCost>>\
@@ -84,13 +86,14 @@ data:
     \                }\n            }\n            if(!best) throw std::logic_error(\"\
     forest labeling witness invariant\");\n            send(acc,a,true);\n       \
     \ }\n    }\n    return out;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\nstruct ForestLabelEdge\
-    \ {\n    int u,v;\n    std::vector<std::vector<ForestLabelCost>> cost; // Label\
-    \ at u, then label at v.\n};\nstruct ForestLabelingResult {\n    std::int64_t\
-    \ cost;\n    std::vector<std::size_t> labels;\n    std::vector<std::vector<ForestLabelCost>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/ForestLabeling.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/ForestLabeling.hpp.html\n#include\
+    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\
+    \nstruct ForestLabelEdge {\n    int u,v;\n    std::vector<std::vector<ForestLabelCost>>\
+    \ cost; // Label at u, then label at v.\n};\nstruct ForestLabelingResult {\n \
+    \   std::int64_t cost;\n    std::vector<std::size_t> labels;\n    std::vector<std::vector<ForestLabelCost>>\
     \ forced_cost;\n};\n\ninline std::optional<ForestLabelingResult> minimum_cost_forest_labeling(\n\
     \    std::span<const std::vector<ForestLabelCost>> unary,std::span<const ForestLabelEdge>\
     \ edges) {\n    using Id=std::size_t;\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
@@ -162,7 +165,7 @@ data:
   path: daily/tree/ForestLabeling.hpp
   requiredBy:
   - tests/daily_forest_labeling.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/ForestLabeling.hpp

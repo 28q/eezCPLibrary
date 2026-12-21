@@ -12,33 +12,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SmallAlphabetRangePairs.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SmallAlphabetRangePairs\
-    \ {\n    using U = std::uint64_t;\npublic:\n    class Summary {\n        friend\
-    \ class SmallAlphabetRangePairs;\n        unsigned k_;\n        std::vector<U>\
-    \ counts_, pairs_;\n        explicit Summary(unsigned k) : k_(k), counts_(k),\
-    \ pairs_(static_cast<std::size_t>(k)*k) {}\n\n        void clear() {\n       \
-    \     std::fill(counts_.begin(), counts_.end(), 0);\n            std::fill(pairs_.begin(),\
-    \ pairs_.end(), 0);\n        }\n\n        void append(unsigned x) {\n        \
-    \    for (unsigned a = 0; a < k_; ++a) pairs_[a*k_+x] += counts_[a];\n       \
-    \     ++counts_[x];\n        }\n\n        void append(const Summary& rhs) {\n\
-    \            for (unsigned a = 0; a < k_; ++a)\n                for (unsigned\
-    \ b = 0; b < k_; ++b)\n                    pairs_[a*k_+b] += rhs.pairs_[a*k_+b]\
-    \ + counts_[a] * rhs.counts_[b];\n            for (unsigned a = 0; a < k_; ++a)\
-    \ counts_[a] += rhs.counts_[a];\n        }\n    public:\n        const std::vector<U>&\
-    \ counts() const & { return counts_; }\n        std::vector<U> counts() && { return\
-    \ counts_; }\n        U pairs(unsigned first, unsigned second) const {\n     \
-    \       if (first >= k_ || second >= k_) throw std::out_of_range(\"SmallAlphabetRangePairs\
-    \ symbol\");\n            return pairs_[first*k_+second];\n        }\n       \
-    \ U inversions() const {\n            U answer = 0;\n            for (unsigned\
-    \ a = 0; a < k_; ++a)\n                for (unsigned b = 0; b < a; ++b) answer\
-    \ += pairs_[a*k_+b];\n            return answer;\n        }\n    };\n\n    explicit\
-    \ SmallAlphabetRangePairs(unsigned alphabet, std::vector<unsigned> values,\n \
-    \                                    std::size_t block_size = 32)\n        : k_(check_alphabet(alphabet)),\
-    \ a_(std::move(values)), scratch_(k_) {\n        if (!block_size) throw std::invalid_argument(\"\
-    SmallAlphabetRangePairs block\");\n        if (size() > std::numeric_limits<std::uint32_t>::max())\n\
+  bundledCode: "#line 2 \"daily/data-structure/SmallAlphabetRangePairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SmallAlphabetRangePairs.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass SmallAlphabetRangePairs {\n    using U = std::uint64_t;\npublic:\n\
+    \    class Summary {\n        friend class SmallAlphabetRangePairs;\n        unsigned\
+    \ k_;\n        std::vector<U> counts_, pairs_;\n        explicit Summary(unsigned\
+    \ k) : k_(k), counts_(k), pairs_(static_cast<std::size_t>(k)*k) {}\n\n       \
+    \ void clear() {\n            std::fill(counts_.begin(), counts_.end(), 0);\n\
+    \            std::fill(pairs_.begin(), pairs_.end(), 0);\n        }\n\n      \
+    \  void append(unsigned x) {\n            for (unsigned a = 0; a < k_; ++a) pairs_[a*k_+x]\
+    \ += counts_[a];\n            ++counts_[x];\n        }\n\n        void append(const\
+    \ Summary& rhs) {\n            for (unsigned a = 0; a < k_; ++a)\n           \
+    \     for (unsigned b = 0; b < k_; ++b)\n                    pairs_[a*k_+b] +=\
+    \ rhs.pairs_[a*k_+b] + counts_[a] * rhs.counts_[b];\n            for (unsigned\
+    \ a = 0; a < k_; ++a) counts_[a] += rhs.counts_[a];\n        }\n    public:\n\
+    \        const std::vector<U>& counts() const & { return counts_; }\n        std::vector<U>\
+    \ counts() && { return counts_; }\n        U pairs(unsigned first, unsigned second)\
+    \ const {\n            if (first >= k_ || second >= k_) throw std::out_of_range(\"\
+    SmallAlphabetRangePairs symbol\");\n            return pairs_[first*k_+second];\n\
+    \        }\n        U inversions() const {\n            U answer = 0;\n      \
+    \      for (unsigned a = 0; a < k_; ++a)\n                for (unsigned b = 0;\
+    \ b < a; ++b) answer += pairs_[a*k_+b];\n            return answer;\n        }\n\
+    \    };\n\n    explicit SmallAlphabetRangePairs(unsigned alphabet, std::vector<unsigned>\
+    \ values,\n                                     std::size_t block_size = 32)\n\
+    \        : k_(check_alphabet(alphabet)), a_(std::move(values)), scratch_(k_) {\n\
+    \        if (!block_size) throw std::invalid_argument(\"SmallAlphabetRangePairs\
+    \ block\");\n        if (size() > std::numeric_limits<std::uint32_t>::max())\n\
     \            throw std::length_error(\"SmallAlphabetRangePairs size\");\n    \
     \    for (auto x : a_) check_symbol(x);\n        width_ = std::min(block_size,\
     \ std::max<std::size_t>(1, size()));\n        const std::size_t blocks = size()\
@@ -204,7 +204,7 @@ data:
   isVerificationFile: false
   path: tests/daily_small_alphabet_range_pairs.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_small_alphabet_range_pairs.cpp

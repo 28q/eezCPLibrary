@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
       \u306A\u7D44\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeSieve.hpp
     title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_totient_function
@@ -27,17 +27,18 @@ data:
     - https://judge.yosupo.jp/problem/sum_of_totient_function
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_totient_function\"\n\
-    #line 2 \"daily/math/PrimeSieve.hpp\"\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass PrimeSieve {\n    std::vector<std::uint32_t>\
-    \ least_, primes_;\n\npublic:\n    explicit PrimeSieve(std::uint32_t n) {\n  \
-    \      if (n >= least_.max_size()) throw std::length_error(\"prime sieve too large\"\
-    );\n        least_.resize(std::size_t(n) + 1);\n        if (n >= 1) least_[1]\
-    \ = 1;\n        for (std::uint64_t i = 2; i <= n; ++i) {\n            const auto\
-    \ x = static_cast<std::uint32_t>(i);\n            if (!least_[x]) {\n        \
-    \        least_[x] = x;\n                primes_.push_back(x);\n            }\n\
-    \            for (auto p : primes_) {\n                const std::uint64_t y =\
-    \ i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
+    #line 2 \"daily/math/CoprimeRectangleCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/CoprimeRectangleCounter.hpp.html\n\
+    #line 2 \"daily/math/PrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve\
+    \ {\n    std::vector<std::uint32_t> least_, primes_;\n\npublic:\n    explicit\
+    \ PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size()) throw std::length_error(\"\
+    prime sieve too large\");\n        least_.resize(std::size_t(n) + 1);\n      \
+    \  if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2; i <= n; ++i)\
+    \ {\n            const auto x = static_cast<std::uint32_t>(i);\n            if\
+    \ (!least_[x]) {\n                least_[x] = x;\n                primes_.push_back(x);\n\
+    \            }\n            for (auto p : primes_) {\n                const std::uint64_t\
+    \ y = i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
     \                if (p == least_[x]) break;\n            }\n        }\n    }\n\
     \n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
     \ - 1); }\n    const std::vector<std::uint32_t>& primes() const { return primes_;\
@@ -58,9 +59,9 @@ data:
     \        for (std::size_t x = 2; x < mu.size(); ++x) {\n            const auto\
     \ p = least_[x];\n            const auto q = x / p;\n            mu[x] = least_[q]\
     \ == p ? 0 : -mu[q];\n        }\n        return mu;\n    }\n};\n\n}  // namespace\
-    \ eez::daily\n#line 3 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <algorithm>\n\
-    #line 7 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
-    #line 9 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
+    \ eez::daily\n#line 4 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <algorithm>\n\
+    #line 8 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
+    #line 10 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
     \n// Z controls result arithmetic. Use an exact signed integer or a modular type.\n\
     template<class Z>\nclass CoprimeRectangleCounter {\n    using U=std::uint64_t;\n\
     \    std::vector<std::int64_t> small_;\n    std::unordered_map<U,Z> memo_;\n\n\
@@ -81,13 +82,14 @@ data:
     \ answer;\n    }\n\n    Z count_rectangle(U lx,U rx,U ly,U ry) {\n        if(lx>rx\
     \ || ly>ry) return Z{0};\n        if(!lx || !ly) throw std::invalid_argument(\"\
     positive coprime rectangle endpoints required\");\n        return count_leq(rx,ry)-count_leq(lx-1,ry)-count_leq(rx,ly-1)+count_leq(lx-1,ly-1);\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n\
-    #line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 4 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <limits>\n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2 \"\
+    daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -96,9 +98,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -147,8 +149,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
 layout: document

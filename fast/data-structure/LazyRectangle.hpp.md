@@ -6,23 +6,24 @@ data:
     path: tests/lazy_rectangle.cpp
     title: tests/lazy_rectangle.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Online insertion, permanent IDs, closed rectangles.\
-    \ Algebra supplies a\n// commutative monoid with a size-aware action. compose(newer,older)\
-    \ applies\n// older first; applying a tag to the empty set has no effect.\ntemplate<class\
-    \ Algebra,class Coord = std::int64_t>\nclass LazyRectangle {\n    static_assert(std::is_integral_v<Coord>);\n\
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/LazyRectangle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/LazyRectangle.hpp
+  bundledCode: "#line 2 \"fast/data-structure/LazyRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/LazyRectangle.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online insertion,\
+    \ permanent IDs, closed rectangles. Algebra supplies a\n// commutative monoid\
+    \ with a size-aware action. compose(newer,older) applies\n// older first; applying\
+    \ a tag to the empty set has no effect.\ntemplate<class Algebra,class Coord =\
+    \ std::int64_t>\nclass LazyRectangle {\n    static_assert(std::is_integral_v<Coord>);\n\
     public:\n    using value_type = typename Algebra::value_type;\n    using action_type\
     \ = typename Algebra::action_type;\n    struct Point { Coord x,y; value_type value;\
     \ };\nprivate:\n    using T = value_type;\n    using F = action_type;\n    struct\
@@ -108,9 +109,10 @@ data:
     \ ans;\n    }\n    void apply(Coord xl,Coord yl,Coord xr,Coord yr,const F& f)\
     \ {\n        if (xl <= xr && yl <= yr)\n            for (auto& b : blocks_) if\
     \ (b.n) update(b,1,{xl,yl,xr,yr},f);\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/LazyRectangle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/LazyRectangle.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online insertion,\
     \ permanent IDs, closed rectangles. Algebra supplies a\n// commutative monoid\
     \ with a size-aware action. compose(newer,older) applies\n// older first; applying\
@@ -206,8 +208,8 @@ data:
   path: fast/data-structure/LazyRectangle.hpp
   requiredBy:
   - tests/lazy_rectangle.cpp
-  timestamp: '2026-12-16 00:58:19+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-dynamic-point-set-rectangle-affine-rectangle-sum.test.cpp
 documentation_of: fast/data-structure/LazyRectangle.hpp

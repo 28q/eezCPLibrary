@@ -1,34 +1,34 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/DualSegmentTree.hpp
     title: "\u53CC\u5BFE\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u9806\u5E8F\u4ED8\
       \u304D\u533A\u9593\u4F5C\u7528\u3068\u4E00\u70B9\u53D6\u5F97\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PotentialUnionFind.hpp
     title: "\u91CD\u307F\u4ED8\u304D Union-Find\uFF08\u5DEE\u30FB\u76F8\u5BFE\u95A2\
       \u4FC2\u3068\u77DB\u76FE\u5224\u5B9A\uFF09"
   - icon: ':warning:'
     path: daily/data-structure/RollbackUnionFind.hpp
     title: "\u5DFB\u304D\u623B\u3057\u4ED8\u304D Union-Find"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SlidingFoldQueue.hpp
     title: "\u30B9\u30E9\u30A4\u30C9\u533A\u9593\u306E\u9806\u5E8F\u4ED8\u304D\u96C6\
       \u7D04\uFF08SWAG\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -39,10 +39,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+  bundledCode: "#line 2 \"daily/data-structure/DualSegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DualSegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -84,7 +85,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/DualSegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/data-structure/DualSegmentTree.hpp\"\
     \n#include <optional>\n\nnamespace eez::daily {\n\n// Range actions without an\
     \ aggregate; compose(newer, older) means newer after older.\ntemplate<class S,\
     \ class F, class Mapping, class Compose>\nclass DualSegmentTree {\n    using I\
@@ -114,56 +115,59 @@ data:
     \ class Compose>\nauto make_dual_segment_tree(std::vector<S> a, Mapping mapping,\
     \ Compose compose) {\n    return DualSegmentTree<S, F, Mapping, Compose>(std::move(a),\
     \ std::move(mapping), std::move(compose));\n}\n\n} // namespace eez::daily\n#line\
-    \ 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static std::size_t lowbit(std::size_t\
-    \ n) { return n & (std::size_t(0) - n); }\n\npublic:\n    using size_type = std::size_t;\n\
-    \    explicit FenwickTree(size_type n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T>\
-    \ values) : tree_(std::move(values)) {\n        for (size_type i = 1; i <= size();\
-    \ ++i) {\n            const auto step = lowbit(i);\n            if (step <= size()\
-    \ - i) tree_[i + step - 1] += tree_[i - 1];\n        }\n    }\n    size_type size()\
-    \ const noexcept { return tree_.size(); }\n    void add(size_type i, const T&\
-    \ value) {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
-    );\n        for (++i;;) {\n            tree_[i - 1] += value;\n            const\
-    \ auto step = lowbit(i);\n            if (step > size() - i) break;\n        \
-    \    i += step;\n        }\n    }\n    T prefix_sum(size_type r) const {\n   \
-    \     if (r > size()) throw std::out_of_range(\"Fenwick prefix\");\n        T\
-    \ result{};\n        for (; r; r -= lowbit(r)) result += tree_[r - 1];\n     \
-    \   return result;\n    }\n    T sum(size_type l, size_type r) const {\n     \
-    \   if (l > r) throw std::out_of_range(\"Fenwick range\");\n        return prefix_sum(r)\
-    \ - prefix_sum(l);\n    }\n    T get(size_type i) const {\n        if (i >= size())\
-    \ throw std::out_of_range(\"Fenwick index\");\n        return sum(i, i + 1);\n\
-    \    }\n    void set(size_type i, const T& value) { add(i, value - get(i)); }\n\
-    \n    // First i with prefix_sum(i+1) >= target; size() if none.\n    // Point\
-    \ values must all be nonnegative and prefix sums must not overflow.\n    size_type\
-    \ lower_bound(const T& target) const {\n        if (!(T{} < target)) return 0;\n\
-    \        size_type i = 0;\n        T sum{};\n        for (auto step = std::bit_floor(size());\
-    \ step; step >>= 1) {\n            if (step > size() - i) continue;\n        \
-    \    T next = sum + tree_[i + step - 1];\n            if (next < target) {\n \
-    \               i += step;\n                sum = std::move(next);\n         \
-    \   }\n        }\n        return i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree\
-    \ {\n    static std::vector<T> differences(const std::vector<T>& a, bool weighted)\
-    \ {\n        std::vector<T> d = a;\n        for (std::size_t i = a.size(); i >\
-    \ 1; --i) d[i - 1] = a[i - 1] - a[i - 2];\n        if (weighted)\n           \
-    \ for (std::size_t i = 0; i < d.size(); ++i) d[i] = d[i] * T(i);\n        return\
-    \ d;\n    }\n    FenwickTree<T> diff_, weighted_;\n    void endpoint(std::size_t\
-    \ i, const T& value) {\n        if (i == size()) return;\n        diff_.add(i,\
-    \ value);\n        weighted_.add(i, value * T(i));\n    }\n\npublic:\n    using\
-    \ size_type = std::size_t;\n    explicit RangeFenwickTree(size_type n) : diff_(n),\
-    \ weighted_(n) {}\n    explicit RangeFenwickTree(const std::vector<T>& a)\n  \
-    \      : diff_(differences(a, false)), weighted_(differences(a, true)) {}\n  \
-    \  size_type size() const noexcept { return diff_.size(); }\n    void add(size_type\
-    \ l, size_type r, const T& value) {\n        if (l > r || r > size()) throw std::out_of_range(\"\
-    RangeFenwick range\");\n        if (l == r) return;\n        endpoint(l, value);\n\
-    \        if (r != size()) endpoint(r, T{} - value);\n    }\n    T prefix_sum(size_type\
-    \ r) const { return diff_.prefix_sum(r) * T(r) - weighted_.prefix_sum(r); }\n\
-    \    T sum(size_type l, size_type r) const {\n        if (l > r) throw std::out_of_range(\"\
-    RangeFenwick range\");\n        return prefix_sum(r) - prefix_sum(l);\n    }\n\
-    \    T get(size_type i) const {\n        if (i >= size()) throw std::out_of_range(\"\
-    RangeFenwick index\");\n        return sum(i, i + 1);\n    }\n};\n\n} // namespace\
-    \ eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// compose(newer, older) applies older first, then newer.\n\
-    template<class S, class F, class Op, class Mapping, class Compose>\nclass LazySegmentTree\
-    \ {\n    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n    [[no_unique_address]]\
+    \ 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static\
+    \ std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n); }\n\npublic:\n\
+    \    using size_type = std::size_t;\n    explicit FenwickTree(size_type n) : tree_(n,\
+    \ T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
+    \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
+    \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
+    \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
+    \ tree_.size(); }\n    void add(size_type i, const T& value) {\n        if (i\
+    \ >= size()) throw std::out_of_range(\"Fenwick index\");\n        for (++i;;)\
+    \ {\n            tree_[i - 1] += value;\n            const auto step = lowbit(i);\n\
+    \            if (step > size() - i) break;\n            i += step;\n        }\n\
+    \    }\n    T prefix_sum(size_type r) const {\n        if (r > size()) throw std::out_of_range(\"\
+    Fenwick prefix\");\n        T result{};\n        for (; r; r -= lowbit(r)) result\
+    \ += tree_[r - 1];\n        return result;\n    }\n    T sum(size_type l, size_type\
+    \ r) const {\n        if (l > r) throw std::out_of_range(\"Fenwick range\");\n\
+    \        return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i)\
+    \ const {\n        if (i >= size()) throw std::out_of_range(\"Fenwick index\"\
+    );\n        return sum(i, i + 1);\n    }\n    void set(size_type i, const T& value)\
+    \ { add(i, value - get(i)); }\n\n    // First i with prefix_sum(i+1) >= target;\
+    \ size() if none.\n    // Point values must all be nonnegative and prefix sums\
+    \ must not overflow.\n    size_type lower_bound(const T& target) const {\n   \
+    \     if (!(T{} < target)) return 0;\n        size_type i = 0;\n        T sum{};\n\
+    \        for (auto step = std::bit_floor(size()); step; step >>= 1) {\n      \
+    \      if (step > size() - i) continue;\n            T next = sum + tree_[i +\
+    \ step - 1];\n            if (next < target) {\n                i += step;\n \
+    \               sum = std::move(next);\n            }\n        }\n        return\
+    \ i;\n    }\n};\n\ntemplate<class T>\nclass RangeFenwickTree {\n    static std::vector<T>\
+    \ differences(const std::vector<T>& a, bool weighted) {\n        std::vector<T>\
+    \ d = a;\n        for (std::size_t i = a.size(); i > 1; --i) d[i - 1] = a[i -\
+    \ 1] - a[i - 2];\n        if (weighted)\n            for (std::size_t i = 0; i\
+    \ < d.size(); ++i) d[i] = d[i] * T(i);\n        return d;\n    }\n    FenwickTree<T>\
+    \ diff_, weighted_;\n    void endpoint(std::size_t i, const T& value) {\n    \
+    \    if (i == size()) return;\n        diff_.add(i, value);\n        weighted_.add(i,\
+    \ value * T(i));\n    }\n\npublic:\n    using size_type = std::size_t;\n    explicit\
+    \ RangeFenwickTree(size_type n) : diff_(n), weighted_(n) {}\n    explicit RangeFenwickTree(const\
+    \ std::vector<T>& a)\n        : diff_(differences(a, false)), weighted_(differences(a,\
+    \ true)) {}\n    size_type size() const noexcept { return diff_.size(); }\n  \
+    \  void add(size_type l, size_type r, const T& value) {\n        if (l > r ||\
+    \ r > size()) throw std::out_of_range(\"RangeFenwick range\");\n        if (l\
+    \ == r) return;\n        endpoint(l, value);\n        if (r != size()) endpoint(r,\
+    \ T{} - value);\n    }\n    T prefix_sum(size_type r) const { return diff_.prefix_sum(r)\
+    \ * T(r) - weighted_.prefix_sum(r); }\n    T sum(size_type l, size_type r) const\
+    \ {\n        if (l > r) throw std::out_of_range(\"RangeFenwick range\");\n   \
+    \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
+    \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
+    \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
+    \ 2 \"daily/data-structure/LazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 5 \"daily/data-structure/LazySegmentTree.hpp\"\n\nnamespace eez::daily {\n\
+    \n// compose(newer, older) applies older first, then newer.\ntemplate<class S,\
+    \ class F, class Op, class Mapping, class Compose>\nclass LazySegmentTree {\n\
+    \    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n    [[no_unique_address]]\
     \ Op op_;\n    [[no_unique_address]] Mapping map_;\n    [[no_unique_address]]\
     \ Compose compose_;\n    std::vector<S> tree_;\n    std::vector<std::optional<F>>\
     \ lazy_;\n\n    void pull(I k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]);\
@@ -225,20 +229,22 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/data-structure/PotentialUnionFind.hpp\"\
-    \n#include <functional>\n#line 8 \"daily/data-structure/PotentialUnionFind.hpp\"\
-    \n\nnamespace eez::daily {\n\n// An accepted constraint impose(u,v,x) means A_u\
-    \ = A_v * x.\ntemplate<class T, class Op, class Inv, class Eq = std::equal_to<T>>\n\
-    class PotentialUnionFind {\n    std::vector<int> parent_;\n    std::vector<T>\
-    \ link_; // inverse(A_parent[v]) * A_v\n    [[no_unique_address]] Op op_;\n  \
-    \  [[no_unique_address]] Inv inv_;\n    [[no_unique_address]] Eq eq_;\n    int\
-    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
-    \ throw std::invalid_argument(\"negative potential DSU size\");\n        return\
-    \ std::size_t(n);\n    }\n\npublic:\n    PotentialUnionFind(int n, T identity,\
-    \ Op op, Inv inverse, Eq equal = {})\n        : parent_(checked(n), -1), link_(parent_.size(),\
-    \ identity),\n          op_(std::move(op)), inv_(std::move(inverse)), eq_(std::move(equal)),\
-    \ components_(n) {}\n\n    int leader(int v) {\n        const int p = parent_.at(v);\n\
-    \        if (p < 0) return v;\n        const int root = leader(p);\n        link_[v]\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/PotentialUnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PotentialUnionFind.hpp.html\n\
+    #line 4 \"daily/data-structure/PotentialUnionFind.hpp\"\n#include <functional>\n\
+    #line 9 \"daily/data-structure/PotentialUnionFind.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// An accepted constraint impose(u,v,x) means A_u = A_v * x.\ntemplate<class\
+    \ T, class Op, class Inv, class Eq = std::equal_to<T>>\nclass PotentialUnionFind\
+    \ {\n    std::vector<int> parent_;\n    std::vector<T> link_; // inverse(A_parent[v])\
+    \ * A_v\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]] Inv inv_;\n\
+    \    [[no_unique_address]] Eq eq_;\n    int components_;\n\n    static std::size_t\
+    \ checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"negative\
+    \ potential DSU size\");\n        return std::size_t(n);\n    }\n\npublic:\n \
+    \   PotentialUnionFind(int n, T identity, Op op, Inv inverse, Eq equal = {})\n\
+    \        : parent_(checked(n), -1), link_(parent_.size(), identity),\n       \
+    \   op_(std::move(op)), inv_(std::move(inverse)), eq_(std::move(equal)), components_(n)\
+    \ {}\n\n    int leader(int v) {\n        const int p = parent_.at(v);\n      \
+    \  if (p < 0) return v;\n        const int root = leader(p);\n        link_[v]\
     \ = op_(link_[p], link_[v]);\n        return parent_[v] = root;\n    }\n    bool\
     \ same(int u, int v) { return leader(u) == leader(v); }\n    int size(int v) {\
     \ return -parent_[leader(v)]; }\n    int component_count() const noexcept { return\
@@ -251,28 +257,31 @@ data:
     \ > parent_[ru]) {\n            std::swap(ru, rv);\n            shift = inv_(shift);\n\
     \        }\n        parent_[rv] += parent_[ru];\n        parent_[ru] = rv;\n \
     \       link_[ru] = std::move(shift);\n        --components_;\n        return\
-    \ true;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/data-structure/RollbackUnionFind.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass RollbackUnionFind {\n    struct Change { int\
-    \ a, b, size_a, size_b; };\n    std::vector<int> parent_;\n    std::vector<Change>\
-    \ history_;\n    int components_;\n\n    static std::size_t checked(int n) {\n\
-    \        if (n < 0) throw std::invalid_argument(\"negative rollback DSU size\"\
-    );\n        return std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int\
-    \ n) : parent_(checked(n), -1), components_(n) {}\n    int leader(int v) const\
-    \ {\n        while (parent_.at(v) >= 0) v = parent_[v];\n        return v;\n \
-    \   }\n    bool same(int a, int b) const { return leader(a) == leader(b); }\n\
-    \    int size(int v) const { return -parent_[leader(v)]; }\n    int component_count()\
-    \ const noexcept { return components_; }\n\n    bool merge(int a, int b) {\n \
-    \       a = leader(a); b = leader(b);\n        if (a == b) return false;\n   \
-    \     if (parent_[a] > parent_[b]) std::swap(a, b);\n        history_.push_back({a,\
-    \ b, parent_[a], parent_[b]});\n        parent_[a] += parent_[b];\n        parent_[b]\
-    \ = a;\n        --components_;\n        return true;\n    }\n    std::size_t snapshot()\
-    \ const noexcept { return history_.size(); }\n    bool undo() {\n        if (history_.empty())\
-    \ return false;\n        const auto [a, b, pa, pb] = history_.back();\n      \
-    \  history_.pop_back();\n        parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n\
-    \        return true;\n    }\n    void rollback(std::size_t token) {\n       \
-    \ if (token > snapshot()) throw std::out_of_range(\"rollback DSU depth\");\n \
-    \       while (snapshot() > token) undo();\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 6 \"daily/data-structure/SlidingFoldQueue.hpp\"\n\nnamespace eez::daily\
+    \ true;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html\n\
+    #line 7 \"daily/data-structure/RollbackUnionFind.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass RollbackUnionFind {\n    struct Change { int a, b, size_a, size_b;\
+    \ };\n    std::vector<int> parent_;\n    std::vector<Change> history_;\n    int\
+    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
+    \ throw std::invalid_argument(\"negative rollback DSU size\");\n        return\
+    \ std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int n) : parent_(checked(n),\
+    \ -1), components_(n) {}\n    int leader(int v) const {\n        while (parent_.at(v)\
+    \ >= 0) v = parent_[v];\n        return v;\n    }\n    bool same(int a, int b)\
+    \ const { return leader(a) == leader(b); }\n    int size(int v) const { return\
+    \ -parent_[leader(v)]; }\n    int component_count() const noexcept { return components_;\
+    \ }\n\n    bool merge(int a, int b) {\n        a = leader(a); b = leader(b);\n\
+    \        if (a == b) return false;\n        if (parent_[a] > parent_[b]) std::swap(a,\
+    \ b);\n        history_.push_back({a, b, parent_[a], parent_[b]});\n        parent_[a]\
+    \ += parent_[b];\n        parent_[b] = a;\n        --components_;\n        return\
+    \ true;\n    }\n    std::size_t snapshot() const noexcept { return history_.size();\
+    \ }\n    bool undo() {\n        if (history_.empty()) return false;\n        const\
+    \ auto [a, b, pa, pb] = history_.back();\n        history_.pop_back();\n     \
+    \   parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n        return\
+    \ true;\n    }\n    void rollback(std::size_t token) {\n        if (token > snapshot())\
+    \ throw std::out_of_range(\"rollback DSU depth\");\n        while (snapshot()\
+    \ > token) undo();\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SlidingFoldQueue.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/SlidingFoldQueue.hpp.html\n\
+    #line 7 \"daily/data-structure/SlidingFoldQueue.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Queue aggregation in front-to-back order, including noncommutative operations.\n\
     template<class T, class Op>\nclass SlidingFoldQueue {\n    T identity_;\n    [[no_unique_address]]\
     \ Op op_;\n    std::vector<std::pair<T, T>> in_, out_;\n\n    void transfer()\
@@ -292,30 +301,31 @@ data:
     \    T fold() const {\n        if (out_.empty()) return in_.empty() ? identity_\
     \ : in_.back().second;\n        if (in_.empty()) return out_.back().second;\n\
     \        return op_(out_.back().second, in_.back().second);\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 3 \"daily/data-structure/UnionFind.hpp\"\n#include\
-    \ <cstdint>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
-    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
-    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
-    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
-    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
-    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
-    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
-    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
-    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
-    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
-    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
-    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
-    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
-    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
-    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
-    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
-    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
-    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
-    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
-    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
-    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 9 \"tests/daily_standard_structures.cpp\"\
+    \ namespace eez::daily\n#line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #line 4 \"daily/data-structure/UnionFind.hpp\"\n#include <cstdint>\n#line 9 \"\
+    daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
+    \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
+    \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
+    \         x = p;\n        }\n        return x;\n    }\n    bool same(std::int32_t\
+    \ x, std::int32_t y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
+    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
+    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
+    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
+    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
+    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
+    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
+    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
+    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
+    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
+    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
+    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
+    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
+    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
+    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
+    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
+    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
+    namespace eez::daily { using ::UnionFind; }\n#line 9 \"tests/daily_standard_structures.cpp\"\
     \n#include <algorithm>\n#include <array>\n#include <cassert>\n#include <deque>\n\
     #line 14 \"tests/daily_standard_structures.cpp\"\n#include <numeric>\n#include\
     \ <random>\n#include <string>\n\nusing namespace eez::daily;\nstd::mt19937 rng(998244353);\n\
@@ -585,7 +595,7 @@ data:
   isVerificationFile: false
   path: tests/daily_standard_structures.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:18:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_standard_structures.cpp

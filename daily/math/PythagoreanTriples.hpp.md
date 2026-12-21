@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PythagoreanTriples.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <optional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct PythagoreanTriple { std::uint64_t a,b,c; };\nenum class PythagoreanBound\
-    \ { hypotenuse,perimeter };\nenum class PythagoreanMode { primitive,all };\n\n\
-    namespace pythagorean_detail {\nusing U=std::uint64_t;\n\n// Input preserves the\
-    \ Berggren orientation: a odd, b even.\ninline std::optional<PythagoreanTriple>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PythagoreanTriples.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PythagoreanTriples.hpp
+  bundledCode: "#line 2 \"daily/math/PythagoreanTriples.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PythagoreanTriples.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <optional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct PythagoreanTriple { std::uint64_t a,b,c; };\n\
+    enum class PythagoreanBound { hypotenuse,perimeter };\nenum class PythagoreanMode\
+    \ { primitive,all };\n\nnamespace pythagorean_detail {\nusing U=std::uint64_t;\n\
+    \n// Input preserves the Berggren orientation: a odd, b even.\ninline std::optional<PythagoreanTriple>\
     \ child(PythagoreanTriple p,int branch,U limit) {\n    const auto [a,b,c]=p;\n\
     \    const U room=(limit-c)/2;\n    const U x=branch==2?b:a;\n    const U y=branch==0?c-b:branch==1?b:c-a;\n\
     \    const U z=branch==1?c:0;\n    if (x>room||y>room-x||z>room-x-y) return std::nullopt;\n\
@@ -40,15 +42,16 @@ data:
     \ (const auto next=pythagorean_detail::child(p,branch,limit);\n              \
     \  next&&pythagorean_detail::weight(*next,bound,limit))\n                stack.push_back(*next);\n\
     \    }\n    return true;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <optional>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct PythagoreanTriple { std::uint64_t\
-    \ a,b,c; };\nenum class PythagoreanBound { hypotenuse,perimeter };\nenum class\
-    \ PythagoreanMode { primitive,all };\n\nnamespace pythagorean_detail {\nusing\
-    \ U=std::uint64_t;\n\n// Input preserves the Berggren orientation: a odd, b even.\n\
-    inline std::optional<PythagoreanTriple> child(PythagoreanTriple p,int branch,U\
-    \ limit) {\n    const auto [a,b,c]=p;\n    const U room=(limit-c)/2;\n    const\
-    \ U x=branch==2?b:a;\n    const U y=branch==0?c-b:branch==1?b:c-a;\n    const\
-    \ U z=branch==1?c:0;\n    if (x>room||y>room-x||z>room-x-y) return std::nullopt;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PythagoreanTriples.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PythagoreanTriples.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <optional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct PythagoreanTriple { std::uint64_t a,b,c; };\n\
+    enum class PythagoreanBound { hypotenuse,perimeter };\nenum class PythagoreanMode\
+    \ { primitive,all };\n\nnamespace pythagorean_detail {\nusing U=std::uint64_t;\n\
+    \n// Input preserves the Berggren orientation: a odd, b even.\ninline std::optional<PythagoreanTriple>\
+    \ child(PythagoreanTriple p,int branch,U limit) {\n    const auto [a,b,c]=p;\n\
+    \    const U room=(limit-c)/2;\n    const U x=branch==2?b:a;\n    const U y=branch==0?c-b:branch==1?b:c-a;\n\
+    \    const U z=branch==1?c:0;\n    if (x>room||y>room-x||z>room-x-y) return std::nullopt;\n\
     \    const U sum=x+y+z,next_c=c+2*sum;\n    if (branch==0) return PythagoreanTriple{a+2*(c-b),b+2*sum,next_c};\n\
     \    if (branch==1) return PythagoreanTriple{a+2*(b+c),b+2*(a+c),next_c};\n  \
     \  return PythagoreanTriple{a+2*sum,b+2*(c-a),next_c};\n}\n\ninline U weight(PythagoreanTriple\
@@ -74,7 +77,7 @@ data:
   path: daily/math/PythagoreanTriples.hpp
   requiredBy:
   - tests/daily_pythagorean_triples.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/PythagoreanTriples.hpp
@@ -100,8 +103,7 @@ visit は a<=b に整えた PythagoreanTriple を 1 個ずつ受け取る。
 
 ## 計算量
 
-出力件数を \\(T\\)、訪問した Berggren 木の最大深さを \\(H\\) として、
-時間 \\(O(T+1)\\)、補助空間 \\(O(H+1)\\)（コールバック内の処理を除く）。
+列挙する三角形が $T$ 個なら時間 $O(T)$（コールバックを除く）。訪問した Berggren 木の段数を根を1段目として $H$ とすると、補助空間は $O(H)$。1個も列挙しない場合は時間・空間ともに $O(1)$。
 
 原始ピタゴラス数は \\((3,4,5)\\) を根とする Berggren の三分木に一度ずつ現れる。
 三つの変換はいずれも斜辺と周長を増やすため、上限を超える子は部分木ごと省略できる。

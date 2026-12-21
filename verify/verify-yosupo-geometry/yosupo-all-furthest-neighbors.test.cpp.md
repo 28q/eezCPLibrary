@@ -1,19 +1,19 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/all_furthest_neighbors
@@ -21,8 +21,8 @@ data:
     - https://judge.yosupo.jp/problem/all_furthest_neighbors
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/all_furthest_neighbors\"\n\
-    #line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html\n\
+    #line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
     \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
@@ -92,8 +92,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:09:18+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
 layout: document

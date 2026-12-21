@@ -13,24 +13,24 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/OnlineIntervalThresholdIndex.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Dynamic multiset of half-open\
-    \ intervals in [0,n), with no coordinate\n// registration. Removal matches previously\
-    \ inserted endpoints.\nclass OnlineIntervalThresholdIndex {\npublic:\n    using\
-    \ Index=std::uint64_t;\n    using Count=std::uint64_t;\n    struct Stats {\n \
-    \       Index covered=0;\n        Count minimum=0,maximum=0;\n        bool operator==(const\
-    \ Stats&) const=default;\n    };\nprivate:\n    using Id=std::uint32_t;\n    struct\
-    \ Node {\n        Count own=0,min=0,max=0;\n        Index covered=0;\n       \
-    \ Id left=0,right=0;\n    };\n    Index n_;\n    Count size_=0;\n    Id root_=0;\n\
-    \    std::map<std::pair<Index,Index>,Count> active_;\n    std::deque<Node> pool_{Node{}};\n\
-    \    std::vector<Id> free_;\n\n    void check(Index l,Index r) const {\n     \
-    \   if (l>r || r>n_) throw std::out_of_range(\"interval threshold range\");\n\
-    \    }\n    Id take() {\n        if (!free_.empty()) {\n            auto p=free_.back();\n\
-    \            free_.pop_back();\n            pool_[p]=Node{};\n            return\
-    \ p;\n        }\n        if (pool_.size()==std::numeric_limits<Id>::max()) throw\
-    \ std::length_error(\"interval threshold arena\");\n        const auto p=static_cast<Id>(pool_.size());\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalThresholdIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dynamic\
+    \ multiset of half-open intervals in [0,n), with no coordinate\n// registration.\
+    \ Removal matches previously inserted endpoints.\nclass OnlineIntervalThresholdIndex\
+    \ {\npublic:\n    using Index=std::uint64_t;\n    using Count=std::uint64_t;\n\
+    \    struct Stats {\n        Index covered=0;\n        Count minimum=0,maximum=0;\n\
+    \        bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using\
+    \ Id=std::uint32_t;\n    struct Node {\n        Count own=0,min=0,max=0;\n   \
+    \     Index covered=0;\n        Id left=0,right=0;\n    };\n    Index n_;\n  \
+    \  Count size_=0;\n    Id root_=0;\n    std::map<std::pair<Index,Index>,Count>\
+    \ active_;\n    std::deque<Node> pool_{Node{}};\n    std::vector<Id> free_;\n\n\
+    \    void check(Index l,Index r) const {\n        if (l>r || r>n_) throw std::out_of_range(\"\
+    interval threshold range\");\n    }\n    Id take() {\n        if (!free_.empty())\
+    \ {\n            auto p=free_.back();\n            free_.pop_back();\n       \
+    \     pool_[p]=Node{};\n            return p;\n        }\n        if (pool_.size()==std::numeric_limits<Id>::max())\
+    \ throw std::length_error(\"interval threshold arena\");\n        const auto p=static_cast<Id>(pool_.size());\n\
     \        pool_.emplace_back();\n        return p;\n    }\n    Id update(Id p,Index\
     \ a,Index b,Index l,Index r,Count amount,bool add) {\n        if (!p) p=take();\n\
     \        auto& node=pool_[p];\n        if (l<=a && b<=r) {\n            if (add)\
@@ -202,7 +202,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_interval_threshold_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_interval_threshold_index.cpp

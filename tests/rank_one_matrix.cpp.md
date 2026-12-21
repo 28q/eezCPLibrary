@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/RankOneMatrix.hpp
     title: "\u30E9\u30F3\u30AF 1 \u66F4\u65B0\u4ED8\u304D\u884C\u5217\u306E\u968E\u6570\
       \u30FB\u884C\u5217\u5F0F\u30FB\u9023\u7ACB\u65B9\u7A0B\u5F0F"
@@ -12,18 +12,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/RankOneMatrix.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n// Over a commutative field F. The\
-    \ characteristic may be two.\n// Invariants: L A R^T = diag(I_rank, 0), factor\
-    \ = 1 / (det L det R).\ntemplate<class F>\nclass RankOneMatrix {\n    static_assert(!std::is_same_v<F,\
-    \ bool>, \"use an exact field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
-    \    using Matrix = std::vector<Row>;\n\nprivate:\n    int n, r = 0;\n    Matrix\
-    \ L, R;\n    F factor = F(1);\n\n    static int checked(std::size_t z) {\n   \
-    \     if (z > std::size_t(std::numeric_limits<int>::max()))\n            throw\
-    \ std::length_error(\"matrix dimension too large\");\n        return static_cast<int>(z);\n\
-    \    }\n    void check(int i) const {\n        if (i < 0 || i >= n) throw std::out_of_range(\"\
+  bundledCode: "#line 2 \"fast/linear-algebra/RankOneMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Over a commutative field F. The characteristic may be two.\n// Invariants:\
+    \ L A R^T = diag(I_rank, 0), factor = 1 / (det L det R).\ntemplate<class F>\n\
+    class RankOneMatrix {\n    static_assert(!std::is_same_v<F, bool>, \"use an exact\
+    \ field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n    using\
+    \ Matrix = std::vector<Row>;\n\nprivate:\n    int n, r = 0;\n    Matrix L, R;\n\
+    \    F factor = F(1);\n\n    static int checked(std::size_t z) {\n        if (z\
+    \ > std::size_t(std::numeric_limits<int>::max()))\n            throw std::length_error(\"\
+    matrix dimension too large\");\n        return static_cast<int>(z);\n    }\n \
+    \   void check(int i) const {\n        if (i < 0 || i >= n) throw std::out_of_range(\"\
     matrix index\");\n    }\n    void check(const Row& v) const {\n        if (v.size()\
     \ != std::size_t(n)) throw std::invalid_argument(\"matrix dimension mismatch\"\
     );\n    }\n    static void scale(Row& a, F c) {\n        for (auto& v : a) v =\
@@ -202,7 +202,7 @@ data:
   isVerificationFile: false
   path: tests/rank_one_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:57:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rank_one_matrix.cpp

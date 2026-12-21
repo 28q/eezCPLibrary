@@ -20,11 +20,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/optimization/BoundedILP2.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/RadicalGrid.hpp
+  bundledCode: "#line 2 \"fast/geometry/RadicalGrid.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html\n\
+    #line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -102,8 +105,8 @@ data:
     );\n        for (auto h : constraints) if (h.a*x+h.b*y > h.c)\n            throw\
     \ std::logic_error(\"BoundedILP2: invalid witness\");\n        return Solution{static_cast<long\
     \ long>(x), static_cast<long long>(y), x*px+y*py};\n    }\n    return std::nullopt;\n\
-    }\n} // namespace eez::fast::ilp2\n#line 5 \"fast/geometry/RadicalGrid.hpp\"\n\
-    #include <cstdint>\n#include <numeric>\n#line 11 \"fast/geometry/RadicalGrid.hpp\"\
+    }\n} // namespace eez::fast::ilp2\n#line 6 \"fast/geometry/RadicalGrid.hpp\"\n\
+    #include <cstdint>\n#include <numeric>\n#line 12 \"fast/geometry/RadicalGrid.hpp\"\
     \n\nnamespace eez::fast {\n\n// Intersections of radical-affine half-planes on\
     \ a finite integer box.\n// All approximate square roots are integer floors with\
     \ proven error bands.\nclass RadicalGrid {\npublic:\n    using Box = ilp2::Box;\n\
@@ -203,24 +206,26 @@ data:
     \ hi = it->up.eval(x);\n        if (lo > hi) return std::nullopt;\n        return\
     \ std::pair{static_cast<long long>(lo),static_cast<long long>(hi)};\n    }\n};\n\
     } // namespace eez::fast\n"
-  code: "#pragma once\n#include \"../optimization/BoundedILP2.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// Intersections of radical-affine half-planes on a finite integer box.\n\
-    // All approximate square roots are integer floors with proven error bands.\n\
-    class RadicalGrid {\npublic:\n    using Box = ilp2::Box;\n    using Z = ilp2::Integer;\n\
-    \    struct Term { long long a,b,c; std::uint64_t d; }; // (a*x+b*y+c)*sqrt(d)\n\
-    \    enum class Op { LE, LT, EQ, GE, GT };\n    struct Row { std::vector<Term>\
-    \ terms; Op op; };\n    struct Stats { Z count = 0, sum_x = 0, sum_y = 0; };\n\
-    \    struct Form {\n        Box box;\n        Z a,b,c,error;\n        int bits;\n\
-    \        int sign(long long x,long long y) const {\n            if (x < box.xl\
-    \ || x > box.xr || y < box.yl || y > box.yr)\n                throw std::out_of_range(\"\
-    RadicalGrid: point\");\n            Z v = a*x+b*y+c;\n            return int(v\
-    \ > error)-int(v < -error);\n        }\n    };\n\nprivate:\n    using U = std::uint64_t;\n\
-    \    using Line = ilp2::detail::Line;\n    struct Affine {\n        Z a = 0, b\
-    \ = 0, c = 0;\n        Z bound(Box box) const {\n            Z hi = a*(a > 0 ?\
-    \ box.xr : box.xl)+b*(b > 0 ? box.yr : box.yl)+c;\n            Z lo = a*(a > 0\
-    \ ? box.xl : box.xr)+b*(b > 0 ? box.yl : box.yr)+c;\n            return std::max(hi,-lo);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/RadicalGrid.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html\n#include\
+    \ \"../optimization/BoundedILP2.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Intersections\
+    \ of radical-affine half-planes on a finite integer box.\n// All approximate square\
+    \ roots are integer floors with proven error bands.\nclass RadicalGrid {\npublic:\n\
+    \    using Box = ilp2::Box;\n    using Z = ilp2::Integer;\n    struct Term { long\
+    \ long a,b,c; std::uint64_t d; }; // (a*x+b*y+c)*sqrt(d)\n    enum class Op {\
+    \ LE, LT, EQ, GE, GT };\n    struct Row { std::vector<Term> terms; Op op; };\n\
+    \    struct Stats { Z count = 0, sum_x = 0, sum_y = 0; };\n    struct Form {\n\
+    \        Box box;\n        Z a,b,c,error;\n        int bits;\n        int sign(long\
+    \ long x,long long y) const {\n            if (x < box.xl || x > box.xr || y <\
+    \ box.yl || y > box.yr)\n                throw std::out_of_range(\"RadicalGrid:\
+    \ point\");\n            Z v = a*x+b*y+c;\n            return int(v > error)-int(v\
+    \ < -error);\n        }\n    };\n\nprivate:\n    using U = std::uint64_t;\n  \
+    \  using Line = ilp2::detail::Line;\n    struct Affine {\n        Z a = 0, b =\
+    \ 0, c = 0;\n        Z bound(Box box) const {\n            Z hi = a*(a > 0 ? box.xr\
+    \ : box.xl)+b*(b > 0 ? box.yr : box.yl)+c;\n            Z lo = a*(a > 0 ? box.xl\
+    \ : box.xr)+b*(b > 0 ? box.yl : box.yr)+c;\n            return std::max(hi,-lo);\n\
     \        }\n    };\n    struct Radical { Affine f; U d; };\n    struct Strip {\
     \ Z l,r; Line up,neg; };\n    Stats stats_;\n    std::vector<Strip> strips_;\n\
     \n    static U root(U v) {\n        U a = 0;\n        for (U bit = U(1)<<31; bit;\
@@ -312,7 +317,7 @@ data:
   - fast/geometry/RadicalClassifier.hpp
   - tests/radical_classifier.cpp
   - tests/radical_grid.cpp
-  timestamp: '2026-12-16 22:46:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/geometry/RadicalGrid.hpp

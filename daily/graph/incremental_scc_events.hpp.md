@@ -6,21 +6,21 @@ data:
     path: tests/incremental_scc_events.cpp
     title: tests/incremental_scc_events.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
     title: verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/incremental_scc_events.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct IncrementalSccEvent {\n    int prefix, u, v;\n\
-    };\n\nnamespace incremental_scc_detail {\nstruct Arc { int u, v, time; };\n\n\
-    class Solver {\n    std::vector<int> index_;\n    std::vector<IncrementalSccEvent>\
+    - https://28q.github.io/eezCPLibrary/daily/graph/incremental_scc_events.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/incremental_scc_events.hpp
+  bundledCode: "#line 2 \"daily/graph/incremental_scc_events.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/incremental_scc_events.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct IncrementalSccEvent\
+    \ {\n    int prefix, u, v;\n};\n\nnamespace incremental_scc_detail {\nstruct Arc\
+    \ { int u, v, time; };\n\nclass Solver {\n    std::vector<int> index_;\n    std::vector<IncrementalSccEvent>\
     \ events_;\n\n    std::pair<std::vector<Arc>, std::vector<Arc>>\n    split(std::vector<Arc>&\
     \ arcs, int mid, bool leaf) {\n        std::vector<int> label;\n        auto compact\
     \ = [&](int u) {\n            if (index_[u] < 0) {\n                index_[u]\
@@ -83,9 +83,10 @@ data:
     \ vertex count\");\n    if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many edge insertions\");\n    return incremental_scc_detail::Solver(vertices).run(edges);\n\
     }\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct IncrementalSccEvent\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/incremental_scc_events.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/incremental_scc_events.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct IncrementalSccEvent\
     \ {\n    int prefix, u, v;\n};\n\nnamespace incremental_scc_detail {\nstruct Arc\
     \ { int u, v, time; };\n\nclass Solver {\n    std::vector<int> index_;\n    std::vector<IncrementalSccEvent>\
     \ events_;\n\n    std::pair<std::vector<Arc>, std::vector<Arc>>\n    split(std::vector<Arc>&\
@@ -155,8 +156,8 @@ data:
   path: daily/graph/incremental_scc_events.hpp
   requiredBy:
   - tests/incremental_scc_events.cpp
-  timestamp: '2026-12-15 23:02:48+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-incremental-scc.test.cpp
 documentation_of: daily/graph/incremental_scc_events.hpp

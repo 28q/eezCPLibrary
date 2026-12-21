@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModularOrder.hpp
     title: "\u4E57\u6CD5\u4F4D\u6570\u30FB\u539F\u59CB\u6839"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/primitive_root
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/primitive_root
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-primitive-root.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/primitive_root\"\n#line 2\
-    \ \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -72,9 +72,10 @@ data:
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/math/ModularOrder.hpp\"\
-    \n\n#line 5 \"daily/math/ModularOrder.hpp\"\n#include <limits>\n#line 7 \"daily/math/ModularOrder.hpp\"\
-    \n#include <optional>\n#line 9 \"daily/math/ModularOrder.hpp\"\n#include <utility>\n\
-    #line 11 \"daily/math/ModularOrder.hpp\"\n\nnamespace eez::daily {\n\nclass ModularOrder\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModularOrder.hpp.html\n\n#line\
+    \ 6 \"daily/math/ModularOrder.hpp\"\n#include <limits>\n#line 8 \"daily/math/ModularOrder.hpp\"\
+    \n#include <optional>\n#line 10 \"daily/math/ModularOrder.hpp\"\n#include <utility>\n\
+    #line 12 \"daily/math/ModularOrder.hpp\"\n\nnamespace eez::daily {\n\nclass ModularOrder\
     \ {\n    using U = std::uint64_t;\n    U m_ = 1, phi_ = 1;\n    std::vector<U>\
     \ phi_factors_;\n    bool cyclic_ = true;\n\n    static U mul(U a, U b, U m) {\n\
     \        if (!a || b <= std::numeric_limits<U>::max() / a) return a * b % m;\n\
@@ -130,8 +131,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:41:17+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
 layout: document

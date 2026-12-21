@@ -6,29 +6,30 @@ data:
     path: tests/persistent_range_fold.cpp
     title: tests/persistent_range_fold.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/PersistentRangeFold.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Fixed-size persistent\
-    \ lazy segment tree. Apply(action,value,length) acts\n// on an aggregate; Compose(newer,older)\
-    \ represents newer after older.\ntemplate<class T,class Action,class Combine,class\
-    \ Map,class Compose>\nclass PersistentRangeFold {\npublic:\n    using Version=std::size_t;\n\
-    \nprivate:\n    using Tag=std::optional<Action>;\n    struct Node { T value; Tag\
-    \ tag; int left,right; };\n    int n;\n    T id;\n    [[no_unique_address]] Combine\
-    \ combine;\n    [[no_unique_address]] Map map;\n    [[no_unique_address]] Compose\
-    \ compose;\n    std::vector<Node> arena;\n    std::vector<int> roots;\n\n    static\
-    \ int checked_size(std::size_t size) {\n        if(size>std::size_t(std::numeric_limits<int>::max()/2))\n\
-    \            throw std::length_error(\"persistent range too large\");\n      \
-    \  return int(size);\n    }\n    int save(Node node) {\n        if(arena.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRangeFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRangeFold.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentRangeFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRangeFold.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Fixed-size persistent lazy segment tree. Apply(action,value,length)\
+    \ acts\n// on an aggregate; Compose(newer,older) represents newer after older.\n\
+    template<class T,class Action,class Combine,class Map,class Compose>\nclass PersistentRangeFold\
+    \ {\npublic:\n    using Version=std::size_t;\n\nprivate:\n    using Tag=std::optional<Action>;\n\
+    \    struct Node { T value; Tag tag; int left,right; };\n    int n;\n    T id;\n\
+    \    [[no_unique_address]] Combine combine;\n    [[no_unique_address]] Map map;\n\
+    \    [[no_unique_address]] Compose compose;\n    std::vector<Node> arena;\n  \
+    \  std::vector<int> roots;\n\n    static int checked_size(std::size_t size) {\n\
+    \        if(size>std::size_t(std::numeric_limits<int>::max()/2))\n           \
+    \ throw std::length_error(\"persistent range too large\");\n        return int(size);\n\
+    \    }\n    int save(Node node) {\n        if(arena.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"persistent node index overflow\");\n  \
     \      int i=int(arena.size());\n        arena.push_back(std::move(node));\n \
     \       return i;\n    }\n    Version version(int root) {\n        roots.push_back(root);\n\
@@ -77,8 +78,9 @@ data:
     \ fold(Version v,int l,int r) const {\n        check_range(l,r);\n        const\
     \ int root=roots.at(v);\n        return l==r?id:read(root,0,n,l,r,std::nullopt);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRangeFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRangeFold.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Fixed-size persistent lazy segment tree. Apply(action,value,length)\
     \ acts\n// on an aggregate; Compose(newer,older) represents newer after older.\n\
@@ -144,8 +146,8 @@ data:
   path: daily/data-structure/PersistentRangeFold.hpp
   requiredBy:
   - tests/persistent_range_fold.cpp
-  timestamp: '2026-12-16 00:20:46+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/PersistentRangeFold.hpp

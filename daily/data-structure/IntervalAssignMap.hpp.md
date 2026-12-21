@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IntervalAssignMap.hpp\"\n#include <cassert>\n\
-    #include <concepts>\n#include <functional>\n#include <iterator>\n#include <map>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\n// Store only points where the\
-    \ value changes.\ntemplate<std::integral Int, class T, class Equal = std::equal_to<T>>\n\
-    class IntervalAssignMap {\n    T initial_;\n    std::map<Int, T> changes_;\n \
-    \   [[no_unique_address]] Equal equal_;\n\n    T before(typename std::map<Int,\
-    \ T>::const_iterator it) const {\n        return it == changes_.begin() ? initial_\
-    \ : std::prev(it)->second;\n    }\n\npublic:\n    explicit IntervalAssignMap(T\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalAssignMap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalAssignMap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/IntervalAssignMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalAssignMap.hpp.html\n\
+    #include <cassert>\n#include <concepts>\n#include <functional>\n#include <iterator>\n\
+    #include <map>\n#include <utility>\n\nnamespace eez::daily {\n\n// Store only\
+    \ points where the value changes.\ntemplate<std::integral Int, class T, class\
+    \ Equal = std::equal_to<T>>\nclass IntervalAssignMap {\n    T initial_;\n    std::map<Int,\
+    \ T> changes_;\n    [[no_unique_address]] Equal equal_;\n\n    T before(typename\
+    \ std::map<Int, T>::const_iterator it) const {\n        return it == changes_.begin()\
+    \ ? initial_ : std::prev(it)->second;\n    }\n\npublic:\n    explicit IntervalAssignMap(T\
     \ initial, Equal eq = Equal{})\n        : initial_(std::move(initial)), equal_(std::move(eq))\
     \ {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x)); }\n \
     \   const std::map<Int, T>& changes() const { return changes_; }\n\n    void assign(Int\
@@ -28,18 +30,20 @@ data:
     \ = changes_.erase(first, last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
     \ r, right);\n        if (!equal_(left, value)) changes_.emplace_hint(hint, l,\
     \ std::move(value));\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cassert>\n#include <concepts>\n#include <functional>\n\
-    #include <iterator>\n#include <map>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Store only points where the value changes.\ntemplate<std::integral Int,\
-    \ class T, class Equal = std::equal_to<T>>\nclass IntervalAssignMap {\n    T initial_;\n\
-    \    std::map<Int, T> changes_;\n    [[no_unique_address]] Equal equal_;\n\n \
-    \   T before(typename std::map<Int, T>::const_iterator it) const {\n        return\
-    \ it == changes_.begin() ? initial_ : std::prev(it)->second;\n    }\n\npublic:\n\
-    \    explicit IntervalAssignMap(T initial, Equal eq = Equal{})\n        : initial_(std::move(initial)),\
-    \ equal_(std::move(eq)) {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x));\
-    \ }\n    const std::map<Int, T>& changes() const { return changes_; }\n\n    void\
-    \ assign(Int l, Int r, T value) {\n        assert(l <= r);\n        if (l == r)\
-    \ return;\n        auto first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IntervalAssignMap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalAssignMap.hpp.html\n\
+    #include <cassert>\n#include <concepts>\n#include <functional>\n#include <iterator>\n\
+    #include <map>\n#include <utility>\n\nnamespace eez::daily {\n\n// Store only\
+    \ points where the value changes.\ntemplate<std::integral Int, class T, class\
+    \ Equal = std::equal_to<T>>\nclass IntervalAssignMap {\n    T initial_;\n    std::map<Int,\
+    \ T> changes_;\n    [[no_unique_address]] Equal equal_;\n\n    T before(typename\
+    \ std::map<Int, T>::const_iterator it) const {\n        return it == changes_.begin()\
+    \ ? initial_ : std::prev(it)->second;\n    }\n\npublic:\n    explicit IntervalAssignMap(T\
+    \ initial, Equal eq = Equal{})\n        : initial_(std::move(initial)), equal_(std::move(eq))\
+    \ {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x)); }\n \
+    \   const std::map<Int, T>& changes() const { return changes_; }\n\n    void assign(Int\
+    \ l, Int r, T value) {\n        assert(l <= r);\n        if (l == r) return;\n\
+    \        auto first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n\
     \        const T left = before(first), right = before(last);\n        auto hint\
     \ = changes_.erase(first, last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
     \ r, right);\n        if (!equal_(left, value)) changes_.emplace_hint(hint, l,\
@@ -49,7 +53,7 @@ data:
   path: daily/data-structure/IntervalAssignMap.hpp
   requiredBy:
   - tests/daily_interval_majority_mo.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/IntervalAssignMap.hpp
@@ -72,4 +76,4 @@ title: "\u533A\u9593\u4EE3\u5165\u3068\u5024\u306E\u5909\u5316\u70B9"
 
 ## 計算量
 
-変化点数を $M$、更新で除く変化点数を $K$ として、照会 $O(\log(M+1))$、更新 $O(\log(M+1)+K)$、領域 $O(M+1)$（変化点がなくても初期値を保持）。値のコピー・同値判定が定数時間の場合です。
+変化点数を $M$、更新で除く変化点数を $K$ として、照会 $O(\log(M+1))$、更新 $O(\log(M+1)+K)$、領域 $O(M)$（変化点がないときは初期値だけの定数領域）。値のコピー・同値判定が定数時間の場合です。

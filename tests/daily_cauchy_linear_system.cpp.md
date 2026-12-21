@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/CauchyLinearSystem.hpp
     title: "Cauchy \u884C\u5217\u306E\u9023\u7ACB\u65B9\u7A0B\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -18,9 +18,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/CauchyLinearSystem.hpp\"\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Structured square system A[i,j]=1/(x[i]-y[j]),\
+  bundledCode: "#line 2 \"daily/linear-algebra/CauchyLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/CauchyLinearSystem.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Structured square system A[i,j]=1/(x[i]-y[j]),\
     \ over an exact field.\ntemplate<class Field>\nclass CauchyLinearSystem {\n  \
     \  std::vector<Field> x_,y_,left_,right_;\n    Field det_{1};\n\npublic:\n   \
     \ CauchyLinearSystem(std::vector<Field> x,std::vector<Field> y):x_(std::move(x)),y_(std::move(y))\
@@ -54,8 +54,9 @@ data:
     \ (std::size_t i=n;i-->0;) {\n                sum=sum+weighted[i]*(prefix[i]*inv);\n\
     \                inv=inv*delta[i];\n            }\n            out[j]=right_[j]*sum;\n\
     \        }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
+    \ 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
     inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
     \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
@@ -68,9 +69,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -185,7 +186,7 @@ data:
   isVerificationFile: false
   path: tests/daily_cauchy_linear_system.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_cauchy_linear_system.cpp

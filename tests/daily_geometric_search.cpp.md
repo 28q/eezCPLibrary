@@ -8,7 +8,7 @@ data:
     path: daily/geometry/FixedRadiusDisk.hpp
     title: "\u56FA\u5B9A\u534A\u5F84\u306E\u5186\u677F\u306B\u5165\u308B\u70B9\u306E\
       \u6700\u5927\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -22,19 +22,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/CircleIntersection.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <limits>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\nstruct RealPoint { long double x, y; };\nstruct Circle\
-    \ { RealPoint center; long double radius; };\nenum class IntersectionCount { none,\
-    \ one, two, coincident };\nstruct CircleIntersection {\n    IntersectionCount\
-    \ count;\n    std::array<RealPoint, 2> points{};\n};\n\nnamespace circle_intersection_detail\
-    \ {\ninline CircleIntersection chord(RealPoint p, RealPoint normal, long double\
-    \ half, bool tangent) {\n    if (tangent) return {IntersectionCount::one, {p,\
-    \ p}};\n    return {IntersectionCount::two, {{{p.x - half * normal.x, p.y - half\
-    \ * normal.y},\n                                      {p.x + half * normal.x,\
-    \ p.y + half * normal.y}}}};\n}\ninline void validate(Circle c, long double eps)\
-    \ {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps) ||\
-    \ eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
+  bundledCode: "#line 2 \"daily/geometry/FixedRadiusDisk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/FixedRadiusDisk.hpp.html\n\
+    #line 2 \"daily/geometry/CircleIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint { long double\
+    \ x, y; };\nstruct Circle { RealPoint center; long double radius; };\nenum class\
+    \ IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
+    \ {\n    IntersectionCount count;\n    std::array<RealPoint, 2> points{};\n};\n\
+    \nnamespace circle_intersection_detail {\ninline CircleIntersection chord(RealPoint\
+    \ p, RealPoint normal, long double half, bool tangent) {\n    if (tangent) return\
+    \ {IntersectionCount::one, {p, p}};\n    return {IntersectionCount::two, {{{p.x\
+    \ - half * normal.x, p.y - half * normal.y},\n                               \
+    \       {p.x + half * normal.x, p.y + half * normal.y}}}};\n}\ninline void validate(Circle\
+    \ c, long double eps) {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps)\
+    \ || eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
     );\n}\n}\n\ninline constexpr long double circle_intersection_epsilon =\n    64\
     \ * std::numeric_limits<long double>::epsilon();\n\n// Intersection with the infinite\
     \ line through distinct points a and b.\ninline CircleIntersection intersect_circle_line(Circle\
@@ -63,32 +64,33 @@ data:
     \    // Factorization avoids subtracting nearly equal squares close to tangency.\n\
     \    auto half = tangent ? 0 : std::sqrt((outer * (sum + d)) * ((inner / d) *\
     \ ((d + diff) / d))) / 2;\n    return chord(mid, {-v.y, v.x}, half, tangent);\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each\
-    \ coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x,\
-    \ y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
-    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
-    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
-    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
-    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
-    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
-    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
-    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
-    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
-    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
-    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
-    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
-    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
-    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
-    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
-    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
-    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
-    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 6 \"daily/geometry/FixedRadiusDisk.hpp\"\n#include <cstddef>\n#line 8 \"\
-    daily/geometry/FixedRadiusDisk.hpp\"\n#include <numbers>\n#include <optional>\n\
-    #include <span>\n#line 12 \"daily/geometry/FixedRadiusDisk.hpp\"\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct FixedRadiusDisk { RealPoint center; std::size_t\
-    \ covered; };\n\ninline std::optional<FixedRadiusDisk> max_fixed_radius_disk(std::span<const\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
+    \nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct\
+    \ IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
+    \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
+    \ IntPoint b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y)\
+    \ * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint\
+    \ c) {\n    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr\
+    \ bool on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b,\
+    \ p) == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
+    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
+    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
+    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
+    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
+    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
+    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
+    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
+    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
+    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
+    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
+    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
+    \n} // namespace eez::daily\n#line 7 \"daily/geometry/FixedRadiusDisk.hpp\"\n\
+    #include <cstddef>\n#line 9 \"daily/geometry/FixedRadiusDisk.hpp\"\n#include <numbers>\n\
+    #include <optional>\n#include <span>\n#line 13 \"daily/geometry/FixedRadiusDisk.hpp\"\
+    \n#include <vector>\n\nnamespace eez::daily {\n\nstruct FixedRadiusDisk { RealPoint\
+    \ center; std::size_t covered; };\n\ninline std::optional<FixedRadiusDisk> max_fixed_radius_disk(std::span<const\
     \ IntPoint> p,\n                                                           long\
     \ double radius) {\n    if(radius<0 || !std::isfinite(radius))throw std::invalid_argument(\"\
     invalid fixed disk radius\");\n    if(p.empty())return std::nullopt;\n    auto\
@@ -115,14 +117,15 @@ data:
     \            }\n        }\n    }\n    // Recount the reported witness, allowing\
     \ roundoff after translating the center.\n    const auto scale=std::max({1.L,radius,std::abs(best.center.x),std::abs(best.center.y)});\n\
     \    best.covered=0;\n    for(auto q:p)\n        if(std::hypot(q.x-best.center.x,q.y-best.center.y)<=radius+4*eps*scale)++best.covered;\n\
-    \    return best;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/geometry/PointKdTree.hpp\"\
-    \n#include <queue>\n#line 10 \"daily/geometry/PointKdTree.hpp\"\n#include <utility>\n\
-    #line 12 \"daily/geometry/PointKdTree.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ PointKdTree {\n    struct Entry { IntPoint p; std::size_t id; };\n    struct\
-    \ Box {\n        IntPoint lo, hi;\n        bool contains(IntPoint p) const {\n\
-    \            return lo.x<=p.x && p.x<=hi.x && lo.y<=p.y && p.y<=hi.y;\n      \
-    \  }\n        bool overlaps(Box b) const {\n            return lo.x<=b.hi.x &&\
-    \ b.lo.x<=hi.x && lo.y<=b.hi.y && b.lo.y<=hi.y;\n        }\n        std::int64_t\
+    \    return best;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/PointKdTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PointKdTree.hpp.html\n\
+    #line 8 \"daily/geometry/PointKdTree.hpp\"\n#include <queue>\n#line 11 \"daily/geometry/PointKdTree.hpp\"\
+    \n#include <utility>\n#line 13 \"daily/geometry/PointKdTree.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass PointKdTree {\n    struct Entry { IntPoint p; std::size_t\
+    \ id; };\n    struct Box {\n        IntPoint lo, hi;\n        bool contains(IntPoint\
+    \ p) const {\n            return lo.x<=p.x && p.x<=hi.x && lo.y<=p.y && p.y<=hi.y;\n\
+    \        }\n        bool overlaps(Box b) const {\n            return lo.x<=b.hi.x\
+    \ && b.lo.x<=hi.x && lo.y<=b.hi.y && b.lo.y<=hi.y;\n        }\n        std::int64_t\
     \ distance_squared(IntPoint p) const {\n            const auto dx = p.x-std::clamp(p.x,lo.x,hi.x),\
     \ dy = p.y-std::clamp(p.y,lo.y,hi.y);\n            return dx*dx+dy*dy;\n     \
     \   }\n        void extend(Box b) {\n            lo={std::min(lo.x,b.lo.x),std::min(lo.y,b.lo.y)};\n\
@@ -258,7 +261,7 @@ data:
   isVerificationFile: false
   path: tests/daily_geometric_search.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_geometric_search.cpp

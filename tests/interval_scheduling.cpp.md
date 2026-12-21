@@ -17,25 +17,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/data-structure/OnlineIntervalScheduling.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n// Based on \"Exact dynamic\
-    \ interval scheduling with polylogarithmic update time\"\n// (iwiwi/algorithm-proofs,\
-    \ problem 07). See docs/data-structure/OnlineIntervalScheduling.md.\n#include\
-    \ <algorithm>\n#include <cassert>\n#include <iterator>\n#include <limits>\n#include\
-    \ <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast {\n\n// Unweighted half-open intervals. No lookahead or endpoint registration.\n\
-    // Amortized O(log^3 N) per edit, O(1) count. N = number of inserts so far.\n\
-    class OnlineIntervalScheduling {\n    using Key = long long;\n    static constexpr\
-    \ Key bottom = std::numeric_limits<Key>::lowest();\n    static constexpr Key top\
-    \ = std::numeric_limits<Key>::max();\n\n    struct Value {\n        int count;\n\
-    \        Key finish; // zero-count runs stand for the identity\n    };\n\n   \
-    \ // Immutable AVL rope of runs, indexed by inclusive upper endpoint.\n    //\
-    \ A stamp >= the batch start certifies a witness for this batch.\n    struct Run;\n\
-    \    using Map = std::shared_ptr<const Run>;\n    struct Run {\n        Map l,\
-    \ r;\n        Key hi;\n        Value last;\n        int stamp, height;\n     \
-    \   Run(Key h, Value v, int s) : hi(h), last(v), stamp(s), height(1) {}\n    \
-    \    Run(Map a, Map b) : l(std::move(a)), r(std::move(b)), hi(r->hi),\n      \
-    \      last(r->last), stamp(std::max(l->stamp, r->stamp)),\n            height(1\
+  bundledCode: "#line 2 \"fast/data-structure/OnlineIntervalScheduling.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html\n\
+    // Based on \"Exact dynamic interval scheduling with polylogarithmic update time\"\
+    \n// (iwiwi/algorithm-proofs, problem 07). See docs/data-structure/OnlineIntervalScheduling.md.\n\
+    #include <algorithm>\n#include <cassert>\n#include <iterator>\n#include <limits>\n\
+    #include <memory>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast {\n\n// Unweighted half-open intervals. No lookahead or\
+    \ endpoint registration.\n// Amortized O(log^3 N) per edit, O(1) count. N = number\
+    \ of inserts so far.\nclass OnlineIntervalScheduling {\n    using Key = long long;\n\
+    \    static constexpr Key bottom = std::numeric_limits<Key>::lowest();\n    static\
+    \ constexpr Key top = std::numeric_limits<Key>::max();\n\n    struct Value {\n\
+    \        int count;\n        Key finish; // zero-count runs stand for the identity\n\
+    \    };\n\n    // Immutable AVL rope of runs, indexed by inclusive upper endpoint.\n\
+    \    // A stamp >= the batch start certifies a witness for this batch.\n    struct\
+    \ Run;\n    using Map = std::shared_ptr<const Run>;\n    struct Run {\n      \
+    \  Map l, r;\n        Key hi;\n        Value last;\n        int stamp, height;\n\
+    \        Run(Key h, Value v, int s) : hi(h), last(v), stamp(s), height(1) {}\n\
+    \        Run(Map a, Map b) : l(std::move(a)), r(std::move(b)), hi(r->hi),\n  \
+    \          last(r->last), stamp(std::max(l->stamp, r->stamp)),\n            height(1\
     \ + std::max(l->height, r->height)) {}\n    };\n    static Map leaf(Key hi, Value\
     \ v = {0, 0}, int stamp = -1) {\n        return std::make_shared<Run>(hi, v, stamp);\n\
     \    }\n    static Map pair_map(const Map& a, const Map& b) {\n        return\
@@ -197,84 +196,84 @@ data:
     \        remove(*root, bottom, id, s, dirty);\n        update_answer();\n    \
     \    return true;\n    }\n    int count() const { return answer; }\n};\n\n} //\
     \ namespace eez::fast\n#line 2 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\
-    \n#include <numeric>\n#line 9 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\
-    \n\nnamespace eez::fast {\n\n// Record edits in chronological order, then solve\
-    \ all snapshots together.\n// O(Q log^2 Q) total time, O(Q) space. No endpoint\
-    \ compression by the caller.\nclass OfflineIntervalScheduling {\n    struct Job\
-    \ { long long l, r; int first, past; };\n    std::vector<Job> jobs;\n    int edits\
-    \ = 0;\n    static constexpr int live = std::numeric_limits<int>::max();\n\n \
-    \   // Implicit splay storing the projection of the parent's candidate list.\n\
-    \    // A zero sum is also a lazy clear. All nodes die with this one projection.\n\
-    \    struct Bits {\n        struct Node {\n            int child[2]{}, parent\
-    \ = 0, size = 0, sum = 0, bit = 0;\n        };\n        std::vector<Node> t;\n\
-    \        int root = 0;\n        explicit Bits(std::size_t n) {\n            t.reserve(n\
-    \ + 2);\n            t.emplace_back();\n            append(1);\n        }\n  \
-    \      int size() const { return t[root].size; }\n        int ones() const { return\
-    \ t[root].sum; }\n        void pull(int x) {\n            auto& a = t[x];\n  \
-    \          a.size = 1 + t[a.child[0]].size + t[a.child[1]].size;\n           \
-    \ a.sum = a.bit + t[a.child[0]].sum + t[a.child[1]].sum;\n        }\n        void\
-    \ clear(int x) { t[x].bit = t[x].sum = 0; }\n        void push(int x) {\n    \
-    \        if (!t[x].sum) {\n                clear(t[x].child[0]);\n           \
-    \     clear(t[x].child[1]);\n            }\n        }\n        void attach(int\
-    \ x, int d, int y) {\n            t[x].child[d] = y;\n            if (y) t[y].parent\
-    \ = x;\n        }\n        void rotate(int x) {\n            int p = t[x].parent,\
-    \ g = t[p].parent;\n            int d = t[p].child[1] == x;\n            if (g)\
-    \ attach(g, t[g].child[1] == p, x);\n            else t[x].parent = 0;\n     \
-    \       attach(p, d, t[x].child[!d]);\n            attach(x, !d, p);\n       \
-    \     pull(p);\n            pull(x);\n        }\n        // Splay the k-th element\
-    \ (one-based). All spine tags are pushed\n        // on descent, before any rotation\
-    \ can change a subtree.\n        void select(int k) {\n            int x = root;\n\
-    \            for (;;) {\n                push(x);\n                int r = t[t[x].child[0]].size\
-    \ + 1;\n                if (k == r) break;\n                x = t[x].child[k >\
-    \ r];\n                if (k > r) k -= r;\n            }\n            while (int\
-    \ p = t[x].parent) {\n                int g = t[p].parent;\n                if\
-    \ (g) rotate((t[p].child[1] == x) == (t[g].child[1] == p) ? p : x);\n        \
-    \        rotate(x);\n            }\n            root = x;\n        }\n       \
-    \ void append(int bit) {\n            int x = int(t.size());\n            t.emplace_back();\n\
-    \            t[x].bit = bit;\n            attach(x, 0, root);\n            pull(x);\n\
-    \            root = x;\n        }\n        // Project a prefix. If the parent\
-    \ keeps its slots we may only\n        // clear them; a parent merge actually\
-    \ removes them from the list.\n        int prefix(int p, bool drop, bool zero)\
-    \ {\n            if (!p) return 0;\n            select(p);\n            auto&\
-    \ a = t[root];\n            int v = a.bit + t[a.child[0]].sum;\n            if\
-    \ (drop) {\n                root = a.child[1];\n                t[root].parent\
-    \ = 0;\n            } else if (zero) {\n                clear(a.child[0]);\n \
-    \               a.bit = 0;\n                pull(root);\n            }\n     \
-    \       return v;\n        }\n        int shift(int k) {\n            int b =\
-    \ k % size(), v = k / size() * ones();\n            if (!b) return v;\n      \
-    \      select(b);\n            int x = root;\n            root = t[x].child[1];\n\
-    \            t[root].parent = 0;\n            t[x].child[1] = 0;\n           \
-    \ pull(x);\n            v += t[x].sum;\n            select(size());\n        \
-    \    attach(root, 1, x);\n            pull(root);\n            return v;\n   \
-    \     }\n    };\n    static constexpr int merge = -1, rotate = -2;\n    struct\
-    \ Op { int id, p; }; // job id if undecided, otherwise merge/rotate\n    using\
-    \ Program = std::vector<Op>;\n\n    Program project(const Program& parent, int\
-    \ l, int r) const {\n        Bits bits(parent.size());\n        Program out;\n\
-    \        auto spin = [&](int k) {\n            if (!k) return;\n            if\
-    \ (!out.empty() && out.back().id == rotate) out.back().p += k;\n            else\
-    \ out.push_back({rotate, k});\n        };\n        for (auto [id, p] : parent)\
-    \ {\n            if (id == rotate) {\n                spin(bits.shift(p));\n \
-    \               continue;\n            }\n            if (id >= 0) {\n       \
-    \         const auto& j = jobs[id];\n                if (j.past <= l || r <= j.first)\
-    \ {\n                    bits.append(0);\n                    continue;\n    \
-    \            }\n                if (l < j.first || j.past < r) {\n           \
-    \         out.push_back({id, bits.prefix(p, false, false)});\n               \
-    \     bits.append(1);\n                    continue;\n                }\n    \
-    \        }\n            int v = bits.prefix(p, id == merge, true);\n         \
-    \   bits.append(v > 0);\n            if (v == 1) spin(1);\n            if (v >\
-    \ 1) out.push_back({merge, v});\n        }\n        return out;\n    }\n    void\
-    \ divide(int l, int r, const Program& parent, std::vector<int>& ans) const {\n\
-    \        auto ops = project(parent, l, r);\n        if (l + 1 == r) {\n      \
-    \      ans[l] = ops.empty() ? 0 : ops.front().p;\n            return;\n      \
-    \  }\n        int m = l + (r - l) / 2;\n        divide(l, m, ops, ans);\n    \
-    \    divide(m, r, ops, ans);\n    }\n\npublic:\n    int insert(long long l, long\
-    \ long r) {\n        if (l >= r) throw std::invalid_argument(\"expected l < r\"\
-    );\n        jobs.push_back({l, r, edits, live});\n        ++edits;\n        return\
-    \ int(jobs.size()) - 1;\n    }\n    bool erase(int id) {\n        if (id < 0 ||\
-    \ id >= int(jobs.size()) || jobs[id].past != live) return false;\n        jobs[id].past\
-    \ = edits++;\n        return true;\n    }\n    std::vector<int> solve() const\
-    \ {\n        if (!edits) return {};\n        std::vector<int> order(jobs.size());\n\
+    \n// https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html\n\
+    #line 5 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\n#include <numeric>\n\
+    #line 9 \"fast/data-structure/OfflineIntervalScheduling.hpp\"\n\nnamespace eez::fast\
+    \ {\n\n// Record edits in chronological order, then solve all snapshots together.\n\
+    // O(Q log^2 Q) total time, O(Q) space. No endpoint compression by the caller.\n\
+    class OfflineIntervalScheduling {\n    struct Job { long long l, r; int first,\
+    \ past; };\n    std::vector<Job> jobs;\n    int edits = 0;\n    static constexpr\
+    \ int live = std::numeric_limits<int>::max();\n\n    // Implicit splay storing\
+    \ the projection of the parent's candidate list.\n    // A zero sum is also a\
+    \ lazy clear. All nodes die with this one projection.\n    struct Bits {\n   \
+    \     struct Node {\n            int child[2]{}, parent = 0, size = 0, sum = 0,\
+    \ bit = 0;\n        };\n        std::vector<Node> t;\n        int root = 0;\n\
+    \        explicit Bits(std::size_t n) {\n            t.reserve(n + 2);\n     \
+    \       t.emplace_back();\n            append(1);\n        }\n        int size()\
+    \ const { return t[root].size; }\n        int ones() const { return t[root].sum;\
+    \ }\n        void pull(int x) {\n            auto& a = t[x];\n            a.size\
+    \ = 1 + t[a.child[0]].size + t[a.child[1]].size;\n            a.sum = a.bit +\
+    \ t[a.child[0]].sum + t[a.child[1]].sum;\n        }\n        void clear(int x)\
+    \ { t[x].bit = t[x].sum = 0; }\n        void push(int x) {\n            if (!t[x].sum)\
+    \ {\n                clear(t[x].child[0]);\n                clear(t[x].child[1]);\n\
+    \            }\n        }\n        void attach(int x, int d, int y) {\n      \
+    \      t[x].child[d] = y;\n            if (y) t[y].parent = x;\n        }\n  \
+    \      void rotate(int x) {\n            int p = t[x].parent, g = t[p].parent;\n\
+    \            int d = t[p].child[1] == x;\n            if (g) attach(g, t[g].child[1]\
+    \ == p, x);\n            else t[x].parent = 0;\n            attach(p, d, t[x].child[!d]);\n\
+    \            attach(x, !d, p);\n            pull(p);\n            pull(x);\n \
+    \       }\n        // Splay the k-th element (one-based). All spine tags are pushed\n\
+    \        // on descent, before any rotation can change a subtree.\n        void\
+    \ select(int k) {\n            int x = root;\n            for (;;) {\n       \
+    \         push(x);\n                int r = t[t[x].child[0]].size + 1;\n     \
+    \           if (k == r) break;\n                x = t[x].child[k > r];\n     \
+    \           if (k > r) k -= r;\n            }\n            while (int p = t[x].parent)\
+    \ {\n                int g = t[p].parent;\n                if (g) rotate((t[p].child[1]\
+    \ == x) == (t[g].child[1] == p) ? p : x);\n                rotate(x);\n      \
+    \      }\n            root = x;\n        }\n        void append(int bit) {\n \
+    \           int x = int(t.size());\n            t.emplace_back();\n          \
+    \  t[x].bit = bit;\n            attach(x, 0, root);\n            pull(x);\n  \
+    \          root = x;\n        }\n        // Project a prefix. If the parent keeps\
+    \ its slots we may only\n        // clear them; a parent merge actually removes\
+    \ them from the list.\n        int prefix(int p, bool drop, bool zero) {\n   \
+    \         if (!p) return 0;\n            select(p);\n            auto& a = t[root];\n\
+    \            int v = a.bit + t[a.child[0]].sum;\n            if (drop) {\n   \
+    \             root = a.child[1];\n                t[root].parent = 0;\n      \
+    \      } else if (zero) {\n                clear(a.child[0]);\n              \
+    \  a.bit = 0;\n                pull(root);\n            }\n            return\
+    \ v;\n        }\n        int shift(int k) {\n            int b = k % size(), v\
+    \ = k / size() * ones();\n            if (!b) return v;\n            select(b);\n\
+    \            int x = root;\n            root = t[x].child[1];\n            t[root].parent\
+    \ = 0;\n            t[x].child[1] = 0;\n            pull(x);\n            v +=\
+    \ t[x].sum;\n            select(size());\n            attach(root, 1, x);\n  \
+    \          pull(root);\n            return v;\n        }\n    };\n    static constexpr\
+    \ int merge = -1, rotate = -2;\n    struct Op { int id, p; }; // job id if undecided,\
+    \ otherwise merge/rotate\n    using Program = std::vector<Op>;\n\n    Program\
+    \ project(const Program& parent, int l, int r) const {\n        Bits bits(parent.size());\n\
+    \        Program out;\n        auto spin = [&](int k) {\n            if (!k) return;\n\
+    \            if (!out.empty() && out.back().id == rotate) out.back().p += k;\n\
+    \            else out.push_back({rotate, k});\n        };\n        for (auto [id,\
+    \ p] : parent) {\n            if (id == rotate) {\n                spin(bits.shift(p));\n\
+    \                continue;\n            }\n            if (id >= 0) {\n      \
+    \          const auto& j = jobs[id];\n                if (j.past <= l || r <=\
+    \ j.first) {\n                    bits.append(0);\n                    continue;\n\
+    \                }\n                if (l < j.first || j.past < r) {\n       \
+    \             out.push_back({id, bits.prefix(p, false, false)});\n           \
+    \         bits.append(1);\n                    continue;\n                }\n\
+    \            }\n            int v = bits.prefix(p, id == merge, true);\n     \
+    \       bits.append(v > 0);\n            if (v == 1) spin(1);\n            if\
+    \ (v > 1) out.push_back({merge, v});\n        }\n        return out;\n    }\n\
+    \    void divide(int l, int r, const Program& parent, std::vector<int>& ans) const\
+    \ {\n        auto ops = project(parent, l, r);\n        if (l + 1 == r) {\n  \
+    \          ans[l] = ops.empty() ? 0 : ops.front().p;\n            return;\n  \
+    \      }\n        int m = l + (r - l) / 2;\n        divide(l, m, ops, ans);\n\
+    \        divide(m, r, ops, ans);\n    }\n\npublic:\n    int insert(long long l,\
+    \ long long r) {\n        if (l >= r) throw std::invalid_argument(\"expected l\
+    \ < r\");\n        jobs.push_back({l, r, edits, live});\n        ++edits;\n  \
+    \      return int(jobs.size()) - 1;\n    }\n    bool erase(int id) {\n       \
+    \ if (id < 0 || id >= int(jobs.size()) || jobs[id].past != live) return false;\n\
+    \        jobs[id].past = edits++;\n        return true;\n    }\n    std::vector<int>\
+    \ solve() const {\n        if (!edits) return {};\n        std::vector<int> order(jobs.size());\n\
     \        std::iota(order.begin(), order.end(), 0);\n        std::sort(order.begin(),\
     \ order.end(), [&](int a, int b) {\n            return jobs[a].r == jobs[b].r\
     \ ? a < b : jobs[a].r < jobs[b].r;\n        });\n        std::vector<long long>\
@@ -376,7 +375,7 @@ data:
   isVerificationFile: false
   path: tests/interval_scheduling.cpp
   requiredBy: []
-  timestamp: '2026-12-21 14:26:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/interval_scheduling.cpp

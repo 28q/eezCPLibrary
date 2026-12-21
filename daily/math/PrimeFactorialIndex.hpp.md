@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
   _extendedRequiredBy:
@@ -17,20 +17,23 @@ data:
     path: tests/daily_factorial_coprime_and_chain.cpp
     title: tests/daily_factorial_coprime_and_chain.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Given f(0),...,f(n-1) for deg\
-    \ f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class T,class Convolution,class\
-    \ Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const T> y,const\
-    \ T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/PrimeFactorialIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeFactorialIndex.hpp
+  bundledCode: "#line 2 \"daily/math/PrimeFactorialIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFactorialIndex.hpp.html\n\
+    #line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Given\
+    \ f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
+    \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
     \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
     \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
     \        throw std::length_error(\"sample-shift length overflows\");\n    T factorial=one,idx=one;\n\
@@ -54,7 +57,7 @@ data:
     \        else if(i<sum.size())values[j]=sum[i]*product;\n        if(j+1<m){\n\
     \            if(terms[j]==zero)--zeros;\n            else product=product*reciprocal[j];\n\
     \            enter(i+1);\n        }\n    }\n    return values;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 7\
     \ \"daily/math/Factor64.hpp\"\n#include <cstdint>\n#include <numeric>\n#line 11\
     \ \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily {\n\nnamespace factor64_detail\
@@ -106,27 +109,27 @@ data:
     \ j = 0; j < old; ++j) {\n                const auto d = result[j] * power; //\
     \ A divisor of n.\n                result.push_back(d);\n            }\n     \
     \   }\n    }\n    std::sort(result.begin(), result.end());\n    return result;\n\
-    }\n} // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\n\n#line\
-    \ 6 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline constexpr\
-    \ std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n    if (!k) throw\
-    \ std::invalid_argument(\"zero root exponent\");\n    if (k == 1 || x <= 1) return\
-    \ x;\n    const unsigned bits = std::bit_width(x);\n    if (k >= bits) return\
-    \ 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t p = 1;\n\
-    \        for (unsigned j = 0; j < k; ++j) {\n            if (p > x / a) return\
-    \ false;\n            p *= a;\n        }\n        return true;\n    };\n    std::uint64_t\
-    \ lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n    while (hi - lo >\
-    \ 1) {\n        const auto m = lo + (hi - lo) / 2;\n        (fits(m) ? lo : hi)\
-    \ = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n#line 10 \"daily/math/PrimeFactorialIndex.hpp\"\
-    \n\nnamespace eez::daily {\n\n// The convolution callback multiplies coefficient\
-    \ vectors over F, of characteristic p.\ntemplate<class F>\nclass PrimeFactorialIndex\
-    \ {\n    using U=std::uint32_t;\n    U p_,limit_,block_=1;\n    std::vector<F>\
-    \ prefix_;\n\n    static F inverse(F x) {\n        if constexpr(requires { x.inv();\
-    \ }) return x.inv();\n        else return F{1}/x;\n    }\n\npublic:\n    template<class\
-    \ Convolution>\n    PrimeFactorialIndex(U prime,U max_n,Convolution multiply)\
-    \ : p_(prime),limit_(max_n) {\n        if(!is_prime_64(p_) || max_n>=p_ || !(F(p_)==F{0})\
-    \ || F{0}==F{1})\n            throw std::invalid_argument(\"factorial needs prime\
-    \ field and max_n below characteristic\");\n        if(!max_n) { prefix_={F{1}};return;\
-    \ }\n        block_=static_cast<U>(std::bit_ceil(integer_kth_root(max_n,2)));\n\
+    }\n} // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#line 7 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \ constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n  \
+    \  if (!k) throw std::invalid_argument(\"zero root exponent\");\n    if (k ==\
+    \ 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n    if\
+    \ (k >= bits) return 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t\
+    \ p = 1;\n        for (unsigned j = 0; j < k; ++j) {\n            if (p > x /\
+    \ a) return false;\n            p *= a;\n        }\n        return true;\n   \
+    \ };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n\
+    \    while (hi - lo > 1) {\n        const auto m = lo + (hi - lo) / 2;\n     \
+    \   (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n\
+    #line 11 \"daily/math/PrimeFactorialIndex.hpp\"\n\nnamespace eez::daily {\n\n\
+    // The convolution callback multiplies coefficient vectors over F, of characteristic\
+    \ p.\ntemplate<class F>\nclass PrimeFactorialIndex {\n    using U=std::uint32_t;\n\
+    \    U p_,limit_,block_=1;\n    std::vector<F> prefix_;\n\n    static F inverse(F\
+    \ x) {\n        if constexpr(requires { x.inv(); }) return x.inv();\n        else\
+    \ return F{1}/x;\n    }\n\npublic:\n    template<class Convolution>\n    PrimeFactorialIndex(U\
+    \ prime,U max_n,Convolution multiply) : p_(prime),limit_(max_n) {\n        if(!is_prime_64(p_)\
+    \ || max_n>=p_ || !(F(p_)==F{0}) || F{0}==F{1})\n            throw std::invalid_argument(\"\
+    factorial needs prime field and max_n below characteristic\");\n        if(!max_n)\
+    \ { prefix_={F{1}};return; }\n        block_=static_cast<U>(std::bit_ceil(integer_kth_root(max_n,2)));\n\
     \        const auto chunks=max_n/block_;\n        std::vector<F> samples{F{1},F(std::uint64_t(block_)+1)};\n\
     \        const auto inv_block=inverse(F(block_));\n        const auto shift=[&](F\
     \ start,std::size_t length) {\n            return consecutive_sample_shift<F>(samples,start,length,F{0},F{1},multiply,inverse);\n\
@@ -141,16 +144,18 @@ data:
     factorial beyond indexed limit\");\n        const auto chunks=n/block_;\n    \
     \    auto answer=prefix_[chunks];\n        for(auto j=chunks*block_+1;j<=n;++j)\
     \ answer=answer*F(j);\n        return answer;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../fps/ConsecutiveSampleShift.hpp\"\n#include \"\
-    Factor64.hpp\"\n#include \"IntegerKthRoot.hpp\"\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// The convolution callback multiplies coefficient vectors over F, of characteristic\
-    \ p.\ntemplate<class F>\nclass PrimeFactorialIndex {\n    using U=std::uint32_t;\n\
-    \    U p_,limit_,block_=1;\n    std::vector<F> prefix_;\n\n    static F inverse(F\
-    \ x) {\n        if constexpr(requires { x.inv(); }) return x.inv();\n        else\
-    \ return F{1}/x;\n    }\n\npublic:\n    template<class Convolution>\n    PrimeFactorialIndex(U\
-    \ prime,U max_n,Convolution multiply) : p_(prime),limit_(max_n) {\n        if(!is_prime_64(p_)\
-    \ || max_n>=p_ || !(F(p_)==F{0}) || F{0}==F{1})\n            throw std::invalid_argument(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeFactorialIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PrimeFactorialIndex.hpp.html\n\
+    #include \"../fps/ConsecutiveSampleShift.hpp\"\n#include \"Factor64.hpp\"\n#include\
+    \ \"IntegerKthRoot.hpp\"\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// The convolution\
+    \ callback multiplies coefficient vectors over F, of characteristic p.\ntemplate<class\
+    \ F>\nclass PrimeFactorialIndex {\n    using U=std::uint32_t;\n    U p_,limit_,block_=1;\n\
+    \    std::vector<F> prefix_;\n\n    static F inverse(F x) {\n        if constexpr(requires\
+    \ { x.inv(); }) return x.inv();\n        else return F{1}/x;\n    }\n\npublic:\n\
+    \    template<class Convolution>\n    PrimeFactorialIndex(U prime,U max_n,Convolution\
+    \ multiply) : p_(prime),limit_(max_n) {\n        if(!is_prime_64(p_) || max_n>=p_\
+    \ || !(F(p_)==F{0}) || F{0}==F{1})\n            throw std::invalid_argument(\"\
     factorial needs prime field and max_n below characteristic\");\n        if(!max_n)\
     \ { prefix_={F{1}};return; }\n        block_=static_cast<U>(std::bit_ceil(integer_kth_root(max_n,2)));\n\
     \        const auto chunks=max_n/block_;\n        std::vector<F> samples{F{1},F(std::uint64_t(block_)+1)};\n\
@@ -175,8 +180,8 @@ data:
   path: daily/math/PrimeFactorialIndex.hpp
   requiredBy:
   - tests/daily_factorial_coprime_and_chain.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
 documentation_of: daily/math/PrimeFactorialIndex.hpp

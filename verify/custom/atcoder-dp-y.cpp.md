@@ -5,14 +5,14 @@ data:
     path: daily/dp/SparseObstaclePaths.hpp
     title: "\u758E\u306A\u901A\u884C\u7981\u6B62\u70B9\u3092\u907F\u3051\u308B\u683C\
       \u5B50\u7D4C\u8DEF\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
   _extendedRequiredBy: []
@@ -24,15 +24,15 @@ data:
     links:
     - https://atcoder.jp/contests/dp/tasks/dp_y
   bundledCode: "#line 1 \"verify/custom/atcoder-dp-y.cpp\"\n// Local adapter for https://atcoder.jp/contests/dp/tasks/dp_y\n\
-    #line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Count up/right paths from (0,0)\
-    \ to goal with some lattice vertices forbidden.\ntemplate<class Count, class Choose>\n\
-    Count sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t> goal,\n   \
-    \     std::vector<std::pair<std::uint64_t,std::uint64_t>> blocked, Choose choose)\
-    \ {\n    using Point = std::pair<std::uint64_t,std::uint64_t>;\n    const auto\
-    \ [x,y] = goal;\n    if (x > std::numeric_limits<std::uint64_t>::max() - y)\n\
-    \        throw std::overflow_error(\"path length\");\n    blocked.erase(std::remove_if(blocked.begin(),blocked.end(),[&](Point\
+    #line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SparseObstaclePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Count up/right paths from (0,0) to goal with some lattice vertices forbidden.\n\
+    template<class Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
+    \ goal,\n        std::vector<std::pair<std::uint64_t,std::uint64_t>> blocked,\
+    \ Choose choose) {\n    using Point = std::pair<std::uint64_t,std::uint64_t>;\n\
+    \    const auto [x,y] = goal;\n    if (x > std::numeric_limits<std::uint64_t>::max()\
+    \ - y)\n        throw std::overflow_error(\"path length\");\n    blocked.erase(std::remove_if(blocked.begin(),blocked.end(),[&](Point\
     \ p) {\n        return p.first > x || p.second > y;\n    }),blocked.end());\n\
     \    std::sort(blocked.begin(),blocked.end());\n    blocked.erase(std::unique(blocked.begin(),blocked.end()),blocked.end());\n\
     \    if (!blocked.empty() && (blocked.front() == Point{} || blocked.back() ==\
@@ -43,11 +43,13 @@ data:
     \    dp[i]=paths(Point{},blocked[i]);\n        for (std::size_t j=0;j<i;++j)\n\
     \            if (blocked[j].second <= blocked[i].second)\n                dp[i]-=dp[j]*paths(blocked[j],blocked[i]);\n\
     \    }\n    return dp.back();\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -56,9 +58,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -87,7 +89,8 @@ data:
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
     \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/PrimeCombinatorics.hpp\"\
-    \n\n#include <cassert>\n#line 8 \"daily/math/PrimeCombinatorics.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html\n\
+    \n#include <cassert>\n#line 9 \"daily/math/PrimeCombinatorics.hpp\"\n\nnamespace\
     \ eez::daily {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n \
     \   using W = std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n \
     \       if (p < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p\
@@ -138,7 +141,7 @@ data:
   isVerificationFile: false
   path: verify/custom/atcoder-dp-y.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/atcoder-dp-y.cpp

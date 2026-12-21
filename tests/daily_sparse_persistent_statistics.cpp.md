@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -9,7 +9,7 @@ data:
     path: daily/data-structure/HeavyHitters.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u983B\u51FA\u5019\u88DC\u3068\u983B\u5EA6\u306E\
       \u4E0A\u4E0B\u754C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentUnionFind.hpp
     title: "\u5B8C\u5168\u6C38\u7D9A Union-Find\uFF08\u5206\u5C90\u3067\u304D\u308B\
       \u9023\u7D50\u6027\uFF09"
@@ -20,7 +20,7 @@ data:
     path: daily/data-structure/RectangleSparseTable.hpp
     title: "\u9759\u7684\u306A\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u5024\u30FB\u51AA\
       \u7B49\u96C6\u7D04"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -35,22 +35,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/HeavyHitters.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Weighted Misra\u2013Gries sketch with deterministic\
-    \ additive error bounds.\ntemplate<class Key, class Less = std::less<Key>>\nclass\
-    \ HeavyHitters {\n    using U = std::uint64_t;\n    std::size_t k_;\n    std::map<Key,\
-    \ U, Less> counters_;\n    U mass_ = 0, error_ = 0;\n\n    void insert(const Key&\
-    \ key, U weight) {\n        if (!weight) return;\n        auto hit = counters_.find(key);\n\
-    \        if (hit != counters_.end()) { hit->second += weight; return; }\n    \
-    \    if (counters_.size() == k_) {\n            U cut = weight;\n            for\
-    \ (const auto& [_, v] : counters_) cut = std::min(cut, v);\n            for (auto\
-    \ i = counters_.begin(); i != counters_.end();) {\n                i->second -=\
-    \ cut;\n                if (!i->second) i = counters_.erase(i);\n            \
-    \    else ++i;\n            }\n            error_ += cut;\n            weight\
-    \ -= cut;\n        }\n        if (weight) counters_.emplace(key, weight);\n  \
-    \  }\n    void check_mass(U b) const {\n        if (b > std::numeric_limits<U>::max()\
+  bundledCode: "#line 2 \"daily/data-structure/HeavyHitters.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/HeavyHitters.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Weighted Misra\u2013Gries sketch\
+    \ with deterministic additive error bounds.\ntemplate<class Key, class Less =\
+    \ std::less<Key>>\nclass HeavyHitters {\n    using U = std::uint64_t;\n    std::size_t\
+    \ k_;\n    std::map<Key, U, Less> counters_;\n    U mass_ = 0, error_ = 0;\n\n\
+    \    void insert(const Key& key, U weight) {\n        if (!weight) return;\n \
+    \       auto hit = counters_.find(key);\n        if (hit != counters_.end()) {\
+    \ hit->second += weight; return; }\n        if (counters_.size() == k_) {\n  \
+    \          U cut = weight;\n            for (const auto& [_, v] : counters_) cut\
+    \ = std::min(cut, v);\n            for (auto i = counters_.begin(); i != counters_.end();)\
+    \ {\n                i->second -= cut;\n                if (!i->second) i = counters_.erase(i);\n\
+    \                else ++i;\n            }\n            error_ += cut;\n      \
+    \      weight -= cut;\n        }\n        if (weight) counters_.emplace(key, weight);\n\
+    \    }\n    void check_mass(U b) const {\n        if (b > std::numeric_limits<U>::max()\
     \ - mass_) throw std::overflow_error(\"HeavyHitters total weight\");\n    }\n\n\
     public:\n    struct Bounds { U lower, upper; };\n    explicit HeavyHitters(std::size_t\
     \ counters, Less less = {})\n        : k_(counters), counters_(std::move(less))\
@@ -69,24 +69,26 @@ data:
     \ == &b) {\n            auto copy = b;\n            merge(copy);\n           \
     \ return;\n        }\n        error_ += b.error_;\n        for (const auto& [x,\
     \ v] : b.counters_) insert(x, v);\n        mass_ += b.mass_;\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 8 \"daily/data-structure/PersistentUnionFind.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass PersistentUnionFind {\n    using Index = std::uint32_t;\n\
-    \    struct Node { Index child[2]{}; int value = -1; };\n    std::vector<Node>\
-    \ nodes_{Node{}};\n    std::vector<Index> roots_{0};\n    int n_;\n\n    void\
-    \ vertex(int x) const {\n        if (x < 0 || x >= n_) throw std::out_of_range(\"\
-    PersistentUnionFind vertex\");\n    }\n    int read(Index p, int x) const {\n\
-    \        int l = 0, r = n_;\n        while (p && r - l > 1) {\n            int\
-    \ m = l + (r - l) / 2;\n            if (x < m) { p = nodes_[p].child[0]; r = m;\
-    \ }\n            else { p = nodes_[p].child[1]; l = m; }\n        }\n        return\
-    \ nodes_[p].value;\n    }\n    Index write(Index p, int l, int r, int x, int value)\
-    \ {\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n        \
-    \    throw std::length_error(\"PersistentUnionFind node index\");\n        Node\
-    \ next = nodes_[p];\n        if (r - l == 1) next.value = value;\n        else\
-    \ {\n            int m = l + (r - l) / 2;\n            if (x < m) next.child[0]\
-    \ = write(next.child[0], l, m, x, value);\n            else next.child[1] = write(next.child[1],\
-    \ m, r, x, value);\n        }\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n\
-    \            throw std::length_error(\"PersistentUnionFind node index\");\n  \
-    \      nodes_.push_back(next);\n        return static_cast<Index>(nodes_.size()\
+    \ namespace eez::daily\n#line 2 \"daily/data-structure/PersistentUnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentUnionFind.hpp.html\n\
+    #line 9 \"daily/data-structure/PersistentUnionFind.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass PersistentUnionFind {\n    using Index = std::uint32_t;\n    struct\
+    \ Node { Index child[2]{}; int value = -1; };\n    std::vector<Node> nodes_{Node{}};\n\
+    \    std::vector<Index> roots_{0};\n    int n_;\n\n    void vertex(int x) const\
+    \ {\n        if (x < 0 || x >= n_) throw std::out_of_range(\"PersistentUnionFind\
+    \ vertex\");\n    }\n    int read(Index p, int x) const {\n        int l = 0,\
+    \ r = n_;\n        while (p && r - l > 1) {\n            int m = l + (r - l) /\
+    \ 2;\n            if (x < m) { p = nodes_[p].child[0]; r = m; }\n            else\
+    \ { p = nodes_[p].child[1]; l = m; }\n        }\n        return nodes_[p].value;\n\
+    \    }\n    Index write(Index p, int l, int r, int x, int value) {\n        if\
+    \ (nodes_.size() > std::numeric_limits<Index>::max())\n            throw std::length_error(\"\
+    PersistentUnionFind node index\");\n        Node next = nodes_[p];\n        if\
+    \ (r - l == 1) next.value = value;\n        else {\n            int m = l + (r\
+    \ - l) / 2;\n            if (x < m) next.child[0] = write(next.child[0], l, m,\
+    \ x, value);\n            else next.child[1] = write(next.child[1], m, r, x, value);\n\
+    \        }\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n \
+    \           throw std::length_error(\"PersistentUnionFind node index\");\n   \
+    \     nodes_.push_back(next);\n        return static_cast<Index>(nodes_.size()\
     \ - 1);\n    }\n    int root_in(Index p, int x) const {\n        int a;\n    \
     \    while ((a = read(p, x)) >= 0) x = a;\n        return x;\n    }\n\npublic:\n\
     \    using Version = std::size_t;\n    explicit PersistentUnionFind(int n) : n_(n)\
@@ -102,8 +104,10 @@ data:
     \      int sx = read(p, x), sy = read(p, y);\n            if (sx > sy) std::swap(x,\
     \ y);\n            p = write(p, 0, n_, x, sx + sy);\n            p = write(p,\
     \ 0, n_, y, x);\n        }\n        roots_.push_back(p);\n        return roots_.size()\
-    \ - 1;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \ - 1;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RangeAddGcd.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeAddGcd.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -150,7 +154,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 8 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace\
+    \ 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace\
     \ segment_tree_detail {\ninline std::size_t leaves(std::size_t n) {\n    constexpr\
     \ auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max() / 2);\n\
     \    if (n > limit) throw std::length_error(\"segment tree size\");\n    return\
@@ -194,8 +199,8 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 7 \"daily/data-structure/RangeAddGcd.hpp\"\n\
-    #include <numeric>\n#line 10 \"daily/data-structure/RangeAddGcd.hpp\"\n\nnamespace\
+    } // namespace eez::daily\n#line 8 \"daily/data-structure/RangeAddGcd.hpp\"\n\
+    #include <numeric>\n#line 11 \"daily/data-structure/RangeAddGcd.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// Updated array elements (not their differences) must stay\
     \ in signed 64-bit range.\nclass RangeAddGcd {\n    using S = std::size_t;\n \
     \   using V = std::int64_t;\n    using U = std::uint64_t;\n    struct Gcd { U\
@@ -222,18 +227,20 @@ data:
     \ + 1)));\n    }\n    U gcd(S l, S r) const {\n        if (l > r || r > size())\
     \ throw std::out_of_range(\"RangeAddGcd range\");\n        return l == r ? U(0)\
     \ : std::gcd(magnitude(get(l)), magnitudes_.fold(l + 1, r));\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 4 \"daily/data-structure/RectangleSparseTable.hpp\"\
-    \n#include <optional>\n#line 8 \"daily/data-structure/RectangleSparseTable.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Op is associative, commutative and idempotent.\n\
-    template<class T, class Op>\nclass RectangleSparseTable {\n    using S = std::size_t;\n\
-    \    struct Layer {\n        S width = 0;\n        std::vector<T> values;\n  \
-    \      T at(S y, S x) const { return values[y * width + x]; }\n    };\n    S h_,\
-    \ w_, logs_w_;\n    [[no_unique_address]] Op op_;\n    std::vector<Layer> layers_;\n\
-    \    const Layer& layer(S a, S b) const { return layers_[a * logs_w_ + b]; }\n\
-    \npublic:\n    explicit RectangleSparseTable(const std::vector<std::vector<T>>&\
-    \ grid, Op op)\n        : h_(grid.size()), w_(h_ ? grid.front().size() : 0),\n\
-    \          logs_w_(std::bit_width(w_)), op_(std::move(op)) {\n        for (const\
-    \ auto& row : grid)\n            if (row.size() != w_) throw std::invalid_argument(\"\
+    \ namespace eez::daily\n#line 2 \"daily/data-structure/RectangleSparseTable.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RectangleSparseTable.hpp.html\n\
+    #line 5 \"daily/data-structure/RectangleSparseTable.hpp\"\n#include <optional>\n\
+    #line 9 \"daily/data-structure/RectangleSparseTable.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Op is associative, commutative and idempotent.\ntemplate<class T, class\
+    \ Op>\nclass RectangleSparseTable {\n    using S = std::size_t;\n    struct Layer\
+    \ {\n        S width = 0;\n        std::vector<T> values;\n        T at(S y, S\
+    \ x) const { return values[y * width + x]; }\n    };\n    S h_, w_, logs_w_;\n\
+    \    [[no_unique_address]] Op op_;\n    std::vector<Layer> layers_;\n    const\
+    \ Layer& layer(S a, S b) const { return layers_[a * logs_w_ + b]; }\n\npublic:\n\
+    \    explicit RectangleSparseTable(const std::vector<std::vector<T>>& grid, Op\
+    \ op)\n        : h_(grid.size()), w_(h_ ? grid.front().size() : 0),\n        \
+    \  logs_w_(std::bit_width(w_)), op_(std::move(op)) {\n        for (const auto&\
+    \ row : grid)\n            if (row.size() != w_) throw std::invalid_argument(\"\
     RectangleSparseTable ragged grid\");\n        if (!w_) return;\n        const\
     \ S logs_h = std::bit_width(h_);\n        layers_.resize(logs_h * logs_w_);\n\
     \        for (S a = 0; a < logs_h; ++a) for (S b = 0; b < logs_w_; ++b) {\n  \
@@ -254,46 +261,48 @@ data:
     \        S a = std::bit_width(y1 - y0) - 1, b = std::bit_width(x1 - x0) - 1;\n\
     \        const auto& s = layer(a, b);\n        const S y = y1 - (S(1) << a), x\
     \ = x1 - (S(1) << b);\n        return op_(op_(s.at(y0, x0), s.at(y0, x)), op_(s.at(y,\
-    \ x0), s.at(y, x)));\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/data-structure/SparseSegmentTree.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T, class Op>\nclass SparseSegmentTree\
-    \ {\n    using S = std::size_t;\n    using X = std::int64_t;\n    struct Node\
-    \ { T value; S left = 0, right = 0; };\n    static constexpr X lo = std::numeric_limits<X>::min(),\
-    \ hi = std::numeric_limits<X>::max();\n    [[no_unique_address]] Op op_;\n   \
-    \ std::vector<Node> nodes_;\n    std::vector<S> free_;\n    S root_ = 0, live_\
-    \ = 0;\n\n    S make(T value) {\n        ++live_;\n        if (free_.empty())\
-    \ {\n            nodes_.push_back({std::move(value)});\n            return nodes_.size()\
-    \ - 1;\n        }\n        S p = free_.back();\n        free_.pop_back();\n  \
-    \      nodes_[p] = Node{std::move(value)};\n        return p;\n    }\n    void\
-    \ drop(S p) {\n        free_.push_back(p);\n        nodes_[p] = Node{nodes_[0].value};\n\
-    \        --live_;\n    }\n    S update(S p, X l, X r, X x, const T* value) {\n\
-    \        if (!p && !value) return 0;\n        if (l == r) {\n            if (value)\
-    \ {\n                if (!p) return make(*value);\n                nodes_[p].value\
-    \ = *value;\n                return p;\n            }\n            drop(p);\n\
-    \            return 0;\n        }\n        S a = nodes_[p].left, b = nodes_[p].right;\n\
-    \        const X m = std::midpoint(l, r);\n        if (x <= m) a = update(a, l,\
-    \ m, x, value);\n        else b = update(b, m + 1, r, x, value);\n        if (!a\
-    \ && !b) { if (p) drop(p); return 0; }\n        T total = op_(nodes_[a].value,\
-    \ nodes_[b].value);\n        if (!p) p = make(std::move(total));\n        else\
-    \ nodes_[p].value = std::move(total);\n        nodes_[p].left = a; nodes_[p].right\
-    \ = b;\n        return p;\n    }\n    T query(S p, X l, X r, X a, X b) const {\n\
-    \        if (!p || r < a || b < l) return nodes_[0].value;\n        if (a <= l\
-    \ && r <= b) return nodes_[p].value;\n        const X m = std::midpoint(l, r);\n\
-    \        return op_(query(nodes_[p].left, l, m, a, b), query(nodes_[p].right,\
-    \ m + 1, r, a, b));\n    }\n\npublic:\n    explicit SparseSegmentTree(T identity,\
-    \ Op op) : op_(std::move(op)), nodes_{{std::move(identity)}} {}\n    void set(X\
-    \ x, const T& value) { root_ = update(root_, lo, hi, x, &value); }\n    void erase(X\
-    \ x) { root_ = update(root_, lo, hi, x, nullptr); }\n    T get(X x) const { return\
-    \ fold_closed(x, x); }\n    T fold_closed(X a, X b) const {\n        if (a > b)\
-    \ throw std::out_of_range(\"SparseSegmentTree closed range\");\n        return\
-    \ query(root_, lo, hi, a, b);\n    }\n    T fold(X a, X b) const {\n        if\
-    \ (a > b) throw std::out_of_range(\"SparseSegmentTree range\");\n        if (a\
-    \ == b) return nodes_[0].value;\n        return fold_closed(a, b - 1);\n    }\n\
-    \    T all_fold() const { return nodes_[root_].value; }\n    S live_nodes() const\
-    \ { return live_; }\n};\n\n} // namespace eez::daily\n#line 7 \"tests/daily_sparse_persistent_statistics.cpp\"\
-    \n#include <cassert>\n#line 11 \"tests/daily_sparse_persistent_statistics.cpp\"\
-    \n#include <random>\n#include <string>\n#line 14 \"tests/daily_sparse_persistent_statistics.cpp\"\
-    \n\nusing namespace eez::daily;\nusing X = std::int64_t;\nusing U = std::uint64_t;\n\
-    constexpr auto lo = std::numeric_limits<X>::min(), hi = std::numeric_limits<X>::max();\n\
+    \ x0), s.at(y, x)));\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SparseSegmentTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseSegmentTree.hpp.html\n\
+    #line 10 \"daily/data-structure/SparseSegmentTree.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Op>\nclass SparseSegmentTree {\n    using S = std::size_t;\n\
+    \    using X = std::int64_t;\n    struct Node { T value; S left = 0, right = 0;\
+    \ };\n    static constexpr X lo = std::numeric_limits<X>::min(), hi = std::numeric_limits<X>::max();\n\
+    \    [[no_unique_address]] Op op_;\n    std::vector<Node> nodes_;\n    std::vector<S>\
+    \ free_;\n    S root_ = 0, live_ = 0;\n\n    S make(T value) {\n        ++live_;\n\
+    \        if (free_.empty()) {\n            nodes_.push_back({std::move(value)});\n\
+    \            return nodes_.size() - 1;\n        }\n        S p = free_.back();\n\
+    \        free_.pop_back();\n        nodes_[p] = Node{std::move(value)};\n    \
+    \    return p;\n    }\n    void drop(S p) {\n        free_.push_back(p);\n   \
+    \     nodes_[p] = Node{nodes_[0].value};\n        --live_;\n    }\n    S update(S\
+    \ p, X l, X r, X x, const T* value) {\n        if (!p && !value) return 0;\n \
+    \       if (l == r) {\n            if (value) {\n                if (!p) return\
+    \ make(*value);\n                nodes_[p].value = *value;\n                return\
+    \ p;\n            }\n            drop(p);\n            return 0;\n        }\n\
+    \        S a = nodes_[p].left, b = nodes_[p].right;\n        const X m = std::midpoint(l,\
+    \ r);\n        if (x <= m) a = update(a, l, m, x, value);\n        else b = update(b,\
+    \ m + 1, r, x, value);\n        if (!a && !b) { if (p) drop(p); return 0; }\n\
+    \        T total = op_(nodes_[a].value, nodes_[b].value);\n        if (!p) p =\
+    \ make(std::move(total));\n        else nodes_[p].value = std::move(total);\n\
+    \        nodes_[p].left = a; nodes_[p].right = b;\n        return p;\n    }\n\
+    \    T query(S p, X l, X r, X a, X b) const {\n        if (!p || r < a || b <\
+    \ l) return nodes_[0].value;\n        if (a <= l && r <= b) return nodes_[p].value;\n\
+    \        const X m = std::midpoint(l, r);\n        return op_(query(nodes_[p].left,\
+    \ l, m, a, b), query(nodes_[p].right, m + 1, r, a, b));\n    }\n\npublic:\n  \
+    \  explicit SparseSegmentTree(T identity, Op op) : op_(std::move(op)), nodes_{{std::move(identity)}}\
+    \ {}\n    void set(X x, const T& value) { root_ = update(root_, lo, hi, x, &value);\
+    \ }\n    void erase(X x) { root_ = update(root_, lo, hi, x, nullptr); }\n    T\
+    \ get(X x) const { return fold_closed(x, x); }\n    T fold_closed(X a, X b) const\
+    \ {\n        if (a > b) throw std::out_of_range(\"SparseSegmentTree closed range\"\
+    );\n        return query(root_, lo, hi, a, b);\n    }\n    T fold(X a, X b) const\
+    \ {\n        if (a > b) throw std::out_of_range(\"SparseSegmentTree range\");\n\
+    \        if (a == b) return nodes_[0].value;\n        return fold_closed(a, b\
+    \ - 1);\n    }\n    T all_fold() const { return nodes_[root_].value; }\n    S\
+    \ live_nodes() const { return live_; }\n};\n\n} // namespace eez::daily\n#line\
+    \ 7 \"tests/daily_sparse_persistent_statistics.cpp\"\n#include <cassert>\n#line\
+    \ 11 \"tests/daily_sparse_persistent_statistics.cpp\"\n#include <random>\n#include\
+    \ <string>\n#line 14 \"tests/daily_sparse_persistent_statistics.cpp\"\n\nusing\
+    \ namespace eez::daily;\nusing X = std::int64_t;\nusing U = std::uint64_t;\nconstexpr\
+    \ auto lo = std::numeric_limits<X>::min(), hi = std::numeric_limits<X>::max();\n\
     std::mt19937 rng(237921);\nint rnd(int n) { return static_cast<int>(rng() % static_cast<unsigned>(n));\
     \ }\n\nvoid persistent_dsu() {\n    for (int trial = 0; trial < 350; ++trial)\
     \ {\n        const int n = 1 + rnd(80);\n        std::vector<std::vector<int>>\
@@ -443,7 +452,7 @@ data:
   isVerificationFile: false
   path: tests/daily_sparse_persistent_statistics.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_sparse_persistent_statistics.cpp

@@ -11,58 +11,61 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PeriodicWordComparison.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <string_view>\n\nnamespace eez::daily {\n\nstruct PeriodicWordComparison\
-    \ { std::uint64_t lcp; int order; };\n\n// Compare a repeated copies_a times with\
-    \ b repeated copies_b times, without expansion.\ninline PeriodicWordComparison\
-    \ compare_periodic_words(std::string_view a, std::uint64_t copies_a,\n       \
-    \                                                std::string_view b, std::uint64_t\
-    \ copies_b) {\n    constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
-    \    const auto length = [&](std::size_t n, std::uint64_t k) -> std::uint64_t\
-    \ {\n        if (k && n > max / k) throw std::length_error(\"periodic word length\
-    \ exceeds uint64_t\");\n        return std::uint64_t(n) * k;\n    };\n    const\
-    \ auto n = length(a.size(), copies_a), m = length(b.size(), copies_b);\n    const\
-    \ auto smaller = std::min(n, m);\n    if (!smaller || a == b) return {smaller,\
-    \ (n > m) - (n < m)};\n    const auto p = std::uint64_t(a.size()), q = std::uint64_t(b.size());\n\
-    \    const auto effective = p - std::gcd(p, q);\n    // Fine-Wilf: at this many\
-    \ equal symbols the two infinite periodic words coincide.\n    const auto limit\
-    \ = effective > max - q ? smaller : std::min(smaller, effective + q);\n    std::size_t\
-    \ i = 0, j = 0;\n    for (std::uint64_t k = 0; k < limit; ++k) {\n        const\
-    \ auto x = static_cast<unsigned char>(a[i]), y = static_cast<unsigned char>(b[j]);\n\
-    \        if (x != y) return {k, x < y ? -1 : 1};\n        if (++i == a.size())\
-    \ i = 0;\n        if (++j == b.size()) j = 0;\n    }\n    return {smaller, (n\
-    \ > m) - (n < m)};\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <stdexcept>\n#include <string_view>\n\nnamespace eez::daily\
-    \ {\n\nstruct PeriodicWordComparison { std::uint64_t lcp; int order; };\n\n//\
-    \ Compare a repeated copies_a times with b repeated copies_b times, without expansion.\n\
-    inline PeriodicWordComparison compare_periodic_words(std::string_view a, std::uint64_t\
-    \ copies_a,\n                                                       std::string_view\
-    \ b, std::uint64_t copies_b) {\n    constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
-    \    const auto length = [&](std::size_t n, std::uint64_t k) -> std::uint64_t\
-    \ {\n        if (k && n > max / k) throw std::length_error(\"periodic word length\
-    \ exceeds uint64_t\");\n        return std::uint64_t(n) * k;\n    };\n    const\
-    \ auto n = length(a.size(), copies_a), m = length(b.size(), copies_b);\n    const\
-    \ auto smaller = std::min(n, m);\n    if (!smaller || a == b) return {smaller,\
-    \ (n > m) - (n < m)};\n    const auto p = std::uint64_t(a.size()), q = std::uint64_t(b.size());\n\
-    \    const auto effective = p - std::gcd(p, q);\n    // Fine-Wilf: at this many\
-    \ equal symbols the two infinite periodic words coincide.\n    const auto limit\
-    \ = effective > max - q ? smaller : std::min(smaller, effective + q);\n    std::size_t\
-    \ i = 0, j = 0;\n    for (std::uint64_t k = 0; k < limit; ++k) {\n        const\
-    \ auto x = static_cast<unsigned char>(a[i]), y = static_cast<unsigned char>(b[j]);\n\
-    \        if (x != y) return {k, x < y ? -1 : 1};\n        if (++i == a.size())\
-    \ i = 0;\n        if (++j == b.size()) j = 0;\n    }\n    return {smaller, (n\
-    \ > m) - (n < m)};\n}\n\n} // namespace eez::daily\n"
+    - https://28q.github.io/eezCPLibrary/daily/string/PeriodicWordComparison.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PeriodicWordComparison.hpp
+  bundledCode: "#line 2 \"daily/string/PeriodicWordComparison.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PeriodicWordComparison.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <string_view>\n\nnamespace\
+    \ eez::daily {\n\nstruct PeriodicWordComparison { std::uint64_t lcp; int order;\
+    \ };\n\n// Compare a repeated copies_a times with b repeated copies_b times, without\
+    \ expansion.\ninline PeriodicWordComparison compare_periodic_words(std::string_view\
+    \ a, std::uint64_t copies_a,\n                                               \
+    \        std::string_view b, std::uint64_t copies_b) {\n    constexpr auto max\
+    \ = std::numeric_limits<std::uint64_t>::max();\n    const auto length = [&](std::size_t\
+    \ n, std::uint64_t k) -> std::uint64_t {\n        if (k && n > max / k) throw\
+    \ std::length_error(\"periodic word length exceeds uint64_t\");\n        return\
+    \ std::uint64_t(n) * k;\n    };\n    const auto n = length(a.size(), copies_a),\
+    \ m = length(b.size(), copies_b);\n    const auto smaller = std::min(n, m);\n\
+    \    if (!smaller || a == b) return {smaller, (n > m) - (n < m)};\n    const auto\
+    \ p = std::uint64_t(a.size()), q = std::uint64_t(b.size());\n    const auto effective\
+    \ = p - std::gcd(p, q);\n    // Fine-Wilf: at this many equal symbols the two\
+    \ infinite periodic words coincide.\n    const auto limit = effective > max -\
+    \ q ? smaller : std::min(smaller, effective + q);\n    std::size_t i = 0, j =\
+    \ 0;\n    for (std::uint64_t k = 0; k < limit; ++k) {\n        const auto x =\
+    \ static_cast<unsigned char>(a[i]), y = static_cast<unsigned char>(b[j]);\n  \
+    \      if (x != y) return {k, x < y ? -1 : 1};\n        if (++i == a.size()) i\
+    \ = 0;\n        if (++j == b.size()) j = 0;\n    }\n    return {smaller, (n >\
+    \ m) - (n < m)};\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PeriodicWordComparison.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PeriodicWordComparison.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <string_view>\n\nnamespace\
+    \ eez::daily {\n\nstruct PeriodicWordComparison { std::uint64_t lcp; int order;\
+    \ };\n\n// Compare a repeated copies_a times with b repeated copies_b times, without\
+    \ expansion.\ninline PeriodicWordComparison compare_periodic_words(std::string_view\
+    \ a, std::uint64_t copies_a,\n                                               \
+    \        std::string_view b, std::uint64_t copies_b) {\n    constexpr auto max\
+    \ = std::numeric_limits<std::uint64_t>::max();\n    const auto length = [&](std::size_t\
+    \ n, std::uint64_t k) -> std::uint64_t {\n        if (k && n > max / k) throw\
+    \ std::length_error(\"periodic word length exceeds uint64_t\");\n        return\
+    \ std::uint64_t(n) * k;\n    };\n    const auto n = length(a.size(), copies_a),\
+    \ m = length(b.size(), copies_b);\n    const auto smaller = std::min(n, m);\n\
+    \    if (!smaller || a == b) return {smaller, (n > m) - (n < m)};\n    const auto\
+    \ p = std::uint64_t(a.size()), q = std::uint64_t(b.size());\n    const auto effective\
+    \ = p - std::gcd(p, q);\n    // Fine-Wilf: at this many equal symbols the two\
+    \ infinite periodic words coincide.\n    const auto limit = effective > max -\
+    \ q ? smaller : std::min(smaller, effective + q);\n    std::size_t i = 0, j =\
+    \ 0;\n    for (std::uint64_t k = 0; k < limit; ++k) {\n        const auto x =\
+    \ static_cast<unsigned char>(a[i]), y = static_cast<unsigned char>(b[j]);\n  \
+    \      if (x != y) return {k, x < y ? -1 : 1};\n        if (++i == a.size()) i\
+    \ = 0;\n        if (++j == b.size()) j = 0;\n    }\n    return {smaller, (n >\
+    \ m) - (n < m)};\n}\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/string/PeriodicWordComparison.hpp
   requiredBy:
   - tests/daily_text_grammar_and_packing.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PeriodicWordComparison.hpp

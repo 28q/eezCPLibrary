@@ -10,20 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/OfflineDominance3D.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct Point3D { std::int64_t x, y, z; };\nstruct WeightedPoint3D { Point3D\
-    \ point; long long weight; };\n\n// For each q return sum of all point weights\
-    \ with p.x <= q.x, p.y <= q.y, p.z <= q.z.\ninline std::vector<long long> offline_dominance_3d(const\
-    \ std::vector<WeightedPoint3D>& points,\n                                    \
-    \              const std::vector<Point3D>& queries) {\n    struct Event { std::int64_t\
-    \ x, y; std::size_t z, id; long long weight; };\n    std::vector<std::int64_t>\
-    \ zs;\n    zs.reserve(points.size());\n    for (const auto& p : points) zs.push_back(p.point.z);\n\
-    \    std::sort(zs.begin(), zs.end());\n    zs.erase(std::unique(zs.begin(), zs.end()),\
-    \ zs.end());\n    std::vector<Event> a;\n    a.reserve(points.size() + queries.size());\n\
-    \    const auto point_id = queries.size();\n    for (const auto& p : points) {\n\
-    \        const auto [x,y,z] = p.point;\n        auto rank = std::lower_bound(zs.begin(),\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineDominance3D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineDominance3D.hpp
+  bundledCode: "#line 2 \"daily/algorithm/OfflineDominance3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineDominance3D.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct Point3D { std::int64_t x, y, z; };\nstruct WeightedPoint3D\
+    \ { Point3D point; long long weight; };\n\n// For each q return sum of all point\
+    \ weights with p.x <= q.x, p.y <= q.y, p.z <= q.z.\ninline std::vector<long long>\
+    \ offline_dominance_3d(const std::vector<WeightedPoint3D>& points,\n         \
+    \                                         const std::vector<Point3D>& queries)\
+    \ {\n    struct Event { std::int64_t x, y; std::size_t z, id; long long weight;\
+    \ };\n    std::vector<std::int64_t> zs;\n    zs.reserve(points.size());\n    for\
+    \ (const auto& p : points) zs.push_back(p.point.z);\n    std::sort(zs.begin(),\
+    \ zs.end());\n    zs.erase(std::unique(zs.begin(), zs.end()), zs.end());\n   \
+    \ std::vector<Event> a;\n    a.reserve(points.size() + queries.size());\n    const\
+    \ auto point_id = queries.size();\n    for (const auto& p : points) {\n      \
+    \  const auto [x,y,z] = p.point;\n        auto rank = std::lower_bound(zs.begin(),\
     \ zs.end(), z) - zs.begin();\n        a.push_back({x,y,static_cast<std::size_t>(rank)+1,point_id,p.weight});\n\
     \    }\n    for (std::size_t id = 0; id < queries.size(); ++id) {\n        const\
     \ auto [x,y,z] = queries[id];\n        auto rank = std::upper_bound(zs.begin(),\
@@ -46,15 +49,17 @@ data:
     \                   [](const Event& a,const Event& b) { return a.y<b.y; });\n\
     \        std::copy(temp.begin()+l,temp.begin()+r,a.begin()+l);\n    };\n    visit(visit,0,a.size());\n\
     \    return ans;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct Point3D { std::int64_t x,\
-    \ y, z; };\nstruct WeightedPoint3D { Point3D point; long long weight; };\n\n//\
-    \ For each q return sum of all point weights with p.x <= q.x, p.y <= q.y, p.z\
-    \ <= q.z.\ninline std::vector<long long> offline_dominance_3d(const std::vector<WeightedPoint3D>&\
-    \ points,\n                                                  const std::vector<Point3D>&\
-    \ queries) {\n    struct Event { std::int64_t x, y; std::size_t z, id; long long\
-    \ weight; };\n    std::vector<std::int64_t> zs;\n    zs.reserve(points.size());\n\
-    \    for (const auto& p : points) zs.push_back(p.point.z);\n    std::sort(zs.begin(),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineDominance3D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineDominance3D.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct Point3D { std::int64_t x, y, z; };\nstruct WeightedPoint3D\
+    \ { Point3D point; long long weight; };\n\n// For each q return sum of all point\
+    \ weights with p.x <= q.x, p.y <= q.y, p.z <= q.z.\ninline std::vector<long long>\
+    \ offline_dominance_3d(const std::vector<WeightedPoint3D>& points,\n         \
+    \                                         const std::vector<Point3D>& queries)\
+    \ {\n    struct Event { std::int64_t x, y; std::size_t z, id; long long weight;\
+    \ };\n    std::vector<std::int64_t> zs;\n    zs.reserve(points.size());\n    for\
+    \ (const auto& p : points) zs.push_back(p.point.z);\n    std::sort(zs.begin(),\
     \ zs.end());\n    zs.erase(std::unique(zs.begin(), zs.end()), zs.end());\n   \
     \ std::vector<Event> a;\n    a.reserve(points.size() + queries.size());\n    const\
     \ auto point_id = queries.size();\n    for (const auto& p : points) {\n      \
@@ -86,7 +91,7 @@ data:
   path: daily/algorithm/OfflineDominance3D.hpp
   requiredBy:
   - tests/daily_offline_toolkit.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/OfflineDominance3D.hpp

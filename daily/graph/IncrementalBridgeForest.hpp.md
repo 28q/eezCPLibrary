@@ -6,32 +6,32 @@ data:
     path: tests/incremental_bridge_forest.cpp
     title: tests/incremental_bridge_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Bridges under edge insertions in an undirected multigraph.\nclass IncrementalBridgeForest\
-    \ {\n    // Separate DSUs: ordinary connectivity never depends on forest orientation.\n\
-    \    std::vector<int> cc,ecc,anchor,parent,parent_edge,retired,path_a,path_b;\n\
-    \    std::vector<std::uint64_t> seen;\n    std::vector<bool> bridge;\n    std::uint64_t\
-    \ epoch=0;\n    int active=0;\n\n    static std::size_t checked_size(int n) {\n\
-    \        if(n<0) throw std::invalid_argument(\"negative bridge forest size\");\n\
-    \        return std::size_t(n);\n    }\n    void check(int u) const {\n      \
-    \  if(u<0 || u>=int(cc.size())) throw std::out_of_range(\"invalid vertex\");\n\
-    \    }\n    static int find(std::vector<int>& rep,int u) {\n        int root=u;\n\
-    \        while(rep[root]>=0) root=rep[root];\n        while(u!=root) {\n     \
-    \       int p=rep[u];\n            rep[u]=root;\n            u=p;\n        }\n\
-    \        return root;\n    }\n    static int unite(std::vector<int>& rep,int a,int\
-    \ b) {\n        if(a==b) return a;\n        if(rep[a]>rep[b]) std::swap(a,b);\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalBridgeForest.hpp
+  bundledCode: "#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Bridges under edge insertions\
+    \ in an undirected multigraph.\nclass IncrementalBridgeForest {\n    // Separate\
+    \ DSUs: ordinary connectivity never depends on forest orientation.\n    std::vector<int>\
+    \ cc,ecc,anchor,parent,parent_edge,retired,path_a,path_b;\n    std::vector<std::uint64_t>\
+    \ seen;\n    std::vector<bool> bridge;\n    std::uint64_t epoch=0;\n    int active=0;\n\
+    \n    static std::size_t checked_size(int n) {\n        if(n<0) throw std::invalid_argument(\"\
+    negative bridge forest size\");\n        return std::size_t(n);\n    }\n    void\
+    \ check(int u) const {\n        if(u<0 || u>=int(cc.size())) throw std::out_of_range(\"\
+    invalid vertex\");\n    }\n    static int find(std::vector<int>& rep,int u) {\n\
+    \        int root=u;\n        while(rep[root]>=0) root=rep[root];\n        while(u!=root)\
+    \ {\n            int p=rep[u];\n            rep[u]=root;\n            u=p;\n \
+    \       }\n        return root;\n    }\n    static int unite(std::vector<int>&\
+    \ rep,int a,int b) {\n        if(a==b) return a;\n        if(rep[a]>rep[b]) std::swap(a,b);\n\
     \        rep[a]+=rep[b];\n        rep[b]=a;\n        return a;\n    }\n    int\
     \ block(int v) {\n        return v==-1 ? -1 : anchor[find(ecc,v)];\n    }\n  \
     \  // Reverse both vertex and edge links on the path up the smaller forest.\n\
@@ -72,8 +72,9 @@ data:
     \ }\n            reroot(a);\n            parent[a]=b;\n            parent_edge[a]=id;\n\
     \            unite(cc,ca,cb);\n            bridge[id]=true;\n            ++active;\n\
     \        }\n        return id;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalBridgeForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Bridges under edge insertions\
     \ in an undirected multigraph.\nclass IncrementalBridgeForest {\n    // Separate\
@@ -133,8 +134,8 @@ data:
   path: daily/graph/IncrementalBridgeForest.hpp
   requiredBy:
   - tests/incremental_bridge_forest.cpp
-  timestamp: '2026-12-16 00:26:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
 documentation_of: daily/graph/IncrementalBridgeForest.hpp
@@ -187,7 +188,7 @@ int main() {
 各頂点が小さい側の根変更に関与する回数は $O(\log N)$ です。
 閉路の探索は両端から交互に登り、消える橋の個数に比例する回数だけ森のリンクをたどる。各橋の消滅は高々 1 回。
 Union-Find の探索を $O(\log(N+1))$ と数える保守的な上界では、
-初期化は $O(N+1)$。$N\ge 1$ で $M$ 回の追加全体は時間 $O(N\log^2(N+1)+M\log(N+1))$、領域 $O(N+M)$。
+初期化は $O(N)$。$N\ge 1$ で $M$ 回の追加全体は時間 $O(N\log^2(N+1)+M\log(N+1))$、領域 $O(N+M)$。
 成分の照会単体は $O(\log(N+1))$、橋の判定と総数の取得は $O(1)$。
 再帰を使わず、C++20・SIMD 不要です。
 

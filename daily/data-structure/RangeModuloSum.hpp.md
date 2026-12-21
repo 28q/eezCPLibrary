@@ -11,15 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RangeModuloSum.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <concepts>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Nonnegative unsigned cells and positive divisors. Sum is computed\n\
-    // in the chosen unsigned accumulator's modular arithmetic.\ntemplate<std::unsigned_integral\
-    \ UInt=std::uint64_t,std::unsigned_integral Sum=std::uint64_t>\nrequires (!std::same_as<UInt,bool>\
-    \ && !std::same_as<Sum,bool> &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModuloSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeModuloSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeModuloSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModuloSum.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Nonnegative unsigned cells and\
+    \ positive divisors. Sum is computed\n// in the chosen unsigned accumulator's\
+    \ modular arithmetic.\ntemplate<std::unsigned_integral UInt=std::uint64_t,std::unsigned_integral\
+    \ Sum=std::uint64_t>\nrequires (!std::same_as<UInt,bool> && !std::same_as<Sum,bool>\
+    \ &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
     class RangeModuloSum {\n    struct Node { UInt max{}; Sum sum{}; };\n    std::size_t\
     \ n_,base_=1;\n    std::vector<Node> tree_;\n    void pull(std::size_t p) {\n\
     \        const auto& a=tree_[p*2]; const auto& b=tree_[p*2+1];\n        tree_[p]={std::max(a.max,b.max),static_cast<Sum>(a.sum+b.sum)};\n\
@@ -45,13 +46,15 @@ data:
     \   Sum result=0;\n        for (l+=base_,r+=base_;l<r;l/=2,r/=2) {\n         \
     \   if (l%2) result+=tree_[l++].sum;\n            if (r%2) result+=tree_[--r].sum;\n\
     \        }\n        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Nonnegative unsigned cells and positive\
-    \ divisors. Sum is computed\n// in the chosen unsigned accumulator's modular arithmetic.\n\
-    template<std::unsigned_integral UInt=std::uint64_t,std::unsigned_integral Sum=std::uint64_t>\n\
-    requires (!std::same_as<UInt,bool> && !std::same_as<Sum,bool> &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeModuloSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModuloSum.hpp.html\n\
+    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Nonnegative unsigned cells and\
+    \ positive divisors. Sum is computed\n// in the chosen unsigned accumulator's\
+    \ modular arithmetic.\ntemplate<std::unsigned_integral UInt=std::uint64_t,std::unsigned_integral\
+    \ Sum=std::uint64_t>\nrequires (!std::same_as<UInt,bool> && !std::same_as<Sum,bool>\
+    \ &&\n          std::numeric_limits<Sum>::digits>=std::numeric_limits<UInt>::digits)\n\
     class RangeModuloSum {\n    struct Node { UInt max{}; Sum sum{}; };\n    std::size_t\
     \ n_,base_=1;\n    std::vector<Node> tree_;\n    void pull(std::size_t p) {\n\
     \        const auto& a=tree_[p*2]; const auto& b=tree_[p*2+1];\n        tree_[p]={std::max(a.max,b.max),static_cast<Sum>(a.sum+b.sum)};\n\
@@ -82,7 +85,7 @@ data:
   path: daily/data-structure/RangeModuloSum.hpp
   requiredBy:
   - tests/daily_distinct_modulo_snapshots.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RangeModuloSum.hpp
@@ -108,7 +111,7 @@ title: "\u533A\u9593\u5270\u4F59\u66F4\u65B0\u3068\u533A\u9593\u548C"
 
 ## 計算量
 
-構築と領域 $O(N+1)$。$L=1+\log(N+1)$ とすると、点代入・区間和 $O(L)$。空区間の操作は定数時間。
+構築と領域 $O(N)$。$L=1+\log(N+1)$ とすると、点代入・区間和 $O(L)$。空区間の操作は定数時間。
 剰余更新で実際に変わる要素が $K$ 個なら $O((K+1)L)$。
 実際に変わるときは、その値は半分未満に減るため、初期値と代入値を合わせたビット長の総和を $B$ とすると、
 $Q$ 操作の合計は構築を除いて $O((Q+B)L)$。

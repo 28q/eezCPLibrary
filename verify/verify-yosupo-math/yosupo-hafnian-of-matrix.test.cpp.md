@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/HafnianMinors.hpp
     title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/modint998.hpp
     title: modint998
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/hafnian_of_matrix
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/hafnian_of_matrix
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/hafnian_of_matrix\"\n#line\
-    \ 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <vector>\n\nnamespace eez::fast {\ntemplate<class T>\nstruct HafnianResult\
     \ {\n    T value;\n    std::vector<std::vector<T>> minors; // [i][j] = hafnian\
@@ -89,48 +89,47 @@ data:
     }\n\ntemplate<class T>\nHafnianResult<T> hafnian_minors(const std::vector<std::vector<T>>&\
     \ a) {\n    if (a.size() > 60) throw std::length_error(\"matrix too large\");\n\
     \    return hafnian_detail::Solver<T,true>(a).run();\n}\n} // namespace eez::fast\n\
-    #line 1 \"fast/math/modint998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\r\
-    \n#ifndef EEZCP_MATH_MODINT998_HPP\r\n#define EEZCP_MATH_MODINT998_HPP\r\n\r\n\
-    #include <bit>\r\n#include <cassert>\r\n#include <cstdint>\r\n#include <iostream>\r\
-    \n#line 10 \"fast/math/modint998.hpp\"\n\r\nstruct modint998 {\r\n    using u32\
-    \ = std::uint32_t;\r\n    using i32 = std::int32_t;\r\n    using u64 = std::uint64_t;\r\
-    \n\r\n    static constexpr u32 MOD = 998244353u;\r\n    static constexpr u32 MOD2\
-    \ = MOD * 2;\r\n    static constexpr u32 primitive_root = 3;\r\n    static constexpr\
-    \ int max_power_of_two = 23;\r\n\r\nprivate:\r\n    static constexpr u32 R = 3296722945u;\r\
-    \n    static constexpr u32 N2 = 932051910u;\r\n\r\n    struct montgomery_tag {};\r\
-    \n\r\n    constexpr modint998(u32 x, montgomery_tag) : a(x) {}\r\n\r\n    static\
-    \ constexpr u32 reduce(u64 x) {\r\n        return static_cast<u32>(\r\n      \
-    \      (x + u64(static_cast<u32>(x) * u32(-R)) * MOD) >> 32\r\n        );\r\n\
-    \    }\r\n\r\npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD < (u32(1) <<\
-    \ 30));\r\n    static_assert((MOD & 1) != 0);\r\n    static_assert(R * MOD ==\
-    \ 1);\r\n\r\n    constexpr modint998() : a(0) {}\r\n\r\n    template <class T,\
-    \ std::enable_if_t<std::is_integral_v<T> &&\r\n                              \
-    \          std::is_signed_v<T>, int> = 0>\r\n    constexpr modint998(T x) : a(0)\
-    \ {\r\n        const std::int64_t y =\r\n            static_cast<std::int64_t>(x)\
-    \ % std::int64_t(MOD) + MOD;\r\n        a = reduce(u64(y) * N2);\r\n    }\r\n\r\
-    \n    template <class T, std::enable_if_t<std::is_integral_v<T> &&\r\n       \
-    \                                 std::is_unsigned_v<T>, int> = 0>\r\n    constexpr\
-    \ modint998(T x)\r\n        : a(reduce(((u64(x) % MOD) + MOD) * N2)) {}\r\n\r\n\
-    \    static constexpr modint998 raw(u32 x) {\r\n        return modint998(reduce(u64(x)\
-    \ * N2), montgomery_tag{});\r\n    }\r\n\r\n    static constexpr modint998 montgomery_raw(u32\
-    \ x) {\r\n        return modint998(x, montgomery_tag{});\r\n    }\r\n\r\n    static\
-    \ constexpr u32 mod() { return MOD; }\r\n    static constexpr u32 get_mod() {\
-    \ return MOD; }\r\n\r\n    constexpr u32 val() const {\r\n        const u32 x\
-    \ = reduce(a);\r\n        return x >= MOD ? x - MOD : x;\r\n    }\r\n\r\n    constexpr\
-    \ u32 get() const { return val(); }\r\n\r\n    constexpr modint998& operator+=(const\
-    \ modint998& rhs) {\r\n        a += rhs.a - MOD2;\r\n        if (i32(a) < 0) a\
-    \ += MOD2;\r\n        return *this;\r\n    }\r\n\r\n    constexpr modint998& operator-=(const\
-    \ modint998& rhs) {\r\n        a -= rhs.a;\r\n        if (i32(a) < 0) a += MOD2;\r\
-    \n        return *this;\r\n    }\r\n\r\n    constexpr modint998& operator*=(const\
-    \ modint998& rhs) {\r\n        a = reduce(u64(a) * rhs.a);\r\n        return *this;\r\
-    \n    }\r\n\r\n    constexpr modint998& operator/=(const modint998& rhs) {\r\n\
-    \        return *this *= rhs.inv();\r\n    }\r\n\r\n    constexpr modint998 operator+()\
-    \ const { return *this; }\r\n    constexpr modint998 operator-() const { return\
-    \ modint998() - *this; }\r\n\r\n    friend constexpr modint998 operator+(modint998\
-    \ lhs,\r\n                                          const modint998& rhs) {\r\n\
-    \        return lhs += rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator-(modint998\
-    \ lhs,\r\n                                          const modint998& rhs) {\r\n\
-    \        return lhs -= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator*(modint998\
+    #line 1 \"fast/math/modint998.hpp\"\n\n\n\r\n#include <bit>\r\n#include <cassert>\r\
+    \n#include <cstdint>\r\n#include <iostream>\r\n#line 9 \"fast/math/modint998.hpp\"\
+    \n\r\nstruct modint998 {\r\n    using u32 = std::uint32_t;\r\n    using i32 =\
+    \ std::int32_t;\r\n    using u64 = std::uint64_t;\r\n\r\n    static constexpr\
+    \ u32 MOD = 998244353u;\r\n    static constexpr u32 MOD2 = MOD * 2;\r\n    static\
+    \ constexpr u32 primitive_root = 3;\r\n    static constexpr int max_power_of_two\
+    \ = 23;\r\n\r\nprivate:\r\n    static constexpr u32 R = 3296722945u;\r\n    static\
+    \ constexpr u32 N2 = 932051910u;\r\n\r\n    struct montgomery_tag {};\r\n\r\n\
+    \    constexpr modint998(u32 x, montgomery_tag) : a(x) {}\r\n\r\n    static constexpr\
+    \ u32 reduce(u64 x) {\r\n        return static_cast<u32>(\r\n            (x +\
+    \ u64(static_cast<u32>(x) * u32(-R)) * MOD) >> 32\r\n        );\r\n    }\r\n\r\
+    \npublic:\r\n    u32 a;\r\n\r\n    static_assert(MOD < (u32(1) << 30));\r\n  \
+    \  static_assert((MOD & 1) != 0);\r\n    static_assert(R * MOD == 1);\r\n\r\n\
+    \    constexpr modint998() : a(0) {}\r\n\r\n    template <class T, std::enable_if_t<std::is_integral_v<T>\
+    \ &&\r\n                                        std::is_signed_v<T>, int> = 0>\r\
+    \n    constexpr modint998(T x) : a(0) {\r\n        const std::int64_t y =\r\n\
+    \            static_cast<std::int64_t>(x) % std::int64_t(MOD) + MOD;\r\n     \
+    \   a = reduce(u64(y) * N2);\r\n    }\r\n\r\n    template <class T, std::enable_if_t<std::is_integral_v<T>\
+    \ &&\r\n                                        std::is_unsigned_v<T>, int> =\
+    \ 0>\r\n    constexpr modint998(T x)\r\n        : a(reduce(((u64(x) % MOD) + MOD)\
+    \ * N2)) {}\r\n\r\n    static constexpr modint998 raw(u32 x) {\r\n        return\
+    \ modint998(reduce(u64(x) * N2), montgomery_tag{});\r\n    }\r\n\r\n    static\
+    \ constexpr modint998 montgomery_raw(u32 x) {\r\n        return modint998(x, montgomery_tag{});\r\
+    \n    }\r\n\r\n    static constexpr u32 mod() { return MOD; }\r\n    static constexpr\
+    \ u32 get_mod() { return MOD; }\r\n\r\n    constexpr u32 val() const {\r\n   \
+    \     const u32 x = reduce(a);\r\n        return x >= MOD ? x - MOD : x;\r\n \
+    \   }\r\n\r\n    constexpr u32 get() const { return val(); }\r\n\r\n    constexpr\
+    \ modint998& operator+=(const modint998& rhs) {\r\n        a += rhs.a - MOD2;\r\
+    \n        if (i32(a) < 0) a += MOD2;\r\n        return *this;\r\n    }\r\n\r\n\
+    \    constexpr modint998& operator-=(const modint998& rhs) {\r\n        a -= rhs.a;\r\
+    \n        if (i32(a) < 0) a += MOD2;\r\n        return *this;\r\n    }\r\n\r\n\
+    \    constexpr modint998& operator*=(const modint998& rhs) {\r\n        a = reduce(u64(a)\
+    \ * rhs.a);\r\n        return *this;\r\n    }\r\n\r\n    constexpr modint998&\
+    \ operator/=(const modint998& rhs) {\r\n        return *this *= rhs.inv();\r\n\
+    \    }\r\n\r\n    constexpr modint998 operator+() const { return *this; }\r\n\
+    \    constexpr modint998 operator-() const { return modint998() - *this; }\r\n\
+    \r\n    friend constexpr modint998 operator+(modint998 lhs,\r\n              \
+    \                            const modint998& rhs) {\r\n        return lhs +=\
+    \ rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator-(modint998 lhs,\r\
+    \n                                          const modint998& rhs) {\r\n      \
+    \  return lhs -= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator*(modint998\
     \ lhs,\r\n                                          const modint998& rhs) {\r\n\
     \        return lhs *= rhs;\r\n    }\r\n\r\n    friend constexpr modint998 operator/(modint998\
     \ lhs,\r\n                                          const modint998& rhs) {\r\n\
@@ -191,11 +190,10 @@ data:
     \     std::int64_t value;\r\n        is >> value;\r\n        x = modint998(value);\r\
     \n        return is;\r\n    }\r\n};\r\n\r\nstatic_assert(sizeof(modint998) ==\
     \ 4);\r\nstatic_assert(std::is_trivially_copyable_v<modint998>);\r\n\r\nusing\
-    \ mint998 = modint998;\r\n\r\n#endif  // EEZCP_MATH_MODINT998_HPP\r\n#line 5 \"\
-    verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp\"\n#include <iostream>\n\
-    int main(){\n std::ios::sync_with_stdio(false);std::cin.tie(nullptr);\n int n;if(!(std::cin>>n))return\
-    \ 0;\n std::vector a(n,std::vector<modint998>(n));\n for(auto& row:a)for(auto&\
-    \ x:row){int y;std::cin>>y;x=y;}\n std::cout<<eez::fast::hafnian(a).val()<<'\\\
+    \ mint998 = modint998;\r\n\r\n\n#line 6 \"verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp\"\
+    \nint main(){\n std::ios::sync_with_stdio(false);std::cin.tie(nullptr);\n int\
+    \ n;if(!(std::cin>>n))return 0;\n std::vector a(n,std::vector<modint998>(n));\n\
+    \ for(auto& row:a)for(auto& x:row){int y;std::cin>>y;x=y;}\n std::cout<<eez::fast::hafnian(a).val()<<'\\\
     n';\n}\n"
   code: "#define PROBLEM \"https://judge.yosupo.jp/problem/hafnian_of_matrix\"\n#include\
     \ \"../../fast/linear-algebra/HafnianMinors.hpp\"\n#include \"../../fast/math/modint998.hpp\"\
@@ -209,8 +207,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:40:36+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-hafnian-of-matrix.test.cpp
 layout: document

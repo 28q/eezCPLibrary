@@ -12,18 +12,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/GlobalRelabelArray.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
-    #include <map>\n#include <optional>\n#include <span>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Array with both point assignment and\
-    \ position-independent label changes.\ntemplate<class Label,class Less=std::less<Label>>\n\
-    class GlobalRelabelArray {\n    using I=std::size_t;\n    struct Group {\n   \
-    \     I parent,nodes=1,active=0;\n        std::optional<Label> label;\n    };\n\
-    \    using Labels=std::map<Label,I,Less>;\n    Labels active_;\n    std::vector<I>\
-    \ token_;\n    mutable std::vector<Group> groups_; // find compresses historical\
-    \ group IDs\n\n    I root(I p) const {\n        auto q=p;\n        while (groups_[q].parent!=q)\
-    \ q=groups_[q].parent;\n        while (p!=q) {\n            const auto next=groups_[p].parent;\n\
-    \            groups_[p].parent=q;\n            p=next;\n        }\n        return\
+  bundledCode: "#line 2 \"daily/data-structure/GlobalRelabelArray.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/GlobalRelabelArray.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Array with both point assignment and position-independent label changes.\n\
+    template<class Label,class Less=std::less<Label>>\nclass GlobalRelabelArray {\n\
+    \    using I=std::size_t;\n    struct Group {\n        I parent,nodes=1,active=0;\n\
+    \        std::optional<Label> label;\n    };\n    using Labels=std::map<Label,I,Less>;\n\
+    \    Labels active_;\n    std::vector<I> token_;\n    mutable std::vector<Group>\
+    \ groups_; // find compresses historical group IDs\n\n    I root(I p) const {\n\
+    \        auto q=p;\n        while (groups_[q].parent!=q) q=groups_[q].parent;\n\
+    \        while (p!=q) {\n            const auto next=groups_[p].parent;\n    \
+    \        groups_[p].parent=q;\n            p=next;\n        }\n        return\
     \ q;\n    }\n    I ensure(const Label& label) {\n        const auto p=groups_.size();\n\
     \        const auto [it,is_new]=active_.try_emplace(label,p);\n        if (is_new)\
     \ groups_.push_back({p,1,0,it->first});\n        return it->second;\n    }\n \
@@ -165,7 +165,7 @@ data:
   isVerificationFile: false
   path: tests/daily_global_relabel.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_global_relabel.cpp

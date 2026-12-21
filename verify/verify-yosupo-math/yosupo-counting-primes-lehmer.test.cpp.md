@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/LehmerPrimeCounter.hpp
     title: "Lehmer \u6CD5\u306B\u3088\u308B\u7D20\u6570\u306E\u500B\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/counting_primes
@@ -16,14 +16,14 @@ data:
     - https://judge.yosupo.jp/problem/counting_primes
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/counting_primes\"\n#line 2\
-    \ \"daily/math/LehmerPrimeCounter.hpp\"\n#include <algorithm>\n#include <array>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <unordered_map>\n#include <vector>\n\nnamespace eez::daily {\n\nclass\
-    \ LehmerPrimeCounter {\n    using U=std::uint64_t;\n    using P=std::uint32_t;\n\
-    \    static constexpr std::size_t phi_width=32768, phi_rows=64;\n    static constexpr\
-    \ std::array<U,7> period{1,2,6,30,210,2310,30030};\n    U max_;\n    std::size_t\
-    \ cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n    std::unordered_map<U,U>\
-    \ memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
+    \ \"daily/math/LehmerPrimeCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/LehmerPrimeCounter.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LehmerPrimeCounter {\n    using U=std::uint64_t;\n\
+    \    using P=std::uint32_t;\n    static constexpr std::size_t phi_width=32768,\
+    \ phi_rows=64;\n    static constexpr std::array<U,7> period{1,2,6,30,210,2310,30030};\n\
+    \    U max_;\n    std::size_t cache_limit_;\n    std::vector<P> primes_,prefix_,small_phi_;\n\
+    \    std::unordered_map<U,U> memo_;\n\n    static U isqrt(U x) {\n        U z=static_cast<U>(std::sqrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z) --z;\n        while (z+1<=x/(z+1)) ++z;\n\
     \        return z;\n    }\n    static U icbrt(U x) {\n        U z=static_cast<U>(std::cbrt(static_cast<long\
     \ double>(x)));\n        while (z&&z>x/z/z) --z;\n        while (z+1<=x/(z+1)/(z+1))\
@@ -73,8 +73,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:36:45+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-counting-primes-lehmer.test.cpp
 layout: document

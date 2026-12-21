@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/RangeStableSort.hpp
     title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
       \u304D\u96C6\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/point_set_range_sort_range_composite
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/point_set_range_sort_range_composite
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/point_set_range_sort_range_composite\"\
-    \n#line 2 \"fast/data-structure/RangeStableSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/data-structure/RangeStableSort.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/RangeStableSort.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <iterator>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Sort any\
@@ -184,8 +184,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:54:48+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-point-set-range-sort-range-composite.test.cpp
 layout: document

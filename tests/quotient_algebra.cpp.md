@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/QuotientAlgebra.hpp
     title: "\u5546\u96C6\u5408\u4E0A\u306E Dirichlet \u7A4D\u3068\u9664\u7B97"
   _extendedRequiredBy: []
@@ -11,25 +11,25 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/math/QuotientAlgebra.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\n// Prefix tables\
-    \ indexed by the increasing distinct positive quotients of n.\n// Multiplication\
-    \ is Dirichlet convolution, not entrywise multiplication.\n// The coefficient\
-    \ ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra {\n  \
-    \  using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n    int\
-    \ low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const Vec& a)\
-    \ const {\n        if (a.size() != std::size_t(size()))\n            throw std::invalid_argument(\"\
-    QuotientAlgebra: shape\");\n    }\n    template<bool Reverse>\n    static T mul(const\
-    \ T& a,const T& b) {\n        if constexpr (Reverse) return b*a;\n        else\
-    \ return a*b;\n    }\n    // g is either the other operand or the output currently\
-    \ being solved.\n    template<bool Solve, bool Reverse>\n    Vec run(const Vec&\
-    \ f,const Vec& rhs,const T& unit) const {\n        check(f);\n        check(rhs);\n\
-    \        if constexpr (Solve) {\n            if (!(unit*f[0] == T(1)) || !(f[0]*unit\
-    \ == T(1)))\n                throw std::invalid_argument(\"QuotientAlgebra: inverse\"\
-    );\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)), out(size(),T(0));\n\
-    \        for (int i = 1; i <= low_; ++i) {\n            a[i] = i == 1 ? f[0] :\
-    \ f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n  \
-    \      }\n        // Sieve small coefficients. For division, b[i] first holds\n\
+  bundledCode: "#line 2 \"fast/math/QuotientAlgebra.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n\n// Prefix tables indexed by the increasing distinct positive quotients\
+    \ of n.\n// Multiplication is Dirichlet convolution, not entrywise multiplication.\n\
+    // The coefficient ring may be noncommutative.\ntemplate<class T>\nclass QuotientAlgebra\
+    \ {\n    using U = std::uint64_t;\n    using Vec = std::vector<T>;\n    U n_;\n\
+    \    int low_, high_;\n    std::vector<U> reciprocal_;\n\n    void check(const\
+    \ Vec& a) const {\n        if (a.size() != std::size_t(size()))\n            throw\
+    \ std::invalid_argument(\"QuotientAlgebra: shape\");\n    }\n    template<bool\
+    \ Reverse>\n    static T mul(const T& a,const T& b) {\n        if constexpr (Reverse)\
+    \ return b*a;\n        else return a*b;\n    }\n    // g is either the other operand\
+    \ or the output currently being solved.\n    template<bool Solve, bool Reverse>\n\
+    \    Vec run(const Vec& f,const Vec& rhs,const T& unit) const {\n        check(f);\n\
+    \        check(rhs);\n        if constexpr (Solve) {\n            if (!(unit*f[0]\
+    \ == T(1)) || !(f[0]*unit == T(1)))\n                throw std::invalid_argument(\"\
+    QuotientAlgebra: inverse\");\n        }\n        Vec a(low_+1,T(0)), b(low_+1,T(0)),\
+    \ out(size(),T(0));\n        for (int i = 1; i <= low_; ++i) {\n            a[i]\
+    \ = i == 1 ? f[0] : f[i-1]-f[i-2];\n            b[i] = i == 1 ? rhs[0] : rhs[i-1]-rhs[i-2];\n\
+    \        }\n        // Sieve small coefficients. For division, b[i] first holds\n\
     \        // the unaccounted part of the right hand side, then becomes g(i).\n\
     \        for (int i = 1; i <= low_; ++i) {\n            int end = low_/i;\n  \
     \          if constexpr (Solve) {\n                b[i] = mul<Reverse>(unit,b[i]);\n\
@@ -141,7 +141,7 @@ data:
   isVerificationFile: false
   path: tests/quotient_algebra.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:27:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/quotient_algebra.cpp

@@ -10,35 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/Knapsack.hpp\"\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct KnapsackItem\
-    \ { int weight; long long value; };\nstruct KnapsackResult {\n    long long value;\n\
-    \    std::vector<int> multiplicities;\n};\n\n// At most capacity; the empty choice\
-    \ is allowed. All item weights must be positive.\ninline KnapsackResult knapsack(const\
-    \ std::vector<KnapsackItem>& items, int capacity, bool unbounded = false) {\n\
-    \    if (capacity < 0) throw std::invalid_argument(\"knapsack capacity\");\n \
-    \   if (!std::in_range<std::size_t>(capacity) || static_cast<std::size_t>(capacity)\
-    \ >= std::vector<long long>{}.max_size())\n        throw std::length_error(\"\
-    knapsack table\");\n    const auto width = std::size_t(capacity) + 1;\n    std::vector<long\
-    \ long> dp(width);\n    std::vector<std::vector<bool>> chosen(items.size(), std::vector<bool>(width));\n\
-    \    for (std::size_t i = 0; i < items.size(); ++i) {\n        const auto [w,\
-    \ value] = items[i];\n        if (w <= 0) throw std::invalid_argument(\"knapsack\
-    \ weight\");\n        if (w > capacity || value <= 0) continue;\n        auto\
-    \ update = [&](std::size_t c) {\n            const auto cand = dp[c - w] + value;\n\
-    \            if (cand > dp[c]) dp[c] = cand, chosen[i][c] = true;\n        };\n\
-    \        if (unbounded) for (auto c = std::size_t(w); c < width; ++c) update(c);\n\
-    \        else for (auto c = width; c-- > std::size_t(w);) update(c);\n    }\n\
-    \    KnapsackResult result{dp[capacity], std::vector<int>(items.size())};\n  \
-    \  int c = capacity;\n    for (auto i = items.size(); i-- > 0;)\n        while\
-    \ (chosen[i][c]) {\n            ++result.multiplicities[i];\n            c -=\
-    \ items[i].weight;\n            if (!unbounded) break;\n        }\n    return\
-    \ result;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct KnapsackItem { int weight;\
-    \ long long value; };\nstruct KnapsackResult {\n    long long value;\n    std::vector<int>\
-    \ multiplicities;\n};\n\n// At most capacity; the empty choice is allowed. All\
-    \ item weights must be positive.\ninline KnapsackResult knapsack(const std::vector<KnapsackItem>&\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/Knapsack.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/Knapsack.hpp
+  bundledCode: "#line 2 \"daily/dp/Knapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/Knapsack.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct KnapsackItem { int weight; long long value; };\n\
+    struct KnapsackResult {\n    long long value;\n    std::vector<int> multiplicities;\n\
+    };\n\n// At most capacity; the empty choice is allowed. All item weights must\
+    \ be positive.\ninline KnapsackResult knapsack(const std::vector<KnapsackItem>&\
     \ items, int capacity, bool unbounded = false) {\n    if (capacity < 0) throw\
     \ std::invalid_argument(\"knapsack capacity\");\n    if (!std::in_range<std::size_t>(capacity)\
     \ || static_cast<std::size_t>(capacity) >= std::vector<long long>{}.max_size())\n\
@@ -56,12 +36,36 @@ data:
     \ i-- > 0;)\n        while (chosen[i][c]) {\n            ++result.multiplicities[i];\n\
     \            c -= items[i].weight;\n            if (!unbounded) break;\n     \
     \   }\n    return result;\n}\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/Knapsack.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/Knapsack.hpp.html\n#include <cstddef>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct KnapsackItem { int weight; long long value; };\nstruct KnapsackResult\
+    \ {\n    long long value;\n    std::vector<int> multiplicities;\n};\n\n// At most\
+    \ capacity; the empty choice is allowed. All item weights must be positive.\n\
+    inline KnapsackResult knapsack(const std::vector<KnapsackItem>& items, int capacity,\
+    \ bool unbounded = false) {\n    if (capacity < 0) throw std::invalid_argument(\"\
+    knapsack capacity\");\n    if (!std::in_range<std::size_t>(capacity) || static_cast<std::size_t>(capacity)\
+    \ >= std::vector<long long>{}.max_size())\n        throw std::length_error(\"\
+    knapsack table\");\n    const auto width = std::size_t(capacity) + 1;\n    std::vector<long\
+    \ long> dp(width);\n    std::vector<std::vector<bool>> chosen(items.size(), std::vector<bool>(width));\n\
+    \    for (std::size_t i = 0; i < items.size(); ++i) {\n        const auto [w,\
+    \ value] = items[i];\n        if (w <= 0) throw std::invalid_argument(\"knapsack\
+    \ weight\");\n        if (w > capacity || value <= 0) continue;\n        auto\
+    \ update = [&](std::size_t c) {\n            const auto cand = dp[c - w] + value;\n\
+    \            if (cand > dp[c]) dp[c] = cand, chosen[i][c] = true;\n        };\n\
+    \        if (unbounded) for (auto c = std::size_t(w); c < width; ++c) update(c);\n\
+    \        else for (auto c = width; c-- > std::size_t(w);) update(c);\n    }\n\
+    \    KnapsackResult result{dp[capacity], std::vector<int>(items.size())};\n  \
+    \  int c = capacity;\n    for (auto i = items.size(); i-- > 0;)\n        while\
+    \ (chosen[i][c]) {\n            ++result.multiplicities[i];\n            c -=\
+    \ items[i].weight;\n            if (!unbounded) break;\n        }\n    return\
+    \ result;\n}\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/Knapsack.hpp
   requiredBy:
   - tests/daily_dp_toolkit.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/Knapsack.hpp

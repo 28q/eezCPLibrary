@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -18,17 +18,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMedian.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMedian.hpp
+  bundledCode: "#line 2 \"daily/tree/DynamicTreeMedian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMedian.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -86,7 +88,8 @@ data:
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
     \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -133,8 +136,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 5 \"daily/tree/DynamicTreeMedian.hpp\"\n#include <cstdint>\n#line 7 \"daily/tree/DynamicTreeMedian.hpp\"\
-    \n#include <optional>\n#line 12 \"daily/tree/DynamicTreeMedian.hpp\"\n\nnamespace\
+    \ 6 \"daily/tree/DynamicTreeMedian.hpp\"\n#include <cstdint>\n#line 8 \"daily/tree/DynamicTreeMedian.hpp\"\
+    \n#include <optional>\n#line 13 \"daily/tree/DynamicTreeMedian.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct TreeMedianPath { int u,v; bool all_vertices; };\n\n//\
     \ The minimizing vertices for sum(mass[x]*distance(v,x)), for any positive edge\
     \ lengths.\nclass DynamicTreeMedian {\n    using W = std::uint64_t;\n    HeavyLightDecomposition\
@@ -180,7 +183,9 @@ data:
     \    bool is_median(int v) const {\n        (void)tree.depth(v);\n        const\
     \ auto p = medians();\n        return p->all_vertices || distance(p->u,v)+distance(v,p->v)\
     \ == distance(p->u,p->v);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include \"../data-structure/FenwickTree.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMedian.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMedian.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include \"../data-structure/FenwickTree.hpp\"\
     \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct TreeMedianPath { int u,v; bool all_vertices;\
@@ -235,7 +240,7 @@ data:
   path: daily/tree/DynamicTreeMedian.hpp
   requiredBy:
   - tests/daily_dynamic_tree_median.cpp
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/DynamicTreeMedian.hpp

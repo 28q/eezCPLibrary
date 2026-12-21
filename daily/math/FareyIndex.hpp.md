@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/FareyIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/FareyIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/FareyIndex.hpp
+  bundledCode: "#line 2 \"daily/math/FareyIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FareyIndex.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass FareyIndex {\npublic:\n    using U = std::uint64_t;\n    using Wide\
@@ -77,7 +78,8 @@ data:
     \ w = width / l, h = height / l;\n            r = std::min(width / w, height /\
     \ h);\n            sum += (I(mu_[r]) - mu_[l - 1]) * w * h;\n        }\n     \
     \   return static_cast<Wide>(sum);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/FareyIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/FareyIndex.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \nclass FareyIndex {\npublic:\n    using U = std::uint64_t;\n    using Wide =\
@@ -147,7 +149,7 @@ data:
   path: daily/math/FareyIndex.hpp
   requiredBy:
   - verify/custom/farey_index.cpp
-  timestamp: '2026-12-16 03:01:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/FareyIndex.hpp

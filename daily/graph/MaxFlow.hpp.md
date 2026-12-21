@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
@@ -67,16 +67,17 @@ data:
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
     title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MaxFlow.hpp
+  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -132,12 +133,13 @@ data:
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
     \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's algorithm\
-    \ with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int to; long\
-    \ long cap; };\n    std::vector<std::vector<std::size_t>> adj_;\n    std::vector<Arc>\
-    \ arcs_;\n\n    void check(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MaxFlow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n#include <algorithm>\n\
+    #include <cstddef>\n#include <limits>\n#include <queue>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Dinic's algorithm with an explicit\
+    \ DFS stack.\nclass MaxFlow {\n    struct Arc { int to; long long cap; };\n  \
+    \  std::vector<std::vector<std::size_t>> adj_;\n    std::vector<Arc> arcs_;\n\n\
+    \    void check(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
     \ >= adj_.size())\n            throw std::out_of_range(\"max-flow vertex\");\n\
     \    }\n\npublic:\n    struct Edge { int from, to; long long capacity, flow; };\n\
     \n    explicit MaxFlow(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
@@ -211,8 +213,8 @@ data:
   - tests/daily_classic_graph.cpp
   - tests/daily_structured_graph.cpp
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 00:15:04+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 documentation_of: daily/graph/MaxFlow.hpp

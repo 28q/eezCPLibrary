@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -17,26 +17,30 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeDiameter.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
-    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
-    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
-    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
-    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
-    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
-    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
-    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
-    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
-    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
-    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
-    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
-    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
-    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
-    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
-    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
-    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/SignedMaximumTreePath.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/SignedMaximumTreePath.hpp
+  bundledCode: "#line 2 \"daily/tree/SignedMaximumTreePath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/SignedMaximumTreePath.hpp.html\n\
+    #line 2 \"daily/tree/TreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter\
+    \ {\n    std::int64_t length = 0, radius = 0;\n    std::vector<int> path, centers;\n\
+    \    std::vector<std::int64_t> eccentricity;\n};\n\n// Nonnegative lengths. A\
+    \ zero-edge path is allowed; centers are vertices.\ninline TreeDiameter tree_diameter(int\
+    \ n, std::span<const TreeLengthEdge> edges) {\n    if (n < 0 || edges.size() !=\
+    \ (n ? std::size_t(n - 1) : 0))\n        throw std::invalid_argument(\"expected\
+    \ a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
+    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
+    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
+    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
+    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
+    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
+    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
+    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
+    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
+    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -48,7 +52,8 @@ data:
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
     \    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/detail/WideGraphSum.hpp\"\
-    \n#include <bit>\n#include <compare>\n#line 7 \"daily/graph/detail/WideGraphSum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html\n\
+    #include <bit>\n#include <compare>\n#line 8 \"daily/graph/detail/WideGraphSum.hpp\"\
     \n\nnamespace eez::daily::wide_graph_detail {\n// Enough for sums of at most int-sized\
     \ many int64 integers.\nstruct WideSum {\n    std::int64_t hi;\n    std::uint64_t\
     \ lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value))\
@@ -58,9 +63,9 @@ data:
     \    std::int64_t narrow() const {\n        constexpr auto sign=std::uint64_t{1}<<63;\n\
     \        if ((hi==0 && lo<sign) || (hi==-1 && lo>=sign)) return std::bit_cast<std::int64_t>(lo);\n\
     \        throw std::overflow_error(\"graph sum outside signed64\");\n    }\n};\n\
-    }  // namespace eez::daily::wide_graph_detail\n#line 5 \"daily/tree/SignedMaximumTreePath.hpp\"\
-    \n#include <cstddef>\n#line 8 \"daily/tree/SignedMaximumTreePath.hpp\"\n#include\
-    \ <optional>\n#line 12 \"daily/tree/SignedMaximumTreePath.hpp\"\n\nnamespace eez::daily\
+    }  // namespace eez::daily::wide_graph_detail\n#line 6 \"daily/tree/SignedMaximumTreePath.hpp\"\
+    \n#include <cstddef>\n#line 9 \"daily/tree/SignedMaximumTreePath.hpp\"\n#include\
+    \ <optional>\n#line 13 \"daily/tree/SignedMaximumTreePath.hpp\"\n\nnamespace eez::daily\
     \ {\nstruct SignedTreePath { std::int64_t weight; std::vector<int> vertices; std::vector<std::size_t>\
     \ edges; };\n\ninline std::optional<SignedTreePath> maximum_signed_tree_path(std::span<const\
     \ std::int64_t> vertex_weight,\n                                             \
@@ -95,8 +100,10 @@ data:
     \ out{best.narrow(),{},{}};\n    append(out,left);\n    std::reverse(out.vertices.begin(),out.vertices.end());\
     \ std::reverse(out.edges.begin(),out.edges.end());\n    out.vertices.push_back(middle);\
     \ append(out,right);\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TreeDiameter.hpp\"\n#include \"../graph/detail/WideGraphSum.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/SignedMaximumTreePath.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/SignedMaximumTreePath.hpp.html\n\
+    #include \"TreeDiameter.hpp\"\n#include \"../graph/detail/WideGraphSum.hpp\"\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily {\nstruct SignedTreePath { std::int64_t weight; std::vector<int>\
     \ vertices; std::vector<std::size_t> edges; };\n\ninline std::optional<SignedTreePath>\
@@ -140,7 +147,7 @@ data:
   path: daily/tree/SignedMaximumTreePath.hpp
   requiredBy:
   - tests/daily_graph_constrained_spanning.cpp
-  timestamp: '2026-12-19 02:33:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/SignedMaximumTreePath.hpp

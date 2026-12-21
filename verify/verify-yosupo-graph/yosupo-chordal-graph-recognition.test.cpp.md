@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/Chordal.hpp
     title: "\u5F26\u30B0\u30E9\u30D5\u306E\u8A8D\u8B58\u30FB\u5F69\u8272\u30FB\u91CD\
       \u307F\u4ED8\u304D\u72EC\u7ACB\u96C6\u5408"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/chordal_graph_recognition
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/chordal_graph_recognition
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/chordal_graph_recognition\"\
-    \n#line 2 \"fast/graph/Chordal.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/graph/Chordal.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/Chordal.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\nclass Chordal {\n    using V = std::vector<int>;\n\
@@ -140,8 +140,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:54:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-chordal-graph-recognition.test.cpp
 layout: document

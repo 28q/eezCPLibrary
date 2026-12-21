@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -31,8 +31,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/GappedPattern.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/GappedPattern.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/GappedPattern.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -125,11 +125,10 @@ data:
     \        return result;\n    }\n};\n\nstruct GappedByteAlphabet {\n    unsigned\
     \ char operator()(char c) const { return static_cast<unsigned char>(c); }\n};\n\
     using ByteGappedPattern = GappedPattern<256, GappedByteAlphabet>;\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/GrammarPatternOccurrences.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/PrefixFunction.hpp\"\
-    \n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
+    \ eez::daily\n#line 2 \"daily/string/GrammarPatternOccurrences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/GrammarPatternOccurrences.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #line 4 \"daily/string/PrefixFunction.hpp\"\n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
     \ Seq& s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
     \ pi(n);\n    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n\
     \        while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k])\
@@ -184,7 +183,7 @@ data:
     \  return nodes_.at(node).at(state);\n    }\n    Count occurrences(NodeId node)\
     \ const {\n        return add(apply(node, 0).matches, {empty_pattern_ ? std::uint64_t{1}\
     \ : std::uint64_t{0}, false});\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 2 \"daily/string/PeriodicWordComparison.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/string/PeriodicWordComparison.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PeriodicWordComparison.hpp.html\n\
     #line 10 \"daily/string/PeriodicWordComparison.hpp\"\n\nnamespace eez::daily {\n\
     \nstruct PeriodicWordComparison { std::uint64_t lcp; int order; };\n\n// Compare\
     \ a repeated copies_a times with b repeated copies_b times, without expansion.\n\
@@ -205,30 +204,30 @@ data:
     \        if (x != y) return {k, x < y ? -1 : 1};\n        if (++i == a.size())\
     \ i = 0;\n        if (++j == b.size()) j = 0;\n    }\n    return {smaller, (n\
     \ > m) - (n < m)};\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/WeightedPatternPacking.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 13 \"daily/string/WeightedPatternPacking.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<std::size_t Sigma = 26, class Alphabet\
-    \ = LowercaseAlphabet>\nclass WeightedPatternPacking {\npublic:\n    struct Match\
-    \ { std::size_t word, begin, end; };\n    struct Result { std::uint64_t weight;\
-    \ std::vector<Match> matches; };\nprivate:\n    static std::span<const std::string_view>\
-    \ checked(std::span<const std::string_view> words,\n                         \
-    \                             std::span<const std::uint64_t> weights) {\n    \
-    \    if (words.size() != weights.size()) throw std::invalid_argument(\"pattern\
-    \ packing weight count\");\n        for (auto w : words) if (w.empty()) throw\
-    \ std::invalid_argument(\"empty packing pattern\");\n        return words;\n \
-    \   }\n    AhoCorasick<Sigma, Alphabet> aho_;\n    std::vector<std::uint64_t>\
-    \ weights_;\npublic:\n    WeightedPatternPacking(std::span<const std::string_view>\
-    \ words, std::span<const std::uint64_t> weights,\n                           Alphabet\
-    \ alphabet = {})\n        : aho_(checked(words, weights), std::move(alphabet)),\
-    \ weights_(weights.begin(), weights.end()) {}\n\n    Result maximize(std::string_view\
-    \ text, std::size_t gap = 0) const {\n        using I = std::size_t;\n       \
-    \ if (text.size() == std::numeric_limits<I>::max()) throw std::length_error(\"\
-    packing text too large\");\n        const auto n = text.size();\n        std::vector<std::uint64_t>\
-    \ best(n + 1);\n        std::vector<Match> take(n + 1);\n        I reached = 0;\n\
-    \        const auto advance = [&](I r) {\n            while (reached < r) {\n\
-    \                best[reached + 1] = best[reached];\n                ++reached;\n\
-    \            }\n        };\n        aho_.for_each_match(text, [&](I id, I l, I\
-    \ r) {\n            advance(r);\n            const auto v = best[l < gap ? 0 :\
-    \ l - gap], w = weights_[id];\n            if (w > std::numeric_limits<std::uint64_t>::max()\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/WeightedPatternPacking.hpp.html\n\
+    #line 13 \"daily/string/WeightedPatternPacking.hpp\"\n\nnamespace eez::daily {\n\
+    \ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\nclass\
+    \ WeightedPatternPacking {\npublic:\n    struct Match { std::size_t word, begin,\
+    \ end; };\n    struct Result { std::uint64_t weight; std::vector<Match> matches;\
+    \ };\nprivate:\n    static std::span<const std::string_view> checked(std::span<const\
+    \ std::string_view> words,\n                                                 \
+    \     std::span<const std::uint64_t> weights) {\n        if (words.size() != weights.size())\
+    \ throw std::invalid_argument(\"pattern packing weight count\");\n        for\
+    \ (auto w : words) if (w.empty()) throw std::invalid_argument(\"empty packing\
+    \ pattern\");\n        return words;\n    }\n    AhoCorasick<Sigma, Alphabet>\
+    \ aho_;\n    std::vector<std::uint64_t> weights_;\npublic:\n    WeightedPatternPacking(std::span<const\
+    \ std::string_view> words, std::span<const std::uint64_t> weights,\n         \
+    \                  Alphabet alphabet = {})\n        : aho_(checked(words, weights),\
+    \ std::move(alphabet)), weights_(weights.begin(), weights.end()) {}\n\n    Result\
+    \ maximize(std::string_view text, std::size_t gap = 0) const {\n        using\
+    \ I = std::size_t;\n        if (text.size() == std::numeric_limits<I>::max())\
+    \ throw std::length_error(\"packing text too large\");\n        const auto n =\
+    \ text.size();\n        std::vector<std::uint64_t> best(n + 1);\n        std::vector<Match>\
+    \ take(n + 1);\n        I reached = 0;\n        const auto advance = [&](I r)\
+    \ {\n            while (reached < r) {\n                best[reached + 1] = best[reached];\n\
+    \                ++reached;\n            }\n        };\n        aho_.for_each_match(text,\
+    \ [&](I id, I l, I r) {\n            advance(r);\n            const auto v = best[l\
+    \ < gap ? 0 : l - gap], w = weights_[id];\n            if (w > std::numeric_limits<std::uint64_t>::max()\
     \ - v)\n                throw std::overflow_error(\"packing optimum exceeds uint64_t\"\
     );\n            if (v + w > best[r]) {\n                best[r] = v + w;\n   \
     \             take[r] = {id, l, r};\n            }\n        });\n        advance(n);\n\
@@ -481,7 +480,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_grammar_and_packing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_grammar_and_packing.cpp

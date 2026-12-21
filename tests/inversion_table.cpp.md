@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/InversionTable.hpp
     title: "\u9759\u7684\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u8EE2\u5012\u548C"
   _extendedRequiredBy: []
@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/data-structure/InversionTable.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <functional>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n// Static, arbitrary\
-    \ query order. For i<j with key[j]<key[i], add\n// left[i]*right[j] in this order.\
-    \ Multiplication need not commute.\ntemplate<class F>\nclass InversionTable {\n\
-    \    int n_, width_;\n    std::vector<int> rank_, ordered_;\n    std::vector<F>\
+  bundledCode: "#line 2 \"fast/data-structure/InversionTable.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/InversionTable.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <functional>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Static, arbitrary query order. For i<j with key[j]<key[i], add\n// left[i]*right[j]\
+    \ in this order. Multiplication need not commute.\ntemplate<class F>\nclass InversionTable\
+    \ {\n    int n_, width_;\n    std::vector<int> rank_, ordered_;\n    std::vector<F>\
     \ left_, right_;\n    std::vector<std::vector<F>> table_;\n\n    int end(int base)\
     \ const { return base+std::min(width_,n_-base); }\n    // Each interval lies within\
     \ one sorted block.\n    F fringe(int l, int r, int a, int b) const {\n      \
@@ -142,7 +142,7 @@ data:
   isVerificationFile: false
   path: tests/inversion_table.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:15:19+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/inversion_table.cpp

@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/IsotonicL1.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct IsotonicL1Result {\n    std::uint64_t cost;\n    std::vector<std::int64_t>\
-    \ values;\n};\n\ninline IsotonicL1Result isotonic_l1(std::span<const std::int64_t>\
-    \ a) {\n    using U = std::uint64_t;\n    IsotonicL1Result result{0,{}};\n   \
-    \ std::priority_queue<std::int64_t> left;\n    result.values.reserve(a.size());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL1.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IsotonicL1.hpp
+  bundledCode: "#line 2 \"daily/optimization/IsotonicL1.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL1.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct IsotonicL1Result {\n    std::uint64_t cost;\n\
+    \    std::vector<std::int64_t> values;\n};\n\ninline IsotonicL1Result isotonic_l1(std::span<const\
+    \ std::int64_t> a) {\n    using U = std::uint64_t;\n    IsotonicL1Result result{0,{}};\n\
+    \    std::priority_queue<std::int64_t> left;\n    result.values.reserve(a.size());\n\
     \    for (auto x:a) {\n        left.push(x);\n        if (left.top()>x) {left.pop();left.push(x);}\n\
     \        result.values.push_back(left.top());\n    }\n    for (auto i=a.size();i>1;--i)\n\
     \        result.values[i-2]=std::min(result.values[i-2],result.values[i-1]);\n\
@@ -25,15 +27,17 @@ data:
     \        const U d=a[i]<y?U(y)-U(a[i]):U(a[i])-U(y);\n        if (d>std::numeric_limits<U>::max()-result.cost)\n\
     \            throw std::overflow_error(\"isotonic L1 distance\");\n        result.cost+=d;\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <queue>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct IsotonicL1Result {\n    std::uint64_t\
-    \ cost;\n    std::vector<std::int64_t> values;\n};\n\ninline IsotonicL1Result\
-    \ isotonic_l1(std::span<const std::int64_t> a) {\n    using U = std::uint64_t;\n\
-    \    IsotonicL1Result result{0,{}};\n    std::priority_queue<std::int64_t> left;\n\
-    \    result.values.reserve(a.size());\n    for (auto x:a) {\n        left.push(x);\n\
-    \        if (left.top()>x) {left.pop();left.push(x);}\n        result.values.push_back(left.top());\n\
-    \    }\n    for (auto i=a.size();i>1;--i)\n        result.values[i-2]=std::min(result.values[i-2],result.values[i-1]);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IsotonicL1.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL1.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct IsotonicL1Result {\n    std::uint64_t cost;\n\
+    \    std::vector<std::int64_t> values;\n};\n\ninline IsotonicL1Result isotonic_l1(std::span<const\
+    \ std::int64_t> a) {\n    using U = std::uint64_t;\n    IsotonicL1Result result{0,{}};\n\
+    \    std::priority_queue<std::int64_t> left;\n    result.values.reserve(a.size());\n\
+    \    for (auto x:a) {\n        left.push(x);\n        if (left.top()>x) {left.pop();left.push(x);}\n\
+    \        result.values.push_back(left.top());\n    }\n    for (auto i=a.size();i>1;--i)\n\
+    \        result.values[i-2]=std::min(result.values[i-2],result.values[i-1]);\n\
     \    for (std::size_t i=0;i<a.size();++i) {\n        const auto y=result.values[i];\n\
     \        const U d=a[i]<y?U(y)-U(a[i]):U(a[i])-U(y);\n        if (d>std::numeric_limits<U>::max()-result.cost)\n\
     \            throw std::overflow_error(\"isotonic L1 distance\");\n        result.cost+=d;\n\
@@ -43,7 +47,7 @@ data:
   path: daily/optimization/IsotonicL1.hpp
   requiredBy:
   - tests/daily_geometric_and_sequence_optimization.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/IsotonicL1.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/ConvexCostFlow.hpp
     title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
   _extendedRequiredBy: []
@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::convex_flow {\n\
-    struct Arc {\n    int from, to;\n    long long lower, upper;\n};\nstruct Solution\
-    \ {\n    __int128_t cost;\n    std::vector<long long> flow;\n};\n\nnamespace detail\
-    \ {\nusing Wide = __int128_t;\n\n// Optimize on the fiber of flows with the same\
-    \ divergence as x.\n// Each directed residual half-edge stores the cost for one\
-    \ block, not per unit.\ntemplate<class F>\nvoid optimize(int n, const std::vector<Arc>&\
-    \ edges, std::vector<long long>& x, F cost) {\n    const int m = int(edges.size());\n\
-    \    constexpr Wide inf = Wide(1) << 124;\n    long long width = 0;\n    std::vector<std::vector<int>>\
-    \ adj(n);\n    for (int i = 0; i < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n\
+  bundledCode: "#line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::convex_flow {\nstruct Arc {\n    int from, to;\n    long\
+    \ long lower, upper;\n};\nstruct Solution {\n    __int128_t cost;\n    std::vector<long\
+    \ long> flow;\n};\n\nnamespace detail {\nusing Wide = __int128_t;\n\n// Optimize\
+    \ on the fiber of flows with the same divergence as x.\n// Each directed residual\
+    \ half-edge stores the cost for one block, not per unit.\ntemplate<class F>\n\
+    void optimize(int n, const std::vector<Arc>& edges, std::vector<long long>& x,\
+    \ F cost) {\n    const int m = int(edges.size());\n    constexpr Wide inf = Wide(1)\
+    \ << 124;\n    long long width = 0;\n    std::vector<std::vector<int>> adj(n);\n\
+    \    for (int i = 0; i < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n\
     \        if (l == h) continue;\n        width = std::max(width,h-l);\n       \
     \ adj[u].push_back(2*i);\n        adj[v].push_back(2*i+1);\n    }\n    std::vector<Wide>\
     \ price(n), dist(n,inf), marginal(2*m);\n    std::vector<int> pred(n), excess(n),\
@@ -203,7 +203,7 @@ data:
   isVerificationFile: false
   path: tests/convex_cost_flow.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:11:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/convex_cost_flow.cpp

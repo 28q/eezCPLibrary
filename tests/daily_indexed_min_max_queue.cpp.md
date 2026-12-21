@@ -12,26 +12,25 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/IndexedMinMaxQueue.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <functional>\n#include <optional>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Key,class Less = std::less<>>\nclass\
-    \ IndexedMinMaxQueue {\npublic:\n    using Id = std::size_t;\n\nprivate:\n   \
-    \ static constexpr Id missing_ = Id(-1);\n    struct Heap {\n        std::vector<Id>\
-    \ ids,pos;\n    };\n    std::vector<std::optional<Key>> keys_;\n    [[no_unique_address]]\
-    \ Less less_;\n    std::array<Heap,2> heaps_;\n\n    bool earlier(Id a,Id b,int\
-    \ side) const {\n        const auto& x = *keys_[a];\n        const auto& y = *keys_[b];\n\
-    \        if (less_(x,y)) return side == 0;\n        if (less_(y,x)) return side\
-    \ == 1;\n        return a < b;\n    }\n    static void swap_at(Heap& h,std::size_t\
-    \ a,std::size_t b) {\n        std::swap(h.ids[a],h.ids[b]);\n        h.pos[h.ids[a]]\
-    \ = a;\n        h.pos[h.ids[b]] = b;\n    }\n    void sink(Heap& h,std::size_t\
-    \ i,int side) {\n        while (i < h.ids.size()/2) {\n            auto c = 2*i+1;\n\
-    \            if (c+1 < h.ids.size() && earlier(h.ids[c+1],h.ids[c],side)) ++c;\n\
-    \            if (!earlier(h.ids[c],h.ids[i],side)) break;\n            swap_at(h,c,i);\n\
-    \            i = c;\n        }\n    }\n    void fix(Heap& h,std::size_t i,int\
-    \ side) {\n        if (i != 0 && earlier(h.ids[i],h.ids[(i-1)/2],side)) {\n  \
-    \          do {\n                const auto p = (i-1)/2;\n                swap_at(h,i,p);\n\
-    \                i = p;\n            } while (i != 0 && earlier(h.ids[i],h.ids[(i-1)/2],side));\n\
+  bundledCode: "#line 2 \"daily/data-structure/IndexedMinMaxQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedMinMaxQueue.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Key,class Less = std::less<>>\nclass IndexedMinMaxQueue {\npublic:\n    using\
+    \ Id = std::size_t;\n\nprivate:\n    static constexpr Id missing_ = Id(-1);\n\
+    \    struct Heap {\n        std::vector<Id> ids,pos;\n    };\n    std::vector<std::optional<Key>>\
+    \ keys_;\n    [[no_unique_address]] Less less_;\n    std::array<Heap,2> heaps_;\n\
+    \n    bool earlier(Id a,Id b,int side) const {\n        const auto& x = *keys_[a];\n\
+    \        const auto& y = *keys_[b];\n        if (less_(x,y)) return side == 0;\n\
+    \        if (less_(y,x)) return side == 1;\n        return a < b;\n    }\n   \
+    \ static void swap_at(Heap& h,std::size_t a,std::size_t b) {\n        std::swap(h.ids[a],h.ids[b]);\n\
+    \        h.pos[h.ids[a]] = a;\n        h.pos[h.ids[b]] = b;\n    }\n    void sink(Heap&\
+    \ h,std::size_t i,int side) {\n        while (i < h.ids.size()/2) {\n        \
+    \    auto c = 2*i+1;\n            if (c+1 < h.ids.size() && earlier(h.ids[c+1],h.ids[c],side))\
+    \ ++c;\n            if (!earlier(h.ids[c],h.ids[i],side)) break;\n           \
+    \ swap_at(h,c,i);\n            i = c;\n        }\n    }\n    void fix(Heap& h,std::size_t\
+    \ i,int side) {\n        if (i != 0 && earlier(h.ids[i],h.ids[(i-1)/2],side))\
+    \ {\n            do {\n                const auto p = (i-1)/2;\n             \
+    \   swap_at(h,i,p);\n                i = p;\n            } while (i != 0 && earlier(h.ids[i],h.ids[(i-1)/2],side));\n\
     \        } else sink(h,i,side);\n    }\n    void initialize(bool build) {\n  \
     \      for (int side = 0; side < 2; ++side) {\n            auto& h = heaps_[side];\n\
     \            h.ids.reserve(keys_.size());\n            h.pos.resize(keys_.size(),missing_);\n\
@@ -171,7 +170,7 @@ data:
   isVerificationFile: false
   path: tests/daily_indexed_min_max_queue.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_indexed_min_max_queue.cpp

@@ -12,28 +12,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicRangeXorBasis.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <bit>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<std::unsigned_integral UInt>\nrequires (!std::same_as<UInt,\
-    \ bool>)\nclass DynamicRangeXorBasis {\n    static constexpr int W = std::numeric_limits<UInt>::digits;\n\
-    public:\n    class Basis {\n        friend class DynamicRangeXorBasis;\n     \
-    \   std::array<UInt, W> pivot_{};\n        std::size_t length_ = 0;\n        int\
-    \ rank_ = 0;\n\n        void insert(UInt x) {\n            while (x) {\n     \
-    \           const int b = std::bit_width(x) - 1;\n                if (!pivot_[b])\
-    \ {\n                    pivot_[b] = x;\n                    ++rank_;\n      \
-    \              return;\n                }\n                x ^= pivot_[b];\n \
-    \           }\n        }\n\n        void join(const Basis& rhs) {\n          \
-    \  if (rank_ == W) return;\n            if (rhs.rank_ == W) {\n              \
-    \  pivot_ = rhs.pivot_;\n                rank_ = W;\n                return;\n\
-    \            }\n            for (const UInt x : rhs.pivot_) insert(x);\n     \
-    \   }\n\n    public:\n        int rank() const { return rank_; }\n\n        bool\
-    \ contains(UInt x) const {\n            while (x) {\n                const int\
-    \ b = std::bit_width(x) - 1;\n                if (!pivot_[b]) return false;\n\
-    \                x ^= pivot_[b];\n            }\n            return true;\n  \
-    \      }\n\n        // Every reachable target is attained by exactly 2^exponent\
-    \ index subsets.\n        std::optional<std::size_t> multiplicity_exponent(UInt\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicRangeXorBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicRangeXorBasis.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral UInt>\n\
+    requires (!std::same_as<UInt, bool>)\nclass DynamicRangeXorBasis {\n    static\
+    \ constexpr int W = std::numeric_limits<UInt>::digits;\npublic:\n    class Basis\
+    \ {\n        friend class DynamicRangeXorBasis;\n        std::array<UInt, W> pivot_{};\n\
+    \        std::size_t length_ = 0;\n        int rank_ = 0;\n\n        void insert(UInt\
+    \ x) {\n            while (x) {\n                const int b = std::bit_width(x)\
+    \ - 1;\n                if (!pivot_[b]) {\n                    pivot_[b] = x;\n\
+    \                    ++rank_;\n                    return;\n                }\n\
+    \                x ^= pivot_[b];\n            }\n        }\n\n        void join(const\
+    \ Basis& rhs) {\n            if (rank_ == W) return;\n            if (rhs.rank_\
+    \ == W) {\n                pivot_ = rhs.pivot_;\n                rank_ = W;\n\
+    \                return;\n            }\n            for (const UInt x : rhs.pivot_)\
+    \ insert(x);\n        }\n\n    public:\n        int rank() const { return rank_;\
+    \ }\n\n        bool contains(UInt x) const {\n            while (x) {\n      \
+    \          const int b = std::bit_width(x) - 1;\n                if (!pivot_[b])\
+    \ return false;\n                x ^= pivot_[b];\n            }\n            return\
+    \ true;\n        }\n\n        // Every reachable target is attained by exactly\
+    \ 2^exponent index subsets.\n        std::optional<std::size_t> multiplicity_exponent(UInt\
     \ target, UInt seed = 0) const {\n            if (!contains(static_cast<UInt>(target\
     \ ^ seed))) return std::nullopt;\n            return length_ - rank_;\n      \
     \  }\n\n        UInt minimum(UInt seed = 0) const {\n            for (int b =\
@@ -204,7 +203,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_range_xor_basis.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_range_xor_basis.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Eertree.hpp
     title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
   - icon: ':warning:'
@@ -15,7 +15,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/Eertree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/WeightedPalindromePartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WeightedPalindromePartition.hpp.html\n\
+    #line 2 \"daily/string/Eertree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html\n\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass Eertree {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\
@@ -60,10 +61,10 @@ data:
     \  if (x==inf) return std::nullopt;\n        return x;\n    }\n    bool factorable(int\
     \ prefix,int k) const {\n        const auto& p=dp.at(prefix);\n        return\
     \ 0<=k && k<=prefix && p[k%2]<=k;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 5 \"daily/string/WeightedPalindromePartition.hpp\"\n#include <cstdint>\n#line\
-    \ 8 \"daily/string/WeightedPalindromePartition.hpp\"\n#include <span>\n#line 10\
+    \ 6 \"daily/string/WeightedPalindromePartition.hpp\"\n#include <cstdint>\n#line\
+    \ 9 \"daily/string/WeightedPalindromePartition.hpp\"\n#include <span>\n#line 11\
     \ \"daily/string/WeightedPalindromePartition.hpp\"\n#include <string_view>\n#line\
-    \ 12 \"daily/string/WeightedPalindromePartition.hpp\"\n\nnamespace eez::daily\
+    \ 13 \"daily/string/WeightedPalindromePartition.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct WeightedPalindromePartition {\n    std::int64_t cost;\n    std::vector<std::size_t>\
     \ boundaries;\n};\n\ninline std::optional<WeightedPalindromePartition>\nweighted_palindrome_partition(std::string_view\
     \ text,\n                              std::span<const std::optional<std::int64_t>>\
@@ -195,7 +196,7 @@ data:
   isVerificationFile: false
   path: tests/daily_weighted_palindrome_partition.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_weighted_palindrome_partition.cpp

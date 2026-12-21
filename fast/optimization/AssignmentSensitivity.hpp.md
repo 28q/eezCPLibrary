@@ -6,26 +6,26 @@ data:
     path: tests/assignment_sensitivity.cpp
     title: tests/assignment_sensitivity.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
     title: verify/verify-yosupo-graph/yosupo-assignment.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/AssignmentSensitivity.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n// A rectangular assignment\
-    \ covers every row with distinct columns.\n// Sensitivity queries change just\
-    \ one entry of the original feasible instance.\nclass AssignmentSensitivity {\n\
-    public:\n    using Cost = __int128_t;\n    using Entry = std::optional<long long>;\n\
-    \    using Matrix = std::vector<std::vector<Entry>>;\n    using Matching = std::vector<int>;\n\
-    \nprivate:\n    static constexpr Cost inf = Cost(1) << 120;\n    int rows, n;\n\
-    \    Matrix cost;\n    Matching match, owner;\n    std::optional<Cost> total;\n\
-    \    struct Plan { Cost value; int next; };\n    std::vector<Plan> alternate;\n\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/AssignmentSensitivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/AssignmentSensitivity.hpp
+  bundledCode: "#line 2 \"fast/optimization/AssignmentSensitivity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/AssignmentSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// A rectangular assignment covers every row with distinct columns.\n// Sensitivity\
+    \ queries change just one entry of the original feasible instance.\nclass AssignmentSensitivity\
+    \ {\npublic:\n    using Cost = __int128_t;\n    using Entry = std::optional<long\
+    \ long>;\n    using Matrix = std::vector<std::vector<Entry>>;\n    using Matching\
+    \ = std::vector<int>;\n\nprivate:\n    static constexpr Cost inf = Cost(1) <<\
+    \ 120;\n    int rows, n;\n    Matrix cost;\n    Matching match, owner;\n    std::optional<Cost>\
+    \ total;\n    struct Plan { Cost value; int next; };\n    std::vector<Plan> alternate;\n\
     \    std::vector<std::vector<Cost>> dist;\n    std::vector<Matching> hop;\n\n\
     \    // Zero-weight dummy rows form a square problem. Use Hungarian search\n \
     \   // over allowed edges only; a failed augmentation implies infeasibility.\n\
@@ -111,10 +111,11 @@ data:
     \ std::optional<Matching> replace_assignment(int i, int j, long long w) const\
     \ {\n        check(i,j);\n        return reconstruct(i,change(i,j,w));\n    }\n\
     };\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\
-    // A rectangular assignment covers every row with distinct columns.\n// Sensitivity\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/AssignmentSensitivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/AssignmentSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// A rectangular assignment covers every row with distinct columns.\n// Sensitivity\
     \ queries change just one entry of the original feasible instance.\nclass AssignmentSensitivity\
     \ {\npublic:\n    using Cost = __int128_t;\n    using Entry = std::optional<long\
     \ long>;\n    using Matrix = std::vector<std::vector<Entry>>;\n    using Matching\
@@ -211,8 +212,8 @@ data:
   path: fast/optimization/AssignmentSensitivity.hpp
   requiredBy:
   - tests/assignment_sensitivity.cpp
-  timestamp: '2026-12-15 23:49:20+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-assignment.test.cpp
 documentation_of: fast/optimization/AssignmentSensitivity.hpp

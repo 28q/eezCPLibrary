@@ -16,7 +16,7 @@ data:
     path: daily/string/ShortestAbsentSubsequence.hpp
     title: "\u90E8\u5206\u5217\u3068\u3057\u3066\u73FE\u308C\u306A\u3044\u6700\u77ED\
       \u5217"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -31,42 +31,43 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/FMIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector {\n    std::size_t\
-    \ n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t> prefix_;\n\
-    \n    static std::uint64_t mask(std::size_t n) {\n        return n == 64 ? ~std::uint64_t(0)\
-    \ : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n    explicit StaticBitVector(const\
-    \ std::vector<bool>& bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ %\
-    \ 64 != 0)), prefix_(words_.size() + 1) {\n        for (std::size_t i = 0; i <\
-    \ n_; ++i)\n            if (bits[i]) words_[i / 64] |= std::uint64_t(1) << (i\
-    \ % 64);\n        for (std::size_t i = 0; i < words_.size(); ++i)\n          \
-    \  prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n    }\n\n    std::size_t\
-    \ size() const { return n_; }\n    bool get(std::size_t i) const { assert(i <\
-    \ n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n    std::size_t rank(std::size_t\
-    \ r, bool bit = true) const {\n        assert(r <= n_);\n        auto ones = prefix_[r\
-    \ / 64];\n        if (r % 64) ones += std::popcount(words_[r / 64] & mask(r %\
-    \ 64));\n        return bit ? ones : r - ones;\n    }\n\n    std::size_t select(std::size_t\
-    \ k, bool bit = true) const {\n        if (k >= rank(n_, bit)) return n_;\n  \
-    \      auto before = [&](std::size_t b) {\n            const auto pos = b < words_.size()\
-    \ ? b * 64 : n_;\n            return bit ? prefix_[b] : pos - prefix_[b];\n  \
-    \      };\n        std::size_t lo = 0, hi = words_.size();\n        while (hi\
-    \ - lo > 1) {\n            const auto m = lo + (hi - lo) / 2;\n            if\
-    \ (before(m) <= k) lo = m; else hi = m;\n        }\n        auto w = bit ? words_[lo]\
-    \ : ~words_[lo] & mask(std::min<std::size_t>(64, n_ - lo * 64));\n        for\
-    \ (k -= before(lo); k; --k) w &= w - 1;\n        return lo * 64 + std::countr_zero(w);\n\
-    \    }\n\n    std::size_t next(std::size_t i, bool bit = true) const { return\
-    \ select(rank(i, bit), bit); }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 6 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <concepts>\n#line 9 \"daily/string/SuffixIndex.hpp\"\n#include <limits>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+  bundledCode: "#line 2 \"daily/string/FMIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/FMIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
+    \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
+    \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
+    \ == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n\
+    \    explicit StaticBitVector(const std::vector<bool>& bits)\n        : n_(bits.size()),\
+    \ words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size() + 1) {\n        for\
+    \ (std::size_t i = 0; i < n_; ++i)\n            if (bits[i]) words_[i / 64] |=\
+    \ std::uint64_t(1) << (i % 64);\n        for (std::size_t i = 0; i < words_.size();\
+    \ ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
+    \    }\n\n    std::size_t size() const { return n_; }\n    bool get(std::size_t\
+    \ i) const { assert(i < n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n  \
+    \  std::size_t rank(std::size_t r, bool bit = true) const {\n        assert(r\
+    \ <= n_);\n        auto ones = prefix_[r / 64];\n        if (r % 64) ones += std::popcount(words_[r\
+    \ / 64] & mask(r % 64));\n        return bit ? ones : r - ones;\n    }\n\n   \
+    \ std::size_t select(std::size_t k, bool bit = true) const {\n        if (k >=\
+    \ rank(n_, bit)) return n_;\n        auto before = [&](std::size_t b) {\n    \
+    \        const auto pos = b < words_.size() ? b * 64 : n_;\n            return\
+    \ bit ? prefix_[b] : pos - prefix_[b];\n        };\n        std::size_t lo = 0,\
+    \ hi = words_.size();\n        while (hi - lo > 1) {\n            const auto m\
+    \ = lo + (hi - lo) / 2;\n            if (before(m) <= k) lo = m; else hi = m;\n\
+    \        }\n        auto w = bit ? words_[lo] : ~words_[lo] & mask(std::min<std::size_t>(64,\
+    \ n_ - lo * 64));\n        for (k -= before(lo); k; --k) w &= w - 1;\n       \
+    \ return lo * 64 + std::countr_zero(w);\n    }\n\n    std::size_t next(std::size_t\
+    \ i, bool bit = true) const { return select(rank(i, bit), bit); }\n};\n\n} //\
+    \ namespace eez::daily\n#line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#line 6 \"daily/string/SuffixIndex.hpp\"\n#include <concepts>\n#line 9 \"daily/string/SuffixIndex.hpp\"\
+    \n#include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -185,17 +186,18 @@ data:
     \        const auto [l, r] = interval(p);\n        std::vector<std::size_t> out;\n\
     \        out.reserve(r - l);\n        for (auto row = l; row < r; ++row) out.push_back(locate(row));\n\
     \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/OrderPreservingMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/OrderPreservingMatching.hpp\"\
-    \n#include <functional>\n#include <iterator>\n#line 7 \"daily/string/OrderPreservingMatching.hpp\"\
-    \n#include <set>\n#line 9 \"daily/string/OrderPreservingMatching.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Find windows with the same pairwise <, =, > relations as\
-    \ the pattern.\ntemplate<class Text, class Pattern, class Compare = std::less<>>\n\
-    std::vector<std::size_t> order_preserving_occurrences(const Text& text, const\
-    \ Pattern& pattern,\n                                                       Compare\
-    \ cmp = {}) {\n    const std::size_t n = text.size(), m = pattern.size();\n  \
-    \  if (!m) {\n        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
-    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
-    \ {};\n    struct Bound { std::size_t lower, upper, equal; };\n    std::vector<Bound>\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/OrderPreservingMatching.hpp.html\n\
+    #line 4 \"daily/string/OrderPreservingMatching.hpp\"\n#include <functional>\n\
+    #include <iterator>\n#line 7 \"daily/string/OrderPreservingMatching.hpp\"\n#include\
+    \ <set>\n#line 9 \"daily/string/OrderPreservingMatching.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Find windows with the same pairwise <, =, > relations as the pattern.\n\
+    template<class Text, class Pattern, class Compare = std::less<>>\nstd::vector<std::size_t>\
+    \ order_preserving_occurrences(const Text& text, const Pattern& pattern,\n   \
+    \                                                    Compare cmp = {}) {\n   \
+    \ const std::size_t n = text.size(), m = pattern.size();\n    if (!m) {\n    \
+    \    std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(), out.end(),\
+    \ std::size_t{0});\n        return out;\n    }\n    if (m > n) return {};\n  \
+    \  struct Bound { std::size_t lower, upper, equal; };\n    std::vector<Bound>\
     \ bounds(m, {m, m, m});\n    const auto less_at = [&](std::size_t i, std::size_t\
     \ j) { return cmp(pattern[i], pattern[j]); };\n    std::set<std::size_t, decltype(less_at)>\
     \ seen(less_at);\n    for (std::size_t i = 0; i < m; ++i) {\n        const auto\
@@ -214,19 +216,18 @@ data:
     \ {\n        while (k && !fits(text, i, k)) k = pi[k - 1];\n        if (fits(text,\
     \ i, k)) ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n\
     \            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/ShortestAbsentSubsequence.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/string/ShortestAbsentSubsequence.hpp\"\
-    \n#include <optional>\n#line 11 \"daily/string/ShortestAbsentSubsequence.hpp\"\
-    \n#include <string>\n#line 13 \"daily/string/ShortestAbsentSubsequence.hpp\"\n\
-    #include <type_traits>\n#line 16 \"daily/string/ShortestAbsentSubsequence.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Alphabet is treated as a set. Return nullopt\
-    \ if it is empty.\ntemplate<std::integral T, std::integral U, std::size_t E, std::size_t\
-    \ F>\n    requires std::same_as<std::remove_cv_t<T>, std::remove_cv_t<U>>\nstd::optional<std::vector<std::remove_cv_t<T>>>\n\
-    shortest_absent_subsequence(std::span<T, E> text, std::span<U, F> alphabet) {\n\
-    \    using V = std::remove_cv_t<T>;\n    const std::size_t n = text.size();\n\
-    \    if (n == std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
-    text too large\");\n    std::vector<V> symbols(alphabet.begin(), alphabet.end());\n\
-    \    std::sort(symbols.begin(), symbols.end());\n    symbols.erase(std::unique(symbols.begin(),\
+    \ eez::daily\n#line 2 \"daily/string/ShortestAbsentSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubsequence.hpp.html\n\
+    #line 8 \"daily/string/ShortestAbsentSubsequence.hpp\"\n#include <optional>\n\
+    #line 11 \"daily/string/ShortestAbsentSubsequence.hpp\"\n#include <string>\n#line\
+    \ 13 \"daily/string/ShortestAbsentSubsequence.hpp\"\n#include <type_traits>\n\
+    #line 16 \"daily/string/ShortestAbsentSubsequence.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Alphabet is treated as a set. Return nullopt if it is empty.\ntemplate<std::integral\
+    \ T, std::integral U, std::size_t E, std::size_t F>\n    requires std::same_as<std::remove_cv_t<T>,\
+    \ std::remove_cv_t<U>>\nstd::optional<std::vector<std::remove_cv_t<T>>>\nshortest_absent_subsequence(std::span<T,\
+    \ E> text, std::span<U, F> alphabet) {\n    using V = std::remove_cv_t<T>;\n \
+    \   const std::size_t n = text.size();\n    if (n == std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"text too large\");\n    std::vector<V> symbols(alphabet.begin(),\
+    \ alphabet.end());\n    std::sort(symbols.begin(), symbols.end());\n    symbols.erase(std::unique(symbols.begin(),\
     \ symbols.end()), symbols.end());\n    if (symbols.empty()) return std::nullopt;\n\
     \    std::vector<std::size_t> score(symbols.size()), next(symbols.size());\n \
     \   std::vector<std::size_t> length(n + 1, 1), jump(n + 1), choice(n + 1);\n \
@@ -247,25 +248,26 @@ data:
     \ alphabet.end());\n    const auto out = shortest_absent_subsequence(std::span(a),\
     \ std::span(b));\n    if (!out) return std::nullopt;\n    return std::string(out->begin(),\
     \ out->end());\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/SuffixTree.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 13 \"daily/string/SuffixTree.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass SuffixTree {\npublic:\n    struct Node {\n\
-    \        int parent, depth, edge_begin, suffix_start, rank_begin, rank_end;\n\
-    \        std::vector<int> children;\n    };\nprivate:\n    std::vector<Node> nodes_;\n\
-    \    std::vector<int> sa_, terminal_;\n    static int checked_size(std::size_t\
-    \ n) {\n        if (n > std::size_t(std::numeric_limits<int>::max() / 2 - 1))\n\
-    \            throw std::length_error(\"suffix tree too large\");\n        return\
-    \ int(n);\n    }\n    void build(const SuffixIndex& index, int n) {\n        sa_.reserve(std::size_t(n)\
-    \ + 1);\n        sa_.push_back(n);\n        const auto nonempty = index.suffix_array(),\
-    \ lcp = index.adjacent_lcp();\n        sa_.insert(sa_.end(), nonempty.begin(),\
-    \ nonempty.end());\n        terminal_.resize(std::size_t(n) + 1);\n        nodes_.push_back({-1,\
-    \ 0, 0, n, 0, 1, {}});\n        terminal_[n] = 0;\n        std::vector<int> path{0};\n\
-    \        for (int rank = 1; rank <= n; ++rank) {\n            const int common\
-    \ = rank >= 2 ? lcp[rank - 2] : 0;\n            while (nodes_[path.back()].depth\
-    \ > common) path.pop_back();\n            int p = path.back();\n            if\
-    \ (nodes_[p].depth < common) {\n                const int child = nodes_[p].children.back(),\
-    \ mid = int(nodes_.size());\n                const int edge = nodes_[child].edge_begin,\
-    \ offset = common - nodes_[p].depth;\n                nodes_[p].children.back()\
-    \ = mid;\n                nodes_[child].parent = mid;\n                nodes_[child].edge_begin\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html\n#line\
+    \ 13 \"daily/string/SuffixTree.hpp\"\n\nnamespace eez::daily {\n\nclass SuffixTree\
+    \ {\npublic:\n    struct Node {\n        int parent, depth, edge_begin, suffix_start,\
+    \ rank_begin, rank_end;\n        std::vector<int> children;\n    };\nprivate:\n\
+    \    std::vector<Node> nodes_;\n    std::vector<int> sa_, terminal_;\n    static\
+    \ int checked_size(std::size_t n) {\n        if (n > std::size_t(std::numeric_limits<int>::max()\
+    \ / 2 - 1))\n            throw std::length_error(\"suffix tree too large\");\n\
+    \        return int(n);\n    }\n    void build(const SuffixIndex& index, int n)\
+    \ {\n        sa_.reserve(std::size_t(n) + 1);\n        sa_.push_back(n);\n   \
+    \     const auto nonempty = index.suffix_array(), lcp = index.adjacent_lcp();\n\
+    \        sa_.insert(sa_.end(), nonempty.begin(), nonempty.end());\n        terminal_.resize(std::size_t(n)\
+    \ + 1);\n        nodes_.push_back({-1, 0, 0, n, 0, 1, {}});\n        terminal_[n]\
+    \ = 0;\n        std::vector<int> path{0};\n        for (int rank = 1; rank <=\
+    \ n; ++rank) {\n            const int common = rank >= 2 ? lcp[rank - 2] : 0;\n\
+    \            while (nodes_[path.back()].depth > common) path.pop_back();\n   \
+    \         int p = path.back();\n            if (nodes_[p].depth < common) {\n\
+    \                const int child = nodes_[p].children.back(), mid = int(nodes_.size());\n\
+    \                const int edge = nodes_[child].edge_begin, offset = common -\
+    \ nodes_[p].depth;\n                nodes_[p].children.back() = mid;\n       \
+    \         nodes_[child].parent = mid;\n                nodes_[child].edge_begin\
     \ += offset;\n                nodes_.push_back({p, common, edge, -1, n + 1, 0,\
     \ {child}});\n                p = mid;\n                path.push_back(mid);\n\
     \            }\n            const int start = sa_[rank], leaf = int(nodes_.size());\n\
@@ -447,7 +449,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_indices.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_indices.cpp

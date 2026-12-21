@@ -3,16 +3,17 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/geometry/ClosestPair2D.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ClosestPair2D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ClosestPair2D.hpp
+  bundledCode: "#line 2 \"daily/geometry/ClosestPair2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ClosestPair2D.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct ClosestPoint2D { std::int64_t x, y; };\nstruct\
@@ -77,24 +78,26 @@ data:
     \         strip.push_back(i);\n        }\n    };\n    solve(solve, 0, p.size());\n\
     \    return ClosestPair2D{pair.first, pair.second, best.second, best.first !=\
     \ 0};\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct ClosestPoint2D { std::int64_t x, y; };\nstruct ClosestPair2D\
-    \ {\n    std::size_t first, second;\n    __uint128_t squared_low;\n    bool squared_carry;\n\
-    };\n\nnamespace closest_pair_detail {\nusing I = __int128_t;\nusing U = __uint128_t;\n\
-    using Size = std::size_t;\nstruct Point { I x, y; Size id; };\nusing Wide = std::pair<unsigned,\
-    \ U>; // Ordered as (high limb, low limb).\n\ninline U absolute(I x) { return\
-    \ x < 0 ? U(-x) : U(x); }\n\ninline Wide square(U x) {\n    const auto l = static_cast<std::uint64_t>(x);\n\
-    \    const U base = U(l) * l;\n    if (!(x >> 64)) return {0, base};\n    // Tile\
-    \ differences are < 2^65: x = 2^64 + l.\n    const U cross = U(2) * l, low = base\
-    \ + (cross << 64);\n    return {1U + static_cast<unsigned>(cross >> 64) + (low\
-    \ < base), low};\n}\n\ninline Wide squared_distance(U dx, U dy) {\n    const auto\
-    \ [a, x] = square(dx);\n    const auto [b, y] = square(dy);\n    const U low =\
-    \ x + y;\n    return {a + b + (low < x), low};\n}\n\ninline I normalize(std::int64_t\
-    \ x, std::uint64_t period) {\n    if (!period) return x;\n    const I r = I(x)\
-    \ % I(period);\n    return r < 0 ? r + period : r;\n}\n} // namespace closest_pair_detail\n\
-    \ninline std::optional<ClosestPair2D> closest_pair_2d(\n    std::span<const ClosestPoint2D>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ClosestPair2D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ClosestPair2D.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct ClosestPoint2D { std::int64_t x, y; };\nstruct\
+    \ ClosestPair2D {\n    std::size_t first, second;\n    __uint128_t squared_low;\n\
+    \    bool squared_carry;\n};\n\nnamespace closest_pair_detail {\nusing I = __int128_t;\n\
+    using U = __uint128_t;\nusing Size = std::size_t;\nstruct Point { I x, y; Size\
+    \ id; };\nusing Wide = std::pair<unsigned, U>; // Ordered as (high limb, low limb).\n\
+    \ninline U absolute(I x) { return x < 0 ? U(-x) : U(x); }\n\ninline Wide square(U\
+    \ x) {\n    const auto l = static_cast<std::uint64_t>(x);\n    const U base =\
+    \ U(l) * l;\n    if (!(x >> 64)) return {0, base};\n    // Tile differences are\
+    \ < 2^65: x = 2^64 + l.\n    const U cross = U(2) * l, low = base + (cross <<\
+    \ 64);\n    return {1U + static_cast<unsigned>(cross >> 64) + (low < base), low};\n\
+    }\n\ninline Wide squared_distance(U dx, U dy) {\n    const auto [a, x] = square(dx);\n\
+    \    const auto [b, y] = square(dy);\n    const U low = x + y;\n    return {a\
+    \ + b + (low < x), low};\n}\n\ninline I normalize(std::int64_t x, std::uint64_t\
+    \ period) {\n    if (!period) return x;\n    const I r = I(x) % I(period);\n \
+    \   return r < 0 ? r + period : r;\n}\n} // namespace closest_pair_detail\n\n\
+    inline std::optional<ClosestPair2D> closest_pair_2d(\n    std::span<const ClosestPoint2D>\
     \ points, std::uint64_t period_x = 0, std::uint64_t period_y = 0) {\n    using\
     \ namespace closest_pair_detail;\n    const Size n = points.size();\n    if (n\
     \ < 2) return std::nullopt;\n    const auto xy = [](const Point& a, const Point&\
@@ -145,8 +148,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/ClosestPair2D.hpp
   requiredBy: []
-  timestamp: '2026-12-16 02:42:12+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
 documentation_of: daily/geometry/ClosestPair2D.hpp

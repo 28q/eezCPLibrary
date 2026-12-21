@@ -10,22 +10,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/GridIslandStats.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GridIsland\
-    \ {\n    std::uint64_t area,perimeter;\n    std::size_t top,bottom,left,right;\n\
-    };\nstruct GridIslandStats {\n    static constexpr auto none=std::numeric_limits<std::size_t>::max();\n\
-    \    std::vector<std::vector<std::size_t>> labels;\n    std::vector<GridIsland>\
-    \ islands;\n};\n\n// Four-neighbor islands of true cells; perimeter includes sides\
-    \ bordering holes.\ninline GridIslandStats grid_island_stats(const std::vector<std::vector<bool>>&\
-    \ occupied){\n    const auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n\
-    \    constexpr std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n\
-    \    if(w&&h>lim/w)throw std::length_error(\"island grid too large\");\n    GridIslandStats\
-    \ out;\n    out.labels.reserve(h);\n    for(const auto& row:occupied){\n     \
-    \   if(row.size()!=w)throw std::invalid_argument(\"ragged island grid\");\n  \
-    \      out.labels.emplace_back(w,GridIslandStats::none);\n    }\n    std::vector<std::pair<std::size_t,std::size_t>>\
-    \ q;\n    for(std::size_t i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/GridIslandStats.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridIslandStats.hpp
+  bundledCode: "#line 2 \"daily/geometry/GridIslandStats.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridIslandStats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct GridIsland {\n    std::uint64_t area,perimeter;\n    std::size_t\
+    \ top,bottom,left,right;\n};\nstruct GridIslandStats {\n    static constexpr auto\
+    \ none=std::numeric_limits<std::size_t>::max();\n    std::vector<std::vector<std::size_t>>\
+    \ labels;\n    std::vector<GridIsland> islands;\n};\n\n// Four-neighbor islands\
+    \ of true cells; perimeter includes sides bordering holes.\ninline GridIslandStats\
+    \ grid_island_stats(const std::vector<std::vector<bool>>& occupied){\n    const\
+    \ auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n    constexpr\
+    \ std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n    if(w&&h>lim/w)throw\
+    \ std::length_error(\"island grid too large\");\n    GridIslandStats out;\n  \
+    \  out.labels.reserve(h);\n    for(const auto& row:occupied){\n        if(row.size()!=w)throw\
+    \ std::invalid_argument(\"ragged island grid\");\n        out.labels.emplace_back(w,GridIslandStats::none);\n\
+    \    }\n    std::vector<std::pair<std::size_t,std::size_t>> q;\n    for(std::size_t\
+    \ i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
     \        const auto id=out.islands.size();\n        GridIsland shape{0,0,i,i+1,j,j+1};\n\
     \        out.labels[i][j]=id;\n        q.clear();q.emplace_back(i,j);\n      \
     \  const auto enqueue=[&](auto r,auto c){\n            if(!occupied[r][c]){++shape.perimeter;return;}\n\
@@ -38,11 +41,13 @@ data:
     \            if(c+1==w)++shape.perimeter;else enqueue(r,c+1);\n        }\n   \
     \     out.islands.push_back(shape);\n    }\n    return out;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct GridIsland {\n    std::uint64_t area,perimeter;\n\
-    \    std::size_t top,bottom,left,right;\n};\nstruct GridIslandStats {\n    static\
-    \ constexpr auto none=std::numeric_limits<std::size_t>::max();\n    std::vector<std::vector<std::size_t>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridIslandStats.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/GridIslandStats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct GridIsland {\n    std::uint64_t area,perimeter;\n    std::size_t\
+    \ top,bottom,left,right;\n};\nstruct GridIslandStats {\n    static constexpr auto\
+    \ none=std::numeric_limits<std::size_t>::max();\n    std::vector<std::vector<std::size_t>>\
     \ labels;\n    std::vector<GridIsland> islands;\n};\n\n// Four-neighbor islands\
     \ of true cells; perimeter includes sides bordering holes.\ninline GridIslandStats\
     \ grid_island_stats(const std::vector<std::vector<bool>>& occupied){\n    const\
@@ -70,7 +75,7 @@ data:
   path: daily/geometry/GridIslandStats.hpp
   requiredBy:
   - tests/daily_mesh_and_incidence.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/GridIslandStats.hpp
@@ -92,7 +97,7 @@ title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5CF6\u30E9\u30D9\u30EB\u30FB\u9762\u7A4D
 
 ## 計算量
 
-高さ $H$、幅 $W$ に対して、時間・領域は $O(1+H+HW)$。
+高さ $H$、幅 $W$ に対して、時間・領域は $O(HW)$。幅0なら行ごとの空列を返すので $O(H)$、高さ0なら $O(1)$。
 
 ## 適用例
 

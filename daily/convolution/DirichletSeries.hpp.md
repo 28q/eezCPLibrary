@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/DirichletSeries.hpp\"\n#include <cstddef>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\ntemplate<class T,class\
-    \ Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const T> a,std::span<const\
-    \ T> b,\n                                  const T& zero,Add add,Multiply mul)\
-    \ {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"Dirichlet series\
-    \ length mismatch\");\n    std::vector<T> c(a.size(),zero);\n    if(a.empty())\
-    \ return c;\n    const auto n=a.size()-1;\n    for(std::size_t i=1;i<=n;++i)\n\
-    \        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/DirichletSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/DirichletSeries.hpp
+  bundledCode: "#line 2 \"daily/convolution/DirichletSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/DirichletSeries.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\n\
+    template<class T,class Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const\
+    \ T> a,std::span<const T> b,\n                                  const T& zero,Add\
+    \ add,Multiply mul) {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"\
+    Dirichlet series length mismatch\");\n    std::vector<T> c(a.size(),zero);\n \
+    \   if(a.empty()) return c;\n    const auto n=a.size()-1;\n    for(std::size_t\
+    \ i=1;i<=n;++i)\n        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
     \    return c;\n}\n\n// Left factor a satisfies a*result = delta. inv(a[1]) must\
     \ be a two-sided inverse.\ntemplate<class T,class Inverse>\nstd::vector<T> dirichlet_inverse(std::span<const\
     \ T> a,const T& zero,Inverse inv) {\n    std::vector<T> b(a.size(),zero);\n  \
@@ -27,9 +29,11 @@ data:
     \    b[1]=q;\n    for(std::size_t i=1;i<=n;++i){\n        if(i>1)b[i]=q*b[i];\n\
     \        for(std::size_t j=2;j<=n/i;++j)\n            b[i*j]=b[i*j]-a[j]*b[i];\n\
     \    }\n    return b;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k}\
-    \ a(d)b(k/d).\ntemplate<class T,class Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/DirichletSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/DirichletSeries.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\n\
+    template<class T,class Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const\
     \ T> a,std::span<const T> b,\n                                  const T& zero,Add\
     \ add,Multiply mul) {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"\
     Dirichlet series length mismatch\");\n    std::vector<T> c(a.size(),zero);\n \
@@ -47,7 +51,7 @@ data:
   path: daily/convolution/DirichletSeries.hpp
   requiredBy:
   - tests/daily_series_and_factorization.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/convolution/DirichletSeries.hpp

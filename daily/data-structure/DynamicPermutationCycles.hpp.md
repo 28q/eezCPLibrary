@@ -10,10 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicPermutationCycles.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPermutationCycles\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPermutationCycles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicPermutationCycles.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicPermutationCycles.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPermutationCycles.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPermutationCycles\
     \ {\n    static constexpr int nil = -1;\n    struct Node { std::uint64_t priority;\
     \ int left = nil, right = nil, parent = nil, size = 1; };\n    std::vector<Node>\
     \ nodes_;\n    int count_ = 0;\n    int len(int u) const { return u == nil ? 0\
@@ -68,24 +71,25 @@ data:
     \ a = rotate_after(a,i);\n        if (root_rank(v).first == a) {\n           \
     \ split(a,root_rank(v).second+1); ++count_;\n        } else {\n            merge(a,rotate_after(b,j));\
     \ --count_;\n        }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicPermutationCycles {\n    static constexpr int nil = -1;\n\
-    \    struct Node { std::uint64_t priority; int left = nil, right = nil, parent\
-    \ = nil, size = 1; };\n    std::vector<Node> nodes_;\n    int count_ = 0;\n  \
-    \  int len(int u) const { return u == nil ? 0 : nodes_[u].size; }\n    void root(int\
-    \ u) { if (u != nil) nodes_[u].parent = nil; }\n    void pull(int u) {\n     \
-    \   auto& a = nodes_[u];\n        a.size = 1 + len(a.left) + len(a.right);\n \
-    \       if (a.left != nil) nodes_[a.left].parent = u;\n        if (a.right !=\
-    \ nil) nodes_[a.right].parent = u;\n    }\n    int merge(int a,int b) {\n    \
-    \    if (a == nil || b == nil) { int u = a == nil ? b : a; root(u); return u;\
-    \ }\n        if (nodes_[a].priority < nodes_[b].priority) {\n            nodes_[a].right\
-    \ = merge(nodes_[a].right,b);\n            pull(a); root(a); return a;\n     \
-    \   }\n        nodes_[b].left = merge(a,nodes_[b].left);\n        pull(b); root(b);\
-    \ return b;\n    }\n    std::pair<int,int> split(int u,int k) {\n        if (u\
-    \ == nil) return {nil,nil};\n        int before = len(nodes_[u].left);\n     \
-    \   if (k <= before) {\n            auto [a,b] = split(nodes_[u].left,k);\n  \
-    \          nodes_[u].left = b; pull(u); root(u);\n            return {a,u};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicPermutationCycles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPermutationCycles.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPermutationCycles\
+    \ {\n    static constexpr int nil = -1;\n    struct Node { std::uint64_t priority;\
+    \ int left = nil, right = nil, parent = nil, size = 1; };\n    std::vector<Node>\
+    \ nodes_;\n    int count_ = 0;\n    int len(int u) const { return u == nil ? 0\
+    \ : nodes_[u].size; }\n    void root(int u) { if (u != nil) nodes_[u].parent =\
+    \ nil; }\n    void pull(int u) {\n        auto& a = nodes_[u];\n        a.size\
+    \ = 1 + len(a.left) + len(a.right);\n        if (a.left != nil) nodes_[a.left].parent\
+    \ = u;\n        if (a.right != nil) nodes_[a.right].parent = u;\n    }\n    int\
+    \ merge(int a,int b) {\n        if (a == nil || b == nil) { int u = a == nil ?\
+    \ b : a; root(u); return u; }\n        if (nodes_[a].priority < nodes_[b].priority)\
+    \ {\n            nodes_[a].right = merge(nodes_[a].right,b);\n            pull(a);\
+    \ root(a); return a;\n        }\n        nodes_[b].left = merge(a,nodes_[b].left);\n\
+    \        pull(b); root(b); return b;\n    }\n    std::pair<int,int> split(int\
+    \ u,int k) {\n        if (u == nil) return {nil,nil};\n        int before = len(nodes_[u].left);\n\
+    \        if (k <= before) {\n            auto [a,b] = split(nodes_[u].left,k);\n\
+    \            nodes_[u].left = b; pull(u); root(u);\n            return {a,u};\n\
     \        }\n        auto [a,b] = split(nodes_[u].right,k-before-1);\n        nodes_[u].right\
     \ = a; pull(u); root(u);\n        return {u,b};\n    }\n    std::pair<int,int>\
     \ root_rank(int u) const {\n        int rank = len(nodes_[u].left);\n        while\
@@ -130,7 +134,7 @@ data:
   path: daily/data-structure/DynamicPermutationCycles.hpp
   requiredBy:
   - tests/daily_ordered_query_structures.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicPermutationCycles.hpp
@@ -153,5 +157,5 @@ title: "\u51FA\u8FBA\u4EA4\u63DB\u3067\u304D\u308B\u7F6E\u63DB\u306E\u5DE1\u56DE
 
 ## 計算量
 
-頂点数 $N$ に対し、構築は期待 $O(1+N\log(N+1))$、異なる頂点の出辺交換と個別照会は期待 $O(1+\log(N+1))$。
-巡回数、同じ有効頂点を指定する出辺交換は $O(1)$、領域は $O(N+1)$。木が偏ったときの一操作は最悪 $O(N+1)$。
+頂点数 $N$ に対し、構築は期待 $O(N\log N)$、異なる頂点の出辺交換と個別照会は期待 $O(\log(N+2))$。$N\le1$ の構築は定数時間。
+巡回数、同じ有効頂点を指定する出辺交換は $O(1)$、領域は $O(N)$。木が偏ったときの一操作は最悪 $O(N)$。

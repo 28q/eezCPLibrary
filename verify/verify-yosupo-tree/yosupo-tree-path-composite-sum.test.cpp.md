@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/RerootMessages.hpp
     title: "\u9806\u5E8F\u3092\u4FDD\u3064\u68EE\u306E\u5168\u65B9\u4F4D\u6728 DP"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/tree_path_composite_sum
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/tree_path_composite_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/tree_path_composite_sum\"\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -74,36 +74,35 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"daily/tree/RerootMessages.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#line 5 \"daily/tree/RerootMessages.hpp\"\
-    \n#include <limits>\n#line 8 \"daily/tree/RerootMessages.hpp\"\n#include <type_traits>\n\
-    #include <utility>\n#line 11 \"daily/tree/RerootMessages.hpp\"\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class M, class R>\nstruct RerootMessageResult {\n    std::vector<R>\
-    \ vertices;\n    std::vector<std::array<M, 2>> messages;\n};\n\ntemplate<class\
-    \ M, class Combine, class Send, class Finish>\nauto reroot_messages(int n, std::span<const\
-    \ std::pair<int, int>> edges,\n                     const M& identity, Combine\
-    \ combine, Send send, Finish finish) {\n    using Size = std::size_t;\n    using\
-    \ R = std::decay_t<std::invoke_result_t<Finish&, int, const M&>>;\n    constexpr\
-    \ Size none = std::numeric_limits<Size>::max();\n    if (n < 0) throw std::invalid_argument(\"\
-    negative rerooting forest size\");\n    if (edges.size() > (n ? static_cast<Size>(n\
-    \ - 1) : 0))\n        throw std::invalid_argument(\"rerooting requires a forest\"\
-    );\n    std::vector<std::vector<Size>> adj(n);\n    for (Size i = 0; i < edges.size();\
-    \ ++i) {\n        const auto [u, v] = edges[i];\n        if (u < 0 || u >= n ||\
-    \ v < 0 || v >= n)\n            throw std::out_of_range(\"rerooting endpoint outside\
-    \ forest\");\n        adj[u].push_back(2 * i);\n        adj[v].push_back(2 * i\
-    \ + 1);\n    }\n    const auto to = [&](Size arc) {\n        const auto [u, v]\
-    \ = edges[arc / 2];\n        return arc % 2 ? u : v;\n    };\n    std::vector<Size>\
-    \ parent(n, none);\n    std::vector<bool> seen(n);\n    std::vector<int> order;\n\
-    \    order.reserve(n);\n    for (int root = 0; root < n; ++root) {\n        if\
-    \ (seen[root]) continue;\n        Size start = order.size();\n        order.push_back(root);\n\
-    \        seen[root] = true;\n        for (; start < order.size(); ++start) {\n\
-    \            const int v = order[start];\n            for (Size a : adj[v]) {\n\
-    \                if (a == parent[v]) continue;\n                const int w =\
-    \ to(a);\n                if (seen[w]) throw std::invalid_argument(\"rerooting\
-    \ requires a forest\");\n                seen[w] = true;\n                parent[w]\
-    \ = a ^ 1;\n                order.push_back(w);\n            }\n        }\n  \
-    \  }\n\n    const auto join = [&](const M& a, const M& b) -> M { return combine(a,\
-    \ b); };\n    RerootMessageResult<M, R> result;\n    result.messages.assign(edges.size(),\
+    \    return out;\n}\n}\n#line 2 \"daily/tree/RerootMessages.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html\n\
+    #include <array>\n#line 5 \"daily/tree/RerootMessages.hpp\"\n#include <limits>\n\
+    #line 8 \"daily/tree/RerootMessages.hpp\"\n#include <type_traits>\n#include <utility>\n\
+    #line 11 \"daily/tree/RerootMessages.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ M, class R>\nstruct RerootMessageResult {\n    std::vector<R> vertices;\n  \
+    \  std::vector<std::array<M, 2>> messages;\n};\n\ntemplate<class M, class Combine,\
+    \ class Send, class Finish>\nauto reroot_messages(int n, std::span<const std::pair<int,\
+    \ int>> edges,\n                     const M& identity, Combine combine, Send\
+    \ send, Finish finish) {\n    using Size = std::size_t;\n    using R = std::decay_t<std::invoke_result_t<Finish&,\
+    \ int, const M&>>;\n    constexpr Size none = std::numeric_limits<Size>::max();\n\
+    \    if (n < 0) throw std::invalid_argument(\"negative rerooting forest size\"\
+    );\n    if (edges.size() > (n ? static_cast<Size>(n - 1) : 0))\n        throw\
+    \ std::invalid_argument(\"rerooting requires a forest\");\n    std::vector<std::vector<Size>>\
+    \ adj(n);\n    for (Size i = 0; i < edges.size(); ++i) {\n        const auto [u,\
+    \ v] = edges[i];\n        if (u < 0 || u >= n || v < 0 || v >= n)\n          \
+    \  throw std::out_of_range(\"rerooting endpoint outside forest\");\n        adj[u].push_back(2\
+    \ * i);\n        adj[v].push_back(2 * i + 1);\n    }\n    const auto to = [&](Size\
+    \ arc) {\n        const auto [u, v] = edges[arc / 2];\n        return arc % 2\
+    \ ? u : v;\n    };\n    std::vector<Size> parent(n, none);\n    std::vector<bool>\
+    \ seen(n);\n    std::vector<int> order;\n    order.reserve(n);\n    for (int root\
+    \ = 0; root < n; ++root) {\n        if (seen[root]) continue;\n        Size start\
+    \ = order.size();\n        order.push_back(root);\n        seen[root] = true;\n\
+    \        for (; start < order.size(); ++start) {\n            const int v = order[start];\n\
+    \            for (Size a : adj[v]) {\n                if (a == parent[v]) continue;\n\
+    \                const int w = to(a);\n                if (seen[w]) throw std::invalid_argument(\"\
+    rerooting requires a forest\");\n                seen[w] = true;\n           \
+    \     parent[w] = a ^ 1;\n                order.push_back(w);\n            }\n\
+    \        }\n    }\n\n    const auto join = [&](const M& a, const M& b) -> M {\
+    \ return combine(a, b); };\n    RerootMessageResult<M, R> result;\n    result.messages.assign(edges.size(),\
     \ std::array<M, 2>{identity, identity});\n    const auto value = [&](Size arc)\
     \ -> M& { return result.messages[arc / 2][arc % 2]; };\n    for (auto i = order.rbegin();\
     \ i != order.rend(); ++i) {\n        const int v = *i;\n        const Size p =\
@@ -162,8 +161,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:43:46+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
 layout: document

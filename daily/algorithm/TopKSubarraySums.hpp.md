@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
     title: daily/algorithm/detail/SignedPrefixSum.hpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
@@ -18,10 +18,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/TopKSubarraySums.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/TopKSubarraySums.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/TopKSubarraySums.hpp
+  bundledCode: "#line 2 \"daily/algorithm/TopKSubarraySums.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/TopKSubarraySums.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
     constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
     \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
@@ -36,11 +37,12 @@ data:
     signed subarray sum\");\n    return x - y;\n}\ninline std::vector<I> prefix(std::span<const\
     \ I> a) {\n    std::vector<I> p{0};\n    for (auto x : a) p.push_back(checked_add(p.back(),\
     \ x));\n    return p;\n}\n} // namespace eez::daily::signed_prefix_detail\n#line\
-    \ 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning O(1) static arg-extremum\
-    \ with stable ties.\n\n#include <algorithm>\n#include <bit>\n#line 7 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <functional>\n#line 9 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <optional>\n#line 12 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <type_traits>\n#include <utility>\n#line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \ 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    #include <bit>\n#line 8 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
+    \ <functional>\n#line 10 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
+    \ <optional>\n#line 13 \"daily/data-structure/RangeExtremumIndex.hpp\"\n#include\
+    \ <type_traits>\n#include <utility>\n#line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nenum class ExtremumTie { earliest, latest };\n\n\
     template<class T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
     class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
@@ -116,8 +118,9 @@ data:
     \    result.push_back(best);\n        if (result.size()==k) break;\n        push(best.l,lo,best.r);\n\
     \        push(best.l,best.r+1,hi);\n    }\n    return result;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"detail/SignedPrefixSum.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/TopKSubarraySums.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/TopKSubarraySums.hpp.html\n\
+    #include \"detail/SignedPrefixSum.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\
     \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nstruct SubarraySumWitness {\n \
@@ -153,7 +156,7 @@ data:
   path: daily/algorithm/TopKSubarraySums.hpp
   requiredBy:
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/TopKSubarraySums.hpp

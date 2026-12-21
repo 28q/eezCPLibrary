@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/math/PermutationGroup.hpp
     title: "\u7F6E\u63DB\u7FA4\u306E\u6240\u5C5E\u5224\u5B9A\u3068\u8F9E\u66F8\u9806\
       \u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/permutation_group_order
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/permutation_group_order
   bundledCode: "#line 1 \"verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/permutation_group_order\"\n\
-    #line 2 \"fast/math/PermutationGroup.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"fast/math/PermutationGroup.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html\n\
     #include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Deterministic stabilizer chain for permutations on [0,n).\n// Composition\
@@ -156,8 +156,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:37:04+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
 layout: document

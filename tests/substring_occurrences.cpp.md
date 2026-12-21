@@ -11,20 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/substring_occurrences.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nclass SubstringOccurrences {\n    int n_, bits_;\n \
-    \   std::size_t base_;\n    std::vector<int> rank_, min_;\n    std::vector<std::vector<int>>\
-    \ zeros_;\n\n    static std::vector<int> suffix_array(std::string_view s) {\n\
-    \        const int n = static_cast<int>(s.size());\n        std::vector<int> sa(n),\
-    \ temp(n), rank(n), next(n);\n        std::vector<int> freq(std::max(n + 1, 257));\n\
-    \        std::iota(sa.begin(), sa.end(), 0);\n        for (int i = 0; i < n; ++i)\
-    \ rank[i] = static_cast<unsigned char>(s[i]) + 1;\n        for (int len = 1; len\
-    \ < n;) {\n            auto first = [&](int i) { return rank[i]; };\n        \
-    \    auto second = [&](int i) { return i < n - len ? rank[i + len] : 0; };\n \
-    \           auto sort_key = [&](auto key) {\n                std::fill(freq.begin(),\
+  bundledCode: "#line 2 \"daily/string/substring_occurrences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/substring_occurrences.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass SubstringOccurrences\
+    \ {\n    int n_, bits_;\n    std::size_t base_;\n    std::vector<int> rank_, min_;\n\
+    \    std::vector<std::vector<int>> zeros_;\n\n    static std::vector<int> suffix_array(std::string_view\
+    \ s) {\n        const int n = static_cast<int>(s.size());\n        std::vector<int>\
+    \ sa(n), temp(n), rank(n), next(n);\n        std::vector<int> freq(std::max(n\
+    \ + 1, 257));\n        std::iota(sa.begin(), sa.end(), 0);\n        for (int i\
+    \ = 0; i < n; ++i) rank[i] = static_cast<unsigned char>(s[i]) + 1;\n        for\
+    \ (int len = 1; len < n;) {\n            auto first = [&](int i) { return rank[i];\
+    \ };\n            auto second = [&](int i) { return i < n - len ? rank[i + len]\
+    \ : 0; };\n            auto sort_key = [&](auto key) {\n                std::fill(freq.begin(),\
     \ freq.end(), 0);\n                for (int i : sa) ++freq[key(i)];\n        \
     \        int sum = 0;\n                for (int& f : freq) { int sz = f; f = sum;\
     \ sum += sz; }\n                for (int i : sa) temp[freq[key(i)]++] = i;\n \
@@ -154,7 +153,7 @@ data:
   isVerificationFile: false
   path: tests/substring_occurrences.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:24:03+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/substring_occurrences.cpp

@@ -25,31 +25,35 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/WalshHadamard.hpp\"\n\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Unnormalised transform (its square is N times the identity).\ntemplate<class\
-    \ T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n = a.size();\n\
-    \    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
-    WHT size must be a power of two\");\n    for (std::size_t k = 1; k < n; k <<=\
-    \ 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k) for (std::size_t j\
-    \ = 0; j < k; ++j) {\n            const T x = a[i + j], y = a[i + k + j];\n  \
-    \          a[i + j] = x + y;\n            a[i + k + j] = x - y;\n        }\n \
-    \   }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>& a)\
-    \ {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n = static_cast<T>(a.size());\n\
-    \    if constexpr (requires { n.inv(); }) {\n        const auto scale = n.inv();\n\
-    \        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] * scale;\n   \
-    \ } else {\n        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] / n;\n\
-    \    }\n}\n\ntemplate<class T>\nstd::vector<T> xor_convolution(std::vector<T>\
-    \ a, std::vector<T> b) {\n    if (a.size() != b.size()) throw std::invalid_argument(\"\
-    XOR convolution size mismatch\");\n    if (a.empty()) return a;\n    walsh_hadamard(a);\n\
-    \    walsh_hadamard(b);\n    for (std::size_t i = 0; i < a.size(); ++i) a[i] =\
-    \ a[i] * b[i];\n    inverse_walsh_hadamard(a);\n    return a;\n}\n\n}  // namespace\
-    \ eez::daily\n"
-  code: "#pragma once\n\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Unnormalised transform (its\
-    \ square is N times the identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>&\
-    \ a) {\n    const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/WalshHadamard.hpp
+  bundledCode: "#line 2 \"daily/convolution/WalshHadamard.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unnormalised transform (its square is N times the\
+    \ identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n  \
+    \  const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
+    \ throw std::invalid_argument(\"WHT size must be a power of two\");\n    for (std::size_t\
+    \ k = 1; k < n; k <<= 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k)\
+    \ for (std::size_t j = 0; j < k; ++j) {\n            const T x = a[i + j], y =\
+    \ a[i + k + j];\n            a[i + j] = x + y;\n            a[i + k + j] = x -\
+    \ y;\n        }\n    }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>&\
+    \ a) {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n =\
+    \ static_cast<T>(a.size());\n    if constexpr (requires { n.inv(); }) {\n    \
+    \    const auto scale = n.inv();\n        for (std::size_t i = 0; i < a.size();\
+    \ ++i) a[i] = a[i] * scale;\n    } else {\n        for (std::size_t i = 0; i <\
+    \ a.size(); ++i) a[i] = a[i] / n;\n    }\n}\n\ntemplate<class T>\nstd::vector<T>\
+    \ xor_convolution(std::vector<T> a, std::vector<T> b) {\n    if (a.size() != b.size())\
+    \ throw std::invalid_argument(\"XOR convolution size mismatch\");\n    if (a.empty())\
+    \ return a;\n    walsh_hadamard(a);\n    walsh_hadamard(b);\n    for (std::size_t\
+    \ i = 0; i < a.size(); ++i) a[i] = a[i] * b[i];\n    inverse_walsh_hadamard(a);\n\
+    \    return a;\n}\n\n}  // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/WalshHadamard.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unnormalised transform (its square is N times the\
+    \ identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n  \
+    \  const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
     \ throw std::invalid_argument(\"WHT size must be a power of two\");\n    for (std::size_t\
     \ k = 1; k < n; k <<= 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k)\
     \ for (std::size_t j = 0; j < k; ++j) {\n            const T x = a[i + j], y =\
@@ -74,7 +78,7 @@ data:
   - tests/daily_quadratic_rank_and_symmetric.cpp
   - tests/daily_periodic_and_radial.cpp
   - tests/daily_math_complements.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-bitwise-xor-convolution.test.cpp

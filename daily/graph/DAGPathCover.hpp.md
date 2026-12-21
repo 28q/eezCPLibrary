@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -19,9 +19,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/DAGPathCover.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/DAGPathCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGPathCover.hpp
+  bundledCode: "#line 2 \"daily/graph/DAGPathCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGPathCover.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
     \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
@@ -72,21 +73,22 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/TopologicalSort.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/TopologicalSort.hpp\"\
-    \n#include <functional>\n#include <queue>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order,\
-    \ cycle; // cycle omits the repeated closing vertex\n    bool unique; // false\
-    \ if the graph is cyclic\n    bool acyclic() const { return cycle.empty(); }\n\
-    };\n\ninline TopologicalOrder topological_sort(const std::vector<std::vector<int>>&\
-    \ g,\n                                         bool lexicographic = false) {\n\
-    \    int n = static_cast<int>(g.size());\n    std::vector<std::size_t> deg(n);\n\
-    \    for (const auto& row : g) for (int v : row) ++deg.at(v);\n    TopologicalOrder\
-    \ r{ {}, {}, true };\n    auto kahn = [&](auto& q, auto top) {\n        for (int\
-    \ v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n        while (!q.empty()) {\n \
-    \           r.unique &= q.size() == 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n\
-    \            for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n\
-    \    if (lexicographic) {\n        std::priority_queue<int,std::vector<int>,std::greater<int>>\
-    \ q;\n        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
+    // https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n#line\
+    \ 5 \"daily/graph/TopologicalSort.hpp\"\n#include <functional>\n#include <queue>\n\
+    #line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ TopologicalOrder {\n    std::vector<int> order, cycle; // cycle omits the repeated\
+    \ closing vertex\n    bool unique; // false if the graph is cyclic\n    bool acyclic()\
+    \ const { return cycle.empty(); }\n};\n\ninline TopologicalOrder topological_sort(const\
+    \ std::vector<std::vector<int>>& g,\n                                        \
+    \ bool lexicographic = false) {\n    int n = static_cast<int>(g.size());\n   \
+    \ std::vector<std::size_t> deg(n);\n    for (const auto& row : g) for (int v :\
+    \ row) ++deg.at(v);\n    TopologicalOrder r{ {}, {}, true };\n    auto kahn =\
+    \ [&](auto& q, auto top) {\n        for (int v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n\
+    \        while (!q.empty()) {\n            r.unique &= q.size() == 1;\n      \
+    \      int v = top(q); q.pop(); r.order.push_back(v);\n            for (int w\
+    \ : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n    if (lexicographic)\
+    \ {\n        std::priority_queue<int,std::vector<int>,std::greater<int>> q;\n\
+    \        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
     \ q;\n        kahn(q, [](auto& h){return h.front();});\n    }\n    if (static_cast<int>(r.order.size())\
     \ != n) {\n        r.unique = false;\n        // Every remaining vertex has a\
     \ remaining predecessor. Follow them to a cycle.\n        std::vector<int> pred(n,\
@@ -112,7 +114,8 @@ data:
     \ {\n            path.push_back(v); result.path_of[v]=c;\n            int e=result.next_edge[v];\n\
     \            v=e==-1 ? -1:edges[e].second;\n        }\n    }\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGPathCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGPathCover.hpp.html\n#include\
     \ \"BipartiteMatching.hpp\"\n#include \"TopologicalSort.hpp\"\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct DAGPathCover {\n    std::vector<std::vector<int>> paths;\n    std::vector<int>\
@@ -136,7 +139,7 @@ data:
   path: daily/graph/DAGPathCover.hpp
   requiredBy:
   - tests/daily_constructive_graph.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DAGPathCover.hpp

@@ -11,21 +11,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/StaticIntervalStabbingIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticIntervalStabbingIndex.hpp
   bundledCode: "#line 2 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Persistent sweep of active intervals,\
-    \ ordered by priority, then input id.\ntemplate<class Coord,class Priority,class\
-    \ PosLess=std::less<Coord>,class PriLess=std::less<Priority>>\nclass StaticIntervalStabbingIndex\
-    \ {\npublic:\n    struct Interval { Coord l,r; Priority priority; };\nprivate:\n\
-    \    using Id=std::uint32_t;\n    struct Node { Id left=0,right=0,count=0; };\n\
-    \    [[no_unique_address]] PosLess pos_less_;\n    [[no_unique_address]] PriLess\
-    \ pri_less_;\n    std::vector<Interval> input_;\n    std::vector<Id> order_,rank_;\n\
-    \    std::vector<Coord> times_;\n    std::vector<Id> versions_;\n    std::vector<Node>\
-    \ nodes_{Node{}};\n    Id save(Node n) {\n        if (nodes_.size()==std::numeric_limits<Id>::max())\
-    \ throw std::length_error(\"stabbing tree nodes\");\n        const auto id=static_cast<Id>(nodes_.size());\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StaticIntervalStabbingIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Persistent\
+    \ sweep of active intervals, ordered by priority, then input id.\ntemplate<class\
+    \ Coord,class Priority,class PosLess=std::less<Coord>,class PriLess=std::less<Priority>>\n\
+    class StaticIntervalStabbingIndex {\npublic:\n    struct Interval { Coord l,r;\
+    \ Priority priority; };\nprivate:\n    using Id=std::uint32_t;\n    struct Node\
+    \ { Id left=0,right=0,count=0; };\n    [[no_unique_address]] PosLess pos_less_;\n\
+    \    [[no_unique_address]] PriLess pri_less_;\n    std::vector<Interval> input_;\n\
+    \    std::vector<Id> order_,rank_;\n    std::vector<Coord> times_;\n    std::vector<Id>\
+    \ versions_;\n    std::vector<Node> nodes_{Node{}};\n    Id save(Node n) {\n \
+    \       if (nodes_.size()==std::numeric_limits<Id>::max()) throw std::length_error(\"\
+    stabbing tree nodes\");\n        const auto id=static_cast<Id>(nodes_.size());\n\
     \        nodes_.push_back(n);\n        return id;\n    }\n    Id put(Id p,Id l,Id\
     \ r,Id k,bool on) {\n        if (r-l==1) return on?save({0,0,1}):0;\n        auto\
     \ n=nodes_[p];\n        const auto m=l+(r-l)/2;\n        if (k<m) n.left=put(n.left,l,m,k,on);\n\
@@ -77,8 +79,9 @@ data:
     \ return std::nullopt;\n        const auto p=at(x),n=static_cast<Id>(order_.size());\n\
     \        const auto a=prefix(p,0,n,k);\n        if (prefix(p,0,n,k+1)==a) return\
     \ std::nullopt;\n        return a;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticIntervalStabbingIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StaticIntervalStabbingIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Persistent\
     \ sweep of active intervals, ordered by priority, then input id.\ntemplate<class\
@@ -147,7 +150,7 @@ data:
   path: daily/data-structure/StaticIntervalStabbingIndex.hpp
   requiredBy:
   - tests/daily_key_versions_and_stabbing.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/StaticIntervalStabbingIndex.hpp
@@ -175,6 +178,6 @@ title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u533A\u9593\u306E\u512A\u5148\u5EA6
 
 ## 計算量
 
-登録入力 $N$ 件のうち非空の区間が $P$ 件なら、構築・領域 $O(1+N+P\log(P+1))$、照会 $O(1+\log(P+1))$。`interval(id)` と `size()` は定数時間。
+登録入力 $N$ 件のうち非空の区間が $P$ 件なら、構築・領域 $O(1+N+P\log(P+1))$、照会 $O(\log(P+2))$。`interval(id)` と `size()` は定数時間。
 端点で区間を追加・削除して永続セグメント木の版を作り、各照会では、比較順で照会点以前の最後の端点の版を使う。同じ座標なら、その座標での追加と削除をすべて終えた版を参照する。
 入力区間数は `UINT32_MAX` 以下。保存ノード番号も 32 ビットで、区間数またはノード数の許容範囲を超えると `std::length_error`。比較や座標のコピーを定数時間とする。

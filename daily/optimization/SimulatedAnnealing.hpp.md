@@ -10,20 +10,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/SimulatedAnnealing.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <random>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\nstruct SimulatedAnnealingOptions\
-    \ {\n    std::size_t restarts=1,iterations=10000;\n    long double hot=1,cold=0.001L;\n\
-    \    std::uint64_t seed=0x3af9d830591f37a3ULL;\n    bool maximize=true;\n};\n\n\
-    template<class State>\nstruct SimulatedAnnealingResult {\n    State best;\n  \
-    \  long double score;\n    std::size_t attempted,accepted;\n};\n\n// propose(const\
-    \ State&, rng) returns optional<Move>. Apply only runs on acceptance.\ntemplate<class\
-    \ Make,class Score,class Propose,class CandidateScore,class Apply>\nauto simulated_annealing(Make\
-    \ make,Score score,Propose propose,CandidateScore candidate_score,\n         \
-    \                Apply apply,SimulatedAnnealingOptions options={}) {\n    using\
-    \ R=long double;\n    using State=std::remove_cvref_t<std::invoke_result_t<Make&,std::size_t,std::mt19937_64&>>;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/SimulatedAnnealing.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimulatedAnnealing.hpp
+  bundledCode: "#line 2 \"daily/optimization/SimulatedAnnealing.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/SimulatedAnnealing.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <random>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n\nnamespace eez::daily {\n\nstruct\
+    \ SimulatedAnnealingOptions {\n    std::size_t restarts=1,iterations=10000;\n\
+    \    long double hot=1,cold=0.001L;\n    std::uint64_t seed=0x3af9d830591f37a3ULL;\n\
+    \    bool maximize=true;\n};\n\ntemplate<class State>\nstruct SimulatedAnnealingResult\
+    \ {\n    State best;\n    long double score;\n    std::size_t attempted,accepted;\n\
+    };\n\n// propose(const State&, rng) returns optional<Move>. Apply only runs on\
+    \ acceptance.\ntemplate<class Make,class Score,class Propose,class CandidateScore,class\
+    \ Apply>\nauto simulated_annealing(Make make,Score score,Propose propose,CandidateScore\
+    \ candidate_score,\n                         Apply apply,SimulatedAnnealingOptions\
+    \ options={}) {\n    using R=long double;\n    using State=std::remove_cvref_t<std::invoke_result_t<Make&,std::size_t,std::mt19937_64&>>;\n\
     \    using Result=SimulatedAnnealingResult<State>;\n    if(!options.restarts ||\
     \ options.iterations>std::numeric_limits<std::size_t>::max()/options.restarts\
     \ ||\n       !std::isfinite(options.hot) || !std::isfinite(options.cold) ||\n\
@@ -49,10 +51,12 @@ data:
     \            apply(state,*move);current=next;++accepted;\n            if(better(current,result->score))\
     \ result=Result{state,current,0,0};\n        }\n    }\n    result->attempted=attempted;result->accepted=accepted;\n\
     \    return std::move(*result);\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <random>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n\nnamespace\
-    \ eez::daily {\n\nstruct SimulatedAnnealingOptions {\n    std::size_t restarts=1,iterations=10000;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimulatedAnnealing.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/SimulatedAnnealing.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <random>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n\nnamespace eez::daily {\n\nstruct\
+    \ SimulatedAnnealingOptions {\n    std::size_t restarts=1,iterations=10000;\n\
     \    long double hot=1,cold=0.001L;\n    std::uint64_t seed=0x3af9d830591f37a3ULL;\n\
     \    bool maximize=true;\n};\n\ntemplate<class State>\nstruct SimulatedAnnealingResult\
     \ {\n    State best;\n    long double score;\n    std::size_t attempted,accepted;\n\
@@ -91,7 +95,7 @@ data:
   path: daily/optimization/SimulatedAnnealing.hpp
   requiredBy:
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/SimulatedAnnealing.hpp

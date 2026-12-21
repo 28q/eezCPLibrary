@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
@@ -14,9 +14,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BoundedFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BoundedFlow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BoundedFlow.hpp
+  bundledCode: "#line 2 \"daily/graph/BoundedFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BoundedFlow.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -103,7 +104,8 @@ data:
     \ throw std::length_error(\"circulation too large\");\n    std::vector<long long>\
     \ d(n);\n    d[s]=value; d[t]=-value;\n    return bounded_circulation(n,edges,d);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BoundedFlow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BoundedFlow.hpp.html\n#include\
     \ \"MaxFlow.hpp\"\n#include <limits>\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BoundedFlowEdge\
     \ { int from,to; long long lower,upper; };\n\n// Find an edge-flow witness with\
@@ -141,7 +143,7 @@ data:
   path: daily/graph/BoundedFlow.hpp
   requiredBy:
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BoundedFlow.hpp

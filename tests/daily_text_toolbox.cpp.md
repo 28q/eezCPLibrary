@@ -22,7 +22,7 @@ data:
     path: daily/string/SubstringConcatenation.hpp
     title: "\u90E8\u5206\u5217\u533A\u9593\u3092\u3064\u306A\u3044\u3060\u4EEE\u60F3\
       \u5217\u306E\u6BD4\u8F03"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -33,20 +33,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AffineGapAlignment.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
-    \ AlignmentColumn { pair, first_only, second_only };\nstruct AffineGapCosts {\n\
-    \    std::uint64_t mismatch, open, extend;\n};\nstruct AffineGapAlignment {\n\
-    \    std::uint64_t cost;\n    std::vector<AlignmentColumn> columns;\n};\n\n//\
-    \ A consecutive gap of length l costs open+(l-1)*extend.\ninline AffineGapAlignment\
-    \ affine_gap_alignment(std::string_view a, std::string_view b,\n             \
-    \                                  AffineGapCosts c, bool traceback = true) {\n\
-    \    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n    constexpr\
-    \ U inf = std::numeric_limits<U>::max();\n    const std::size_t n = a.size(),\
-    \ m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open, c.extend});\n\
-    \    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
+  bundledCode: "#line 2 \"daily/string/AffineGapAlignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AffineGapAlignment.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class AlignmentColumn { pair, first_only, second_only\
+    \ };\nstruct AffineGapCosts {\n    std::uint64_t mismatch, open, extend;\n};\n\
+    struct AffineGapAlignment {\n    std::uint64_t cost;\n    std::vector<AlignmentColumn>\
+    \ columns;\n};\n\n// A consecutive gap of length l costs open+(l-1)*extend.\n\
+    inline AffineGapAlignment affine_gap_alignment(std::string_view a, std::string_view\
+    \ b,\n                                               AffineGapCosts c, bool traceback\
+    \ = true) {\n    using U = std::uint64_t;\n    using Row = std::array<U, 3>;\n\
+    \    constexpr U inf = std::numeric_limits<U>::max();\n    const std::size_t n\
+    \ = a.size(), m = b.size();\n    const U max_cost = std::max({c.mismatch, c.open,\
+    \ c.extend});\n    if (n == std::numeric_limits<std::size_t>::max() || m == std::numeric_limits<std::size_t>::max()\
     \ ||\n        (max_cost && (n > (inf - 1) / max_cost || m > (inf - 1) / max_cost\
     \ - n)))\n        throw std::length_error(\"affine alignment length/cost overflow\"\
     );\n    std::vector<unsigned char> table;\n    if (traceback) {\n        if (n\
@@ -77,16 +76,17 @@ data:
     \       if (state != 2) --i;\n            if (state != 1) --j;\n            state\
     \ = from;\n        }\n        std::reverse(out.columns.begin(), out.columns.end());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/BurrowsWheelerTransform.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <bit>\n#include <concepts>\n#line 10 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <numeric>\n#include <span>\n#line 14 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/BurrowsWheelerTransform.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#line 5 \"daily/string/SuffixIndex.hpp\"\n#include <bit>\n#include <concepts>\n\
+    #line 10 \"daily/string/SuffixIndex.hpp\"\n#include <numeric>\n#include <span>\n\
+    #line 14 \"daily/string/SuffixIndex.hpp\"\n#include <utility>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -179,27 +179,26 @@ data:
     \ i = n; i > 0; --i) {\n        row = lf[row];\n        if (row == t.primary)\
     \ throw std::invalid_argument(\"Burrows-Wheeler data has multiple cycles\");\n\
     \        out[i - 1] = last(row);\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/ParameterizedMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 5 \"daily/string/ParameterizedMatching.hpp\"\
-    \n#include <map>\n#line 9 \"daily/string/ParameterizedMatching.hpp\"\n#include\
-    \ <type_traits>\n#line 11 \"daily/string/ParameterizedMatching.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nnamespace parameterized_matching_detail {\ninline std::vector<std::size_t>\
-    \ previous(std::string_view s) {\n    std::array<std::size_t, 256> pos{};\n  \
-    \  std::vector<std::size_t> out(s.size());\n    for (std::size_t i = 0; i < s.size();\
-    \ ++i) {\n        auto& p = pos[static_cast<unsigned char>(s[i])];\n        out[i]\
-    \ = p ? i + 1 - p : 0;\n        p = i + 1;\n    }\n    return out;\n}\n\ntemplate<class\
-    \ T, std::size_t E>\nstd::vector<std::size_t> previous(std::span<T, E> s) {\n\
-    \    std::map<std::remove_cv_t<T>, std::size_t> pos;\n    std::vector<std::size_t>\
-    \ out(s.size());\n    for (std::size_t i = 0; i < s.size(); ++i) {\n        auto\
-    \ [p, is_new] = pos.try_emplace(s[i], i);\n        if (!is_new) {\n          \
-    \  out[i] = i - p->second;\n            p->second = i;\n        }\n    }\n   \
-    \ return out;\n}\n} // namespace parameterized_matching_detail\n\n// Matches equality\
-    \ patterns, not the actual symbol values.\ntemplate<class Text, class Pattern>\n\
-    std::vector<std::size_t> parameterized_occurrences(const Text& text, const Pattern&\
-    \ pattern) {\n    const std::size_t n = text.size(), m = pattern.size();\n   \
-    \ if (!m) {\n        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
-    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
-    \ {};\n    const auto p = parameterized_matching_detail::previous(pattern);\n\
+    \ eez::daily\n#line 2 \"daily/string/ParameterizedMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ParameterizedMatching.hpp.html\n\
+    #line 5 \"daily/string/ParameterizedMatching.hpp\"\n#include <map>\n#line 9 \"\
+    daily/string/ParameterizedMatching.hpp\"\n#include <type_traits>\n#line 11 \"\
+    daily/string/ParameterizedMatching.hpp\"\n\nnamespace eez::daily {\n\nnamespace\
+    \ parameterized_matching_detail {\ninline std::vector<std::size_t> previous(std::string_view\
+    \ s) {\n    std::array<std::size_t, 256> pos{};\n    std::vector<std::size_t>\
+    \ out(s.size());\n    for (std::size_t i = 0; i < s.size(); ++i) {\n        auto&\
+    \ p = pos[static_cast<unsigned char>(s[i])];\n        out[i] = p ? i + 1 - p :\
+    \ 0;\n        p = i + 1;\n    }\n    return out;\n}\n\ntemplate<class T, std::size_t\
+    \ E>\nstd::vector<std::size_t> previous(std::span<T, E> s) {\n    std::map<std::remove_cv_t<T>,\
+    \ std::size_t> pos;\n    std::vector<std::size_t> out(s.size());\n    for (std::size_t\
+    \ i = 0; i < s.size(); ++i) {\n        auto [p, is_new] = pos.try_emplace(s[i],\
+    \ i);\n        if (!is_new) {\n            out[i] = i - p->second;\n         \
+    \   p->second = i;\n        }\n    }\n    return out;\n}\n} // namespace parameterized_matching_detail\n\
+    \n// Matches equality patterns, not the actual symbol values.\ntemplate<class\
+    \ Text, class Pattern>\nstd::vector<std::size_t> parameterized_occurrences(const\
+    \ Text& text, const Pattern& pattern) {\n    const std::size_t n = text.size(),\
+    \ m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t> out(n +\
+    \ 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n        return\
+    \ out;\n    }\n    if (m > n) return {};\n    const auto p = parameterized_matching_detail::previous(pattern);\n\
     \    const auto t = parameterized_matching_detail::previous(text);\n    const\
     \ auto ok = [&](std::size_t k, std::size_t d) {\n        return p[k] == 0 ? (d\
     \ == 0 || d > k) : p[k] == d;\n    };\n    std::vector<std::size_t> pi(m), out;\n\
@@ -209,26 +208,26 @@ data:
     \ t[i])) k = pi[k - 1];\n        if (ok(k, t[i])) ++k;\n        if (k == m) {\n\
     \            out.push_back(i + 1 - m);\n            k = pi[k - 1];\n        }\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/ShortestCommonSuperstring.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/string/PrefixFunction.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
-    \ Seq& s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
-    \ pi(n);\n    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n\
-    \        while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k])\
-    \ ++k;\n        pi[i] = k;\n    }\n    return pi;\n}\n\ntemplate<class Text, class\
-    \ Pattern>\nstd::vector<std::size_t> kmp_occurrences(const Text& text, const Pattern&\
-    \ pattern) {\n    const std::size_t n = text.size(), m = pattern.size();\n   \
-    \ if (!m) {\n        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
-    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
-    \ {};\n    const auto pi = eez::daily::prefix_function(pattern);\n    std::vector<std::size_t>\
-    \ out;\n    for (std::size_t i = 0, k = 0; i < n; ++i) {\n        while (k &&\
-    \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
-    \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
-    \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
-    #line 13 \"daily/string/ShortestCommonSuperstring.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// One shortest byte string containing all words. Equal-length answers\
-    \ need not\n// be lexicographically smallest. At most 18 words may remain after\
-    \ elimination.\ninline std::string shortest_common_superstring(std::span<const\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/ShortestCommonSuperstring.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #line 6 \"daily/string/PrefixFunction.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Seq>\nstd::vector<std::size_t> prefix_function(const Seq& s) {\n    const std::size_t\
+    \ n = s.size();\n    std::vector<std::size_t> pi(n);\n    for (std::size_t i =\
+    \ 1; i < n; ++i) {\n        auto k = pi[i - 1];\n        while (k && !(s[i] ==\
+    \ s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n        pi[i] = k;\n\
+    \    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\nstd::vector<std::size_t>\
+    \ kmp_occurrences(const Text& text, const Pattern& pattern) {\n    const std::size_t\
+    \ n = text.size(), m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t>\
+    \ out(n + 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n  \
+    \      return out;\n    }\n    if (m > n) return {};\n    const auto pi = eez::daily::prefix_function(pattern);\n\
+    \    std::vector<std::size_t> out;\n    for (std::size_t i = 0, k = 0; i < n;\
+    \ ++i) {\n        while (k && !(text[i] == pattern[k])) k = pi[k - 1];\n     \
+    \   if (text[i] == pattern[k]) ++k;\n        if (k == m) {\n            out.push_back(i\
+    \ + 1 - m);\n            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\
+    \n} // namespace eez::daily\n#line 13 \"daily/string/ShortestCommonSuperstring.hpp\"\
+    \n\nnamespace eez::daily {\n\n// One shortest byte string containing all words.\
+    \ Equal-length answers need not\n// be lexicographically smallest. At most 18\
+    \ words may remain after elimination.\ninline std::string shortest_common_superstring(std::span<const\
     \ std::string_view> words) {\n    const auto scan = [](std::string_view text,\
     \ std::string_view p, const auto& pi) {\n        std::size_t k = 0;\n        for\
     \ (char c : text) {\n            while (k && c != p[k]) k = pi[k - 1];\n     \
@@ -268,12 +267,13 @@ data:
     \ - 1; i > 0; --i) {\n        const unsigned a = path[i], b = path[i - 1];\n \
     \       result.append(s[b].substr(s[b].size() - append[a][b]));\n    }\n    return\
     \ result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/SubstringConcatenation.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 12 \"daily/string/SubstringConcatenation.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass SubstringConcatenation {\n    SuffixIndex\
-    \ index_;\npublic:\n    using Interval = std::pair<int, int>;\n    struct Result\
-    \ { std::size_t lcp; int order; };\n\n    explicit SubstringConcatenation(std::string_view\
-    \ s, bool descending = false)\n        : index_(s, descending) {}\n    template<std::integral\
-    \ T, std::size_t E>\n    explicit SubstringConcatenation(std::span<T, E> s, bool\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SubstringConcatenation.hpp.html\n\
+    #line 12 \"daily/string/SubstringConcatenation.hpp\"\n\nnamespace eez::daily {\n\
+    \nclass SubstringConcatenation {\n    SuffixIndex index_;\npublic:\n    using\
+    \ Interval = std::pair<int, int>;\n    struct Result { std::size_t lcp; int order;\
+    \ };\n\n    explicit SubstringConcatenation(std::string_view s, bool descending\
+    \ = false)\n        : index_(s, descending) {}\n    template<std::integral T,\
+    \ std::size_t E>\n    explicit SubstringConcatenation(std::span<T, E> s, bool\
     \ descending = false)\n        : index_(s, descending) {}\n\n    Result compare(std::span<const\
     \ Interval> a, std::span<const Interval> b) const {\n        const auto check\
     \ = [&](std::span<const Interval> xs) {\n            std::size_t total = 0;\n\
@@ -516,7 +516,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_toolbox.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_toolbox.cpp

@@ -8,11 +8,11 @@ data:
   - icon: ':warning:'
     path: daily/math/EisensteinEuclid.hpp
     title: "Eisenstein \u6574\u6570\u306E Euclid \u4E92\u9664\u6CD5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -30,12 +30,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/BoundedCompositionCounts.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Coefficient\
-    \ s is the number of tuples with sum s and lower[i]<=x[i]<=upper[i].\ntemplate<class\
-    \ T>\nstd::vector<T> bounded_composition_counts(\n    std::span<const std::pair<std::size_t,std::size_t>>\
-    \ ranges,std::size_t max_sum) {\n    if(max_sum==std::numeric_limits<std::size_t>::max())\
+  bundledCode: "#line 2 \"daily/math/BoundedCompositionCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BoundedCompositionCounts.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Coefficient s is the number of tuples with sum s and lower[i]<=x[i]<=upper[i].\n\
+    template<class T>\nstd::vector<T> bounded_composition_counts(\n    std::span<const\
+    \ std::pair<std::size_t,std::size_t>> ranges,std::size_t max_sum) {\n    if(max_sum==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"composition table too long\");\n    std::size_t base=0;\n\
     \    bool empty=false;\n    for(const auto& [l,r]:ranges) {\n        if(l>r) throw\
     \ std::invalid_argument(\"reversed composition range\");\n        if(!empty &&\
@@ -48,7 +48,8 @@ data:
     \ && s-limit-1<=hi) sum=sum-a[s-limit-1];\n            b[s]=sum;\n        }\n\
     \        a.swap(b);\n        hi=next;\n    }\n    for(std::size_t s=0;s<=hi;++s)\
     \ answer[base+s]=std::move(a[s]);\n    return answer;\n}\n}  // namespace eez::daily\n\
-    #line 4 \"daily/math/EisensteinEuclid.hpp\"\n\nnamespace eez::daily {\n// omega\
+    #line 2 \"daily/math/EisensteinEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/EisensteinEuclid.hpp.html\n\
+    #line 5 \"daily/math/EisensteinEuclid.hpp\"\n\nnamespace eez::daily {\n// omega\
     \ satisfies omega^2 + omega + 1 = 0. Z must hold all exact intermediates.\ntemplate<class\
     \ Z>\nstruct EisensteinInteger {\n    Z a{},b{};\n    friend bool operator==(const\
     \ EisensteinInteger&,const EisensteinInteger&)=default;\n    friend EisensteinInteger\
@@ -80,9 +81,10 @@ data:
     \    }\n    return {best,u*factor,v*factor};\n}\n\ntemplate<class Z>\nEisensteinInteger<Z>\
     \ eisenstein_gcd(EisensteinInteger<Z> x,EisensteinInteger<Z> y) {\n    return\
     \ eisenstein_extended_gcd(x,y).gcd;\n}\n}  // namespace eez::daily\n#line 2 \"\
-    daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include\
-    \ <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line\
-    \ 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -94,9 +96,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -124,49 +126,51 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 3 \"daily/optimization/IsotonicL2.hpp\"\
-    \n#include <cmath>\n#line 8 \"daily/optimization/IsotonicL2.hpp\"\n\nnamespace\
-    \ eez::daily {\nstruct IsotonicL2Block { std::size_t begin,end; long double value;\
-    \ };\nstruct IsotonicL2Result {\n    std::vector<long double> values;\n    std::vector<IsotonicL2Block>\
-    \ blocks;\n};\n\n// Weighted least squares subject to monotonicity.\ninline IsotonicL2Result\
-    \ isotonic_l2(std::span<const long double> values,\n    std::span<const long double>\
-    \ weights={},bool nondecreasing=true) {\n    if(!weights.empty() && weights.size()!=values.size())\n\
-    \        throw std::invalid_argument(\"isotonic weight count mismatch\");\n  \
-    \  long double scale=weights.empty()?1:0;\n    for(const auto w:weights) {\n \
-    \       if(!(w>0) || !std::isfinite(w)) throw std::invalid_argument(\"isotonic\
-    \ weights must be positive and finite\");\n        scale=std::max(scale,w);\n\
-    \    }\n    struct Block { std::size_t begin,end;long double average,weight; };\n\
-    \    std::vector<Block> stack;\n    for(std::size_t i=0;i<values.size();++i) {\n\
-    \        if(!std::isfinite(values[i])) throw std::invalid_argument(\"nonfinite\
-    \ isotonic sample\");\n        const auto w=weights.empty()?1:weights[i]/scale;\n\
-    \        if(w==0) throw std::underflow_error(\"isotonic weight ratio underflows\"\
-    );\n        stack.push_back({i,i+1,values[i],w});\n        while(stack.size()>1)\
-    \ {\n            const auto b=stack.back();\n            auto& a=stack[stack.size()-2];\n\
-    \            if(nondecreasing?a.average<b.average:a.average>b.average) break;\n\
-    \            const auto sum=a.weight+b.weight;\n            a.average=std::lerp(a.average,b.average,b.weight/sum);\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/optimization/IsotonicL2.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL2.hpp.html\n\
+    #line 4 \"daily/optimization/IsotonicL2.hpp\"\n#include <cmath>\n#line 9 \"daily/optimization/IsotonicL2.hpp\"\
+    \n\nnamespace eez::daily {\nstruct IsotonicL2Block { std::size_t begin,end; long\
+    \ double value; };\nstruct IsotonicL2Result {\n    std::vector<long double> values;\n\
+    \    std::vector<IsotonicL2Block> blocks;\n};\n\n// Weighted least squares subject\
+    \ to monotonicity.\ninline IsotonicL2Result isotonic_l2(std::span<const long double>\
+    \ values,\n    std::span<const long double> weights={},bool nondecreasing=true)\
+    \ {\n    if(!weights.empty() && weights.size()!=values.size())\n        throw\
+    \ std::invalid_argument(\"isotonic weight count mismatch\");\n    long double\
+    \ scale=weights.empty()?1:0;\n    for(const auto w:weights) {\n        if(!(w>0)\
+    \ || !std::isfinite(w)) throw std::invalid_argument(\"isotonic weights must be\
+    \ positive and finite\");\n        scale=std::max(scale,w);\n    }\n    struct\
+    \ Block { std::size_t begin,end;long double average,weight; };\n    std::vector<Block>\
+    \ stack;\n    for(std::size_t i=0;i<values.size();++i) {\n        if(!std::isfinite(values[i]))\
+    \ throw std::invalid_argument(\"nonfinite isotonic sample\");\n        const auto\
+    \ w=weights.empty()?1:weights[i]/scale;\n        if(w==0) throw std::underflow_error(\"\
+    isotonic weight ratio underflows\");\n        stack.push_back({i,i+1,values[i],w});\n\
+    \        while(stack.size()>1) {\n            const auto b=stack.back();\n   \
+    \         auto& a=stack[stack.size()-2];\n            if(nondecreasing?a.average<b.average:a.average>b.average)\
+    \ break;\n            const auto sum=a.weight+b.weight;\n            a.average=std::lerp(a.average,b.average,b.weight/sum);\n\
     \            a.weight=sum;\n            a.end=b.end;\n            stack.pop_back();\n\
     \        }\n    }\n    IsotonicL2Result result;\n    result.values.resize(values.size());result.blocks.reserve(stack.size());\n\
     \    for(const auto& b:stack) {\n        result.blocks.push_back({b.begin,b.end,b.average});\n\
     \        for(auto j=b.begin;j<b.end;++j) result.values[j]=b.average;\n    }\n\
-    \    return result;\n}\n}  // namespace eez::daily\n#line 9 \"daily/optimization/SimplexLinearProgram.hpp\"\
-    \n\nnamespace eez::daily {\n\nenum class LinearProgramStatus { Optimal, Infeasible,\
-    \ Unbounded, NumericalLimit };\nstruct LinearProgramResult {\n    LinearProgramStatus\
-    \ status;\n    long double value=0;\n    std::vector<long double> x,ray;\n};\n\
-    \nnamespace simplex_lp_detail {\nclass Solver {\n    using R=long double;\n  \
-    \  using I=std::size_t;\n    const I m_,n_,art_;\n    I remaining_;\n    const\
-    \ R tol_;\n    std::vector<I> basic_,nonbasic_;\n    std::vector<std::vector<R>>\
-    \ d_;\n    R scale_=1;\n\n    bool pivot(I r,I s) {\n        if(!remaining_) return\
-    \ false;\n        --remaining_;\n        const R inv=1/d_[r][s];\n        for(I\
-    \ i=0;i<m_+2;++i) if(i!=r) {\n            const auto k=d_[i][s]*inv;\n       \
-    \     for(I j=0;j<n_+2;++j) if(j!=s) d_[i][j]-=d_[r][j]*k;\n            d_[i][s]=-k;\n\
-    \        }\n        for(I j=0;j<n_+2;++j) if(j!=s) d_[r][j]*=inv;\n        d_[r][s]=inv;\n\
-    \        std::swap(basic_[r],nonbasic_[s]);\n        for(const auto& row:d_) for(const\
-    \ auto x:row) if(!std::isfinite(x)) return false;\n        return true;\n    }\n\
-    \n    LinearProgramStatus optimize(I objective,I& entering) {\n        for(;;)\
-    \ {\n            entering=n_+1;\n            for(I j=0;j<=n_;++j) {\n        \
-    \        if(nonbasic_[j]==art_ || d_[objective][j]>=-tol_) continue;\n       \
-    \         if(entering==n_+1 || nonbasic_[j]<nonbasic_[entering]) entering=j;\n\
-    \            }\n            if(entering==n_+1) return LinearProgramStatus::Optimal;\n\
+    \    return result;\n}\n}  // namespace eez::daily\n#line 2 \"daily/optimization/SimplexLinearProgram.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/SimplexLinearProgram.hpp.html\n\
+    #line 10 \"daily/optimization/SimplexLinearProgram.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nenum class LinearProgramStatus { Optimal, Infeasible, Unbounded, NumericalLimit\
+    \ };\nstruct LinearProgramResult {\n    LinearProgramStatus status;\n    long\
+    \ double value=0;\n    std::vector<long double> x,ray;\n};\n\nnamespace simplex_lp_detail\
+    \ {\nclass Solver {\n    using R=long double;\n    using I=std::size_t;\n    const\
+    \ I m_,n_,art_;\n    I remaining_;\n    const R tol_;\n    std::vector<I> basic_,nonbasic_;\n\
+    \    std::vector<std::vector<R>> d_;\n    R scale_=1;\n\n    bool pivot(I r,I\
+    \ s) {\n        if(!remaining_) return false;\n        --remaining_;\n       \
+    \ const R inv=1/d_[r][s];\n        for(I i=0;i<m_+2;++i) if(i!=r) {\n        \
+    \    const auto k=d_[i][s]*inv;\n            for(I j=0;j<n_+2;++j) if(j!=s) d_[i][j]-=d_[r][j]*k;\n\
+    \            d_[i][s]=-k;\n        }\n        for(I j=0;j<n_+2;++j) if(j!=s) d_[r][j]*=inv;\n\
+    \        d_[r][s]=inv;\n        std::swap(basic_[r],nonbasic_[s]);\n        for(const\
+    \ auto& row:d_) for(const auto x:row) if(!std::isfinite(x)) return false;\n  \
+    \      return true;\n    }\n\n    LinearProgramStatus optimize(I objective,I&\
+    \ entering) {\n        for(;;) {\n            entering=n_+1;\n            for(I\
+    \ j=0;j<=n_;++j) {\n                if(nonbasic_[j]==art_ || d_[objective][j]>=-tol_)\
+    \ continue;\n                if(entering==n_+1 || nonbasic_[j]<nonbasic_[entering])\
+    \ entering=j;\n            }\n            if(entering==n_+1) return LinearProgramStatus::Optimal;\n\
     \            I leaving=m_;\n            R best=0;\n            for(I i=0;i<m_;++i)\
     \ if(d_[i][entering]>tol_) {\n                const auto r=std::max(R{0},d_[i][n_+1])/d_[i][entering];\n\
     \                if(!std::isfinite(r)) return LinearProgramStatus::NumericalLimit;\n\
@@ -382,7 +386,7 @@ data:
   isVerificationFile: false
   path: tests/daily_lp_and_euclid.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_lp_and_euclid.cpp

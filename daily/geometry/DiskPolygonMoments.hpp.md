@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/DiskPolygonMoments.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskPolygonMoments.hpp
+  bundledCode: "#line 2 \"daily/geometry/DiskPolygonMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/DiskPolygonMoments.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,9 +34,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/DiskPolygonMoments.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/DiskPolygonMoments.hpp\"\
     \n#include <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n\
-    #include <optional>\n#include <span>\n#line 11 \"daily/geometry/DiskPolygonMoments.hpp\"\
+    #include <optional>\n#include <span>\n#line 12 \"daily/geometry/DiskPolygonMoments.hpp\"\
     \n\nnamespace eez::daily::planar {\n\nstruct DiskPolygonMoments {\n    long double\
     \ area = 0;\n    std::optional<Point> centroid;\n    long double xx = 0, xy =\
     \ 0, yy = 0; // raw area moments about the disk center\n};\n\ninline DiskPolygonMoments\n\
@@ -81,25 +84,27 @@ data:
     \ ? 1 : -1;\n    return {area*r2,center+radius*Point{s[1].get()/oriented_area,s[2].get()/oriented_area},\n\
     \            std::max(0.0L,sign*s[3].get()*r4),sign*s[4].get()*r4,\n         \
     \   std::max(0.0L,sign*s[5].get()*r4)};\n}\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
-    \ {\n\nstruct DiskPolygonMoments {\n    long double area = 0;\n    std::optional<Point>\
-    \ centroid;\n    long double xx = 0, xy = 0, yy = 0; // raw area moments about\
-    \ the disk center\n};\n\ninline DiskPolygonMoments\ndisk_polygon_moments(std::span<const\
-    \ Point> polygon,Point center,long double radius) {\n    const auto valid=[](Point\
-    \ p) {\n        return std::isfinite(p.real()) && std::isfinite(p.imag()) &&\n\
-    \               std::abs(p.real())<=1e12L && std::abs(p.imag())<=1e12L;\n    };\n\
-    \    if (!valid(center) || !std::isfinite(radius) || radius<0 ||\n        (radius>0\
-    \ && radius<1e-12L) || radius>1e12L)\n        throw std::invalid_argument(\"disk\
-    \ polygon moments: center or radius outside domain\");\n    for (const auto p:polygon)\n\
-    \        if (!valid(p)) throw std::invalid_argument(\"disk polygon moments: vertex\
-    \ outside domain\");\n    if (polygon.size()<3 || radius==0) return {};\n\n  \
-    \  struct Sum {\n        long double value=0,error=0;\n        void add(long double\
-    \ x) {\n            const auto y=value+x;\n            error+=std::abs(value)>=std::abs(x)\
-    \ ? (value-y)+x : (x-y)+value;\n            value=y;\n        }\n        long\
-    \ double get() const { return value+error; }\n    };\n    std::array<Sum,6> s{};\n\
-    \    const auto triangle=[&](Point a,Point b) {\n        const auto x=a.real(),y=a.imag(),u=b.real(),v=b.imag(),w=cross(a,b)/2;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskPolygonMoments.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/DiskPolygonMoments.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <array>\n#include\
+    \ <cmath>\n#include <cstddef>\n#include <numbers>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\nstruct DiskPolygonMoments\
+    \ {\n    long double area = 0;\n    std::optional<Point> centroid;\n    long double\
+    \ xx = 0, xy = 0, yy = 0; // raw area moments about the disk center\n};\n\ninline\
+    \ DiskPolygonMoments\ndisk_polygon_moments(std::span<const Point> polygon,Point\
+    \ center,long double radius) {\n    const auto valid=[](Point p) {\n        return\
+    \ std::isfinite(p.real()) && std::isfinite(p.imag()) &&\n               std::abs(p.real())<=1e12L\
+    \ && std::abs(p.imag())<=1e12L;\n    };\n    if (!valid(center) || !std::isfinite(radius)\
+    \ || radius<0 ||\n        (radius>0 && radius<1e-12L) || radius>1e12L)\n     \
+    \   throw std::invalid_argument(\"disk polygon moments: center or radius outside\
+    \ domain\");\n    for (const auto p:polygon)\n        if (!valid(p)) throw std::invalid_argument(\"\
+    disk polygon moments: vertex outside domain\");\n    if (polygon.size()<3 || radius==0)\
+    \ return {};\n\n    struct Sum {\n        long double value=0,error=0;\n     \
+    \   void add(long double x) {\n            const auto y=value+x;\n           \
+    \ error+=std::abs(value)>=std::abs(x) ? (value-y)+x : (x-y)+value;\n         \
+    \   value=y;\n        }\n        long double get() const { return value+error;\
+    \ }\n    };\n    std::array<Sum,6> s{};\n    const auto triangle=[&](Point a,Point\
+    \ b) {\n        const auto x=a.real(),y=a.imag(),u=b.real(),v=b.imag(),w=cross(a,b)/2;\n\
     \        s[0].add(w);\n        s[1].add(w*(x+u)/3);\n        s[2].add(w*(y+v)/3);\n\
     \        s[3].add(w*(x*x+x*u+u*u)/6);\n        s[4].add(w*(2*x*y+x*v+u*y+2*u*v)/12);\n\
     \        s[5].add(w*(y*y+y*v+v*v)/6);\n    };\n    const auto sector=[&](Point\
@@ -137,7 +142,7 @@ data:
   path: daily/geometry/DiskPolygonMoments.hpp
   requiredBy:
   - tests/daily_disk_polygon_moments.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/DiskPolygonMoments.hpp

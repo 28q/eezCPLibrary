@@ -12,13 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/LabeledBoardingRoute.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct LabeledRideArc { int from,\
-    \ to; long long label, cost; };\nstruct RouteBoarding { int vertex; long long\
-    \ label; std::size_t first_arc; };\nstruct LabeledBoardingRoute {\n    long long\
-    \ cost;\n    std::vector<std::size_t> arc_ids;\n    std::vector<RouteBoarding>\
+  bundledCode: "#line 2 \"daily/graph/LabeledBoardingRoute.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/LabeledBoardingRoute.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LabeledRideArc\
+    \ { int from, to; long long label, cost; };\nstruct RouteBoarding { int vertex;\
+    \ long long label; std::size_t first_arc; };\nstruct LabeledBoardingRoute {\n\
+    \    long long cost;\n    std::vector<std::size_t> arc_ids;\n    std::vector<RouteBoarding>\
     \ boardings;\n};\n\n// boarding(vertex,label) gives a nonnegative fare, or nullopt\
     \ to forbid boarding.\ntemplate<class Boarding>\nstd::optional<LabeledBoardingRoute>\
     \ minimum_labeled_boarding_route(\n    int n,std::span<const LabeledRideArc> rides,int\
@@ -153,7 +153,7 @@ data:
   isVerificationFile: false
   path: tests/daily_labeled_boarding_route.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_labeled_boarding_route.cpp

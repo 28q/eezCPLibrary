@@ -16,15 +16,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneWindowFrontiers.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct MonotoneWindowInterval {\n    std::size_t l,r;\n\
-    \    bool operator==(const MonotoneWindowInterval&) const=default;\n};\nstruct\
-    \ MonotoneWindowFrontiers {\n    std::vector<std::size_t> right;\n    std::uint64_t\
-    \ nonempty_count=0;\n    std::optional<MonotoneWindowInterval> shortest,longest;\n\
-    };\n\nnamespace monotone_windows_detail {\ninline void check(std::size_t n) {\n\
-    \    if (n>std::numeric_limits<std::uint32_t>::max() || n==std::numeric_limits<std::size_t>::max())\n\
+  bundledCode: "#line 2 \"daily/algorithm/MonotoneWindowFrontiers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneWindowFrontiers.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MonotoneWindowInterval\
+    \ {\n    std::size_t l,r;\n    bool operator==(const MonotoneWindowInterval&)\
+    \ const=default;\n};\nstruct MonotoneWindowFrontiers {\n    std::vector<std::size_t>\
+    \ right;\n    std::uint64_t nonempty_count=0;\n    std::optional<MonotoneWindowInterval>\
+    \ shortest,longest;\n};\n\nnamespace monotone_windows_detail {\ninline void check(std::size_t\
+    \ n) {\n    if (n>std::numeric_limits<std::uint32_t>::max() || n==std::numeric_limits<std::size_t>::max())\n\
     \        throw std::length_error(\"monotone window size\");\n}\ninline void add(MonotoneWindowFrontiers&\
     \ out,std::size_t l,std::size_t first,std::size_t last) {\n    if (first>last)\
     \ return;\n    out.nonempty_count+=last-first+1;\n    // Left endpoints are processed\
@@ -52,21 +51,22 @@ data:
     \       }\n        out.right.push_back(valid?r:n+1);\n        if (valid) monotone_windows_detail::add(out,l,r==l?l+1:r,n);\n\
     \        if (l<r) state.pop_left(l);\n        else ++r;\n    }\n    return out;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/SortedMergeView.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #line 5 \"daily/algorithm/SortedMergeView.hpp\"\n#include <functional>\n#line\
-    \ 7 \"daily/algorithm/SortedMergeView.hpp\"\n#include <span>\n#line 9 \"daily/algorithm/SortedMergeView.hpp\"\
-    \n#include <utility>\n\nnamespace eez::daily {\n\n// Nonowning stable merge of\
-    \ two ranges already sorted by the same order.\ntemplate<class T,class Less=std::less<T>>\n\
-    class SortedMergeView {\n    std::span<const T> a_,b_;\n    [[no_unique_address]]\
-    \ Less less_;\n    bool second_first(std::size_t i,std::size_t j) const {\n  \
-    \      return j<b_.size() && (i==a_.size() || less_(b_[j],a_[i]));\n    }\npublic:\n\
-    \    struct Location {\n        bool second;\n        std::size_t index;\n   \
-    \     bool operator==(const Location&) const=default;\n    };\n    SortedMergeView(std::span<const\
-    \ T> a,std::span<const T> b,Less less=Less{})\n        :a_(a),b_(b),less_(std::move(less))\
-    \ {\n        if (b_.size()>std::numeric_limits<std::size_t>::max()-a_.size())\n\
-    \            throw std::length_error(\"merge length\");\n    }\n    std::size_t\
-    \ size() const { return a_.size()+b_.size(); }\n    // Numbers of a- and b-elements\
-    \ in the first k merged positions.\n    std::pair<std::size_t,std::size_t> split(std::size_t\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/SortedMergeView.hpp.html\n\
+    #include <algorithm>\n#line 5 \"daily/algorithm/SortedMergeView.hpp\"\n#include\
+    \ <functional>\n#line 7 \"daily/algorithm/SortedMergeView.hpp\"\n#include <span>\n\
+    #line 9 \"daily/algorithm/SortedMergeView.hpp\"\n#include <utility>\n\nnamespace\
+    \ eez::daily {\n\n// Nonowning stable merge of two ranges already sorted by the\
+    \ same order.\ntemplate<class T,class Less=std::less<T>>\nclass SortedMergeView\
+    \ {\n    std::span<const T> a_,b_;\n    [[no_unique_address]] Less less_;\n  \
+    \  bool second_first(std::size_t i,std::size_t j) const {\n        return j<b_.size()\
+    \ && (i==a_.size() || less_(b_[j],a_[i]));\n    }\npublic:\n    struct Location\
+    \ {\n        bool second;\n        std::size_t index;\n        bool operator==(const\
+    \ Location&) const=default;\n    };\n    SortedMergeView(std::span<const T> a,std::span<const\
+    \ T> b,Less less=Less{})\n        :a_(a),b_(b),less_(std::move(less)) {\n    \
+    \    if (b_.size()>std::numeric_limits<std::size_t>::max()-a_.size())\n      \
+    \      throw std::length_error(\"merge length\");\n    }\n    std::size_t size()\
+    \ const { return a_.size()+b_.size(); }\n    // Numbers of a- and b-elements in\
+    \ the first k merged positions.\n    std::pair<std::size_t,std::size_t> split(std::size_t\
     \ k) const {\n        if (k>size()) throw std::out_of_range(\"merge split\");\n\
     \        std::size_t lo=k>b_.size()?k-b_.size():0,hi=std::min(k,a_.size());\n\
     \        while (lo<hi) {\n            const auto i=lo+(hi-lo)/2,j=k-i;\n     \
@@ -227,7 +227,7 @@ data:
   isVerificationFile: false
   path: tests/daily_window_frontiers_and_co_ranks.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_window_frontiers_and_co_ranks.cpp

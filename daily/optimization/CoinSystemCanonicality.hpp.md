@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/CoinSystemCanonicality.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct CoinGreedyCounterexample {\n    std::uint64_t amount;\n    std::vector<std::uint64_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/CoinSystemCanonicality.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/CoinSystemCanonicality.hpp
+  bundledCode: "#line 2 \"daily/optimization/CoinSystemCanonicality.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/CoinSystemCanonicality.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct CoinGreedyCounterexample {\n    std::uint64_t amount;\n    std::vector<std::uint64_t>\
     \ greedy,better;\n};\n\n// Descending denominations ending in 1. Pearson's complete\
     \ candidate family.\ninline std::optional<CoinGreedyCounterexample> coin_greedy_counterexample(\n\
     \    std::span<const std::uint64_t> coins) {\n    using U=std::uint64_t;\n   \
@@ -32,14 +34,16 @@ data:
     \           for(auto k=j+1;k<coins.size();++k) g[k]=0;\n                return\
     \ CoinGreedyCounterexample{v,std::move(w),std::move(g)};\n            }\n    \
     \    }\n    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct CoinGreedyCounterexample {\n    std::uint64_t\
-    \ amount;\n    std::vector<std::uint64_t> greedy,better;\n};\n\n// Descending\
-    \ denominations ending in 1. Pearson's complete candidate family.\ninline std::optional<CoinGreedyCounterexample>\
-    \ coin_greedy_counterexample(\n    std::span<const std::uint64_t> coins) {\n \
-    \   using U=std::uint64_t;\n    if(coins.empty() || coins.back()!=1 || coins.front()>(U{1}<<63))\n\
-    \        throw std::invalid_argument(\"invalid denomination range\");\n    for(std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/CoinSystemCanonicality.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/CoinSystemCanonicality.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct CoinGreedyCounterexample {\n    std::uint64_t amount;\n    std::vector<std::uint64_t>\
+    \ greedy,better;\n};\n\n// Descending denominations ending in 1. Pearson's complete\
+    \ candidate family.\ninline std::optional<CoinGreedyCounterexample> coin_greedy_counterexample(\n\
+    \    std::span<const std::uint64_t> coins) {\n    using U=std::uint64_t;\n   \
+    \ if(coins.empty() || coins.back()!=1 || coins.front()>(U{1}<<63))\n        throw\
+    \ std::invalid_argument(\"invalid denomination range\");\n    for(std::size_t\
     \ i=1;i<coins.size();++i)\n        if(coins[i-1]<=coins[i]) throw std::invalid_argument(\"\
     denominations must strictly decrease\");\n    std::vector<U> g(coins.size()),w(coins.size());\n\
     \    const auto greedy=[&](U x,std::vector<U>& out) {\n        U count=0;\n  \
@@ -57,7 +61,7 @@ data:
   path: daily/optimization/CoinSystemCanonicality.hpp
   requiredBy:
   - tests/daily_dyadic_field_and_cover.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/CoinSystemCanonicality.hpp

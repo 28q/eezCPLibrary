@@ -20,11 +20,11 @@ data:
     path: daily/linear-algebra/BinaryQuadraticSpectrum.hpp
     title: "\u4E8C\u5143\u4E8C\u6B21\u5F62\u5F0F\u306E Walsh \u5024\u3068\u771F\u7406\
       \u5024\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -38,11 +38,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/SubsetZeta.hpp\"\n#include <bit>\n#include <cassert>\n\
-    #include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n// When superset\
-    \ is false, collect from subsets; otherwise collect from supersets.\ntemplate<class\
-    \ T>\nvoid subset_zeta(std::vector<T>& a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n\
-    \    for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
+  bundledCode: "#line 2 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/convolution/SubsetIntersectionHistogram.hpp.html\n\
+    #line 2 \"daily/dp/SubsetZeta.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html\n\
+    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <vector>\n\n\
+    namespace eez::daily {\n// When superset is false, collect from subsets; otherwise\
+    \ collect from supersets.\ntemplate<class T>\nvoid subset_zeta(std::vector<T>&\
+    \ a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n  \
+    \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] += a[k + bit];\n         \
     \       else a[k + bit] += a[k];\n}\n\ntemplate<class T>\nvoid subset_mobius(std::vector<T>&\
@@ -50,9 +53,9 @@ data:
     \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] -= a[k + bit];\n         \
-    \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n#line 3 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
-    \n#include <stdexcept>\n#line 8 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n#line 4 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \n#include <algorithm>\n#line 7 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \n#include <stdexcept>\n#line 9 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
     \n\nnamespace eez::daily {\n\n// Histogram by |A intersect B|, or |A union B|\
     \ if by_union is true.\ntemplate<class T>\nstd::vector<T> subset_intersection_histogram(std::vector<T>\
     \ a,std::vector<T> b,bool by_union=false) {\n    if(a.size()!=b.size() || (!a.empty()\
@@ -68,8 +71,9 @@ data:
     \        for(std::size_t j=1;j<i;++j) choose[j]=choose[j]-choose[j-1];\n    }\n\
     \    if(by_union) std::reverse(moments.begin(),moments.end());\n    return moments;\n\
     }\n}  // namespace eez::daily\n#line 2 \"daily/convolution/WalshHadamard.hpp\"\
-    \n\n#line 7 \"daily/convolution/WalshHadamard.hpp\"\n\nnamespace eez::daily {\n\
-    \n// Unnormalised transform (its square is N times the identity).\ntemplate<class\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#line 8 \"daily/convolution/WalshHadamard.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Unnormalised transform (its square is N times the identity).\ntemplate<class\
     \ T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n = a.size();\n\
     \    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
     WHT size must be a power of two\");\n    for (std::size_t k = 1; k < n; k <<=\
@@ -86,10 +90,11 @@ data:
     XOR convolution size mismatch\");\n    if (a.empty()) return a;\n    walsh_hadamard(a);\n\
     \    walsh_hadamard(b);\n    for (std::size_t i = 0; i < a.size(); ++i) a[i] =\
     \ a[i] * b[i];\n    inverse_walsh_hadamard(a);\n    return a;\n}\n\n}  // namespace\
-    \ eez::daily\n#line 3 \"daily/dp/DigitSumIndex.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#line 9 \"daily/dp/DigitSumIndex.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n    using\
-    \ I=std::size_t;\n    const U upper_;\n    const unsigned base_,sum_;\n    std::vector<unsigned>\
+    \ eez::daily\n#line 2 \"daily/dp/DigitSumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DigitSumIndex.hpp.html\n\
+    #line 4 \"daily/dp/DigitSumIndex.hpp\"\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#line 10 \"daily/dp/DigitSumIndex.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass DigitSumIndex {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
+    \    const U upper_;\n    const unsigned base_,sum_;\n    std::vector<unsigned>\
     \ digits_;\n    std::vector<std::vector<U>> free_,tight_;\n\n    static U sat_add(U\
     \ x,U y) {\n        constexpr auto max=std::numeric_limits<U>::max();\n      \
     \  return x>max-y?max:x+y;\n    }\n\npublic:\n    // Numbers in [0,upper] with\
@@ -121,8 +126,9 @@ data:
     \            for(unsigned d=0;d<c;++d) ans+=free_[i+1][remain-d];\n          \
     \  remain-=c;\n        }\n        if(remain) return std::nullopt;\n        return\
     \ ans;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\
-    \n#include <array>\n#line 6 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\
-    \n#include <span>\n#line 9 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BinaryQuadraticSpectrum.hpp.html\n\
+    #include <array>\n#line 7 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\
+    \n#include <span>\n#line 10 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\
     \n\nnamespace eez::daily {\nstruct BinaryQuadraticBias {\n    int sign;      \
     \ // 0, +1, or -1\n    unsigned exponent;\n};\nstruct BinaryQuadraticCount { std::uint64_t\
     \ value=0;bool two_to_64=false; };\n\n// q(x) = constant + linear*x + sum_{i<j}\
@@ -161,11 +167,12 @@ data:
     \ auto delta=bias.sign?U{1}<<(bias.exponent-1):0;\n            out[0].value=bias.sign<0?half-delta:half+delta;\n\
     \            out[1].value=bias.sign<0?half+delta:half-delta;\n        }\n    \
     \    return out;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -174,9 +181,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -204,22 +211,23 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 8 \"daily/math/SymmetricPolynomialIdentities.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Elementary and complete coefficients include\
-    \ entry 0=1. Power sums start at p_1.\nnamespace symmetric_identities_detail {\n\
-    template<class T>\nvoid require_constant(std::span<const T> e) {\n    if(e.empty()\
-    \ || !(e[0]==T{1})) throw std::invalid_argument(\"elementary coefficients need\
-    \ constant one\");\n}\n}  // namespace symmetric_identities_detail\n\ntemplate<class\
-    \ T>\nstd::vector<T> power_sums_from_elementary(std::span<const T> e,std::size_t\
-    \ n) {\n    symmetric_identities_detail::require_constant(e);\n    std::vector<T>\
-    \ p(n,T{0});\n    for(std::size_t k=1;k<=n;++k) {\n        T v{0};\n        for(std::size_t\
-    \ i=1;i<=std::min(k,e.size()-1);++i) {\n            const auto term=e[i]*(i==k?static_cast<T>(k):p[k-i-1]);\n\
-    \            v=i%2?v+term:v-term;\n        }\n        p[k-1]=v;\n    }\n    return\
-    \ p;\n}\n\ntemplate<class T>\nstd::vector<T> complete_symmetric_from_elementary(std::span<const\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/SymmetricPolynomialIdentities.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/SymmetricPolynomialIdentities.hpp.html\n\
+    #line 9 \"daily/math/SymmetricPolynomialIdentities.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Elementary and complete coefficients include entry 0=1. Power sums start\
+    \ at p_1.\nnamespace symmetric_identities_detail {\ntemplate<class T>\nvoid require_constant(std::span<const\
+    \ T> e) {\n    if(e.empty() || !(e[0]==T{1})) throw std::invalid_argument(\"elementary\
+    \ coefficients need constant one\");\n}\n}  // namespace symmetric_identities_detail\n\
+    \ntemplate<class T>\nstd::vector<T> power_sums_from_elementary(std::span<const\
     \ T> e,std::size_t n) {\n    symmetric_identities_detail::require_constant(e);\n\
-    \    if(n==std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
-    symmetric row too large\");\n    std::vector<T> h(n+1,T{0});\n    h[0]=T{1};\n\
-    \    for(std::size_t k=1;k<=n;++k)\n        for(std::size_t i=1;i<=std::min(k,e.size()-1);++i)\n\
+    \    std::vector<T> p(n,T{0});\n    for(std::size_t k=1;k<=n;++k) {\n        T\
+    \ v{0};\n        for(std::size_t i=1;i<=std::min(k,e.size()-1);++i) {\n      \
+    \      const auto term=e[i]*(i==k?static_cast<T>(k):p[k-i-1]);\n            v=i%2?v+term:v-term;\n\
+    \        }\n        p[k-1]=v;\n    }\n    return p;\n}\n\ntemplate<class T>\n\
+    std::vector<T> complete_symmetric_from_elementary(std::span<const T> e,std::size_t\
+    \ n) {\n    symmetric_identities_detail::require_constant(e);\n    if(n==std::numeric_limits<std::size_t>::max())\
+    \ throw std::length_error(\"symmetric row too large\");\n    std::vector<T> h(n+1,T{0});\n\
+    \    h[0]=T{1};\n    for(std::size_t k=1;k<=n;++k)\n        for(std::size_t i=1;i<=std::min(k,e.size()-1);++i)\n\
     \            h[k]=i%2?h[k]+e[i]*h[k-i]:h[k]-e[i]*h[k-i];\n    return h;\n}\n\n\
     template<class F>\nstd::vector<F> elementary_from_power_sums(std::span<const F>\
     \ p) {\n    if(p.size()==std::numeric_limits<std::size_t>::max()) throw std::length_error(\"\
@@ -399,7 +407,7 @@ data:
   isVerificationFile: false
   path: tests/daily_quadratic_rank_and_symmetric.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_quadratic_rank_and_symmetric.cpp

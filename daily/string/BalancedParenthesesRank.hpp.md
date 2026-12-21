@@ -11,16 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/BalancedParenthesesRank.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <string>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass BalancedParenthesesRank {\npublic:\n    struct Count {\n        std::uint64_t\
-    \ value = 0;\n        bool overflow = false; // True iff the exact count is strictly\
-    \ larger than UINT64_MAX.\n        friend bool operator==(Count, Count) = default;\n\
-    \    };\nprivate:\n    std::size_t n_;\n    std::vector<std::vector<Count>> dp_;\n\
-    \    static Count add(Count a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/BalancedParenthesesRank.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/BalancedParenthesesRank.hpp
+  bundledCode: "#line 2 \"daily/string/BalancedParenthesesRank.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/BalancedParenthesesRank.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass BalancedParenthesesRank {\n\
+    public:\n    struct Count {\n        std::uint64_t value = 0;\n        bool overflow\
+    \ = false; // True iff the exact count is strictly larger than UINT64_MAX.\n \
+    \       friend bool operator==(Count, Count) = default;\n    };\nprivate:\n  \
+    \  std::size_t n_;\n    std::vector<std::vector<Count>> dp_;\n    static Count\
+    \ add(Count a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
     \        if (a.overflow || b.overflow || b.value > max - a.value) return {max,\
     \ true};\n        return {a.value + b.value, false};\n    }\n    std::optional<std::pair<std::size_t,\
     \ std::size_t>> parse(std::string_view p) const {\n        std::size_t o = 0,\
@@ -54,9 +55,10 @@ data:
     \            if (left.overflow || k < left.value) { out.push_back('('); ++o; }\n\
     \            else { k -= left.value; out.push_back(')'); ++c; }\n        }\n \
     \       return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/BalancedParenthesesRank.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/BalancedParenthesesRank.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass BalancedParenthesesRank {\n\
     public:\n    struct Count {\n        std::uint64_t value = 0;\n        bool overflow\
     \ = false; // True iff the exact count is strictly larger than UINT64_MAX.\n \
@@ -101,7 +103,7 @@ data:
   path: daily/string/BalancedParenthesesRank.hpp
   requiredBy:
   - tests/daily_text_arithmetic_and_cyclic.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/BalancedParenthesesRank.hpp

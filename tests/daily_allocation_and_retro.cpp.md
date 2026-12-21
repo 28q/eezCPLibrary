@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
@@ -28,16 +28,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/FirstFitIntervals.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\n// Initially free universe [0,n). Free\
-    \ components are maximal half-open ranges.\nclass FirstFitIntervals {\npublic:\n\
-    \    using Index=std::uint64_t;\nprivate:\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
-    \    struct Node {\n        Index l,r,priority,longest;\n        Ptr left,right;\n\
-    \        Node(Index a,Index b,Index p):l(a),r(b),priority(p),longest(b-a) {}\n\
-    \    };\n    Index n_,seed_;\n    Ptr root_;\n    static Index best(const Ptr&\
-    \ p) { return p?p->longest:0; }\n    static void pull(Node& p) { p.longest=std::max({p.r-p.l,best(p.left),best(p.right)});\
+  bundledCode: "#line 2 \"daily/data-structure/FirstFitIntervals.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FirstFitIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// Initially\
+    \ free universe [0,n). Free components are maximal half-open ranges.\nclass FirstFitIntervals\
+    \ {\npublic:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n   \
+    \ using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Index l,r,priority,longest;\n\
+    \        Ptr left,right;\n        Node(Index a,Index b,Index p):l(a),r(b),priority(p),longest(b-a)\
+    \ {}\n    };\n    Index n_,seed_;\n    Ptr root_;\n    static Index best(const\
+    \ Ptr& p) { return p?p->longest:0; }\n    static void pull(Node& p) { p.longest=std::max({p.r-p.l,best(p.left),best(p.right)});\
     \ }\n    Index random() {\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n  \
     \      x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n        x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
     \        return x^(x>>31);\n    }\n    static std::pair<Ptr,Ptr> split(Ptr p,Index\
@@ -85,38 +84,39 @@ data:
     \        return true;\n    }\n    std::optional<Index> allocate(Index l,Index\
     \ len) {\n        auto a=first_fit(l,len);\n        if (a) reserve(*a,*a+len);\n\
     \        return a;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/OfflineRangeMinGap.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 3 \"daily/algorithm/MoOrder.hpp\"\
-    \n#include <cassert>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
-    #include <span>\n#line 9 \"daily/algorithm/MoOrder.hpp\"\n#include <vector>\n\n\
-    namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
-    \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
-    \ order(ranges.size());\n    if (order.empty()) return order;\n    for (auto [l,\
-    \ r] : ranges) {\n        assert(0 <= l && l <= r && r <= n);\n        (void)l;\
-    \ (void)r;\n    }\n    std::iota(order.begin(), order.end(), std::size_t{0});\n\
-    \    const int width = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
-    \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
-    \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
-    \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
-    \        return block % 2 ? r > y : r < y;\n    });\n    return order;\n}\n\n\
-    template<class State>\nvoid run_mo(int n, std::span<const std::pair<int,int>>\
-    \ ranges, State& state) {\n    int l = 0, r = 0;\n    for (auto i : mo_order(n,\
-    \ ranges)) {\n        const auto [ql, qr] = ranges[i];\n        while (l > ql)\
-    \ state.add_left(--l);\n        while (r < qr) state.add_right(r++);\n       \
-    \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
-    \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
-    }\n\n} // namespace eez::daily\n#line 7 \"daily/data-structure/OfflineRangeMinGap.hpp\"\
-    \n#include <iterator>\n#line 9 \"daily/data-structure/OfflineRangeMinGap.hpp\"\
-    \n#include <set>\n#line 12 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n#include\
-    \ <tuple>\n#line 15 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct RangeMinGapAnswer {\n    std::uint64_t gap;\n    int\
-    \ first,second;\n    bool operator==(const RangeMinGapAnswer&) const=default;\n\
-    };\n\n// Minimum absolute difference of two distinct positions in each range.\n\
-    // Among optimum pairs returns the lexicographically first sorted index pair.\n\
-    inline std::vector<std::optional<RangeMinGapAnswer>> offline_range_min_gap(\n\
-    \    std::span<const std::int64_t> a,std::span<const std::pair<int,int>> ranges)\
-    \ {\n    if (!std::in_range<int>(a.size())) throw std::length_error(\"range min\
-    \ gap length\");\n    const int n=static_cast<int>(a.size());\n    for (const\
-    \ auto& [l,r]:ranges)\n        if (l<0 || l>r || r>n) throw std::out_of_range(\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineRangeMinGap.hpp.html\n\
+    #line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #line 4 \"daily/algorithm/MoOrder.hpp\"\n#include <cassert>\n#include <cmath>\n\
+    #include <cstddef>\n#include <numeric>\n#include <span>\n#line 10 \"daily/algorithm/MoOrder.hpp\"\
+    \n#include <vector>\n\nnamespace eez::daily {\n\ninline std::vector<std::size_t>\
+    \ mo_order(int n, std::span<const std::pair<int,int>> ranges) {\n    assert(n\
+    \ >= 0);\n    std::vector<std::size_t> order(ranges.size());\n    if (order.empty())\
+    \ return order;\n    for (auto [l, r] : ranges) {\n        assert(0 <= l && l\
+    \ <= r && r <= n);\n        (void)l; (void)r;\n    }\n    std::iota(order.begin(),\
+    \ order.end(), std::size_t{0});\n    const int width = std::max(1, int(n / std::sqrt(static_cast<long\
+    \ double>(ranges.size()))));\n    std::sort(order.begin(), order.end(), [&](auto\
+    \ a, auto b) {\n        const auto [l, r] = ranges[a];\n        const auto [x,\
+    \ y] = ranges[b];\n        const int block = l / width;\n        if (block !=\
+    \ x / width) return block < x / width;\n        return block % 2 ? r > y : r <\
+    \ y;\n    });\n    return order;\n}\n\ntemplate<class State>\nvoid run_mo(int\
+    \ n, std::span<const std::pair<int,int>> ranges, State& state) {\n    int l =\
+    \ 0, r = 0;\n    for (auto i : mo_order(n, ranges)) {\n        const auto [ql,\
+    \ qr] = ranges[i];\n        while (l > ql) state.add_left(--l);\n        while\
+    \ (r < qr) state.add_right(r++);\n        while (l < ql) state.remove_left(l++);\n\
+    \        while (r > qr) state.remove_right(--r);\n        state.answer(i);\n \
+    \   }\n    while (l < r) state.remove_left(l++);\n}\n\n} // namespace eez::daily\n\
+    #line 7 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n#include <iterator>\n\
+    #line 9 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n#include <set>\n#line\
+    \ 12 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n#include <tuple>\n#line\
+    \ 15 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n\nnamespace eez::daily {\n\
+    \nstruct RangeMinGapAnswer {\n    std::uint64_t gap;\n    int first,second;\n\
+    \    bool operator==(const RangeMinGapAnswer&) const=default;\n};\n\n// Minimum\
+    \ absolute difference of two distinct positions in each range.\n// Among optimum\
+    \ pairs returns the lexicographically first sorted index pair.\ninline std::vector<std::optional<RangeMinGapAnswer>>\
+    \ offline_range_min_gap(\n    std::span<const std::int64_t> a,std::span<const\
+    \ std::pair<int,int>> ranges) {\n    if (!std::in_range<int>(a.size())) throw\
+    \ std::length_error(\"range min gap length\");\n    const int n=static_cast<int>(a.size());\n\
+    \    for (const auto& [l,r]:ranges)\n        if (l<0 || l>r || r>n) throw std::out_of_range(\"\
     range min gap interval\");\n    using Entry=std::pair<std::int64_t,int>;\n   \
     \ using Gap=std::tuple<std::uint64_t,int,int>;\n    auto gap=[](Entry a,Entry\
     \ b) -> Gap {\n        return {std::uint64_t(b.first)-std::uint64_t(a.first),\n\
@@ -137,8 +137,9 @@ data:
     \        if (!gaps.empty()) {\n            auto [d,x,y]=*gaps.begin();\n     \
     \       answers[i]=RangeMinGapAnswer{d,x,y};\n        }\n    }\n    return answers;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/PersistentMeldableHeap.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/data-structure/PersistentMeldableHeap.hpp\"\
-    \n#include <functional>\n#include <limits>\n#line 10 \"daily/data-structure/PersistentMeldableHeap.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentMeldableHeap.hpp.html\n\
+    #line 4 \"daily/data-structure/PersistentMeldableHeap.hpp\"\n#include <functional>\n\
+    #include <limits>\n#line 10 \"daily/data-structure/PersistentMeldableHeap.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T,class Compare=std::less<T>>\nclass\
     \ PersistentMeldableHeap {\n    using ID=std::size_t;\n    struct Node { T value;\
     \ ID left=0,right=0; unsigned rank=1; };\n    struct Arena {\n        Compare\
@@ -171,14 +172,14 @@ data:
     \ arenas\");\n        if (other.size_>std::numeric_limits<std::size_t>::max()-size_)\
     \ throw std::overflow_error(\"heap size\");\n        return PersistentMeldableHeap(arena_,arena_->join(root_,other.root_),size_+other.size_);\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RetroactiveStack.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/data-structure/RetroactiveStack.hpp\"\
-    \n\nnamespace eez::daily {\n\n// One push/pop/no-op per slot. A pop on an empty\
-    \ stack does nothing.\ntemplate<class T>\nclass RetroactiveStack {\n    struct\
-    \ Summary { std::size_t pops=0,pushes=0; };\n    std::size_t n_,base_=1;\n   \
-    \ std::vector<std::optional<T>> value_;\n    std::vector<Summary> tree_;\n   \
-    \ static Summary join(Summary a,Summary b) {\n        auto canceled=std::min(a.pushes,b.pops);\n\
-    \        return {a.pops+(b.pops-canceled),(a.pushes-canceled)+b.pushes};\n   \
-    \ }\n    void check_slot(std::size_t i) const {\n        if (i>=n_) throw std::out_of_range(\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RetroactiveStack.hpp.html\n\
+    #line 8 \"daily/data-structure/RetroactiveStack.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// One push/pop/no-op per slot. A pop on an empty stack does nothing.\n\
+    template<class T>\nclass RetroactiveStack {\n    struct Summary { std::size_t\
+    \ pops=0,pushes=0; };\n    std::size_t n_,base_=1;\n    std::vector<std::optional<T>>\
+    \ value_;\n    std::vector<Summary> tree_;\n    static Summary join(Summary a,Summary\
+    \ b) {\n        auto canceled=std::min(a.pushes,b.pops);\n        return {a.pops+(b.pops-canceled),(a.pushes-canceled)+b.pushes};\n\
+    \    }\n    void check_slot(std::size_t i) const {\n        if (i>=n_) throw std::out_of_range(\"\
     stack slot\");\n    }\n    void check_prefix(std::size_t t) const {\n        if\
     \ (t>n_) throw std::out_of_range(\"stack prefix\");\n    }\n    void edit(std::size_t\
     \ i,Summary x) {\n        auto p=base_+i;\n        tree_[p]=x;\n        while\
@@ -382,7 +383,7 @@ data:
   isVerificationFile: false
   path: tests/daily_allocation_and_retro.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_allocation_and_retro.cpp

@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/MaximumWeightConnectedSubtree.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct ConnectedSubtreeEdge { int u,v; long long score; };\n\
-    struct WeightedConnectedSubtree {\n    long long score;\n    std::vector<int>\
+  bundledCode: "#line 2 \"daily/tree/MaximumWeightConnectedSubtree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/MaximumWeightConnectedSubtree.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct ConnectedSubtreeEdge { int u,v; long long score;\
+    \ };\nstruct WeightedConnectedSubtree {\n    long long score;\n    std::vector<int>\
     \ vertices;\n    std::vector<std::size_t> edge_ids;\n};\n\nclass MaximumWeightConnectedSubtree\
     \ {\n    using I = long long;\n    using U = unsigned long long;\n    using Id\
     \ = std::size_t;\n    using Link = std::pair<int,Id>;\n    std::vector<std::vector<Link>>\
@@ -152,7 +152,7 @@ data:
   isVerificationFile: false
   path: tests/daily_maximum_weight_connected_subtree.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_maximum_weight_connected_subtree.cpp

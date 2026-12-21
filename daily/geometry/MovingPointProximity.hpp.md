@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/MovingPointProximity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MovingPointProximity.hpp
+  bundledCode: "#line 2 \"daily/geometry/MovingPointProximity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/MovingPointProximity.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,8 +34,8 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/MovingPointProximity.hpp\"\
-    \n#include <cmath>\n#include <optional>\n#line 7 \"daily/geometry/MovingPointProximity.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/MovingPointProximity.hpp\"\
+    \n#include <cmath>\n#include <optional>\n#line 8 \"daily/geometry/MovingPointProximity.hpp\"\
     \n#include <utility>\n\nnamespace eez::daily::planar {\n\nstruct MovingPlanarPoint\
     \ {Point position,velocity;}; // position at t=0\n\ninline std::optional<std::pair<long\
     \ double,long double>> moving_point_proximity(\n    MovingPlanarPoint a,MovingPlanarPoint\
@@ -48,13 +51,15 @@ data:
     \    auto enter=std::max(lo,(-half-along)/speed);\n    auto leave=std::min(hi,(half-along)/speed);\n\
     \    if(enter>leave)return std::nullopt;\n    return std::pair{enter,leave};\n\
     }\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace\
-    \ eez::daily::planar {\n\nstruct MovingPlanarPoint {Point position,velocity;};\
-    \ // position at t=0\n\ninline std::optional<std::pair<long double,long double>>\
-    \ moving_point_proximity(\n    MovingPlanarPoint a,MovingPlanarPoint b,long double\
-    \ radius,long double lo,long double hi){\n    const auto valid=[](Point p){return\
-    \ std::abs(p.real())<=1e12L&&std::abs(p.imag())<=1e12L;};\n    if(!(std::abs(lo)<=1e12L&&std::abs(hi)<=1e12L&&lo<=hi&&0<=radius&&radius<=1e12L&&\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MovingPointProximity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/MovingPointProximity.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct MovingPlanarPoint {Point position,velocity;}; // position at t=0\n\
+    \ninline std::optional<std::pair<long double,long double>> moving_point_proximity(\n\
+    \    MovingPlanarPoint a,MovingPlanarPoint b,long double radius,long double lo,long\
+    \ double hi){\n    const auto valid=[](Point p){return std::abs(p.real())<=1e12L&&std::abs(p.imag())<=1e12L;};\n\
+    \    if(!(std::abs(lo)<=1e12L&&std::abs(hi)<=1e12L&&lo<=hi&&0<=radius&&radius<=1e12L&&\n\
     \         valid(a.position)&&valid(a.velocity)&&valid(b.position)&&valid(b.velocity)))\n\
     \        throw std::invalid_argument(\"invalid proximity query\");\n    auto base=a.position-b.position,\
     \ v=a.velocity-b.velocity;\n    auto speed=std::abs(v);\n    if(speed==0){\n \
@@ -71,7 +76,7 @@ data:
   path: daily/geometry/MovingPointProximity.hpp
   requiredBy:
   - tests/daily_curve_and_box.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/MovingPointProximity.hpp

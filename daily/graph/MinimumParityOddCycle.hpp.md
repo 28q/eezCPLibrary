@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MinimumParityOddCycle.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ParityCycleEdge { int u,v; std::uint64_t weight; bool bit = true;\
-    \ };\nstruct ParityOddCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinimumParityOddCycle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumParityOddCycle.hpp
+  bundledCode: "#line 2 \"daily/graph/MinimumParityOddCycle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumParityOddCycle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct ParityCycleEdge { int u,v; std::uint64_t weight; bool\
+    \ bit = true; };\nstruct ParityOddCycle {\n    std::uint64_t weight;\n    std::vector<int>\
     \ vertices; // Repeats the initial vertex at the end.\n    std::vector<std::size_t>\
     \ edge_ids;\n};\n\n// Minimum lexicographic (weight, length) undirected cycle\
     \ of edge XOR 1.\ninline std::optional<ParityOddCycle> minimum_parity_odd_cycle(\n\
@@ -63,22 +65,23 @@ data:
     \ = next; prev[y] = {x,e}; q.emplace(next.first,next.second,y);\n            \
     \        }\n                }\n            }\n        }\n    }\n    return answer;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct ParityCycleEdge { int u,v;\
-    \ std::uint64_t weight; bool bit = true; };\nstruct ParityOddCycle {\n    std::uint64_t\
-    \ weight;\n    std::vector<int> vertices; // Repeats the initial vertex at the\
-    \ end.\n    std::vector<std::size_t> edge_ids;\n};\n\n// Minimum lexicographic\
-    \ (weight, length) undirected cycle of edge XOR 1.\ninline std::optional<ParityOddCycle>\
-    \ minimum_parity_odd_cycle(\n    int n,std::span<const ParityCycleEdge> edges)\
-    \ {\n    using W = std::uint64_t;\n    using Id = std::size_t;\n    using Metric\
-    \ = std::pair<W,int>;\n    if (n < 0 || n > std::numeric_limits<int>::max()/2)\n\
-    \        throw std::invalid_argument(\"invalid parity cycle graph size\");\n \
-    \   std::vector<std::vector<std::pair<int,Id>>> graph(n);\n    for (Id e = 0;\
-    \ e < edges.size(); ++e) {\n        const auto [u,v,w,b] = edges[e];\n       \
-    \ if (u < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"parity cycle\
-    \ endpoint\");\n        graph[u].emplace_back(v,e); graph[v].emplace_back(u,e);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumParityOddCycle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinimumParityOddCycle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct ParityCycleEdge { int u,v; std::uint64_t weight; bool\
+    \ bit = true; };\nstruct ParityOddCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+    \ vertices; // Repeats the initial vertex at the end.\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\n// Minimum lexicographic (weight, length) undirected cycle\
+    \ of edge XOR 1.\ninline std::optional<ParityOddCycle> minimum_parity_odd_cycle(\n\
+    \    int n,std::span<const ParityCycleEdge> edges) {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    using Metric = std::pair<W,int>;\n    if (n\
+    \ < 0 || n > std::numeric_limits<int>::max()/2)\n        throw std::invalid_argument(\"\
+    invalid parity cycle graph size\");\n    std::vector<std::vector<std::pair<int,Id>>>\
+    \ graph(n);\n    for (Id e = 0; e < edges.size(); ++e) {\n        const auto [u,v,w,b]\
+    \ = edges[e];\n        if (u < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"\
+    parity cycle endpoint\");\n        graph[u].emplace_back(v,e); graph[v].emplace_back(u,e);\n\
     \    }\n\n    std::vector<int> color(n,-1),local(n), component;\n    std::optional<Metric>\
     \ best;\n    std::optional<ParityOddCycle> answer;\n    for (int r = 0; r < n;\
     \ ++r) if (color[r] < 0) {\n        component.assign(1,r);\n        color[r] =\
@@ -120,7 +123,7 @@ data:
   path: daily/graph/MinimumParityOddCycle.hpp
   requiredBy:
   - tests/daily_minimum_parity_odd_cycle.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MinimumParityOddCycle.hpp

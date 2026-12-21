@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/DynamicFunctionalGraph.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit {\
-    \ int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n \
-    \   struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DynamicFunctionalGraph.hpp
+  bundledCode: "#line 2 \"daily/graph/DynamicFunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit\
+    \ { int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n\
+    \    struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
     \ node;\n    std::vector<int> extra, successor; // internal IDs start at 1; zero\
     \ is absent.\n\n    static std::size_t checked(std::size_t n) {\n        if (n\
     \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n            throw\
@@ -71,15 +73,17 @@ data:
     \  access(x);\n        const int d = depth(x);\n        const int entry = access(h);\n\
     \        const int cycle = depth(h)+1;\n        access(entry);\n        return\
     \ {entry-1,d-depth(entry),cycle};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct DynamicFunctionalOrbit { int entry,tail_length,cycle_length; };\n\
-    \nclass DynamicFunctionalGraph {\n    struct Node { int child[2]{},parent = 0,size\
-    \ = 1; };\n    std::vector<Node> node;\n    std::vector<int> extra, successor;\
-    \ // internal IDs start at 1; zero is absent.\n\n    static std::size_t checked(std::size_t\
-    \ n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"functional graph too large\");\n      \
-    \  return n+1;\n    }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DynamicFunctionalGraph.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit\
+    \ { int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n\
+    \    struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
+    \ node;\n    std::vector<int> extra, successor; // internal IDs start at 1; zero\
+    \ is absent.\n\n    static std::size_t checked(std::size_t n) {\n        if (n\
+    \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n            throw\
+    \ std::length_error(\"functional graph too large\");\n        return n+1;\n  \
+    \  }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
     \ >= successor.size())\n            throw std::out_of_range(\"dynamic functional\
     \ graph vertex\");\n        return v+1;\n    }\n    bool aux_root(int x) const\
     \ {\n        const int p = node[x].parent;\n        return !p || (node[p].child[0]\
@@ -135,7 +139,7 @@ data:
   path: daily/graph/DynamicFunctionalGraph.hpp
   requiredBy:
   - tests/daily_dynamic_functional_graph.cpp
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DynamicFunctionalGraph.hpp
@@ -159,7 +163,7 @@ title: "\u884C\u304D\u5148\u3092\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0
 
 ## 計算量
 
-頂点数 $N$ として、全構築は $O(1+N\log(N+1))$、行き先の変更と `jump`・`orbit` は償却 $O(1+\log(N+1))$、領域 $O(N+1)$。`next(u)`、`size()`、同じ行き先への設定は定数時間。`jump(v,0)` も補助木の操作を行う。
+頂点数 $N$ として、全構築は $O(N\log(N+1))$、行き先の変更と `jump`・`orbit` は償却 $O(\log(N+1))$、領域 $O(N)$。空グラフの構築・領域は定数。`next(u)`、`size()`、同じ行き先への設定は定数時間。`jump(v,0)` も補助木の操作を行う。
 
 各成分の閉路から一辺を外し、残りを根付き link-cut tree で持つ。行き先の変更で閉路が壊れたときは、外していた辺を木へ戻す。
 

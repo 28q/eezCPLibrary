@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct DisjointSubarrayPlan {\n\
-    \    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/KDisjointSubarrayPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/KDisjointSubarrayPlan.hpp
+  bundledCode: "#line 2 \"daily/dp/KDisjointSubarrayPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/KDisjointSubarrayPlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DisjointSubarrayPlan\
+    \ {\n    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
     \ intervals;\n};\n\ninline std::optional<DisjointSubarrayPlan> k_disjoint_subarray_plan(\n\
     \    std::span<const std::int64_t> a,std::size_t count,std::size_t min_length=1,\n\
     \    std::size_t max_length=std::numeric_limits<std::size_t>::max(),std::size_t\
@@ -44,10 +46,12 @@ data:
     \        while(take[t][r]==n)--r;\n        const auto l=take[t][r];\n        out.intervals.emplace_back(l,r);r=before(l);\n\
     \    }\n    std::reverse(out.intervals.begin(),out.intervals.end());\n    return\
     \ out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <deque>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct DisjointSubarrayPlan {\n    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/KDisjointSubarrayPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/KDisjointSubarrayPlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DisjointSubarrayPlan\
+    \ {\n    std::int64_t score;\n    std::vector<std::pair<std::size_t,std::size_t>>\
     \ intervals;\n};\n\ninline std::optional<DisjointSubarrayPlan> k_disjoint_subarray_plan(\n\
     \    std::span<const std::int64_t> a,std::size_t count,std::size_t min_length=1,\n\
     \    std::size_t max_length=std::numeric_limits<std::size_t>::max(),std::size_t\
@@ -81,7 +85,7 @@ data:
   path: daily/dp/KDisjointSubarrayPlan.hpp
   requiredBy:
   - tests/daily_chain_and_anchored_plans.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/KDisjointSubarrayPlan.hpp

@@ -50,81 +50,86 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/CentroidDecomposition.hpp\"\n#include <algorithm>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i] is the original-tree\
-    \ distance to the\n// centroid ancestor at depth i (if distances were requested).\n\
-    struct CentroidDecomposition {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>>\
-    \ dist;\n\n    CentroidDecomposition(int n, std::span<const std::pair<int,int>>\
-    \ edges,\n                          bool store_distances = false) {\n        if\
-    \ (n < 0 || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
-    expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
-    \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
-    \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
-    \ adj[v].push_back(u);\n        }\n        parent.assign(n, -1); level.assign(n,\
-    \ -1);\n        if (store_distances) dist.resize(n);\n        std::vector<int>\
-    \ tree_parent(n), sub(n), seen(n, -1), order;\n        std::vector<std::pair<int,int>>\
-    \ todo;\n        int epoch = 0;\n        for (int root = 0; root < n; ++root)\
-    \ if (level[root] < 0) {\n            todo.emplace_back(root, -1);\n         \
-    \   while (!todo.empty()) {\n                auto [s, p] = todo.back(); todo.pop_back();\n\
-    \                order.assign(1, s); tree_parent[s] = -1; seen[s] = epoch;\n \
-    \               for (std::size_t k = 0; k < order.size(); ++k) {\n           \
-    \         int u = order[k]; sub[u] = 1;\n                    for (int v : adj[u])\
-    \ if (level[v] < 0 && v != tree_parent[u]) {\n                        if (seen[v]\
-    \ == epoch) throw std::invalid_argument(\"forest has a cycle\");\n           \
-    \             seen[v] = epoch; tree_parent[v] = u; order.push_back(v);\n     \
-    \               }\n                }\n                ++epoch;\n             \
-    \   const int count = int(order.size());\n                // Follow the only child\
-    \ whose subtree exceeds half, if it exists.\n                int c = s;\n    \
-    \            for (auto it = order.rbegin(); it != order.rend(); ++it) {\n    \
-    \                int u = *it;\n                    if (tree_parent[u] >= 0) sub[tree_parent[u]]\
-    \ += sub[u];\n                    if (sub[u] > count / 2 && c == s) c = u;\n \
-    \               }\n                parent[c] = p; level[c] = p == -1 ? 0 : level[p]\
-    \ + 1;\n                if (store_distances) {\n                    order.assign(1,\
-    \ c); tree_parent[c] = -1; dist[c].push_back(0);\n                    for (std::size_t\
-    \ k = 0; k < order.size(); ++k) {\n                        int u = order[k];\n\
-    \                        for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
-    \ {\n                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/CentroidDecomposition.hpp
+  bundledCode: "#line 2 \"daily/tree/CentroidDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i]\
+    \ is the original-tree distance to the\n// centroid ancestor at depth i (if distances\
+    \ were requested).\nstruct CentroidDecomposition {\n    std::vector<int> parent,\
+    \ level;\n    std::vector<std::vector<int>> dist;\n\n    CentroidDecomposition(int\
+    \ n, std::span<const std::pair<int,int>> edges,\n                          bool\
+    \ store_distances = false) {\n        if (n < 0 || edges.size() > (n ? std::size_t(n\
+    \ - 1) : 0))\n            throw std::invalid_argument(\"expected a forest\");\n\
+    \        std::vector<std::vector<int>> adj(n);\n        for (auto [u, v] : edges)\
+    \ {\n            if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
+    forest endpoint\");\n            adj[u].push_back(v); adj[v].push_back(u);\n \
+    \       }\n        parent.assign(n, -1); level.assign(n, -1);\n        if (store_distances)\
+    \ dist.resize(n);\n        std::vector<int> tree_parent(n), sub(n), seen(n, -1),\
+    \ order;\n        std::vector<std::pair<int,int>> todo;\n        int epoch = 0;\n\
+    \        for (int root = 0; root < n; ++root) if (level[root] < 0) {\n       \
+    \     todo.emplace_back(root, -1);\n            while (!todo.empty()) {\n    \
+    \            auto [s, p] = todo.back(); todo.pop_back();\n                order.assign(1,\
+    \ s); tree_parent[s] = -1; seen[s] = epoch;\n                for (std::size_t\
+    \ k = 0; k < order.size(); ++k) {\n                    int u = order[k]; sub[u]\
+    \ = 1;\n                    for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
+    \ {\n                        if (seen[v] == epoch) throw std::invalid_argument(\"\
+    forest has a cycle\");\n                        seen[v] = epoch; tree_parent[v]\
+    \ = u; order.push_back(v);\n                    }\n                }\n       \
+    \         ++epoch;\n                const int count = int(order.size());\n   \
+    \             // Follow the only child whose subtree exceeds half, if it exists.\n\
+    \                int c = s;\n                for (auto it = order.rbegin(); it\
+    \ != order.rend(); ++it) {\n                    int u = *it;\n               \
+    \     if (tree_parent[u] >= 0) sub[tree_parent[u]] += sub[u];\n              \
+    \      if (sub[u] > count / 2 && c == s) c = u;\n                }\n         \
+    \       parent[c] = p; level[c] = p == -1 ? 0 : level[p] + 1;\n              \
+    \  if (store_distances) {\n                    order.assign(1, c); tree_parent[c]\
+    \ = -1; dist[c].push_back(0);\n                    for (std::size_t k = 0; k <\
+    \ order.size(); ++k) {\n                        int u = order[k];\n          \
+    \              for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u]) {\n\
+    \                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
     \  }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Unweighted\
-    \ forest. dist[v][i] is the original-tree distance to the\n// centroid ancestor\
-    \ at depth i (if distances were requested).\nstruct CentroidDecomposition {\n\
-    \    std::vector<int> parent, level;\n    std::vector<std::vector<int>> dist;\n\
-    \n    CentroidDecomposition(int n, std::span<const std::pair<int,int>> edges,\n\
-    \                          bool store_distances = false) {\n        if (n < 0\
-    \ || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
-    expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
-    \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
-    \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
-    \ adj[v].push_back(u);\n        }\n        parent.assign(n, -1); level.assign(n,\
-    \ -1);\n        if (store_distances) dist.resize(n);\n        std::vector<int>\
-    \ tree_parent(n), sub(n), seen(n, -1), order;\n        std::vector<std::pair<int,int>>\
-    \ todo;\n        int epoch = 0;\n        for (int root = 0; root < n; ++root)\
-    \ if (level[root] < 0) {\n            todo.emplace_back(root, -1);\n         \
-    \   while (!todo.empty()) {\n                auto [s, p] = todo.back(); todo.pop_back();\n\
-    \                order.assign(1, s); tree_parent[s] = -1; seen[s] = epoch;\n \
-    \               for (std::size_t k = 0; k < order.size(); ++k) {\n           \
-    \         int u = order[k]; sub[u] = 1;\n                    for (int v : adj[u])\
-    \ if (level[v] < 0 && v != tree_parent[u]) {\n                        if (seen[v]\
-    \ == epoch) throw std::invalid_argument(\"forest has a cycle\");\n           \
-    \             seen[v] = epoch; tree_parent[v] = u; order.push_back(v);\n     \
-    \               }\n                }\n                ++epoch;\n             \
-    \   const int count = int(order.size());\n                // Follow the only child\
-    \ whose subtree exceeds half, if it exists.\n                int c = s;\n    \
-    \            for (auto it = order.rbegin(); it != order.rend(); ++it) {\n    \
-    \                int u = *it;\n                    if (tree_parent[u] >= 0) sub[tree_parent[u]]\
-    \ += sub[u];\n                    if (sub[u] > count / 2 && c == s) c = u;\n \
-    \               }\n                parent[c] = p; level[c] = p == -1 ? 0 : level[p]\
-    \ + 1;\n                if (store_distances) {\n                    order.assign(1,\
-    \ c); tree_parent[c] = -1; dist[c].push_back(0);\n                    for (std::size_t\
-    \ k = 0; k < order.size(); ++k) {\n                        int u = order[k];\n\
-    \                        for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
-    \ {\n                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/CentroidDecomposition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i]\
+    \ is the original-tree distance to the\n// centroid ancestor at depth i (if distances\
+    \ were requested).\nstruct CentroidDecomposition {\n    std::vector<int> parent,\
+    \ level;\n    std::vector<std::vector<int>> dist;\n\n    CentroidDecomposition(int\
+    \ n, std::span<const std::pair<int,int>> edges,\n                          bool\
+    \ store_distances = false) {\n        if (n < 0 || edges.size() > (n ? std::size_t(n\
+    \ - 1) : 0))\n            throw std::invalid_argument(\"expected a forest\");\n\
+    \        std::vector<std::vector<int>> adj(n);\n        for (auto [u, v] : edges)\
+    \ {\n            if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
+    forest endpoint\");\n            adj[u].push_back(v); adj[v].push_back(u);\n \
+    \       }\n        parent.assign(n, -1); level.assign(n, -1);\n        if (store_distances)\
+    \ dist.resize(n);\n        std::vector<int> tree_parent(n), sub(n), seen(n, -1),\
+    \ order;\n        std::vector<std::pair<int,int>> todo;\n        int epoch = 0;\n\
+    \        for (int root = 0; root < n; ++root) if (level[root] < 0) {\n       \
+    \     todo.emplace_back(root, -1);\n            while (!todo.empty()) {\n    \
+    \            auto [s, p] = todo.back(); todo.pop_back();\n                order.assign(1,\
+    \ s); tree_parent[s] = -1; seen[s] = epoch;\n                for (std::size_t\
+    \ k = 0; k < order.size(); ++k) {\n                    int u = order[k]; sub[u]\
+    \ = 1;\n                    for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
+    \ {\n                        if (seen[v] == epoch) throw std::invalid_argument(\"\
+    forest has a cycle\");\n                        seen[v] = epoch; tree_parent[v]\
+    \ = u; order.push_back(v);\n                    }\n                }\n       \
+    \         ++epoch;\n                const int count = int(order.size());\n   \
+    \             // Follow the only child whose subtree exceeds half, if it exists.\n\
+    \                int c = s;\n                for (auto it = order.rbegin(); it\
+    \ != order.rend(); ++it) {\n                    int u = *it;\n               \
+    \     if (tree_parent[u] >= 0) sub[tree_parent[u]] += sub[u];\n              \
+    \      if (sub[u] > count / 2 && c == s) c = u;\n                }\n         \
+    \       parent[c] = p; level[c] = p == -1 ? 0 : level[p] + 1;\n              \
+    \  if (store_distances) {\n                    order.assign(1, c); tree_parent[c]\
+    \ = -1; dist[c].push_back(0);\n                    for (std::size_t k = 0; k <\
+    \ order.size(); ++k) {\n                        int u = order[k];\n          \
+    \              for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u]) {\n\
+    \                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
@@ -146,7 +151,7 @@ data:
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-18 18:14:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/CentroidDecomposition.hpp

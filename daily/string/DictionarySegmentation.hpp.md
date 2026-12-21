@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -15,22 +15,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/DictionarySegmentation.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
-    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
-    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
-    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
-    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
-    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
-    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
-    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
-    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
-    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/DictionarySegmentation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DictionarySegmentation.hpp
+  bundledCode: "#line 2 \"daily/string/DictionarySegmentation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DictionarySegmentation.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
     \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
     );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
     \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
@@ -110,17 +110,18 @@ data:
     \    }\n};\n\nstruct SegmentationByteAlphabet {\n    unsigned char operator()(char\
     \ c) const { return static_cast<unsigned char>(c); }\n};\nusing ByteDictionarySegmentation\
     \ = DictionarySegmentation<256, SegmentationByteAlphabet>;\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"AhoCorasick.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class DictionarySegmentation {\npublic:\n    static constexpr auto unreachable\
-    \ = std::numeric_limits<std::size_t>::max();\n    struct Piece { std::size_t word,\
-    \ begin, end; };\n    struct Result {\n        std::vector<std::size_t> min_words;\n\
-    \        std::vector<std::uint64_t> ways;\n        std::vector<Piece> last;\n\
-    \        std::optional<std::vector<Piece>> decomposition(std::size_t prefix) const\
-    \ {\n            if (min_words.at(prefix) == unreachable) return std::nullopt;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DictionarySegmentation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DictionarySegmentation.hpp.html\n\
+    #include \"AhoCorasick.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<std::size_t Sigma = 26, class Alphabet =\
+    \ LowercaseAlphabet>\nclass DictionarySegmentation {\npublic:\n    static constexpr\
+    \ auto unreachable = std::numeric_limits<std::size_t>::max();\n    struct Piece\
+    \ { std::size_t word, begin, end; };\n    struct Result {\n        std::vector<std::size_t>\
+    \ min_words;\n        std::vector<std::uint64_t> ways;\n        std::vector<Piece>\
+    \ last;\n        std::optional<std::vector<Piece>> decomposition(std::size_t prefix)\
+    \ const {\n            if (min_words.at(prefix) == unreachable) return std::nullopt;\n\
     \            std::vector<Piece> out;\n            out.reserve(min_words[prefix]);\n\
     \            while (prefix) {\n                out.push_back(last[prefix]);\n\
     \                prefix = out.back().begin;\n            }\n            std::reverse(out.begin(),\
@@ -155,7 +156,7 @@ data:
   path: daily/string/DictionarySegmentation.hpp
   requiredBy:
   - tests/daily_text_selection.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DictionarySegmentation.hpp

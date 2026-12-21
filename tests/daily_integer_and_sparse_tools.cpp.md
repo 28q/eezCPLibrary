@@ -8,24 +8,24 @@ data:
   - icon: ':warning:'
     path: daily/fps/SparsePolynomial.hpp
     title: "\u5DE8\u5927\u6307\u6570\u3092\u542B\u3080\u758E\u591A\u9805\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/PackedBitMatrixProduct.hpp
     title: "\u30D3\u30C3\u30C8\u8A70\u3081\u3057\u305F\u4E8C\u5143\u884C\u5217\u306E\
       \u7A4D"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/BinomialPrefixQueries.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u306E\u524D\u65B9\u548C\u30AF\u30A8\u30EA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeCombinatorics.hpp
     title: "\u7D20\u6570\u6CD5\u306E\u7D44\u5408\u305B\u30FB\u9806\u5217"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SignedDecimalInteger.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
   _extendedRequiredBy: []
@@ -35,8 +35,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PackedBitMatrixProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Dense F_2 matrix with a portable\
     \ block-table product.\nclass PackedBitMatrix {\n    using U=std::uint64_t;\n\
     \    std::size_t rows_,cols_,words_;\n    std::vector<U> data_;\n    void check(std::size_t\
@@ -71,42 +71,44 @@ data:
     \     auto* to=c.data_.data()+i*c.words_;\n                const auto* from=table.data()+mask*c.words_;\n\
     \                for(std::size_t j=0;j<c.words_;++j)to[j]^=from[j];\n        \
     \    }\n            first+=bits;\n        }\n        return c;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 2 \"daily/math/PrimeCombinatorics.hpp\"\n\n#include\
-    \ <cassert>\n#line 8 \"daily/math/PrimeCombinatorics.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n    using W =\
-    \ std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n        if (p\
-    \ < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p % d == 0) return\
-    \ false;\n        return true;\n    }\n\n    U mul(U a, U b) const { return W(a)\
-    \ * b % p_; }\n    U power(U a, U e) const {\n        U r = 1;\n        for (;\
-    \ e; e >>= 1, a = mul(a, a)) if (e & 1) r = mul(r, a);\n        return r;\n  \
-    \  }\n\n    std::vector<U> fact_, inv_fact_;\n\npublic:\n    PrimeCombinatorics(U\
-    \ p, U n) : p_(p) {\n        if (!is_prime(p) || n >= p) throw std::invalid_argument(\"\
-    need prime p and limit below p\");\n        if (n >= fact_.max_size()) throw std::length_error(\"\
-    factorial table too large\");\n        fact_.resize(std::size_t(n) + 1);\n   \
-    \     inv_fact_.resize(fact_.size());\n        fact_[0] = 1;\n        for (U i\
-    \ = 1; i <= n; ++i) fact_[i] = mul(fact_[i - 1], i);\n        inv_fact_[n] = power(fact_[n],\
-    \ p_ - 2);\n        for (U i = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i],\
-    \ i);\n    }\n\n    U modulus() const { return p_; }\n    U limit() const { return\
-    \ static_cast<U>(fact_.size() - 1); }\n    U factorial(U n) const {\n        assert(n\
-    \ <= limit());\n        return fact_[n];\n    }\n    U inv_factorial(U n) const\
-    \ {\n        assert(n <= limit());\n        return inv_fact_[n];\n    }\n    U\
-    \ inverse(U n) const {\n        assert(n > 0 && n <= limit());\n        return\
-    \ mul(inv_fact_[n], fact_[n - 1]);\n    }\n    U choose(U n, U k) const {\n  \
-    \      assert(n <= limit());\n        return k <= n ? mul(fact_[n], mul(inv_fact_[k],\
-    \ inv_fact_[n - k])) : 0;\n    }\n    U permute(U n, U k) const {\n        assert(n\
-    \ <= limit());\n        return k <= n ? mul(fact_[n], inv_fact_[n - k]) : 0;\n\
-    \    }\n    U multi_choose(U n, U k) const {\n        if (k == 0) return 1;\n\
-    \        if (n == 0) return 0;\n        assert(W(n) + k - 1 <= limit());\n   \
-    \     return choose(static_cast<U>(W(n) + k - 1), k);\n    }\n};\n\n}  // namespace\
-    \ eez::daily\n#line 4 \"daily/math/BinomialPrefixQueries.hpp\"\n#include <cmath>\n\
-    #line 7 \"daily/math/BinomialPrefixQueries.hpp\"\n#include <span>\n#include <utility>\n\
-    #line 10 \"daily/math/BinomialPrefixQueries.hpp\"\n\nnamespace eez::daily {\n\n\
-    // For each (n,k) compute sum_{j=0}^{min(n,k)} C(n,j) mod prime.\ninline std::vector<std::uint32_t>\
-    \ binomial_prefix_queries(\n    std::span<const std::pair<std::uint32_t,std::uint32_t>>\
-    \ queries,std::uint32_t prime) {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n\
-    \    struct Query{U n,k;std::size_t index;W block;};\n    U limit=0;\n    for(auto\
-    \ [n,k]:queries){(void)k;limit=std::max(limit,n);}\n    const PrimeCombinatorics\
-    \ fact(prime,limit);\n    const auto sq=std::max<std::size_t>(1,std::size_t(std::sqrt(static_cast<long\
+    } // namespace eez::daily\n#line 2 \"daily/math/BinomialPrefixQueries.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BinomialPrefixQueries.hpp.html\n\
+    #line 2 \"daily/math/PrimeCombinatorics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeCombinatorics.hpp.html\n\
+    \n#include <cassert>\n#line 9 \"daily/math/PrimeCombinatorics.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass PrimeCombinatorics {\n    using U = std::uint32_t;\n \
+    \   using W = std::uint64_t;\n\n    U p_;\n    static bool is_prime(U p) {\n \
+    \       if (p < 2) return false;\n        for (U d = 2; d <= p / d; ++d) if (p\
+    \ % d == 0) return false;\n        return true;\n    }\n\n    U mul(U a, U b)\
+    \ const { return W(a) * b % p_; }\n    U power(U a, U e) const {\n        U r\
+    \ = 1;\n        for (; e; e >>= 1, a = mul(a, a)) if (e & 1) r = mul(r, a);\n\
+    \        return r;\n    }\n\n    std::vector<U> fact_, inv_fact_;\n\npublic:\n\
+    \    PrimeCombinatorics(U p, U n) : p_(p) {\n        if (!is_prime(p) || n >=\
+    \ p) throw std::invalid_argument(\"need prime p and limit below p\");\n      \
+    \  if (n >= fact_.max_size()) throw std::length_error(\"factorial table too large\"\
+    );\n        fact_.resize(std::size_t(n) + 1);\n        inv_fact_.resize(fact_.size());\n\
+    \        fact_[0] = 1;\n        for (U i = 1; i <= n; ++i) fact_[i] = mul(fact_[i\
+    \ - 1], i);\n        inv_fact_[n] = power(fact_[n], p_ - 2);\n        for (U i\
+    \ = n; i; --i) inv_fact_[i - 1] = mul(inv_fact_[i], i);\n    }\n\n    U modulus()\
+    \ const { return p_; }\n    U limit() const { return static_cast<U>(fact_.size()\
+    \ - 1); }\n    U factorial(U n) const {\n        assert(n <= limit());\n     \
+    \   return fact_[n];\n    }\n    U inv_factorial(U n) const {\n        assert(n\
+    \ <= limit());\n        return inv_fact_[n];\n    }\n    U inverse(U n) const\
+    \ {\n        assert(n > 0 && n <= limit());\n        return mul(inv_fact_[n],\
+    \ fact_[n - 1]);\n    }\n    U choose(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], mul(inv_fact_[k], inv_fact_[n - k])) :\
+    \ 0;\n    }\n    U permute(U n, U k) const {\n        assert(n <= limit());\n\
+    \        return k <= n ? mul(fact_[n], inv_fact_[n - k]) : 0;\n    }\n    U multi_choose(U\
+    \ n, U k) const {\n        if (k == 0) return 1;\n        if (n == 0) return 0;\n\
+    \        assert(W(n) + k - 1 <= limit());\n        return choose(static_cast<U>(W(n)\
+    \ + k - 1), k);\n    }\n};\n\n}  // namespace eez::daily\n#line 5 \"daily/math/BinomialPrefixQueries.hpp\"\
+    \n#include <cmath>\n#line 8 \"daily/math/BinomialPrefixQueries.hpp\"\n#include\
+    \ <span>\n#include <utility>\n#line 11 \"daily/math/BinomialPrefixQueries.hpp\"\
+    \n\nnamespace eez::daily {\n\n// For each (n,k) compute sum_{j=0}^{min(n,k)} C(n,j)\
+    \ mod prime.\ninline std::vector<std::uint32_t> binomial_prefix_queries(\n   \
+    \ std::span<const std::pair<std::uint32_t,std::uint32_t>> queries,std::uint32_t\
+    \ prime) {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n    struct\
+    \ Query{U n,k;std::size_t index;W block;};\n    U limit=0;\n    for(auto [n,k]:queries){(void)k;limit=std::max(limit,n);}\n\
+    \    const PrimeCombinatorics fact(prime,limit);\n    const auto sq=std::max<std::size_t>(1,std::size_t(std::sqrt(static_cast<long\
     \ double>(queries.size()))));\n    const W width=std::max<W>(1,(W(limit)+1)/sq);\n\
     \    std::vector<Query> order;\n    order.reserve(queries.size());\n    for(std::size_t\
     \ i=0;i<queries.size();++i){\n        auto [n,k]=queries[i];k=std::min(n,k);\n\
@@ -121,9 +123,10 @@ data:
     \   while(n<q.n){s=sub(add(s,s),fact.choose(n,k));++n;}\n        while(k<q.k){++k;s=add(s,fact.choose(n,k));}\n\
     \        while(k>q.k){s=sub(s,fact.choose(n,k));--k;}\n        ans[q.index]=s;\n\
     \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/SignedDecimalInteger.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/math/SignedDecimalInteger.hpp\"\n#include\
-    \ <limits>\n#line 7 \"daily/math/SignedDecimalInteger.hpp\"\n#include <string>\n\
-    #include <string_view>\n#line 11 \"daily/math/SignedDecimalInteger.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html\n\
+    #include <compare>\n#line 6 \"daily/math/SignedDecimalInteger.hpp\"\n#include\
+    \ <limits>\n#line 8 \"daily/math/SignedDecimalInteger.hpp\"\n#include <string>\n\
+    #include <string_view>\n#line 12 \"daily/math/SignedDecimalInteger.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// Signed decimal I/O and ordinary integer arithmetic. Multiplication\
     \ is schoolbook.\nclass SignedDecimalInteger {\n    using U=std::uint32_t;\n \
     \   using W=std::uint64_t;\n    static constexpr U base=1'000'000'000;\n    std::vector<U>\
@@ -179,17 +182,17 @@ data:
     \ >0;){\n            const W v=r*base+a.limbs_[i];\n            a.limbs_[i]=U(v/d);r=v%d;\n\
     \        }\n        a.normalize();\n        const auto signed_r=std::int64_t(r);\n\
     \        return {std::move(a),negative_?-signed_r:signed_r};\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 6 \"daily/fps/SparsePolynomial.hpp\"\n#include <optional>\n\
-    #include <queue>\n#line 11 \"daily/fps/SparsePolynomial.hpp\"\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass SparsePolynomial {\npublic:\n    using U=std::uint64_t;\n\
-    \    using Term=std::pair<U,T>;\nprivate:\n    T zero_,one_;\n    std::vector<Term>\
-    \ terms_;\n    T pow(T x,U e) const {\n        T q=one_;\n        while(e){\n\
-    \            if(e&1)q=q*x;\n            e>>=1;\n            if(e)x=x*x;\n    \
-    \    }\n        return q;\n    }\npublic:\n    SparsePolynomial(std::vector<Term>\
-    \ terms,const T& zero,const T& one)\n        :zero_(zero),one_(one) {\n      \
-    \  std::sort(terms.begin(),terms.end(),[](const Term& a,const Term& b){return\
-    \ a.first<b.first;});\n        for(std::size_t i=0;i<terms.size();){\n       \
-    \     const U degree=terms[i].first;\n            T sum=std::move(terms[i].second);\n\
+    \ namespace eez::daily\n#line 2 \"daily/fps/SparsePolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparsePolynomial.hpp.html\n\
+    #line 7 \"daily/fps/SparsePolynomial.hpp\"\n#include <optional>\n#include <queue>\n\
+    #line 12 \"daily/fps/SparsePolynomial.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass SparsePolynomial {\npublic:\n    using U=std::uint64_t;\n    using\
+    \ Term=std::pair<U,T>;\nprivate:\n    T zero_,one_;\n    std::vector<Term> terms_;\n\
+    \    T pow(T x,U e) const {\n        T q=one_;\n        while(e){\n          \
+    \  if(e&1)q=q*x;\n            e>>=1;\n            if(e)x=x*x;\n        }\n   \
+    \     return q;\n    }\npublic:\n    SparsePolynomial(std::vector<Term> terms,const\
+    \ T& zero,const T& one)\n        :zero_(zero),one_(one) {\n        std::sort(terms.begin(),terms.end(),[](const\
+    \ Term& a,const Term& b){return a.first<b.first;});\n        for(std::size_t i=0;i<terms.size();){\n\
+    \            const U degree=terms[i].first;\n            T sum=std::move(terms[i].second);\n\
     \            for(++i;i<terms.size()&&terms[i].first==degree;++i)sum=sum+terms[i].second;\n\
     \            if(!(sum==zero_))terms_.emplace_back(degree,std::move(sum));\n  \
     \      }\n    }\n    const std::vector<Term>& terms() const{return terms_;}\n\
@@ -215,11 +218,12 @@ data:
     \                enter(r.i,r.j+1);\n            }while(!q.empty()&&q.top().degree==e);\n\
     \            if(!(sum==zero_))out.terms_.emplace_back(e,std::move(sum));\n   \
     \     }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/algorithm/CombinationGrayWalk.hpp\"\n#include <bit>\n#line 5 \"daily/algorithm/CombinationGrayWalk.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct CombinationGrayStep {\n    std::uint64_t\
-    \ mask;\n    unsigned removed,added; // Both equal n on the first combination.\n\
-    };\n\n// Consecutive k-subsets differ by exactly one removal and one insertion.\n\
-    // Return false from visit to stop early.\ntemplate<class Visit>\nbool combination_gray_walk(unsigned\
+    \ \"daily/algorithm/CombinationGrayWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationGrayWalk.hpp.html\n\
+    #include <bit>\n#line 6 \"daily/algorithm/CombinationGrayWalk.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nstruct CombinationGrayStep {\n    std::uint64_t mask;\n    unsigned\
+    \ removed,added; // Both equal n on the first combination.\n};\n\n// Consecutive\
+    \ k-subsets differ by exactly one removal and one insertion.\n// Return false\
+    \ from visit to stop early.\ntemplate<class Visit>\nbool combination_gray_walk(unsigned\
     \ n,unsigned k,Visit visit) {\n    if(n>64||k>n)throw std::invalid_argument(\"\
     combination Gray walk dimensions\");\n    using U=std::uint64_t;\n    U previous=0;\n\
     \    bool first=true;\n    const auto dfs=[&](auto&& self,unsigned left,unsigned\
@@ -233,8 +237,9 @@ data:
     \ self(self,left-1,need-1,prefix|top,false)&&self(self,left-1,need,prefix,true);\n\
     \        return self(self,left-1,need,prefix,false)&&self(self,left-1,need-1,prefix|top,true);\n\
     \    };\n    return dfs(dfs,n,k,U{0},false);\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -246,9 +251,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -433,7 +438,7 @@ data:
   isVerificationFile: false
   path: tests/daily_integer_and_sparse_tools.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_integer_and_sparse_tools.cpp

@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/NewtonBasisPlan.hpp
     title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\u4E92\
       \u5909\u63DB"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind
@@ -20,17 +20,16 @@ data:
     - https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/newton_stirling_second.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/stirling_number_of_the_second_kind\"\
-    \n#include <iostream>\n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::ntt998 {\nusing\
-    \ u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n#include <iostream>\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -76,20 +75,21 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 6 \"daily/fps/NewtonBasisPlan.hpp\"\n#include <utility>\n\
-    #line 8 \"daily/fps/NewtonBasisPlan.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T,class Convolve>\nclass NewtonBasisPlan {\n    using Poly=std::vector<T>;\n\
-    \    using Span=std::span<const T>;\n    using S=std::size_t;\n    static constexpr\
-    \ S cutoff=32;\n    S n_;\n    T zero_,one_;\n    [[no_unique_address]] Convolve\
-    \ convolve_;\n    std::vector<Poly> product_;\n\n    Poly multiply(Span a,Span\
-    \ b)const{\n        if(a.empty()||b.empty())return {};\n        const S lim=Poly().max_size();\n\
-    \        if(b.size()>lim || a.size()>lim-(b.size()-1))\n            throw std::length_error(\"\
-    Newton basis product too large\");\n        const S size=a.size()+b.size()-1;\n\
-    \        if(std::min(a.size(),b.size())>cutoff){\n            Poly r=convolve_(a,b);\n\
-    \            if(r.size()!=size)throw std::length_error(\"incorrect Newton basis\
-    \ convolution length\");\n            return r;\n        }\n        Poly r(size,zero_);\n\
-    \        for(S i=0;i<a.size();++i)for(S j=0;j<b.size();++j)\n            r[i+j]=r[i+j]+a[i]*b[j];\n\
-    \        return r;\n    }\n    void build(S v,Span nodes){\n        if(nodes.size()==1){product_[v]={zero_-nodes[0],one_};return;}\n\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/NewtonBasisPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/NewtonBasisPlan.hpp.html\n\
+    #line 7 \"daily/fps/NewtonBasisPlan.hpp\"\n#include <utility>\n#line 9 \"daily/fps/NewtonBasisPlan.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class T,class Convolve>\nclass NewtonBasisPlan\
+    \ {\n    using Poly=std::vector<T>;\n    using Span=std::span<const T>;\n    using\
+    \ S=std::size_t;\n    static constexpr S cutoff=32;\n    S n_;\n    T zero_,one_;\n\
+    \    [[no_unique_address]] Convolve convolve_;\n    std::vector<Poly> product_;\n\
+    \n    Poly multiply(Span a,Span b)const{\n        if(a.empty()||b.empty())return\
+    \ {};\n        const S lim=Poly().max_size();\n        if(b.size()>lim || a.size()>lim-(b.size()-1))\n\
+    \            throw std::length_error(\"Newton basis product too large\");\n  \
+    \      const S size=a.size()+b.size()-1;\n        if(std::min(a.size(),b.size())>cutoff){\n\
+    \            Poly r=convolve_(a,b);\n            if(r.size()!=size)throw std::length_error(\"\
+    incorrect Newton basis convolution length\");\n            return r;\n       \
+    \ }\n        Poly r(size,zero_);\n        for(S i=0;i<a.size();++i)for(S j=0;j<b.size();++j)\n\
+    \            r[i+j]=r[i+j]+a[i]*b[j];\n        return r;\n    }\n    void build(S\
+    \ v,Span nodes){\n        if(nodes.size()==1){product_[v]={zero_-nodes[0],one_};return;}\n\
     \        const S m=nodes.size()/2;\n        build(2*v,nodes.first(m));build(2*v+1,nodes.subspan(m));\n\
     \        product_[v]=multiply(product_[2*v],product_[2*v+1]);\n    }\n    Poly\
     \ reciprocal(Span f,S size)const{\n        Poly h{one_};\n        while(h.size()<size){\n\
@@ -142,8 +142,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:55:09+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/newton_stirling_second.test.cpp
 layout: document

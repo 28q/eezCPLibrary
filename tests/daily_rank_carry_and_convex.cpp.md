@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/math/BinomialValuationHistogram.hpp
     title: "\u4E8C\u9805\u4FC2\u6570\u884C\u306E p \u9032\u4ED8\u5024\u5206\u5E03"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -25,7 +25,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/BinomialValuationHistogram.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BinomialValuationHistogram.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -76,8 +77,8 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 6 \"daily/math/BinomialValuationHistogram.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/math/BinomialValuationHistogram.hpp\"\n\n\
+    \    return result;\n}\n} // namespace eez::daily\n#line 7 \"daily/math/BinomialValuationHistogram.hpp\"\
+    \n#include <limits>\n#line 10 \"daily/math/BinomialValuationHistogram.hpp\"\n\n\
     namespace eez::daily {\n\nstruct BinomialValuationCount {\n    std::uint64_t value=0;\n\
     \    bool two_to_64=false;\n};\n\n// Entry e counts k in [0,n] for which v_p(C(n,k))=e.\n\
     inline std::vector<BinomialValuationCount> binomial_valuation_histogram(std::uint64_t\
@@ -96,20 +97,21 @@ data:
     \    }\n        dp.swap(next);\n        n/=p;\n    } while(n);\n    std::vector<C>\
     \ out;\n    out.reserve(dp.size());\n    for(const auto& a:dp) out.push_back(a[0]);\n\
     \    while(out.size()>1 && !out.back().two_to_64 && !out.back().value) out.pop_back();\n\
-    \    return out;\n}\n}  // namespace eez::daily\n#line 6 \"daily/math/IntegerPartitionIndex.hpp\"\
-    \n#include <optional>\n#include <span>\n#line 10 \"daily/math/IntegerPartitionIndex.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass IntegerPartitionIndex {\npublic:\n    struct\
-    \ Count {\n        std::uint64_t value=0;\n        bool at_least_two_to_64=false;\n\
-    \    };\nprivate:\n    using I=std::size_t;\n    using U=std::uint64_t;\n    I\
-    \ n_,m_,stride_;\n    bool distinct_;\n    std::vector<Count> table_;\n    static\
-    \ Count plus(Count a,Count b) {\n        constexpr auto max=std::numeric_limits<U>::max();\n\
-    \        if(a.at_least_two_to_64 || b.at_least_two_to_64 || a.value>max-b.value)\n\
-    \            return {0,true};\n        return {a.value+b.value,false};\n    }\n\
-    \    Count at(I s,I m) const { return table_[s*stride_+m]; }\n    static bool\
-    \ above(Count c,U k) { return c.at_least_two_to_64 || c.value>k; }\n\npublic:\n\
-    \    // Partitions are nonincreasing lists, ordered lexicographically by those\
-    \ lists.\n    explicit IntegerPartitionIndex(I n,I max_part=std::numeric_limits<I>::max(),bool\
-    \ distinct=false)\n        : n_(n),m_(std::min(n,max_part)),stride_(0),distinct_(distinct)\
+    \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/IntegerPartitionIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitionIndex.hpp.html\n\
+    #line 7 \"daily/math/IntegerPartitionIndex.hpp\"\n#include <optional>\n#include\
+    \ <span>\n#line 11 \"daily/math/IntegerPartitionIndex.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass IntegerPartitionIndex {\npublic:\n    struct Count {\n        std::uint64_t\
+    \ value=0;\n        bool at_least_two_to_64=false;\n    };\nprivate:\n    using\
+    \ I=std::size_t;\n    using U=std::uint64_t;\n    I n_,m_,stride_;\n    bool distinct_;\n\
+    \    std::vector<Count> table_;\n    static Count plus(Count a,Count b) {\n  \
+    \      constexpr auto max=std::numeric_limits<U>::max();\n        if(a.at_least_two_to_64\
+    \ || b.at_least_two_to_64 || a.value>max-b.value)\n            return {0,true};\n\
+    \        return {a.value+b.value,false};\n    }\n    Count at(I s,I m) const {\
+    \ return table_[s*stride_+m]; }\n    static bool above(Count c,U k) { return c.at_least_two_to_64\
+    \ || c.value>k; }\n\npublic:\n    // Partitions are nonincreasing lists, ordered\
+    \ lexicographically by those lists.\n    explicit IntegerPartitionIndex(I n,I\
+    \ max_part=std::numeric_limits<I>::max(),bool distinct=false)\n        : n_(n),m_(std::min(n,max_part)),stride_(0),distinct_(distinct)\
     \ {\n        if(n==std::numeric_limits<I>::max()) throw std::length_error(\"partition\
     \ index too large\");\n        stride_=m_+1;\n        if(n+1>table_.max_size()/stride_)\
     \ throw std::length_error(\"partition index too large\");\n        table_.resize((n+1)*stride_);\n\
@@ -130,11 +132,12 @@ data:
     \ std::nullopt;\n            acc=plus(acc,at(remaining,x-1));\n            if(acc.at_least_two_to_64)\
     \ return std::nullopt;\n            remaining-=x;\n            cap=distinct_?x-1:x;\n\
     \        }\n        if(remaining) return std::nullopt;\n        return acc.value;\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 10 \"daily/math/PermutationKthRoot.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Returns any q satisfying q^k=p, where p uses\
-    \ zero-based images.\ninline std::optional<std::vector<std::size_t>> permutation_kth_root(\n\
-    \    std::span<const std::size_t> p,std::uint64_t k) {\n    using I=std::size_t;\n\
-    \    using U=std::uint64_t;\n    static_assert(std::numeric_limits<I>::digits<=64);\n\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/PermutationKthRoot.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PermutationKthRoot.hpp.html\n\
+    #line 11 \"daily/math/PermutationKthRoot.hpp\"\n\nnamespace eez::daily {\n\n//\
+    \ Returns any q satisfying q^k=p, where p uses zero-based images.\ninline std::optional<std::vector<std::size_t>>\
+    \ permutation_kth_root(\n    std::span<const std::size_t> p,std::uint64_t k) {\n\
+    \    using I=std::size_t;\n    using U=std::uint64_t;\n    static_assert(std::numeric_limits<I>::digits<=64);\n\
     \    if(p.size()==std::numeric_limits<I>::max()) throw std::length_error(\"permutation\
     \ too large\");\n    const auto n=p.size();\n    std::vector<bool> seen(n,false);\n\
     \    for(const auto i:p) {\n        if(i>=n || seen[i]) throw std::invalid_argument(\"\
@@ -154,13 +157,14 @@ data:
     \                    v=p[v];\n                    row=row>=len-step?row-(len-step):row+step;\n\
     \                }\n            }\n            for(I j=0;j+1<cycle.size();++j)\
     \ q[cycle[j]]=cycle[j+1];\n            q[cycle.back()]=cycle[0];\n        }\n\
-    \    }\n    return q;\n}\n}  // namespace eez::daily\n#line 5 \"daily/optimization/DiscreteConvexMinimum.hpp\"\
-    \n#include <type_traits>\n\nnamespace eez::daily {\ntemplate<class T>\nstruct\
-    \ DiscreteConvexMinimum {\n    std::int64_t first,last;\n    T value;\n};\n\n\
-    // f must be discrete convex on [lo,hi]: adjacent differences are nondecreasing.\n\
-    // Only comparisons of f's values are used, not their differences.\ntemplate<class\
-    \ Eval>\nauto discrete_convex_minimum(std::int64_t lo,std::int64_t hi,Eval&& f)\
-    \ {\n    using I=std::int64_t;\n    using T=std::remove_cvref_t<decltype(f(lo))>;\n\
+    \    }\n    return q;\n}\n}  // namespace eez::daily\n#line 2 \"daily/optimization/DiscreteConvexMinimum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/DiscreteConvexMinimum.hpp.html\n\
+    #line 6 \"daily/optimization/DiscreteConvexMinimum.hpp\"\n#include <type_traits>\n\
+    \nnamespace eez::daily {\ntemplate<class T>\nstruct DiscreteConvexMinimum {\n\
+    \    std::int64_t first,last;\n    T value;\n};\n\n// f must be discrete convex\
+    \ on [lo,hi]: adjacent differences are nondecreasing.\n// Only comparisons of\
+    \ f's values are used, not their differences.\ntemplate<class Eval>\nauto discrete_convex_minimum(std::int64_t\
+    \ lo,std::int64_t hi,Eval&& f) {\n    using I=std::int64_t;\n    using T=std::remove_cvref_t<decltype(f(lo))>;\n\
     \    if(lo>hi) throw std::invalid_argument(\"empty discrete convex interval\"\
     );\n    const auto search=[&](I l,I r,bool right) {\n        while(l<r) {\n  \
     \          const auto m=std::midpoint(l,r);\n            const auto a=f(m),b=f(m+1);\n\
@@ -313,7 +317,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rank_carry_and_convex.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rank_carry_and_convex.cpp

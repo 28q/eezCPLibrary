@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cmath>\n#include <cstddef>\n#include\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/LengthLimitedPrefixCode.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LengthLimitedPrefixCode.hpp
+  bundledCode: "#line 2 \"daily/optimization/LengthLimitedPrefixCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LengthLimitedPrefixCode.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cmath>\n#include <cstddef>\n#include\
     \ <iterator>\n#include <limits>\n#include <numeric>\n#include <optional>\n#include\
     \ <span>\n#include <stdexcept>\n#include <type_traits>\n#include <vector>\n\n\
     namespace eez::daily {\ntemplate<class T>\nstruct LengthLimitedPrefixCode { std::vector<std::size_t>\
@@ -49,19 +51,21 @@ data:
     \        if(x<n) {\n            ++out.lengths[x];\n            out.weighted_length=add(out.weighted_length,weights[x]);\n\
     \        } else {\n            list.push_back(nodes[x].left);list.push_back(nodes[x].right);\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cmath>\n#include\
-    \ <cstddef>\n#include <iterator>\n#include <limits>\n#include <numeric>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <vector>\n\nnamespace eez::daily {\ntemplate<class T>\nstruct LengthLimitedPrefixCode\
-    \ { std::vector<std::size_t> lengths;T weighted_length; };\n\n// Binary package-merge.\
-    \ Returns nullopt when the maximum length is infeasible.\ntemplate<class T>\n\
-    std::optional<LengthLimitedPrefixCode<T>> length_limited_prefix_code(\n    std::span<const\
-    \ T> weights,std::size_t max_length) {\n    using I=std::size_t;\n    const auto\
-    \ n=weights.size();\n    for(const auto& w:weights) {\n        if(w<T{0}) throw\
-    \ std::invalid_argument(\"prefix code weights must be nonnegative\");\n      \
-    \  if constexpr(std::is_floating_point_v<T>)\n            if(!std::isfinite(w))\
-    \ throw std::invalid_argument(\"nonfinite prefix code weight\");\n    }\n    LengthLimitedPrefixCode<T>\
-    \ out{std::vector<I>(n,0),T{0}};\n    if(n<=1) return out;\n    if(max_length<static_cast<I>(std::bit_width(n-1)))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/LengthLimitedPrefixCode.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/LengthLimitedPrefixCode.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cmath>\n#include <cstddef>\n#include\
+    \ <iterator>\n#include <limits>\n#include <numeric>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <type_traits>\n#include <vector>\n\n\
+    namespace eez::daily {\ntemplate<class T>\nstruct LengthLimitedPrefixCode { std::vector<std::size_t>\
+    \ lengths;T weighted_length; };\n\n// Binary package-merge. Returns nullopt when\
+    \ the maximum length is infeasible.\ntemplate<class T>\nstd::optional<LengthLimitedPrefixCode<T>>\
+    \ length_limited_prefix_code(\n    std::span<const T> weights,std::size_t max_length)\
+    \ {\n    using I=std::size_t;\n    const auto n=weights.size();\n    for(const\
+    \ auto& w:weights) {\n        if(w<T{0}) throw std::invalid_argument(\"prefix\
+    \ code weights must be nonnegative\");\n        if constexpr(std::is_floating_point_v<T>)\n\
+    \            if(!std::isfinite(w)) throw std::invalid_argument(\"nonfinite prefix\
+    \ code weight\");\n    }\n    LengthLimitedPrefixCode<T> out{std::vector<I>(n,0),T{0}};\n\
+    \    if(n<=1) return out;\n    if(max_length<static_cast<I>(std::bit_width(n-1)))\
     \ return std::nullopt;\n    if(n>std::numeric_limits<I>::max()/2) throw std::length_error(\"\
     prefix code alphabet too large\");\n    const auto add=[](const T& a,const T&\
     \ b) {\n        if constexpr(std::is_integral_v<T>)\n            if(a>std::numeric_limits<T>::max()-b)\
@@ -91,7 +95,7 @@ data:
   path: daily/optimization/LengthLimitedPrefixCode.hpp
   requiredBy:
   - tests/daily_poset_codes_and_cholesky.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/LengthLimitedPrefixCode.hpp
@@ -114,13 +118,14 @@ title: "\u9577\u3055\u5236\u9650\u4ED8\u304D\u6700\u9069\u4E8C\u9032\u63A5\u982D
 `lengths` は元の記号順の長さ、`weighted_length` は重み付き合計。符号語自体は生成しない。
 組み合わせた中間の重みや最終費用が固定幅整数に収まらない場合は `std::overflow_error`。
 浮動小数点で計算途中が非有限になる場合も同じ例外。最適性を厳密に扱う用途では丸めのない係数型を使う。
-\(L\) は長さ上限と \(n-1\) のうち小さい方。
+$L=\min(\mathrm{max\_length},N-1)$ とする（$N\ge2$）。
 
 参考: [Larmore and Hirschberg, A Fast Algorithm for Optimal Length-Limited Huffman Codes](https://ics.uci.edu/~dhirschb/pubs/LenLimHuff.pdf)。
 
 ## 計算量
 
-時間 \(O(n\log(n+1)+nL)\)、領域 \(O(nL+n)\)。
+可行な $N\ge2$ では時間・領域ともに $O(NL)$。$L\ge\lceil\log_2 N\rceil$ なので、最初の整列時間もこの上界に含まれる。
+長さ上限が不足するときは重み検査と結果配列の初期化だけで時間・領域 $O(N)$。$N\le1$ は定数。
 
 ## 使用例
 

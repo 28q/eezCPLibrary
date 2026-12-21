@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/convolution/RelaxedConvolution.hpp
     title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
       \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy: []
@@ -15,14 +15,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include <functional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Both input streams are extended together. Returns\
-    \ c_t = sum_i a_i*b_(t-i)\n// on the push at timestamp t. The block backend must\
-    \ preserve operand order.\ntemplate<class T,class Convolution,class Add=std::plus<T>,class\
-    \ Multiply=std::multiplies<T>>\nclass RelaxedConvolution {\n    T zero;\n    [[no_unique_address]]\
-    \ Convolution convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
+  bundledCode: "#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Both input\
+    \ streams are extended together. Returns c_t = sum_i a_i*b_(t-i)\n// on the push\
+    \ at timestamp t. The block backend must preserve operand order.\ntemplate<class\
+    \ T,class Convolution,class Add=std::plus<T>,class Multiply=std::multiplies<T>>\n\
+    class RelaxedConvolution {\n    T zero;\n    [[no_unique_address]] Convolution\
+    \ convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
     \ Multiply mul;\n    std::vector<T> a,b,out;\n\n    void accumulate(std::size_t\
     \ i,const T& x) { out[i]=add(out[i],x); }\n\n    void schedule(std::size_t p,std::size_t\
     \ w,std::size_t x,std::size_t y) {\n        if(w<=32) {\n            for(std::size_t\
@@ -46,9 +46,9 @@ data:
     \            if(out.size()<end) out.resize(end,zero);\n            schedule(p,w,w,p-w);\n\
     \            if(w!=p-w) schedule(p,w,p-w,w);\n        }\n        return out[t];\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n\
-    #include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
     \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
     inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
     \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
@@ -185,7 +185,7 @@ data:
   isVerificationFile: false
   path: tests/relaxed_convolution.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:47:02+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/relaxed_convolution.cpp

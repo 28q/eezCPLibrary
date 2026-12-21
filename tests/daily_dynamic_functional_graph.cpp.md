@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/DynamicFunctionalGraph.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit {\
-    \ int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n \
-    \   struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
+  bundledCode: "#line 2 \"daily/graph/DynamicFunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit\
+    \ { int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n\
+    \    struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
     \ node;\n    std::vector<int> extra, successor; // internal IDs start at 1; zero\
     \ is absent.\n\n    static std::size_t checked(std::size_t n) {\n        if (n\
     \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n            throw\
@@ -145,7 +145,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_functional_graph.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_functional_graph.cpp

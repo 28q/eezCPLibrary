@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/geometry/PolygonWeights.hpp
     title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
       \u5916\u5074\u306E\u91CD\u307F\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/count_points_in_triangle
@@ -17,27 +17,27 @@ data:
     - https://judge.yosupo.jp/problem/count_points_in_triangle
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/count_points_in_triangle\"\
-    \n#line 2 \"fast/geometry/PolygonWeights.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\
-    \n// Queries use registered vertex IDs. Samples and vertices are independent\n\
-    // multisets; equal sample coordinates do not merge their input weights.\nclass\
-    \ PolygonWeights {\npublic:\n    using Wide = __int128_t;\n    struct Point {\
-    \ std::int64_t x, y; };\n    struct Sample { Point p; std::int64_t weight; };\n\
-    \    struct Result { Wide inside, boundary, outside; };\n\nprivate:\n    struct\
-    \ Arc { Wide left = 0, open = 0; };\n    std::vector<Point> v_;\n    std::vector<Wide>\
-    \ at_;\n    std::vector<Arc> edge_;\n    Wide total_ = 0;\n\n    static bool less(Point\
-    \ a, Point b) {\n        return a.y != b.y ? a.y < b.y : a.x < b.x;\n    }\n \
-    \   static bool same(Point a, Point b) { return a.x == b.x && a.y == b.y; }\n\
-    \    static __uint128_t mag(Wide x) { return x < 0 ? -x : x; }\n    static int\
-    \ turn(Point a, Point b, Point c) {\n        Wide x = Wide(b.x)-a.x, y = Wide(b.y)-a.y;\n\
-    \        Wide u = Wide(c.x)-a.x, v = Wide(c.y)-a.y;\n        auto p = mag(x)*mag(v),\
-    \ q = mag(y)*mag(u);\n        bool negp = p && ((x < 0) != (v < 0));\n       \
-    \ bool negq = q && ((y < 0) != (u < 0));\n        if (negp != negq) return negp\
-    \ ? -1 : 1;\n        int d = int(p > q)-int(p < q);\n        return negp ? -d\
-    \ : d;\n    }\n    static std::size_t index(int i, int j) {\n        if (i < j)\
-    \ std::swap(i,j);\n        return std::size_t(std::uint64_t(i)*(i-1)/2+j);\n \
-    \   }\n    void check(int i) const {\n        if (i < 0 || i >= int(v_.size()))\
+    \n#line 2 \"fast/geometry/PolygonWeights.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/PolygonWeights.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <climits>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::fast {\n\n// Queries use registered vertex IDs. Samples and vertices\
+    \ are independent\n// multisets; equal sample coordinates do not merge their input\
+    \ weights.\nclass PolygonWeights {\npublic:\n    using Wide = __int128_t;\n  \
+    \  struct Point { std::int64_t x, y; };\n    struct Sample { Point p; std::int64_t\
+    \ weight; };\n    struct Result { Wide inside, boundary, outside; };\n\nprivate:\n\
+    \    struct Arc { Wide left = 0, open = 0; };\n    std::vector<Point> v_;\n  \
+    \  std::vector<Wide> at_;\n    std::vector<Arc> edge_;\n    Wide total_ = 0;\n\
+    \n    static bool less(Point a, Point b) {\n        return a.y != b.y ? a.y <\
+    \ b.y : a.x < b.x;\n    }\n    static bool same(Point a, Point b) { return a.x\
+    \ == b.x && a.y == b.y; }\n    static __uint128_t mag(Wide x) { return x < 0 ?\
+    \ -x : x; }\n    static int turn(Point a, Point b, Point c) {\n        Wide x\
+    \ = Wide(b.x)-a.x, y = Wide(b.y)-a.y;\n        Wide u = Wide(c.x)-a.x, v = Wide(c.y)-a.y;\n\
+    \        auto p = mag(x)*mag(v), q = mag(y)*mag(u);\n        bool negp = p &&\
+    \ ((x < 0) != (v < 0));\n        bool negq = q && ((y < 0) != (u < 0));\n    \
+    \    if (negp != negq) return negp ? -1 : 1;\n        int d = int(p > q)-int(p\
+    \ < q);\n        return negp ? -d : d;\n    }\n    static std::size_t index(int\
+    \ i, int j) {\n        if (i < j) std::swap(i,j);\n        return std::size_t(std::uint64_t(i)*(i-1)/2+j);\n\
+    \    }\n    void check(int i) const {\n        if (i < 0 || i >= int(v_.size()))\
     \ throw std::out_of_range(\"polygon vertex\");\n    }\n\n    // Height is y +\
     \ infinitesimal*x, preserving orientation. Sweep taller\n    // endpoints in height\
     \ order; all rays lie in the same open half-plane.\n    void build(const std::vector<Sample>&\
@@ -118,8 +118,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:31:15+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-count-points-in-triangle.test.cpp
 layout: document

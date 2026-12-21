@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/LaminarDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/LaminarDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/LaminarDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/LaminarDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/LaminarDAG.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <optional>\n#include <set>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\ntemplate<bool\
@@ -146,20 +147,21 @@ data:
     \       ans = plus(plus(full(l), full(r)), plus(crossing(l, a, true), crossing(r,\
     \ a, false)));\n        }\n        if (ans == INF) return {};\n        return\
     \ Longest ? -ans : ans;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <set>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\ntemplate<bool Longest\
-    \ = false>\nclass LaminarDAG {\npublic:\n    using Weight = std::int64_t;\n\n\
-    private:\n    using I = Weight;\n    using Span = std::pair<int, int>;\n    static\
-    \ constexpr I INF = std::numeric_limits<I>::max();\n    static I plus(I a, I b)\
-    \ { return a == INF || b == INF ? INF : a + b; }\n    struct Tree {\n        int\
-    \ l,r,lc=-1,rc=-1,parent=-1,heavy=-1,sz=1,head=-1,pos=-1,end=-1,dep=0;\n     \
-    \   I unit=INF,head_value=INF;\n    };\n    // f(x)=min(x+c,d), composed top to\
-    \ bottom.\n    // pl/pr sum left/right sibling values along heavy edges.\n   \
-    \ struct Agg {int chain=-1; I c=0,d=INF,pl=0,pr=0;};\n    static Agg mul(Agg a,Agg\
-    \ b) {\n        if(a.chain==-1) return b;\n        if(b.chain==-1) return a;\n\
-    \        if(a.chain!=b.chain || a.chain==-2) return {-2};\n        return {a.chain,plus(a.c,b.c),std::min(a.d,plus(a.c,b.d)),plus(a.pl,b.pl),plus(a.pr,b.pr)};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/LaminarDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/LaminarDAG.hpp.html\n#include <algorithm>\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::fast {\ntemplate<bool Longest = false>\nclass LaminarDAG\
+    \ {\npublic:\n    using Weight = std::int64_t;\n\nprivate:\n    using I = Weight;\n\
+    \    using Span = std::pair<int, int>;\n    static constexpr I INF = std::numeric_limits<I>::max();\n\
+    \    static I plus(I a, I b) { return a == INF || b == INF ? INF : a + b; }\n\
+    \    struct Tree {\n        int l,r,lc=-1,rc=-1,parent=-1,heavy=-1,sz=1,head=-1,pos=-1,end=-1,dep=0;\n\
+    \        I unit=INF,head_value=INF;\n    };\n    // f(x)=min(x+c,d), composed\
+    \ top to bottom.\n    // pl/pr sum left/right sibling values along heavy edges.\n\
+    \    struct Agg {int chain=-1; I c=0,d=INF,pl=0,pr=0;};\n    static Agg mul(Agg\
+    \ a,Agg b) {\n        if(a.chain==-1) return b;\n        if(b.chain==-1) return\
+    \ a;\n        if(a.chain!=b.chain || a.chain==-2) return {-2};\n        return\
+    \ {a.chain,plus(a.c,b.c),std::min(a.d,plus(a.c,b.d)),plus(a.pl,b.pl),plus(a.pr,b.pr)};\n\
     \    }\n    int n_;\n    std::vector<Tree> t_;\n    std::vector<int> order_,unit_,id_;\n\
     \    std::vector<I> weight_;\n    // A multiset is allocated only for spans with\
     \ multiple registered IDs.\n    std::vector<I> direct_;\n    std::vector<int>\
@@ -284,7 +286,7 @@ data:
   path: fast/dp/LaminarDAG.hpp
   requiredBy:
   - tests/laminar_dag.cpp
-  timestamp: '2026-12-15 23:17:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/LaminarDAG.hpp

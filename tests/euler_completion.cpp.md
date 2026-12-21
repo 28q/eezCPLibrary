@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/EulerCompletion.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
       \u88DC\u5B8C\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []
@@ -15,8 +15,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/EulerCompletion.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/EulerCompletion.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html\n\
+    #line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
     #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
     \ matrix over an exact field. Deletes and additive edits\n// describe independent\
@@ -248,7 +248,7 @@ data:
   isVerificationFile: false
   path: tests/euler_completion.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:44:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/euler_completion.cpp

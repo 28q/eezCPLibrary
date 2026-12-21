@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -15,22 +15,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/WeightedPatternPacking.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
-    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
-    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
-    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
-    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
-    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
-    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
-    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
-    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
-    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/WeightedPatternPacking.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/WeightedPatternPacking.hpp
+  bundledCode: "#line 2 \"daily/string/WeightedPatternPacking.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WeightedPatternPacking.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
     \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
     );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
     \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
@@ -108,20 +108,21 @@ data:
     \ char operator()(char c) const { return static_cast<unsigned char>(c); }\n};\n\
     using ByteWeightedPatternPacking = WeightedPatternPacking<256, PackingByteAlphabet>;\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"AhoCorasick.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::size_t\
-    \ Sigma = 26, class Alphabet = LowercaseAlphabet>\nclass WeightedPatternPacking\
-    \ {\npublic:\n    struct Match { std::size_t word, begin, end; };\n    struct\
-    \ Result { std::uint64_t weight; std::vector<Match> matches; };\nprivate:\n  \
-    \  static std::span<const std::string_view> checked(std::span<const std::string_view>\
-    \ words,\n                                                      std::span<const\
-    \ std::uint64_t> weights) {\n        if (words.size() != weights.size()) throw\
-    \ std::invalid_argument(\"pattern packing weight count\");\n        for (auto\
-    \ w : words) if (w.empty()) throw std::invalid_argument(\"empty packing pattern\"\
-    );\n        return words;\n    }\n    AhoCorasick<Sigma, Alphabet> aho_;\n   \
-    \ std::vector<std::uint64_t> weights_;\npublic:\n    WeightedPatternPacking(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/WeightedPatternPacking.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/WeightedPatternPacking.hpp.html\n\
+    #include \"AhoCorasick.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
+    class WeightedPatternPacking {\npublic:\n    struct Match { std::size_t word,\
+    \ begin, end; };\n    struct Result { std::uint64_t weight; std::vector<Match>\
+    \ matches; };\nprivate:\n    static std::span<const std::string_view> checked(std::span<const\
+    \ std::string_view> words,\n                                                 \
+    \     std::span<const std::uint64_t> weights) {\n        if (words.size() != weights.size())\
+    \ throw std::invalid_argument(\"pattern packing weight count\");\n        for\
+    \ (auto w : words) if (w.empty()) throw std::invalid_argument(\"empty packing\
+    \ pattern\");\n        return words;\n    }\n    AhoCorasick<Sigma, Alphabet>\
+    \ aho_;\n    std::vector<std::uint64_t> weights_;\npublic:\n    WeightedPatternPacking(std::span<const\
     \ std::string_view> words, std::span<const std::uint64_t> weights,\n         \
     \                  Alphabet alphabet = {})\n        : aho_(checked(words, weights),\
     \ std::move(alphabet)), weights_(weights.begin(), weights.end()) {}\n\n    Result\
@@ -151,7 +152,7 @@ data:
   path: daily/string/WeightedPatternPacking.hpp
   requiredBy:
   - tests/daily_text_grammar_and_packing.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/WeightedPatternPacking.hpp

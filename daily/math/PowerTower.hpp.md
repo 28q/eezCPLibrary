@@ -1,23 +1,24 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
     title: verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/PowerTower.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/PowerTower.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PowerTower.hpp
+  bundledCode: "#line 2 \"daily/math/PowerTower.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PowerTower.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -124,7 +125,8 @@ data:
     \ {\n    const power_tower_detail::Repeated repeated{base};\n    return power_tower_detail::capped(0,\
     \ height, cap, repeated,\n                                      [&](auto l, auto\
     \ r) { return repeated.zero(l, r); });\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PowerTower.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PowerTower.hpp.html\n#include\
     \ \"Factor64.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
     #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass PowerTowerModulus {\n    using U = std::uint64_t;\n    std::vector<U>\
@@ -186,8 +188,8 @@ data:
   isVerificationFile: false
   path: daily/math/PowerTower.hpp
   requiredBy: []
-  timestamp: '2026-12-16 01:48:24+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
 documentation_of: daily/math/PowerTower.hpp

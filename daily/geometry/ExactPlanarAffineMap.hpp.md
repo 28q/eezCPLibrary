@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -13,29 +13,32 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ExactPlanarAffineMap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ExactPlanarAffineMap.hpp
+  bundledCode: "#line 2 \"daily/geometry/ExactPlanarAffineMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ExactPlanarAffineMap.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/geometry/ExactPlanarAffineMap.hpp\"\n#include <array>\n#line 5\
+    #line 4 \"daily/geometry/ExactPlanarAffineMap.hpp\"\n#include <array>\n#line 6\
     \ \"daily/geometry/ExactPlanarAffineMap.hpp\"\n#include <numeric>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct PlanarAffineCorrespondence\
     \ { IntPoint source, target; };\nstruct RationalPlanarImage { IntPoint numerator;\
@@ -85,17 +88,19 @@ data:
     \ auto x : row) g = std::gcd(g, x);\n        if (denominator_ < 0) g = -g;\n \
     \       denominator_ /= g;\n        for (auto& row : linear_)\n            for\
     \ (auto& x : row) x /= g;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"IntegerGeometry.hpp\"\n#include <array>\n#include\
-    \ <cstdint>\n#include <numeric>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\nstruct PlanarAffineCorrespondence {\
-    \ IntPoint source, target; };\nstruct RationalPlanarImage { IntPoint numerator;\
-    \ std::int64_t denominator; };\n\nclass ExactPlanarAffineMap {\npublic:\n    using\
-    \ Matrix = std::array<std::array<std::int64_t, 2>, 2>;\n\n    static std::optional<ExactPlanarAffineMap>\
-    \ fit(std::span<const PlanarAffineCorrespondence> pairs) {\n        for (const\
-    \ auto& p : pairs) {\n            validate(p.source);\n            validate(p.target);\n\
-    \        }\n        ExactPlanarAffineMap map;\n        if (pairs.empty()) {\n\
-    \            map.linear_[0][0] = map.linear_[1][1] = 1;\n            return map;\n\
-    \        }\n        const auto base = pairs.front();\n        map.source_ = base.source;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ExactPlanarAffineMap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ExactPlanarAffineMap.hpp.html\n\
+    #include \"IntegerGeometry.hpp\"\n#include <array>\n#include <cstdint>\n#include\
+    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\nnamespace\
+    \ eez::daily {\n\nstruct PlanarAffineCorrespondence { IntPoint source, target;\
+    \ };\nstruct RationalPlanarImage { IntPoint numerator; std::int64_t denominator;\
+    \ };\n\nclass ExactPlanarAffineMap {\npublic:\n    using Matrix = std::array<std::array<std::int64_t,\
+    \ 2>, 2>;\n\n    static std::optional<ExactPlanarAffineMap> fit(std::span<const\
+    \ PlanarAffineCorrespondence> pairs) {\n        for (const auto& p : pairs) {\n\
+    \            validate(p.source);\n            validate(p.target);\n        }\n\
+    \        ExactPlanarAffineMap map;\n        if (pairs.empty()) {\n           \
+    \ map.linear_[0][0] = map.linear_[1][1] = 1;\n            return map;\n      \
+    \  }\n        const auto base = pairs.front();\n        map.source_ = base.source;\n\
     \        map.target_ = base.target;\n        const auto first = [&]() {\n    \
     \        for (const auto& p : pairs)\n                if (p.source != base.source)\
     \ return &p;\n            return static_cast<const PlanarAffineCorrespondence*>(nullptr);\n\
@@ -141,7 +146,7 @@ data:
   path: daily/geometry/ExactPlanarAffineMap.hpp
   requiredBy:
   - tests/daily_exact_planar_affine_map.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/ExactPlanarAffineMap.hpp

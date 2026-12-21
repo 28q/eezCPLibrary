@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/BracketedRoot.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <numeric>\n#include <optional>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\nstruct BracketedRoot {\n    long double\
-    \ left,right,best,f_best;\n    std::size_t evaluations;\n    bool converged;\n\
-    };\n\n// Bisection guarantees interval contraction; a Ridder step may refine it\
-    \ further.\ntemplate<class Function>\nstd::optional<BracketedRoot> bracketed_root(Function&&\
-    \ f,long double left,long double right,\n    long double abs_tol=0,long double\
-    \ rel_tol=1e-12L,std::size_t max_iterations=128) {\n    if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n\
-    \        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BracketedRoot.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BracketedRoot.hpp
+  bundledCode: "#line 2 \"daily/math/BracketedRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BracketedRoot.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct\
+    \ BracketedRoot {\n    long double left,right,best,f_best;\n    std::size_t evaluations;\n\
+    \    bool converged;\n};\n\n// Bisection guarantees interval contraction; a Ridder\
+    \ step may refine it further.\ntemplate<class Function>\nstd::optional<BracketedRoot>\
+    \ bracketed_root(Function&& f,long double left,long double right,\n    long double\
+    \ abs_tol=0,long double rel_tol=1e-12L,std::size_t max_iterations=128) {\n   \
+    \ if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
     \        throw std::invalid_argument(\"invalid root bracket or tolerance\");\n\
     \    std::size_t evaluations=0;\n    auto eval=[&](long double x) -> long double\
     \ {\n        const long double y=f(x);\n        if (!std::isfinite(y)) throw std::domain_error(\"\
@@ -46,11 +48,13 @@ data:
     \ (!(a<r&&r<b)) continue;\n        const auto fr=eval(r);\n        if (fr==0)\
     \ return exact(r);\n        update(r,fr);\n    }\n    return finish(done(std::midpoint(a,b)));\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\nstruct BracketedRoot {\n    long double left,right,best,f_best;\n    std::size_t\
-    \ evaluations;\n    bool converged;\n};\n\n// Bisection guarantees interval contraction;\
-    \ a Ridder step may refine it further.\ntemplate<class Function>\nstd::optional<BracketedRoot>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BracketedRoot.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BracketedRoot.hpp.html\n#include\
+    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
+    \ <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct BracketedRoot\
+    \ {\n    long double left,right,best,f_best;\n    std::size_t evaluations;\n \
+    \   bool converged;\n};\n\n// Bisection guarantees interval contraction; a Ridder\
+    \ step may refine it further.\ntemplate<class Function>\nstd::optional<BracketedRoot>\
     \ bracketed_root(Function&& f,long double left,long double right,\n    long double\
     \ abs_tol=0,long double rel_tol=1e-12L,std::size_t max_iterations=128) {\n   \
     \ if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
@@ -85,7 +89,7 @@ data:
   path: daily/math/BracketedRoot.hpp
   requiredBy:
   - tests/daily_subset_product_bracketed_root.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/BracketedRoot.hpp

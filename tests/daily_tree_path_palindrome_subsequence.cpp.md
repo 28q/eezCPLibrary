@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/TreePathPalindromeSubsequence.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass TreePathPalindromeSubsequence {\n    using Cell = std::uint16_t;\n\
-    \    static constexpr Cell missing = std::numeric_limits<Cell>::max();\n    int\
-    \ n = 0, best = 0;\n    std::vector<Cell> hop, dp;\n\n    void check(int u) const\
-    \ {\n        if (u < 0 || u >= n) throw std::out_of_range(\"tree palindrome endpoint\"\
-    );\n    }\n    int step(int u,int v) const { return hop[static_cast<std::size_t>(v)*n+u];\
+  bundledCode: "#line 2 \"daily/tree/TreePathPalindromeSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathPalindromeSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass TreePathPalindromeSubsequence {\n    using Cell\
+    \ = std::uint16_t;\n    static constexpr Cell missing = std::numeric_limits<Cell>::max();\n\
+    \    int n = 0, best = 0;\n    std::vector<Cell> hop, dp;\n\n    void check(int\
+    \ u) const {\n        if (u < 0 || u >= n) throw std::out_of_range(\"tree palindrome\
+    \ endpoint\");\n    }\n    int step(int u,int v) const { return hop[static_cast<std::size_t>(v)*n+u];\
     \ }\n    Cell& get(int u,int v) { return dp[index(u,v)]; }\n    Cell get(int u,int\
     \ v) const { return dp[index(u,v)]; }\n    static std::size_t index(int u,int\
     \ v) {\n        if (u > v) std::swap(u,v);\n        return static_cast<std::size_t>(v)*(v+1)/2+u;\n\
@@ -141,7 +141,7 @@ data:
   isVerificationFile: false
   path: tests/daily_tree_path_palindrome_subsequence.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_tree_path_palindrome_subsequence.cpp

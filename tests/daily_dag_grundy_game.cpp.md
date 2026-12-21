@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DAGGrundyGame.hpp
     title: "DAG \u4E0A\u306E Grundy \u6570\u3068\u5FC5\u52DD\u624B (DAGGrundyGame)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -15,7 +15,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DAGGrundyGame.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGGrundyGame.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,9 +40,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 4 \"daily/graph/DAGGrundyGame.hpp\"\n#include\
+    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DAGGrundyGame.hpp\"\n#include\
     \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#line\
-    \ 9 \"daily/graph/DAGGrundyGame.hpp\"\n\nnamespace eez::daily {\nstruct GrundyTransition\
+    \ 10 \"daily/graph/DAGGrundyGame.hpp\"\n\nnamespace eez::daily {\nstruct GrundyTransition\
     \ { int to; std::size_t edge; };\nstruct GrundyWinningMove { std::size_t token;\
     \ int from,to; std::size_t edge; };\n\nclass DAGGrundyGame {\n    using Id=std::size_t;\n\
     \    std::vector<unsigned> value_;\n    std::vector<std::vector<GrundyTransition>>\
@@ -171,7 +172,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dag_grundy_game.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dag_grundy_game.cpp

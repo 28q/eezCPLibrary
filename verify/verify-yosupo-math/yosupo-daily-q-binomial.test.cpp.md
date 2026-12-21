@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/GaussianBinomial.hpp
     title: "\u30AC\u30A6\u30B9\u4E8C\u9805\u4FC2\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod
@@ -16,15 +16,15 @@ data:
     - https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/q_binomial_coefficient_prime_mod\"\
-    \n#line 2 \"daily/math/GaussianBinomial.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstd::vector<T> gaussian_binomial_row(std::size_t\
-    \ n,std::size_t max_k,const T& q,\n                                     const\
-    \ T& zero,const T& one) {\n    if(n==std::numeric_limits<std::size_t>::max())\n\
-    \        throw std::length_error(\"q-binomial row too large\");\n    const auto\
-    \ k=std::min(n,max_k);\n    std::vector<T> row(k+1,zero), powers(k+1,one);\n \
-    \   for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n    row[0]=one;\n \
-    \   for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
+    \n#line 2 \"daily/math/GaussianBinomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstd::vector<T> gaussian_binomial_row(std::size_t n,std::size_t max_k,const\
+    \ T& q,\n                                     const T& zero,const T& one) {\n\
+    \    if(n==std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
+    q-binomial row too large\");\n    const auto k=std::min(n,max_k);\n    std::vector<T>\
+    \ row(k+1,zero), powers(k+1,one);\n    for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n\
+    \    row[0]=one;\n    for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
     \    return row;\n}\n\nclass GaussianBinomialPrime {\n    using U=std::uint32_t;\n\
     \    using W=std::uint64_t;\n    U p_,q_;\n    std::size_t limit_,order_=0;\n\
     \    std::vector<U> f_,fi_,ordinary_,ordinary_inverse_;\n    U mul(U a,U b) const\
@@ -78,8 +78,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
 layout: document

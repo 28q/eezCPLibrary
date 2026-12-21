@@ -8,7 +8,7 @@ data:
     path: daily/optimization/PrecedenceMaxCostSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u3064\u304D\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\
       \u306E\u6700\u5927\u8CBB\u7528\u6700\u5C0F\u5316"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   - icon: ':warning:'
@@ -21,10 +21,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/optimization/ConvexResourceAllocation.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ResourceBounds\
+  bundledCode: "#line 2 \"daily/optimization/ConvexResourceAllocation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/ConvexResourceAllocation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ResourceBounds\
     \ { std::uint64_t lower, upper; };\nstruct ConvexResourceAllocationResult {\n\
     \    std::vector<std::uint64_t> amount;\n    std::optional<std::int64_t> last_marginal;\n\
     };\n\n// marginal(i,j) is the gain in cost from increasing amount i from j to\
@@ -53,33 +53,36 @@ data:
     \ < original need.\n    }\n    for (std::size_t i=0;i<bounds.size() && need;++i)\
     \ {\n        const auto extra = std::min(need, prefix(i,lo,false) - (result.amount[i]-bounds[i].lower));\n\
     \        result.amount[i] += extra;\n        need -= extra;\n    }\n    return\
-    \ result;\n}\n\n} // namespace eez::daily\n#line 11 \"daily/optimization/PrecedenceMaxCostSchedule.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct PrecedenceScheduleResult {\n    std::optional<std::int64_t>\
-    \ maximum_cost; // empty iff there are no jobs\n    std::vector<std::size_t> order;\n\
-    \    std::vector<std::uint64_t> completion;\n};\n\n// A precedence edge (a,b)\
-    \ requires a to precede b. penalty(i,t) is nondecreasing in t.\ntemplate<class\
-    \ Penalty>\nstd::optional<PrecedenceScheduleResult> precedence_max_cost_schedule(\n\
-    \    std::span<const std::uint64_t> duration,\n    std::span<const std::pair<std::size_t,std::size_t>>\
-    \ precedence, Penalty penalty) {\n    const auto n = duration.size();\n    using\
-    \ U = std::uint64_t;\n    U now = 0;\n    for (auto v : duration) {\n        if\
-    \ (v > std::numeric_limits<U>::max() - now)\n            throw std::overflow_error(\"\
-    precedence schedule duration\");\n        now += v;\n    }\n    std::vector<std::vector<std::size_t>>\
-    \ predecessors(n);\n    std::vector<std::size_t> outdegree(n);\n    for (auto\
-    \ [a,b] : precedence) {\n        if (a >= n || b >= n) throw std::out_of_range(\"\
-    precedence schedule vertex\");\n        predecessors[b].push_back(a);\n      \
-    \  ++outdegree[a];\n    }\n    std::vector<std::size_t> sinks;\n    for (std::size_t\
-    \ i=0;i<n;++i) if (!outdegree[i]) sinks.push_back(i);\n    PrecedenceScheduleResult\
-    \ result;\n    result.order.resize(n);\n    result.completion.resize(n);\n   \
-    \ for (std::size_t t=n;t--;) {\n        if (sinks.empty()) return std::nullopt;\n\
-    \        std::size_t id=0;\n        std::int64_t best=penalty(sinks.front(),now);\n\
-    \        for (std::size_t j=1;j<sinks.size();++j) {\n            const std::int64_t\
-    \ x=penalty(sinks[j],now);\n            if (x<best || (x==best && sinks[j]<sinks[id]))\
-    \ {best=x; id=j;}\n        }\n        const auto i=sinks[id];\n        sinks[id]=sinks.back();\n\
+    \ result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/PrecedenceMaxCostSchedule.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/PrecedenceMaxCostSchedule.hpp.html\n\
+    #line 12 \"daily/optimization/PrecedenceMaxCostSchedule.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct PrecedenceScheduleResult {\n    std::optional<std::int64_t> maximum_cost;\
+    \ // empty iff there are no jobs\n    std::vector<std::size_t> order;\n    std::vector<std::uint64_t>\
+    \ completion;\n};\n\n// A precedence edge (a,b) requires a to precede b. penalty(i,t)\
+    \ is nondecreasing in t.\ntemplate<class Penalty>\nstd::optional<PrecedenceScheduleResult>\
+    \ precedence_max_cost_schedule(\n    std::span<const std::uint64_t> duration,\n\
+    \    std::span<const std::pair<std::size_t,std::size_t>> precedence, Penalty penalty)\
+    \ {\n    const auto n = duration.size();\n    using U = std::uint64_t;\n    U\
+    \ now = 0;\n    for (auto v : duration) {\n        if (v > std::numeric_limits<U>::max()\
+    \ - now)\n            throw std::overflow_error(\"precedence schedule duration\"\
+    );\n        now += v;\n    }\n    std::vector<std::vector<std::size_t>> predecessors(n);\n\
+    \    std::vector<std::size_t> outdegree(n);\n    for (auto [a,b] : precedence)\
+    \ {\n        if (a >= n || b >= n) throw std::out_of_range(\"precedence schedule\
+    \ vertex\");\n        predecessors[b].push_back(a);\n        ++outdegree[a];\n\
+    \    }\n    std::vector<std::size_t> sinks;\n    for (std::size_t i=0;i<n;++i)\
+    \ if (!outdegree[i]) sinks.push_back(i);\n    PrecedenceScheduleResult result;\n\
+    \    result.order.resize(n);\n    result.completion.resize(n);\n    for (std::size_t\
+    \ t=n;t--;) {\n        if (sinks.empty()) return std::nullopt;\n        std::size_t\
+    \ id=0;\n        std::int64_t best=penalty(sinks.front(),now);\n        for (std::size_t\
+    \ j=1;j<sinks.size();++j) {\n            const std::int64_t x=penalty(sinks[j],now);\n\
+    \            if (x<best || (x==best && sinks[j]<sinks[id])) {best=x; id=j;}\n\
+    \        }\n        const auto i=sinks[id];\n        sinks[id]=sinks.back();\n\
     \        sinks.pop_back();\n        result.order[t]=i;\n        result.completion[i]=now;\n\
     \        if (!result.maximum_cost || *result.maximum_cost<best) result.maximum_cost=best;\n\
     \        now-=duration[i];\n        for (auto p : predecessors[i]) if (!--outdegree[p])\
     \ sinks.push_back(p);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n\
-    #line 8 \"daily/optimization/RectangularAssignment.hpp\"\n\nnamespace eez::daily\
+    #line 2 \"daily/optimization/RectangularAssignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #line 9 \"daily/optimization/RectangularAssignment.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct RectangularAssignmentResult {\n    std::int64_t cost = 0;\n    std::vector<std::size_t>\
     \ column;\n    std::vector<std::int64_t> row_dual, column_dual;\n};\n\n// Complete\
     \ N\xD7M cost matrix (N<=M): choose distinct columns, one per row.\ninline RectangularAssignmentResult\
@@ -108,22 +111,24 @@ data:
     \    for (std::size_t j=1;j<=m;++j) if (owner[j]) {\n        const auto i=owner[j]-1;\n\
     \        result.column[i]=j-1;\n        result.cost+=cost[i][j-1];\n    }\n  \
     \  result.row_dual.assign(u.begin()+1,u.end());\n    result.column_dual.assign(v.begin()+1,v.end());\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/optimization/WeightedTardiness.hpp\"\
-    \n#include <bit>\n#line 11 \"daily/optimization/WeightedTardiness.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct TardinessJob { std::uint64_t duration, due, weight; };\n\
-    struct WeightedTardinessResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
-    \ order;\n};\n\ninline WeightedTardinessResult weighted_tardiness(std::span<const\
-    \ TardinessJob> jobs) {\n    using U = std::uint64_t;\n    constexpr auto max\
-    \ = std::numeric_limits<U>::max();\n    if (jobs.size() > 20) throw std::length_error(\"\
-    weighted tardiness job count\");\n    U total = 0;\n    for (auto j : jobs) {\n\
-    \        if (j.duration > max-total) throw std::overflow_error(\"weighted tardiness\
-    \ duration\");\n        total += j.duration;\n    }\n    const auto count = std::size_t{1}\
-    \ << jobs.size();\n    std::vector<U> time(count);\n    std::vector<std::optional<U>>\
-    \ dp(count);\n    std::vector<std::uint8_t> last(count);\n    dp[0] = 0;\n   \
-    \ for (std::size_t s=1;s<count;++s) {\n        const auto bit = s & (std::size_t{0}-s);\n\
-    \        time[s] = time[s^bit] + jobs[std::countr_zero(bit)].duration;\n     \
-    \   for (auto t=s;t;t&=t-1) {\n            const auto i = std::countr_zero(t);\n\
-    \            const auto prev = s ^ (std::size_t{1} << i);\n            if (!dp[prev])\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/WeightedTardiness.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedTardiness.hpp.html\n\
+    #line 4 \"daily/optimization/WeightedTardiness.hpp\"\n#include <bit>\n#line 12\
+    \ \"daily/optimization/WeightedTardiness.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ TardinessJob { std::uint64_t duration, due, weight; };\nstruct WeightedTardinessResult\
+    \ {\n    std::uint64_t cost;\n    std::vector<std::size_t> order;\n};\n\ninline\
+    \ WeightedTardinessResult weighted_tardiness(std::span<const TardinessJob> jobs)\
+    \ {\n    using U = std::uint64_t;\n    constexpr auto max = std::numeric_limits<U>::max();\n\
+    \    if (jobs.size() > 20) throw std::length_error(\"weighted tardiness job count\"\
+    );\n    U total = 0;\n    for (auto j : jobs) {\n        if (j.duration > max-total)\
+    \ throw std::overflow_error(\"weighted tardiness duration\");\n        total +=\
+    \ j.duration;\n    }\n    const auto count = std::size_t{1} << jobs.size();\n\
+    \    std::vector<U> time(count);\n    std::vector<std::optional<U>> dp(count);\n\
+    \    std::vector<std::uint8_t> last(count);\n    dp[0] = 0;\n    for (std::size_t\
+    \ s=1;s<count;++s) {\n        const auto bit = s & (std::size_t{0}-s);\n     \
+    \   time[s] = time[s^bit] + jobs[std::countr_zero(bit)].duration;\n        for\
+    \ (auto t=s;t;t&=t-1) {\n            const auto i = std::countr_zero(t);\n   \
+    \         const auto prev = s ^ (std::size_t{1} << i);\n            if (!dp[prev])\
     \ continue;\n            const auto j = jobs[i];\n            const auto late\
     \ = time[s] > j.due ? time[s]-j.due : 0;\n            if (j.weight && late > (max-*dp[prev])/j.weight)\
     \ continue;\n            const auto cost = *dp[prev] + late*j.weight;\n      \
@@ -299,7 +304,7 @@ data:
   isVerificationFile: false
   path: tests/daily_assignment_and_schedules.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_assignment_and_schedules.cpp

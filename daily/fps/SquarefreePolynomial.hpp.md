@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/SquarefreePolynomial.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nstruct SquarefreePolynomial {\n    T leading;\n    //\
-    \ Each nonconstant monic factor is squarefree and paired with its multiplicity.\n\
-    \    std::vector<std::pair<std::vector<T>,std::size_t>> factors;\n};\n\ntemplate<class\
-    \ T,class Inverse,class FrobeniusRoot>\nSquarefreePolynomial<T> squarefree_polynomial(std::vector<T>\
-    \ f,std::size_t p,\n    const T& zero,const T& one,Inverse inv,FrobeniusRoot frobenius_root)\
-    \ {\n    if(p<2) throw std::invalid_argument(\"prime characteristic required\"\
-    );\n    const auto trim=[&](auto& a){while(!a.empty()&&a.back()==zero)a.pop_back();};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/SquarefreePolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SquarefreePolynomial.hpp
+  bundledCode: "#line 2 \"daily/fps/SquarefreePolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SquarefreePolynomial.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nstruct SquarefreePolynomial {\n\
+    \    T leading;\n    // Each nonconstant monic factor is squarefree and paired\
+    \ with its multiplicity.\n    std::vector<std::pair<std::vector<T>,std::size_t>>\
+    \ factors;\n};\n\ntemplate<class T,class Inverse,class FrobeniusRoot>\nSquarefreePolynomial<T>\
+    \ squarefree_polynomial(std::vector<T> f,std::size_t p,\n    const T& zero,const\
+    \ T& one,Inverse inv,FrobeniusRoot frobenius_root) {\n    if(p<2) throw std::invalid_argument(\"\
+    prime characteristic required\");\n    const auto trim=[&](auto& a){while(!a.empty()&&a.back()==zero)a.pop_back();};\n\
     \    trim(f);\n    if(f.empty()) throw std::invalid_argument(\"squarefree decomposition\
     \ of zero polynomial\");\n    SquarefreePolynomial<T> result{f.back(),{}};\n \
     \   const T unit=inv(f.back());\n    for(auto& x:f)x=x*unit;\n\n    const auto\
@@ -48,9 +50,11 @@ data:
     \ characteristic\");\n        }\n        trim(next);\n        if(next.empty())throw\
     \ std::invalid_argument(\"invalid Frobenius root\");\n        multiplier*=p;\n\
     \        f=std::move(next);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct SquarefreePolynomial\
-    \ {\n    T leading;\n    // Each nonconstant monic factor is squarefree and paired\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SquarefreePolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/SquarefreePolynomial.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nstruct SquarefreePolynomial {\n\
+    \    T leading;\n    // Each nonconstant monic factor is squarefree and paired\
     \ with its multiplicity.\n    std::vector<std::pair<std::vector<T>,std::size_t>>\
     \ factors;\n};\n\ntemplate<class T,class Inverse,class FrobeniusRoot>\nSquarefreePolynomial<T>\
     \ squarefree_polynomial(std::vector<T> f,std::size_t p,\n    const T& zero,const\
@@ -89,7 +93,7 @@ data:
   path: daily/fps/SquarefreePolynomial.hpp
   requiredBy:
   - tests/daily_series_and_factorization.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/SquarefreePolynomial.hpp

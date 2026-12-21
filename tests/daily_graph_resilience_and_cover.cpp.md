@@ -8,7 +8,7 @@ data:
     path: daily/graph/BatchEdgeFailureConnectivity.hpp
     title: "\u8907\u6570\u8FBA\u3092\u540C\u6642\u306B\u9664\u3044\u305F\u9023\u7D50\
       \u6027"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/CanonicalShortestRoutes.hpp
     title: "\u540C\u5024\u898F\u5247\u3064\u304D\u306E\u56FA\u5B9A\u7D42\u70B9\u6700\
       \u77ED\u8DEF"
@@ -16,7 +16,7 @@ data:
     path: daily/graph/CriticalPathSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
       \u30C6\u30A3\u30AB\u30EB\u30D1\u30B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -27,7 +27,7 @@ data:
   - icon: ':warning:'
     path: daily/tree/NearestActiveTreeVertex.hpp
     title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"
@@ -35,7 +35,7 @@ data:
     path: daily/tree/TreeDiameterPartition.hpp
     title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207\
       \u65AD"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -50,30 +50,32 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass RollbackUnionFind {\n    struct Change { int a, b, size_a, size_b;\
-    \ };\n    std::vector<int> parent_;\n    std::vector<Change> history_;\n    int\
-    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
-    \ throw std::invalid_argument(\"negative rollback DSU size\");\n        return\
-    \ std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int n) : parent_(checked(n),\
-    \ -1), components_(n) {}\n    int leader(int v) const {\n        while (parent_.at(v)\
-    \ >= 0) v = parent_[v];\n        return v;\n    }\n    bool same(int a, int b)\
-    \ const { return leader(a) == leader(b); }\n    int size(int v) const { return\
-    \ -parent_[leader(v)]; }\n    int component_count() const noexcept { return components_;\
-    \ }\n\n    bool merge(int a, int b) {\n        a = leader(a); b = leader(b);\n\
-    \        if (a == b) return false;\n        if (parent_[a] > parent_[b]) std::swap(a,\
-    \ b);\n        history_.push_back({a, b, parent_[a], parent_[b]});\n        parent_[a]\
-    \ += parent_[b];\n        parent_[b] = a;\n        --components_;\n        return\
-    \ true;\n    }\n    std::size_t snapshot() const noexcept { return history_.size();\
-    \ }\n    bool undo() {\n        if (history_.empty()) return false;\n        const\
-    \ auto [a, b, pa, pb] = history_.back();\n        history_.pop_back();\n     \
-    \   parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n        return\
-    \ true;\n    }\n    void rollback(std::size_t token) {\n        if (token > snapshot())\
-    \ throw std::out_of_range(\"rollback DSU depth\");\n        while (snapshot()\
-    \ > token) undo();\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\
-    \n#include <limits>\n#include <span>\n#line 9 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BatchEdgeFailureQuery { int a,b; std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BatchEdgeFailureConnectivity.hpp.html\n\
+    #line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass RollbackUnionFind {\n    struct Change { int\
+    \ a, b, size_a, size_b; };\n    std::vector<int> parent_;\n    std::vector<Change>\
+    \ history_;\n    int components_;\n\n    static std::size_t checked(int n) {\n\
+    \        if (n < 0) throw std::invalid_argument(\"negative rollback DSU size\"\
+    );\n        return std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n    int leader(int v) const\
+    \ {\n        while (parent_.at(v) >= 0) v = parent_[v];\n        return v;\n \
+    \   }\n    bool same(int a, int b) const { return leader(a) == leader(b); }\n\
+    \    int size(int v) const { return -parent_[leader(v)]; }\n    int component_count()\
+    \ const noexcept { return components_; }\n\n    bool merge(int a, int b) {\n \
+    \       a = leader(a); b = leader(b);\n        if (a == b) return false;\n   \
+    \     if (parent_[a] > parent_[b]) std::swap(a, b);\n        history_.push_back({a,\
+    \ b, parent_[a], parent_[b]});\n        parent_[a] += parent_[b];\n        parent_[b]\
+    \ = a;\n        --components_;\n        return true;\n    }\n    std::size_t snapshot()\
+    \ const noexcept { return history_.size(); }\n    bool undo() {\n        if (history_.empty())\
+    \ return false;\n        const auto [a, b, pa, pb] = history_.back();\n      \
+    \  history_.pop_back();\n        parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n\
+    \        return true;\n    }\n    void rollback(std::size_t token) {\n       \
+    \ if (token > snapshot()) throw std::out_of_range(\"rollback DSU depth\");\n \
+    \       while (snapshot() > token) undo();\n    }\n};\n\n} // namespace eez::daily\n\
+    #line 5 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n#include <limits>\n\
+    #include <span>\n#line 10 \"daily/graph/BatchEdgeFailureConnectivity.hpp\"\n\n\
+    namespace eez::daily {\n\nstruct BatchEdgeFailureQuery { int a,b; std::vector<std::size_t>\
     \ removed_edges; };\nstruct BatchEdgeFailureAnswer { bool connected; int components,size_a,size_b;\
     \ };\n\n// Each query starts from the original undirected graph.\ninline std::vector<BatchEdgeFailureAnswer>\
     \ batch_edge_failure_connectivity(\n    int n,std::span<const std::pair<int,int>>\
@@ -102,10 +104,12 @@ data:
     \ if (node-base<q) {\n            const Size i=node-base;\n            const int\
     \ a=queries[i].a,b=queries[i].b;\n            result[i]={uf.same(a,b),uf.component_count(),uf.size(a),uf.size(b)};\n\
     \        }\n        uf.rollback(saved);\n    };\n    solve(solve,1);\n    return\
-    \ result;\n}\n}  // namespace eez::daily\n#line 3 \"daily/graph/CanonicalShortestRoutes.hpp\"\
-    \n#include <cstdint>\n#include <functional>\n#line 6 \"daily/graph/CanonicalShortestRoutes.hpp\"\
-    \n#include <optional>\n#include <queue>\n#line 10 \"daily/graph/CanonicalShortestRoutes.hpp\"\
-    \n#include <tuple>\n#line 13 \"daily/graph/CanonicalShortestRoutes.hpp\"\n\nnamespace\
+    \ result;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/CanonicalShortestRoutes.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/CanonicalShortestRoutes.hpp.html\n\
+    #line 4 \"daily/graph/CanonicalShortestRoutes.hpp\"\n#include <cstdint>\n#include\
+    \ <functional>\n#line 7 \"daily/graph/CanonicalShortestRoutes.hpp\"\n#include\
+    \ <optional>\n#include <queue>\n#line 11 \"daily/graph/CanonicalShortestRoutes.hpp\"\
+    \n#include <tuple>\n#line 14 \"daily/graph/CanonicalShortestRoutes.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct CanonicalRouteArc { int from,to; std::uint64_t weight;\
     \ };\nstruct CanonicalRouteMetric { std::uint64_t weight; int hops; };\nstruct\
     \ CanonicalRoute { CanonicalRouteMetric metric; std::vector<int> vertices; std::vector<std::size_t>\
@@ -140,7 +144,8 @@ data:
     \ result{*d,{source},{}};\n        while (source!=target_) {\n            result.edges.push_back(next_edge_[source]);\n\
     \            source=next_[source]; result.vertices.push_back(source);\n      \
     \  }\n        return result;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"\
-    daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/graph/CriticalPathSchedule.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CriticalPathSchedule.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order, cycle;\
     \ // cycle omits the repeated closing vertex\n    bool unique; // false if the\
@@ -164,7 +169,7 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 10 \"daily/graph/CriticalPathSchedule.hpp\"\
+    }\n} // namespace eez::daily\n#line 11 \"daily/graph/CriticalPathSchedule.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct PrecedenceTask { std::uint64_t duration,release=0;\
     \ };\nstruct PrecedenceLag { int before,after; std::uint64_t lag=0; };\nstruct\
     \ CriticalSchedule {\n    std::uint64_t makespan;\n    std::vector<std::uint64_t>\
@@ -192,24 +197,26 @@ data:
     \ (Id e:arcs[u]) {\n            const auto& edge=edges[e];\n            out.latest[u]=std::min(out.latest[u],out.latest[edge.after]-edge.lag-tasks[u].duration);\n\
     \        }\n        out.slack[u]=out.latest[u]-out.earliest[u];\n    }\n    for\
     \ (int u=last;u!=-1;u=pred[u]) out.critical_path.push_back(u);\n    std::reverse(out.critical_path.begin(),out.critical_path.end());\n\
-    \    return out;\n}\n}  // namespace eez::daily\n#line 9 \"daily/tree/TreeDiameter.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
-    \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
-    \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
-    };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
-    inline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge> edges)\
-    \ {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n        throw\
-    \ std::invalid_argument(\"expected a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
-    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
-    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
-    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
-    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
-    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
-    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
-    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
-    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
-    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
-    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreeDiameterPartition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameterPartition.hpp.html\n\
+    #line 2 \"daily/tree/TreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n\
+    #line 10 \"daily/tree/TreeDiameter.hpp\"\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
+    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
+    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
+    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
+    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
+    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
+    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
+    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
+    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
+    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
+    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
+    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
+    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
+    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
+    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
+    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
+    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -220,7 +227,7 @@ data:
     \    std::vector<std::int64_t> db(n);\n    sweep(b, db);\n    for (int u = 0;\
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 10 \"daily/tree/TreeDiameterPartition.hpp\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 11 \"daily/tree/TreeDiameterPartition.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct DiameterPartition { int components; std::vector<std::size_t>\
     \ cut_edges; std::vector<int> component; };\n\n// Minimize the number of cuts\
     \ subject to the bound in each remaining component.\ninline DiameterPartition\
@@ -252,7 +259,10 @@ data:
     \        result.component[u]=parent[u]==-1 || cut[incoming[u]] ? result.components++\
     \ : result.component[parent[u]];\n    for (Id e=0;e<edges.size();++e) if (cut[e])\
     \ result.cut_edges.push_back(e);\n    return result;\n}\n}  // namespace eez::daily\n\
-    #line 7 \"daily/tree/CentroidDecomposition.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 2 \"daily/tree/TreeRadiusCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeRadiusCover.hpp.html\n\
+    #line 2 \"daily/tree/NearestActiveTreeVertex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/NearestActiveTreeVertex.hpp.html\n\
+    #line 2 \"daily/tree/CentroidDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #line 8 \"daily/tree/CentroidDecomposition.hpp\"\n\nnamespace eez::daily {\n\n\
     // Unweighted forest. dist[v][i] is the original-tree distance to the\n// centroid\
     \ ancestor at depth i (if distances were requested).\nstruct CentroidDecomposition\
     \ {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>> dist;\n\
@@ -289,8 +299,8 @@ data:
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
-    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/tree/NearestActiveTreeVertex.hpp\"\
-    \n#include <set>\n#line 11 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace\
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 7 \"daily/tree/NearestActiveTreeVertex.hpp\"\
+    \n#include <set>\n#line 12 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct NearestActiveTreeHit { int vertex; std::int64_t distance;\
     \ };\n\nclass NearestActiveTreeVertex {\n    CentroidDecomposition tree_;\n  \
     \  std::vector<std::set<std::pair<int,int>>> available_;\n    std::vector<bool>\
@@ -310,18 +320,18 @@ data:
     \ (!best || candidate<*best) best=candidate;\n        }\n        if (!best) return\
     \ std::nullopt;\n        return NearestActiveTreeHit{best->second,best->first};\n\
     \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/tree/TreePathLift.hpp\"\
-    \n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Binary lifting with an independently labelled value in each edge direction.\n\
-    template<class T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int\
-    \ a,b; T a_to_b,b_to_a; };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int>\
-    \ component_,depth_;\n    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>>\
-    \ asc_,desc_;\n\n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
-    \ throw std::out_of_range(\"tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int\
-    \ n,std::span<const Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n\
-    \        :one_(std::move(one)),op_(std::move(op)) {\n        using Id=std::size_t;\n\
-    \        if (n<0) throw std::invalid_argument(\"negative forest size\");\n   \
-    \     const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n#line\
+    \ 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Binary lifting with an independently labelled\
+    \ value in each edge direction.\ntemplate<class T,class Op>\nclass TreePathLift\
+    \ {\npublic:\n    struct Edge { int a,b; T a_to_b,b_to_a; };\n\nprivate:\n   \
+    \ T one_;\n    Op op_;\n    std::vector<int> component_,depth_;\n    std::vector<std::vector<int>>\
+    \ up_;\n    std::vector<std::vector<T>> asc_,desc_;\n\n    void check(int v) const\
+    \ {\n        if (v<0 || std::size_t(v)>=depth_.size()) throw std::out_of_range(\"\
+    tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int n,std::span<const\
+    \ Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n        :one_(std::move(one)),op_(std::move(op))\
+    \ {\n        using Id=std::size_t;\n        if (n<0) throw std::invalid_argument(\"\
+    negative forest size\");\n        const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
     \        component_.assign(n,-1); depth_.assign(n,0);\n        up_.assign(levels,std::vector<int>(n));\n\
     \        asc_.assign(levels,std::vector<T>(n,one_));\n        desc_.assign(levels,std::vector<T>(n,one_));\n\
     \        std::vector<std::vector<Id>> adj(n);\n        for (Id i=0;i<edges.size();++i)\
@@ -367,7 +377,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 10 \"daily/tree/TreeRadiusCover.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    #line 11 \"daily/tree/TreeRadiusCover.hpp\"\n\nnamespace eez::daily {\n\nstruct\
     \ TreeRadiusCoverResult { std::vector<int> centers,separated; };\n\ninline TreeRadiusCoverResult\
     \ cover_tree_terminals(\n    int n,std::span<const std::pair<int,int>> edges,\n\
     \    std::span<const int> terminals,std::int64_t radius) {\n    if (radius<0)\
@@ -581,7 +591,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_resilience_and_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_resilience_and_cover.cpp

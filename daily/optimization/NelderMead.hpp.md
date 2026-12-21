@@ -10,36 +10,39 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/NelderMead.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<std::floating_point Real>\nstruct NelderMeadResult\
-    \ {\n    std::vector<Real> point;\n    Real value;\n    std::size_t iterations,evaluations;\n\
-    \    bool converged;\n};\n\n// Local derivative-free minimization. The user provides\
-    \ all n+1 simplex vertices.\ntemplate<std::floating_point Real,class Function>\n\
-    NelderMeadResult<Real> nelder_mead(std::vector<std::vector<Real>> simplex,Function\
-    \ objective,\n    Real x_tolerance,Real f_tolerance,std::size_t max_iterations)\
-    \ {\n    struct Vertex { std::vector<Real> x; Real f; };\n    if (simplex.size()<2||!(x_tolerance>=0)||!(f_tolerance>=0)||\n\
-    \        !std::isfinite(x_tolerance)||!std::isfinite(f_tolerance))\n        throw\
-    \ std::invalid_argument(\"Nelder-Mead parameters\");\n    const auto n=simplex.size()-1;\n\
-    \    const Real inf=std::numeric_limits<Real>::infinity();\n    auto finite=[](Real\
-    \ x) { return std::isfinite(x); };\n    for (const auto& x:simplex)\n        if\
-    \ (x.size()!=n||!std::all_of(x.begin(),x.end(),finite))\n            throw std::invalid_argument(\"\
-    Nelder-Mead simplex dimensions or coordinates\");\n    std::size_t evaluations=0;\n\
-    \    auto evaluate=[&](const std::vector<Real>& x) -> Real {\n        if (!std::all_of(x.begin(),x.end(),finite))\
-    \ return inf;\n        ++evaluations;\n        const Real f=objective(std::span<const\
-    \ Real>(x));\n        return finite(f)?f:inf;\n    };\n    std::vector<Vertex>\
-    \ vertices;\n    vertices.reserve(n+1);\n    for (auto& x:simplex) {\n       \
-    \ const Real f=evaluate(x);\n        if (!finite(f)) throw std::invalid_argument(\"\
-    Nelder-Mead initial objective is not finite\");\n        vertices.push_back({std::move(x),f});\n\
-    \    }\n    auto trial=[&](const std::vector<Real>& a,const std::vector<Real>&\
-    \ b,Real weight) {\n        std::vector<Real> x(n);\n        for (std::size_t\
-    \ j=0;j<n;++j) x[j]=std::lerp(a[j],b[j],weight);\n        const Real f=evaluate(x);\n\
-    \        return Vertex{std::move(x),f};\n    };\n    std::vector<Real> center(n);\n\
-    \    for (std::size_t iteration=0;;++iteration) {\n        std::sort(vertices.begin(),vertices.end(),[](const\
-    \ auto& a,const auto& b){return a.f<b.f;});\n        const auto& best=vertices.front();\n\
-    \        auto& worst=vertices.back();\n        bool converged=worst.f-best.f<=f_tolerance;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/NelderMead.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/NelderMead.hpp
+  bundledCode: "#line 2 \"daily/optimization/NelderMead.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/NelderMead.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::floating_point Real>\n\
+    struct NelderMeadResult {\n    std::vector<Real> point;\n    Real value;\n   \
+    \ std::size_t iterations,evaluations;\n    bool converged;\n};\n\n// Local derivative-free\
+    \ minimization. The user provides all n+1 simplex vertices.\ntemplate<std::floating_point\
+    \ Real,class Function>\nNelderMeadResult<Real> nelder_mead(std::vector<std::vector<Real>>\
+    \ simplex,Function objective,\n    Real x_tolerance,Real f_tolerance,std::size_t\
+    \ max_iterations) {\n    struct Vertex { std::vector<Real> x; Real f; };\n   \
+    \ if (simplex.size()<2||!(x_tolerance>=0)||!(f_tolerance>=0)||\n        !std::isfinite(x_tolerance)||!std::isfinite(f_tolerance))\n\
+    \        throw std::invalid_argument(\"Nelder-Mead parameters\");\n    const auto\
+    \ n=simplex.size()-1;\n    const Real inf=std::numeric_limits<Real>::infinity();\n\
+    \    auto finite=[](Real x) { return std::isfinite(x); };\n    for (const auto&\
+    \ x:simplex)\n        if (x.size()!=n||!std::all_of(x.begin(),x.end(),finite))\n\
+    \            throw std::invalid_argument(\"Nelder-Mead simplex dimensions or coordinates\"\
+    );\n    std::size_t evaluations=0;\n    auto evaluate=[&](const std::vector<Real>&\
+    \ x) -> Real {\n        if (!std::all_of(x.begin(),x.end(),finite)) return inf;\n\
+    \        ++evaluations;\n        const Real f=objective(std::span<const Real>(x));\n\
+    \        return finite(f)?f:inf;\n    };\n    std::vector<Vertex> vertices;\n\
+    \    vertices.reserve(n+1);\n    for (auto& x:simplex) {\n        const Real f=evaluate(x);\n\
+    \        if (!finite(f)) throw std::invalid_argument(\"Nelder-Mead initial objective\
+    \ is not finite\");\n        vertices.push_back({std::move(x),f});\n    }\n  \
+    \  auto trial=[&](const std::vector<Real>& a,const std::vector<Real>& b,Real weight)\
+    \ {\n        std::vector<Real> x(n);\n        for (std::size_t j=0;j<n;++j) x[j]=std::lerp(a[j],b[j],weight);\n\
+    \        const Real f=evaluate(x);\n        return Vertex{std::move(x),f};\n \
+    \   };\n    std::vector<Real> center(n);\n    for (std::size_t iteration=0;;++iteration)\
+    \ {\n        std::sort(vertices.begin(),vertices.end(),[](const auto& a,const\
+    \ auto& b){return a.f<b.f;});\n        const auto& best=vertices.front();\n  \
+    \      auto& worst=vertices.back();\n        bool converged=worst.f-best.f<=f_tolerance;\n\
     \        if (converged)\n            for (std::size_t i=1;i<=n&&converged;++i)\n\
     \                for (std::size_t j=0;j<n;++j)\n                    if (std::abs(vertices[i].x[j]-best.x[j])>x_tolerance)\
     \ { converged=false; break; }\n        if (converged||iteration==max_iterations)\n\
@@ -55,13 +58,15 @@ data:
     \                worst=std::move(contracted);\n            else\n            \
     \    for (std::size_t i=1;i<=n;++i) vertices[i]=trial(best.x,vertices[i].x,Real{0.5});\n\
     \        }\n    }\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <concepts>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::floating_point\
-    \ Real>\nstruct NelderMeadResult {\n    std::vector<Real> point;\n    Real value;\n\
-    \    std::size_t iterations,evaluations;\n    bool converged;\n};\n\n// Local\
-    \ derivative-free minimization. The user provides all n+1 simplex vertices.\n\
-    template<std::floating_point Real,class Function>\nNelderMeadResult<Real> nelder_mead(std::vector<std::vector<Real>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/NelderMead.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/NelderMead.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::floating_point Real>\n\
+    struct NelderMeadResult {\n    std::vector<Real> point;\n    Real value;\n   \
+    \ std::size_t iterations,evaluations;\n    bool converged;\n};\n\n// Local derivative-free\
+    \ minimization. The user provides all n+1 simplex vertices.\ntemplate<std::floating_point\
+    \ Real,class Function>\nNelderMeadResult<Real> nelder_mead(std::vector<std::vector<Real>>\
     \ simplex,Function objective,\n    Real x_tolerance,Real f_tolerance,std::size_t\
     \ max_iterations) {\n    struct Vertex { std::vector<Real> x; Real f; };\n   \
     \ if (simplex.size()<2||!(x_tolerance>=0)||!(f_tolerance>=0)||\n        !std::isfinite(x_tolerance)||!std::isfinite(f_tolerance))\n\
@@ -104,7 +109,7 @@ data:
   path: daily/optimization/NelderMead.hpp
   requiredBy:
   - tests/daily_nelder_mead.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/NelderMead.hpp

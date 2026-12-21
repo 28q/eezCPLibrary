@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/io/fastio_safe.hpp
     title: fastio_safe
   _extendedRequiredBy: []
@@ -10,23 +10,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"IO/fastio_safe.hpp\"\n// Compatibility include. New code\
-    \ should include \"fast/io/fastio_safe.hpp\" directly.\n#line 1 \"fast/io/fastio_safe.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#ifndef EEZCP_IO_FASTIO_SAFE_HPP\n\
-    #define EEZCP_IO_FASTIO_SAFE_HPP\n\n#include <algorithm>\n#include <array>\n#include\
-    \ <charconv>\n#include <cerrno>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <cstdio>\n#include <cstdlib>\n#include <cstring>\n#include <istream>\n#include\
-    \ <limits>\n#include <ostream>\n#include <string>\n#include <string_view>\n#include\
-    \ <system_error>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \n#ifdef FASTIO_SAFE_USE_POSIX\n#include <unistd.h>\n#endif\n\n#if (defined(__GNUC__)\
-    \ || defined(__clang__)) && \\\n    (defined(__x86_64__) || defined(__i386__)\
-    \ || defined(_M_X64) || defined(_M_IX86))\n#include <immintrin.h>\n#endif\n\n\
-    static_assert(__cplusplus >= 201703L, \"fastio_safe.hpp requires C++17 or newer\"\
-    );\n\n// Stream helpers kept for compatibility with the original snippet.\ntemplate<class\
-    \ T, class U>\nstd::ostream& operator<<(std::ostream& os, const std::pair<T, U>&\
-    \ value);\n\ntemplate<class T>\nstd::ostream& operator<<(std::ostream& os, const\
-    \ std::vector<T>& value);\n\ntemplate<class T, class U>\nstd::istream& operator>>(std::istream&\
+    links:
+    - https://28q.github.io/eezCPLibrary/IO/fastio_safe.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/IO/fastio_safe.hpp
+  bundledCode: "#line 2 \"IO/fastio_safe.hpp\"\n// https://28q.github.io/eezCPLibrary/IO/fastio_safe.hpp.html\n\
+    // Compatibility include. New code should include \"fast/io/fastio_safe.hpp\"\
+    \ directly.\n#line 1 \"fast/io/fastio_safe.hpp\"\n\n\n\n#include <algorithm>\n\
+    #include <array>\n#include <charconv>\n#include <cerrno>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <cstdio>\n#include <cstdlib>\n#include <cstring>\n\
+    #include <istream>\n#include <limits>\n#include <ostream>\n#include <string>\n\
+    #include <string_view>\n#include <system_error>\n#include <type_traits>\n#include\
+    \ <utility>\n#include <vector>\n\n#ifdef FASTIO_SAFE_USE_POSIX\n#include <unistd.h>\n\
+    #endif\n\n#if (defined(__GNUC__) || defined(__clang__)) && \\\n    (defined(__x86_64__)\
+    \ || defined(__i386__) || defined(_M_X64) || defined(_M_IX86))\n#include <immintrin.h>\n\
+    #endif\n\nstatic_assert(__cplusplus >= 201703L, \"fastio_safe.hpp requires C++17\
+    \ or newer\");\n\n// Stream helpers kept for compatibility with the original snippet.\n\
+    template<class T, class U>\nstd::ostream& operator<<(std::ostream& os, const std::pair<T,\
+    \ U>& value);\n\ntemplate<class T>\nstd::ostream& operator<<(std::ostream& os,\
+    \ const std::vector<T>& value);\n\ntemplate<class T, class U>\nstd::istream& operator>>(std::istream&\
     \ is, std::pair<T, U>& value);\n\ntemplate<class T>\nstd::istream& operator>>(std::istream&\
     \ is, std::vector<T>& value);\n\ntemplate<class T, class U>\nstd::ostream& operator<<(std::ostream&\
     \ os, const std::pair<T, U>& value) {\n    return os << value.first << ' ' <<\
@@ -353,9 +354,11 @@ data:
     \ ::fastio_safe::scan(__VA_ARGS__)\n#define STR(...) std::string __VA_ARGS__;\
     \ ::fastio_safe::scan(__VA_ARGS__)\n#define CHR(...) char __VA_ARGS__; ::fastio_safe::scan(__VA_ARGS__)\n\
     #define DBL(...) double __VA_ARGS__; ::fastio_safe::scan(__VA_ARGS__)\n#define\
-    \ LD(...) long double __VA_ARGS__; ::fastio_safe::scan(__VA_ARGS__)\n\n#endif\
-    \ // EEZCP_IO_FASTIO_SAFE_HPP\n#line 4 \"IO/fastio_safe.hpp\"\n"
-  code: '#pragma once
+    \ LD(...) long double __VA_ARGS__; ::fastio_safe::scan(__VA_ARGS__)\n\n\n#line\
+    \ 5 \"IO/fastio_safe.hpp\"\n"
+  code: '#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/IO/fastio_safe.hpp
+
+    // https://28q.github.io/eezCPLibrary/IO/fastio_safe.hpp.html
 
     // Compatibility include. New code should include "fast/io/fastio_safe.hpp" directly.
 
@@ -367,7 +370,7 @@ data:
   isVerificationFile: false
   path: IO/fastio_safe.hpp
   requiredBy: []
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: IO/fastio_safe.hpp

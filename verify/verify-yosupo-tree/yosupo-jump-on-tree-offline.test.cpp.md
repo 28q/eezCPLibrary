@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineTreePathPositions.hpp
     title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\u62EC\
       \u53D6\u5F97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/jump_on_tree
@@ -20,12 +20,13 @@ data:
     - https://judge.yosupo.jp/problem/jump_on_tree
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/jump_on_tree\"\n#line 2 \"\
-    daily/tree/OfflineLCA.hpp\"\n#include <cstddef>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Parent -1 denotes a root. Answers are in input query order.\ninline\
-    \ std::vector<int> offline_lca(std::span<const int> parent,\n                \
-    \                    std::span<const std::pair<int,int>> queries) {\n    using\
-    \ Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
+    daily/tree/OfflineTreePathPositions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html\n\
+    #line 2 \"daily/tree/OfflineLCA.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1\
+    \ denotes a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \ int> parent,\n                                    std::span<const std::pair<int,int>>\
+    \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
     \        const int p=parent[v];\n        if (p < -1 || p >= n) throw std::out_of_range(\"\
@@ -48,7 +49,7 @@ data:
     \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
     \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
     \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
-    \ ans;\n}\n}  // namespace eez::daily\n#line 7 \"daily/tree/OfflineTreePathPositions.hpp\"\
+    \ ans;\n}\n}  // namespace eez::daily\n#line 8 \"daily/tree/OfflineTreePathPositions.hpp\"\
     \n\nnamespace eez::daily {\nstruct TreePathPositionQuery { int from,to,k; };\n\
     \n// Returns the vertex k edges after from on the path to to, or -1.\ninline std::vector<int>\
     \ offline_tree_path_positions(\n    std::span<const int> parent,std::span<const\
@@ -98,8 +99,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:57:31+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
 layout: document

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -14,17 +14,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/IncreasingTreeLabelings.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/IncreasingTreeLabelings.hpp
+  bundledCode: "#line 2 \"daily/tree/IncreasingTreeLabelings.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/IncreasingTreeLabelings.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -81,10 +83,10 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/tree/IncreasingTreeLabelings.hpp\"\
-    \n#include <cstdint>\n#line 9 \"daily/tree/IncreasingTreeLabelings.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// ways[r] counts bijective vertex labelings increasing away\
-    \ from root r.\ninline std::vector<std::uint32_t> increasing_tree_labelings(\n\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/tree/IncreasingTreeLabelings.hpp\"\
+    \n#include <cstdint>\n#line 10 \"daily/tree/IncreasingTreeLabelings.hpp\"\n\n\
+    namespace eez::daily {\n\n// ways[r] counts bijective vertex labelings increasing\
+    \ away from root r.\ninline std::vector<std::uint32_t> increasing_tree_labelings(\n\
     \    int n,std::span<const std::pair<int,int>> edges,std::uint32_t modulus) {\n\
     \    using U = std::uint32_t;\n    using W = std::uint64_t;\n    if (!modulus)\
     \ throw std::invalid_argument(\"increasing tree labelings: zero modulus\");\n\
@@ -128,10 +130,12 @@ data:
     \            current = tree.parent(current);\n        }\n        shift(subtree[v],n-subtree[v]);\n\
     \        result[v] = evaluated();\n        current = v;\n    }\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// ways[r] counts bijective vertex\
-    \ labelings increasing away from root r.\ninline std::vector<std::uint32_t> increasing_tree_labelings(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/IncreasingTreeLabelings.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/IncreasingTreeLabelings.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// ways[r] counts bijective vertex labelings increasing\
+    \ away from root r.\ninline std::vector<std::uint32_t> increasing_tree_labelings(\n\
     \    int n,std::span<const std::pair<int,int>> edges,std::uint32_t modulus) {\n\
     \    using U = std::uint32_t;\n    using W = std::uint64_t;\n    if (!modulus)\
     \ throw std::invalid_argument(\"increasing tree labelings: zero modulus\");\n\
@@ -181,7 +185,7 @@ data:
   path: daily/tree/IncreasingTreeLabelings.hpp
   requiredBy:
   - tests/daily_increasing_tree_labelings.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/IncreasingTreeLabelings.hpp

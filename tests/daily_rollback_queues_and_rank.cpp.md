@@ -24,8 +24,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n#include\
-    \ <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+  bundledCode: "#line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T, class Compare = std::less<T>>\nclass IndexedPriorityQueue {\n    static constexpr\
     \ auto missing = std::size_t(-1);\n    std::vector<std::optional<T>> key_;\n \
@@ -57,12 +57,12 @@ data:
     \       assert(!empty());\n        return heap_.front();\n    }\n\n    std::pair<std::size_t,\
     \ T> pop() {\n        const auto id = top_id();\n        T value = std::move(*key_[id]);\n\
     \        erase(id);\n        return {id, std::move(value)};\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/data-structure/RadixHeap.hpp\"\n#include\
-    \ <array>\n#include <bit>\n#line 5 \"daily/data-structure/RadixHeap.hpp\"\n#include\
-    \ <concepts>\n#line 7 \"daily/data-structure/RadixHeap.hpp\"\n#include <limits>\n\
-    #include <type_traits>\n#line 11 \"daily/data-structure/RadixHeap.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<std::unsigned_integral Key, class Value>\nrequires\
-    \ (!std::is_same_v<Key, bool> && std::is_same_v<Key, std::remove_cv_t<Key>>)\n\
+    \ namespace eez::daily\n#line 2 \"daily/data-structure/RadixHeap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RadixHeap.hpp.html\n\
+    #include <array>\n#include <bit>\n#line 6 \"daily/data-structure/RadixHeap.hpp\"\
+    \n#include <concepts>\n#line 8 \"daily/data-structure/RadixHeap.hpp\"\n#include\
+    \ <limits>\n#include <type_traits>\n#line 12 \"daily/data-structure/RadixHeap.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral Key, class Value>\n\
+    requires (!std::is_same_v<Key, bool> && std::is_same_v<Key, std::remove_cv_t<Key>>)\n\
     class RadixHeap {\n    using Entry = std::pair<Key, Value>;\n    static constexpr\
     \ auto bits = std::numeric_limits<Key>::digits;\n    std::array<std::vector<Entry>,\
     \ bits + 1> buckets_;\n    Key last_;\n    std::size_t size_ = 0;\n\n    std::size_t\
@@ -80,14 +80,16 @@ data:
     \ std::move(value));\n        ++size_;\n    }\n\n    Entry pop() {\n        assert(!empty());\n\
     \        refill();\n        auto& b = buckets_[0];\n        auto entry = std::move(b.back());\n\
     \        b.pop_back();\n        --size_;\n        return entry;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 6 \"daily/data-structure/RollbackFenwickTree.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass RollbackFenwickTree {\n\
-    \    std::vector<T> tree_;\n    std::vector<std::pair<std::size_t, T>> history_;\n\
-    \    std::vector<std::size_t> starts_;\n\n    static std::size_t lowbit(std::size_t\
-    \ i) { return i & (std::size_t(0) - i); }\n\npublic:\n    explicit RollbackFenwickTree(std::size_t\
-    \ n) : tree_(n, T{}) {}\n    std::size_t size() const { return tree_.size(); }\n\
-    \    std::size_t snapshot() const { return starts_.size(); }\n\n    void add(std::size_t\
-    \ i, const T& x) {\n        assert(i < size());\n        starts_.push_back(history_.size());\n\
+    } // namespace eez::daily\n#line 2 \"daily/data-structure/RollbackFenwickTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackFenwickTree.hpp.html\n\
+    #line 7 \"daily/data-structure/RollbackFenwickTree.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass RollbackFenwickTree {\n    std::vector<T> tree_;\n\
+    \    std::vector<std::pair<std::size_t, T>> history_;\n    std::vector<std::size_t>\
+    \ starts_;\n\n    static std::size_t lowbit(std::size_t i) { return i & (std::size_t(0)\
+    \ - i); }\n\npublic:\n    explicit RollbackFenwickTree(std::size_t n) : tree_(n,\
+    \ T{}) {}\n    std::size_t size() const { return tree_.size(); }\n    std::size_t\
+    \ snapshot() const { return starts_.size(); }\n\n    void add(std::size_t i, const\
+    \ T& x) {\n        assert(i < size());\n        starts_.push_back(history_.size());\n\
     \        for (++i;;) {\n            auto& cell = tree_[i - 1];\n            history_.emplace_back(i\
     \ - 1, cell);\n            cell += x;\n            const auto step = lowbit(i);\n\
     \            if (step > size() - i) break;\n            i += step;\n        }\n\
@@ -100,27 +102,29 @@ data:
     \ auto limit = starts_[snapshot];\n        while (history_.size() > limit) {\n\
     \            auto& [i, value] = history_.back();\n            tree_[i] = std::move(value);\n\
     \            history_.pop_back();\n        }\n        starts_.resize(snapshot);\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/data-structure/StampedArray.hpp\"\
-    \n#include <span>\n#line 7 \"daily/data-structure/StampedArray.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nclass StampedArray {\n    T initial_;\n \
-    \   std::vector<T> values_;\n    std::vector<std::size_t> index_, order_;\n  \
-    \  std::size_t used_ = 0;\n\npublic:\n    explicit StampedArray(std::size_t n,\
-    \ T value = T{})\n        : initial_(std::move(value)), values_(n, initial_),\
-    \ index_(n), order_(n) {}\n\n    std::size_t size() const { return values_.size();\
-    \ }\n    bool touched(std::size_t i) const {\n        assert(i < size());\n  \
-    \      const auto p = index_[i];\n        return p < used_ && order_[p] == i;\n\
-    \    }\n    T get(std::size_t i) const { return touched(i) ? values_[i] : initial_;\
-    \ }\n\n    void set(std::size_t i, T value) {\n        assert(i < size());\n \
-    \       values_[i] = std::move(value);\n        if (!touched(i)) {\n         \
-    \   index_[i] = used_;\n            order_[used_++] = i;\n        }\n    }\n\n\
-    \    std::span<const std::size_t> touched_indices() const { return {order_.data(),\
-    \ used_}; }\n    void reset() { used_ = 0; }\n    void reset(T value) {\n    \
-    \    initial_ = std::move(value);\n        reset();\n    }\n};\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/data-structure/StaticBitVector.hpp\"\n#include <algorithm>\n\
-    #line 6 \"daily/data-structure/StaticBitVector.hpp\"\n#include <cstdint>\n#line\
-    \ 8 \"daily/data-structure/StaticBitVector.hpp\"\n\nnamespace eez::daily {\n\n\
-    class StaticBitVector {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n\
-    \    std::vector<std::size_t> prefix_;\n\n    static std::uint64_t mask(std::size_t\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/StampedArray.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/StampedArray.hpp.html\n\
+    #line 5 \"daily/data-structure/StampedArray.hpp\"\n#include <span>\n#line 8 \"\
+    daily/data-structure/StampedArray.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass StampedArray {\n    T initial_;\n    std::vector<T> values_;\n   \
+    \ std::vector<std::size_t> index_, order_;\n    std::size_t used_ = 0;\n\npublic:\n\
+    \    explicit StampedArray(std::size_t n, T value = T{})\n        : initial_(std::move(value)),\
+    \ values_(n, initial_), index_(n), order_(n) {}\n\n    std::size_t size() const\
+    \ { return values_.size(); }\n    bool touched(std::size_t i) const {\n      \
+    \  assert(i < size());\n        const auto p = index_[i];\n        return p <\
+    \ used_ && order_[p] == i;\n    }\n    T get(std::size_t i) const { return touched(i)\
+    \ ? values_[i] : initial_; }\n\n    void set(std::size_t i, T value) {\n     \
+    \   assert(i < size());\n        values_[i] = std::move(value);\n        if (!touched(i))\
+    \ {\n            index_[i] = used_;\n            order_[used_++] = i;\n      \
+    \  }\n    }\n\n    std::span<const std::size_t> touched_indices() const { return\
+    \ {order_.data(), used_}; }\n    void reset() { used_ = 0; }\n    void reset(T\
+    \ value) {\n        initial_ = std::move(value);\n        reset();\n    }\n};\n\
+    } // namespace eez::daily\n#line 2 \"daily/data-structure/StaticBitVector.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#line 7 \"daily/data-structure/StaticBitVector.hpp\"\n#include\
+    \ <cstdint>\n#line 9 \"daily/data-structure/StaticBitVector.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass StaticBitVector {\n    std::size_t n_;\n    std::vector<std::uint64_t>\
+    \ words_;\n    std::vector<std::size_t> prefix_;\n\n    static std::uint64_t mask(std::size_t\
     \ n) {\n        return n == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) -\
     \ 1;\n    }\n\npublic:\n    explicit StaticBitVector(const std::vector<bool>&\
     \ bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size()\
@@ -319,7 +323,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rollback_queues_and_rank.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rollback_queues_and_rank.cpp

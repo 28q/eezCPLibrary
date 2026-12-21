@@ -10,23 +10,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/JacobiSVD.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct JacobiSVDOptions {\n    long double rank_tolerance=1e-12L;\n\
-    \    long double orthogonality_tolerance=64*std::numeric_limits<long double>::epsilon();\n\
-    \    std::size_t max_sweeps=64;\n};\n\n// One-sided Jacobi. Stores singular vectors\
-    \ only for the selected numerical rank.\nclass JacobiSVD {\n    using R=long double;\n\
-    \    using V=std::vector<R>;\n    std::size_t rows_,cols_;\n    bool converged_=true;\n\
-    \    V values_;\n    std::vector<V> left_,right_;\n\npublic:\n    JacobiSVD(std::size_t\
-    \ columns,const std::vector<V>& a,JacobiSVDOptions options={})\n        : rows_(a.size()),cols_(columns)\
-    \ {\n        if(!(options.rank_tolerance>=0 && options.rank_tolerance<1) ||\n\
-    \           !(options.orthogonality_tolerance>0 && options.orthogonality_tolerance<1))\n\
-    \            throw std::invalid_argument(\"invalid Jacobi SVD tolerances\");\n\
-    \        const auto d=std::min(rows_,cols_),m=std::max(rows_,cols_);\n       \
-    \ values_.resize(d,0);\n        R scale=0;\n        for(const auto& row:a) {\n\
-    \            if(row.size()!=cols_) throw std::invalid_argument(\"ragged Jacobi\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/JacobiSVD.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/JacobiSVD.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/JacobiSVD.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/JacobiSVD.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct JacobiSVDOptions {\n    long\
+    \ double rank_tolerance=1e-12L;\n    long double orthogonality_tolerance=64*std::numeric_limits<long\
+    \ double>::epsilon();\n    std::size_t max_sweeps=64;\n};\n\n// One-sided Jacobi.\
+    \ Stores singular vectors only for the selected numerical rank.\nclass JacobiSVD\
+    \ {\n    using R=long double;\n    using V=std::vector<R>;\n    std::size_t rows_,cols_;\n\
+    \    bool converged_=true;\n    V values_;\n    std::vector<V> left_,right_;\n\
+    \npublic:\n    JacobiSVD(std::size_t columns,const std::vector<V>& a,JacobiSVDOptions\
+    \ options={})\n        : rows_(a.size()),cols_(columns) {\n        if(!(options.rank_tolerance>=0\
+    \ && options.rank_tolerance<1) ||\n           !(options.orthogonality_tolerance>0\
+    \ && options.orthogonality_tolerance<1))\n            throw std::invalid_argument(\"\
+    invalid Jacobi SVD tolerances\");\n        const auto d=std::min(rows_,cols_),m=std::max(rows_,cols_);\n\
+    \        values_.resize(d,0);\n        R scale=0;\n        for(const auto& row:a)\
+    \ {\n            if(row.size()!=cols_) throw std::invalid_argument(\"ragged Jacobi\
     \ SVD matrix\");\n            for(auto x:row) {\n                if(!std::isfinite(x))\
     \ throw std::invalid_argument(\"nonfinite Jacobi SVD matrix\");\n            \
     \    scale=std::max(scale,std::abs(x));\n            }\n        }\n        if(!scale)\
@@ -75,10 +77,12 @@ data:
     \     projection/=values_[k];\n            for(std::size_t i=0;i<cols_;++i) x[i]=std::fma(projection,right_[k][i],x[i]);\n\
     \        }\n        for(auto v:x) if(!std::isfinite(v)) throw std::overflow_error(\"\
     SVD solution overflows\");\n        return x;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct JacobiSVDOptions\
-    \ {\n    long double rank_tolerance=1e-12L;\n    long double orthogonality_tolerance=64*std::numeric_limits<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/JacobiSVD.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/JacobiSVD.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct JacobiSVDOptions {\n    long\
+    \ double rank_tolerance=1e-12L;\n    long double orthogonality_tolerance=64*std::numeric_limits<long\
     \ double>::epsilon();\n    std::size_t max_sweeps=64;\n};\n\n// One-sided Jacobi.\
     \ Stores singular vectors only for the selected numerical rank.\nclass JacobiSVD\
     \ {\n    using R=long double;\n    using V=std::vector<R>;\n    std::size_t rows_,cols_;\n\
@@ -143,7 +147,7 @@ data:
   path: daily/linear-algebra/JacobiSVD.hpp
   requiredBy:
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/JacobiSVD.hpp
@@ -162,12 +166,12 @@ title: "Jacobi \u6CD5\u306B\u3088\u308B\u5B9F\u884C\u5217\u306E\u7279\u7570\u502
 
 有限な \(m\times n\) 実行列を扱う。特異値列は降順で \(\min(m,n)\) 個、ベクトル列は数値ランク \(r\) 個を返す。
 特異方向の切捨てには最大特異値に対する相対閾値を用いる。最小ノルム解は残った特異方向に対するもの。
-\(S\) は掃引回数。反復上限で直交化できないときは `converged()=false` となり、解照会は例外を返す。
+$S$ は最終確認用の掃引も含む回数。反復上限で直交化できないときは `converged()=false` となり、解照会は例外を返す。
 浮動小数点の近似。悪条件や閾値付近の厳密ランク判定は保証しない。
 
 ## 計算量
 
-構築 \(O(mn+Smn\min(m,n))\)、領域 \(O(mn+\min(m,n)^2)\)、照会 \(O((m+n)(r+1))\)。
+構築 \(O(mn+Smn\min(m,n))\)、領域 $O(mn)$、照会 \(O((m+n)(r+1))\)。列が0本なら各行の幅を確認するだけで、構築は $O(m)$ 時間・$O(1)$ 追加領域。行が0本なら構築は定数。
 
 ## 使用例
 

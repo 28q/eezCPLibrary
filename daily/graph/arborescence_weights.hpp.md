@@ -1,12 +1,12 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/maximal_minors.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u6700\u5927\u5C0F\u884C\u5217\u5F0F\u306E\u4E00\
       \u62EC\u8A08\u7B97"
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedEulerCircuitCount.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
       \u6570 (DirectedEulerCircuitCount)"
@@ -17,25 +17,25 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <stdexcept>\n#include <tuple>\n\
-    #include <utility>\n#include <vector>\n#line 2 \"daily/math/maximal_minors.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\n\nnamespace eez::daily\
-    \ {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A without column j).\n\
-    template<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
+    - https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/arborescence_weights.hpp
+  bundledCode: "#line 2 \"daily/graph/arborescence_weights.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html\n\
+    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
+    #line 2 \"daily/math/maximal_minors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#line 8 \"daily/math/maximal_minors.hpp\"\
+    \n\nnamespace eez::daily {\n// m x (m+1) over a field: entry j = (-1)^(m+j) det(A\
+    \ without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
     \ a) {\n    using std::size_t;\n    const size_t m = a.size();\n    for (const\
     \ auto& row : a)\n        if (row.size() != m + 1) throw std::invalid_argument(\"\
     expected m x (m+1)\");\n    std::vector<size_t> col(m + 1);\n    std::iota(col.begin(),\
@@ -62,9 +62,10 @@ data:
     \       if (u == v) continue;\n        if (u < n - 1) a[u][u] += w;\n        if\
     \ (v < n - 1) a[v][u] -= w;\n    }\n    if (!n) return {};\n    return signed_maximal_minors(std::move(a));\n\
     }\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n#include\
-    \ \"../math/maximal_minors.hpp\"\n\nnamespace eez::daily {\n// Sum of products\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/arborescence_weights.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/arborescence_weights.hpp.html\n\
+    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
+    #include \"../math/maximal_minors.hpp\"\n\nnamespace eez::daily {\n// Sum of products\
     \ of edge weights over spanning trees directed toward each root.\ntemplate<class\
     \ F>\nstd::vector<F> arborescence_weights(int n, const std::vector<std::tuple<int,\
     \ int, F>>& edges) {\n    if (n < 0) throw std::invalid_argument(\"negative vertex\
@@ -82,8 +83,8 @@ data:
   - daily/graph/DirectedEulerCircuitCount.hpp
   - tests/arborescence.cpp
   - tests/daily_capacity_and_euler.cpp
-  timestamp: '2026-12-15 22:15:55+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp

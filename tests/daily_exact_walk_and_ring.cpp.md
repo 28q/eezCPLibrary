@@ -11,7 +11,7 @@ data:
     path: daily/math/DescentSetPermutationCount.hpp
     title: "\u4E0B\u964D\u4F4D\u7F6E\u3092\u3061\u3087\u3046\u3069\u6307\u5B9A\u3057\
       \u305F\u9806\u5217\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -19,7 +19,7 @@ data:
     path: daily/math/IntervalWalkCount.hpp
     title: "\u4E0A\u4E0B\u9650\u3092\u8D8A\u3048\u306A\u3044\u6B69\u6570\u56FA\u5B9A\
       \u306E\u6B69\u9053\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -29,15 +29,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/RingKaratsuba.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace ring_karatsuba_detail\
-    \ {\ntemplate<class R>\nstd::vector<R> square_size(std::span<const R> a,std::span<const\
-    \ R> b,const R& zero) {\n    const auto n=a.size();\n    std::vector<R> out(2*n,zero);\n\
-    \    if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n            for(std::size_t\
-    \ j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n        return out;\n    }\n    const\
-    \ auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n    auto\
-    \ high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
+  bundledCode: "#line 2 \"daily/convolution/RingKaratsuba.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/RingKaratsuba.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    namespace ring_karatsuba_detail {\ntemplate<class R>\nstd::vector<R> square_size(std::span<const\
+    \ R> a,std::span<const R> b,const R& zero) {\n    const auto n=a.size();\n   \
+    \ std::vector<R> out(2*n,zero);\n    if(n<=32) {\n        for(std::size_t i=0;i<n;++i)\n\
+    \            for(std::size_t j=0;j<n;++j) out[i+j]=out[i+j]+a[i]*b[j];\n     \
+    \   return out;\n    }\n    const auto h=n/2;\n    auto low=square_size(a.first(h),b.first(h),zero);\n\
+    \    auto high=square_size(a.last(h),b.last(h),zero);\n    std::vector<R> x(h,zero),y(h,zero);\n\
     \    for(std::size_t i=0;i<h;++i) {\n        x[i]=a[i]+a[i+h];\n        y[i]=b[i]+b[i+h];\n\
     \    }\n    const auto mid=square_size<R>(x,y,zero);\n    for(std::size_t i=0;i<n;++i)\
     \ {\n        out[i]=out[i]+low[i];\n        out[h+i]=out[h+i]+(mid[i]-low[i]-high[i]);\n\
@@ -60,8 +60,9 @@ data:
     \                                   :ring_karatsuba_detail::square_size<R>(y,x,zero);\n\
     \        for(std::size_t j=0;j<len+shorter-1;++j) out[i+j]=out[i+j]+prod[j];\n\
     \        i+=len;\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line\
-    \ 5 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\n#include <cstdint>\n\
-    #include <optional>\n#line 10 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\
+    \ 2 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PowerOfTwoLinearSystem.hpp.html\n\
+    #line 6 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\n#include <cstdint>\n\
+    #include <optional>\n#line 11 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\
     \n\nnamespace eez::daily {\nstruct PowerOfTwoSolution {\n    struct Axis {\n \
     \       std::vector<std::uint64_t> direction;\n        unsigned order_log2;\n\
     \    };\n    std::vector<std::uint64_t> particular;\n    std::vector<Axis> kernel;\n\
@@ -99,12 +100,14 @@ data:
     \        if(s) {\n            for(auto& t:v[j]) t=(t<<(bits-s))&mask;\n      \
     \      result.kernel.push_back({std::move(v[j]),s});\n        }\n    }\n    for(auto\
     \ j=r;j<cols;++j) result.kernel.push_back({std::move(v[j]),bits});\n    return\
-    \ result;\n}\n}  // namespace eez::daily\n#line 3 \"daily/math/DescentSetPermutationCount.hpp\"\
-    \n#include <limits>\n#line 7 \"daily/math/DescentSetPermutationCount.hpp\"\n\n\
-    namespace eez::daily {\n// Descent i means permutation[i-1] > permutation[i],\
-    \ 1 <= i < n.\ntemplate<class T,class Choose>\nT descent_set_permutation_count(std::size_t\
-    \ n,std::span<const std::size_t> descents,Choose choose) {\n    if(!n && descents.empty())\
-    \ return T{1};\n    std::vector<std::size_t> ends{0};\n    for(const auto i:descents)\
+    \ result;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/DescentSetPermutationCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/DescentSetPermutationCount.hpp.html\n\
+    #line 4 \"daily/math/DescentSetPermutationCount.hpp\"\n#include <limits>\n#line\
+    \ 8 \"daily/math/DescentSetPermutationCount.hpp\"\n\nnamespace eez::daily {\n\
+    // Descent i means permutation[i-1] > permutation[i], 1 <= i < n.\ntemplate<class\
+    \ T,class Choose>\nT descent_set_permutation_count(std::size_t n,std::span<const\
+    \ std::size_t> descents,Choose choose) {\n    if(!n && descents.empty()) return\
+    \ T{1};\n    std::vector<std::size_t> ends{0};\n    for(const auto i:descents)\
     \ {\n        if(i<=ends.back() || i>=n) throw std::invalid_argument(\"invalid\
     \ descent set\");\n        ends.push_back(i);\n    }\n    ends.push_back(n);\n\
     \    std::vector<T> exact(ends.size(),T{0});\n    exact[0]=T{1};\n    for(std::size_t\
@@ -118,21 +121,23 @@ data:
     \ last=0;\n    return descent_set_permutation_count<T>(n,descents,[&](std::size_t\
     \ a,std::size_t b) {\n        while(last<a) {\n            ++last;\n         \
     \   for(auto j=last;j>0;--j) row[j]=row[j]+row[j-1];\n        }\n        return\
-    \ row[b];\n    });\n}\n}  // namespace eez::daily\n#line 5 \"daily/math/IntervalWalkCount.hpp\"\
-    \n\nnamespace eez::daily {\n// Number of +/-1 walks from a to b in [0,h]. choose\
-    \ receives only in-range arguments.\ntemplate<class T,class Choose>\nT interval_walk_count(std::int64_t\
-    \ n,std::int64_t h,std::int64_t a,std::int64_t b,Choose choose) {\n    constexpr\
-    \ auto limit=std::numeric_limits<std::int64_t>::max()/4;\n    if(n<0 || n>limit\
-    \ || h<0 || h>limit || a<0 || a>h || b<0 || b>h)\n        throw std::invalid_argument(\"\
-    invalid interval walk dimensions\");\n    if(h==0) return n==0?T{1}:T{0};\n  \
-    \  if(b-a>n || a-b>n || (n+b-a)%2!=0) return T{0};\n    const auto period=h+2;\n\
-    \    const auto sum=[&](std::int64_t u) {\n        T ans{0};\n        u%=period;\n\
-    \        if(u<0) u+=period;\n        for(;u<=n;u+=period) ans=ans+choose(n,u);\n\
-    \        return ans;\n    };\n    return sum((n+b-a)/2)-sum((n+b+a+2)/2);\n}\n\
-    }  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct\
-    \ Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \ row[b];\n    });\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/IntervalWalkCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/IntervalWalkCount.hpp.html\n\
+    #line 6 \"daily/math/IntervalWalkCount.hpp\"\n\nnamespace eez::daily {\n// Number\
+    \ of +/-1 walks from a to b in [0,h]. choose receives only in-range arguments.\n\
+    template<class T,class Choose>\nT interval_walk_count(std::int64_t n,std::int64_t\
+    \ h,std::int64_t a,std::int64_t b,Choose choose) {\n    constexpr auto limit=std::numeric_limits<std::int64_t>::max()/4;\n\
+    \    if(n<0 || n>limit || h<0 || h>limit || a<0 || a>h || b<0 || b>h)\n      \
+    \  throw std::invalid_argument(\"invalid interval walk dimensions\");\n    if(h==0)\
+    \ return n==0?T{1}:T{0};\n    if(b-a>n || a-b>n || (n+b-a)%2!=0) return T{0};\n\
+    \    const auto period=h+2;\n    const auto sum=[&](std::int64_t u) {\n      \
+    \  T ans{0};\n        u%=period;\n        if(u<0) u+=period;\n        for(;u<=n;u+=period)\
+    \ ans=ans+choose(n,u);\n        return ans;\n    };\n    return sum((n+b-a)/2)-sum((n+b+a+2)/2);\n\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
@@ -142,9 +147,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -320,7 +325,7 @@ data:
   isVerificationFile: false
   path: tests/daily_exact_walk_and_ring.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_exact_walk_and_ring.cpp

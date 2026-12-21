@@ -12,13 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/WeightedRegularSubsequence.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct WeightedRegularSubsequence {\n    std::int64_t weight;\n\
-    \    std::size_t final_state;\n    std::vector<std::size_t> positions;\n};\n\n\
-    // next(q,i) returns the state after keeping i, or nullopt to forbid keeping it.\n\
-    template<class Next>\nstd::optional<WeightedRegularSubsequence> maximum_weight_regular_subsequence(\n\
+  bundledCode: "#line 2 \"daily/string/WeightedRegularSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WeightedRegularSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct WeightedRegularSubsequence {\n    std::int64_t\
+    \ weight;\n    std::size_t final_state;\n    std::vector<std::size_t> positions;\n\
+    };\n\n// next(q,i) returns the state after keeping i, or nullopt to forbid keeping\
+    \ it.\ntemplate<class Next>\nstd::optional<WeightedRegularSubsequence> maximum_weight_regular_subsequence(\n\
     \    std::span<const std::int64_t> weights,std::size_t states,std::size_t start,\n\
     \    std::span<const std::size_t> accepting,Next&& next,bool reconstruct=true)\
     \ {\n    using I=std::int64_t;\n    using Z=std::size_t;\n    if (start>=states)\
@@ -137,7 +137,7 @@ data:
   isVerificationFile: false
   path: tests/daily_weighted_regular_subsequence.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_weighted_regular_subsequence.cpp

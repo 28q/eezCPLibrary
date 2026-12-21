@@ -38,43 +38,48 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/StaticBitVector.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector {\n    std::size_t\
-    \ n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t> prefix_;\n\
-    \n    static std::uint64_t mask(std::size_t n) {\n        return n == 64 ? ~std::uint64_t(0)\
-    \ : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n    explicit StaticBitVector(const\
-    \ std::vector<bool>& bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ %\
-    \ 64 != 0)), prefix_(words_.size() + 1) {\n        for (std::size_t i = 0; i <\
-    \ n_; ++i)\n            if (bits[i]) words_[i / 64] |= std::uint64_t(1) << (i\
-    \ % 64);\n        for (std::size_t i = 0; i < words_.size(); ++i)\n          \
-    \  prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n    }\n\n    std::size_t\
-    \ size() const { return n_; }\n    bool get(std::size_t i) const { assert(i <\
-    \ n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n    std::size_t rank(std::size_t\
-    \ r, bool bit = true) const {\n        assert(r <= n_);\n        auto ones = prefix_[r\
-    \ / 64];\n        if (r % 64) ones += std::popcount(words_[r / 64] & mask(r %\
-    \ 64));\n        return bit ? ones : r - ones;\n    }\n\n    std::size_t select(std::size_t\
-    \ k, bool bit = true) const {\n        if (k >= rank(n_, bit)) return n_;\n  \
-    \      auto before = [&](std::size_t b) {\n            const auto pos = b < words_.size()\
-    \ ? b * 64 : n_;\n            return bit ? prefix_[b] : pos - prefix_[b];\n  \
-    \      };\n        std::size_t lo = 0, hi = words_.size();\n        while (hi\
-    \ - lo > 1) {\n            const auto m = lo + (hi - lo) / 2;\n            if\
-    \ (before(m) <= k) lo = m; else hi = m;\n        }\n        auto w = bit ? words_[lo]\
-    \ : ~words_[lo] & mask(std::min<std::size_t>(64, n_ - lo * 64));\n        for\
-    \ (k -= before(lo); k; --k) w &= w - 1;\n        return lo * 64 + std::countr_zero(w);\n\
-    \    }\n\n    std::size_t next(std::size_t i, bool bit = true) const { return\
-    \ select(rank(i, bit), bit); }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cassert>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass StaticBitVector {\n    std::size_t n_;\n    std::vector<std::uint64_t>\
-    \ words_;\n    std::vector<std::size_t> prefix_;\n\n    static std::uint64_t mask(std::size_t\
-    \ n) {\n        return n == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) -\
-    \ 1;\n    }\n\npublic:\n    explicit StaticBitVector(const std::vector<bool>&\
-    \ bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size()\
-    \ + 1) {\n        for (std::size_t i = 0; i < n_; ++i)\n            if (bits[i])\
-    \ words_[i / 64] |= std::uint64_t(1) << (i % 64);\n        for (std::size_t i\
-    \ = 0; i < words_.size(); ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticBitVector.hpp
+  bundledCode: "#line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
+    \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
+    \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
+    \ == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n\
+    \    explicit StaticBitVector(const std::vector<bool>& bits)\n        : n_(bits.size()),\
+    \ words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size() + 1) {\n        for\
+    \ (std::size_t i = 0; i < n_; ++i)\n            if (bits[i]) words_[i / 64] |=\
+    \ std::uint64_t(1) << (i % 64);\n        for (std::size_t i = 0; i < words_.size();\
+    \ ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
+    \    }\n\n    std::size_t size() const { return n_; }\n    bool get(std::size_t\
+    \ i) const { assert(i < n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n  \
+    \  std::size_t rank(std::size_t r, bool bit = true) const {\n        assert(r\
+    \ <= n_);\n        auto ones = prefix_[r / 64];\n        if (r % 64) ones += std::popcount(words_[r\
+    \ / 64] & mask(r % 64));\n        return bit ? ones : r - ones;\n    }\n\n   \
+    \ std::size_t select(std::size_t k, bool bit = true) const {\n        if (k >=\
+    \ rank(n_, bit)) return n_;\n        auto before = [&](std::size_t b) {\n    \
+    \        const auto pos = b < words_.size() ? b * 64 : n_;\n            return\
+    \ bit ? prefix_[b] : pos - prefix_[b];\n        };\n        std::size_t lo = 0,\
+    \ hi = words_.size();\n        while (hi - lo > 1) {\n            const auto m\
+    \ = lo + (hi - lo) / 2;\n            if (before(m) <= k) lo = m; else hi = m;\n\
+    \        }\n        auto w = bit ? words_[lo] : ~words_[lo] & mask(std::min<std::size_t>(64,\
+    \ n_ - lo * 64));\n        for (k -= before(lo); k; --k) w &= w - 1;\n       \
+    \ return lo * 64 + std::countr_zero(w);\n    }\n\n    std::size_t next(std::size_t\
+    \ i, bool bit = true) const { return select(rank(i, bit), bit); }\n};\n\n} //\
+    \ namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticBitVector.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
+    \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
+    \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
+    \ == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n\
+    \    explicit StaticBitVector(const std::vector<bool>& bits)\n        : n_(bits.size()),\
+    \ words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size() + 1) {\n        for\
+    \ (std::size_t i = 0; i < n_; ++i)\n            if (bits[i]) words_[i / 64] |=\
+    \ std::uint64_t(1) << (i % 64);\n        for (std::size_t i = 0; i < words_.size();\
+    \ ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
     \    }\n\n    std::size_t size() const { return n_; }\n    bool get(std::size_t\
     \ i) const { assert(i < n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n  \
     \  std::size_t rank(std::size_t r, bool bit = true) const {\n        assert(r\
@@ -104,7 +109,7 @@ data:
   - tests/daily_static_range_distinct_value_index.cpp
   - tests/daily_rollback_queues_and_rank.cpp
   - tests/daily_text_indices.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/StaticBitVector.hpp

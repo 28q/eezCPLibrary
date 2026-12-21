@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/CartesianTreeMatching.hpp\"\n#include <cstddef>\n\
-    #include <deque>\n#include <functional>\n#include <limits>\n#include <stdexcept>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Stable Cartesian trees use the leftmost minimum on ties.\ntemplate<class\
-    \ Token,class Compare=std::less<>>\nclass CartesianTreeMatcher {\npublic:\n  \
-    \  template<class Pattern>\n    explicit CartesianTreeMatcher(const Pattern& pattern,Compare\
-    \ compare={})\n        : cmp_(std::move(compare)),distance_(pattern.size()),failure_(pattern.size())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/CartesianTreeMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/CartesianTreeMatching.hpp
+  bundledCode: "#line 2 \"daily/string/CartesianTreeMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/CartesianTreeMatching.hpp.html\n\
+    #include <cstddef>\n#include <deque>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Stable Cartesian trees use the leftmost minimum\
+    \ on ties.\ntemplate<class Token,class Compare=std::less<>>\nclass CartesianTreeMatcher\
+    \ {\npublic:\n    template<class Pattern>\n    explicit CartesianTreeMatcher(const\
+    \ Pattern& pattern,Compare compare={})\n        : cmp_(std::move(compare)),distance_(pattern.size()),failure_(pattern.size())\
     \ {\n        std::vector<Id> stack;\n        for (Id i=0;i<distance_.size();++i)\
     \ {\n            while (!stack.empty() && cmp_(pattern[i],pattern[stack.back()]))\
     \ stack.pop_back();\n            if (!stack.empty()) distance_[i]=i-stack.back();\n\
@@ -48,12 +50,14 @@ data:
     \    const std::size_t n=text.size();\n    for (std::size_t i=0;i<n;++i)\n   \
     \     if (matcher.push(text[i])) out.push_back(i+1-matcher.pattern_size());\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <deque>\n#include <functional>\n\
-    #include <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Stable Cartesian trees use the\
-    \ leftmost minimum on ties.\ntemplate<class Token,class Compare=std::less<>>\n\
-    class CartesianTreeMatcher {\npublic:\n    template<class Pattern>\n    explicit\
-    \ CartesianTreeMatcher(const Pattern& pattern,Compare compare={})\n        : cmp_(std::move(compare)),distance_(pattern.size()),failure_(pattern.size())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/CartesianTreeMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/CartesianTreeMatching.hpp.html\n\
+    #include <cstddef>\n#include <deque>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Stable Cartesian trees use the leftmost minimum\
+    \ on ties.\ntemplate<class Token,class Compare=std::less<>>\nclass CartesianTreeMatcher\
+    \ {\npublic:\n    template<class Pattern>\n    explicit CartesianTreeMatcher(const\
+    \ Pattern& pattern,Compare compare={})\n        : cmp_(std::move(compare)),distance_(pattern.size()),failure_(pattern.size())\
     \ {\n        std::vector<Id> stack;\n        for (Id i=0;i<distance_.size();++i)\
     \ {\n            while (!stack.empty() && cmp_(pattern[i],pattern[stack.back()]))\
     \ stack.pop_back();\n            if (!stack.empty()) distance_[i]=i-stack.back();\n\
@@ -89,7 +93,7 @@ data:
   path: daily/string/CartesianTreeMatching.hpp
   requiredBy:
   - tests/daily_cartesian_tree_matching.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/CartesianTreeMatching.hpp

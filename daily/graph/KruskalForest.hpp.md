@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
   - icon: ':warning:'
@@ -22,27 +22,30 @@ data:
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/KruskalForest.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#line 6 \"daily/data-structure/UnionFind.hpp\"\n#include\
-    \ <utility>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
-    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KruskalForest.hpp
+  bundledCode: "#line 2 \"daily/graph/KruskalForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 7 \"daily/data-structure/UnionFind.hpp\"\n#include <utility>\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
+    \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
     \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
     \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
     \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
@@ -62,7 +65,7 @@ data:
     private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
     \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -79,25 +82,27 @@ data:
     \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
     \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
     \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n#include \"../data-structure/UnionFind.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct KruskalEdge { int u, v; std::int64_t weight; };\nstruct KruskalForest\
-    \ { int components; std::vector<int> edge_ids; };\n\n// Equal-weight edges are\
-    \ considered in input order. Sum only if needed, in\n// a type appropriate for\
-    \ the caller's constraints.\ntemplate<class Compare = std::less<>>\nKruskalForest\
-    \ kruskal_forest(int n, std::span<const KruskalEdge> edges, Compare before = {})\
-    \ {\n    if (n < 0) throw std::invalid_argument(\"negative graph size\");\n  \
-    \  if (edges.size() > std::size_t(std::numeric_limits<int>::max()))\n        throw\
-    \ std::length_error(\"too many graph edges\");\n    for (const auto& e : edges)\n\
-    \        if (e.u < 0 || e.v < 0 || e.u >= n || e.v >= n) throw std::out_of_range(\"\
-    graph endpoint\");\n    std::vector<int> ids(edges.size());\n    std::iota(ids.begin(),\
-    \ ids.end(), 0);\n    std::sort(ids.begin(), ids.end(), [&](int a, int b) {\n\
-    \        if (before(edges[a].weight, edges[b].weight)) return true;\n        if\
-    \ (before(edges[b].weight, edges[a].weight)) return false;\n        return a <\
-    \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
-    \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
-    \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KruskalForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n#include\
+    \ <algorithm>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    #include \"../data-structure/UnionFind.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ KruskalEdge { int u, v; std::int64_t weight; };\nstruct KruskalForest { int\
+    \ components; std::vector<int> edge_ids; };\n\n// Equal-weight edges are considered\
+    \ in input order. Sum only if needed, in\n// a type appropriate for the caller's\
+    \ constraints.\ntemplate<class Compare = std::less<>>\nKruskalForest kruskal_forest(int\
+    \ n, std::span<const KruskalEdge> edges, Compare before = {}) {\n    if (n < 0)\
+    \ throw std::invalid_argument(\"negative graph size\");\n    if (edges.size()\
+    \ > std::size_t(std::numeric_limits<int>::max()))\n        throw std::length_error(\"\
+    too many graph edges\");\n    for (const auto& e : edges)\n        if (e.u < 0\
+    \ || e.v < 0 || e.u >= n || e.v >= n) throw std::out_of_range(\"graph endpoint\"\
+    );\n    std::vector<int> ids(edges.size());\n    std::iota(ids.begin(), ids.end(),\
+    \ 0);\n    std::sort(ids.begin(), ids.end(), [&](int a, int b) {\n        if (before(edges[a].weight,\
+    \ edges[b].weight)) return true;\n        if (before(edges[b].weight, edges[a].weight))\
+    \ return false;\n        return a < b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest\
+    \ ans{n, {}};\n    for (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n\
+    \        ans.edge_ids.push_back(i); --ans.components;\n    }\n    return ans;\n\
+    }\n\n} // namespace eez::daily\n"
   dependsOn:
   - daily/data-structure/UnionFind.hpp
   isVerificationFile: false
@@ -108,8 +113,8 @@ data:
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp

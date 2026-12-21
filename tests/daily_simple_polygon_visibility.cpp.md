@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ArgumentSort.hpp
     title: "\u6574\u6570\u70B9\u306E\u504F\u89D2\u30BD\u30FC\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -25,22 +25,24 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/ArgumentSort.hpp\"\n\
-    #include <algorithm>\n#line 4 \"daily/geometry/ArgumentSort.hpp\"\n#include <vector>\n\
+  bundledCode: "#line 2 \"daily/geometry/SimplePolygonVisibility.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygonVisibility.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/geometry/ArgumentSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ArgumentSort.hpp.html\n\
+    #include <algorithm>\n#line 5 \"daily/geometry/ArgumentSort.hpp\"\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Integer x,y in [-2e9,2e9]. Angle in (-pi,pi], and\
     \ the origin has angle zero.\nstruct ArgumentLess {\n    template<class Point>\n\
     \    constexpr bool operator()(const Point& a, const Point& b) const {\n     \
@@ -50,29 +52,31 @@ data:
     \ x < y;\n        return std::int64_t(a.x) * std::int64_t(b.y) > std::int64_t(a.y)\
     \ * std::int64_t(b.x);\n    }\n};\n\ntemplate<class Point>\nvoid sort_by_argument(std::vector<Point>&\
     \ p) {\n    std::stable_sort(p.begin(), p.end(), ArgumentLess{});\n}\n\n} // namespace\
-    \ eez::daily\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n\
-    #line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n//\
-    \ Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
-    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
-    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
-    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
-    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
-    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
-    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
-    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
-    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
-    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
-    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
-    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
-    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ eez::daily\n#line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 5 \"daily/geometry/SimplePolygon.hpp\"\
-    \n#include <limits>\n#include <span>\n#line 8 \"daily/geometry/SimplePolygon.hpp\"\
+    #line 4 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 6 \"daily/geometry/SimplePolygon.hpp\"\
+    \n#include <limits>\n#include <span>\n#line 9 \"daily/geometry/SimplePolygon.hpp\"\
     \n#include <utility>\n\nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
     \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
     \ ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b\
@@ -87,8 +91,8 @@ data:
     \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
     \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
     \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 8 \"daily/geometry/SimplePolygonVisibility.hpp\"\
-    \n#include <numeric>\n#include <optional>\n#include <set>\n#line 15 \"daily/geometry/SimplePolygonVisibility.hpp\"\
+    }\n\n} // namespace eez::daily\n#line 9 \"daily/geometry/SimplePolygonVisibility.hpp\"\
+    \n#include <numeric>\n#include <optional>\n#include <set>\n#line 16 \"daily/geometry/SimplePolygonVisibility.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct VisibilityRayHit {\n    IntPoint direction;\n\
     \    std::int64_t numerator,denominator;\n    std::size_t edge;\n};\nstruct SimplePolygonVisibility\
     \ {\n    IntPoint origin;\n    std::vector<VisibilityRayHit> boundary;\n\n   \
@@ -260,7 +264,7 @@ data:
   isVerificationFile: false
   path: tests/daily_simple_polygon_visibility.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_simple_polygon_visibility.cpp

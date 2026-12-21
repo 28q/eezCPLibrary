@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/BoundedRationalNeighbors.hpp
     title: "\u5206\u5B50\u30FB\u5206\u6BCD\u306E\u72EC\u7ACB\u4E0A\u9650\u306E\u3082\
       \u3068\u3067\u6709\u7406\u6570\u3092\u631F\u3080 (BoundedRationalNeighbors)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/rational_approximation
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/rational_approximation
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/rational_approximation\"\n\
-    #line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/math/BoundedRationalNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BoundedRationalNeighbors.hpp.html\n\
     \n#include <algorithm>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace\
     \ eez::daily {\n\nstruct RationalFraction {\n    std::uint64_t numerator,denominator;\n\
     \    friend bool operator==(RationalFraction,RationalFraction)=default;\n};\n\
@@ -59,8 +59,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:31:51+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-rational-approximation.test.cpp
 layout: document

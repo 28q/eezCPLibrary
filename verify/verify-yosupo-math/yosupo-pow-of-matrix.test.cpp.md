@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/CyclicBlocks.hpp
     title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068\
       \u7D2F\u4E57"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/pow_of_matrix
@@ -20,16 +20,16 @@ data:
     - https://judge.yosupo.jp/problem/pow_of_matrix
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/pow_of_matrix\"\n#line 2 \"\
-    fast/linear-algebra/CyclicBlocks.hpp\"\n#include <algorithm>\n#include <climits>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// Deterministic decomposition over an exact field. No\
-    \ factorization and\n// no assumption that the matrix is cyclic or that the field\
-    \ is large.\ntemplate<class F>\nclass CyclicBlocks {\npublic:\n    using Vector\
-    \ = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\nprivate:\n   \
-    \ int n_ = 0;\n    Matrix s_, inv_, blocks_;\n    Vector minimum_{F(1)};\n\n \
-    \   static Vector zero(int n) { return Vector(n,F(0)); }\n    static Matrix zeros(int\
-    \ n,int m) { return Matrix(n,zero(m)); }\n    static Matrix identity(int n) {\n\
-    \        Matrix a = zeros(n,n);\n        for (int i=0; i<n; ++i) a[i][i]=F(1);\n\
+    fast/linear-algebra/CyclicBlocks.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Deterministic\
+    \ decomposition over an exact field. No factorization and\n// no assumption that\
+    \ the matrix is cyclic or that the field is large.\ntemplate<class F>\nclass CyclicBlocks\
+    \ {\npublic:\n    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
+    \nprivate:\n    int n_ = 0;\n    Matrix s_, inv_, blocks_;\n    Vector minimum_{F(1)};\n\
+    \n    static Vector zero(int n) { return Vector(n,F(0)); }\n    static Matrix\
+    \ zeros(int n,int m) { return Matrix(n,zero(m)); }\n    static Matrix identity(int\
+    \ n) {\n        Matrix a = zeros(n,n);\n        for (int i=0; i<n; ++i) a[i][i]=F(1);\n\
     \        return a;\n    }\n    static void axpy(Vector& v, const Vector& a, F\
     \ c) {\n        if (c == F(0)) return;\n        for (std::size_t i=0; i<a.size();\
     \ ++i) v[i]=v[i]+c*a[i];\n    }\n    static Vector times(const Matrix& a, const\
@@ -152,7 +152,7 @@ data:
     \             F last=x.back();\n                for (int i=d-1;i>0;--i) x[i]=x[i-1]-last*f[i];\n\
     \                x[0]=F(0)-last*f[0];\n            }\n            pos+=d;\n  \
     \      }\n        return product(s_,a);\n    }\n};\n} // namespace eez::fast\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
     #include <cstddef>\n#line 8 \"daily/convolution/ntt998.hpp\"\n#include <span>\n\
     #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
@@ -227,8 +227,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:11:32+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-pow-of-matrix.test.cpp
 layout: document

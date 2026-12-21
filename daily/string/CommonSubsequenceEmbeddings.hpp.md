@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/CommonSubsequenceEmbeddings.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/CommonSubsequenceEmbeddings.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/CommonSubsequenceEmbeddings.hpp
+  bundledCode: "#line 2 \"daily/string/CommonSubsequenceEmbeddings.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/CommonSubsequenceEmbeddings.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T>\nstruct CommonSubsequenceEmbeddingFold {\n    T total;                  \
     \     // Includes the empty embedding pair.\n    std::vector<T> ending_at;   \
@@ -37,14 +39,16 @@ data:
     \ x >= mod - y ? x - (mod - y) : x + y; },\n        [&](U prefix, std::size_t\
     \ i, std::size_t j) { return eq(a[i], b[j]) ? prefix : U(0); });\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nstruct CommonSubsequenceEmbeddingFold {\n    T total;\
-    \                       // Includes the empty embedding pair.\n    std::vector<T>\
-    \ ending_at;      // Nonempty pairs by their last index in the right sequence.\n\
-    };\n\n// add is a commutative monoid with identity zero; each extend(_,i,j) is\
-    \ additive\n// and preserves zero. empty is the contribution of the empty embedding\
-    \ pair.\ntemplate<class T, class Add, class Extend>\nCommonSubsequenceEmbeddingFold<T>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/CommonSubsequenceEmbeddings.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/CommonSubsequenceEmbeddings.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstruct CommonSubsequenceEmbeddingFold {\n    T total;                  \
+    \     // Includes the empty embedding pair.\n    std::vector<T> ending_at;   \
+    \   // Nonempty pairs by their last index in the right sequence.\n};\n\n// add\
+    \ is a commutative monoid with identity zero; each extend(_,i,j) is additive\n\
+    // and preserves zero. empty is the contribution of the empty embedding pair.\n\
+    template<class T, class Add, class Extend>\nCommonSubsequenceEmbeddingFold<T>\n\
     fold_common_subsequence_embeddings(std::size_t n, std::size_t m, T zero, T empty,\n\
     \                                   Add add, Extend extend) {\n    std::vector<T>\
     \ ending(m, zero);\n    if (m != 0) for (std::size_t i = 0; i < n; ++i) {\n  \
@@ -67,7 +71,7 @@ data:
   path: daily/string/CommonSubsequenceEmbeddings.hpp
   requiredBy:
   - tests/daily_common_subsequence_embeddings.cpp
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/CommonSubsequenceEmbeddings.hpp
@@ -105,7 +109,7 @@ int main() {
 左列を一行ずつ走査する。右列の各位置について、前の行までにその位置で終わる組を集計しておく。
 現在の行では、それより左で終わる組と空の組だけに末尾を足せる。
 
-長さ $N,M$ に対して時間 $O(NM+M+1)$、領域 $O(M+1)$。一致判定や加算・拡張の1回の費用は一定とする。
+両列が非空なら時間 $O(NM)$、領域 $O(M)$。左列だけが空なら右列の初期化・集計に $O(M)$ 時間、右列が空なら定数時間・領域。一致判定や加算・拡張の1回の費用は一定とする。
 
 ## 検証問題
 

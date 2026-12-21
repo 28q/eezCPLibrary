@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/geometry/ActiveHull.hpp
     title: "\u767B\u9332\u70B9\u306E\u52D5\u7684\u51F8\u5305\u3068\u51F8\u5C64\u5206\
       \u89E3"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/convex_layers
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/convex_layers
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/convex_layers\"\n#line 2 \"\
-    fast/geometry/ActiveHull.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    fast/geometry/ActiveHull.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <numeric>\n\
     #include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Pre-register points, then toggle\
@@ -126,8 +126,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:21:15+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
 layout: document

@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/GlobMatcher.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/GlobMatcher.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/GlobMatcher.hpp
+  bundledCode: "#line 2 \"daily/string/GlobMatcher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/GlobMatcher.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass GlobMatcher {\n    using U = std::uint64_t;\n    std::vector<U> star_,\
@@ -53,7 +54,8 @@ data:
     \ result;\n        scan(text, [&](std::size_t i, bool matched) { if (matched)\
     \ result.push_back(i); });\n        return result;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/GlobMatcher.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/GlobMatcher.hpp.html\n#include\
     \ <array>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include\
     \ <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass GlobMatcher {\n    using U = std::uint64_t;\n    std::vector<U> star_,\
@@ -99,7 +101,7 @@ data:
   path: daily/string/GlobMatcher.hpp
   requiredBy:
   - tests/daily_text_edits_and_ladders.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/GlobMatcher.hpp
@@ -134,5 +136,5 @@ int main() {
 ## 計算量
 
 元のパターン長 $M$、隣接スターをまとめたトークン数 $P$、リテラルの種類数 $D$、
-$W=\lfloor P/64\rfloor+1$ とする。構築時間 $O(M+(D+1)W+256)$、格納空間 $O((D+1)W+256)$ ワード。
+$W=\lfloor P/64\rfloor+1$ とする。構築時間 $O(M+(D+1)W)$、格納空間 $O((D+1)W)$ ワード。
 非空の照会では長さ $N$ に対して時間 $O(NW)$、空の照会では準備だけで $O(W)$、出力を除く追加空間 $O(W)$。

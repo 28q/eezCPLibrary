@@ -11,27 +11,28 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/LongestCommonSubsequence.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <functional>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nnamespace lcs_detail {\nusing Indices = std::vector<std::pair<std::size_t,std::size_t>>;\n\
-    // Prefix lengths against the shorter sequence; backward scans compute suffixes.\n\
-    template<class Match>\nstd::vector<std::size_t> row(std::size_t l, std::size_t\
-    \ r, std::size_t p, std::size_t q,\n                             bool backward,\
-    \ Match& match) {\n    std::vector<std::size_t> d(q-p+1);\n    for (std::size_t\
-    \ i=0; i<r-l; ++i) {\n        std::size_t diag=0;\n        for (std::size_t j=0;\
-    \ j<q-p; ++j) {\n            auto old=d[j+1];\n            d[j+1] = match(backward?r-1-i:l+i,\
-    \ backward?q-1-j:p+j) ? diag+1 : std::max(d[j],old);\n            diag=old;\n\
-    \        }\n    }\n    return d;\n}\ntemplate<class Match>\nIndices witness(std::size_t\
-    \ n, std::size_t m, Match match, bool swap_axes) {\n    Indices out;\n    auto\
-    \ add=[&](auto i, auto j){ if (swap_axes) out.emplace_back(j,i); else out.emplace_back(i,j);\
-    \ };\n    auto rec=[&](auto&& self, std::size_t l, std::size_t r, std::size_t\
-    \ p, std::size_t q)->void {\n        if (l==r || p==q) return;\n        if (r-l==1)\
-    \ { for (auto j=p;j<q;++j) if (match(l,j)) { add(l,j); break; } return; }\n  \
-    \      if (q-p==1) { for (auto i=l;i<r;++i) if (match(i,p)) { add(i,p); break;\
-    \ } return; }\n        const auto mid=l+(r-l)/2;\n        std::size_t split=0;\n\
-    \        {\n            auto left=row(l,mid,p,q,false,match), right=row(mid,r,p,q,true,match);\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/LongestCommonSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestCommonSubsequence.hpp
+  bundledCode: "#line 2 \"daily/algorithm/LongestCommonSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestCommonSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nnamespace lcs_detail {\nusing Indices\
+    \ = std::vector<std::pair<std::size_t,std::size_t>>;\n// Prefix lengths against\
+    \ the shorter sequence; backward scans compute suffixes.\ntemplate<class Match>\n\
+    std::vector<std::size_t> row(std::size_t l, std::size_t r, std::size_t p, std::size_t\
+    \ q,\n                             bool backward, Match& match) {\n    std::vector<std::size_t>\
+    \ d(q-p+1);\n    for (std::size_t i=0; i<r-l; ++i) {\n        std::size_t diag=0;\n\
+    \        for (std::size_t j=0; j<q-p; ++j) {\n            auto old=d[j+1];\n \
+    \           d[j+1] = match(backward?r-1-i:l+i, backward?q-1-j:p+j) ? diag+1 :\
+    \ std::max(d[j],old);\n            diag=old;\n        }\n    }\n    return d;\n\
+    }\ntemplate<class Match>\nIndices witness(std::size_t n, std::size_t m, Match\
+    \ match, bool swap_axes) {\n    Indices out;\n    auto add=[&](auto i, auto j){\
+    \ if (swap_axes) out.emplace_back(j,i); else out.emplace_back(i,j); };\n    auto\
+    \ rec=[&](auto&& self, std::size_t l, std::size_t r, std::size_t p, std::size_t\
+    \ q)->void {\n        if (l==r || p==q) return;\n        if (r-l==1) { for (auto\
+    \ j=p;j<q;++j) if (match(l,j)) { add(l,j); break; } return; }\n        if (q-p==1)\
+    \ { for (auto i=l;i<r;++i) if (match(i,p)) { add(i,p); break; } return; }\n  \
+    \      const auto mid=l+(r-l)/2;\n        std::size_t split=0;\n        {\n  \
+    \          auto left=row(l,mid,p,q,false,match), right=row(mid,r,p,q,true,match);\n\
     \            for (std::size_t j=1;j<=q-p;++j)\n                if (left[j]+right[q-p-j]\
     \ > left[split]+right[q-p-split]) split=j;\n        }\n        self(self,l,mid,p,p+split);\
     \ self(self,mid,r,p+split,q);\n    };\n    rec(rec,0,n,0,m);\n    return out;\n\
@@ -45,8 +46,9 @@ data:
     \ m=b.size();\n    bool swap_axes=n<m;\n    auto match=[&](auto i,auto j){return\
     \ swap_axes ? eq(a[j],b[i]) : eq(a[i],b[j]);};\n    return lcs_detail::witness(std::max(n,m),std::min(n,m),match,swap_axes);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestCommonSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestCommonSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nnamespace lcs_detail {\nusing Indices\
     \ = std::vector<std::pair<std::size_t,std::size_t>>;\n// Prefix lengths against\
     \ the shorter sequence; backward scans compute suffixes.\ntemplate<class Match>\n\
@@ -83,7 +85,7 @@ data:
   path: daily/algorithm/LongestCommonSubsequence.hpp
   requiredBy:
   - tests/daily_sequence.cpp
-  timestamp: '2026-12-18 18:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/LongestCommonSubsequence.hpp

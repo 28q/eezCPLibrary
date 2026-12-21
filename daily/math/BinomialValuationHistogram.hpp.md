@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BinomialValuationHistogram.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BinomialValuationHistogram.hpp
+  bundledCode: "#line 2 \"daily/math/BinomialValuationHistogram.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BinomialValuationHistogram.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline\
@@ -66,8 +69,8 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 6 \"daily/math/BinomialValuationHistogram.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/math/BinomialValuationHistogram.hpp\"\n\n\
+    \    return result;\n}\n} // namespace eez::daily\n#line 7 \"daily/math/BinomialValuationHistogram.hpp\"\
+    \n#include <limits>\n#line 10 \"daily/math/BinomialValuationHistogram.hpp\"\n\n\
     namespace eez::daily {\n\nstruct BinomialValuationCount {\n    std::uint64_t value=0;\n\
     \    bool two_to_64=false;\n};\n\n// Entry e counts k in [0,n] for which v_p(C(n,k))=e.\n\
     inline std::vector<BinomialValuationCount> binomial_valuation_histogram(std::uint64_t\
@@ -87,16 +90,18 @@ data:
     \ out;\n    out.reserve(dp.size());\n    for(const auto& a:dp) out.push_back(a[0]);\n\
     \    while(out.size()>1 && !out.back().two_to_64 && !out.back().value) out.pop_back();\n\
     \    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"Factor64.hpp\"\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct BinomialValuationCount {\n    std::uint64_t\
-    \ value=0;\n    bool two_to_64=false;\n};\n\n// Entry e counts k in [0,n] for\
-    \ which v_p(C(n,k))=e.\ninline std::vector<BinomialValuationCount> binomial_valuation_histogram(std::uint64_t\
-    \ n,\n                                                                       std::uint64_t\
-    \ p) {\n    using U=std::uint64_t;\n    using C=BinomialValuationCount;\n    constexpr\
-    \ auto max=std::numeric_limits<U>::max();\n    if(!is_prime_64(p)) throw std::invalid_argument(\"\
-    Kummer base must be prime\");\n    const auto plus=[](C a,C b) {\n        if(a.two_to_64\
-    \ || b.two_to_64 || a.value>max-b.value) return C{0,true};\n        return C{a.value+b.value,false};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BinomialValuationHistogram.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BinomialValuationHistogram.hpp.html\n\
+    #include \"Factor64.hpp\"\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BinomialValuationCount {\n    std::uint64_t value=0;\n    bool two_to_64=false;\n\
+    };\n\n// Entry e counts k in [0,n] for which v_p(C(n,k))=e.\ninline std::vector<BinomialValuationCount>\
+    \ binomial_valuation_histogram(std::uint64_t n,\n                            \
+    \                                           std::uint64_t p) {\n    using U=std::uint64_t;\n\
+    \    using C=BinomialValuationCount;\n    constexpr auto max=std::numeric_limits<U>::max();\n\
+    \    if(!is_prime_64(p)) throw std::invalid_argument(\"Kummer base must be prime\"\
+    );\n    const auto plus=[](C a,C b) {\n        if(a.two_to_64 || b.two_to_64 ||\
+    \ a.value>max-b.value) return C{0,true};\n        return C{a.value+b.value,false};\n\
     \    };\n    const auto times=[](C a,U b) {\n        if(!b) return C{};\n    \
     \    if(a.two_to_64 || a.value>max/b) return C{0,true};\n        return C{a.value*b,false};\n\
     \    };\n    std::vector<std::array<C,2>> dp(1);\n    dp[0][0]={1,false};\n  \
@@ -114,7 +119,7 @@ data:
   path: daily/math/BinomialValuationHistogram.hpp
   requiredBy:
   - tests/daily_rank_carry_and_convex.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/BinomialValuationHistogram.hpp

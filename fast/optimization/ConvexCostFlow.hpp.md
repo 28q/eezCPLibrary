@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/DifferenceProgram.hpp
     title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
       \u5206\u5236\u7D04\u6700\u9069\u5316"
@@ -13,28 +13,29 @@ data:
     path: tests/difference_program.cpp
     title: tests/difference_program.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
     title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::convex_flow {\n\
-    struct Arc {\n    int from, to;\n    long long lower, upper;\n};\nstruct Solution\
-    \ {\n    __int128_t cost;\n    std::vector<long long> flow;\n};\n\nnamespace detail\
-    \ {\nusing Wide = __int128_t;\n\n// Optimize on the fiber of flows with the same\
-    \ divergence as x.\n// Each directed residual half-edge stores the cost for one\
-    \ block, not per unit.\ntemplate<class F>\nvoid optimize(int n, const std::vector<Arc>&\
-    \ edges, std::vector<long long>& x, F cost) {\n    const int m = int(edges.size());\n\
-    \    constexpr Wide inf = Wide(1) << 124;\n    long long width = 0;\n    std::vector<std::vector<int>>\
-    \ adj(n);\n    for (int i = 0; i < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/ConvexCostFlow.hpp
+  bundledCode: "#line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::convex_flow {\nstruct Arc {\n    int from, to;\n    long\
+    \ long lower, upper;\n};\nstruct Solution {\n    __int128_t cost;\n    std::vector<long\
+    \ long> flow;\n};\n\nnamespace detail {\nusing Wide = __int128_t;\n\n// Optimize\
+    \ on the fiber of flows with the same divergence as x.\n// Each directed residual\
+    \ half-edge stores the cost for one block, not per unit.\ntemplate<class F>\n\
+    void optimize(int n, const std::vector<Arc>& edges, std::vector<long long>& x,\
+    \ F cost) {\n    const int m = int(edges.size());\n    constexpr Wide inf = Wide(1)\
+    \ << 124;\n    long long width = 0;\n    std::vector<std::vector<int>> adj(n);\n\
+    \    for (int i = 0; i < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n\
     \        if (l == h) continue;\n        width = std::max(width,h-l);\n       \
     \ adj[u].push_back(2*i);\n        adj[v].push_back(2*i+1);\n    }\n    std::vector<Wide>\
     \ price(n), dist(n,inf), marginal(2*m);\n    std::vector<int> pred(n), excess(n),\
@@ -105,10 +106,11 @@ data:
     \ return std::nullopt;\n        x.resize(m);\n    }\n    detail::optimize(n,edges,x,std::ref(cost));\n\
     \    Wide answer = 0;\n    for (int i = 0; i < m; ++i) answer += cost(i,x[i]);\n\
     \    return Solution{answer,std::move(x)};\n}\n} // namespace eez::fast::convex_flow\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n#include\
-    \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/ConvexCostFlow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::convex_flow {\nstruct Arc {\n    int from, to;\n    long\
     \ long lower, upper;\n};\nstruct Solution {\n    __int128_t cost;\n    std::vector<long\
     \ long> flow;\n};\n\nnamespace detail {\nusing Wide = __int128_t;\n\n// Optimize\
@@ -195,8 +197,8 @@ data:
   - fast/optimization/DifferenceProgram.hpp
   - tests/difference_program.cpp
   - tests/convex_cost_flow.cpp
-  timestamp: '2026-12-16 00:11:59+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 documentation_of: fast/optimization/ConvexCostFlow.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -10,37 +10,38 @@ data:
     path: tests/smawk_convex_farthest.cpp
     title: tests/smawk_convex_farthest.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/Smawk.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// better(row, candidate, incumbent) is strict; equal\
-    \ columns favor the earliest.\n// For i<j and a<b, better(i,b,a) must imply better(j,b,a).\n\
-    template<class Better>\nstd::vector<std::size_t> smawk(std::size_t rows, std::size_t\
-    \ cols, Better better) {\n    using Size = std::size_t;\n    using List = std::vector<Size>;\n\
-    \    if (!rows) return {};\n    if (!cols) throw std::invalid_argument(\"SMAWK\
-    \ needs a column for every row\");\n    List ans(rows), row_ids(rows), col_ids(cols);\n\
-    \    std::iota(row_ids.begin(), row_ids.end(), Size(0));\n    std::iota(col_ids.begin(),\
-    \ col_ids.end(), Size(0));\n    const auto solve = [&](const auto& self, const\
-    \ List& rr, const List& cc) -> void {\n        if (rr.empty()) return;\n     \
-    \   List keep, odd;\n        keep.reserve(std::min(rr.size(), cc.size()));\n \
-    \       for (Size c : cc) {\n            while (!keep.empty() && better(rr[keep.size()\
-    \ - 1], c, keep.back())) keep.pop_back();\n            if (keep.size() < rr.size())\
-    \ keep.push_back(c);\n        }\n        odd.reserve(rr.size() / 2);\n       \
-    \ for (Size i = 1; i < rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self,\
-    \ odd, keep);\n        Size l = 0;\n        for (Size i = 0; i < rr.size(); i\
-    \ += 2) {\n            Size r = keep.size() - 1;\n            if (i + 1 < rr.size())\
-    \ {\n                r = l;\n                while (r < keep.size() && keep[r]\
-    \ != ans[rr[i + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexFarthest.hpp
+  bundledCode: "#line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html\n\
+    #line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
+    \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
+    \ must imply better(j,b,a).\ntemplate<class Better>\nstd::vector<std::size_t>\
+    \ smawk(std::size_t rows, std::size_t cols, Better better) {\n    using Size =\
+    \ std::size_t;\n    using List = std::vector<Size>;\n    if (!rows) return {};\n\
+    \    if (!cols) throw std::invalid_argument(\"SMAWK needs a column for every row\"\
+    );\n    List ans(rows), row_ids(rows), col_ids(cols);\n    std::iota(row_ids.begin(),\
+    \ row_ids.end(), Size(0));\n    std::iota(col_ids.begin(), col_ids.end(), Size(0));\n\
+    \    const auto solve = [&](const auto& self, const List& rr, const List& cc)\
+    \ -> void {\n        if (rr.empty()) return;\n        List keep, odd;\n      \
+    \  keep.reserve(std::min(rr.size(), cc.size()));\n        for (Size c : cc) {\n\
+    \            while (!keep.empty() && better(rr[keep.size() - 1], c, keep.back()))\
+    \ keep.pop_back();\n            if (keep.size() < rr.size()) keep.push_back(c);\n\
+    \        }\n        odd.reserve(rr.size() / 2);\n        for (Size i = 1; i <\
+    \ rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self, odd, keep);\n \
+    \       Size l = 0;\n        for (Size i = 0; i < rr.size(); i += 2) {\n     \
+    \       Size r = keep.size() - 1;\n            if (i + 1 < rr.size()) {\n    \
+    \            r = l;\n                while (r < keep.size() && keep[r] != ans[rr[i\
+    \ + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
     inconsistent SMAWK comparator\");\n            }\n            Size best = l;\n\
     \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
     \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
@@ -67,10 +68,11 @@ data:
     \ -1.\n        const I x = a <= i ? I(a) - I(i) : -1, y = b <= i ? I(b) - I(i)\
     \ : -1;\n        return x > y;\n    });\n    for (Size& j : ans) if (j >= n) j\
     \ -= n;\n    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../algorithm/Smawk.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct ConvexFarthestPoint { std::int64_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexFarthest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html\n\
+    #include \"../algorithm/Smawk.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct ConvexFarthestPoint { std::int64_t\
     \ x, y; };\n\ninline std::vector<std::size_t> convex_farthest_vertices(std::span<const\
     \ ConvexFarthestPoint> points) {\n    using Size = std::size_t;\n    using I =\
     \ __int128_t;\n    using U = __uint128_t;\n    const Size n = points.size();\n\
@@ -95,8 +97,8 @@ data:
   path: daily/geometry/ConvexFarthest.hpp
   requiredBy:
   - tests/smawk_convex_farthest.cpp
-  timestamp: '2026-12-16 02:09:18+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
 documentation_of: daily/geometry/ConvexFarthest.hpp

@@ -6,19 +6,21 @@ data:
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// The implicit array starts with a single uniform value.\ntemplate<class T>\n\
-    class SparseAffineRangeSum {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/SparseAffineRangeSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SparseAffineRangeSum.hpp
+  bundledCode: "#line 2 \"daily/data-structure/SparseAffineRangeSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SparseAffineRangeSum.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// The implicit array starts with a single uniform value.\ntemplate<class\
+    \ T>\nclass SparseAffineRangeSum {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
     \    struct Affine {T a,b;};\n    using Tag=std::optional<Affine>;\n    struct\
     \ Node {T sum,fill;Tag lazy;I left=0,right=0;};\n    U n_;\n    T initial_;\n\
     \    std::vector<Node> nodes_;\n\n    static Affine compose(const Affine& newer,const\
@@ -53,12 +55,14 @@ data:
     \    }\n    T sum(U l,U r)const{\n        check(l,r);\n        return l==r?T{}:read(root_,0,n_,l,r,std::nullopt,initial_);\n\
     \    }\n    T get(U i)const{\n        if(i>=n_)throw std::out_of_range(\"SparseAffineRangeSum\
     \ point\");\n        return sum(i,i+1);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// The implicit array starts with a single uniform\
-    \ value.\ntemplate<class T>\nclass SparseAffineRangeSum {\n    using I=std::uint32_t;\n\
-    \    using U=std::uint64_t;\n    struct Affine {T a,b;};\n    using Tag=std::optional<Affine>;\n\
-    \    struct Node {T sum,fill;Tag lazy;I left=0,right=0;};\n    U n_;\n    T initial_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/SparseAffineRangeSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/SparseAffineRangeSum.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// The implicit array starts with a single uniform value.\ntemplate<class\
+    \ T>\nclass SparseAffineRangeSum {\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n\
+    \    struct Affine {T a,b;};\n    using Tag=std::optional<Affine>;\n    struct\
+    \ Node {T sum,fill;Tag lazy;I left=0,right=0;};\n    U n_;\n    T initial_;\n\
     \    std::vector<Node> nodes_;\n\n    static Affine compose(const Affine& newer,const\
     \ Affine& older){\n        return {newer.a*older.a,newer.a*older.b+newer.b};\n\
     \    }\n    static Tag join(const Tag& newer,const Tag& older){\n        return\
@@ -96,8 +100,8 @@ data:
   path: daily/data-structure/SparseAffineRangeSum.hpp
   requiredBy:
   - tests/daily_temporal_rank_ranges.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SparseAffineRangeSum.hpp

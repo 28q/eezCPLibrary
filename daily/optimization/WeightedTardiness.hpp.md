@@ -10,23 +10,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/WeightedTardiness.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct TardinessJob { std::uint64_t duration, due, weight; };\n\
-    struct WeightedTardinessResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
-    \ order;\n};\n\ninline WeightedTardinessResult weighted_tardiness(std::span<const\
-    \ TardinessJob> jobs) {\n    using U = std::uint64_t;\n    constexpr auto max\
-    \ = std::numeric_limits<U>::max();\n    if (jobs.size() > 20) throw std::length_error(\"\
-    weighted tardiness job count\");\n    U total = 0;\n    for (auto j : jobs) {\n\
-    \        if (j.duration > max-total) throw std::overflow_error(\"weighted tardiness\
-    \ duration\");\n        total += j.duration;\n    }\n    const auto count = std::size_t{1}\
-    \ << jobs.size();\n    std::vector<U> time(count);\n    std::vector<std::optional<U>>\
-    \ dp(count);\n    std::vector<std::uint8_t> last(count);\n    dp[0] = 0;\n   \
-    \ for (std::size_t s=1;s<count;++s) {\n        const auto bit = s & (std::size_t{0}-s);\n\
-    \        time[s] = time[s^bit] + jobs[std::countr_zero(bit)].duration;\n     \
-    \   for (auto t=s;t;t&=t-1) {\n            const auto i = std::countr_zero(t);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedTardiness.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedTardiness.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedTardiness.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedTardiness.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct TardinessJob { std::uint64_t\
+    \ duration, due, weight; };\nstruct WeightedTardinessResult {\n    std::uint64_t\
+    \ cost;\n    std::vector<std::size_t> order;\n};\n\ninline WeightedTardinessResult\
+    \ weighted_tardiness(std::span<const TardinessJob> jobs) {\n    using U = std::uint64_t;\n\
+    \    constexpr auto max = std::numeric_limits<U>::max();\n    if (jobs.size()\
+    \ > 20) throw std::length_error(\"weighted tardiness job count\");\n    U total\
+    \ = 0;\n    for (auto j : jobs) {\n        if (j.duration > max-total) throw std::overflow_error(\"\
+    weighted tardiness duration\");\n        total += j.duration;\n    }\n    const\
+    \ auto count = std::size_t{1} << jobs.size();\n    std::vector<U> time(count);\n\
+    \    std::vector<std::optional<U>> dp(count);\n    std::vector<std::uint8_t> last(count);\n\
+    \    dp[0] = 0;\n    for (std::size_t s=1;s<count;++s) {\n        const auto bit\
+    \ = s & (std::size_t{0}-s);\n        time[s] = time[s^bit] + jobs[std::countr_zero(bit)].duration;\n\
+    \        for (auto t=s;t;t&=t-1) {\n            const auto i = std::countr_zero(t);\n\
     \            const auto prev = s ^ (std::size_t{1} << i);\n            if (!dp[prev])\
     \ continue;\n            const auto j = jobs[i];\n            const auto late\
     \ = time[s] > j.due ? time[s]-j.due : 0;\n            if (j.weight && late > (max-*dp[prev])/j.weight)\
@@ -38,11 +40,13 @@ data:
     \ {\n        const auto i = last[s];\n        result.order.push_back(i);\n   \
     \     s ^= std::size_t{1} << i;\n    }\n    std::reverse(result.order.begin(),result.order.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TardinessJob\
-    \ { std::uint64_t duration, due, weight; };\nstruct WeightedTardinessResult {\n\
-    \    std::uint64_t cost;\n    std::vector<std::size_t> order;\n};\n\ninline WeightedTardinessResult\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedTardiness.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedTardiness.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct TardinessJob { std::uint64_t\
+    \ duration, due, weight; };\nstruct WeightedTardinessResult {\n    std::uint64_t\
+    \ cost;\n    std::vector<std::size_t> order;\n};\n\ninline WeightedTardinessResult\
     \ weighted_tardiness(std::span<const TardinessJob> jobs) {\n    using U = std::uint64_t;\n\
     \    constexpr auto max = std::numeric_limits<U>::max();\n    if (jobs.size()\
     \ > 20) throw std::length_error(\"weighted tardiness job count\");\n    U total\
@@ -69,7 +73,7 @@ data:
   path: daily/optimization/WeightedTardiness.hpp
   requiredBy:
   - tests/daily_assignment_and_schedules.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedTardiness.hpp

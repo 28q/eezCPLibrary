@@ -12,12 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MinimumParityOddCycle.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ParityCycleEdge { int u,v; std::uint64_t weight; bool bit = true;\
-    \ };\nstruct ParityOddCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+  bundledCode: "#line 2 \"daily/graph/MinimumParityOddCycle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumParityOddCycle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct ParityCycleEdge { int u,v; std::uint64_t weight; bool\
+    \ bit = true; };\nstruct ParityOddCycle {\n    std::uint64_t weight;\n    std::vector<int>\
     \ vertices; // Repeats the initial vertex at the end.\n    std::vector<std::size_t>\
     \ edge_ids;\n};\n\n// Minimum lexicographic (weight, length) undirected cycle\
     \ of edge XOR 1.\ninline std::optional<ParityOddCycle> minimum_parity_odd_cycle(\n\
@@ -130,7 +130,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_parity_odd_cycle.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_parity_odd_cycle.cpp

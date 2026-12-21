@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/KBestIntervalSchedules.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/KBestIntervalSchedules.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KBestIntervalSchedules.hpp
+  bundledCode: "#line 2 \"daily/optimization/KBestIntervalSchedules.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/KBestIntervalSchedules.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
     \ };\nstruct RankedIntervalSchedule {\n    std::int64_t weight;\n    std::vector<std::size_t>\
     \ indices;\n};\n\ninline std::vector<RankedIntervalSchedule> k_best_interval_schedules(\n\
     \    std::span<const RankedScheduleInterval> intervals,std::size_t k) {\n    using\
@@ -41,26 +43,27 @@ data:
     \        RankedIntervalSchedule x{e.weight,{}};\n        for(auto t=e.path;t;t=pool[t].prev)x.indices.push_back(pool[t].item);\n\
     \        std::reverse(x.indices.begin(),x.indices.end());\n        result.push_back(std::move(x));\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct RankedScheduleInterval {\
-    \ std::int64_t start,end,weight; };\nstruct RankedIntervalSchedule {\n    std::int64_t\
-    \ weight;\n    std::vector<std::size_t> indices;\n};\n\ninline std::vector<RankedIntervalSchedule>\
-    \ k_best_interval_schedules(\n    std::span<const RankedScheduleInterval> intervals,std::size_t\
-    \ k) {\n    using I=std::int64_t;\n    if (!k) return {};\n    struct Job { I\
-    \ start,end,weight;std::size_t id; };\n    std::vector<Job> a;\n    for (std::size_t\
-    \ i=0;i<intervals.size();++i) {\n        auto [l,r,w]=intervals[i];\n        if\
-    \ (l>=r) throw std::invalid_argument(\"empty ranked schedule interval\");\n  \
-    \      a.push_back({l,r,w,i});\n    }\n    std::sort(a.begin(),a.end(),[](auto\
-    \ l,auto r) {return l.end==r.end?l.id<r.id:l.end<r.end;});\n    std::vector<I>\
-    \ ends;\n    for(auto x:a)ends.push_back(x.end);\n    struct Chain { std::size_t\
-    \ item,prev; };\n    struct Entry { I weight;std::size_t path; };\n    std::vector<Chain>\
-    \ pool{{0,0}};\n    std::vector<std::vector<Entry>> dp(a.size()+1);\n    dp[0].push_back({0,0});\n\
-    \    const auto add=[](I x,I y) {\n        if ((y>0&&x>std::numeric_limits<I>::max()-y)\
-    \ ||\n            (y<0&&x<std::numeric_limits<I>::min()-y))\n            throw\
-    \ std::overflow_error(\"ranked schedule weight\");\n        return x+y;\n    };\n\
-    \    for (std::size_t i=0;i<a.size();++i) {\n        const auto x=a[i];\n    \
-    \    const auto p=std::upper_bound(ends.begin(),ends.end(),x.start)-ends.begin();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KBestIntervalSchedules.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/KBestIntervalSchedules.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
+    \ };\nstruct RankedIntervalSchedule {\n    std::int64_t weight;\n    std::vector<std::size_t>\
+    \ indices;\n};\n\ninline std::vector<RankedIntervalSchedule> k_best_interval_schedules(\n\
+    \    std::span<const RankedScheduleInterval> intervals,std::size_t k) {\n    using\
+    \ I=std::int64_t;\n    if (!k) return {};\n    struct Job { I start,end,weight;std::size_t\
+    \ id; };\n    std::vector<Job> a;\n    for (std::size_t i=0;i<intervals.size();++i)\
+    \ {\n        auto [l,r,w]=intervals[i];\n        if (l>=r) throw std::invalid_argument(\"\
+    empty ranked schedule interval\");\n        a.push_back({l,r,w,i});\n    }\n \
+    \   std::sort(a.begin(),a.end(),[](auto l,auto r) {return l.end==r.end?l.id<r.id:l.end<r.end;});\n\
+    \    std::vector<I> ends;\n    for(auto x:a)ends.push_back(x.end);\n    struct\
+    \ Chain { std::size_t item,prev; };\n    struct Entry { I weight;std::size_t path;\
+    \ };\n    std::vector<Chain> pool{{0,0}};\n    std::vector<std::vector<Entry>>\
+    \ dp(a.size()+1);\n    dp[0].push_back({0,0});\n    const auto add=[](I x,I y)\
+    \ {\n        if ((y>0&&x>std::numeric_limits<I>::max()-y) ||\n            (y<0&&x<std::numeric_limits<I>::min()-y))\n\
+    \            throw std::overflow_error(\"ranked schedule weight\");\n        return\
+    \ x+y;\n    };\n    for (std::size_t i=0;i<a.size();++i) {\n        const auto\
+    \ x=a[i];\n        const auto p=std::upper_bound(ends.begin(),ends.end(),x.start)-ends.begin();\n\
     \        const auto& skip=dp[i];const auto& compatible=dp[p];\n        auto& cur=dp[i+1];\n\
     \        std::size_t j=0,t=0;\n        while(cur.size()<k && (j<skip.size()||t<compatible.size())){\n\
     \            if(t==compatible.size() || (j<skip.size()&&skip[j].weight>=add(compatible[t].weight,x.weight))){\n\
@@ -76,7 +79,7 @@ data:
   path: daily/optimization/KBestIntervalSchedules.hpp
   requiredBy:
   - tests/daily_ranked_schedules_and_matroids.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/KBestIntervalSchedules.hpp

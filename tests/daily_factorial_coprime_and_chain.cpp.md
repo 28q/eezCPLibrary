@@ -1,38 +1,38 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':warning:'
     path: daily/dp/MatrixChainPlan.hpp
     title: "\u884C\u5217\u7A4D\u306E\u6700\u9069\u306A\u62EC\u308A\u65B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/CoprimeRectangleCounter.hpp
     title: "\u4E8C\u3064\u306E\u6574\u6570\u533A\u9593\u306E\u4E92\u3044\u306B\u7D20\
       \u306A\u7D44\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeSieve.hpp
     title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
   - icon: ':warning:'
@@ -45,7 +45,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -100,20 +100,21 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 4 \"daily/dp/MatrixChainPlan.hpp\"\n#include <limits>\n\
-    #include <optional>\n#line 9 \"daily/dp/MatrixChainPlan.hpp\"\n\nnamespace eez::daily\
-    \ {\nstruct MatrixChainStep { std::size_t begin,split,end; };\nstruct MatrixChainPlan\
-    \ {\n    std::uint64_t cost;\n    std::vector<MatrixChainStep> steps;\n};\n\n\
-    // Matrix i has shape dimensions[i] x dimensions[i+1].\ninline std::optional<MatrixChainPlan>\
-    \ matrix_chain_plan(std::span<const std::uint64_t> dimensions) {\n    using U=std::uint64_t;\n\
-    \    using I=std::size_t;\n    constexpr auto max=std::numeric_limits<U>::max();\n\
-    \    if(dimensions.empty()) throw std::invalid_argument(\"matrix chain requires\
-    \ at least one dimension\");\n    for(auto d:dimensions) if(!d) throw std::invalid_argument(\"\
-    matrix dimension must be positive\");\n    const auto n=dimensions.size()-1;\n\
-    \    std::vector<std::vector<std::optional<U>>> dp(n+1,std::vector<std::optional<U>>(n+1));\n\
-    \    std::vector<std::vector<I>> pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i)\
-    \ {\n        dp[i][i]=0;\n        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len)\
-    \ for(I l=0;l<=n-len;++l) {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
+    \    return out;\n}\n}\n#line 2 \"daily/dp/MatrixChainPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MatrixChainPlan.hpp.html\n\
+    #line 5 \"daily/dp/MatrixChainPlan.hpp\"\n#include <limits>\n#include <optional>\n\
+    #line 10 \"daily/dp/MatrixChainPlan.hpp\"\n\nnamespace eez::daily {\nstruct MatrixChainStep\
+    \ { std::size_t begin,split,end; };\nstruct MatrixChainPlan {\n    std::uint64_t\
+    \ cost;\n    std::vector<MatrixChainStep> steps;\n};\n\n// Matrix i has shape\
+    \ dimensions[i] x dimensions[i+1].\ninline std::optional<MatrixChainPlan> matrix_chain_plan(std::span<const\
+    \ std::uint64_t> dimensions) {\n    using U=std::uint64_t;\n    using I=std::size_t;\n\
+    \    constexpr auto max=std::numeric_limits<U>::max();\n    if(dimensions.empty())\
+    \ throw std::invalid_argument(\"matrix chain requires at least one dimension\"\
+    );\n    for(auto d:dimensions) if(!d) throw std::invalid_argument(\"matrix dimension\
+    \ must be positive\");\n    const auto n=dimensions.size()-1;\n    std::vector<std::vector<std::optional<U>>>\
+    \ dp(n+1,std::vector<std::optional<U>>(n+1));\n    std::vector<std::vector<I>>\
+    \ pick(n+1,std::vector<I>(n+1));\n    for(I i=0;i<=n;++i) {\n        dp[i][i]=0;\n\
+    \        if(i<n) dp[i][i+1]=0;\n    }\n    for(I len=2;len<=n;++len) for(I l=0;l<=n-len;++l)\
+    \ {\n        const auto r=l+len;\n        if(dimensions[l]>max/dimensions[r])\
     \ continue;\n        const auto ac=dimensions[l]*dimensions[r];\n        for(auto\
     \ j=l+1;j<r;++j) {\n            if(!dp[l][j] || !dp[j][r] || ac>max/dimensions[j])\
     \ continue;\n            const auto op=ac*dimensions[j],x=*dp[l][j],y=*dp[j][r];\n\
@@ -126,18 +127,20 @@ data:
     \ out.steps.push_back({l,j,r});\n        else {\n            stack.push_back({l,r,true});\n\
     \            stack.push_back({j,r,false});\n            stack.push_back({l,j,false});\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"\
-    daily/math/PrimeSieve.hpp\"\n\n#include <cassert>\n#line 7 \"daily/math/PrimeSieve.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/math/PrimeSieve.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass PrimeSieve {\n    std::vector<std::uint32_t> least_, primes_;\n\n\
-    public:\n    explicit PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size())\
-    \ throw std::length_error(\"prime sieve too large\");\n        least_.resize(std::size_t(n)\
-    \ + 1);\n        if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2;\
-    \ i <= n; ++i) {\n            const auto x = static_cast<std::uint32_t>(i);\n\
-    \            if (!least_[x]) {\n                least_[x] = x;\n             \
-    \   primes_.push_back(x);\n            }\n            for (auto p : primes_) {\n\
-    \                const std::uint64_t y = i * p;\n                if (y > n) break;\n\
-    \                least_[y] = p;\n                if (p == least_[x]) break;\n\
-    \            }\n        }\n    }\n\n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
+    daily/math/CoprimeRectangleCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/CoprimeRectangleCounter.hpp.html\n\
+    #line 2 \"daily/math/PrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html\n\
+    \n#include <cassert>\n#line 8 \"daily/math/PrimeSieve.hpp\"\n#include <utility>\n\
+    #line 10 \"daily/math/PrimeSieve.hpp\"\n\nnamespace eez::daily {\n\nclass PrimeSieve\
+    \ {\n    std::vector<std::uint32_t> least_, primes_;\n\npublic:\n    explicit\
+    \ PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size()) throw std::length_error(\"\
+    prime sieve too large\");\n        least_.resize(std::size_t(n) + 1);\n      \
+    \  if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2; i <= n; ++i)\
+    \ {\n            const auto x = static_cast<std::uint32_t>(i);\n            if\
+    \ (!least_[x]) {\n                least_[x] = x;\n                primes_.push_back(x);\n\
+    \            }\n            for (auto p : primes_) {\n                const std::uint64_t\
+    \ y = i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
+    \                if (p == least_[x]) break;\n            }\n        }\n    }\n\
+    \n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
     \ - 1); }\n    const std::vector<std::uint32_t>& primes() const { return primes_;\
     \ }\n    std::uint32_t least_factor(std::uint32_t x) const {\n        assert(x\
     \ <= limit());\n        return least_[x];\n    }\n    bool is_prime(std::uint32_t\
@@ -156,8 +159,8 @@ data:
     \        for (std::size_t x = 2; x < mu.size(); ++x) {\n            const auto\
     \ p = least_[x];\n            const auto q = x / p;\n            mu[x] = least_[q]\
     \ == p ? 0 : -mu[q];\n        }\n        return mu;\n    }\n};\n\n}  // namespace\
-    \ eez::daily\n#line 7 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
-    #line 9 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
+    \ eez::daily\n#line 8 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
+    #line 10 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
     \n// Z controls result arithmetic. Use an exact signed integer or a modular type.\n\
     template<class Z>\nclass CoprimeRectangleCounter {\n    using U=std::uint64_t;\n\
     \    std::vector<std::int64_t> small_;\n    std::unordered_map<U,Z> memo_;\n\n\
@@ -178,12 +181,13 @@ data:
     \ answer;\n    }\n\n    Z count_rectangle(U lx,U rx,U ly,U ry) {\n        if(lx>rx\
     \ || ly>ry) return Z{0};\n        if(!lx || !ly) throw std::invalid_argument(\"\
     positive coprime rectangle endpoints required\");\n        return count_leq(rx,ry)-count_leq(lx-1,ry)-count_leq(rx,ly-1)+count_leq(lx-1,ly-1);\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n\
-    #line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2 \"\
+    daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -192,9 +196,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 6 \"daily/math/ModInt.hpp\"\
-    \n#include <istream>\n#include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/math/ModInt.hpp\"\
+    \n#include <istream>\n#include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
     \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
     \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
     \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
@@ -221,13 +225,15 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 8 \"daily/fps/ConsecutiveSampleShift.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Given f(0),...,f(n-1) for deg f<n over a field,\
-    \ find f(c),...,f(c+m-1).\ntemplate<class T,class Convolution,class Inverse>\n\
-    std::vector<T> consecutive_sample_shift(std::span<const T> y,const T& c,std::size_t\
-    \ m,\n    const T& zero,const T& one,Convolution conv,Inverse inv) {\n    const\
-    \ auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n    if(n==1)return\
-    \ std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/PrimeFactorialIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFactorialIndex.hpp.html\n\
+    #line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #line 9 \"daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Given f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
+    \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
+    \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
+    \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
     \        throw std::length_error(\"sample-shift length overflows\");\n    T factorial=one,idx=one;\n\
     \    for(std::size_t i=1;i<n;++i){\n        factorial=factorial*idx;\n       \
     \ idx=idx+one;\n    }\n    if(factorial==zero)throw std::invalid_argument(\"sample\
@@ -249,7 +255,7 @@ data:
     \        else if(i<sum.size())values[j]=sum[i]*product;\n        if(j+1<m){\n\
     \            if(terms[j]==zero)--zeros;\n            else product=product*reciprocal[j];\n\
     \            enter(i+1);\n        }\n    }\n    return values;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#line 8 \"daily/math/Factor64.hpp\"\
     \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
     \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
@@ -301,7 +307,8 @@ data:
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\
-    \n\n#line 6 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\n\
+    #line 7 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
     \ constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n  \
     \  if (!k) throw std::invalid_argument(\"zero root exponent\");\n    if (k ==\
     \ 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n    if\
@@ -311,7 +318,7 @@ data:
     \ };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n\
     \    while (hi - lo > 1) {\n        const auto m = lo + (hi - lo) / 2;\n     \
     \   (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n\
-    #line 10 \"daily/math/PrimeFactorialIndex.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 11 \"daily/math/PrimeFactorialIndex.hpp\"\n\nnamespace eez::daily {\n\n\
     // The convolution callback multiplies coefficient vectors over F, of characteristic\
     \ p.\ntemplate<class F>\nclass PrimeFactorialIndex {\n    using U=std::uint32_t;\n\
     \    U p_,limit_,block_=1;\n    std::vector<F> prefix_;\n\n    static F inverse(F\
@@ -335,7 +342,8 @@ data:
     factorial beyond indexed limit\");\n        const auto chunks=n/block_;\n    \
     \    auto answer=prefix_[chunks];\n        for(auto j=chunks*block_+1;j<=n;++j)\
     \ answer=answer*F(j);\n        return answer;\n    }\n};\n}  // namespace eez::daily\n\
-    #line 5 \"daily/math/WythoffGame.hpp\"\n\nnamespace eez::daily {\nnamespace wythoff_detail\
+    #line 2 \"daily/math/WythoffGame.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/WythoffGame.hpp.html\n\
+    #line 6 \"daily/math/WythoffGame.hpp\"\n\nnamespace eez::daily {\nnamespace wythoff_detail\
     \ {\n// A_k=floor(phi*k); for x>=k, x<=A_k iff x*(x-k)<=k*k.\ntemplate<class Z>\n\
     bool at_least(const Z& k,const Z& x) { return x<k || x*(x-k)<=k*k; }\n\ntemplate<class\
     \ Z>\nZ lower_point(const Z& k) {\n    Z l=k,r=k+k;\n    while(l<r) {\n      \
@@ -484,7 +492,7 @@ data:
   isVerificationFile: false
   path: tests/daily_factorial_coprime_and_chain.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_factorial_coprime_and_chain.cpp

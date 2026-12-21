@@ -11,12 +11,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/GraphDegreeRealization.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Havel-Hakimi:\
-    \ construct a simple graph with the prescribed labelled degrees.\ninline std::optional<std::vector<std::pair<int,int>>>\
+    - https://28q.github.io/eezCPLibrary/daily/graph/GraphDegreeRealization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GraphDegreeRealization.hpp
+  bundledCode: "#line 2 \"daily/graph/GraphDegreeRealization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/GraphDegreeRealization.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Havel-Hakimi: construct a simple graph with the\
+    \ prescribed labelled degrees.\ninline std::optional<std::vector<std::pair<int,int>>>\
     \ realize_graph_degrees(std::span<const int> degrees) {\n    if (degrees.size()>std::size_t(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many vertices for degree realization\"\
     );\n    const int n=int(degrees.size());\n    using Entry=std::pair<int,int>;\n\
@@ -30,12 +31,13 @@ data:
     \            if (other>1) changed.emplace_back(other-1,v);\n        }\n      \
     \  for (auto ent:changed) todo.push(ent);\n    }\n    return edges;\n}\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <queue>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Havel-Hakimi: construct a simple graph with the prescribed\
-    \ labelled degrees.\ninline std::optional<std::vector<std::pair<int,int>>> realize_graph_degrees(std::span<const\
-    \ int> degrees) {\n    if (degrees.size()>std::size_t(std::numeric_limits<int>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/GraphDegreeRealization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/GraphDegreeRealization.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Havel-Hakimi: construct a simple graph with the\
+    \ prescribed labelled degrees.\ninline std::optional<std::vector<std::pair<int,int>>>\
+    \ realize_graph_degrees(std::span<const int> degrees) {\n    if (degrees.size()>std::size_t(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many vertices for degree realization\"\
     );\n    const int n=int(degrees.size());\n    using Entry=std::pair<int,int>;\n\
     \    std::priority_queue<Entry> todo;\n    bool odd=false;\n    for (int u=0;u<n;++u)\
@@ -53,7 +55,7 @@ data:
   path: daily/graph/GraphDegreeRealization.hpp
   requiredBy:
   - tests/daily_constructive_graph.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/GraphDegreeRealization.hpp
@@ -74,7 +76,7 @@ title: "\u6B21\u6570\u5217\u304B\u3089\u306E\u5358\u7D14\u30B0\u30E9\u30D5\u69CB
 ## 計算量
 
 頂点数 $N$、非負な入力の次数和 $S$、正の次数を持つ頂点数 $P$ とする。
-時間 $O(1+N+S\log(P+1))$。ヒープには正の残り次数を持つ頂点だけを入れるので、全要素が $0$ なら走査のみ。
+時間 $O(N+S\log(P+1))$。ヒープには正の残り次数を持つ頂点だけを入れるので、全要素が $0$ なら走査のみ。
 入力と構成途中の辺列を除く作業領域は $O(P+1)$、辺列を含めると $O(P+S+1)$。
 残り次数の最大の頂点を、残り次数が大きい他の頂点から順に結ぶ Havel–Hakimi 法を使う。
 

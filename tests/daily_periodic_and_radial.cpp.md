@@ -18,11 +18,11 @@ data:
     path: daily/math/AbsorbingMarkovChain.hpp
     title: "Markov \u9023\u9396\u306E\u5230\u9054\u78BA\u7387\u3068\u6761\u4EF6\u4ED8\
       \u304D\u5230\u9054\u6642\u9593"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -32,23 +32,25 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/convolution/KrawtchoukTransform.hpp\"\n#include <cstddef>\n\
-    #include <span>\n#include <vector>\n\nnamespace eez::daily {\n\n// Walsh transform\
-    \ of f(mask)=by_weight[popcount(mask)] on d=size-1 bits.\n// The result is indexed\
-    \ by the Hamming weight of the frequency.\ntemplate<class T>\nstd::vector<T> krawtchouk_transform(std::span<const\
-    \ T> by_weight) {\n    if(by_weight.empty()) return {};\n    const auto n=by_weight.size();\n\
-    \    std::vector<T> out(n,T{0}),row(n,T{0});\n    row[0]=T{1};\n    for(std::size_t\
-    \ i=1;i<n;++i)\n        for(auto j=i;j>0;--j) row[j]=row[j]+row[j-1]; // (1+z)^d\n\
-    \    for(std::size_t i=0;i<n;++i) {\n        for(std::size_t j=0;j<n;++j) out[i]=out[i]+row[j]*by_weight[j];\n\
+  bundledCode: "#line 2 \"daily/convolution/KrawtchoukTransform.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/KrawtchoukTransform.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Walsh transform of f(mask)=by_weight[popcount(mask)] on d=size-1 bits.\n\
+    // The result is indexed by the Hamming weight of the frequency.\ntemplate<class\
+    \ T>\nstd::vector<T> krawtchouk_transform(std::span<const T> by_weight) {\n  \
+    \  if(by_weight.empty()) return {};\n    const auto n=by_weight.size();\n    std::vector<T>\
+    \ out(n,T{0}),row(n,T{0});\n    row[0]=T{1};\n    for(std::size_t i=1;i<n;++i)\n\
+    \        for(auto j=i;j>0;--j) row[j]=row[j]+row[j-1]; // (1+z)^d\n    for(std::size_t\
+    \ i=0;i<n;++i) {\n        for(std::size_t j=0;j<n;++j) out[i]=out[i]+row[j]*by_weight[j];\n\
     \        if(i+1==n) break;\n        // P_{i+1}*(1+z)=P_i*(1-z).\n        auto\
     \ old=row[0];\n        for(std::size_t j=1;j<n;++j) {\n            const auto\
     \ next=row[j];\n            row[j]=row[j]-old-row[j-1];\n            old=next;\n\
     \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"\
-    daily/convolution/WalshHadamard.hpp\"\n\n#include <bit>\n#line 5 \"daily/convolution/WalshHadamard.hpp\"\
-    \n#include <stdexcept>\n#line 7 \"daily/convolution/WalshHadamard.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Unnormalised transform (its square is N times the identity).\n\
-    template<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n\
-    \ = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
+    daily/convolution/WalshHadamard.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#line 6 \"daily/convolution/WalshHadamard.hpp\"\n#include <stdexcept>\n\
+    #line 8 \"daily/convolution/WalshHadamard.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Unnormalised transform (its square is N times the identity).\ntemplate<class\
+    \ T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n = a.size();\n\
+    \    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
     WHT size must be a power of two\");\n    for (std::size_t k = 1; k < n; k <<=\
     \ 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k) for (std::size_t j\
     \ = 0; j < k; ++j) {\n            const T x = a[i + j], y = a[i + k + j];\n  \
@@ -63,10 +65,10 @@ data:
     XOR convolution size mismatch\");\n    if (a.empty()) return a;\n    walsh_hadamard(a);\n\
     \    walsh_hadamard(b);\n    for (std::size_t i = 0; i < a.size(); ++i) a[i] =\
     \ a[i] * b[i];\n    inverse_walsh_hadamard(a);\n    return a;\n}\n\n}  // namespace\
-    \ eez::daily\n#line 2 \"daily/dp/SubtractionGameGrundy.hpp\"\n#include <algorithm>\n\
-    #line 4 \"daily/dp/SubtractionGameGrundy.hpp\"\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#line 8 \"daily/dp/SubtractionGameGrundy.hpp\"\n#include\
-    \ <unordered_map>\n#include <utility>\n#line 11 \"daily/dp/SubtractionGameGrundy.hpp\"\
+    \ eez::daily\n#line 2 \"daily/dp/SubtractionGameGrundy.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubtractionGameGrundy.hpp.html\n\
+    #include <algorithm>\n#line 5 \"daily/dp/SubtractionGameGrundy.hpp\"\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#line 9 \"daily/dp/SubtractionGameGrundy.hpp\"\
+    \n#include <unordered_map>\n#include <utility>\n#line 12 \"daily/dp/SubtractionGameGrundy.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SubtractionGameGrundy {\n    using U=std::uint64_t;\n\
     \    using I=std::size_t;\n    std::vector<I> values_;\n    std::optional<std::pair<I,I>>\
     \ period_;\n\npublic:\n    // Compute at most max_values entries. Zero-sized moves\
@@ -98,49 +100,53 @@ data:
     \ if(heap<values_.size()) return values_[static_cast<I>(heap)];\n        if(!period_)\
     \ throw std::out_of_range(\"subtraction game beyond computed prefix\");\n    \
     \    const auto [start,length]=*period_;\n        return values_[start+static_cast<I>((heap-start)%length)];\n\
-    \    }\n};\n}  // namespace eez::daily\n#line 6 \"daily/linear-algebra/SymmetricInertia.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class F>\nstruct SymmetricInertia {\n \
-    \   std::size_t positive=0,negative=0,zero=0;\n    // An empty vector means there\
-    \ is no direction of this kind.\n    std::vector<F> positive_direction,negative_direction,kernel_direction;\n\
-    };\n\n// Exact congruence reduction over an ordered field.\ntemplate<class F>\n\
-    SymmetricInertia<F> symmetric_inertia(std::vector<std::vector<F>> a) {\n    const\
-    \ auto n=a.size();\n    for(const auto& row:a) if(row.size()!=n) throw std::invalid_argument(\"\
-    inertia matrix must be square\");\n    for(std::size_t i=0;i<n;++i) for(auto j=i+1;j<n;++j)\n\
-    \        if(!(a[i][j]==a[j][i])) throw std::invalid_argument(\"inertia matrix\
-    \ must be symmetric\");\n    const F zero{0};\n    std::vector<std::vector<F>>\
-    \ basis(n,std::vector<F>(n,zero));\n    for(std::size_t i=0;i<n;++i) basis[i][i]=F{1};\n\
-    \    SymmetricInertia<F> result;\n    std::size_t k=0;\n    for(;k<n;++k) {\n\
-    \        auto p=k;\n        while(p<n && a[p][p]==zero) ++p;\n        if(p==n)\
-    \ {\n            auto q=n;\n            for(auto i=k;i<n && q==n;++i) for(auto\
-    \ j=i+1;j<n;++j)\n                if(!(a[i][j]==zero)) { p=i;q=j;break; }\n  \
-    \          if(q==n) break;\n            for(auto& row:a) row[p]=row[p]+row[q];\n\
-    \            for(std::size_t j=0;j<n;++j) {\n                a[p][j]=a[p][j]+a[q][j];\n\
-    \                basis[p][j]=basis[p][j]+basis[q][j];\n            }\n       \
-    \ }\n        if(p!=k) {\n            a[k].swap(a[p]);\n            for(auto& row:a)\
-    \ std::swap(row[k],row[p]);\n            basis[k].swap(basis[p]);\n        }\n\
-    \        const auto pivot=a[k][k];\n        if(pivot<zero) {\n            ++result.negative;\n\
-    \            if(result.negative_direction.empty()) result.negative_direction=basis[k];\n\
-    \        } else {\n            ++result.positive;\n            if(result.positive_direction.empty())\
-    \ result.positive_direction=basis[k];\n        }\n        for(auto i=k+1;i<n;++i)\
-    \ {\n            const auto ratio=a[k][i]/pivot;\n            for(auto j=i;j<n;++j)\
-    \ {\n                a[i][j]=a[i][j]-ratio*a[k][j];\n                a[j][i]=a[i][j];\n\
-    \            }\n            for(std::size_t j=0;j<n;++j) basis[i][j]=basis[i][j]-ratio*basis[k][j];\n\
-    \        }\n        for(auto j=k+1;j<n;++j) a[k][j]=a[j][k]=zero;\n    }\n   \
-    \ result.zero=n-k;\n    if(k<n) result.kernel_direction=std::move(basis[k]);\n\
-    \    return result;\n}\n}  // namespace eez::daily\n#line 3 \"daily/math/AbsorbingMarkovChain.hpp\"\
-    \n#include <cmath>\n#line 11 \"daily/math/AbsorbingMarkovChain.hpp\"\n\nnamespace\
-    \ eez::daily {\nstruct MarkovTransition { std::size_t to; long double weight;\
-    \ };\nstruct MarkovHittingResult {\n    long double probability;\n    bool almost_sure;\n\
-    \    std::optional<long double> conditional_steps;\n};\n\n// Stop immediately\
-    \ on any target. Empty/all-zero rows outside targets are traps.\ninline std::vector<MarkovHittingResult>\
-    \ absorbing_markov_chain(\n    const std::vector<std::vector<MarkovTransition>>&\
-    \ edges,std::span<const std::size_t> targets,\n    long double pivot_tolerance=64*std::numeric_limits<long\
-    \ double>::epsilon()) {\n    using I=std::size_t;\n    using R=long double;\n\
-    \    if(!(pivot_tolerance>=0 && pivot_tolerance<1))\n        throw std::invalid_argument(\"\
-    invalid Markov pivot tolerance\");\n    const auto n=edges.size();\n    std::vector<bool>\
-    \ target(n),reach(n),bad(n);\n    std::vector<std::vector<I>> rev(n);\n    std::vector<I>\
-    \ queue;\n    for(const auto x:targets) {\n        if(x>=n) throw std::invalid_argument(\"\
-    invalid Markov target\");\n        if(!target[x]) { target[x]=true;reach[x]=true;queue.push_back(x);\
+    \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/linear-algebra/SymmetricInertia.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricInertia.hpp.html\n\
+    #line 7 \"daily/linear-algebra/SymmetricInertia.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class F>\nstruct SymmetricInertia {\n    std::size_t positive=0,negative=0,zero=0;\n\
+    \    // An empty vector means there is no direction of this kind.\n    std::vector<F>\
+    \ positive_direction,negative_direction,kernel_direction;\n};\n\n// Exact congruence\
+    \ reduction over an ordered field.\ntemplate<class F>\nSymmetricInertia<F> symmetric_inertia(std::vector<std::vector<F>>\
+    \ a) {\n    const auto n=a.size();\n    for(const auto& row:a) if(row.size()!=n)\
+    \ throw std::invalid_argument(\"inertia matrix must be square\");\n    for(std::size_t\
+    \ i=0;i<n;++i) for(auto j=i+1;j<n;++j)\n        if(!(a[i][j]==a[j][i])) throw\
+    \ std::invalid_argument(\"inertia matrix must be symmetric\");\n    const F zero{0};\n\
+    \    std::vector<std::vector<F>> basis(n,std::vector<F>(n,zero));\n    for(std::size_t\
+    \ i=0;i<n;++i) basis[i][i]=F{1};\n    SymmetricInertia<F> result;\n    std::size_t\
+    \ k=0;\n    for(;k<n;++k) {\n        auto p=k;\n        while(p<n && a[p][p]==zero)\
+    \ ++p;\n        if(p==n) {\n            auto q=n;\n            for(auto i=k;i<n\
+    \ && q==n;++i) for(auto j=i+1;j<n;++j)\n                if(!(a[i][j]==zero)) {\
+    \ p=i;q=j;break; }\n            if(q==n) break;\n            for(auto& row:a)\
+    \ row[p]=row[p]+row[q];\n            for(std::size_t j=0;j<n;++j) {\n        \
+    \        a[p][j]=a[p][j]+a[q][j];\n                basis[p][j]=basis[p][j]+basis[q][j];\n\
+    \            }\n        }\n        if(p!=k) {\n            a[k].swap(a[p]);\n\
+    \            for(auto& row:a) std::swap(row[k],row[p]);\n            basis[k].swap(basis[p]);\n\
+    \        }\n        const auto pivot=a[k][k];\n        if(pivot<zero) {\n    \
+    \        ++result.negative;\n            if(result.negative_direction.empty())\
+    \ result.negative_direction=basis[k];\n        } else {\n            ++result.positive;\n\
+    \            if(result.positive_direction.empty()) result.positive_direction=basis[k];\n\
+    \        }\n        for(auto i=k+1;i<n;++i) {\n            const auto ratio=a[k][i]/pivot;\n\
+    \            for(auto j=i;j<n;++j) {\n                a[i][j]=a[i][j]-ratio*a[k][j];\n\
+    \                a[j][i]=a[i][j];\n            }\n            for(std::size_t\
+    \ j=0;j<n;++j) basis[i][j]=basis[i][j]-ratio*basis[k][j];\n        }\n       \
+    \ for(auto j=k+1;j<n;++j) a[k][j]=a[j][k]=zero;\n    }\n    result.zero=n-k;\n\
+    \    if(k<n) result.kernel_direction=std::move(basis[k]);\n    return result;\n\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/AbsorbingMarkovChain.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/AbsorbingMarkovChain.hpp.html\n\
+    #line 4 \"daily/math/AbsorbingMarkovChain.hpp\"\n#include <cmath>\n#line 12 \"\
+    daily/math/AbsorbingMarkovChain.hpp\"\n\nnamespace eez::daily {\nstruct MarkovTransition\
+    \ { std::size_t to; long double weight; };\nstruct MarkovHittingResult {\n   \
+    \ long double probability;\n    bool almost_sure;\n    std::optional<long double>\
+    \ conditional_steps;\n};\n\n// Stop immediately on any target. Empty/all-zero\
+    \ rows outside targets are traps.\ninline std::vector<MarkovHittingResult> absorbing_markov_chain(\n\
+    \    const std::vector<std::vector<MarkovTransition>>& edges,std::span<const std::size_t>\
+    \ targets,\n    long double pivot_tolerance=64*std::numeric_limits<long double>::epsilon())\
+    \ {\n    using I=std::size_t;\n    using R=long double;\n    if(!(pivot_tolerance>=0\
+    \ && pivot_tolerance<1))\n        throw std::invalid_argument(\"invalid Markov\
+    \ pivot tolerance\");\n    const auto n=edges.size();\n    std::vector<bool> target(n),reach(n),bad(n);\n\
+    \    std::vector<std::vector<I>> rev(n);\n    std::vector<I> queue;\n    for(const\
+    \ auto x:targets) {\n        if(x>=n) throw std::invalid_argument(\"invalid Markov\
+    \ target\");\n        if(!target[x]) { target[x]=true;reach[x]=true;queue.push_back(x);\
     \ }\n    }\n    for(I i=0;i<n;++i) for(const auto [j,w]:edges[i]) {\n        if(j>=n\
     \ || !(w>=0) || !std::isfinite(w)) throw std::invalid_argument(\"invalid Markov\
     \ transition\");\n        if(!target[i] && w>0 && i!=j) rev[j].push_back(i);\n\
@@ -181,11 +187,12 @@ data:
     \   throw std::domain_error(\"unreliable Markov conditional time\");\n       \
     \ out[active[i]]={p[i],!bad[active[i]],std::max(R{1},conditional)};\n    }\n \
     \   return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -194,9 +201,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -399,7 +406,7 @@ data:
   isVerificationFile: false
   path: tests/daily_periodic_and_radial.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_periodic_and_radial.cpp

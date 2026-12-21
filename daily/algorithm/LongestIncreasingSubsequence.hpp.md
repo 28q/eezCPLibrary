@@ -23,22 +23,22 @@ data:
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
     title: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class LisOrder { strict, nondecreasing };\nstruct LisResult {\n  \
-    \  std::vector<std::size_t> indices, ending_length;\n};\nnamespace lis_detail\
-    \ {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t> tails(const\
-    \ Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestIncreasingSubsequence.hpp
+  bundledCode: "#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
+    \ LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\nnamespace\
+    \ lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
+    \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
     \ t;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        auto before = [&](auto\
     \ x, auto y) { return less(a[x],a[y]); };\n        auto it = order == LisOrder::strict\
     \ ? std::lower_bound(t.begin(),t.end(),i,before)\n                           \
@@ -56,9 +56,10 @@ data:
     \ });\n    if (!t.empty()) {\n        for (auto i=t.back(); i!=a.size(); i=prev[i])\
     \ out.indices.push_back(i);\n        std::reverse(out.indices.begin(),out.indices.end());\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/LongestIncreasingSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
     \ LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\nnamespace\
     \ lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
     \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
@@ -89,8 +90,8 @@ data:
   - tests/daily_small_alphabet_range_lis.cpp
   - tests/daily_sequence.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-18 18:28:52+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
 documentation_of: daily/algorithm/LongestIncreasingSubsequence.hpp

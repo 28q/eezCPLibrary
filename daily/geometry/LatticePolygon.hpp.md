@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -17,29 +17,33 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/LatticePolygon.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LatticePolygon.hpp
+  bundledCode: "#line 2 \"daily/geometry/LatticePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/LatticePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 5 \"daily/geometry/SimplePolygon.hpp\"\
+    #line 4 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 6 \"daily/geometry/SimplePolygon.hpp\"\
     \n#include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     \nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
     \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
@@ -55,8 +59,8 @@ data:
     \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
     \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
     \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/geometry/LatticePolygon.hpp\"\n\
-    #include <numeric>\n#line 9 \"daily/geometry/LatticePolygon.hpp\"\n#include <vector>\n\
+    }\n\n} // namespace eez::daily\n#line 7 \"daily/geometry/LatticePolygon.hpp\"\n\
+    #include <numeric>\n#line 10 \"daily/geometry/LatticePolygon.hpp\"\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct LatticePolygonCounts {\n    std::uint64_t area_twice,\
     \ boundary, interior;\n};\n\n// Simple outer ring, disjoint simple holes strictly\
     \ inside it. Orientation is irrelevant.\ninline LatticePolygonCounts lattice_polygon_counts(\n\
@@ -80,17 +84,19 @@ data:
     \ & 1 || left < b / 2 || left - b / 2 < holes.size())\n        throw std::invalid_argument(\"\
     inconsistent lattice polygon\");\n    return {a, b, left - b / 2 - holes.size()};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SimplePolygon.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LatticePolygonCounts\
-    \ {\n    std::uint64_t area_twice, boundary, interior;\n};\n\n// Simple outer\
-    \ ring, disjoint simple holes strictly inside it. Orientation is irrelevant.\n\
-    inline LatticePolygonCounts lattice_polygon_counts(\n    std::span<const IntPoint>\
-    \ outer, std::span<const std::vector<IntPoint>> holes = {}) {\n    using U = std::uint64_t;\n\
-    \    const auto magnitude = [](std::int64_t x) {\n        return x < 0 ? U(0)\
-    \ - U(x) : U(x);\n    };\n    const auto area = [&](std::span<const IntPoint>\
-    \ ring) {\n        if (ring.size() < 3) throw std::invalid_argument(\"lattice\
-    \ ring has fewer than three vertices\");\n        auto a = magnitude(signed_area_twice(ring));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LatticePolygon.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/LatticePolygon.hpp.html\n\
+    #include \"SimplePolygon.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct LatticePolygonCounts {\n    std::uint64_t\
+    \ area_twice, boundary, interior;\n};\n\n// Simple outer ring, disjoint simple\
+    \ holes strictly inside it. Orientation is irrelevant.\ninline LatticePolygonCounts\
+    \ lattice_polygon_counts(\n    std::span<const IntPoint> outer, std::span<const\
+    \ std::vector<IntPoint>> holes = {}) {\n    using U = std::uint64_t;\n    const\
+    \ auto magnitude = [](std::int64_t x) {\n        return x < 0 ? U(0) - U(x) :\
+    \ U(x);\n    };\n    const auto area = [&](std::span<const IntPoint> ring) {\n\
+    \        if (ring.size() < 3) throw std::invalid_argument(\"lattice ring has fewer\
+    \ than three vertices\");\n        auto a = magnitude(signed_area_twice(ring));\n\
     \        if (a == 0) throw std::invalid_argument(\"zero lattice ring area\");\n\
     \        return a;\n    };\n    U a = area(outer), b = 0;\n    const auto add_boundary\
     \ = [&](std::span<const IntPoint> ring) {\n        auto p = ring.back();\n   \
@@ -112,7 +118,7 @@ data:
   path: daily/geometry/LatticePolygon.hpp
   requiredBy:
   - tests/daily_grid_and_lattice.cpp
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/LatticePolygon.hpp

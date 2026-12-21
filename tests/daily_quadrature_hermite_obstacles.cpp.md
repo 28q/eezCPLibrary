@@ -18,11 +18,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Count up/right\
-    \ paths from (0,0) to goal with some lattice vertices forbidden.\ntemplate<class\
-    \ Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
+  bundledCode: "#line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SparseObstaclePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Count up/right paths from (0,0) to goal with some lattice vertices forbidden.\n\
+    template<class Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
     \ goal,\n        std::vector<std::pair<std::uint64_t,std::uint64_t>> blocked,\
     \ Choose choose) {\n    using Point = std::pair<std::uint64_t,std::uint64_t>;\n\
     \    const auto [x,y] = goal;\n    if (x > std::numeric_limits<std::uint64_t>::max()\
@@ -36,23 +36,24 @@ data:
     \ dp(blocked.size());\n    for (std::size_t i=0;i<blocked.size();++i) {\n    \
     \    dp[i]=paths(Point{},blocked[i]);\n        for (std::size_t j=0;j<i;++j)\n\
     \            if (blocked[j].second <= blocked[i].second)\n                dp[i]-=dp[j]*paths(blocked[j],blocked[i]);\n\
-    \    }\n    return dp.back();\n}\n\n} // namespace eez::daily\n#line 3 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\
-    \n#include <optional>\n#line 6 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm\
-    \ {\n    std::vector<std::vector<Int>> form;\n    std::vector<std::size_t> pivot_columns;\n\
-    \    std::optional<std::vector<std::vector<Int>>> left;\n};\n\n// Nonzero rows\
-    \ are at the top, with positive pivots and reduced entries above them.\ntemplate<class\
-    \ Int>\nRowHermiteNormalForm<Int> row_hermite_normal_form(\n        std::vector<std::vector<Int>>\
-    \ a, std::size_t cols, bool witness=false) {\n    const auto n=a.size();\n   \
-    \ for (const auto& row:a)\n        if (row.size()!=cols) throw std::invalid_argument(\"\
-    Hermite matrix shape\");\n    RowHermiteNormalForm<Int> out;\n    out.form.swap(a);\n\
-    \    auto& h=out.form;\n    if (witness) {\n        out.left.emplace(n,std::vector<Int>(n));\n\
-    \        for (std::size_t i=0;i<n;++i) (*out.left)[i][i]=1;\n    }\n    const\
-    \ auto swap_rows=[&](std::size_t i,std::size_t j) {\n        h[i].swap(h[j]);\n\
-    \        if (witness) (*out.left)[i].swap((*out.left)[j]);\n    };\n    const\
-    \ auto subtract=[&](std::size_t i,std::size_t j,std::size_t begin,const Int& q)\
-    \ {\n        for (std::size_t c=begin;c<cols;++c) h[i][c]-=q*h[j][c];\n      \
-    \  if (witness)\n            for (std::size_t c=0;c<n;++c) (*out.left)[i][c]-=q*(*out.left)[j][c];\n\
+    \    }\n    return dp.back();\n}\n\n} // namespace eez::daily\n#line 2 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RowHermiteNormalForm.hpp.html\n\
+    #line 4 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\n#include <optional>\n\
+    #line 7 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm {\n    std::vector<std::vector<Int>>\
+    \ form;\n    std::vector<std::size_t> pivot_columns;\n    std::optional<std::vector<std::vector<Int>>>\
+    \ left;\n};\n\n// Nonzero rows are at the top, with positive pivots and reduced\
+    \ entries above them.\ntemplate<class Int>\nRowHermiteNormalForm<Int> row_hermite_normal_form(\n\
+    \        std::vector<std::vector<Int>> a, std::size_t cols, bool witness=false)\
+    \ {\n    const auto n=a.size();\n    for (const auto& row:a)\n        if (row.size()!=cols)\
+    \ throw std::invalid_argument(\"Hermite matrix shape\");\n    RowHermiteNormalForm<Int>\
+    \ out;\n    out.form.swap(a);\n    auto& h=out.form;\n    if (witness) {\n   \
+    \     out.left.emplace(n,std::vector<Int>(n));\n        for (std::size_t i=0;i<n;++i)\
+    \ (*out.left)[i][i]=1;\n    }\n    const auto swap_rows=[&](std::size_t i,std::size_t\
+    \ j) {\n        h[i].swap(h[j]);\n        if (witness) (*out.left)[i].swap((*out.left)[j]);\n\
+    \    };\n    const auto subtract=[&](std::size_t i,std::size_t j,std::size_t begin,const\
+    \ Int& q) {\n        for (std::size_t c=begin;c<cols;++c) h[i][c]-=q*h[j][c];\n\
+    \        if (witness)\n            for (std::size_t c=0;c<n;++c) (*out.left)[i][c]-=q*(*out.left)[j][c];\n\
     \    };\n    std::size_t rank=0;\n    for (std::size_t c=0;c<cols&&rank<n;++c)\
     \ {\n        std::size_t p=rank;\n        while (p<n&&h[p][c]==0) ++p;\n     \
     \   if (p==n) continue;\n        swap_rows(p,rank);\n        for (std::size_t\
@@ -65,8 +66,9 @@ data:
     \            if (h[i][c]%h[rank][c]<0) --q;\n            if (q!=0) subtract(i,rank,c,q);\n\
     \        }\n        out.pivot_columns.push_back(c);\n        ++rank;\n    }\n\
     \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/GaussLegendreQuadrature.hpp\"\
-    \n#include <cmath>\n#line 5 \"daily/math/GaussLegendreQuadrature.hpp\"\n#include\
-    \ <numbers>\n#include <numeric>\n#line 10 \"daily/math/GaussLegendreQuadrature.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/GaussLegendreQuadrature.hpp.html\n\
+    #include <cmath>\n#line 6 \"daily/math/GaussLegendreQuadrature.hpp\"\n#include\
+    \ <numbers>\n#include <numeric>\n#line 11 \"daily/math/GaussLegendreQuadrature.hpp\"\
     \n\nnamespace eez::daily {\n\nclass GaussLegendreQuadrature {\n    std::vector<std::pair<long\
     \ double,long double>> points_;\n\npublic:\n    // Ordered (node, weight) pairs\
     \ for the interval [-1,1].\n    explicit GaussLegendreQuadrature(std::size_t order)\
@@ -206,7 +208,7 @@ data:
   isVerificationFile: false
   path: tests/daily_quadrature_hermite_obstacles.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_quadrature_hermite_obstacles.cpp

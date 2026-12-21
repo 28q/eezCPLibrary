@@ -13,24 +13,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#line 6 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
-    \n#include <limits>\n#include <numeric>\n#include <span>\n#line 10 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedCompletionSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedCompletionSchedule.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedCompletionSchedule.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/optimization/WeightedCompletionSchedule.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 4 \"\
+    daily/optimization/WeightedCompletionSchedule.hpp\"\n#include <algorithm>\n#include\
+    \ <cstddef>\n#line 7 \"daily/optimization/WeightedCompletionSchedule.hpp\"\n#include\
+    \ <limits>\n#include <numeric>\n#include <span>\n#line 11 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
     \n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedCompletionJob\
     \ { std::int64_t duration,weight; };\nstruct WeightedCompletionResult {\n    std::uint64_t\
     \ cost;\n    std::vector<std::size_t> order;\n    std::vector<std::uint64_t> completion;\n\
@@ -50,17 +55,19 @@ data:
     \        if (now && U(j.weight)>(max-result.cost)/now)\n            throw std::overflow_error(\"\
     weighted completion objective\");\n        result.cost+=now*U(j.weight);\n   \
     \ }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../math/RationalCompare.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct WeightedCompletionJob { std::int64_t duration,weight; };\nstruct\
-    \ WeightedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
-    \ order;\n    std::vector<std::uint64_t> completion;\n};\n\n// Smith's rule for\
-    \ one machine with all jobs available at time 0.\ninline WeightedCompletionResult\
-    \ weighted_completion_schedule(\n    std::span<const WeightedCompletionJob> jobs)\
-    \ {\n    using U=std::uint64_t;\n    constexpr U max=std::numeric_limits<U>::max();\n\
-    \    for(auto j:jobs)if(j.duration<0 || j.weight<0)\n        throw std::invalid_argument(\"\
-    negative scheduling duration or weight\");\n    WeightedCompletionResult result{0,std::vector<std::size_t>(jobs.size()),std::vector<U>(jobs.size())};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedCompletionSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedCompletionSchedule.hpp.html\n\
+    #include \"../math/RationalCompare.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedCompletionJob\
+    \ { std::int64_t duration,weight; };\nstruct WeightedCompletionResult {\n    std::uint64_t\
+    \ cost;\n    std::vector<std::size_t> order;\n    std::vector<std::uint64_t> completion;\n\
+    };\n\n// Smith's rule for one machine with all jobs available at time 0.\ninline\
+    \ WeightedCompletionResult weighted_completion_schedule(\n    std::span<const\
+    \ WeightedCompletionJob> jobs) {\n    using U=std::uint64_t;\n    constexpr U\
+    \ max=std::numeric_limits<U>::max();\n    for(auto j:jobs)if(j.duration<0 || j.weight<0)\n\
+    \        throw std::invalid_argument(\"negative scheduling duration or weight\"\
+    );\n    WeightedCompletionResult result{0,std::vector<std::size_t>(jobs.size()),std::vector<U>(jobs.size())};\n\
     \    std::iota(result.order.begin(),result.order.end(),std::size_t{0});\n    std::sort(result.order.begin(),result.order.end(),[&](auto\
     \ i,auto j){\n        const auto a=jobs[i],b=jobs[j];\n        if (!a.weight ||\
     \ !b.weight) return !a.weight&&!b.weight?i<j:bool(a.weight);\n        const auto\
@@ -77,7 +84,7 @@ data:
   path: daily/optimization/WeightedCompletionSchedule.hpp
   requiredBy:
   - tests/daily_ranked_schedules_and_matroids.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedCompletionSchedule.hpp

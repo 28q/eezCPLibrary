@@ -6,16 +6,17 @@ data:
     path: tests/floor_word_fold.cpp
     title: tests/floor_word_fold.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
     title: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/FloorWordFold.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/FloorWordFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/FloorWordFold.hpp
+  bundledCode: "#line 2 \"daily/math/FloorWordFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FloorWordFold.hpp.html\n\
     \n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Fold\
     \ Y^y(0) and then (X * Y^(y(i+1)-y(i))) for i in [0,n),\n// where y(i)=floor((a*i+b)/m).\
     \ Operation order is significant.\ntemplate<class T,class Op>\nT floor_word_fold(std::uint64_t\
@@ -34,9 +35,10 @@ data:
     \        T before=self(self,rises-1,a0,m0,intercept,y0,step);\n        return\
     \ op(op(op(prefix,before),y0),power(step,n0-x_last));\n    };\n    return fold(fold,n,m,a,b,x,y);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Fold\
-    \ Y^y(0) and then (X * Y^(y(i+1)-y(i))) for i in [0,n),\n// where y(i)=floor((a*i+b)/m).\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/FloorWordFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/FloorWordFold.hpp.html\n\n#include\
+    \ <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Fold Y^y(0)\
+    \ and then (X * Y^(y(i+1)-y(i))) for i in [0,n),\n// where y(i)=floor((a*i+b)/m).\
     \ Operation order is significant.\ntemplate<class T,class Op>\nT floor_word_fold(std::uint64_t\
     \ n,std::uint64_t m,std::uint64_t a,std::uint64_t b,\n                  const\
     \ T& x,const T& y,const T& identity,Op op) {\n    using U=__uint128_t;\n    if\
@@ -58,8 +60,8 @@ data:
   path: daily/math/FloorWordFold.hpp
   requiredBy:
   - tests/floor_word_fold.cpp
-  timestamp: '2026-12-15 23:14:51+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
 documentation_of: daily/math/FloorWordFold.hpp

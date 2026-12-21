@@ -7,21 +7,21 @@ data:
   - icon: ':warning:'
     path: daily/convolution/DirichletSeries.hpp
     title: "\u30C7\u30A3\u30EA\u30AF\u30EC\u7573\u307F\u8FBC\u307F\u3068\u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
   - icon: ':warning:'
     path: daily/fps/SquarefreePolynomial.hpp
     title: "\u6709\u9650\u6A19\u6570\u3067\u306E\u591A\u9805\u5F0F\u306E\u5E73\u65B9\
       \u56E0\u5B50\u5206\u89E3"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
   - icon: ':warning:'
     path: daily/math/LinearDiophantineBox.hpp
     title: "\u9577\u65B9\u5F62\u5185\u306E\u4E00\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -31,12 +31,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient\
-    \ ring.\ntemplate<class T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
-    \ p,std::vector<T> q,std::uint64_t n,\n                                  const\
-    \ T& zero,Convolution conv,Inverse inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
+  bundledCode: "#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0)\
+    \ is a unit in the coefficient ring.\ntemplate<class T,class Convolution,class\
+    \ Inverse>\nT rational_function_coefficient(std::vector<T> p,std::vector<T> q,std::uint64_t\
+    \ n,\n                                  const T& zero,Convolution conv,Inverse\
+    \ inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
     \ a.pop_back(); };\n    const auto extract=[&](const auto& a,std::size_t parity){\n\
     \        std::vector<T> b;\n        b.reserve(a.size()/2+(parity==0&&a.size()%2));\n\
     \        for(std::size_t i=parity;i<a.size();) {\n            b.push_back(a[i]);\n\
@@ -47,24 +48,28 @@ data:
     \            if(reflected.size()-i<=2) break;\n            i+=2;\n        }\n\
     \        p=extract(conv(p,reflected),n&1);\n        q=extract(conv(q,reflected),0);\n\
     \        n>>=1;\n    }\n    return p.empty() ? zero : p[0]*inv(q[0]);\n}\n\n}\
-    \ // namespace eez::daily\n#line 3 \"daily/convolution/DirichletSeries.hpp\"\n\
-    #include <span>\n#line 6 \"daily/convolution/DirichletSeries.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Index 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\ntemplate<class\
-    \ T,class Add,class Multiply>\nstd::vector<T> dirichlet_product(std::span<const\
-    \ T> a,std::span<const T> b,\n                                  const T& zero,Add\
-    \ add,Multiply mul) {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"\
-    Dirichlet series length mismatch\");\n    std::vector<T> c(a.size(),zero);\n \
-    \   if(a.empty()) return c;\n    const auto n=a.size()-1;\n    for(std::size_t\
-    \ i=1;i<=n;++i)\n        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
+    \ // namespace eez::daily\n#line 2 \"daily/convolution/DirichletSeries.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/DirichletSeries.hpp.html\n\
+    #line 4 \"daily/convolution/DirichletSeries.hpp\"\n#include <span>\n#line 7 \"\
+    daily/convolution/DirichletSeries.hpp\"\n\nnamespace eez::daily {\n\n// Index\
+    \ 0 is ignored. (a*b)(k)=sum_{d|k} a(d)b(k/d).\ntemplate<class T,class Add,class\
+    \ Multiply>\nstd::vector<T> dirichlet_product(std::span<const T> a,std::span<const\
+    \ T> b,\n                                  const T& zero,Add add,Multiply mul)\
+    \ {\n    if(a.size()!=b.size()) throw std::invalid_argument(\"Dirichlet series\
+    \ length mismatch\");\n    std::vector<T> c(a.size(),zero);\n    if(a.empty())\
+    \ return c;\n    const auto n=a.size()-1;\n    for(std::size_t i=1;i<=n;++i)\n\
+    \        for(std::size_t j=1;j<=n/i;++j)\n            c[i*j]=add(c[i*j],mul(a[i],b[j]));\n\
     \    return c;\n}\n\n// Left factor a satisfies a*result = delta. inv(a[1]) must\
     \ be a two-sided inverse.\ntemplate<class T,class Inverse>\nstd::vector<T> dirichlet_inverse(std::span<const\
     \ T> a,const T& zero,Inverse inv) {\n    std::vector<T> b(a.size(),zero);\n  \
     \  if(a.size()<2) return b;\n    const auto n=a.size()-1;\n    const T q=inv(a[1]);\n\
     \    b[1]=q;\n    for(std::size_t i=1;i<=n;++i){\n        if(i>1)b[i]=q*b[i];\n\
     \        for(std::size_t j=2;j<=n/i;++j)\n            b[i*j]=b[i*j]-a[j]*b[i];\n\
-    \    }\n    return b;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#line 4 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#include <optional>\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \    }\n    return b;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/LinearDiophantineBox.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/LinearDiophantineBox.hpp.html\n\
+    #line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -76,8 +81,8 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 3 \"daily/math/LinearDiophantineBox.hpp\"\
-    \n#include <algorithm>\n#line 8 \"daily/math/LinearDiophantineBox.hpp\"\n\nnamespace\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/LinearDiophantineBox.hpp\"\
+    \n#include <algorithm>\n#line 9 \"daily/math/LinearDiophantineBox.hpp\"\n\nnamespace\
     \ eez::daily {\n\nclass LinearDiophantineBox {\n    using I=std::int64_t;\n  \
     \  using U=std::uint64_t;\n    U count_=0, height_=0;\n    I x_=0,y_=0,sx_=0,sy_=0;\n\
     \    static I floor_div(I x,I d) { return x/d-(x%d<0); }\n    static I ceil_div(I\
@@ -103,22 +108,24 @@ data:
     \    }\n    U count() const { return count_; }\n    std::optional<std::pair<I,I>>\
     \ kth(U k) const {\n        if(k>=count_) return std::nullopt;\n        if(height_)\
     \ return std::pair{x_+I(k/height_),y_+I(k%height_)};\n        return std::pair{x_+I(k)*sx_,y_+I(k)*sy_};\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/convolution/BinomialTransform.hpp\"\
-    \n\nnamespace eez::daily {\n\n// b[n] = sum_{k<=n} C(n,k)*a[k]. Inverse weights\
-    \ the terms by (-1)^(n-k).\ntemplate<class T,class Convolution,class Inverse>\n\
-    std::vector<T> binomial_transform(std::span<const T> a,const T& zero,const T&\
-    \ one,\n                                   Convolution conv,Inverse inv,bool inverse=false)\
-    \ {\n    const auto n=a.size();\n    if(n<=1) return std::vector<T>(a.begin(),a.end());\n\
-    \    std::vector<T> fact(n,one),ifact(n,one),x(n,zero),y(n,zero);\n    T i_ring=one;\n\
-    \    for(std::size_t i=1;i<n;++i) {\n        fact[i]=fact[i-1]*i_ring;\n     \
-    \   i_ring=i_ring+one;\n    }\n    if(fact.back()==zero) throw std::invalid_argument(\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/BinomialTransform.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/BinomialTransform.hpp.html\n\
+    #line 7 \"daily/convolution/BinomialTransform.hpp\"\n\nnamespace eez::daily {\n\
+    \n// b[n] = sum_{k<=n} C(n,k)*a[k]. Inverse weights the terms by (-1)^(n-k).\n\
+    template<class T,class Convolution,class Inverse>\nstd::vector<T> binomial_transform(std::span<const\
+    \ T> a,const T& zero,const T& one,\n                                   Convolution\
+    \ conv,Inverse inv,bool inverse=false) {\n    const auto n=a.size();\n    if(n<=1)\
+    \ return std::vector<T>(a.begin(),a.end());\n    std::vector<T> fact(n,one),ifact(n,one),x(n,zero),y(n,zero);\n\
+    \    T i_ring=one;\n    for(std::size_t i=1;i<n;++i) {\n        fact[i]=fact[i-1]*i_ring;\n\
+    \        i_ring=i_ring+one;\n    }\n    if(fact.back()==zero) throw std::invalid_argument(\"\
     nonunit factorial in binomial transform\");\n    ifact.back()=inv(fact.back());\n\
     \    i_ring=i_ring-one;\n    for(std::size_t i=n-1;i>0;--i){\n        ifact[i-1]=ifact[i]*i_ring;\n\
     \        i_ring=i_ring-one;\n    }\n    for(std::size_t i=0;i<n;++i){\n      \
     \  x[i]=a[i]*ifact[i];\n        y[i]=inverse&&(i&1) ? zero-ifact[i] : ifact[i];\n\
     \    }\n    auto p=conv(x,y);\n    for(std::size_t i=0;i<n;++i) x[i]=i<p.size()\
     \ ? p[i]*fact[i] : zero;\n    return x;\n}\n\n} // namespace eez::daily\n#line\
-    \ 6 \"daily/fps/SquarefreePolynomial.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ 2 \"daily/fps/SquarefreePolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SquarefreePolynomial.hpp.html\n\
+    #line 7 \"daily/fps/SquarefreePolynomial.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T>\nstruct SquarefreePolynomial {\n    T leading;\n    // Each nonconstant monic\
     \ factor is squarefree and paired with its multiplicity.\n    std::vector<std::pair<std::vector<T>,std::size_t>>\
     \ factors;\n};\n\ntemplate<class T,class Inverse,class FrobeniusRoot>\nSquarefreePolynomial<T>\
@@ -153,21 +160,22 @@ data:
     \ characteristic\");\n        }\n        trim(next);\n        if(next.empty())throw\
     \ std::invalid_argument(\"invalid Frobenius root\");\n        multiplier*=p;\n\
     \        f=std::move(next);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 4 \"daily/math/ModInt.hpp\"\n#include\
-    \ <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include\
-    \ <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
-    \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
-    public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
-    \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
-    \            auto r = static_cast<std::int64_t>(x) % static_cast<std::int64_t>(P);\n\
-    \            v_ = static_cast<std::uint32_t>(r < 0 ? r + P : r);\n        } else\
-    \ {\n            v_ = static_cast<std::uint64_t>(x) % P;\n        }\n    }\n \
-    \   static constexpr std::uint32_t modulus() { return P; }\n    constexpr std::uint32_t\
-    \ value() const { return v_; }\n    constexpr ModInt& operator+=(ModInt b) {\n\
-    \        const auto s = std::uint64_t(v_) + b.v_;\n        v_ = static_cast<std::uint32_t>(s\
-    \ < P ? s : s - P);\n        return *this;\n    }\n    constexpr ModInt& operator-=(ModInt\
-    \ b) {\n        v_ = v_ >= b.v_ ? v_ - b.v_ : P - (b.v_ - v_);\n        return\
-    \ *this;\n    }\n    constexpr ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 5 \"daily/math/ModInt.hpp\"\n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\
+    \n#include <istream>\n#include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
+    \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
+    \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
+    \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
+    \ % static_cast<std::int64_t>(P);\n            v_ = static_cast<std::uint32_t>(r\
+    \ < 0 ? r + P : r);\n        } else {\n            v_ = static_cast<std::uint64_t>(x)\
+    \ % P;\n        }\n    }\n    static constexpr std::uint32_t modulus() { return\
+    \ P; }\n    constexpr std::uint32_t value() const { return v_; }\n    constexpr\
+    \ ModInt& operator+=(ModInt b) {\n        const auto s = std::uint64_t(v_) + b.v_;\n\
+    \        v_ = static_cast<std::uint32_t>(s < P ? s : s - P);\n        return *this;\n\
+    \    }\n    constexpr ModInt& operator-=(ModInt b) {\n        v_ = v_ >= b.v_\
+    \ ? v_ - b.v_ : P - (b.v_ - v_);\n        return *this;\n    }\n    constexpr\
+    \ ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
     \ * b.v_ % P);\n        return *this;\n    }\n    constexpr ModInt pow(std::uint64_t\
     \ k) const {\n        ModInt a = *this, r = 1;\n        for (; k; k >>= 1, a *=\
     \ a) if (k & 1) r *= a;\n        return r;\n    }\n    ModInt inv() const {\n\
@@ -346,7 +354,7 @@ data:
   isVerificationFile: false
   path: tests/daily_series_and_factorization.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_series_and_factorization.cpp

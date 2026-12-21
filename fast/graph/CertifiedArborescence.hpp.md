@@ -6,26 +6,26 @@ data:
     path: tests/certified_arborescence.cpp
     title: tests/certified_arborescence.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
     title: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/CertifiedArborescence.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::arborescence {\nusing Wide = __int128_t;\n\
-    struct Edge { int from,to; long long cost; };\nstruct Result {\n    bool feasible;\n\
-    \    Wide cost;\n    std::vector<int> incoming, parent;\n    std::vector<Wide>\
-    \ price;\n    std::vector<int> blocked;\n};\n\nnamespace detail {\nstruct Heap\
-    \ {\n    struct Node { Wide key = 0, shift = 0; int l = 0, r = 0, rank = 0; };\n\
-    \    std::vector<Node> a;\n    explicit Heap(std::size_t m): a(m+1) {}\n    void\
-    \ add(int v,Wide change) {\n        if (v) { a[v].key += change; a[v].shift +=\
-    \ change; }\n    }\n    void push(int v) {\n        add(a[v].l,a[v].shift);\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/CertifiedArborescence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/CertifiedArborescence.hpp
+  bundledCode: "#line 2 \"fast/graph/CertifiedArborescence.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/CertifiedArborescence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::arborescence\
+    \ {\nusing Wide = __int128_t;\nstruct Edge { int from,to; long long cost; };\n\
+    struct Result {\n    bool feasible;\n    Wide cost;\n    std::vector<int> incoming,\
+    \ parent;\n    std::vector<Wide> price;\n    std::vector<int> blocked;\n};\n\n\
+    namespace detail {\nstruct Heap {\n    struct Node { Wide key = 0, shift = 0;\
+    \ int l = 0, r = 0, rank = 0; };\n    std::vector<Node> a;\n    explicit Heap(std::size_t\
+    \ m): a(m+1) {}\n    void add(int v,Wide change) {\n        if (v) { a[v].key\
+    \ += change; a[v].shift += change; }\n    }\n    void push(int v) {\n        add(a[v].l,a[v].shift);\n\
     \        add(a[v].r,a[v].shift);\n        a[v].shift = 0;\n    }\n    int meld(int\
     \ x,int y) {\n        if (!x || !y) return x ? x : y;\n        if (a[x].key >\
     \ a[y].key || (a[x].key == a[y].key && x > y))\n            std::swap(x,y);\n\
@@ -89,9 +89,10 @@ data:
     \    Wide cost = 0;\n    for (int id : pick) if (id >= 0) cost += edges[id].cost;\n\
     \    return {true,cost,std::move(pick),std::move(parent),std::move(price),{}};\n\
     }\n} // namespace eez::fast::arborescence\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::arborescence\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/CertifiedArborescence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/CertifiedArborescence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::arborescence\
     \ {\nusing Wide = __int128_t;\nstruct Edge { int from,to; long long cost; };\n\
     struct Result {\n    bool feasible;\n    Wide cost;\n    std::vector<int> incoming,\
     \ parent;\n    std::vector<Wide> price;\n    std::vector<int> blocked;\n};\n\n\
@@ -167,8 +168,8 @@ data:
   path: fast/graph/CertifiedArborescence.hpp
   requiredBy:
   - tests/certified_arborescence.cpp
-  timestamp: '2026-12-16 01:32:07+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
 documentation_of: fast/graph/CertifiedArborescence.hpp

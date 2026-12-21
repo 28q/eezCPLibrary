@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/TaylorShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/polynomial_taylor_shift
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/polynomial_taylor_shift
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/polynomial_taylor_shift\"\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -74,11 +74,12 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 6 \"daily/fps/TaylorShift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// ascending coefficients of f(x+shift); convolution must return a full\
-    \ product\n// (it may omit trailing zeros). inv is called once, at (n-1)!.\ntemplate<class\
-    \ T, class Convolution, class Inverse>\nstd::vector<T> taylor_shift(std::span<const\
-    \ T> f, const T& shift, const T& zero,\n                           const T& one,\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/TaylorShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html\n\
+    #line 7 \"daily/fps/TaylorShift.hpp\"\n\nnamespace eez::daily {\n\n// ascending\
+    \ coefficients of f(x+shift); convolution must return a full product\n// (it may\
+    \ omit trailing zeros). inv is called once, at (n-1)!.\ntemplate<class T, class\
+    \ Convolution, class Inverse>\nstd::vector<T> taylor_shift(std::span<const T>\
+    \ f, const T& shift, const T& zero,\n                           const T& one,\
     \ Convolution conv, Inverse inv) {\n    const std::size_t n = f.size();\n    if\
     \ (n <= 1) return std::vector<T>(f.begin(), f.end());\n    std::vector<T> fact(n,\
     \ one), ifact(n, one), a(n, zero), b(n, zero);\n    T integer = one;\n    for\
@@ -118,8 +119,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:55:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-daily-polynomial-taylor-shift.test.cpp
 layout: document

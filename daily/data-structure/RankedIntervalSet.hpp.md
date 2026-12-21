@@ -11,17 +11,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RankedIntervalSet.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <memory>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// Dynamic set\
-    \ of integer cells in [0,n); coordinates and counts are exact.\nclass RankedIntervalSet\
-    \ {\npublic:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n   \
-    \ using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Index l,r,priority,total;\n\
-    \        Ptr left,right;\n        Node(Index a,Index b,Index p):l(a),r(b),priority(p),total(b-a)\
-    \ {}\n    };\n    Index n_,rng_;\n    Ptr root_;\n    static Index weight(const\
-    \ Ptr& p) { return p?p->total:0; }\n    static void pull(Node& p) { p.total=(p.r-p.l)+weight(p.left)+weight(p.right);\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RankedIntervalSet.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RankedIntervalSet.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RankedIntervalSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RankedIntervalSet.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\n// Dynamic set of integer cells in [0,n); coordinates and counts are exact.\n\
+    class RankedIntervalSet {\npublic:\n    using Index=std::uint64_t;\nprivate:\n\
+    \    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n \
+    \       Index l,r,priority,total;\n        Ptr left,right;\n        Node(Index\
+    \ a,Index b,Index p):l(a),r(b),priority(p),total(b-a) {}\n    };\n    Index n_,rng_;\n\
+    \    Ptr root_;\n    static Index weight(const Ptr& p) { return p?p->total:0;\
+    \ }\n    static void pull(Node& p) { p.total=(p.r-p.l)+weight(p.left)+weight(p.right);\
     \ }\n    Index random() {\n        auto x=(rng_+=0x9e3779b97f4a7c15ULL);\n   \
     \     x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n        x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
     \        return x^(x>>31);\n    }\n    static const Node* last(const Ptr& p) {\n\
@@ -63,9 +64,10 @@ data:
     \ continue; }\n            k-=weight(p->left);\n            if (k<p->r-p->l) return\
     \ p->l+k;\n            k-=p->r-p->l;\n            p=p->right.get();\n        }\n\
     \        return std::nullopt;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RankedIntervalSet.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RankedIntervalSet.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\n// Dynamic set of integer cells in [0,n); coordinates and counts are exact.\n\
     class RankedIntervalSet {\npublic:\n    using Index=std::uint64_t;\nprivate:\n\
     \    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n \
@@ -119,7 +121,7 @@ data:
   path: daily/data-structure/RankedIntervalSet.hpp
   requiredBy:
   - tests/daily_ranked_coverage_and_gaps.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RankedIntervalSet.hpp
@@ -149,4 +151,4 @@ title: "\u52D5\u7684\u306A\u533A\u9593\u88AB\u8986\u306E\u9577\u3055\u30FB\u9806
 
 $M$ を現時点の連結成分数とする。`size` は $O(1)$、その他の照会は期待 $O(\log(M+1))$（$M=0$ は定数時間）。
 更新で消える成分が $K$ 個なら、1 回の更新は期待 $O(\log(M+1)+K+1)$。毎回高々二つしか成分を作らないため、解放にかかる追加時間は更新列全体で償却 $O(1)$。一度に全成分を消す更新は、木が均衡していても $K=M$ 個を解放します。
-領域 $O(M+1)$。乱数木が偏ったときの最悪時間は $O(M+1)$。
+領域 $O(M)$。乱数木が偏ったときの最悪時間は $O(M)$。

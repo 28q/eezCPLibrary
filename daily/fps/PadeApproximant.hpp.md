@@ -13,15 +13,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/PadeApproximant.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Field>\n\
-    struct PadeApproximant {\n    std::vector<Field> numerator,denominator; // Low\
-    \ degree first; zero numerator is empty.\n};\n\n// Find normalized Q(0)=1 with\
-    \ deg P<=L, deg Q<=M, and Q*f=P mod x^(L+M+1).\ntemplate<class Field>\nstd::optional<PadeApproximant<Field>>\
-    \ pade_approximant(\n        std::span<const Field> series,std::size_t L,std::size_t\
-    \ M) {\n    const auto max=std::numeric_limits<std::size_t>::max();\n    if (M>max-2||L>max-2-M)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/PadeApproximant.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PadeApproximant.hpp
+  bundledCode: "#line 2 \"daily/fps/PadeApproximant.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PadeApproximant.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Field>\nstruct PadeApproximant {\n    std::vector<Field>\
+    \ numerator,denominator; // Low degree first; zero numerator is empty.\n};\n\n\
+    // Find normalized Q(0)=1 with deg P<=L, deg Q<=M, and Q*f=P mod x^(L+M+1).\n\
+    template<class Field>\nstd::optional<PadeApproximant<Field>> pade_approximant(\n\
+    \        std::span<const Field> series,std::size_t L,std::size_t M) {\n    const\
+    \ auto max=std::numeric_limits<std::size_t>::max();\n    if (M>max-2||L>max-2-M)\
     \ throw std::length_error(\"Pade degree bounds\");\n    const auto n=L+M+1;\n\
     \    if (series.size()<n) throw std::invalid_argument(\"Pade needs L+M+1 coefficients\"\
     );\n    const Field zero{},one{1};\n    const auto trim=[&](std::vector<Field>&\
@@ -40,12 +43,13 @@ data:
     \    const Field scale=one/q1.front();\n    for (auto& x:r1) x=x*scale;\n    for\
     \ (auto& x:q1) x=x*scale;\n    return PadeApproximant<Field>{std::move(r1),std::move(q1)};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Field>\nstruct PadeApproximant {\n\
-    \    std::vector<Field> numerator,denominator; // Low degree first; zero numerator\
-    \ is empty.\n};\n\n// Find normalized Q(0)=1 with deg P<=L, deg Q<=M, and Q*f=P\
-    \ mod x^(L+M+1).\ntemplate<class Field>\nstd::optional<PadeApproximant<Field>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PadeApproximant.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/PadeApproximant.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class Field>\nstruct PadeApproximant {\n    std::vector<Field> numerator,denominator;\
+    \ // Low degree first; zero numerator is empty.\n};\n\n// Find normalized Q(0)=1\
+    \ with deg P<=L, deg Q<=M, and Q*f=P mod x^(L+M+1).\ntemplate<class Field>\nstd::optional<PadeApproximant<Field>>\
     \ pade_approximant(\n        std::span<const Field> series,std::size_t L,std::size_t\
     \ M) {\n    const auto max=std::numeric_limits<std::size_t>::max();\n    if (M>max-2||L>max-2-M)\
     \ throw std::length_error(\"Pade degree bounds\");\n    const auto n=L+M+1;\n\
@@ -72,7 +76,7 @@ data:
   requiredBy:
   - tests/daily_rational64.cpp
   - tests/daily_pade_approximant.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/PadeApproximant.hpp

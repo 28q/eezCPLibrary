@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'
@@ -14,27 +14,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/logic/twosat_assumptions.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+  bundledCode: "#line 2 \"daily/logic/twosat_assumptions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/logic/twosat_assumptions.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -173,7 +172,7 @@ data:
   isVerificationFile: false
   path: tests/twosat_assumptions.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:23:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/twosat_assumptions.cpp

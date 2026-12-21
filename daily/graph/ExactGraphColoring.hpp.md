@@ -6,28 +6,30 @@ data:
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/ExactGraphColoring.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ExactColoring\
-    \ {\n    int color_count;\n    std::vector<int> color;  // Colors numbered from\
-    \ zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential worst case.\n\
-    inline ExactColoring exact_graph_coloring(int n,std::span<const std::pair<int,int>>\
-    \ edges) {\n    using Mask=std::uint64_t;\n    if (n<0 || n>63) throw std::invalid_argument(\"\
-    graph coloring requires 0 <= n <= 63\");\n    std::vector<Mask> adj(n);\n    auto\
-    \ bit=[](int u) { return Mask{1}<<u; };\n    for (auto [u,v]:edges) {\n      \
-    \  if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"graph coloring vertex\"\
-    );\n        if (u==v) throw std::invalid_argument(\"self-loop has no coloring\"\
-    );\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const Mask all=bit(n)-1;\n\
-    \    std::vector<Mask> adjacent_colors(n);\n    std::vector<int> now(n,-1);\n\
-    \    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ExactGraphColoring.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactGraphColoring.hpp
+  bundledCode: "#line 2 \"daily/graph/ExactGraphColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct ExactColoring {\n    int color_count;\n    std::vector<int> color;  //\
+    \ Colors numbered from zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential\
+    \ worst case.\ninline ExactColoring exact_graph_coloring(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    using Mask=std::uint64_t;\n    if (n<0 ||\
+    \ n>63) throw std::invalid_argument(\"graph coloring requires 0 <= n <= 63\");\n\
+    \    std::vector<Mask> adj(n);\n    auto bit=[](int u) { return Mask{1}<<u; };\n\
+    \    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"\
+    graph coloring vertex\");\n        if (u==v) throw std::invalid_argument(\"self-loop\
+    \ has no coloring\");\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const\
+    \ Mask all=bit(n)-1;\n    std::vector<Mask> adjacent_colors(n);\n    std::vector<int>\
+    \ now(n,-1);\n    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
     \        for (Mask todo=left;todo;todo&=todo-1) {\n            const int v=std::countr_zero(todo);\n\
     \            const int sat=std::popcount(adjacent_colors[v]),degree=std::popcount(adj[v]&left);\n\
     \            if (sat>best_sat || (sat==best_sat && degree>best_degree)) {\n  \
@@ -56,21 +58,23 @@ data:
     \            for (Mask todo=changes;todo;todo&=todo-1) adjacent_colors[std::countr_zero(todo)]^=bit(c);\n\
     \        }\n    };\n    if (lower<best.color_count) dfs(dfs,all,0);\n    return\
     \ best;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstdint>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct ExactColoring {\n    int color_count;\n   \
-    \ std::vector<int> color;  // Colors numbered from zero.\n};\n\n// DSATUR branch\
-    \ and bound on n <= 63. Exponential worst case.\ninline ExactColoring exact_graph_coloring(int\
-    \ n,std::span<const std::pair<int,int>> edges) {\n    using Mask=std::uint64_t;\n\
-    \    if (n<0 || n>63) throw std::invalid_argument(\"graph coloring requires 0\
-    \ <= n <= 63\");\n    std::vector<Mask> adj(n);\n    auto bit=[](int u) { return\
-    \ Mask{1}<<u; };\n    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0\
-    \ || v>=n) throw std::out_of_range(\"graph coloring vertex\");\n        if (u==v)\
-    \ throw std::invalid_argument(\"self-loop has no coloring\");\n        adj[u]|=bit(v);\
-    \ adj[v]|=bit(u);\n    }\n    const Mask all=bit(n)-1;\n    std::vector<Mask>\
-    \ adjacent_colors(n);\n    std::vector<int> now(n,-1);\n    auto pick=[&](Mask\
-    \ left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n        for (Mask todo=left;todo;todo&=todo-1)\
-    \ {\n            const int v=std::countr_zero(todo);\n            const int sat=std::popcount(adjacent_colors[v]),degree=std::popcount(adj[v]&left);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactGraphColoring.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ExactGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct ExactColoring {\n    int color_count;\n    std::vector<int> color;  //\
+    \ Colors numbered from zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential\
+    \ worst case.\ninline ExactColoring exact_graph_coloring(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    using Mask=std::uint64_t;\n    if (n<0 ||\
+    \ n>63) throw std::invalid_argument(\"graph coloring requires 0 <= n <= 63\");\n\
+    \    std::vector<Mask> adj(n);\n    auto bit=[](int u) { return Mask{1}<<u; };\n\
+    \    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"\
+    graph coloring vertex\");\n        if (u==v) throw std::invalid_argument(\"self-loop\
+    \ has no coloring\");\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const\
+    \ Mask all=bit(n)-1;\n    std::vector<Mask> adjacent_colors(n);\n    std::vector<int>\
+    \ now(n,-1);\n    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
+    \        for (Mask todo=left;todo;todo&=todo-1) {\n            const int v=std::countr_zero(todo);\n\
+    \            const int sat=std::popcount(adjacent_colors[v]),degree=std::popcount(adj[v]&left);\n\
     \            if (sat>best_sat || (sat==best_sat && degree>best_degree)) {\n  \
     \              best_sat=sat; best_degree=degree; u=v;\n            }\n       \
     \ }\n        return u;\n    };\n    auto put=[&](int v,int c,Mask left) {\n  \
@@ -102,8 +106,8 @@ data:
   path: daily/graph/ExactGraphColoring.hpp
   requiredBy:
   - tests/daily_graph_optimal_certificates.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
 documentation_of: daily/graph/ExactGraphColoring.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/CliqueCircuit.hpp
     title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\
       \u9806\u4F4D\u30A2\u30AF\u30BB\u30B9"
@@ -12,16 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/CliqueCircuit.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <functional>\n#include <map>\n#include <optional>\n#include <queue>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
-    \n// A decomposable arithmetic circuit for all nonempty cliques.\n// The graph\
-    \ is undirected; loops and repeated edges have no effect.\nclass CliqueCircuit\
-    \ {\npublic:\n    using Count = unsigned __int128;\n    template<class T>\n  \
-    \  struct Profile { T total; std::vector<T> gradient; };\n\nprivate:\n    using\
-    \ Mask = std::uint64_t;\n    enum Kind { input, sum, attach, join };\n    struct\
-    \ Gate { int a,b; Kind kind; };\n    static constexpr Count cap = Count(1)<<64;\n\
+  bundledCode: "#line 2 \"fast/graph/CliqueCircuit.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/CliqueCircuit.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <climits>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast {\n\n// A decomposable arithmetic circuit for all nonempty\
+    \ cliques.\n// The graph is undirected; loops and repeated edges have no effect.\n\
+    class CliqueCircuit {\npublic:\n    using Count = unsigned __int128;\n    template<class\
+    \ T>\n    struct Profile { T total; std::vector<T> gradient; };\n\nprivate:\n\
+    \    using Mask = std::uint64_t;\n    enum Kind { input, sum, attach, join };\n\
+    \    struct Gate { int a,b; Kind kind; };\n    static constexpr Count cap = Count(1)<<64;\n\
     \    int n_, width_ = 0, root_ = -1;\n    std::size_t limit_;\n    std::vector<Gate>\
     \ gates_;\n    std::vector<Count> ways_;\n\n    // sum = A+B, attach = A(1+B)\
     \ with a singleton A,\n    // join = A+B+AB on disjoint sets of input vertices.\n\
@@ -209,7 +209,7 @@ data:
   isVerificationFile: false
   path: tests/clique_circuit.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:17:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/clique_circuit.cpp

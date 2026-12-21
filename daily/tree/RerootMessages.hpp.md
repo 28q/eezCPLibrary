@@ -6,16 +6,17 @@ data:
     path: tests/reroot_messages.cpp
     title: tests/reroot_messages.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/RerootMessages.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/RerootMessages.hpp
+  bundledCode: "#line 2 \"daily/tree/RerootMessages.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\ntemplate<class M, class R>\nstruct RerootMessageResult\
@@ -62,7 +63,8 @@ data:
     \    for (int v = 0; v < n; ++v) {\n        const M& acc = std::as_const(all)[v];\n\
     \        result.vertices.push_back(finish(v, acc));\n    }\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/RerootMessages.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html\n#include\
     \ <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class M, class R>\nstruct RerootMessageResult {\n    std::vector<R>\
@@ -114,8 +116,8 @@ data:
   path: daily/tree/RerootMessages.hpp
   requiredBy:
   - tests/reroot_messages.cpp
-  timestamp: '2026-12-16 01:43:46+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
 documentation_of: daily/tree/RerootMessages.hpp

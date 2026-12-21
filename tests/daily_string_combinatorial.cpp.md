@@ -8,7 +8,7 @@ data:
   - icon: ':warning:'
     path: daily/string/EditDistance.hpp
     title: "\u7DE8\u96C6\u8DDD\u96E2\u3068\u7DE8\u96C6\u624B\u9806"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/LyndonFactorization.hpp
     title: "Lyndon \u5206\u89E3\u3068\u8F9E\u66F8\u9806\u6700\u5C0F\u306E\u5DE1\u56DE\
       \u30B7\u30D5\u30C8"
@@ -27,31 +27,31 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MultisetPermutation.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct CappedPermutationCount {\n    std::uint64_t value;\n    bool exceeds;\
-    \ // true iff the exact result is strictly larger than the cap\n};\n\ntemplate<class\
-    \ T, class Less = std::less<T>>\nclass MultisetPermutation {\n    using U = std::uint64_t;\n\
-    \    using Size = std::size_t;\n    static constexpr U max = std::numeric_limits<U>::max();\n\
-    \    Less less_;\n    std::vector<T> keys_;\n    std::vector<Size> counts_;\n\
-    \    Size n_;\n\n    static CappedPermutationCount ways(const std::vector<Size>&\
-    \ counts, U cap) {\n        if (!cap) return {0, true};\n        U result = 1;\n\
-    \        Size seen = 0;\n        for (const auto c : counts) {\n            const\
-    \ auto n = seen + c, k = std::min(c, seen);\n            const auto limit = cap\
-    \ / result;\n            U comb = 1;\n            for (Size i = 1; i <= k; ++i)\
-    \ {\n                const auto num = n - i + 1, g = std::gcd(num, i);\n     \
-    \           // After cancellation, the remaining denominator divides the previous\
-    \ binomial.\n                comb /= i / g;\n                if (comb > limit\
-    \ / (num / g)) return {cap, true};\n                comb *= num / g;\n       \
-    \     }\n            result *= comb;\n            seen = n;\n        }\n     \
-    \   return {result, false};\n    }\n\npublic:\n    explicit MultisetPermutation(std::vector<T>\
-    \ pool, Less less = {})\n        : less_(std::move(less)), n_(pool.size()) {\n\
-    \        std::sort(pool.begin(), pool.end(), less_);\n        for (auto&& x :\
-    \ pool) {\n            if (keys_.empty() || less_(keys_.back(), x)) {\n      \
-    \          keys_.push_back(std::move(x));\n                counts_.push_back(1);\n\
-    \            } else ++counts_.back();\n        }\n    }\n\n    CappedPermutationCount\
+  bundledCode: "#line 2 \"daily/algorithm/MultisetPermutation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MultisetPermutation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct CappedPermutationCount {\n\
+    \    std::uint64_t value;\n    bool exceeds; // true iff the exact result is strictly\
+    \ larger than the cap\n};\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ MultisetPermutation {\n    using U = std::uint64_t;\n    using Size = std::size_t;\n\
+    \    static constexpr U max = std::numeric_limits<U>::max();\n    Less less_;\n\
+    \    std::vector<T> keys_;\n    std::vector<Size> counts_;\n    Size n_;\n\n \
+    \   static CappedPermutationCount ways(const std::vector<Size>& counts, U cap)\
+    \ {\n        if (!cap) return {0, true};\n        U result = 1;\n        Size\
+    \ seen = 0;\n        for (const auto c : counts) {\n            const auto n =\
+    \ seen + c, k = std::min(c, seen);\n            const auto limit = cap / result;\n\
+    \            U comb = 1;\n            for (Size i = 1; i <= k; ++i) {\n      \
+    \          const auto num = n - i + 1, g = std::gcd(num, i);\n               \
+    \ // After cancellation, the remaining denominator divides the previous binomial.\n\
+    \                comb /= i / g;\n                if (comb > limit / (num / g))\
+    \ return {cap, true};\n                comb *= num / g;\n            }\n     \
+    \       result *= comb;\n            seen = n;\n        }\n        return {result,\
+    \ false};\n    }\n\npublic:\n    explicit MultisetPermutation(std::vector<T> pool,\
+    \ Less less = {})\n        : less_(std::move(less)), n_(pool.size()) {\n     \
+    \   std::sort(pool.begin(), pool.end(), less_);\n        for (auto&& x : pool)\
+    \ {\n            if (keys_.empty() || less_(keys_.back(), x)) {\n            \
+    \    keys_.push_back(std::move(x));\n                counts_.push_back(1);\n \
+    \           } else ++counts_.back();\n        }\n    }\n\n    CappedPermutationCount\
     \ count(U cap = max) const { return ways(counts_, cap); }\n\n    std::optional<std::vector<T>>\
     \ kth(U k) const {\n        auto counts = counts_;\n        std::vector<T> out;\n\
     \        out.reserve(n_);\n        while (out.size() < n_) {\n            bool\
@@ -75,7 +75,7 @@ data:
     \ cap - out.value);\n                ++counts[j];\n                out.value +=\
     \ block.value;\n                out.exceeds = block.exceeds;\n            }\n\
     \            --counts[i];\n        }\n        return out;\n    }\n};\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/EditDistance.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/string/EditDistance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/EditDistance.hpp.html\n\
     #line 8 \"daily/string/EditDistance.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ A, class B>\nstd::size_t edit_distance(const A& a, const B& b) {\n    const\
     \ std::size_t n = a.size(), m = b.size();\n    if (!n || !m) return std::max(n,\
@@ -121,14 +121,14 @@ data:
     \ else {\n            out.operations.push_back(EditOp::Insert);\n            --j;\n\
     \        }\n    }\n    std::reverse(out.operations.begin(), out.operations.end());\n\
     \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/LyndonFactorization.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/string/LyndonFactorization.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Seq, class Less = std::less<>>\n\
-    std::vector<std::size_t> lyndon_factor_boundaries(const Seq& s, Less less = {})\
-    \ {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> cuts{0};\n\
-    \    for (std::size_t i = 0; i < n;) {\n        auto j = i + 1, k = i;\n     \
-    \   while (j < n && !less(s[j], s[k])) {\n            k = less(s[k], s[j]) ? i\
-    \ : k + 1;\n            ++j;\n        }\n        const auto len = j - k;\n   \
-    \     while (i <= k) {\n            i += len;\n            cuts.push_back(i);\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/LyndonFactorization.hpp.html\n\
+    #line 6 \"daily/string/LyndonFactorization.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class Seq, class Less = std::less<>>\nstd::vector<std::size_t> lyndon_factor_boundaries(const\
+    \ Seq& s, Less less = {}) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
+    \ cuts{0};\n    for (std::size_t i = 0; i < n;) {\n        auto j = i + 1, k =\
+    \ i;\n        while (j < n && !less(s[j], s[k])) {\n            k = less(s[k],\
+    \ s[j]) ? i : k + 1;\n            ++j;\n        }\n        const auto len = j\
+    \ - k;\n        while (i <= k) {\n            i += len;\n            cuts.push_back(i);\n\
     \        }\n    }\n    return cuts;\n}\n\nstruct CyclicRotation {\n    std::size_t\
     \ start = 0;\n    std::size_t period = 0;\n};\n\ntemplate<class Seq, class Less\
     \ = std::less<>>\nCyclicRotation minimal_cyclic_rotation(const Seq& s, Less less\
@@ -139,7 +139,7 @@ data:
     \       while (j < n + n && !less(at(j), at(k))) {\n            k = less(at(k),\
     \ at(j)) ? i : k + 1;\n            ++j;\n        }\n        out.period = j - k;\n\
     \        while (i <= k) i += out.period;\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/PrefixTrie.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/string/PrefixTrie.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixTrie.hpp.html\n\
     #line 5 \"daily/string/PrefixTrie.hpp\"\n#include <map>\n#line 9 \"daily/string/PrefixTrie.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T = char, class Less = std::less<T>>\n\
     class PrefixTrie {\n    using Size = std::size_t;\n    struct Node {\n       \
@@ -194,14 +194,14 @@ data:
     \                    v = u;\n                    break;\n                }\n \
     \               k -= nodes_[u].total;\n            }\n        }\n        return\
     \ out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/SubsequenceIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/SubsequenceIndex.hpp\"\
-    \n#include <cassert>\n#line 9 \"daily/string/SubsequenceIndex.hpp\"\n#include\
-    \ <type_traits>\n#line 12 \"daily/string/SubsequenceIndex.hpp\"\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass SubsequenceIndex {\n\
-    \    using Size = std::size_t;\n    Size n_;\n    std::map<T, std::vector<Size>,\
-    \ Less> positions_;\n\npublic:\n    template<class Seq>\n    explicit SubsequenceIndex(const\
-    \ Seq& text, Less less = {})\n        : n_(text.size()), positions_(std::move(less))\
-    \ {\n        for (Size i = 0; i < n_; ++i) positions_[text[i]].push_back(i);\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SubsequenceIndex.hpp.html\n\
+    #line 4 \"daily/string/SubsequenceIndex.hpp\"\n#include <cassert>\n#line 9 \"\
+    daily/string/SubsequenceIndex.hpp\"\n#include <type_traits>\n#line 12 \"daily/string/SubsequenceIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
+    \ SubsequenceIndex {\n    using Size = std::size_t;\n    Size n_;\n    std::map<T,\
+    \ std::vector<Size>, Less> positions_;\n\npublic:\n    template<class Seq>\n \
+    \   explicit SubsequenceIndex(const Seq& text, Less less = {})\n        : n_(text.size()),\
+    \ positions_(std::move(less)) {\n        for (Size i = 0; i < n_; ++i) positions_[text[i]].push_back(i);\n\
     \    }\n\n    Size size() const { return n_; }\n\n    std::optional<Size> next(Size\
     \ from, const T& x) const {\n        assert(from <= n_);\n        const auto it\
     \ = positions_.find(x);\n        if (it == positions_.end()) return std::nullopt;\n\
@@ -538,7 +538,7 @@ data:
   isVerificationFile: false
   path: tests/daily_string_combinatorial.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:29:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_string_combinatorial.cpp

@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/tree/FactorForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/tree/FactorForest.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/FactorForest.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n// Dynamic sum-product on an undirected forest. A directed\
@@ -252,7 +252,7 @@ data:
   isVerificationFile: false
   path: tests/factor_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:44:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/factor_forest.cpp

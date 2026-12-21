@@ -10,23 +10,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/HeavyHitters.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Weighted Misra\u2013Gries sketch with deterministic\
-    \ additive error bounds.\ntemplate<class Key, class Less = std::less<Key>>\nclass\
-    \ HeavyHitters {\n    using U = std::uint64_t;\n    std::size_t k_;\n    std::map<Key,\
-    \ U, Less> counters_;\n    U mass_ = 0, error_ = 0;\n\n    void insert(const Key&\
-    \ key, U weight) {\n        if (!weight) return;\n        auto hit = counters_.find(key);\n\
-    \        if (hit != counters_.end()) { hit->second += weight; return; }\n    \
-    \    if (counters_.size() == k_) {\n            U cut = weight;\n            for\
-    \ (const auto& [_, v] : counters_) cut = std::min(cut, v);\n            for (auto\
-    \ i = counters_.begin(); i != counters_.end();) {\n                i->second -=\
-    \ cut;\n                if (!i->second) i = counters_.erase(i);\n            \
-    \    else ++i;\n            }\n            error_ += cut;\n            weight\
-    \ -= cut;\n        }\n        if (weight) counters_.emplace(key, weight);\n  \
-    \  }\n    void check_mass(U b) const {\n        if (b > std::numeric_limits<U>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/HeavyHitters.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/HeavyHitters.hpp
+  bundledCode: "#line 2 \"daily/data-structure/HeavyHitters.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/HeavyHitters.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Weighted Misra\u2013Gries sketch\
+    \ with deterministic additive error bounds.\ntemplate<class Key, class Less =\
+    \ std::less<Key>>\nclass HeavyHitters {\n    using U = std::uint64_t;\n    std::size_t\
+    \ k_;\n    std::map<Key, U, Less> counters_;\n    U mass_ = 0, error_ = 0;\n\n\
+    \    void insert(const Key& key, U weight) {\n        if (!weight) return;\n \
+    \       auto hit = counters_.find(key);\n        if (hit != counters_.end()) {\
+    \ hit->second += weight; return; }\n        if (counters_.size() == k_) {\n  \
+    \          U cut = weight;\n            for (const auto& [_, v] : counters_) cut\
+    \ = std::min(cut, v);\n            for (auto i = counters_.begin(); i != counters_.end();)\
+    \ {\n                i->second -= cut;\n                if (!i->second) i = counters_.erase(i);\n\
+    \                else ++i;\n            }\n            error_ += cut;\n      \
+    \      weight -= cut;\n        }\n        if (weight) counters_.emplace(key, weight);\n\
+    \    }\n    void check_mass(U b) const {\n        if (b > std::numeric_limits<U>::max()\
     \ - mass_) throw std::overflow_error(\"HeavyHitters total weight\");\n    }\n\n\
     public:\n    struct Bounds { U lower, upper; };\n    explicit HeavyHitters(std::size_t\
     \ counters, Less less = {})\n        : k_(counters), counters_(std::move(less))\
@@ -46,17 +48,19 @@ data:
     \ return;\n        }\n        error_ += b.error_;\n        for (const auto& [x,\
     \ v] : b.counters_) insert(x, v);\n        mass_ += b.mass_;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Weighted\
-    \ Misra\u2013Gries sketch with deterministic additive error bounds.\ntemplate<class\
-    \ Key, class Less = std::less<Key>>\nclass HeavyHitters {\n    using U = std::uint64_t;\n\
-    \    std::size_t k_;\n    std::map<Key, U, Less> counters_;\n    U mass_ = 0,\
-    \ error_ = 0;\n\n    void insert(const Key& key, U weight) {\n        if (!weight)\
-    \ return;\n        auto hit = counters_.find(key);\n        if (hit != counters_.end())\
-    \ { hit->second += weight; return; }\n        if (counters_.size() == k_) {\n\
-    \            U cut = weight;\n            for (const auto& [_, v] : counters_)\
-    \ cut = std::min(cut, v);\n            for (auto i = counters_.begin(); i != counters_.end();)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/HeavyHitters.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/HeavyHitters.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Weighted Misra\u2013Gries sketch\
+    \ with deterministic additive error bounds.\ntemplate<class Key, class Less =\
+    \ std::less<Key>>\nclass HeavyHitters {\n    using U = std::uint64_t;\n    std::size_t\
+    \ k_;\n    std::map<Key, U, Less> counters_;\n    U mass_ = 0, error_ = 0;\n\n\
+    \    void insert(const Key& key, U weight) {\n        if (!weight) return;\n \
+    \       auto hit = counters_.find(key);\n        if (hit != counters_.end()) {\
+    \ hit->second += weight; return; }\n        if (counters_.size() == k_) {\n  \
+    \          U cut = weight;\n            for (const auto& [_, v] : counters_) cut\
+    \ = std::min(cut, v);\n            for (auto i = counters_.begin(); i != counters_.end();)\
     \ {\n                i->second -= cut;\n                if (!i->second) i = counters_.erase(i);\n\
     \                else ++i;\n            }\n            error_ += cut;\n      \
     \      weight -= cut;\n        }\n        if (weight) counters_.emplace(key, weight);\n\
@@ -85,7 +89,7 @@ data:
   path: daily/data-structure/HeavyHitters.hpp
   requiredBy:
   - tests/daily_sparse_persistent_statistics.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/HeavyHitters.hpp

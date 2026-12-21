@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/BlackBoxDeterminant.hpp
     title: "\u884C\u5217\u30D9\u30AF\u30C8\u30EB\u7A4D\u304B\u3089\u306E\u8A3C\u660E\
       \u4ED8\u304D\u884C\u5217\u5F0F"
@@ -12,8 +12,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n#include\
-    \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/BlackBoxDeterminant.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::black_box {\n//\
     \ The random stream only affects whether a certificate is found.\n// apply must\
     \ be one fixed linear map over the exact field F.\nenum class Status { invertible,\
@@ -159,7 +159,7 @@ data:
   isVerificationFile: false
   path: tests/black_box_determinant.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:03:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/black_box_determinant.cpp

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/MinimumEnclosingCircle.hpp
     title: "\u6574\u6570\u5EA7\u6A19\u306E\u6700\u5C0F\u5305\u542B\u5186"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/minimum_enclosing_circle
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/minimum_enclosing_circle
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/minimum_enclosing_circle\"\
-    \n#line 2 \"daily/geometry/MinimumEnclosingCircle.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/geometry/MinimumEnclosingCircle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/MinimumEnclosingCircle.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
     #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <random>\n\
     #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
@@ -103,8 +103,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:25:27+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
 layout: document

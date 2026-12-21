@@ -5,7 +5,7 @@ data:
     path: daily/geometry/GridIslandStats.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5CF6\u30E9\u30D9\u30EB\u30FB\u9762\u7A4D\
       \u30FB\u5468\u9577\u30FB\u5916\u63A5\u67A0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -27,21 +27,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/GridIslandStats.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GridIsland\
-    \ {\n    std::uint64_t area,perimeter;\n    std::size_t top,bottom,left,right;\n\
-    };\nstruct GridIslandStats {\n    static constexpr auto none=std::numeric_limits<std::size_t>::max();\n\
-    \    std::vector<std::vector<std::size_t>> labels;\n    std::vector<GridIsland>\
-    \ islands;\n};\n\n// Four-neighbor islands of true cells; perimeter includes sides\
-    \ bordering holes.\ninline GridIslandStats grid_island_stats(const std::vector<std::vector<bool>>&\
-    \ occupied){\n    const auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n\
-    \    constexpr std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n\
-    \    if(w&&h>lim/w)throw std::length_error(\"island grid too large\");\n    GridIslandStats\
-    \ out;\n    out.labels.reserve(h);\n    for(const auto& row:occupied){\n     \
-    \   if(row.size()!=w)throw std::invalid_argument(\"ragged island grid\");\n  \
-    \      out.labels.emplace_back(w,GridIslandStats::none);\n    }\n    std::vector<std::pair<std::size_t,std::size_t>>\
-    \ q;\n    for(std::size_t i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
+  bundledCode: "#line 2 \"daily/geometry/GridIslandStats.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridIslandStats.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct GridIsland {\n    std::uint64_t area,perimeter;\n    std::size_t\
+    \ top,bottom,left,right;\n};\nstruct GridIslandStats {\n    static constexpr auto\
+    \ none=std::numeric_limits<std::size_t>::max();\n    std::vector<std::vector<std::size_t>>\
+    \ labels;\n    std::vector<GridIsland> islands;\n};\n\n// Four-neighbor islands\
+    \ of true cells; perimeter includes sides bordering holes.\ninline GridIslandStats\
+    \ grid_island_stats(const std::vector<std::vector<bool>>& occupied){\n    const\
+    \ auto h=occupied.size(),w=occupied.empty()?0:occupied.front().size();\n    constexpr\
+    \ std::uint64_t lim=std::numeric_limits<std::uint64_t>::max()/4;\n    if(w&&h>lim/w)throw\
+    \ std::length_error(\"island grid too large\");\n    GridIslandStats out;\n  \
+    \  out.labels.reserve(h);\n    for(const auto& row:occupied){\n        if(row.size()!=w)throw\
+    \ std::invalid_argument(\"ragged island grid\");\n        out.labels.emplace_back(w,GridIslandStats::none);\n\
+    \    }\n    std::vector<std::pair<std::size_t,std::size_t>> q;\n    for(std::size_t\
+    \ i=0;i<h;++i)for(std::size_t j=0;j<w;++j){\n        if(!occupied[i][j]||out.labels[i][j]!=GridIslandStats::none)continue;\n\
     \        const auto id=out.islands.size();\n        GridIsland shape{0,0,i,i+1,j,j+1};\n\
     \        out.labels[i][j]=id;\n        q.clear();q.emplace_back(i,j);\n      \
     \  const auto enqueue=[&](auto r,auto c){\n            if(!occupied[r][c]){++shape.perimeter;return;}\n\
@@ -53,9 +54,10 @@ data:
     \ enqueue(r+1,c);\n            if(c==0)++shape.perimeter;else enqueue(r,c-1);\n\
     \            if(c+1==w)++shape.perimeter;else enqueue(r,c+1);\n        }\n   \
     \     out.islands.push_back(shape);\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 4 \"daily/geometry/LineArrangementRegions.hpp\"\n#include\
-    \ <numeric>\n#include <set>\n#include <span>\n#line 8 \"daily/geometry/LineArrangementRegions.hpp\"\
-    \n#include <tuple>\n#line 10 \"daily/geometry/LineArrangementRegions.hpp\"\n\n\
+    \ eez::daily\n#line 2 \"daily/geometry/LineArrangementRegions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/LineArrangementRegions.hpp.html\n\
+    #line 5 \"daily/geometry/LineArrangementRegions.hpp\"\n#include <numeric>\n#include\
+    \ <set>\n#include <span>\n#line 9 \"daily/geometry/LineArrangementRegions.hpp\"\
+    \n#include <tuple>\n#line 11 \"daily/geometry/LineArrangementRegions.hpp\"\n\n\
     namespace eez::daily {\n\nstruct IntegerPlaneLine {std::int64_t a,b,c;}; // ax+by+c\
     \ = 0\nstruct LineArrangementRegionCounts {\n    std::uint64_t total;\n    std::vector<std::uint64_t>\
     \ added;\n};\n\ninline LineArrangementRegionCounts line_arrangement_regions(std::span<const\
@@ -74,33 +76,35 @@ data:
     \       points.emplace(x/gcd,y/gcd,d/gcd);\n        }\n        if(points.size()>=std::numeric_limits<U>::max()-out.total)\n\
     \            throw std::overflow_error(\"line arrangement region count\");\n \
     \       const U n=U(points.size())+1;\n        out.total+=n;\n        out.added.push_back(n);\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint\
-    \ {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&, const\
-    \ IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint\
-    \ b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x\
-    \ - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint c) {\n\
-    \    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool\
-    \ on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b, p)\
-    \ == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
-    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
-    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
-    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
-    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
-    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
-    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
-    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
-    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
-    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
-    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
-    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 7 \"daily/geometry/MaximumCollinearPoints.hpp\"\
-    \n#include <optional>\n#line 12 \"daily/geometry/MaximumCollinearPoints.hpp\"\n\
-    \nnamespace eez::daily {\n\nstruct CollinearPointChoice {\n    std::vector<std::size_t>\
-    \ indices;\n    std::optional<std::pair<std::size_t,std::size_t>> line;\n};\n\n\
-    // Multiplicity counts; line is empty when the result has at most one distinct\
-    \ coordinate.\ninline CollinearPointChoice maximum_collinear_points(std::span<const\
+    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/MaximumCollinearPoints.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/MaximumCollinearPoints.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
+    #line 8 \"daily/geometry/MaximumCollinearPoints.hpp\"\n#include <optional>\n#line\
+    \ 13 \"daily/geometry/MaximumCollinearPoints.hpp\"\n\nnamespace eez::daily {\n\
+    \nstruct CollinearPointChoice {\n    std::vector<std::size_t> indices;\n    std::optional<std::pair<std::size_t,std::size_t>>\
+    \ line;\n};\n\n// Multiplicity counts; line is empty when the result has at most\
+    \ one distinct coordinate.\ninline CollinearPointChoice maximum_collinear_points(std::span<const\
     \ IntPoint> p){\n    using Id=std::size_t;\n    const Id n=p.size();\n    if(!n)return\
     \ {};\n    Id best=0,best_a=0,best_b=n;\n    using Entry=std::tuple<std::int64_t,std::int64_t,Id>;\n\
     \    std::vector<Entry> direction;\n    direction.reserve(n-1);\n    for(Id i=0;i<n;++i){\n\
@@ -114,25 +118,26 @@ data:
     \            if(j-b+repeated>best){best=j-b+repeated;best_a=i;best_b=k;}\n   \
     \     }\n    }\n    CollinearPointChoice out;\n    if(best_b!=n)out.line={best_a,best_b};\n\
     \    out.indices.reserve(best);\n    for(Id i=0;i<n;++i){\n        if(best_b==n?p[i]==p[best_a]:cross(p[best_a],p[best_b],p[i])==0)out.indices.push_back(i);\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/TriangleMeshTopology.hpp\"\
-    \n#include <array>\n#line 11 \"daily/geometry/TriangleMeshTopology.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct TriangleMeshTopology {\n    static constexpr std::size_t\
-    \ none=std::numeric_limits<std::size_t>::max();\n    struct Edge {std::size_t\
-    \ first,second,face0,face1;};\n    std::vector<Edge> edges;\n    std::vector<std::array<std::size_t,3>>\
-    \ face_neighbors;\n    std::vector<std::vector<std::size_t>> boundary_loops;\n\
-    };\n\n// Connectivity of a consistently oriented triangular 2-manifold (coordinates\
-    \ not used).\ninline TriangleMeshTopology triangle_mesh_topology(\n    std::size_t\
-    \ vertices,std::span<const std::array<std::size_t,3>> faces) {\n    using Id=std::size_t;\n\
-    \    constexpr Id none=TriangleMeshTopology::none;\n    if(faces.size()>none/3)throw\
-    \ std::length_error(\"triangle mesh too large\");\n    const Id corners=3*faces.size();\n\
-    \    struct Side{Id u,v,f,k;};\n    std::vector<Side> sides;\n    sides.reserve(corners);\n\
-    \    std::vector<std::array<Id,3>> sorted_faces;\n    sorted_faces.reserve(faces.size());\n\
-    \    for(Id i=0;i<faces.size();++i){\n        auto p=faces[i];\n        std::sort(p.begin(),p.end());\n\
-    \        if(p[2]>=vertices||p[0]==p[1]||p[1]==p[2])throw std::invalid_argument(\"\
-    invalid triangle\");\n        sorted_faces.push_back(p);\n        for(Id k=0;k<3;++k){\n\
-    \            const auto u=faces[i][k],v=faces[i][(k+1)%3];\n            sides.push_back({std::min(u,v),std::max(u,v),i,k});\n\
-    \        }\n    }\n    std::sort(sorted_faces.begin(),sorted_faces.end());\n \
-    \   if(std::adjacent_find(sorted_faces.begin(),sorted_faces.end())!=sorted_faces.end())\n\
+    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/TriangleMeshTopology.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/TriangleMeshTopology.hpp.html\n\
+    #line 4 \"daily/geometry/TriangleMeshTopology.hpp\"\n#include <array>\n#line 12\
+    \ \"daily/geometry/TriangleMeshTopology.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ TriangleMeshTopology {\n    static constexpr std::size_t none=std::numeric_limits<std::size_t>::max();\n\
+    \    struct Edge {std::size_t first,second,face0,face1;};\n    std::vector<Edge>\
+    \ edges;\n    std::vector<std::array<std::size_t,3>> face_neighbors;\n    std::vector<std::vector<std::size_t>>\
+    \ boundary_loops;\n};\n\n// Connectivity of a consistently oriented triangular\
+    \ 2-manifold (coordinates not used).\ninline TriangleMeshTopology triangle_mesh_topology(\n\
+    \    std::size_t vertices,std::span<const std::array<std::size_t,3>> faces) {\n\
+    \    using Id=std::size_t;\n    constexpr Id none=TriangleMeshTopology::none;\n\
+    \    if(faces.size()>none/3)throw std::length_error(\"triangle mesh too large\"\
+    );\n    const Id corners=3*faces.size();\n    struct Side{Id u,v,f,k;};\n    std::vector<Side>\
+    \ sides;\n    sides.reserve(corners);\n    std::vector<std::array<Id,3>> sorted_faces;\n\
+    \    sorted_faces.reserve(faces.size());\n    for(Id i=0;i<faces.size();++i){\n\
+    \        auto p=faces[i];\n        std::sort(p.begin(),p.end());\n        if(p[2]>=vertices||p[0]==p[1]||p[1]==p[2])throw\
+    \ std::invalid_argument(\"invalid triangle\");\n        sorted_faces.push_back(p);\n\
+    \        for(Id k=0;k<3;++k){\n            const auto u=faces[i][k],v=faces[i][(k+1)%3];\n\
+    \            sides.push_back({std::min(u,v),std::max(u,v),i,k});\n        }\n\
+    \    }\n    std::sort(sorted_faces.begin(),sorted_faces.end());\n    if(std::adjacent_find(sorted_faces.begin(),sorted_faces.end())!=sorted_faces.end())\n\
     \        throw std::invalid_argument(\"duplicate triangle\");\n    std::sort(sides.begin(),sides.end(),[](auto\
     \ a,auto b){\n        return std::tie(a.u,a.v,a.f,a.k)<std::tie(b.u,b.v,b.f,b.k);\n\
     \    });\n    std::vector<Id> parent(corners),rank(corners);\n    std::iota(parent.begin(),parent.end(),Id(0));\n\
@@ -347,7 +352,7 @@ data:
   isVerificationFile: false
   path: tests/daily_mesh_and_incidence.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_mesh_and_incidence.cpp

@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/GridDistanceTransform.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct GridNearestFeature {\n    std::int64_t distance_squared = -1;\n\
-    \    std::int64_t row = -1, column = -1;\n};\n\n// Exact squared Euclidean distances;\
-    \ ties use lexicographically smallest (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/GridDistanceTransform.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridDistanceTransform.hpp
+  bundledCode: "#line 2 \"daily/geometry/GridDistanceTransform.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridDistanceTransform.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct GridNearestFeature {\n    std::int64_t distance_squared\
+    \ = -1;\n    std::int64_t row = -1, column = -1;\n};\n\n// Exact squared Euclidean\
+    \ distances; ties use lexicographically smallest (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\n\
     grid_euclidean_distance_transform(const std::vector<std::vector<bool>>& feature)\
     \ {\n    using I = std::int64_t;\n    constexpr std::size_t limit = 1'000'000'000;\n\
     \    const auto w = feature.empty() ? 0 : feature.front().size();\n    if (feature.size()\
@@ -46,16 +48,17 @@ data:
     \ const auto& p = hull[k];\n            const auto dy = i-p.row;\n           \
     \ out[i][j] = {dy*dy+p.cost, p.row, p.col};\n        }\n    }\n    return out;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct GridNearestFeature {\n \
-    \   std::int64_t distance_squared = -1;\n    std::int64_t row = -1, column = -1;\n\
-    };\n\n// Exact squared Euclidean distances; ties use lexicographically smallest\
-    \ (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\ngrid_euclidean_distance_transform(const\
-    \ std::vector<std::vector<bool>>& feature) {\n    using I = std::int64_t;\n  \
-    \  constexpr std::size_t limit = 1'000'000'000;\n    const auto w = feature.empty()\
-    \ ? 0 : feature.front().size();\n    if (feature.size() > limit || w > limit)\n\
-    \        throw std::length_error(\"distance grid axis too large\");\n    const\
-    \ I n = feature.size(), m = w;\n    std::vector<std::vector<GridNearestFeature>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/GridDistanceTransform.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/GridDistanceTransform.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct GridNearestFeature {\n    std::int64_t distance_squared\
+    \ = -1;\n    std::int64_t row = -1, column = -1;\n};\n\n// Exact squared Euclidean\
+    \ distances; ties use lexicographically smallest (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\n\
+    grid_euclidean_distance_transform(const std::vector<std::vector<bool>>& feature)\
+    \ {\n    using I = std::int64_t;\n    constexpr std::size_t limit = 1'000'000'000;\n\
+    \    const auto w = feature.empty() ? 0 : feature.front().size();\n    if (feature.size()\
+    \ > limit || w > limit)\n        throw std::length_error(\"distance grid axis\
+    \ too large\");\n    const I n = feature.size(), m = w;\n    std::vector<std::vector<GridNearestFeature>>\
     \ out;\n    out.reserve(n);\n    for (I i = 0; i < n; ++i) {\n        if (feature[i].size()\
     \ != w) throw std::invalid_argument(\"ragged distance grid\");\n        auto&\
     \ row = out.emplace_back(w);\n        I last = -1;\n        for (I j = 0; j <\
@@ -86,7 +89,7 @@ data:
   path: daily/geometry/GridDistanceTransform.hpp
   requiredBy:
   - tests/daily_grid_and_lattice.cpp
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/GridDistanceTransform.hpp

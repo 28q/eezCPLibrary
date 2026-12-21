@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PrefixTrie.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/PrefixTrie.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixTrie.hpp
+  bundledCode: "#line 2 \"daily/string/PrefixTrie.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixTrie.hpp.html\n\
     #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T = char, class Less = std::less<T>>\nclass PrefixTrie {\n    using Size = std::size_t;\n\
@@ -67,7 +68,8 @@ data:
     \                    v = u;\n                    break;\n                }\n \
     \               k -= nodes_[u].total;\n            }\n        }\n        return\
     \ out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixTrie.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PrefixTrie.hpp.html\n#include\
     \ <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T =\
     \ char, class Less = std::less<T>>\nclass PrefixTrie {\n    using Size = std::size_t;\n\
@@ -127,7 +129,7 @@ data:
   path: daily/string/PrefixTrie.hpp
   requiredBy:
   - tests/daily_string_combinatorial.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PrefixTrie.hpp

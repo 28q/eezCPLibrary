@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalShortestPaths.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct IncrementalShortestArc\
-    \ { int from,to; std::uint64_t weight; };\nstruct IncrementalShortestMetric {\
-    \ std::uint64_t distance; int hops; };\nstruct IncrementalShortestWalk {\n   \
-    \ IncrementalShortestMetric metric;\n    std::vector<std::size_t> edge_ids;\n\
-    };\n\nclass IncrementalShortestPaths {\n    using W = std::uint64_t;\n    using\
-    \ Id = std::size_t;\n    struct Entry { W distance = 0; Id edge = 0; int hops\
-    \ = -1,next = -1; };\n    static constexpr W max = std::numeric_limits<W>::max();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/IncrementalShortestPaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalShortestPaths.hpp
+  bundledCode: "#line 2 \"daily/graph/IncrementalShortestPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalShortestPaths.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct IncrementalShortestArc { int from,to; std::uint64_t weight; };\n\
+    struct IncrementalShortestMetric { std::uint64_t distance; int hops; };\nstruct\
+    \ IncrementalShortestWalk {\n    IncrementalShortestMetric metric;\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass IncrementalShortestPaths {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    struct Entry { W distance = 0; Id edge = 0;\
+    \ int hops = -1,next = -1; };\n    static constexpr W max = std::numeric_limits<W>::max();\n\
     \    int n;\n    Id next_id = 0;\n    std::vector<Entry> d, column, row;\n\n \
     \   void check(int v) const {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
     incremental shortest path vertex\");\n    }\n    Entry& at(int u,int v) { return\
@@ -66,34 +68,36 @@ data:
     \        while (u != v) {\n            const auto x = at(u,v);\n            result.edge_ids.push_back(x.edge);\n\
     \            u = x.next;\n        }\n        return result;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct IncrementalShortestArc { int from,to; std::uint64_t\
-    \ weight; };\nstruct IncrementalShortestMetric { std::uint64_t distance; int hops;\
-    \ };\nstruct IncrementalShortestWalk {\n    IncrementalShortestMetric metric;\n\
-    \    std::vector<std::size_t> edge_ids;\n};\n\nclass IncrementalShortestPaths\
-    \ {\n    using W = std::uint64_t;\n    using Id = std::size_t;\n    struct Entry\
-    \ { W distance = 0; Id edge = 0; int hops = -1,next = -1; };\n    static constexpr\
-    \ W max = std::numeric_limits<W>::max();\n    int n;\n    Id next_id = 0;\n  \
-    \  std::vector<Entry> d, column, row;\n\n    void check(int v) const {\n     \
-    \   if (v < 0 || v >= n) throw std::out_of_range(\"incremental shortest path vertex\"\
-    );\n    }\n    Entry& at(int u,int v) { return d[static_cast<Id>(u)*n+v]; }\n\
-    \    const Entry& at(int u,int v) const { return d[static_cast<Id>(u)*n+v]; }\n\
-    \    static bool improves(const Entry& old,W weight,int hops) {\n        return\
-    \ old.hops < 0 || weight < old.distance || (weight == old.distance && hops < old.hops);\n\
-    \    }\n\npublic:\n    IncrementalShortestPaths(int vertices,std::span<const IncrementalShortestArc>\
-    \ initial = {}) : n(vertices) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative incremental shortest path size\");\n        if (n && static_cast<Id>(n)\
-    \ > d.max_size()/n)\n            throw std::length_error(\"incremental shortest\
-    \ path matrix\");\n        d.resize(static_cast<Id>(n)*n);\n        column.resize(n);\
-    \ row.resize(n);\n        for (int u = 0; u < n; ++u) at(u,u) = {0,0,0,u};\n \
-    \       for (const auto [u,v,w] : initial) {\n            check(u); check(v);\n\
-    \            auto& x = at(u,v);\n            if (improves(x,w,1)) x = {w,next_id,1,v};\n\
-    \            ++next_id;\n        }\n        if (!initial.empty()) for (int k =\
-    \ 0; k < n; ++k) for (int u = 0; u < n; ++u) if (u != k) {\n            const\
-    \ auto a = at(u,k);\n            if (a.hops < 0) continue;\n            for (int\
-    \ v = 0; v < n; ++v) {\n                const auto b = at(k,v);\n            \
-    \    if (b.hops < 0 || b.distance > max-a.distance || b.hops >= n-a.hops) continue;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalShortestPaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/IncrementalShortestPaths.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct IncrementalShortestArc { int from,to; std::uint64_t weight; };\n\
+    struct IncrementalShortestMetric { std::uint64_t distance; int hops; };\nstruct\
+    \ IncrementalShortestWalk {\n    IncrementalShortestMetric metric;\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass IncrementalShortestPaths {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    struct Entry { W distance = 0; Id edge = 0;\
+    \ int hops = -1,next = -1; };\n    static constexpr W max = std::numeric_limits<W>::max();\n\
+    \    int n;\n    Id next_id = 0;\n    std::vector<Entry> d, column, row;\n\n \
+    \   void check(int v) const {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
+    incremental shortest path vertex\");\n    }\n    Entry& at(int u,int v) { return\
+    \ d[static_cast<Id>(u)*n+v]; }\n    const Entry& at(int u,int v) const { return\
+    \ d[static_cast<Id>(u)*n+v]; }\n    static bool improves(const Entry& old,W weight,int\
+    \ hops) {\n        return old.hops < 0 || weight < old.distance || (weight ==\
+    \ old.distance && hops < old.hops);\n    }\n\npublic:\n    IncrementalShortestPaths(int\
+    \ vertices,std::span<const IncrementalShortestArc> initial = {}) : n(vertices)\
+    \ {\n        if (n < 0) throw std::invalid_argument(\"negative incremental shortest\
+    \ path size\");\n        if (n && static_cast<Id>(n) > d.max_size()/n)\n     \
+    \       throw std::length_error(\"incremental shortest path matrix\");\n     \
+    \   d.resize(static_cast<Id>(n)*n);\n        column.resize(n); row.resize(n);\n\
+    \        for (int u = 0; u < n; ++u) at(u,u) = {0,0,0,u};\n        for (const\
+    \ auto [u,v,w] : initial) {\n            check(u); check(v);\n            auto&\
+    \ x = at(u,v);\n            if (improves(x,w,1)) x = {w,next_id,1,v};\n      \
+    \      ++next_id;\n        }\n        if (!initial.empty()) for (int k = 0; k\
+    \ < n; ++k) for (int u = 0; u < n; ++u) if (u != k) {\n            const auto\
+    \ a = at(u,k);\n            if (a.hops < 0) continue;\n            for (int v\
+    \ = 0; v < n; ++v) {\n                const auto b = at(k,v);\n              \
+    \  if (b.hops < 0 || b.distance > max-a.distance || b.hops >= n-a.hops) continue;\n\
     \                const W weight = a.distance+b.distance;\n                const\
     \ int hops = a.hops+b.hops;\n                auto& target = at(u,v);\n       \
     \         if (improves(target,weight,hops)) target = {weight,a.edge,hops,a.next};\n\
@@ -125,7 +129,7 @@ data:
   path: daily/graph/IncrementalShortestPaths.hpp
   requiredBy:
   - tests/daily_incremental_shortest_paths.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/IncrementalShortestPaths.hpp
@@ -149,7 +153,7 @@ title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u5168\u70B9\u5BFE\u6700
 
 ## 計算量
 
-初期化（辺なし） $O(1+N^2)$、初期化（辺あり） $O(N^3+M)$。追加は最悪 $O(N^2)$、追加辺が両端間の最適値を改善しなければ $O(1)$。距離取得 $O(1)$、復元 $O(L+1)$、保持領域 $O(1+N^2)$。
+初期化（辺なし） $O(N^2)$、初期化（辺あり） $O(N^3+M)$。追加は最悪 $O(N^2)$、追加辺が両端間の最適値を改善しなければ $O(1)$。距離取得 $O(1)$、復元 $O(L+1)$、保持領域 $O(N^2)$。
 $N$ は頂点数、$M$ は初期辺数、$L$ は復元する経路の辺数。 C++20、AVX2 不要です。
 
 新しい最短経路は追加辺を高々一度使う。旧距離の始点側の列と終点側の行を保存し、その組を比較して全点対を更新する。距離が同じときは辺数を比較する。

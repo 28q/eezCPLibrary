@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ManhattanMST.hpp
     title: "\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2\u306E\u6700\u5C0F\u5168\
       \u57DF\u6728"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/ManhattanMST.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/geometry/ManhattanMST.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ManhattanMST.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\nstruct ManhattanPoint { std::int64_t x, y; };\nstruct\
@@ -172,7 +172,7 @@ data:
   isVerificationFile: false
   path: tests/manhattan_mst.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:04:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/manhattan_mst.cpp

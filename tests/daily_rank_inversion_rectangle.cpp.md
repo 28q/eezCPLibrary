@@ -8,26 +8,26 @@ data:
     path: daily/data-structure/EliasFano.hpp
     title: "Elias\u2013Fano \u306B\u3088\u308B\u5358\u8ABF\u6574\u6570\u5217\u306E\
       \u5727\u7E2E\u3068\u63A2\u7D22"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
       \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
   - icon: ':warning:'
     path: daily/data-structure/StaticBitVector.hpp
     title: "\u9759\u7684\u30D3\u30C3\u30C8\u5217\u306E rank / select"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -37,17 +37,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// T is an additive abelian group with identity T{}.\ntemplate<class\
-    \ T>\nclass RegisteredFenwick2D {\npublic:\n    using Coord = long long;\n   \
-    \ using Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node {\n     \
-    \   std::vector<Coord> ys;\n        std::vector<T> tree;\n    };\n    std::vector<Point>\
-    \ points;\n    std::vector<Coord> xs;\n    std::vector<Node> nodes;\n\n    static\
-    \ std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\npublic:\n    explicit\
-    \ RegisteredFenwick2D(std::span<const Point> registered) {\n        points.assign(registered.begin(),registered.end());\n\
-    \        std::sort(points.begin(),points.end());\n        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicInversionCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicInversionCount.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
+    \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
+    \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
+    \        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
     \        // Release input-duplicate capacity before keeping this table.\n    \
     \    std::vector<Point>(points).swap(points);\n        for (auto [x,y] : points)\n\
     \            if (xs.empty() || xs.back()!=x) xs.push_back(x);\n        nodes.resize(xs.size()+1);\n\
@@ -71,9 +72,9 @@ data:
     \            for (; j; j-=lowbit(j)) sum=sum+bit[j];\n        }\n        return\
     \ sum;\n    }\n\n    T rectangle(Coord l,Coord r,Coord d,Coord u) const {\n  \
     \      if (l>=r || d>=u) return T{};\n        return (prefix(r,u)-prefix(l,u))-(prefix(r,d)-prefix(l,d));\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/data-structure/DynamicInversionCount.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/data-structure/DynamicInversionCount.hpp\"\
     \n#include <cstdint>\n#include <functional>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#line 12 \"daily/data-structure/DynamicInversionCount.hpp\"\
+    #include <stdexcept>\n#line 13 \"daily/data-structure/DynamicInversionCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class Key,class Less = std::less<Key>>\n\
     class DynamicInversionCount {\n    using S=std::size_t;\n    using I=long long;\n\
     \    using Table=RegisteredFenwick2D<I>;\n    std::vector<Key> keys_;\n    std::vector<I>\
@@ -112,41 +113,44 @@ data:
     \        const I old=current_[i],x=static_cast<I>(i);\n        if(old==k)return\
     \ true;\n        total_-=contribution(i,old);\n        table_->add(x,old,-1);\n\
     \        total_+=contribution(i,k);\n        table_->add(x,k,1);\n        current_[i]=k;\n\
-    \        return true;\n    }\n};\n\n} // namespace eez::daily\n#line 3 \"daily/data-structure/StaticBitVector.hpp\"\
-    \n#include <bit>\n#include <cassert>\n#line 8 \"daily/data-structure/StaticBitVector.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass StaticBitVector {\n    std::size_t n_;\n \
-    \   std::vector<std::uint64_t> words_;\n    std::vector<std::size_t> prefix_;\n\
-    \n    static std::uint64_t mask(std::size_t n) {\n        return n == 64 ? ~std::uint64_t(0)\
-    \ : (std::uint64_t(1) << n) - 1;\n    }\n\npublic:\n    explicit StaticBitVector(const\
-    \ std::vector<bool>& bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ %\
-    \ 64 != 0)), prefix_(words_.size() + 1) {\n        for (std::size_t i = 0; i <\
-    \ n_; ++i)\n            if (bits[i]) words_[i / 64] |= std::uint64_t(1) << (i\
-    \ % 64);\n        for (std::size_t i = 0; i < words_.size(); ++i)\n          \
-    \  prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n    }\n\n    std::size_t\
-    \ size() const { return n_; }\n    bool get(std::size_t i) const { assert(i <\
-    \ n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n    std::size_t rank(std::size_t\
-    \ r, bool bit = true) const {\n        assert(r <= n_);\n        auto ones = prefix_[r\
-    \ / 64];\n        if (r % 64) ones += std::popcount(words_[r / 64] & mask(r %\
-    \ 64));\n        return bit ? ones : r - ones;\n    }\n\n    std::size_t select(std::size_t\
-    \ k, bool bit = true) const {\n        if (k >= rank(n_, bit)) return n_;\n  \
-    \      auto before = [&](std::size_t b) {\n            const auto pos = b < words_.size()\
-    \ ? b * 64 : n_;\n            return bit ? prefix_[b] : pos - prefix_[b];\n  \
-    \      };\n        std::size_t lo = 0, hi = words_.size();\n        while (hi\
-    \ - lo > 1) {\n            const auto m = lo + (hi - lo) / 2;\n            if\
-    \ (before(m) <= k) lo = m; else hi = m;\n        }\n        auto w = bit ? words_[lo]\
-    \ : ~words_[lo] & mask(std::min<std::size_t>(64, n_ - lo * 64));\n        for\
-    \ (k -= before(lo); k; --k) w &= w - 1;\n        return lo * 64 + std::countr_zero(w);\n\
-    \    }\n\n    std::size_t next(std::size_t i, bool bit = true) const { return\
-    \ select(rank(i, bit), bit); }\n};\n\n} // namespace eez::daily\n#line 11 \"daily/data-structure/EliasFano.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass EliasFano {\n    using S = std::size_t;\n\
-    \    using U = std::uint64_t;\n    S n_ = 0, width_ = 0;\n    U first_ = 0, last_\
-    \ = 0, mask_ = 0;\n    std::vector<U> low_;\n    std::optional<StaticBitVector>\
-    \ high_;\n\n    U low(S i) const {\n        if (!width_) return 0;\n        const\
-    \ S bit = i * width_, p = bit / 64, shift = bit % 64;\n        U x = low_[p] >>\
-    \ shift;\n        if (shift + width_ > 64) x |= low_[p+1] << (64-shift);\n   \
-    \     return x & mask_;\n    }\n    S bound(U key,bool upper) const {\n      \
-    \  if (!n_ || key < first_) return 0;\n        if (key > last_) return n_;\n \
-    \       const U x = key-first_, suffix = x&mask_;\n        const S q = static_cast<S>(x>>width_);\n\
+    \        return true;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/EliasFano.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/EliasFano.hpp.html\n\
+    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #line 4 \"daily/data-structure/StaticBitVector.hpp\"\n#include <bit>\n#include\
+    \ <cassert>\n#line 9 \"daily/data-structure/StaticBitVector.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass StaticBitVector {\n    std::size_t n_;\n    std::vector<std::uint64_t>\
+    \ words_;\n    std::vector<std::size_t> prefix_;\n\n    static std::uint64_t mask(std::size_t\
+    \ n) {\n        return n == 64 ? ~std::uint64_t(0) : (std::uint64_t(1) << n) -\
+    \ 1;\n    }\n\npublic:\n    explicit StaticBitVector(const std::vector<bool>&\
+    \ bits)\n        : n_(bits.size()), words_(n_ / 64 + (n_ % 64 != 0)), prefix_(words_.size()\
+    \ + 1) {\n        for (std::size_t i = 0; i < n_; ++i)\n            if (bits[i])\
+    \ words_[i / 64] |= std::uint64_t(1) << (i % 64);\n        for (std::size_t i\
+    \ = 0; i < words_.size(); ++i)\n            prefix_[i + 1] = prefix_[i] + std::popcount(words_[i]);\n\
+    \    }\n\n    std::size_t size() const { return n_; }\n    bool get(std::size_t\
+    \ i) const { assert(i < n_); return (words_[i / 64] >> (i % 64)) & 1; }\n\n  \
+    \  std::size_t rank(std::size_t r, bool bit = true) const {\n        assert(r\
+    \ <= n_);\n        auto ones = prefix_[r / 64];\n        if (r % 64) ones += std::popcount(words_[r\
+    \ / 64] & mask(r % 64));\n        return bit ? ones : r - ones;\n    }\n\n   \
+    \ std::size_t select(std::size_t k, bool bit = true) const {\n        if (k >=\
+    \ rank(n_, bit)) return n_;\n        auto before = [&](std::size_t b) {\n    \
+    \        const auto pos = b < words_.size() ? b * 64 : n_;\n            return\
+    \ bit ? prefix_[b] : pos - prefix_[b];\n        };\n        std::size_t lo = 0,\
+    \ hi = words_.size();\n        while (hi - lo > 1) {\n            const auto m\
+    \ = lo + (hi - lo) / 2;\n            if (before(m) <= k) lo = m; else hi = m;\n\
+    \        }\n        auto w = bit ? words_[lo] : ~words_[lo] & mask(std::min<std::size_t>(64,\
+    \ n_ - lo * 64));\n        for (k -= before(lo); k; --k) w &= w - 1;\n       \
+    \ return lo * 64 + std::countr_zero(w);\n    }\n\n    std::size_t next(std::size_t\
+    \ i, bool bit = true) const { return select(rank(i, bit), bit); }\n};\n\n} //\
+    \ namespace eez::daily\n#line 12 \"daily/data-structure/EliasFano.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass EliasFano {\n    using S = std::size_t;\n    using U =\
+    \ std::uint64_t;\n    S n_ = 0, width_ = 0;\n    U first_ = 0, last_ = 0, mask_\
+    \ = 0;\n    std::vector<U> low_;\n    std::optional<StaticBitVector> high_;\n\n\
+    \    U low(S i) const {\n        if (!width_) return 0;\n        const S bit =\
+    \ i * width_, p = bit / 64, shift = bit % 64;\n        U x = low_[p] >> shift;\n\
+    \        if (shift + width_ > 64) x |= low_[p+1] << (64-shift);\n        return\
+    \ x & mask_;\n    }\n    S bound(U key,bool upper) const {\n        if (!n_ ||\
+    \ key < first_) return 0;\n        if (key > last_) return n_;\n        const\
+    \ U x = key-first_, suffix = x&mask_;\n        const S q = static_cast<S>(x>>width_);\n\
     \        S l = q ? high_->select(q-1,false)-(q-1) : 0;\n        S r = high_->select(q,false)-q;\n\
     \        while(l<r) {\n            const S m = l+(r-l)/2;\n            if (upper\
     \ ? low(m)<=suffix : low(m)<suffix) l=m+1;\n            else r=m;\n        }\n\
@@ -175,18 +179,20 @@ data:
     \ key) const {\n        const auto i=lower_bound(key);return i<n_ ? std::optional<U>{at(i)}\
     \ : std::nullopt;\n    }\n    S packed_low_bits() const { return n_*width_; }\n\
     \    S unary_high_bits() const { return high_ ? high_->size() : 0; }\n};\n\n}\
-    \ // namespace eez::daily\n#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n#include <array>\n#line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle\
-    \ { Coord left,bottom,right,top; };\ntemplate<class Coord,class T>\nstruct WeightedRectangle\
-    \ { HalfOpenRectangle<Coord> box; T weight; };\n\n// Sum over the intersection\
-    \ of every update and each query, measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)).\
-    \ T is a commutative ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T>\
-    \ separable_rectangle_sum(\n    std::span<const WeightedRectangle<Coord,T>> updates,\n\
-    \    std::span<const HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T\
-    \ zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right };\n\
-    \    struct Event { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
+    \ // namespace eez::daily\n#line 2 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredRectangleAddSum.hpp.html\n\
+    #line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\n#include <array>\n\
+    #line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top;\
+    \ };\ntemplate<class Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord>\
+    \ box; T weight; };\n\n// Sum over the intersection of every update and each query,\
+    \ measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)). T is a commutative\
+    \ ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T> separable_rectangle_sum(\n\
+    \    std::span<const WeightedRectangle<Coord,T>> updates,\n    std::span<const\
+    \ HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T zero=T{}) {\n\
+    \    enum Kind { query_left,query_right,add_left,add_right };\n    struct Event\
+    \ { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
     \    std::vector<Event> events;\n    std::vector<Coord> ys;\n    auto nonempty=[](const\
     \ HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left || b.top<b.bottom)\n\
     \            throw std::invalid_argument(\"inverted rectangle\");\n        return\
@@ -217,9 +223,9 @@ data:
     \ : a+delta;\n        } else {\n            const auto& item=updates[e.index];\n\
     \            const T w=e.kind==add_left ? item.weight : zero-item.weight;\n  \
     \          add(item.box.bottom,x,w);\n            add(item.box.top,x,zero-w);\n\
-    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 8\
+    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 9\
     \ \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <tuple>\n#line\
-    \ 10 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
+    \ 11 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Ring weights; updates apply to integer lattice points of a half-open\
     \ rectangle.\ntemplate<class T>\nclass RegisteredRectangleAddSum {\n    using\
     \ C=long long;\n    struct Moment {\n        T w{},wx{},wy{},wxy{};\n        friend\
@@ -251,12 +257,13 @@ data:
     \        const T x(a),y(b);\n        return (m.w*x-m.wx)*y-m.wy*x+m.wxy;\n   \
     \ }\n    T sum(const Rectangle& r) const {\n        if(!nonempty(r))return T{};\n\
     \        return (prefix(r.right,r.top)-prefix(r.left,r.top))\n             - (prefix(r.right,r.bottom)-prefix(r.left,r.bottom));\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n\
-    #line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2 \"\
+    daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -265,9 +272,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -416,7 +423,7 @@ data:
   isVerificationFile: false
   path: tests/daily_rank_inversion_rectangle.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_rank_inversion_rectangle.cpp

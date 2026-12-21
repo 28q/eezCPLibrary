@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MinimumFeedbackArcSet.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    struct FeedbackArcEdge { int from,to; std::uint64_t cost; };\nstruct FeedbackArcSet\
-    \ {\n    std::uint64_t cost;\n    std::vector<int> order;\n    std::vector<std::size_t>\
-    \ removed;\n};\n\ninline FeedbackArcSet minimum_feedback_arc_set(int n,std::span<const\
-    \ FeedbackArcEdge> edges) {\n    using Mask=std::uint32_t;\n    using Cost=std::uint64_t;\n\
-    \    if (n<0 || n>22) throw std::invalid_argument(\"feedback arc set requires\
-    \ 0 <= n <= 22\");\n    std::vector<Cost> matrix(static_cast<std::size_t>(n)*static_cast<std::size_t>(n));\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinimumFeedbackArcSet.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumFeedbackArcSet.hpp
+  bundledCode: "#line 2 \"daily/graph/MinimumFeedbackArcSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumFeedbackArcSet.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct FeedbackArcEdge { int from,to; std::uint64_t\
+    \ cost; };\nstruct FeedbackArcSet {\n    std::uint64_t cost;\n    std::vector<int>\
+    \ order;\n    std::vector<std::size_t> removed;\n};\n\ninline FeedbackArcSet minimum_feedback_arc_set(int\
+    \ n,std::span<const FeedbackArcEdge> edges) {\n    using Mask=std::uint32_t;\n\
+    \    using Cost=std::uint64_t;\n    if (n<0 || n>22) throw std::invalid_argument(\"\
+    feedback arc set requires 0 <= n <= 22\");\n    std::vector<Cost> matrix(static_cast<std::size_t>(n)*static_cast<std::size_t>(n));\n\
     \    Cost total=0,loops=0;\n    for (auto [a,b,w]:edges) {\n        if (a<0 ||\
     \ a>=n || b<0 || b>=n) throw std::out_of_range(\"feedback arc endpoint\");\n \
     \       if (w>std::numeric_limits<Cost>::max()-total) throw std::overflow_error(\"\
@@ -40,15 +42,16 @@ data:
     \    for (int i=0;i<n;++i) pos[out.order[i]]=i;\n    for (std::size_t i=0;i<edges.size();++i)\
     \ if (pos[edges[i].from]>=pos[edges[i].to]) out.removed.push_back(i);\n    return\
     \ out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct FeedbackArcEdge { int from,to;\
-    \ std::uint64_t cost; };\nstruct FeedbackArcSet {\n    std::uint64_t cost;\n \
-    \   std::vector<int> order;\n    std::vector<std::size_t> removed;\n};\n\ninline\
-    \ FeedbackArcSet minimum_feedback_arc_set(int n,std::span<const FeedbackArcEdge>\
-    \ edges) {\n    using Mask=std::uint32_t;\n    using Cost=std::uint64_t;\n   \
-    \ if (n<0 || n>22) throw std::invalid_argument(\"feedback arc set requires 0 <=\
-    \ n <= 22\");\n    std::vector<Cost> matrix(static_cast<std::size_t>(n)*static_cast<std::size_t>(n));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumFeedbackArcSet.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinimumFeedbackArcSet.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct FeedbackArcEdge { int from,to; std::uint64_t\
+    \ cost; };\nstruct FeedbackArcSet {\n    std::uint64_t cost;\n    std::vector<int>\
+    \ order;\n    std::vector<std::size_t> removed;\n};\n\ninline FeedbackArcSet minimum_feedback_arc_set(int\
+    \ n,std::span<const FeedbackArcEdge> edges) {\n    using Mask=std::uint32_t;\n\
+    \    using Cost=std::uint64_t;\n    if (n<0 || n>22) throw std::invalid_argument(\"\
+    feedback arc set requires 0 <= n <= 22\");\n    std::vector<Cost> matrix(static_cast<std::size_t>(n)*static_cast<std::size_t>(n));\n\
     \    Cost total=0,loops=0;\n    for (auto [a,b,w]:edges) {\n        if (a<0 ||\
     \ a>=n || b<0 || b>=n) throw std::out_of_range(\"feedback arc endpoint\");\n \
     \       if (w>std::numeric_limits<Cost>::max()-total) throw std::overflow_error(\"\
@@ -74,7 +77,7 @@ data:
   path: daily/graph/MinimumFeedbackArcSet.hpp
   requiredBy:
   - tests/daily_graph_cuts_paths_cycles.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MinimumFeedbackArcSet.hpp
@@ -98,7 +101,7 @@ title: "\u6700\u5C0F\u8CBB\u7528\u306E\u6709\u5411\u9589\u8DEF\u89E3\u6D88"
 
 ## 計算量
 
-時間 $O(1+N2^N+M)$、出力を除く領域 $O(2^N+N^2)$。平行辺を重み行列にまとめる $O(N^2+M)$ の時間はこの上界に含む。配置済み頂点集合に次の頂点を追加する集合 DP を行う。連続するビットマスクの反転総数は $O(2^N)$ なので、後ろ向き辺の重み和の更新も全体で $O(N2^N)$。
+時間 $O(N2^N+M)$、出力を除く領域 $O(2^N)$。平行辺を重み行列にまとめる $O(N^2+M)$ の時間はこの上界に含む。配置済み頂点集合に次の頂点を追加する集合 DP を行う。連続するビットマスクの反転総数は $O(2^N)$ なので、後ろ向き辺の重み和の更新も全体で $O(N2^N)$。
 
 ```cpp
 #include "daily/graph/MinimumFeedbackArcSet.hpp"

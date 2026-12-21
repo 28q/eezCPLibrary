@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/CliqueCircuit.hpp
     title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\
       \u9806\u4F4D\u30A2\u30AF\u30BB\u30B9"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/enumerate_cliques
@@ -17,44 +17,45 @@ data:
     - https://judge.yosupo.jp/problem/enumerate_cliques
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/enumerate_cliques\"\n#line\
-    \ 2 \"fast/graph/CliqueCircuit.hpp\"\n#include <algorithm>\n#include <bit>\n#include\
-    \ <climits>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include\
-    \ <map>\n#include <optional>\n#include <queue>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// A decomposable arithmetic\
-    \ circuit for all nonempty cliques.\n// The graph is undirected; loops and repeated\
-    \ edges have no effect.\nclass CliqueCircuit {\npublic:\n    using Count = unsigned\
-    \ __int128;\n    template<class T>\n    struct Profile { T total; std::vector<T>\
-    \ gradient; };\n\nprivate:\n    using Mask = std::uint64_t;\n    enum Kind { input,\
-    \ sum, attach, join };\n    struct Gate { int a,b; Kind kind; };\n    static constexpr\
-    \ Count cap = Count(1)<<64;\n    int n_, width_ = 0, root_ = -1;\n    std::size_t\
-    \ limit_;\n    std::vector<Gate> gates_;\n    std::vector<Count> ways_;\n\n  \
-    \  // sum = A+B, attach = A(1+B) with a singleton A,\n    // join = A+B+AB on\
-    \ disjoint sets of input vertices.\n    int make(int a,int b,Kind kind) {\n  \
-    \      if (b < 0) return a;\n        if (gates_.size() >= limit_) throw std::length_error(\"\
-    CliqueCircuit: node limit\");\n        Count x = ways_[a], y = ways_[b], z = cap;\n\
-    \        if (x < cap && y < cap) {\n            if (kind == sum) z = x+y;\n  \
-    \          else if (kind == attach) z = 1+y;\n            else z = x+y+x*y;\n\
-    \        }\n        ways_.push_back(std::min(z,cap));\n        gates_.push_back({a,b,kind});\n\
-    \        return int(gates_.size())-1;\n    }\n    static Mask component(Mask u,const\
-    \ std::vector<Mask>& adj,bool complement) {\n        Mask reached = u & -u, todo\
-    \ = reached;\n        while (todo) {\n            Mask v = adj[std::countr_zero(todo)];\n\
-    \            todo &= todo-1;\n            Mask fresh = (complement ? ~v : v) &\
-    \ u & ~reached;\n            todo |= fresh;\n            reached |= fresh;\n \
-    \       }\n        return reached;\n    }\n    // N(U) = circuit on the nonempty\
-    \ cliques in U. Cache within\n    // each forward neighborhood; all children precede\
-    \ their parent.\n    int sub(Mask u,const std::vector<int>& ids,const std::vector<Mask>&\
-    \ adj,\n            std::map<Mask,int>& memo) {\n        if (!u) return -1;\n\
-    \        if (!(u & (u-1))) return ids[std::countr_zero(u)];\n        if (auto\
-    \ found = memo.find(u); found != memo.end()) return found->second;\n        int\
-    \ answer;\n        Mask part = component(u,adj,false);\n        Kind kind = sum;\n\
-    \        if (part == u) {\n            part = component(u,adj,true);\n       \
-    \     kind = join;\n        }\n        if (part != u) {\n            int a = sub(part,ids,adj,memo);\n\
-    \            int b = sub(u^part,ids,adj,memo);\n            answer = make(a,b,kind);\n\
-    \        } else {\n            int best = -1, v = -1;\n            for (Mask m\
-    \ = u; m; m &= m-1) {\n                int j = std::countr_zero(m);\n        \
-    \        int score = std::popcount(u & ~adj[j]);\n                if (score >\
-    \ best) best = score, v = j;\n            }\n            int a = sub(u^(Mask(1)<<v),ids,adj,memo);\n\
-    \            int b = sub(u&adj[v],ids,adj,memo);\n            answer = make(a,make(ids[v],b,attach),sum);\n\
+    \ 2 \"fast/graph/CliqueCircuit.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/CliqueCircuit.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <climits>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast {\n\n// A decomposable arithmetic circuit for all nonempty\
+    \ cliques.\n// The graph is undirected; loops and repeated edges have no effect.\n\
+    class CliqueCircuit {\npublic:\n    using Count = unsigned __int128;\n    template<class\
+    \ T>\n    struct Profile { T total; std::vector<T> gradient; };\n\nprivate:\n\
+    \    using Mask = std::uint64_t;\n    enum Kind { input, sum, attach, join };\n\
+    \    struct Gate { int a,b; Kind kind; };\n    static constexpr Count cap = Count(1)<<64;\n\
+    \    int n_, width_ = 0, root_ = -1;\n    std::size_t limit_;\n    std::vector<Gate>\
+    \ gates_;\n    std::vector<Count> ways_;\n\n    // sum = A+B, attach = A(1+B)\
+    \ with a singleton A,\n    // join = A+B+AB on disjoint sets of input vertices.\n\
+    \    int make(int a,int b,Kind kind) {\n        if (b < 0) return a;\n       \
+    \ if (gates_.size() >= limit_) throw std::length_error(\"CliqueCircuit: node limit\"\
+    );\n        Count x = ways_[a], y = ways_[b], z = cap;\n        if (x < cap &&\
+    \ y < cap) {\n            if (kind == sum) z = x+y;\n            else if (kind\
+    \ == attach) z = 1+y;\n            else z = x+y+x*y;\n        }\n        ways_.push_back(std::min(z,cap));\n\
+    \        gates_.push_back({a,b,kind});\n        return int(gates_.size())-1;\n\
+    \    }\n    static Mask component(Mask u,const std::vector<Mask>& adj,bool complement)\
+    \ {\n        Mask reached = u & -u, todo = reached;\n        while (todo) {\n\
+    \            Mask v = adj[std::countr_zero(todo)];\n            todo &= todo-1;\n\
+    \            Mask fresh = (complement ? ~v : v) & u & ~reached;\n            todo\
+    \ |= fresh;\n            reached |= fresh;\n        }\n        return reached;\n\
+    \    }\n    // N(U) = circuit on the nonempty cliques in U. Cache within\n   \
+    \ // each forward neighborhood; all children precede their parent.\n    int sub(Mask\
+    \ u,const std::vector<int>& ids,const std::vector<Mask>& adj,\n            std::map<Mask,int>&\
+    \ memo) {\n        if (!u) return -1;\n        if (!(u & (u-1))) return ids[std::countr_zero(u)];\n\
+    \        if (auto found = memo.find(u); found != memo.end()) return found->second;\n\
+    \        int answer;\n        Mask part = component(u,adj,false);\n        Kind\
+    \ kind = sum;\n        if (part == u) {\n            part = component(u,adj,true);\n\
+    \            kind = join;\n        }\n        if (part != u) {\n            int\
+    \ a = sub(part,ids,adj,memo);\n            int b = sub(u^part,ids,adj,memo);\n\
+    \            answer = make(a,b,kind);\n        } else {\n            int best\
+    \ = -1, v = -1;\n            for (Mask m = u; m; m &= m-1) {\n               \
+    \ int j = std::countr_zero(m);\n                int score = std::popcount(u &\
+    \ ~adj[j]);\n                if (score > best) best = score, v = j;\n        \
+    \    }\n            int a = sub(u^(Mask(1)<<v),ids,adj,memo);\n            int\
+    \ b = sub(u&adj[v],ids,adj,memo);\n            answer = make(a,make(ids[v],b,attach),sum);\n\
     \        }\n        memo.emplace(u,answer);\n        return answer;\n    }\n\n\
     public:\n    CliqueCircuit(int n,const std::vector<std::pair<int,int>>& edges,\n\
     \                  std::size_t limit = 2'000'000)\n        : n_(n), limit_(std::min(limit,std::size_t(INT_MAX)))\
@@ -151,8 +152,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:17:37+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-enumerate-cliques.test.cpp
 layout: document

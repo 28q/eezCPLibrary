@@ -1,22 +1,22 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/bipartitematching
@@ -24,7 +24,8 @@ data:
     - https://judge.yosupo.jp/problem/bipartitematching
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/bipartitematching\"\n#line\
-    \ 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/graph/DulmageMendelsohn.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DulmageMendelsohn.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
     \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
@@ -75,24 +76,25 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -100,7 +102,7 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 10 \"daily/graph/DulmageMendelsohn.hpp\"\n\
+    }\n} // namespace eez::daily\n#line 11 \"daily/graph/DulmageMendelsohn.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct DulmageMendelsohn {\n    enum Kind { RightDeficient,\
     \ Balanced, LeftDeficient };\n    struct Block { Kind kind; std::vector<int> left,right;\
     \ };\n    std::vector<int> matching,left_block,right_block;\n    std::vector<Block>\
@@ -152,8 +154,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:12:55+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
 layout: document

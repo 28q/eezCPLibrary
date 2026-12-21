@@ -1,47 +1,47 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
   - icon: ':warning:'
     path: daily/graph/DAGReachability.hpp
     title: "DAG \u306E\u5230\u9054\u53EF\u80FD\u6027\u3068\u63A8\u79FB\u7C21\u7D04"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ExactGraphColoring.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u53B3\u5BC6\u306A\u6700\u5C0F\u5F69\
       \u8272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/graph/PosetChainDecomposition.hpp
     title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
@@ -51,20 +51,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/ExactGraphColoring.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ExactColoring\
-    \ {\n    int color_count;\n    std::vector<int> color;  // Colors numbered from\
-    \ zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential worst case.\n\
-    inline ExactColoring exact_graph_coloring(int n,std::span<const std::pair<int,int>>\
-    \ edges) {\n    using Mask=std::uint64_t;\n    if (n<0 || n>63) throw std::invalid_argument(\"\
-    graph coloring requires 0 <= n <= 63\");\n    std::vector<Mask> adj(n);\n    auto\
-    \ bit=[](int u) { return Mask{1}<<u; };\n    for (auto [u,v]:edges) {\n      \
-    \  if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"graph coloring vertex\"\
-    );\n        if (u==v) throw std::invalid_argument(\"self-loop has no coloring\"\
-    );\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const Mask all=bit(n)-1;\n\
-    \    std::vector<Mask> adjacent_colors(n);\n    std::vector<int> now(n,-1);\n\
-    \    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
+  bundledCode: "#line 2 \"daily/graph/ExactGraphColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct ExactColoring {\n    int color_count;\n    std::vector<int> color;  //\
+    \ Colors numbered from zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential\
+    \ worst case.\ninline ExactColoring exact_graph_coloring(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    using Mask=std::uint64_t;\n    if (n<0 ||\
+    \ n>63) throw std::invalid_argument(\"graph coloring requires 0 <= n <= 63\");\n\
+    \    std::vector<Mask> adj(n);\n    auto bit=[](int u) { return Mask{1}<<u; };\n\
+    \    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"\
+    graph coloring vertex\");\n        if (u==v) throw std::invalid_argument(\"self-loop\
+    \ has no coloring\");\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const\
+    \ Mask all=bit(n)-1;\n    std::vector<Mask> adjacent_colors(n);\n    std::vector<int>\
+    \ now(n,-1);\n    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
     \        for (Mask todo=left;todo;todo&=todo-1) {\n            const int v=std::countr_zero(todo);\n\
     \            const int sat=std::popcount(adjacent_colors[v]),degree=std::popcount(adj[v]&left);\n\
     \            if (sat>best_sat || (sat==best_sat && degree>best_degree)) {\n  \
@@ -92,32 +92,34 @@ data:
     \ Mask changes=put(v,c,left);\n            self(self,left,used+int(c==used));\n\
     \            for (Mask todo=changes;todo;todo&=todo-1) adjacent_colors[std::countr_zero(todo)]^=bit(c);\n\
     \        }\n    };\n    if (lower<best.color_count) dfs(dfs,all,0);\n    return\
-    \ best;\n}\n}  // namespace eez::daily\n#line 4 \"daily/graph/KruskalForest.hpp\"\
-    \n#include <functional>\n#include <limits>\n#include <numeric>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct\
-    \ UnionFind {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1),\
-    \ components_(n) {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n  \
-    \      while (parent_[x] >= 0) {\n            const auto p = parent_[x];\n   \
-    \         if (parent_[p] >= 0) parent_[x] = parent_[p];\n            x = p;\n\
-    \        }\n        return x;\n    }\n    bool same(std::int32_t x, std::int32_t\
-    \ y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
-    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
-    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
-    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
-    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
-    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
-    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
-    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
-    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
-    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
-    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
-    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
-    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
-    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
-    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
-    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
-    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    \ best;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/MinimumSpanningForestCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumSpanningForestCount.hpp.html\n\
+    #line 2 \"daily/graph/KruskalForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n\
+    #line 5 \"daily/graph/KruskalForest.hpp\"\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
+    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
+    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
+    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
+    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
+    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
+    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
+    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
+    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
+    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
+    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
+    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
+    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
+    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
+    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
+    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
+    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
+    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
+    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
+    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
+    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -134,8 +136,9 @@ data:
     \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
     \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
     \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\
-    \n\n#include <cassert>\n#line 9 \"daily/linear-algebra/DenseMatrix.hpp\"\n\nnamespace\
+    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html\n\
+    \n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#line 10 \"daily/linear-algebra/DenseMatrix.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t rows_,\
     \ cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t n,\
     \ std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m &&\
@@ -161,8 +164,8 @@ data:
     \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
     \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
     \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 7 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <optional>\n#line 11 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \ r;\n}\n\n}  // namespace eez::daily\n#line 8 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \n#include <optional>\n#line 12 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct FieldReduction {\n   \
     \ DenseMatrix<T> matrix;\n    std::vector<std::size_t> pivots;\n    std::optional<T>\
     \ determinant;  // Present iff the coefficient block is square.\n};\n\ntemplate<class\
@@ -208,7 +211,7 @@ data:
     \ n);\n    if (r.pivots.size() != n) return std::nullopt;\n    DenseMatrix<T>\
     \ inv(n, n);\n    for (std::size_t i = 0; i < n; ++i)\n        for (std::size_t\
     \ j = 0; j < n; ++j) inv(i, j) = r.matrix(i, j + n);\n    return inv;\n}\n\n}\
-    \  // namespace eez::daily\n#line 10 \"daily/graph/MinimumSpanningForestCount.hpp\"\
+    \  // namespace eez::daily\n#line 11 \"daily/graph/MinimumSpanningForestCount.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class Field>\nstruct SpanningForestCount\
     \ { Field count; int components; };\n\n// Different input edge IDs distinguish\
     \ forests; each component must be spanned.\ntemplate<class Field>\nSpanningForestCount<Field>\
@@ -241,22 +244,24 @@ data:
     \      }\n            count=count * *field_rref(std::move(lap),k).determinant;\n\
     \        }\n        for (int v:roots) id[v]=-1;\n        for (Size i=l;i<r;++i)\
     \ global.merge(sorted[i].u,sorted[i].v);\n    }\n    return {count,static_cast<int>(global.component_count())};\n\
-    }\n}  // namespace eez::daily\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 11 \"daily/graph/BipartiteMatching.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n    // Edge ID at each\
-    \ vertex, or -1 if it is unmatched.\n    std::vector<int> left_edge, right_edge;\n\
-    \    std::vector<int> edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching\
-    \ bipartite_matching(\n    int nl,int nr,std::span<const std::pair<int,int>> edges)\
-    \ {\n    constexpr int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0)\
-    \ throw std::invalid_argument(\"negative bipartite size\");\n    if (nl==inf ||\
-    \ edges.size()>std::size_t(inf))\n        throw std::length_error(\"bipartite\
-    \ graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n    for(int\
-    \ id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n        if(u<0\
-    \ || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"invalid bipartite\
-    \ endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int> left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n\
-    \    std::vector<std::size_t> cursor(nl);\n    // Hopcroft-Karp; find the shortest\
-    \ augmenting length in left-vertex layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n\
-    \        queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/graph/PosetChainDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/PosetChainDecomposition.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#line 11 \"daily/graph/BipartiteMatching.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n\
+    \    std::vector<int> left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover,\
+    \ right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int\
+    \ nr,std::span<const std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
+    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
+    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
+    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
+    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
+    invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
+    \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
+    \ cursor(nl);\n    // Hopcroft-Karp; find the shortest augmenting length in left-vertex\
+    \ layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n \
+    \       queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
     \        int limit=inf;\n        for(std::size_t i=0;i<queue.size();++i) {\n \
     \           int u=queue[i];\n            if(dist[u]>=limit) break;\n         \
     \   for(int id:adj[u]) {\n                int other=right[edges[id].second];\n\
@@ -291,22 +296,22 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/DAGReachability.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/TopologicalSort.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/graph/TopologicalSort.hpp\"\
-    \n#include <queue>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily\
-    \ {\nstruct TopologicalOrder {\n    std::vector<int> order, cycle; // cycle omits\
-    \ the repeated closing vertex\n    bool unique; // false if the graph is cyclic\n\
-    \    bool acyclic() const { return cycle.empty(); }\n};\n\ninline TopologicalOrder\
-    \ topological_sort(const std::vector<std::vector<int>>& g,\n                 \
-    \                        bool lexicographic = false) {\n    int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::size_t> deg(n);\n    for (const auto& row : g) for (int\
-    \ v : row) ++deg.at(v);\n    TopologicalOrder r{ {}, {}, true };\n    auto kahn\
-    \ = [&](auto& q, auto top) {\n        for (int v = 0; v < n; ++v) if (!deg[v])\
-    \ q.push(v);\n        while (!q.empty()) {\n            r.unique &= q.size() ==\
-    \ 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n           \
-    \ for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n    if (lexicographic)\
-    \ {\n        std::priority_queue<int,std::vector<int>,std::greater<int>> q;\n\
-    \        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html\n#line\
+    \ 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
+    #line 6 \"daily/graph/TopologicalSort.hpp\"\n#include <queue>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\
+    \n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order,\
+    \ cycle; // cycle omits the repeated closing vertex\n    bool unique; // false\
+    \ if the graph is cyclic\n    bool acyclic() const { return cycle.empty(); }\n\
+    };\n\ninline TopologicalOrder topological_sort(const std::vector<std::vector<int>>&\
+    \ g,\n                                         bool lexicographic = false) {\n\
+    \    int n = static_cast<int>(g.size());\n    std::vector<std::size_t> deg(n);\n\
+    \    for (const auto& row : g) for (int v : row) ++deg.at(v);\n    TopologicalOrder\
+    \ r{ {}, {}, true };\n    auto kahn = [&](auto& q, auto top) {\n        for (int\
+    \ v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n        while (!q.empty()) {\n \
+    \           r.unique &= q.size() == 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n\
+    \            for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n\
+    \    if (lexicographic) {\n        std::priority_queue<int,std::vector<int>,std::greater<int>>\
+    \ q;\n        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
     \ q;\n        kahn(q, [](auto& h){return h.front();});\n    }\n    if (static_cast<int>(r.order.size())\
     \ != n) {\n        r.unique = false;\n        // Every remaining vertex has a\
     \ remaining predecessor. Follow them to a cycle.\n        std::vector<int> pred(n,\
@@ -341,7 +346,7 @@ data:
     \ }\n    int reachable_count(int u) const {\n        check(u);\n        int count=0;\n\
     \        for (Word w:reach_[u]) count+=std::popcount(w);\n        return count;\n\
     \    }\n    const std::vector<std::pair<int,int>>& reduction_edges() const { return\
-    \ reduction_; }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/PosetChainDecomposition.hpp\"\
+    \ reduction_; }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/PosetChainDecomposition.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct PosetChains {\n    std::vector<std::vector<int>>\
     \ chains;\n    std::vector<int> maximum_antichain;\n};\n\n// A chain only requires\
     \ comparability; missing direct arcs are allowed.\ninline PosetChains decompose_reachability_poset(\n\
@@ -355,35 +360,36 @@ data:
     \ continue;\n        auto& chain=out.chains.emplace_back();\n        for (int\
     \ v=u;v!=-1;) {\n            chain.push_back(v);\n            const auto e=match.left_edge[v];\n\
     \            v=e==-1 ? -1 : strict[e].second;\n        }\n    }\n    return out;\n\
-    }\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64\
-    \ extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
-    \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
-    \ min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\");\n    I r =\
-    \ a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0, v = 1;\n   \
-    \ while (s) {\n        const I q = r / s, rem = r % s;\n        const I nx = x\
-    \ - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u = nx;\n\
-    \        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ? -y : y};\n\
-    }\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t a, std::int64_t\
-    \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
-    \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
-    \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
-    \n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
-    #line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
-    \ 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
-    \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
-    public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
-    \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
-    \            auto r = static_cast<std::int64_t>(x) % static_cast<std::int64_t>(P);\n\
-    \            v_ = static_cast<std::uint32_t>(r < 0 ? r + P : r);\n        } else\
-    \ {\n            v_ = static_cast<std::uint64_t>(x) % P;\n        }\n    }\n \
-    \   static constexpr std::uint32_t modulus() { return P; }\n    constexpr std::uint32_t\
-    \ value() const { return v_; }\n    constexpr ModInt& operator+=(ModInt b) {\n\
-    \        const auto s = std::uint64_t(v_) + b.v_;\n        v_ = static_cast<std::uint32_t>(s\
-    \ < P ? s : s - P);\n        return *this;\n    }\n    constexpr ModInt& operator-=(ModInt\
-    \ b) {\n        v_ = v_ >= b.v_ ? v_ - b.v_ : P - (b.v_ - v_);\n        return\
-    \ *this;\n    }\n    constexpr ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
+    \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
+    \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
+    \ = nx;\n        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ?\
+    \ -y : y};\n}\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t\
+    \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
+    \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
+    \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
+    \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
+    \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
+    \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
+    \ % static_cast<std::int64_t>(P);\n            v_ = static_cast<std::uint32_t>(r\
+    \ < 0 ? r + P : r);\n        } else {\n            v_ = static_cast<std::uint64_t>(x)\
+    \ % P;\n        }\n    }\n    static constexpr std::uint32_t modulus() { return\
+    \ P; }\n    constexpr std::uint32_t value() const { return v_; }\n    constexpr\
+    \ ModInt& operator+=(ModInt b) {\n        const auto s = std::uint64_t(v_) + b.v_;\n\
+    \        v_ = static_cast<std::uint32_t>(s < P ? s : s - P);\n        return *this;\n\
+    \    }\n    constexpr ModInt& operator-=(ModInt b) {\n        v_ = v_ >= b.v_\
+    \ ? v_ - b.v_ : P - (b.v_ - v_);\n        return *this;\n    }\n    constexpr\
+    \ ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
     \ * b.v_ % P);\n        return *this;\n    }\n    constexpr ModInt pow(std::uint64_t\
     \ k) const {\n        ModInt a = *this, r = 1;\n        for (; k; k >>= 1, a *=\
     \ a) if (k & 1) r *= a;\n        return r;\n    }\n    ModInt inv() const {\n\
@@ -534,7 +540,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_optimal_certificates.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_optimal_certificates.cpp

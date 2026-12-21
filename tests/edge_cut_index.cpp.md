@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/EdgeCutIndex.hpp
     title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
       \u5206"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/EdgeCutIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/EdgeCutIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/EdgeCutIndex.hpp.html\n\
     #include <climits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Static undirected multigraph.\
     \ A nonempty signature consists of the fundamental\n// cycles through an edge.\
@@ -187,7 +187,7 @@ data:
   isVerificationFile: false
   path: tests/edge_cut_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:29:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/edge_cut_index.cpp

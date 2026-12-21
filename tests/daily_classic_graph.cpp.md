@@ -4,10 +4,10 @@ data:
   - icon: ':warning:'
     path: daily/graph/BellmanFord.hpp
     title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy: []
@@ -17,7 +17,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -58,21 +58,21 @@ data:
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
     \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/Lowlink.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/Lowlink.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/Lowlink.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Lowlink {\n    struct Bridge { int from_component, to_component;\
-    \ std::size_t edge_id; };\n    std::vector<int> order, low, component;\n    std::vector<bool>\
-    \ articulation, is_bridge;\n    std::vector<std::vector<int>> groups;\n    std::vector<Bridge>\
-    \ bridge_forest;\n\n    Lowlink(int n, std::span<const std::pair<int, int>> edges)\
-    \ {\n        if (n < 0) throw std::invalid_argument(\"negative graph size\");\n\
-    \        using Size = std::size_t;\n        const Size no_edge = edges.size();\n\
-    \        std::vector<std::vector<Size>> adj(n);\n        for (Size i = 0; i <\
-    \ edges.size(); ++i) {\n            auto [u, v] = edges[i];\n            if (u\
-    \ < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"lowlink vertex\"\
-    );\n            adj[u].push_back(i); adj[v].push_back(i);\n        }\n       \
-    \ const auto other = [&](int v, Size i) {\n            auto [a, b] = edges[i];\n\
-    \            return v == a ? b : a;\n        };\n        order.assign(n, -1);\
-    \ low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n#line 7\
+    \ \"daily/graph/Lowlink.hpp\"\n#include <utility>\n#line 9 \"daily/graph/Lowlink.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Lowlink {\n    struct Bridge { int from_component,\
+    \ to_component; std::size_t edge_id; };\n    std::vector<int> order, low, component;\n\
+    \    std::vector<bool> articulation, is_bridge;\n    std::vector<std::vector<int>>\
+    \ groups;\n    std::vector<Bridge> bridge_forest;\n\n    Lowlink(int n, std::span<const\
+    \ std::pair<int, int>> edges) {\n        if (n < 0) throw std::invalid_argument(\"\
+    negative graph size\");\n        using Size = std::size_t;\n        const Size\
+    \ no_edge = edges.size();\n        std::vector<std::vector<Size>> adj(n);\n  \
+    \      for (Size i = 0; i < edges.size(); ++i) {\n            auto [u, v] = edges[i];\n\
+    \            if (u < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"\
+    lowlink vertex\");\n            adj[u].push_back(i); adj[v].push_back(i);\n  \
+    \      }\n        const auto other = [&](int v, Size i) {\n            auto [a,\
+    \ b] = edges[i];\n            return v == a ? b : a;\n        };\n        order.assign(n,\
+    \ -1); low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
     \        struct Frame { int v; Size incoming, next = 0; };\n        std::vector<Frame>\
     \ dfs;\n        int timer = 0;\n        for (int r = 0; r < n; ++r) {\n      \
     \      if (order[r] != -1) continue;\n            dfs.push_back({r, no_edge});\n\
@@ -102,10 +102,10 @@ data:
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
     \   }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/MaxFlow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/graph/MaxFlow.hpp\"\
-    \n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Dinic's algorithm with an explicit DFS stack.\nclass MaxFlow {\n   \
-    \ struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n#line 6\
+    \ \"daily/graph/MaxFlow.hpp\"\n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Dinic's algorithm with an explicit DFS stack.\n\
+    class MaxFlow {\n    struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
     \ adj_;\n    std::vector<Arc> arcs_;\n\n    void check(int v) const {\n      \
     \  if (v < 0 || static_cast<std::size_t>(v) >= adj_.size())\n            throw\
     \ std::out_of_range(\"max-flow vertex\");\n    }\n\npublic:\n    struct Edge {\
@@ -337,7 +337,7 @@ data:
   isVerificationFile: false
   path: tests/daily_classic_graph.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:15:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_classic_graph.cpp

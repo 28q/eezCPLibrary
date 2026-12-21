@@ -11,17 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/FirstFitIntervals.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\n// Initially free universe [0,n). Free\
-    \ components are maximal half-open ranges.\nclass FirstFitIntervals {\npublic:\n\
-    \    using Index=std::uint64_t;\nprivate:\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
-    \    struct Node {\n        Index l,r,priority,longest;\n        Ptr left,right;\n\
-    \        Node(Index a,Index b,Index p):l(a),r(b),priority(p),longest(b-a) {}\n\
-    \    };\n    Index n_,seed_;\n    Ptr root_;\n    static Index best(const Ptr&\
-    \ p) { return p?p->longest:0; }\n    static void pull(Node& p) { p.longest=std::max({p.r-p.l,best(p.left),best(p.right)});\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/FirstFitIntervals.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FirstFitIntervals.hpp
+  bundledCode: "#line 2 \"daily/data-structure/FirstFitIntervals.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FirstFitIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// Initially\
+    \ free universe [0,n). Free components are maximal half-open ranges.\nclass FirstFitIntervals\
+    \ {\npublic:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n   \
+    \ using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Index l,r,priority,longest;\n\
+    \        Ptr left,right;\n        Node(Index a,Index b,Index p):l(a),r(b),priority(p),longest(b-a)\
+    \ {}\n    };\n    Index n_,seed_;\n    Ptr root_;\n    static Index best(const\
+    \ Ptr& p) { return p?p->longest:0; }\n    static void pull(Node& p) { p.longest=std::max({p.r-p.l,best(p.left),best(p.right)});\
     \ }\n    Index random() {\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n  \
     \      x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n        x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
     \        return x^(x>>31);\n    }\n    static std::pair<Ptr,Ptr> split(Ptr p,Index\
@@ -69,10 +69,11 @@ data:
     \        return true;\n    }\n    std::optional<Index> allocate(Index l,Index\
     \ len) {\n        auto a=first_fit(l,len);\n        if (a) reserve(*a,*a+len);\n\
     \        return a;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// Initially free\
-    \ universe [0,n). Free components are maximal half-open ranges.\nclass FirstFitIntervals\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FirstFitIntervals.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/FirstFitIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// Initially\
+    \ free universe [0,n). Free components are maximal half-open ranges.\nclass FirstFitIntervals\
     \ {\npublic:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n   \
     \ using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Index l,r,priority,longest;\n\
     \        Ptr left,right;\n        Node(Index a,Index b,Index p):l(a),r(b),priority(p),longest(b-a)\
@@ -130,7 +131,7 @@ data:
   path: daily/data-structure/FirstFitIntervals.hpp
   requiredBy:
   - tests/daily_allocation_and_retro.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/FirstFitIntervals.hpp
@@ -161,6 +162,6 @@ title: "\u9023\u7D9A\u3057\u305F\u7A7A\u304D\u9818\u57DF\u306E\u6700\u521D\u306E
 
 ## 計算量
 
-空きの連結成分数を $M$ とすると記憶域 $O(M+1)$。
+空きの連結成分数を $M$ とすると記憶域 $O(M)$。
 Treap の期待時間計算量は初期化・最長取得 $O(1)$、
-その他の操作はランダムな優先度のモデルで期待 $O(1+\log(M+1))$（最悪 $O(M+1)$）。空区間の確保・解放は定数時間。固定 seed を知る相手に対して木の均衡は保証しない。
+その他の操作はランダムな優先度のモデルで期待 $O(\log(M+2))$（最悪 $O(M)$）。空区間の確保・解放は定数時間。固定 seed を知る相手に対して木の均衡は保証しない。

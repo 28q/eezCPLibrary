@@ -15,7 +15,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MinCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMinimumWeightEdgeCover.hpp.html\n\
+    #line 2 \"daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass MinCostFlow {\n    using\
@@ -79,9 +80,9 @@ data:
     \  if (last && *last==marginal) curve.pop_back();\n            curve.push_back({f,cost});\n\
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
-    \ namespace eez::daily\n#line 5 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
-    \n#include <cstdint>\n#line 8 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
-    \n#include <span>\n#line 11 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \ namespace eez::daily\n#line 6 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \n#include <cstdint>\n#line 9 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
+    \n#include <span>\n#line 12 \"daily/graph/BipartiteMinimumWeightEdgeCover.hpp\"\
     \n\nnamespace eez::daily {\nstruct WeightedEdgeCoverEdge { int left,right; std::int64_t\
     \ weight; };\nstruct BipartiteMinimumWeightEdgeCover { std::int64_t weight; std::vector<std::size_t>\
     \ edges; };\n\ninline std::optional<BipartiteMinimumWeightEdgeCover> minimum_weight_bipartite_edge_cover(\n\
@@ -163,7 +164,7 @@ data:
   isVerificationFile: false
   path: tests/daily_bipartite_minimum_weight_edge_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_bipartite_minimum_weight_edge_cover.cpp

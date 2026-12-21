@@ -13,7 +13,7 @@ data:
     path: daily/geometry/GridDistanceTransform.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u8DDD\
       \u96E2\u5909\u63DB"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -35,19 +35,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class NeighborSide { left,\
-    \ right };\nenum class NeighborOrder { strict, or_equal };\n\n// Missing neighbors\
-    \ use a.size(). better selects smaller or larger elements.\ntemplate<class Seq,\
-    \ class Better = std::less<>>\nstd::vector<std::size_t> nearest_better(const Seq&\
-    \ a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict, Better\
-    \ better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t> ans(n,n),\
-    \ st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side == NeighborSide::left\
-    \ ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict ?\
-    \ !better(a[st.back()],a[i])\n                                               \
-    \              : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
+  bundledCode: "#line 2 \"daily/geometry/BinaryGridRectangles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/BinaryGridRectangles.hpp.html\n\
+    #line 2 \"daily/algorithm/MonotoneNeighbors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneNeighbors.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class NeighborSide { left, right };\nenum class NeighborOrder { strict,\
+    \ or_equal };\n\n// Missing neighbors use a.size(). better selects smaller or\
+    \ larger elements.\ntemplate<class Seq, class Better = std::less<>>\nstd::vector<std::size_t>\
+    \ nearest_better(const Seq& a, NeighborSide side,\n    NeighborOrder order = NeighborOrder::strict,\
+    \ Better better = {}) {\n    const auto n = a.size();\n    std::vector<std::size_t>\
+    \ ans(n,n), st;\n    for (std::size_t t=0; t<n; ++t) {\n        auto i = side\
+    \ == NeighborSide::left ? t : n-1-t;\n        while (!st.empty() && (order==NeighborOrder::strict\
+    \ ? !better(a[st.back()],a[i])\n                                             \
+    \                : better(a[i],a[st.back()]))) st.pop_back();\n        if (!st.empty())\
     \ ans[i]=st.back();\n        st.push_back(i);\n    }\n    return ans;\n}\n\nstruct\
     \ HistogramRectangle {\n    std::size_t left=0, right=0;  // half-open [left,right)\n\
     \    std::uint64_t height=0, area=0;\n};\ntemplate<class Seq>\nHistogramRectangle\
@@ -63,7 +63,7 @@ data:
     \ if (h[i]<0) throw std::invalid_argument(\"negative height\");\n        while\
     \ (!st.empty() && h[st.back()]>=h[i]) flush(i);\n        st.push_back(i);\n  \
     \  }\n    while (!st.empty()) flush(h.size());\n    return ans;\n}\n\n} // namespace\
-    \ eez::daily\n#line 8 \"daily/geometry/BinaryGridRectangles.hpp\"\n\nnamespace\
+    \ eez::daily\n#line 9 \"daily/geometry/BinaryGridRectangles.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct BinaryGridRectangleStats {\n    std::uint64_t count =\
     \ 0, max_area = 0;\n    std::size_t top = 0, bottom = 0, left = 0, right = 0;\n\
     };\n\ninline BinaryGridRectangleStats binary_grid_rectangles(\n    const std::vector<std::vector<bool>>&\
@@ -86,10 +86,12 @@ data:
     \        if (r.area > ans.max_area) {\n            ans.max_area = r.area;\n  \
     \          ans.top = i+1-r.height;\n            ans.bottom = i+1;\n          \
     \  ans.left = r.left;\n            ans.right = r.right;\n        }\n    }\n  \
-    \  return ans;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/geometry/GridDistanceTransform.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct GridNearestFeature {\n    std::int64_t distance_squared\
-    \ = -1;\n    std::int64_t row = -1, column = -1;\n};\n\n// Exact squared Euclidean\
-    \ distances; ties use lexicographically smallest (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\n\
+    \  return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/GridDistanceTransform.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/GridDistanceTransform.hpp.html\n\
+    #line 7 \"daily/geometry/GridDistanceTransform.hpp\"\n\nnamespace eez::daily {\n\
+    \nstruct GridNearestFeature {\n    std::int64_t distance_squared = -1;\n    std::int64_t\
+    \ row = -1, column = -1;\n};\n\n// Exact squared Euclidean distances; ties use\
+    \ lexicographically smallest (row,column).\ninline std::vector<std::vector<GridNearestFeature>>\n\
     grid_euclidean_distance_transform(const std::vector<std::vector<bool>>& feature)\
     \ {\n    using I = std::int64_t;\n    constexpr std::size_t limit = 1'000'000'000;\n\
     \    const auto w = feature.empty() ? 0 : feature.front().size();\n    if (feature.size()\
@@ -119,8 +121,11 @@ data:
     \            if (k+1 < hull.size() && hull[k+1].first == i) ++k;\n           \
     \ const auto& p = hull[k];\n            const auto dy = i-p.row;\n           \
     \ out[i][j] = {dy*dy+p.cost, p.row, p.col};\n        }\n    }\n    return out;\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <algorithm>\n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/LatticePolygon.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/LatticePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#line 6 \"daily/geometry/IntegerGeometry.hpp\"\
     \n\nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\n\
     struct IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -140,8 +145,8 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 6 \"daily/geometry/SimplePolygon.hpp\"\n#include\
-    \ <span>\n#line 8 \"daily/geometry/SimplePolygon.hpp\"\n#include <utility>\n\n\
+    \n} // namespace eez::daily\n#line 7 \"daily/geometry/SimplePolygon.hpp\"\n#include\
+    \ <span>\n#line 9 \"daily/geometry/SimplePolygon.hpp\"\n#include <utility>\n\n\
     namespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
     \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
     \ ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b\
@@ -156,8 +161,8 @@ data:
     \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
     \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
     \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/geometry/LatticePolygon.hpp\"\n\
-    #include <numeric>\n#line 10 \"daily/geometry/LatticePolygon.hpp\"\n\nnamespace\
+    }\n\n} // namespace eez::daily\n#line 7 \"daily/geometry/LatticePolygon.hpp\"\n\
+    #include <numeric>\n#line 11 \"daily/geometry/LatticePolygon.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct LatticePolygonCounts {\n    std::uint64_t area_twice,\
     \ boundary, interior;\n};\n\n// Simple outer ring, disjoint simple holes strictly\
     \ inside it. Orientation is irrelevant.\ninline LatticePolygonCounts lattice_polygon_counts(\n\
@@ -180,41 +185,42 @@ data:
     \        add_boundary(h);\n    }\n    auto left = a / 2 + 1;\n    if ((a ^ b)\
     \ & 1 || left < b / 2 || left - b / 2 < holes.size())\n        throw std::invalid_argument(\"\
     inconsistent lattice polygon\");\n    return {a, b, left - b / 2 - holes.size()};\n\
-    }\n\n} // namespace eez::daily\n#line 7 \"daily/geometry/ManhattanNearest.hpp\"\
-    \n#include <optional>\n#line 9 \"daily/geometry/ManhattanNearest.hpp\"\n#include\
-    \ <tuple>\n#line 11 \"daily/geometry/ManhattanNearest.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct ManhattanNeighbor { std::size_t id; std::int64_t distance; };\n\n\
-    // Coordinates are in [-10^9,10^9]. Ties favor the smallest site index.\ninline\
-    \ std::vector<std::optional<ManhattanNeighbor>> manhattan_nearest(\n    std::span<const\
-    \ IntPoint> sites, std::span<const IntPoint> queries) {\n    using I = std::int64_t;\n\
-    \    using Index = std::size_t;\n    const auto none = std::numeric_limits<Index>::max();\n\
-    \    struct Event {\n        I x, y;\n        bool query;\n        Index id;\n\
-    \    };\n    struct Best { I score = 0; Index id = std::numeric_limits<Index>::max();\
-    \ };\n    const auto better = [](Best a, Best b) {\n        return b.id == std::numeric_limits<Index>::max()\
-    \ ||\n               (a.id != std::numeric_limits<Index>::max() &&\n         \
-    \       (a.score > b.score || (a.score == b.score && a.id < b.id)));\n    };\n\
-    \    std::vector<std::optional<ManhattanNeighbor>> out(queries.size());\n    if\
-    \ (sites.empty() || queries.empty()) return out;\n    for (I sx : {-1, 1}) for\
-    \ (I sy : {-1, 1}) {\n        std::vector<Event> events;\n        std::vector<I>\
-    \ ys;\n        for (Index i = 0; i < sites.size(); ++i) {\n            events.push_back({sx\
-    \ * sites[i].x, sy * sites[i].y, false, i});\n            ys.push_back(sy * sites[i].y);\n\
-    \        }\n        for (Index i = 0; i < queries.size(); ++i)\n            events.push_back({sx\
-    \ * queries[i].x, sy * queries[i].y, true, i});\n        std::sort(events.begin(),\
-    \ events.end(), [](const Event& a, const Event& b) {\n            return std::tie(a.x,\
-    \ a.query) < std::tie(b.x, b.query);\n        });\n        std::sort(ys.begin(),\
-    \ ys.end());\n        ys.erase(std::unique(ys.begin(), ys.end()), ys.end());\n\
-    \        std::vector<Best> fw(ys.size() + 1);\n        for (auto e : events) {\n\
-    \            Index k = std::upper_bound(ys.begin(), ys.end(), e.y) - ys.begin();\n\
-    \            if (!e.query) {\n                const Best v{e.x + e.y, e.id};\n\
-    \                for (; k < fw.size(); k += k & (Index(0) - k))\n            \
-    \        if (better(v, fw[k])) fw[k] = v;\n            } else {\n            \
-    \    Best got;\n                for (; k; k &= k - 1)\n                    if\
-    \ (better(fw[k], got)) got = fw[k];\n                if (got.id == none) continue;\n\
-    \                auto d = e.x + e.y - got.score;\n                auto& ans =\
-    \ out[e.id];\n                if (!ans || std::tie(d, got.id) < std::tie(ans->distance,\
-    \ ans->id))\n                    ans = ManhattanNeighbor{got.id, d};\n       \
-    \     }\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n#line\
-    \ 5 \"tests/daily_grid_and_lattice.cpp\"\n\n#line 7 \"tests/daily_grid_and_lattice.cpp\"\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/ManhattanNearest.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/ManhattanNearest.hpp.html\n\
+    #line 8 \"daily/geometry/ManhattanNearest.hpp\"\n#include <optional>\n#line 10\
+    \ \"daily/geometry/ManhattanNearest.hpp\"\n#include <tuple>\n#line 12 \"daily/geometry/ManhattanNearest.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct ManhattanNeighbor { std::size_t id; std::int64_t\
+    \ distance; };\n\n// Coordinates are in [-10^9,10^9]. Ties favor the smallest\
+    \ site index.\ninline std::vector<std::optional<ManhattanNeighbor>> manhattan_nearest(\n\
+    \    std::span<const IntPoint> sites, std::span<const IntPoint> queries) {\n \
+    \   using I = std::int64_t;\n    using Index = std::size_t;\n    const auto none\
+    \ = std::numeric_limits<Index>::max();\n    struct Event {\n        I x, y;\n\
+    \        bool query;\n        Index id;\n    };\n    struct Best { I score = 0;\
+    \ Index id = std::numeric_limits<Index>::max(); };\n    const auto better = [](Best\
+    \ a, Best b) {\n        return b.id == std::numeric_limits<Index>::max() ||\n\
+    \               (a.id != std::numeric_limits<Index>::max() &&\n              \
+    \  (a.score > b.score || (a.score == b.score && a.id < b.id)));\n    };\n    std::vector<std::optional<ManhattanNeighbor>>\
+    \ out(queries.size());\n    if (sites.empty() || queries.empty()) return out;\n\
+    \    for (I sx : {-1, 1}) for (I sy : {-1, 1}) {\n        std::vector<Event> events;\n\
+    \        std::vector<I> ys;\n        for (Index i = 0; i < sites.size(); ++i)\
+    \ {\n            events.push_back({sx * sites[i].x, sy * sites[i].y, false, i});\n\
+    \            ys.push_back(sy * sites[i].y);\n        }\n        for (Index i =\
+    \ 0; i < queries.size(); ++i)\n            events.push_back({sx * queries[i].x,\
+    \ sy * queries[i].y, true, i});\n        std::sort(events.begin(), events.end(),\
+    \ [](const Event& a, const Event& b) {\n            return std::tie(a.x, a.query)\
+    \ < std::tie(b.x, b.query);\n        });\n        std::sort(ys.begin(), ys.end());\n\
+    \        ys.erase(std::unique(ys.begin(), ys.end()), ys.end());\n        std::vector<Best>\
+    \ fw(ys.size() + 1);\n        for (auto e : events) {\n            Index k = std::upper_bound(ys.begin(),\
+    \ ys.end(), e.y) - ys.begin();\n            if (!e.query) {\n                const\
+    \ Best v{e.x + e.y, e.id};\n                for (; k < fw.size(); k += k & (Index(0)\
+    \ - k))\n                    if (better(v, fw[k])) fw[k] = v;\n            } else\
+    \ {\n                Best got;\n                for (; k; k &= k - 1)\n      \
+    \              if (better(fw[k], got)) got = fw[k];\n                if (got.id\
+    \ == none) continue;\n                auto d = e.x + e.y - got.score;\n      \
+    \          auto& ans = out[e.id];\n                if (!ans || std::tie(d, got.id)\
+    \ < std::tie(ans->distance, ans->id))\n                    ans = ManhattanNeighbor{got.id,\
+    \ d};\n            }\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
+    #line 5 \"tests/daily_grid_and_lattice.cpp\"\n\n#line 7 \"tests/daily_grid_and_lattice.cpp\"\
     \n#include <cassert>\n#line 9 \"tests/daily_grid_and_lattice.cpp\"\n#include <cstdlib>\n\
     #line 11 \"tests/daily_grid_and_lattice.cpp\"\n#include <random>\n#line 15 \"\
     tests/daily_grid_and_lattice.cpp\"\n\nusing namespace eez::daily;\nusing I = std::int64_t;\n\
@@ -382,7 +388,7 @@ data:
   isVerificationFile: false
   path: tests/daily_grid_and_lattice.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_grid_and_lattice.cpp

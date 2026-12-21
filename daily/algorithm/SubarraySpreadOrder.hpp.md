@@ -11,38 +11,38 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SubarraySpreadOrder.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// A window's spread is max(window)-min(window), compared as an unsigned\
-    \ integer.\nclass SubarraySpreadOrder {\npublic:\n    using Value = std::int64_t;\n\
-    \    using Count = std::uint64_t;\n    using Spread = std::uint64_t;\n    struct\
-    \ Range {\n        std::size_t left, right;\n        friend bool operator==(const\
-    \ Range&, const Range&) = default;\n    };\n    struct Witness {\n        Spread\
-    \ spread;\n        Range range;\n        friend bool operator==(const Witness&,\
-    \ const Witness&) = default;\n    };\n\nprivate:\n    static constexpr auto unlimited\
-    \ = std::numeric_limits<std::size_t>::max();\n    std::vector<Value> a_;\n   \
-    \ Spread maximum_ = 0;\n\n    struct Queues {\n        std::vector<std::size_t>\
-    \ low,high;\n        explicit Queues(std::size_t n) { low.reserve(n); high.reserve(n);\
-    \ }\n    };\n    static Spread distance(Value low, Value high) { return Spread(high)-Spread(low);\
-    \ }\n    static void check_lengths(std::size_t lo, std::size_t hi) {\n       \
-    \ if (!lo || lo > hi) throw std::invalid_argument(\"subarray spread lengths\"\
-    );\n    }\n    static Count row_count(std::size_t len, std::size_t lo, std::size_t\
-    \ hi) {\n        return len < lo ? 0 : std::min(len,hi)-lo+1;\n    }\n\n    template<class\
-    \ Visit>\n    void scan(Spread bound, Queues& q, Visit visit) const {\n      \
-    \  q.low.clear();\n        q.high.clear();\n        std::size_t lh = 0, hh = 0,\
-    \ r = 0;\n        for (std::size_t l = 0; l < size(); ++l) {\n            while\
-    \ (r < size()) {\n                const auto x = a_[r];\n                if (l\
-    \ < r && distance(std::min(x,a_[q.low[lh]]),\n                               \
-    \       std::max(x,a_[q.high[hh]])) > bound) break;\n                while (lh\
-    \ < q.low.size() && a_[q.low.back()] >= x) q.low.pop_back();\n               \
-    \ while (hh < q.high.size() && a_[q.high.back()] <= x) q.high.pop_back();\n  \
-    \              q.low.push_back(r);\n                q.high.push_back(r);\n   \
-    \             ++r;\n            }\n            if (!visit(l,r)) return;\n    \
-    \        if (q.low[lh] == l) ++lh;\n            if (q.high[hh] == l) ++hh;\n \
-    \       }\n    }\n    Count count(Spread bound, std::size_t lo, std::size_t hi,\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySpreadOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarraySpreadOrder.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SubarraySpreadOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySpreadOrder.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// A window's spread is max(window)-min(window),\
+    \ compared as an unsigned integer.\nclass SubarraySpreadOrder {\npublic:\n   \
+    \ using Value = std::int64_t;\n    using Count = std::uint64_t;\n    using Spread\
+    \ = std::uint64_t;\n    struct Range {\n        std::size_t left, right;\n   \
+    \     friend bool operator==(const Range&, const Range&) = default;\n    };\n\
+    \    struct Witness {\n        Spread spread;\n        Range range;\n        friend\
+    \ bool operator==(const Witness&, const Witness&) = default;\n    };\n\nprivate:\n\
+    \    static constexpr auto unlimited = std::numeric_limits<std::size_t>::max();\n\
+    \    std::vector<Value> a_;\n    Spread maximum_ = 0;\n\n    struct Queues {\n\
+    \        std::vector<std::size_t> low,high;\n        explicit Queues(std::size_t\
+    \ n) { low.reserve(n); high.reserve(n); }\n    };\n    static Spread distance(Value\
+    \ low, Value high) { return Spread(high)-Spread(low); }\n    static void check_lengths(std::size_t\
+    \ lo, std::size_t hi) {\n        if (!lo || lo > hi) throw std::invalid_argument(\"\
+    subarray spread lengths\");\n    }\n    static Count row_count(std::size_t len,\
+    \ std::size_t lo, std::size_t hi) {\n        return len < lo ? 0 : std::min(len,hi)-lo+1;\n\
+    \    }\n\n    template<class Visit>\n    void scan(Spread bound, Queues& q, Visit\
+    \ visit) const {\n        q.low.clear();\n        q.high.clear();\n        std::size_t\
+    \ lh = 0, hh = 0, r = 0;\n        for (std::size_t l = 0; l < size(); ++l) {\n\
+    \            while (r < size()) {\n                const auto x = a_[r];\n   \
+    \             if (l < r && distance(std::min(x,a_[q.low[lh]]),\n             \
+    \                         std::max(x,a_[q.high[hh]])) > bound) break;\n      \
+    \          while (lh < q.low.size() && a_[q.low.back()] >= x) q.low.pop_back();\n\
+    \                while (hh < q.high.size() && a_[q.high.back()] <= x) q.high.pop_back();\n\
+    \                q.low.push_back(r);\n                q.high.push_back(r);\n \
+    \               ++r;\n            }\n            if (!visit(l,r)) return;\n  \
+    \          if (q.low[lh] == l) ++lh;\n            if (q.high[hh] == l) ++hh;\n\
+    \        }\n    }\n    Count count(Spread bound, std::size_t lo, std::size_t hi,\
     \ Queues& q) const {\n        if (bound >= maximum_) return total(lo,hi);\n  \
     \      Count n = 0;\n        scan(bound,q,[&](auto l, auto r) { n += row_count(r-l,lo,hi);\
     \ return true; });\n        return n;\n    }\n    Count total(std::size_t lo,\
@@ -96,10 +96,11 @@ data:
     \   if (k >= n) { k -= n; return true; }\n            ans = Witness{lo,{l,l+min_len+std::size_t(previous[l]+k)}};\n\
     \            return false;\n        });\n        return ans;\n    }\n};\n\n} \
     \ // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// A window's spread is max(window)-min(window),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SubarraySpreadOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SubarraySpreadOrder.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// A window's spread is max(window)-min(window),\
     \ compared as an unsigned integer.\nclass SubarraySpreadOrder {\npublic:\n   \
     \ using Value = std::int64_t;\n    using Count = std::uint64_t;\n    using Spread\
     \ = std::uint64_t;\n    struct Range {\n        std::size_t left, right;\n   \
@@ -184,7 +185,7 @@ data:
   path: daily/algorithm/SubarraySpreadOrder.hpp
   requiredBy:
   - tests/daily_subarray_spread_order.cpp
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SubarraySpreadOrder.hpp

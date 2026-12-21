@@ -11,15 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RangeBitwiseStatistics.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned Width = 64>\n\
-    class RangeBitwiseStatistics {\n    static_assert(1 <= Width && Width <= 64);\n\
-    public:\n    using Word = std::uint64_t;\n    using Count = std::uint32_t;\n \
-    \   static constexpr Word mask = std::numeric_limits<Word>::max()>>(64-Width);\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeBitwiseStatistics.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeBitwiseStatistics.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeBitwiseStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeBitwiseStatistics.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<unsigned Width = 64>\nclass RangeBitwiseStatistics {\n    static_assert(1\
+    \ <= Width && Width <= 64);\npublic:\n    using Word = std::uint64_t;\n    using\
+    \ Count = std::uint32_t;\n    static constexpr Word mask = std::numeric_limits<Word>::max()>>(64-Width);\n\
     \    struct Sum {\n        Word hi = 0,lo = 0;\n        friend bool operator==(Sum,Sum)\
     \ = default;\n        std::string decimal() const {\n            std::array<std::uint32_t,4>\
     \ words{std::uint32_t(lo),std::uint32_t(lo>>32),\n                           \
@@ -109,8 +109,9 @@ data:
     \ std::nullopt;\n        const auto i = select(1,0,base_,l,r,bit,k,value,{});\n\
     \        if (i == n_) return std::nullopt;\n        return i;\n    }\n};\n\n}\
     \  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeBitwiseStatistics.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeBitwiseStatistics.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string>\n#include <vector>\n\nnamespace eez::daily {\n\
     \ntemplate<unsigned Width = 64>\nclass RangeBitwiseStatistics {\n    static_assert(1\
@@ -210,7 +211,7 @@ data:
   path: daily/data-structure/RangeBitwiseStatistics.hpp
   requiredBy:
   - tests/daily_range_bitwise_statistics.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RangeBitwiseStatistics.hpp
@@ -242,7 +243,7 @@ $1\le W\le64$、列長 $N\le 2^{32}-1$。値・更新マスクは幅 $W$ 内と�
 ## 計算量
 
 構築・領域 $O((N+1)W)$、区間更新・全統計の照会 $O(W(1+\log(N+1)))$。空区間の更新は定数時間、全統計の照会は長さ $W$ の個数配列を初期化するため $O(W)$。
-指定した一ビットだけの個数・位置探索は $O(1+\log(N+1))$。
+指定した一ビットだけの個数・位置探索は $O(\log(N+2))$。
 照会は遅延情報を木に書き戻さず、経路に沿って読み取る。
 
 各ビットの変化は「維持・反転・定数 $0$・定数 $1$」の四種類。

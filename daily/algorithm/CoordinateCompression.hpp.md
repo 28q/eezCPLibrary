@@ -11,31 +11,32 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/CoordinateCompression.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<>>\nclass\
-    \ CoordinateCompression {\n    std::vector<T> keys_;\n    Less less_;\npublic:\n\
-    \    explicit CoordinateCompression(std::vector<T> keys, Less less = {})\n   \
-    \     : keys_(std::move(keys)), less_(std::move(less)) {\n        std::sort(keys_.begin(),\
-    \ keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\
-    \ [&](const T& a, const T& b) {\n            return !less_(a,b) && !less_(b,a);\n\
-    \        }), keys_.end());\n    }\n    std::size_t size() const { return keys_.size();\
-    \ }\n    const std::vector<T>& values() const { return keys_; }\n    auto lower(const\
-    \ T& x) const -> std::size_t {\n        return std::lower_bound(keys_.begin(),\
-    \ keys_.end(), x, less_) - keys_.begin();\n    }\n    auto upper(const T& x) const\
-    \ -> std::size_t {\n        return std::upper_bound(keys_.begin(), keys_.end(),\
-    \ x, less_) - keys_.begin();\n    }\n    bool contains(const T& x) const {\n \
-    \       auto i = lower(x);\n        return i < size() && !less_(x, keys_[i]);\n\
-    \    }\n    std::size_t rank(const T& x) const {\n        auto i = lower(x);\n\
-    \        if (i == size() || less_(x, keys_[i])) throw std::out_of_range(\"unregistered\
-    \ coordinate\");\n        return i;\n    }\n    template<class Range>\n    std::vector<std::size_t>\
-    \ encode(const Range& a) const {\n        std::vector<std::size_t> out;\n    \
-    \    for (const auto& x : a) out.push_back(rank(x));\n        return out;\n  \
-    \  }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/CoordinateCompression.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CoordinateCompression.hpp
+  bundledCode: "#line 2 \"daily/algorithm/CoordinateCompression.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/CoordinateCompression.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T, class Less = std::less<>>\nclass CoordinateCompression {\n    std::vector<T>\
+    \ keys_;\n    Less less_;\npublic:\n    explicit CoordinateCompression(std::vector<T>\
+    \ keys, Less less = {})\n        : keys_(std::move(keys)), less_(std::move(less))\
+    \ {\n        std::sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
+    \ keys_.end(), [&](const T& a, const T& b) {\n            return !less_(a,b) &&\
+    \ !less_(b,a);\n        }), keys_.end());\n    }\n    std::size_t size() const\
+    \ { return keys_.size(); }\n    const std::vector<T>& values() const { return\
+    \ keys_; }\n    auto lower(const T& x) const -> std::size_t {\n        return\
+    \ std::lower_bound(keys_.begin(), keys_.end(), x, less_) - keys_.begin();\n  \
+    \  }\n    auto upper(const T& x) const -> std::size_t {\n        return std::upper_bound(keys_.begin(),\
+    \ keys_.end(), x, less_) - keys_.begin();\n    }\n    bool contains(const T& x)\
+    \ const {\n        auto i = lower(x);\n        return i < size() && !less_(x,\
+    \ keys_[i]);\n    }\n    std::size_t rank(const T& x) const {\n        auto i\
+    \ = lower(x);\n        if (i == size() || less_(x, keys_[i])) throw std::out_of_range(\"\
+    unregistered coordinate\");\n        return i;\n    }\n    template<class Range>\n\
+    \    std::vector<std::size_t> encode(const Range& a) const {\n        std::vector<std::size_t>\
+    \ out;\n        for (const auto& x : a) out.push_back(rank(x));\n        return\
+    \ out;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CoordinateCompression.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/CoordinateCompression.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T, class Less = std::less<>>\nclass CoordinateCompression {\n    std::vector<T>\
     \ keys_;\n    Less less_;\npublic:\n    explicit CoordinateCompression(std::vector<T>\
@@ -60,7 +61,7 @@ data:
   path: daily/algorithm/CoordinateCompression.hpp
   requiredBy:
   - tests/daily_sequence.cpp
-  timestamp: '2026-12-18 18:28:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/CoordinateCompression.hpp

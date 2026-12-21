@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/range_parallel_union.hpp
     title: "\u533A\u9593\u306E\u5BFE\u5FDC\u4F4D\u7F6E\u3092\u4E00\u62EC\u7D50\u5408"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_parallel_unionfind
@@ -19,40 +19,39 @@ data:
     - https://judge.yosupo.jp/problem/range_parallel_unionfind
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_parallel_unionfind\"\
-    \n\n#line 2 \"daily/data-structure/range_parallel_union.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <bit>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass RangeParallelUnion\
-    \ {\n    int n_;\n    std::vector<std::vector<int>> parent_;\n\n    static int\
-    \ root(std::vector<int>& p, int x) {\n        while (p[x] >= 0) {\n          \
-    \  const int y = p[x];\n            if (p[y] >= 0) p[x] = p[y];\n            x\
-    \ = y;\n        }\n        return x;\n    }\n\n    template<class Hook>\n    int\
-    \ unite_block(int a, int b, int level, Hook& on_merge) {\n        auto& p = parent_[level];\n\
-    \        int x = root(p, a), y = root(p, b);\n        if (x == y) return 0;\n\
-    \        if (p[x] > p[y]) std::swap(x, y);\n        p[x] += p[y];\n        p[y]\
-    \ = x;\n        if (!level) {\n            on_merge(x, y);\n            return\
-    \ 1;\n        }\n        const int half = 1 << (level - 1);\n        const int\
-    \ left = unite_block(a, b, level - 1, on_merge);\n        return left + unite_block(a\
-    \ + half, b + half, level - 1, on_merge);\n    }\n\npublic:\n    explicit RangeParallelUnion(int\
-    \ n) : n_(n) {\n        if (n < 0) throw std::invalid_argument(\"negative vertex\
-    \ count\");\n        for (int len = 1; len <= n;) {\n            parent_.emplace_back(n\
-    \ - len + 1, -1);\n            if (len > n / 2) break;\n            len *= 2;\n\
-    \        }\n    }\n\n    int leader(int i) {\n        if (i < 0 || i >= n_) throw\
-    \ std::out_of_range(\"vertex index\");\n        return root(parent_[0], i);\n\
-    \    }\n\n    bool same(int a, int b) { return leader(a) == leader(b); }\n   \
-    \ int size(int i) {\n        const int r = leader(i);\n        return -parent_[0][r];\n\
-    \    }\n\n    // Merge a+i with b+i for 0 <= i < len; return the number of new\
-    \ vertex unions.\n    // on_merge(winner, loser) runs after each new vertex union.\
-    \ It must not throw\n    // or call merge on this structure. Old component data\
-    \ can be kept externally.\n    template<class Hook>\n    int merge(int a, int\
-    \ b, int len, Hook&& on_merge) {\n        if (len < 0 || len > n_ || a < 0 ||\
-    \ b < 0 || a > n_ - len || b > n_ - len)\n            throw std::out_of_range(\"\
-    range or length\");\n        if (!len || a == b) return 0;\n        const int\
-    \ level = std::bit_width(static_cast<unsigned>(len)) - 1;\n        const int tail\
-    \ = len - (1 << level);\n        const int first = unite_block(a, b, level, on_merge);\n\
-    \        return first + (tail ? unite_block(a + tail, b + tail, level, on_merge)\
-    \ : 0);\n    }\n\n    int merge(int a, int b, int len) {\n        return merge(a,\
-    \ b, len, [](int, int) {});\n    }\n};\n} // namespace eez::daily\n#line 2 \"\
-    daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n\n#line 2 \"daily/data-structure/range_parallel_union.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/range_parallel_union.hpp.html\n\
+    #include <bit>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\nclass RangeParallelUnion {\n    int n_;\n    std::vector<std::vector<int>>\
+    \ parent_;\n\n    static int root(std::vector<int>& p, int x) {\n        while\
+    \ (p[x] >= 0) {\n            const int y = p[x];\n            if (p[y] >= 0) p[x]\
+    \ = p[y];\n            x = y;\n        }\n        return x;\n    }\n\n    template<class\
+    \ Hook>\n    int unite_block(int a, int b, int level, Hook& on_merge) {\n    \
+    \    auto& p = parent_[level];\n        int x = root(p, a), y = root(p, b);\n\
+    \        if (x == y) return 0;\n        if (p[x] > p[y]) std::swap(x, y);\n  \
+    \      p[x] += p[y];\n        p[y] = x;\n        if (!level) {\n            on_merge(x,\
+    \ y);\n            return 1;\n        }\n        const int half = 1 << (level\
+    \ - 1);\n        const int left = unite_block(a, b, level - 1, on_merge);\n  \
+    \      return left + unite_block(a + half, b + half, level - 1, on_merge);\n \
+    \   }\n\npublic:\n    explicit RangeParallelUnion(int n) : n_(n) {\n        if\
+    \ (n < 0) throw std::invalid_argument(\"negative vertex count\");\n        for\
+    \ (int len = 1; len <= n;) {\n            parent_.emplace_back(n - len + 1, -1);\n\
+    \            if (len > n / 2) break;\n            len *= 2;\n        }\n    }\n\
+    \n    int leader(int i) {\n        if (i < 0 || i >= n_) throw std::out_of_range(\"\
+    vertex index\");\n        return root(parent_[0], i);\n    }\n\n    bool same(int\
+    \ a, int b) { return leader(a) == leader(b); }\n    int size(int i) {\n      \
+    \  const int r = leader(i);\n        return -parent_[0][r];\n    }\n\n    // Merge\
+    \ a+i with b+i for 0 <= i < len; return the number of new vertex unions.\n   \
+    \ // on_merge(winner, loser) runs after each new vertex union. It must not throw\n\
+    \    // or call merge on this structure. Old component data can be kept externally.\n\
+    \    template<class Hook>\n    int merge(int a, int b, int len, Hook&& on_merge)\
+    \ {\n        if (len < 0 || len > n_ || a < 0 || b < 0 || a > n_ - len || b >\
+    \ n_ - len)\n            throw std::out_of_range(\"range or length\");\n     \
+    \   if (!len || a == b) return 0;\n        const int level = std::bit_width(static_cast<unsigned>(len))\
+    \ - 1;\n        const int tail = len - (1 << level);\n        const int first\
+    \ = unite_block(a, b, level, on_merge);\n        return first + (tail ? unite_block(a\
+    \ + tail, b + tail, level, on_merge) : 0);\n    }\n\n    int merge(int a, int\
+    \ b, int len) {\n        return merge(a, b, len, [](int, int) {});\n    }\n};\n\
+    } // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#line 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n\
     #include <cstddef>\n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
     \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -134,8 +133,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 22:34:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-range-parallel-unionfind.test.cpp
 layout: document

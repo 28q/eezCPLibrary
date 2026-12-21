@@ -17,51 +17,54 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass RollbackUnionFind {\n    struct Change { int a, b, size_a, size_b;\
-    \ };\n    std::vector<int> parent_;\n    std::vector<Change> history_;\n    int\
-    \ components_;\n\n    static std::size_t checked(int n) {\n        if (n < 0)\
-    \ throw std::invalid_argument(\"negative rollback DSU size\");\n        return\
-    \ std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int n) : parent_(checked(n),\
-    \ -1), components_(n) {}\n    int leader(int v) const {\n        while (parent_.at(v)\
-    \ >= 0) v = parent_[v];\n        return v;\n    }\n    bool same(int a, int b)\
-    \ const { return leader(a) == leader(b); }\n    int size(int v) const { return\
-    \ -parent_[leader(v)]; }\n    int component_count() const noexcept { return components_;\
-    \ }\n\n    bool merge(int a, int b) {\n        a = leader(a); b = leader(b);\n\
-    \        if (a == b) return false;\n        if (parent_[a] > parent_[b]) std::swap(a,\
-    \ b);\n        history_.push_back({a, b, parent_[a], parent_[b]});\n        parent_[a]\
-    \ += parent_[b];\n        parent_[b] = a;\n        --components_;\n        return\
-    \ true;\n    }\n    std::size_t snapshot() const noexcept { return history_.size();\
-    \ }\n    bool undo() {\n        if (history_.empty()) return false;\n        const\
-    \ auto [a, b, pa, pb] = history_.back();\n        history_.pop_back();\n     \
-    \   parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n        return\
-    \ true;\n    }\n    void rollback(std::size_t token) {\n        if (token > snapshot())\
-    \ throw std::out_of_range(\"rollback DSU depth\");\n        while (snapshot()\
-    \ > token) undo();\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass RollbackUnionFind {\n   \
-    \ struct Change { int a, b, size_a, size_b; };\n    std::vector<int> parent_;\n\
-    \    std::vector<Change> history_;\n    int components_;\n\n    static std::size_t\
-    \ checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"negative\
-    \ rollback DSU size\");\n        return std::size_t(n);\n    }\n\npublic:\n  \
-    \  explicit RollbackUnionFind(int n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n    int leader(int v) const {\n        while (parent_.at(v) >= 0) v = parent_[v];\n\
-    \        return v;\n    }\n    bool same(int a, int b) const { return leader(a)\
-    \ == leader(b); }\n    int size(int v) const { return -parent_[leader(v)]; }\n\
-    \    int component_count() const noexcept { return components_; }\n\n    bool\
-    \ merge(int a, int b) {\n        a = leader(a); b = leader(b);\n        if (a\
-    \ == b) return false;\n        if (parent_[a] > parent_[b]) std::swap(a, b);\n\
-    \        history_.push_back({a, b, parent_[a], parent_[b]});\n        parent_[a]\
-    \ += parent_[b];\n        parent_[b] = a;\n        --components_;\n        return\
-    \ true;\n    }\n    std::size_t snapshot() const noexcept { return history_.size();\
-    \ }\n    bool undo() {\n        if (history_.empty()) return false;\n        const\
-    \ auto [a, b, pa, pb] = history_.back();\n        history_.pop_back();\n     \
-    \   parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n        return\
-    \ true;\n    }\n    void rollback(std::size_t token) {\n        if (token > snapshot())\
-    \ throw std::out_of_range(\"rollback DSU depth\");\n        while (snapshot()\
-    \ > token) undo();\n    }\n};\n\n} // namespace eez::daily\n"
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackUnionFind.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RollbackUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass RollbackUnionFind {\n    struct Change { int\
+    \ a, b, size_a, size_b; };\n    std::vector<int> parent_;\n    std::vector<Change>\
+    \ history_;\n    int components_;\n\n    static std::size_t checked(int n) {\n\
+    \        if (n < 0) throw std::invalid_argument(\"negative rollback DSU size\"\
+    );\n        return std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n    int leader(int v) const\
+    \ {\n        while (parent_.at(v) >= 0) v = parent_[v];\n        return v;\n \
+    \   }\n    bool same(int a, int b) const { return leader(a) == leader(b); }\n\
+    \    int size(int v) const { return -parent_[leader(v)]; }\n    int component_count()\
+    \ const noexcept { return components_; }\n\n    bool merge(int a, int b) {\n \
+    \       a = leader(a); b = leader(b);\n        if (a == b) return false;\n   \
+    \     if (parent_[a] > parent_[b]) std::swap(a, b);\n        history_.push_back({a,\
+    \ b, parent_[a], parent_[b]});\n        parent_[a] += parent_[b];\n        parent_[b]\
+    \ = a;\n        --components_;\n        return true;\n    }\n    std::size_t snapshot()\
+    \ const noexcept { return history_.size(); }\n    bool undo() {\n        if (history_.empty())\
+    \ return false;\n        const auto [a, b, pa, pb] = history_.back();\n      \
+    \  history_.pop_back();\n        parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n\
+    \        return true;\n    }\n    void rollback(std::size_t token) {\n       \
+    \ if (token > snapshot()) throw std::out_of_range(\"rollback DSU depth\");\n \
+    \       while (snapshot() > token) undo();\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackUnionFind.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass RollbackUnionFind {\n    struct Change { int\
+    \ a, b, size_a, size_b; };\n    std::vector<int> parent_;\n    std::vector<Change>\
+    \ history_;\n    int components_;\n\n    static std::size_t checked(int n) {\n\
+    \        if (n < 0) throw std::invalid_argument(\"negative rollback DSU size\"\
+    );\n        return std::size_t(n);\n    }\n\npublic:\n    explicit RollbackUnionFind(int\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n    int leader(int v) const\
+    \ {\n        while (parent_.at(v) >= 0) v = parent_[v];\n        return v;\n \
+    \   }\n    bool same(int a, int b) const { return leader(a) == leader(b); }\n\
+    \    int size(int v) const { return -parent_[leader(v)]; }\n    int component_count()\
+    \ const noexcept { return components_; }\n\n    bool merge(int a, int b) {\n \
+    \       a = leader(a); b = leader(b);\n        if (a == b) return false;\n   \
+    \     if (parent_[a] > parent_[b]) std::swap(a, b);\n        history_.push_back({a,\
+    \ b, parent_[a], parent_[b]});\n        parent_[a] += parent_[b];\n        parent_[b]\
+    \ = a;\n        --components_;\n        return true;\n    }\n    std::size_t snapshot()\
+    \ const noexcept { return history_.size(); }\n    bool undo() {\n        if (history_.empty())\
+    \ return false;\n        const auto [a, b, pa, pb] = history_.back();\n      \
+    \  history_.pop_back();\n        parent_[a] = pa; parent_[b] = pb;\n        ++components_;\n\
+    \        return true;\n    }\n    void rollback(std::size_t token) {\n       \
+    \ if (token > snapshot()) throw std::out_of_range(\"rollback DSU depth\");\n \
+    \       while (snapshot() > token) undo();\n    }\n};\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/data-structure/RollbackUnionFind.hpp
@@ -69,7 +72,7 @@ data:
   - daily/graph/BatchEdgeFailureConnectivity.hpp
   - tests/daily_standard_structures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RollbackUnionFind.hpp

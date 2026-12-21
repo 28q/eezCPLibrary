@@ -99,12 +99,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PlanarProjection.hpp
+  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -118,23 +120,25 @@ data:
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
     }\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include <algorithm>\n#include <complex>\n#include <stdexcept>\n\
-    \nnamespace eez::daily::planar {\n\nusing Point = std::complex<long double>;\n\
-    inline long double dot(Point a, Point b) {\n    return a.real() * b.real() + a.imag()\
-    \ * b.imag();\n}\ninline long double cross(Point a, Point b) {\n    return a.real()\
-    \ * b.imag() - a.imag() * b.real();\n}\ninline Point unit_vector(Point a) {\n\
-    \    auto len = std::abs(a);\n    if (len == 0) throw std::invalid_argument(\"\
-    zero planar direction\");\n    return a / len;\n}\ninline Point project_line(Point\
-    \ p, Point a, Point b) {\n    const auto u = unit_vector(b - a);\n    return a\
-    \ + dot(p - a, u) * u;\n}\ninline Point project_segment(Point p, Point a, Point\
-    \ b) {\n    const auto d = b - a;\n    const auto len = std::abs(d);\n    if (len\
-    \ == 0) return a;\n    const auto u = d / len;\n    const auto t = dot(p - a,\
-    \ u);\n    return t <= 0 ? a : t >= len ? b : a + t * u;\n}\ninline Point reflect_line(Point\
-    \ p, Point a, Point b) {\n    auto foot = project_line(p, a, b);\n    return foot\
-    \ + (foot - p);\n}\ninline long double distance_line(Point p, Point a, Point b)\
-    \ {\n    return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double\
-    \ distance_segment(Point p, Point a, Point b) {\n    return std::abs(p - project_segment(p,\
-    \ a, b));\n}\n\n} // namespace eez::daily::planar\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PlanarProjection.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
+    \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
+    \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
+    \    const auto u = unit_vector(b - a);\n    return a + dot(p - a, u) * u;\n}\n\
+    inline Point project_segment(Point p, Point a, Point b) {\n    const auto d =\
+    \ b - a;\n    const auto len = std::abs(d);\n    if (len == 0) return a;\n   \
+    \ const auto u = d / len;\n    const auto t = dot(p - a, u);\n    return t <=\
+    \ 0 ? a : t >= len ? b : a + t * u;\n}\ninline Point reflect_line(Point p, Point\
+    \ a, Point b) {\n    auto foot = project_line(p, a, b);\n    return foot + (foot\
+    \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
+    \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
+    \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
+    }\n\n} // namespace eez::daily::planar\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/geometry/PlanarProjection.hpp
@@ -165,7 +169,7 @@ data:
   - tests/daily_polygon_mass_properties.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_geometry_checks.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PlanarProjection.hpp

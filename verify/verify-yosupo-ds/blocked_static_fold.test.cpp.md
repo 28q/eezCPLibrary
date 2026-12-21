@@ -16,12 +16,12 @@ data:
     - https://judge.yosupo.jp/problem/static_range_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/blocked_static_fold.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/static_range_sum\"\n#line 2\
-    \ \"daily/data-structure/BlockedStaticFold.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class T,class\
-    \ Op>\nclass BlockedStaticFold {\n    using S=std::size_t;\n    std::vector<T>\
-    \ a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>> table_;\n    [[no_unique_address]]\
-    \ Op op_;\n    S width_;\n\npublic:\n    explicit BlockedStaticFold(std::vector<T>\
+    \ \"daily/data-structure/BlockedStaticFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BlockedStaticFold.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\ntemplate<class T,class Op>\nclass BlockedStaticFold {\n    using S=std::size_t;\n\
+    \    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>> table_;\n\
+    \    [[no_unique_address]] Op op_;\n    S width_;\n\npublic:\n    explicit BlockedStaticFold(std::vector<T>\
     \ a,Op op,S block_size=32)\n        : a_(std::move(a)),pre_(a_),suf_(a_),op_(std::move(op)),width_(block_size)\
     \ {\n        if (!width_) throw std::invalid_argument(\"zero fold block size\"\
     );\n        for (S l=0;l<a_.size();) {\n            const S r=l+std::min(width_,a_.size()-l);\n\
@@ -62,7 +62,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/blocked_static_fold.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:13:22+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/blocked_static_fold.test.cpp

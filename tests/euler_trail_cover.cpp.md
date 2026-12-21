@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/EulerTrailCover.hpp
     title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\
       \u6700\u5C0F\u5206\u89E3"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/EulerTrailCover.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/EulerTrailCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/EulerTrailCover.hpp.html\n\
     #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
     \ EulerGraph { directed, undirected };\n\nstruct EulerTrail {\n    std::vector<int>\
@@ -146,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/euler_trail_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:33:48+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/euler_trail_cover.cpp

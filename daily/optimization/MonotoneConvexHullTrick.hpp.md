@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <deque>\n#include <optional>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\nclass MonotoneConvexHullTrick {\n \
-    \   struct Line { std::int64_t a, b; std::size_t id; };\n    static constexpr\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MonotoneConvexHullTrick.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MonotoneConvexHullTrick.hpp
+  bundledCode: "#line 2 \"daily/optimization/MonotoneConvexHullTrick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MonotoneConvexHullTrick.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <optional>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nclass MonotoneConvexHullTrick\
+    \ {\n    struct Line { std::int64_t a, b; std::size_t id; };\n    static constexpr\
     \ std::int64_t limit = 1'000'000'000;\n    std::deque<Line> hull_;\n    std::size_t\
     \ size_ = 0;\n    std::optional<std::int64_t> last_x_;\n    static bool outside(std::int64_t\
     \ x) { return x < -limit || x > limit; }\n    static std::int64_t eval(Line l,\
@@ -37,8 +39,10 @@ data:
     \       hull_.pop_front();\n        if (hull_.empty()) return std::nullopt;\n\
     \        return Minimum{eval(hull_.front(), x), hull_.front().id};\n    }\n};\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
-    #include <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nclass MonotoneConvexHullTrick\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MonotoneConvexHullTrick.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MonotoneConvexHullTrick.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <optional>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nclass MonotoneConvexHullTrick\
     \ {\n    struct Line { std::int64_t a, b; std::size_t id; };\n    static constexpr\
     \ std::int64_t limit = 1'000'000'000;\n    std::deque<Line> hull_;\n    std::size_t\
     \ size_ = 0;\n    std::optional<std::int64_t> last_x_;\n    static bool outside(std::int64_t\
@@ -67,7 +71,7 @@ data:
   path: daily/optimization/MonotoneConvexHullTrick.hpp
   requiredBy:
   - tests/daily_dp_optimization.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MonotoneConvexHullTrick.hpp

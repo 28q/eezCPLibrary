@@ -10,17 +10,20 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/BinaryExtensionField.hpp\"\n#include <array>\n\
-    #include <bit>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n\n// Polynomial-basis GF(2^degree); the leading monomial\
-    \ of the modulus is implicit.\nclass BinaryExtensionField {\npublic:\n    using\
-    \ Word=std::uint64_t;\nprivate:\n    unsigned degree_;\n    Word lower_,mask_,top_;\n\
-    \    std::array<Word,64> artin_basis_{},artin_witness_{};\n\n    static Word rem(Word\
-    \ a,Word b) {\n        const auto db=std::bit_width(b);\n        for(auto da=std::bit_width(a);da>=db;da=std::bit_width(a))\n\
-    \            a^=b<<(da-db);\n        return a;\n    }\n    static Word gcd(Word\
-    \ a,Word b) {\n        while(b) { const auto r=rem(a,b);a=b;b=r; }\n        return\
-    \ a;\n    }\n\n    Word modulus_remainder(Word b) const {\n        if(b==1) return\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BinaryExtensionField.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BinaryExtensionField.hpp
+  bundledCode: "#line 2 \"daily/math/BinaryExtensionField.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BinaryExtensionField.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstdint>\n#include <optional>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Polynomial-basis GF(2^degree); the\
+    \ leading monomial of the modulus is implicit.\nclass BinaryExtensionField {\n\
+    public:\n    using Word=std::uint64_t;\nprivate:\n    unsigned degree_;\n    Word\
+    \ lower_,mask_,top_;\n    std::array<Word,64> artin_basis_{},artin_witness_{};\n\
+    \n    static Word rem(Word a,Word b) {\n        const auto db=std::bit_width(b);\n\
+    \        for(auto da=std::bit_width(a);da>=db;da=std::bit_width(a))\n        \
+    \    a^=b<<(da-db);\n        return a;\n    }\n    static Word gcd(Word a,Word\
+    \ b) {\n        while(b) { const auto r=rem(a,b);a=b;b=r; }\n        return a;\n\
+    \    }\n\n    Word modulus_remainder(Word b) const {\n        if(b==1) return\
     \ 0;\n        const auto lead=Word{1}<<(std::bit_width(b)-1);\n        Word x=1;\n\
     \        for(unsigned i=0;i<degree_;++i) {\n            x<<=1;\n            if(x&lead)\
     \ x^=b;\n        }\n        return x^rem(lower_,b);\n    }\n\n    Word times(Word\
@@ -58,11 +61,13 @@ data:
     \   if(!artin_basis_[j]) return std::nullopt;\n            a^=artin_basis_[j];\n\
     \            x^=artin_witness_[j];\n        }\n        return x;\n    }\n};\n\
     }  // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cstdint>\n#include\
-    \ <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Polynomial-basis\
-    \ GF(2^degree); the leading monomial of the modulus is implicit.\nclass BinaryExtensionField\
-    \ {\npublic:\n    using Word=std::uint64_t;\nprivate:\n    unsigned degree_;\n\
-    \    Word lower_,mask_,top_;\n    std::array<Word,64> artin_basis_{},artin_witness_{};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BinaryExtensionField.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BinaryExtensionField.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstdint>\n#include <optional>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Polynomial-basis GF(2^degree); the\
+    \ leading monomial of the modulus is implicit.\nclass BinaryExtensionField {\n\
+    public:\n    using Word=std::uint64_t;\nprivate:\n    unsigned degree_;\n    Word\
+    \ lower_,mask_,top_;\n    std::array<Word,64> artin_basis_{},artin_witness_{};\n\
     \n    static Word rem(Word a,Word b) {\n        const auto db=std::bit_width(b);\n\
     \        for(auto da=std::bit_width(a);da>=db;da=std::bit_width(a))\n        \
     \    a^=b<<(da-db);\n        return a;\n    }\n    static Word gcd(Word a,Word\
@@ -110,7 +115,7 @@ data:
   path: daily/math/BinaryExtensionField.hpp
   requiredBy:
   - tests/daily_dyadic_field_and_cover.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/BinaryExtensionField.hpp

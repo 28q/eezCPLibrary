@@ -14,11 +14,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n#include\
-    \ <optional>\n#include <span>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    enum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedMatroidGreedy.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedMatroidGreedy.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedMatroidGreedy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
     \ {\n    std::size_t element;\n    std::size_t prefix_rank;\n    bool accepted;\n\
     };\nstruct MatroidGreedyResult {\n    std::vector<std::size_t> selected;\n   \
     \ std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n};\n\
@@ -36,14 +38,16 @@ data:
     \        if (trace) result.trace.push_back({i,result.selected.size(),accepted});\n\
     \    }\n    result.attained_requested_rank=!target_rank || result.selected.size()==*target_rank;\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nenum class MatroidGreedyMode { positive_only, basis\
-    \ };\nstruct MatroidGreedyStep {\n    std::size_t element;\n    std::size_t prefix_rank;\n\
-    \    bool accepted;\n};\nstruct MatroidGreedyResult {\n    std::vector<std::size_t>\
-    \ selected;\n    std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n\
-    };\n\n// try_add(i) must add i to its internal independent set iff the addition\
-    \ is\n// feasible; on rejection its independent set must remain unchanged.\ntemplate<class\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedMatroidGreedy.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedMatroidGreedy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
+    \ {\n    std::size_t element;\n    std::size_t prefix_rank;\n    bool accepted;\n\
+    };\nstruct MatroidGreedyResult {\n    std::vector<std::size_t> selected;\n   \
+    \ std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n};\n\
+    \n// try_add(i) must add i to its internal independent set iff the addition is\n\
+    // feasible; on rejection its independent set must remain unchanged.\ntemplate<class\
     \ Oracle>\nMatroidGreedyResult weighted_matroid_greedy(\n    std::span<const std::int64_t>\
     \ weights,Oracle&& try_add,\n    MatroidGreedyMode mode=MatroidGreedyMode::positive_only,\n\
     \    std::optional<std::size_t> target_rank=std::nullopt,bool trace=false) {\n\
@@ -62,7 +66,7 @@ data:
   requiredBy:
   - daily/optimization/WeightedParallelUnitJobs.hpp
   - tests/daily_ranked_schedules_and_matroids.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedMatroidGreedy.hpp

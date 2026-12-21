@@ -10,19 +10,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/DividedPowerSeries.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nnamespace divided_power_detail {\ntemplate<class T,class\
-    \ Step>\nstd::vector<T> rows(std::size_t n,const T& zero,const T& one,Step step)\
-    \ {\n    std::vector<T> b(n,zero),choose(n,zero);\n    if(n)choose[0]=one;\n \
-    \   for(std::size_t i=0;i<n;++i){\n        step(i,choose,b);\n        if(i+1<n)for(std::size_t\
-    \ j=i+1;j>0;--j)choose[j]=choose[j]+choose[j-1];\n    }\n    return b;\n}\n}\n\
-    \n// Coefficients refer to the divided-power basis x^[n], not the ordinary x^n.\n\
-    template<class T>\nstd::vector<T> divided_power_product(std::span<const T> a,std::span<const\
-    \ T> b,\n    std::size_t n,const T& zero,const T& one) {\n    return divided_power_detail::rows<T>(n,zero,one,[&](auto\
-    \ i,const auto& c,auto& out){\n        const auto lo=i>=b.size()?i-b.size()+1:0;\n\
-    \        const auto hi=std::min(a.size(),i+1);\n        for(auto j=lo;j<hi;++j)out[i]=out[i]+c[j]*a[j]*b[i-j];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/DividedPowerSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/DividedPowerSeries.hpp
+  bundledCode: "#line 2 \"daily/fps/DividedPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/DividedPowerSeries.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nnamespace divided_power_detail\
+    \ {\ntemplate<class T,class Step>\nstd::vector<T> rows(std::size_t n,const T&\
+    \ zero,const T& one,Step step) {\n    std::vector<T> b(n,zero),choose(n,zero);\n\
+    \    if(n)choose[0]=one;\n    for(std::size_t i=0;i<n;++i){\n        step(i,choose,b);\n\
+    \        if(i+1<n)for(std::size_t j=i+1;j>0;--j)choose[j]=choose[j]+choose[j-1];\n\
+    \    }\n    return b;\n}\n}\n\n// Coefficients refer to the divided-power basis\
+    \ x^[n], not the ordinary x^n.\ntemplate<class T>\nstd::vector<T> divided_power_product(std::span<const\
+    \ T> a,std::span<const T> b,\n    std::size_t n,const T& zero,const T& one) {\n\
+    \    return divided_power_detail::rows<T>(n,zero,one,[&](auto i,const auto& c,auto&\
+    \ out){\n        const auto lo=i>=b.size()?i-b.size()+1:0;\n        const auto\
+    \ hi=std::min(a.size(),i+1);\n        for(auto j=lo;j<hi;++j)out[i]=out[i]+c[j]*a[j]*b[i-j];\n\
     \    });\n}\n\ntemplate<class T,class Inverse>\nstd::vector<T> divided_power_inverse(std::span<const\
     \ T> a,std::size_t n,\n    const T& zero,const T& one,Inverse inv) {\n    if(!n)return\
     \ {};\n    if(a.empty())throw std::invalid_argument(\"divided-power inverse needs\
@@ -37,10 +40,12 @@ data:
     \ auto& c,auto&){\n        for(std::size_t j=0;a.size()>1&&j<std::min(a.size()-1,i+1);++j)\n\
     \            ans[i+1]=ans[i+1]+c[j]*a[j+1]*ans[i-j];\n    });\n    return ans;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace\
-    \ divided_power_detail {\ntemplate<class T,class Step>\nstd::vector<T> rows(std::size_t\
-    \ n,const T& zero,const T& one,Step step) {\n    std::vector<T> b(n,zero),choose(n,zero);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/DividedPowerSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/DividedPowerSeries.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nnamespace divided_power_detail\
+    \ {\ntemplate<class T,class Step>\nstd::vector<T> rows(std::size_t n,const T&\
+    \ zero,const T& one,Step step) {\n    std::vector<T> b(n,zero),choose(n,zero);\n\
     \    if(n)choose[0]=one;\n    for(std::size_t i=0;i<n;++i){\n        step(i,choose,b);\n\
     \        if(i+1<n)for(std::size_t j=i+1;j>0;--j)choose[j]=choose[j]+choose[j-1];\n\
     \    }\n    return b;\n}\n}\n\n// Coefficients refer to the divided-power basis\
@@ -68,7 +73,7 @@ data:
   path: daily/fps/DividedPowerSeries.hpp
   requiredBy:
   - tests/daily_exact_structure.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/DividedPowerSeries.hpp

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -24,11 +24,11 @@ data:
     path: daily/string/StringSetLCP.hpp
     title: "\u6587\u5B57\u5217\u96C6\u5408\u306E\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u3068\u63A5\u982D\u8F9E\u30B0\u30EB\u30FC\u30D7"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/WildcardMatching.hpp
     title: "\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u4ED8\u304D\u306E\u5B8C\u5168\
       \u4E00\u81F4"
@@ -39,7 +39,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
     #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
@@ -93,10 +93,10 @@ data:
     \ += sum[u];\n        }\n        std::vector<Size> out;\n        out.reserve(terminals_.size());\n\
     \        for (int u : terminals_) out.push_back(sum[u]);\n        return out;\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/HammingMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 8 \"daily/string/SuffixIndex.hpp\"\n\
-    #include <cstdint>\n#line 10 \"daily/string/SuffixIndex.hpp\"\n#include <numeric>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/HammingMatching.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#line 8 \"daily/string/SuffixIndex.hpp\"\
+    \n#include <cstdint>\n#line 10 \"daily/string/SuffixIndex.hpp\"\n#include <numeric>\n\
     #include <span>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace eez::daily\
     \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
     \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
@@ -202,11 +202,11 @@ data:
     \ index(joined);\n    std::vector<int> out;\n    for (auto i = 0; i <= static_cast<int>(n\
     \ - m); ++i)\n        if (index.distance_at_most(i, static_cast<int>(n), static_cast<int>(m),\
     \ limit)) out.push_back(i);\n    return out;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/LexicographicSubsequence.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// Owning O(1) static\
-    \ arg-extremum with stable ties.\n\n#line 7 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <functional>\n#line 12 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <type_traits>\n#line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    #line 2 \"daily/string/LexicographicSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicSubsequence.hpp.html\n\
+    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#line 8 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <functional>\n#line 13 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <type_traits>\n#line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nenum class ExtremumTie { earliest, latest };\n\n\
     template<class T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
     class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
@@ -272,7 +272,7 @@ data:
     \        for (; k > 0; --k) {\n            const int pos = *extrema_.arg_extremum(l,\
     \ r - k + 1);\n            out.push_back(pos);\n            l = pos + 1;\n   \
     \     }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 2\
-    \ \"daily/string/StringSetLCP.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/string/StringSetLCP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StringSetLCP.hpp.html\n\
     #line 12 \"daily/string/StringSetLCP.hpp\"\n\nnamespace eez::daily {\n\n// LCP\
     \ between words in an immutable indexed collection (not suffixes of one word).\n\
     class StringSetLCP {\n    std::vector<int> order_, rank_;\n    std::vector<std::size_t>\
@@ -312,15 +312,16 @@ data:
     \ / 2 + 1;\n            if (lcp(id, order_[mid]) >= length) lo = mid;\n      \
     \      else hi = mid - 1;\n        }\n        return {left, lo + 1};\n    }\n\
     };\n\n} // namespace eez::daily\n#line 2 \"daily/string/WildcardMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 11 \"daily/convolution/ntt998.hpp\"\
-    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
-    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
-    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
-    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
-    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
-    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
-    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
+    using u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -667,7 +668,7 @@ data:
   isVerificationFile: false
   path: tests/daily_string_matching.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_string_matching.cpp

@@ -13,7 +13,8 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/real_root_isolation.cpp\"\n#include <iostream>\n\
     #include <boost/multiprecision/cpp_int.hpp>\n#line 2 \"daily/math/RealRootIsolation.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/RealRootIsolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
     \ Int>\nclass RealRootIsolation {\npublic:\n    struct Rational { Int numerator,denominator;\
     \ };\n    // An exact singleton or a half-open interval (left,right].\n    struct\
@@ -126,7 +127,7 @@ data:
   isVerificationFile: false
   path: verify/custom/real_root_isolation.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:30:40+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/real_root_isolation.cpp

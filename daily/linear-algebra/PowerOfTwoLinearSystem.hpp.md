@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\nstruct PowerOfTwoSolution {\n    struct Axis {\n     \
-    \   std::vector<std::uint64_t> direction;\n        unsigned order_log2;\n    };\n\
-    \    std::vector<std::uint64_t> particular;\n    std::vector<Axis> kernel;\n};\n\
-    \n// Solve A*x == b (mod 2^bits). Each axis coefficient is in [0,2^order_log2).\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/PowerOfTwoLinearSystem.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PowerOfTwoLinearSystem.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/PowerOfTwoLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PowerOfTwoLinearSystem.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct PowerOfTwoSolution {\n    struct Axis {\n   \
+    \     std::vector<std::uint64_t> direction;\n        unsigned order_log2;\n  \
+    \  };\n    std::vector<std::uint64_t> particular;\n    std::vector<Axis> kernel;\n\
+    };\n\n// Solve A*x == b (mod 2^bits). Each axis coefficient is in [0,2^order_log2).\n\
     inline std::optional<PowerOfTwoSolution> power_of_two_linear_solve(\n    unsigned\
     \ bits,std::size_t cols,std::vector<std::vector<std::uint64_t>> a,\n    std::vector<std::uint64_t>\
     \ b) {\n    using U=std::uint64_t;\n    if(bits>64 || a.size()!=b.size()) throw\
@@ -52,12 +54,14 @@ data:
     \      result.kernel.push_back({std::move(v[j]),s});\n        }\n    }\n    for(auto\
     \ j=r;j<cols;++j) result.kernel.push_back({std::move(v[j]),bits});\n    return\
     \ result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct PowerOfTwoSolution {\n   \
-    \ struct Axis {\n        std::vector<std::uint64_t> direction;\n        unsigned\
-    \ order_log2;\n    };\n    std::vector<std::uint64_t> particular;\n    std::vector<Axis>\
-    \ kernel;\n};\n\n// Solve A*x == b (mod 2^bits). Each axis coefficient is in [0,2^order_log2).\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PowerOfTwoLinearSystem.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PowerOfTwoLinearSystem.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct PowerOfTwoSolution {\n    struct Axis {\n   \
+    \     std::vector<std::uint64_t> direction;\n        unsigned order_log2;\n  \
+    \  };\n    std::vector<std::uint64_t> particular;\n    std::vector<Axis> kernel;\n\
+    };\n\n// Solve A*x == b (mod 2^bits). Each axis coefficient is in [0,2^order_log2).\n\
     inline std::optional<PowerOfTwoSolution> power_of_two_linear_solve(\n    unsigned\
     \ bits,std::size_t cols,std::vector<std::vector<std::uint64_t>> a,\n    std::vector<std::uint64_t>\
     \ b) {\n    using U=std::uint64_t;\n    if(bits>64 || a.size()!=b.size()) throw\
@@ -97,7 +101,7 @@ data:
   path: daily/linear-algebra/PowerOfTwoLinearSystem.hpp
   requiredBy:
   - tests/daily_exact_walk_and_ring.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/PowerOfTwoLinearSystem.hpp

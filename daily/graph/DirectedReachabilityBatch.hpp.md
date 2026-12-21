@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:
@@ -13,27 +13,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DirectedReachabilityBatch.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedReachabilityBatch.hpp
+  bundledCode: "#line 2 \"daily/graph/DirectedReachabilityBatch.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedReachabilityBatch.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -41,9 +43,9 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedReachabilityBatch.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedReachabilityBatch.hpp\"\
     \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #line 11 \"daily/graph/DirectedReachabilityBatch.hpp\"\n\nnamespace eez::daily\
+    #line 12 \"daily/graph/DirectedReachabilityBatch.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Answers many directed reachability queries with only linear working\
     \ space.\ninline std::vector<bool> directed_reachability_batch(\n    const std::vector<std::vector<int>>&\
     \ graph,std::span<const std::pair<int,int>> query) {\n    using Id=std::size_t;\n\
@@ -72,26 +74,27 @@ data:
     \      for (int v=n;v-->0;) for (int w:scc.dag[v]) mask[v]|=mask[w];\n       \
     \ }\n        for (Id i=0;i<size;++i)\n            for (auto [v,q]:by[keys[start+i]])\
     \ ans[q]=bool((mask[v]>>i)&1);\n    }\n    return ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"StronglyConnectedComponents.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Answers many directed reachability queries with only linear working space.\n\
-    inline std::vector<bool> directed_reachability_batch(\n    const std::vector<std::vector<int>>&\
-    \ graph,std::span<const std::pair<int,int>> query) {\n    using Id=std::size_t;\n\
-    \    if (graph.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n    \
-    \    throw std::length_error(\"too many reachability vertices\");\n    const auto\
-    \ check=[&](int v) {\n        if (v<0 || static_cast<Id>(v)>=graph.size()) throw\
-    \ std::out_of_range(\"reachability vertex\");\n    };\n    for (const auto& adj:graph)\
-    \ for (int w:adj) check(w);\n    for (auto [a,b]:query) { check(a); check(b);\
-    \ }\n    std::vector<bool> ans(query.size());\n    if (query.empty()) return ans;\n\
-    \    const auto scc=strongly_connected_components(graph);\n    const int n=static_cast<int>(scc.dag.size());\n\
-    \    std::vector<bool> is_source(n),is_target(n);\n    int sources=0,targets=0;\n\
-    \    for (Id i=0;i<query.size();++i) {\n        const auto [a,b]=query[i];\n \
-    \       const int u=scc.id[a],v=scc.id[b];\n        if (u==v) { ans[i]=true; continue;\
-    \ }\n        // The condensation has increasing topological component IDs.\n \
-    \       if (u>v) continue;\n        if (!is_source[u]) { is_source[u]=true; ++sources;\
-    \ }\n        if (!is_target[v]) { is_target[v]=true; ++targets; }\n    }\n   \
-    \ const bool forward=sources<=targets;\n    std::vector<std::vector<std::pair<int,Id>>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedReachabilityBatch.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DirectedReachabilityBatch.hpp.html\n\
+    #include \"StronglyConnectedComponents.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Answers\
+    \ many directed reachability queries with only linear working space.\ninline std::vector<bool>\
+    \ directed_reachability_batch(\n    const std::vector<std::vector<int>>& graph,std::span<const\
+    \ std::pair<int,int>> query) {\n    using Id=std::size_t;\n    if (graph.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
+    \        throw std::length_error(\"too many reachability vertices\");\n    const\
+    \ auto check=[&](int v) {\n        if (v<0 || static_cast<Id>(v)>=graph.size())\
+    \ throw std::out_of_range(\"reachability vertex\");\n    };\n    for (const auto&\
+    \ adj:graph) for (int w:adj) check(w);\n    for (auto [a,b]:query) { check(a);\
+    \ check(b); }\n    std::vector<bool> ans(query.size());\n    if (query.empty())\
+    \ return ans;\n    const auto scc=strongly_connected_components(graph);\n    const\
+    \ int n=static_cast<int>(scc.dag.size());\n    std::vector<bool> is_source(n),is_target(n);\n\
+    \    int sources=0,targets=0;\n    for (Id i=0;i<query.size();++i) {\n       \
+    \ const auto [a,b]=query[i];\n        const int u=scc.id[a],v=scc.id[b];\n   \
+    \     if (u==v) { ans[i]=true; continue; }\n        // The condensation has increasing\
+    \ topological component IDs.\n        if (u>v) continue;\n        if (!is_source[u])\
+    \ { is_source[u]=true; ++sources; }\n        if (!is_target[v]) { is_target[v]=true;\
+    \ ++targets; }\n    }\n    const bool forward=sources<=targets;\n    std::vector<std::vector<std::pair<int,Id>>>\
     \ by(n);\n    for (Id i=0;i<query.size();++i) {\n        const int u=scc.id[query[i].first],v=scc.id[query[i].second];\n\
     \        if (u<v) by[forward ? u : v].emplace_back(forward ? v : u,i);\n    }\n\
     \    std::vector<int> keys;\n    for (int v=0;v<n;++v) if (!by[v].empty()) keys.push_back(v);\n\
@@ -109,7 +112,7 @@ data:
   path: daily/graph/DirectedReachabilityBatch.hpp
   requiredBy:
   - tests/daily_graph_batch_and_dynamic.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DirectedReachabilityBatch.hpp

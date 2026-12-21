@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -21,9 +21,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/DAGReachability.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGReachability.hpp
+  bundledCode: "#line 2 \"daily/graph/DAGReachability.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -75,7 +76,8 @@ data:
     \        for (Word w:reach_[u]) count+=std::popcount(w);\n        return count;\n\
     \    }\n    const std::vector<std::pair<int,int>>& reduction_edges() const { return\
     \ reduction_; }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGReachability.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html\n#include\
     \ \"TopologicalSort.hpp\"\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass DAGReachability {\n    using\
@@ -111,7 +113,7 @@ data:
   - daily/graph/PosetChainDecomposition.hpp
   - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DAGReachability.hpp

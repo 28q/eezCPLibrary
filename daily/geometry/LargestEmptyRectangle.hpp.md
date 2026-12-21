@@ -10,18 +10,20 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/LargestEmptyRectangle.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <iterator>\n#include <limits>\n\
-    #include <set>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct EmptyRectanglePoint\
-    \ { std::int64_t x,y; };\nstruct EmptyRectangleBox { std::int64_t xl,xr,yl,yr;\
-    \ };\nstruct LargestEmptyRectangle { EmptyRectangleBox box; std::uint64_t area;\
-    \ };\n\ninline LargestEmptyRectangle largest_empty_rectangle(\n    EmptyRectangleBox\
-    \ box,std::span<const EmptyRectanglePoint> points) {\n    using I=std::int64_t;\n\
-    \    using U=std::uint64_t;\n    auto gap=[](I hi,I lo){return U(hi)-U(lo);};\n\
-    \    if (box.xl>box.xr || box.yl>box.yr) throw std::invalid_argument(\"inverted\
-    \ empty-rectangle box\");\n    const auto width=gap(box.xr,box.xl),height=gap(box.yr,box.yl);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/LargestEmptyRectangle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LargestEmptyRectangle.hpp
+  bundledCode: "#line 2 \"daily/geometry/LargestEmptyRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/LargestEmptyRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <limits>\n#include <set>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    struct EmptyRectanglePoint { std::int64_t x,y; };\nstruct EmptyRectangleBox {\
+    \ std::int64_t xl,xr,yl,yr; };\nstruct LargestEmptyRectangle { EmptyRectangleBox\
+    \ box; std::uint64_t area; };\n\ninline LargestEmptyRectangle largest_empty_rectangle(\n\
+    \    EmptyRectangleBox box,std::span<const EmptyRectanglePoint> points) {\n  \
+    \  using I=std::int64_t;\n    using U=std::uint64_t;\n    auto gap=[](I hi,I lo){return\
+    \ U(hi)-U(lo);};\n    if (box.xl>box.xr || box.yl>box.yr) throw std::invalid_argument(\"\
+    inverted empty-rectangle box\");\n    const auto width=gap(box.xr,box.xl),height=gap(box.yr,box.yl);\n\
     \    if (height && width>std::numeric_limits<U>::max()/height)\n        throw\
     \ std::overflow_error(\"empty-rectangle bounding area exceeds uint64\");\n   \
     \ std::vector<EmptyRectanglePoint> interior;\n    std::vector<I> xs{box.xl,box.xr},ys{box.yl,box.yr};\n\
@@ -49,11 +51,13 @@ data:
     \ best={{xs[i],xs[j],low,high},area};\n        }\n    }\n    if (transpose) {\n\
     \        std::swap(best.box.xl,best.box.yl);\n        std::swap(best.box.xr,best.box.yr);\n\
     \    }\n    return best;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <iterator>\n#include <limits>\n#include <set>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct EmptyRectanglePoint { std::int64_t x,y; };\nstruct EmptyRectangleBox\
-    \ { std::int64_t xl,xr,yl,yr; };\nstruct LargestEmptyRectangle { EmptyRectangleBox\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/LargestEmptyRectangle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/LargestEmptyRectangle.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <limits>\n#include <set>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    struct EmptyRectanglePoint { std::int64_t x,y; };\nstruct EmptyRectangleBox {\
+    \ std::int64_t xl,xr,yl,yr; };\nstruct LargestEmptyRectangle { EmptyRectangleBox\
     \ box; std::uint64_t area; };\n\ninline LargestEmptyRectangle largest_empty_rectangle(\n\
     \    EmptyRectangleBox box,std::span<const EmptyRectanglePoint> points) {\n  \
     \  using I=std::int64_t;\n    using U=std::uint64_t;\n    auto gap=[](I hi,I lo){return\
@@ -91,7 +95,7 @@ data:
   path: daily/geometry/LargestEmptyRectangle.hpp
   requiredBy:
   - tests/daily_largest_empty_rectangle.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/LargestEmptyRectangle.hpp
@@ -124,7 +128,7 @@ int main() {
 
 入力点数を $N$、枠の厳密な内部にある点数を $I$（重複も数える）とする。
 $U$ は、内部点の座標と枠の両端からなる異なる座標数を各軸で数えたときの小さい方。
-$I=0$ なら、全入力点の検査だけで枠そのものを返す（時間 $O(1+N)$、追加領域 $O(1)$）。
+$I=0$ なら、全入力点の検査だけで枠そのものを返す（時間 $O(N)$、追加領域 $O(1)$。空入力は定数）。
 $I>0$ のときは時間 $O(N+UI\log(I+1))$、追加領域 $O(I)$。
 
 最適な長方形の辺は、枠またはいずれかの点に接するまで広げられる。一方の軸で左右の辺を走査し、その間にある点の他方の座標を管理して最大の空き区間を求める。

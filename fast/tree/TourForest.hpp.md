@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/DynamicComponents.hpp
     title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
   - icon: ':warning:'
@@ -12,19 +12,20 @@ data:
     path: tests/tour_forest.cpp
     title: tests/tour_forest.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/tree/TourForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/tree/TourForest.hpp
+  bundledCode: "#line 2 \"fast/tree/TourForest.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
     #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\n// Cyclic Euler tours with one value token per vertex\
@@ -101,7 +102,8 @@ data:
     \    }\n    bool apply_side(int v,int p,const F& f) {\n        int x = expose(v,p);\n\
     \        if (!x) return false;\n        cover(a_[x].child[0],f);\n        pull(x);\n\
     \        return true;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/tree/TourForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n#include\
     \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::fast {\n\n// Cyclic Euler tours with one value token per vertex\
@@ -185,8 +187,8 @@ data:
   - fast/graph/DynamicComponents.hpp
   - tests/dynamic_components.cpp
   - tests/tour_forest.cpp
-  timestamp: '2026-12-16 01:07:17+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-online-components.test.cpp
   - verify/verify-yosupo-tree/yosupo-dynamic-tree-subtree-add-subtree-sum.test.cpp

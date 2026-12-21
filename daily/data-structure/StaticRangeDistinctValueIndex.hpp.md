@@ -14,10 +14,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeDistinctValueIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticRangeDistinctValueIndex.hpp
   bundledCode: "#line 2 \"daily/data-structure/StaticRangeDistinctValueIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/StaticBitVector.hpp\"\
-    \n#include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeDistinctValueIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
     #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
     \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
     \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
@@ -139,14 +141,15 @@ data:
     \ { k -= left; node = p.right; q = b; lo = m; offset += p.split.zeros; }\n   \
     \     }\n        return Hit{keys_[lo],order_[offset+q.first]};\n    }\n};\n\n\
     }  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"StaticBitVector.hpp\"\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass StaticRangeDistinctValueIndex {\npublic:\n    using Key = std::int64_t;\n\
-    \    struct Hit {\n        Key value;\n        std::size_t first;\n        friend\
-    \ bool operator==(const Hit&,const Hit&) = default;\n    };\n\nprivate:\n    using\
-    \ I = std::uint32_t;\n    using Range = std::pair<std::size_t,std::size_t>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticRangeDistinctValueIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeDistinctValueIndex.hpp.html\n\
+    #include \"StaticBitVector.hpp\"\n#include <algorithm>\n#include <bit>\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nclass StaticRangeDistinctValueIndex {\npublic:\n    using Key\
+    \ = std::int64_t;\n    struct Hit {\n        Key value;\n        std::size_t first;\n\
+    \        friend bool operator==(const Hit&,const Hit&) = default;\n    };\n\n\
+    private:\n    using I = std::uint32_t;\n    using Range = std::pair<std::size_t,std::size_t>;\n\
     \    struct Record { I code,previous,original; };\n    struct Level { StaticBitVector\
     \ bits; std::size_t zeros; };\n    struct Predecessors {\n        std::vector<I>\
     \ values;\n        std::vector<Level> levels;\n        bool direct;\n\n      \
@@ -242,7 +245,7 @@ data:
   path: daily/data-structure/StaticRangeDistinctValueIndex.hpp
   requiredBy:
   - tests/daily_static_range_distinct_value_index.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/StaticRangeDistinctValueIndex.hpp

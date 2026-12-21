@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -17,29 +17,33 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PolygonVisibilityPath.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonVisibilityPath.hpp
+  bundledCode: "#line 2 \"daily/geometry/PolygonVisibilityPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonVisibilityPath.hpp.html\n\
+    #line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 5 \"daily/geometry/SimplePolygon.hpp\"\
+    #line 4 \"daily/geometry/SimplePolygon.hpp\"\n#include <cstddef>\n#line 6 \"daily/geometry/SimplePolygon.hpp\"\
     \n#include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     \nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
     \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
@@ -55,9 +59,9 @@ data:
     \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
     \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
     \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 4 \"daily/geometry/PolygonVisibilityPath.hpp\"\
-    \n#include <cmath>\n#line 7 \"daily/geometry/PolygonVisibilityPath.hpp\"\n#include\
-    \ <optional>\n#line 10 \"daily/geometry/PolygonVisibilityPath.hpp\"\n#include\
+    }\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/PolygonVisibilityPath.hpp\"\
+    \n#include <cmath>\n#line 8 \"daily/geometry/PolygonVisibilityPath.hpp\"\n#include\
+    \ <optional>\n#line 11 \"daily/geometry/PolygonVisibilityPath.hpp\"\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\nstruct PolygonVisibilityPath {\n    long\
     \ double length;\n    std::vector<IntPoint> points;\n};\n\n// Closed simple polygon,\
     \ including travel along its boundary.\ninline std::optional<PolygonVisibilityPath>\
@@ -93,19 +97,20 @@ data:
     \ out{d[dst],{}};\n    for(auto v=dst;v!=total;v=prev[v])out.points.push_back(p[v]);\n\
     \    std::reverse(out.points.begin(),out.points.end());\n    return out;\n}\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SimplePolygon.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    struct PolygonVisibilityPath {\n    long double length;\n    std::vector<IntPoint>\
-    \ points;\n};\n\n// Closed simple polygon, including travel along its boundary.\n\
-    inline std::optional<PolygonVisibilityPath> shortest_path_in_simple_polygon(\n\
-    \    std::span<const IntPoint> polygon,IntPoint start,IntPoint goal){\n    auto\
-    \ n=polygon.size();\n    if(n<3)throw std::invalid_argument(\"fewer than three\
-    \ polygon vertices\");\n    auto area=signed_area_twice(polygon);\n    if(area==0)throw\
-    \ std::invalid_argument(\"zero visibility polygon area\");\n    if(polygon_location(polygon,start)==PolygonLocation::outside||\n\
-    \       polygon_location(polygon,goal)==PolygonLocation::outside)return std::nullopt;\n\
-    \    if(start==goal)return PolygonVisibilityPath{0,{start}};\n    std::vector<IntPoint>\
-    \ p(polygon.begin(),polygon.end());\n    if(area<0)std::reverse(p.begin(),p.end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonVisibilityPath.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PolygonVisibilityPath.hpp.html\n\
+    #include \"SimplePolygon.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PolygonVisibilityPath\
+    \ {\n    long double length;\n    std::vector<IntPoint> points;\n};\n\n// Closed\
+    \ simple polygon, including travel along its boundary.\ninline std::optional<PolygonVisibilityPath>\
+    \ shortest_path_in_simple_polygon(\n    std::span<const IntPoint> polygon,IntPoint\
+    \ start,IntPoint goal){\n    auto n=polygon.size();\n    if(n<3)throw std::invalid_argument(\"\
+    fewer than three polygon vertices\");\n    auto area=signed_area_twice(polygon);\n\
+    \    if(area==0)throw std::invalid_argument(\"zero visibility polygon area\");\n\
+    \    if(polygon_location(polygon,start)==PolygonLocation::outside||\n       polygon_location(polygon,goal)==PolygonLocation::outside)return\
+    \ std::nullopt;\n    if(start==goal)return PolygonVisibilityPath{0,{start}};\n\
+    \    std::vector<IntPoint> p(polygon.begin(),polygon.end());\n    if(area<0)std::reverse(p.begin(),p.end());\n\
     \    for(std::size_t i=0;i<n;++i)\n        if(p[i]==p[(i+1)%n])throw std::invalid_argument(\"\
     zero visibility polygon edge\");\n    const auto insert=[&](IntPoint x){\n   \
     \     auto it=std::find(p.begin(),p.end(),x);\n        if(it!=p.end())return static_cast<std::size_t>(it-p.begin());\n\
@@ -138,7 +143,7 @@ data:
   path: daily/geometry/PolygonVisibilityPath.hpp
   requiredBy:
   - tests/daily_solid_and_visibility.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PolygonVisibilityPath.hpp

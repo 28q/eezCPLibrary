@@ -11,28 +11,30 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PrefixFunctionReconstruction.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Lexicographically\
-    \ smallest symbol sequence in [0, alphabet_size).\ninline std::optional<std::vector<unsigned>>\n\
-    reconstruct_prefix_function(std::span<const std::size_t> pi, unsigned alphabet_size\
-    \ = 64) {\n    if (alphabet_size > 64) throw std::invalid_argument(\"at most 64\
-    \ symbols\");\n    std::vector<unsigned> out(pi.size());\n    std::vector<std::uint64_t>\
-    \ outgoing(pi.size());\n    for (std::size_t i = 0; i < pi.size(); ++i) {\n  \
-    \      if (pi[i] > i) return std::nullopt;\n        const auto k = i ? pi[i -\
-    \ 1] : 0;\n        if (!pi[i]) {\n            out[i] = i ? unsigned(std::countr_one(outgoing[k]))\
-    \ : 0;\n            if (out[i] >= alphabet_size) return std::nullopt;\n      \
-    \  } else {\n            out[i] = out[pi[i] - 1];\n        }\n        auto q =\
-    \ k;\n        while (q && out[q] != out[i]) q = pi[q - 1];\n        if (i && out[q]\
-    \ == out[i]) ++q;\n        if (q != pi[i]) return std::nullopt;\n        outgoing[i]\
-    \ = (i ? outgoing[k] : 0) | (std::uint64_t{1} << out[i]);\n    }\n    return out;\n\
-    }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Lexicographically smallest symbol sequence in [0, alphabet_size).\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/PrefixFunctionReconstruction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixFunctionReconstruction.hpp
+  bundledCode: "#line 2 \"daily/string/PrefixFunctionReconstruction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunctionReconstruction.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Lexicographically smallest symbol sequence in [0, alphabet_size).\n\
+    inline std::optional<std::vector<unsigned>>\nreconstruct_prefix_function(std::span<const\
+    \ std::size_t> pi, unsigned alphabet_size = 64) {\n    if (alphabet_size > 64)\
+    \ throw std::invalid_argument(\"at most 64 symbols\");\n    std::vector<unsigned>\
+    \ out(pi.size());\n    std::vector<std::uint64_t> outgoing(pi.size());\n    for\
+    \ (std::size_t i = 0; i < pi.size(); ++i) {\n        if (pi[i] > i) return std::nullopt;\n\
+    \        const auto k = i ? pi[i - 1] : 0;\n        if (!pi[i]) {\n          \
+    \  out[i] = i ? unsigned(std::countr_one(outgoing[k])) : 0;\n            if (out[i]\
+    \ >= alphabet_size) return std::nullopt;\n        } else {\n            out[i]\
+    \ = out[pi[i] - 1];\n        }\n        auto q = k;\n        while (q && out[q]\
+    \ != out[i]) q = pi[q - 1];\n        if (i && out[q] == out[i]) ++q;\n       \
+    \ if (q != pi[i]) return std::nullopt;\n        outgoing[i] = (i ? outgoing[k]\
+    \ : 0) | (std::uint64_t{1} << out[i]);\n    }\n    return out;\n}\n\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixFunctionReconstruction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PrefixFunctionReconstruction.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Lexicographically smallest symbol sequence in [0, alphabet_size).\n\
     inline std::optional<std::vector<unsigned>>\nreconstruct_prefix_function(std::span<const\
     \ std::size_t> pi, unsigned alphabet_size = 64) {\n    if (alphabet_size > 64)\
     \ throw std::invalid_argument(\"at most 64 symbols\");\n    std::vector<unsigned>\
@@ -51,7 +53,7 @@ data:
   path: daily/string/PrefixFunctionReconstruction.hpp
   requiredBy:
   - tests/daily_text_structure.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PrefixFunctionReconstruction.hpp

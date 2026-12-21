@@ -12,9 +12,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/RepeatedSubsequenceCounter.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+  bundledCode: "#line 2 \"daily/string/RepeatedSubsequenceCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubsequenceCounter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass RepeatedSubsequenceCounter {\npublic:\n    using\
     \ U=std::uint64_t;\n    struct Count { U value; bool overflow; };\nprivate:\n\
     \    std::vector<U> prefix_{0};\n    std::size_t entry_=0;\n    static constexpr\
@@ -106,7 +106,7 @@ data:
   isVerificationFile: false
   path: tests/daily_repeated_subsequence_counter.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_repeated_subsequence_counter.cpp

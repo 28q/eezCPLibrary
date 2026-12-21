@@ -11,26 +11,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalThresholdIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineIntervalThresholdIndex.hpp
   bundledCode: "#line 2 \"daily/data-structure/OnlineIntervalThresholdIndex.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Dynamic multiset of half-open\
-    \ intervals in [0,n), with no coordinate\n// registration. Removal matches previously\
-    \ inserted endpoints.\nclass OnlineIntervalThresholdIndex {\npublic:\n    using\
-    \ Index=std::uint64_t;\n    using Count=std::uint64_t;\n    struct Stats {\n \
-    \       Index covered=0;\n        Count minimum=0,maximum=0;\n        bool operator==(const\
-    \ Stats&) const=default;\n    };\nprivate:\n    using Id=std::uint32_t;\n    struct\
-    \ Node {\n        Count own=0,min=0,max=0;\n        Index covered=0;\n       \
-    \ Id left=0,right=0;\n    };\n    Index n_;\n    Count size_=0;\n    Id root_=0;\n\
-    \    std::map<std::pair<Index,Index>,Count> active_;\n    std::deque<Node> pool_{Node{}};\n\
-    \    std::vector<Id> free_;\n\n    void check(Index l,Index r) const {\n     \
-    \   if (l>r || r>n_) throw std::out_of_range(\"interval threshold range\");\n\
-    \    }\n    Id take() {\n        if (!free_.empty()) {\n            auto p=free_.back();\n\
-    \            free_.pop_back();\n            pool_[p]=Node{};\n            return\
-    \ p;\n        }\n        if (pool_.size()==std::numeric_limits<Id>::max()) throw\
-    \ std::length_error(\"interval threshold arena\");\n        const auto p=static_cast<Id>(pool_.size());\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalThresholdIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dynamic\
+    \ multiset of half-open intervals in [0,n), with no coordinate\n// registration.\
+    \ Removal matches previously inserted endpoints.\nclass OnlineIntervalThresholdIndex\
+    \ {\npublic:\n    using Index=std::uint64_t;\n    using Count=std::uint64_t;\n\
+    \    struct Stats {\n        Index covered=0;\n        Count minimum=0,maximum=0;\n\
+    \        bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using\
+    \ Id=std::uint32_t;\n    struct Node {\n        Count own=0,min=0,max=0;\n   \
+    \     Index covered=0;\n        Id left=0,right=0;\n    };\n    Index n_;\n  \
+    \  Count size_=0;\n    Id root_=0;\n    std::map<std::pair<Index,Index>,Count>\
+    \ active_;\n    std::deque<Node> pool_{Node{}};\n    std::vector<Id> free_;\n\n\
+    \    void check(Index l,Index r) const {\n        if (l>r || r>n_) throw std::out_of_range(\"\
+    interval threshold range\");\n    }\n    Id take() {\n        if (!free_.empty())\
+    \ {\n            auto p=free_.back();\n            free_.pop_back();\n       \
+    \     pool_[p]=Node{};\n            return p;\n        }\n        if (pool_.size()==std::numeric_limits<Id>::max())\
+    \ throw std::length_error(\"interval threshold arena\");\n        const auto p=static_cast<Id>(pool_.size());\n\
     \        pool_.emplace_back();\n        return p;\n    }\n    Id update(Id p,Index\
     \ a,Index b,Index l,Index r,Count amount,bool add) {\n        if (!p) p=take();\n\
     \        auto& node=pool_[p];\n        if (l<=a && b<=r) {\n            if (add)\
@@ -84,15 +85,16 @@ data:
     \ return a+k;\n            const auto m=a+(b-a)/2,left=pool_[node.left].covered;\n\
     \            if (k<left) { b=m; p=node.left; }\n            else { a=m; k-=left;\
     \ p=node.right; }\n        }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n#include\
-    \ <limits>\n#include <map>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dynamic multiset\
-    \ of half-open intervals in [0,n), with no coordinate\n// registration. Removal\
-    \ matches previously inserted endpoints.\nclass OnlineIntervalThresholdIndex {\n\
-    public:\n    using Index=std::uint64_t;\n    using Count=std::uint64_t;\n    struct\
-    \ Stats {\n        Index covered=0;\n        Count minimum=0,maximum=0;\n    \
-    \    bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineIntervalThresholdIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalThresholdIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dynamic\
+    \ multiset of half-open intervals in [0,n), with no coordinate\n// registration.\
+    \ Removal matches previously inserted endpoints.\nclass OnlineIntervalThresholdIndex\
+    \ {\npublic:\n    using Index=std::uint64_t;\n    using Count=std::uint64_t;\n\
+    \    struct Stats {\n        Index covered=0;\n        Count minimum=0,maximum=0;\n\
+    \        bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using\
     \ Id=std::uint32_t;\n    struct Node {\n        Count own=0,min=0,max=0;\n   \
     \     Index covered=0;\n        Id left=0,right=0;\n    };\n    Index n_;\n  \
     \  Count size_=0;\n    Id root_=0;\n    std::map<std::pair<Index,Index>,Count>\
@@ -160,7 +162,7 @@ data:
   path: daily/data-structure/OnlineIntervalThresholdIndex.hpp
   requiredBy:
   - tests/daily_online_interval_threshold_index.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OnlineIntervalThresholdIndex.hpp
@@ -191,7 +193,7 @@ title: "\u672A\u767B\u9332\u5EA7\u6A19\u3067\u306E\u533A\u9593\u88AB\u8986\u3068
 ## 計算量
 
 座標のビット幅を $W$（高々 $64$）、現時点の異なる非空区間数を $M$ とする。
-追加・削除は償却 $O(1+W+\log(M+1))$（空き枠リストの再確保を含む）。不在または個数不足による削除失敗は木を更新せず $O(1+\log(M+1))$。範囲照会・閾値探索・順位選択は最悪 $O(1+W)$。
-全体照会は $O(1)$、同じ両端の区間数の取得は $O(1+\log(M+1))$。
+追加・削除は償却 $O(1+W+\log(M+1))$（空き枠リストの再確保を含む）。不在または個数不足による削除失敗は木を更新せず $O(\log(M+2))$。範囲照会・閾値探索・順位選択は最悪 $O(1+W)$。
+全体照会は $O(1)$、同じ両端の区間数の取得は $O(\log(M+2))$。
 生きている木のノード数は $O(M(W+1))$。不要ノードは再利用するが、領域は過去の最大ノード数まで保持する。
 端点がすべて既知で全体の被覆長・最大重なりだけでよければ、`IntervalCoverage` の方が少ない領域で済む場合がある。

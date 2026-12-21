@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/geometry/Delaunay2.hpp
     title: "\u30C9\u30ED\u30CD\u30FC\u4E09\u89D2\u5F62\u5206\u5272\u3068\u30E6\u30FC\
       \u30AF\u30EA\u30C3\u30C9\u6700\u5C0F\u5168\u57DF\u6728"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/euclidean_mst
@@ -17,17 +17,18 @@ data:
     - https://judge.yosupo.jp/problem/euclidean_mst
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/euclidean_mst\"\n#line 2 \"\
-    fast/geometry/Delaunay2.hpp\"\n#include <algorithm>\n#include <climits>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include\
-    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n//\
-    \ Exact Euclidean proximity graph of integer planar points in [-10^9,10^9]^2.\n\
-    class Delaunay2 {\npublic:\n    struct Point { int x, y; };\n    struct Edge {\
-    \ int u, v; std::int64_t squared; };\n    struct Result {\n        std::vector<int>\
-    \ representative, nearest;\n        // One triangulation of distinct sites, then\
-    \ the canonical MST of all IDs.\n        std::vector<Edge> edges, mst;\n    };\n\
-    \nprivate:\n    using I = std::int64_t;\n    using Wide = __int128_t;\n    struct\
-    \ Vector { I x,y; };\n    static Vector diff(Point a, Point b) { return {I(a.x)-b.x,I(a.y)-b.y};\
-    \ }\n    static I norm(Vector a) { return a.x*a.x + a.y*a.y; }\n    static I cross(Vector\
+    fast/geometry/Delaunay2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/Delaunay2.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n// Exact Euclidean proximity graph\
+    \ of integer planar points in [-10^9,10^9]^2.\nclass Delaunay2 {\npublic:\n  \
+    \  struct Point { int x, y; };\n    struct Edge { int u, v; std::int64_t squared;\
+    \ };\n    struct Result {\n        std::vector<int> representative, nearest;\n\
+    \        // One triangulation of distinct sites, then the canonical MST of all\
+    \ IDs.\n        std::vector<Edge> edges, mst;\n    };\n\nprivate:\n    using I\
+    \ = std::int64_t;\n    using Wide = __int128_t;\n    struct Vector { I x,y; };\n\
+    \    static Vector diff(Point a, Point b) { return {I(a.x)-b.x,I(a.y)-b.y}; }\n\
+    \    static I norm(Vector a) { return a.x*a.x + a.y*a.y; }\n    static I cross(Vector\
     \ a, Vector b) { return a.x*b.y - a.y*b.x; }\n    static bool before(const Edge&\
     \ a, const Edge& b) {\n        return std::tie(a.squared,a.u,a.v) < std::tie(b.squared,b.u,b.v);\n\
     \    }\n    struct Arc { int to, prev, next; };\n    std::vector<Point> point;\n\
@@ -134,8 +135,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:54:18+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp
 layout: document

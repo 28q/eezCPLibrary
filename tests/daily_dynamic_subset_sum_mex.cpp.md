@@ -12,18 +12,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicSubsetSumMex.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Multiset of positive items: first unachievable subset sum, dynamically.\n\
-    class DynamicSubsetSumMex {\npublic:\n    using UInt=std::uint64_t;\n    struct\
-    \ Frontier {\n        std::optional<UInt> mex;\n        std::optional<UInt> blocking_key;\n\
-    \        bool operator==(const Frontier&) const=default;\n    };\nprivate:\n \
-    \   static constexpr UInt cap=std::numeric_limits<UInt>::max();\n    struct Summary\
-    \ {\n        UInt need=0,sum=0;\n        bool overflow=false;\n    };\n    static\
-    \ Summary combine(Summary a,Summary b) {\n        // A saturated sum already meets\
-    \ every possible uint64 requirement.\n        const auto need=std::max(a.need,b.need-std::min(a.sum,b.need));\n\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicSubsetSumMex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubsetSumMex.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Multiset of positive items:\
+    \ first unachievable subset sum, dynamically.\nclass DynamicSubsetSumMex {\npublic:\n\
+    \    using UInt=std::uint64_t;\n    struct Frontier {\n        std::optional<UInt>\
+    \ mex;\n        std::optional<UInt> blocking_key;\n        bool operator==(const\
+    \ Frontier&) const=default;\n    };\nprivate:\n    static constexpr UInt cap=std::numeric_limits<UInt>::max();\n\
+    \    struct Summary {\n        UInt need=0,sum=0;\n        bool overflow=false;\n\
+    \    };\n    static Summary combine(Summary a,Summary b) {\n        // A saturated\
+    \ sum already meets every possible uint64 requirement.\n        const auto need=std::max(a.need,b.need-std::min(a.sum,b.need));\n\
     \        const bool over=a.overflow || b.overflow || b.sum>cap-a.sum;\n      \
     \  return {need,over?cap:a.sum+b.sum,over};\n    }\n    struct Node;\n    using\
     \ Ptr=std::unique_ptr<Node>;\n    struct Node {\n        UInt key,bit,count;\n\
@@ -174,7 +173,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_subset_sum_mex.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_subset_sum_mex.cpp

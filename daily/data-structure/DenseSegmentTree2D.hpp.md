@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -14,11 +14,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DenseSegmentTree2D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DenseSegmentTree2D.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DenseSegmentTree2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DenseSegmentTree2D.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -60,7 +63,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 7 \"daily/data-structure/DenseSegmentTree2D.hpp\"\
+    } // namespace eez::daily\n#line 8 \"daily/data-structure/DenseSegmentTree2D.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T,class Op>\nclass DenseSegmentTree2D\
     \ {\n    using S=std::size_t;\n    S h_,w_,ybase_,xbase_,stride_;\n    T id_;\n\
     \    [[no_unique_address]] Op op_;\n    std::vector<T> a_;\n\n    S i(S y,S x)\
@@ -90,13 +93,15 @@ data:
     \ id_;\n        T acc=id_;\n        for(y0+=ybase_,y1+=ybase_;y0<y1;y0>>=1,y1>>=1){\n\
     \            if(y0&1)acc=op_(acc,row(y0++,x0,x1));\n            if(y1&1)acc=op_(acc,row(--y1,x0,x1));\n\
     \        }\n        return acc;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SegmentTree.hpp\"\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ntemplate<class T,class Op>\nclass DenseSegmentTree2D {\n    using S=std::size_t;\n\
-    \    S h_,w_,ybase_,xbase_,stride_;\n    T id_;\n    [[no_unique_address]] Op\
-    \ op_;\n    std::vector<T> a_;\n\n    S i(S y,S x) const { return y*stride_+x;\
-    \ }\n    T row(S y,S l,S r) const {\n        T acc=id_;\n        for(l+=xbase_,r+=xbase_;l<r;l>>=1,r>>=1){\n\
-    \            if(l&1)acc=op_(acc,a_[i(y,l++)]);\n            if(r&1)acc=op_(acc,a_[i(y,--r)]);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DenseSegmentTree2D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DenseSegmentTree2D.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <cstddef>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,class\
+    \ Op>\nclass DenseSegmentTree2D {\n    using S=std::size_t;\n    S h_,w_,ybase_,xbase_,stride_;\n\
+    \    T id_;\n    [[no_unique_address]] Op op_;\n    std::vector<T> a_;\n\n   \
+    \ S i(S y,S x) const { return y*stride_+x; }\n    T row(S y,S l,S r) const {\n\
+    \        T acc=id_;\n        for(l+=xbase_,r+=xbase_;l<r;l>>=1,r>>=1){\n     \
+    \       if(l&1)acc=op_(acc,a_[i(y,l++)]);\n            if(r&1)acc=op_(acc,a_[i(y,--r)]);\n\
     \        }\n        return acc;\n    }\n    void check(S y,S x) const {\n    \
     \    if(y>=h_||x>=w_)throw std::out_of_range(\"DenseSegmentTree2D point\");\n\
     \    }\n\npublic:\n    DenseSegmentTree2D(S h,S w,T identity,Op op)\n        :h_(h),w_(w),ybase_(segment_tree_detail::leaves(h)),xbase_(segment_tree_detail::leaves(w)),\n\
@@ -126,7 +131,7 @@ data:
   path: daily/data-structure/DenseSegmentTree2D.hpp
   requiredBy:
   - tests/daily_advanced_range_maps.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DenseSegmentTree2D.hpp

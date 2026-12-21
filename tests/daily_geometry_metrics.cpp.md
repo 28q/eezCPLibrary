@@ -5,7 +5,7 @@ data:
     path: daily/geometry/ConvexEnclosingStrip.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u3092\u631F\u3080\u6700\u5C0F\u5E45\u306E\u5E73\
       \u884C\u5E2F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
@@ -19,7 +19,7 @@ data:
   - icon: ':warning:'
     path: daily/geometry/GridNeighborhood.hpp
     title: "\u52D5\u7684\u70B9\u96C6\u5408\u306E\u8FD1\u508D\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -33,28 +33,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+  bundledCode: "#line 2 \"daily/geometry/ConvexEnclosingStrip.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexEnclosingStrip.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/geometry/ConvexEnclosingStrip.hpp\"\n#include <cmath>\n#include\
+    #line 4 \"daily/geometry/ConvexEnclosingStrip.hpp\"\n#include <cmath>\n#include\
     \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\nnamespace\
     \ eez::daily {\n\nstruct ConvexEnclosingStrip {\n    std::size_t edge_start, opposite;\n\
     \    long double width;\n};\n\n// Strict CCW convex vertices, without a repeated\
@@ -67,10 +68,11 @@ data:
     \ (area((j + 1) % n) > area(j)) j = (j + 1) % n;\n        const auto width = area(j)\
     \ / std::sqrt(static_cast<long double>(squared_distance(p[i],p[k])));\n      \
     \  if (width < best.width) best = {i,j,width};\n    }\n    return best;\n}\n\n\
-    } // namespace eez::daily\n#line 5 \"daily/geometry/ConvexHull.hpp\"\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Counterclockwise from the lexicographic\
-    \ minimum, without a repeated endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint>\
-    \ p, bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
+    } // namespace eez::daily\n#line 2 \"daily/geometry/ConvexHull.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html\n\
+    #line 6 \"daily/geometry/ConvexHull.hpp\"\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Counterclockwise from the lexicographic minimum, without a repeated\
+    \ endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint> p,\
+    \ bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
     \ p.end()), p.end());\n    if (p.size() < 3) return p;\n    if (keep_collinear\
     \ &&\n        std::all_of(p.begin(), p.end(), [&](IntPoint x) { return cross(p.front(),\
     \ p.back(), x) == 0; }))\n        return p;\n    std::vector<IntPoint> h;\n  \
@@ -80,34 +82,34 @@ data:
     \        }\n        h.push_back(x);\n    };\n    for (auto x : p) add(x, 0);\n\
     \    const auto start = h.size() - 1;\n    for (std::size_t i = p.size() - 1;\
     \ i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n    return h;\n}\n\n}\
-    \ // namespace eez::daily\n#line 4 \"daily/geometry/Geometry3D.hpp\"\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily::geo3d {\n\nstruct Vec {\n    long double\
-    \ x,y,z;\n    friend Vec operator+(Vec a, Vec b) { return {a.x+b.x,a.y+b.y,a.z+b.z};\
-    \ }\n    friend Vec operator-(Vec a, Vec b) { return {a.x-b.x,a.y-b.y,a.z-b.z};\
-    \ }\n    friend Vec operator*(Vec a, long double k) { return {a.x*k,a.y*k,a.z*k};\
-    \ }\n    friend Vec operator/(Vec a, long double k) { return {a.x/k,a.y/k,a.z/k};\
-    \ }\n};\ninline long double dot(Vec a, Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z;\
-    \ }\ninline Vec cross(Vec a, Vec b) { return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x};\
-    \ }\ninline long double norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline\
-    \ long double volume_six(Vec a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a);\
-    \ }\n\nstruct Plane { Vec point, normal; };\nstruct Line { Vec point, direction;\
-    \ };\nenum class Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind;\
-    \ Vec point; long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line\
-    \ line; };\ninline constexpr long double axis_eps = 64 * std::numeric_limits<long\
-    \ double>::epsilon();\n\nnamespace detail {\ninline Vec unit(Vec v) {\n    const\
-    \ auto d = norm(v);\n    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"\
-    invalid 3D direction\");\n    return v / d;\n}\ninline void tolerances(long double\
-    \ linear, long double angular) {\n    if (!std::isfinite(linear) || linear < 0\
-    \ || !std::isfinite(angular) || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"\
-    invalid geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit\
-    \ intersect_line_plane(Line l, Plane p, long double distance_eps = 0,\n      \
-    \                                   long double angular_eps = axis_eps) {\n  \
-    \  detail::tolerances(distance_eps, angular_eps);\n    auto n = detail::unit(p.normal),\
-    \ d = detail::unit(l.direction);\n    const auto offset = dot(n,p.point-l.point),\
-    \ speed = dot(n,d);\n    if (std::abs(speed) <= angular_eps)\n        return {std::abs(offset)\
-    \ <= distance_eps ? Hit::contained : Hit::none,{},0};\n    const auto len = offset\
-    \ / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n}\n\
-    \ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
+    \ // namespace eez::daily\n#line 2 \"daily/geometry/Geometry3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/Geometry3D.hpp.html\n\
+    #line 5 \"daily/geometry/Geometry3D.hpp\"\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
+    \ {\n\nstruct Vec {\n    long double x,y,z;\n    friend Vec operator+(Vec a, Vec\
+    \ b) { return {a.x+b.x,a.y+b.y,a.z+b.z}; }\n    friend Vec operator-(Vec a, Vec\
+    \ b) { return {a.x-b.x,a.y-b.y,a.z-b.z}; }\n    friend Vec operator*(Vec a, long\
+    \ double k) { return {a.x*k,a.y*k,a.z*k}; }\n    friend Vec operator/(Vec a, long\
+    \ double k) { return {a.x/k,a.y/k,a.z/k}; }\n};\ninline long double dot(Vec a,\
+    \ Vec b) { return a.x*b.x+a.y*b.y+a.z*b.z; }\ninline Vec cross(Vec a, Vec b) {\
+    \ return {a.y*b.z-a.z*b.y,a.z*b.x-a.x*b.z,a.x*b.y-a.y*b.x}; }\ninline long double\
+    \ norm(Vec a) { return std::hypot(a.x,a.y,a.z); }\ninline long double volume_six(Vec\
+    \ a, Vec b, Vec c, Vec d) { return dot(cross(b-a,c-a),d-a); }\n\nstruct Plane\
+    \ { Vec point, normal; };\nstruct Line { Vec point, direction; };\nenum class\
+    \ Hit { none, unique, contained };\nstruct LinePlaneHit { Hit kind; Vec point;\
+    \ long double parameter; };\nstruct PlanePlaneHit { Hit kind; Line line; };\n\
+    inline constexpr long double axis_eps = 64 * std::numeric_limits<long double>::epsilon();\n\
+    \nnamespace detail {\ninline Vec unit(Vec v) {\n    const auto d = norm(v);\n\
+    \    if (d == 0 || !std::isfinite(d)) throw std::invalid_argument(\"invalid 3D\
+    \ direction\");\n    return v / d;\n}\ninline void tolerances(long double linear,\
+    \ long double angular) {\n    if (!std::isfinite(linear) || linear < 0 || !std::isfinite(angular)\
+    \ || angular < 0 || angular >= 1)\n        throw std::invalid_argument(\"invalid\
+    \ geometry tolerance\");\n}\n} // namespace detail\n\ninline LinePlaneHit intersect_line_plane(Line\
+    \ l, Plane p, long double distance_eps = 0,\n                                \
+    \         long double angular_eps = axis_eps) {\n    detail::tolerances(distance_eps,\
+    \ angular_eps);\n    auto n = detail::unit(p.normal), d = detail::unit(l.direction);\n\
+    \    const auto offset = dot(n,p.point-l.point), speed = dot(n,d);\n    if (std::abs(speed)\
+    \ <= angular_eps)\n        return {std::abs(offset) <= distance_eps ? Hit::contained\
+    \ : Hit::none,{},0};\n    const auto len = offset / speed;\n    return {Hit::unique,l.point+d*len,len/norm(l.direction)};\n\
+    }\n\ninline LinePlaneHit intersect_segment_plane(Vec a, Vec b, Plane p, long double\
     \ distance_eps = 0) {\n    detail::tolerances(distance_eps,0);\n    auto n = detail::unit(p.normal);\n\
     \    const auto x = dot(n,a-p.point), y = dot(n,b-p.point);\n    const bool on_a\
     \ = std::abs(x) <= distance_eps, on_b = std::abs(y) <= distance_eps;\n    if (on_a\
@@ -122,8 +124,9 @@ data:
     \ = dot(m,b.point-a.point);\n    if (len <= angular_eps)\n        return {std::abs(off)\
     \ <= distance_eps ? Hit::contained : Hit::none,{}};\n    d = d / len;\n    return\
     \ {Hit::unique,{a.point+cross(d,n)*(off/len),d}};\n}\n\n} // namespace eez::daily::geo3d\n\
-    #line 4 \"daily/geometry/GridMetricDiameter.hpp\"\n#include <array>\n#line 9 \"\
-    daily/geometry/GridMetricDiameter.hpp\"\n#include <utility>\n\nnamespace eez::daily\
+    #line 2 \"daily/geometry/GridMetricDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridMetricDiameter.hpp.html\n\
+    #line 5 \"daily/geometry/GridMetricDiameter.hpp\"\n#include <array>\n#line 10\
+    \ \"daily/geometry/GridMetricDiameter.hpp\"\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nenum class GridMetric { manhattan, chebyshev };\nstruct GridMetricDiameter\
     \ {\n    std::size_t first, second;\n    std::int64_t distance;\n};\n\ninline\
     \ std::optional<GridMetricDiameter> grid_metric_diameter(\n        std::span<const\
@@ -140,8 +143,9 @@ data:
     \        const auto [a,b] = std::minmax(lo[j], hi[j]);\n        if (d > best.distance\
     \ || (d > 0 && d == best.distance &&\n            std::pair{a,b} < std::pair{best.first,best.second}))\
     \ best = {a,b,d};\n    }\n    return best;\n}\n\n} // namespace eez::daily\n#line\
-    \ 6 \"daily/geometry/GridNeighborhood.hpp\"\n#include <unordered_map>\n#line 8\
-    \ \"daily/geometry/GridNeighborhood.hpp\"\n\nnamespace eez::daily {\n\n// Dynamic\
+    \ 2 \"daily/geometry/GridNeighborhood.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridNeighborhood.hpp.html\n\
+    #line 7 \"daily/geometry/GridNeighborhood.hpp\"\n#include <unordered_map>\n#line\
+    \ 9 \"daily/geometry/GridNeighborhood.hpp\"\n\nnamespace eez::daily {\n\n// Dynamic\
     \ radius reporting. Query radius must be at most the fixed cell width.\nclass\
     \ GridNeighborhood {\npublic:\n    using Id = std::uint64_t;\nprivate:\n    struct\
     \ Hash {\n        std::size_t operator()(IntPoint p) const noexcept {\n      \
@@ -179,13 +183,15 @@ data:
     \ y=lo.y; y<=hi.y; ++y) {\n            auto it = cells_.find({x,y});\n       \
     \     if (it == cells_.end()) continue;\n            for (const auto& [id,q]:it->second)\n\
     \                if (squared_distance(p,q)<=r2) out.push_back(id);\n        }\n\
-    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/geometry/SegmentBoxClip.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct AxisBox { IntPoint lo, hi; };\nenum class\
-    \ LinearDomain { line, ray, segment };\nstruct ClipParameter {\n    std::int64_t\
-    \ numerator, denominator; // denominator > 0\n    friend constexpr bool operator<(ClipParameter\
-    \ a, ClipParameter b) {\n        return a.numerator * b.denominator < b.numerator\
-    \ * a.denominator;\n    }\n};\nstruct BoxClipInterval {\n    std::optional<ClipParameter>\
-    \ lo, hi; // Missing bound means infinity.\n};\n\ninline std::optional<BoxClipInterval>\
+    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/SegmentBoxClip.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentBoxClip.hpp.html\n\
+    #line 7 \"daily/geometry/SegmentBoxClip.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ AxisBox { IntPoint lo, hi; };\nenum class LinearDomain { line, ray, segment\
+    \ };\nstruct ClipParameter {\n    std::int64_t numerator, denominator; // denominator\
+    \ > 0\n    friend constexpr bool operator<(ClipParameter a, ClipParameter b) {\n\
+    \        return a.numerator * b.denominator < b.numerator * a.denominator;\n \
+    \   }\n};\nstruct BoxClipInterval {\n    std::optional<ClipParameter> lo, hi;\
+    \ // Missing bound means infinity.\n};\n\ninline std::optional<BoxClipInterval>\
     \ clip_to_box(IntPoint a, IntPoint b, AxisBox box,\n                         \
     \                        LinearDomain domain = LinearDomain::segment) {\n    if\
     \ (box.lo.x > box.hi.x || box.lo.y > box.hi.y) throw std::invalid_argument(\"\
@@ -365,7 +371,7 @@ data:
   isVerificationFile: false
   path: tests/daily_geometry_metrics.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_geometry_metrics.cpp

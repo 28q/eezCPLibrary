@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -17,8 +17,9 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/causal_monge_dp.cpp\"\n#include <cassert>\n#include\
     \ <cstdint>\n#include <iostream>\n#include <random>\n#line 2 \"daily/dp/CausalMongeDP.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/CausalMongeDP.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n#line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #line 5 \"daily/algorithm/Smawk.hpp\"\n#include <numeric>\n#line 8 \"daily/algorithm/Smawk.hpp\"\
     \n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent) is strict;\
     \ equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a) must imply\
@@ -42,7 +43,7 @@ data:
     \            Size best = l;\n            for (Size j = l + 1; j <= r; ++j) if\
     \ (better(rr[i], keep[j], keep[best])) best = j;\n            ans[rr[i]] = keep[best];\n\
     \            l = r;\n        }\n    };\n    solve(solve, row_ids, col_ids);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/dp/CausalMongeDP.hpp\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 9 \"daily/dp/CausalMongeDP.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct CausalMongeResult {\n\
     \    std::vector<T> values;\n    std::vector<std::size_t> predecessor;\n};\n\n\
     // The caller supplies exact arithmetic and a fixed Monge transition matrix.\n\
@@ -125,7 +126,7 @@ data:
   isVerificationFile: false
   path: tests/causal_monge_dp.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:25:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/causal_monge_dp.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/BandTransfer.hpp
     title: "\u5358\u8ABF\u5E2F\u306E\u683C\u5B50 DP \u3068\u758E\u306A\u70B9\u4F5C\
       \u7528"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/BandTransfer.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/BandTransfer.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/BandTransfer.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast::band {\n\ntemplate<class F>\nstruct Touch { int x,y; F\
@@ -202,7 +202,7 @@ data:
   isVerificationFile: false
   path: tests/band_transfer.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:47:23+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/band_transfer.cpp

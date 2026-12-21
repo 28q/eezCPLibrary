@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -24,16 +24,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+  bundledCode: "#line 2 \"daily/tree/TreePathSubpathExtrema.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathSubpathExtrema.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -90,8 +90,10 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/LazySegmentTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace\
     \ eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t leaves(std::size_t\
     \ n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -135,7 +137,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/LazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\
     \n#include <optional>\n\nnamespace eez::daily {\n\n// compose(newer, older) applies\
     \ older first, then newer.\ntemplate<class S, class F, class Op, class Mapping,\
     \ class Compose>\nclass LazySegmentTree {\n    using I = std::size_t;\n    I n_,\
@@ -201,9 +203,9 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 4 \"daily/tree/TreePathSubpathExtrema.hpp\"\
-    \n#include <algorithm>\n#line 10 \"daily/tree/TreePathSubpathExtrema.hpp\"\n#include\
-    \ <tuple>\n#line 13 \"daily/tree/TreePathSubpathExtrema.hpp\"\n\nnamespace eez::daily\
+    }\n\n} // namespace eez::daily\n#line 5 \"daily/tree/TreePathSubpathExtrema.hpp\"\
+    \n#include <algorithm>\n#line 11 \"daily/tree/TreePathSubpathExtrema.hpp\"\n#include\
+    \ <tuple>\n#line 14 \"daily/tree/TreePathSubpathExtrema.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct SubpathExtremum { long long sum; int first,last; };\nstruct TreePathSubpathResult\
     \ { long long total; SubpathExtremum minimum,maximum; };\n\nclass TreePathSubpathExtrema\
     \ {\n    using I = long long;\n    struct Interval { I sum; int l,r; }; // half-open\
@@ -343,7 +345,7 @@ data:
   isVerificationFile: false
   path: tests/daily_tree_path_subpath_extrema.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_tree_path_subpath_extrema.cpp

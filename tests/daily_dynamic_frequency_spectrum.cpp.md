@@ -13,19 +13,20 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/DynamicFrequencySpectrum.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <map>\n#include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Multiset with online keys; the\
-    \ histogram is indexed by frequencies,\n// not by key values. Zero-frequency keys\
-    \ are not stored.\ntemplate<class Key,class Less=std::less<Key>>\nclass DynamicFrequencySpectrum\
-    \ {\npublic:\n    using Count=std::size_t;\n    struct Mode { Count frequency;\
-    \ Key key; };\nprivate:\n    struct Order {\n        using is_transparent=void;\n\
-    \        [[no_unique_address]] Less less;\n        bool operator()(const Mode&\
-    \ a,const Mode& b) const {\n            if (a.frequency!=b.frequency) return a.frequency>b.frequency;\n\
-    \            return less(a.key,b.key);\n        }\n        bool operator()(const\
-    \ Mode& a,Count b) const { return a.frequency>b; }\n        bool operator()(Count\
-    \ a,const Mode& b) const { return a>b.frequency; }\n    };\n    using Counts=std::map<Key,Count,Less>;\n\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicFrequencySpectrum.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <optional>\n#include <set>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Multiset with online keys; the histogram is indexed by frequencies,\n// not\
+    \ by key values. Zero-frequency keys are not stored.\ntemplate<class Key,class\
+    \ Less=std::less<Key>>\nclass DynamicFrequencySpectrum {\npublic:\n    using Count=std::size_t;\n\
+    \    struct Mode { Count frequency; Key key; };\nprivate:\n    struct Order {\n\
+    \        using is_transparent=void;\n        [[no_unique_address]] Less less;\n\
+    \        bool operator()(const Mode& a,const Mode& b) const {\n            if\
+    \ (a.frequency!=b.frequency) return a.frequency>b.frequency;\n            return\
+    \ less(a.key,b.key);\n        }\n        bool operator()(const Mode& a,Count b)\
+    \ const { return a.frequency>b; }\n        bool operator()(Count a,const Mode&\
+    \ b) const { return a>b.frequency; }\n    };\n    using Counts=std::map<Key,Count,Less>;\n\
     \    Count capacity_,size_=0;\n    std::uint64_t pairs_=0;\n    Counts counts_;\n\
     \    std::set<Mode,Order> ranked_;\n    std::vector<std::uint32_t> bit_;\n\n \
     \   static Count check(Count limit) {\n        if (limit>std::numeric_limits<std::uint32_t>::max()\
@@ -193,7 +194,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_frequency_spectrum.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_frequency_spectrum.cpp

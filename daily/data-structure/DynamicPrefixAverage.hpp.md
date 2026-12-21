@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicPrefixAverage.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <compare>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nclass DynamicPrefixAverage {\n    using I = std::int64_t;\n\
-    \    using U = std::uint64_t;\n    using Len = std::uint32_t;\n    struct Point\
-    \ { Len length; I sum; };\n    struct Block {\n        I sum = 0;\n        std::vector<Point>\
-    \ lower,upper;\n    };\n    struct Product {\n        U high,low;\n        auto\
-    \ operator<=>(const Product&) const = default;\n    };\n\npublic:\n    struct\
-    \ Prefix {\n        std::size_t end;    // Exclusive.\n        I sum;\n      \
-    \  Len length;\n    };\n    struct Extremes { Prefix minimum,maximum; };\n\n \
-    \   explicit DynamicPrefixAverage(std::vector<std::int32_t> values,std::size_t\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPrefixAverage.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicPrefixAverage.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicPrefixAverage.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPrefixAverage.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPrefixAverage {\n\
+    \    using I = std::int64_t;\n    using U = std::uint64_t;\n    using Len = std::uint32_t;\n\
+    \    struct Point { Len length; I sum; };\n    struct Block {\n        I sum =\
+    \ 0;\n        std::vector<Point> lower,upper;\n    };\n    struct Product {\n\
+    \        U high,low;\n        auto operator<=>(const Product&) const = default;\n\
+    \    };\n\npublic:\n    struct Prefix {\n        std::size_t end;    // Exclusive.\n\
+    \        I sum;\n        Len length;\n    };\n    struct Extremes { Prefix minimum,maximum;\
+    \ };\n\n    explicit DynamicPrefixAverage(std::vector<std::int32_t> values,std::size_t\
     \ block_size = 0)\n        : a_(std::move(values)), width_(block_size ? block_size\
     \ : default_width(size())) {\n        if (size() > std::numeric_limits<Len>::max())\
     \ throw std::length_error(\"DynamicPrefixAverage size\");\n        blocks_.resize(size()/width_+(size()%width_\
@@ -104,11 +104,12 @@ data:
     \ p) {\n            if (!accepts(p)) return false;\n            answer = p;\n\
     \            return true;\n        });\n        return answer;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass DynamicPrefixAverage {\n    using\
-    \ I = std::int64_t;\n    using U = std::uint64_t;\n    using Len = std::uint32_t;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicPrefixAverage.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPrefixAverage.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPrefixAverage {\n\
+    \    using I = std::int64_t;\n    using U = std::uint64_t;\n    using Len = std::uint32_t;\n\
     \    struct Point { Len length; I sum; };\n    struct Block {\n        I sum =\
     \ 0;\n        std::vector<Point> lower,upper;\n    };\n    struct Product {\n\
     \        U high,low;\n        auto operator<=>(const Product&) const = default;\n\
@@ -200,7 +201,7 @@ data:
   path: daily/data-structure/DynamicPrefixAverage.hpp
   requiredBy:
   - tests/daily_dynamic_prefix_average.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicPrefixAverage.hpp

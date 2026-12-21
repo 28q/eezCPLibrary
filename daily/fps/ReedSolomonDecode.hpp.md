@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
@@ -17,39 +17,43 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\n#line 2\
-    \ \"daily/linear-algebra/DenseMatrix.hpp\"\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t\
-    \ rows_, cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t\
-    \ n, std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m\
-    \ && n > data_.max_size() / m) throw std::length_error(\"matrix too large\");\n\
-    \        data_.assign(n * m, fill);\n    }\n    std::size_t rows() const { return\
-    \ rows_; }\n    std::size_t cols() const { return cols_; }\n    typename std::vector<T>::reference\
-    \ operator()(std::size_t i, std::size_t j) {\n        assert(i < rows_ && j <\
-    \ cols_);\n        return data_[i * cols_ + j];\n    }\n    typename std::vector<T>::const_reference\
-    \ operator()(std::size_t i, std::size_t j) const {\n        assert(i < rows_ &&\
-    \ j < cols_);\n        return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class\
-    \ T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T>\
-    \ matrix_product(const DenseMatrix<T>& a, const DenseMatrix<T>& b,\n         \
-    \                     T zero = T{}, Add add = {}, Mul mul = {}) {\n    if (a.cols()\
-    \ != b.rows()) throw std::invalid_argument(\"matrix product dimensions\");\n \
-    \   DenseMatrix<T> c(a.rows(), b.cols(), zero);\n    for (std::size_t i = 0; i\
-    \ < a.rows(); ++i)\n        for (std::size_t k = 0; k < a.cols(); ++k)\n     \
-    \       for (std::size_t j = 0; j < b.cols(); ++j)\n                c(i, j) =\
-    \ add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n}\n\ntemplate<class T,\
-    \ class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_power(DenseMatrix<T>\
-    \ a, std::uint64_t k, T zero = T{},\n                            T one = T{1},\
-    \ Add add = {}, Mul mul = {}) {\n    if (a.rows() != a.cols()) throw std::invalid_argument(\"\
-    matrix power needs square matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(),\
-    \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
-    \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
-    \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <limits>\n#include <optional>\n#line 9 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/ReedSolomonDecode.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ReedSolomonDecode.hpp
+  bundledCode: "#line 2 \"daily/fps/ReedSolomonDecode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ReedSolomonDecode.hpp.html\n\
+    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html\n\
+    \n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\
+    \npublic:\n    DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{})\
+    \ : rows_(n), cols_(m) {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"\
+    matrix too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t\
+    \ rows() const { return rows_; }\n    std::size_t cols() const { return cols_;\
+    \ }\n    typename std::vector<T>::reference operator()(std::size_t i, std::size_t\
+    \ j) {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_\
+    \ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
+    \ i, std::size_t j) const {\n        assert(i < rows_ && j < cols_);\n       \
+    \ return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class T, class Add = std::plus<T>,\
+    \ class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_product(const DenseMatrix<T>&\
+    \ a, const DenseMatrix<T>& b,\n                              T zero = T{}, Add\
+    \ add = {}, Mul mul = {}) {\n    if (a.cols() != b.rows()) throw std::invalid_argument(\"\
+    matrix product dimensions\");\n    DenseMatrix<T> c(a.rows(), b.cols(), zero);\n\
+    \    for (std::size_t i = 0; i < a.rows(); ++i)\n        for (std::size_t k =\
+    \ 0; k < a.cols(); ++k)\n            for (std::size_t j = 0; j < b.cols(); ++j)\n\
+    \                c(i, j) = add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n\
+    }\n\ntemplate<class T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\n\
+    DenseMatrix<T> matrix_power(DenseMatrix<T> a, std::uint64_t k, T zero = T{},\n\
+    \                            T one = T{1}, Add add = {}, Mul mul = {}) {\n   \
+    \ if (a.rows() != a.cols()) throw std::invalid_argument(\"matrix power needs square\
+    \ matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(), zero);\n    for (std::size_t\
+    \ i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for (; k; k >>= 1) {\n       \
+    \ if (k & 1) r = matrix_product(r, a, zero, add, mul);\n        if (k > 1) a =\
+    \ matrix_product(a, a, zero, add, mul);\n    }\n    return r;\n}\n\n}  // namespace\
+    \ eez::daily\n#line 5 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n#include\
+    \ <algorithm>\n#line 7 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n#include\
+    \ <limits>\n#include <optional>\n#line 10 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
     \nnamespace eez::daily {\n\ntemplate<class T>\nstruct FieldReduction {\n    DenseMatrix<T>\
     \ matrix;\n    std::vector<std::size_t> pivots;\n    std::optional<T> determinant;\
     \  // Present iff the coefficient block is square.\n};\n\ntemplate<class T>\n\
@@ -95,8 +99,8 @@ data:
     \ n);\n    if (r.pivots.size() != n) return std::nullopt;\n    DenseMatrix<T>\
     \ inv(n, n);\n    for (std::size_t i = 0; i < n; ++i)\n        for (std::size_t\
     \ j = 0; j < n; ++j) inv(i, j) = r.matrix(i, j + n);\n    return inv;\n}\n\n}\
-    \  // namespace eez::daily\n#line 5 \"daily/fps/ReedSolomonDecode.hpp\"\n#include\
-    \ <span>\n#line 9 \"daily/fps/ReedSolomonDecode.hpp\"\n\nnamespace eez::daily\
+    \  // namespace eez::daily\n#line 6 \"daily/fps/ReedSolomonDecode.hpp\"\n#include\
+    \ <span>\n#line 10 \"daily/fps/ReedSolomonDecode.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class F>\nstruct ReedSolomonDecoded {\n    std::vector<F> coefficients;\n\
     \    std::vector<std::size_t> errors;\n};\n\n// Recover a degree < k polynomial\
     \ from >= k+2e samples with <= e errors.\ntemplate<class F>\nstd::optional<ReedSolomonDecoded<F>>\
@@ -123,12 +127,14 @@ data:
     \        if(!(v==y[i])) {\n            out.errors.push_back(i);\n            if(out.errors.size()>e)\
     \ return std::nullopt;\n        }\n    }\n    return out;\n}\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"../linear-algebra/FieldLinearSystem.hpp\"\n#include\
-    \ <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class F>\n\
-    struct ReedSolomonDecoded {\n    std::vector<F> coefficients;\n    std::vector<std::size_t>\
-    \ errors;\n};\n\n// Recover a degree < k polynomial from >= k+2e samples with\
-    \ <= e errors.\ntemplate<class F>\nstd::optional<ReedSolomonDecoded<F>> reed_solomon_decode(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ReedSolomonDecode.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/ReedSolomonDecode.hpp.html\n#include\
+    \ \"../linear-algebra/FieldLinearSystem.hpp\"\n#include <cstddef>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class F>\nstruct ReedSolomonDecoded {\n \
+    \   std::vector<F> coefficients;\n    std::vector<std::size_t> errors;\n};\n\n\
+    // Recover a degree < k polynomial from >= k+2e samples with <= e errors.\ntemplate<class\
+    \ F>\nstd::optional<ReedSolomonDecoded<F>> reed_solomon_decode(std::span<const\
     \ F> x,\n    std::span<const F> y,std::size_t k,std::size_t e) {\n    const auto\
     \ n=x.size();\n    if(y.size()!=n || !k || k>n || e>(n-k)/2)\n        throw std::invalid_argument(\"\
     invalid Reed-Solomon decode dimensions\");\n    for(std::size_t i=0;i<n;++i) for(std::size_t\
@@ -159,7 +165,7 @@ data:
   path: daily/fps/ReedSolomonDecode.hpp
   requiredBy:
   - tests/daily_certificates_and_digits.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/ReedSolomonDecode.hpp

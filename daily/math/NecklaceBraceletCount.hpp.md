@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/NecklaceBraceletCount.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\ntemplate<class C>\nstruct NecklaceBraceletCounts {\n\
-    \    C rotation_orbits, dihedral_orbits;\n};\n\n// Divide must divide the exact\
-    \ Burnside numerator by the supplied group order.\n// For modular counts, use\
-    \ an invertible group order or retain a multiple of it in the modulus.\ntemplate<class\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/NecklaceBraceletCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/NecklaceBraceletCount.hpp
+  bundledCode: "#line 2 \"daily/math/NecklaceBraceletCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/NecklaceBraceletCount.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\ntemplate<class C>\nstruct NecklaceBraceletCounts\
+    \ {\n    C rotation_orbits, dihedral_orbits;\n};\n\n// Divide must divide the\
+    \ exact Burnside numerator by the supplied group order.\n// For modular counts,\
+    \ use an invertible group order or retain a multiple of it in the modulus.\ntemplate<class\
     \ C,class Divide>\nNecklaceBraceletCounts<C> necklace_bracelet_count(std::uint64_t\
     \ n,C colors,Divide divide) {\n    using U=std::uint64_t;\n    if(!n) return {C{1},C{1}};\n\
     \    if(n>std::numeric_limits<U>::max()/2) throw std::length_error(\"dihedral\
@@ -32,33 +34,34 @@ data:
     \    C rot{0};\n    for(const auto& [d,phi]:div) rot=rot+static_cast<C>(phi)*power(n/d);\n\
     \    C refl = n%2 ? static_cast<C>(n)*power(n/2+1)\n                  : static_cast<C>(n/2)*(power(n/2)+power(n/2+1));\n\
     \    return {divide(rot,n),divide(rot+refl,2*n)};\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
-    \ C>\nstruct NecklaceBraceletCounts {\n    C rotation_orbits, dihedral_orbits;\n\
-    };\n\n// Divide must divide the exact Burnside numerator by the supplied group\
-    \ order.\n// For modular counts, use an invertible group order or retain a multiple\
-    \ of it in the modulus.\ntemplate<class C,class Divide>\nNecklaceBraceletCounts<C>\
-    \ necklace_bracelet_count(std::uint64_t n,C colors,Divide divide) {\n    using\
-    \ U=std::uint64_t;\n    if(!n) return {C{1},C{1}};\n    if(n>std::numeric_limits<U>::max()/2)\
-    \ throw std::length_error(\"dihedral order overflows\");\n    const auto power=[&colors](U\
-    \ e){\n        C a=colors,r{1};\n        while(e) {\n            if(e&1) r=r*a;\n\
-    \            e>>=1;\n            if(e) a=a*a;\n        }\n        return r;\n\
-    \    };\n    std::vector<std::pair<U,U>> div{{1,1}}; // divisor and its totient\n\
-    \    const auto add_prime=[&div](U p,U& rem) {\n        const auto base=div.size();\n\
-    \        U q=1,phi=1;\n        do {\n            rem/=p;\n            phi*=q==1?p-1:p;\n\
-    \            q*=p;\n            for(std::size_t i=0;i<base;++i)\n            \
-    \    div.push_back({div[i].first*q,div[i].second*phi});\n        } while(rem%p==0);\n\
-    \    };\n    auto rem=n;\n    if(rem%2==0) add_prime(2,rem);\n    for(U p=3;p<=rem/p;p+=2)\
-    \ if(rem%p==0) add_prime(p,rem);\n    if(rem>1) add_prime(rem,rem);\n    C rot{0};\n\
-    \    for(const auto& [d,phi]:div) rot=rot+static_cast<C>(phi)*power(n/d);\n  \
-    \  C refl = n%2 ? static_cast<C>(n)*power(n/2+1)\n                  : static_cast<C>(n/2)*(power(n/2)+power(n/2+1));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/NecklaceBraceletCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/NecklaceBraceletCount.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\ntemplate<class C>\nstruct NecklaceBraceletCounts\
+    \ {\n    C rotation_orbits, dihedral_orbits;\n};\n\n// Divide must divide the\
+    \ exact Burnside numerator by the supplied group order.\n// For modular counts,\
+    \ use an invertible group order or retain a multiple of it in the modulus.\ntemplate<class\
+    \ C,class Divide>\nNecklaceBraceletCounts<C> necklace_bracelet_count(std::uint64_t\
+    \ n,C colors,Divide divide) {\n    using U=std::uint64_t;\n    if(!n) return {C{1},C{1}};\n\
+    \    if(n>std::numeric_limits<U>::max()/2) throw std::length_error(\"dihedral\
+    \ order overflows\");\n    const auto power=[&colors](U e){\n        C a=colors,r{1};\n\
+    \        while(e) {\n            if(e&1) r=r*a;\n            e>>=1;\n        \
+    \    if(e) a=a*a;\n        }\n        return r;\n    };\n    std::vector<std::pair<U,U>>\
+    \ div{{1,1}}; // divisor and its totient\n    const auto add_prime=[&div](U p,U&\
+    \ rem) {\n        const auto base=div.size();\n        U q=1,phi=1;\n        do\
+    \ {\n            rem/=p;\n            phi*=q==1?p-1:p;\n            q*=p;\n  \
+    \          for(std::size_t i=0;i<base;++i)\n                div.push_back({div[i].first*q,div[i].second*phi});\n\
+    \        } while(rem%p==0);\n    };\n    auto rem=n;\n    if(rem%2==0) add_prime(2,rem);\n\
+    \    for(U p=3;p<=rem/p;p+=2) if(rem%p==0) add_prime(p,rem);\n    if(rem>1) add_prime(rem,rem);\n\
+    \    C rot{0};\n    for(const auto& [d,phi]:div) rot=rot+static_cast<C>(phi)*power(n/d);\n\
+    \    C refl = n%2 ? static_cast<C>(n)*power(n/2+1)\n                  : static_cast<C>(n/2)*(power(n/2)+power(n/2+1));\n\
     \    return {divide(rot,n),divide(rot+refl,2*n)};\n}\n}  // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/NecklaceBraceletCount.hpp
   requiredBy:
   - tests/daily_banded_and_counting.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/NecklaceBraceletCount.hpp

@@ -11,7 +11,7 @@ data:
     title: "\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u304B\u3089\u306E\u7B49\u6BD4\u91CD\
       \u307F\u4ED8\u304D\u533A\u9593\u548C\u30FB\u524D\u9032\u5DEE\u5206\u30FB\u96E2\
       \u6563\u7573\u307F\u8FBC\u307F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
@@ -24,23 +24,25 @@ data:
     path: tests/daily_fps_steps.cpp
     title: tests/daily_fps_steps.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Given f(0),...,f(n-1) for deg\
-    \ f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class T,class Convolution,class\
-    \ Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const T> y,const\
-    \ T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ConsecutiveSampleShift.hpp
+  bundledCode: "#line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Given\
+    \ f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
+    \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
     \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
     \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
     \        throw std::length_error(\"sample-shift length overflows\");\n    T factorial=one,idx=one;\n\
@@ -65,10 +67,12 @@ data:
     \            if(terms[j]==zero)--zeros;\n            else product=product*reciprocal[j];\n\
     \            enter(i+1);\n        }\n    }\n    return values;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Given f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\n\
-    template<class T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ConsecutiveSampleShift.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Given\
+    \ f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
     \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
     \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
     \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
@@ -104,8 +108,8 @@ data:
   - tests/daily_fps_steps.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_exact_structure.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp

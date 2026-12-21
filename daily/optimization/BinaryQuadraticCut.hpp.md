@@ -13,19 +13,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/BinaryQuadraticCut.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
-    namespace eez::daily {\nclass BinaryQuadraticCut {\npublic:\n    using Wide=__int128_t;\n\
-    \    struct Term {int u,v; std::int64_t coefficient;};\n    struct Arc {int from,to;\
-    \ Wide capacity;};\n    struct Result {\n        Wide twice_lower_bound;\n   \
-    \     std::vector<int> labels; // -1 means unknown.\n        std::optional<Wide>\
-    \ exact_value;\n    };\nprivate:\n    int n_,s_,t_;\n    bool lifted_=false;\n\
-    \    Wide offset_;\n    std::vector<Arc> arcs_;\n\npublic:\n    BinaryQuadraticCut(std::span<const\
-    \ std::int64_t> unary,std::span<const Term> terms,\n                       std::int64_t\
-    \ constant=0):offset_(constant) {\n        constexpr auto lim=std::size_t(std::numeric_limits<int>::max());\n\
-    \        if(unary.size()>(lim-2)/2 || terms.size()>lim)\n            throw std::length_error(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/BinaryQuadraticCut.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/BinaryQuadraticCut.hpp
+  bundledCode: "#line 2 \"daily/optimization/BinaryQuadraticCut.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/BinaryQuadraticCut.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\nclass BinaryQuadraticCut {\npublic:\n\
+    \    using Wide=__int128_t;\n    struct Term {int u,v; std::int64_t coefficient;};\n\
+    \    struct Arc {int from,to; Wide capacity;};\n    struct Result {\n        Wide\
+    \ twice_lower_bound;\n        std::vector<int> labels; // -1 means unknown.\n\
+    \        std::optional<Wide> exact_value;\n    };\nprivate:\n    int n_,s_,t_;\n\
+    \    bool lifted_=false;\n    Wide offset_;\n    std::vector<Arc> arcs_;\n\npublic:\n\
+    \    BinaryQuadraticCut(std::span<const std::int64_t> unary,std::span<const Term>\
+    \ terms,\n                       std::int64_t constant=0):offset_(constant) {\n\
+    \        constexpr auto lim=std::size_t(std::numeric_limits<int>::max());\n  \
+    \      if(unary.size()>(lim-2)/2 || terms.size()>lim)\n            throw std::length_error(\"\
     binary quadratic cut size\");\n        n_=int(unary.size());\n        std::vector<Wide>\
     \ a(unary.begin(),unary.end());\n        std::vector<Term> pairs;\n        for(auto\
     \ e:terms){\n            if(e.u<0 || e.v<0 || e.u>=n_ || e.v>=n_)\n          \
@@ -69,18 +72,20 @@ data:
     \ bool known=!lifted_ || side[i]!=side[i+n_];\n            result.labels.push_back(known?int(side[i]):-1);\n\
     \            complete=complete&&known;\n        }\n        if(complete)result.exact_value=result.twice_lower_bound/2;\n\
     \        return result;\n    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\nclass BinaryQuadraticCut\
-    \ {\npublic:\n    using Wide=__int128_t;\n    struct Term {int u,v; std::int64_t\
-    \ coefficient;};\n    struct Arc {int from,to; Wide capacity;};\n    struct Result\
-    \ {\n        Wide twice_lower_bound;\n        std::vector<int> labels; // -1 means\
-    \ unknown.\n        std::optional<Wide> exact_value;\n    };\nprivate:\n    int\
-    \ n_,s_,t_;\n    bool lifted_=false;\n    Wide offset_;\n    std::vector<Arc>\
-    \ arcs_;\n\npublic:\n    BinaryQuadraticCut(std::span<const std::int64_t> unary,std::span<const\
-    \ Term> terms,\n                       std::int64_t constant=0):offset_(constant)\
-    \ {\n        constexpr auto lim=std::size_t(std::numeric_limits<int>::max());\n\
-    \        if(unary.size()>(lim-2)/2 || terms.size()>lim)\n            throw std::length_error(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/BinaryQuadraticCut.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/BinaryQuadraticCut.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\nclass BinaryQuadraticCut {\npublic:\n\
+    \    using Wide=__int128_t;\n    struct Term {int u,v; std::int64_t coefficient;};\n\
+    \    struct Arc {int from,to; Wide capacity;};\n    struct Result {\n        Wide\
+    \ twice_lower_bound;\n        std::vector<int> labels; // -1 means unknown.\n\
+    \        std::optional<Wide> exact_value;\n    };\nprivate:\n    int n_,s_,t_;\n\
+    \    bool lifted_=false;\n    Wide offset_;\n    std::vector<Arc> arcs_;\n\npublic:\n\
+    \    BinaryQuadraticCut(std::span<const std::int64_t> unary,std::span<const Term>\
+    \ terms,\n                       std::int64_t constant=0):offset_(constant) {\n\
+    \        constexpr auto lim=std::size_t(std::numeric_limits<int>::max());\n  \
+    \      if(unary.size()>(lim-2)/2 || terms.size()>lim)\n            throw std::length_error(\"\
     binary quadratic cut size\");\n        n_=int(unary.size());\n        std::vector<Wide>\
     \ a(unary.begin(),unary.end());\n        std::vector<Term> pairs;\n        for(auto\
     \ e:terms){\n            if(e.u<0 || e.v<0 || e.u>=n_ || e.v>=n_)\n          \
@@ -130,7 +135,7 @@ data:
   requiredBy:
   - verify/custom/binary_quadratic_cut.cpp
   - tests/binary_quadratic_cut.cpp
-  timestamp: '2026-12-16 22:14:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/BinaryQuadraticCut.hpp

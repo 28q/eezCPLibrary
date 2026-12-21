@@ -6,16 +6,17 @@ data:
     path: tests/k_shortest_walk.cpp
     title: tests/k_shortest_walk.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
     title: verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/KShortestWalk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/KShortestWalk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KShortestWalk.hpp
+  bundledCode: "#line 2 \"daily/graph/KShortestWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KShortestWalk.hpp.html\n\
     \n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <tuple>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Eppstein\
@@ -97,16 +98,17 @@ data:
     \ || source>=int(dist.size())) throw std::out_of_range(\"invalid walk source\"\
     );\n        return Enumerator(*this,source);\n    }\n    Enumerator enumerate(int)\
     \ const && = delete;\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <tuple>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Eppstein\
-    \ sidetracks, with lazy sorted enumeration for any source.\nclass KShortestWalk\
-    \ {\npublic:\n    using Cost=std::uint64_t;\n    struct Edge { int from,to; Cost\
-    \ weight; };\n    struct Walk { Cost cost; std::size_t handle; };\n\nprivate:\n\
-    \    struct Node { Cost extra; int edge,left,right,rank; };\n    std::vector<Edge>\
-    \ edges;\n    int target;\n    std::vector<Cost> dist;\n    std::vector<bool>\
-    \ reached;\n    std::vector<int> successor,root;\n    std::vector<Node> arena{{0,-1,0,0,0}};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KShortestWalk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/KShortestWalk.hpp.html\n\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
+    \ <optional>\n#include <queue>\n#include <stdexcept>\n#include <tuple>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Eppstein sidetracks,\
+    \ with lazy sorted enumeration for any source.\nclass KShortestWalk {\npublic:\n\
+    \    using Cost=std::uint64_t;\n    struct Edge { int from,to; Cost weight; };\n\
+    \    struct Walk { Cost cost; std::size_t handle; };\n\nprivate:\n    struct Node\
+    \ { Cost extra; int edge,left,right,rank; };\n    std::vector<Edge> edges;\n \
+    \   int target;\n    std::vector<Cost> dist;\n    std::vector<bool> reached;\n\
+    \    std::vector<int> successor,root;\n    std::vector<Node> arena{{0,-1,0,0,0}};\n\
     \n    static bool fits(Cost a,Cost b) {\n        return a<=std::numeric_limits<Cost>::max()-b;\n\
     \    }\n    int new_node(Node h) {\n        if(arena.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"sidetrack heap exceeds int index\");\n\
@@ -184,8 +186,8 @@ data:
   path: daily/graph/KShortestWalk.hpp
   requiredBy:
   - tests/k_shortest_walk.cpp
-  timestamp: '2026-12-15 23:41:17+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-k-shortest-walk.test.cpp
 documentation_of: daily/graph/KShortestWalk.hpp

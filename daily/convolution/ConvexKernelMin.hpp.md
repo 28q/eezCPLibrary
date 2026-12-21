@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -21,29 +21,30 @@ data:
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/convolution/ConvexKernelMin.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/Smawk.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// better(row, candidate, incumbent) is strict; equal\
-    \ columns favor the earliest.\n// For i<j and a<b, better(i,b,a) must imply better(j,b,a).\n\
-    template<class Better>\nstd::vector<std::size_t> smawk(std::size_t rows, std::size_t\
-    \ cols, Better better) {\n    using Size = std::size_t;\n    using List = std::vector<Size>;\n\
-    \    if (!rows) return {};\n    if (!cols) throw std::invalid_argument(\"SMAWK\
-    \ needs a column for every row\");\n    List ans(rows), row_ids(rows), col_ids(cols);\n\
-    \    std::iota(row_ids.begin(), row_ids.end(), Size(0));\n    std::iota(col_ids.begin(),\
-    \ col_ids.end(), Size(0));\n    const auto solve = [&](const auto& self, const\
-    \ List& rr, const List& cc) -> void {\n        if (rr.empty()) return;\n     \
-    \   List keep, odd;\n        keep.reserve(std::min(rr.size(), cc.size()));\n \
-    \       for (Size c : cc) {\n            while (!keep.empty() && better(rr[keep.size()\
-    \ - 1], c, keep.back())) keep.pop_back();\n            if (keep.size() < rr.size())\
-    \ keep.push_back(c);\n        }\n        odd.reserve(rr.size() / 2);\n       \
-    \ for (Size i = 1; i < rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self,\
-    \ odd, keep);\n        Size l = 0;\n        for (Size i = 0; i < rr.size(); i\
-    \ += 2) {\n            Size r = keep.size() - 1;\n            if (i + 1 < rr.size())\
-    \ {\n                r = l;\n                while (r < keep.size() && keep[r]\
-    \ != ans[rr[i + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
+    - https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/ConvexKernelMin.hpp
+  bundledCode: "#line 2 \"daily/convolution/ConvexKernelMin.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html\n\
+    #line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
+    \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
+    \ must imply better(j,b,a).\ntemplate<class Better>\nstd::vector<std::size_t>\
+    \ smawk(std::size_t rows, std::size_t cols, Better better) {\n    using Size =\
+    \ std::size_t;\n    using List = std::vector<Size>;\n    if (!rows) return {};\n\
+    \    if (!cols) throw std::invalid_argument(\"SMAWK needs a column for every row\"\
+    );\n    List ans(rows), row_ids(rows), col_ids(cols);\n    std::iota(row_ids.begin(),\
+    \ row_ids.end(), Size(0));\n    std::iota(col_ids.begin(), col_ids.end(), Size(0));\n\
+    \    const auto solve = [&](const auto& self, const List& rr, const List& cc)\
+    \ -> void {\n        if (rr.empty()) return;\n        List keep, odd;\n      \
+    \  keep.reserve(std::min(rr.size(), cc.size()));\n        for (Size c : cc) {\n\
+    \            while (!keep.empty() && better(rr[keep.size() - 1], c, keep.back()))\
+    \ keep.pop_back();\n            if (keep.size() < rr.size()) keep.push_back(c);\n\
+    \        }\n        odd.reserve(rr.size() / 2);\n        for (Size i = 1; i <\
+    \ rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self, odd, keep);\n \
+    \       Size l = 0;\n        for (Size i = 0; i < rr.size(); i += 2) {\n     \
+    \       Size r = keep.size() - 1;\n            if (i + 1 < rr.size()) {\n    \
+    \            r = l;\n                while (r < keep.size() && keep[r] != ans[rr[i\
+    \ + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
     inconsistent SMAWK comparator\");\n            }\n            Size best = l;\n\
     \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
     \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
@@ -95,10 +96,11 @@ data:
     \ convex_kernel, result.size(), 0, coordinate, coordinate,\n           [&](Size\
     \ i, ConvexKernelMinimum x) { result[i] = x.value; });\n    return result;\n}\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../algorithm/Smawk.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ConvexKernelMinimum\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/ConvexKernelMin.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html\n\
+    #include \"../algorithm/Smawk.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ConvexKernelMinimum\
     \ {\n    __int128_t value;\n    std::size_t source;\n    friend bool operator==(const\
     \ ConvexKernelMinimum&, const ConvexKernelMinimum&) = default;\n};\n\nnamespace\
     \ convex_kernel_detail {\nusing I = __int128_t;\nusing Size = std::size_t;\nusing\
@@ -149,7 +151,7 @@ data:
   path: daily/convolution/ConvexKernelMin.hpp
   requiredBy:
   - tests/convex_kernel_min.cpp
-  timestamp: '2026-12-16 02:22:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp

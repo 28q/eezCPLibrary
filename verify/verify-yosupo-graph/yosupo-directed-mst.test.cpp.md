@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/CertifiedArborescence.hpp
     title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
       \u57DF\u6728"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/directedmst
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/directedmst
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/directedmst\"\n#line 2 \"\
-    fast/graph/CertifiedArborescence.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    fast/graph/CertifiedArborescence.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/CertifiedArborescence.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::arborescence\
     \ {\nusing Wide = __int128_t;\nstruct Edge { int from,to; long long cost; };\n\
@@ -108,8 +108,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:32:07+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-directed-mst.test.cpp
 layout: document

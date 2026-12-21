@@ -14,29 +14,30 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/GrammarPatternOccurrences.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Seq>\nstd::vector<std::size_t> prefix_function(const Seq& s) {\n    const std::size_t\
-    \ n = s.size();\n    std::vector<std::size_t> pi(n);\n    for (std::size_t i =\
-    \ 1; i < n; ++i) {\n        auto k = pi[i - 1];\n        while (k && !(s[i] ==\
-    \ s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n        pi[i] = k;\n\
-    \    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\nstd::vector<std::size_t>\
-    \ kmp_occurrences(const Text& text, const Pattern& pattern) {\n    const std::size_t\
-    \ n = text.size(), m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t>\
-    \ out(n + 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n  \
-    \      return out;\n    }\n    if (m > n) return {};\n    const auto pi = eez::daily::prefix_function(pattern);\n\
-    \    std::vector<std::size_t> out;\n    for (std::size_t i = 0, k = 0; i < n;\
-    \ ++i) {\n        while (k && !(text[i] == pattern[k])) k = pi[k - 1];\n     \
-    \   if (text[i] == pattern[k]) ++k;\n        if (k == m) {\n            out.push_back(i\
-    \ + 1 - m);\n            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\
-    \n} // namespace eez::daily\n#line 4 \"daily/string/GrammarPatternOccurrences.hpp\"\
-    \n#include <algorithm>\n#include <array>\n#line 7 \"daily/string/GrammarPatternOccurrences.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <string_view>\n#include <utility>\n\
-    #line 12 \"daily/string/GrammarPatternOccurrences.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nclass GrammarPatternOccurrences {\npublic:\n    using NodeId = std::size_t;\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/GrammarPatternOccurrences.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/GrammarPatternOccurrences.hpp
+  bundledCode: "#line 2 \"daily/string/GrammarPatternOccurrences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/GrammarPatternOccurrences.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const Seq&\
+    \ s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> pi(n);\n\
+    \    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n    \
+    \    while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n\
+    \        pi[i] = k;\n    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\n\
+    std::vector<std::size_t> kmp_occurrences(const Text& text, const Pattern& pattern)\
+    \ {\n    const std::size_t n = text.size(), m = pattern.size();\n    if (!m) {\n\
+    \        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
+    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
+    \ {};\n    const auto pi = eez::daily::prefix_function(pattern);\n    std::vector<std::size_t>\
+    \ out;\n    for (std::size_t i = 0, k = 0; i < n; ++i) {\n        while (k &&\
+    \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
+    \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
+    \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
+    #line 4 \"daily/string/GrammarPatternOccurrences.hpp\"\n#include <algorithm>\n\
+    #include <array>\n#line 7 \"daily/string/GrammarPatternOccurrences.hpp\"\n#include\
+    \ <cstdint>\n#include <limits>\n#include <string_view>\n#include <utility>\n#line\
+    \ 12 \"daily/string/GrammarPatternOccurrences.hpp\"\n\nnamespace eez::daily {\n\
+    \nclass GrammarPatternOccurrences {\npublic:\n    using NodeId = std::size_t;\n\
     \    struct Count {\n        std::uint64_t value = 0;\n        bool overflow =\
     \ false;\n        friend bool operator==(Count, Count) = default;\n    };\n  \
     \  struct StateResult { std::size_t state; Count matches; };\nprivate:\n    struct\
@@ -75,10 +76,11 @@ data:
     \  return nodes_.at(node).at(state);\n    }\n    Count occurrences(NodeId node)\
     \ const {\n        return add(apply(node, 0).matches, {empty_pattern_ ? std::uint64_t{1}\
     \ : std::uint64_t{0}, false});\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"PrefixFunction.hpp\"\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <string_view>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass GrammarPatternOccurrences\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/GrammarPatternOccurrences.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/GrammarPatternOccurrences.hpp.html\n\
+    #include \"PrefixFunction.hpp\"\n#include <algorithm>\n#include <array>\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <string_view>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass GrammarPatternOccurrences\
     \ {\npublic:\n    using NodeId = std::size_t;\n    struct Count {\n        std::uint64_t\
     \ value = 0;\n        bool overflow = false;\n        friend bool operator==(Count,\
     \ Count) = default;\n    };\n    struct StateResult { std::size_t state; Count\
@@ -124,7 +126,7 @@ data:
   path: daily/string/GrammarPatternOccurrences.hpp
   requiredBy:
   - tests/daily_text_grammar_and_packing.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/GrammarPatternOccurrences.hpp

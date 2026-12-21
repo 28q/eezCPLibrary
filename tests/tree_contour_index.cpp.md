@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeContourIndex.hpp
     title: "\u6728\u306E\u8DDD\u96E2\u533A\u9593\u3092\u66F4\u65B0\u30FB\u96C6\u7D04\
       \u7528\u306E\u6DFB\u5B57\u5217\u306B\u5909\u63DB (TreeContourIndex)"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/TreeContourIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/tree/TreeContourIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeContourIndex.hpp.html\n\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Flatten a unit-weight tree into\
@@ -195,7 +195,7 @@ data:
   isVerificationFile: false
   path: tests/tree_contour_index.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:19:13+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/tree_contour_index.cpp

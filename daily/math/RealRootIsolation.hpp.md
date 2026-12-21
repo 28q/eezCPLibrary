@@ -13,21 +13,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RealRootIsolation.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\ntemplate<class Int>\nclass RealRootIsolation\
-    \ {\npublic:\n    struct Rational { Int numerator,denominator; };\n    // An exact\
-    \ singleton or a half-open interval (left,right].\n    struct Root { Rational\
-    \ left,right; std::size_t multiplicity; bool exact; };\nprivate:\n    using Poly=std::vector<Int>;\n\
-    \    using Sequence=std::vector<Poly>;\n    struct Factor { Sequence sturm; std::size_t\
-    \ multiplicity; };\n    Poly original_;\n    Sequence sturm_;\n    std::vector<Factor>\
-    \ factors_;\n    Int bound_=1;\n\n    static Int absval(Int a){if(a<0)a=-a;return\
-    \ a;}\n    static Int gcd_int(Int a,Int b){\n        a=absval(std::move(a));b=absval(std::move(b));\n\
-    \        while(b!=0){Int r=a%b;a=std::move(b);b=std::move(r);}\n        return\
-    \ a;\n    }\n    static void trim(Poly& p){while(!p.empty() && p.back()==0)p.pop_back();}\n\
-    \    static void primitive(Poly& p,bool positive=false){\n        trim(p);\n \
-    \       if(p.empty())return;\n        Int c=0;\n        for(const auto& x:p){c=gcd_int(c,x);if(c==1)break;}\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/RealRootIsolation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/RealRootIsolation.hpp
+  bundledCode: "#line 2 \"daily/math/RealRootIsolation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RealRootIsolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
+    \ Int>\nclass RealRootIsolation {\npublic:\n    struct Rational { Int numerator,denominator;\
+    \ };\n    // An exact singleton or a half-open interval (left,right].\n    struct\
+    \ Root { Rational left,right; std::size_t multiplicity; bool exact; };\nprivate:\n\
+    \    using Poly=std::vector<Int>;\n    using Sequence=std::vector<Poly>;\n   \
+    \ struct Factor { Sequence sturm; std::size_t multiplicity; };\n    Poly original_;\n\
+    \    Sequence sturm_;\n    std::vector<Factor> factors_;\n    Int bound_=1;\n\n\
+    \    static Int absval(Int a){if(a<0)a=-a;return a;}\n    static Int gcd_int(Int\
+    \ a,Int b){\n        a=absval(std::move(a));b=absval(std::move(b));\n        while(b!=0){Int\
+    \ r=a%b;a=std::move(b);b=std::move(r);}\n        return a;\n    }\n    static\
+    \ void trim(Poly& p){while(!p.empty() && p.back()==0)p.pop_back();}\n    static\
+    \ void primitive(Poly& p,bool positive=false){\n        trim(p);\n        if(p.empty())return;\n\
+    \        Int c=0;\n        for(const auto& x:p){c=gcd_int(c,x);if(c==1)break;}\n\
     \        if(positive && p.back()<0)c=-c;\n        if(c!=1)for(auto& x:p)x/=c;\n\
     \    }\n    static Poly derivative(const Poly& p){\n        Poly q;\n        for(std::size_t\
     \ j=1;j<p.size();++j)q.push_back(p[j]*Int(j));\n        return q;\n    }\n   \
@@ -105,13 +108,15 @@ data:
     \     const auto vm=variation(sturm_,mid);\n            if(vm!=vr)pending.push_back({mid,std::move(r),vm,vr});\n\
     \            if(vl!=vm)pending.push_back({std::move(l),std::move(mid),vl,vm});\n\
     \        }\n        return out;\n    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\ntemplate<class Int>\nclass RealRootIsolation {\npublic:\n    struct Rational\
-    \ { Int numerator,denominator; };\n    // An exact singleton or a half-open interval\
-    \ (left,right].\n    struct Root { Rational left,right; std::size_t multiplicity;\
-    \ bool exact; };\nprivate:\n    using Poly=std::vector<Int>;\n    using Sequence=std::vector<Poly>;\n\
-    \    struct Factor { Sequence sturm; std::size_t multiplicity; };\n    Poly original_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/RealRootIsolation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/RealRootIsolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
+    \ Int>\nclass RealRootIsolation {\npublic:\n    struct Rational { Int numerator,denominator;\
+    \ };\n    // An exact singleton or a half-open interval (left,right].\n    struct\
+    \ Root { Rational left,right; std::size_t multiplicity; bool exact; };\nprivate:\n\
+    \    using Poly=std::vector<Int>;\n    using Sequence=std::vector<Poly>;\n   \
+    \ struct Factor { Sequence sturm; std::size_t multiplicity; };\n    Poly original_;\n\
     \    Sequence sturm_;\n    std::vector<Factor> factors_;\n    Int bound_=1;\n\n\
     \    static Int absval(Int a){if(a<0)a=-a;return a;}\n    static Int gcd_int(Int\
     \ a,Int b){\n        a=absval(std::move(a));b=absval(std::move(b));\n        while(b!=0){Int\
@@ -202,7 +207,7 @@ data:
   requiredBy:
   - verify/custom/real_root_isolation.cpp
   - tests/real_root_isolation.cpp
-  timestamp: '2026-12-16 04:30:40+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/RealRootIsolation.hpp

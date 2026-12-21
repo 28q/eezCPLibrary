@@ -13,15 +13,15 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/OnlineRangeDistinctProfile.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <iterator>\n\
-    #include <limits>\n#include <map>\n#include <set>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Fully online\
-    \ point assignments and range counts of distinct/singleton\n// keys. Blocks sort\
-    \ the first and second previous occurrence positions.\ntemplate<class Key,class\
-    \ Less=std::less<Key>>\nclass OnlineRangeDistinctProfile {\npublic:\n    struct\
-    \ Stats {\n        int distinct=0,singletons=0,repeated=0;\n        bool operator==(const\
-    \ Stats&) const=default;\n    };\nprivate:\n    using Positions=std::set<int>;\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeDistinctProfile.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Fully online point assignments and range counts of distinct/singleton\n\
+    // keys. Blocks sort the first and second previous occurrence positions.\ntemplate<class\
+    \ Key,class Less=std::less<Key>>\nclass OnlineRangeDistinctProfile {\npublic:\n\
+    \    struct Stats {\n        int distinct=0,singletons=0,repeated=0;\n       \
+    \ bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using Positions=std::set<int>;\n\
     \    struct Block { std::vector<int> first,second; };\n    std::vector<Key> values_;\n\
     \    std::map<Key,Positions,Less> sets_;\n    int width_;\n    std::vector<int>\
     \ before_,before2_;\n    std::vector<Block> blocks_;\n\n    static std::vector<Key>\
@@ -159,7 +159,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_range_distinct_profile.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_range_distinct_profile.cpp

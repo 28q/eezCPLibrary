@@ -10,12 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteDegreeRealization.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ninline bool bipartite_degrees_feasible(std::span<const\
-    \ int> left,std::span<const int> right) {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteDegreeRealization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteDegreeRealization.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteDegreeRealization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteDegreeRealization.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ninline bool\
+    \ bipartite_degrees_feasible(std::span<const int> left,std::span<const int> right)\
+    \ {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
     \ || right.size()>Id(std::numeric_limits<int>::max()))\n        throw std::length_error(\"\
     bipartite degree sequence size\");\n    std::vector<Id> left_count(right.size()+1),right_count(left.size()+1);\n\
     \    std::uint64_t sum_left=0,sum_right=0;\n    for(int d:left) {\n        if(d<0\
@@ -38,11 +41,13 @@ data:
     \ {\n            auto [d,v]=heap.top();heap.pop();\n            edges.emplace_back(u,v);\n\
     \            if(d>1) chosen.emplace_back(d-1,v);\n        }\n        for(auto\
     \ e:chosen) heap.push(e);\n    }\n    return edges;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \ninline bool bipartite_degrees_feasible(std::span<const int> left,std::span<const\
-    \ int> right) {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteDegreeRealization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteDegreeRealization.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ninline bool\
+    \ bipartite_degrees_feasible(std::span<const int> left,std::span<const int> right)\
+    \ {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
     \ || right.size()>Id(std::numeric_limits<int>::max()))\n        throw std::length_error(\"\
     bipartite degree sequence size\");\n    std::vector<Id> left_count(right.size()+1),right_count(left.size()+1);\n\
     \    std::uint64_t sum_left=0,sum_right=0;\n    for(int d:left) {\n        if(d<0\
@@ -70,7 +75,7 @@ data:
   path: daily/graph/BipartiteDegreeRealization.hpp
   requiredBy:
   - tests/daily_bipartite_tools.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/BipartiteDegreeRealization.hpp
@@ -92,10 +97,10 @@ title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u6B21\u6570\u5217\u5B9F\u73FE (Bipa
 
 ## 計算量
 
-判定 $O(1+N+M)$、構成 $O(1+N+M+E\log(N+M+2))$、構成の領域 $O(1+N+M+E)$。
+判定 $O(N+M)$、構成 $O(N+M+E\log(N+M+2))$、構成の領域 $O(N+M+E)$。
 左右の頂点数を $N,M$、実現できる場合の出力辺数を $E$ とする。
 正次数の頂点だけを整列・ヒープに入れるため、その作業に含まれる頂点は両側で高々 $2E$。実現不可と判定した場合は構成の整列を行わない。
-判定だけなら領域 $O(1+N+M)$。一方の頂点数が int の上限を超える入力は std::length_error。 C++20、AVX2 不要です。
+判定だけなら領域 $O(N+M)$。一方の頂点数が int の上限を超える入力は std::length_error。 C++20、AVX2 不要です。
 
 Gale–Ryser の不等式で実現可能性を判定し、残り次数が大きい右頂点から辺を張る。
 

@@ -12,16 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/LinkCutPathFold.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// The represented graph is an undirected forest. Op combines the left\
-    \ word\n// with the right word and is associative with the supplied identity.\n\
-    template<class T,class Op>\nclass LinkCutPathFold {\n    struct Node {\n     \
-    \   T value,forward,backward;\n        int child[2]{},parent = 0,size = 1;\n \
-    \       bool reversed = false;\n    };\n    Op op;\n    std::vector<Node> node;\n\
-    \    std::vector<int> stack;\n\n    int id(int v) const {\n        if (v < 0 ||\
-    \ static_cast<std::size_t>(v) >= node.size()-1)\n            throw std::out_of_range(\"\
+  bundledCode: "#line 2 \"daily/tree/LinkCutPathFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/LinkCutPathFold.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// The represented graph is an undirected forest.\
+    \ Op combines the left word\n// with the right word and is associative with the\
+    \ supplied identity.\ntemplate<class T,class Op>\nclass LinkCutPathFold {\n  \
+    \  struct Node {\n        T value,forward,backward;\n        int child[2]{},parent\
+    \ = 0,size = 1;\n        bool reversed = false;\n    };\n    Op op;\n    std::vector<Node>\
+    \ node;\n    std::vector<int> stack;\n\n    int id(int v) const {\n        if\
+    \ (v < 0 || static_cast<std::size_t>(v) >= node.size()-1)\n            throw std::out_of_range(\"\
     link-cut vertex\");\n        return v+1;\n    }\n    bool aux_root(int x) const\
     \ {\n        const int p = node[x].parent;\n        return !p || (node[p].child[0]\
     \ != x && node[p].child[1] != x);\n    }\n    void pull(int x) {\n        auto&\
@@ -155,7 +155,7 @@ data:
   isVerificationFile: false
   path: tests/daily_link_cut_path_fold.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_link_cut_path_fold.cpp

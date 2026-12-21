@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -14,10 +14,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MinimumCycleBasis.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCycleBasis.hpp
+  bundledCode: "#line 2 \"daily/graph/MinimumCycleBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCycleBasis.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -39,11 +42,11 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/MinimumCycleBasis.hpp\"\
-    \n#include <algorithm>\n#include <bit>\n#line 7 \"daily/graph/MinimumCycleBasis.hpp\"\
-    \n#include <functional>\n#line 9 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
-    \ <queue>\n#include <span>\n#line 12 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
-    \ <tuple>\n#line 15 \"daily/graph/MinimumCycleBasis.hpp\"\n\nnamespace eez::daily\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/MinimumCycleBasis.hpp\"\
+    \n#include <algorithm>\n#include <bit>\n#line 8 \"daily/graph/MinimumCycleBasis.hpp\"\
+    \n#include <functional>\n#line 10 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
+    \ <queue>\n#include <span>\n#line 13 \"daily/graph/MinimumCycleBasis.hpp\"\n#include\
+    \ <tuple>\n#line 16 \"daily/graph/MinimumCycleBasis.hpp\"\n\nnamespace eez::daily\
     \ {\nstruct CycleBasisEdge { int u,v; std::uint64_t weight; };\nstruct MinimumBasisCycle\
     \ {\n    std::uint64_t weight;\n    std::vector<int> vertices; // First vertex\
     \ is repeated at the end.\n    std::vector<std::size_t> edges;\n};\n\ninline std::vector<MinimumBasisCycle>\
@@ -100,13 +103,15 @@ data:
     \         if(parity) for(Id k=0;k<words;++k) support[j][k]^=s[k];\n        }\n\
     \        out.push_back(std::move(cycle));\n    }\n    return out;\n}\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <queue>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct\
-    \ CycleBasisEdge { int u,v; std::uint64_t weight; };\nstruct MinimumBasisCycle\
-    \ {\n    std::uint64_t weight;\n    std::vector<int> vertices; // First vertex\
-    \ is repeated at the end.\n    std::vector<std::size_t> edges;\n};\n\ninline std::vector<MinimumBasisCycle>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCycleBasis.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MinimumCycleBasis.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include <algorithm>\n#include <bit>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct CycleBasisEdge\
+    \ { int u,v; std::uint64_t weight; };\nstruct MinimumBasisCycle {\n    std::uint64_t\
+    \ weight;\n    std::vector<int> vertices; // First vertex is repeated at the end.\n\
+    \    std::vector<std::size_t> edges;\n};\n\ninline std::vector<MinimumBasisCycle>\
     \ minimum_cycle_basis(\n    int n,std::span<const CycleBasisEdge> edges) {\n \
     \   using Id=std::size_t;\n    using U=std::uint64_t;\n    using Score=std::pair<U,int>;\n\
     \    if(n<0) throw std::invalid_argument(\"negative cycle basis size\");\n   \
@@ -166,7 +171,7 @@ data:
   path: daily/graph/MinimumCycleBasis.hpp
   requiredBy:
   - tests/daily_minimum_cycle_basis.cpp
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MinimumCycleBasis.hpp
@@ -190,7 +195,7 @@ title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u91CD\u307F\u30B5\u30A4
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$、閉路空間の次元 $R$、$B=\lceil R/64\rceil$ とする。最短路探索を実行する始点の延べ数を $P$、復元した全閉路の長さの総和を $L$ とすると、時間 $O(1+(N+M)\alpha(N+1)+P(N+M)\log(N+M+2)+R^2B)$、領域 $O(1+N+M+RB+L)$。$P\le RN$、$L\le RN$。
+頂点数 $N$、辺数 $M$、閉路空間の次元 $R$、$B=\lceil R/64\rceil$ とする。最短路探索を実行する始点の延べ数を $P$、復元した全閉路の長さの総和を $L$ とすると、時間 $O((N+M)\alpha(N+1)+P(N+M)\log(N+M+2)+R^2B)$、領域 $O(N+M+RB+L)$。$P\le RN$、$L\le RN$。
 $R=0$ なら入力検査と Union-Find による全域森構築だけで、探索は行わない。小～中規模向け。重み同値なら歩数を最小にし、投影した閉歩道に余分な閉路が残らないようにします。参考：[Kavitha ほかの最小サイクル基底論文](https://link.springer.com/article/10.1007/s00453-007-9064-z)。 C++20、AVX2 不要です。
 
 全域森外の辺を閉路空間の座標として、選択済み閉路と直交する支持ベクトルを管理する。支持との内積が奇数になる最短閉路を、偶奇で頂点を二層に分けた最短路から求める。

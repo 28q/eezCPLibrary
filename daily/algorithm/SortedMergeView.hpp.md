@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SortedMergeView.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\n// Nonowning stable merge of two\
-    \ ranges already sorted by the same order.\ntemplate<class T,class Less=std::less<T>>\n\
-    class SortedMergeView {\n    std::span<const T> a_,b_;\n    [[no_unique_address]]\
-    \ Less less_;\n    bool second_first(std::size_t i,std::size_t j) const {\n  \
-    \      return j<b_.size() && (i==a_.size() || less_(b_[j],a_[i]));\n    }\npublic:\n\
-    \    struct Location {\n        bool second;\n        std::size_t index;\n   \
-    \     bool operator==(const Location&) const=default;\n    };\n    SortedMergeView(std::span<const\
-    \ T> a,std::span<const T> b,Less less=Less{})\n        :a_(a),b_(b),less_(std::move(less))\
-    \ {\n        if (b_.size()>std::numeric_limits<std::size_t>::max()-a_.size())\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SortedMergeView.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SortedMergeView.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SortedMergeView.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SortedMergeView.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\n// Nonowning stable merge of two ranges already sorted by the same order.\n\
+    template<class T,class Less=std::less<T>>\nclass SortedMergeView {\n    std::span<const\
+    \ T> a_,b_;\n    [[no_unique_address]] Less less_;\n    bool second_first(std::size_t\
+    \ i,std::size_t j) const {\n        return j<b_.size() && (i==a_.size() || less_(b_[j],a_[i]));\n\
+    \    }\npublic:\n    struct Location {\n        bool second;\n        std::size_t\
+    \ index;\n        bool operator==(const Location&) const=default;\n    };\n  \
+    \  SortedMergeView(std::span<const T> a,std::span<const T> b,Less less=Less{})\n\
+    \        :a_(a),b_(b),less_(std::move(less)) {\n        if (b_.size()>std::numeric_limits<std::size_t>::max()-a_.size())\n\
     \            throw std::length_error(\"merge length\");\n    }\n    std::size_t\
     \ size() const { return a_.size()+b_.size(); }\n    // Numbers of a- and b-elements\
     \ in the first k merged positions.\n    std::pair<std::size_t,std::size_t> split(std::size_t\
@@ -48,8 +48,9 @@ data:
     );\n        auto [i,j]=split(l);\n        for (;l<r;++l) {\n            if (second_first(i,j))\
     \ { emit(Location{true,j},b_[j]); ++j; }\n            else { emit(Location{false,i},a_[i]);\
     \ ++i; }\n        }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SortedMergeView.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SortedMergeView.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\n// Nonowning stable merge of two ranges already sorted by the same order.\n\
     template<class T,class Less=std::less<T>>\nclass SortedMergeView {\n    std::span<const\
@@ -88,7 +89,7 @@ data:
   path: daily/algorithm/SortedMergeView.hpp
   requiredBy:
   - tests/daily_window_frontiers_and_co_ranks.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SortedMergeView.hpp

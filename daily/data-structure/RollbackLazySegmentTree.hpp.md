@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -14,11 +14,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail {\n\
-    inline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLazySegmentTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackLazySegmentTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
+    \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -60,8 +63,8 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 4 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\
-    \n#include <optional>\n#line 8 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 5 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\
+    \n#include <optional>\n#line 9 \"daily/data-structure/RollbackLazySegmentTree.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T,class Action,class Op,class Map,class\
     \ Compose>\nclass RollbackLazySegmentTree {\n    using S=std::size_t;\n    using\
     \ Tag=std::optional<Action>;\n    struct Node {T value;Tag pending;};\n    struct\
@@ -101,23 +104,24 @@ data:
     RollbackLazySegmentTree point\");\n        assign(1,0,base_,i,value);\n    }\n\
     \    T fold(S l,S r) const {check(l,r);return l==r?id_:read(1,0,base_,l,r,std::nullopt);}\n\
     \    T all_fold() const {return tree_[1].value;}\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SegmentTree.hpp\"\n#include <cstddef>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class T,class Action,class Op,class Map,class\
-    \ Compose>\nclass RollbackLazySegmentTree {\n    using S=std::size_t;\n    using\
-    \ Tag=std::optional<Action>;\n    struct Node {T value;Tag pending;};\n    struct\
-    \ Change {S p;Node old;};\n    S n_,base_;\n    T id_;\n    [[no_unique_address]]\
-    \ Op op_;\n    [[no_unique_address]] Map map_;\n    [[no_unique_address]] Compose\
-    \ compose_;\n    std::vector<Node> tree_;\n    std::vector<Change> log_;\n\n \
-    \   void check(S l,S r) const {if(l>r||r>n_)throw std::out_of_range(\"RollbackLazySegmentTree\
-    \ range\");}\n    Tag join(const Tag& newer,const Tag& older) const {\n      \
-    \  return newer&&older ? Tag(compose_(*newer,*older)) : (newer?newer:older);\n\
-    \    }\n    void save(S p){log_.push_back({p,tree_[p]});}\n    void cover(S p,S\
-    \ len,const Action& f) {\n        auto& a=tree_[p];save(p);\n        a.value=map_(f,a.value,len);\n\
-    \        if(len>1)a.pending=join(Tag(f),a.pending);\n    }\n    void push(S p,S\
-    \ left,S right) {\n        if(!tree_[p].pending)return;\n        const auto f=*tree_[p].pending;\n\
-    \        cover(p*2,left,f);cover(p*2+1,right,f);\n        save(p);tree_[p].pending.reset();\n\
-    \    }\n    void pull(S p){save(p);tree_[p].value=op_(tree_[p*2].value,tree_[p*2+1].value);}\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackLazySegmentTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLazySegmentTree.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <cstddef>\n#include <optional>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class T,class Action,class Op,class Map,class Compose>\nclass RollbackLazySegmentTree\
+    \ {\n    using S=std::size_t;\n    using Tag=std::optional<Action>;\n    struct\
+    \ Node {T value;Tag pending;};\n    struct Change {S p;Node old;};\n    S n_,base_;\n\
+    \    T id_;\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]] Map\
+    \ map_;\n    [[no_unique_address]] Compose compose_;\n    std::vector<Node> tree_;\n\
+    \    std::vector<Change> log_;\n\n    void check(S l,S r) const {if(l>r||r>n_)throw\
+    \ std::out_of_range(\"RollbackLazySegmentTree range\");}\n    Tag join(const Tag&\
+    \ newer,const Tag& older) const {\n        return newer&&older ? Tag(compose_(*newer,*older))\
+    \ : (newer?newer:older);\n    }\n    void save(S p){log_.push_back({p,tree_[p]});}\n\
+    \    void cover(S p,S len,const Action& f) {\n        auto& a=tree_[p];save(p);\n\
+    \        a.value=map_(f,a.value,len);\n        if(len>1)a.pending=join(Tag(f),a.pending);\n\
+    \    }\n    void push(S p,S left,S right) {\n        if(!tree_[p].pending)return;\n\
+    \        const auto f=*tree_[p].pending;\n        cover(p*2,left,f);cover(p*2+1,right,f);\n\
+    \        save(p);tree_[p].pending.reset();\n    }\n    void pull(S p){save(p);tree_[p].value=op_(tree_[p*2].value,tree_[p*2+1].value);}\n\
     \    void edit(S p,S l,S r,S a,S b,const Action& f){\n        if(r<=a||b<=l)return;\n\
     \        if(a<=l&&r<=b){cover(p,r-l,f);return;}\n        S m=l+(r-l)/2;push(p,m-l,r-m);\n\
     \        edit(p*2,l,m,a,b,f);edit(p*2+1,m,r,a,b,f);pull(p);\n    }\n    void assign(S\
@@ -148,7 +152,7 @@ data:
   path: daily/data-structure/RollbackLazySegmentTree.hpp
   requiredBy:
   - tests/daily_advanced_range_maps.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RollbackLazySegmentTree.hpp

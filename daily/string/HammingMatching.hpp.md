@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -15,9 +15,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/HammingMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/HammingMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/HammingMatching.hpp
+  bundledCode: "#line 2 \"daily/string/HammingMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/HammingMatching.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -126,45 +127,47 @@ data:
     \ index(joined);\n    std::vector<int> out;\n    for (auto i = 0; i <= static_cast<int>(n\
     \ - m); ++i)\n        if (index.distance_at_most(i, static_cast<int>(n), static_cast<int>(m),\
     \ limit)) out.push_back(i);\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SuffixIndex.hpp\"\n#include <concepts>\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass HammingIndex {\n    SuffixIndex index_;\n\n    template<class Visit>\n\
-    \    std::optional<int> scan(int a, int b, int length, int limit, Visit&& visit)\
-    \ const {\n        if (a < 0 || b < 0 || length < 0 || a > size() - length ||\
-    \ b > size() - length || limit < 0)\n            throw std::out_of_range(\"substring\
-    \ or mismatch limit\");\n        int count = 0;\n        for (int k = 0; k < length;)\
-    \ {\n            const auto equal = index_.lce(a + k, b + k);\n            if\
-    \ (equal >= length - k) break;\n            k += equal;\n            if (count\
-    \ == limit) return std::nullopt;\n            ++count;\n            visit(k++);\n\
-    \        }\n        return count;\n    }\n\npublic:\n    explicit HammingIndex(std::string_view\
-    \ s) : index_(s) {}\n    template<std::integral T, std::size_t Extent>\n    explicit\
-    \ HammingIndex(std::span<T, Extent> s) : index_(s) {}\n    int size() const {\
-    \ return index_.size(); }\n    std::optional<int> distance_at_most(int a, int\
-    \ b, int length, int limit) const {\n        return scan(a, b, length, limit,\
-    \ [](int) {});\n    }\n    std::optional<std::vector<int>> mismatch_positions(int\
-    \ a, int b, int length, int limit) const {\n        std::vector<int> out;\n  \
-    \      if (!scan(a, b, length, limit, [&](int k) { out.push_back(k); })) return\
-    \ std::nullopt;\n        return out;\n    }\n};\n\ninline std::vector<int> hamming_matches(std::string_view\
-    \ text, std::string_view pattern, int limit) {\n    if (limit < 0) throw std::out_of_range(\"\
-    mismatch limit\");\n    const auto n = text.size(), m = pattern.size();\n    if\
-    \ (m > n) return {};\n    constexpr std::size_t max = std::numeric_limits<int>::max()\
-    \ - 1;\n    if (n > max) throw std::length_error(\"text too large\");\n    if\
-    \ (std::size_t(limit) >= m) {\n        std::vector<int> out(n - m + 1);\n    \
-    \    std::iota(out.begin(), out.end(), 0);\n        return out;\n    }\n    if\
-    \ (m > max - n) throw std::length_error(\"combined text and pattern too large\"\
-    );\n    std::string joined(text);\n    joined.append(pattern);\n    const HammingIndex\
-    \ index(joined);\n    std::vector<int> out;\n    for (auto i = 0; i <= static_cast<int>(n\
-    \ - m); ++i)\n        if (index.distance_at_most(i, static_cast<int>(n), static_cast<int>(m),\
-    \ limit)) out.push_back(i);\n    return out;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/HammingMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/HammingMatching.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass HammingIndex {\n    SuffixIndex index_;\n\n  \
+    \  template<class Visit>\n    std::optional<int> scan(int a, int b, int length,\
+    \ int limit, Visit&& visit) const {\n        if (a < 0 || b < 0 || length < 0\
+    \ || a > size() - length || b > size() - length || limit < 0)\n            throw\
+    \ std::out_of_range(\"substring or mismatch limit\");\n        int count = 0;\n\
+    \        for (int k = 0; k < length;) {\n            const auto equal = index_.lce(a\
+    \ + k, b + k);\n            if (equal >= length - k) break;\n            k +=\
+    \ equal;\n            if (count == limit) return std::nullopt;\n            ++count;\n\
+    \            visit(k++);\n        }\n        return count;\n    }\n\npublic:\n\
+    \    explicit HammingIndex(std::string_view s) : index_(s) {}\n    template<std::integral\
+    \ T, std::size_t Extent>\n    explicit HammingIndex(std::span<T, Extent> s) :\
+    \ index_(s) {}\n    int size() const { return index_.size(); }\n    std::optional<int>\
+    \ distance_at_most(int a, int b, int length, int limit) const {\n        return\
+    \ scan(a, b, length, limit, [](int) {});\n    }\n    std::optional<std::vector<int>>\
+    \ mismatch_positions(int a, int b, int length, int limit) const {\n        std::vector<int>\
+    \ out;\n        if (!scan(a, b, length, limit, [&](int k) { out.push_back(k);\
+    \ })) return std::nullopt;\n        return out;\n    }\n};\n\ninline std::vector<int>\
+    \ hamming_matches(std::string_view text, std::string_view pattern, int limit)\
+    \ {\n    if (limit < 0) throw std::out_of_range(\"mismatch limit\");\n    const\
+    \ auto n = text.size(), m = pattern.size();\n    if (m > n) return {};\n    constexpr\
+    \ std::size_t max = std::numeric_limits<int>::max() - 1;\n    if (n > max) throw\
+    \ std::length_error(\"text too large\");\n    if (std::size_t(limit) >= m) {\n\
+    \        std::vector<int> out(n - m + 1);\n        std::iota(out.begin(), out.end(),\
+    \ 0);\n        return out;\n    }\n    if (m > max - n) throw std::length_error(\"\
+    combined text and pattern too large\");\n    std::string joined(text);\n    joined.append(pattern);\n\
+    \    const HammingIndex index(joined);\n    std::vector<int> out;\n    for (auto\
+    \ i = 0; i <= static_cast<int>(n - m); ++i)\n        if (index.distance_at_most(i,\
+    \ static_cast<int>(n), static_cast<int>(m), limit)) out.push_back(i);\n    return\
+    \ out;\n}\n\n} // namespace eez::daily\n"
   dependsOn:
   - daily/string/SuffixIndex.hpp
   isVerificationFile: false
   path: daily/string/HammingMatching.hpp
   requiredBy:
   - tests/daily_string_matching.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/HammingMatching.hpp

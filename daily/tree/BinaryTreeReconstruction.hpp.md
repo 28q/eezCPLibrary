@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/BinaryTreeReconstruction.hpp\"\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <map>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class BinaryTreeOrder { preorder, postorder };\n\nstruct BinaryTreeShape\
-    \ {\n    int root = -1;\n    std::vector<int> left, right;  // All indices are\
-    \ positions in inorder.\n};\n\ntemplate<class T,class Compare=std::less<T>>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/BinaryTreeReconstruction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/BinaryTreeReconstruction.hpp
+  bundledCode: "#line 2 \"daily/tree/BinaryTreeReconstruction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/BinaryTreeReconstruction.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <map>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class BinaryTreeOrder { preorder, postorder };\n\
+    \nstruct BinaryTreeShape {\n    int root = -1;\n    std::vector<int> left, right;\
+    \  // All indices are positions in inorder.\n};\n\ntemplate<class T,class Compare=std::less<T>>\n\
     std::optional<BinaryTreeShape> reconstruct_binary_tree(\n    std::span<const T>\
     \ inorder, std::span<const T> order,\n    BinaryTreeOrder kind=BinaryTreeOrder::preorder,\
     \ Compare comp={}) {\n    using Size=std::size_t;\n    if (inorder.size()!=order.size())\
@@ -35,15 +37,17 @@ data:
     \       const auto right_subtree=[&] { if (v+1<r) stack.push_back({v+1,r,v,true});\
     \ };\n        if (pre) { right_subtree(); left(); }\n        else { left(); right_subtree();\
     \ }\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
-    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nenum class BinaryTreeOrder { preorder,\
-    \ postorder };\n\nstruct BinaryTreeShape {\n    int root = -1;\n    std::vector<int>\
-    \ left, right;  // All indices are positions in inorder.\n};\n\ntemplate<class\
-    \ T,class Compare=std::less<T>>\nstd::optional<BinaryTreeShape> reconstruct_binary_tree(\n\
-    \    std::span<const T> inorder, std::span<const T> order,\n    BinaryTreeOrder\
-    \ kind=BinaryTreeOrder::preorder, Compare comp={}) {\n    using Size=std::size_t;\n\
-    \    if (inorder.size()!=order.size()) return std::nullopt;\n    if (inorder.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/BinaryTreeReconstruction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/BinaryTreeReconstruction.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <map>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class BinaryTreeOrder { preorder, postorder };\n\
+    \nstruct BinaryTreeShape {\n    int root = -1;\n    std::vector<int> left, right;\
+    \  // All indices are positions in inorder.\n};\n\ntemplate<class T,class Compare=std::less<T>>\n\
+    std::optional<BinaryTreeShape> reconstruct_binary_tree(\n    std::span<const T>\
+    \ inorder, std::span<const T> order,\n    BinaryTreeOrder kind=BinaryTreeOrder::preorder,\
+    \ Compare comp={}) {\n    using Size=std::size_t;\n    if (inorder.size()!=order.size())\
+    \ return std::nullopt;\n    if (inorder.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many tree vertices\");\n    const int n=static_cast<int>(inorder.size());\n\
     \    std::map<T,int,Compare> index(comp);\n    for (int i=0; i<n; ++i) if (!index.emplace(inorder[i],i).second)\
     \ return std::nullopt;\n    BinaryTreeShape out{-1,std::vector<int>(n,-1),std::vector<int>(n,-1)};\n\
@@ -63,7 +67,7 @@ data:
   path: daily/tree/BinaryTreeReconstruction.hpp
   requiredBy:
   - tests/daily_graph_witnesses.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/BinaryTreeReconstruction.hpp
@@ -86,7 +90,7 @@ title: "\u8D70\u67FB\u9806\u304B\u3089\u4E8C\u5206\u6728\u3092\u5FA9\u5143"
 
 ## 計算量
 
-非空入力で時間 $O(N\log(N+1))$、領域 $O(N)$。ラベルのコピーと比較は定数時間とする。空入力や長さが異なる入力では時間・領域とも定数。中順列の各区間を根で左右に分け、明示的スタックで処理する。
+非空入力で時間 $O(N\log N)$、領域 $O(N)$。ラベルのコピーと比較は定数時間とする。空入力や長さが異なる入力では時間・領域とも定数。中順列の各区間を根で左右に分け、明示的スタックで処理する。
 
 ```cpp
 #include "daily/tree/BinaryTreeReconstruction.hpp"

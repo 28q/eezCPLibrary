@@ -5,7 +5,7 @@ data:
     path: daily/graph/DisjointDirectedPaths.hpp
     title: "\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\u7D20\u306A\u6709\u5411\u30D1\
       \u30B9\u306E\u6700\u5927\u96C6\u5408"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
@@ -22,7 +22,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/MinimumCostDisjointPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCostDisjointPaths.hpp.html\n\
+    #line 2 \"daily/graph/DisjointDirectedPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DisjointDirectedPaths.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -77,9 +79,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 7 \"daily/graph/DisjointDirectedPaths.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 8 \"daily/graph/DisjointDirectedPaths.hpp\"\
+    \n#include <utility>\n#line 10 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
     \ eez::daily {\nenum class PathDisjointness { edge, internal_vertex };\nstruct\
     \ DisjointPath { std::vector<int> vertices; std::vector<std::size_t> edge_ids;\
     \ };\nstruct DisjointPathCertificate {\n    std::vector<DisjointPath> paths;\n\
@@ -117,12 +119,11 @@ data:
     \ path_edges.pop_back();\n                }\n            }\n        }\n      \
     \  result.paths.push_back({path,path_edges});\n        for (int v:path) position[v]=-1;\n\
     \        path.clear(); path_edges.clear();\n    }\n    return result;\n}\n}  //\
-    \ namespace eez::daily\n#line 2 \"daily/graph/MinCostFlow.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/MinCostFlow.hpp\"\
-    \n#include <functional>\n#line 7 \"daily/graph/MinCostFlow.hpp\"\n#include <optional>\n\
-    #line 12 \"daily/graph/MinCostFlow.hpp\"\n\nnamespace eez::daily {\n\nclass MinCostFlow\
-    \ {\n    using Int = long long;\n    using Id = std::size_t;\n    static constexpr\
-    \ Int lo=std::numeric_limits<Int>::min(), hi=std::numeric_limits<Int>::max();\n\
+    \ namespace eez::daily\n#line 2 \"daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
+    #line 5 \"daily/graph/MinCostFlow.hpp\"\n#include <functional>\n#line 7 \"daily/graph/MinCostFlow.hpp\"\
+    \n#include <optional>\n#line 12 \"daily/graph/MinCostFlow.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass MinCostFlow {\n    using Int = long long;\n    using Id = std::size_t;\n\
+    \    static constexpr Int lo=std::numeric_limits<Int>::min(), hi=std::numeric_limits<Int>::max();\n\
     \    struct Arc { int to; Int cap,cost; };\n    std::vector<std::vector<Id>> adj_;\n\
     \    std::vector<Arc> arc_;\n\n    void check(int v) const {\n        if (v<0\
     \ || Id(v)>=adj_.size()) throw std::out_of_range(\"min-cost flow vertex\");\n\
@@ -181,8 +182,8 @@ data:
     \  if (last && *last==marginal) curve.pop_back();\n            curve.push_back({f,cost});\n\
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
-    \ namespace eez::daily\n#line 6 \"daily/graph/MinimumCostDisjointPaths.hpp\"\n\
-    #include <cstdint>\n#line 13 \"daily/graph/MinimumCostDisjointPaths.hpp\"\n\n\
+    \ namespace eez::daily\n#line 7 \"daily/graph/MinimumCostDisjointPaths.hpp\"\n\
+    #include <cstdint>\n#line 14 \"daily/graph/MinimumCostDisjointPaths.hpp\"\n\n\
     namespace eez::daily {\nstruct CostedDisjointArc { int from,to; std::int64_t cost;\
     \ };\nstruct MinimumCostDisjointPaths { std::int64_t cost; std::vector<DisjointPath>\
     \ paths; };\n\ninline std::optional<MinimumCostDisjointPaths> minimum_cost_disjoint_paths(\n\
@@ -324,7 +325,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_cost_disjoint_paths.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_cost_disjoint_paths.cpp

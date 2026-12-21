@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/StreamingSubsequenceDictionary.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/StreamingSubsequenceDictionary.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/StreamingSubsequenceDictionary.hpp
+  bundledCode: "#line 2 \"daily/string/StreamingSubsequenceDictionary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StreamingSubsequenceDictionary.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass StreamingSubsequenceDictionary\
     \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
     \    struct Node { Z parent=none,first=none,terminal=none,boundary=none; };\n\
@@ -52,9 +54,11 @@ data:
     \        std::vector<Z> out;\n        for (auto v=patterns_[pattern].node;v;v=nodes_[v].parent)\n\
     \            out.push_back(nodes_[v].boundary-1);\n        std::reverse(out.begin(),out.end());\n\
     \        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StreamingSubsequenceDictionary\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/StreamingSubsequenceDictionary.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/StreamingSubsequenceDictionary.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass StreamingSubsequenceDictionary\
     \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
     \    struct Node { Z parent=none,first=none,terminal=none,boundary=none; };\n\
     \    struct Edge { unsigned char byte; Z to,sibling,wait=none; };\n    struct\
@@ -97,7 +101,7 @@ data:
   path: daily/string/StreamingSubsequenceDictionary.hpp
   requiredBy:
   - tests/daily_streaming_subsequence_dictionary.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/StreamingSubsequenceDictionary.hpp

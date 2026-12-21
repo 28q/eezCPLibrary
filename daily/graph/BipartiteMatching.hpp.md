@@ -2,18 +2,18 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteEdgeColoring.hpp
     title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
       \u8272"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatchingAnalysis.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u306E\u5FC5\u9808\
       \u8FBA\u30FB\u4EFB\u610F\u8FBA\u30FB\u4E0D\u4F7F\u7528\u8FBA (BipartiteMatchingAnalysis)"
   - icon: ':warning:'
     path: daily/graph/DAGPathCover.hpp
     title: "DAG \u306E\u6700\u5C0F\u9802\u70B9\u7D20\u30D1\u30B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
@@ -59,33 +59,33 @@ data:
     path: tests/daily_rooted_tree_pattern_embedding.cpp
     title: tests/daily_rooted_tree_pattern_embedding.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
     title: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
     title: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
     title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n  \
-    \  // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMatching.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -126,8 +126,9 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
     \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
@@ -198,8 +199,8 @@ data:
   - tests/daily_density_and_scheduling.cpp
   - tests/daily_rooted_tree_pattern_embedding.cpp
   - tests/daily_bipartite_tools.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp

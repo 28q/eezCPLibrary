@@ -11,21 +11,21 @@ data:
   - icon: ':warning:'
     path: daily/linear-algebra/PolynomialMatrixDeterminant.hpp
     title: "\u591A\u9805\u5F0F\u884C\u5217\u306E\u884C\u5217\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SquarefreeCount.hpp
     title: "\u5E73\u65B9\u56E0\u5B50\u3092\u6301\u305F\u306A\u3044\u6574\u6570\u306E\
       \u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SternBrocotPath.hpp
     title: "Stern\u2013Brocot \u6728\u306E\u5727\u7E2E\u30D1\u30B9"
   _extendedRequiredBy: []
@@ -36,6 +36,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/linear-algebra/PolynomialMatrixDeterminant.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PolynomialMatrixDeterminant.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Entry polynomials\
     \ and the determinant have coefficients in ascending order.\ntemplate<class T,class\
@@ -77,20 +78,22 @@ data:
     \        basis.push_back(zero);\n        for(std::size_t i=basis.size();i-- >0;)\n\
     \            basis[i]=((i?basis[i-1]:zero)-k_ring*basis[i])*inv_integer[k+1];\n\
     \    }\n    while(!out.empty()&&out.back()==zero)out.pop_back();\n    return out;\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/linear-algebra/LowRankFactorization.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct LowRankFactorization {\n\
-    \    std::vector<std::size_t> columns; // Independent original column indices.\n\
-    \    std::vector<std::vector<T>> left,right; // A=left*right.\n};\n\ntemplate<class\
-    \ T,class Inverse>\nLowRankFactorization<T> low_rank_factorization(\n    const\
-    \ std::vector<std::vector<T>>& a,std::size_t columns,\n    const T& zero,const\
-    \ T& one,Inverse inv) {\n    const auto rows=a.size();\n    for(const auto& row:a)if(row.size()!=columns)throw\
-    \ std::invalid_argument(\"low-rank matrix shape\");\n    LowRankFactorization<T>\
-    \ out;\n    out.left.resize(rows);\n    std::vector<std::vector<T>> basis(rows),repr(rows);\n\
-    \    std::vector<T> v(rows,zero);\n    for(std::size_t j=0;j<columns;++j){\n \
-    \       for(std::size_t i=0;i<rows;++i)v[i]=a[i][j];\n        std::vector<T> coefficients(out.columns.size(),zero);\n\
-    \        std::size_t k=0;\n        for(;k<rows;++k){\n            if(v[k]==zero)continue;\n\
-    \            if(basis[k].empty())break;\n            const T scale=v[k];\n   \
-    \         for(auto i=k;i<rows;++i)v[i]=v[i]-scale*basis[k][i];\n            for(std::size_t\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/linear-algebra/LowRankFactorization.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LowRankFactorization.hpp.html\n\
+    #line 7 \"daily/linear-algebra/LowRankFactorization.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct LowRankFactorization {\n    std::vector<std::size_t>\
+    \ columns; // Independent original column indices.\n    std::vector<std::vector<T>>\
+    \ left,right; // A=left*right.\n};\n\ntemplate<class T,class Inverse>\nLowRankFactorization<T>\
+    \ low_rank_factorization(\n    const std::vector<std::vector<T>>& a,std::size_t\
+    \ columns,\n    const T& zero,const T& one,Inverse inv) {\n    const auto rows=a.size();\n\
+    \    for(const auto& row:a)if(row.size()!=columns)throw std::invalid_argument(\"\
+    low-rank matrix shape\");\n    LowRankFactorization<T> out;\n    out.left.resize(rows);\n\
+    \    std::vector<std::vector<T>> basis(rows),repr(rows);\n    std::vector<T> v(rows,zero);\n\
+    \    for(std::size_t j=0;j<columns;++j){\n        for(std::size_t i=0;i<rows;++i)v[i]=a[i][j];\n\
+    \        std::vector<T> coefficients(out.columns.size(),zero);\n        std::size_t\
+    \ k=0;\n        for(;k<rows;++k){\n            if(v[k]==zero)continue;\n     \
+    \       if(basis[k].empty())break;\n            const T scale=v[k];\n        \
+    \    for(auto i=k;i<rows;++i)v[i]=v[i]-scale*basis[k][i];\n            for(std::size_t\
     \ i=0;i<repr[k].size();++i)\n                coefficients[i]=coefficients[i]+scale*repr[k][i];\n\
     \        }\n        if(k==rows){\n            for(std::size_t i=0;i<coefficients.size();++i)out.right[i][j]=coefficients[i];\n\
     \            continue;\n        }\n        const T z=inv(v[k]);\n        basis[k].assign(rows,zero);\n\
@@ -98,8 +101,10 @@ data:
     \        for(auto& x:repr[k])x=zero-z*x;\n        repr[k].push_back(z);\n    \
     \    out.columns.push_back(j);\n        out.right.emplace_back(columns,zero)[j]=one;\n\
     \        for(std::size_t i=0;i<rows;++i)out.left[i].push_back(a[i][j]);\n    }\n\
-    \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\
-    \n\n#include <bit>\n#include <cstdint>\n#line 6 \"daily/math/IntegerKthRoot.hpp\"\
+    \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/SquarefreeCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/SquarefreeCount.hpp.html\n\
+    #line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#include <bit>\n#include <cstdint>\n#line 7 \"daily/math/IntegerKthRoot.hpp\"\
     \n\nnamespace eez::daily {\n\ninline constexpr std::uint64_t integer_kth_root(std::uint64_t\
     \ x, unsigned k) {\n    if (!k) throw std::invalid_argument(\"zero root exponent\"\
     );\n    if (k == 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n\
@@ -109,7 +114,7 @@ data:
     \ return true;\n    };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits\
     \ - 1) / k + 1);\n    while (hi - lo > 1) {\n        const auto m = lo + (hi -\
     \ lo) / 2;\n        (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  //\
-    \ namespace eez::daily\n#line 7 \"daily/math/SquarefreeCount.hpp\"\n\nnamespace\
+    \ namespace eez::daily\n#line 8 \"daily/math/SquarefreeCount.hpp\"\n\nnamespace\
     \ eez::daily {\n\n// Count positive squarefree integers up to n, with O(n^(2/5))\
     \ dense storage.\ninline std::uint64_t squarefree_count(std::uint64_t n) {\n \
     \   using U=std::uint64_t;\n    using I=std::int64_t;\n    if(n>1'000'000'000'000'000'000ULL)throw\
@@ -127,10 +132,12 @@ data:
     \    // exactly when we need a value beyond the precomputed prefix.\n        \
     \    m-=I(r-j+1)*(q<=limit?prefix[q]:tail[i*j*j]);\n            j=r+1;\n     \
     \   }\n        tail[i]=m;\n        ans+=m-prefix[limit];\n    }\n    return U(ans);\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/math/SternBrocotPath.hpp\"\n#include\
-    \ <optional>\n#include <span>\n#line 11 \"daily/math/SternBrocotPath.hpp\"\n\n\
-    namespace eez::daily {\n\nstruct SternBrocotFraction {\n    std::uint64_t numerator,denominator;\n\
-    \    friend bool operator==(const SternBrocotFraction&,const SternBrocotFraction&)=default;\n\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/math/SternBrocotPath.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/SternBrocotPath.hpp.html\n#line\
+    \ 7 \"daily/math/SternBrocotPath.hpp\"\n#include <optional>\n#include <span>\n\
+    #line 12 \"daily/math/SternBrocotPath.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ SternBrocotFraction {\n    std::uint64_t numerator,denominator;\n    friend\
+    \ bool operator==(const SternBrocotFraction&,const SternBrocotFraction&)=default;\n\
     };\nstruct SternBrocotRun {\n    bool right;\n    std::uint64_t count;\n    friend\
     \ bool operator==(const SternBrocotRun&,const SternBrocotRun&)=default;\n};\n\n\
     inline std::vector<SternBrocotRun> stern_brocot_encode(std::uint64_t a,std::uint64_t\
@@ -164,11 +171,13 @@ data:
     \ out;\n    for(const auto [right,k]:path){\n        if(!depth)break;\n      \
     \  const auto used=std::min(depth,k);\n        out.push_back({right,used});\n\
     \        depth-=used;\n    }\n    if(depth)return std::nullopt;\n    return out;\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/algorithm/CombinationIndex.hpp\"\
-    \n#include <numeric>\n#line 11 \"daily/algorithm/CombinationIndex.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ninline std::optional<std::uint64_t> bounded_binomial_count(\n\
-    \    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
-    \ {\n    using U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/algorithm/CombinationIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationIndex.hpp.html\n\
+    #line 7 \"daily/algorithm/CombinationIndex.hpp\"\n#include <numeric>\n#line 12\
+    \ \"daily/algorithm/CombinationIndex.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \ std::optional<std::uint64_t> bounded_binomial_count(\n    std::uint64_t n,std::uint64_t\
+    \ k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max()) {\n    using\
+    \ U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
     \    k=std::min(k,n-k);\n    U v=1;\n    for(U i=1;i<=k;++i){\n        const U\
     \ top=n-k+i,g=std::gcd(top,i);\n        // After common factors are removed, validity\
     \ of the binomial recurrence\n        // implies that i/g divides the previous\
@@ -189,10 +198,11 @@ data:
     \      const U mid=l+(r-l+1)/2;\n            if(bounded_binomial_count(mid,i,rank))l=mid;\n\
     \            else r=mid-1;\n        }\n        rank-=*bounded_binomial_count(l,i,rank);\n\
     \        ans[i-1]=l;\n        n=l;\n    }\n    return ans;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct\
-    \ Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \ eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
@@ -202,9 +212,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -412,7 +422,7 @@ data:
   isVerificationFile: false
   path: tests/daily_polynomial_and_count_indices.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_polynomial_and_count_indices.cpp

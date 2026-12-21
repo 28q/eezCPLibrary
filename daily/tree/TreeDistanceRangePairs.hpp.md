@@ -10,33 +10,35 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeDistanceRangePairs.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Count unordered distinct vertex\
-    \ pairs at an unweighted distance in [lo, hi].\ninline long long tree_distance_range_pairs(\n\
-    \    int n,std::span<const std::pair<int,int>> edges,int lo,int hi) {\n    if\
-    \ (n < 0) throw std::invalid_argument(\"negative forest size\");\n    std::vector<std::vector<int>>\
-    \ graph(n);\n    for (auto [u,v] : edges) {\n        if (u < 0 || u >= n || v\
-    \ < 0 || v >= n)\n            throw std::out_of_range(\"forest endpoint\");\n\
-    \        graph[u].push_back(v); graph[v].push_back(u);\n    }\n    std::vector<int>\
-    \ parent(n,-2), order;\n    order.reserve(n);\n    for (int root = 0; root < n;\
-    \ ++root) if (parent[root] == -2) {\n        std::size_t i = order.size();\n \
-    \       parent[root] = -1; order.push_back(root);\n        while (i < order.size())\
-    \ {\n            const int u = order[i++];\n            for (int v : graph[u])\
-    \ if (v != parent[u]) {\n                if (parent[v] != -2) throw std::invalid_argument(\"\
-    expected a forest\");\n                parent[v] = u; order.push_back(v);\n  \
-    \          }\n        }\n    }\n    lo = std::max(lo,1);\n    hi = std::min(hi,n-1);\n\
-    \    if (lo > hi) return 0;\n    // Reverse suffix sizes: back() is the entire\
-    \ subtree, and the first\n    // entry counts vertices at maximum depth. Shift\
-    \ by appending a new total.\n    std::vector<std::vector<int>> subtree(n);\n \
-    \   auto suffix = [](const std::vector<int>& a,int d) {\n        if (d <= 0) return\
-    \ a.back();\n        if (static_cast<std::size_t>(d) >= a.size()) return 0;\n\
-    \        return a[a.size()-1-d];\n    };\n    auto in_range = [&](const std::vector<int>&\
-    \ a,int d) {\n        return suffix(a,lo-d)-suffix(a,hi-d+1);\n    };\n    long\
-    \ long result = 0;\n    for (auto p = order.rbegin(); p != order.rend(); ++p)\
-    \ {\n        const int u = *p;\n        int heavy = -1;\n        for (int v :\
-    \ graph[u]) if (parent[v] == u &&\n                (heavy < 0 || subtree[v].size()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceRangePairs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceRangePairs.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeDistanceRangePairs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceRangePairs.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Count unordered\
+    \ distinct vertex pairs at an unweighted distance in [lo, hi].\ninline long long\
+    \ tree_distance_range_pairs(\n    int n,std::span<const std::pair<int,int>> edges,int\
+    \ lo,int hi) {\n    if (n < 0) throw std::invalid_argument(\"negative forest size\"\
+    );\n    std::vector<std::vector<int>> graph(n);\n    for (auto [u,v] : edges)\
+    \ {\n        if (u < 0 || u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"\
+    forest endpoint\");\n        graph[u].push_back(v); graph[v].push_back(u);\n \
+    \   }\n    std::vector<int> parent(n,-2), order;\n    order.reserve(n);\n    for\
+    \ (int root = 0; root < n; ++root) if (parent[root] == -2) {\n        std::size_t\
+    \ i = order.size();\n        parent[root] = -1; order.push_back(root);\n     \
+    \   while (i < order.size()) {\n            const int u = order[i++];\n      \
+    \      for (int v : graph[u]) if (v != parent[u]) {\n                if (parent[v]\
+    \ != -2) throw std::invalid_argument(\"expected a forest\");\n               \
+    \ parent[v] = u; order.push_back(v);\n            }\n        }\n    }\n    lo\
+    \ = std::max(lo,1);\n    hi = std::min(hi,n-1);\n    if (lo > hi) return 0;\n\
+    \    // Reverse suffix sizes: back() is the entire subtree, and the first\n  \
+    \  // entry counts vertices at maximum depth. Shift by appending a new total.\n\
+    \    std::vector<std::vector<int>> subtree(n);\n    auto suffix = [](const std::vector<int>&\
+    \ a,int d) {\n        if (d <= 0) return a.back();\n        if (static_cast<std::size_t>(d)\
+    \ >= a.size()) return 0;\n        return a[a.size()-1-d];\n    };\n    auto in_range\
+    \ = [&](const std::vector<int>& a,int d) {\n        return suffix(a,lo-d)-suffix(a,hi-d+1);\n\
+    \    };\n    long long result = 0;\n    for (auto p = order.rbegin(); p != order.rend();\
+    \ ++p) {\n        const int u = *p;\n        int heavy = -1;\n        for (int\
+    \ v : graph[u]) if (parent[v] == u &&\n                (heavy < 0 || subtree[v].size()\
     \ > subtree[heavy].size())) heavy = v;\n        auto& a = subtree[u];\n      \
     \  if (heavy < 0) { a.push_back(1); continue; }\n        a = std::move(subtree[heavy]);\n\
     \        a.push_back(a.back()+1);\n        result += in_range(a,0); // u with\
@@ -49,32 +51,33 @@ data:
     \           a[a.size()-b.size()-1+i] += b[i];\n            a.back() += b.back();\n\
     \        }\n        if (parent[u] == -1) std::vector<int>().swap(a);\n    }\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Count unordered distinct vertex pairs at an unweighted distance in [lo,\
-    \ hi].\ninline long long tree_distance_range_pairs(\n    int n,std::span<const\
-    \ std::pair<int,int>> edges,int lo,int hi) {\n    if (n < 0) throw std::invalid_argument(\"\
-    negative forest size\");\n    std::vector<std::vector<int>> graph(n);\n    for\
-    \ (auto [u,v] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >= n)\n  \
-    \          throw std::out_of_range(\"forest endpoint\");\n        graph[u].push_back(v);\
-    \ graph[v].push_back(u);\n    }\n    std::vector<int> parent(n,-2), order;\n \
-    \   order.reserve(n);\n    for (int root = 0; root < n; ++root) if (parent[root]\
-    \ == -2) {\n        std::size_t i = order.size();\n        parent[root] = -1;\
-    \ order.push_back(root);\n        while (i < order.size()) {\n            const\
-    \ int u = order[i++];\n            for (int v : graph[u]) if (v != parent[u])\
-    \ {\n                if (parent[v] != -2) throw std::invalid_argument(\"expected\
-    \ a forest\");\n                parent[v] = u; order.push_back(v);\n         \
-    \   }\n        }\n    }\n    lo = std::max(lo,1);\n    hi = std::min(hi,n-1);\n\
-    \    if (lo > hi) return 0;\n    // Reverse suffix sizes: back() is the entire\
-    \ subtree, and the first\n    // entry counts vertices at maximum depth. Shift\
-    \ by appending a new total.\n    std::vector<std::vector<int>> subtree(n);\n \
-    \   auto suffix = [](const std::vector<int>& a,int d) {\n        if (d <= 0) return\
-    \ a.back();\n        if (static_cast<std::size_t>(d) >= a.size()) return 0;\n\
-    \        return a[a.size()-1-d];\n    };\n    auto in_range = [&](const std::vector<int>&\
-    \ a,int d) {\n        return suffix(a,lo-d)-suffix(a,hi-d+1);\n    };\n    long\
-    \ long result = 0;\n    for (auto p = order.rbegin(); p != order.rend(); ++p)\
-    \ {\n        const int u = *p;\n        int heavy = -1;\n        for (int v :\
-    \ graph[u]) if (parent[v] == u &&\n                (heavy < 0 || subtree[v].size()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDistanceRangePairs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeDistanceRangePairs.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Count unordered\
+    \ distinct vertex pairs at an unweighted distance in [lo, hi].\ninline long long\
+    \ tree_distance_range_pairs(\n    int n,std::span<const std::pair<int,int>> edges,int\
+    \ lo,int hi) {\n    if (n < 0) throw std::invalid_argument(\"negative forest size\"\
+    );\n    std::vector<std::vector<int>> graph(n);\n    for (auto [u,v] : edges)\
+    \ {\n        if (u < 0 || u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"\
+    forest endpoint\");\n        graph[u].push_back(v); graph[v].push_back(u);\n \
+    \   }\n    std::vector<int> parent(n,-2), order;\n    order.reserve(n);\n    for\
+    \ (int root = 0; root < n; ++root) if (parent[root] == -2) {\n        std::size_t\
+    \ i = order.size();\n        parent[root] = -1; order.push_back(root);\n     \
+    \   while (i < order.size()) {\n            const int u = order[i++];\n      \
+    \      for (int v : graph[u]) if (v != parent[u]) {\n                if (parent[v]\
+    \ != -2) throw std::invalid_argument(\"expected a forest\");\n               \
+    \ parent[v] = u; order.push_back(v);\n            }\n        }\n    }\n    lo\
+    \ = std::max(lo,1);\n    hi = std::min(hi,n-1);\n    if (lo > hi) return 0;\n\
+    \    // Reverse suffix sizes: back() is the entire subtree, and the first\n  \
+    \  // entry counts vertices at maximum depth. Shift by appending a new total.\n\
+    \    std::vector<std::vector<int>> subtree(n);\n    auto suffix = [](const std::vector<int>&\
+    \ a,int d) {\n        if (d <= 0) return a.back();\n        if (static_cast<std::size_t>(d)\
+    \ >= a.size()) return 0;\n        return a[a.size()-1-d];\n    };\n    auto in_range\
+    \ = [&](const std::vector<int>& a,int d) {\n        return suffix(a,lo-d)-suffix(a,hi-d+1);\n\
+    \    };\n    long long result = 0;\n    for (auto p = order.rbegin(); p != order.rend();\
+    \ ++p) {\n        const int u = *p;\n        int heavy = -1;\n        for (int\
+    \ v : graph[u]) if (parent[v] == u &&\n                (heavy < 0 || subtree[v].size()\
     \ > subtree[heavy].size())) heavy = v;\n        auto& a = subtree[u];\n      \
     \  if (heavy < 0) { a.push_back(1); continue; }\n        a = std::move(subtree[heavy]);\n\
     \        a.push_back(a.back()+1);\n        result += in_range(a,0); // u with\
@@ -92,7 +95,7 @@ data:
   path: daily/tree/TreeDistanceRangePairs.hpp
   requiredBy:
   - tests/daily_tree_distance_range_pairs.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeDistanceRangePairs.hpp

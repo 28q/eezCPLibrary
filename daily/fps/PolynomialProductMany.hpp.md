@@ -6,19 +6,21 @@ data:
     path: tests/daily_sparse_and_spectrum.cpp
     title: tests/daily_sparse_and_spectrum.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/PolynomialProductMany.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The coefficient\
-    \ ring must be commutative: factors may be reordered.\ntemplate<class F,class\
-    \ Multiply>\nstd::vector<F> polynomial_product_many(std::vector<std::vector<F>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/PolynomialProductMany.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialProductMany.hpp
+  bundledCode: "#line 2 \"daily/fps/PolynomialProductMany.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialProductMany.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// The coefficient ring must be commutative: factors may be reordered.\n\
+    template<class F,class Multiply>\nstd::vector<F> polynomial_product_many(std::vector<std::vector<F>>\
     \ factors,Multiply multiply,\n    std::size_t limit=std::numeric_limits<std::size_t>::max())\
     \ {\n    using Poly=std::vector<F>;\n    if(!limit) return {};\n    F scale{1};\n\
     \    std::multimap<std::size_t,Poly> pending;\n    for(auto& f:factors) {\n  \
@@ -33,10 +35,12 @@ data:
     \        const auto size=c.size();\n        pending.emplace(size,std::move(c));\n\
     \    }\n    auto p=std::move(pending.begin()->second);\n    if(!(scale==F{1}))\
     \ for(auto& x:p) x=x*scale;\n    return p;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <map>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// The coefficient ring must be commutative: factors\
-    \ may be reordered.\ntemplate<class F,class Multiply>\nstd::vector<F> polynomial_product_many(std::vector<std::vector<F>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialProductMany.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/PolynomialProductMany.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <map>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// The coefficient ring must be commutative: factors may be reordered.\n\
+    template<class F,class Multiply>\nstd::vector<F> polynomial_product_many(std::vector<std::vector<F>>\
     \ factors,Multiply multiply,\n    std::size_t limit=std::numeric_limits<std::size_t>::max())\
     \ {\n    using Poly=std::vector<F>;\n    if(!limit) return {};\n    F scale{1};\n\
     \    std::multimap<std::size_t,Poly> pending;\n    for(auto& f:factors) {\n  \
@@ -56,8 +60,8 @@ data:
   path: daily/fps/PolynomialProductMany.hpp
   requiredBy:
   - tests/daily_sparse_and_spectrum.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-polynomial-product-many.test.cpp
 documentation_of: daily/fps/PolynomialProductMany.hpp

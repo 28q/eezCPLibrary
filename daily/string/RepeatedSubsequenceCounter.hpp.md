@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/RepeatedSubsequenceCounter.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubsequenceCounter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubsequenceCounter.hpp
+  bundledCode: "#line 2 \"daily/string/RepeatedSubsequenceCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubsequenceCounter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass RepeatedSubsequenceCounter {\npublic:\n    using\
     \ U=std::uint64_t;\n    struct Count { U value; bool overflow; };\nprivate:\n\
     \    std::vector<U> prefix_{0};\n    std::size_t entry_=0;\n    static constexpr\
@@ -43,15 +45,17 @@ data:
     \        const auto length=cycle_length();\n        if (rounds>(max_-last)/length)\
     \ return std::nullopt;\n        return rounds*length+last;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass RepeatedSubsequenceCounter\
-    \ {\npublic:\n    using U=std::uint64_t;\n    struct Count { U value; bool overflow;\
-    \ };\nprivate:\n    std::vector<U> prefix_{0};\n    std::size_t entry_=0;\n  \
-    \  static constexpr U max_=std::numeric_limits<U>::max();\n\n    U cycle_length()\
-    \ const { return prefix_.size()-1-entry_; }\n    U cycle_gain() const { return\
-    \ prefix_.back()-prefix_[entry_]; }\n\npublic:\n    RepeatedSubsequenceCounter(std::string_view\
-    \ base,std::string_view pattern) {\n        static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubsequenceCounter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubsequenceCounter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass RepeatedSubsequenceCounter {\npublic:\n    using\
+    \ U=std::uint64_t;\n    struct Count { U value; bool overflow; };\nprivate:\n\
+    \    std::vector<U> prefix_{0};\n    std::size_t entry_=0;\n    static constexpr\
+    \ U max_=std::numeric_limits<U>::max();\n\n    U cycle_length() const { return\
+    \ prefix_.size()-1-entry_; }\n    U cycle_gain() const { return prefix_.back()-prefix_[entry_];\
+    \ }\n\npublic:\n    RepeatedSubsequenceCounter(std::string_view base,std::string_view\
+    \ pattern) {\n        static_assert(std::numeric_limits<std::size_t>::digits<=64);\n\
     \        if (pattern.empty()) throw std::invalid_argument(\"empty repeated subsequence\
     \ pattern\");\n        constexpr auto unvisited=std::numeric_limits<std::size_t>::max();\n\
     \        std::vector<std::size_t> seen(pattern.size(),unvisited);\n        std::size_t\
@@ -79,7 +83,7 @@ data:
   path: daily/string/RepeatedSubsequenceCounter.hpp
   requiredBy:
   - tests/daily_repeated_subsequence_counter.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/RepeatedSubsequenceCounter.hpp

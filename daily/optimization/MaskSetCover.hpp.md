@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MaskSetCover.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct CoverSet\
-    \ { std::uint32_t mask; long long cost; };\nstruct MaskSetCoverResult { long long\
-    \ cost; std::vector<std::size_t> indices; };\n\n// Minimize cost over subsets\
-    \ of the given sets, each used at most once.\ninline std::optional<MaskSetCoverResult>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MaskSetCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaskSetCover.hpp
+  bundledCode: "#line 2 \"daily/optimization/MaskSetCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaskSetCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct CoverSet { std::uint32_t mask; long long cost; };\nstruct MaskSetCoverResult\
+    \ { long long cost; std::vector<std::size_t> indices; };\n\n// Minimize cost over\
+    \ subsets of the given sets, each used at most once.\ninline std::optional<MaskSetCoverResult>\
     \ mask_set_cover(int elements, const std::vector<CoverSet>& sets) {\n    if (elements\
     \ < 0 || elements > 22 || elements >= std::numeric_limits<std::size_t>::digits)\n\
     \        throw std::invalid_argument(\"mask set cover universe\");\n    const\
@@ -33,13 +35,15 @@ data:
     \ i-- > 0;)\n        if (take[i][remain]) {\n            res.indices.push_back(i);\n\
     \            remain &= ~std::size_t(sets[i].mask);\n        }\n    std::reverse(res.indices.begin(),\
     \ res.indices.end());\n    return res;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct CoverSet { std::uint32_t mask; long long cost;\
-    \ };\nstruct MaskSetCoverResult { long long cost; std::vector<std::size_t> indices;\
-    \ };\n\n// Minimize cost over subsets of the given sets, each used at most once.\n\
-    inline std::optional<MaskSetCoverResult> mask_set_cover(int elements, const std::vector<CoverSet>&\
-    \ sets) {\n    if (elements < 0 || elements > 22 || elements >= std::numeric_limits<std::size_t>::digits)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaskSetCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MaskSetCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct CoverSet { std::uint32_t mask; long long cost; };\nstruct MaskSetCoverResult\
+    \ { long long cost; std::vector<std::size_t> indices; };\n\n// Minimize cost over\
+    \ subsets of the given sets, each used at most once.\ninline std::optional<MaskSetCoverResult>\
+    \ mask_set_cover(int elements, const std::vector<CoverSet>& sets) {\n    if (elements\
+    \ < 0 || elements > 22 || elements >= std::numeric_limits<std::size_t>::digits)\n\
     \        throw std::invalid_argument(\"mask set cover universe\");\n    const\
     \ auto full = (std::size_t{1} << elements) - 1;\n    std::vector<std::optional<long\
     \ long>> dp(full + 1);\n    std::vector<std::vector<bool>> take;\n    take.reserve(sets.size());\n\
@@ -59,7 +63,7 @@ data:
   path: daily/optimization/MaskSetCover.hpp
   requiredBy:
   - tests/daily_offline_toolkit.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MaskSetCover.hpp

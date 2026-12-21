@@ -5,7 +5,7 @@ data:
     path: daily/algorithm/SubarrayFoldRuns.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E GCD\u30FB\u30D3\u30C3\u30C8\u6F14\u7B97\
       \u306A\u3069\u3092\u7B49\u5024\u533A\u9593\u306B\u5727\u7E2E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -19,21 +19,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineSubarrayAggregateBands.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineSubarrayAggregateBands.hpp
   bundledCode: "#line 2 \"daily/algorithm/OfflineSubarrayAggregateBands.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <functional>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Each Run\
-    \ covers consecutive starting indices of suffixes ending at\n// the current right\
-    \ boundary. Op is applied in left-to-right order.\ntemplate<class T,class Op,class\
-    \ Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n    struct Run {\
-    \ std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]] Op\
-    \ op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n    std::vector<Run>\
-    \ runs_,scratch_;\npublic:\n    explicit SubarrayFoldRuns(Op op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal))\
-    \ {}\n    std::size_t size() const { return n_; }\n    std::span<const Run> runs()\
-    \ const & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n\
-    \    void append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
+    \ https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineSubarrayAggregateBands.hpp.html\n\
+    #line 2 \"daily/algorithm/SubarrayFoldRuns.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayFoldRuns.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Each Run covers consecutive starting indices of suffixes ending at\n\
+    // the current right boundary. Op is applied in left-to-right order.\ntemplate<class\
+    \ T,class Op,class Equal=std::equal_to<T>>\nclass SubarrayFoldRuns {\npublic:\n\
+    \    struct Run { std::size_t first,last; T value; };\nprivate:\n    [[no_unique_address]]\
+    \ Op op_;\n    [[no_unique_address]] Equal equal_;\n    std::size_t n_=0;\n  \
+    \  std::vector<Run> runs_,scratch_;\npublic:\n    explicit SubarrayFoldRuns(Op\
+    \ op,Equal equal=Equal{}):op_(std::move(op)),equal_(std::move(equal)) {}\n   \
+    \ std::size_t size() const { return n_; }\n    std::span<const Run> runs() const\
+    \ & { return runs_; }\n    std::span<const Run> runs() const &&=delete;\n    void\
+    \ append(T value) {\n        if (n_==std::numeric_limits<std::size_t>::max())\
     \ throw std::length_error(\"subarray fold length\");\n        scratch_.clear();\n\
     \        auto push=[&](std::size_t l,std::size_t r,T x) {\n            if (!scratch_.empty()\
     \ && equal_(scratch_.back().value,x)) scratch_.back().last=r;\n            else\
@@ -42,7 +44,8 @@ data:
     \        runs_.swap(scratch_);\n        ++n_;\n    }\n    void clear() {\n   \
     \     n_=0;\n        runs_.clear();\n        scratch_.clear();\n    }\n};\n\n\
     } // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\n\
-    #include <bit>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
     \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
     \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
@@ -131,9 +134,10 @@ data:
     \        // Unsigned differences allow the lower event to precede its upper event.\n\
     \        if (e.inclusive) answer[e.i] += count;\n        else answer[e.i] -= count;\n\
     \    }\n    return answer;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SubarrayFoldRuns.hpp\"\n#include \"../data-structure/FenwickTree.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineSubarrayAggregateBands.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineSubarrayAggregateBands.hpp.html\n\
+    #include \"SubarrayFoldRuns.hpp\"\n#include \"../data-structure/FenwickTree.hpp\"\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct SubarrayAggregateBand\
     \ {\n    std::size_t min_length,max_length;\n    T low,high;  // inclusive, in\
@@ -182,7 +186,7 @@ data:
   path: daily/algorithm/OfflineSubarrayAggregateBands.hpp
   requiredBy:
   - tests/daily_offline_subarray_aggregate_bands.cpp
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/OfflineSubarrayAggregateBands.hpp

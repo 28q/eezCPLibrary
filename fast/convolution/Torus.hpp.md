@@ -13,70 +13,73 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/convolution/Torus.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Translation-invariant\
-    \ operators on a product of cyclic groups over F_p.\n// First axis fastest. Each\
-    \ axis length must divide p-1. Positive forward DFT.\nclass Torus {\n    using\
-    \ U = std::uint32_t;\n    using W = std::uint64_t;\npublic:\n    using Vec = std::vector<U>;\n\
-    \    struct Solution {\n        int rank;\n        int obstruction; // -1 or the\
-    \ first inconsistent frequency\n        Vec values;      // particular solution\
-    \ (free frequencies 0), else empty\n    };\nprivate:\n    static constexpr U P\
-    \ = 998244353, Q = 1004535809, R = 469762049;\n    static constexpr int direct\
-    \ = 64, limit = 1 << 20;\n    static constexpr U powmod(U a, W k, U p) {\n   \
-    \     U b = 1;\n        for (; k; k >>= 1, a = W(a) * a % p)\n            if (k\
-    \ & 1) b = W(b) * a % p;\n        return b;\n    }\n\n    static U generator(U\
-    \ p) {\n        if (p < 2 || p > INT_MAX) throw std::invalid_argument(\"Torus:\
-    \ prime\");\n        U n = p - 1;\n        Vec factors;\n        for (U d = 2;\
-    \ W(d) * d <= p; ++d) {\n            if (p % d == 0) throw std::invalid_argument(\"\
-    Torus: composite\");\n            if (n % d == 0) {\n                factors.push_back(d);\n\
-    \                do n /= d; while (n % d == 0);\n            }\n        }\n  \
-    \      if (n > 1) factors.push_back(n);\n        for (U g = 1;; ++g) {\n     \
-    \       bool good = true;\n            for (U d : factors)\n                if\
-    \ (powmod(g, (p - 1) / d, p) == 1) { good = false; break; }\n            if (good)\
-    \ return g;\n        }\n    }\n\n    // DIF forward, DIT inverse; the shared scrambled\
-    \ order is internal.\n    template<U M, bool inverse = false>\n    static void\
-    \ ntt(Vec& a) {\n        int n = int(a.size());\n        for (int h = inverse\
-    \ ? 1 : n / 2; h > 0 && h < n; h = inverse ? 2*h : h/2) {\n            U e = (M\
-    \ - 1) / (2*h);\n            U step = powmod(3, inverse ? M - 1 - e : e, M);\n\
-    \            for (int i = 0; i < n; i += 2*h) {\n                U w = 1;\n  \
-    \              for (int j = i; j < i + h; ++j) {\n                    U x = a[j],\
-    \ y = a[j+h];\n                    if constexpr (inverse) y = W(y) * w % M;\n\
-    \                    U add = x + y, sub = x + M - y;\n                    a[j]\
-    \ = add >= M ? add - M : add;\n                    if (sub >= M) sub -= M;\n \
-    \                   a[j+h] = inverse ? sub : U(W(sub) * w % M);\n            \
-    \        w = W(w) * step % M;\n                }\n            }\n        }\n \
-    \       if constexpr (inverse) {\n            U scale = powmod(n, M - 2, M);\n\
-    \            for (U& x : a) x = W(x) * scale % M;\n        }\n    }\n    template<U\
-    \ M>\n    static Vec prepare(Vec a) {\n        for (U& x : a) x %= M;\n      \
-    \  ntt<M>(a);\n        return a;\n    }\n    template<U M>\n    static void convolve(const\
-    \ Vec& a, const Vec& spectrum, Vec& out) {\n        out.resize(spectrum.size());\n\
-    \        for (int i = 0; i < int(a.size()); ++i) out[i] = a[i] % M;\n        std::fill(out.begin()\
-    \ + a.size(), out.end(), 0);\n        ntt<M>(out);\n        for (int i = 0; i\
-    \ < int(out.size()); ++i) out[i] = W(out[i]) * spectrum[i] % M;\n        ntt<M,true>(out);\n\
-    \    }\n\n    // d*(p-1)^2 < P*Q*R. Reconstruct before reducing modulo the user's\
-    \ prime.\n    static U recover(U x, U y, U z, U p) {\n        constexpr U qi =\
-    \ powmod(P, Q-2, Q);\n        constexpr W pq = W(P)*Q;\n        constexpr U ri\
-    \ = powmod(pq % R, R-2, R);\n        W lo = x + W(P) * (W(y + Q - x) * qi % Q);\n\
-    \        W hi = (z + R - lo % R) * ri % R;\n        return (lo % p + (pq % p)\
-    \ * hi) % p;\n    }\n\n    struct Axis {\n        int d, stride;\n        Vec\
-    \ small, pre, post, twiddle, rev;\n        std::array<Vec,3> kernel;\n       \
-    \ Axis(int length, int s, U root, U p) : d(length), stride(s) {\n            if\
-    \ (std::has_single_bit(U(d))) {\n                twiddle.resize(d);\n        \
-    \        rev.resize(d);\n                for (int i = 1; i < d; ++i)\n       \
-    \             rev[i] = (rev[i / 2] >> 1) | ((i & 1) ? d/2 : 0);\n            \
-    \    for (int h = 1; h < d; h *= 2) {\n                    U step = powmod(root,\
-    \ d/(2*h), p);\n                    twiddle[h] = 1;\n                    for (int\
-    \ j = h+1; j < 2*h; ++j)\n                        twiddle[j] = W(twiddle[j-1])*step\
-    \ % p;\n                }\n                return;\n            }\n          \
-    \  if (d <= direct) {\n                small.resize(d*d);\n                U step\
-    \ = 1;\n                for (int j = 0; j < d; ++j) {\n                    U a\
-    \ = 1;\n                    for (int i = 0; i < d; ++i) {\n                  \
-    \      small[j*d+i] = a;\n                        a = W(a)*step % p;\n       \
-    \             }\n                    step = W(step)*root % p;\n              \
-    \  }\n                return;\n            }\n            // ij = C(i,2) + C(j+1,2)\
-    \ - C(j-i+1,2), including even d.\n            pre.resize(d);\n            post.resize(d);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/convolution/Torus.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/Torus.hpp
+  bundledCode: "#line 2 \"fast/convolution/Torus.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/Torus.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <climits>\n#include\
+    \ <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\n\n// Translation-invariant operators on a product of cyclic groups\
+    \ over F_p.\n// First axis fastest. Each axis length must divide p-1. Positive\
+    \ forward DFT.\nclass Torus {\n    using U = std::uint32_t;\n    using W = std::uint64_t;\n\
+    public:\n    using Vec = std::vector<U>;\n    struct Solution {\n        int rank;\n\
+    \        int obstruction; // -1 or the first inconsistent frequency\n        Vec\
+    \ values;      // particular solution (free frequencies 0), else empty\n    };\n\
+    private:\n    static constexpr U P = 998244353, Q = 1004535809, R = 469762049;\n\
+    \    static constexpr int direct = 64, limit = 1 << 20;\n    static constexpr\
+    \ U powmod(U a, W k, U p) {\n        U b = 1;\n        for (; k; k >>= 1, a =\
+    \ W(a) * a % p)\n            if (k & 1) b = W(b) * a % p;\n        return b;\n\
+    \    }\n\n    static U generator(U p) {\n        if (p < 2 || p > INT_MAX) throw\
+    \ std::invalid_argument(\"Torus: prime\");\n        U n = p - 1;\n        Vec\
+    \ factors;\n        for (U d = 2; W(d) * d <= p; ++d) {\n            if (p % d\
+    \ == 0) throw std::invalid_argument(\"Torus: composite\");\n            if (n\
+    \ % d == 0) {\n                factors.push_back(d);\n                do n /=\
+    \ d; while (n % d == 0);\n            }\n        }\n        if (n > 1) factors.push_back(n);\n\
+    \        for (U g = 1;; ++g) {\n            bool good = true;\n            for\
+    \ (U d : factors)\n                if (powmod(g, (p - 1) / d, p) == 1) { good\
+    \ = false; break; }\n            if (good) return g;\n        }\n    }\n\n   \
+    \ // DIF forward, DIT inverse; the shared scrambled order is internal.\n    template<U\
+    \ M, bool inverse = false>\n    static void ntt(Vec& a) {\n        int n = int(a.size());\n\
+    \        for (int h = inverse ? 1 : n / 2; h > 0 && h < n; h = inverse ? 2*h :\
+    \ h/2) {\n            U e = (M - 1) / (2*h);\n            U step = powmod(3, inverse\
+    \ ? M - 1 - e : e, M);\n            for (int i = 0; i < n; i += 2*h) {\n     \
+    \           U w = 1;\n                for (int j = i; j < i + h; ++j) {\n    \
+    \                U x = a[j], y = a[j+h];\n                    if constexpr (inverse)\
+    \ y = W(y) * w % M;\n                    U add = x + y, sub = x + M - y;\n   \
+    \                 a[j] = add >= M ? add - M : add;\n                    if (sub\
+    \ >= M) sub -= M;\n                    a[j+h] = inverse ? sub : U(W(sub) * w %\
+    \ M);\n                    w = W(w) * step % M;\n                }\n         \
+    \   }\n        }\n        if constexpr (inverse) {\n            U scale = powmod(n,\
+    \ M - 2, M);\n            for (U& x : a) x = W(x) * scale % M;\n        }\n  \
+    \  }\n    template<U M>\n    static Vec prepare(Vec a) {\n        for (U& x :\
+    \ a) x %= M;\n        ntt<M>(a);\n        return a;\n    }\n    template<U M>\n\
+    \    static void convolve(const Vec& a, const Vec& spectrum, Vec& out) {\n   \
+    \     out.resize(spectrum.size());\n        for (int i = 0; i < int(a.size());\
+    \ ++i) out[i] = a[i] % M;\n        std::fill(out.begin() + a.size(), out.end(),\
+    \ 0);\n        ntt<M>(out);\n        for (int i = 0; i < int(out.size()); ++i)\
+    \ out[i] = W(out[i]) * spectrum[i] % M;\n        ntt<M,true>(out);\n    }\n\n\
+    \    // d*(p-1)^2 < P*Q*R. Reconstruct before reducing modulo the user's prime.\n\
+    \    static U recover(U x, U y, U z, U p) {\n        constexpr U qi = powmod(P,\
+    \ Q-2, Q);\n        constexpr W pq = W(P)*Q;\n        constexpr U ri = powmod(pq\
+    \ % R, R-2, R);\n        W lo = x + W(P) * (W(y + Q - x) * qi % Q);\n        W\
+    \ hi = (z + R - lo % R) * ri % R;\n        return (lo % p + (pq % p) * hi) % p;\n\
+    \    }\n\n    struct Axis {\n        int d, stride;\n        Vec small, pre, post,\
+    \ twiddle, rev;\n        std::array<Vec,3> kernel;\n        Axis(int length, int\
+    \ s, U root, U p) : d(length), stride(s) {\n            if (std::has_single_bit(U(d)))\
+    \ {\n                twiddle.resize(d);\n                rev.resize(d);\n    \
+    \            for (int i = 1; i < d; ++i)\n                    rev[i] = (rev[i\
+    \ / 2] >> 1) | ((i & 1) ? d/2 : 0);\n                for (int h = 1; h < d; h\
+    \ *= 2) {\n                    U step = powmod(root, d/(2*h), p);\n          \
+    \          twiddle[h] = 1;\n                    for (int j = h+1; j < 2*h; ++j)\n\
+    \                        twiddle[j] = W(twiddle[j-1])*step % p;\n            \
+    \    }\n                return;\n            }\n            if (d <= direct) {\n\
+    \                small.resize(d*d);\n                U step = 1;\n           \
+    \     for (int j = 0; j < d; ++j) {\n                    U a = 1;\n          \
+    \          for (int i = 0; i < d; ++i) {\n                        small[j*d+i]\
+    \ = a;\n                        a = W(a)*step % p;\n                    }\n  \
+    \                  step = W(step)*root % p;\n                }\n             \
+    \   return;\n            }\n            // ij = C(i,2) + C(j+1,2) - C(j-i+1,2),\
+    \ including even d.\n            pre.resize(d);\n            post.resize(d);\n\
     \            int len = int(std::bit_ceil(U(2*d - 1)));\n            Vec k(len);\n\
     \            k[0] = 1;\n            U step = 1, inv = powmod(root, p - 2, p);\n\
     \            U a = 1, b = 1, back = 1;\n            for (int i = 0; i < d; ++i)\
@@ -135,69 +138,71 @@ data:
     \ % p_;\n            } else if (rhs[i] && bad < 0) bad = i;\n        }\n     \
     \   if (bad >= 0) return {rank, bad, {}};\n        return {rank, -1, inverse(std::move(rhs))};\n\
     \    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <bit>\n#include\
-    \ <climits>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\n\n// Translation-invariant operators on a\
-    \ product of cyclic groups over F_p.\n// First axis fastest. Each axis length\
-    \ must divide p-1. Positive forward DFT.\nclass Torus {\n    using U = std::uint32_t;\n\
-    \    using W = std::uint64_t;\npublic:\n    using Vec = std::vector<U>;\n    struct\
-    \ Solution {\n        int rank;\n        int obstruction; // -1 or the first inconsistent\
-    \ frequency\n        Vec values;      // particular solution (free frequencies\
-    \ 0), else empty\n    };\nprivate:\n    static constexpr U P = 998244353, Q =\
-    \ 1004535809, R = 469762049;\n    static constexpr int direct = 64, limit = 1\
-    \ << 20;\n    static constexpr U powmod(U a, W k, U p) {\n        U b = 1;\n \
-    \       for (; k; k >>= 1, a = W(a) * a % p)\n            if (k & 1) b = W(b)\
-    \ * a % p;\n        return b;\n    }\n\n    static U generator(U p) {\n      \
-    \  if (p < 2 || p > INT_MAX) throw std::invalid_argument(\"Torus: prime\");\n\
-    \        U n = p - 1;\n        Vec factors;\n        for (U d = 2; W(d) * d <=\
-    \ p; ++d) {\n            if (p % d == 0) throw std::invalid_argument(\"Torus:\
-    \ composite\");\n            if (n % d == 0) {\n                factors.push_back(d);\n\
-    \                do n /= d; while (n % d == 0);\n            }\n        }\n  \
-    \      if (n > 1) factors.push_back(n);\n        for (U g = 1;; ++g) {\n     \
-    \       bool good = true;\n            for (U d : factors)\n                if\
-    \ (powmod(g, (p - 1) / d, p) == 1) { good = false; break; }\n            if (good)\
-    \ return g;\n        }\n    }\n\n    // DIF forward, DIT inverse; the shared scrambled\
-    \ order is internal.\n    template<U M, bool inverse = false>\n    static void\
-    \ ntt(Vec& a) {\n        int n = int(a.size());\n        for (int h = inverse\
-    \ ? 1 : n / 2; h > 0 && h < n; h = inverse ? 2*h : h/2) {\n            U e = (M\
-    \ - 1) / (2*h);\n            U step = powmod(3, inverse ? M - 1 - e : e, M);\n\
-    \            for (int i = 0; i < n; i += 2*h) {\n                U w = 1;\n  \
-    \              for (int j = i; j < i + h; ++j) {\n                    U x = a[j],\
-    \ y = a[j+h];\n                    if constexpr (inverse) y = W(y) * w % M;\n\
-    \                    U add = x + y, sub = x + M - y;\n                    a[j]\
-    \ = add >= M ? add - M : add;\n                    if (sub >= M) sub -= M;\n \
-    \                   a[j+h] = inverse ? sub : U(W(sub) * w % M);\n            \
-    \        w = W(w) * step % M;\n                }\n            }\n        }\n \
-    \       if constexpr (inverse) {\n            U scale = powmod(n, M - 2, M);\n\
-    \            for (U& x : a) x = W(x) * scale % M;\n        }\n    }\n    template<U\
-    \ M>\n    static Vec prepare(Vec a) {\n        for (U& x : a) x %= M;\n      \
-    \  ntt<M>(a);\n        return a;\n    }\n    template<U M>\n    static void convolve(const\
-    \ Vec& a, const Vec& spectrum, Vec& out) {\n        out.resize(spectrum.size());\n\
-    \        for (int i = 0; i < int(a.size()); ++i) out[i] = a[i] % M;\n        std::fill(out.begin()\
-    \ + a.size(), out.end(), 0);\n        ntt<M>(out);\n        for (int i = 0; i\
-    \ < int(out.size()); ++i) out[i] = W(out[i]) * spectrum[i] % M;\n        ntt<M,true>(out);\n\
-    \    }\n\n    // d*(p-1)^2 < P*Q*R. Reconstruct before reducing modulo the user's\
-    \ prime.\n    static U recover(U x, U y, U z, U p) {\n        constexpr U qi =\
-    \ powmod(P, Q-2, Q);\n        constexpr W pq = W(P)*Q;\n        constexpr U ri\
-    \ = powmod(pq % R, R-2, R);\n        W lo = x + W(P) * (W(y + Q - x) * qi % Q);\n\
-    \        W hi = (z + R - lo % R) * ri % R;\n        return (lo % p + (pq % p)\
-    \ * hi) % p;\n    }\n\n    struct Axis {\n        int d, stride;\n        Vec\
-    \ small, pre, post, twiddle, rev;\n        std::array<Vec,3> kernel;\n       \
-    \ Axis(int length, int s, U root, U p) : d(length), stride(s) {\n            if\
-    \ (std::has_single_bit(U(d))) {\n                twiddle.resize(d);\n        \
-    \        rev.resize(d);\n                for (int i = 1; i < d; ++i)\n       \
-    \             rev[i] = (rev[i / 2] >> 1) | ((i & 1) ? d/2 : 0);\n            \
-    \    for (int h = 1; h < d; h *= 2) {\n                    U step = powmod(root,\
-    \ d/(2*h), p);\n                    twiddle[h] = 1;\n                    for (int\
-    \ j = h+1; j < 2*h; ++j)\n                        twiddle[j] = W(twiddle[j-1])*step\
-    \ % p;\n                }\n                return;\n            }\n          \
-    \  if (d <= direct) {\n                small.resize(d*d);\n                U step\
-    \ = 1;\n                for (int j = 0; j < d; ++j) {\n                    U a\
-    \ = 1;\n                    for (int i = 0; i < d; ++i) {\n                  \
-    \      small[j*d+i] = a;\n                        a = W(a)*step % p;\n       \
-    \             }\n                    step = W(step)*root % p;\n              \
-    \  }\n                return;\n            }\n            // ij = C(i,2) + C(j+1,2)\
-    \ - C(j-i+1,2), including even d.\n            pre.resize(d);\n            post.resize(d);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/Torus.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/convolution/Torus.hpp.html\n#include\
+    \ <algorithm>\n#include <array>\n#include <bit>\n#include <climits>\n#include\
+    \ <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\n\n// Translation-invariant operators on a product of cyclic groups\
+    \ over F_p.\n// First axis fastest. Each axis length must divide p-1. Positive\
+    \ forward DFT.\nclass Torus {\n    using U = std::uint32_t;\n    using W = std::uint64_t;\n\
+    public:\n    using Vec = std::vector<U>;\n    struct Solution {\n        int rank;\n\
+    \        int obstruction; // -1 or the first inconsistent frequency\n        Vec\
+    \ values;      // particular solution (free frequencies 0), else empty\n    };\n\
+    private:\n    static constexpr U P = 998244353, Q = 1004535809, R = 469762049;\n\
+    \    static constexpr int direct = 64, limit = 1 << 20;\n    static constexpr\
+    \ U powmod(U a, W k, U p) {\n        U b = 1;\n        for (; k; k >>= 1, a =\
+    \ W(a) * a % p)\n            if (k & 1) b = W(b) * a % p;\n        return b;\n\
+    \    }\n\n    static U generator(U p) {\n        if (p < 2 || p > INT_MAX) throw\
+    \ std::invalid_argument(\"Torus: prime\");\n        U n = p - 1;\n        Vec\
+    \ factors;\n        for (U d = 2; W(d) * d <= p; ++d) {\n            if (p % d\
+    \ == 0) throw std::invalid_argument(\"Torus: composite\");\n            if (n\
+    \ % d == 0) {\n                factors.push_back(d);\n                do n /=\
+    \ d; while (n % d == 0);\n            }\n        }\n        if (n > 1) factors.push_back(n);\n\
+    \        for (U g = 1;; ++g) {\n            bool good = true;\n            for\
+    \ (U d : factors)\n                if (powmod(g, (p - 1) / d, p) == 1) { good\
+    \ = false; break; }\n            if (good) return g;\n        }\n    }\n\n   \
+    \ // DIF forward, DIT inverse; the shared scrambled order is internal.\n    template<U\
+    \ M, bool inverse = false>\n    static void ntt(Vec& a) {\n        int n = int(a.size());\n\
+    \        for (int h = inverse ? 1 : n / 2; h > 0 && h < n; h = inverse ? 2*h :\
+    \ h/2) {\n            U e = (M - 1) / (2*h);\n            U step = powmod(3, inverse\
+    \ ? M - 1 - e : e, M);\n            for (int i = 0; i < n; i += 2*h) {\n     \
+    \           U w = 1;\n                for (int j = i; j < i + h; ++j) {\n    \
+    \                U x = a[j], y = a[j+h];\n                    if constexpr (inverse)\
+    \ y = W(y) * w % M;\n                    U add = x + y, sub = x + M - y;\n   \
+    \                 a[j] = add >= M ? add - M : add;\n                    if (sub\
+    \ >= M) sub -= M;\n                    a[j+h] = inverse ? sub : U(W(sub) * w %\
+    \ M);\n                    w = W(w) * step % M;\n                }\n         \
+    \   }\n        }\n        if constexpr (inverse) {\n            U scale = powmod(n,\
+    \ M - 2, M);\n            for (U& x : a) x = W(x) * scale % M;\n        }\n  \
+    \  }\n    template<U M>\n    static Vec prepare(Vec a) {\n        for (U& x :\
+    \ a) x %= M;\n        ntt<M>(a);\n        return a;\n    }\n    template<U M>\n\
+    \    static void convolve(const Vec& a, const Vec& spectrum, Vec& out) {\n   \
+    \     out.resize(spectrum.size());\n        for (int i = 0; i < int(a.size());\
+    \ ++i) out[i] = a[i] % M;\n        std::fill(out.begin() + a.size(), out.end(),\
+    \ 0);\n        ntt<M>(out);\n        for (int i = 0; i < int(out.size()); ++i)\
+    \ out[i] = W(out[i]) * spectrum[i] % M;\n        ntt<M,true>(out);\n    }\n\n\
+    \    // d*(p-1)^2 < P*Q*R. Reconstruct before reducing modulo the user's prime.\n\
+    \    static U recover(U x, U y, U z, U p) {\n        constexpr U qi = powmod(P,\
+    \ Q-2, Q);\n        constexpr W pq = W(P)*Q;\n        constexpr U ri = powmod(pq\
+    \ % R, R-2, R);\n        W lo = x + W(P) * (W(y + Q - x) * qi % Q);\n        W\
+    \ hi = (z + R - lo % R) * ri % R;\n        return (lo % p + (pq % p) * hi) % p;\n\
+    \    }\n\n    struct Axis {\n        int d, stride;\n        Vec small, pre, post,\
+    \ twiddle, rev;\n        std::array<Vec,3> kernel;\n        Axis(int length, int\
+    \ s, U root, U p) : d(length), stride(s) {\n            if (std::has_single_bit(U(d)))\
+    \ {\n                twiddle.resize(d);\n                rev.resize(d);\n    \
+    \            for (int i = 1; i < d; ++i)\n                    rev[i] = (rev[i\
+    \ / 2] >> 1) | ((i & 1) ? d/2 : 0);\n                for (int h = 1; h < d; h\
+    \ *= 2) {\n                    U step = powmod(root, d/(2*h), p);\n          \
+    \          twiddle[h] = 1;\n                    for (int j = h+1; j < 2*h; ++j)\n\
+    \                        twiddle[j] = W(twiddle[j-1])*step % p;\n            \
+    \    }\n                return;\n            }\n            if (d <= direct) {\n\
+    \                small.resize(d*d);\n                U step = 1;\n           \
+    \     for (int j = 0; j < d; ++j) {\n                    U a = 1;\n          \
+    \          for (int i = 0; i < d; ++i) {\n                        small[j*d+i]\
+    \ = a;\n                        a = W(a)*step % p;\n                    }\n  \
+    \                  step = W(step)*root % p;\n                }\n             \
+    \   return;\n            }\n            // ij = C(i,2) + C(j+1,2) - C(j-i+1,2),\
+    \ including even d.\n            pre.resize(d);\n            post.resize(d);\n\
     \            int len = int(std::bit_ceil(U(2*d - 1)));\n            Vec k(len);\n\
     \            k[0] = 1;\n            U step = 1, inv = powmod(root, p - 2, p);\n\
     \            U a = 1, b = 1, back = 1;\n            for (int i = 0; i < d; ++i)\
@@ -261,7 +266,7 @@ data:
   path: fast/convolution/Torus.hpp
   requiredBy:
   - tests/torus.cpp
-  timestamp: '2026-12-16 04:23:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-multivariate-convolution-cyclic.test.cpp

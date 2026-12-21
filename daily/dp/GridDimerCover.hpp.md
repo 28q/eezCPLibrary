@@ -13,18 +13,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/GridDimerCover.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <string>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nenum class GridDimerPlacement { Monomer, Horizontal, Vertical\
-    \ };\n\n// Blocked cells are '#'; all other cells must be covered by a weighted\
-    \ piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const std::vector<std::string>&\
-    \ grid,Weight weight,\n                            const T& zero=T{0},const T&\
-    \ one=T{1},\n                            std::size_t state_budget=1<<20) {\n \
-    \   using I=std::size_t;\n    if(grid.empty()) return one;\n    const auto h=grid.size(),w=grid.front().size();\n\
-    \    for(const auto& row:grid) {\n        if(row.size()!=w) throw std::invalid_argument(\"\
-    ragged dimer grid\");\n        for(auto x:row) if(x!='.' && x!='#') throw std::invalid_argument(\"\
-    invalid dimer cell\");\n    }\n    if(!w) return one;\n    if(w>=std::numeric_limits<I>::digits\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/GridDimerCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/GridDimerCover.hpp
+  bundledCode: "#line 2 \"daily/dp/GridDimerCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/GridDimerCover.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string>\n\
+    #include <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement { Monomer,\
+    \ Horizontal, Vertical };\n\n// Blocked cells are '#'; all other cells must be\
+    \ covered by a weighted piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const\
+    \ std::vector<std::string>& grid,Weight weight,\n                            const\
+    \ T& zero=T{0},const T& one=T{1},\n                            std::size_t state_budget=1<<20)\
+    \ {\n    using I=std::size_t;\n    if(grid.empty()) return one;\n    const auto\
+    \ h=grid.size(),w=grid.front().size();\n    for(const auto& row:grid) {\n    \
+    \    if(row.size()!=w) throw std::invalid_argument(\"ragged dimer grid\");\n \
+    \       for(auto x:row) if(x!='.' && x!='#') throw std::invalid_argument(\"invalid\
+    \ dimer cell\");\n    }\n    if(!w) return one;\n    if(w>=std::numeric_limits<I>::digits\
     \ || (I{1}<<w)>state_budget)\n        throw std::length_error(\"dimer frontier\
     \ budget exceeded\");\n    const auto count=I{1}<<w,high=count/2;\n    std::vector<T>\
     \ dp(count,zero),next(count,zero);\n    dp[0]=one;\n    using P=GridDimerPlacement;\n\
@@ -45,10 +48,12 @@ data:
     \ state_budget=1<<20) {\n    return weighted_grid_dimer_cover<T>(grid,[](std::size_t,std::size_t,GridDimerPlacement\
     \ p) {\n        return p==GridDimerPlacement::Monomer?T{0}:T{1};\n    },T{0},T{1},state_budget);\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <string>\n#include <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement\
-    \ { Monomer, Horizontal, Vertical };\n\n// Blocked cells are '#'; all other cells\
-    \ must be covered by a weighted piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/GridDimerCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/GridDimerCover.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement { Monomer,\
+    \ Horizontal, Vertical };\n\n// Blocked cells are '#'; all other cells must be\
+    \ covered by a weighted piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const\
     \ std::vector<std::string>& grid,Weight weight,\n                            const\
     \ T& zero=T{0},const T& one=T{1},\n                            std::size_t state_budget=1<<20)\
     \ {\n    using I=std::size_t;\n    if(grid.empty()) return one;\n    const auto\
@@ -82,7 +87,7 @@ data:
   requiredBy:
   - verify/custom/cses-counting-tilings.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/GridDimerCover.hpp

@@ -11,32 +11,32 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicDigitArithmetic.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <array>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <string>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    // Both operands have the same fixed length, least significant digit first.\n\
-    class DynamicDigitArithmetic {\npublic:\n    using Word = std::uint64_t;\n   \
-    \ enum class Operation { add, subtract };\n    struct Sum {\n        Word hi =\
-    \ 0,lo = 0;\n        friend bool operator==(Sum,Sum) = default;\n        std::string\
-    \ decimal() const {\n            std::array<std::uint32_t,4> words{std::uint32_t(lo),std::uint32_t(lo>>32),\n\
-    \                                             std::uint32_t(hi),std::uint32_t(hi>>32)};\n\
-    \            std::string s;\n            bool more;\n            do {\n      \
-    \          Word rem = 0;\n                more = false;\n                for (auto\
-    \ i = words.size(); i--;) {\n                    const auto v = (rem<<32)|words[i];\n\
-    \                    words[i] = std::uint32_t(v/10);\n                    rem\
-    \ = v%10;\n                    more |= words[i] != 0;\n                }\n   \
-    \             s.push_back(char('0'+rem));\n            } while (more);\n     \
-    \       std::reverse(s.begin(),s.end());\n            return s;\n        }\n \
-    \   };\n    struct Slice {\n        Sum digit_sum;\n        std::size_t nonzero\
-    \ = 0;\n        bool outgoing = false;\n        friend bool operator==(Slice,Slice)\
-    \ = default;\n    };\n\nprivate:\n    using Transfer = std::array<Slice,2>;\n\
-    \    using Node = std::array<Transfer,2>;\n    Word radix_;\n    std::size_t base_\
-    \ = 1;\n    std::vector<std::pair<Word,Word>> digits_;\n    std::vector<Node>\
-    \ tree_;\n\n    static unsigned id(Operation op) { return op == Operation::add\
-    \ ? 0 : 1; }\n    static Transfer identity() { return {Slice{},Slice{{},0,true}};\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicDigitArithmetic.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicDigitArithmetic.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicDigitArithmetic.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicDigitArithmetic.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <compare>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <string>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Both operands have the same fixed length, least\
+    \ significant digit first.\nclass DynamicDigitArithmetic {\npublic:\n    using\
+    \ Word = std::uint64_t;\n    enum class Operation { add, subtract };\n    struct\
+    \ Sum {\n        Word hi = 0,lo = 0;\n        friend bool operator==(Sum,Sum)\
+    \ = default;\n        std::string decimal() const {\n            std::array<std::uint32_t,4>\
+    \ words{std::uint32_t(lo),std::uint32_t(lo>>32),\n                           \
+    \                  std::uint32_t(hi),std::uint32_t(hi>>32)};\n            std::string\
+    \ s;\n            bool more;\n            do {\n                Word rem = 0;\n\
+    \                more = false;\n                for (auto i = words.size(); i--;)\
+    \ {\n                    const auto v = (rem<<32)|words[i];\n                \
+    \    words[i] = std::uint32_t(v/10);\n                    rem = v%10;\n      \
+    \              more |= words[i] != 0;\n                }\n                s.push_back(char('0'+rem));\n\
+    \            } while (more);\n            std::reverse(s.begin(),s.end());\n \
+    \           return s;\n        }\n    };\n    struct Slice {\n        Sum digit_sum;\n\
+    \        std::size_t nonzero = 0;\n        bool outgoing = false;\n        friend\
+    \ bool operator==(Slice,Slice) = default;\n    };\n\nprivate:\n    using Transfer\
+    \ = std::array<Slice,2>;\n    using Node = std::array<Transfer,2>;\n    Word radix_;\n\
+    \    std::size_t base_ = 1;\n    std::vector<std::pair<Word,Word>> digits_;\n\
+    \    std::vector<Node> tree_;\n\n    static unsigned id(Operation op) { return\
+    \ op == Operation::add ? 0 : 1; }\n    static Transfer identity() { return {Slice{},Slice{{},0,true}};\
     \ }\n    static Sum add(Sum a,Sum b) {\n        const auto lo = a.lo+b.lo;\n \
     \       return {a.hi+b.hi+(lo<a.lo),lo};\n    }\n    static Transfer then(const\
     \ Transfer& a,const Transfer& b) {\n        Transfer out;\n        for (unsigned\
@@ -105,30 +105,31 @@ data:
     \ const {\n        const auto s = total(Operation::subtract);\n        if (s.outgoing)\
     \ return std::strong_ordering::less;\n        return s.nonzero ? std::strong_ordering::greater\
     \ : std::strong_ordering::equal;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <compare>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <string>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Both operands have the same fixed length, least significant\
-    \ digit first.\nclass DynamicDigitArithmetic {\npublic:\n    using Word = std::uint64_t;\n\
-    \    enum class Operation { add, subtract };\n    struct Sum {\n        Word hi\
-    \ = 0,lo = 0;\n        friend bool operator==(Sum,Sum) = default;\n        std::string\
-    \ decimal() const {\n            std::array<std::uint32_t,4> words{std::uint32_t(lo),std::uint32_t(lo>>32),\n\
-    \                                             std::uint32_t(hi),std::uint32_t(hi>>32)};\n\
-    \            std::string s;\n            bool more;\n            do {\n      \
-    \          Word rem = 0;\n                more = false;\n                for (auto\
-    \ i = words.size(); i--;) {\n                    const auto v = (rem<<32)|words[i];\n\
-    \                    words[i] = std::uint32_t(v/10);\n                    rem\
-    \ = v%10;\n                    more |= words[i] != 0;\n                }\n   \
-    \             s.push_back(char('0'+rem));\n            } while (more);\n     \
-    \       std::reverse(s.begin(),s.end());\n            return s;\n        }\n \
-    \   };\n    struct Slice {\n        Sum digit_sum;\n        std::size_t nonzero\
-    \ = 0;\n        bool outgoing = false;\n        friend bool operator==(Slice,Slice)\
-    \ = default;\n    };\n\nprivate:\n    using Transfer = std::array<Slice,2>;\n\
-    \    using Node = std::array<Transfer,2>;\n    Word radix_;\n    std::size_t base_\
-    \ = 1;\n    std::vector<std::pair<Word,Word>> digits_;\n    std::vector<Node>\
-    \ tree_;\n\n    static unsigned id(Operation op) { return op == Operation::add\
-    \ ? 0 : 1; }\n    static Transfer identity() { return {Slice{},Slice{{},0,true}};\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicDigitArithmetic.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicDigitArithmetic.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <compare>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <string>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Both operands have the same fixed length, least\
+    \ significant digit first.\nclass DynamicDigitArithmetic {\npublic:\n    using\
+    \ Word = std::uint64_t;\n    enum class Operation { add, subtract };\n    struct\
+    \ Sum {\n        Word hi = 0,lo = 0;\n        friend bool operator==(Sum,Sum)\
+    \ = default;\n        std::string decimal() const {\n            std::array<std::uint32_t,4>\
+    \ words{std::uint32_t(lo),std::uint32_t(lo>>32),\n                           \
+    \                  std::uint32_t(hi),std::uint32_t(hi>>32)};\n            std::string\
+    \ s;\n            bool more;\n            do {\n                Word rem = 0;\n\
+    \                more = false;\n                for (auto i = words.size(); i--;)\
+    \ {\n                    const auto v = (rem<<32)|words[i];\n                \
+    \    words[i] = std::uint32_t(v/10);\n                    rem = v%10;\n      \
+    \              more |= words[i] != 0;\n                }\n                s.push_back(char('0'+rem));\n\
+    \            } while (more);\n            std::reverse(s.begin(),s.end());\n \
+    \           return s;\n        }\n    };\n    struct Slice {\n        Sum digit_sum;\n\
+    \        std::size_t nonzero = 0;\n        bool outgoing = false;\n        friend\
+    \ bool operator==(Slice,Slice) = default;\n    };\n\nprivate:\n    using Transfer\
+    \ = std::array<Slice,2>;\n    using Node = std::array<Transfer,2>;\n    Word radix_;\n\
+    \    std::size_t base_ = 1;\n    std::vector<std::pair<Word,Word>> digits_;\n\
+    \    std::vector<Node> tree_;\n\n    static unsigned id(Operation op) { return\
+    \ op == Operation::add ? 0 : 1; }\n    static Transfer identity() { return {Slice{},Slice{{},0,true}};\
     \ }\n    static Sum add(Sum a,Sum b) {\n        const auto lo = a.lo+b.lo;\n \
     \       return {a.hi+b.hi+(lo<a.lo),lo};\n    }\n    static Transfer then(const\
     \ Transfer& a,const Transfer& b) {\n        Transfer out;\n        for (unsigned\
@@ -202,7 +203,7 @@ data:
   path: daily/data-structure/DynamicDigitArithmetic.hpp
   requiredBy:
   - tests/daily_dynamic_digit_arithmetic.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicDigitArithmetic.hpp

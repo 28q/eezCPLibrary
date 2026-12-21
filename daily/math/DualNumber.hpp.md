@@ -10,20 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/DualNumber.hpp\"\n#include <array>\n#include\
-    \ <cmath>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\n// First-order\
-    \ forward automatic differentiation with N independent tangent directions.\ntemplate<class\
-    \ T,std::size_t N=1>\nclass DualNumber {\npublic:\n    using Gradient=std::array<T,N>;\n\
-    \nprivate:\n    T value_{};\n    Gradient tangent_{};\n\n    static DualNumber\
-    \ chain(const DualNumber& a,T value,const T& derivative) {\n        Gradient out{};\n\
-    \        for (std::size_t i=0;i<N;++i) out[i]=derivative*a.tangent_[i];\n    \
-    \    return {std::move(value),std::move(out)};\n    }\n\npublic:\n    DualNumber()=default;\n\
-    \    DualNumber(T value,Gradient tangent={}):value_(std::move(value)),tangent_(std::move(tangent))\
-    \ {}\n\n    static DualNumber variable(T value,std::size_t direction=0) {\n  \
-    \      if (direction>=N) throw std::out_of_range(\"dual-number direction\");\n\
-    \        Gradient out{};\n        out[direction]=T{1};\n        return {std::move(value),std::move(out)};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/DualNumber.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/DualNumber.hpp
+  bundledCode: "#line 2 \"daily/math/DualNumber.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/DualNumber.hpp.html\n\
+    #include <array>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\n// First-order forward automatic differentiation with N independent tangent\
+    \ directions.\ntemplate<class T,std::size_t N=1>\nclass DualNumber {\npublic:\n\
+    \    using Gradient=std::array<T,N>;\n\nprivate:\n    T value_{};\n    Gradient\
+    \ tangent_{};\n\n    static DualNumber chain(const DualNumber& a,T value,const\
+    \ T& derivative) {\n        Gradient out{};\n        for (std::size_t i=0;i<N;++i)\
+    \ out[i]=derivative*a.tangent_[i];\n        return {std::move(value),std::move(out)};\n\
+    \    }\n\npublic:\n    DualNumber()=default;\n    DualNumber(T value,Gradient\
+    \ tangent={}):value_(std::move(value)),tangent_(std::move(tangent)) {}\n\n   \
+    \ static DualNumber variable(T value,std::size_t direction=0) {\n        if (direction>=N)\
+    \ throw std::out_of_range(\"dual-number direction\");\n        Gradient out{};\n\
+    \        out[direction]=T{1};\n        return {std::move(value),std::move(out)};\n\
     \    }\n\n    const T& value() const noexcept { return value_; }\n    const Gradient&\
     \ gradient() const noexcept { return tangent_; }\n\n    DualNumber operator-()\
     \ const {\n        Gradient out{};\n        for (std::size_t i=0;i<N;++i) out[i]=T{}-tangent_[i];\n\
@@ -66,14 +69,16 @@ data:
     \ friend DualNumber sqrt(const DualNumber& a) requires std::floating_point<T>\
     \ {\n        const T v=std::sqrt(a.value_);\n        return chain(a,v,T{0.5}/v);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <cmath>\n#include <concepts>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\n\
-    namespace eez::daily {\n\n// First-order forward automatic differentiation with\
-    \ N independent tangent directions.\ntemplate<class T,std::size_t N=1>\nclass\
-    \ DualNumber {\npublic:\n    using Gradient=std::array<T,N>;\n\nprivate:\n   \
-    \ T value_{};\n    Gradient tangent_{};\n\n    static DualNumber chain(const DualNumber&\
-    \ a,T value,const T& derivative) {\n        Gradient out{};\n        for (std::size_t\
-    \ i=0;i<N;++i) out[i]=derivative*a.tangent_[i];\n        return {std::move(value),std::move(out)};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/DualNumber.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/DualNumber.hpp.html\n#include\
+    \ <array>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\n\n// First-order forward automatic differentiation with N independent tangent\
+    \ directions.\ntemplate<class T,std::size_t N=1>\nclass DualNumber {\npublic:\n\
+    \    using Gradient=std::array<T,N>;\n\nprivate:\n    T value_{};\n    Gradient\
+    \ tangent_{};\n\n    static DualNumber chain(const DualNumber& a,T value,const\
+    \ T& derivative) {\n        Gradient out{};\n        for (std::size_t i=0;i<N;++i)\
+    \ out[i]=derivative*a.tangent_[i];\n        return {std::move(value),std::move(out)};\n\
     \    }\n\npublic:\n    DualNumber()=default;\n    DualNumber(T value,Gradient\
     \ tangent={}):value_(std::move(value)),tangent_(std::move(tangent)) {}\n\n   \
     \ static DualNumber variable(T value,std::size_t direction=0) {\n        if (direction>=N)\
@@ -126,7 +131,7 @@ data:
   path: daily/math/DualNumber.hpp
   requiredBy:
   - tests/daily_dual_number.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/DualNumber.hpp
@@ -157,8 +162,8 @@ T のゼロ・単位元と各演算を使う。浮動小数点では領域外の
 
 ## 計算量
 
-各四則演算・初等関数は \\(O(N+1)\\) 時間と空間。
-整数べきは \\(O((N+1)(1+\log(|k|+1)))\\) 時間。
+微分方向数 $N>0$ なら、各四則演算・初等関数の時間と空間は $O(N)$。$N=0$ では定数。
+整数べきは指数のビット長 $B$（指数0では1）に対し、時間 $O(NB)$。$N=0$ なら $O(B)$。
 値と固定長の微分ベクトルを伝播するため、別の計算グラフは保存しない。
 
 ## 使用例

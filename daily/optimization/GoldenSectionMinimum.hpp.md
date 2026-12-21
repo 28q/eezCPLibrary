@@ -10,17 +10,20 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/GoldenSectionMinimum.hpp\"\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\nenum class GoldenMinimumStatus { tolerance,\
-    \ resolution, budget };\n\nstruct GoldenSectionMinimum {\n    long double left,right,best,f_best;\n\
-    \    std::size_t evaluations;\n    GoldenMinimumStatus status;\n};\n\n// Minimize\
-    \ a continuous function strictly monotone on each side of its (possibly flat)\
-    \ minimum.\ntemplate<class Function>\nGoldenSectionMinimum golden_section_minimum(Function&&\
-    \ f,long double left,long double right,\n        long double abs_tol=1e-12L,long\
-    \ double rel_tol=1e-12L,std::size_t max_steps=256) {\n    using R=long double;\n\
-    \    if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/GoldenSectionMinimum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/GoldenSectionMinimum.hpp
+  bundledCode: "#line 2 \"daily/optimization/GoldenSectionMinimum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/GoldenSectionMinimum.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nenum class GoldenMinimumStatus\
+    \ { tolerance, resolution, budget };\n\nstruct GoldenSectionMinimum {\n    long\
+    \ double left,right,best,f_best;\n    std::size_t evaluations;\n    GoldenMinimumStatus\
+    \ status;\n};\n\n// Minimize a continuous function strictly monotone on each side\
+    \ of its (possibly flat) minimum.\ntemplate<class Function>\nGoldenSectionMinimum\
+    \ golden_section_minimum(Function&& f,long double left,long double right,\n  \
+    \      long double abs_tol=1e-12L,long double rel_tol=1e-12L,std::size_t max_steps=256)\
+    \ {\n    using R=long double;\n    if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n\
+    \        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
     \        throw std::invalid_argument(\"invalid minimization interval or tolerance\"\
     );\n\n    std::size_t calls=0;\n    const auto eval=[&](R x) {\n        const\
     \ R y=f(x);\n        if (!std::isfinite(y)) throw std::domain_error(\"nonfinite\
@@ -46,15 +49,17 @@ data:
     \ return finish(GoldenMinimumStatus::resolution);\n            d=next;fd=eval(d);\n\
     \        }\n    }\n    return finish(GoldenMinimumStatus::budget);\n}\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <numeric>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nenum class\
-    \ GoldenMinimumStatus { tolerance, resolution, budget };\n\nstruct GoldenSectionMinimum\
-    \ {\n    long double left,right,best,f_best;\n    std::size_t evaluations;\n \
-    \   GoldenMinimumStatus status;\n};\n\n// Minimize a continuous function strictly\
-    \ monotone on each side of its (possibly flat) minimum.\ntemplate<class Function>\n\
-    GoldenSectionMinimum golden_section_minimum(Function&& f,long double left,long\
-    \ double right,\n        long double abs_tol=1e-12L,long double rel_tol=1e-12L,std::size_t\
-    \ max_steps=256) {\n    using R=long double;\n    if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/GoldenSectionMinimum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/GoldenSectionMinimum.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nenum class GoldenMinimumStatus\
+    \ { tolerance, resolution, budget };\n\nstruct GoldenSectionMinimum {\n    long\
+    \ double left,right,best,f_best;\n    std::size_t evaluations;\n    GoldenMinimumStatus\
+    \ status;\n};\n\n// Minimize a continuous function strictly monotone on each side\
+    \ of its (possibly flat) minimum.\ntemplate<class Function>\nGoldenSectionMinimum\
+    \ golden_section_minimum(Function&& f,long double left,long double right,\n  \
+    \      long double abs_tol=1e-12L,long double rel_tol=1e-12L,std::size_t max_steps=256)\
+    \ {\n    using R=long double;\n    if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n\
     \        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
     \        throw std::invalid_argument(\"invalid minimization interval or tolerance\"\
     );\n\n    std::size_t calls=0;\n    const auto eval=[&](R x) {\n        const\
@@ -86,7 +91,7 @@ data:
   path: daily/optimization/GoldenSectionMinimum.hpp
   requiredBy:
   - tests/daily_golden_section_minimum.cpp
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/GoldenSectionMinimum.hpp
@@ -120,7 +125,7 @@ title: "\u9EC4\u91D1\u5206\u5272\u63A2\u7D22\u306B\u3088\u308B\u9023\u7D9A\u6700
 
 ## 計算量
 
-区間縮小を $I$ 回行うとき、評価数は高々 $I+4$、関数評価を除く時間は $O(I+1)$、追加空間は $O(1)$。
+区間縮小を $I$ 回行うとき、評価数は高々 $I+4$、関数評価を除く時間は $O(I)$（縮小0回は定数）、追加空間は $O(1)$。
 黄金比により一方の内点と評価値を次回に再利用するので、通常は一反復につき新しい関数評価は一回。
 
 ## 使用例

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SignedDecimalInteger.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/addition_of_big_integers
@@ -16,13 +16,14 @@ data:
     - https://judge.yosupo.jp/problem/addition_of_big_integers
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/addition_of_big_integers\"\
-    \n#line 2 \"daily/math/SignedDecimalInteger.hpp\"\n#include <compare>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Signed decimal I/O and ordinary integer arithmetic.\
-    \ Multiplication is schoolbook.\nclass SignedDecimalInteger {\n    using U=std::uint32_t;\n\
-    \    using W=std::uint64_t;\n    static constexpr U base=1'000'000'000;\n    std::vector<U>\
-    \ limbs_;\n    bool negative_=false;\n    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
+    \n#line 2 \"daily/math/SignedDecimalInteger.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Signed decimal I/O and ordinary\
+    \ integer arithmetic. Multiplication is schoolbook.\nclass SignedDecimalInteger\
+    \ {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n    static constexpr\
+    \ U base=1'000'000'000;\n    std::vector<U> limbs_;\n    bool negative_=false;\n\
+    \    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
     \        if(limbs_.empty())negative_=false;\n    }\n    static std::strong_ordering\
     \ compare_abs(const SignedDecimalInteger& a,const SignedDecimalInteger& b) {\n\
     \        if(a.limbs_.size()!=b.limbs_.size())return a.limbs_.size()<=>b.limbs_.size();\n\
@@ -91,8 +92,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
 layout: document

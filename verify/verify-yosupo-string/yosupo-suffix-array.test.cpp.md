@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/suffixarray
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/suffixarray
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-suffix-array.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/suffixarray\"\n#line 2 \"\
-    daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -112,8 +112,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:51:18+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-suffix-array.test.cpp
 layout: document

@@ -38,37 +38,40 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\n// Compare a/b and c/d without forming cross-products. Denominators must\
-    \ be nonzero.\nconstexpr int rational_compare(std::int64_t a, std::int64_t b,\n\
-    \                               std::int64_t c, std::int64_t d) {\n    using U\
-    \ = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"zero rational\
-    \ denominator\");\n    const auto magnitude = [](std::int64_t x) {\n        const\
-    \ auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y : y;\n    };\n\
-    \    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool nc = c !=\
-    \ 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n    int sign\
-    \ = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n"
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/RationalCompare.hpp
+  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/RationalCompare.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n#include\
+    \ <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b\
+    \ and c/d without forming cross-products. Denominators must be nonzero.\nconstexpr\
+    \ int rational_compare(std::int64_t a, std::int64_t b,\n                     \
+    \          std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n \
+    \   if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
@@ -82,7 +85,7 @@ data:
   - tests/daily_simple_polygon_visibility.cpp
   - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_triangle_box_section_3d.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/RationalCompare.hpp

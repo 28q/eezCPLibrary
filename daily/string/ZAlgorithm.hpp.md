@@ -13,16 +13,17 @@ data:
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
     title: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ZAlgorithm.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ZAlgorithm.hpp
+  bundledCode: "#line 2 \"daily/string/ZAlgorithm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Seq>\nstd::vector<std::size_t> z_algorithm(const Seq& s)\
     \ {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> z(n);\n\
@@ -31,7 +32,8 @@ data:
     \     while (z[i] < n - i && s[z[i]] == s[i + z[i]]) ++z[i];\n        if (i +\
     \ z[i] > r) {\n            l = i;\n            r = i + z[i];\n        }\n    }\n\
     \    return z;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ZAlgorithm.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ZAlgorithm.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n\
     \ntemplate<class Seq>\nstd::vector<std::size_t> z_algorithm(const Seq& s) {\n\
     \    const std::size_t n = s.size();\n    std::vector<std::size_t> z(n);\n   \
@@ -47,8 +49,8 @@ data:
   - daily/string/PrefixCoverIndex.hpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_string.cpp
-  timestamp: '2026-12-19 00:17:26+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
 documentation_of: daily/string/ZAlgorithm.hpp

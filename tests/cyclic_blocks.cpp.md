@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/CyclicBlocks.hpp
     title: "\u884C\u5217\u306E\u5DE1\u56DE\u30D6\u30ED\u30C3\u30AF\u5206\u89E3\u3068\
       \u7D2F\u4E57"
@@ -12,12 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/CyclicBlocks.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\n// Deterministic decomposition over\
-    \ an exact field. No factorization and\n// no assumption that the matrix is cyclic\
-    \ or that the field is large.\ntemplate<class F>\nclass CyclicBlocks {\npublic:\n\
-    \    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
+  bundledCode: "#line 2 \"fast/linear-algebra/CyclicBlocks.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/CyclicBlocks.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Deterministic\
+    \ decomposition over an exact field. No factorization and\n// no assumption that\
+    \ the matrix is cyclic or that the field is large.\ntemplate<class F>\nclass CyclicBlocks\
+    \ {\npublic:\n    using Vector = std::vector<F>;\n    using Matrix = std::vector<Vector>;\n\
     \nprivate:\n    int n_ = 0;\n    Matrix s_, inv_, blocks_;\n    Vector minimum_{F(1)};\n\
     \n    static Vector zero(int n) { return Vector(n,F(0)); }\n    static Matrix\
     \ zeros(int n,int m) { return Matrix(n,zero(m)); }\n    static Matrix identity(int\
@@ -229,7 +229,7 @@ data:
   isVerificationFile: false
   path: tests/cyclic_blocks.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:11:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/cyclic_blocks.cpp

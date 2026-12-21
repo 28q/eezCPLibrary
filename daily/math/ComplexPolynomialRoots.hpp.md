@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ComplexPolynomialRoots.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <complex>\n#include <cstddef>\n#include <limits>\n\
-    #include <numbers>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class ComplexRootsStatus { converged,iteration_limit,breakdown\
-    \ };\nstruct ComplexRootsOptions {\n    std::size_t max_iterations=240;\n    long\
-    \ double tolerance=1e-12L;\n};\nstruct ComplexPolynomialRoots {\n    std::vector<std::complex<long\
-    \ double>> roots;\n    long double max_scaled_relative_residual=0;\n    std::size_t\
-    \ iterations=0;\n    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ComplexPolynomialRoots.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ComplexPolynomialRoots.hpp
+  bundledCode: "#line 2 \"daily/math/ComplexPolynomialRoots.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ComplexPolynomialRoots.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n\
+    #include <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class ComplexRootsStatus {\
+    \ converged,iteration_limit,breakdown };\nstruct ComplexRootsOptions {\n    std::size_t\
+    \ max_iterations=240;\n    long double tolerance=1e-12L;\n};\nstruct ComplexPolynomialRoots\
+    \ {\n    std::vector<std::complex<long double>> roots;\n    long double max_scaled_relative_residual=0;\n\
+    \    std::size_t iterations=0;\n    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n\
     };\n\n// Aberth-Ehrlich approximation of all roots, with one global power-of-two\
     \ scaling.\ninline ComplexPolynomialRoots complex_polynomial_roots(\n        std::span<const\
     \ std::complex<long double>> coefficients,ComplexRootsOptions options={}) {\n\
@@ -83,18 +85,19 @@ data:
     \        }\n        if (converged) return finish(ComplexRootsStatus::converged);\n\
     \        roots.swap(next);\n    }\n    return finish(ComplexRootsStatus::iteration_limit);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <complex>\n\
-    #include <cstddef>\n#include <limits>\n#include <numbers>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class ComplexRootsStatus\
-    \ { converged,iteration_limit,breakdown };\nstruct ComplexRootsOptions {\n   \
-    \ std::size_t max_iterations=240;\n    long double tolerance=1e-12L;\n};\nstruct\
-    \ ComplexPolynomialRoots {\n    std::vector<std::complex<long double>> roots;\n\
-    \    long double max_scaled_relative_residual=0;\n    std::size_t iterations=0;\n\
-    \    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n};\n\n// Aberth-Ehrlich\
-    \ approximation of all roots, with one global power-of-two scaling.\ninline ComplexPolynomialRoots\
-    \ complex_polynomial_roots(\n        std::span<const std::complex<long double>>\
-    \ coefficients,ComplexRootsOptions options={}) {\n    using R=long double;\n \
-    \   using C=std::complex<R>;\n    if (!(options.tolerance>0&&options.tolerance<1))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ComplexPolynomialRoots.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ComplexPolynomialRoots.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n\
+    #include <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class ComplexRootsStatus {\
+    \ converged,iteration_limit,breakdown };\nstruct ComplexRootsOptions {\n    std::size_t\
+    \ max_iterations=240;\n    long double tolerance=1e-12L;\n};\nstruct ComplexPolynomialRoots\
+    \ {\n    std::vector<std::complex<long double>> roots;\n    long double max_scaled_relative_residual=0;\n\
+    \    std::size_t iterations=0;\n    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n\
+    };\n\n// Aberth-Ehrlich approximation of all roots, with one global power-of-two\
+    \ scaling.\ninline ComplexPolynomialRoots complex_polynomial_roots(\n        std::span<const\
+    \ std::complex<long double>> coefficients,ComplexRootsOptions options={}) {\n\
+    \    using R=long double;\n    using C=std::complex<R>;\n    if (!(options.tolerance>0&&options.tolerance<1))\n\
     \        throw std::invalid_argument(\"invalid complex root tolerance\");\n  \
     \  const auto finite=[](C z){return std::isfinite(z.real())&&std::isfinite(z.imag());};\n\
     \    for (const auto z:coefficients)\n        if (!finite(z)) throw std::invalid_argument(\"\
@@ -160,7 +163,7 @@ data:
   path: daily/math/ComplexPolynomialRoots.hpp
   requiredBy:
   - tests/daily_complex_polynomial_roots.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/ComplexPolynomialRoots.hpp

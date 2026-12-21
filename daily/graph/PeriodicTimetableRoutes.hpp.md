@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/PeriodicTimetableRoutes.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct PeriodicTripArc {\n    int\
-    \ from,to;\n    std::uint64_t first,period,duration;\n    std::optional<std::uint64_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/PeriodicTimetableRoutes.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/PeriodicTimetableRoutes.hpp
+  bundledCode: "#line 2 \"daily/graph/PeriodicTimetableRoutes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/PeriodicTimetableRoutes.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PeriodicTripArc\
+    \ {\n    int from,to;\n    std::uint64_t first,period,duration;\n    std::optional<std::uint64_t>\
     \ last = std::nullopt;\n};\nstruct TimedRouteStep { std::size_t arc_id; std::uint64_t\
     \ departure,arrival; };\nstruct PeriodicTimetableRoute { std::uint64_t departure,arrival;\
     \ std::vector<TimedRouteStep> rides; };\n\nclass PeriodicTimetableRoutes {\n \
@@ -70,19 +72,21 @@ data:
     \    }\n    std::optional<PeriodicTimetableRoute> latest(int u,int v,W deadline)\
     \ const {\n        return solve(u,v,deadline,true);\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct PeriodicTripArc {\n    int from,to;\n    std::uint64_t first,period,duration;\n\
-    \    std::optional<std::uint64_t> last = std::nullopt;\n};\nstruct TimedRouteStep\
-    \ { std::size_t arc_id; std::uint64_t departure,arrival; };\nstruct PeriodicTimetableRoute\
-    \ { std::uint64_t departure,arrival; std::vector<TimedRouteStep> rides; };\n\n\
-    class PeriodicTimetableRoutes {\n    using W = std::uint64_t;\n    using Id =\
-    \ std::size_t;\n    std::vector<PeriodicTripArc> arcs;\n    std::vector<std::vector<Id>>\
-    \ out,in;\n    static std::size_t checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative timetable graph size\");\n        return n;\n    }\n    void check(int\
-    \ v) const {\n        if (v < 0 || static_cast<Id>(v) >= out.size()) throw std::out_of_range(\"\
-    timetable vertex\");\n    }\n    static std::optional<W> next_trip(const PeriodicTripArc&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/PeriodicTimetableRoutes.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/PeriodicTimetableRoutes.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PeriodicTripArc\
+    \ {\n    int from,to;\n    std::uint64_t first,period,duration;\n    std::optional<std::uint64_t>\
+    \ last = std::nullopt;\n};\nstruct TimedRouteStep { std::size_t arc_id; std::uint64_t\
+    \ departure,arrival; };\nstruct PeriodicTimetableRoute { std::uint64_t departure,arrival;\
+    \ std::vector<TimedRouteStep> rides; };\n\nclass PeriodicTimetableRoutes {\n \
+    \   using W = std::uint64_t;\n    using Id = std::size_t;\n    std::vector<PeriodicTripArc>\
+    \ arcs;\n    std::vector<std::vector<Id>> out,in;\n    static std::size_t checked(int\
+    \ n) {\n        if (n < 0) throw std::invalid_argument(\"negative timetable graph\
+    \ size\");\n        return n;\n    }\n    void check(int v) const {\n        if\
+    \ (v < 0 || static_cast<Id>(v) >= out.size()) throw std::out_of_range(\"timetable\
+    \ vertex\");\n    }\n    static std::optional<W> next_trip(const PeriodicTripArc&\
     \ a,W t) {\n        constexpr W max = std::numeric_limits<W>::max();\n       \
     \ W dep = a.first;\n        if (t > a.first) {\n            if (!a.period) return\
     \ std::nullopt;\n            const W mod = (t-a.first)%a.period, wait = mod ?\
@@ -133,7 +137,7 @@ data:
   path: daily/graph/PeriodicTimetableRoutes.hpp
   requiredBy:
   - tests/daily_periodic_timetable_routes.cpp
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/PeriodicTimetableRoutes.hpp

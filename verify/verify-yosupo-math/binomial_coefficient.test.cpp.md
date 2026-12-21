@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/CompositeBinomial.hpp
     title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/binomial_coefficient
@@ -20,19 +20,20 @@ data:
     - https://judge.yosupo.jp/problem/binomial_coefficient
   bundledCode: "#line 1 \"verify/verify-yosupo-math/binomial_coefficient.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/binomial_coefficient\"\n#include\
-    \ <iostream>\n#line 2 \"daily/math/CompositeBinomial.hpp\"\n// Reusable binomial\
-    \ coefficient plan for an arbitrary positive modulus.\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 8\
-    \ \"daily/math/Factor64.hpp\"\n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\
-    \n\nnamespace eez::daily {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\n\
-    inline constexpr std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31,\
-    \ 37};\ninline constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U\
-    \ a, U b, U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U\
-    \ pow(U a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n\
-    \        if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U&\
-    \ s) {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \ <iostream>\n#line 2 \"daily/math/CompositeBinomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/CompositeBinomial.hpp.html\n\
+    // Reusable binomial coefficient plan for an arbitrary positive modulus.\n\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"daily/math/Factor64.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n#line 4 \"\
+    daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#line 8 \"daily/math/Factor64.hpp\"\
+    \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
+    \ std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\ninline\
+    \ constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a, U b,\
+    \ U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U a,\
+    \ U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n      \
+    \  if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s) {\n\
+    \    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
     }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
     \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
@@ -74,7 +75,7 @@ data:
     \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
-    \    return result;\n}\n} // namespace eez::daily\n#line 11 \"daily/math/CompositeBinomial.hpp\"\
+    \    return result;\n}\n} // namespace eez::daily\n#line 12 \"daily/math/CompositeBinomial.hpp\"\
     \n\nnamespace eez::daily {\n\nclass CompositeBinomial {\npublic:\n    using Word\
     \ = std::uint64_t;\n\n    explicit CompositeBinomial(Word modulus, std::size_t\
     \ table_budget = 1'000'000,\n                               Word fallback_limit\
@@ -150,8 +151,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/binomial_coefficient.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:17:48+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/binomial_coefficient.test.cpp
 layout: document

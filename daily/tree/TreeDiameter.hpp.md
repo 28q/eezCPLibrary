@@ -26,7 +26,7 @@ data:
     path: daily/tree/TreeDiameterPartition.hpp
     title: "\u76F4\u5F84\u4E0A\u9650\u3092\u6E80\u305F\u3059\u6700\u5C11\u8FBA\u5207\
       \u65AD"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreeEdgeCutMetrics.hpp
     title: "\u6728\u306E\u5404\u8FBA\u3092\u5207\u3063\u305F\u4E21\u5074\u306E\u76F4\
       \u5F84\u3068\u30B5\u30A4\u30BA (TreeEdgeCutMetrics)"
@@ -55,36 +55,39 @@ data:
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
     title: verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
     title: verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeDiameter.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeLengthEdge\
-    \ { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter {\n    std::int64_t\
-    \ length = 0, radius = 0;\n    std::vector<int> path, centers;\n    std::vector<std::int64_t>\
-    \ eccentricity;\n};\n\n// Nonnegative lengths. A zero-edge path is allowed; centers\
-    \ are vertices.\ninline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge>\
-    \ edges) {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n \
-    \       throw std::invalid_argument(\"expected a tree\");\n    if (!n) return\
-    \ {};\n    std::vector<std::vector<std::pair<int, std::int64_t>>> adj(n);\n  \
-    \  for (auto [u, v, w] : edges) {\n        if (u < 0 || u >= n || v < 0 || v >=\
-    \ n) throw std::out_of_range(\"tree endpoint\");\n        if (w < 0) throw std::invalid_argument(\"\
-    negative tree length\");\n        adj[u].push_back({v, w}); adj[v].push_back({u,\
-    \ w});\n    }\n    std::vector<int> parent(n), order;\n    auto sweep = [&](int\
-    \ s, std::vector<std::int64_t>& d) {\n        std::fill(parent.begin(), parent.end(),\
-    \ -2);\n        parent[s] = -1; d[s] = 0; order.assign(1, s);\n        int far\
-    \ = s;\n        for (std::size_t i = 0; i < order.size(); ++i) {\n           \
-    \ int u = order[i];\n            if (d[u] > d[far]) far = u;\n            for\
-    \ (auto [v, w] : adj[u]) if (parent[v] == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDiameter.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter\
+    \ {\n    std::int64_t length = 0, radius = 0;\n    std::vector<int> path, centers;\n\
+    \    std::vector<std::int64_t> eccentricity;\n};\n\n// Nonnegative lengths. A\
+    \ zero-edge path is allowed; centers are vertices.\ninline TreeDiameter tree_diameter(int\
+    \ n, std::span<const TreeLengthEdge> edges) {\n    if (n < 0 || edges.size() !=\
+    \ (n ? std::size_t(n - 1) : 0))\n        throw std::invalid_argument(\"expected\
+    \ a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
+    \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
+    \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
+    \       adj[u].push_back({v, w}); adj[v].push_back({u, w});\n    }\n    std::vector<int>\
+    \ parent(n), order;\n    auto sweep = [&](int s, std::vector<std::int64_t>& d)\
+    \ {\n        std::fill(parent.begin(), parent.end(), -2);\n        parent[s] =\
+    \ -1; d[s] = 0; order.assign(1, s);\n        int far = s;\n        for (std::size_t\
+    \ i = 0; i < order.size(); ++i) {\n            int u = order[i];\n           \
+    \ if (d[u] > d[far]) far = u;\n            for (auto [v, w] : adj[u]) if (parent[v]\
+    \ == -2) {\n                if (d[u] > std::numeric_limits<std::int64_t>::max()\
     \ - w)\n                    throw std::overflow_error(\"tree distance exceeds\
     \ int64\");\n                parent[v] = u; d[v] = d[u] + w; order.push_back(v);\n\
     \            }\n        }\n        if (int(order.size()) != n) throw std::invalid_argument(\"\
@@ -96,15 +99,17 @@ data:
     \ u < n; ++u) da[u] = std::max(da[u], db[u]);\n    ans.radius = *std::min_element(da.begin(),\
     \ da.end());\n    for (int u = 0; u < n; ++u) if (da[u] == ans.radius) ans.centers.push_back(u);\n\
     \    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct TreeLengthEdge { int u, v; std::int64_t length\
-    \ = 1; };\nstruct TreeDiameter {\n    std::int64_t length = 0, radius = 0;\n \
-    \   std::vector<int> path, centers;\n    std::vector<std::int64_t> eccentricity;\n\
-    };\n\n// Nonnegative lengths. A zero-edge path is allowed; centers are vertices.\n\
-    inline TreeDiameter tree_diameter(int n, std::span<const TreeLengthEdge> edges)\
-    \ {\n    if (n < 0 || edges.size() != (n ? std::size_t(n - 1) : 0))\n        throw\
-    \ std::invalid_argument(\"expected a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDiameter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html\n#include\
+    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct TreeLengthEdge { int u, v; std::int64_t length = 1; };\nstruct TreeDiameter\
+    \ {\n    std::int64_t length = 0, radius = 0;\n    std::vector<int> path, centers;\n\
+    \    std::vector<std::int64_t> eccentricity;\n};\n\n// Nonnegative lengths. A\
+    \ zero-edge path is allowed; centers are vertices.\ninline TreeDiameter tree_diameter(int\
+    \ n, std::span<const TreeLengthEdge> edges) {\n    if (n < 0 || edges.size() !=\
+    \ (n ? std::size_t(n - 1) : 0))\n        throw std::invalid_argument(\"expected\
+    \ a tree\");\n    if (!n) return {};\n    std::vector<std::vector<std::pair<int,\
     \ std::int64_t>>> adj(n);\n    for (auto [u, v, w] : edges) {\n        if (u <\
     \ 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"tree endpoint\");\n\
     \        if (w < 0) throw std::invalid_argument(\"negative tree length\");\n \
@@ -145,8 +150,8 @@ data:
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_active_tree_diameter.cpp
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-18 18:14:26+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp

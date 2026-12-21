@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/IncrementalDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/IncrementalDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/IncrementalDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/IncrementalDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/IncrementalDAG.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <variant>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Editable forward DAG, one edge\
@@ -119,7 +120,8 @@ data:
     \   template<class F>\n    void for_each_input(int v,F&& visit) {\n        check(v);\n\
     \        settle(v-1);\n        walk(graph_[v].root,visit);\n    }\n};\n} // namespace\
     \ eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/IncrementalDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/IncrementalDAG.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <variant>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Editable forward DAG, one edge\
@@ -231,7 +233,7 @@ data:
   path: fast/dp/IncrementalDAG.hpp
   requiredBy:
   - tests/incremental_dag.cpp
-  timestamp: '2026-12-16 01:46:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/IncrementalDAG.hpp

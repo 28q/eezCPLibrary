@@ -11,17 +11,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeDistinctProfile.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineRangeDistinctProfile.hpp
   bundledCode: "#line 2 \"daily/data-structure/OnlineRangeDistinctProfile.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <iterator>\n\
-    #include <limits>\n#include <map>\n#include <set>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Fully online\
-    \ point assignments and range counts of distinct/singleton\n// keys. Blocks sort\
-    \ the first and second previous occurrence positions.\ntemplate<class Key,class\
-    \ Less=std::less<Key>>\nclass OnlineRangeDistinctProfile {\npublic:\n    struct\
-    \ Stats {\n        int distinct=0,singletons=0,repeated=0;\n        bool operator==(const\
-    \ Stats&) const=default;\n    };\nprivate:\n    using Positions=std::set<int>;\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeDistinctProfile.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Fully online point assignments and range counts of distinct/singleton\n\
+    // keys. Blocks sort the first and second previous occurrence positions.\ntemplate<class\
+    \ Key,class Less=std::less<Key>>\nclass OnlineRangeDistinctProfile {\npublic:\n\
+    \    struct Stats {\n        int distinct=0,singletons=0,repeated=0;\n       \
+    \ bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using Positions=std::set<int>;\n\
     \    struct Block { std::vector<int> first,second; };\n    std::vector<Key> values_;\n\
     \    std::map<Key,Positions,Less> sets_;\n    int width_;\n    std::vector<int>\
     \ before_,before2_;\n    std::vector<Block> blocks_;\n\n    static std::vector<Key>\
@@ -69,11 +70,12 @@ data:
     \ { return scan<false>(l,r).first; }\n    Stats query(int l,int r) const {\n \
     \       const auto [first,second]=scan<true>(l,r);\n        const auto repeat=second-first;\n\
     \        return {first,first-repeat,repeat};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n#include\
-    \ <iterator>\n#include <limits>\n#include <map>\n#include <set>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Fully online point assignments and range counts of distinct/singleton\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineRangeDistinctProfile.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeDistinctProfile.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <set>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Fully online point assignments and range counts of distinct/singleton\n\
     // keys. Blocks sort the first and second previous occurrence positions.\ntemplate<class\
     \ Key,class Less=std::less<Key>>\nclass OnlineRangeDistinctProfile {\npublic:\n\
     \    struct Stats {\n        int distinct=0,singletons=0,repeated=0;\n       \
@@ -130,7 +132,7 @@ data:
   path: daily/data-structure/OnlineRangeDistinctProfile.hpp
   requiredBy:
   - tests/daily_online_range_distinct_profile.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OnlineRangeDistinctProfile.hpp

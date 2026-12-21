@@ -17,35 +17,40 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/DivideConquerDP.hpp\"\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Returns the leftmost\
-    \ minimum column of each row.\n// The leftmost minima must be nondecreasing in\
-    \ row order.\ntemplate<class Value>\nstd::vector<int> monotone_row_minima(int\
-    \ rows, int cols, Value value) {\n    if (rows < 0 || cols < 0 || (rows && !cols))\n\
-    \        throw std::invalid_argument(\"monotone row minima dimensions\");\n  \
-    \  std::vector<int> opt(rows);\n    const auto visit = [&](auto&& self, int top,\
-    \ int bottom, int lo, int hi) -> void {\n        if (top == bottom) return;\n\
-    \        const int mid = top + (bottom - top) / 2;\n        int best = lo;\n \
-    \       auto cost = value(mid, lo);\n        for (int k = lo + 1; k < hi; ++k)\
-    \ {\n            auto candidate = value(mid, k);\n            if (candidate <\
-    \ cost) {\n                cost = candidate;\n                best = k;\n    \
-    \        }\n        }\n        opt[mid] = best;\n        self(self, top, mid,\
-    \ lo, best + 1);\n        self(self, mid + 1, bottom, best, hi);\n    };\n   \
-    \ visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Returns the leftmost minimum column of each row.\n\
-    // The leftmost minima must be nondecreasing in row order.\ntemplate<class Value>\n\
-    std::vector<int> monotone_row_minima(int rows, int cols, Value value) {\n    if\
-    \ (rows < 0 || cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"\
-    monotone row minima dimensions\");\n    std::vector<int> opt(rows);\n    const\
-    \ auto visit = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n\
-    \        if (top == bottom) return;\n        const int mid = top + (bottom - top)\
-    \ / 2;\n        int best = lo;\n        auto cost = value(mid, lo);\n        for\
-    \ (int k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n\
-    \            if (candidate < cost) {\n                cost = candidate;\n    \
-    \            best = k;\n            }\n        }\n        opt[mid] = best;\n \
-    \       self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DivideConquerDP.hpp
+  bundledCode: "#line 2 \"daily/dp/DivideConquerDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Returns the leftmost minimum column of each row.\n// The leftmost minima\
+    \ must be nondecreasing in row order.\ntemplate<class Value>\nstd::vector<int>\
+    \ monotone_row_minima(int rows, int cols, Value value) {\n    if (rows < 0 ||\
+    \ cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"monotone\
+    \ row minima dimensions\");\n    std::vector<int> opt(rows);\n    const auto visit\
+    \ = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n        if\
+    \ (top == bottom) return;\n        const int mid = top + (bottom - top) / 2;\n\
+    \        int best = lo;\n        auto cost = value(mid, lo);\n        for (int\
+    \ k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n  \
+    \          if (candidate < cost) {\n                cost = candidate;\n      \
+    \          best = k;\n            }\n        }\n        opt[mid] = best;\n   \
+    \     self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
+    \ best, hi);\n    };\n    visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n\
+    } // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DivideConquerDP.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/DivideConquerDP.hpp.html\n#include\
+    \ <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Returns the leftmost minimum column of each row.\n// The leftmost minima\
+    \ must be nondecreasing in row order.\ntemplate<class Value>\nstd::vector<int>\
+    \ monotone_row_minima(int rows, int cols, Value value) {\n    if (rows < 0 ||\
+    \ cols < 0 || (rows && !cols))\n        throw std::invalid_argument(\"monotone\
+    \ row minima dimensions\");\n    std::vector<int> opt(rows);\n    const auto visit\
+    \ = [&](auto&& self, int top, int bottom, int lo, int hi) -> void {\n        if\
+    \ (top == bottom) return;\n        const int mid = top + (bottom - top) / 2;\n\
+    \        int best = lo;\n        auto cost = value(mid, lo);\n        for (int\
+    \ k = lo + 1; k < hi; ++k) {\n            auto candidate = value(mid, k);\n  \
+    \          if (candidate < cost) {\n                cost = candidate;\n      \
+    \          best = k;\n            }\n        }\n        opt[mid] = best;\n   \
+    \     self(self, top, mid, lo, best + 1);\n        self(self, mid + 1, bottom,\
     \ best, hi);\n    };\n    visit(visit, 0, rows, 0, cols);\n    return opt;\n}\n\
     } // namespace eez::daily\n"
   dependsOn: []
@@ -55,7 +60,7 @@ data:
   - daily/optimization/WeightedLineKMedian.hpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_dp_optimization.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/DivideConquerDP.hpp

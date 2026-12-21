@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/OnlineIncrementalSCC.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OnlineIncrementalSCC.hpp
+  bundledCode: "#line 2 \"daily/graph/OnlineIncrementalSCC.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OnlineIncrementalSCC.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,9 +42,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/OnlineIncrementalSCC.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/OnlineIncrementalSCC.hpp\"\
     \n#include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #line 10 \"daily/graph/OnlineIncrementalSCC.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 11 \"daily/graph/OnlineIncrementalSCC.hpp\"\n\nnamespace eez::daily {\n\n\
     // Insertion-only SCC maintenance. An SCC's representative is an original\n//\
     \ vertex, and can change on a merge.\nclass OnlineIncrementalSCC {\n    std::vector<int>\
     \ rep,topo,rank;\n    std::vector<std::vector<int>> members_,out,in;\n    std::vector<std::pair<int,int>>\
@@ -104,29 +107,30 @@ data:
     \ answer;\n        for (int u : topo) for (int v : out[u]) if (stamp[v] != u)\
     \ {\n            stamp[v] = u; answer.emplace_back(u,v);\n        }\n        return\
     \ answer;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Insertion-only\
-    \ SCC maintenance. An SCC's representative is an original\n// vertex, and can\
-    \ change on a merge.\nclass OnlineIncrementalSCC {\n    std::vector<int> rep,topo,rank;\n\
-    \    std::vector<std::vector<int>> members_,out,in;\n    std::vector<std::pair<int,int>>\
-    \ arcs; // Current condensation arcs, with duplicates.\n    std::vector<bool>\
-    \ seen_f,seen_b;\n    std::vector<int> f,b,positions;\n    int count;\n\n    static\
-    \ std::size_t checked(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative incremental SCC size\");\n        return n;\n    }\n    void check(int\
-    \ v) const {\n        if (v < 0 || static_cast<std::size_t>(v) >= rep.size())\n\
-    \            throw std::out_of_range(\"incremental SCC vertex\");\n    }\n   \
-    \ void add(int u,int v) {\n        out[u].push_back(v); in[v].push_back(u);\n\
-    \        arcs.emplace_back(u,v);\n    }\n    void rebuild() {\n        out = std::vector<std::vector<int>>(rep.size());\n\
-    \        in = std::vector<std::vector<int>>(rep.size());\n        std::vector<std::pair<int,int>>\
-    \ kept;\n        for (auto [u,v] : arcs) {\n            u = rep[u]; v = rep[v];\n\
-    \            if (u != v) {\n                kept.emplace_back(u,v);\n        \
-    \        out[u].push_back(v); in[v].push_back(u);\n            }\n        }\n\
-    \        arcs = std::move(kept);\n        auto order = topological_sort(out);\n\
-    \        if (!order.acyclic()) throw std::logic_error(\"cyclic SCC condensation\"\
-    );\n        topo = std::move(order.order);\n        for (std::size_t i = 0; i\
-    \ < topo.size(); ++i) rank[topo[i]] = static_cast<int>(i);\n    }\n\npublic:\n\
-    \    explicit OnlineIncrementalSCC(int n)\n        : rep(checked(n)),topo(n),rank(n),members_(n),out(n),in(n),seen_f(n),seen_b(n),count(n)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OnlineIncrementalSCC.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/OnlineIncrementalSCC.hpp.html\n\
+    #include \"TopologicalSort.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Insertion-only SCC maintenance. An\
+    \ SCC's representative is an original\n// vertex, and can change on a merge.\n\
+    class OnlineIncrementalSCC {\n    std::vector<int> rep,topo,rank;\n    std::vector<std::vector<int>>\
+    \ members_,out,in;\n    std::vector<std::pair<int,int>> arcs; // Current condensation\
+    \ arcs, with duplicates.\n    std::vector<bool> seen_f,seen_b;\n    std::vector<int>\
+    \ f,b,positions;\n    int count;\n\n    static std::size_t checked(int n) {\n\
+    \        if (n < 0) throw std::invalid_argument(\"negative incremental SCC size\"\
+    );\n        return n;\n    }\n    void check(int v) const {\n        if (v < 0\
+    \ || static_cast<std::size_t>(v) >= rep.size())\n            throw std::out_of_range(\"\
+    incremental SCC vertex\");\n    }\n    void add(int u,int v) {\n        out[u].push_back(v);\
+    \ in[v].push_back(u);\n        arcs.emplace_back(u,v);\n    }\n    void rebuild()\
+    \ {\n        out = std::vector<std::vector<int>>(rep.size());\n        in = std::vector<std::vector<int>>(rep.size());\n\
+    \        std::vector<std::pair<int,int>> kept;\n        for (auto [u,v] : arcs)\
+    \ {\n            u = rep[u]; v = rep[v];\n            if (u != v) {\n        \
+    \        kept.emplace_back(u,v);\n                out[u].push_back(v); in[v].push_back(u);\n\
+    \            }\n        }\n        arcs = std::move(kept);\n        auto order\
+    \ = topological_sort(out);\n        if (!order.acyclic()) throw std::logic_error(\"\
+    cyclic SCC condensation\");\n        topo = std::move(order.order);\n        for\
+    \ (std::size_t i = 0; i < topo.size(); ++i) rank[topo[i]] = static_cast<int>(i);\n\
+    \    }\n\npublic:\n    explicit OnlineIncrementalSCC(int n)\n        : rep(checked(n)),topo(n),rank(n),members_(n),out(n),in(n),seen_f(n),seen_b(n),count(n)\
     \ {\n        std::iota(rep.begin(),rep.end(),0);\n        std::iota(topo.begin(),topo.end(),0);\n\
     \        std::iota(rank.begin(),rank.end(),0);\n        for (int v = 0; v < n;\
     \ ++v) members_[v].push_back(v);\n    }\n    int representative(int v) const {\
@@ -175,7 +179,7 @@ data:
   path: daily/graph/OnlineIncrementalSCC.hpp
   requiredBy:
   - tests/daily_online_incremental_scc.cpp
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/OnlineIncrementalSCC.hpp

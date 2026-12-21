@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:
@@ -9,17 +9,18 @@ data:
     path: tests/daily_directed_core.cpp
     title: tests/daily_directed_core.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
     title: verify/verify-yosupo-other/yosupo-two-sat.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/logic/TwoSat.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/logic/TwoSat.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/logic/TwoSat.hpp
+  bundledCode: "#line 2 \"daily/logic/TwoSat.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/logic/TwoSat.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
     \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
@@ -64,8 +65,9 @@ data:
     \     if (ids.id[2*i] == ids.id[2*i+1]) return std::nullopt;\n            result[i]\
     \ = ids.id[2*i] < ids.id[2*i+1];\n        }\n        return result;\n    }\n};\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../graph/StronglyConnectedComponents.hpp\"\n#include <limits>\n#include <optional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/logic/TwoSat.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/logic/TwoSat.hpp.html\n#include \"\
+    ../graph/StronglyConnectedComponents.hpp\"\n#include <limits>\n#include <optional>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n// Literal\
     \ 2*i is !x[i], 2*i+1 is x[i]. Negation toggles the low bit.\nclass TwoSat {\n\
     \    std::vector<std::vector<int>> g_;\n    void check(int a) const {\n      \
@@ -90,8 +92,8 @@ data:
   path: daily/logic/TwoSat.hpp
   requiredBy:
   - tests/daily_directed_core.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/logic/TwoSat.hpp

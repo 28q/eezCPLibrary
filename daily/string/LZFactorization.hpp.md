@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -19,9 +19,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LZFactorization.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/LZFactorization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LZFactorization.hpp
+  bundledCode: "#line 2 \"daily/string/LZFactorization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LZFactorization.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -100,10 +101,11 @@ data:
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n// Owning O(1) static arg-extremum with stable ties.\n\n#line 7 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <functional>\n#line 9 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <optional>\n#line 12 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n#include <type_traits>\n#line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#line 8 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <functional>\n#line 10 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <optional>\n#line 13 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <type_traits>\n#line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nenum class ExtremumTie { earliest, latest };\n\n\
     template<class T, class Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\n\
     class RangeExtremumIndex {\n    static_assert(!std::is_same_v<T, bool>, \"use\
@@ -189,9 +191,10 @@ data:
     \      auto [source, length] = previous(p, allow_overlap);\n            if (!length)\
     \ length = 1;\n            out.push_back({p, length, source});\n            p\
     \ += length;\n        }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SuffixIndex.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\n\
-    #include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <span>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LZFactorization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LZFactorization.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <algorithm>\n#include <concepts>\n#include <cstddef>\n#include <span>\n\
     #include <stdexcept>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct PreviousFactor { int source = -1, length = 0; };\nstruct LZPhrase\
     \ { int start, length, source; };\n\nclass LZFactorization {\n    SuffixIndex\
@@ -237,7 +240,7 @@ data:
   path: daily/string/LZFactorization.hpp
   requiredBy:
   - tests/daily_substring_queries.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LZFactorization.hpp

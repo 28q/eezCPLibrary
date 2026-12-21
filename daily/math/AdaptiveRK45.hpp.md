@@ -10,16 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/AdaptiveRK45.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct RK45Options {\n    long double initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n\
-    \    std::size_t max_attempts=100000;\n};\n\nenum class RK45Status { reached_end,\
-    \ attempt_limit, step_underflow, nonfinite };\n\nstruct RK45Solution {\n    long\
-    \ double time;\n    std::vector<long double> state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n\
-    \    RK45Status status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative)\
-    \ fills the entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/AdaptiveRK45.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/AdaptiveRK45.hpp
+  bundledCode: "#line 2 \"daily/math/AdaptiveRK45.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/AdaptiveRK45.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RK45Options {\n    long\
+    \ double initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n    std::size_t max_attempts=100000;\n\
+    };\n\nenum class RK45Status { reached_end, attempt_limit, step_underflow, nonfinite\
+    \ };\n\nstruct RK45Solution {\n    long double time;\n    std::vector<long double>\
+    \ state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n    RK45Status\
+    \ status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative) fills the\
+    \ entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
     \ f,long double start,long double end,\n                           std::vector<long\
     \ double> state,RK45Options options={}) {\n    using R=long double;\n    using\
     \ V=std::vector<R>;\n    if (!std::isfinite(start)||!std::isfinite(end)||\n  \
@@ -63,15 +66,17 @@ data:
     \        h=std::min(std::numeric_limits<R>::max(),std::abs(dt)*factor);\n    }\n\
     \    out.status=RK45Status::attempt_limit;\n    return out;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cmath>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RK45Options\
-    \ {\n    long double initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n    std::size_t\
-    \ max_attempts=100000;\n};\n\nenum class RK45Status { reached_end, attempt_limit,\
-    \ step_underflow, nonfinite };\n\nstruct RK45Solution {\n    long double time;\n\
-    \    std::vector<long double> state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n\
-    \    RK45Status status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative)\
-    \ fills the entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AdaptiveRK45.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/AdaptiveRK45.hpp.html\n#include\
+    \ <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct RK45Options {\n    long double\
+    \ initial_step=0.01L,abs_tol=1e-9L,rel_tol=1e-9L;\n    std::size_t max_attempts=100000;\n\
+    };\n\nenum class RK45Status { reached_end, attempt_limit, step_underflow, nonfinite\
+    \ };\n\nstruct RK45Solution {\n    long double time;\n    std::vector<long double>\
+    \ state;\n    std::size_t accepted=0,rejected=0,evaluations=0;\n    RK45Status\
+    \ status=RK45Status::reached_end;\n};\n\n// f(t, state, derivative) fills the\
+    \ entire derivative span.\ntemplate<class Function>\nRK45Solution adaptive_rk45(Function&&\
     \ f,long double start,long double end,\n                           std::vector<long\
     \ double> state,RK45Options options={}) {\n    using R=long double;\n    using\
     \ V=std::vector<R>;\n    if (!std::isfinite(start)||!std::isfinite(end)||\n  \
@@ -120,7 +125,7 @@ data:
   path: daily/math/AdaptiveRK45.hpp
   requiredBy:
   - tests/daily_rk45_hamming.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/AdaptiveRK45.hpp

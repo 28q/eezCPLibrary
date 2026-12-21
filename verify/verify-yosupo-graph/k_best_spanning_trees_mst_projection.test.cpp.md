@@ -1,25 +1,25 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/detail/WideGraphSum.hpp
     title: daily/graph/detail/WideGraphSum.hpp
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/minimum_spanning_tree
@@ -27,13 +27,15 @@ data:
     - https://judge.yosupo.jp/problem/minimum_spanning_tree
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/minimum_spanning_tree\"\n\
-    #line 2 \"daily/graph/KruskalForest.hpp\"\n#include <algorithm>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <numeric>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#line 6 \"daily/data-structure/UnionFind.hpp\"\n#include\
-    \ <utility>\n#line 8 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind\
-    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
+    #line 2 \"daily/graph/KBestSpanningTrees.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KBestSpanningTrees.hpp.html\n\
+    #line 2 \"daily/graph/KruskalForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KruskalForest.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#line 7 \"daily/data-structure/UnionFind.hpp\"\n#include <utility>\n\
+    #line 9 \"daily/data-structure/UnionFind.hpp\"\n\nstruct UnionFind {\n    explicit\
+    \ UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n) {}\n\n\
+    \    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
     \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
     \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
     \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
@@ -53,7 +55,7 @@ data:
     private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
     \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 11 \"daily/graph/KruskalForest.hpp\"\
+    };\n\nnamespace eez::daily { using ::UnionFind; }\n#line 12 \"daily/graph/KruskalForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct KruskalEdge { int u, v; std::int64_t weight;\
     \ };\nstruct KruskalForest { int components; std::vector<int> edge_ids; };\n\n\
     // Equal-weight edges are considered in input order. Sum only if needed, in\n\
@@ -70,19 +72,19 @@ data:
     \ b;\n    });\n    ::UnionFind uf(n);\n    KruskalForest ans{n, {}};\n    for\
     \ (int i : ids) if (uf.merge(edges[i].u, edges[i].v)) {\n        ans.edge_ids.push_back(i);\
     \ --ans.components;\n    }\n    return ans;\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n#include <bit>\n#include <compare>\n\
-    #line 7 \"daily/graph/detail/WideGraphSum.hpp\"\n\nnamespace eez::daily::wide_graph_detail\
-    \ {\n// Enough for sums of at most int-sized many int64 integers.\nstruct WideSum\
-    \ {\n    std::int64_t hi;\n    std::uint64_t lo;\n    explicit WideSum(std::int64_t\
-    \ value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value)) {}\n   \
-    \ friend WideSum operator+(WideSum a,WideSum b) {\n        const auto sum=a.lo+b.lo;\n\
-    \        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n        a.lo=sum;\n\
-    \        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
+    #line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html\n\
+    #include <bit>\n#include <compare>\n#line 8 \"daily/graph/detail/WideGraphSum.hpp\"\
+    \n\nnamespace eez::daily::wide_graph_detail {\n// Enough for sums of at most int-sized\
+    \ many int64 integers.\nstruct WideSum {\n    std::int64_t hi;\n    std::uint64_t\
+    \ lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value))\
+    \ {}\n    friend WideSum operator+(WideSum a,WideSum b) {\n        const auto\
+    \ sum=a.lo+b.lo;\n        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n  \
+    \      a.lo=sum;\n        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
     \    std::int64_t narrow() const {\n        constexpr auto sign=std::uint64_t{1}<<63;\n\
     \        if ((hi==0 && lo<sign) || (hi==-1 && lo>=sign)) return std::bit_cast<std::int64_t>(lo);\n\
     \        throw std::overflow_error(\"graph sum outside signed64\");\n    }\n};\n\
-    }  // namespace eez::daily::wide_graph_detail\n#line 8 \"daily/graph/KBestSpanningTrees.hpp\"\
-    \n#include <optional>\n#include <queue>\n#line 14 \"daily/graph/KBestSpanningTrees.hpp\"\
+    }  // namespace eez::daily::wide_graph_detail\n#line 9 \"daily/graph/KBestSpanningTrees.hpp\"\
+    \n#include <optional>\n#include <queue>\n#line 15 \"daily/graph/KBestSpanningTrees.hpp\"\
     \n\nnamespace eez::daily {\nstruct RankedSpanningTree { std::int64_t weight; std::vector<std::size_t>\
     \ edges; };\n\n// Lawler partitioning: each child forbids the first differing\
     \ edge of its parent optimum.\ninline std::vector<RankedSpanningTree> k_best_spanning_trees(\n\
@@ -136,8 +138,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:33:59+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
 layout: document

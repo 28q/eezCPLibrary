@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
@@ -25,11 +25,11 @@ data:
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\
       \u5FAE\u7A4D\u5206\u30FB\u5DE8\u5927\u6307\u6570\u30FB\u591A\u9805\u5F0F\u9664\
       \u7B97"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/GeometricPolynomial.hpp
     title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
       \u9805\u5F0F\u88DC\u9593"
@@ -45,7 +45,7 @@ data:
     path: daily/fps/PolynomialMatrixProduct.hpp
     title: "\u591A\u9805\u5F0F\u4FC2\u6570\u306E\u7DDA\u5F62\u6F38\u5316\u5F0F\u30FB\
       \u591A\u9805\u5F0F\u884C\u5217\u306E\u9023\u7D9A\u7A4D"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/PolynomialPointTree.hpp
     title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   - icon: ':warning:'
@@ -58,14 +58,14 @@ data:
     title: "\u591A\u9805\u5F0F\u306E Half-GCD\u30FB\u5408\u540C\u5F0F\u3068 CRT\u30FB\
       \u5270\u4F59\u74B0\u306E\u51AA\u30FB\u6709\u7406\u6BCD\u95A2\u6570\u306E\u9023\
       \u7D9A\u9805\u3068\u7D2F\u4E57\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/RationalFunctionCoefficient.hpp
     title: "\u6709\u7406\u6BCD\u95A2\u6570\u306E\u6307\u5B9A\u4FC2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/SparseFormalPowerSeries.hpp
     title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\
       \u6570\u306E\u6F14\u7B97"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/TaylorShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':warning:'
@@ -75,7 +75,7 @@ data:
   - icon: ':warning:'
     path: daily/math/BatchInverse.hpp
     title: "\u9006\u5143\u306E\u4E00\u62EC\u8A08\u7B97"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
@@ -83,7 +83,7 @@ data:
     path: daily/math/LagrangeInterpolation.hpp
     title: "\u30E9\u30B0\u30E9\u30F3\u30B8\u30E5\u88DC\u9593\u30FB\u9023\u7D9A\u70B9\
       \u4E0A\u306E\u591A\u9805\u5F0F\u8A55\u4FA1"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModularSquareRoots.hpp
     title: "\u5408\u6210\u6570\u3092\u542B\u3080\u6CD5\u3067\u306E\u5E73\u65B9\u6839"
   _extendedRequiredBy: []
@@ -93,11 +93,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/TridiagonalWalk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/fps/ContinuedFraction.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/fps/PolynomialTools.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/fps/FPS.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/fps/TridiagonalWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/TridiagonalWalk.hpp.html\n\
+    #line 2 \"daily/fps/ContinuedFraction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ContinuedFraction.hpp.html\n\
+    #line 2 \"daily/fps/PolynomialTools.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialTools.hpp.html\n\
+    #line 2 \"daily/fps/FPS.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/FPS.hpp.html\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -152,61 +152,60 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"daily/math/ModularSquareRoots.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/math/Factor64.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/math/Factor64.hpp\"\
-    \n#include <array>\n#line 8 \"daily/math/Factor64.hpp\"\n#include <numeric>\n\
-    #line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily {\n\nnamespace factor64_detail\
-    \ {\nusing U = std::uint64_t;\ninline constexpr std::array<U, 12> bases{2, 3,\
-    \ 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\ninline constexpr U default_seed = 0xabcdef9286147339ULL;\n\
-    \ninline U mul(U a, U b, U n) { return static_cast<U>(__uint128_t(a) * b % n);\
-    \ }\n\ninline U pow(U a, U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a =\
-    \ mul(a, a, n))\n        if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline\
-    \ U random(U& s) {\n    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >>\
-    \ 30)) * 0xbf58476d1ce4e5b9ULL;\n    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n\
-    \    return z ^ (z >> 31);\n}\n\ninline U difference(U a, U b) { return a < b\
-    \ ? b - a : a - b; }\n\ninline U split(U n, U& state) {\n    constexpr U batch\
-    \ = 128, limit = U(1) << 19;\n    for (;;) {\n        const U c = 1 + random(state)\
-    \ % (n - 1);\n        U y = 1 + random(state) % (n - 1);\n        const auto step\
-    \ = [&](U x) {\n            const U z = mul(x, x, n);\n            return z <\
-    \ n - c ? z + c : z - (n - c);\n        };\n        U g = 1, x = 0, last = 0,\
-    \ len = 0;\n        for (U r = 1; r <= limit && g == 1; r *= 2) {\n          \
-    \  x = y;\n            for (U i = 0; i < r; ++i) y = step(y);\n            for\
-    \ (U i = 0; i < r && g == 1; i += len) {\n                last = y;\n        \
-    \        len = std::min(batch, r - i);\n                U product = 1;\n     \
-    \           for (U j = 0; j < len; ++j) {\n                    y = step(y);\n\
-    \                    product = mul(product, difference(x, y), n);\n          \
-    \      }\n                g = std::gcd(product, n);\n            }\n        }\n\
-    \        if (g == n) {\n            for (U j = 0; j < len; ++j) {\n          \
-    \      last = step(last);\n                g = std::gcd(difference(x, last), n);\n\
-    \                if (g > 1 && g < n) return g;\n            }\n        } else\
-    \ if (g > 1) return g;\n    }\n}\n\n} // namespace factor64_detail\n\ninline bool\
-    \ is_prime_64(std::uint64_t n) {\n    using namespace factor64_detail;\n    if\
-    \ (n < 2) return false;\n    for (U p : bases) if (n % p == 0) return n == p;\n\
-    \    const int s = std::countr_zero(n - 1);\n    const U d = (n - 1) >> s;\n \
-    \   for (U a : bases) {\n        U x = pow(a, d, n);\n        if (x == 1 || x\
-    \ == n - 1) continue;\n        for (int k = 1; k < s && x != n - 1; ++k) x = mul(x,\
-    \ x, n);\n        if (x != n - 1) return false;\n    }\n    return true;\n}\n\n\
-    inline std::vector<std::uint64_t> factorize_64(\n    std::uint64_t n, std::uint64_t\
-    \ seed = factor64_detail::default_seed) {\n    using namespace factor64_detail;\n\
-    \    if (!n) throw std::invalid_argument(\"zero has no finite prime factorization\"\
-    );\n    U state = seed ^ n;\n    std::vector<U> factors;\n    for (U p : bases)\n\
-    \        for (; n % p == 0; n /= p) factors.push_back(p);\n    const auto visit\
-    \ = [&](const auto& self, U x) -> void {\n        if (x == 1) return;\n      \
-    \  if (is_prime_64(x)) { factors.push_back(x); return; }\n        const U d =\
-    \ split(x, state);\n        self(self, d);\n        self(self, x / d);\n    };\n\
-    \    visit(visit, n);\n    std::sort(factors.begin(), factors.end());\n    return\
-    \ factors;\n}\n\ninline std::vector<std::uint64_t> divisors_64(\n    std::uint64_t\
-    \ n, std::uint64_t seed = factor64_detail::default_seed) {\n    const auto p =\
-    \ factorize_64(n, seed);\n    std::vector<std::uint64_t> result{1};\n    for (std::size_t\
-    \ l = 0, r; l < p.size(); l = r) {\n        r = l;\n        const std::size_t\
-    \ old = result.size();\n        std::uint64_t power = 1;\n        for (; r < p.size()\
-    \ && p[r] == p[l]; ++r) {\n            power *= p[l];\n            for (std::size_t\
-    \ j = 0; j < old; ++j) {\n                const auto d = result[j] * power; //\
-    \ A divisor of n.\n                result.push_back(d);\n            }\n     \
-    \   }\n    }\n    std::sort(result.begin(), result.end());\n    return result;\n\
-    }\n} // namespace eez::daily\n#line 8 \"daily/math/ModularSquareRoots.hpp\"\n\
-    #include <optional>\n#line 11 \"daily/math/ModularSquareRoots.hpp\"\n#include\
+    \    return out;\n}\n}\n#line 2 \"daily/math/ModularSquareRoots.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModularSquareRoots.hpp.html\n\
+    #line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
+    #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#line 8 \"daily/math/Factor64.hpp\"\
+    \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
+    \ std::array<U, 12> bases{2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37};\ninline\
+    \ constexpr U default_seed = 0xabcdef9286147339ULL;\n\ninline U mul(U a, U b,\
+    \ U n) { return static_cast<U>(__uint128_t(a) * b % n); }\n\ninline U pow(U a,\
+    \ U b, U n) {\n    U r = 1;\n    for (; b; b >>= 1, a = mul(a, a, n))\n      \
+    \  if (b & 1) r = mul(r, a, n);\n    return r;\n}\n\ninline U random(U& s) {\n\
+    \    U z = (s += 0x9e3779b97f4a7c15ULL);\n    z = (z ^ (z >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    z = (z ^ (z >> 27)) * 0x94d049bb133111ebULL;\n    return z ^ (z >> 31);\n\
+    }\n\ninline U difference(U a, U b) { return a < b ? b - a : a - b; }\n\ninline\
+    \ U split(U n, U& state) {\n    constexpr U batch = 128, limit = U(1) << 19;\n\
+    \    for (;;) {\n        const U c = 1 + random(state) % (n - 1);\n        U y\
+    \ = 1 + random(state) % (n - 1);\n        const auto step = [&](U x) {\n     \
+    \       const U z = mul(x, x, n);\n            return z < n - c ? z + c : z -\
+    \ (n - c);\n        };\n        U g = 1, x = 0, last = 0, len = 0;\n        for\
+    \ (U r = 1; r <= limit && g == 1; r *= 2) {\n            x = y;\n            for\
+    \ (U i = 0; i < r; ++i) y = step(y);\n            for (U i = 0; i < r && g ==\
+    \ 1; i += len) {\n                last = y;\n                len = std::min(batch,\
+    \ r - i);\n                U product = 1;\n                for (U j = 0; j < len;\
+    \ ++j) {\n                    y = step(y);\n                    product = mul(product,\
+    \ difference(x, y), n);\n                }\n                g = std::gcd(product,\
+    \ n);\n            }\n        }\n        if (g == n) {\n            for (U j =\
+    \ 0; j < len; ++j) {\n                last = step(last);\n                g =\
+    \ std::gcd(difference(x, last), n);\n                if (g > 1 && g < n) return\
+    \ g;\n            }\n        } else if (g > 1) return g;\n    }\n}\n\n} // namespace\
+    \ factor64_detail\n\ninline bool is_prime_64(std::uint64_t n) {\n    using namespace\
+    \ factor64_detail;\n    if (n < 2) return false;\n    for (U p : bases) if (n\
+    \ % p == 0) return n == p;\n    const int s = std::countr_zero(n - 1);\n    const\
+    \ U d = (n - 1) >> s;\n    for (U a : bases) {\n        U x = pow(a, d, n);\n\
+    \        if (x == 1 || x == n - 1) continue;\n        for (int k = 1; k < s &&\
+    \ x != n - 1; ++k) x = mul(x, x, n);\n        if (x != n - 1) return false;\n\
+    \    }\n    return true;\n}\n\ninline std::vector<std::uint64_t> factorize_64(\n\
+    \    std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n\
+    \    using namespace factor64_detail;\n    if (!n) throw std::invalid_argument(\"\
+    zero has no finite prime factorization\");\n    U state = seed ^ n;\n    std::vector<U>\
+    \ factors;\n    for (U p : bases)\n        for (; n % p == 0; n /= p) factors.push_back(p);\n\
+    \    const auto visit = [&](const auto& self, U x) -> void {\n        if (x ==\
+    \ 1) return;\n        if (is_prime_64(x)) { factors.push_back(x); return; }\n\
+    \        const U d = split(x, state);\n        self(self, d);\n        self(self,\
+    \ x / d);\n    };\n    visit(visit, n);\n    std::sort(factors.begin(), factors.end());\n\
+    \    return factors;\n}\n\ninline std::vector<std::uint64_t> divisors_64(\n  \
+    \  std::uint64_t n, std::uint64_t seed = factor64_detail::default_seed) {\n  \
+    \  const auto p = factorize_64(n, seed);\n    std::vector<std::uint64_t> result{1};\n\
+    \    for (std::size_t l = 0, r; l < p.size(); l = r) {\n        r = l;\n     \
+    \   const std::size_t old = result.size();\n        std::uint64_t power = 1;\n\
+    \        for (; r < p.size() && p[r] == p[l]; ++r) {\n            power *= p[l];\n\
+    \            for (std::size_t j = 0; j < old; ++j) {\n                const auto\
+    \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
+    \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
+    \    return result;\n}\n} // namespace eez::daily\n#line 8 \"daily/math/ModularSquareRoots.hpp\"\
+    \n#include <optional>\n#line 11 \"daily/math/ModularSquareRoots.hpp\"\n#include\
     \ <utility>\n#line 13 \"daily/math/ModularSquareRoots.hpp\"\n\nnamespace eez::daily\
     \ {\nnamespace square_root_detail {\nusing U = std::uint64_t;\nusing W = __uint128_t;\n\
     \ninline U mul(U a, U b, U m) { return static_cast<U>(W(a) * b % m); }\ninline\
@@ -274,18 +273,19 @@ data:
     \   next.push_back(x + stride * k);\n            }\n        stride *= next_stride;\n\
     \        residues = std::move(next);\n    }\n    std::sort(residues.begin(), residues.end());\n\
     \    return ModularSquareRoots(m, stride, std::move(residues));\n}\n\n} // namespace\
-    \ eez::daily\n#line 10 \"daily/fps/FormalPowerSeries.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Convolution accepts two spans and returns their ordinary product.\n\
-    template<class F,class Convolution>\nclass FormalPowerSeries {\npublic:\n    using\
-    \ Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n    static std::size_t\
-    \ grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m); }\n\n    static\
-    \ F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"zero FPS denominator\"\
-    );\n        const F inv=[&] {\n            if constexpr(requires { a.inv(); })\
-    \ return a.inv();\n            else return F{1}/a;\n        }();\n        if(!(a*inv==F{1}))\
-    \ throw std::domain_error(\"FPS denominator is not a unit\");\n        return\
-    \ inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t k) {\n        F r{1};\n\
-    \        while(k) {\n            if(k&1) r=r*a;\n            k>>=1;\n        \
-    \    if(k) a=a*a;\n        }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
+    \ eez::daily\n#line 2 \"daily/fps/FormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html\n\
+    #line 11 \"daily/fps/FormalPowerSeries.hpp\"\n\nnamespace eez::daily {\n\n// Convolution\
+    \ accepts two spans and returns their ordinary product.\ntemplate<class F,class\
+    \ Convolution>\nclass FormalPowerSeries {\npublic:\n    using Poly=std::vector<F>;\n\
+    private:\n    Convolution conv_;\n    static std::size_t grow(std::size_t m,std::size_t\
+    \ n) { return m+std::min(m,n-m); }\n\n    static F inv_unit(F a) {\n        if(a==F{0})\
+    \ throw std::domain_error(\"zero FPS denominator\");\n        const F inv=[&]\
+    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
+    \     else return F{1}/a;\n        }();\n        if(!(a*inv==F{1})) throw std::domain_error(\"\
+    FPS denominator is not a unit\");\n        return inv;\n    }\n\n    static F\
+    \ scalar_power(F a,std::uint64_t k) {\n        F r{1};\n        while(k) {\n \
+    \           if(k&1) r=r*a;\n            k>>=1;\n            if(k) a=a*a;\n   \
+    \     }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
     \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
     \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
     \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
@@ -353,45 +353,46 @@ data:
     \            auto t=multiply(src,inverse(g,m),m);\n            for(std::size_t\
     \ i=0;i<m;++i) t[i]=(t[i]+(i<g.size()?g[i]:F{0}))*half;\n            g=std::move(t);\n\
     \        }\n        std::copy(g.begin(),g.end(),result.begin()+v/2);\n       \
-    \ return result;\n    }\n};\n}  // namespace eez::daily\n#line 10 \"daily/fps/SparseFormalPowerSeries.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class F>\nclass SparseFormalPowerSeries\
-    \ {\npublic:\n    using Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\n\
-    private:\n    std::vector<Term> terms_;\n\n    static F invert(F a) {\n      \
-    \  if(a==F{0}) throw std::domain_error(\"zero sparse FPS denominator\");\n   \
-    \     const F b=[&] {\n            if constexpr(requires { a.inv(); }) return\
-    \ a.inv();\n            else return F{1}/a;\n        }();\n        if(!(a*b==F{1}))\
-    \ throw std::domain_error(\"nonunit sparse FPS denominator\");\n        return\
-    \ b;\n    }\n    static Poly inverse_integers(std::size_t n) {\n        Poly t(n,F{1});\n\
-    \        if(n<=1) return t;\n        for(std::size_t i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n\
-    \        auto u=invert(t.back());\n        for(auto i=n-1;i>0;--i) {\n       \
-    \     t[i]=t[i-1]*u;\n            u=u*static_cast<F>(i);\n        }\n        return\
-    \ t;\n    }\n\n    F constant() const { return !terms_.empty() && !terms_.front().first\
-    \ ? terms_.front().second : F{0}; }\n\n    Poly shifted_power(F alpha,F value,std::size_t\
-    \ n) const {\n        const auto d=terms_.front().first;\n        if(terms_.size()==1\
-    \ || terms_[1].first-d>=n) {\n            Poly g(n,F{0});g[0]=value;return g;\n\
-    \        }\n        const auto scale=invert(terms_.front().second);\n        const\
-    \ auto div=inverse_integers(n);\n        std::vector<Term> coeff;\n        std::vector<F>\
-    \ weighted;\n        for(std::size_t j=1;j<terms_.size();++j) {\n            const\
-    \ auto [i,x]=terms_[j];\n            if(i-d>=n) break;\n            coeff.push_back({i-d,x*scale});\n\
-    \            weighted.push_back(static_cast<F>(i-d)*(alpha+F{1}));\n        }\n\
-    \        Poly g(n,F{0});\n        g[0]=value;\n        for(std::size_t i=1;i<n;++i)\
-    \ {\n            const auto deg=static_cast<F>(i);\n            F s{0};\n    \
-    \        for(std::size_t j=0;j<coeff.size();++j) {\n                const auto\
-    \ [q,x]=coeff[j];\n                if(q>i) break;\n                s=s+(weighted[j]-deg)*x*g[i-q];\n\
-    \            }\n            g[i]=s*div[i];\n        }\n        return g;\n   \
-    \ }\npublic:\n    explicit SparseFormalPowerSeries(std::span<const Term> terms)\
-    \ {\n        for(std::size_t i=0;i<terms.size();++i) {\n            if(i && terms[i-1].first>=terms[i].first)\n\
-    \                throw std::invalid_argument(\"sparse FPS terms must strictly\
-    \ increase\");\n            if(!(terms[i].second==F{0})) terms_.push_back(terms[i]);\n\
-    \        }\n    }\n\n    Poly inverse(std::size_t n) const {\n        if(!n) return\
-    \ {};\n        const auto c=invert(constant());\n        Poly g(n,F{0});\n   \
-    \     g[0]=c;\n        for(std::size_t i=1;i<n;++i) {\n            F s{0};\n \
-    \           for(std::size_t j=1;j<terms_.size();++j) {\n                const\
-    \ auto [q,x]=terms_[j];\n                if(q>i) break;\n                s=s+x*g[i-q];\n\
-    \            }\n            g[i]=(F{0}-s)*c;\n        }\n        return g;\n \
-    \   }\n\n    Poly logarithm(std::size_t n) const {\n        if(!n) return {};\n\
-    \        if(!(constant()==F{1})) throw std::invalid_argument(\"sparse FPS log\
-    \ needs constant one\");\n        Poly out(n,F{0});\n        if(terms_.size()==1\
+    \ return result;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/fps/SparseFormalPowerSeries.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/SparseFormalPowerSeries.hpp.html\n\
+    #line 11 \"daily/fps/SparseFormalPowerSeries.hpp\"\n\nnamespace eez::daily {\n\
+    \ntemplate<class F>\nclass SparseFormalPowerSeries {\npublic:\n    using Term=std::pair<std::size_t,F>;\n\
+    \    using Poly=std::vector<F>;\nprivate:\n    std::vector<Term> terms_;\n\n \
+    \   static F invert(F a) {\n        if(a==F{0}) throw std::domain_error(\"zero\
+    \ sparse FPS denominator\");\n        const F b=[&] {\n            if constexpr(requires\
+    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
+    \        if(!(a*b==F{1})) throw std::domain_error(\"nonunit sparse FPS denominator\"\
+    );\n        return b;\n    }\n    static Poly inverse_integers(std::size_t n)\
+    \ {\n        Poly t(n,F{1});\n        if(n<=1) return t;\n        for(std::size_t\
+    \ i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n        auto u=invert(t.back());\n\
+    \        for(auto i=n-1;i>0;--i) {\n            t[i]=t[i-1]*u;\n            u=u*static_cast<F>(i);\n\
+    \        }\n        return t;\n    }\n\n    F constant() const { return !terms_.empty()\
+    \ && !terms_.front().first ? terms_.front().second : F{0}; }\n\n    Poly shifted_power(F\
+    \ alpha,F value,std::size_t n) const {\n        const auto d=terms_.front().first;\n\
+    \        if(terms_.size()==1 || terms_[1].first-d>=n) {\n            Poly g(n,F{0});g[0]=value;return\
+    \ g;\n        }\n        const auto scale=invert(terms_.front().second);\n   \
+    \     const auto div=inverse_integers(n);\n        std::vector<Term> coeff;\n\
+    \        std::vector<F> weighted;\n        for(std::size_t j=1;j<terms_.size();++j)\
+    \ {\n            const auto [i,x]=terms_[j];\n            if(i-d>=n) break;\n\
+    \            coeff.push_back({i-d,x*scale});\n            weighted.push_back(static_cast<F>(i-d)*(alpha+F{1}));\n\
+    \        }\n        Poly g(n,F{0});\n        g[0]=value;\n        for(std::size_t\
+    \ i=1;i<n;++i) {\n            const auto deg=static_cast<F>(i);\n            F\
+    \ s{0};\n            for(std::size_t j=0;j<coeff.size();++j) {\n             \
+    \   const auto [q,x]=coeff[j];\n                if(q>i) break;\n             \
+    \   s=s+(weighted[j]-deg)*x*g[i-q];\n            }\n            g[i]=s*div[i];\n\
+    \        }\n        return g;\n    }\npublic:\n    explicit SparseFormalPowerSeries(std::span<const\
+    \ Term> terms) {\n        for(std::size_t i=0;i<terms.size();++i) {\n        \
+    \    if(i && terms[i-1].first>=terms[i].first)\n                throw std::invalid_argument(\"\
+    sparse FPS terms must strictly increase\");\n            if(!(terms[i].second==F{0}))\
+    \ terms_.push_back(terms[i]);\n        }\n    }\n\n    Poly inverse(std::size_t\
+    \ n) const {\n        if(!n) return {};\n        const auto c=invert(constant());\n\
+    \        Poly g(n,F{0});\n        g[0]=c;\n        for(std::size_t i=1;i<n;++i)\
+    \ {\n            F s{0};\n            for(std::size_t j=1;j<terms_.size();++j)\
+    \ {\n                const auto [q,x]=terms_[j];\n                if(q>i) break;\n\
+    \                s=s+x*g[i-q];\n            }\n            g[i]=(F{0}-s)*c;\n\
+    \        }\n        return g;\n    }\n\n    Poly logarithm(std::size_t n) const\
+    \ {\n        if(!n) return {};\n        if(!(constant()==F{1})) throw std::invalid_argument(\"\
+    sparse FPS log needs constant one\");\n        Poly out(n,F{0});\n        if(terms_.size()==1\
     \ || terms_[1].first>=n) return out;\n        const auto div=inverse_integers(n);\n\
     \        Poly d(n,F{0});\n        for(const auto& [q,x]:terms_) if(q && q<n) d[q]=static_cast<F>(q)*x;\n\
     \        for(std::size_t i=1;i<n;++i) {\n            for(std::size_t j=1;j<terms_.size();++j)\
@@ -421,13 +422,14 @@ data:
     \ auto [v,c]=terms_.front();\n        if(v&1) return std::nullopt;\n        const\
     \ auto s=choose(c);\n        if(!s || !((*s)*(*s)==c)) return std::nullopt;\n\
     \        auto g=shifted_power(invert(F{2}),*s,n-v);\n        std::copy(g.begin(),g.end(),out.begin()+v/2);\n\
-    \        return out;\n    }\n};\n}  // namespace eez::daily\n#line 6 \"daily/fps/TaylorShift.hpp\"\
-    \n\nnamespace eez::daily {\n\n// ascending coefficients of f(x+shift); convolution\
-    \ must return a full product\n// (it may omit trailing zeros). inv is called once,\
-    \ at (n-1)!.\ntemplate<class T, class Convolution, class Inverse>\nstd::vector<T>\
-    \ taylor_shift(std::span<const T> f, const T& shift, const T& zero,\n        \
-    \                   const T& one, Convolution conv, Inverse inv) {\n    const\
-    \ std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
+    \        return out;\n    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/fps/TaylorShift.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html\n#line\
+    \ 7 \"daily/fps/TaylorShift.hpp\"\n\nnamespace eez::daily {\n\n// ascending coefficients\
+    \ of f(x+shift); convolution must return a full product\n// (it may omit trailing\
+    \ zeros). inv is called once, at (n-1)!.\ntemplate<class T, class Convolution,\
+    \ class Inverse>\nstd::vector<T> taylor_shift(std::span<const T> f, const T& shift,\
+    \ const T& zero,\n                           const T& one, Convolution conv, Inverse\
+    \ inv) {\n    const std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
     \ f.end());\n    std::vector<T> fact(n, one), ifact(n, one), a(n, zero), b(n,\
     \ zero);\n    T integer = one;\n    for (std::size_t i=1; i<n; ++i) {\n      \
     \  fact[i] = fact[i-1]*integer;\n        integer = integer + one;\n    }\n   \
@@ -439,9 +441,10 @@ data:
     \        b[i] = power*ifact[i];\n        power = power*shift;\n    }\n    auto\
     \ ab = conv(a, b);\n    for (std::size_t i=0; i<n; ++i)\n        a[i] = n-1-i\
     \ < ab.size() ? ab[n-1-i]*ifact[i] : zero;\n    return a;\n}\n\n} // namespace\
-    \ eez::daily\n#line 7 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient\
-    \ ring.\ntemplate<class T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
+    \ eez::daily\n#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html\n\
+    #line 8 \"daily/fps/RationalFunctionCoefficient.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient ring.\ntemplate<class\
+    \ T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
     \ p,std::vector<T> q,std::uint64_t n,\n                                  const\
     \ T& zero,Convolution conv,Inverse inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
     \ a.pop_back(); };\n    const auto extract=[&](const auto& a,std::size_t parity){\n\
@@ -714,14 +717,14 @@ data:
     \    }\n    Fraction first_return(usize s) const {\n        auto [p,d]=walks(s,s);\n\
     \        auto num=p-d;\n        num.trim();\n        return {std::move(num),std::move(p)};\n\
     \    }\n};\n} // namespace eez::daily::fps998\n#line 2 \"daily/fps/CyclicSeries.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/fps/GeometricPolynomial.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/fps/GeometricPolynomial.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/fps/GeometricPolynomial.hpp\"\n\nnamespace\
-    \ eez::daily {\nnamespace geometric_polynomial_detail {\nusing Size = std::size_t;\n\
-    \ntemplate<class T, class Inverse>\nT unit(const T& x, Inverse& inverse) {\n \
-    \   const auto r = inverse(x);\n    if (!r) throw std::invalid_argument(\"geometric\
-    \ polynomial needs an invertible coefficient\");\n    return *r;\n}\n\ninline\
-    \ Size sum_minus_one(Size a, Size b) {\n    if (a > std::numeric_limits<Size>::max()\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/CyclicSeries.hpp.html\n#line\
+    \ 2 \"daily/fps/GeometricPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/GeometricPolynomial.hpp.html\n\
+    #line 5 \"daily/fps/GeometricPolynomial.hpp\"\n#include <limits>\n#line 9 \"daily/fps/GeometricPolynomial.hpp\"\
+    \n\nnamespace eez::daily {\nnamespace geometric_polynomial_detail {\nusing Size\
+    \ = std::size_t;\n\ntemplate<class T, class Inverse>\nT unit(const T& x, Inverse&\
+    \ inverse) {\n    const auto r = inverse(x);\n    if (!r) throw std::invalid_argument(\"\
+    geometric polynomial needs an invertible coefficient\");\n    return *r;\n}\n\n\
+    inline Size sum_minus_one(Size a, Size b) {\n    if (a > std::numeric_limits<Size>::max()\
     \ - (b - 1))\n        throw std::length_error(\"geometric polynomial convolution\
     \ is too large\");\n    return a + (b - 1);\n}\n\ntemplate<class T, class Convolve>\n\
     std::vector<T> checked_convolution(std::span<const T> a, std::span<const T> b,\n\
@@ -830,8 +833,9 @@ data:
     \ return transform<true>(std::move(a));\n        }\n        Series m(n+1);\n \
     \       m[0]=-1;\n        m[n]=1;\n        auto r=inv_mod(std::move(a),std::move(m));\n\
     \        if (r) r->resize(n);\n        return r;\n    }\n};\n} // namespace eez::daily::fps998\n\
-    #line 2 \"daily/fps/PolynomialMatrixProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 8 \"daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 2 \"daily/fps/PolynomialMatrixProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialMatrixProduct.hpp.html\n\
+    #line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #line 9 \"daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily {\n\n\
     // Given f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class\
     \ T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
     \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
@@ -858,7 +862,7 @@ data:
     \        else if(i<sum.size())values[j]=sum[i]*product;\n        if(j+1<m){\n\
     \            if(terms[j]==zero)--zeros;\n            else product=product*reciprocal[j];\n\
     \            enter(i+1);\n        }\n    }\n    return values;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/fps/MatrixSeries.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/fps/MatrixSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/MatrixSeries.hpp.html\n\
     #line 4 \"daily/fps/MatrixSeries.hpp\"\n\nnamespace eez::daily::fps998 {\nusing\
     \ ntt998::mint;\nusing ntt998::usize;\nusing SeriesMatrix=std::vector<std::vector<Series>>;\n\
     \nnamespace matrix_series_detail {\ninline usize columns(const SeriesMatrix& a)\
@@ -898,8 +902,8 @@ data:
     \ throw std::invalid_argument(\"square matrix required\");\n    auto r=matrix_series_detail::identity(a.size(),n);\n\
     \    for (; k; k>>=1) {\n        if (k&1) r=matrix_mul(r,a,n);\n        if (k>1)\
     \ a=matrix_mul(a,a,n);\n    }\n    return r;\n}\n} // namespace eez::daily::fps998\n\
-    #line 2 \"daily/fps/PointPlan.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/fps/PointPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PointPlan.hpp.html\n\
+    #line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html\n\
     // Product tree for multipoint evaluation and interpolation.\n#line 10 \"daily/fps/PolynomialPointTree.hpp\"\
     \n\nnamespace eez::daily {\ntemplate<class T, class Convolve>\nclass PolynomialPointTree\
     \ {\n    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n\
@@ -1067,8 +1071,8 @@ data:
     \    if (!unit) a[r][r]=denominator;\n    auto m=polynomial_matrix_product(a,n-r+1);\n\
     \    mint v=0;\n    for (usize i=0; i<r; ++i) v+=m[0][i]*init[r-1-i];\n    if\
     \ (!unit) v*=m[r][r].inv();\n    return v;\n}\n} // namespace eez::daily::fps998\n\
-    #line 2 \"daily/fps/PolynomialSamples.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/fps/CountingSeries.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/fps/PolynomialSamples.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialSamples.hpp.html\n\
+    #line 2 \"daily/fps/CountingSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/CountingSeries.hpp.html\n\
     #line 4 \"daily/fps/CountingSeries.hpp\"\n\nnamespace eez::daily::fps998 {\nusing\
     \ ntt998::mint;\nusing ntt998::usize;\n\nnamespace counting_detail {\ninline usize\
     \ length(usize n) {\n    if (n>=ntt998::max_size/2) throw std::length_error(\"\
@@ -1152,45 +1156,46 @@ data:
     \    if (k>n) return Series(len);\n    auto f=counting_detail::factorial(n,true);\n\
     \    f[0]=0;\n    return from_egf(f.pow(k,len)*counting_detail::factorial(k,true)[k]);\n\
     }\n} // namespace eez::daily::fps998\n#line 2 \"daily/math/LagrangeInterpolation.hpp\"\
-    \n\n#line 2 \"daily/math/BatchInverse.hpp\"\n\n#line 5 \"daily/math/BatchInverse.hpp\"\
-    \n\nnamespace eez::daily {\n\nnamespace batch_inverse_detail {\ntemplate<class\
-    \ T>\nT inverse_of(const T& x) {\n    if constexpr (requires { x.inv(); }) return\
-    \ x.inv();\n    else return T{1} / x;\n}\n}  // namespace batch_inverse_detail\n\
-    \n// Entries equal to zero stay zero. The other entries must be units.\ntemplate<class\
-    \ Seq>\nauto batch_inverse(const Seq& a) {\n    using T = typename Seq::value_type;\n\
-    \    const std::size_t n = a.size();\n    std::vector<T> out(n);\n    T product{1};\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        if (a[i] == T{}) continue;\n\
-    \        out[i] = product;\n        product = product * a[i];\n    }\n    product\
-    \ = batch_inverse_detail::inverse_of(product);\n    for (std::size_t i = n; i\
-    \ > 0; --i) {\n        const auto j = i - 1;\n        if (a[j] == T{}) continue;\n\
-    \        out[j] = out[j] * product;\n        product = product * a[j];\n    }\n\
-    \    return out;\n}\n\n}  // namespace eez::daily\n#line 8 \"daily/math/LagrangeInterpolation.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass LagrangeInterpolation {\n\
-    \    std::vector<T> x_, weighted_;\npublic:\n    LagrangeInterpolation(std::vector<T>\
-    \ x, std::vector<T> y)\n        : x_(std::move(x)), weighted_(std::move(y)) {\n\
-    \        const auto n = x_.size();\n        if (weighted_.size() != n) throw std::invalid_argument(\"\
-    sample size mismatch\");\n        std::vector<T> denom(n, T{1});\n        for\
-    \ (std::size_t i = 0; i < n; ++i) {\n            for (std::size_t j = 0; j < i;\
-    \ ++j) {\n                const T d = x_[i] - x_[j];\n                if (d ==\
-    \ T{}) throw std::invalid_argument(\"duplicate interpolation nodes\");\n     \
-    \           denom[i] = denom[i] * d;\n                denom[j] = denom[j] * (T{}\
-    \ - d);\n            }\n        }\n        const auto inv = batch_inverse(denom);\n\
-    \        for (std::size_t i = 0; i < n; ++i) weighted_[i] = weighted_[i] * inv[i];\n\
-    \    }\n\n    T eval(T x) const {\n        const auto n = x_.size();\n       \
-    \ std::vector<T> prefix(n, T{1});\n        for (std::size_t i = 1; i < n; ++i)\
-    \ prefix[i] = prefix[i - 1] * (x - x_[i - 1]);\n        T y{}, suffix{1};\n  \
-    \      for (std::size_t i = n; i > 0; --i) {\n            const auto j = i - 1;\n\
-    \            y = y + weighted_[j] * prefix[j] * suffix;\n            suffix =\
-    \ suffix * (x - x_[j]);\n        }\n        return y;\n    }\n};\n\n// Samples\
-    \ at 0, 1, ..., n-1 in an exact field.\ntemplate<class Seq>\nauto lagrange_consecutive(const\
-    \ Seq& y, typename Seq::value_type x) {\n    using T = typename Seq::value_type;\n\
-    \    const std::size_t n = y.size();\n    if (!n) return T{};\n    std::vector<T>\
-    \ prefix(n, T{1}), inv_fact(n, T{1});\n    T fact{1};\n    for (std::size_t i\
-    \ = 1; i < n; ++i) {\n        fact = fact * static_cast<T>(i);\n        prefix[i]\
-    \ = prefix[i - 1] * (x - static_cast<T>(i - 1));\n    }\n    if (fact == T{})\
-    \ throw std::invalid_argument(\"consecutive interpolation nodes repeat\");\n \
-    \   inv_fact.back() = batch_inverse_detail::inverse_of(fact);\n    for (std::size_t\
-    \ i = n - 1; i > 0; --i) inv_fact[i - 1] = inv_fact[i] * static_cast<T>(i);\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/LagrangeInterpolation.hpp.html\n\
+    \n#line 2 \"daily/math/BatchInverse.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BatchInverse.hpp.html\n\
+    \n#line 6 \"daily/math/BatchInverse.hpp\"\n\nnamespace eez::daily {\n\nnamespace\
+    \ batch_inverse_detail {\ntemplate<class T>\nT inverse_of(const T& x) {\n    if\
+    \ constexpr (requires { x.inv(); }) return x.inv();\n    else return T{1} / x;\n\
+    }\n}  // namespace batch_inverse_detail\n\n// Entries equal to zero stay zero.\
+    \ The other entries must be units.\ntemplate<class Seq>\nauto batch_inverse(const\
+    \ Seq& a) {\n    using T = typename Seq::value_type;\n    const std::size_t n\
+    \ = a.size();\n    std::vector<T> out(n);\n    T product{1};\n    for (std::size_t\
+    \ i = 0; i < n; ++i) {\n        if (a[i] == T{}) continue;\n        out[i] = product;\n\
+    \        product = product * a[i];\n    }\n    product = batch_inverse_detail::inverse_of(product);\n\
+    \    for (std::size_t i = n; i > 0; --i) {\n        const auto j = i - 1;\n  \
+    \      if (a[j] == T{}) continue;\n        out[j] = out[j] * product;\n      \
+    \  product = product * a[j];\n    }\n    return out;\n}\n\n}  // namespace eez::daily\n\
+    #line 9 \"daily/math/LagrangeInterpolation.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nclass LagrangeInterpolation {\n    std::vector<T> x_, weighted_;\n\
+    public:\n    LagrangeInterpolation(std::vector<T> x, std::vector<T> y)\n     \
+    \   : x_(std::move(x)), weighted_(std::move(y)) {\n        const auto n = x_.size();\n\
+    \        if (weighted_.size() != n) throw std::invalid_argument(\"sample size\
+    \ mismatch\");\n        std::vector<T> denom(n, T{1});\n        for (std::size_t\
+    \ i = 0; i < n; ++i) {\n            for (std::size_t j = 0; j < i; ++j) {\n  \
+    \              const T d = x_[i] - x_[j];\n                if (d == T{}) throw\
+    \ std::invalid_argument(\"duplicate interpolation nodes\");\n                denom[i]\
+    \ = denom[i] * d;\n                denom[j] = denom[j] * (T{} - d);\n        \
+    \    }\n        }\n        const auto inv = batch_inverse(denom);\n        for\
+    \ (std::size_t i = 0; i < n; ++i) weighted_[i] = weighted_[i] * inv[i];\n    }\n\
+    \n    T eval(T x) const {\n        const auto n = x_.size();\n        std::vector<T>\
+    \ prefix(n, T{1});\n        for (std::size_t i = 1; i < n; ++i) prefix[i] = prefix[i\
+    \ - 1] * (x - x_[i - 1]);\n        T y{}, suffix{1};\n        for (std::size_t\
+    \ i = n; i > 0; --i) {\n            const auto j = i - 1;\n            y = y +\
+    \ weighted_[j] * prefix[j] * suffix;\n            suffix = suffix * (x - x_[j]);\n\
+    \        }\n        return y;\n    }\n};\n\n// Samples at 0, 1, ..., n-1 in an\
+    \ exact field.\ntemplate<class Seq>\nauto lagrange_consecutive(const Seq& y, typename\
+    \ Seq::value_type x) {\n    using T = typename Seq::value_type;\n    const std::size_t\
+    \ n = y.size();\n    if (!n) return T{};\n    std::vector<T> prefix(n, T{1}),\
+    \ inv_fact(n, T{1});\n    T fact{1};\n    for (std::size_t i = 1; i < n; ++i)\
+    \ {\n        fact = fact * static_cast<T>(i);\n        prefix[i] = prefix[i -\
+    \ 1] * (x - static_cast<T>(i - 1));\n    }\n    if (fact == T{}) throw std::invalid_argument(\"\
+    consecutive interpolation nodes repeat\");\n    inv_fact.back() = batch_inverse_detail::inverse_of(fact);\n\
+    \    for (std::size_t i = n - 1; i > 0; --i) inv_fact[i - 1] = inv_fact[i] * static_cast<T>(i);\n\
     \    T result{}, suffix{1};\n    for (std::size_t i = n; i > 0; --i) {\n     \
     \   const auto j = i - 1, k = n - i;\n        const T term = y[j] * prefix[j]\
     \ * suffix * inv_fact[j] * inv_fact[k];\n        result = k & 1 ? result - term\
@@ -1434,7 +1439,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fps_steps.cpp
   requiredBy: []
-  timestamp: '2026-12-20 13:16:06+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fps_steps.cpp

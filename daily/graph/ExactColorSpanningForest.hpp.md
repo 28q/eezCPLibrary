@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -14,10 +14,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ExactColorSpanningForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactColorSpanningForest.hpp
+  bundledCode: "#line 2 \"daily/graph/ExactColorSpanningForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactColorSpanningForest.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -39,9 +42,9 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/ExactColorSpanningForest.hpp\"\
-    \n#include <algorithm>\n#line 7 \"daily/graph/ExactColorSpanningForest.hpp\"\n\
-    #include <optional>\n#include <span>\n#line 11 \"daily/graph/ExactColorSpanningForest.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/ExactColorSpanningForest.hpp\"\
+    \n#include <algorithm>\n#line 8 \"daily/graph/ExactColorSpanningForest.hpp\"\n\
+    #include <optional>\n#include <span>\n#line 12 \"daily/graph/ExactColorSpanningForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct ColoredSpanningEdge { int u,v; std::int32_t\
     \ weight; bool marked; };\nstruct ExactColorSpanningForest { long long cost =\
     \ 0; std::vector<std::size_t> edge_ids; };\n\n// Span every original component\
@@ -101,30 +104,32 @@ data:
     \ local[u] = -1;\n        touched.clear(); batch.clear(); seed.clear();\n    }\n\
     \    if (extra) throw std::logic_error(\"missing marked spanning forest exchanges\"\
     );\n    return answer;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ColoredSpanningEdge { int u,v; std::int32_t weight; bool marked;\
-    \ };\nstruct ExactColorSpanningForest { long long cost = 0; std::vector<std::size_t>\
-    \ edge_ids; };\n\n// Span every original component using exactly k marked edges\
-    \ in total.\ninline std::optional<ExactColorSpanningForest> minimum_exact_color_spanning_forest(\n\
-    \    int n,std::span<const ColoredSpanningEdge> edges,int k) {\n    if (n < 0\
-    \ || k < 0) throw std::invalid_argument(\"negative spanning forest size or marked\
-    \ count\");\n    using Id = std::size_t;\n    std::vector<Id> blue, red;\n   \
-    \ auto low = std::numeric_limits<std::int32_t>::max(), high = std::numeric_limits<std::int32_t>::min();\n\
-    \    for (Id i = 0; i < edges.size(); ++i) {\n        const auto [u,v,w,marked]\
-    \ = edges[i];\n        if (u < 0 || u >= n || v < 0 || v >= n)\n            throw\
-    \ std::out_of_range(\"colored spanning forest endpoint\");\n        if (u != v)\
-    \ {\n            (marked ? red : blue).push_back(i);\n            low = std::min(low,w);\
-    \ high = std::max(high,w);\n        }\n    }\n    if (red.empty() && blue.empty())\n\
-    \        return k == 0 ? std::optional{ExactColorSpanningForest{}} : std::nullopt;\n\
-    \    auto by_weight = [&](Id a,Id b) {\n        return edges[a].weight != edges[b].weight\
-    \ ? edges[a].weight < edges[b].weight : a < b;\n    };\n    std::sort(blue.begin(),blue.end(),by_weight);\n\
-    \    std::sort(red.begin(),red.end(),by_weight);\n    auto weight = [&](Id e,long\
-    \ long penalty) -> long long {\n        return static_cast<long long>(edges[e].weight)+(edges[e].marked\
-    \ ? penalty : 0);\n    };\n    auto each = [&](long long penalty,bool red_first,auto\
-    \ emit) {\n        Id b = 0,r = 0;\n        while (b < blue.size() || r < red.size())\
-    \ {\n            if (b == blue.size() || (r < red.size() &&\n                weight(red[r],penalty)-static_cast<int>(red_first)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactColorSpanningForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ExactColorSpanningForest.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ColoredSpanningEdge\
+    \ { int u,v; std::int32_t weight; bool marked; };\nstruct ExactColorSpanningForest\
+    \ { long long cost = 0; std::vector<std::size_t> edge_ids; };\n\n// Span every\
+    \ original component using exactly k marked edges in total.\ninline std::optional<ExactColorSpanningForest>\
+    \ minimum_exact_color_spanning_forest(\n    int n,std::span<const ColoredSpanningEdge>\
+    \ edges,int k) {\n    if (n < 0 || k < 0) throw std::invalid_argument(\"negative\
+    \ spanning forest size or marked count\");\n    using Id = std::size_t;\n    std::vector<Id>\
+    \ blue, red;\n    auto low = std::numeric_limits<std::int32_t>::max(), high =\
+    \ std::numeric_limits<std::int32_t>::min();\n    for (Id i = 0; i < edges.size();\
+    \ ++i) {\n        const auto [u,v,w,marked] = edges[i];\n        if (u < 0 ||\
+    \ u >= n || v < 0 || v >= n)\n            throw std::out_of_range(\"colored spanning\
+    \ forest endpoint\");\n        if (u != v) {\n            (marked ? red : blue).push_back(i);\n\
+    \            low = std::min(low,w); high = std::max(high,w);\n        }\n    }\n\
+    \    if (red.empty() && blue.empty())\n        return k == 0 ? std::optional{ExactColorSpanningForest{}}\
+    \ : std::nullopt;\n    auto by_weight = [&](Id a,Id b) {\n        return edges[a].weight\
+    \ != edges[b].weight ? edges[a].weight < edges[b].weight : a < b;\n    };\n  \
+    \  std::sort(blue.begin(),blue.end(),by_weight);\n    std::sort(red.begin(),red.end(),by_weight);\n\
+    \    auto weight = [&](Id e,long long penalty) -> long long {\n        return\
+    \ static_cast<long long>(edges[e].weight)+(edges[e].marked ? penalty : 0);\n \
+    \   };\n    auto each = [&](long long penalty,bool red_first,auto emit) {\n  \
+    \      Id b = 0,r = 0;\n        while (b < blue.size() || r < red.size()) {\n\
+    \            if (b == blue.size() || (r < red.size() &&\n                weight(red[r],penalty)-static_cast<int>(red_first)\
     \ < weight(blue[b],penalty)))\n                emit(red[r++]);\n            else\
     \ emit(blue[b++]);\n        }\n    };\n    auto count = [&](long long penalty,bool\
     \ red_first) {\n        UnionFind uf(n);\n        int total = 0;\n        each(penalty,red_first,[&](Id\
@@ -168,7 +173,7 @@ data:
   path: daily/graph/ExactColorSpanningForest.hpp
   requiredBy:
   - tests/daily_exact_color_spanning_forest.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ExactColorSpanningForest.hpp
@@ -193,7 +198,7 @@ title: "\u6307\u5B9A\u8272\u306E\u8FBA\u6570\u304C\u3061\u3087\u3046\u3069 K \u3
 ## 計算量
 
 時間 $O(M\log(M+2)+(N+M\alpha(N))\log(W+2))$、領域 $O(N+M)$。
-$N$ は頂点数、$M$ は辺数、$W$ は自己ループを除いた辺の重みの最大と最小の差。自己ループ以外の辺がなければ、入力を検査するだけなので時間 $O(M+1)$、追加領域 $O(1)$。二色を別々に整列し、料金を変えるたびに二つの列を併合します。 C++20、AVX2 不要です。
+$N$ は頂点数、$M$ は辺数、$W$ は自己ループを除いた辺の重みの最大と最小の差。自己ループ以外の辺がなければ、入力を検査するだけなので時間 $O(M)$、追加領域 $O(1)$。この検査は辺がなければ定数時間。二色を別々に整列し、料金を変えるたびに二つの列を併合します。 C++20、AVX2 不要です。
 
 指定色への追加料金を二分探索する。修正後の重みが同じ辺は一つのグループとして扱い、最小重みを保ったままグループ内の指定色本数を調整する。
 

@@ -6,16 +6,17 @@ data:
     path: tests/tree_contour_index.cpp
     title: tests/tree_contour_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/TreeContourIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeContourIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeContourIndex.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeContourIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeContourIndex.hpp.html\n\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Flatten a unit-weight tree into\
@@ -98,7 +99,8 @@ data:
     \            auto hi=std::lower_bound(lo,last,r-base);\n            if (lo!=hi)\
     \ emit(int(lo-distances.begin()),int(hi-distances.begin()));\n        }\n    }\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeContourIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeContourIndex.hpp.html\n\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Flatten a unit-weight tree into\
@@ -186,8 +188,8 @@ data:
   path: daily/tree/TreeContourIndex.hpp
   requiredBy:
   - tests/tree_contour_index.cpp
-  timestamp: '2026-12-15 23:19:13+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-vertex-add-range-contour-sum.test.cpp
 documentation_of: daily/tree/TreeContourIndex.hpp

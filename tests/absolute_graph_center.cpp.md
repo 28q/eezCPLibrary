@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/AbsoluteGraphCenter.hpp
     title: "\u8FBA\u306E\u5185\u90E8\u3092\u542B\u3080\u7121\u5411\u30B0\u30E9\u30D5\
       \u306E\u7D76\u5BFE\u4E2D\u5FC3\u3068\u6700\u5C0F\u76F4\u5F84\u5168\u57DF\u6728"
@@ -12,18 +12,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/AbsoluteGraphCenter.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Center of\
-    \ a weighted undirected graph, including points inside edges.\nclass AbsoluteGraphCenter\
-    \ {\npublic:\n    using Weight=std::uint64_t;\n    using Wide=__uint128_t;\n \
-    \   struct Edge { int u,v; Weight weight; };\n    struct Center {\n        Wide\
-    \ twice_radius;\n        int vertex,edge; // edge == -1 at a vertex, vertex ==\
-    \ -1 inside an edge\n        Wide twice_offset; // measured from edges[edge].u\n\
-    \    };\n    struct Tree { Center center; std::vector<int> edges; };\n\nprivate:\n\
-    \    static constexpr Wide inf=~Wide(0);\n    using Item=std::pair<Wide,int>;\n\
+  bundledCode: "#line 2 \"daily/graph/AbsoluteGraphCenter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/AbsoluteGraphCenter.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Center of a weighted undirected graph, including\
+    \ points inside edges.\nclass AbsoluteGraphCenter {\npublic:\n    using Weight=std::uint64_t;\n\
+    \    using Wide=__uint128_t;\n    struct Edge { int u,v; Weight weight; };\n \
+    \   struct Center {\n        Wide twice_radius;\n        int vertex,edge; // edge\
+    \ == -1 at a vertex, vertex == -1 inside an edge\n        Wide twice_offset; //\
+    \ measured from edges[edge].u\n    };\n    struct Tree { Center center; std::vector<int>\
+    \ edges; };\n\nprivate:\n    static constexpr Wide inf=~Wide(0);\n    using Item=std::pair<Wide,int>;\n\
     \    using Adj=std::vector<std::vector<std::pair<int,int>>>;\n    std::vector<Edge>\
     \ edges;\n    Adj adj;\n    struct Search { std::vector<Wide> dist; std::vector<int>\
     \ parent; };\n\n    Search dijkstra(std::span<const Item> seeds,int scale) const\
@@ -181,7 +180,7 @@ data:
   isVerificationFile: false
   path: tests/absolute_graph_center.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:05:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/absolute_graph_center.cpp

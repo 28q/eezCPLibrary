@@ -13,10 +13,10 @@ data:
     path: daily/graph/ExactColorSpanningForest.hpp
     title: "\u6307\u5B9A\u8272\u306E\u8FBA\u6570\u304C\u3061\u3087\u3046\u3069 K \u306E\
       \u6700\u5C0F\u5168\u57DF\u68EE (ExactColorSpanningForest)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KruskalForest.hpp
     title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\
       \u68EE"
@@ -24,10 +24,10 @@ data:
     path: daily/graph/MinimumCycleBasis.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u91CD\u307F\u30B5\u30A4\
       \u30AF\u30EB\u57FA\u5E95 (MinimumCycleBasis)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/SmallTerminalSteinerForest.hpp
     title: "\u5C11\u6570\u7AEF\u70B9\u306E\u6700\u5C0F\u30B7\u30E5\u30BF\u30A4\u30CA\
       \u30FC\u68EE (SmallTerminalSteinerForest)"
@@ -93,29 +93,31 @@ data:
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
     title: verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/UnionFind.hpp
+  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -138,30 +140,32 @@ data:
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
     namespace eez::daily { using ::UnionFind; }\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nstruct UnionFind\
-    \ {\n    explicit UnionFind(std::uint32_t n) : parent_(checked(n), -1), components_(n)\
-    \ {}\n\n    std::int32_t leader(std::int32_t x) noexcept {\n        while (parent_[x]\
-    \ >= 0) {\n            const auto p = parent_[x];\n            if (parent_[p]\
-    \ >= 0) parent_[x] = parent_[p];\n            x = p;\n        }\n        return\
-    \ x;\n    }\n    bool same(std::int32_t x, std::int32_t y) noexcept { return leader(x)\
-    \ == leader(y); }\n    bool merge(std::int32_t x, std::int32_t y) noexcept {\n\
-    \        x = leader(x); y = leader(y);\n        if (x == y) return false;\n  \
-    \      if (parent_[x] > parent_[y]) std::swap(x, y);\n        parent_[x] += parent_[y];\n\
-    \        parent_[y] = x;\n        --components_;\n        return true;\n    }\n\
-    \    std::int32_t size(std::int32_t x) noexcept { return -parent_[leader(x)];\
-    \ }\n    std::uint32_t component_count() const noexcept { return components_;\
-    \ }\n\n    std::vector<std::vector<std::int32_t>> groups() {\n        std::vector<std::vector<std::int32_t>>\
-    \ result;\n        result.reserve(components_);\n        std::vector<std::int32_t>\
-    \ id(parent_.size(), -1);\n        for (std::int32_t v = 0; std::size_t(v) < parent_.size();\
-    \ ++v) {\n            const auto r = leader(v);\n            if (id[r] < 0) {\n\
-    \                id[r] = static_cast<std::int32_t>(result.size());\n         \
-    \       result.emplace_back().reserve(-parent_[r]);\n            }\n         \
-    \   result[id[r]].push_back(v);\n        }\n        return result;\n    }\n\n\
-    private:\n    static std::size_t checked(std::uint32_t n) {\n        if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n\
-    \            throw std::length_error(\"UnionFind size\");\n        return n;\n\
-    \    }\n    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n\
-    };\n\nnamespace eez::daily { using ::UnionFind; }\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/UnionFind.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
+    \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
+    \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
+    \         x = p;\n        }\n        return x;\n    }\n    bool same(std::int32_t\
+    \ x, std::int32_t y) noexcept { return leader(x) == leader(y); }\n    bool merge(std::int32_t\
+    \ x, std::int32_t y) noexcept {\n        x = leader(x); y = leader(y);\n     \
+    \   if (x == y) return false;\n        if (parent_[x] > parent_[y]) std::swap(x,\
+    \ y);\n        parent_[x] += parent_[y];\n        parent_[y] = x;\n        --components_;\n\
+    \        return true;\n    }\n    std::int32_t size(std::int32_t x) noexcept {\
+    \ return -parent_[leader(x)]; }\n    std::uint32_t component_count() const noexcept\
+    \ { return components_; }\n\n    std::vector<std::vector<std::int32_t>> groups()\
+    \ {\n        std::vector<std::vector<std::int32_t>> result;\n        result.reserve(components_);\n\
+    \        std::vector<std::int32_t> id(parent_.size(), -1);\n        for (std::int32_t\
+    \ v = 0; std::size_t(v) < parent_.size(); ++v) {\n            const auto r = leader(v);\n\
+    \            if (id[r] < 0) {\n                id[r] = static_cast<std::int32_t>(result.size());\n\
+    \                result.emplace_back().reserve(-parent_[r]);\n            }\n\
+    \            result[id[r]].push_back(v);\n        }\n        return result;\n\
+    \    }\n\nprivate:\n    static std::size_t checked(std::uint32_t n) {\n      \
+    \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
+    \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
+    \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
+    namespace eez::daily { using ::UnionFind; }\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
@@ -193,8 +197,8 @@ data:
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp
-  timestamp: '2026-12-18 18:18:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp

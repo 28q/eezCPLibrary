@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/FactorCavity.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/FactorCavity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/FactorCavity.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <vector>\n\nnamespace eez::fast::factor {\ntemplate<class\
     \ T>\nstruct Factor {\n    std::vector<int> scope;\n    std::vector<T> values;\
@@ -218,7 +218,7 @@ data:
   isVerificationFile: false
   path: tests/factor_cavity.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:34:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/factor_cavity.cpp

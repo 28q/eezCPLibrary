@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/FloorWordFold.hpp
     title: "\u5E8A\u95A2\u6570\u306E\u683C\u5B50\u7D4C\u8DEF\u3092\u9806\u5E8F\u4ED8\
       \u304D\u3067\u96C6\u7D04 (FloorWordFold)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_floor_of_linear
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/sum_of_floor_of_linear
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_floor_of_linear\"\n\
-    #line 2 \"daily/math/FloorWordFold.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/math/FloorWordFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FloorWordFold.hpp.html\n\
     \n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Fold\
     \ Y^y(0) and then (X * Y^(y(i+1)-y(i))) for i in [0,n),\n// where y(i)=floor((a*i+b)/m).\
     \ Operation order is significant.\ntemplate<class T,class Op>\nT floor_word_fold(std::uint64_t\
@@ -61,8 +61,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:14:51+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-sum-of-floor-of-linear.test.cpp
 layout: document

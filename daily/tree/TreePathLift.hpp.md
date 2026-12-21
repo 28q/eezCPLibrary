@@ -6,14 +6,14 @@ data:
     path: daily/graph/GomoryHuTree.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
       \u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineTreePathMo.hpp
     title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
       \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
   - icon: ':warning:'
     path: daily/tree/TreePathIntersection.hpp
     title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathOrderStatistics.hpp
     title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
   - icon: ':warning:'
@@ -36,22 +36,23 @@ data:
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
     title: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
     title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathLift.hpp
+  bundledCode: "#line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -109,7 +110,8 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathLift.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n#include\
     \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n#include\
     \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
     \ eez::daily {\n\n// Binary lifting with an independently labelled value in each\
@@ -181,8 +183,8 @@ data:
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
@@ -211,8 +213,8 @@ title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04
 
 ## 計算量
 
-頂点数 $N$、優先根リストの入力件数（重複込み）を $P$ とすると、構築 $O(1+N\log(N+1)+P)$、領域 $O(1+N\log(N+1))$。
-有効な頂点を持つ場合、各祖先・パス操作は $O(1+\log N)$。`depth` と `root` は $O(1)$。
+頂点数 $N$、優先根リストの入力件数（重複込み）を $P$ とすると、構築 $O(N\log(N+1)+P)$、領域 $O(N\log(N+1))$。
+有効な頂点を持つ場合、各祖先・パス操作は $O(\log N)$。`depth` と `root` は $O(1)$。
 値と結合のコストを定数時間とした計算量。値が変化する場合は HLD と区間データ構造を使う。
 
 ```cpp

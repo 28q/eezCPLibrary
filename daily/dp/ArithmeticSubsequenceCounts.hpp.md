@@ -13,12 +13,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/ArithmeticSubsequenceCounts.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Entries are counts by length; subsequences at different positions are distinct.\n\
-    template<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/ArithmeticSubsequenceCounts.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/ArithmeticSubsequenceCounts.hpp
+  bundledCode: "#line 2 \"daily/dp/ArithmeticSubsequenceCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/ArithmeticSubsequenceCounts.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
+    namespace eez::daily {\n\n// Entries are counts by length; subsequences at different\
+    \ positions are distinct.\ntemplate<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
     \ std::int64_t> values) {\n    using I=std::size_t;\n    struct Edge { bool negative;std::uint64_t\
     \ magnitude;I to,from; };\n    const auto n=values.size();\n    if(n==std::numeric_limits<I>::max())\
     \ throw std::length_error(\"arithmetic sequence too long\");\n    std::vector<T>\
@@ -39,10 +41,12 @@ data:
     \                to[k+1]=to[k+1]+from[k];\n                out[k+1]=out[k+1]+from[k];\n\
     \            }\n        }\n        for(auto i:active) ways[i].clear();\n     \
     \   active.clear();l=r;\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Entries are counts by length; subsequences\
-    \ at different positions are distinct.\ntemplate<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/ArithmeticSubsequenceCounts.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/ArithmeticSubsequenceCounts.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
+    namespace eez::daily {\n\n// Entries are counts by length; subsequences at different\
+    \ positions are distinct.\ntemplate<class T>\nstd::vector<T> arithmetic_subsequence_counts(std::span<const\
     \ std::int64_t> values) {\n    using I=std::size_t;\n    struct Edge { bool negative;std::uint64_t\
     \ magnitude;I to,from; };\n    const auto n=values.size();\n    if(n==std::numeric_limits<I>::max())\
     \ throw std::length_error(\"arithmetic sequence too long\");\n    std::vector<T>\
@@ -69,7 +73,7 @@ data:
   requiredBy:
   - verify/custom/atcoder-abc362-e.cpp
   - tests/daily_interval_counts_and_lattice.cpp
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/ArithmeticSubsequenceCounts.hpp

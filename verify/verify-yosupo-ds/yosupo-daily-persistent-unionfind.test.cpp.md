@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentUnionFind.hpp
     title: "\u5B8C\u5168\u6C38\u7D9A Union-Find\uFF08\u5206\u5C90\u3067\u304D\u308B\
       \u9023\u7D50\u6027\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/persistent_unionfind
@@ -17,18 +17,18 @@ data:
     - https://judge.yosupo.jp/problem/persistent_unionfind
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/persistent_unionfind\"\n#line\
-    \ 2 \"daily/data-structure/PersistentUnionFind.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass PersistentUnionFind {\n    using\
-    \ Index = std::uint32_t;\n    struct Node { Index child[2]{}; int value = -1;\
-    \ };\n    std::vector<Node> nodes_{Node{}};\n    std::vector<Index> roots_{0};\n\
-    \    int n_;\n\n    void vertex(int x) const {\n        if (x < 0 || x >= n_)\
-    \ throw std::out_of_range(\"PersistentUnionFind vertex\");\n    }\n    int read(Index\
-    \ p, int x) const {\n        int l = 0, r = n_;\n        while (p && r - l > 1)\
-    \ {\n            int m = l + (r - l) / 2;\n            if (x < m) { p = nodes_[p].child[0];\
-    \ r = m; }\n            else { p = nodes_[p].child[1]; l = m; }\n        }\n \
-    \       return nodes_[p].value;\n    }\n    Index write(Index p, int l, int r,\
-    \ int x, int value) {\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n\
+    \ 2 \"daily/data-structure/PersistentUnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentUnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PersistentUnionFind\
+    \ {\n    using Index = std::uint32_t;\n    struct Node { Index child[2]{}; int\
+    \ value = -1; };\n    std::vector<Node> nodes_{Node{}};\n    std::vector<Index>\
+    \ roots_{0};\n    int n_;\n\n    void vertex(int x) const {\n        if (x < 0\
+    \ || x >= n_) throw std::out_of_range(\"PersistentUnionFind vertex\");\n    }\n\
+    \    int read(Index p, int x) const {\n        int l = 0, r = n_;\n        while\
+    \ (p && r - l > 1) {\n            int m = l + (r - l) / 2;\n            if (x\
+    \ < m) { p = nodes_[p].child[0]; r = m; }\n            else { p = nodes_[p].child[1];\
+    \ l = m; }\n        }\n        return nodes_[p].value;\n    }\n    Index write(Index\
+    \ p, int l, int r, int x, int value) {\n        if (nodes_.size() > std::numeric_limits<Index>::max())\n\
     \            throw std::length_error(\"PersistentUnionFind node index\");\n  \
     \      Node next = nodes_[p];\n        if (r - l == 1) next.value = value;\n \
     \       else {\n            int m = l + (r - l) / 2;\n            if (x < m) next.child[0]\
@@ -72,8 +72,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:57:31+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-persistent-unionfind.test.cpp
 layout: document

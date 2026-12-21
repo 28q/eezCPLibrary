@@ -14,8 +14,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/FloydWarshall.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/FloydWarshall.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FloydWarshall.hpp
+  bundledCode: "#line 2 \"daily/graph/FloydWarshall.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FloydWarshall.hpp.html\n\
     #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FloydWarshall\
     \ {\npublic:\n    struct Edge { int from, to; long long cost; };\n    enum class\
@@ -60,7 +61,8 @@ data:
     \       if (state(u,v)!=State::finite) return {};\n        std::vector<int> p{u};\n\
     \        while (u!=v) { u=next_[u][v]; p.push_back(u); }\n        return p;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FloydWarshall.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FloydWarshall.hpp.html\n#include\
     \ <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass FloydWarshall\
     \ {\npublic:\n    struct Edge { int from, to; long long cost; };\n    enum class\
@@ -111,7 +113,7 @@ data:
   requiredBy:
   - tests/daily_required_edge_walk.cpp
   - tests/daily_graph_toolbox.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FloydWarshall.hpp

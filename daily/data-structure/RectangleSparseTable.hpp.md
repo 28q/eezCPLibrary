@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RectangleSparseTable.hpp\"\n#include\
-    \ <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Op is associative,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RectangleSparseTable.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RectangleSparseTable.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RectangleSparseTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RectangleSparseTable.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Op is associative,\
     \ commutative and idempotent.\ntemplate<class T, class Op>\nclass RectangleSparseTable\
     \ {\n    using S = std::size_t;\n    struct Layer {\n        S width = 0;\n  \
     \      std::vector<T> values;\n        T at(S y, S x) const { return values[y\
@@ -44,29 +46,31 @@ data:
     \        const auto& s = layer(a, b);\n        const S y = y1 - (S(1) << a), x\
     \ = x1 - (S(1) << b);\n        return op_(op_(s.at(y0, x0), s.at(y0, x)), op_(s.at(y,\
     \ x0), s.at(y, x)));\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cstddef>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Op is associative, commutative and idempotent.\ntemplate<class T, class Op>\n\
-    class RectangleSparseTable {\n    using S = std::size_t;\n    struct Layer {\n\
-    \        S width = 0;\n        std::vector<T> values;\n        T at(S y, S x)\
-    \ const { return values[y * width + x]; }\n    };\n    S h_, w_, logs_w_;\n  \
-    \  [[no_unique_address]] Op op_;\n    std::vector<Layer> layers_;\n    const Layer&\
-    \ layer(S a, S b) const { return layers_[a * logs_w_ + b]; }\n\npublic:\n    explicit\
-    \ RectangleSparseTable(const std::vector<std::vector<T>>& grid, Op op)\n     \
-    \   : h_(grid.size()), w_(h_ ? grid.front().size() : 0),\n          logs_w_(std::bit_width(w_)),\
-    \ op_(std::move(op)) {\n        for (const auto& row : grid)\n            if (row.size()\
-    \ != w_) throw std::invalid_argument(\"RectangleSparseTable ragged grid\");\n\
-    \        if (!w_) return;\n        const S logs_h = std::bit_width(h_);\n    \
-    \    layers_.resize(logs_h * logs_w_);\n        for (S a = 0; a < logs_h; ++a)\
-    \ for (S b = 0; b < logs_w_; ++b) {\n            const S rows = h_ - (S(1) <<\
-    \ a) + 1, cols = w_ - (S(1) << b) + 1;\n            auto& cur = layers_[a * logs_w_\
-    \ + b];\n            cur.width = cols;\n            if (rows > cur.values.max_size()\
-    \ / cols) throw std::length_error(\"RectangleSparseTable dimensions\");\n    \
-    \        cur.values.reserve(rows * cols);\n            for (S y = 0; y < rows;\
-    \ ++y) for (S x = 0; x < cols; ++x) {\n                if (b) {\n            \
-    \        const auto& src = layer(a, b - 1);\n                    cur.values.push_back(op_(src.at(y,\
-    \ x), src.at(y, x + (S(1) << (b - 1)))));\n                } else if (a) {\n \
-    \                   const auto& src = layer(a - 1, 0);\n                    cur.values.push_back(op_(src.at(y,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RectangleSparseTable.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RectangleSparseTable.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Op is associative,\
+    \ commutative and idempotent.\ntemplate<class T, class Op>\nclass RectangleSparseTable\
+    \ {\n    using S = std::size_t;\n    struct Layer {\n        S width = 0;\n  \
+    \      std::vector<T> values;\n        T at(S y, S x) const { return values[y\
+    \ * width + x]; }\n    };\n    S h_, w_, logs_w_;\n    [[no_unique_address]] Op\
+    \ op_;\n    std::vector<Layer> layers_;\n    const Layer& layer(S a, S b) const\
+    \ { return layers_[a * logs_w_ + b]; }\n\npublic:\n    explicit RectangleSparseTable(const\
+    \ std::vector<std::vector<T>>& grid, Op op)\n        : h_(grid.size()), w_(h_\
+    \ ? grid.front().size() : 0),\n          logs_w_(std::bit_width(w_)), op_(std::move(op))\
+    \ {\n        for (const auto& row : grid)\n            if (row.size() != w_) throw\
+    \ std::invalid_argument(\"RectangleSparseTable ragged grid\");\n        if (!w_)\
+    \ return;\n        const S logs_h = std::bit_width(h_);\n        layers_.resize(logs_h\
+    \ * logs_w_);\n        for (S a = 0; a < logs_h; ++a) for (S b = 0; b < logs_w_;\
+    \ ++b) {\n            const S rows = h_ - (S(1) << a) + 1, cols = w_ - (S(1) <<\
+    \ b) + 1;\n            auto& cur = layers_[a * logs_w_ + b];\n            cur.width\
+    \ = cols;\n            if (rows > cur.values.max_size() / cols) throw std::length_error(\"\
+    RectangleSparseTable dimensions\");\n            cur.values.reserve(rows * cols);\n\
+    \            for (S y = 0; y < rows; ++y) for (S x = 0; x < cols; ++x) {\n   \
+    \             if (b) {\n                    const auto& src = layer(a, b - 1);\n\
+    \                    cur.values.push_back(op_(src.at(y, x), src.at(y, x + (S(1)\
+    \ << (b - 1)))));\n                } else if (a) {\n                    const\
+    \ auto& src = layer(a - 1, 0);\n                    cur.values.push_back(op_(src.at(y,\
     \ x), src.at(y + (S(1) << (a - 1)), x)));\n                } else cur.values.push_back(grid[y][x]);\n\
     \            }\n        }\n    }\n    S height() const { return h_; }\n    S width()\
     \ const { return w_; }\n    std::optional<T> fold(S y0, S x0, S y1, S x1) const\
@@ -81,7 +85,7 @@ data:
   path: daily/data-structure/RectangleSparseTable.hpp
   requiredBy:
   - tests/daily_sparse_persistent_statistics.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RectangleSparseTable.hpp
@@ -105,4 +109,4 @@ title: "\u9759\u7684\u306A\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u5024\u30FB\u51AA
 ## 計算量
 
 $H,W>0$ なら前計算・領域 $O(HW\log(H+1)\log(W+1))$、照会 $O(1)$。
-$W=0$ なら表は作らず、入力行の幅確認に $O(1+H)$ 時間・追加領域は定数。
+$W=0$ なら表は作らず、入力行の幅確認に $O(H)$ 時間・追加領域は定数。

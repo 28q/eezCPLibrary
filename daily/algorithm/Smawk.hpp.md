@@ -9,7 +9,7 @@ data:
   - icon: ':warning:'
     path: daily/dp/CausalMongeDP.hpp
     title: "\u56E0\u679C\u9806\u5E8F\u3092\u5B88\u308B Monge DP"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
@@ -32,16 +32,17 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
     title: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':question:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/Smawk.hpp
+  bundledCode: "#line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
     \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
@@ -67,7 +68,8 @@ data:
     \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
     \  }\n    };\n    solve(solve, row_ids, col_ids);\n    return ans;\n}\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/Smawk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
     \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
@@ -104,8 +106,8 @@ data:
   - tests/convex_kernel_min.cpp
   - tests/smawk_convex_farthest.cpp
   - tests/causal_monge_dp.cpp
-  timestamp: '2026-12-16 02:09:18+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_SOME_WA
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp

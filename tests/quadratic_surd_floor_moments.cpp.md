@@ -15,11 +15,11 @@ data:
   bundledCode: "#line 1 \"tests/quadratic_surd_floor_moments.cpp\"\n#include <array>\n\
     #include <cassert>\n#include <cstdint>\n#include <iostream>\n#include <limits>\n\
     #include <random>\n#include <stdexcept>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// Exact non-modular floor\
-    \ moments over Q(sqrt(D)) with caller-chosen integer storage.\n\n#include <cstddef>\n\
-    #line 8 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n#include <utility>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class Int>\nclass QuadraticSurdFloorMoments {\npublic:\n\
-    \    struct Surd { Int a,b,c; };\n    struct Result { Int sum,index_weighted,binomial,squares;\
+    #line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html\n\
+    // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer\
+    \ storage.\n\n#include <cstddef>\n#line 9 \"daily/math/QuadraticSurdFloorMoments.hpp\"\
+    \n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass QuadraticSurdFloorMoments\
+    \ {\npublic:\n    struct Surd { Int a,b,c; };\n    struct Result { Int sum,index_weighted,binomial,squares;\
     \ };\n\n    explicit QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)),\
     \ root_(0) {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic\
     \ radicand\");\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n\
@@ -146,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/quadratic_surd_floor_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:03:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/quadratic_surd_floor_moments.cpp

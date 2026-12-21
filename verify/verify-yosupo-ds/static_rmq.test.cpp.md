@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/staticrmq
@@ -18,10 +18,11 @@ data:
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/static_rmq.test.cpp\"\n#define PROBLEM\
     \ \"https://judge.yosupo.jp/problem/staticrmq\"\n#include <iostream>\n#include\
     \ <utility>\n#include <vector>\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n// Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
     #include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
-    #line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
+    #line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
     \ {\n\nenum class ExtremumTie { earliest, latest };\n\ntemplate<class T, class\
     \ Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex\
     \ {\n    static_assert(!std::is_same_v<T, bool>, \"use a byte type instead of\
@@ -87,8 +88,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/static_rmq.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:37:51+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/static_rmq.test.cpp
 layout: document

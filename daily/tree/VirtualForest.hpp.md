@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -27,16 +27,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/VirtualForest.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
-    \ <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #line 6 \"daily/tree/HeavyLightDecomposition.hpp\"\n#include <limits>\n#line 11\
-    \ \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool reversed;\
-    \ };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n    void\
-    \ check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/VirtualForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/VirtualForest.hpp
+  bundledCode: "#line 2 \"daily/tree/VirtualForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/VirtualForest.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <tuple>\n#include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 6 \"daily/tree/HeavyLightDecomposition.hpp\"\n#include\
+    \ <limits>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r;\
+    \ bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
     \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
@@ -96,7 +98,7 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 10 \"daily/tree/VirtualForest.hpp\"\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 11 \"daily/tree/VirtualForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct VirtualForest {\n    std::vector<int> vertices,parent,terminal_index,order;\n\
     \n    template<class Emit>\n    void for_each_edge(Emit emit) const {\n      \
     \  for(int child:order)\n            if(const int p=parent[child];p>=0)\n    \
@@ -148,24 +150,25 @@ data:
     \    return make_virtual_forest(hld.size(),terminals,anchors,[](int){return 0;},\n\
     \        [&](int v){return hld.position(v);},[&](int v){return hld.subtree(v).second;},\n\
     \        [&](int u,int v){return hld.lca(u,v);});\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
-    #include \"HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\nstruct VirtualForest\
-    \ {\n    std::vector<int> vertices,parent,terminal_index,order;\n\n    template<class\
-    \ Emit>\n    void for_each_edge(Emit emit) const {\n        for(int child:order)\n\
-    \            if(const int p=parent[child];p>=0)\n                emit(p,child,vertices[p],vertices[child]);\n\
-    \    }\n};\n\n// The oracle uses one preorder and subtree end convention per component.\n\
-    template<class Component,class Preorder,class SubtreeEnd,class LCA>\nVirtualForest\
-    \ make_virtual_forest(int n,std::span<const int> terminals,\n                \
-    \                  std::span<const int> anchors,\n                           \
-    \       Component component,Preorder preorder,SubtreeEnd subtree_end,LCA lca)\
-    \ {\n    if(n<0)throw std::invalid_argument(\"negative virtual forest size\");\n\
-    \    using Key=std::tuple<int,int,int>; // component, preorder, original vertex\n\
-    \    const auto key=[&](int v) ->Key{\n        if(v<0 || v>=n)throw std::out_of_range(\"\
-    virtual forest vertex\");\n        return {component(v),preorder(v),v};\n    };\n\
-    \    std::vector<Key> nodes,roots;\n    roots.reserve(anchors.size());\n    for(int\
-    \ v:anchors)roots.push_back(key(v));\n    const auto unique_sort=[](auto& a){\n\
-    \        std::sort(a.begin(),a.end());a.erase(std::unique(a.begin(),a.end()),a.end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/VirtualForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/VirtualForest.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n#include \"HeavyLightDecomposition.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct VirtualForest {\n    std::vector<int> vertices,parent,terminal_index,order;\n\
+    \n    template<class Emit>\n    void for_each_edge(Emit emit) const {\n      \
+    \  for(int child:order)\n            if(const int p=parent[child];p>=0)\n    \
+    \            emit(p,child,vertices[p],vertices[child]);\n    }\n};\n\n// The oracle\
+    \ uses one preorder and subtree end convention per component.\ntemplate<class\
+    \ Component,class Preorder,class SubtreeEnd,class LCA>\nVirtualForest make_virtual_forest(int\
+    \ n,std::span<const int> terminals,\n                                  std::span<const\
+    \ int> anchors,\n                                  Component component,Preorder\
+    \ preorder,SubtreeEnd subtree_end,LCA lca) {\n    if(n<0)throw std::invalid_argument(\"\
+    negative virtual forest size\");\n    using Key=std::tuple<int,int,int>; // component,\
+    \ preorder, original vertex\n    const auto key=[&](int v) ->Key{\n        if(v<0\
+    \ || v>=n)throw std::out_of_range(\"virtual forest vertex\");\n        return\
+    \ {component(v),preorder(v),v};\n    };\n    std::vector<Key> nodes,roots;\n \
+    \   roots.reserve(anchors.size());\n    for(int v:anchors)roots.push_back(key(v));\n\
+    \    const auto unique_sort=[](auto& a){\n        std::sort(a.begin(),a.end());a.erase(std::unique(a.begin(),a.end()),a.end());\n\
     \    };\n    unique_sort(roots);\n    for(std::size_t i=1;i<roots.size();++i)\n\
     \        if(std::get<0>(roots[i-1])==std::get<0>(roots[i]))\n            throw\
     \ std::invalid_argument(\"multiple reroot anchors in one component\");\n    if(terminals.size()>nodes.max_size()-roots.size())\n\
@@ -212,7 +215,7 @@ data:
   - verify/custom/virtual_forest.cpp
   - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
-  timestamp: '2026-12-16 22:04:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/VirtualForest.hpp

@@ -10,20 +10,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nclass MeetInMiddleSubsetSum {\n    struct Entry { long long sum; std::uint32_t\
-    \ mask; };\n    std::vector<Entry> left_, right_;\n    std::size_t split_;\n\n\
-    \    static std::vector<Entry> build(const std::vector<long long>& a, std::size_t\
-    \ l, std::size_t r) {\n        const auto n = std::uint32_t{1} << (r - l);\n \
-    \       std::vector<Entry> e(n);\n        for (std::uint32_t m = 1; m < n; ++m)\n\
-    \            e[m] = {e[m & (m - 1)].sum + a[l + std::countr_zero(m)], m};\n  \
-    \      return e;\n    }\n\n    // Counts via comparisons to (bound - x), avoiding\
-    \ overflow on a wide query.\n    auto cut(long long bound, long long x, bool inclusive)\
-    \ const {\n        if (x > 0 && bound < std::numeric_limits<long long>::min()\
-    \ + x) return right_.begin();\n        if (x < 0 && bound > std::numeric_limits<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/MeetInMiddleSubsetSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MeetInMiddleSubsetSum.hpp
+  bundledCode: "#line 2 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MeetInMiddleSubsetSum.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\nclass MeetInMiddleSubsetSum {\n    struct Entry { long\
+    \ long sum; std::uint32_t mask; };\n    std::vector<Entry> left_, right_;\n  \
+    \  std::size_t split_;\n\n    static std::vector<Entry> build(const std::vector<long\
+    \ long>& a, std::size_t l, std::size_t r) {\n        const auto n = std::uint32_t{1}\
+    \ << (r - l);\n        std::vector<Entry> e(n);\n        for (std::uint32_t m\
+    \ = 1; m < n; ++m)\n            e[m] = {e[m & (m - 1)].sum + a[l + std::countr_zero(m)],\
+    \ m};\n        return e;\n    }\n\n    // Counts via comparisons to (bound - x),\
+    \ avoiding overflow on a wide query.\n    auto cut(long long bound, long long\
+    \ x, bool inclusive) const {\n        if (x > 0 && bound < std::numeric_limits<long\
+    \ long>::min() + x) return right_.begin();\n        if (x < 0 && bound > std::numeric_limits<long\
     \ long>::max() + x) return right_.end();\n        const auto y = bound - x;\n\
     \        if (inclusive)\n            return std::upper_bound(right_.begin(), right_.end(),\
     \ y,\n                                    [](long long t, const Entry& e) { return\
@@ -44,25 +46,26 @@ data:
     \            if (it != cut(target, x, true))\n                return std::uint64_t(m)\
     \ | (std::uint64_t(it->mask) << split_);\n        }\n        return std::nullopt;\n\
     \    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\nclass MeetInMiddleSubsetSum {\n \
-    \   struct Entry { long long sum; std::uint32_t mask; };\n    std::vector<Entry>\
-    \ left_, right_;\n    std::size_t split_;\n\n    static std::vector<Entry> build(const\
-    \ std::vector<long long>& a, std::size_t l, std::size_t r) {\n        const auto\
-    \ n = std::uint32_t{1} << (r - l);\n        std::vector<Entry> e(n);\n       \
-    \ for (std::uint32_t m = 1; m < n; ++m)\n            e[m] = {e[m & (m - 1)].sum\
-    \ + a[l + std::countr_zero(m)], m};\n        return e;\n    }\n\n    // Counts\
-    \ via comparisons to (bound - x), avoiding overflow on a wide query.\n    auto\
-    \ cut(long long bound, long long x, bool inclusive) const {\n        if (x > 0\
-    \ && bound < std::numeric_limits<long long>::min() + x) return right_.begin();\n\
-    \        if (x < 0 && bound > std::numeric_limits<long long>::max() + x) return\
-    \ right_.end();\n        const auto y = bound - x;\n        if (inclusive)\n \
-    \           return std::upper_bound(right_.begin(), right_.end(), y,\n       \
-    \                             [](long long t, const Entry& e) { return t < e.sum;\
-    \ });\n        return std::lower_bound(right_.begin(), right_.end(), y,\n    \
-    \                            [](const Entry& e, long long t) { return e.sum <\
-    \ t; });\n    }\n\npublic:\n    explicit MeetInMiddleSubsetSum(const std::vector<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MeetInMiddleSubsetSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/MeetInMiddleSubsetSum.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\nclass MeetInMiddleSubsetSum {\n    struct Entry { long\
+    \ long sum; std::uint32_t mask; };\n    std::vector<Entry> left_, right_;\n  \
+    \  std::size_t split_;\n\n    static std::vector<Entry> build(const std::vector<long\
+    \ long>& a, std::size_t l, std::size_t r) {\n        const auto n = std::uint32_t{1}\
+    \ << (r - l);\n        std::vector<Entry> e(n);\n        for (std::uint32_t m\
+    \ = 1; m < n; ++m)\n            e[m] = {e[m & (m - 1)].sum + a[l + std::countr_zero(m)],\
+    \ m};\n        return e;\n    }\n\n    // Counts via comparisons to (bound - x),\
+    \ avoiding overflow on a wide query.\n    auto cut(long long bound, long long\
+    \ x, bool inclusive) const {\n        if (x > 0 && bound < std::numeric_limits<long\
+    \ long>::min() + x) return right_.begin();\n        if (x < 0 && bound > std::numeric_limits<long\
+    \ long>::max() + x) return right_.end();\n        const auto y = bound - x;\n\
+    \        if (inclusive)\n            return std::upper_bound(right_.begin(), right_.end(),\
+    \ y,\n                                    [](long long t, const Entry& e) { return\
+    \ t < e.sum; });\n        return std::lower_bound(right_.begin(), right_.end(),\
+    \ y,\n                                [](const Entry& e, long long t) { return\
+    \ e.sum < t; });\n    }\n\npublic:\n    explicit MeetInMiddleSubsetSum(const std::vector<long\
     \ long>& a) : split_(a.size() / 2) {\n        if (a.size() > 44) throw std::invalid_argument(\"\
     meet-in-the-middle subset count\");\n        left_ = build(a, 0, split_);\n  \
     \      right_ = build(a, split_, a.size());\n        std::sort(right_.begin(),\
@@ -82,7 +85,7 @@ data:
   path: daily/dp/MeetInMiddleSubsetSum.hpp
   requiredBy:
   - tests/daily_dp_toolkit.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/MeetInMiddleSubsetSum.hpp

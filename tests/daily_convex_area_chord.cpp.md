@@ -5,10 +5,10 @@ data:
     path: daily/geometry/ConvexAreaChord.hpp
     title: "\u51F8\u591A\u89D2\u5F62\u306E\u6307\u5B9A\u9762\u7A4D\u6BD4\u306B\u6700\
       \u3082\u8FD1\u3044\u5BFE\u89D2\u7DDA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy: []
@@ -18,28 +18,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+  bundledCode: "#line 2 \"daily/geometry/ConvexAreaChord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexAreaChord.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/geometry/ConvexAreaChord.hpp\"\n#include <cstddef>\n#line 6 \"\
+    #line 5 \"daily/geometry/ConvexAreaChord.hpp\"\n#include <cstddef>\n#line 7 \"\
     daily/geometry/ConvexAreaChord.hpp\"\n#include <optional>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\nstruct ConvexAreaChord\
     \ {\n    std::size_t first, last;\n    std::uint64_t area_twice, polygon_area_twice;\n\
@@ -71,26 +72,28 @@ data:
     \ (j<i+2 || (j+2<i+n && area<threshold)) {\n            area+=triangle(i,j,j+1);\n\
     \            ++j;\n        }\n        consider(i,j,area);\n        if (j>i+2)\
     \ consider(i,j-1,area-triangle(i,j-1,j));\n        area-=triangle(i,i+1,j);\n\
-    \    }\n    return best;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/ConvexHull.hpp\"\
-    \n#include <vector>\n\nnamespace eez::daily {\n\n// Counterclockwise from the\
-    \ lexicographic minimum, without a repeated endpoint.\ninline std::vector<IntPoint>\
-    \ convex_hull(std::vector<IntPoint> p, bool keep_collinear = false) {\n    std::sort(p.begin(),\
-    \ p.end());\n    p.erase(std::unique(p.begin(), p.end()), p.end());\n    if (p.size()\
-    \ < 3) return p;\n    if (keep_collinear &&\n        std::all_of(p.begin(), p.end(),\
-    \ [&](IntPoint x) { return cross(p.front(), p.back(), x) == 0; }))\n        return\
-    \ p;\n    std::vector<IntPoint> h;\n    auto add = [&](IntPoint x, std::size_t\
-    \ start) {\n        while (h.size() >= start + 2) {\n            auto z = cross(h[h.size()\
-    \ - 2], h.back(), x);\n            if (z > 0 || (keep_collinear && z == 0)) break;\n\
-    \            h.pop_back();\n        }\n        h.push_back(x);\n    };\n    for\
-    \ (auto x : p) add(x, 0);\n    const auto start = h.size() - 1;\n    for (std::size_t\
-    \ i = p.size() - 1; i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n   \
-    \ return h;\n}\n\n} // namespace eez::daily\n#line 3 \"tests/daily_convex_area_chord.cpp\"\
-    \n#include <cassert>\n#include <limits>\n#include <random>\n\nusing namespace\
-    \ eez::daily;\nusing P = std::vector<IntPoint>;\nusing U = std::uint64_t;\n\n\
-    static U arc_area(const P& p, std::size_t begin,std::size_t end) {\n    std::int64_t\
-    \ s=0;\n    for (auto i=begin;i!=end;) {\n        const auto j=(i+1)%p.size();\n\
-    \        s+=p[i].x*p[j].y-p[i].y*p[j].x;\n        i=j;\n    }\n    s+=p[end].x*p[begin].y-p[end].y*p[begin].x;\n\
-    \    return s<0 ? -s : s;\n}\n\nstatic void verify(const P& p,std::uint32_t a,std::uint32_t\
+    \    }\n    return best;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/ConvexHull.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html\n#line\
+    \ 6 \"daily/geometry/ConvexHull.hpp\"\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Counterclockwise from the lexicographic minimum, without a repeated\
+    \ endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint> p,\
+    \ bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
+    \ p.end()), p.end());\n    if (p.size() < 3) return p;\n    if (keep_collinear\
+    \ &&\n        std::all_of(p.begin(), p.end(), [&](IntPoint x) { return cross(p.front(),\
+    \ p.back(), x) == 0; }))\n        return p;\n    std::vector<IntPoint> h;\n  \
+    \  auto add = [&](IntPoint x, std::size_t start) {\n        while (h.size() >=\
+    \ start + 2) {\n            auto z = cross(h[h.size() - 2], h.back(), x);\n  \
+    \          if (z > 0 || (keep_collinear && z == 0)) break;\n            h.pop_back();\n\
+    \        }\n        h.push_back(x);\n    };\n    for (auto x : p) add(x, 0);\n\
+    \    const auto start = h.size() - 1;\n    for (std::size_t i = p.size() - 1;\
+    \ i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n    return h;\n}\n\n}\
+    \ // namespace eez::daily\n#line 3 \"tests/daily_convex_area_chord.cpp\"\n#include\
+    \ <cassert>\n#include <limits>\n#include <random>\n\nusing namespace eez::daily;\n\
+    using P = std::vector<IntPoint>;\nusing U = std::uint64_t;\n\nstatic U arc_area(const\
+    \ P& p, std::size_t begin,std::size_t end) {\n    std::int64_t s=0;\n    for (auto\
+    \ i=begin;i!=end;) {\n        const auto j=(i+1)%p.size();\n        s+=p[i].x*p[j].y-p[i].y*p[j].x;\n\
+    \        i=j;\n    }\n    s+=p[end].x*p[begin].y-p[end].y*p[begin].x;\n    return\
+    \ s<0 ? -s : s;\n}\n\nstatic void verify(const P& p,std::uint32_t a,std::uint32_t\
     \ b) {\n    const auto got=closest_convex_area_chord(p,a,b);\n    if (p.size()<4)\
     \ { assert(!got); return; }\n    const U total=arc_area(p,0,p.size()-1);\n   \
     \ U best=std::numeric_limits<U>::max();\n    for (std::size_t i=0;i<p.size();++i)\
@@ -187,7 +190,7 @@ data:
   isVerificationFile: false
   path: tests/daily_convex_area_chord.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_convex_area_chord.cpp

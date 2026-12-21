@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/DynamicStarCut.hpp
     title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
       \u308B\u5168\u57DF\u6700\u5C0F\u30AB\u30C3\u30C8"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/DynamicStarCut.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/DynamicStarCut.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Undirected nonnegative graph with one extra hub. Only spokes may change.\n\
@@ -200,7 +200,7 @@ data:
   isVerificationFile: false
   path: tests/dynamic_star_cut.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:52:22+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/dynamic_star_cut.cpp

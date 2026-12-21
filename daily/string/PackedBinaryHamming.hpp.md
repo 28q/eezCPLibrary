@@ -11,27 +11,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PackedBinaryHamming.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PackedBinaryHamming\
-    \ {\n    using U = std::uint64_t;\n    std::size_t n_;\n    std::vector<U> a_;\n\
-    \    void check(std::size_t p, std::size_t len) const {\n        if (p > n_ ||\
-    \ len > n_ - p) throw std::out_of_range(\"packed binary substring\");\n    }\n\
-    \    U block(std::size_t p) const {\n        const std::size_t i = p / 64;\n \
-    \       const auto offset = p % 64;\n        const auto hi = offset && i + 1 <\
-    \ a_.size() ? a_[i + 1] << (64 - offset) : U{0};\n        return (a_[i] >> offset)\
-    \ | hi;\n    }\n    template<class Visit>\n    void scan(std::size_t l, const\
-    \ PackedBinaryHamming& other, std::size_t r, std::size_t len,\n              Visit\
-    \ visit) const {\n        check(l, len);\n        other.check(r, len);\n     \
-    \   for (std::size_t at = 0; at < len;) {\n            const std::size_t take\
-    \ = std::min<std::size_t>(len - at, 64);\n            U diff = block(l + at) ^\
-    \ other.block(r + at);\n            if (take != 64) diff &= (U{1} << take) - 1;\n\
-    \            if (diff && !visit(at, diff)) return;\n            at += take;\n\
-    \        }\n    }\npublic:\n    explicit PackedBinaryHamming(std::size_t n, bool\
-    \ bit = false)\n        : n_(n), a_(n / 64 + (n % 64 != 0), bit ? ~U{0} : U{0})\
-    \ {}\n    explicit PackedBinaryHamming(std::string_view s) : PackedBinaryHamming(s.size())\
+    - https://28q.github.io/eezCPLibrary/daily/string/PackedBinaryHamming.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PackedBinaryHamming.hpp
+  bundledCode: "#line 2 \"daily/string/PackedBinaryHamming.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PackedBinaryHamming.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PackedBinaryHamming {\n    using U = std::uint64_t;\n\
+    \    std::size_t n_;\n    std::vector<U> a_;\n    void check(std::size_t p, std::size_t\
+    \ len) const {\n        if (p > n_ || len > n_ - p) throw std::out_of_range(\"\
+    packed binary substring\");\n    }\n    U block(std::size_t p) const {\n     \
+    \   const std::size_t i = p / 64;\n        const auto offset = p % 64;\n     \
+    \   const auto hi = offset && i + 1 < a_.size() ? a_[i + 1] << (64 - offset) :\
+    \ U{0};\n        return (a_[i] >> offset) | hi;\n    }\n    template<class Visit>\n\
+    \    void scan(std::size_t l, const PackedBinaryHamming& other, std::size_t r,\
+    \ std::size_t len,\n              Visit visit) const {\n        check(l, len);\n\
+    \        other.check(r, len);\n        for (std::size_t at = 0; at < len;) {\n\
+    \            const std::size_t take = std::min<std::size_t>(len - at, 64);\n \
+    \           U diff = block(l + at) ^ other.block(r + at);\n            if (take\
+    \ != 64) diff &= (U{1} << take) - 1;\n            if (diff && !visit(at, diff))\
+    \ return;\n            at += take;\n        }\n    }\npublic:\n    explicit PackedBinaryHamming(std::size_t\
+    \ n, bool bit = false)\n        : n_(n), a_(n / 64 + (n % 64 != 0), bit ? ~U{0}\
+    \ : U{0}) {}\n    explicit PackedBinaryHamming(std::string_view s) : PackedBinaryHamming(s.size())\
     \ {\n        for (std::size_t i = 0; i < s.size(); ++i)\n            if (s[i]\
     \ == '1') set(i, true);\n            else if (s[i] != '0') throw std::invalid_argument(\"\
     expected binary digit\");\n    }\n    std::size_t size() const { return n_; }\n\
@@ -54,9 +54,10 @@ data:
     \ len, [&](std::size_t i, U x) {\n            while (x) { result.push_back(i +\
     \ std::countr_zero(x)); x &= x - 1; }\n            return true;\n        });\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PackedBinaryHamming.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PackedBinaryHamming.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass PackedBinaryHamming {\n    using U = std::uint64_t;\n\
     \    std::size_t n_;\n    std::vector<U> a_;\n    void check(std::size_t p, std::size_t\
     \ len) const {\n        if (p > n_ || len > n_ - p) throw std::out_of_range(\"\
@@ -100,7 +101,7 @@ data:
   path: daily/string/PackedBinaryHamming.hpp
   requiredBy:
   - tests/daily_text_cover_and_fuzzy.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PackedBinaryHamming.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -10,26 +10,27 @@ data:
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
     title: verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/DistinctSubstringIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n    std::vector<int>\
-    \ sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n    std::vector<std::vector<int>>\
-    \ top;\n\n    static int checked_size(std::size_t n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n\
-    \            throw std::length_error(\"suffix index too large\");\n        return\
-    \ int(n);\n    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
+    - https://28q.github.io/eezCPLibrary/daily/string/DistinctSubstringIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctSubstringIndex.hpp
+  bundledCode: "#line 2 \"daily/string/DistinctSubstringIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DistinctSubstringIndex.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
+    \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
+    \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
     \ & (~std::uint64_t(0) << (l%block));\n        return lcp_[r-r%block+std::countr_zero(mask)];\n\
     \    }\n    int range_min(int l,int r) const {\n        int a=l/block,b=r/block;\n\
     \        if(a==b) return partial(l,r);\n        int ans=std::min(partial(l,(a+1)*block-1),partial(b*block,r));\n\
@@ -132,23 +133,25 @@ data:
     \        int sum = 0;\n        for (int i = 1; i <= size(); ++i) {\n         \
     \   sum += delta[i];\n            counts[i] = static_cast<std::uint64_t>(sum);\n\
     \        }\n        return counts;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <concepts>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DistinctSubstringIndex {\n    SuffixIndex index_;\n    std::vector<std::uint64_t>\
-    \ sums_{0};\n\n    int before(int rank) const {\n        return rank ? index_.adjacent_lcp()[rank\
-    \ - 1] : 0;\n    }\n    void build() {\n        const auto sa = index_.suffix_array();\n\
-    \        sums_.reserve(sa.size() + 1);\n        // Longer prefixes of this suffix\
-    \ appear here for the first time in lexicographic order.\n        for (int r =\
-    \ 0; r < size(); ++r)\n            sums_.push_back(sums_.back() + (size() - sa[r]\
-    \ - before(r)));\n    }\n\npublic:\n    explicit DistinctSubstringIndex(std::string_view\
-    \ s, bool descending = false)\n        : index_(s, descending) { build(); }\n\
-    \    template<std::integral T, std::size_t Extent>\n    explicit DistinctSubstringIndex(std::span<T,\
-    \ Extent> s, bool descending = false)\n        : index_(s, descending) { build();\
-    \ }\n\n    int size() const { return index_.size(); }\n    std::uint64_t count()\
-    \ const { return sums_.back(); }\n\n    // Returns one [l,r) representing the\
-    \ kth distinct nonempty substring.\n    std::optional<std::pair<int, int>> kth(std::uint64_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctSubstringIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DistinctSubstringIndex.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <concepts>\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass DistinctSubstringIndex {\n    SuffixIndex index_;\n\
+    \    std::vector<std::uint64_t> sums_{0};\n\n    int before(int rank) const {\n\
+    \        return rank ? index_.adjacent_lcp()[rank - 1] : 0;\n    }\n    void build()\
+    \ {\n        const auto sa = index_.suffix_array();\n        sums_.reserve(sa.size()\
+    \ + 1);\n        // Longer prefixes of this suffix appear here for the first time\
+    \ in lexicographic order.\n        for (int r = 0; r < size(); ++r)\n        \
+    \    sums_.push_back(sums_.back() + (size() - sa[r] - before(r)));\n    }\n\n\
+    public:\n    explicit DistinctSubstringIndex(std::string_view s, bool descending\
+    \ = false)\n        : index_(s, descending) { build(); }\n    template<std::integral\
+    \ T, std::size_t Extent>\n    explicit DistinctSubstringIndex(std::span<T, Extent>\
+    \ s, bool descending = false)\n        : index_(s, descending) { build(); }\n\n\
+    \    int size() const { return index_.size(); }\n    std::uint64_t count() const\
+    \ { return sums_.back(); }\n\n    // Returns one [l,r) representing the kth distinct\
+    \ nonempty substring.\n    std::optional<std::pair<int, int>> kth(std::uint64_t\
     \ k) const {\n        if (k >= count()) return std::nullopt;\n        const int\
     \ r = static_cast<int>(std::upper_bound(sums_.begin(), sums_.end(), k) - sums_.begin()\
     \ - 1);\n        const int start = index_.suffix_array()[r];\n        const auto\
@@ -173,8 +176,8 @@ data:
   path: daily/string/DistinctSubstringIndex.hpp
   requiredBy:
   - tests/daily_substring_queries.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-distinct-substring-index.test.cpp
 documentation_of: daily/string/DistinctSubstringIndex.hpp

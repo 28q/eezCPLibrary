@@ -11,34 +11,36 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LongestPalindromicSubsequence.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct LongestPalindromicSubsequence {\n    std::size_t length;\n\
-    \    std::vector<std::size_t> positions;\n};\n\ntemplate<class Sequence>\nLongestPalindromicSubsequence\
-    \ longest_palindromic_subsequence(const Sequence& s, bool traceback = true) {\n\
-    \    const auto n = s.size();\n    if (!n) return {};\n    std::vector<unsigned\
-    \ char> trace;\n    if (traceback) {\n        if (n > trace.max_size() / n) throw\
-    \ std::length_error(\"palindromic subsequence trace too large\");\n        trace.resize(n\
-    \ * n);\n    }\n    std::vector<std::size_t> dp(n);\n    for (std::size_t i =\
-    \ n; i-- > 0;) {\n        std::size_t old_diagonal = 0;\n        dp[i] = 1;\n\
-    \        for (std::size_t j = i + 1; j < n; ++j) {\n            const auto old\
-    \ = dp[j];\n            unsigned char move = 0;\n            if (s[i] == s[j])\
-    \ dp[j] = old_diagonal + 2;\n            else if (dp[j - 1] > old) { dp[j] = dp[j\
-    \ - 1]; move = 2; }\n            else move = 1;\n            if (traceback) trace[i\
-    \ * n + j] = move;\n            old_diagonal = old;\n        }\n    }\n    LongestPalindromicSubsequence\
-    \ out{dp.back(), {}};\n    if (!traceback) return out;\n    out.positions.resize(out.length);\n\
-    \    std::size_t left = 0, right = out.length;\n    for (std::size_t i = 0, j\
-    \ = n - 1; i <= j;) {\n        if (i == j) { out.positions[left] = i; break; }\n\
-    \        const auto move = trace[i * n + j];\n        if (move == 0) { out.positions[left++]\
-    \ = i++; out.positions[--right] = j--; }\n        else if (move == 1) ++i;\n \
-    \       else --j;\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct LongestPalindromicSubsequence {\n\
-    \    std::size_t length;\n    std::vector<std::size_t> positions;\n};\n\ntemplate<class\
-    \ Sequence>\nLongestPalindromicSubsequence longest_palindromic_subsequence(const\
+    - https://28q.github.io/eezCPLibrary/daily/string/LongestPalindromicSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LongestPalindromicSubsequence.hpp
+  bundledCode: "#line 2 \"daily/string/LongestPalindromicSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LongestPalindromicSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct LongestPalindromicSubsequence\
+    \ {\n    std::size_t length;\n    std::vector<std::size_t> positions;\n};\n\n\
+    template<class Sequence>\nLongestPalindromicSubsequence longest_palindromic_subsequence(const\
+    \ Sequence& s, bool traceback = true) {\n    const auto n = s.size();\n    if\
+    \ (!n) return {};\n    std::vector<unsigned char> trace;\n    if (traceback) {\n\
+    \        if (n > trace.max_size() / n) throw std::length_error(\"palindromic subsequence\
+    \ trace too large\");\n        trace.resize(n * n);\n    }\n    std::vector<std::size_t>\
+    \ dp(n);\n    for (std::size_t i = n; i-- > 0;) {\n        std::size_t old_diagonal\
+    \ = 0;\n        dp[i] = 1;\n        for (std::size_t j = i + 1; j < n; ++j) {\n\
+    \            const auto old = dp[j];\n            unsigned char move = 0;\n  \
+    \          if (s[i] == s[j]) dp[j] = old_diagonal + 2;\n            else if (dp[j\
+    \ - 1] > old) { dp[j] = dp[j - 1]; move = 2; }\n            else move = 1;\n \
+    \           if (traceback) trace[i * n + j] = move;\n            old_diagonal\
+    \ = old;\n        }\n    }\n    LongestPalindromicSubsequence out{dp.back(), {}};\n\
+    \    if (!traceback) return out;\n    out.positions.resize(out.length);\n    std::size_t\
+    \ left = 0, right = out.length;\n    for (std::size_t i = 0, j = n - 1; i <= j;)\
+    \ {\n        if (i == j) { out.positions[left] = i; break; }\n        const auto\
+    \ move = trace[i * n + j];\n        if (move == 0) { out.positions[left++] = i++;\
+    \ out.positions[--right] = j--; }\n        else if (move == 1) ++i;\n        else\
+    \ --j;\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LongestPalindromicSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LongestPalindromicSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct LongestPalindromicSubsequence\
+    \ {\n    std::size_t length;\n    std::vector<std::size_t> positions;\n};\n\n\
+    template<class Sequence>\nLongestPalindromicSubsequence longest_palindromic_subsequence(const\
     \ Sequence& s, bool traceback = true) {\n    const auto n = s.size();\n    if\
     \ (!n) return {};\n    std::vector<unsigned char> trace;\n    if (traceback) {\n\
     \        if (n > trace.max_size() / n) throw std::length_error(\"palindromic subsequence\
@@ -61,7 +63,7 @@ data:
   path: daily/string/LongestPalindromicSubsequence.hpp
   requiredBy:
   - tests/daily_text_structure.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LongestPalindromicSubsequence.hpp

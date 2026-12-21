@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/IndependentSetIndex.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
       \u70B9\u5236\u7D04"
@@ -12,40 +12,40 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/IndependentSetIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <bit>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass IndependentSetIndex\
-    \ {\npublic:\n    using Mask = std::uint64_t;\n    using Score = __int128_t;\n\
-    \    struct Result { Score score; Mask vertices; };\n\nprivate:\n    using R =\
-    \ std::uint32_t;\n    using Size = std::size_t;\n    unsigned left_ = 0;\n   \
-    \ Mask full_ = 0, loops_ = 0, positive_ = 0;\n    std::vector<std::int64_t> weights_;\n\
-    \    std::vector<Mask> neighbors_;\n    std::vector<Score> right_score_;\n   \
-    \ std::vector<R> right_mask_;\n\n    static bool better(Result a, Result b) {\n\
-    \        return a.score > b.score || (a.score == b.score && a.vertices < b.vertices);\n\
-    \    }\n\npublic:\n    IndependentSetIndex(std::span<const std::int64_t> weights,\n\
-    \                        std::span<const std::pair<int, int>> edges,\n       \
-    \                 Size max_table_entries = Size(1) << 23) {\n        if (weights.size()\
-    \ > 46) throw std::length_error(\"independent set supports at most 46 vertices\"\
-    );\n        const auto n = static_cast<unsigned>(weights.size());\n        left_\
-    \ = (n + 1) / 2;\n        const Size states = Size(1) << (n - left_);\n      \
-    \  if (states > max_table_entries) throw std::length_error(\"independent set right\
-    \ table budget exceeded\");\n        full_ = (Mask(1) << n) - 1;\n        weights_.assign(weights.begin(),\
-    \ weights.end());\n        neighbors_.resize(n);\n        for (unsigned i = 0;\
-    \ i < n; ++i) if (weights_[i] > 0) positive_ |= Mask(1) << i;\n        for (const\
-    \ auto& [u, v] : edges) {\n            if (u < 0 || v < 0 || static_cast<unsigned>(u)\
-    \ >= n || static_cast<unsigned>(v) >= n)\n                throw std::out_of_range(\"\
-    independent set edge endpoint outside graph\");\n            if (u == v) loops_\
-    \ |= Mask(1) << u;\n            else {\n                neighbors_[u] |= Mask(1)\
-    \ << v;\n                neighbors_[v] |= Mask(1) << u;\n            }\n     \
-    \   }\n        right_score_.resize(states);\n        right_mask_.resize(states);\n\
-    \        for (Size s = 1; s < states; ++s) {\n            const auto i = std::countr_zero(s);\n\
-    \            const unsigned v = left_ + i;\n            const Size rest = s &\
-    \ (s - 1);\n            Result best{right_score_[rest], right_mask_[rest]};\n\
-    \            if (((positive_ & ~loops_) >> v) & 1) {\n                const Size\
-    \ next = rest & ~(neighbors_[v] >> left_);\n                const Result include{right_score_[next]\
-    \ + weights_[v], right_mask_[next] | (R(1) << i)};\n                if (better(include,\
-    \ best)) best = include;\n            }\n            right_score_[s] = best.score;\n\
+  bundledCode: "#line 2 \"daily/graph/IndependentSetIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IndependentSetIndex.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IndependentSetIndex {\npublic:\n    using Mask\
+    \ = std::uint64_t;\n    using Score = __int128_t;\n    struct Result { Score score;\
+    \ Mask vertices; };\n\nprivate:\n    using R = std::uint32_t;\n    using Size\
+    \ = std::size_t;\n    unsigned left_ = 0;\n    Mask full_ = 0, loops_ = 0, positive_\
+    \ = 0;\n    std::vector<std::int64_t> weights_;\n    std::vector<Mask> neighbors_;\n\
+    \    std::vector<Score> right_score_;\n    std::vector<R> right_mask_;\n\n   \
+    \ static bool better(Result a, Result b) {\n        return a.score > b.score ||\
+    \ (a.score == b.score && a.vertices < b.vertices);\n    }\n\npublic:\n    IndependentSetIndex(std::span<const\
+    \ std::int64_t> weights,\n                        std::span<const std::pair<int,\
+    \ int>> edges,\n                        Size max_table_entries = Size(1) << 23)\
+    \ {\n        if (weights.size() > 46) throw std::length_error(\"independent set\
+    \ supports at most 46 vertices\");\n        const auto n = static_cast<unsigned>(weights.size());\n\
+    \        left_ = (n + 1) / 2;\n        const Size states = Size(1) << (n - left_);\n\
+    \        if (states > max_table_entries) throw std::length_error(\"independent\
+    \ set right table budget exceeded\");\n        full_ = (Mask(1) << n) - 1;\n \
+    \       weights_.assign(weights.begin(), weights.end());\n        neighbors_.resize(n);\n\
+    \        for (unsigned i = 0; i < n; ++i) if (weights_[i] > 0) positive_ |= Mask(1)\
+    \ << i;\n        for (const auto& [u, v] : edges) {\n            if (u < 0 ||\
+    \ v < 0 || static_cast<unsigned>(u) >= n || static_cast<unsigned>(v) >= n)\n \
+    \               throw std::out_of_range(\"independent set edge endpoint outside\
+    \ graph\");\n            if (u == v) loops_ |= Mask(1) << u;\n            else\
+    \ {\n                neighbors_[u] |= Mask(1) << v;\n                neighbors_[v]\
+    \ |= Mask(1) << u;\n            }\n        }\n        right_score_.resize(states);\n\
+    \        right_mask_.resize(states);\n        for (Size s = 1; s < states; ++s)\
+    \ {\n            const auto i = std::countr_zero(s);\n            const unsigned\
+    \ v = left_ + i;\n            const Size rest = s & (s - 1);\n            Result\
+    \ best{right_score_[rest], right_mask_[rest]};\n            if (((positive_ &\
+    \ ~loops_) >> v) & 1) {\n                const Size next = rest & ~(neighbors_[v]\
+    \ >> left_);\n                const Result include{right_score_[next] + weights_[v],\
+    \ right_mask_[next] | (R(1) << i)};\n                if (better(include, best))\
+    \ best = include;\n            }\n            right_score_[s] = best.score;\n\
     \            right_mask_[s] = static_cast<R>(best.vertices);\n        }\n    }\n\
     \n    Mask full_mask() const { return full_; }\n\n    std::optional<Result> best(Mask\
     \ allowed, Mask required = 0) const {\n        if ((allowed | required) & ~full_)\n\
@@ -187,7 +187,7 @@ data:
   isVerificationFile: false
   path: tests/independent_set_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:48:57+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/independent_set_index.cpp

@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PolygonBoundaryIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonBoundaryIndex.hpp
+  bundledCode: "#line 2 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonBoundaryIndex.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,9 +34,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/PolygonBoundaryIndex.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/PolygonBoundaryIndex.hpp\"\
     \n#include <cmath>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
-    #line 9 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n#include <vector>\n\nnamespace\
+    #line 10 \"daily/geometry/PolygonBoundaryIndex.hpp\"\n#include <vector>\n\nnamespace\
     \ eez::daily::planar {\n\nstruct BoundaryPosition {\n    Point point;\n    std::size_t\
     \ edge;\n    long double offset, distance;\n};\n\nclass PolygonBoundaryIndex {\n\
     \    std::vector<Point> p_;\n    std::vector<long double> pref_{0};\n\npublic:\n\
@@ -56,11 +59,13 @@ data:
     \ continue;\n            auto s=foot==b?pref_[i+1]:pref_[i]+(pref_[i+1]-pref_[i])*(std::abs(foot-a)/std::abs(b-a));\n\
     \            best=BoundaryPosition{foot,i,s>=perimeter()?0:s,d};\n        }\n\
     \        return best;\n    }\n};\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily::planar {\n\nstruct BoundaryPosition\
-    \ {\n    Point point;\n    std::size_t edge;\n    long double offset, distance;\n\
-    };\n\nclass PolygonBoundaryIndex {\n    std::vector<Point> p_;\n    std::vector<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonBoundaryIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PolygonBoundaryIndex.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily::planar {\n\nstruct BoundaryPosition {\n  \
+    \  Point point;\n    std::size_t edge;\n    long double offset, distance;\n};\n\
+    \nclass PolygonBoundaryIndex {\n    std::vector<Point> p_;\n    std::vector<long\
     \ double> pref_{0};\n\npublic:\n    explicit PolygonBoundaryIndex(std::span<const\
     \ Point> points)\n        : p_(points.begin(),points.end()) {\n        for (std::size_t\
     \ i=0;i<p_.size();++i) {\n            auto length=std::abs(p_[(i+1)%p_.size()]-p_[i]);\n\
@@ -87,7 +92,7 @@ data:
   path: daily/geometry/PolygonBoundaryIndex.hpp
   requiredBy:
   - tests/daily_convex_and_boundary.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PolygonBoundaryIndex.hpp

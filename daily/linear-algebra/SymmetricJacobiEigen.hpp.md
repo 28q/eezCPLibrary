@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/SymmetricJacobiEigen.hpp\"\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class SymmetricEigenStatus { converged,sweep_limit,overflow };\nstruct\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricJacobiEigen.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SymmetricJacobiEigen.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/SymmetricJacobiEigen.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricJacobiEigen.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class SymmetricEigenStatus { converged,sweep_limit,overflow };\nstruct\
     \ SymmetricJacobiEigen {\n    std::vector<long double> eigenvalues;\n    std::vector<std::vector<long\
     \ double>> eigenvectors; // eigenvectors[j][i]\n    long double max_scaled_off_diagonal=0;\n\
     \    std::size_t sweeps=0;\n    SymmetricEigenStatus status=SymmetricEigenStatus::sweep_limit;\n\
@@ -55,14 +57,16 @@ data:
     \            out.eigenvectors.clear();\n            return out;\n        }\n \
     \       out.eigenvalues.push_back(eigenvalue);\n        out.eigenvectors.push_back(std::move(v[j]));\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class SymmetricEigenStatus { converged,sweep_limit,overflow\
-    \ };\nstruct SymmetricJacobiEigen {\n    std::vector<long double> eigenvalues;\n\
-    \    std::vector<std::vector<long double>> eigenvectors; // eigenvectors[j][i]\n\
-    \    long double max_scaled_off_diagonal=0;\n    std::size_t sweeps=0;\n    SymmetricEigenStatus\
-    \ status=SymmetricEigenStatus::sweep_limit;\n};\n\n// Real symmetric dense eigendecomposition\
-    \ by orthogonal Jacobi rotations.\ninline SymmetricJacobiEigen symmetric_jacobi_eigen(std::vector<std::vector<long\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SymmetricJacobiEigen.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricJacobiEigen.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class SymmetricEigenStatus { converged,sweep_limit,overflow };\nstruct\
+    \ SymmetricJacobiEigen {\n    std::vector<long double> eigenvalues;\n    std::vector<std::vector<long\
+    \ double>> eigenvectors; // eigenvectors[j][i]\n    long double max_scaled_off_diagonal=0;\n\
+    \    std::size_t sweeps=0;\n    SymmetricEigenStatus status=SymmetricEigenStatus::sweep_limit;\n\
+    };\n\n// Real symmetric dense eigendecomposition by orthogonal Jacobi rotations.\n\
+    inline SymmetricJacobiEigen symmetric_jacobi_eigen(std::vector<std::vector<long\
     \ double>> a,\n        long double tolerance=1e-14L,std::size_t max_sweeps=80)\
     \ {\n    using R=long double;\n    using V=std::vector<R>;\n    const auto n=a.size();\n\
     \    if (!(tolerance>0&&tolerance<1)) throw std::invalid_argument(\"invalid Jacobi\
@@ -103,7 +107,7 @@ data:
   path: daily/linear-algebra/SymmetricJacobiEigen.hpp
   requiredBy:
   - tests/daily_symmetric_jacobi_eigen.cpp
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/SymmetricJacobiEigen.hpp

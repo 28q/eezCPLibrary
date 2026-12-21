@@ -10,23 +10,26 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/WeightedManhattanMedian.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily::planar\
-    \ {\n\nstruct WeightedManhattanPoint {\n    std::int64_t x,y;\n    std::uint64_t\
-    \ weight;\n};\nstruct ManhattanMedianBox {\n    std::int64_t min_x=INT64_MIN,max_x=INT64_MAX;\n\
-    \    std::int64_t min_y=INT64_MIN,max_y=INT64_MAX;\n};\nstruct WeightedManhattanMedianResult\
-    \ {\n    ManhattanMedianBox minimizers;\n    std::optional<std::uint64_t> cost;\n\
-    };\n\n// All sides are inclusive. If the cost cannot fit in uint64_t, the box\n\
-    // is still exact and cost is nullopt.\ninline WeightedManhattanMedianResult weighted_manhattan_median(\n\
-    \        std::span<const WeightedManhattanPoint> points,ManhattanMedianBox bounds={})\
-    \ {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n    constexpr auto\
-    \ max=std::numeric_limits<U>::max();\n    if(bounds.min_x>bounds.max_x||bounds.min_y>bounds.max_y)\n\
-    \        throw std::invalid_argument(\"empty Manhattan median box\");\n    U total=0;\n\
-    \    for(auto p:points){\n        if(p.weight>max-total)throw std::overflow_error(\"\
-    Manhattan median total weight\");\n        total+=p.weight;\n    }\n    if(!total)return\
-    \ {bounds,U{0}};\n    std::vector<std::pair<I,U>> coords;\n    coords.reserve(points.size());\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/WeightedManhattanMedian.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/WeightedManhattanMedian.hpp
+  bundledCode: "#line 2 \"daily/geometry/WeightedManhattanMedian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/WeightedManhattanMedian.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily::planar {\n\nstruct WeightedManhattanPoint {\n    std::int64_t\
+    \ x,y;\n    std::uint64_t weight;\n};\nstruct ManhattanMedianBox {\n    std::int64_t\
+    \ min_x=INT64_MIN,max_x=INT64_MAX;\n    std::int64_t min_y=INT64_MIN,max_y=INT64_MAX;\n\
+    };\nstruct WeightedManhattanMedianResult {\n    ManhattanMedianBox minimizers;\n\
+    \    std::optional<std::uint64_t> cost;\n};\n\n// All sides are inclusive. If\
+    \ the cost cannot fit in uint64_t, the box\n// is still exact and cost is nullopt.\n\
+    inline WeightedManhattanMedianResult weighted_manhattan_median(\n        std::span<const\
+    \ WeightedManhattanPoint> points,ManhattanMedianBox bounds={}) {\n    using I=std::int64_t;\n\
+    \    using U=std::uint64_t;\n    constexpr auto max=std::numeric_limits<U>::max();\n\
+    \    if(bounds.min_x>bounds.max_x||bounds.min_y>bounds.max_y)\n        throw std::invalid_argument(\"\
+    empty Manhattan median box\");\n    U total=0;\n    for(auto p:points){\n    \
+    \    if(p.weight>max-total)throw std::overflow_error(\"Manhattan median total\
+    \ weight\");\n        total+=p.weight;\n    }\n    if(!total)return {bounds,U{0}};\n\
+    \    std::vector<std::pair<I,U>> coords;\n    coords.reserve(points.size());\n\
     \    auto axis=[&](bool y,I low,I high){\n        coords.clear();\n        for(auto\
     \ p:points)if(p.weight)coords.emplace_back(y?p.y:p.x,p.weight);\n        std::sort(coords.begin(),coords.end());\n\
     \        // The two central ranks of the expanded weighted list.\n        U a=(total-1)/2,b=total/2;\n\
@@ -40,11 +43,13 @@ data:
     \ p:points)if(p.weight){\n        for(U d:{dist(p.x,lx),dist(p.y,ly)}){\n    \
     \        if(d>(max-cost)/p.weight)return out;\n            cost+=d*p.weight;\n\
     \        }\n    }\n    out.cost=cost;\n    return out;\n}\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily::planar {\n\nstruct WeightedManhattanPoint\
-    \ {\n    std::int64_t x,y;\n    std::uint64_t weight;\n};\nstruct ManhattanMedianBox\
-    \ {\n    std::int64_t min_x=INT64_MIN,max_x=INT64_MAX;\n    std::int64_t min_y=INT64_MIN,max_y=INT64_MAX;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/WeightedManhattanMedian.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/WeightedManhattanMedian.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily::planar {\n\nstruct WeightedManhattanPoint {\n    std::int64_t\
+    \ x,y;\n    std::uint64_t weight;\n};\nstruct ManhattanMedianBox {\n    std::int64_t\
+    \ min_x=INT64_MIN,max_x=INT64_MAX;\n    std::int64_t min_y=INT64_MIN,max_y=INT64_MAX;\n\
     };\nstruct WeightedManhattanMedianResult {\n    ManhattanMedianBox minimizers;\n\
     \    std::optional<std::uint64_t> cost;\n};\n\n// All sides are inclusive. If\
     \ the cost cannot fit in uint64_t, the box\n// is still exact and cost is nullopt.\n\
@@ -74,7 +79,7 @@ data:
   path: daily/geometry/WeightedManhattanMedian.hpp
   requiredBy:
   - tests/daily_weighted_manhattan_median.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/WeightedManhattanMedian.hpp
@@ -100,7 +105,7 @@ title: "\u91CD\u307F\u4ED8\u304D\u30DE\u30F3\u30CF\u30C3\u30BF\u30F3\u8DDD\u96E2
 
 ## 計算量
 
-点数を $N$ とすると、時間 $O(N\log(N+1))$、追加領域 $O(N)$。
+点数を $N$ とすると、時間 $O(N\log N)$、追加領域 $O(N)$。
 座標ごとに目的関数を分離し、重み付き中央値の両端を許容範囲に収める。
 
 ## 適用例

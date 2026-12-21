@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/SteinerIndex.hpp
     title: "\u6839\u3068\u7AEF\u70B9\u96C6\u5408\u3092\u9078\u3079\u308B\u6709\u5411\
       \u30B7\u30E5\u30BF\u30A4\u30CA\u30FC\u6728"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/SteinerIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/SteinerIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SteinerIndex.hpp.html\n\
     #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
@@ -216,7 +216,7 @@ data:
   isVerificationFile: false
   path: tests/steiner_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:05:10+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/steiner_index.cpp

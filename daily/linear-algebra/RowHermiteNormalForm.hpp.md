@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\n#include\
-    \ <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm {\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/RowHermiteNormalForm.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RowHermiteNormalForm.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/RowHermiteNormalForm.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RowHermiteNormalForm.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm {\n\
     \    std::vector<std::vector<Int>> form;\n    std::vector<std::size_t> pivot_columns;\n\
     \    std::optional<std::vector<std::vector<Int>>> left;\n};\n\n// Nonzero rows\
     \ are at the top, with positive pivots and reduced entries above them.\ntemplate<class\
@@ -40,9 +42,11 @@ data:
     \            if (h[i][c]%h[rank][c]<0) --q;\n            if (q!=0) subtract(i,rank,c,q);\n\
     \        }\n        out.pivot_columns.push_back(c);\n        ++rank;\n    }\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm\
-    \ {\n    std::vector<std::vector<Int>> form;\n    std::vector<std::size_t> pivot_columns;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/RowHermiteNormalForm.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/RowHermiteNormalForm.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class Int>\nstruct RowHermiteNormalForm {\n\
+    \    std::vector<std::vector<Int>> form;\n    std::vector<std::size_t> pivot_columns;\n\
     \    std::optional<std::vector<std::vector<Int>>> left;\n};\n\n// Nonzero rows\
     \ are at the top, with positive pivots and reduced entries above them.\ntemplate<class\
     \ Int>\nRowHermiteNormalForm<Int> row_hermite_normal_form(\n        std::vector<std::vector<Int>>\
@@ -73,7 +77,7 @@ data:
   path: daily/linear-algebra/RowHermiteNormalForm.hpp
   requiredBy:
   - tests/daily_quadrature_hermite_obstacles.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/RowHermiteNormalForm.hpp

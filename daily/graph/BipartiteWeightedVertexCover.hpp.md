@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
@@ -9,15 +9,18 @@ data:
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
     title: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteWeightedVertexCover.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -72,9 +75,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/BipartiteWeightedVertexCover.hpp\"\n#include <span>\n#line 7 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/BipartiteWeightedVertexCover.hpp\"\n#include <span>\n#line 8 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
+    \n#include <utility>\n#line 10 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct BipartiteWeightedVertexCover {\n    long\
     \ long cover_cost, independent_weight;\n    std::vector<int> left_cover,right_cover,left_independent,right_independent;\n\
     \    std::vector<long long> edge_packing;\n};\n\ninline BipartiteWeightedVertexCover\
@@ -99,10 +102,12 @@ data:
     \    ans.edge_packing.reserve(edges.size());\n    for(Id i=0;i<edges.size();++i)\
     \ ans.edge_packing.push_back(flow.edge(offset+i).flow);\n    return ans;\n}\n\n\
     }  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct BipartiteWeightedVertexCover {\n    long long\
-    \ cover_cost, independent_weight;\n    std::vector<int> left_cover,right_cover,left_independent,right_independent;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteWeightedVertexCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html\n\
+    #include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteWeightedVertexCover {\n    long long cover_cost, independent_weight;\n\
+    \    std::vector<int> left_cover,right_cover,left_independent,right_independent;\n\
     \    std::vector<long long> edge_packing;\n};\n\ninline BipartiteWeightedVertexCover\
     \ minimum_weight_bipartite_vertex_cover(\n    std::span<const long long> left,std::span<const\
     \ long long> right,\n    std::span<const std::pair<int,int>> edges) {\n    using\
@@ -131,8 +136,8 @@ data:
   path: daily/graph/BipartiteWeightedVertexCover.hpp
   requiredBy:
   - tests/daily_bipartite_tools.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 documentation_of: daily/graph/BipartiteWeightedVertexCover.hpp
@@ -159,7 +164,7 @@ title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F
 
 ## 計算量
 
-時間 $O(N^2(N+M+1))$、領域 $O(N+M+1)$。
+時間 $O(N^2(N+M))$、領域 $O(N+M)$。
 $N$ は左右の頂点数の和に 2 を足した値、$M$ は入力辺数です。辺がない場合も頂点重みを検査し、時間・領域は $O(N)$。 C++20、AVX2 不要です。
 
 頂点重みを容量として最小カットに帰着する。被覆の補集合が最大重み独立集合になる。

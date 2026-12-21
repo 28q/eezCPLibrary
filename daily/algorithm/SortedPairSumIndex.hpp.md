@@ -14,10 +14,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/SortedPairSumIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/SortedPairSumIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SortedPairSumIndex.hpp
+  bundledCode: "#line 2 \"daily/algorithm/SortedPairSumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SortedPairSumIndex.hpp.html\n\
+    #line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
     constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
     \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
@@ -73,11 +74,12 @@ data:
     \       if (k<static_cast<Count>(block))\n                return Pair{*x,i,lo[static_cast<decltype(hi-lo)>(k)].second};\n\
     \            k-=block;\n        }\n        return std::nullopt;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"detail/SignedPrefixSum.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass SortedPairSumIndex {\npublic:\n    using Value=std::int64_t;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/SortedPairSumIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/SortedPairSumIndex.hpp.html\n\
+    #include \"detail/SignedPrefixSum.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SortedPairSumIndex {\npublic:\n    using Value=std::int64_t;\n\
     \    using Count=std::uint64_t;\n    struct Pair { Value sum; std::size_t first,second;\
     \ bool operator==(const Pair&) const=default; };\nprivate:\n    std::vector<Value>\
     \ original_,a_;\n    std::vector<std::pair<Value,std::size_t>> b_;\n    Count\
@@ -120,7 +122,7 @@ data:
   path: daily/algorithm/SortedPairSumIndex.hpp
   requiredBy:
   - tests/daily_pair_ranks_and_dynamic_gcd.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/SortedPairSumIndex.hpp

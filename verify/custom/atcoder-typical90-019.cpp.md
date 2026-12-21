@@ -14,17 +14,17 @@ data:
     - https://atcoder.jp/contests/typical90/tasks/typical90_s
   bundledCode: "#line 1 \"verify/custom/atcoder-typical90-019.cpp\"\n// Local sample\
     \ verifier for https://atcoder.jp/contests/typical90/tasks/typical90_s\n#line\
-    \ 2 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n#include <cstddef>\n#include\
-    \ <functional>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\ntemplate<class\
-    \ T>\nstruct WeightedNoncrossingMatching {\n    T cost;\n    std::vector<std::pair<std::size_t,std::size_t>>\
-    \ pairs;\n};\n\n// Weight returns std::optional<T> for each pair i<j; nullopt\
-    \ forbids that pair.\ntemplate<class T,class Weight,class Better=std::less<T>>\n\
-    std::optional<WeightedNoncrossingMatching<T>> weighted_noncrossing_matching(\n\
-    \    std::size_t n,Weight weight,bool perfect,const T& zero=T{0},Better better={})\
-    \ {\n    using I=std::size_t;\n    if(n==std::numeric_limits<I>::max()) throw\
-    \ std::length_error(\"matching interval too long\");\n    if(perfect && n%2) return\
-    \ std::nullopt;\n    std::vector<std::vector<std::optional<T>>> cost(n,std::vector<std::optional<T>>(n));\n\
+    \ 2 \"daily/dp/WeightedNoncrossingMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/WeightedNoncrossingMatching.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\ntemplate<class T>\nstruct WeightedNoncrossingMatching {\n    T cost;\n  \
+    \  std::vector<std::pair<std::size_t,std::size_t>> pairs;\n};\n\n// Weight returns\
+    \ std::optional<T> for each pair i<j; nullopt forbids that pair.\ntemplate<class\
+    \ T,class Weight,class Better=std::less<T>>\nstd::optional<WeightedNoncrossingMatching<T>>\
+    \ weighted_noncrossing_matching(\n    std::size_t n,Weight weight,bool perfect,const\
+    \ T& zero=T{0},Better better={}) {\n    using I=std::size_t;\n    if(n==std::numeric_limits<I>::max())\
+    \ throw std::length_error(\"matching interval too long\");\n    if(perfect &&\
+    \ n%2) return std::nullopt;\n    std::vector<std::vector<std::optional<T>>> cost(n,std::vector<std::optional<T>>(n));\n\
     \    for(I i=0;i<n;++i) for(I j=i+1;j<n;++j) cost[i][j]=weight(i,j);\n    std::vector<std::vector<std::optional<T>>>\
     \ dp(n+1,std::vector<std::optional<T>>(n+1));\n    std::vector<std::vector<I>>\
     \ pick(n+1,std::vector<I>(n+1,n));\n    for(I i=0;i<=n;++i) dp[i][i]=zero;\n \
@@ -61,7 +61,7 @@ data:
   isVerificationFile: false
   path: verify/custom/atcoder-typical90-019.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/atcoder-typical90-019.cpp

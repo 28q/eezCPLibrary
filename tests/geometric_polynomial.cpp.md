@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/GeometricPolynomial.hpp
     title: "\u7B49\u6BD4\u6570\u5217\u4E0A\u306E\u591A\u70B9\u8A55\u4FA1\u3068\u591A\
       \u9805\u5F0F\u88DC\u9593"
@@ -15,40 +15,40 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/fps/GeometricPolynomial.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\nnamespace geometric_polynomial_detail {\nusing Size =\
-    \ std::size_t;\n\ntemplate<class T, class Inverse>\nT unit(const T& x, Inverse&\
-    \ inverse) {\n    const auto r = inverse(x);\n    if (!r) throw std::invalid_argument(\"\
-    geometric polynomial needs an invertible coefficient\");\n    return *r;\n}\n\n\
-    inline Size sum_minus_one(Size a, Size b) {\n    if (a > std::numeric_limits<Size>::max()\
-    \ - (b - 1))\n        throw std::length_error(\"geometric polynomial convolution\
-    \ is too large\");\n    return a + (b - 1);\n}\n\ntemplate<class T, class Convolve>\n\
-    std::vector<T> checked_convolution(std::span<const T> a, std::span<const T> b,\n\
-    \                                   Convolve& convolve) {\n    const Size size\
-    \ = sum_minus_one(a.size(), b.size());\n    std::vector<T> result = convolve(a,\
-    \ b);\n    if (result.size() != size) throw std::invalid_argument(\"wrong geometric\
-    \ convolution length\");\n    return result;\n}\n\ntemplate<class T>\nT horner(std::span<const\
-    \ T> f, const T& x, T zero) {\n    for (Size i = f.size(); i-- > 0;) zero = zero\
-    \ * x + f[i];\n    return zero;\n}\n\n// T(i+j) - T(i) - T(j) = ij, with T(i)=i(i-1)/2.\n\
-    template<class T, class Convolve>\nstd::vector<T> chirp(std::span<const T> f,\
-    \ const T& a, const T& r, const T& inv_r,\n                     Size count, const\
-    \ T& zero, const T& one, Convolve& convolve) {\n    const Size n = f.size();\n\
-    \    const Size len = sum_minus_one(n, count);\n    (void)sum_minus_one(n, len);\n\
-    \    std::vector<T> x(n, zero), y(len, zero);\n    T p = one, step = a;\n    for\
-    \ (Size i = 0; i < n; ++i) {\n        x[n - 1 - i] = f[i] * p;\n        p = p\
-    \ * step;\n        step = step * inv_r;\n    }\n    p = step = one;\n    for (Size\
-    \ i = 0; i < len; ++i) {\n        y[i] = p;\n        p = p * step;\n        step\
-    \ = step * r;\n    }\n    const auto c = checked_convolution<T>(x, y, convolve);\n\
-    \    std::vector<T> out(count, zero);\n    p = step = one;\n    for (Size j =\
-    \ 0; j < count; ++j) {\n        out[j] = c[n - 1 + j] * p;\n        p = p * step;\n\
-    \        step = step * inv_r;\n    }\n    return out;\n}\n} // namespace geometric_polynomial_detail\n\
-    \ntemplate<class T, class Convolve, class Inverse>\nstd::vector<T> geometric_evaluate(std::span<const\
-    \ T> f, const T& a, const T& r,\n                                  std::size_t\
-    \ count, const T& zero, const T& one,\n                                  Convolve\
-    \ convolve, Inverse inverse) {\n    using namespace geometric_polynomial_detail;\n\
-    \    if (!count) return {};\n    if (f.empty()) return std::vector<T>(count, zero);\n\
+  bundledCode: "#line 2 \"daily/fps/GeometricPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/GeometricPolynomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nnamespace geometric_polynomial_detail\
+    \ {\nusing Size = std::size_t;\n\ntemplate<class T, class Inverse>\nT unit(const\
+    \ T& x, Inverse& inverse) {\n    const auto r = inverse(x);\n    if (!r) throw\
+    \ std::invalid_argument(\"geometric polynomial needs an invertible coefficient\"\
+    );\n    return *r;\n}\n\ninline Size sum_minus_one(Size a, Size b) {\n    if (a\
+    \ > std::numeric_limits<Size>::max() - (b - 1))\n        throw std::length_error(\"\
+    geometric polynomial convolution is too large\");\n    return a + (b - 1);\n}\n\
+    \ntemplate<class T, class Convolve>\nstd::vector<T> checked_convolution(std::span<const\
+    \ T> a, std::span<const T> b,\n                                   Convolve& convolve)\
+    \ {\n    const Size size = sum_minus_one(a.size(), b.size());\n    std::vector<T>\
+    \ result = convolve(a, b);\n    if (result.size() != size) throw std::invalid_argument(\"\
+    wrong geometric convolution length\");\n    return result;\n}\n\ntemplate<class\
+    \ T>\nT horner(std::span<const T> f, const T& x, T zero) {\n    for (Size i =\
+    \ f.size(); i-- > 0;) zero = zero * x + f[i];\n    return zero;\n}\n\n// T(i+j)\
+    \ - T(i) - T(j) = ij, with T(i)=i(i-1)/2.\ntemplate<class T, class Convolve>\n\
+    std::vector<T> chirp(std::span<const T> f, const T& a, const T& r, const T& inv_r,\n\
+    \                     Size count, const T& zero, const T& one, Convolve& convolve)\
+    \ {\n    const Size n = f.size();\n    const Size len = sum_minus_one(n, count);\n\
+    \    (void)sum_minus_one(n, len);\n    std::vector<T> x(n, zero), y(len, zero);\n\
+    \    T p = one, step = a;\n    for (Size i = 0; i < n; ++i) {\n        x[n - 1\
+    \ - i] = f[i] * p;\n        p = p * step;\n        step = step * inv_r;\n    }\n\
+    \    p = step = one;\n    for (Size i = 0; i < len; ++i) {\n        y[i] = p;\n\
+    \        p = p * step;\n        step = step * r;\n    }\n    const auto c = checked_convolution<T>(x,\
+    \ y, convolve);\n    std::vector<T> out(count, zero);\n    p = step = one;\n \
+    \   for (Size j = 0; j < count; ++j) {\n        out[j] = c[n - 1 + j] * p;\n \
+    \       p = p * step;\n        step = step * inv_r;\n    }\n    return out;\n\
+    }\n} // namespace geometric_polynomial_detail\n\ntemplate<class T, class Convolve,\
+    \ class Inverse>\nstd::vector<T> geometric_evaluate(std::span<const T> f, const\
+    \ T& a, const T& r,\n                                  std::size_t count, const\
+    \ T& zero, const T& one,\n                                  Convolve convolve,\
+    \ Inverse inverse) {\n    using namespace geometric_polynomial_detail;\n    if\
+    \ (!count) return {};\n    if (f.empty()) return std::vector<T>(count, zero);\n\
     \    if (f.size() == 1 || a == zero) return std::vector<T>(count, f[0]);\n   \
     \ if (r == one || count == 1) return std::vector<T>(count, horner(f, a, zero));\n\
     \    if (r == zero) {\n        std::vector<T> result(count, f[0]);\n        result[0]\
@@ -82,7 +82,7 @@ data:
     \ s.end());\n    const auto c = checked_convolution<T>(poly, s, convolve);\n \
     \   p = one;\n    for (Size k = 0; k < n; ++k) {\n        w[k] = c[n - 1 + k]\
     \ * p;\n        p = p * inv_a;\n    }\n    return w;\n}\n} // namespace eez::daily\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
     #line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\
     \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -262,7 +262,7 @@ data:
   isVerificationFile: false
   path: tests/geometric_polynomial.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:56:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/geometric_polynomial.cpp

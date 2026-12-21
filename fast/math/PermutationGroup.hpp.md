@@ -6,16 +6,17 @@ data:
     path: tests/permutation_group.cpp
     title: tests/permutation_group.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
     title: verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/math/PermutationGroup.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/math/PermutationGroup.hpp
+  bundledCode: "#line 2 \"fast/math/PermutationGroup.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html\n\
     #include <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Deterministic stabilizer chain for permutations on [0,n).\n// Composition\
@@ -139,7 +140,8 @@ data:
     \ 0 && d-- == 0) {\n                m = product(m,row.rep[y]);\n             \
     \   break;\n            }\n        }\n        return m;\n    }\n};\n} // namespace\
     \ eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/PermutationGroup.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/math/PermutationGroup.hpp.html\n#include\
     \ <algorithm>\n#include <cstdint>\n#include <numeric>\n#include <optional>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
     \n// Deterministic stabilizer chain for permutations on [0,n).\n// Composition\
@@ -268,8 +270,8 @@ data:
   path: fast/math/PermutationGroup.hpp
   requiredBy:
   - tests/permutation_group.cpp
-  timestamp: '2026-12-16 01:37:04+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-permutation-group-order.test.cpp
 documentation_of: fast/math/PermutationGroup.hpp

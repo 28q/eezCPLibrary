@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -20,12 +20,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreePathCoverageIndex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#line 6 \"daily/tree/VirtualForest.hpp\"\n#include <tuple>\n\
-    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreePathCoverageIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathCoverageIndex.hpp
+  bundledCode: "#line 2 \"daily/tree/TreePathCoverageIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathCoverageIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <memory>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"daily/tree/VirtualForest.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/VirtualForest.hpp.html\n#line\
+    \ 7 \"daily/tree/VirtualForest.hpp\"\n#include <tuple>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
     \n#include <array>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace\
     \ eez::daily {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment\
     \ { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
@@ -89,7 +93,7 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 10 \"daily/tree/VirtualForest.hpp\"\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 11 \"daily/tree/VirtualForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct VirtualForest {\n    std::vector<int> vertices,parent,terminal_index,order;\n\
     \n    template<class Emit>\n    void for_each_edge(Emit emit) const {\n      \
     \  for(int child:order)\n            if(const int p=parent[child];p>=0)\n    \
@@ -141,7 +145,7 @@ data:
     \    return make_virtual_forest(hld.size(),terminals,anchors,[](int){return 0;},\n\
     \        [&](int v){return hld.position(v);},[&](int v){return hld.subtree(v).second;},\n\
     \        [&](int u,int v){return hld.lca(u,v);});\n}\n\n} // namespace eez::daily\n\
-    #line 13 \"daily/tree/TreePathCoverageIndex.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 14 \"daily/tree/TreePathCoverageIndex.hpp\"\n\nnamespace eez::daily {\n\n\
     class TreePathCoverageIndex {\n    using S=std::size_t;\n    using Wide=__int128_t;\n\
     \    using Label=std::int64_t;\n    struct Node {S left=0,right=0; int count=0;};\n\
     \    struct Hist {\n        std::vector<Label> labels;\n        std::vector<Node>\
@@ -223,16 +227,18 @@ data:
     \         else if(mode_==Mode::vertex && delta[x]+turn[x]>=Wide(threshold))add(v,tree_.parent(v));\n\
     \        }\n        return Coverage(hist_,std::move(terms));\n    }\n};\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <memory>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n#include \"VirtualForest.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass TreePathCoverageIndex {\n    using S=std::size_t;\n\
-    \    using Wide=__int128_t;\n    using Label=std::int64_t;\n    struct Node {S\
-    \ left=0,right=0; int count=0;};\n    struct Hist {\n        std::vector<Label>\
-    \ labels;\n        std::vector<Node> nodes{Node{}};\n        S insert(S root,S\
-    \ l,S r,S pos){\n            const S id=nodes.size();\n            const Node\
-    \ old=nodes[root];\n            nodes.push_back(old);++nodes[id].count;\n    \
-    \        if(r-l>1){\n                const S m=l+(r-l)/2;\n                if(pos<m)nodes[id].left=insert(old.left,l,m,pos);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathCoverageIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreePathCoverageIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <memory>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#include \"VirtualForest.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass TreePathCoverageIndex {\n    using S=std::size_t;\n  \
+    \  using Wide=__int128_t;\n    using Label=std::int64_t;\n    struct Node {S left=0,right=0;\
+    \ int count=0;};\n    struct Hist {\n        std::vector<Label> labels;\n    \
+    \    std::vector<Node> nodes{Node{}};\n        S insert(S root,S l,S r,S pos){\n\
+    \            const S id=nodes.size();\n            const Node old=nodes[root];\n\
+    \            nodes.push_back(old);++nodes[id].count;\n            if(r-l>1){\n\
+    \                const S m=l+(r-l)/2;\n                if(pos<m)nodes[id].left=insert(old.left,l,m,pos);\n\
     \                else nodes[id].right=insert(old.right,m,r,pos);\n           \
     \ }\n            return id;\n        }\n    };\n    struct Term {S id; int sign;};\n\
     public:\n    enum class Mode { vertex, edge };\n    struct Path {int u,v;std::uint64_t\
@@ -316,7 +322,7 @@ data:
   requiredBy:
   - verify/custom/tree_path_coverage_index.cpp
   - tests/tree_path_coverage_index.cpp
-  timestamp: '2026-12-16 22:32:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreePathCoverageIndex.hpp

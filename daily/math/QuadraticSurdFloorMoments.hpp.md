@@ -23,16 +23,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// Exact non-modular\
-    \ floor moments over Q(sqrt(D)) with caller-chosen integer storage.\n\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass QuadraticSurdFloorMoments\
-    \ {\npublic:\n    struct Surd { Int a,b,c; };\n    struct Result { Int sum,index_weighted,binomial,squares;\
-    \ };\n\n    explicit QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)),\
-    \ root_(0) {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic\
-    \ radicand\");\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n\
-    \    }\n\n    [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/QuadraticSurdFloorMoments.hpp
+  bundledCode: "#line 2 \"daily/math/QuadraticSurdFloorMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html\n\
+    // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer\
+    \ storage.\n\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Int>\nclass QuadraticSurdFloorMoments {\npublic:\n    struct Surd { Int a,b,c;\
+    \ };\n    struct Result { Int sum,index_weighted,binomial,squares; };\n\n    explicit\
+    \ QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)), root_(0)\
+    \ {\n        if (d_<0) throw std::invalid_argument(\"negative quadratic radicand\"\
+    );\n        root_=isqrt(d_);\n        rational_=root_*root_==d_;\n    }\n\n  \
+    \  [[nodiscard]] Int floor(const Surd& x) const { return floor_normal(input(x));\
     \ }\n\n    [[nodiscard]] Result moments(std::uint64_t n,const Surd& alpha,const\
     \ Surd& beta) const {\n        const Surd a=input(alpha), b=input(beta);\n   \
     \     const Three t=recurse(n,a,b);\n        return {t.sum,t.weighted,t.binomial,2*t.binomial+t.sum};\n\
@@ -76,9 +79,11 @@ data:
     \        return {\n            y.sum+A*n2+B*nn,\n            y.weighted+A*(2*n3+n2)+B*n2,\n\
     \            y.binomial+A*y.weighted+B*y.sum+A*A*n3+(choose2(A)+A*B)*n2+nn*choose2(B)\n\
     \        };\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen\
-    \ integer storage.\n\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/QuadraticSurdFloorMoments.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/QuadraticSurdFloorMoments.hpp.html\n\
+    // Exact non-modular floor moments over Q(sqrt(D)) with caller-chosen integer\
+    \ storage.\n\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ Int>\nclass QuadraticSurdFloorMoments {\npublic:\n    struct Surd { Int a,b,c;\
     \ };\n    struct Result { Int sum,index_weighted,binomial,squares; };\n\n    explicit\
     \ QuadraticSurdFloorMoments(Int radicand) : d_(std::move(radicand)), root_(0)\
@@ -137,7 +142,7 @@ data:
   - verify/custom/convex_surd_lattice_index.cpp
   - tests/quadratic_surd_floor_moments.cpp
   - tests/convex_surd_lattice_index.cpp
-  timestamp: '2026-12-16 04:03:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/QuadraticSurdFloorMoments.hpp

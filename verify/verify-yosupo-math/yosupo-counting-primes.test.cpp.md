@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFloorTable.hpp
     title: "\u5546\u5217\u306B\u304A\u3051\u308B\u7D20\u6570\u306E\u91CD\u307F\u4ED8\
       \u304D\u7D2F\u7A4D\u548C"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/counting_primes
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/counting_primes
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-counting-primes.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/counting_primes\"\n#line 2\
-    \ \"daily/math/PrimeFloorTable.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"daily/math/PrimeFloorTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nclass PrimeFloorTable {\n    using U = std::uint64_t;\n\
@@ -69,8 +69,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:56:32+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
 layout: document

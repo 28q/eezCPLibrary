@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MinimumCapitalSchedule.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct CapitalTransaction { std::uint64_t payment, cashback;\
-    \ };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n    std::vector<std::size_t>\
-    \ order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n    std::span<const\
-    \ CapitalTransaction> transactions) {\n    using U = std::uint64_t;\n    U payments=0;\n\
-    \    for (auto t:transactions) {\n        if (t.payment>std::numeric_limits<U>::max()-payments)\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MinimumCapitalSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MinimumCapitalSchedule.hpp
+  bundledCode: "#line 2 \"daily/optimization/MinimumCapitalSchedule.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MinimumCapitalSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct CapitalTransaction { std::uint64_t payment,\
+    \ cashback; };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n  \
+    \  std::vector<std::size_t> order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n\
+    \    std::span<const CapitalTransaction> transactions) {\n    using U = std::uint64_t;\n\
+    \    U payments=0;\n    for (auto t:transactions) {\n        if (t.payment>std::numeric_limits<U>::max()-payments)\n\
     \            throw std::overflow_error(\"transaction payment sum\");\n       \
     \ payments+=t.payment;\n    }\n    MinimumCapitalResult result{0,std::vector<std::size_t>(transactions.size())};\n\
     \    std::iota(result.order.begin(),result.order.end(),std::size_t{0});\n    std::sort(result.order.begin(),result.order.end(),[&](auto\
@@ -29,11 +31,13 @@ data:
     \ gain?x<y:x>y;\n    });\n    for (auto i=result.order.size();i--;) {\n      \
     \  const auto t=transactions[result.order[i]];\n        result.capital=t.payment+(result.capital>t.cashback?result.capital-t.cashback:0);\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct CapitalTransaction { std::uint64_t\
-    \ payment, cashback; };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n\
-    \    std::vector<std::size_t> order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MinimumCapitalSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MinimumCapitalSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct CapitalTransaction { std::uint64_t payment,\
+    \ cashback; };\nstruct MinimumCapitalResult {\n    std::uint64_t capital;\n  \
+    \  std::vector<std::size_t> order;\n};\n\ninline MinimumCapitalResult minimum_capital_schedule(\n\
     \    std::span<const CapitalTransaction> transactions) {\n    using U = std::uint64_t;\n\
     \    U payments=0;\n    for (auto t:transactions) {\n        if (t.payment>std::numeric_limits<U>::max()-payments)\n\
     \            throw std::overflow_error(\"transaction payment sum\");\n       \
@@ -51,7 +55,7 @@ data:
   path: daily/optimization/MinimumCapitalSchedule.hpp
   requiredBy:
   - tests/daily_geometric_and_sequence_optimization.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MinimumCapitalSchedule.hpp

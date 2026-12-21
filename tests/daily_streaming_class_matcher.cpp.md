@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/StreamingClassMatcher.hpp\"\n#include <algorithm>\n\
-    #include <bitset>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass StreamingClassMatcher {\n    using Word=std::uint64_t;\n\
-    \    std::size_t size_,limit_,words_;\n    Word last_=0;\n    std::vector<Word>\
-    \ masks_,states_;\n\npublic:\n    using Class=std::bitset<256>;\n\n    explicit\
-    \ StreamingClassMatcher(std::span<const Class> pattern,std::size_t limit=0)\n\
-    \        : size_(pattern.size()),limit_(std::min(limit,size_)),words_(size_/64+(size_%64!=0))\
+  bundledCode: "#line 2 \"daily/string/StreamingClassMatcher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StreamingClassMatcher.hpp.html\n\
+    #include <algorithm>\n#include <bitset>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass StreamingClassMatcher {\n\
+    \    using Word=std::uint64_t;\n    std::size_t size_,limit_,words_;\n    Word\
+    \ last_=0;\n    std::vector<Word> masks_,states_;\n\npublic:\n    using Class=std::bitset<256>;\n\
+    \n    explicit StreamingClassMatcher(std::span<const Class> pattern,std::size_t\
+    \ limit=0)\n        : size_(pattern.size()),limit_(std::min(limit,size_)),words_(size_/64+(size_%64!=0))\
     \ {\n        if (!size_) return;\n        if (words_>masks_.max_size()/256 ||\
     \ limit_>=states_.max_size()/words_)\n            throw std::length_error(\"streaming\
     \ class matcher too large\");\n        last_=Word{1}<<((size_-1)%64);\n      \
@@ -100,7 +100,7 @@ data:
   isVerificationFile: false
   path: tests/daily_streaming_class_matcher.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_streaming_class_matcher.cpp

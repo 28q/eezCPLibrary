@@ -10,27 +10,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/TriangleMeshTopology.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct TriangleMeshTopology {\n    static constexpr\
-    \ std::size_t none=std::numeric_limits<std::size_t>::max();\n    struct Edge {std::size_t\
-    \ first,second,face0,face1;};\n    std::vector<Edge> edges;\n    std::vector<std::array<std::size_t,3>>\
-    \ face_neighbors;\n    std::vector<std::vector<std::size_t>> boundary_loops;\n\
-    };\n\n// Connectivity of a consistently oriented triangular 2-manifold (coordinates\
-    \ not used).\ninline TriangleMeshTopology triangle_mesh_topology(\n    std::size_t\
-    \ vertices,std::span<const std::array<std::size_t,3>> faces) {\n    using Id=std::size_t;\n\
-    \    constexpr Id none=TriangleMeshTopology::none;\n    if(faces.size()>none/3)throw\
-    \ std::length_error(\"triangle mesh too large\");\n    const Id corners=3*faces.size();\n\
-    \    struct Side{Id u,v,f,k;};\n    std::vector<Side> sides;\n    sides.reserve(corners);\n\
-    \    std::vector<std::array<Id,3>> sorted_faces;\n    sorted_faces.reserve(faces.size());\n\
-    \    for(Id i=0;i<faces.size();++i){\n        auto p=faces[i];\n        std::sort(p.begin(),p.end());\n\
-    \        if(p[2]>=vertices||p[0]==p[1]||p[1]==p[2])throw std::invalid_argument(\"\
-    invalid triangle\");\n        sorted_faces.push_back(p);\n        for(Id k=0;k<3;++k){\n\
-    \            const auto u=faces[i][k],v=faces[i][(k+1)%3];\n            sides.push_back({std::min(u,v),std::max(u,v),i,k});\n\
-    \        }\n    }\n    std::sort(sorted_faces.begin(),sorted_faces.end());\n \
-    \   if(std::adjacent_find(sorted_faces.begin(),sorted_faces.end())!=sorted_faces.end())\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/TriangleMeshTopology.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/TriangleMeshTopology.hpp
+  bundledCode: "#line 2 \"daily/geometry/TriangleMeshTopology.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/TriangleMeshTopology.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct TriangleMeshTopology {\n\
+    \    static constexpr std::size_t none=std::numeric_limits<std::size_t>::max();\n\
+    \    struct Edge {std::size_t first,second,face0,face1;};\n    std::vector<Edge>\
+    \ edges;\n    std::vector<std::array<std::size_t,3>> face_neighbors;\n    std::vector<std::vector<std::size_t>>\
+    \ boundary_loops;\n};\n\n// Connectivity of a consistently oriented triangular\
+    \ 2-manifold (coordinates not used).\ninline TriangleMeshTopology triangle_mesh_topology(\n\
+    \    std::size_t vertices,std::span<const std::array<std::size_t,3>> faces) {\n\
+    \    using Id=std::size_t;\n    constexpr Id none=TriangleMeshTopology::none;\n\
+    \    if(faces.size()>none/3)throw std::length_error(\"triangle mesh too large\"\
+    );\n    const Id corners=3*faces.size();\n    struct Side{Id u,v,f,k;};\n    std::vector<Side>\
+    \ sides;\n    sides.reserve(corners);\n    std::vector<std::array<Id,3>> sorted_faces;\n\
+    \    sorted_faces.reserve(faces.size());\n    for(Id i=0;i<faces.size();++i){\n\
+    \        auto p=faces[i];\n        std::sort(p.begin(),p.end());\n        if(p[2]>=vertices||p[0]==p[1]||p[1]==p[2])throw\
+    \ std::invalid_argument(\"invalid triangle\");\n        sorted_faces.push_back(p);\n\
+    \        for(Id k=0;k<3;++k){\n            const auto u=faces[i][k],v=faces[i][(k+1)%3];\n\
+    \            sides.push_back({std::min(u,v),std::max(u,v),i,k});\n        }\n\
+    \    }\n    std::sort(sorted_faces.begin(),sorted_faces.end());\n    if(std::adjacent_find(sorted_faces.begin(),sorted_faces.end())!=sorted_faces.end())\n\
     \        throw std::invalid_argument(\"duplicate triangle\");\n    std::sort(sides.begin(),sides.end(),[](auto\
     \ a,auto b){\n        return std::tie(a.u,a.v,a.f,a.k)<std::tie(b.u,b.v,b.f,b.k);\n\
     \    });\n    std::vector<Id> parent(corners),rank(corners);\n    std::iota(parent.begin(),parent.end(),Id(0));\n\
@@ -59,10 +61,12 @@ data:
     open mesh boundary\");\n            ring.push_back(j);\n            next[j]=none;\n\
     \            j=k;\n        }while(j!=i);\n    }\n    return out;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TriangleMeshTopology\
-    \ {\n    static constexpr std::size_t none=std::numeric_limits<std::size_t>::max();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/TriangleMeshTopology.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/TriangleMeshTopology.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct TriangleMeshTopology {\n\
+    \    static constexpr std::size_t none=std::numeric_limits<std::size_t>::max();\n\
     \    struct Edge {std::size_t first,second,face0,face1;};\n    std::vector<Edge>\
     \ edges;\n    std::vector<std::array<std::size_t,3>> face_neighbors;\n    std::vector<std::vector<std::size_t>>\
     \ boundary_loops;\n};\n\n// Connectivity of a consistently oriented triangular\
@@ -111,7 +115,7 @@ data:
   path: daily/geometry/TriangleMeshTopology.hpp
   requiredBy:
   - tests/daily_mesh_and_incidence.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/TriangleMeshTopology.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/DocumentUniqueSubstrings.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DocumentUniqueSubstrings.hpp
+  bundledCode: "#line 2 \"daily/string/DocumentUniqueSubstrings.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DocumentUniqueSubstrings.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -93,8 +96,8 @@ data:
     \    check_pos(l); check_pos(r); check_pos(a); check_pos(b);\n        if(l>r ||\
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 7 \"daily/string/DocumentUniqueSubstrings.hpp\"\
-    \n#include <optional>\n#line 13 \"daily/string/DocumentUniqueSubstrings.hpp\"\n\
+    \    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/string/DocumentUniqueSubstrings.hpp\"\
+    \n#include <optional>\n#line 14 \"daily/string/DocumentUniqueSubstrings.hpp\"\n\
     \nnamespace eez::daily {\n\nclass DocumentUniqueSubstrings {\npublic:\n    using\
     \ Interval=std::pair<std::size_t,std::size_t>;\nprivate:\n    std::vector<std::vector<int>>\
     \ lengths_;\n    std::vector<std::optional<Interval>> shortest_;\n\npublic:\n\
@@ -135,11 +138,13 @@ data:
     \ const {\n        const auto d=lengths_.at(document).at(begin);\n        if (!d)\
     \ return std::nullopt;\n        return Interval{begin,begin+std::size_t(d)};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass DocumentUniqueSubstrings {\npublic:\n\
-    \    using Interval=std::pair<std::size_t,std::size_t>;\nprivate:\n    std::vector<std::vector<int>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DocumentUniqueSubstrings.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DocumentUniqueSubstrings.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass DocumentUniqueSubstrings {\npublic:\n    using\
+    \ Interval=std::pair<std::size_t,std::size_t>;\nprivate:\n    std::vector<std::vector<int>>\
     \ lengths_;\n    std::vector<std::optional<Interval>> shortest_;\n\npublic:\n\
     \    explicit DocumentUniqueSubstrings(std::span<const std::string_view> documents)\n\
     \        : lengths_(documents.size()),shortest_(documents.size()) {\n        constexpr\
@@ -184,7 +189,7 @@ data:
   path: daily/string/DocumentUniqueSubstrings.hpp
   requiredBy:
   - tests/daily_document_unique_substrings.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DocumentUniqueSubstrings.hpp

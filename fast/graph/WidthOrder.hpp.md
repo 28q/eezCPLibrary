@@ -6,16 +6,17 @@ data:
     path: tests/width_order.cpp
     title: tests/width_order.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
     title: verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/WidthOrder.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/WidthOrder.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/WidthOrder.hpp
+  bundledCode: "#line 2 \"fast/graph/WidthOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/WidthOrder.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::fast::width_order {\nenum class Status { found, impossible,\
@@ -112,7 +113,8 @@ data:
     \        for (int u : answer.bags[v]) if (u != v && index[u] < index[p]) p = u;\n\
     \        if (v != p) answer.parent[v] = p;\n    }\n    return answer;\n}\n} //\
     \ namespace eez::fast::width_order\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/WidthOrder.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/WidthOrder.hpp.html\n#include\
     \ <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::fast::width_order {\nenum class Status { found, impossible,\
@@ -214,8 +216,8 @@ data:
   path: fast/graph/WidthOrder.hpp
   requiredBy:
   - tests/width_order.cpp
-  timestamp: '2026-12-16 00:29:42+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-tree-decomposition-width-2.test.cpp
 documentation_of: fast/graph/WidthOrder.hpp

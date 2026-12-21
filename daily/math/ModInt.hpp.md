@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
@@ -14,7 +14,7 @@ data:
     path: daily/fps/ModFPS.hpp
     title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u3067\u306E\
       \u5F62\u5F0F\u7684\u51AA\u7D1A\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/PrimeFieldPolynomialRoots.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
   - icon: ':warning:'
@@ -141,43 +141,46 @@ data:
     path: verify/custom/cses-counting-tilings.cpp
     title: verify/custom/cses-counting-tilings.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
     title: verify/verify-yosupo-ds/yosupo-daily-sparse-affine-range-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
     title: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModInt.hpp
+  bundledCode: "#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
     \nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline\
     \ Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
     \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
@@ -190,9 +193,9 @@ data:
     \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
     \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
     \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
-    \n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
-    #line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
-    \ 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
+    \n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
+    #line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
+    \ 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
     \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
     public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
     \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
@@ -220,21 +223,22 @@ data:
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
     \    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include \"ExtendedGcd.hpp\"\n#include <concepts>\n#include\
-    \ <cstdint>\n#include <istream>\n#include <ostream>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P\
-    \ >= 2);\n    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n\
-    \    template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
-    \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
-    \ % static_cast<std::int64_t>(P);\n            v_ = static_cast<std::uint32_t>(r\
-    \ < 0 ? r + P : r);\n        } else {\n            v_ = static_cast<std::uint64_t>(x)\
-    \ % P;\n        }\n    }\n    static constexpr std::uint32_t modulus() { return\
-    \ P; }\n    constexpr std::uint32_t value() const { return v_; }\n    constexpr\
-    \ ModInt& operator+=(ModInt b) {\n        const auto s = std::uint64_t(v_) + b.v_;\n\
-    \        v_ = static_cast<std::uint32_t>(s < P ? s : s - P);\n        return *this;\n\
-    \    }\n    constexpr ModInt& operator-=(ModInt b) {\n        v_ = v_ >= b.v_\
-    \ ? v_ - b.v_ : P - (b.v_ - v_);\n        return *this;\n    }\n    constexpr\
-    \ ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ModInt.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#include \"\
+    ExtendedGcd.hpp\"\n#include <concepts>\n#include <cstdint>\n#include <istream>\n\
+    #include <ostream>\n#include <stdexcept>\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
+    \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
+    public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
+    \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
+    \            auto r = static_cast<std::int64_t>(x) % static_cast<std::int64_t>(P);\n\
+    \            v_ = static_cast<std::uint32_t>(r < 0 ? r + P : r);\n        } else\
+    \ {\n            v_ = static_cast<std::uint64_t>(x) % P;\n        }\n    }\n \
+    \   static constexpr std::uint32_t modulus() { return P; }\n    constexpr std::uint32_t\
+    \ value() const { return v_; }\n    constexpr ModInt& operator+=(ModInt b) {\n\
+    \        const auto s = std::uint64_t(v_) + b.v_;\n        v_ = static_cast<std::uint32_t>(s\
+    \ < P ? s : s - P);\n        return *this;\n    }\n    constexpr ModInt& operator-=(ModInt\
+    \ b) {\n        v_ = v_ >= b.v_ ? v_ - b.v_ : P - (b.v_ - v_);\n        return\
+    \ *this;\n    }\n    constexpr ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
     \ * b.v_ % P);\n        return *this;\n    }\n    constexpr ModInt pow(std::uint64_t\
     \ k) const {\n        ModInt a = *this, r = 1;\n        for (; k; k >>= 1, a *=\
     \ a) if (k & 1) r *= a;\n        return r;\n    }\n    ModInt inv() const {\n\
@@ -299,8 +303,8 @@ data:
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
   - tests/daily_dimer_svd_and_annealing.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp

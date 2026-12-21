@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -21,8 +21,8 @@ data:
     - https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/min_plus_convolution_convex_arbitrary\"\
-    \n#line 2 \"daily/convolution/ConvexKernelMin.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ConvexKernelMin.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html\n\
+    #line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
     \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
@@ -117,7 +117,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:22:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp

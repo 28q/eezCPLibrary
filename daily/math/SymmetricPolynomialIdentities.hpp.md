@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/SymmetricPolynomialIdentities.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Elementary and\
-    \ complete coefficients include entry 0=1. Power sums start at p_1.\nnamespace\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SymmetricPolynomialIdentities.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SymmetricPolynomialIdentities.hpp
+  bundledCode: "#line 2 \"daily/math/SymmetricPolynomialIdentities.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SymmetricPolynomialIdentities.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Elementary\
+    \ and complete coefficients include entry 0=1. Power sums start at p_1.\nnamespace\
     \ symmetric_identities_detail {\ntemplate<class T>\nvoid require_constant(std::span<const\
     \ T> e) {\n    if(e.empty() || !(e[0]==T{1})) throw std::invalid_argument(\"elementary\
     \ coefficients need constant one\");\n}\n}  // namespace symmetric_identities_detail\n\
@@ -40,10 +42,12 @@ data:
     \ return F{1}/d;\n        }();\n        if(!(inverse*d==F{1})) throw std::domain_error(\"\
     Newton identity denominator is not a unit\");\n        e[k]=v*inverse;\n    }\n\
     \    return e;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Elementary and complete coefficients include entry 0=1. Power sums start\
-    \ at p_1.\nnamespace symmetric_identities_detail {\ntemplate<class T>\nvoid require_constant(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SymmetricPolynomialIdentities.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SymmetricPolynomialIdentities.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Elementary\
+    \ and complete coefficients include entry 0=1. Power sums start at p_1.\nnamespace\
+    \ symmetric_identities_detail {\ntemplate<class T>\nvoid require_constant(std::span<const\
     \ T> e) {\n    if(e.empty() || !(e[0]==T{1})) throw std::invalid_argument(\"elementary\
     \ coefficients need constant one\");\n}\n}  // namespace symmetric_identities_detail\n\
     \ntemplate<class T>\nstd::vector<T> power_sums_from_elementary(std::span<const\
@@ -73,7 +77,7 @@ data:
   path: daily/math/SymmetricPolynomialIdentities.hpp
   requiredBy:
   - tests/daily_quadratic_rank_and_symmetric.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/SymmetricPolynomialIdentities.hpp

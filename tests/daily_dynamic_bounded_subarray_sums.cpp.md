@@ -13,23 +13,23 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/DynamicBoundedSubarraySums.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <array>\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicBoundedSubarraySums {\npublic:\n    using Value = std::int64_t;\n\
-    \    struct Sum {\n        // Signed 128-bit value represented by two unsigned\
-    \ two's-complement limbs.\n        std::uint64_t hi = 0,lo = 0;\n        static\
-    \ constexpr auto sign = std::uint64_t{1}<<63;\n        static Sum from(Value x)\
-    \ { return {x < 0 ? std::uint64_t(-1) : 0,std::uint64_t(x)}; }\n        friend\
-    \ Sum operator+(Sum a,Sum b) {\n            const auto low = a.lo+b.lo;\n    \
-    \        return {a.hi+b.hi+(low<a.lo),low};\n        }\n        friend bool operator==(Sum,Sum)\
-    \ = default;\n        friend std::strong_ordering operator<=>(Sum a,Sum b) {\n\
-    \            if (a.hi != b.hi) return (a.hi^sign) <=> (b.hi^sign);\n         \
-    \   return a.lo <=> b.lo;\n        }\n        std::string decimal() const {\n\
-    \            const bool negative = (hi&sign) != 0;\n            const auto l =\
-    \ negative ? std::uint64_t{0}-lo : lo;\n            const auto h = negative ?\
-    \ ~hi+(l==0) : hi;\n            std::array<std::uint32_t,4> digits{std::uint32_t(l),std::uint32_t(l>>32),\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBoundedSubarraySums.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <compare>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <string>\n#include <tuple>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass DynamicBoundedSubarraySums {\npublic:\n    using\
+    \ Value = std::int64_t;\n    struct Sum {\n        // Signed 128-bit value represented\
+    \ by two unsigned two's-complement limbs.\n        std::uint64_t hi = 0,lo = 0;\n\
+    \        static constexpr auto sign = std::uint64_t{1}<<63;\n        static Sum\
+    \ from(Value x) { return {x < 0 ? std::uint64_t(-1) : 0,std::uint64_t(x)}; }\n\
+    \        friend Sum operator+(Sum a,Sum b) {\n            const auto low = a.lo+b.lo;\n\
+    \            return {a.hi+b.hi+(low<a.lo),low};\n        }\n        friend bool\
+    \ operator==(Sum,Sum) = default;\n        friend std::strong_ordering operator<=>(Sum\
+    \ a,Sum b) {\n            if (a.hi != b.hi) return (a.hi^sign) <=> (b.hi^sign);\n\
+    \            return a.lo <=> b.lo;\n        }\n        std::string decimal() const\
+    \ {\n            const bool negative = (hi&sign) != 0;\n            const auto\
+    \ l = negative ? std::uint64_t{0}-lo : lo;\n            const auto h = negative\
+    \ ? ~hi+(l==0) : hi;\n            std::array<std::uint32_t,4> digits{std::uint32_t(l),std::uint32_t(l>>32),\n\
     \                                               std::uint32_t(h),std::uint32_t(h>>32)};\n\
     \            std::string out;\n            bool more;\n            do {\n    \
     \            std::uint64_t carry = 0;\n                more = false;\n       \
@@ -198,7 +198,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_bounded_subarray_sums.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_bounded_subarray_sums.cpp

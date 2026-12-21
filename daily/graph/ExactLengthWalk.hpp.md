@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/ExactLengthWalk.hpp\"\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nstruct ExactWalkArc { int from,to; std::int64_t cost; };\nstruct\
-    \ ExactLengthWalk { std::int64_t cost;std::vector<int> vertices;std::vector<std::size_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ExactLengthWalk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactLengthWalk.hpp
+  bundledCode: "#line 2 \"daily/graph/ExactLengthWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactLengthWalk.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nstruct ExactWalkArc { int from,to; std::int64_t\
+    \ cost; };\nstruct ExactLengthWalk { std::int64_t cost;std::vector<int> vertices;std::vector<std::size_t>\
     \ edges; };\n\nclass ExactLengthWalkIndex {\n    using Id=std::size_t;\n    using\
     \ I=std::int64_t;\n    using U=std::uint64_t;\n    struct Cell { I cost=0;Id choice=0;bool\
     \ reached=false; };\n    struct Layer {unsigned bit;std::vector<int> predecessor;};\n\
@@ -71,20 +73,21 @@ data:
     \ {\n                const int mid=static_cast<int>(choice);\n               \
     \ stack.push_back({mid,to,bit-1});\n                stack.push_back({from,mid,bit-1});\n\
     \            }\n        }\n        return out;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct ExactWalkArc\
-    \ { int from,to; std::int64_t cost; };\nstruct ExactLengthWalk { std::int64_t\
-    \ cost;std::vector<int> vertices;std::vector<std::size_t> edges; };\n\nclass ExactLengthWalkIndex\
-    \ {\n    using Id=std::size_t;\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
-    \    struct Cell { I cost=0;Id choice=0;bool reached=false; };\n    struct Layer\
-    \ {unsigned bit;std::vector<int> predecessor;};\n    int n_;\n    U maximum_;\n\
-    \    std::vector<std::vector<Cell>> powers_;\n\n    Id at(int u,int v) const {return\
-    \ static_cast<Id>(u)*n_+v;}\n    void check(int v) const {\n        if(v<0 ||\
-    \ v>=n_) throw std::out_of_range(\"exact walk vertex\");\n    }\n\n    std::optional<I>\
-    \ find(int source,int target,U steps,std::vector<Layer>* history) const {\n  \
-    \      check(source);check(target);\n        if(steps>maximum_) throw std::out_of_range(\"\
-    exact walk exceeds prepared length\");\n        std::vector<std::optional<I>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ExactLengthWalk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ExactLengthWalk.hpp.html\n#include\
+    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct ExactWalkArc { int from,to; std::int64_t cost;\
+    \ };\nstruct ExactLengthWalk { std::int64_t cost;std::vector<int> vertices;std::vector<std::size_t>\
+    \ edges; };\n\nclass ExactLengthWalkIndex {\n    using Id=std::size_t;\n    using\
+    \ I=std::int64_t;\n    using U=std::uint64_t;\n    struct Cell { I cost=0;Id choice=0;bool\
+    \ reached=false; };\n    struct Layer {unsigned bit;std::vector<int> predecessor;};\n\
+    \    int n_;\n    U maximum_;\n    std::vector<std::vector<Cell>> powers_;\n\n\
+    \    Id at(int u,int v) const {return static_cast<Id>(u)*n_+v;}\n    void check(int\
+    \ v) const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"exact walk vertex\"\
+    );\n    }\n\n    std::optional<I> find(int source,int target,U steps,std::vector<Layer>*\
+    \ history) const {\n        check(source);check(target);\n        if(steps>maximum_)\
+    \ throw std::out_of_range(\"exact walk exceeds prepared length\");\n        std::vector<std::optional<I>>\
     \ dist(n_),next(n_);\n        dist[source]=0;\n        for(unsigned bit=0;steps;++bit,steps>>=1)\
     \ if(steps&1U) {\n            for(auto& d:next) d.reset();\n            if(history)\
     \ history->push_back({bit,std::vector<int>(n_,-1)});\n            for(int u=0;u<n_;++u)\
@@ -136,7 +139,7 @@ data:
   path: daily/graph/ExactLengthWalk.hpp
   requiredBy:
   - tests/daily_exact_length_walk.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ExactLengthWalk.hpp

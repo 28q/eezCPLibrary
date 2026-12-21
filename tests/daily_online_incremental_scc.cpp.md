@@ -5,7 +5,7 @@ data:
     path: daily/graph/OnlineIncrementalSCC.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30AA\u30F3\u30E9\u30A4\
       \u30F3\u5F37\u9023\u7D50\u6210\u5206 (OnlineIncrementalSCC)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -16,7 +16,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/OnlineIncrementalSCC.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OnlineIncrementalSCC.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -40,9 +41,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/OnlineIncrementalSCC.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/OnlineIncrementalSCC.hpp\"\
     \n#include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #line 10 \"daily/graph/OnlineIncrementalSCC.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 11 \"daily/graph/OnlineIncrementalSCC.hpp\"\n\nnamespace eez::daily {\n\n\
     // Insertion-only SCC maintenance. An SCC's representative is an original\n//\
     \ vertex, and can change on a merge.\nclass OnlineIncrementalSCC {\n    std::vector<int>\
     \ rep,topo,rank;\n    std::vector<std::vector<int>> members_,out,in;\n    std::vector<std::pair<int,int>>\
@@ -179,7 +180,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_incremental_scc.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_incremental_scc.cpp

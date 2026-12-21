@@ -27,10 +27,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/optimization/KBestIntervalSchedules.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
+  bundledCode: "#line 2 \"daily/optimization/KBestIntervalSchedules.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/KBestIntervalSchedules.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct RankedScheduleInterval { std::int64_t start,end,weight;\
     \ };\nstruct RankedIntervalSchedule {\n    std::int64_t weight;\n    std::vector<std::size_t>\
     \ indices;\n};\n\ninline std::vector<RankedIntervalSchedule> k_best_interval_schedules(\n\
     \    std::span<const RankedScheduleInterval> intervals,std::size_t k) {\n    using\
@@ -56,24 +56,27 @@ data:
     \    }\n    }\n    std::vector<RankedIntervalSchedule> result;\n    for(auto e:dp.back()){\n\
     \        RankedIntervalSchedule x{e.weight,{}};\n        for(auto t=e.path;t;t=pool[t].prev)x.indices.push_back(pool[t].item);\n\
     \        std::reverse(x.indices.begin(),x.indices.end());\n        result.push_back(std::move(x));\n\
-    \    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 4 \"daily/math/RationalCompare.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming cross-products.\
-    \ Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t a,\
-    \ std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 7 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
-    \n#include <numeric>\n#line 11 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct WeightedCompletionJob { std::int64_t duration,weight;\
-    \ };\nstruct WeightedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
+    \    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/WeightedCompletionSchedule.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedCompletionSchedule.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #line 5 \"daily/math/RationalCompare.hpp\"\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 8 \"\
+    daily/optimization/WeightedCompletionSchedule.hpp\"\n#include <numeric>\n#line\
+    \ 12 \"daily/optimization/WeightedCompletionSchedule.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct WeightedCompletionJob { std::int64_t duration,weight; };\nstruct\
+    \ WeightedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
     \ order;\n    std::vector<std::uint64_t> completion;\n};\n\n// Smith's rule for\
     \ one machine with all jobs available at time 0.\ninline WeightedCompletionResult\
     \ weighted_completion_schedule(\n    std::span<const WeightedCompletionJob> jobs)\
@@ -89,14 +92,16 @@ data:
     weighted schedule completion\");\n        now+=U(j.duration);\n        result.completion[i]=now;\n\
     \        if (now && U(j.weight)>(max-result.cost)/now)\n            throw std::overflow_error(\"\
     weighted completion objective\");\n        result.cost+=now*U(j.weight);\n   \
-    \ }\n    return result;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/optimization/WeightedMatroidGreedy.hpp\"\
-    \n#include <optional>\n#line 9 \"daily/optimization/WeightedMatroidGreedy.hpp\"\
-    \n\nnamespace eez::daily {\n\nenum class MatroidGreedyMode { positive_only, basis\
-    \ };\nstruct MatroidGreedyStep {\n    std::size_t element;\n    std::size_t prefix_rank;\n\
-    \    bool accepted;\n};\nstruct MatroidGreedyResult {\n    std::vector<std::size_t>\
-    \ selected;\n    std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n\
-    };\n\n// try_add(i) must add i to its internal independent set iff the addition\
-    \ is\n// feasible; on rejection its independent set must remain unchanged.\ntemplate<class\
+    \ }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/WeightedMatroidGreedy.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedMatroidGreedy.hpp.html\n\
+    #line 7 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n#include <optional>\n\
+    #line 10 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nenum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
+    \ {\n    std::size_t element;\n    std::size_t prefix_rank;\n    bool accepted;\n\
+    };\nstruct MatroidGreedyResult {\n    std::vector<std::size_t> selected;\n   \
+    \ std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n};\n\
+    \n// try_add(i) must add i to its internal independent set iff the addition is\n\
+    // feasible; on rejection its independent set must remain unchanged.\ntemplate<class\
     \ Oracle>\nMatroidGreedyResult weighted_matroid_greedy(\n    std::span<const std::int64_t>\
     \ weights,Oracle&& try_add,\n    MatroidGreedyMode mode=MatroidGreedyMode::positive_only,\n\
     \    std::optional<std::size_t> target_rank=std::nullopt,bool trace=false) {\n\
@@ -108,8 +113,10 @@ data:
     \ break;\n        const bool accepted=try_add(i);\n        if (accepted) result.selected.push_back(i);\n\
     \        if (trace) result.trace.push_back({i,result.selected.size(),accepted});\n\
     \    }\n    result.attained_requested_rank=!target_rank || result.selected.size()==*target_rank;\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 10 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct WeightedParallelUnitJob { std::int64_t release,deadline,weight;\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedParallelUnitJobs.hpp.html\n\
+    #line 11 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct WeightedParallelUnitJob { std::int64_t release,deadline,weight;\
     \ };\nstruct WeightedScheduledUnitJob { std::size_t id,machine;std::int64_t start;\
     \ };\nstruct WeightedParallelUnitSchedule {\n    std::uint64_t weight;\n    std::vector<WeightedScheduledUnitJob>\
     \ jobs;\n};\n\ninline WeightedParallelUnitSchedule weighted_parallel_unit_jobs(\n\
@@ -324,7 +331,7 @@ data:
   isVerificationFile: false
   path: tests/daily_ranked_schedules_and_matroids.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_ranked_schedules_and_matroids.cpp

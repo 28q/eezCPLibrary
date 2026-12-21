@@ -13,9 +13,10 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/subset_pareto_index.cpp\"\n#include <algorithm>\n\
     #include <iostream>\n#include <string>\n#include <vector>\n#line 2 \"daily/optimization/SubsetParetoIndex.hpp\"\
-    \n// Meet-in-the-middle signed knapsack with ordered witness ties.\n\n#line 5\
-    \ \"daily/optimization/SubsetParetoIndex.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#line 11 \"daily/optimization/SubsetParetoIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/SubsetParetoIndex.hpp.html\n\
+    // Meet-in-the-middle signed knapsack with ordered witness ties.\n\n#line 6 \"\
+    daily/optimization/SubsetParetoIndex.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#line 12 \"daily/optimization/SubsetParetoIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SubsetParetoIndex {\npublic:\n    using Wide\
     \ = __int128_t;\n    struct Item { std::int64_t weight, value; };\n    struct\
     \ Result { Wide used_weight, value; std::uint64_t mask; };\n\n    SubsetParetoIndex(std::span<const\
@@ -82,7 +83,7 @@ data:
   isVerificationFile: false
   path: verify/custom/subset_pareto_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:09:57+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/subset_pareto_index.cpp

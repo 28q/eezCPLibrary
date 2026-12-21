@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/WeightedBlossom.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u4E00\u822C\u30B0\u30E9\u30D5\u30DE\u30C3\u30C1\
       \u30F3\u30B0\u3068\u6700\u9069\u6027\u8A3C\u660E"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/WeightedBlossom.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/graph/WeightedBlossom.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/WeightedBlossom.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::weighted_blossom\
     \ {\n\nusing Wide = __int128_t;\nstruct Edge { int u,v; long long weight; };\n\
@@ -247,7 +247,7 @@ data:
   isVerificationFile: false
   path: tests/weighted_blossom.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:40:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/weighted_blossom.cpp

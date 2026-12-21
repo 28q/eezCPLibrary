@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeSieve.hpp
     title: "\u7D20\u6570\u7BE9\u30FB\u6700\u5C0F\u7D20\u56E0\u6570"
   _extendedRequiredBy:
@@ -9,25 +9,28 @@ data:
     path: tests/daily_factorial_coprime_and_chain.cpp
     title: tests/daily_factorial_coprime_and_chain.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/PrimeSieve.hpp\"\n\n#include <cassert>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve {\n    std::vector<std::uint32_t>\
-    \ least_, primes_;\n\npublic:\n    explicit PrimeSieve(std::uint32_t n) {\n  \
-    \      if (n >= least_.max_size()) throw std::length_error(\"prime sieve too large\"\
-    );\n        least_.resize(std::size_t(n) + 1);\n        if (n >= 1) least_[1]\
-    \ = 1;\n        for (std::uint64_t i = 2; i <= n; ++i) {\n            const auto\
-    \ x = static_cast<std::uint32_t>(i);\n            if (!least_[x]) {\n        \
-    \        least_[x] = x;\n                primes_.push_back(x);\n            }\n\
-    \            for (auto p : primes_) {\n                const std::uint64_t y =\
-    \ i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/CoprimeRectangleCounter.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/CoprimeRectangleCounter.hpp
+  bundledCode: "#line 2 \"daily/math/CoprimeRectangleCounter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/CoprimeRectangleCounter.hpp.html\n\
+    #line 2 \"daily/math/PrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeSieve.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PrimeSieve\
+    \ {\n    std::vector<std::uint32_t> least_, primes_;\n\npublic:\n    explicit\
+    \ PrimeSieve(std::uint32_t n) {\n        if (n >= least_.max_size()) throw std::length_error(\"\
+    prime sieve too large\");\n        least_.resize(std::size_t(n) + 1);\n      \
+    \  if (n >= 1) least_[1] = 1;\n        for (std::uint64_t i = 2; i <= n; ++i)\
+    \ {\n            const auto x = static_cast<std::uint32_t>(i);\n            if\
+    \ (!least_[x]) {\n                least_[x] = x;\n                primes_.push_back(x);\n\
+    \            }\n            for (auto p : primes_) {\n                const std::uint64_t\
+    \ y = i * p;\n                if (y > n) break;\n                least_[y] = p;\n\
     \                if (p == least_[x]) break;\n            }\n        }\n    }\n\
     \n    std::uint32_t limit() const { return static_cast<std::uint32_t>(least_.size()\
     \ - 1); }\n    const std::vector<std::uint32_t>& primes() const { return primes_;\
@@ -48,9 +51,9 @@ data:
     \        for (std::size_t x = 2; x < mu.size(); ++x) {\n            const auto\
     \ p = least_[x];\n            const auto q = x / p;\n            mu[x] = least_[q]\
     \ == p ? 0 : -mu[q];\n        }\n        return mu;\n    }\n};\n\n}  // namespace\
-    \ eez::daily\n#line 3 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <algorithm>\n\
-    #line 7 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
-    #line 9 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
+    \ eez::daily\n#line 4 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <algorithm>\n\
+    #line 8 \"daily/math/CoprimeRectangleCounter.hpp\"\n#include <unordered_map>\n\
+    #line 10 \"daily/math/CoprimeRectangleCounter.hpp\"\n\nnamespace eez::daily {\n\
     \n// Z controls result arithmetic. Use an exact signed integer or a modular type.\n\
     template<class Z>\nclass CoprimeRectangleCounter {\n    using U=std::uint64_t;\n\
     \    std::vector<std::int64_t> small_;\n    std::unordered_map<U,Z> memo_;\n\n\
@@ -72,10 +75,12 @@ data:
     \ || ly>ry) return Z{0};\n        if(!lx || !ly) throw std::invalid_argument(\"\
     positive coprime rectangle endpoints required\");\n        return count_leq(rx,ry)-count_leq(lx-1,ry)-count_leq(rx,ly-1)+count_leq(lx-1,ly-1);\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"PrimeSieve.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Z controls result arithmetic.\
-    \ Use an exact signed integer or a modular type.\ntemplate<class Z>\nclass CoprimeRectangleCounter\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/CoprimeRectangleCounter.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/CoprimeRectangleCounter.hpp.html\n\
+    #include \"PrimeSieve.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <stdexcept>\n#include <unordered_map>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Z controls result arithmetic. Use an exact signed\
+    \ integer or a modular type.\ntemplate<class Z>\nclass CoprimeRectangleCounter\
     \ {\n    using U=std::uint64_t;\n    std::vector<std::int64_t> small_;\n    std::unordered_map<U,Z>\
     \ memo_;\n\npublic:\n    explicit CoprimeRectangleCounter(std::uint32_t cutoff=100000)\
     \ {\n        if(!cutoff) throw std::invalid_argument(\"Mertens cutoff must be\
@@ -101,8 +106,8 @@ data:
   path: daily/math/CoprimeRectangleCounter.hpp
   requiredBy:
   - tests/daily_factorial_coprime_and_chain.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-coprime-totient-sum.test.cpp
 documentation_of: daily/math/CoprimeRectangleCounter.hpp

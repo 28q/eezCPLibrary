@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/WaveletMatrix.hpp
     title: "\u9759\u7684 Wavelet Matrix\uFF08\u533A\u9593\u9806\u4F4D\u30FB\u5EA6\u6570\
       \uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/range_kth_smallest
@@ -17,27 +17,27 @@ data:
     - https://judge.yosupo.jp/problem/range_kth_smallest
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/range_kth_smallest\"\n#line\
-    \ 2 \"daily/data-structure/WaveletMatrix.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cassert>\n#include <cstddef>\n#include <optional>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\n\
-    class WaveletMatrix {\n    struct Level {\n        std::vector<std::size_t> zeros;\n\
-    \        std::size_t split;\n    };\n    std::vector<T> values_;\n    std::vector<Level>\
-    \ levels_;\n    std::size_t n_;\n\n    std::size_t id(const T& x) const {\n  \
-    \      return std::lower_bound(values_.begin(), values_.end(), x) - values_.begin();\n\
-    \    }\n\n    void validate(std::size_t l, std::size_t r) const {\n        assert(l\
-    \ <= r && r <= n_);\n        (void)l;\n        (void)r;\n    }\n\npublic:\n  \
-    \  explicit WaveletMatrix(const std::vector<T>& a) : values_(a), n_(a.size())\
-    \ {\n        std::sort(values_.begin(), values_.end());\n        values_.erase(std::unique(values_.begin(),\
-    \ values_.end(),\n                                  [](const T& x, const T& y)\
-    \ { return !(x < y) && !(y < x); }),\n                      values_.end());\n\
-    \        if (values_.size() <= 1) return;\n        std::vector<std::size_t> ids(n_),\
-    \ next(n_);\n        for (std::size_t i = 0; i < n_; ++i) ids[i] = id(a[i]);\n\
-    \        for (auto bit = std::bit_width(values_.size() - 1); bit-- > 0;) {\n \
-    \           std::vector<std::size_t> z(n_ + 1);\n            for (std::size_t\
-    \ i = 0; i < n_; ++i)\n                z[i + 1] = z[i] + (((ids[i] >> bit) & 1)\
-    \ == 0);\n            const auto split = z.back();\n            std::size_t lo\
-    \ = 0, hi = split;\n            for (auto x : ids) next[((x >> bit) & 1) ? hi++\
-    \ : lo++] = x;\n            ids.swap(next);\n            levels_.push_back({std::move(z),\
+    \ 2 \"daily/data-structure/WaveletMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletMatrix.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass WaveletMatrix {\n    struct Level {\n        std::vector<std::size_t>\
+    \ zeros;\n        std::size_t split;\n    };\n    std::vector<T> values_;\n  \
+    \  std::vector<Level> levels_;\n    std::size_t n_;\n\n    std::size_t id(const\
+    \ T& x) const {\n        return std::lower_bound(values_.begin(), values_.end(),\
+    \ x) - values_.begin();\n    }\n\n    void validate(std::size_t l, std::size_t\
+    \ r) const {\n        assert(l <= r && r <= n_);\n        (void)l;\n        (void)r;\n\
+    \    }\n\npublic:\n    explicit WaveletMatrix(const std::vector<T>& a) : values_(a),\
+    \ n_(a.size()) {\n        std::sort(values_.begin(), values_.end());\n       \
+    \ values_.erase(std::unique(values_.begin(), values_.end(),\n                \
+    \                  [](const T& x, const T& y) { return !(x < y) && !(y < x); }),\n\
+    \                      values_.end());\n        if (values_.size() <= 1) return;\n\
+    \        std::vector<std::size_t> ids(n_), next(n_);\n        for (std::size_t\
+    \ i = 0; i < n_; ++i) ids[i] = id(a[i]);\n        for (auto bit = std::bit_width(values_.size()\
+    \ - 1); bit-- > 0;) {\n            std::vector<std::size_t> z(n_ + 1);\n     \
+    \       for (std::size_t i = 0; i < n_; ++i)\n                z[i + 1] = z[i]\
+    \ + (((ids[i] >> bit) & 1) == 0);\n            const auto split = z.back();\n\
+    \            std::size_t lo = 0, hi = split;\n            for (auto x : ids) next[((x\
+    \ >> bit) & 1) ? hi++ : lo++] = x;\n            ids.swap(next);\n            levels_.push_back({std::move(z),\
     \ split});\n        }\n    }\n\n    std::size_t size() const noexcept { return\
     \ n_; }\n\n    T kth(std::size_t l, std::size_t r, std::size_t k) const {\n  \
     \      validate(l, r);\n        assert(k < r - l);\n        std::size_t code =\
@@ -87,8 +87,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:24:46+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-range-kth-smallest.test.cpp
 layout: document

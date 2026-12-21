@@ -11,33 +11,34 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/data-structure/OnlineRectangle.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <random>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\nnamespace online_rectangle_detail {\nusing Id = std::uint32_t;\n\ntemplate<class\
-    \ Cell>\nclass Pool {\n    // Power-of-two pages preserve references across growth\
-    \ without doubling\n    // the entire pool. Index zero is reserved for null.\n\
-    \    static constexpr unsigned bits = 12;\n    static constexpr Id page = Id(1)\
-    \ << bits;\n    std::vector<std::vector<Cell>> pages_;\n    Cell empty_;\n   \
-    \ Id next_ = 1, free_ = 0, unused_ = 0;\n\npublic:\n    explicit Pool(Cell empty)\
-    \ : empty_(std::move(empty)) {}\n    Cell& operator[](Id i) { return pages_[i\
-    \ >> bits][i & (page - 1)]; }\n    const Cell& operator[](Id i) const { return\
-    \ pages_[i >> bits][i & (page - 1)]; }\n\n    void prepare(Id count) {\n     \
-    \   if (count <= unused_) return;\n        const Id add = count - unused_;\n \
-    \       if (add > std::numeric_limits<Id>::max() - next_)\n            throw std::length_error(\"\
-    online rectangle pool index exhausted\");\n        const std::size_t last = (next_\
-    \ + add - 1) >> bits;\n        while (pages_.size() <= last) pages_.emplace_back(page,\
-    \ empty_);\n    }\n\n    Id make(Cell value) {\n        Id i;\n        if (free_)\
-    \ {\n            i = free_;\n            free_ = (*this)[i].free_link();\n   \
-    \         --unused_;\n        } else i = next_++;\n        (*this)[i] = std::move(value);\n\
-    \        return i;\n    }\n\n    void drop(Id i) {\n        (*this)[i] = empty_;\n\
-    \        (*this)[i].free_link() = free_;\n        free_ = i;\n        ++unused_;\n\
-    \    }\n};\n} // namespace online_rectangle_detail\n\n// Point assignments and\
-    \ closed rectangle folds over a commutative monoid.\n// Coordinates need no registration,\
-    \ compression, or arithmetic increments.\ntemplate<class Monoid>\nclass OnlineRectangle\
-    \ {\npublic:\n    using value_type = typename Monoid::value_type;\n    using coordinate_type\
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineRectangle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OnlineRectangle.hpp
+  bundledCode: "#line 2 \"fast/data-structure/OnlineRectangle.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineRectangle.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <random>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\nnamespace online_rectangle_detail\
+    \ {\nusing Id = std::uint32_t;\n\ntemplate<class Cell>\nclass Pool {\n    // Power-of-two\
+    \ pages preserve references across growth without doubling\n    // the entire\
+    \ pool. Index zero is reserved for null.\n    static constexpr unsigned bits =\
+    \ 12;\n    static constexpr Id page = Id(1) << bits;\n    std::vector<std::vector<Cell>>\
+    \ pages_;\n    Cell empty_;\n    Id next_ = 1, free_ = 0, unused_ = 0;\n\npublic:\n\
+    \    explicit Pool(Cell empty) : empty_(std::move(empty)) {}\n    Cell& operator[](Id\
+    \ i) { return pages_[i >> bits][i & (page - 1)]; }\n    const Cell& operator[](Id\
+    \ i) const { return pages_[i >> bits][i & (page - 1)]; }\n\n    void prepare(Id\
+    \ count) {\n        if (count <= unused_) return;\n        const Id add = count\
+    \ - unused_;\n        if (add > std::numeric_limits<Id>::max() - next_)\n    \
+    \        throw std::length_error(\"online rectangle pool index exhausted\");\n\
+    \        const std::size_t last = (next_ + add - 1) >> bits;\n        while (pages_.size()\
+    \ <= last) pages_.emplace_back(page, empty_);\n    }\n\n    Id make(Cell value)\
+    \ {\n        Id i;\n        if (free_) {\n            i = free_;\n           \
+    \ free_ = (*this)[i].free_link();\n            --unused_;\n        } else i =\
+    \ next_++;\n        (*this)[i] = std::move(value);\n        return i;\n    }\n\
+    \n    void drop(Id i) {\n        (*this)[i] = empty_;\n        (*this)[i].free_link()\
+    \ = free_;\n        free_ = i;\n        ++unused_;\n    }\n};\n} // namespace\
+    \ online_rectangle_detail\n\n// Point assignments and closed rectangle folds over\
+    \ a commutative monoid.\n// Coordinates need no registration, compression, or\
+    \ arithmetic increments.\ntemplate<class Monoid>\nclass OnlineRectangle {\npublic:\n\
+    \    using value_type = typename Monoid::value_type;\n    using coordinate_type\
     \ = std::int64_t;\n\nprivate:\n    using T = value_type;\n    using I = coordinate_type;\n\
     \    using U = std::uint64_t;\n    using Id = online_rectangle_detail::Id;\n \
     \   // Split the upper 16 bits into 8 radix-4 digits, and the rest into\n    //\
@@ -164,11 +165,12 @@ data:
     \ = identity_;\n        if (xl <= xr && yl <= yr) rect(root_, 0, 64, encode(xl),\
     \ encode(xr), yl, yr, result);\n        return result;\n    }\n};\n} // namespace\
     \ eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <random>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\nnamespace online_rectangle_detail {\nusing\
-    \ Id = std::uint32_t;\n\ntemplate<class Cell>\nclass Pool {\n    // Power-of-two\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OnlineRectangle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineRectangle.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <random>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\nnamespace online_rectangle_detail\
+    \ {\nusing Id = std::uint32_t;\n\ntemplate<class Cell>\nclass Pool {\n    // Power-of-two\
     \ pages preserve references across growth without doubling\n    // the entire\
     \ pool. Index zero is reserved for null.\n    static constexpr unsigned bits =\
     \ 12;\n    static constexpr Id page = Id(1) << bits;\n    std::vector<std::vector<Cell>>\
@@ -321,7 +323,7 @@ data:
   path: fast/data-structure/OnlineRectangle.hpp
   requiredBy:
   - tests/online_rectangle.cpp
-  timestamp: '2026-12-15 23:29:12+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/OnlineRectangle.hpp

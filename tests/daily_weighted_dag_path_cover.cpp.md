@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/MinCostFlow.hpp
     title: "\u6700\u5C0F\u8CBB\u7528\u6D41\u30FB\u8CBB\u7528\u306E\u6298\u308C\u7DDA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -19,7 +19,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MinCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/WeightedDAGPathCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/WeightedDAGPathCover.hpp.html\n\
+    #line 2 \"daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <queue>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass MinCostFlow {\n    using\
@@ -83,21 +84,21 @@ data:
     \  if (last && *last==marginal) curve.pop_back();\n            curve.push_back({f,cost});\n\
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 8 \"daily/graph/TopologicalSort.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order,\
-    \ cycle; // cycle omits the repeated closing vertex\n    bool unique; // false\
-    \ if the graph is cyclic\n    bool acyclic() const { return cycle.empty(); }\n\
-    };\n\ninline TopologicalOrder topological_sort(const std::vector<std::vector<int>>&\
-    \ g,\n                                         bool lexicographic = false) {\n\
-    \    int n = static_cast<int>(g.size());\n    std::vector<std::size_t> deg(n);\n\
-    \    for (const auto& row : g) for (int v : row) ++deg.at(v);\n    TopologicalOrder\
-    \ r{ {}, {}, true };\n    auto kahn = [&](auto& q, auto top) {\n        for (int\
-    \ v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n        while (!q.empty()) {\n \
-    \           r.unique &= q.size() == 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n\
-    \            for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n\
-    \    if (lexicographic) {\n        std::priority_queue<int,std::vector<int>,std::greater<int>>\
-    \ q;\n        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
+    \ namespace eez::daily\n#line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
+    #line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ TopologicalOrder {\n    std::vector<int> order, cycle; // cycle omits the repeated\
+    \ closing vertex\n    bool unique; // false if the graph is cyclic\n    bool acyclic()\
+    \ const { return cycle.empty(); }\n};\n\ninline TopologicalOrder topological_sort(const\
+    \ std::vector<std::vector<int>>& g,\n                                        \
+    \ bool lexicographic = false) {\n    int n = static_cast<int>(g.size());\n   \
+    \ std::vector<std::size_t> deg(n);\n    for (const auto& row : g) for (int v :\
+    \ row) ++deg.at(v);\n    TopologicalOrder r{ {}, {}, true };\n    auto kahn =\
+    \ [&](auto& q, auto top) {\n        for (int v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n\
+    \        while (!q.empty()) {\n            r.unique &= q.size() == 1;\n      \
+    \      int v = top(q); q.pop(); r.order.push_back(v);\n            for (int w\
+    \ : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n    if (lexicographic)\
+    \ {\n        std::priority_queue<int,std::vector<int>,std::greater<int>> q;\n\
+    \        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
     \ q;\n        kahn(q, [](auto& h){return h.front();});\n    }\n    if (static_cast<int>(r.order.size())\
     \ != n) {\n        r.unique = false;\n        // Every remaining vertex has a\
     \ remaining predecessor. Follow them to a cycle.\n        std::vector<int> pred(n,\
@@ -107,9 +108,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/WeightedDAGPathCover.hpp\"\
-    \n#include <cstdint>\n#line 8 \"daily/graph/WeightedDAGPathCover.hpp\"\n#include\
-    \ <span>\n#line 12 \"daily/graph/WeightedDAGPathCover.hpp\"\n\nnamespace eez::daily\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/WeightedDAGPathCover.hpp\"\
+    \n#include <cstdint>\n#line 9 \"daily/graph/WeightedDAGPathCover.hpp\"\n#include\
+    \ <span>\n#line 13 \"daily/graph/WeightedDAGPathCover.hpp\"\n\nnamespace eez::daily\
     \ {\nstruct CostedDAGArc { int from,to; std::int64_t cost; };\nstruct DAGPathEndpointCost\
     \ { std::int64_t start,finish; };\nstruct CostedDAGPath { std::vector<int> vertices;std::vector<std::size_t>\
     \ edges; };\nstruct CostedDAGPathCover { std::int64_t cost;std::vector<CostedDAGPath>\
@@ -244,7 +245,7 @@ data:
   isVerificationFile: false
   path: tests/daily_weighted_dag_path_cover.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_weighted_dag_path_cover.cpp

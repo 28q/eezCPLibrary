@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeMassPartition.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct MassCutEdge { int u,v; std::uint64_t cost; };\nstruct MassPartition\
-    \ { std::uint64_t cost; std::vector<std::size_t> cut_edges; std::vector<int> component;\
-    \ };\n\ninline std::optional<MassPartition> partition_tree_mass(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeMassPartition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeMassPartition.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeMassPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeMassPartition.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct MassCutEdge { int u,v; std::uint64_t cost; };\n\
+    struct MassPartition { std::uint64_t cost; std::vector<std::size_t> cut_edges;\
+    \ std::vector<int> component; };\n\ninline std::optional<MassPartition> partition_tree_mass(std::span<const\
     \ std::size_t> mass,\n    std::span<const MassCutEdge> edges,std::size_t capacity)\
     \ {\n    using Id=std::size_t;\n    using W=std::uint64_t;\n    if (mass.size()>static_cast<Id>(std::numeric_limits<int>::max())\
     \ ||\n        capacity==std::numeric_limits<Id>::max()) throw std::length_error(\"\
@@ -60,14 +62,15 @@ data:
     \ || cut[incoming[u]] ? components++ : result.component[parent[u]];\n    for (Id\
     \ e=0;e<cut.size();++e) if (cut[e]) result.cut_edges.push_back(e);\n    return\
     \ result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct MassCutEdge { int u,v; std::uint64_t\
-    \ cost; };\nstruct MassPartition { std::uint64_t cost; std::vector<std::size_t>\
-    \ cut_edges; std::vector<int> component; };\n\ninline std::optional<MassPartition>\
-    \ partition_tree_mass(std::span<const std::size_t> mass,\n    std::span<const\
-    \ MassCutEdge> edges,std::size_t capacity) {\n    using Id=std::size_t;\n    using\
-    \ W=std::uint64_t;\n    if (mass.size()>static_cast<Id>(std::numeric_limits<int>::max())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeMassPartition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeMassPartition.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct MassCutEdge { int u,v; std::uint64_t cost; };\n\
+    struct MassPartition { std::uint64_t cost; std::vector<std::size_t> cut_edges;\
+    \ std::vector<int> component; };\n\ninline std::optional<MassPartition> partition_tree_mass(std::span<const\
+    \ std::size_t> mass,\n    std::span<const MassCutEdge> edges,std::size_t capacity)\
+    \ {\n    using Id=std::size_t;\n    using W=std::uint64_t;\n    if (mass.size()>static_cast<Id>(std::numeric_limits<int>::max())\
     \ ||\n        capacity==std::numeric_limits<Id>::max()) throw std::length_error(\"\
     mass partition size\");\n    const int n=static_cast<int>(mass.size());\n    const\
     \ Id width=capacity+1,nil=edges.size();\n    std::vector<std::vector<Id>> adj(n);\n\
@@ -114,7 +117,7 @@ data:
   path: daily/tree/TreeMassPartition.hpp
   requiredBy:
   - tests/daily_graph_constrained_spanning.cpp
-  timestamp: '2026-12-19 02:33:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeMassPartition.hpp
@@ -141,8 +144,8 @@ title: "\u68EE\u306E\u6210\u5206\u91CD\u91CF\u5236\u7D04\u4ED8\u304D\u6700\u5C0F
 
 ## 計算量
 
-頂点数を $N$、辺数を $M$ として、DP を行う場合の時間 $O(1+N(B+1)+M(B+1)^2)$、領域 $O(1+N(B+1))$。重さの実測総和で上限を縮めず、各頂点で長さ $B+1$ の表を持つので、上限が小さい入力向け。
-重すぎる頂点がある場合は DP を作らず、検査だけで時間・領域 $O(N+M+1)$。
+頂点数を $N$、辺数を $M$ として、DP を行う場合の時間 $O(N(B+1)+M(B+1)^2)$、領域 $O(N(B+1))$。重さの実測総和で上限を縮めず、各頂点で長さ $B+1$ の表を持つので、上限が小さい入力向け。
+重すぎる頂点がある場合は DP を作らず、検査だけで時間・領域 $O(N+M)$。
 
 ```cpp
 #include "daily/tree/TreeMassPartition.hpp"

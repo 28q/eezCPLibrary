@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -14,17 +14,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <array>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition {\n\
-    public:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int>\
-    \ par,dep,sub,head,pos,vertex;\n    void check(int v) const {\n        if(v<0\
-    \ || v>=size()) throw std::out_of_range(\"tree vertex\");\n    }\n\npublic:\n\
-    \    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>> edges,int\
-    \ root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1)) ||\n  \
-    \         root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMatching.hpp
+  bundledCode: "#line 2 \"daily/tree/DynamicTreeMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMatching.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
     \ || v>=n || u==v)\n                throw std::invalid_argument(\"invalid tree\
@@ -81,9 +83,9 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 3 \"daily/tree/DynamicTreeMatching.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/tree/DynamicTreeMatching.hpp\"\n#include\
-    \ <set>\n#line 11 \"daily/tree/DynamicTreeMatching.hpp\"\n\nnamespace eez::daily\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/tree/DynamicTreeMatching.hpp\"\
+    \n#include <algorithm>\n#line 7 \"daily/tree/DynamicTreeMatching.hpp\"\n#include\
+    \ <set>\n#line 12 \"daily/tree/DynamicTreeMatching.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct DynamicMatchingEdge { int u,v; long long weight; };\n\nclass DynamicTreeMatching\
     \ {\n    using I = long long;\n    using U = unsigned long long;\n    static constexpr\
     \ I absent = std::numeric_limits<I>::min();\n    static constexpr U limit = static_cast<U>(std::numeric_limits<I>::max());\n\
@@ -148,12 +150,14 @@ data:
     \            b.insert(e+(now.c-now.a));\n            light_sum[p] -= old.a; light_sum[p]\
     \ += now.a;\n            old = save; v = p;\n        }\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"HeavyLightDecomposition.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <set>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct DynamicMatchingEdge { int u,v; long long weight; };\n\nclass DynamicTreeMatching\
-    \ {\n    using I = long long;\n    using U = unsigned long long;\n    static constexpr\
-    \ I absent = std::numeric_limits<I>::min();\n    static constexpr U limit = static_cast<U>(std::numeric_limits<I>::max());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMatching.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <limits>\n#include <set>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicMatchingEdge\
+    \ { int u,v; long long weight; };\n\nclass DynamicTreeMatching {\n    using I\
+    \ = long long;\n    using U = unsigned long long;\n    static constexpr I absent\
+    \ = std::numeric_limits<I>::min();\n    static constexpr U limit = static_cast<U>(std::numeric_limits<I>::max());\n\
     \    struct Matrix { int chain = -1; I a = 0,b = 0,c = 0,d = 0; };\n    HeavyLightDecomposition\
     \ tree;\n    std::vector<I> weights,light_sum;\n    std::vector<int> child,incoming,head,tail,heavy;\n\
     \    std::vector<std::multiset<I>> bonus;\n    std::vector<Matrix> segment;\n\
@@ -221,7 +225,7 @@ data:
   path: daily/tree/DynamicTreeMatching.hpp
   requiredBy:
   - tests/daily_dynamic_tree_matching.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/DynamicTreeMatching.hpp

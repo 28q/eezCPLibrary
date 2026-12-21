@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
@@ -20,8 +20,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DisjointDirectedPaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DisjointDirectedPaths.hpp
+  bundledCode: "#line 2 \"daily/graph/DisjointDirectedPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DisjointDirectedPaths.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -76,9 +79,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 7 \"daily/graph/DisjointDirectedPaths.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 8 \"daily/graph/DisjointDirectedPaths.hpp\"\
+    \n#include <utility>\n#line 10 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
     \ eez::daily {\nenum class PathDisjointness { edge, internal_vertex };\nstruct\
     \ DisjointPath { std::vector<int> vertices; std::vector<std::size_t> edge_ids;\
     \ };\nstruct DisjointPathCertificate {\n    std::vector<DisjointPath> paths;\n\
@@ -117,30 +120,31 @@ data:
     \  result.paths.push_back({path,path_edges});\n        for (int v:path) position[v]=-1;\n\
     \        path.clear(); path_edges.clear();\n    }\n    return result;\n}\n}  //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nenum class PathDisjointness { edge, internal_vertex\
-    \ };\nstruct DisjointPath { std::vector<int> vertices; std::vector<std::size_t>\
-    \ edge_ids; };\nstruct DisjointPathCertificate {\n    std::vector<DisjointPath>\
-    \ paths;\n    std::vector<int> cut_vertices;\n    std::vector<std::size_t> cut_edges;\n\
-    };\n\ninline DisjointPathCertificate maximum_disjoint_directed_paths(\n    int\
-    \ n,std::span<const std::pair<int,int>> edges,int source,int target,\n    PathDisjointness\
-    \ mode=PathDisjointness::edge) {\n    using Id=std::size_t;\n    if (n<0) throw\
-    \ std::invalid_argument(\"negative disjoint graph size\");\n    auto check=[&](int\
-    \ x) { if (x<0 || x>=n) throw std::out_of_range(\"disjoint path endpoint\"); };\n\
-    \    check(source); check(target);\n    if (source==target) throw std::invalid_argument(\"\
-    expected distinct terminals\");\n    const bool split=mode==PathDisjointness::internal_vertex;\n\
-    \    if (split && n>std::numeric_limits<int>::max()/2) throw std::length_error(\"\
-    split graph too large\");\n    auto in=[&](int v) { return split ? 2*v : v; };\n\
-    \    auto out=[&](int v) { return split ? 2*v+1 : v; };\n    MaxFlow network(split\
-    \ ? 2*n : n);\n    if (split) for (int v=0;v<n;++v) if (v!=source && v!=target)\
-    \ network.add_edge(in(v),out(v),1);\n    const Id unused=std::numeric_limits<Id>::max();\n\
-    \    std::vector<Id> flow_id(edges.size(),unused);\n    for (Id e=0;e<edges.size();++e)\
-    \ {\n        const auto [u,v]=edges[e]; check(u); check(v);\n        if (u!=v\
-    \ && v!=source && u!=target) flow_id[e]=network.add_edge(out(u),in(v),1);\n  \
-    \  }\n    const auto value=network.flow(out(source),in(target));\n    const auto\
-    \ side=network.min_cut(out(source));\n    DisjointPathCertificate result;\n  \
-    \  if (split) for (int v=0;v<n;++v) if (v!=source && v!=target && side[in(v)]\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DisjointDirectedPaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DisjointDirectedPaths.hpp.html\n\
+    #include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nenum class PathDisjointness { edge, internal_vertex };\nstruct DisjointPath\
+    \ { std::vector<int> vertices; std::vector<std::size_t> edge_ids; };\nstruct DisjointPathCertificate\
+    \ {\n    std::vector<DisjointPath> paths;\n    std::vector<int> cut_vertices;\n\
+    \    std::vector<std::size_t> cut_edges;\n};\n\ninline DisjointPathCertificate\
+    \ maximum_disjoint_directed_paths(\n    int n,std::span<const std::pair<int,int>>\
+    \ edges,int source,int target,\n    PathDisjointness mode=PathDisjointness::edge)\
+    \ {\n    using Id=std::size_t;\n    if (n<0) throw std::invalid_argument(\"negative\
+    \ disjoint graph size\");\n    auto check=[&](int x) { if (x<0 || x>=n) throw\
+    \ std::out_of_range(\"disjoint path endpoint\"); };\n    check(source); check(target);\n\
+    \    if (source==target) throw std::invalid_argument(\"expected distinct terminals\"\
+    );\n    const bool split=mode==PathDisjointness::internal_vertex;\n    if (split\
+    \ && n>std::numeric_limits<int>::max()/2) throw std::length_error(\"split graph\
+    \ too large\");\n    auto in=[&](int v) { return split ? 2*v : v; };\n    auto\
+    \ out=[&](int v) { return split ? 2*v+1 : v; };\n    MaxFlow network(split ? 2*n\
+    \ : n);\n    if (split) for (int v=0;v<n;++v) if (v!=source && v!=target) network.add_edge(in(v),out(v),1);\n\
+    \    const Id unused=std::numeric_limits<Id>::max();\n    std::vector<Id> flow_id(edges.size(),unused);\n\
+    \    for (Id e=0;e<edges.size();++e) {\n        const auto [u,v]=edges[e]; check(u);\
+    \ check(v);\n        if (u!=v && v!=source && u!=target) flow_id[e]=network.add_edge(out(u),in(v),1);\n\
+    \    }\n    const auto value=network.flow(out(source),in(target));\n    const\
+    \ auto side=network.min_cut(out(source));\n    DisjointPathCertificate result;\n\
+    \    if (split) for (int v=0;v<n;++v) if (v!=source && v!=target && side[in(v)]\
     \ && !side[out(v)])\n        result.cut_vertices.push_back(v);\n    std::vector<std::vector<Id>>\
     \ used(n);\n    for (Id e=0;e<edges.size();++e) if (flow_id[e]!=unused) {\n  \
     \      const auto [u,v]=edges[e];\n        if (side[out(u)] && !side[in(v)]) result.cut_edges.push_back(e);\n\
@@ -165,7 +169,7 @@ data:
   - daily/graph/MinimumCostDisjointPaths.hpp
   - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_graph_games_and_forests.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DisjointDirectedPaths.hpp

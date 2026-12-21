@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/ParallelUnitJobSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ParallelUnitJobSchedule.hpp
+  bundledCode: "#line 2 \"daily/optimization/ParallelUnitJobSchedule.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/ParallelUnitJobSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nstruct ParallelUnitJob { std::int64_t\
     \ release,deadline; };\nstruct ScheduledUnitJob { std::size_t id,machine;std::int64_t\
@@ -33,10 +35,12 @@ data:
     \      for (std::size_t m=0;m<machines && !due.empty();++m) {\n            result.push_back({due.top().second,m,now});\n\
     \            due.pop();\n        }\n        ++now; // Every selected job has deadline>now.\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ParallelUnitJob\
-    \ { std::int64_t release,deadline; };\nstruct ScheduledUnitJob { std::size_t id,machine;std::int64_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ParallelUnitJobSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/ParallelUnitJobSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct ParallelUnitJob { std::int64_t\
+    \ release,deadline; };\nstruct ScheduledUnitJob { std::size_t id,machine;std::int64_t\
     \ start; };\n\ninline std::vector<ScheduledUnitJob> parallel_unit_job_schedule(\n\
     \    std::span<const ParallelUnitJob> jobs,std::size_t machines) {\n    using\
     \ I=std::int64_t;\n    std::vector<std::size_t> tasks;\n    for (std::size_t i=0;i<jobs.size();++i)\
@@ -59,7 +63,7 @@ data:
   path: daily/optimization/ParallelUnitJobSchedule.hpp
   requiredBy:
   - tests/daily_profiles_and_bounded_partitions.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/ParallelUnitJobSchedule.hpp
@@ -78,6 +82,6 @@ title: "\u540C\u4E00\u306E\u4E26\u5217\u6A5F\u68B0\u3067\u7DE0\u5207\u5185\u306B
 
 ## 計算量
 
-- 仕事数 $N$ で時間 $O(N\log(N+1))$、空間 $O(N)$。候補のない時間区間は飛ばす。
+- 仕事数 $N$ で時間 $O(N\log N)$、空間 $O(N)$。候補のない時間区間は飛ばす。
 
 検索例：単位時間の仕事を複数台に割り振り締切内の個数を最大化、parallel unit job scheduling.

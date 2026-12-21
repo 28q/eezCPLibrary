@@ -18,16 +18,16 @@ data:
   bundledCode: "#line 1 \"tests/parametric_optimum_envelope.cpp\"\n#include <cassert>\n\
     #include <random>\n#define EEZ_PARAMETRIC_TEST\n#line 1 \"verify/custom/parametric_optimum_envelope.cpp\"\
     \n#include <iostream>\n#include <boost/multiprecision/cpp_int.hpp>\n#line 2 \"\
-    daily/optimization/ParametricOptimumEnvelope.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass ParametricOptimumEnvelope\
-    \ {\npublic:\n    struct Rational{Int numerator,denominator;};\n    struct Line\
-    \ {\n        Int intercept,slope;\n        bool operator==(const Line&)const=default;\n\
-    \    };\n    enum class Tie { minimum_slope, maximum_slope };\n    struct Piece\
-    \ {Rational start;Line line;};\nprivate:\n    Rational left_,right_;\n    std::vector<Piece>\
-    \ pieces_;\n    std::size_t calls_=0;\n\n    static Rational norm(Rational x){\n\
-    \        if(x.denominator<=0)throw std::invalid_argument(\"nonpositive parameter\
-    \ denominator\");\n        Int a=x.numerator<0?-x.numerator:x.numerator,b=x.denominator;\n\
+    daily/optimization/ParametricOptimumEnvelope.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/ParametricOptimumEnvelope.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Int>\nclass ParametricOptimumEnvelope {\npublic:\n    struct Rational{Int numerator,denominator;};\n\
+    \    struct Line {\n        Int intercept,slope;\n        bool operator==(const\
+    \ Line&)const=default;\n    };\n    enum class Tie { minimum_slope, maximum_slope\
+    \ };\n    struct Piece {Rational start;Line line;};\nprivate:\n    Rational left_,right_;\n\
+    \    std::vector<Piece> pieces_;\n    std::size_t calls_=0;\n\n    static Rational\
+    \ norm(Rational x){\n        if(x.denominator<=0)throw std::invalid_argument(\"\
+    nonpositive parameter denominator\");\n        Int a=x.numerator<0?-x.numerator:x.numerator,b=x.denominator;\n\
     \        while(b!=0){Int r=a%b;a=std::move(b);b=std::move(r);}\n        x.numerator/=a;x.denominator/=a;\n\
     \        return x;\n    }\n    static bool less(const Rational& a,const Rational&\
     \ b){\n        return a.numerator*b.denominator<b.numerator*a.denominator;\n \
@@ -149,7 +149,7 @@ data:
   isVerificationFile: false
   path: tests/parametric_optimum_envelope.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:22:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/parametric_optimum_envelope.cpp

@@ -12,15 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneMatrixOrder.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Access, class Less\
-    \ = std::less<>>\nclass MonotoneMatrixOrder {\n    using U = std::uint64_t;\n\
-    public:\n    using Value = std::remove_cvref_t<std::invoke_result_t<const Access&,\
-    \ std::size_t, std::size_t>>;\n    struct Cell {\n        std::size_t row, column;\n\
-    \    };\n    struct Rank {\n        U less, equal;\n        std::optional<Cell>\
+  bundledCode: "#line 2 \"daily/algorithm/MonotoneMatrixOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneMatrixOrder.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Access, class Less = std::less<>>\nclass MonotoneMatrixOrder\
+    \ {\n    using U = std::uint64_t;\npublic:\n    using Value = std::remove_cvref_t<std::invoke_result_t<const\
+    \ Access&, std::size_t, std::size_t>>;\n    struct Cell {\n        std::size_t\
+    \ row, column;\n    };\n    struct Rank {\n        U less, equal;\n        std::optional<Cell>\
     \ first_equal;\n    };\n    struct Selection {\n        Value value;\n       \
     \ Rank ranks;\n    };\n\n    MonotoneMatrixOrder(std::size_t rows, std::size_t\
     \ columns, Access access, Less less = {})\n        : access_(std::move(access)),\
@@ -208,7 +207,7 @@ data:
   isVerificationFile: false
   path: tests/daily_monotone_matrix_order.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_monotone_matrix_order.cpp

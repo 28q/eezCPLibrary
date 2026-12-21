@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/IncrementalBridgeForest.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
       \u9023\u7D50\u6210\u5206 (IncrementalBridgeForest)"
@@ -12,23 +12,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Bridges under edge insertions in an undirected multigraph.\nclass IncrementalBridgeForest\
-    \ {\n    // Separate DSUs: ordinary connectivity never depends on forest orientation.\n\
-    \    std::vector<int> cc,ecc,anchor,parent,parent_edge,retired,path_a,path_b;\n\
-    \    std::vector<std::uint64_t> seen;\n    std::vector<bool> bridge;\n    std::uint64_t\
-    \ epoch=0;\n    int active=0;\n\n    static std::size_t checked_size(int n) {\n\
-    \        if(n<0) throw std::invalid_argument(\"negative bridge forest size\");\n\
-    \        return std::size_t(n);\n    }\n    void check(int u) const {\n      \
-    \  if(u<0 || u>=int(cc.size())) throw std::out_of_range(\"invalid vertex\");\n\
-    \    }\n    static int find(std::vector<int>& rep,int u) {\n        int root=u;\n\
-    \        while(rep[root]>=0) root=rep[root];\n        while(u!=root) {\n     \
-    \       int p=rep[u];\n            rep[u]=root;\n            u=p;\n        }\n\
-    \        return root;\n    }\n    static int unite(std::vector<int>& rep,int a,int\
-    \ b) {\n        if(a==b) return a;\n        if(rep[a]>rep[b]) std::swap(a,b);\n\
+  bundledCode: "#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Bridges under edge insertions\
+    \ in an undirected multigraph.\nclass IncrementalBridgeForest {\n    // Separate\
+    \ DSUs: ordinary connectivity never depends on forest orientation.\n    std::vector<int>\
+    \ cc,ecc,anchor,parent,parent_edge,retired,path_a,path_b;\n    std::vector<std::uint64_t>\
+    \ seen;\n    std::vector<bool> bridge;\n    std::uint64_t epoch=0;\n    int active=0;\n\
+    \n    static std::size_t checked_size(int n) {\n        if(n<0) throw std::invalid_argument(\"\
+    negative bridge forest size\");\n        return std::size_t(n);\n    }\n    void\
+    \ check(int u) const {\n        if(u<0 || u>=int(cc.size())) throw std::out_of_range(\"\
+    invalid vertex\");\n    }\n    static int find(std::vector<int>& rep,int u) {\n\
+    \        int root=u;\n        while(rep[root]>=0) root=rep[root];\n        while(u!=root)\
+    \ {\n            int p=rep[u];\n            rep[u]=root;\n            u=p;\n \
+    \       }\n        return root;\n    }\n    static int unite(std::vector<int>&\
+    \ rep,int a,int b) {\n        if(a==b) return a;\n        if(rep[a]>rep[b]) std::swap(a,b);\n\
     \        rep[a]+=rep[b];\n        rep[b]=a;\n        return a;\n    }\n    int\
     \ block(int v) {\n        return v==-1 ? -1 : anchor[find(ecc,v)];\n    }\n  \
     \  // Reverse both vertex and edge links on the path up the smaller forest.\n\
@@ -172,7 +171,7 @@ data:
   isVerificationFile: false
   path: tests/incremental_bridge_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:26:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/incremental_bridge_forest.cpp

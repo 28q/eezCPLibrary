@@ -4,22 +4,22 @@ data:
   - icon: ':warning:'
     path: daily/graph/BipartiteDegreeRealization.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u6B21\u6570\u5217\u5B9F\u73FE (BipartiteDegreeRealization)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []
@@ -29,11 +29,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteDegreeRealization.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ninline bool bipartite_degrees_feasible(std::span<const\
-    \ int> left,std::span<const int> right) {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
+  bundledCode: "#line 2 \"daily/graph/BipartiteDegreeRealization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteDegreeRealization.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ninline bool\
+    \ bipartite_degrees_feasible(std::span<const int> left,std::span<const int> right)\
+    \ {\n    using Id=std::size_t;\n    if(left.size()>Id(std::numeric_limits<int>::max())\
     \ || right.size()>Id(std::numeric_limits<int>::max()))\n        throw std::length_error(\"\
     bipartite degree sequence size\");\n    std::vector<Id> left_count(right.size()+1),right_count(left.size()+1);\n\
     \    std::uint64_t sum_left=0,sum_right=0;\n    for(int d:left) {\n        if(d<0\
@@ -56,7 +57,8 @@ data:
     \ {\n            auto [d,v]=heap.top();heap.pop();\n            edges.emplace_back(u,v);\n\
     \            if(d>1) chosen.emplace_back(d-1,v);\n        }\n        for(auto\
     \ e:chosen) heap.push(e);\n    }\n    return edges;\n}\n\n}  // namespace eez::daily\n\
-    #line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #line 9 \"daily/graph/MaxFlow.hpp\"\n\nnamespace eez::daily {\n\n// Dinic's algorithm\
     \ with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int to; long\
     \ long cap; };\n    std::vector<std::vector<std::size_t>> adj_;\n    std::vector<Arc>\
@@ -110,7 +112,7 @@ data:
     \              auto [v, c] = arcs_[i];\n                if (c > 0 && !reachable[v])\
     \ {\n                    reachable[v] = true;\n                    q.push(v);\n\
     \                }\n            }\n        }\n        return reachable;\n    }\n\
-    };\n\n} // namespace eez::daily\n#line 9 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
+    };\n\n} // namespace eez::daily\n#line 10 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct BipartiteWeightedVertexCover {\n    long\
     \ long cover_cost, independent_weight;\n    std::vector<int> left_cover,right_cover,left_independent,right_independent;\n\
     \    std::vector<long long> edge_packing;\n};\n\ninline BipartiteWeightedVertexCover\
@@ -134,22 +136,24 @@ data:
     \    for(int r=0;r<nr;++r)\n        (from_source[nl+r]?ans.right_cover:ans.right_independent).push_back(r);\n\
     \    ans.edge_packing.reserve(edges.size());\n    for(Id i=0;i<edges.size();++i)\
     \ ans.edge_packing.push_back(flow.edge(offset+i).flow);\n    return ans;\n}\n\n\
-    }  // namespace eez::daily\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 11 \"daily/graph/BipartiteMatching.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n    // Edge ID at each\
-    \ vertex, or -1 if it is unmatched.\n    std::vector<int> left_edge, right_edge;\n\
-    \    std::vector<int> edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching\
-    \ bipartite_matching(\n    int nl,int nr,std::span<const std::pair<int,int>> edges)\
-    \ {\n    constexpr int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0)\
-    \ throw std::invalid_argument(\"negative bipartite size\");\n    if (nl==inf ||\
-    \ edges.size()>std::size_t(inf))\n        throw std::length_error(\"bipartite\
-    \ graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n    for(int\
-    \ id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n        if(u<0\
-    \ || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"invalid bipartite\
-    \ endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int> left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n\
-    \    std::vector<std::size_t> cursor(nl);\n    // Hopcroft-Karp; find the shortest\
-    \ augmenting length in left-vertex layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n\
-    \        queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
+    }  // namespace eez::daily\n#line 2 \"daily/graph/DulmageMendelsohn.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/graph/DulmageMendelsohn.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#line 11 \"daily/graph/BipartiteMatching.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n\
+    \    std::vector<int> left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover,\
+    \ right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int\
+    \ nr,std::span<const std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
+    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
+    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
+    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
+    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
+    invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
+    \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
+    \ cursor(nl);\n    // Hopcroft-Karp; find the shortest augmenting length in left-vertex\
+    \ layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n \
+    \       queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
     \        int limit=inf;\n        for(std::size_t i=0;i<queue.size();++i) {\n \
     \           int u=queue[i];\n            if(dist[u]>=limit) break;\n         \
     \   for(int id:adj[u]) {\n                int other=right[edges[id].second];\n\
@@ -184,24 +188,25 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -209,7 +214,7 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 10 \"daily/graph/DulmageMendelsohn.hpp\"\n\
+    }\n} // namespace eez::daily\n#line 11 \"daily/graph/DulmageMendelsohn.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct DulmageMendelsohn {\n    enum Kind { RightDeficient,\
     \ Balanced, LeftDeficient };\n    struct Block { Kind kind; std::vector<int> left,right;\
     \ };\n    std::vector<int> matching,left_block,right_block;\n    std::vector<Block>\
@@ -394,7 +399,7 @@ data:
   isVerificationFile: false
   path: tests/daily_bipartite_tools.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_bipartite_tools.cpp

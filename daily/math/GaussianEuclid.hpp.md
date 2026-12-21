@@ -6,16 +6,17 @@ data:
     path: tests/gaussian_euclid.cpp
     title: tests/gaussian_euclid.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
     title: verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/GaussianEuclid.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussianEuclid.hpp
+  bundledCode: "#line 2 \"daily/math/GaussianEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html\n\
     #include <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nstruct GaussianInteger {\n    std::int64_t real, imag;\n    friend constexpr\
     \ bool operator==(GaussianInteger, GaussianInteger) = default;\n};\n\nstruct GaussianBezout\
@@ -57,7 +58,8 @@ data:
     \ q, t);\n        a = b; b = r;\n        u = s; s = next_u;\n        v = t; t\
     \ = next_v;\n    }\n    const int k = turns(a);\n    return {rotate(a, k), rotate(u,\
     \ k), rotate(v, k)};\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussianEuclid.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html\n#include\
     \ <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nstruct GaussianInteger {\n    std::int64_t real, imag;\n    friend constexpr\
     \ bool operator==(GaussianInteger, GaussianInteger) = default;\n};\n\nstruct GaussianBezout\
@@ -104,8 +106,8 @@ data:
   path: daily/math/GaussianEuclid.hpp
   requiredBy:
   - tests/gaussian_euclid.cpp
-  timestamp: '2026-12-16 02:27:44+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-gcd-of-gaussian-integers.test.cpp
 documentation_of: daily/math/GaussianEuclid.hpp

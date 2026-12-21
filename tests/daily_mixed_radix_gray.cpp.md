@@ -11,15 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/MixedRadixGrayCode.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass MixedRadixGrayCode {\n    using U=std::uint64_t;\n\
-    \    static constexpr U max=std::numeric_limits<U>::max();\n    std::vector<U>\
-    \ radices_;\n    std::vector<std::optional<U>> prefix_;\n\npublic:\n    struct\
-    \ Step { std::size_t index; U before,after; };\n\n    class Cursor {\n       \
-    \ struct Axis { std::size_t index; U last; bool up; };\n        std::vector<U>\
-    \ digits_;\n        std::vector<Axis> axes_;\n        std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/math/MixedRadixGrayCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MixedRadixGrayCode.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass MixedRadixGrayCode {\n  \
+    \  using U=std::uint64_t;\n    static constexpr U max=std::numeric_limits<U>::max();\n\
+    \    std::vector<U> radices_;\n    std::vector<std::optional<U>> prefix_;\n\n\
+    public:\n    struct Step { std::size_t index; U before,after; };\n\n    class\
+    \ Cursor {\n        struct Axis { std::size_t index; U last; bool up; };\n   \
+    \     std::vector<U> digits_;\n        std::vector<Axis> axes_;\n        std::vector<std::size_t>\
     \ focus_;\n\n        explicit Cursor(std::span<const U> radices):digits_(radices.size())\
     \ {\n            for (std::size_t i=0;i<radices.size();++i)\n                if\
     \ (radices[i]>1) axes_.push_back({i,radices[i]-1,true});\n            focus_.resize(axes_.size()+1);\n\
@@ -127,7 +127,7 @@ data:
   isVerificationFile: false
   path: tests/daily_mixed_radix_gray.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_mixed_radix_gray.cpp

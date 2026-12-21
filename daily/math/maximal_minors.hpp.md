@@ -2,11 +2,11 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedEulerCircuitCount.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u30AA\u30A4\u30E9\u30FC\u9589\u8DEF\
       \u6570 (DirectedEulerCircuitCount)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/arborescence_weights.hpp
     title: "\u5168\u3066\u306E\u6839\u306B\u5BFE\u3059\u308B\u6709\u5411\u5168\u57DF\
       \u6728\u306E\u91CD\u307F\u548C"
@@ -17,19 +17,20 @@ data:
     path: tests/daily_capacity_and_euler.cpp
     title: tests/daily_capacity_and_euler.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
     title: verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
     title: verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/maximal_minors.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/maximal_minors.hpp
+  bundledCode: "#line 2 \"daily/math/maximal_minors.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n\
     #include <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n// m x (m+1) over a field: entry\
     \ j = (-1)^(m+j) det(A without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
@@ -49,7 +50,8 @@ data:
     \ scale.\n    y[col[m]] = det;\n    for (size_t i = m; i-- > 0;)\n        for\
     \ (size_t j = i + 1; j <= m; ++j) y[col[i]] -= a[i][j] * y[col[j]];\n    return\
     \ y;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/maximal_minors.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/maximal_minors.hpp.html\n#include\
     \ <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n// m x (m+1) over a field: entry j = (-1)^(m+j)\
     \ det(A without column j).\ntemplate<class F>\nstd::vector<F> signed_maximal_minors(std::vector<std::vector<F>>\
@@ -77,8 +79,8 @@ data:
   - daily/graph/arborescence_weights.hpp
   - tests/arborescence.cpp
   - tests/daily_capacity_and_euler.cpp
-  timestamp: '2026-12-15 22:15:55+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/count-directed-euler-circuits.test.cpp
   - verify/verify-yosupo-math/yosupo-matrix-det-maximal-minors.test.cpp

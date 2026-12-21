@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:
@@ -16,8 +16,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DirectedStrongBridges.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedStrongBridges.hpp
+  bundledCode: "#line 2 \"daily/graph/DirectedStrongBridges.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedStrongBridges.hpp.html\n\
+    #line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -50,24 +53,25 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -75,8 +79,8 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedStrongBridges.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#line 10 \"daily/graph/DirectedStrongBridges.hpp\"\
+    }\n} // namespace eez::daily\n#line 7 \"daily/graph/DirectedStrongBridges.hpp\"\
+    \n#include <span>\n#include <stdexcept>\n#line 11 \"daily/graph/DirectedStrongBridges.hpp\"\
     \n\nnamespace eez::daily {\nstruct DirectedStrongBridge {\n    std::size_t edge;\n\
     \    int root;\n    bool disconnects_from_root,disconnects_to_root;\n};\n\ninline\
     \ std::vector<DirectedStrongBridge> directed_strong_bridges(\n    int n,std::span<const\
@@ -114,8 +118,10 @@ data:
     \        }\n    }\n    std::vector<DirectedStrongBridge> result;\n    for(Id i=0;i<edges.size();++i)\
     \ if(flags[i])\n        result.push_back({i,root[scc.id[edges[i].first]],bool(flags[i]&1U),bool(flags[i]&2U)});\n\
     \    return result;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"DominatorTree.hpp\"\n#include \"StronglyConnectedComponents.hpp\"\
-    \n#include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedStrongBridges.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DirectedStrongBridges.hpp.html\n\
+    #include \"DominatorTree.hpp\"\n#include \"StronglyConnectedComponents.hpp\"\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct DirectedStrongBridge\
     \ {\n    std::size_t edge;\n    int root;\n    bool disconnects_from_root,disconnects_to_root;\n\
     };\n\ninline std::vector<DirectedStrongBridge> directed_strong_bridges(\n    int\
@@ -161,7 +167,7 @@ data:
   path: daily/graph/DirectedStrongBridges.hpp
   requiredBy:
   - tests/daily_directed_strong_bridges.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DirectedStrongBridges.hpp
@@ -186,7 +192,7 @@ title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u6A4B (DirectedStrongBridges)
 
 ## 計算量
 
-頂点数 $N$、辺数 $M$。強連結成分 $C$ の頂点数を $N_C$、自己ループ以外の内部辺数を $M_C$ とすると、時間 $O(1+N+M+\sum_C M_C\log(N_C+1))$、領域 $O(1+N+M)$。
+頂点数 $N$、辺数 $M$。強連結成分 $C$ の頂点数を $N_C$、自己ループ以外の内部辺数を $M_C$ とすると、時間 $O(N+M+\sum_C M_C\log(N_C+1))$、領域 $O(N+M)$。
 成分をまたぐ辺や自己ループは支配木に渡さない。サイクルのないグラフでは強連結成分分解と入力辺の走査だけで済む。終点の支配部分木の外にある入辺の始点には、終点を避けて到達できます。そのため入辺候補が一つだけなら必須です。参考：[Italiano・Laura・Santaroni](https://doi.org/10.1016/j.tcs.2011.11.011)。本実装の時間は利用する支配木アルゴリズムの上界です。 C++20、AVX2 不要です。
 
 元の各強連結成分で正向き・逆向きの支配木を求め、ある頂点の支配部分木の外からその頂点に直接入る辺が一つだけのとき、その辺を記録する。

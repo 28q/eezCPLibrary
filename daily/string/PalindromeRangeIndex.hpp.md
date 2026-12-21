@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Manacher.hpp
     title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
   _extendedRequiredBy:
@@ -18,13 +18,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PalindromeRangeIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/Manacher.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cassert>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t> odd_,\
-    \ even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
+    - https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRangeIndex.hpp
+  bundledCode: "#line 2 \"daily/string/PalindromeRangeIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeIndex.hpp.html\n\
+    #line 2 \"daily/string/Manacher.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/Manacher.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass Manacher {\n    std::vector<std::size_t>\
+    \ odd_, even_;\n\n    template<bool Odd, class Seq>\n    static std::vector<std::size_t>\
     \ radii(const Seq& s) {\n        const std::size_t n = s.size();\n        std::vector<std::size_t>\
     \ d(n);\n        for (std::size_t i = 0, l = 0, r = 0; i < n; ++i) {\n       \
     \     // [l,r) is the previously reached rightmost palindrome.\n            auto\
@@ -45,10 +45,11 @@ data:
     \          if (even_[i] + even_[i] > r - l) {\n                l = i - even_[i];\n\
     \                r = i + even_[i];\n            }\n        }\n        return {l,\
     \ r};\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n// Owning O(1) static arg-extremum with stable ties.\n\n#line 5 \"daily/data-structure/RangeExtremumIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#line 6 \"daily/data-structure/RangeExtremumIndex.hpp\"\
     \n#include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
-    #line 15 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
+    #line 16 \"daily/data-structure/RangeExtremumIndex.hpp\"\n\nnamespace eez::daily\
     \ {\n\nenum class ExtremumTie { earliest, latest };\n\ntemplate<class T, class\
     \ Compare = std::less<T>, ExtremumTie Tie = ExtremumTie::earliest>\nclass RangeExtremumIndex\
     \ {\n    static_assert(!std::is_same_v<T, bool>, \"use a byte type instead of\
@@ -122,9 +123,10 @@ data:
     \ {\n        const auto a = longest_odd(l, r), b = longest_even(l, r);\n     \
     \   return a.second - a.first >= b.second - b.first ? a : b;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"Manacher.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\n#include\
-    \ <cstddef>\n#include <functional>\n#include <limits>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRangeIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeIndex.hpp.html\n\
+    #include \"Manacher.hpp\"\n#include \"../data-structure/RangeExtremumIndex.hpp\"\
+    \n#include <cstddef>\n#include <functional>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass PalindromeRangeIndex\
     \ {\n    using Max = RangeExtremumIndex<int, std::greater<int>>;\n    Max odd_,\
     \ even_;\n\n    static std::pair<int, int> best(const Max& radius, int l, int\
@@ -158,7 +160,7 @@ data:
   path: daily/string/PalindromeRangeIndex.hpp
   requiredBy:
   - tests/daily_substring_queries.cpp
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PalindromeRangeIndex.hpp

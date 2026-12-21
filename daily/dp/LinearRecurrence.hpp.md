@@ -10,37 +10,42 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/LinearRecurrence.hpp\"\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// c[j] multiplies f(k - d + j), i.e. oldest first.\n\
-    template<class T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\n\
-    T linear_recurrence_nth(const std::vector<T>& initial, const std::vector<T>& c,\
-    \ std::uint64_t n,\n                        T zero = T{}, T one = T{1}, Add add\
-    \ = {}, Mul mul = {}) {\n    const auto d = c.size();\n    if (!d || initial.size()\
-    \ != d) throw std::invalid_argument(\"linear recurrence size mismatch\");\n  \
-    \  if (n < d) return initial[static_cast<std::size_t>(n)];\n    auto product =\
-    \ [&](const std::vector<T>& a, const std::vector<T>& b) {\n        std::vector<T>\
-    \ p;\n        if (d > p.max_size() / 2 + p.max_size() % 2) throw std::length_error(\"\
-    recurrence too large\");\n        p.assign(d + (d - 1), zero);\n        for (std::size_t\
-    \ i = 0; i < d; ++i)\n            for (std::size_t j = 0; j < d; ++j) p[i + j]\
-    \ = add(p[i + j], mul(a[i], b[j]));\n        for (std::size_t h = p.size(); h\
-    \ > d; --h) {\n            const auto i = h - 1;\n            for (std::size_t\
-    \ j = 0; j < d; ++j) p[i - d + j] = add(p[i - d + j], mul(p[i], c[j]));\n    \
-    \    }\n        p.resize(d, zero);\n        return p;\n    };\n    std::vector<T>\
-    \ a(d, zero), r(d, zero);\n    r[0] = one;\n    if (d == 1) a[0] = c[0]; else\
-    \ a[1] = one;\n    for (; n; n >>= 1) {\n        if (n & 1) r = product(r, a);\n\
-    \        if (n > 1) a = product(a, a);\n    }\n    T answer = zero;\n    for (std::size_t\
-    \ i = 0; i < d; ++i) answer = add(answer, mul(r[i], initial[i]));\n    return\
-    \ answer;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// c[j] multiplies\
-    \ f(k - d + j), i.e. oldest first.\ntemplate<class T, class Add = std::plus<T>,\
-    \ class Mul = std::multiplies<T>>\nT linear_recurrence_nth(const std::vector<T>&\
-    \ initial, const std::vector<T>& c, std::uint64_t n,\n                       \
-    \ T zero = T{}, T one = T{1}, Add add = {}, Mul mul = {}) {\n    const auto d\
-    \ = c.size();\n    if (!d || initial.size() != d) throw std::invalid_argument(\"\
-    linear recurrence size mismatch\");\n    if (n < d) return initial[static_cast<std::size_t>(n)];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/LinearRecurrence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/LinearRecurrence.hpp
+  bundledCode: "#line 2 \"daily/dp/LinearRecurrence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/LinearRecurrence.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// c[j] multiplies f(k - d + j),\
+    \ i.e. oldest first.\ntemplate<class T, class Add = std::plus<T>, class Mul =\
+    \ std::multiplies<T>>\nT linear_recurrence_nth(const std::vector<T>& initial,\
+    \ const std::vector<T>& c, std::uint64_t n,\n                        T zero =\
+    \ T{}, T one = T{1}, Add add = {}, Mul mul = {}) {\n    const auto d = c.size();\n\
+    \    if (!d || initial.size() != d) throw std::invalid_argument(\"linear recurrence\
+    \ size mismatch\");\n    if (n < d) return initial[static_cast<std::size_t>(n)];\n\
+    \    auto product = [&](const std::vector<T>& a, const std::vector<T>& b) {\n\
+    \        std::vector<T> p;\n        if (d > p.max_size() / 2 + p.max_size() %\
+    \ 2) throw std::length_error(\"recurrence too large\");\n        p.assign(d +\
+    \ (d - 1), zero);\n        for (std::size_t i = 0; i < d; ++i)\n            for\
+    \ (std::size_t j = 0; j < d; ++j) p[i + j] = add(p[i + j], mul(a[i], b[j]));\n\
+    \        for (std::size_t h = p.size(); h > d; --h) {\n            const auto\
+    \ i = h - 1;\n            for (std::size_t j = 0; j < d; ++j) p[i - d + j] = add(p[i\
+    \ - d + j], mul(p[i], c[j]));\n        }\n        p.resize(d, zero);\n       \
+    \ return p;\n    };\n    std::vector<T> a(d, zero), r(d, zero);\n    r[0] = one;\n\
+    \    if (d == 1) a[0] = c[0]; else a[1] = one;\n    for (; n; n >>= 1) {\n   \
+    \     if (n & 1) r = product(r, a);\n        if (n > 1) a = product(a, a);\n \
+    \   }\n    T answer = zero;\n    for (std::size_t i = 0; i < d; ++i) answer =\
+    \ add(answer, mul(r[i], initial[i]));\n    return answer;\n}\n\n}  // namespace\
+    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/LinearRecurrence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/LinearRecurrence.hpp.html\n\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// c[j] multiplies f(k - d + j),\
+    \ i.e. oldest first.\ntemplate<class T, class Add = std::plus<T>, class Mul =\
+    \ std::multiplies<T>>\nT linear_recurrence_nth(const std::vector<T>& initial,\
+    \ const std::vector<T>& c, std::uint64_t n,\n                        T zero =\
+    \ T{}, T one = T{1}, Add add = {}, Mul mul = {}) {\n    const auto d = c.size();\n\
+    \    if (!d || initial.size() != d) throw std::invalid_argument(\"linear recurrence\
+    \ size mismatch\");\n    if (n < d) return initial[static_cast<std::size_t>(n)];\n\
     \    auto product = [&](const std::vector<T>& a, const std::vector<T>& b) {\n\
     \        std::vector<T> p;\n        if (d > p.max_size() / 2 + p.max_size() %\
     \ 2) throw std::length_error(\"recurrence too large\");\n        p.assign(d +\
@@ -60,7 +65,7 @@ data:
   path: daily/dp/LinearRecurrence.hpp
   requiredBy:
   - tests/daily_math_complements.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/LinearRecurrence.hpp

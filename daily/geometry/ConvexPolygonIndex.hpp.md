@@ -6,26 +6,26 @@ data:
     path: tests/convex_polygon_index.cpp
     title: tests/convex_polygon_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/geometry/ConvexPolygonIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <compare>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass ConvexPolygonIndex {\npublic:\n    using Coord=std::int64_t;\n  \
-    \  static constexpr Coord coordinate_limit=Coord(1)<<60;\n    struct Point { Coord\
-    \ x,y; auto operator<=>(const Point&) const=default; };\n    struct Face { int\
-    \ first,last; }; // equal IDs indicate a single vertex\n    enum class Location\
-    \ { outside,boundary,inside };\n\nprivate:\n    using Wide=__int128_t;\n    struct\
-    \ Vector { Wide x,y; };\n    std::vector<Point> hull;\n    int rotation=0;\n\n\
-    \    static Vector diff(Point a,Point b) {\n        return {Wide(a.x)-b.x,Wide(a.y)-b.y};\n\
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexPolygonIndex.hpp
+  bundledCode: "#line 2 \"daily/geometry/ConvexPolygonIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <compare>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass ConvexPolygonIndex {\npublic:\n\
+    \    using Coord=std::int64_t;\n    static constexpr Coord coordinate_limit=Coord(1)<<60;\n\
+    \    struct Point { Coord x,y; auto operator<=>(const Point&) const=default; };\n\
+    \    struct Face { int first,last; }; // equal IDs indicate a single vertex\n\
+    \    enum class Location { outside,boundary,inside };\n\nprivate:\n    using Wide=__int128_t;\n\
+    \    struct Vector { Wide x,y; };\n    std::vector<Point> hull;\n    int rotation=0;\n\
+    \n    static Vector diff(Point a,Point b) {\n        return {Wide(a.x)-b.x,Wide(a.y)-b.y};\n\
     \    }\n    static Wide cross(Vector a,Vector b) { return a.x*b.y-a.y*b.x; }\n\
     \    static Wide turn(Point a,Point b,Point p) { return cross(diff(b,a),diff(p,a));\
     \ }\n    static Wide dot(Point a,Point d) { return Wide(a.x)*d.x+Wide(a.y)*d.y;\
@@ -73,8 +73,9 @@ data:
     \ l=m+1;\n            else r=m;\n        }\n        int i=edge_at(l==n?0:l);\n\
     \        if(l!=n && !angle_less(d,normal(i))) return Face{i,next(i)};\n      \
     \  return Face{i,i};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <compare>\n#include <cstdint>\n#include <limits>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexPolygonIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonIndex.hpp.html\n\
+    \n#include <algorithm>\n#include <compare>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass ConvexPolygonIndex {\npublic:\n\
     \    using Coord=std::int64_t;\n    static constexpr Coord coordinate_limit=Coord(1)<<60;\n\
@@ -135,8 +136,8 @@ data:
   path: daily/geometry/ConvexPolygonIndex.hpp
   requiredBy:
   - tests/convex_polygon_index.cpp
-  timestamp: '2026-12-16 00:36:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
 documentation_of: daily/geometry/ConvexPolygonIndex.hpp

@@ -10,9 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/PreconditionedConjugateGradient.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PreconditionedConjugateGradient.hpp
   bundledCode: "#line 2 \"daily/linear-algebra/PreconditionedConjugateGradient.hpp\"\
-    \n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PreconditionedConjugateGradient.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\nenum class ConjugateGradientStatus { Converged, IterationLimit,\
     \ Breakdown };\nstruct ConjugateGradientOptions {\n    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n\
@@ -65,12 +68,13 @@ data:
     \ b,\n    ConjugateGradientOptions options={},std::span<const long double> initial={})\
     \ {\n    return preconditioned_conjugate_gradient(std::move(apply),\n        [](std::span<const\
     \ long double> x) { return x; },b,options,initial);\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nenum class ConjugateGradientStatus\
-    \ { Converged, IterationLimit, Breakdown };\nstruct ConjugateGradientOptions {\n\
-    \    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n    std::size_t\
-    \ max_iterations=1000,residual_refresh=64;\n};\nstruct ConjugateGradientResult\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PreconditionedConjugateGradient.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PreconditionedConjugateGradient.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nenum class ConjugateGradientStatus { Converged, IterationLimit,\
+    \ Breakdown };\nstruct ConjugateGradientOptions {\n    long double relative_tolerance=1e-10L,absolute_tolerance=0;\n\
+    \    std::size_t max_iterations=1000,residual_refresh=64;\n};\nstruct ConjugateGradientResult\
     \ {\n    std::vector<long double> x;\n    long double residual_norm;\n    std::size_t\
     \ iterations;\n    ConjugateGradientStatus status;\n};\n\n// A and the inverse\
     \ preconditioner must both be symmetric positive definite.\ntemplate<class Apply,class\
@@ -124,7 +128,7 @@ data:
   path: daily/linear-algebra/PreconditionedConjugateGradient.hpp
   requiredBy:
   - tests/daily_counts_and_cg.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/PreconditionedConjugateGradient.hpp

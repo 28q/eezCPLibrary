@@ -11,19 +11,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/GlobalRelabelArray.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <functional>\n\
-    #include <map>\n#include <optional>\n#include <span>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Array with both point assignment and\
-    \ position-independent label changes.\ntemplate<class Label,class Less=std::less<Label>>\n\
-    class GlobalRelabelArray {\n    using I=std::size_t;\n    struct Group {\n   \
-    \     I parent,nodes=1,active=0;\n        std::optional<Label> label;\n    };\n\
-    \    using Labels=std::map<Label,I,Less>;\n    Labels active_;\n    std::vector<I>\
-    \ token_;\n    mutable std::vector<Group> groups_; // find compresses historical\
-    \ group IDs\n\n    I root(I p) const {\n        auto q=p;\n        while (groups_[q].parent!=q)\
-    \ q=groups_[q].parent;\n        while (p!=q) {\n            const auto next=groups_[p].parent;\n\
-    \            groups_[p].parent=q;\n            p=next;\n        }\n        return\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/GlobalRelabelArray.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/GlobalRelabelArray.hpp
+  bundledCode: "#line 2 \"daily/data-structure/GlobalRelabelArray.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/GlobalRelabelArray.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Array with both point assignment and position-independent label changes.\n\
+    template<class Label,class Less=std::less<Label>>\nclass GlobalRelabelArray {\n\
+    \    using I=std::size_t;\n    struct Group {\n        I parent,nodes=1,active=0;\n\
+    \        std::optional<Label> label;\n    };\n    using Labels=std::map<Label,I,Less>;\n\
+    \    Labels active_;\n    std::vector<I> token_;\n    mutable std::vector<Group>\
+    \ groups_; // find compresses historical group IDs\n\n    I root(I p) const {\n\
+    \        auto q=p;\n        while (groups_[q].parent!=q) q=groups_[q].parent;\n\
+    \        while (p!=q) {\n            const auto next=groups_[p].parent;\n    \
+    \        groups_[p].parent=q;\n            p=next;\n        }\n        return\
     \ q;\n    }\n    I ensure(const Label& label) {\n        const auto p=groups_.size();\n\
     \        const auto [it,is_new]=active_.try_emplace(label,p);\n        if (is_new)\
     \ groups_.push_back({p,1,0,it->first});\n        return it->second;\n    }\n \
@@ -66,10 +67,11 @@ data:
     \        return result;\n    }\n    template<class Emit>\n    void for_each_label(Emit\
     \ emit) const {\n        for (const auto& [label,p]:active_) emit(label,groups_[p].active);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n#include\
-    \ <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    // Array with both point assignment and position-independent label changes.\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/GlobalRelabelArray.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/GlobalRelabelArray.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Array with both point assignment and position-independent label changes.\n\
     template<class Label,class Less=std::less<Label>>\nclass GlobalRelabelArray {\n\
     \    using I=std::size_t;\n    struct Group {\n        I parent,nodes=1,active=0;\n\
     \        std::optional<Label> label;\n    };\n    using Labels=std::map<Label,I,Less>;\n\
@@ -125,7 +127,7 @@ data:
   path: daily/data-structure/GlobalRelabelArray.hpp
   requiredBy:
   - tests/daily_global_relabel.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/GlobalRelabelArray.hpp
@@ -155,7 +157,7 @@ title: "\u914D\u5217\u5168\u4F53\u306E\u540C\u5024\u7F6E\u63DB\u3068\u70B9\u4EE3
 ## 計算量
 
 $N$ を配列長、$D$ を現在のラベル種類数、$G$ を累積して生成されたグループ数とする。
-全体置換・交換・個数照会は $O(1+\log(D+1))$。点代入はこれに $O(\alpha(G))$ の償却時間を加える。
+全体置換・交換・個数照会は $O(\log(D+2))$。点代入はこれに $O(\alpha(G))$ の償却時間を加える。
 点取得は償却 $O(\alpha(G))$、復元は償却 $O(N\alpha(G))$。
 領域は $O(N+G)$。比較と値コピーは定数時間とする。
 

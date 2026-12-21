@@ -10,53 +10,57 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/DigitDP.hpp\"\n#include <array>\n#include <cassert>\n\
-    #include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n// Counts 0 <=\
-    \ x <= bound. Padding zeros are not consumed; accept(state,false) decides for\
-    \ 0.\ntemplate<class Count, class Next, class Accept>\nCount digit_dp(const std::vector<int>&\
-    \ bound, int base, int states, int initial,\n               Next next, Accept\
-    \ accept) {\n    assert(base >= 2 && states > 0 && 0 <= initial && initial < states);\n\
-    \    using Cell = std::array<Count, 4>;\n    std::vector<Cell> dp(states), ndp(states);\n\
-    \    dp[initial][2] += Count{1};\n    for (int lim : bound) {\n        assert(0\
-    \ <= lim && lim < base);\n        ndp.assign(states, Cell{});\n        for (int\
-    \ s = 0; s < states; ++s)\n            for (int tight = 0; tight <= 1; ++tight)\n\
-    \                for (int begun = 0; begun <= 1; ++begun)\n                  \
-    \  for (int d = 0; d <= (tight ? lim : base - 1); ++d) {\n                   \
-    \     const bool b = begun || d;\n                        const int t = b ? next(s,\
-    \ d) : s;\n                        assert(-1 <= t && t < states);\n          \
-    \              if (t == -1) continue;\n                        ndp[t][2 * (tight\
-    \ && d == lim) + b] += dp[s][2 * tight + begun];\n                    }\n    \
-    \    dp.swap(ndp);\n    }\n    Count ans{};\n    for (int s = 0; s < states; ++s)\n\
-    \        for (int b = 0; b <= 1; ++b)\n            if (accept(s, b)) {\n     \
-    \           ans += dp[s][b];\n                ans += dp[s][2 + b];\n         \
-    \   }\n    return ans;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <cassert>\n#include <cstddef>\n\
-    #include <vector>\n\nnamespace eez::daily {\n// Counts 0 <= x <= bound. Padding\
-    \ zeros are not consumed; accept(state,false) decides for 0.\ntemplate<class Count,\
-    \ class Next, class Accept>\nCount digit_dp(const std::vector<int>& bound, int\
-    \ base, int states, int initial,\n               Next next, Accept accept) {\n\
-    \    assert(base >= 2 && states > 0 && 0 <= initial && initial < states);\n  \
-    \  using Cell = std::array<Count, 4>;\n    std::vector<Cell> dp(states), ndp(states);\n\
-    \    dp[initial][2] += Count{1};\n    for (int lim : bound) {\n        assert(0\
-    \ <= lim && lim < base);\n        ndp.assign(states, Cell{});\n        for (int\
-    \ s = 0; s < states; ++s)\n            for (int tight = 0; tight <= 1; ++tight)\n\
-    \                for (int begun = 0; begun <= 1; ++begun)\n                  \
-    \  for (int d = 0; d <= (tight ? lim : base - 1); ++d) {\n                   \
-    \     const bool b = begun || d;\n                        const int t = b ? next(s,\
-    \ d) : s;\n                        assert(-1 <= t && t < states);\n          \
-    \              if (t == -1) continue;\n                        ndp[t][2 * (tight\
-    \ && d == lim) + b] += dp[s][2 * tight + begun];\n                    }\n    \
-    \    dp.swap(ndp);\n    }\n    Count ans{};\n    for (int s = 0; s < states; ++s)\n\
-    \        for (int b = 0; b <= 1; ++b)\n            if (accept(s, b)) {\n     \
-    \           ans += dp[s][b];\n                ans += dp[s][2 + b];\n         \
-    \   }\n    return ans;\n}\n} // namespace eez::daily\n"
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/DigitDP.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DigitDP.hpp
+  bundledCode: "#line 2 \"daily/dp/DigitDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DigitDP.hpp.html\n\
+    #include <array>\n#include <cassert>\n#include <cstddef>\n#include <vector>\n\n\
+    namespace eez::daily {\n// Counts 0 <= x <= bound. Padding zeros are not consumed;\
+    \ accept(state,false) decides for 0.\ntemplate<class Count, class Next, class\
+    \ Accept>\nCount digit_dp(const std::vector<int>& bound, int base, int states,\
+    \ int initial,\n               Next next, Accept accept) {\n    assert(base >=\
+    \ 2 && states > 0 && 0 <= initial && initial < states);\n    using Cell = std::array<Count,\
+    \ 4>;\n    std::vector<Cell> dp(states), ndp(states);\n    dp[initial][2] += Count{1};\n\
+    \    for (int lim : bound) {\n        assert(0 <= lim && lim < base);\n      \
+    \  ndp.assign(states, Cell{});\n        for (int s = 0; s < states; ++s)\n   \
+    \         for (int tight = 0; tight <= 1; ++tight)\n                for (int begun\
+    \ = 0; begun <= 1; ++begun)\n                    for (int d = 0; d <= (tight ?\
+    \ lim : base - 1); ++d) {\n                        const bool b = begun || d;\n\
+    \                        const int t = b ? next(s, d) : s;\n                 \
+    \       assert(-1 <= t && t < states);\n                        if (t == -1) continue;\n\
+    \                        ndp[t][2 * (tight && d == lim) + b] += dp[s][2 * tight\
+    \ + begun];\n                    }\n        dp.swap(ndp);\n    }\n    Count ans{};\n\
+    \    for (int s = 0; s < states; ++s)\n        for (int b = 0; b <= 1; ++b)\n\
+    \            if (accept(s, b)) {\n                ans += dp[s][b];\n         \
+    \       ans += dp[s][2 + b];\n            }\n    return ans;\n}\n} // namespace\
+    \ eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DigitDP.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/DigitDP.hpp.html\n#include <array>\n\
+    #include <cassert>\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n// Counts 0 <= x <= bound. Padding zeros are not consumed; accept(state,false)\
+    \ decides for 0.\ntemplate<class Count, class Next, class Accept>\nCount digit_dp(const\
+    \ std::vector<int>& bound, int base, int states, int initial,\n              \
+    \ Next next, Accept accept) {\n    assert(base >= 2 && states > 0 && 0 <= initial\
+    \ && initial < states);\n    using Cell = std::array<Count, 4>;\n    std::vector<Cell>\
+    \ dp(states), ndp(states);\n    dp[initial][2] += Count{1};\n    for (int lim\
+    \ : bound) {\n        assert(0 <= lim && lim < base);\n        ndp.assign(states,\
+    \ Cell{});\n        for (int s = 0; s < states; ++s)\n            for (int tight\
+    \ = 0; tight <= 1; ++tight)\n                for (int begun = 0; begun <= 1; ++begun)\n\
+    \                    for (int d = 0; d <= (tight ? lim : base - 1); ++d) {\n \
+    \                       const bool b = begun || d;\n                        const\
+    \ int t = b ? next(s, d) : s;\n                        assert(-1 <= t && t < states);\n\
+    \                        if (t == -1) continue;\n                        ndp[t][2\
+    \ * (tight && d == lim) + b] += dp[s][2 * tight + begun];\n                  \
+    \  }\n        dp.swap(ndp);\n    }\n    Count ans{};\n    for (int s = 0; s <\
+    \ states; ++s)\n        for (int b = 0; b <= 1; ++b)\n            if (accept(s,\
+    \ b)) {\n                ans += dp[s][b];\n                ans += dp[s][2 + b];\n\
+    \            }\n    return ans;\n}\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/DigitDP.hpp
   requiredBy:
   - tests/daily_dp_toolkit.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/DigitDP.hpp

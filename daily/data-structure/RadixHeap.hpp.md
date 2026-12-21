@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RadixHeap.hpp\"\n#include <array>\n\
-    #include <bit>\n#include <cassert>\n#include <concepts>\n#include <cstddef>\n\
-    #include <limits>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<std::unsigned_integral Key, class Value>\n\
-    requires (!std::is_same_v<Key, bool> && std::is_same_v<Key, std::remove_cv_t<Key>>)\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RadixHeap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RadixHeap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RadixHeap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RadixHeap.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <concepts>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <type_traits>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral Key, class\
+    \ Value>\nrequires (!std::is_same_v<Key, bool> && std::is_same_v<Key, std::remove_cv_t<Key>>)\n\
     class RadixHeap {\n    using Entry = std::pair<Key, Value>;\n    static constexpr\
     \ auto bits = std::numeric_limits<Key>::digits;\n    std::array<std::vector<Entry>,\
     \ bits + 1> buckets_;\n    Key last_;\n    std::size_t size_ = 0;\n\n    std::size_t\
@@ -34,15 +36,17 @@ data:
     \        refill();\n        auto& b = buckets_[0];\n        auto entry = std::move(b.back());\n\
     \        b.pop_back();\n        --size_;\n        return entry;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cassert>\n#include\
-    \ <concepts>\n#include <cstddef>\n#include <limits>\n#include <type_traits>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral\
-    \ Key, class Value>\nrequires (!std::is_same_v<Key, bool> && std::is_same_v<Key,\
-    \ std::remove_cv_t<Key>>)\nclass RadixHeap {\n    using Entry = std::pair<Key,\
-    \ Value>;\n    static constexpr auto bits = std::numeric_limits<Key>::digits;\n\
-    \    std::array<std::vector<Entry>, bits + 1> buckets_;\n    Key last_;\n    std::size_t\
-    \ size_ = 0;\n\n    std::size_t bucket(Key k) const {\n        using Bits = std::make_unsigned_t<Key>;\n\
-    \        return std::bit_width(static_cast<Bits>(k ^ last_));\n    }\n\n    void\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RadixHeap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RadixHeap.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <concepts>\n#include\
+    \ <cstddef>\n#include <limits>\n#include <type_traits>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<std::unsigned_integral Key, class\
+    \ Value>\nrequires (!std::is_same_v<Key, bool> && std::is_same_v<Key, std::remove_cv_t<Key>>)\n\
+    class RadixHeap {\n    using Entry = std::pair<Key, Value>;\n    static constexpr\
+    \ auto bits = std::numeric_limits<Key>::digits;\n    std::array<std::vector<Entry>,\
+    \ bits + 1> buckets_;\n    Key last_;\n    std::size_t size_ = 0;\n\n    std::size_t\
+    \ bucket(Key k) const {\n        using Bits = std::make_unsigned_t<Key>;\n   \
+    \     return std::bit_width(static_cast<Bits>(k ^ last_));\n    }\n\n    void\
     \ refill() {\n        if (!buckets_[0].empty()) return;\n        std::size_t i\
     \ = 1;\n        while (buckets_[i].empty()) ++i;\n        std::vector<Entry> src;\n\
     \        src.swap(buckets_[i]);\n        last_ = src.front().first;\n        for\
@@ -61,7 +65,7 @@ data:
   path: daily/data-structure/RadixHeap.hpp
   requiredBy:
   - tests/daily_rollback_queues_and_rank.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RadixHeap.hpp

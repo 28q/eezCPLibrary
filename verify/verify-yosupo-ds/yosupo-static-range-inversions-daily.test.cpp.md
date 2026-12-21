@@ -1,22 +1,22 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_range_inversions_query
@@ -24,31 +24,34 @@ data:
     - https://judge.yosupo.jp/problem/static_range_inversions_query
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_range_inversions_query\"\
-    \n#line 2 \"daily/algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include <cassert>\n\
-    #include <cmath>\n#include <cstddef>\n#include <numeric>\n#include <span>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ninline std::vector<std::size_t>\
-    \ mo_order(int n, std::span<const std::pair<int,int>> ranges) {\n    assert(n\
-    \ >= 0);\n    std::vector<std::size_t> order(ranges.size());\n    if (order.empty())\
-    \ return order;\n    for (auto [l, r] : ranges) {\n        assert(0 <= l && l\
-    \ <= r && r <= n);\n        (void)l; (void)r;\n    }\n    std::iota(order.begin(),\
-    \ order.end(), std::size_t{0});\n    const int width = std::max(1, int(n / std::sqrt(static_cast<long\
-    \ double>(ranges.size()))));\n    std::sort(order.begin(), order.end(), [&](auto\
-    \ a, auto b) {\n        const auto [l, r] = ranges[a];\n        const auto [x,\
-    \ y] = ranges[b];\n        const int block = l / width;\n        if (block !=\
-    \ x / width) return block < x / width;\n        return block % 2 ? r > y : r <\
-    \ y;\n    });\n    return order;\n}\n\ntemplate<class State>\nvoid run_mo(int\
-    \ n, std::span<const std::pair<int,int>> ranges, State& state) {\n    int l =\
-    \ 0, r = 0;\n    for (auto i : mo_order(n, ranges)) {\n        const auto [ql,\
-    \ qr] = ranges[i];\n        while (l > ql) state.add_left(--l);\n        while\
-    \ (r < qr) state.add_right(r++);\n        while (l < ql) state.remove_left(l++);\n\
-    \        while (r > qr) state.remove_right(--r);\n        state.answer(i);\n \
-    \   }\n    while (l < r) state.remove_left(l++);\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n#line 4 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <stdexcept>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
-    \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
-    \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
+    \n#line 2 \"daily/algorithm/OfflineRangeInversions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeInversions.hpp.html\n\
+    #line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
+    \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
+    \ order(ranges.size());\n    if (order.empty()) return order;\n    for (auto [l,\
+    \ r] : ranges) {\n        assert(0 <= l && l <= r && r <= n);\n        (void)l;\
+    \ (void)r;\n    }\n    std::iota(order.begin(), order.end(), std::size_t{0});\n\
+    \    const int width = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
+    \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
+    \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
+    \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
+    \        return block % 2 ? r > y : r < y;\n    });\n    return order;\n}\n\n\
+    template<class State>\nvoid run_mo(int n, std::span<const std::pair<int,int>>\
+    \ ranges, State& state) {\n    int l = 0, r = 0;\n    for (auto i : mo_order(n,\
+    \ ranges)) {\n        const auto [ql, qr] = ranges[i];\n        while (l > ql)\
+    \ state.add_left(--l);\n        while (r < qr) state.add_right(r++);\n       \
+    \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
+    \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 5 \"daily/data-structure/FenwickTree.hpp\"\n#include <stdexcept>\n\
+    #line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static\
+    \ std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n); }\n\npublic:\n\
+    \    using size_type = std::size_t;\n    explicit FenwickTree(size_type n) : tree_(n,\
+    \ T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
     \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
     \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
     \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
@@ -91,8 +94,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 6 \"daily/algorithm/OfflineRangeInversions.hpp\"\n#include <climits>\n#include\
-    \ <functional>\n#line 12 \"daily/algorithm/OfflineRangeInversions.hpp\"\n\nnamespace\
+    \ 7 \"daily/algorithm/OfflineRangeInversions.hpp\"\n#include <climits>\n#include\
+    \ <functional>\n#line 13 \"daily/algorithm/OfflineRangeInversions.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class T, class Compare = std::less<>>\nstd::vector<long\
     \ long> offline_range_inversions(\n    std::span<const T> a, std::span<const std::pair<int,\
     \ int>> queries, Compare less = {}) {\n    if (a.size() > INT_MAX || queries.size()\
@@ -138,8 +141,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:49:09+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
 layout: document

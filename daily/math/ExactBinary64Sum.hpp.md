@@ -10,12 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ExactBinary64Sum.hpp\"\n#include <array>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n\n// Exact integer sum in units of 2^-1074, rounded\
-    \ just once on value().\nclass ExactBinary64Sum {\n    using U=std::uint64_t;\n\
-    \    using W=std::uint32_t;\n    using Magnitude=std::array<W,68>;\n    static_assert(sizeof(double)==sizeof(U)&&std::numeric_limits<double>::is_iec559&&\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/ExactBinary64Sum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/ExactBinary64Sum.hpp
+  bundledCode: "#line 2 \"daily/math/ExactBinary64Sum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExactBinary64Sum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Exact integer\
+    \ sum in units of 2^-1074, rounded just once on value().\nclass ExactBinary64Sum\
+    \ {\n    using U=std::uint64_t;\n    using W=std::uint32_t;\n    using Magnitude=std::array<W,68>;\n\
+    \    static_assert(sizeof(double)==sizeof(U)&&std::numeric_limits<double>::is_iec559&&\n\
     \                  std::numeric_limits<double>::digits==53&&std::numeric_limits<double>::max_exponent==1024);\n\
     \    static constexpr U sign=U{1}<<63,lead=U{1}<<52,frac=lead-1;\n    Magnitude\
     \ plus_{},minus_{};\n    U size_=0;\n\n    static void add_block(Magnitude& a,std::size_t\
@@ -55,11 +58,13 @@ data:
     \        }\n        if (exponent>=2047) return std::bit_cast<double>(raw_sign|(U{2047}<<52));\n\
     \        return std::bit_cast<double>(raw_sign|(exponent<<52)|(mantissa&frac));\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily {\n\
-    \n// Exact integer sum in units of 2^-1074, rounded just once on value().\nclass\
-    \ ExactBinary64Sum {\n    using U=std::uint64_t;\n    using W=std::uint32_t;\n\
-    \    using Magnitude=std::array<W,68>;\n    static_assert(sizeof(double)==sizeof(U)&&std::numeric_limits<double>::is_iec559&&\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/ExactBinary64Sum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/ExactBinary64Sum.hpp.html\n#include\
+    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\n// Exact integer sum in units\
+    \ of 2^-1074, rounded just once on value().\nclass ExactBinary64Sum {\n    using\
+    \ U=std::uint64_t;\n    using W=std::uint32_t;\n    using Magnitude=std::array<W,68>;\n\
+    \    static_assert(sizeof(double)==sizeof(U)&&std::numeric_limits<double>::is_iec559&&\n\
     \                  std::numeric_limits<double>::digits==53&&std::numeric_limits<double>::max_exponent==1024);\n\
     \    static constexpr U sign=U{1}<<63,lead=U{1}<<52,frac=lead-1;\n    Magnitude\
     \ plus_{},minus_{};\n    U size_=0;\n\n    static void add_block(Magnitude& a,std::size_t\
@@ -104,7 +109,7 @@ data:
   path: daily/math/ExactBinary64Sum.hpp
   requiredBy:
   - tests/daily_exact_binary64_sum.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/ExactBinary64Sum.hpp

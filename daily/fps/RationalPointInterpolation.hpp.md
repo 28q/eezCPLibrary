@@ -10,28 +10,30 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/RationalPointInterpolation.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Field>\nstruct RationalPointInterpolant {\n    std::vector<Field> numerator,denominator;\
-    \ // Low degree first, denominator monic.\n};\n\n// Exact-field interpolation\
-    \ with distinct x and degree bounds p+q<n.\ntemplate<class Field>\nstd::optional<RationalPointInterpolant<Field>>\
-    \ rational_point_interpolation(\n    std::span<const Field> x,std::span<const\
-    \ Field> y,std::size_t p,std::size_t q) {\n    const auto n=x.size();\n    if\
-    \ (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"rational interpolation\
-    \ dimensions\");\n    using Poly=std::vector<Field>;\n    auto trim=[](Poly& f)\
-    \ { while (!f.empty()&&f.back()==Field{}) f.pop_back(); };\n    auto evaluate=[](const\
-    \ Poly& f,const Field& a) {\n        Field value{};\n        for (std::size_t\
-    \ i=f.size();i>0;--i) value=value*a+f[i-1];\n        return value;\n    };\n \
-    \   Poly vanishing{Field{1}},values(n);\n    for (std::size_t i=0;i<n;++i) {\n\
-    \        const Field gap=evaluate(vanishing,x[i]);\n        if (gap==Field{})\
-    \ throw std::invalid_argument(\"repeated rational interpolation point\");\n  \
-    \      const Field c=(y[i]-evaluate(values,x[i]))/gap;\n        for (std::size_t\
-    \ j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n        vanishing.push_back(Field{});\n\
-    \        for (std::size_t j=vanishing.size()-1;j>0;--j)\n            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n\
-    \        vanishing[0]=Field{}-vanishing[0]*x[i];\n    }\n    trim(values);\n \
-    \   if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/RationalPointInterpolation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/RationalPointInterpolation.hpp
+  bundledCode: "#line 2 \"daily/fps/RationalPointInterpolation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/RationalPointInterpolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Field>\nstruct RationalPointInterpolant {\n    std::vector<Field>\
+    \ numerator,denominator; // Low degree first, denominator monic.\n};\n\n// Exact-field\
+    \ interpolation with distinct x and degree bounds p+q<n.\ntemplate<class Field>\n\
+    std::optional<RationalPointInterpolant<Field>> rational_point_interpolation(\n\
+    \    std::span<const Field> x,std::span<const Field> y,std::size_t p,std::size_t\
+    \ q) {\n    const auto n=x.size();\n    if (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"\
+    rational interpolation dimensions\");\n    using Poly=std::vector<Field>;\n  \
+    \  auto trim=[](Poly& f) { while (!f.empty()&&f.back()==Field{}) f.pop_back();\
+    \ };\n    auto evaluate=[](const Poly& f,const Field& a) {\n        Field value{};\n\
+    \        for (std::size_t i=f.size();i>0;--i) value=value*a+f[i-1];\n        return\
+    \ value;\n    };\n    Poly vanishing{Field{1}},values(n);\n    for (std::size_t\
+    \ i=0;i<n;++i) {\n        const Field gap=evaluate(vanishing,x[i]);\n        if\
+    \ (gap==Field{}) throw std::invalid_argument(\"repeated rational interpolation\
+    \ point\");\n        const Field c=(y[i]-evaluate(values,x[i]))/gap;\n       \
+    \ for (std::size_t j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n       \
+    \ vanishing.push_back(Field{});\n        for (std::size_t j=vanishing.size()-1;j>0;--j)\n\
+    \            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n        vanishing[0]=Field{}-vanishing[0]*x[i];\n\
+    \    }\n    trim(values);\n    if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
     \    Poly prev=std::move(vanishing),r=std::move(values),prev_s,s{Field{1}};\n\
     \    while (r.size()-1>p) {\n        const Field inv=Field{1}/r.back();\n    \
     \    const auto count=prev.size()-r.size()+1;\n        Poly next_s=std::move(prev_s);\n\
@@ -46,27 +48,28 @@ data:
     \ return std::nullopt;\n    const Field scale=Field{1}/s.back();\n    for (auto&\
     \ c:r) c=c*scale;\n    for (auto& c:s) c=c*scale;\n    return RationalPointInterpolant<Field>{std::move(r),std::move(s)};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Field>\nstruct RationalPointInterpolant\
-    \ {\n    std::vector<Field> numerator,denominator; // Low degree first, denominator\
-    \ monic.\n};\n\n// Exact-field interpolation with distinct x and degree bounds\
-    \ p+q<n.\ntemplate<class Field>\nstd::optional<RationalPointInterpolant<Field>>\
-    \ rational_point_interpolation(\n    std::span<const Field> x,std::span<const\
-    \ Field> y,std::size_t p,std::size_t q) {\n    const auto n=x.size();\n    if\
-    \ (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"rational interpolation\
-    \ dimensions\");\n    using Poly=std::vector<Field>;\n    auto trim=[](Poly& f)\
-    \ { while (!f.empty()&&f.back()==Field{}) f.pop_back(); };\n    auto evaluate=[](const\
-    \ Poly& f,const Field& a) {\n        Field value{};\n        for (std::size_t\
-    \ i=f.size();i>0;--i) value=value*a+f[i-1];\n        return value;\n    };\n \
-    \   Poly vanishing{Field{1}},values(n);\n    for (std::size_t i=0;i<n;++i) {\n\
-    \        const Field gap=evaluate(vanishing,x[i]);\n        if (gap==Field{})\
-    \ throw std::invalid_argument(\"repeated rational interpolation point\");\n  \
-    \      const Field c=(y[i]-evaluate(values,x[i]))/gap;\n        for (std::size_t\
-    \ j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n        vanishing.push_back(Field{});\n\
-    \        for (std::size_t j=vanishing.size()-1;j>0;--j)\n            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n\
-    \        vanishing[0]=Field{}-vanishing[0]*x[i];\n    }\n    trim(values);\n \
-    \   if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/RationalPointInterpolation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/RationalPointInterpolation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Field>\nstruct RationalPointInterpolant {\n    std::vector<Field>\
+    \ numerator,denominator; // Low degree first, denominator monic.\n};\n\n// Exact-field\
+    \ interpolation with distinct x and degree bounds p+q<n.\ntemplate<class Field>\n\
+    std::optional<RationalPointInterpolant<Field>> rational_point_interpolation(\n\
+    \    std::span<const Field> x,std::span<const Field> y,std::size_t p,std::size_t\
+    \ q) {\n    const auto n=x.size();\n    if (y.size()!=n||p>=n||q>=n-p) throw std::invalid_argument(\"\
+    rational interpolation dimensions\");\n    using Poly=std::vector<Field>;\n  \
+    \  auto trim=[](Poly& f) { while (!f.empty()&&f.back()==Field{}) f.pop_back();\
+    \ };\n    auto evaluate=[](const Poly& f,const Field& a) {\n        Field value{};\n\
+    \        for (std::size_t i=f.size();i>0;--i) value=value*a+f[i-1];\n        return\
+    \ value;\n    };\n    Poly vanishing{Field{1}},values(n);\n    for (std::size_t\
+    \ i=0;i<n;++i) {\n        const Field gap=evaluate(vanishing,x[i]);\n        if\
+    \ (gap==Field{}) throw std::invalid_argument(\"repeated rational interpolation\
+    \ point\");\n        const Field c=(y[i]-evaluate(values,x[i]))/gap;\n       \
+    \ for (std::size_t j=0;j<=i;++j) values[j]=values[j]+vanishing[j]*c;\n       \
+    \ vanishing.push_back(Field{});\n        for (std::size_t j=vanishing.size()-1;j>0;--j)\n\
+    \            vanishing[j]=vanishing[j-1]-vanishing[j]*x[i];\n        vanishing[0]=Field{}-vanishing[0]*x[i];\n\
+    \    }\n    trim(values);\n    if (values.empty()) return RationalPointInterpolant<Field>{{},{Field{1}}};\n\
     \    Poly prev=std::move(vanishing),r=std::move(values),prev_s,s{Field{1}};\n\
     \    while (r.size()-1>p) {\n        const Field inv=Field{1}/r.back();\n    \
     \    const auto count=prev.size()-r.size()+1;\n        Poly next_s=std::move(prev_s);\n\
@@ -86,7 +89,7 @@ data:
   path: daily/fps/RationalPointInterpolation.hpp
   requiredBy:
   - tests/daily_rational_point_interpolation.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/RationalPointInterpolation.hpp

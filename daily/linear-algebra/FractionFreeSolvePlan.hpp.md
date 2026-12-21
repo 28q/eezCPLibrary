@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/FractionFreeSolvePlan.hpp\"\n#include\
-    \ <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass FractionFreeSolvePlan\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/FractionFreeSolvePlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/FractionFreeSolvePlan.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/FractionFreeSolvePlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FractionFreeSolvePlan.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass FractionFreeSolvePlan\
     \ {\n    std::vector<std::vector<Int>> a_;\n    std::vector<std::size_t> swaps_;\n\
     \    Int det_=1;\n\npublic:\n    struct Solution { std::vector<Int> numerators;\
     \ Int denominator; };\n\n    // Exact integer / with no rounding at each elimination\
@@ -42,24 +44,25 @@ data:
     \       for (std::size_t j=i+1;j<n;++j) z-=a_[i][j]*b[j];\n            b[i]=z/a_[i][i];\n\
     \        }\n        return Solution{std::move(b),std::move(denom)};\n    }\n};\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Int>\nclass FractionFreeSolvePlan {\n    std::vector<std::vector<Int>> a_;\n\
-    \    std::vector<std::size_t> swaps_;\n    Int det_=1;\n\npublic:\n    struct\
-    \ Solution { std::vector<Int> numerators; Int denominator; };\n\n    // Exact\
-    \ integer / with no rounding at each elimination and substitution division.\n\
-    \    explicit FractionFreeSolvePlan(std::vector<std::vector<Int>> a):a_(std::move(a))\
-    \ {\n        const auto n=a_.size();\n        for (const auto& row:a_)\n     \
-    \       if (row.size()!=n) throw std::invalid_argument(\"fraction-free matrix\
-    \ shape\");\n        if (!n) return;\n        Int prev=1;\n        bool negate=false;\n\
-    \        swaps_.reserve(n-1);\n        for (std::size_t k=0;k+1<n;++k) {\n   \
-    \         auto p=k;\n            while (p<n&&a_[p][k]==0) ++p;\n            if\
-    \ (p==n) { det_=0; return; }\n            swaps_.push_back(p);\n            if\
-    \ (p!=k) {\n                // Earlier entries store multipliers in the original\
-    \ chronological row order.\n                for (std::size_t j=k;j<n;++j) std::swap(a_[k][j],a_[p][j]);\n\
-    \                negate=!negate;\n            }\n            const Int& pivot=a_[k][k];\n\
-    \            for (std::size_t i=k+1;i<n;++i)\n                for (std::size_t\
-    \ j=k+1;j<n;++j)\n                    a_[i][j]=(a_[i][j]*pivot-a_[i][k]*a_[k][j])/prev;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/FractionFreeSolvePlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/FractionFreeSolvePlan.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass FractionFreeSolvePlan\
+    \ {\n    std::vector<std::vector<Int>> a_;\n    std::vector<std::size_t> swaps_;\n\
+    \    Int det_=1;\n\npublic:\n    struct Solution { std::vector<Int> numerators;\
+    \ Int denominator; };\n\n    // Exact integer / with no rounding at each elimination\
+    \ and substitution division.\n    explicit FractionFreeSolvePlan(std::vector<std::vector<Int>>\
+    \ a):a_(std::move(a)) {\n        const auto n=a_.size();\n        for (const auto&\
+    \ row:a_)\n            if (row.size()!=n) throw std::invalid_argument(\"fraction-free\
+    \ matrix shape\");\n        if (!n) return;\n        Int prev=1;\n        bool\
+    \ negate=false;\n        swaps_.reserve(n-1);\n        for (std::size_t k=0;k+1<n;++k)\
+    \ {\n            auto p=k;\n            while (p<n&&a_[p][k]==0) ++p;\n      \
+    \      if (p==n) { det_=0; return; }\n            swaps_.push_back(p);\n     \
+    \       if (p!=k) {\n                // Earlier entries store multipliers in the\
+    \ original chronological row order.\n                for (std::size_t j=k;j<n;++j)\
+    \ std::swap(a_[k][j],a_[p][j]);\n                negate=!negate;\n           \
+    \ }\n            const Int& pivot=a_[k][k];\n            for (std::size_t i=k+1;i<n;++i)\n\
+    \                for (std::size_t j=k+1;j<n;++j)\n                    a_[i][j]=(a_[i][j]*pivot-a_[i][k]*a_[k][j])/prev;\n\
     \            prev=pivot;\n        }\n        det_=a_.back().back();\n        if\
     \ (negate) det_=-det_;\n    }\n\n    const Int& determinant() const noexcept {\
     \ return det_; }\n\n    std::optional<Solution> solve(std::vector<Int> b) const\
@@ -78,7 +81,7 @@ data:
   path: daily/linear-algebra/FractionFreeSolvePlan.hpp
   requiredBy:
   - tests/daily_fraction_free_smooth_chebyshev.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/FractionFreeSolvePlan.hpp

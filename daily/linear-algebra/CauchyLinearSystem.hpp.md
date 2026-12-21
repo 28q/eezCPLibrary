@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/CauchyLinearSystem.hpp\"\n#include\
-    \ <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Structured square system A[i,j]=1/(x[i]-y[j]),\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/CauchyLinearSystem.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/CauchyLinearSystem.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/CauchyLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/CauchyLinearSystem.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Structured square system A[i,j]=1/(x[i]-y[j]),\
     \ over an exact field.\ntemplate<class Field>\nclass CauchyLinearSystem {\n  \
     \  std::vector<Field> x_,y_,left_,right_;\n    Field det_{1};\n\npublic:\n   \
     \ CauchyLinearSystem(std::vector<Field> x,std::vector<Field> y):x_(std::move(x)),y_(std::move(y))\
@@ -47,35 +49,36 @@ data:
     \ (std::size_t i=n;i-->0;) {\n                sum=sum+weighted[i]*(prefix[i]*inv);\n\
     \                inv=inv*delta[i];\n            }\n            out[j]=right_[j]*sum;\n\
     \        }\n        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Structured\
-    \ square system A[i,j]=1/(x[i]-y[j]), over an exact field.\ntemplate<class Field>\n\
-    class CauchyLinearSystem {\n    std::vector<Field> x_,y_,left_,right_;\n    Field\
-    \ det_{1};\n\npublic:\n    CauchyLinearSystem(std::vector<Field> x,std::vector<Field>\
-    \ y):x_(std::move(x)),y_(std::move(y)) {\n        const auto n=size();\n     \
-    \   if (y_.size()!=n) throw std::invalid_argument(\"Cauchy node counts\");\n \
-    \       const Field one{1},zero{};\n        left_.assign(n,one);\n        right_.assign(n,one);\n\
-    \        std::vector<Field> dx(n,one),dy(n,one);\n        Field denominator{1};\n\
-    \        for (std::size_t i=0;i<n;++i) {\n            for (std::size_t j=i+1;j<n;++j)\
-    \ {\n                const Field a=x_[j]-x_[i],b=y_[j]-y_[i];\n              \
-    \  if (a==zero||b==zero) throw std::invalid_argument(\"repeated Cauchy node\"\
-    );\n                dx[i]=dx[i]*(zero-a);\n                dx[j]=dx[j]*a;\n  \
-    \              dy[i]=dy[i]*(zero-b);\n                dy[j]=dy[j]*b;\n       \
-    \         det_=det_*a*(zero-b);\n            }\n            for (std::size_t j=0;j<n;++j)\
-    \ {\n                const Field a=x_[i]-y_[j];\n                if (a==zero)\
-    \ throw std::invalid_argument(\"overlapping Cauchy nodes\");\n               \
-    \ left_[i]=left_[i]*a;\n                right_[j]=right_[j]*(zero-a);\n      \
-    \      }\n            denominator=denominator*left_[i];\n        }\n        det_=det_/denominator;\n\
-    \        for (std::size_t i=0;i<n;++i) {\n            left_[i]=left_[i]/dx[i];\n\
-    \            right_[i]=right_[i]/dy[i];\n        }\n    }\n\n    std::size_t size()\
-    \ const noexcept { return x_.size(); }\n    const Field& determinant() const noexcept\
-    \ { return det_; }\n\n    // Row j corresponds to y[j] and column i to x[i] in\
-    \ the inverse.\n    Field inverse_entry(std::size_t j,std::size_t i) const {\n\
-    \        if (i>=size()||j>=size()) throw std::out_of_range(\"Cauchy inverse entry\"\
-    );\n        return right_[j]*left_[i]/(y_[j]-x_[i]);\n    }\n\n    std::vector<Field>\
-    \ solve(std::span<const Field> rhs) const {\n        const auto n=size();\n  \
-    \      if (rhs.size()!=n) throw std::invalid_argument(\"Cauchy RHS size\");\n\
-    \        std::vector<Field> weighted(n),out(n),delta(n),prefix(n+1,Field{1});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/CauchyLinearSystem.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/CauchyLinearSystem.hpp.html\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Structured square system A[i,j]=1/(x[i]-y[j]),\
+    \ over an exact field.\ntemplate<class Field>\nclass CauchyLinearSystem {\n  \
+    \  std::vector<Field> x_,y_,left_,right_;\n    Field det_{1};\n\npublic:\n   \
+    \ CauchyLinearSystem(std::vector<Field> x,std::vector<Field> y):x_(std::move(x)),y_(std::move(y))\
+    \ {\n        const auto n=size();\n        if (y_.size()!=n) throw std::invalid_argument(\"\
+    Cauchy node counts\");\n        const Field one{1},zero{};\n        left_.assign(n,one);\n\
+    \        right_.assign(n,one);\n        std::vector<Field> dx(n,one),dy(n,one);\n\
+    \        Field denominator{1};\n        for (std::size_t i=0;i<n;++i) {\n    \
+    \        for (std::size_t j=i+1;j<n;++j) {\n                const Field a=x_[j]-x_[i],b=y_[j]-y_[i];\n\
+    \                if (a==zero||b==zero) throw std::invalid_argument(\"repeated\
+    \ Cauchy node\");\n                dx[i]=dx[i]*(zero-a);\n                dx[j]=dx[j]*a;\n\
+    \                dy[i]=dy[i]*(zero-b);\n                dy[j]=dy[j]*b;\n     \
+    \           det_=det_*a*(zero-b);\n            }\n            for (std::size_t\
+    \ j=0;j<n;++j) {\n                const Field a=x_[i]-y_[j];\n               \
+    \ if (a==zero) throw std::invalid_argument(\"overlapping Cauchy nodes\");\n  \
+    \              left_[i]=left_[i]*a;\n                right_[j]=right_[j]*(zero-a);\n\
+    \            }\n            denominator=denominator*left_[i];\n        }\n   \
+    \     det_=det_/denominator;\n        for (std::size_t i=0;i<n;++i) {\n      \
+    \      left_[i]=left_[i]/dx[i];\n            right_[i]=right_[i]/dy[i];\n    \
+    \    }\n    }\n\n    std::size_t size() const noexcept { return x_.size(); }\n\
+    \    const Field& determinant() const noexcept { return det_; }\n\n    // Row\
+    \ j corresponds to y[j] and column i to x[i] in the inverse.\n    Field inverse_entry(std::size_t\
+    \ j,std::size_t i) const {\n        if (i>=size()||j>=size()) throw std::out_of_range(\"\
+    Cauchy inverse entry\");\n        return right_[j]*left_[i]/(y_[j]-x_[i]);\n \
+    \   }\n\n    std::vector<Field> solve(std::span<const Field> rhs) const {\n  \
+    \      const auto n=size();\n        if (rhs.size()!=n) throw std::invalid_argument(\"\
+    Cauchy RHS size\");\n        std::vector<Field> weighted(n),out(n),delta(n),prefix(n+1,Field{1});\n\
     \        for (std::size_t i=0;i<n;++i) weighted[i]=left_[i]*rhs[i];\n        for\
     \ (std::size_t j=0;j<n;++j) {\n            for (std::size_t i=0;i<n;++i) {\n \
     \               delta[i]=y_[j]-x_[i];\n                prefix[i+1]=prefix[i]*delta[i];\n\
@@ -88,7 +91,7 @@ data:
   path: daily/linear-algebra/CauchyLinearSystem.hpp
   requiredBy:
   - tests/daily_cauchy_linear_system.cpp
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/CauchyLinearSystem.hpp

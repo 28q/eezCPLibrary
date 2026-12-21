@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/incremental_scc_events.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u4F34\u3046\u5F37\u9023\u7D50\u6210\u5206\u306E\
       \u4F75\u5408\u30A4\u30D9\u30F3\u30C8"
@@ -12,12 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/incremental_scc_events.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct IncrementalSccEvent {\n    int prefix, u, v;\n\
-    };\n\nnamespace incremental_scc_detail {\nstruct Arc { int u, v, time; };\n\n\
-    class Solver {\n    std::vector<int> index_;\n    std::vector<IncrementalSccEvent>\
+  bundledCode: "#line 2 \"daily/graph/incremental_scc_events.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/incremental_scc_events.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct IncrementalSccEvent\
+    \ {\n    int prefix, u, v;\n};\n\nnamespace incremental_scc_detail {\nstruct Arc\
+    \ { int u, v, time; };\n\nclass Solver {\n    std::vector<int> index_;\n    std::vector<IncrementalSccEvent>\
     \ events_;\n\n    std::pair<std::vector<Arc>, std::vector<Arc>>\n    split(std::vector<Arc>&\
     \ arcs, int mid, bool leaf) {\n        std::vector<int> label;\n        auto compact\
     \ = [&](int u) {\n            if (index_[u] < 0) {\n                index_[u]\
@@ -154,7 +153,7 @@ data:
   isVerificationFile: false
   path: tests/incremental_scc_events.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:02:48+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/incremental_scc_events.cpp

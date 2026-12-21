@@ -27,18 +27,32 @@ data:
     path: tests/daily_triangle_point_containment_counts.cpp
     title: tests/daily_triangle_point_containment_counts.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/ArgumentSort.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\n// Integer\
-    \ x,y in [-2e9,2e9]. Angle in (-pi,pi], and the origin has angle zero.\nstruct\
-    \ ArgumentLess {\n    template<class Point>\n    constexpr bool operator()(const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ArgumentSort.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ArgumentSort.hpp
+  bundledCode: "#line 2 \"daily/geometry/ArgumentSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ArgumentSort.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Integer x,y in [-2e9,2e9]. Angle in (-pi,pi], and the origin has angle\
+    \ zero.\nstruct ArgumentLess {\n    template<class Point>\n    constexpr bool\
+    \ operator()(const Point& a, const Point& b) const {\n        auto sector = [](const\
+    \ auto& p) {\n            if (p.y < 0) return 0;\n            if (p.y > 0) return\
+    \ 2;\n            return p.x < 0 ? 3 : 1;\n        };\n        const int x = sector(a),\
+    \ y = sector(b);\n        if (x != y) return x < y;\n        return std::int64_t(a.x)\
+    \ * std::int64_t(b.y) > std::int64_t(a.y) * std::int64_t(b.x);\n    }\n};\n\n\
+    template<class Point>\nvoid sort_by_argument(std::vector<Point>& p) {\n    std::stable_sort(p.begin(),\
+    \ p.end(), ArgumentLess{});\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ArgumentSort.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ArgumentSort.hpp.html\n#include\
+    \ <algorithm>\n#include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Integer x,y in [-2e9,2e9]. Angle in (-pi,pi], and the origin has angle zero.\n\
+    struct ArgumentLess {\n    template<class Point>\n    constexpr bool operator()(const\
     \ Point& a, const Point& b) const {\n        auto sector = [](const auto& p) {\n\
     \            if (p.y < 0) return 0;\n            if (p.y > 0) return 2;\n    \
     \        return p.x < 0 ? 3 : 1;\n        };\n        const int x = sector(a),\
@@ -46,17 +60,6 @@ data:
     \ * std::int64_t(b.y) > std::int64_t(a.y) * std::int64_t(b.x);\n    }\n};\n\n\
     template<class Point>\nvoid sort_by_argument(std::vector<Point>& p) {\n    std::stable_sort(p.begin(),\
     \ p.end(), ArgumentLess{});\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Integer x,y in [-2e9,2e9]. Angle in (-pi,pi], and\
-    \ the origin has angle zero.\nstruct ArgumentLess {\n    template<class Point>\n\
-    \    constexpr bool operator()(const Point& a, const Point& b) const {\n     \
-    \   auto sector = [](const auto& p) {\n            if (p.y < 0) return 0;\n  \
-    \          if (p.y > 0) return 2;\n            return p.x < 0 ? 3 : 1;\n     \
-    \   };\n        const int x = sector(a), y = sector(b);\n        if (x != y) return\
-    \ x < y;\n        return std::int64_t(a.x) * std::int64_t(b.y) > std::int64_t(a.y)\
-    \ * std::int64_t(b.x);\n    }\n};\n\ntemplate<class Point>\nvoid sort_by_argument(std::vector<Point>&\
-    \ p) {\n    std::stable_sort(p.begin(), p.end(), ArgumentLess{});\n}\n\n} // namespace\
-    \ eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/geometry/ArgumentSort.hpp
@@ -68,8 +71,8 @@ data:
   - tests/daily_triangle_point_containment_counts.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_simple_polygon_visibility.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-sort-points-by-argument-daily.test.cpp
 documentation_of: daily/geometry/ArgumentSort.hpp

@@ -6,26 +6,26 @@ data:
     path: tests/rollback_li_chao.cpp
     title: tests/rollback_li_chao.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
     title: verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Lines over a fixed discrete\
-    \ domain. Ties prefer the smallest line ID.\nclass RollbackLiChao {\npublic:\n\
-    \    using Coord=std::int64_t;\n    using Wide=__int128_t;\n    struct Line {\
-    \ Coord slope,intercept,id; };\n    struct Answer { Wide value; Coord id; };\n\
-    \nprivate:\n    using Index=std::size_t;\n    struct Edit { Index node; std::optional<Line>\
-    \ old; };\n    std::vector<Coord> x;\n    std::vector<std::optional<Line>> tree;\n\
-    \    std::vector<Edit> history;\n    bool maximize;\n\n    static Answer evaluate(Line\
-    \ line,Coord x) {\n        return {Wide(line.slope)*x+line.intercept,line.id};\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackLiChao.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Lines over a fixed discrete domain. Ties prefer the smallest line ID.\n\
+    class RollbackLiChao {\npublic:\n    using Coord=std::int64_t;\n    using Wide=__int128_t;\n\
+    \    struct Line { Coord slope,intercept,id; };\n    struct Answer { Wide value;\
+    \ Coord id; };\n\nprivate:\n    using Index=std::size_t;\n    struct Edit { Index\
+    \ node; std::optional<Line> old; };\n    std::vector<Coord> x;\n    std::vector<std::optional<Line>>\
+    \ tree;\n    std::vector<Edit> history;\n    bool maximize;\n\n    static Answer\
+    \ evaluate(Line line,Coord x) {\n        return {Wide(line.slope)*x+line.intercept,line.id};\n\
     \    }\n    bool better(Answer a,Answer b) const {\n        if(a.value==b.value)\
     \ return a.id<b.id;\n        return maximize ? a.value>b.value : a.value<b.value;\n\
     \    }\n    bool better(Line a,Line b,Coord at) const {\n        return better(evaluate(a,at),evaluate(b,at));\n\
@@ -64,8 +64,9 @@ data:
     \     if(r-l==1) break;\n            const Index m=l+(r-l)/2;\n            if(i<m)\
     \ {node*=2;r=m;}\n            else {node=2*node+1;l=m;}\n        }\n        return\
     \ best;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackLiChao.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Lines over a fixed discrete domain. Ties prefer the smallest line ID.\n\
     class RollbackLiChao {\npublic:\n    using Coord=std::int64_t;\n    using Wide=__int128_t;\n\
@@ -117,8 +118,8 @@ data:
   path: daily/data-structure/RollbackLiChao.hpp
   requiredBy:
   - tests/rollback_li_chao.cpp
-  timestamp: '2026-12-16 00:42:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-segment-add-get-min.test.cpp
 documentation_of: daily/data-structure/RollbackLiChao.hpp
@@ -168,8 +169,8 @@ int main() {
 `value` は符号付き 128 bit で、全 64 bit 範囲の座標・係数を正確に比較します。
 
 重複込みの入力座標数を $M$、登録された異なる座標数を $N$ とする。構築は $O(1+M\log(M+1))$。
-一点照会は最悪 $O(1+\log(N+1))$。履歴記録の配列拡張を含め、全体追加は償却 $O(1+\log(N+1))$、区間追加は償却 $O(1+\log^2(N+1))$。
+一点照会は最悪 $O(\log(N+2))$。履歴記録の配列拡張を含め、全体追加は償却 $O(\log(N+2))$、区間追加は償却 $O(\log^2(N+2))$。
 空の登録集合に直線を追加しても何も起きず、有効な問い合わせ座標はない。履歴を $K$ 件取り消す巻き戻しは $O(K+1)$。
-木は $O(N+1)$ 領域を使い、これに上書き履歴の確保済み容量が加わる。
+木は $O(N)$ 領域を使い、これに上書き履歴の確保済み容量が加わる。
 `commit` 後も履歴の確保済み容量は再利用します。
 GCC / Clang の 128 bit 整数を使いますが、SIMD は不要です。

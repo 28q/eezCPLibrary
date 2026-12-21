@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/string/PrefixLCS.hpp
     title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
       \u30FC\u30EB\u30D0\u30C3\u30AF"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/string/PrefixLCS.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/string/PrefixLCS.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/PrefixLCS.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <deque>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
@@ -164,7 +164,7 @@ data:
   isVerificationFile: false
   path: tests/prefix_lcs.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:42:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/prefix_lcs.cpp

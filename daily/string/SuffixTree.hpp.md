@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -22,9 +22,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/SuffixTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/SuffixTree.hpp
+  bundledCode: "#line 2 \"daily/string/SuffixTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -143,7 +144,8 @@ data:
     \ const {\n        const auto& x = nodes_.at(v);\n        if (v == 0) return {0,\
     \ 0};\n        return {x.edge_begin, x.edge_begin + (x.depth - nodes_[x.parent].depth)};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SuffixTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html\n#include\
     \ \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <concepts>\n#include <cstddef>\n\
     #include <limits>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SuffixTree\
@@ -195,7 +197,7 @@ data:
   - daily/string/ShortestAbsentSubstring.hpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/daily_text_indices.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/SuffixTree.hpp

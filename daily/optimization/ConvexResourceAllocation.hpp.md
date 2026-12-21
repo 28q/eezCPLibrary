@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/ConvexResourceAllocation.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ResourceBounds\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/ConvexResourceAllocation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ConvexResourceAllocation.hpp
+  bundledCode: "#line 2 \"daily/optimization/ConvexResourceAllocation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/ConvexResourceAllocation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ResourceBounds\
     \ { std::uint64_t lower, upper; };\nstruct ConvexResourceAllocationResult {\n\
     \    std::vector<std::uint64_t> amount;\n    std::optional<std::int64_t> last_marginal;\n\
     };\n\n// marginal(i,j) is the gain in cost from increasing amount i from j to\
@@ -44,11 +46,13 @@ data:
     \ {\n        const auto extra = std::min(need, prefix(i,lo,false) - (result.amount[i]-bounds[i].lower));\n\
     \        result.amount[i] += extra;\n        need -= extra;\n    }\n    return\
     \ result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ResourceBounds { std::uint64_t lower, upper; };\nstruct ConvexResourceAllocationResult\
-    \ {\n    std::vector<std::uint64_t> amount;\n    std::optional<std::int64_t> last_marginal;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ConvexResourceAllocation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/ConvexResourceAllocation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ResourceBounds\
+    \ { std::uint64_t lower, upper; };\nstruct ConvexResourceAllocationResult {\n\
+    \    std::vector<std::uint64_t> amount;\n    std::optional<std::int64_t> last_marginal;\n\
     };\n\n// marginal(i,j) is the gain in cost from increasing amount i from j to\
     \ j+1,\n// and must be nondecreasing in j. Exact total amount is required.\ntemplate<class\
     \ Marginal>\nstd::optional<ConvexResourceAllocationResult> convex_resource_allocation(\n\
@@ -81,7 +85,7 @@ data:
   path: daily/optimization/ConvexResourceAllocation.hpp
   requiredBy:
   - tests/daily_assignment_and_schedules.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/ConvexResourceAllocation.hpp

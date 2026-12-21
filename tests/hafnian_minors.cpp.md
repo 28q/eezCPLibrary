@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/HafnianMinors.hpp
     title: "\u30CF\u30D5\u30CB\u30A2\u30F3\u3068\u51682\u9802\u70B9\u524A\u9664"
   _extendedRequiredBy: []
@@ -11,16 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\ntemplate<class T>\nstruct HafnianResult {\n    T value;\n    std::vector<std::vector<T>>\
-    \ minors; // [i][j] = hafnian without i,j, or 0 if i=j\n};\n\nnamespace hafnian_detail\
-    \ {\ntemplate<class T,bool Differentiate>\nclass Solver {\n    using Row = std::vector<T>;\n\
-    \    struct Level { Row edge, adjoint; };\n    const int n, stride; // highest\
-    \ needed degree n/2-1\n    std::vector<Level> stack;\n\n    // Slot 0 is the prefactor.\
-    \ Deleting the last pair leaves a prefix.\n    static int id(int i,int j) { return\
-    \ 1 + j*(j-1)/2 + i; } // i < j\n    static int slots(int r) { return 1 + r*(r-1)/2;\
+  bundledCode: "#line 2 \"fast/linear-algebra/HafnianMinors.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n\nnamespace eez::fast {\ntemplate<class T>\nstruct HafnianResult\
+    \ {\n    T value;\n    std::vector<std::vector<T>> minors; // [i][j] = hafnian\
+    \ without i,j, or 0 if i=j\n};\n\nnamespace hafnian_detail {\ntemplate<class T,bool\
+    \ Differentiate>\nclass Solver {\n    using Row = std::vector<T>;\n    struct\
+    \ Level { Row edge, adjoint; };\n    const int n, stride; // highest needed degree\
+    \ n/2-1\n    std::vector<Level> stack;\n\n    // Slot 0 is the prefactor. Deleting\
+    \ the last pair leaves a prefix.\n    static int id(int i,int j) { return 1 +\
+    \ j*(j-1)/2 + i; } // i < j\n    static int slots(int r) { return 1 + r*(r-1)/2;\
     \ }\n\n    T recurse(int depth) {\n        Level& cur = stack[depth];\n      \
     \  T* a = cur.edge.data();\n        T* grad = cur.adjoint.data();\n        const\
     \ int r = n-2*depth;\n        if constexpr (Differentiate) std::fill(cur.adjoint.begin(),cur.adjoint.end(),T(0));\n\
@@ -162,7 +162,7 @@ data:
   isVerificationFile: false
   path: tests/hafnian_minors.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:40:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/hafnian_minors.cpp

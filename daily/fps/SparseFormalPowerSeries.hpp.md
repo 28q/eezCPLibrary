@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/fps_analytic998.cpp
+    title: benchmarks/fps_analytic998.cpp
+  - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
     title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
       \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
@@ -163,38 +166,40 @@ data:
     path: tests/daily_sparse_and_spectrum.cpp
     title: tests/daily_sparse_and_spectrum.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/SparseFormalPowerSeries.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class F>\nclass SparseFormalPowerSeries {\npublic:\n    using\
-    \ Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\nprivate:\n \
-    \   std::vector<Term> terms_;\n\n    static F invert(F a) {\n        if(a==F{0})\
-    \ throw std::domain_error(\"zero sparse FPS denominator\");\n        const F b=[&]\
-    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
-    \     else return F{1}/a;\n        }();\n        if(!(a*b==F{1})) throw std::domain_error(\"\
-    nonunit sparse FPS denominator\");\n        return b;\n    }\n    static Poly\
-    \ inverse_integers(std::size_t n) {\n        Poly t(n,F{1});\n        if(n<=1)\
-    \ return t;\n        for(std::size_t i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/SparseFormalPowerSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseFormalPowerSeries.hpp
+  bundledCode: "#line 2 \"daily/fps/SparseFormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/SparseFormalPowerSeries.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class F>\nclass SparseFormalPowerSeries {\n\
+    public:\n    using Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\n\
+    private:\n    std::vector<Term> terms_;\n\n    static F invert(F a) {\n      \
+    \  if(a==F{0}) throw std::domain_error(\"zero sparse FPS denominator\");\n   \
+    \     const F b=[&] {\n            if constexpr(requires { a.inv(); }) return\
+    \ a.inv();\n            else return F{1}/a;\n        }();\n        if(!(a*b==F{1}))\
+    \ throw std::domain_error(\"nonunit sparse FPS denominator\");\n        return\
+    \ b;\n    }\n    static Poly inverse_integers(std::size_t n) {\n        Poly t(n,F{1});\n\
+    \        if(n<=1) return t;\n        for(std::size_t i=1;i<n;++i) t[i]=t[i-1]*static_cast<F>(i);\n\
     \        auto u=invert(t.back());\n        for(auto i=n-1;i>0;--i) {\n       \
     \     t[i]=t[i-1]*u;\n            u=u*static_cast<F>(i);\n        }\n        return\
     \ t;\n    }\n\n    F constant() const { return !terms_.empty() && !terms_.front().first\
@@ -254,10 +259,12 @@ data:
     \ auto s=choose(c);\n        if(!s || !((*s)*(*s)==c)) return std::nullopt;\n\
     \        auto g=shifted_power(invert(F{2}),*s,n-v);\n        std::copy(g.begin(),g.end(),out.begin()+v/2);\n\
     \        return out;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class F>\nclass SparseFormalPowerSeries\
-    \ {\npublic:\n    using Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/SparseFormalPowerSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/SparseFormalPowerSeries.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class F>\nclass SparseFormalPowerSeries {\n\
+    public:\n    using Term=std::pair<std::size_t,F>;\n    using Poly=std::vector<F>;\n\
     private:\n    std::vector<Term> terms_;\n\n    static F invert(F a) {\n      \
     \  if(a==F{0}) throw std::domain_error(\"zero sparse FPS denominator\");\n   \
     \     const F b=[&] {\n            if constexpr(requires { a.inv(); }) return\
@@ -328,6 +335,7 @@ data:
   isVerificationFile: false
   path: daily/fps/SparseFormalPowerSeries.hpp
   requiredBy:
+  - benchmarks/fps_analytic998.cpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
@@ -370,8 +378,8 @@ data:
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp

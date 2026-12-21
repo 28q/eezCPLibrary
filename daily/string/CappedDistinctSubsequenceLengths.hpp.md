@@ -10,9 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/CappedDistinctSubsequenceLengths.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/CappedDistinctSubsequenceLengths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/CappedDistinctSubsequenceLengths.hpp
+  bundledCode: "#line 2 \"daily/string/CappedDistinctSubsequenceLengths.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/string/CappedDistinctSubsequenceLengths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Token, class Compare\
     \ = std::less<>>\nclass CappedDistinctSubsequenceLengths {\npublic:\n    explicit\
@@ -39,15 +42,17 @@ data:
     \   Id n_=0,max_;\n    U cap_;\n    std::vector<WideSum> sum_;\n    std::map<Token,std::vector<U>,Compare>\
     \ by_last_;\n\n    U capped(WideSum sum) const { return sum.high ? cap_ : std::min(cap_,sum.low);\
     \ }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <map>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Token, class Compare = std::less<>>\nclass CappedDistinctSubsequenceLengths\
-    \ {\npublic:\n    explicit CappedDistinctSubsequenceLengths(\n        std::size_t\
-    \ max_length,\n        std::uint64_t cap=std::numeric_limits<std::uint64_t>::max(),\
-    \ Compare compare={})\n        : max_(max_length),cap_(cap),by_last_(std::move(compare))\
-    \ {\n        if (max_>=sum_.max_size()) throw std::length_error(\"distinct subsequence\
-    \ length profile too large\");\n        sum_.resize(max_+1);\n        sum_[0].low=std::min(cap_,U(1));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/CappedDistinctSubsequenceLengths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/CappedDistinctSubsequenceLengths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Token, class Compare\
+    \ = std::less<>>\nclass CappedDistinctSubsequenceLengths {\npublic:\n    explicit\
+    \ CappedDistinctSubsequenceLengths(\n        std::size_t max_length,\n       \
+    \ std::uint64_t cap=std::numeric_limits<std::uint64_t>::max(), Compare compare={})\n\
+    \        : max_(max_length),cap_(cap),by_last_(std::move(compare)) {\n       \
+    \ if (max_>=sum_.max_size()) throw std::length_error(\"distinct subsequence length\
+    \ profile too large\");\n        sum_.resize(max_+1);\n        sum_[0].low=std::min(cap_,U(1));\n\
     \    }\n\n    void append(const Token& token) {\n        if (n_==std::numeric_limits<Id>::max())\n\
     \            throw std::length_error(\"distinct subsequence length profile size\
     \ limit\");\n        if (!max_ || !cap_) { ++n_; return; }\n        auto& ends=by_last_.try_emplace(token,max_,U(0)).first->second;\n\
@@ -71,7 +76,7 @@ data:
   path: daily/string/CappedDistinctSubsequenceLengths.hpp
   requiredBy:
   - tests/daily_capped_distinct_subsequence_lengths.cpp
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/CappedDistinctSubsequenceLengths.hpp

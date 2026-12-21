@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/fps_analytic998.cpp
+    title: benchmarks/fps_analytic998.cpp
+  - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
     title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
       \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
@@ -163,20 +166,23 @@ data:
     path: tests/daily_series_and_factorization.cpp
     title: tests/daily_series_and_factorization.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
     title: verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0) is a unit in the coefficient\
-    \ ring.\ntemplate<class T,class Convolution,class Inverse>\nT rational_function_coefficient(std::vector<T>\
-    \ p,std::vector<T> q,std::uint64_t n,\n                                  const\
-    \ T& zero,Convolution conv,Inverse inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/RationalFunctionCoefficient.hpp
+  bundledCode: "#line 2 \"daily/fps/RationalFunctionCoefficient.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0)\
+    \ is a unit in the coefficient ring.\ntemplate<class T,class Convolution,class\
+    \ Inverse>\nT rational_function_coefficient(std::vector<T> p,std::vector<T> q,std::uint64_t\
+    \ n,\n                                  const T& zero,Convolution conv,Inverse\
+    \ inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
     \ a.pop_back(); };\n    const auto extract=[&](const auto& a,std::size_t parity){\n\
     \        std::vector<T> b;\n        b.reserve(a.size()/2+(parity==0&&a.size()%2));\n\
     \        for(std::size_t i=parity;i<a.size();) {\n            b.push_back(a[i]);\n\
@@ -188,9 +194,11 @@ data:
     \        p=extract(conv(p,reflected),n&1);\n        q=extract(conv(q,reflected),0);\n\
     \        n>>=1;\n    }\n    return p.empty() ? zero : p[0]*inv(q[0]);\n}\n\n}\
     \ // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x),\
-    \ where Q(0) is a unit in the coefficient ring.\ntemplate<class T,class Convolution,class\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/RationalFunctionCoefficient.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/RationalFunctionCoefficient.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// [x^n] P(x)/Q(x), where Q(0)\
+    \ is a unit in the coefficient ring.\ntemplate<class T,class Convolution,class\
     \ Inverse>\nT rational_function_coefficient(std::vector<T> p,std::vector<T> q,std::uint64_t\
     \ n,\n                                  const T& zero,Convolution conv,Inverse\
     \ inv) {\n    const auto trim=[&](auto& a){ while(!a.empty()&&a.back()==zero)\
@@ -209,6 +217,7 @@ data:
   isVerificationFile: false
   path: daily/fps/RationalFunctionCoefficient.hpp
   requiredBy:
+  - benchmarks/fps_analytic998.cpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/SetSeries.hpp
   - daily/fps/SeriesJet.hpp
@@ -251,8 +260,8 @@ data:
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-daily-kth-recurrence-rational.test.cpp
 documentation_of: daily/fps/RationalFunctionCoefficient.hpp

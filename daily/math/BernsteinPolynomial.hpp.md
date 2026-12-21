@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/BernsteinPolynomial.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Field>\nclass BernsteinPolynomial\
-    \ {\n    std::vector<Field> b_;\n    using Poly=BernsteinPolynomial;\n\n    static\
-    \ void blend(std::vector<Field>& row,std::size_t width,const Field& t) {\n   \
-    \     const Field s=Field{1}-t;\n        for (std::size_t i=0;i+1<width;++i) row[i]=s*row[i]+t*row[i+1];\n\
-    \    }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field> b):b_(std::move(b))\
-    \ {\n        if (b_.empty()) throw std::invalid_argument(\"Bernstein needs at\
-    \ least one coefficient\");\n    }\n\n    // The basis degree n is the number\
-    \ of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BernsteinPolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BernsteinPolynomial.hpp
+  bundledCode: "#line 2 \"daily/math/BernsteinPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BernsteinPolynomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Field>\nclass BernsteinPolynomial {\n    std::vector<Field> b_;\n    using Poly=BernsteinPolynomial;\n\
+    \n    static void blend(std::vector<Field>& row,std::size_t width,const Field&\
+    \ t) {\n        const Field s=Field{1}-t;\n        for (std::size_t i=0;i+1<width;++i)\
+    \ row[i]=s*row[i]+t*row[i+1];\n    }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field>\
+    \ b):b_(std::move(b)) {\n        if (b_.empty()) throw std::invalid_argument(\"\
+    Bernstein needs at least one coefficient\");\n    }\n\n    // The basis degree\
+    \ n is the number of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
     \ Field> power) {\n        if (power.empty()) throw std::invalid_argument(\"Bernstein\
     \ needs at least one coefficient\");\n        const auto n=power.size()-1;\n \
     \       std::vector<Field> b(power.size()),inv(n+1);\n        for (std::size_t\
@@ -49,16 +51,17 @@ data:
     \ contains every p(t), 0<=t<=1.\n    std::pair<Field,Field> coefficient_bounds()\
     \ const {\n        const auto [l,r]=std::minmax_element(b_.begin(),b_.end());\n\
     \        return {*l,*r};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class Field>\nclass BernsteinPolynomial {\n    std::vector<Field>\
-    \ b_;\n    using Poly=BernsteinPolynomial;\n\n    static void blend(std::vector<Field>&\
-    \ row,std::size_t width,const Field& t) {\n        const Field s=Field{1}-t;\n\
-    \        for (std::size_t i=0;i+1<width;++i) row[i]=s*row[i]+t*row[i+1];\n   \
-    \ }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field> b):b_(std::move(b))\
-    \ {\n        if (b_.empty()) throw std::invalid_argument(\"Bernstein needs at\
-    \ least one coefficient\");\n    }\n\n    // The basis degree n is the number\
-    \ of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BernsteinPolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BernsteinPolynomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Field>\nclass BernsteinPolynomial {\n    std::vector<Field> b_;\n    using Poly=BernsteinPolynomial;\n\
+    \n    static void blend(std::vector<Field>& row,std::size_t width,const Field&\
+    \ t) {\n        const Field s=Field{1}-t;\n        for (std::size_t i=0;i+1<width;++i)\
+    \ row[i]=s*row[i]+t*row[i+1];\n    }\n\npublic:\n    explicit BernsteinPolynomial(std::vector<Field>\
+    \ b):b_(std::move(b)) {\n        if (b_.empty()) throw std::invalid_argument(\"\
+    Bernstein needs at least one coefficient\");\n    }\n\n    // The basis degree\
+    \ n is the number of supplied coefficients minus one.\n    static Poly from_power(std::span<const\
     \ Field> power) {\n        if (power.empty()) throw std::invalid_argument(\"Bernstein\
     \ needs at least one coefficient\");\n        const auto n=power.size()-1;\n \
     \       std::vector<Field> b(power.size()),inv(n+1);\n        for (std::size_t\
@@ -92,7 +95,7 @@ data:
   path: daily/math/BernsteinPolynomial.hpp
   requiredBy:
   - tests/daily_alias_bernstein.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/BernsteinPolynomial.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/dp/SubunitMongeProduct.hpp
     title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E min-plus\
       \ \u7A4D"
@@ -10,17 +10,18 @@ data:
     path: tests/range_lis.cpp
     title: tests/range_lis.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/RangeLIS.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/RangeLIS.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/RangeLIS.hpp
+  bundledCode: "#line 2 \"fast/dp/RangeLIS.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/RangeLIS.hpp.html\n\
+    #line 2 \"fast/dp/SubunitMongeProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html\n\
     #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace subunit_monge_detail\
     \ {\nusing V = std::vector<int>;\n\n// For permutations split the inner coordinate,\
@@ -133,37 +134,38 @@ data:
     \                b = z.zeros+y;\n            } else {\n                a -= x;\n\
     \                b -= y;\n            }\n        }\n        return length;\n \
     \   }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SubunitMongeProduct.hpp\"\n#include <algorithm>\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n\
-    // Preprocess a fixed sequence. Query the length of an increasing\n// subsequence\
-    \ of any half-open interval, without reordering the queries.\nclass RangeLIS {\n\
-    \    using V = std::vector<int>;\n    using Word = std::uint64_t;\n    struct\
-    \ Level {\n        int zeros = 0;\n        std::vector<Word> bits;\n        V\
-    \ prefix;\n        int ones(int p) const {\n            const Word mask = (Word(1)\
-    \ << (p%64))-1;\n            return prefix[p/64] + std::popcount(bits[p/64] &\
-    \ mask);\n        }\n    };\n    int n;\n    std::vector<Level> levels;\n\n  \
-    \  // Density of max(0, j-i-LIS[i,j)). Split by values, retaining position\n \
-    \   // order, and embed each half with identity points at all ignored positions.\n\
-    \    static V density(const V& p) {\n        const int m = int(p.size());\n  \
-    \      if (m <= 1) return V(m,-1);\n        V low,high,lo_pos,hi_pos;\n      \
-    \  for (int i = 0; i < m; ++i) {\n            if (p[i] < m/2) {\n            \
-    \    low.push_back(p[i]);\n                lo_pos.push_back(i);\n            }\
-    \ else {\n                high.push_back(p[i]-m/2);\n                hi_pos.push_back(i);\n\
-    \            }\n        }\n        auto lift = [m](const V& points, const V& pos)\
-    \ {\n            V ans(m);\n            std::iota(ans.begin(),ans.end(),0);\n\
-    \            for (std::size_t i = 0; i < points.size(); ++i)\n               \
-    \ ans[pos[i]] = points[i] < 0 ? -1 : pos[points[i]];\n            return ans;\n\
-    \        };\n        const auto a = lift(density(low),lo_pos);\n        const\
-    \ auto b = lift(density(high),hi_pos);\n        return subunit_monge_product(a,b,m);\n\
-    \    }\n\n    // Wavelet matrix of the density points; unmatched rows have label\
-    \ n.\n    void index(V p) {\n        for (auto& x : p) if (x < 0) x = n;\n   \
-    \     V tmp(n);\n        int h = std::bit_width(static_cast<unsigned>(n));\n \
-    \       levels.resize(h);\n        for (auto& z : levels) {\n            const\
-    \ int mask = 1 << --h;\n            z.bits.assign(n/64+1,0);\n            for\
-    \ (int i = 0; i < n; ++i) {\n                if (p[i]&mask) z.bits[i/64] |= Word(1)\
-    \ << (i%64);\n                else ++z.zeros;\n            }\n            z.prefix.resize(z.bits.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/RangeLIS.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/RangeLIS.hpp.html\n#include \"SubunitMongeProduct.hpp\"\
+    \n#include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::fast {\n// Preprocess a fixed sequence. Query\
+    \ the length of an increasing\n// subsequence of any half-open interval, without\
+    \ reordering the queries.\nclass RangeLIS {\n    using V = std::vector<int>;\n\
+    \    using Word = std::uint64_t;\n    struct Level {\n        int zeros = 0;\n\
+    \        std::vector<Word> bits;\n        V prefix;\n        int ones(int p) const\
+    \ {\n            const Word mask = (Word(1) << (p%64))-1;\n            return\
+    \ prefix[p/64] + std::popcount(bits[p/64] & mask);\n        }\n    };\n    int\
+    \ n;\n    std::vector<Level> levels;\n\n    // Density of max(0, j-i-LIS[i,j)).\
+    \ Split by values, retaining position\n    // order, and embed each half with\
+    \ identity points at all ignored positions.\n    static V density(const V& p)\
+    \ {\n        const int m = int(p.size());\n        if (m <= 1) return V(m,-1);\n\
+    \        V low,high,lo_pos,hi_pos;\n        for (int i = 0; i < m; ++i) {\n  \
+    \          if (p[i] < m/2) {\n                low.push_back(p[i]);\n         \
+    \       lo_pos.push_back(i);\n            } else {\n                high.push_back(p[i]-m/2);\n\
+    \                hi_pos.push_back(i);\n            }\n        }\n        auto\
+    \ lift = [m](const V& points, const V& pos) {\n            V ans(m);\n       \
+    \     std::iota(ans.begin(),ans.end(),0);\n            for (std::size_t i = 0;\
+    \ i < points.size(); ++i)\n                ans[pos[i]] = points[i] < 0 ? -1 :\
+    \ pos[points[i]];\n            return ans;\n        };\n        const auto a =\
+    \ lift(density(low),lo_pos);\n        const auto b = lift(density(high),hi_pos);\n\
+    \        return subunit_monge_product(a,b,m);\n    }\n\n    // Wavelet matrix\
+    \ of the density points; unmatched rows have label n.\n    void index(V p) {\n\
+    \        for (auto& x : p) if (x < 0) x = n;\n        V tmp(n);\n        int h\
+    \ = std::bit_width(static_cast<unsigned>(n));\n        levels.resize(h);\n   \
+    \     for (auto& z : levels) {\n            const int mask = 1 << --h;\n     \
+    \       z.bits.assign(n/64+1,0);\n            for (int i = 0; i < n; ++i) {\n\
+    \                if (p[i]&mask) z.bits[i/64] |= Word(1) << (i%64);\n         \
+    \       else ++z.zeros;\n            }\n            z.prefix.resize(z.bits.size());\n\
     \            for (std::size_t i = 1; i < z.bits.size(); ++i)\n               \
     \ z.prefix[i] = z.prefix[i-1]+std::popcount(z.bits[i-1]);\n            int left\
     \ = 0, right = z.zeros;\n            for (int x : p) tmp[(x&mask) ? right++ :\
@@ -191,8 +193,8 @@ data:
   path: fast/dp/RangeLIS.hpp
   requiredBy:
   - tests/range_lis.cpp
-  timestamp: '2026-12-16 00:07:55+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-lis-query.test.cpp
 documentation_of: fast/dp/RangeLIS.hpp

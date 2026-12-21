@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineTreePathPositions.hpp
     title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\u62EC\
       \u53D6\u5F97"
@@ -13,22 +13,24 @@ data:
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
     title: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/OfflineLCA.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Parent -1 denotes a root. Answers are\
-    \ in input query order.\ninline std::vector<int> offline_lca(std::span<const int>\
-    \ parent,\n                                    std::span<const std::pair<int,int>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineLCA.hpp
+  bundledCode: "#line 2 \"daily/tree/OfflineLCA.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1\
+    \ denotes a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \ int> parent,\n                                    std::span<const std::pair<int,int>>\
     \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
@@ -53,13 +55,14 @@ data:
     \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
     \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
     \ ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Parent -1 denotes a root. Answers are in input query order.\ninline std::vector<int>\
-    \ offline_lca(std::span<const int> parent,\n                                 \
-    \   std::span<const std::pair<int,int>> queries) {\n    using Id = std::size_t;\n\
-    \    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max())) throw\
-    \ std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineLCA.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1 denotes\
+    \ a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \ int> parent,\n                                    std::span<const std::pair<int,int>>\
+    \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
+    \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
     \        const int p=parent[v];\n        if (p < -1 || p >= n) throw std::out_of_range(\"\
     parent vertex\");\n        if (p >= 0) children[p].push_back(v);\n    }\n    std::vector<std::vector<std::pair<int,Id>>>\
@@ -89,8 +92,8 @@ data:
   - daily/tree/OfflineTreePathPositions.hpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp

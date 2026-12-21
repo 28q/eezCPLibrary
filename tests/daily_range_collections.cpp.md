@@ -5,17 +5,17 @@ data:
     path: daily/data-structure/BucketMultiset.hpp
     title: "\u672A\u767B\u9332\u306E\u30AD\u30FC\u3092\u6271\u3046\u9806\u4F4D\u4ED8\
       \u304D\u591A\u91CD\u96C6\u5408"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/CartesianTree.hpp
     title: "\u76F4\u5217\u30C7\u30FC\u30BF\u306E Cartesian \u6728"
   - icon: ':warning:'
     path: daily/data-structure/FenwickTree2D.hpp
     title: "2\u6B21\u5143 Fenwick \u6728\uFF08\u5BC6\u306A\u683C\u5B50\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeModeIndex.hpp
     title: "\u9759\u7684\u533A\u9593\u6700\u983B\u5024\uFF08\u7167\u4F1A\u306E\u4E8B\
       \u524D\u767B\u9332\u4E0D\u8981\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTreeBeats.hpp
     title: "\u533A\u9593 min\u30FBmax\u30FB\u52A0\u7B97\u66F4\u65B0\u3068\u533A\u9593\
       \u96C6\u7D04"
@@ -26,16 +26,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/BucketMultiset.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T, class Less = std::less<T>>\nclass BucketMultiset {\n    using S = std::size_t;\n\
-    \    Less less_;\n    S n_ = 0, base_ = 0, width_ = 1;\n    std::vector<std::vector<T>>\
-    \ buckets_;\n\n    bool eq(const T& a, const T& b) const { return !less_(a, b)\
-    \ && !less_(b, a); }\n\n    void reset(std::vector<T> sorted) {\n        base_\
-    \ = n_;\n        width_ = 1 + static_cast<S>(std::sqrt(static_cast<long double>(n_)));\n\
-    \        buckets_.clear();\n        for (S i = 0; i < n_;) {\n            S end\
-    \ = i + std::min(width_, n_ - i);\n            auto& b = buckets_.emplace_back();\n\
+  bundledCode: "#line 2 \"daily/data-structure/BucketMultiset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BucketMultiset.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <functional>\n\
+    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass BucketMultiset {\n\
+    \    using S = std::size_t;\n    Less less_;\n    S n_ = 0, base_ = 0, width_\
+    \ = 1;\n    std::vector<std::vector<T>> buckets_;\n\n    bool eq(const T& a, const\
+    \ T& b) const { return !less_(a, b) && !less_(b, a); }\n\n    void reset(std::vector<T>\
+    \ sorted) {\n        base_ = n_;\n        width_ = 1 + static_cast<S>(std::sqrt(static_cast<long\
+    \ double>(n_)));\n        buckets_.clear();\n        for (S i = 0; i < n_;) {\n\
+    \            S end = i + std::min(width_, n_ - i);\n            auto& b = buckets_.emplace_back();\n\
     \            b.reserve(end - i);\n            for (; i < end; ++i) b.push_back(std::move(sorted[i]));\n\
     \        }\n    }\n    void rebuild() {\n        std::vector<T> sorted;\n    \
     \    sorted.reserve(n_);\n        for (auto& b : buckets_)\n            for (auto&&\
@@ -71,9 +71,10 @@ data:
     \ b.size();\n        }\n        return std::nullopt;\n    }\n    std::optional<T>\
     \ lower_bound(const T& x) const { return kth(rank(x)); }\n    std::optional<T>\
     \ upper_bound(const T& x) const { return kth(upper_rank(x)); }\n};\n\n} // namespace\
-    \ eez::daily\n#line 5 \"daily/data-structure/CartesianTree.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct CartesianTree {\n    // The index n represents an absent\
-    \ node, including root for an empty input.\n    std::size_t root;\n    std::vector<std::size_t>\
+    \ eez::daily\n#line 2 \"daily/data-structure/CartesianTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/CartesianTree.hpp.html\n\
+    #line 6 \"daily/data-structure/CartesianTree.hpp\"\n\nnamespace eez::daily {\n\
+    \nstruct CartesianTree {\n    // The index n represents an absent node, including\
+    \ root for an empty input.\n    std::size_t root;\n    std::vector<std::size_t>\
     \ parent, left, right;\n};\n\ntemplate<class Seq, class Less = std::less<>>\n\
     CartesianTree cartesian_tree(const Seq& a, Less less = {}) {\n    const std::size_t\
     \ n = a.size();\n    CartesianTree out{n, std::vector<std::size_t>(n, n),\n  \
@@ -85,15 +86,17 @@ data:
     \            out.right[spine.back()] = i;\n        } else out.root = i;\n    \
     \    if (last != n) {\n            out.left[i] = last;\n            out.parent[last]\
     \ = i;\n        }\n        spine.push_back(i);\n    }\n    return out;\n}\n\n\
-    } // namespace eez::daily\n#line 3 \"daily/data-structure/FenwickTree2D.hpp\"\n\
-    #include <stdexcept>\n#line 5 \"daily/data-structure/FenwickTree2D.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree2D {\n    using S = std::size_t;\n\
-    \    S h_, w_;\n    std::vector<T> a_;\n\n    static S lowbit(S i) { return i\
-    \ & (S(0) - i); }\n    T& cell(S y, S x) { return a_[(y - 1) * w_ + x - 1]; }\n\
-    \    const T& cell(S y, S x) const { return a_[(y - 1) * w_ + x - 1]; }\n\npublic:\n\
-    \    FenwickTree2D(S height, S width) : h_(height), w_(width) {\n        if (w_\
-    \ && h_ > a_.max_size() / w_) throw std::length_error(\"FenwickTree2D dimensions\"\
-    );\n        a_.resize(h_ * w_);\n    }\n    explicit FenwickTree2D(const std::vector<std::vector<T>>&\
+    } // namespace eez::daily\n#line 2 \"daily/data-structure/FenwickTree2D.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree2D.hpp.html\n\
+    #line 4 \"daily/data-structure/FenwickTree2D.hpp\"\n#include <stdexcept>\n#line\
+    \ 6 \"daily/data-structure/FenwickTree2D.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass FenwickTree2D {\n    using S = std::size_t;\n    S h_, w_;\n    std::vector<T>\
+    \ a_;\n\n    static S lowbit(S i) { return i & (S(0) - i); }\n    T& cell(S y,\
+    \ S x) { return a_[(y - 1) * w_ + x - 1]; }\n    const T& cell(S y, S x) const\
+    \ { return a_[(y - 1) * w_ + x - 1]; }\n\npublic:\n    FenwickTree2D(S height,\
+    \ S width) : h_(height), w_(width) {\n        if (w_ && h_ > a_.max_size() / w_)\
+    \ throw std::length_error(\"FenwickTree2D dimensions\");\n        a_.resize(h_\
+    \ * w_);\n    }\n    explicit FenwickTree2D(const std::vector<std::vector<T>>&\
     \ grid)\n        : FenwickTree2D(grid.size(), grid.empty() ? 0 : grid.front().size())\
     \ {\n        for (S y = 0; y < h_; ++y) {\n            if (grid[y].size() != w_)\
     \ throw std::invalid_argument(\"FenwickTree2D ragged input\");\n            for\
@@ -118,13 +121,15 @@ data:
     \ - prefix_sum(y0, x0));\n    }\n    T get(S y, S x) const {\n        if (y >=\
     \ h_ || x >= w_) throw std::out_of_range(\"FenwickTree2D cell\");\n        return\
     \ sum(y, x, y + 1, x + 1);\n    }\n    void set(S y, S x, const T& value) { add(y,\
-    \ x, value - get(y, x)); }\n};\n\n} // namespace eez::daily\n#line 10 \"daily/data-structure/RangeModeIndex.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T, class Less = std::less<T>>\nclass\
-    \ RangeModeIndex {\n    using S = std::size_t;\n    Less less_;\n    S width_,\
-    \ blocks_;\n    std::vector<T> keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n\
-    \    std::vector<std::vector<S>> positions_;\n\npublic:\n    struct Result { T\
-    \ value; S frequency; };\n\n    explicit RangeModeIndex(const std::vector<T>&\
-    \ a, Less less = {})\n        : less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
+    \ x, value - get(y, x)); }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/RangeModeIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeModeIndex.hpp.html\n\
+    #line 11 \"daily/data-structure/RangeModeIndex.hpp\"\n\nnamespace eez::daily {\n\
+    \ntemplate<class T, class Less = std::less<T>>\nclass RangeModeIndex {\n    using\
+    \ S = std::size_t;\n    Less less_;\n    S width_, blocks_;\n    std::vector<T>\
+    \ keys_;\n    std::vector<S> ids_, occurrence_, mode_;\n    std::vector<std::vector<S>>\
+    \ positions_;\n\npublic:\n    struct Result { T value; S frequency; };\n\n   \
+    \ explicit RangeModeIndex(const std::vector<T>& a, Less less = {})\n        :\
+    \ less_(std::move(less)), width_(1 + static_cast<S>(std::sqrt(static_cast<long\
     \ double>(a.size())))),\n          blocks_(a.size() / width_), keys_(a), ids_(a.size()),\
     \ occurrence_(a.size()) {\n        std::stable_sort(keys_.begin(), keys_.end(),\
     \ less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\n     \
@@ -162,8 +167,9 @@ data:
     \            for (S i = r; i > hi * width_;) consider(--i, false);\n        }\
     \ else {\n            for (S i = l; i < r; ++i) consider(i, true);\n        }\n\
     \        return Result{keys_[best], count};\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/data-structure/SegmentTreeBeats.hpp\"\n#include <limits>\n#line\
-    \ 8 \"daily/data-structure/SegmentTreeBeats.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 2 \"daily/data-structure/SegmentTreeBeats.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTreeBeats.hpp.html\n\
+    #line 5 \"daily/data-structure/SegmentTreeBeats.hpp\"\n#include <limits>\n#line\
+    \ 9 \"daily/data-structure/SegmentTreeBeats.hpp\"\n\nnamespace eez::daily {\n\n\
     // All signed arithmetic intermediates, including lazy propagation, must fit long\
     \ long.\nclass SegmentTreeBeats {\n    using V = long long;\n    using S = std::size_t;\n\
     \    struct Node {\n        V sum = 0, lo = 0, hi = 0, lazy = 0;\n        std::optional<V>\
@@ -405,7 +411,7 @@ data:
   isVerificationFile: false
   path: tests/daily_range_collections.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_range_collections.cpp

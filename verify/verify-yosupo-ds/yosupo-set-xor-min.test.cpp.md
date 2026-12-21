@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentXorTrie.hpp
     title: "\u5168\u8981\u7D20 XOR \u3068\u9806\u4F4D\u691C\u7D22\u304C\u3067\u304D\
       \u308B\u5B8C\u5168\u6C38\u7D9A\u30C8\u30E9\u30A4"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/set_xor_min
@@ -17,18 +17,19 @@ data:
     - https://judge.yosupo.jp/problem/set_xor_min
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/set_xor_min\"\n#line 2 \"daily/data-structure/PersistentXorTrie.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned Width = 64>\n\
-    class PersistentXorTrie {\n    static_assert(1 <= Width && Width <= 64);\npublic:\n\
-    \    using Key = std::uint64_t;\n    using Count = std::uint32_t;\n\n    class\
-    \ Version {\n        friend class PersistentXorTrie;\n        const PersistentXorTrie*\
-    \ owner_;\n        Count root_;\n        Key mask_;\n        Version(const PersistentXorTrie*\
-    \ owner, Count root, Key mask)\n            : owner_(owner), root_(root), mask_(mask)\
-    \ {}\n    };\n\nprivate:\n    struct Node { Count child[2]{}, count = 0; };\n\
-    \    std::vector<Node> nodes_{1};\n    static constexpr Count max_count = std::numeric_limits<Count>::max();\n\
-    \    static constexpr Key mask_limit = std::numeric_limits<Key>::max() >> (64\
-    \ - Width);\n\n    static void check_key(Key key) {\n        if (key > mask_limit)\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentXorTrie.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned\
+    \ Width = 64>\nclass PersistentXorTrie {\n    static_assert(1 <= Width && Width\
+    \ <= 64);\npublic:\n    using Key = std::uint64_t;\n    using Count = std::uint32_t;\n\
+    \n    class Version {\n        friend class PersistentXorTrie;\n        const\
+    \ PersistentXorTrie* owner_;\n        Count root_;\n        Key mask_;\n     \
+    \   Version(const PersistentXorTrie* owner, Count root, Key mask)\n          \
+    \  : owner_(owner), root_(root), mask_(mask) {}\n    };\n\nprivate:\n    struct\
+    \ Node { Count child[2]{}, count = 0; };\n    std::vector<Node> nodes_{1};\n \
+    \   static constexpr Count max_count = std::numeric_limits<Count>::max();\n  \
+    \  static constexpr Key mask_limit = std::numeric_limits<Key>::max() >> (64 -\
+    \ Width);\n\n    static void check_key(Key key) {\n        if (key > mask_limit)\
     \ throw std::out_of_range(\"xor trie key outside width\");\n    }\n    void check_version(Version\
     \ v) const {\n        if (v.owner_ != this) throw std::invalid_argument(\"xor\
     \ trie version belongs to another instance\");\n    }\n    static unsigned bit(Key\
@@ -107,8 +108,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:00:02+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-set-xor-min.test.cpp
 layout: document

@@ -4,10 +4,10 @@ data:
   - icon: ':warning:'
     path: daily/graph/DirectedStrongBridges.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u6A4B (DirectedStrongBridges)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []
@@ -17,7 +17,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DirectedStrongBridges.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedStrongBridges.hpp.html\n\
+    #line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -50,24 +51,25 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -75,8 +77,8 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedStrongBridges.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#line 10 \"daily/graph/DirectedStrongBridges.hpp\"\
+    }\n} // namespace eez::daily\n#line 7 \"daily/graph/DirectedStrongBridges.hpp\"\
+    \n#include <span>\n#include <stdexcept>\n#line 11 \"daily/graph/DirectedStrongBridges.hpp\"\
     \n\nnamespace eez::daily {\nstruct DirectedStrongBridge {\n    std::size_t edge;\n\
     \    int root;\n    bool disconnects_from_root,disconnects_to_root;\n};\n\ninline\
     \ std::vector<DirectedStrongBridge> directed_strong_bridges(\n    int n,std::span<const\
@@ -178,7 +180,7 @@ data:
   isVerificationFile: false
   path: tests/daily_directed_strong_bridges.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_directed_strong_bridges.cpp

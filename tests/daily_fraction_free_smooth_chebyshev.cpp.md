@@ -19,9 +19,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/FractionFreeSolvePlan.hpp\"\n#include\
-    \ <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass FractionFreeSolvePlan\
+  bundledCode: "#line 2 \"daily/linear-algebra/FractionFreeSolvePlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FractionFreeSolvePlan.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Int>\nclass FractionFreeSolvePlan\
     \ {\n    std::vector<std::vector<Int>> a_;\n    std::vector<std::size_t> swaps_;\n\
     \    Int det_=1;\n\npublic:\n    struct Solution { std::vector<Int> numerators;\
     \ Int denominator; };\n\n    // Exact integer / with no rounding at each elimination\
@@ -49,9 +49,10 @@ data:
     \        for (std::size_t i=n;i-->0;) {\n            Int z=b[i]*denom;\n     \
     \       for (std::size_t j=i+1;j<n;++j) z-=a_[i][j]*b[j];\n            b[i]=z/a_[i][i];\n\
     \        }\n        return Solution{std::move(b),std::move(denom)};\n    }\n};\n\
-    \n} // namespace eez::daily\n#line 2 \"daily/math/SmoothNumberIndex.hpp\"\n#include\
-    \ <algorithm>\n#line 4 \"daily/math/SmoothNumberIndex.hpp\"\n#include <cstdint>\n\
-    #line 8 \"daily/math/SmoothNumberIndex.hpp\"\n\nnamespace eez::daily {\n\nclass\
+    \n} // namespace eez::daily\n#line 2 \"daily/math/SmoothNumberIndex.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/SmoothNumberIndex.hpp.html\n#include\
+    \ <algorithm>\n#line 5 \"daily/math/SmoothNumberIndex.hpp\"\n#include <cstdint>\n\
+    #line 9 \"daily/math/SmoothNumberIndex.hpp\"\n\nnamespace eez::daily {\n\nclass\
     \ SmoothNumberIndex {\n    using U=std::uint64_t;\n    U limit_;\n    std::vector<U>\
     \ left_,right_;\n\n    static void append_prime(std::vector<U>& products,U prime,U\
     \ limit,std::size_t max_products) {\n        const auto n=products.size();\n \
@@ -80,8 +81,9 @@ data:
     \        U l=1,r=limit_;\n        while (l<r) {\n            const auto m=l+(r-l)/2;\n\
     \            if (count_leq(m)>rank) r=m;\n            else l=m+1;\n        }\n\
     \        return l;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ChebyshevSeries.hpp\"\
-    \n#include <cmath>\n#line 4 \"daily/math/ChebyshevSeries.hpp\"\n#include <numbers>\n\
-    #include <numeric>\n#line 9 \"daily/math/ChebyshevSeries.hpp\"\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ChebyshevSeries.hpp.html\n\
+    #include <cmath>\n#line 5 \"daily/math/ChebyshevSeries.hpp\"\n#include <numbers>\n\
+    #include <numeric>\n#line 10 \"daily/math/ChebyshevSeries.hpp\"\n\nnamespace eez::daily\
     \ {\n\nclass ChebyshevSeries {\n    long double a_,b_,half_;\n    std::vector<long\
     \ double> c_;\n\npublic:\n    // Coefficients of sum_k c[k] T_k(t), with t linearly\
     \ mapped from [a,b] to [-1,1].\n    ChebyshevSeries(long double a,long double\
@@ -236,7 +238,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fraction_free_smooth_chebyshev.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fraction_free_smooth_chebyshev.cpp

@@ -12,15 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/MeldableFrequencyTree.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <memory>\n#include <numeric>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Sparse segment tree. All bags involved in a meld must have the same\
-    \ domain.\nclass MeldableFrequencyTree {\npublic:\n    using Count = std::uint64_t;\n\
-    \    using Key = std::uint64_t;\n    struct Mode { Key key; Count count; };\n\n\
-    private:\n    struct Node {\n        std::unique_ptr<Node> left, right;\n    \
-    \    Count mass = 0, peak = 0;\n    };\n    using Ptr = std::unique_ptr<Node>;\n\
+  bundledCode: "#line 2 \"daily/data-structure/MeldableFrequencyTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/MeldableFrequencyTree.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\n// Sparse segment tree. All bags involved in a meld\
+    \ must have the same domain.\nclass MeldableFrequencyTree {\npublic:\n    using\
+    \ Count = std::uint64_t;\n    using Key = std::uint64_t;\n    struct Mode { Key\
+    \ key; Count count; };\n\nprivate:\n    struct Node {\n        std::unique_ptr<Node>\
+    \ left, right;\n        Count mass = 0, peak = 0;\n    };\n    using Ptr = std::unique_ptr<Node>;\n\
     \    Key max_key_;\n    Ptr root_;\n    static constexpr Count cap = std::numeric_limits<Count>::max();\n\
     \n    static Count mass(const Ptr& p) { return p ? p->mass : 0; }\n    static\
     \ Count peak(const Ptr& p) { return p ? p->peak : 0; }\n    static void pull(Ptr&\
@@ -192,7 +191,7 @@ data:
   isVerificationFile: false
   path: tests/daily_meldable_frequency_tree.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_meldable_frequency_tree.cpp

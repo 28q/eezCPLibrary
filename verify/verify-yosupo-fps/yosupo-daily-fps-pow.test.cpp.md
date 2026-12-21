@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/FormalPowerSeries.hpp
     title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\
       \u30FB\u6307\u6570\u30FB\u51AA\u30FB\u5E73\u65B9\u6839"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/pow_of_formal_power_series
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/pow_of_formal_power_series
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/pow_of_formal_power_series\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -75,27 +75,28 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 5 \"daily/fps/FormalPowerSeries.hpp\"\n#include\
-    \ <optional>\n#line 8 \"daily/fps/FormalPowerSeries.hpp\"\n#include <utility>\n\
-    #line 10 \"daily/fps/FormalPowerSeries.hpp\"\n\nnamespace eez::daily {\n\n// Convolution\
-    \ accepts two spans and returns their ordinary product.\ntemplate<class F,class\
-    \ Convolution>\nclass FormalPowerSeries {\npublic:\n    using Poly=std::vector<F>;\n\
-    private:\n    Convolution conv_;\n    static std::size_t grow(std::size_t m,std::size_t\
-    \ n) { return m+std::min(m,n-m); }\n\n    static F inv_unit(F a) {\n        if(a==F{0})\
-    \ throw std::domain_error(\"zero FPS denominator\");\n        const F inv=[&]\
-    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
-    \     else return F{1}/a;\n        }();\n        if(!(a*inv==F{1})) throw std::domain_error(\"\
-    FPS denominator is not a unit\");\n        return inv;\n    }\n\n    static F\
-    \ scalar_power(F a,std::uint64_t k) {\n        F r{1};\n        while(k) {\n \
-    \           if(k&1) r=r*a;\n            k>>=1;\n            if(k) a=a*a;\n   \
-    \     }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
-    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
-    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
-    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
-    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
-    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
-    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
-    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/FormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html\n\
+    #line 6 \"daily/fps/FormalPowerSeries.hpp\"\n#include <optional>\n#line 9 \"daily/fps/FormalPowerSeries.hpp\"\
+    \n#include <utility>\n#line 11 \"daily/fps/FormalPowerSeries.hpp\"\n\nnamespace\
+    \ eez::daily {\n\n// Convolution accepts two spans and returns their ordinary\
+    \ product.\ntemplate<class F,class Convolution>\nclass FormalPowerSeries {\npublic:\n\
+    \    using Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n    static\
+    \ std::size_t grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m); }\n\
+    \n    static F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"\
+    zero FPS denominator\");\n        const F inv=[&] {\n            if constexpr(requires\
+    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
+    \        if(!(a*inv==F{1})) throw std::domain_error(\"FPS denominator is not a\
+    \ unit\");\n        return inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t\
+    \ k) {\n        F r{1};\n        while(k) {\n            if(k&1) r=r*a;\n    \
+    \        k>>=1;\n            if(k) a=a*a;\n        }\n        return r;\n    }\n\
+    \n    static Poly integer_inverses(std::size_t n) {\n        Poly r(n,F{1});\n\
+    \        if(n<=1) return r;\n        for(std::size_t i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n\
+    \        auto inv=inv_unit(r.back());\n        for(auto i=n-1;i>0;--i) {\n   \
+    \         r[i]=r[i-1]*inv;\n            inv=inv*static_cast<F>(i);\n        }\n\
+    \        return r;\n    }\n\n    Poly log_with(std::span<const F> a,std::span<const\
+    \ F> divisions,std::size_t n) {\n        Poly result(n,F{0});\n        if(n<=1)\
+    \ return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n    \
+    \    for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
@@ -179,8 +180,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
   requiredBy: []
-  timestamp: '2026-12-20 03:47:08+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
 layout: document

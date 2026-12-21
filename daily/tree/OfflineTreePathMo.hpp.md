@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -10,15 +10,18 @@ data:
     path: tests/daily_graph_games_and_forests.cpp
     title: tests/daily_graph_games_and_forests.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
     title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathMo.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineTreePathMo.hpp
+  bundledCode: "#line 2 \"daily/tree/OfflineTreePathMo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathMo.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Binary lifting with an independently labelled value\
@@ -76,7 +79,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/tree/OfflineTreePathMo.hpp\"\n#include <cmath>\n#line 9 \"daily/tree/OfflineTreePathMo.hpp\"\
+    #line 5 \"daily/tree/OfflineTreePathMo.hpp\"\n#include <cmath>\n#line 10 \"daily/tree/OfflineTreePathMo.hpp\"\
     \n\nnamespace eez::daily {\n\n// answer(id,connected) sees exactly the vertex\
     \ set of the path, or the empty set.\n// add(v) and remove(v) act on an initially\
     \ empty set; the final set is empty.\ntemplate<class Add,class Remove,class Answer>\n\
@@ -112,32 +115,33 @@ data:
     \ flip(euler[l++]);\n        while (r>b) flip(euler[--r]);\n        if (extra!=-1)\
     \ flip(extra);\n        answer(id,true);\n        if (extra!=-1) flip(extra);\n\
     \    }\n    while (l<r) flip(euler[l++]);\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TreePathLift.hpp\"\n#include <algorithm>\n#include\
-    \ <cmath>\n#include <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// answer(id,connected) sees exactly the vertex set\
-    \ of the path, or the empty set.\n// add(v) and remove(v) act on an initially\
-    \ empty set; the final set is empty.\ntemplate<class Add,class Remove,class Answer>\n\
-    void run_offline_tree_path_mo(int n,std::span<const std::pair<int,int>> edges,\n\
-    \                              std::span<const std::pair<int,int>> query,\n  \
-    \                            Add add,Remove remove,Answer answer) {\n    using\
-    \ Id=std::size_t;\n    auto one=[](char,char) { return char(0); };\n    using\
-    \ Lift=TreePathLift<char,decltype(one)>;\n    std::vector<typename Lift::Edge>\
-    \ lift;\n    lift.reserve(edges.size());\n    for (auto [u,v]:edges) lift.push_back({u,v,0,0});\n\
-    \    const Lift tree(n,lift,0,one);\n    std::vector<std::vector<int>> g(n);\n\
-    \    for (auto [u,v]:edges) { g[u].push_back(v); g[v].push_back(u); }\n    std::vector<Id>\
-    \ enter(n),exit(n);\n    std::vector<int> euler;\n    struct Frame { int u,p;\
-    \ Id i; };\n    std::vector<Frame> stack;\n    const auto push=[&](int u,int p)\
-    \ {\n        enter[u]=euler.size(); euler.push_back(u); stack.push_back({u,p,0});\n\
-    \    };\n    for (int s=0;s<n;++s) if (tree.root(s)==s) {\n        push(s,-1);\n\
-    \        while (!stack.empty()) {\n            auto& frame=stack.back();\n   \
-    \         const int u=frame.u;\n            if (frame.i==g[u].size()) { exit[u]=euler.size();\
-    \ euler.push_back(u); stack.pop_back(); }\n            else {\n              \
-    \  const int v=g[u][frame.i++];\n                if (v!=frame.p) push(v,u);\n\
-    \            }\n        }\n    }\n    struct Interval { Id l,r,id; int extra;\
-    \ };\n    std::vector<Interval> qs;\n    std::vector<Id> disconnected;\n    for\
-    \ (Id i=0;i<query.size();++i) {\n        auto [u,v]=query[i];\n        const int\
-    \ w=tree.lca(u,v);\n        if (w<0) { disconnected.push_back(i); continue; }\n\
-    \        if (enter[u]>enter[v]) std::swap(u,v);\n        if (u==w) qs.push_back({enter[u],enter[v]+1,i,-1});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineTreePathMo.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathMo.hpp.html\n\
+    #include \"TreePathLift.hpp\"\n#include <algorithm>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// answer(id,connected) sees exactly the vertex set of the path,\
+    \ or the empty set.\n// add(v) and remove(v) act on an initially empty set; the\
+    \ final set is empty.\ntemplate<class Add,class Remove,class Answer>\nvoid run_offline_tree_path_mo(int\
+    \ n,std::span<const std::pair<int,int>> edges,\n                             \
+    \ std::span<const std::pair<int,int>> query,\n                              Add\
+    \ add,Remove remove,Answer answer) {\n    using Id=std::size_t;\n    auto one=[](char,char)\
+    \ { return char(0); };\n    using Lift=TreePathLift<char,decltype(one)>;\n   \
+    \ std::vector<typename Lift::Edge> lift;\n    lift.reserve(edges.size());\n  \
+    \  for (auto [u,v]:edges) lift.push_back({u,v,0,0});\n    const Lift tree(n,lift,0,one);\n\
+    \    std::vector<std::vector<int>> g(n);\n    for (auto [u,v]:edges) { g[u].push_back(v);\
+    \ g[v].push_back(u); }\n    std::vector<Id> enter(n),exit(n);\n    std::vector<int>\
+    \ euler;\n    struct Frame { int u,p; Id i; };\n    std::vector<Frame> stack;\n\
+    \    const auto push=[&](int u,int p) {\n        enter[u]=euler.size(); euler.push_back(u);\
+    \ stack.push_back({u,p,0});\n    };\n    for (int s=0;s<n;++s) if (tree.root(s)==s)\
+    \ {\n        push(s,-1);\n        while (!stack.empty()) {\n            auto&\
+    \ frame=stack.back();\n            const int u=frame.u;\n            if (frame.i==g[u].size())\
+    \ { exit[u]=euler.size(); euler.push_back(u); stack.pop_back(); }\n          \
+    \  else {\n                const int v=g[u][frame.i++];\n                if (v!=frame.p)\
+    \ push(v,u);\n            }\n        }\n    }\n    struct Interval { Id l,r,id;\
+    \ int extra; };\n    std::vector<Interval> qs;\n    std::vector<Id> disconnected;\n\
+    \    for (Id i=0;i<query.size();++i) {\n        auto [u,v]=query[i];\n       \
+    \ const int w=tree.lca(u,v);\n        if (w<0) { disconnected.push_back(i); continue;\
+    \ }\n        if (enter[u]>enter[v]) std::swap(u,v);\n        if (u==w) qs.push_back({enter[u],enter[v]+1,i,-1});\n\
     \        else qs.push_back({exit[u],enter[v]+1,i,w});\n    }\n    for (Id id:disconnected)\
     \ answer(id,false);\n    const Id block=std::max<Id>(1,static_cast<Id>(std::sqrt(static_cast<double>(euler.size()))));\n\
     \    std::sort(qs.begin(),qs.end(),[&](const auto& a,const auto& b){\n       \
@@ -155,8 +159,8 @@ data:
   path: daily/tree/OfflineTreePathMo.hpp
   requiredBy:
   - tests/daily_graph_games_and_forests.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
 documentation_of: daily/tree/OfflineTreePathMo.hpp
@@ -183,8 +187,8 @@ title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC
 
 ## 計算量
 
-頂点数 $N$、照会数 $Q$、うち同じ連結成分内の照会数 $C$ とする。照会が空でも $O(1+N\log(N+1))$ の前処理を行う。
-領域は $O(1+N\log(N+1)+Q)$。前処理の後は、全照会の検査 $O(Q)$、同一成分内の LCA とソート $O(C(\log(N+1)+\log(C+1)))$。
+頂点数 $N$、照会数 $Q$、うち同じ連結成分内の照会数 $C$ とする。照会が空でも $O(N\log(N+1))$ の前処理を行う。
+領域は $O(N\log(N+1)+Q)$。前処理の後は、全照会の検査 $O(Q)$、同一成分内の LCA とソート $O(C(\log(N+1)+\log(C+1)))$。
 $C=0$ なら頂点の追加・削除はない。$C>0$ なら追加・削除の回数は $O(N\min(C,\sqrt{N+1})+C\sqrt{N+1})$。コールバック自体の費用は別。各頂点が入・出の二回現れる列で Mo 法を使い、必要な最小共通祖先を一時的に追加する。
 
 ```cpp

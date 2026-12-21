@@ -23,11 +23,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/KWayMerge.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <span>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n    struct Position\
-    \ { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
+  bundledCode: "#line 2 \"daily/algorithm/KWayMerge.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/KWayMerge.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Compare = std::less<>>\nclass KWayMerge {\npublic:\n\
+    \    struct Position { std::size_t source, index; };\n\nprivate:\n    std::vector<std::span<const\
     \ T>> sources_;\n    std::vector<Position> heap_;\n    Compare comp_;\n\n    auto\
     \ later() const {\n        return [this](Position a, Position b) {\n         \
     \   if (comp_(value(b), value(a))) return true;\n            if (comp_(value(a),\
@@ -46,9 +46,10 @@ data:
     \        const auto [i,j] = head;\n        if (j + 1 < sources_[i].size()) {\n\
     \            heap_.push_back({i,j+1});\n            std::push_heap(heap_.begin(),\
     \ heap_.end(), later());\n        }\n        return head;\n    }\n};\n} // namespace\
-    \ eez::daily\n#line 4 \"daily/algorithm/OfflineDominance3D.hpp\"\n#include <cstdint>\n\
-    #line 6 \"daily/algorithm/OfflineDominance3D.hpp\"\n\nnamespace eez::daily {\n\
-    struct Point3D { std::int64_t x, y, z; };\nstruct WeightedPoint3D { Point3D point;\
+    \ eez::daily\n#line 2 \"daily/algorithm/OfflineDominance3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineDominance3D.hpp.html\n\
+    #line 5 \"daily/algorithm/OfflineDominance3D.hpp\"\n#include <cstdint>\n#line\
+    \ 7 \"daily/algorithm/OfflineDominance3D.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ Point3D { std::int64_t x, y, z; };\nstruct WeightedPoint3D { Point3D point;\
     \ long long weight; };\n\n// For each q return sum of all point weights with p.x\
     \ <= q.x, p.y <= q.y, p.z <= q.z.\ninline std::vector<long long> offline_dominance_3d(const\
     \ std::vector<WeightedPoint3D>& points,\n                                    \
@@ -80,8 +81,10 @@ data:
     \        std::merge(a.begin()+l,a.begin()+m,a.begin()+m,a.begin()+r,temp.begin()+l,\n\
     \                   [](const Event& a,const Event& b) { return a.y<b.y; });\n\
     \        std::copy(temp.begin()+l,temp.begin()+r,a.begin()+l);\n    };\n    visit(visit,0,a.size());\n\
-    \    return ans;\n}\n} // namespace eez::daily\n#line 3 \"daily/algorithm/ParallelBinarySearch.hpp\"\
-    \n#include <limits>\n#include <numeric>\n#include <stdexcept>\n#line 8 \"daily/algorithm/ParallelBinarySearch.hpp\"\
+    \    return ans;\n}\n} // namespace eez::daily\n#line 2 \"daily/algorithm/ParallelBinarySearch.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/algorithm/ParallelBinarySearch.hpp.html\n\
+    #line 4 \"daily/algorithm/ParallelBinarySearch.hpp\"\n#include <limits>\n#include\
+    \ <numeric>\n#include <stdexcept>\n#line 9 \"daily/algorithm/ParallelBinarySearch.hpp\"\
     \n\nnamespace eez::daily {\n\n// Prefix t has exactly t applied updates; first\
     \ true is in [0, updates], or updates+1.\ntemplate<class Reset, class Apply, class\
     \ Pred>\nstd::vector<int> parallel_binary_search(int updates, int queries, Reset\
@@ -96,7 +99,8 @@ data:
     \ order.end());\n        reset();\n        int done = 0;\n        for (auto [t,\
     \ q] : order) {\n            while (done < t) apply(done++);\n            (pred(q)\
     \ ? hi[q] : lo[q]) = t;\n        }\n    }\n}\n} // namespace eez::daily\n#line\
-    \ 9 \"daily/optimization/MaskSetCover.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ 2 \"daily/optimization/MaskSetCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaskSetCover.hpp.html\n\
+    #line 10 \"daily/optimization/MaskSetCover.hpp\"\n\nnamespace eez::daily {\nstruct\
     \ CoverSet { std::uint32_t mask; long long cost; };\nstruct MaskSetCoverResult\
     \ { long long cost; std::vector<std::size_t> indices; };\n\n// Minimize cost over\
     \ subsets of the given sets, each used at most once.\ninline std::optional<MaskSetCoverResult>\
@@ -254,7 +258,7 @@ data:
   isVerificationFile: false
   path: tests/daily_offline_toolkit.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_offline_toolkit.cpp

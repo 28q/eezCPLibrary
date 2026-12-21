@@ -6,20 +6,22 @@ data:
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp
     title: verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentLiChao.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n    using\
-    \ Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I value,id;};\n\
-    \nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentLiChao.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentLiChao.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentLiChao.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentLiChao.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n\
+    \    using Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I\
+    \ value,id;};\n\nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
     \ line;};\n    std::vector<I> x_;\n    std::vector<Node> nodes_{Node{}};\n   \
     \ std::vector<S> roots_{0};\n    bool max_;\n\n    static Result eval(Line f,I\
     \ x) {\n        constexpr I lo=std::numeric_limits<I>::min(),hi=std::numeric_limits<I>::max();\n\
@@ -57,14 +59,16 @@ data:
     \            }\n            if(r-l==1)break;\n            const S m=l+(r-l)/2;\n\
     \            if(i<m){r=m;p=a.left;}else{l=m;p=a.right;}\n        }\n        return\
     \ ans;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass PersistentLiChao {\npublic:\n\
-    \    using I=std::int64_t;\n    using Version=std::size_t;\n    struct Line {I\
-    \ a,b,id;};\n    struct Result{I value,id;};\n\nprivate:\n    using S=std::size_t;\n\
-    \    struct Node {S left=0,right=0;std::optional<Line> line;};\n    std::vector<I>\
-    \ x_;\n    std::vector<Node> nodes_{Node{}};\n    std::vector<S> roots_{0};\n\
-    \    bool max_;\n\n    static Result eval(Line f,I x) {\n        constexpr I lo=std::numeric_limits<I>::min(),hi=std::numeric_limits<I>::max();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentLiChao.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentLiChao.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n\
+    \    using Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I\
+    \ value,id;};\n\nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
+    \ line;};\n    std::vector<I> x_;\n    std::vector<Node> nodes_{Node{}};\n   \
+    \ std::vector<S> roots_{0};\n    bool max_;\n\n    static Result eval(Line f,I\
+    \ x) {\n        constexpr I lo=std::numeric_limits<I>::min(),hi=std::numeric_limits<I>::max();\n\
     \        if((x>0&&(f.a<lo/x||f.a>hi/x))||\n           (x<0&&((f.a>0&&x<lo/f.a)||(f.a<0&&f.a<hi/x))))\n\
     \            throw std::overflow_error(\"PersistentLiChao product overflow\");\n\
     \        const I p=f.a*x;\n        if((f.b>0&&p>hi-f.b)||(f.b<0&&p<lo-f.b))\n\
@@ -104,8 +108,8 @@ data:
   path: daily/data-structure/PersistentLiChao.hpp
   requiredBy:
   - tests/daily_version_bits_and_intervals.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp
 documentation_of: daily/data-structure/PersistentLiChao.hpp

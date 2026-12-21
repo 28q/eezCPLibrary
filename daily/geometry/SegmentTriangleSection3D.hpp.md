@@ -17,10 +17,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/SegmentTriangleSection3D.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SegmentTriangleSection3D.hpp
+  bundledCode: "#line 2 \"daily/geometry/SegmentTriangleSection3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
     \ {\n\nstruct IntegerPoint3D { std::int64_t x,y,z; };\nstruct SectionParameter3D\
     \ { std::uint64_t numerator,denominator; };\nstruct SegmentTriangleInterval3D\
     \ { SectionParameter3D first,last; };\n\nnamespace segment_triangle_detail {\n\
@@ -63,13 +65,15 @@ data:
     \    const I t=sign*cross(w,e)[k],s=sign*cross(w,d)[k];\n    if (t<0 || t>den\
     \ || s<0 || s>den) return std::nullopt;\n    const auto f=fraction(t,den);\n \
     \   return SegmentTriangleInterval3D{f,f};\n}\n\n} // namespace eez::daily::geo3d\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
-    \nnamespace eez::daily::geo3d {\n\nstruct IntegerPoint3D { std::int64_t x,y,z;\
-    \ };\nstruct SectionParameter3D { std::uint64_t numerator,denominator; };\nstruct\
-    \ SegmentTriangleInterval3D { SectionParameter3D first,last; };\n\nnamespace segment_triangle_detail\
-    \ {\nusing I=std::int64_t;\nusing U=std::uint64_t;\nusing V=std::array<I,3>;\n\
-    inline V sub(V a,V b) { return {a[0]-b[0],a[1]-b[1],a[2]-b[2]}; }\ninline V cross(V\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SegmentTriangleSection3D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <numeric>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily::geo3d\
+    \ {\n\nstruct IntegerPoint3D { std::int64_t x,y,z; };\nstruct SectionParameter3D\
+    \ { std::uint64_t numerator,denominator; };\nstruct SegmentTriangleInterval3D\
+    \ { SectionParameter3D first,last; };\n\nnamespace segment_triangle_detail {\n\
+    using I=std::int64_t;\nusing U=std::uint64_t;\nusing V=std::array<I,3>;\ninline\
+    \ V sub(V a,V b) { return {a[0]-b[0],a[1]-b[1],a[2]-b[2]}; }\ninline V cross(V\
     \ a,V b) {\n    return {a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};\n\
     }\ninline I dot(V a,V b) { return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }\ninline std::size_t\
     \ axis(V d) { return d[0]?0:d[1]?1:2; }\ninline SectionParameter3D fraction(I\
@@ -114,7 +118,7 @@ data:
   - daily/geometry/TriangleBoxSection3D.hpp
   - tests/daily_segment_triangle_section_3d.cpp
   - tests/daily_triangle_box_section_3d.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/SegmentTriangleSection3D.hpp

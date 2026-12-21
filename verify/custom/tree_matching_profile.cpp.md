@@ -13,17 +13,18 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"verify/custom/tree_matching_profile.cpp\"\n#include <algorithm>\n\
-    #include <iostream>\n#include <string>\n#line 3 \"daily/tree/TreeMatchingProfile.hpp\"\
-    \n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct TreeMatchingEdge {int u,v;std::int64_t weight;};\n\
-    enum class TreeMatchingObjective { maximum, minimum };\n\nnamespace tree_matching_profile_detail\
-    \ {\nusing W=__int128_t;\nusing S=std::size_t;\nusing Poly=std::vector<W>;\nstruct\
-    \ Rake { Poly free,blocked; };\nusing Chain=std::array<Poly,4>;\n\ninline Poly\
-    \ convolve(const Poly& a,const Poly& b){\n    Poly r;\n    r.reserve(a.size()+b.size()-1);\n\
-    \    r.push_back(a[0]+b[0]);\n    S i=1,j=1;\n    while(i<a.size()||j<b.size()){\n\
-    \        if(j==b.size()||(i<a.size()&&a[i]-a[i-1]>=b[j]-b[j-1])){\n          \
-    \  r.push_back(r.back()+a[i]-a[i-1]);++i;\n        }else{r.push_back(r.back()+b[j]-b[j-1]);++j;}\n\
+    #include <iostream>\n#include <string>\n#line 2 \"daily/tree/TreeMatchingProfile.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeMatchingProfile.hpp.html\n\
+    #line 4 \"daily/tree/TreeMatchingProfile.hpp\"\n#include <array>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreeMatchingEdge\
+    \ {int u,v;std::int64_t weight;};\nenum class TreeMatchingObjective { maximum,\
+    \ minimum };\n\nnamespace tree_matching_profile_detail {\nusing W=__int128_t;\n\
+    using S=std::size_t;\nusing Poly=std::vector<W>;\nstruct Rake { Poly free,blocked;\
+    \ };\nusing Chain=std::array<Poly,4>;\n\ninline Poly convolve(const Poly& a,const\
+    \ Poly& b){\n    Poly r;\n    r.reserve(a.size()+b.size()-1);\n    r.push_back(a[0]+b[0]);\n\
+    \    S i=1,j=1;\n    while(i<a.size()||j<b.size()){\n        if(j==b.size()||(i<a.size()&&a[i]-a[i-1]>=b[j]-b[j-1])){\n\
+    \            r.push_back(r.back()+a[i]-a[i-1]);++i;\n        }else{r.push_back(r.back()+b[j]-b[j-1]);++j;}\n\
     \    }\n    return r;\n}\ninline Poly best(Poly a,const Poly& b){\n    for(S j=0;j<std::min(a.size(),b.size());++j)a[j]=std::max(a[j],b[j]);\n\
     \    if(a.size()<b.size())a.insert(a.end(),b.begin()+a.size(),b.end());\n    return\
     \ a;\n}\ninline Poly add_edge(Poly free,const Poly& blocked,W w){\n    for(S j=0;j<blocked.size();++j){\n\
@@ -108,7 +109,7 @@ data:
   isVerificationFile: false
   path: verify/custom/tree_matching_profile.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:43:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/tree_matching_profile.cpp

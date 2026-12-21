@@ -11,16 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/NearestSourceLabels.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cassert>\n#include <functional>\n\
-    #include <limits>\n#include <queue>\n#include <set>\n#include <span>\n#include\
-    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    struct LabelledSource {\n    int vertex, label;\n    long long distance = 0;\n\
-    };\n\n// graph[u] contains (destination, nonnegative weight).\n// Return up to\
-    \ k distinct labels per vertex, sorted by (distance, label).\n// Distances above\
-    \ LLONG_MAX are omitted. Initial distances are nonnegative.\ninline std::vector<std::vector<std::pair<long\
-    \ long,int>>> nearest_source_labels(\n    const std::vector<std::vector<std::pair<int,long\
+    - https://28q.github.io/eezCPLibrary/daily/graph/NearestSourceLabels.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/NearestSourceLabels.hpp
+  bundledCode: "#line 2 \"daily/graph/NearestSourceLabels.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/NearestSourceLabels.hpp.html\n\
+    \n#include <cassert>\n#include <functional>\n#include <limits>\n#include <queue>\n\
+    #include <set>\n#include <span>\n#include <tuple>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct LabelledSource {\n    int vertex,\
+    \ label;\n    long long distance = 0;\n};\n\n// graph[u] contains (destination,\
+    \ nonnegative weight).\n// Return up to k distinct labels per vertex, sorted by\
+    \ (distance, label).\n// Distances above LLONG_MAX are omitted. Initial distances\
+    \ are nonnegative.\ninline std::vector<std::vector<std::pair<long long,int>>>\
+    \ nearest_source_labels(\n    const std::vector<std::vector<std::pair<int,long\
     \ long>>>& graph,\n    std::span<const LabelledSource> sources, int k) {\n   \
     \ assert(k >= 0);\n    const int n = int(graph.size());\n    std::vector<std::vector<std::pair<long\
     \ long,int>>> result(n);\n    if (k <= 0) return result;\n    using Item = std::tuple<long\
@@ -36,8 +37,9 @@ data:
     \ w >= 0);\n            if (w <= std::numeric_limits<long long>::max() - d &&\n\
     \                int(result[u].size()) < k)\n                heap.emplace(d+w,\
     \ label, u);\n        }\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cassert>\n#include <functional>\n#include <limits>\n#include <queue>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/NearestSourceLabels.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/NearestSourceLabels.hpp.html\n\
+    \n#include <cassert>\n#include <functional>\n#include <limits>\n#include <queue>\n\
     #include <set>\n#include <span>\n#include <tuple>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\nstruct LabelledSource {\n    int vertex,\
     \ label;\n    long long distance = 0;\n};\n\n// graph[u] contains (destination,\
@@ -65,7 +67,7 @@ data:
   path: daily/graph/NearestSourceLabels.hpp
   requiredBy:
   - tests/nearest_source_labels.cpp
-  timestamp: '2026-12-15 22:37:10+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/NearestSourceLabels.hpp
@@ -123,6 +125,6 @@ int main() {
 距離・ラベル順で元の候補以下になり、その候補は上位 k 個に入りません。
 
 頂点数 $N$、辺数 $M$、初期候補数 $S$、$H=S+kM$ とする。
-時間は $O(1+N+H\log(H+1))$、結果を含む追加領域は $O(1+N+H)$。
+時間は $O(N+H\log(H+1))$、結果を含む追加領域は $O(N+H)$。
 $k=0$ では時間・領域とも $O(N)$（$N=0$ なら定数）。
 C++20 で動作し、AVX2 は不要です。

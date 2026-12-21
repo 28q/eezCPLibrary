@@ -12,28 +12,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/WeightedCykParser.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass WeightedCykParser {\npublic:\n    using Cost=std::int64_t;\n\
-    \    struct TerminalRule { std::size_t head; int token; Cost cost; };\n    struct\
-    \ BinaryRule { std::size_t head,left,right; Cost cost; };\n    static constexpr\
-    \ auto none=std::numeric_limits<std::size_t>::max();\n    struct Node {\n    \
-    \    std::size_t begin,end,state,rule,left,right;\n        bool terminal() const\
-    \ { return left==none; }\n    };\n\nprivate:\n    struct Choice { Cost cost; std::size_t\
-    \ rule,split; };\n    std::size_t symbols_, side_;\n    std::vector<BinaryRule>\
-    \ binary_;\n    std::vector<std::optional<Choice>> dp_;\n\n    std::size_t offset(std::size_t\
-    \ l,std::size_t r,std::size_t a) const {\n        return (l*side_+r)*symbols_+a;\n\
-    \    }\n    void check_range(std::size_t l,std::size_t r,std::size_t a) const\
-    \ {\n        if (a>=symbols_ || l>r || r>=side_) throw std::out_of_range(\"invalid\
-    \ grammar query\");\n    }\n    static Cost add(Cost a,Cost b) {\n        constexpr\
-    \ auto lo=std::numeric_limits<Cost>::min(), hi=std::numeric_limits<Cost>::max();\n\
-    \        if ((b>0 && a>hi-b) || (b<0 && a<lo-b))\n            throw std::overflow_error(\"\
-    grammar derivation cost outside int64\");\n        return a+b;\n    }\n    static\
-    \ Cost add_three(Cost a,Cost b,Cost c) {\n        if ((a<0)==(b<0) && (a<0)!=(c<0))\
-    \ std::swap(b,c);\n        return add(add(a,b),c);\n    }\n    void improve(std::size_t\
-    \ l,std::size_t r,std::size_t a,Choice x) {\n        auto& cell=dp_[offset(l,r,a)];\n\
-    \        if (!cell || x.cost<cell->cost) cell=x;\n    }\n    static std::vector<int>\
+  bundledCode: "#line 2 \"daily/string/WeightedCykParser.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/WeightedCykParser.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass WeightedCykParser {\npublic:\n\
+    \    using Cost=std::int64_t;\n    struct TerminalRule { std::size_t head; int\
+    \ token; Cost cost; };\n    struct BinaryRule { std::size_t head,left,right; Cost\
+    \ cost; };\n    static constexpr auto none=std::numeric_limits<std::size_t>::max();\n\
+    \    struct Node {\n        std::size_t begin,end,state,rule,left,right;\n   \
+    \     bool terminal() const { return left==none; }\n    };\n\nprivate:\n    struct\
+    \ Choice { Cost cost; std::size_t rule,split; };\n    std::size_t symbols_, side_;\n\
+    \    std::vector<BinaryRule> binary_;\n    std::vector<std::optional<Choice>>\
+    \ dp_;\n\n    std::size_t offset(std::size_t l,std::size_t r,std::size_t a) const\
+    \ {\n        return (l*side_+r)*symbols_+a;\n    }\n    void check_range(std::size_t\
+    \ l,std::size_t r,std::size_t a) const {\n        if (a>=symbols_ || l>r || r>=side_)\
+    \ throw std::out_of_range(\"invalid grammar query\");\n    }\n    static Cost\
+    \ add(Cost a,Cost b) {\n        constexpr auto lo=std::numeric_limits<Cost>::min(),\
+    \ hi=std::numeric_limits<Cost>::max();\n        if ((b>0 && a>hi-b) || (b<0 &&\
+    \ a<lo-b))\n            throw std::overflow_error(\"grammar derivation cost outside\
+    \ int64\");\n        return a+b;\n    }\n    static Cost add_three(Cost a,Cost\
+    \ b,Cost c) {\n        if ((a<0)==(b<0) && (a<0)!=(c<0)) std::swap(b,c);\n   \
+    \     return add(add(a,b),c);\n    }\n    void improve(std::size_t l,std::size_t\
+    \ r,std::size_t a,Choice x) {\n        auto& cell=dp_[offset(l,r,a)];\n      \
+    \  if (!cell || x.cost<cell->cost) cell=x;\n    }\n    static std::vector<int>\
     \ bytes(std::string_view s) {\n        std::vector<int> a;\n        a.reserve(s.size());\n\
     \        for (unsigned char c:s) a.push_back(c);\n        return a;\n    }\n\n\
     public:\n    WeightedCykParser(std::size_t states,std::span<const int> text,\n\
@@ -160,7 +161,7 @@ data:
   isVerificationFile: false
   path: tests/daily_weighted_cyk_parser.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_weighted_cyk_parser.cpp

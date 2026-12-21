@@ -12,15 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/VertexDeletionImpact.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct VertexDeletionPiece { int size;std::uint64_t mass; };\nstruct VertexDeletionImpact\
-    \ {\n    int remaining_components=0,largest_remaining=0;\n    std::uint64_t largest_remaining_mass=0,newly_separated_pairs=0;\n\
-    \    std::vector<VertexDeletionPiece> pieces;\n};\n\ninline std::vector<VertexDeletionImpact>\
-    \ vertex_deletion_impact(\n    int n,std::span<const std::pair<int,int>> edges,std::span<const\
-    \ std::uint64_t> vertex_mass={}) {\n    using U=std::uint64_t;\n    using Id=std::size_t;\n\
-    \    if(n<0 || (!vertex_mass.empty() && vertex_mass.size()!=static_cast<Id>(n)))\n\
+  bundledCode: "#line 2 \"daily/graph/VertexDeletionImpact.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/VertexDeletionImpact.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct VertexDeletionPiece { int size;std::uint64_t\
+    \ mass; };\nstruct VertexDeletionImpact {\n    int remaining_components=0,largest_remaining=0;\n\
+    \    std::uint64_t largest_remaining_mass=0,newly_separated_pairs=0;\n    std::vector<VertexDeletionPiece>\
+    \ pieces;\n};\n\ninline std::vector<VertexDeletionImpact> vertex_deletion_impact(\n\
+    \    int n,std::span<const std::pair<int,int>> edges,std::span<const std::uint64_t>\
+    \ vertex_mass={}) {\n    using U=std::uint64_t;\n    using Id=std::size_t;\n \
+    \   if(n<0 || (!vertex_mass.empty() && vertex_mass.size()!=static_cast<Id>(n)))\n\
     \        throw std::invalid_argument(\"invalid vertex-deletion size\");\n    U\
     \ sum=0;\n    auto mass=[&](int v){return vertex_mass.empty()?U{1}:vertex_mass[v];};\n\
     \    for(int v=0;v<n;++v) {\n        const U x=mass(v);\n        if(x>std::numeric_limits<U>::max()-sum)\
@@ -133,7 +134,7 @@ data:
   isVerificationFile: false
   path: tests/daily_vertex_deletion_impact.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_vertex_deletion_impact.cpp

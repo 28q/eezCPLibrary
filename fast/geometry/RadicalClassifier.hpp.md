@@ -18,13 +18,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/geometry/RadicalClassifier.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"fast/optimization/BoundedILP2.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::ilp2\
-    \ {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+    - https://28q.github.io/eezCPLibrary/fast/geometry/RadicalClassifier.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/RadicalClassifier.hpp
+  bundledCode: "#line 2 \"fast/geometry/RadicalClassifier.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/RadicalClassifier.hpp.html\n\
+    #line 2 \"fast/geometry/RadicalGrid.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html\n\
+    #line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -102,8 +103,8 @@ data:
     );\n        for (auto h : constraints) if (h.a*x+h.b*y > h.c)\n            throw\
     \ std::logic_error(\"BoundedILP2: invalid witness\");\n        return Solution{static_cast<long\
     \ long>(x), static_cast<long long>(y), x*px+y*py};\n    }\n    return std::nullopt;\n\
-    }\n} // namespace eez::fast::ilp2\n#line 5 \"fast/geometry/RadicalGrid.hpp\"\n\
-    #include <cstdint>\n#include <numeric>\n#line 11 \"fast/geometry/RadicalGrid.hpp\"\
+    }\n} // namespace eez::fast::ilp2\n#line 6 \"fast/geometry/RadicalGrid.hpp\"\n\
+    #include <cstdint>\n#include <numeric>\n#line 12 \"fast/geometry/RadicalGrid.hpp\"\
     \n\nnamespace eez::fast {\n\n// Intersections of radical-affine half-planes on\
     \ a finite integer box.\n// All approximate square roots are integer floors with\
     \ proven error bands.\nclass RadicalGrid {\npublic:\n    using Box = ilp2::Box;\n\
@@ -282,17 +283,18 @@ data:
     \ auto& [x,bit] : events) {\n                if (l<x) slab(x-1);\n           \
     \     state[bit]^=1;\n                l=x;\n            }\n            slab(box.xr);\n\
     \        }\n        return out;\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"RadicalGrid.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Exact histograms\
-    \ of arbitrary Boolean combinations of radical half-planes.\n// The classifier\
-    \ must be a pure total function on ALL bit words, including\n// intermediate words\
-    \ from simultaneous toggles. Their signed contributions\n// cancel even when the\
-    \ intermediate word describes no actual lattice point.\nclass RadicalClassifier\
-    \ {\npublic:\n    using Box=RadicalGrid::Box;\n    using Row=RadicalGrid::Row;\n\
-    \    using Term=RadicalGrid::Term;\n    using Op=RadicalGrid::Op;\n    using Z=RadicalGrid::Z;\n\
-    \    using Stats=RadicalGrid::Stats;\n    using Bits=std::vector<unsigned char>;\n\
-    \nprivate:\n    struct Switch { int bit; Z m,c,d; };\n    using Event=std::pair<Z,int>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/RadicalClassifier.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/geometry/RadicalClassifier.hpp.html\n\
+    #include \"RadicalGrid.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
+    \n// Exact histograms of arbitrary Boolean combinations of radical half-planes.\n\
+    // The classifier must be a pure total function on ALL bit words, including\n\
+    // intermediate words from simultaneous toggles. Their signed contributions\n\
+    // cancel even when the intermediate word describes no actual lattice point.\n\
+    class RadicalClassifier {\npublic:\n    using Box=RadicalGrid::Box;\n    using\
+    \ Row=RadicalGrid::Row;\n    using Term=RadicalGrid::Term;\n    using Op=RadicalGrid::Op;\n\
+    \    using Z=RadicalGrid::Z;\n    using Stats=RadicalGrid::Stats;\n    using Bits=std::vector<unsigned\
+    \ char>;\n\nprivate:\n    struct Switch { int bit; Z m,c,d; };\n    using Event=std::pair<Z,int>;\n\
     \n    static Z tri(const Z& x) { return x*(x-1)/2; }\n    static void add(Stats&\
     \ a,const Stats& b) {\n        a.count+=b.count;\n        a.sum_x+=b.sum_x;\n\
     \        a.sum_y+=b.sum_y;\n    }\n    static void subtract(Stats& a,const Stats&\
@@ -370,7 +372,7 @@ data:
   path: fast/geometry/RadicalClassifier.hpp
   requiredBy:
   - tests/radical_classifier.cpp
-  timestamp: '2026-12-16 23:35:06+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/geometry/RadicalClassifier.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/geometry/RectangleCoverage.hpp
     title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\
       \u5468\u9577"
@@ -12,19 +12,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/geometry/RectangleCoverage.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::coverage\
-    \ {\n\nstruct Rectangle { std::int64_t xl, yl, xr, yr; };\nstruct Measure { __uint128_t\
-    \ area = 0, perimeter = 0; };\nstruct Profile {\n    std::vector<Measure> at_least;\
-    \ // entry i means depth >= i+1\n    int peak = 0;\n    std::optional<std::pair<std::int64_t,\
-    \ std::int64_t>> witness;\n};\n\nnamespace detail {\ninline std::uint64_t gap(std::int64_t\
-    \ a, std::int64_t b) {\n    return std::uint64_t(b) - std::uint64_t(a); // a <=\
-    \ b\n}\nstruct Cell {\n    std::uint64_t length = 0;\n    int runs = 0;\n    bool\
-    \ left = false, right = false;\n};\nstruct Node { int low = 0, high = 0, add =\
-    \ 0; };\n\n// Compact preorder tree of elementary y-intervals. At each node store\n\
-    // superlevel sets for low+1,...,low+k, never absolute levels.\n// A uniform shift\
-    \ then needs no change to those k cells.\nclass Sweep {\n    const std::vector<std::int64_t>&\
+  bundledCode: "#line 2 \"fast/geometry/RectangleCoverage.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/RectangleCoverage.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::coverage {\n\nstruct Rectangle { std::int64_t xl, yl, xr,\
+    \ yr; };\nstruct Measure { __uint128_t area = 0, perimeter = 0; };\nstruct Profile\
+    \ {\n    std::vector<Measure> at_least; // entry i means depth >= i+1\n    int\
+    \ peak = 0;\n    std::optional<std::pair<std::int64_t, std::int64_t>> witness;\n\
+    };\n\nnamespace detail {\ninline std::uint64_t gap(std::int64_t a, std::int64_t\
+    \ b) {\n    return std::uint64_t(b) - std::uint64_t(a); // a <= b\n}\nstruct Cell\
+    \ {\n    std::uint64_t length = 0;\n    int runs = 0;\n    bool left = false,\
+    \ right = false;\n};\nstruct Node { int low = 0, high = 0, add = 0; };\n\n// Compact\
+    \ preorder tree of elementary y-intervals. At each node store\n// superlevel sets\
+    \ for low+1,...,low+k, never absolute levels.\n// A uniform shift then needs no\
+    \ change to those k cells.\nclass Sweep {\n    const std::vector<std::int64_t>&\
     \ y_;\n    int k_, count_;\n    std::vector<Node> node_;\n    std::vector<Cell>\
     \ cell_;\n\n    Cell read(int i, int l, int r, int t) const {\n        const int\
     \ j = t - node_[i].low;\n        if (j <= 0) return {gap(y_[l], y_[r]), 1, true,\
@@ -143,7 +144,7 @@ data:
   isVerificationFile: false
   path: tests/rectangle_coverage.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:08:18+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rectangle_coverage.cpp

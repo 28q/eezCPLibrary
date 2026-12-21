@@ -11,12 +11,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/PythagoreanTriples.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <optional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct PythagoreanTriple { std::uint64_t a,b,c; };\nenum class PythagoreanBound\
-    \ { hypotenuse,perimeter };\nenum class PythagoreanMode { primitive,all };\n\n\
-    namespace pythagorean_detail {\nusing U=std::uint64_t;\n\n// Input preserves the\
-    \ Berggren orientation: a odd, b even.\ninline std::optional<PythagoreanTriple>\
+  bundledCode: "#line 2 \"daily/math/PythagoreanTriples.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PythagoreanTriples.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <optional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct PythagoreanTriple { std::uint64_t a,b,c; };\n\
+    enum class PythagoreanBound { hypotenuse,perimeter };\nenum class PythagoreanMode\
+    \ { primitive,all };\n\nnamespace pythagorean_detail {\nusing U=std::uint64_t;\n\
+    \n// Input preserves the Berggren orientation: a odd, b even.\ninline std::optional<PythagoreanTriple>\
     \ child(PythagoreanTriple p,int branch,U limit) {\n    const auto [a,b,c]=p;\n\
     \    const U room=(limit-c)/2;\n    const U x=branch==2?b:a;\n    const U y=branch==0?c-b:branch==1?b:c-a;\n\
     \    const U z=branch==1?c:0;\n    if (x>room||y>room-x||z>room-x-y) return std::nullopt;\n\
@@ -118,7 +118,7 @@ data:
   isVerificationFile: false
   path: tests/daily_pythagorean_triples.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_pythagorean_triples.cpp

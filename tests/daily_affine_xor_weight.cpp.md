@@ -13,6 +13,7 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/linear-algebra/AffineXorWeightDistribution.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorWeightDistribution.hpp.html\n\
     #include <array>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
     \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nnamespace xor_weight_detail\
     \ {\n\nusing U=std::uint64_t;\nusing I=std::int64_t;\n\n// Arithmetic modulo 2^128\
@@ -139,7 +140,7 @@ data:
   isVerificationFile: false
   path: tests/daily_affine_xor_weight.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_affine_xor_weight.cpp

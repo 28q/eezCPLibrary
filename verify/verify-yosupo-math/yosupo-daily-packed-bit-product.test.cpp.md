@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/PackedBitMatrixProduct.hpp
     title: "\u30D3\u30C3\u30C8\u8A70\u3081\u3057\u305F\u4E8C\u5143\u884C\u5217\u306E\
       \u7A4D"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/matrix_product_mod_2
@@ -17,26 +17,26 @@ data:
     - https://judge.yosupo.jp/problem/matrix_product_mod_2
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/matrix_product_mod_2\"\n#line\
-    \ 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Dense F_2 matrix with a portable block-table product.\n\
-    class PackedBitMatrix {\n    using U=std::uint64_t;\n    std::size_t rows_,cols_,words_;\n\
-    \    std::vector<U> data_;\n    void check(std::size_t i,std::size_t j) const\
-    \ {\n        if(i>=rows_||j>=cols_)throw std::out_of_range(\"bit matrix coordinate\"\
-    );\n    }\npublic:\n    PackedBitMatrix(std::size_t rows,std::size_t cols)\n \
-    \       :rows_(rows),cols_(cols),words_(cols/64+(cols%64!=0)) {\n        if(words_&&rows>data_.max_size()/words_)throw\
-    \ std::length_error(\"bit matrix is too large\");\n        data_.resize(rows*words_);\n\
-    \    }\n    std::size_t rows() const{return rows_;}\n    std::size_t cols() const{return\
-    \ cols_;}\n    bool get(std::size_t i,std::size_t j) const{\n        check(i,j);return\
-    \ (data_[i*words_+j/64]>>(j%64))&1;\n    }\n    void set(std::size_t i,std::size_t\
-    \ j,bool value=true) {\n        check(i,j);\n        auto& w=data_[i*words_+j/64];\n\
-    \        const U b=U{1}<<(j%64);\n        if(value)w|=b;else w&=~b;\n    }\n \
-    \   PackedBitMatrix multiply(const PackedBitMatrix& b,unsigned block_bits=8) const\
-    \ {\n        if(cols_!=b.rows_)throw std::invalid_argument(\"bit matrix product\
-    \ dimensions\");\n        if(!block_bits||block_bits>10)throw std::invalid_argument(\"\
-    block_bits must be in [1,10]\");\n        PackedBitMatrix c(rows_,b.cols_);\n\
-    \        if(!rows_||!cols_||!c.words_)return c;\n        std::vector<U> table;\n\
-    \        const auto k=std::size_t{1}<<std::min<std::size_t>(block_bits,cols_);\n\
+    \ 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PackedBitMatrixProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Dense F_2 matrix with a portable\
+    \ block-table product.\nclass PackedBitMatrix {\n    using U=std::uint64_t;\n\
+    \    std::size_t rows_,cols_,words_;\n    std::vector<U> data_;\n    void check(std::size_t\
+    \ i,std::size_t j) const {\n        if(i>=rows_||j>=cols_)throw std::out_of_range(\"\
+    bit matrix coordinate\");\n    }\npublic:\n    PackedBitMatrix(std::size_t rows,std::size_t\
+    \ cols)\n        :rows_(rows),cols_(cols),words_(cols/64+(cols%64!=0)) {\n   \
+    \     if(words_&&rows>data_.max_size()/words_)throw std::length_error(\"bit matrix\
+    \ is too large\");\n        data_.resize(rows*words_);\n    }\n    std::size_t\
+    \ rows() const{return rows_;}\n    std::size_t cols() const{return cols_;}\n \
+    \   bool get(std::size_t i,std::size_t j) const{\n        check(i,j);return (data_[i*words_+j/64]>>(j%64))&1;\n\
+    \    }\n    void set(std::size_t i,std::size_t j,bool value=true) {\n        check(i,j);\n\
+    \        auto& w=data_[i*words_+j/64];\n        const U b=U{1}<<(j%64);\n    \
+    \    if(value)w|=b;else w&=~b;\n    }\n    PackedBitMatrix multiply(const PackedBitMatrix&\
+    \ b,unsigned block_bits=8) const {\n        if(cols_!=b.rows_)throw std::invalid_argument(\"\
+    bit matrix product dimensions\");\n        if(!block_bits||block_bits>10)throw\
+    \ std::invalid_argument(\"block_bits must be in [1,10]\");\n        PackedBitMatrix\
+    \ c(rows_,b.cols_);\n        if(!rows_||!cols_||!c.words_)return c;\n        std::vector<U>\
+    \ table;\n        const auto k=std::size_t{1}<<std::min<std::size_t>(block_bits,cols_);\n\
     \        if(c.words_>table.max_size()/k)throw std::length_error(\"bit product\
     \ work table too large\");\n        table.resize(k*c.words_);\n        for(std::size_t\
     \ first=0;first<cols_;){\n            const auto bits=std::min<std::size_t>(block_bits,cols_-first);\n\
@@ -78,8 +78,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp
 layout: document

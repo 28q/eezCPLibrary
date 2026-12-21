@@ -14,7 +14,8 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/tree_matching_profile.cpp\"\n#include <cassert>\n\
     #include <iostream>\n#include <random>\n#line 2 \"daily/tree/TreeMatchingProfile.hpp\"\
-    \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreeMatchingProfile.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TreeMatchingEdge {int u,v;std::int64_t\
     \ weight;};\nenum class TreeMatchingObjective { maximum, minimum };\n\nnamespace\
@@ -137,7 +138,7 @@ data:
   isVerificationFile: false
   path: tests/tree_matching_profile.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:43:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/tree_matching_profile.cpp

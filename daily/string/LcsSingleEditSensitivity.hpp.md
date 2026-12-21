@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/LcsSingleEditSensitivity.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass LcsSingleEditSensitivity {\npublic:\n    LcsSingleEditSensitivity(std::string_view\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/LcsSingleEditSensitivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LcsSingleEditSensitivity.hpp
+  bundledCode: "#line 2 \"daily/string/LcsSingleEditSensitivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LcsSingleEditSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LcsSingleEditSensitivity {\npublic:\n    LcsSingleEditSensitivity(std::string_view\
     \ source,std::string_view target)\n        : n_(source.size()) {\n        const\
     \ Id m=target.size();\n        if (n_==std::numeric_limits<Id>::max() || m==std::numeric_limits<Id>::max()\
     \ ||\n            std::min(n_,m)>=std::numeric_limits<V>::max())\n           \
@@ -51,12 +53,13 @@ data:
     \  static constexpr Id none=256;\n    Id n_,alphabet_=0;\n    V baseline_=0;\n\
     \    std::array<Id,256> symbol_{};\n    std::vector<V> insert_,replace_,erase_;\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass LcsSingleEditSensitivity\
-    \ {\npublic:\n    LcsSingleEditSensitivity(std::string_view source,std::string_view\
-    \ target)\n        : n_(source.size()) {\n        const Id m=target.size();\n\
-    \        if (n_==std::numeric_limits<Id>::max() || m==std::numeric_limits<Id>::max()\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LcsSingleEditSensitivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LcsSingleEditSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass LcsSingleEditSensitivity {\npublic:\n    LcsSingleEditSensitivity(std::string_view\
+    \ source,std::string_view target)\n        : n_(source.size()) {\n        const\
+    \ Id m=target.size();\n        if (n_==std::numeric_limits<Id>::max() || m==std::numeric_limits<Id>::max()\
     \ ||\n            std::min(n_,m)>=std::numeric_limits<V>::max())\n           \
     \ throw std::length_error(\"LCS single-edit sensitivity length\");\n        symbol_.fill(none);\n\
     \        for (const unsigned char c:target) if (symbol_[c]==none) symbol_[c]=alphabet_++;\n\
@@ -96,7 +99,7 @@ data:
   path: daily/string/LcsSingleEditSensitivity.hpp
   requiredBy:
   - tests/daily_lcs_single_edit_sensitivity.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LcsSingleEditSensitivity.hpp

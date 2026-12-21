@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/GeometricSum.hpp
     title: "\u6307\u6570\u591A\u9805\u5F0F\u306E\u548C\u3068\u5DEE\u5206\u9006\u6F14\
       \u7B97"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/fps/GeometricSum.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/fps/GeometricSum.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/GeometricSum.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Weighted discrete antiderivatives over an exact field, in sample or\n\
@@ -151,7 +151,7 @@ data:
   isVerificationFile: false
   path: tests/geometric_sum.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:05:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/geometric_sum.cpp

@@ -6,46 +6,49 @@ data:
     path: tests/euler_equation.cpp
     title: tests/euler_equation.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
     title: verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/fps/EulerEquation.hpp\"\n#include <algorithm>\n#include\
-    \ <climits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast {\n\n// E=x*d/dx. Solve sum x^d P_d(E)y=f modulo x^n over an exact\
-    \ field,\n// optionally fixing individual coefficients of y (repeated pins allowed).\n\
-    template<class F>\nclass EulerEquation {\n    using Vec = std::vector<F>;\npublic:\n\
-    \    struct Term { int shift; Vec polynomial; }; // low coefficient first\n  \
-    \  struct Pin { int index; F value; };\n    struct Result {\n        bool feasible;\n\
-    \        Vec particular;\n        std::vector<Vec> kernel;\n        Vec obstruction;\
-    \ // left null-vector, equations first then pins\n    };\nprivate:\n    static\
-    \ F eval(const Vec& p, int j) {\n        if (p.empty()) return F(0);\n       \
-    \ F y = p.back();\n        for (auto it = p.rbegin()+1; it != p.rend(); ++it)\
-    \ y = y*F(j)+*it;\n        return y;\n    }\npublic:\n    // limit bounds the\
-    \ number of zero diagonal entries with no pin.\n    static Result solve(const\
-    \ std::vector<Term>& terms, const Vec& rhs,\n                        const std::vector<Pin>&\
-    \ pins = {}, int limit = 128) {\n        if (limit < 0) throw std::invalid_argument(\"\
-    EulerEquation: limit\");\n        if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n\
-    \            throw std::length_error(\"EulerEquation: size\");\n        const\
-    \ int n = int(rhs.size()), p = int(pins.size());\n        std::vector<int> fixed(n,-1),\
-    \ free_id(n,-1), singular;\n        for (int j = 0; j < p; ++j) {\n          \
-    \  int i = pins[j].index;\n            if (i < 0 || i >= n) throw std::out_of_range(\"\
-    EulerEquation: pin\");\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\
-    \n        Vec inv(n,F(0));\n        std::vector<const Term*> lower;\n        for\
-    \ (const auto& t : terms) {\n            if (t.shift < 0) throw std::invalid_argument(\"\
-    EulerEquation: negative shift\");\n            if (t.shift == 0) {\n         \
-    \       for (int i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n  \
-    \          } else if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n\
-    \        }\n        int r = 0;\n        // Batch invert nonzero diagonal entries.\n\
-    \        F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i\
-    \ < n; ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/fps/EulerEquation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/fps/EulerEquation.hpp
+  bundledCode: "#line 2 \"fast/fps/EulerEquation.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/EulerEquation.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// E=x*d/dx. Solve sum x^d P_d(E)y=f\
+    \ modulo x^n over an exact field,\n// optionally fixing individual coefficients\
+    \ of y (repeated pins allowed).\ntemplate<class F>\nclass EulerEquation {\n  \
+    \  using Vec = std::vector<F>;\npublic:\n    struct Term { int shift; Vec polynomial;\
+    \ }; // low coefficient first\n    struct Pin { int index; F value; };\n    struct\
+    \ Result {\n        bool feasible;\n        Vec particular;\n        std::vector<Vec>\
+    \ kernel;\n        Vec obstruction; // left null-vector, equations first then\
+    \ pins\n    };\nprivate:\n    static F eval(const Vec& p, int j) {\n        if\
+    \ (p.empty()) return F(0);\n        F y = p.back();\n        for (auto it = p.rbegin()+1;\
+    \ it != p.rend(); ++it) y = y*F(j)+*it;\n        return y;\n    }\npublic:\n \
+    \   // limit bounds the number of zero diagonal entries with no pin.\n    static\
+    \ Result solve(const std::vector<Term>& terms, const Vec& rhs,\n             \
+    \           const std::vector<Pin>& pins = {}, int limit = 128) {\n        if\
+    \ (limit < 0) throw std::invalid_argument(\"EulerEquation: limit\");\n       \
+    \ if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n            throw\
+    \ std::length_error(\"EulerEquation: size\");\n        const int n = int(rhs.size()),\
+    \ p = int(pins.size());\n        std::vector<int> fixed(n,-1), free_id(n,-1),\
+    \ singular;\n        for (int j = 0; j < p; ++j) {\n            int i = pins[j].index;\n\
+    \            if (i < 0 || i >= n) throw std::out_of_range(\"EulerEquation: pin\"\
+    );\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\n        Vec inv(n,F(0));\n\
+    \        std::vector<const Term*> lower;\n        for (const auto& t : terms)\
+    \ {\n            if (t.shift < 0) throw std::invalid_argument(\"EulerEquation:\
+    \ negative shift\");\n            if (t.shift == 0) {\n                for (int\
+    \ i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n            } else\
+    \ if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n        }\n\
+    \        int r = 0;\n        // Batch invert nonzero diagonal entries.\n     \
+    \   F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i < n;\
+    \ ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
     \                if (fixed[i] < 0) free_id[i] = r++;\n            } else {\n \
     \               prefix[i] = product;\n                product = product*inv[i];\n\
     \            }\n        }\n        const int s = int(singular.size()), m = s+p;\n\
@@ -96,35 +99,37 @@ data:
     \        for (int j = rank; j < r; ++j) {\n            sweep(cols[j],false);\n\
     \            ans.kernel.push_back(y);\n        }\n        return ans;\n    }\n\
     };\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// E=x*d/dx.\
-    \ Solve sum x^d P_d(E)y=f modulo x^n over an exact field,\n// optionally fixing\
-    \ individual coefficients of y (repeated pins allowed).\ntemplate<class F>\nclass\
-    \ EulerEquation {\n    using Vec = std::vector<F>;\npublic:\n    struct Term {\
-    \ int shift; Vec polynomial; }; // low coefficient first\n    struct Pin { int\
-    \ index; F value; };\n    struct Result {\n        bool feasible;\n        Vec\
-    \ particular;\n        std::vector<Vec> kernel;\n        Vec obstruction; // left\
-    \ null-vector, equations first then pins\n    };\nprivate:\n    static F eval(const\
-    \ Vec& p, int j) {\n        if (p.empty()) return F(0);\n        F y = p.back();\n\
-    \        for (auto it = p.rbegin()+1; it != p.rend(); ++it) y = y*F(j)+*it;\n\
-    \        return y;\n    }\npublic:\n    // limit bounds the number of zero diagonal\
-    \ entries with no pin.\n    static Result solve(const std::vector<Term>& terms,\
-    \ const Vec& rhs,\n                        const std::vector<Pin>& pins = {},\
-    \ int limit = 128) {\n        if (limit < 0) throw std::invalid_argument(\"EulerEquation:\
-    \ limit\");\n        if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n\
-    \            throw std::length_error(\"EulerEquation: size\");\n        const\
-    \ int n = int(rhs.size()), p = int(pins.size());\n        std::vector<int> fixed(n,-1),\
-    \ free_id(n,-1), singular;\n        for (int j = 0; j < p; ++j) {\n          \
-    \  int i = pins[j].index;\n            if (i < 0 || i >= n) throw std::out_of_range(\"\
-    EulerEquation: pin\");\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\
-    \n        Vec inv(n,F(0));\n        std::vector<const Term*> lower;\n        for\
-    \ (const auto& t : terms) {\n            if (t.shift < 0) throw std::invalid_argument(\"\
-    EulerEquation: negative shift\");\n            if (t.shift == 0) {\n         \
-    \       for (int i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n  \
-    \          } else if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n\
-    \        }\n        int r = 0;\n        // Batch invert nonzero diagonal entries.\n\
-    \        F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i\
-    \ < n; ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/EulerEquation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/fps/EulerEquation.hpp.html\n#include\
+    \ <algorithm>\n#include <climits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// E=x*d/dx. Solve sum x^d P_d(E)y=f\
+    \ modulo x^n over an exact field,\n// optionally fixing individual coefficients\
+    \ of y (repeated pins allowed).\ntemplate<class F>\nclass EulerEquation {\n  \
+    \  using Vec = std::vector<F>;\npublic:\n    struct Term { int shift; Vec polynomial;\
+    \ }; // low coefficient first\n    struct Pin { int index; F value; };\n    struct\
+    \ Result {\n        bool feasible;\n        Vec particular;\n        std::vector<Vec>\
+    \ kernel;\n        Vec obstruction; // left null-vector, equations first then\
+    \ pins\n    };\nprivate:\n    static F eval(const Vec& p, int j) {\n        if\
+    \ (p.empty()) return F(0);\n        F y = p.back();\n        for (auto it = p.rbegin()+1;\
+    \ it != p.rend(); ++it) y = y*F(j)+*it;\n        return y;\n    }\npublic:\n \
+    \   // limit bounds the number of zero diagonal entries with no pin.\n    static\
+    \ Result solve(const std::vector<Term>& terms, const Vec& rhs,\n             \
+    \           const std::vector<Pin>& pins = {}, int limit = 128) {\n        if\
+    \ (limit < 0) throw std::invalid_argument(\"EulerEquation: limit\");\n       \
+    \ if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n            throw\
+    \ std::length_error(\"EulerEquation: size\");\n        const int n = int(rhs.size()),\
+    \ p = int(pins.size());\n        std::vector<int> fixed(n,-1), free_id(n,-1),\
+    \ singular;\n        for (int j = 0; j < p; ++j) {\n            int i = pins[j].index;\n\
+    \            if (i < 0 || i >= n) throw std::out_of_range(\"EulerEquation: pin\"\
+    );\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\n        Vec inv(n,F(0));\n\
+    \        std::vector<const Term*> lower;\n        for (const auto& t : terms)\
+    \ {\n            if (t.shift < 0) throw std::invalid_argument(\"EulerEquation:\
+    \ negative shift\");\n            if (t.shift == 0) {\n                for (int\
+    \ i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n            } else\
+    \ if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n        }\n\
+    \        int r = 0;\n        // Batch invert nonzero diagonal entries.\n     \
+    \   F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i < n;\
+    \ ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
     \                if (fixed[i] < 0) free_id[i] = r++;\n            } else {\n \
     \               prefix[i] = product;\n                product = product*inv[i];\n\
     \            }\n        }\n        const int s = int(singular.size()), m = s+p;\n\
@@ -180,8 +185,8 @@ data:
   path: fast/fps/EulerEquation.hpp
   requiredBy:
   - tests/euler_equation.cpp
-  timestamp: '2026-12-16 22:08:39+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-log-of-formal-power-series-sparse.test.cpp
   - verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp

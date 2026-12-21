@@ -13,21 +13,23 @@ data:
     path: tests/daily_math_complements.cpp
     title: tests/daily_math_complements.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
     title: verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t limit_;\n    std::vector<std::uint32_t>\
-    \ primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t root_limit)\
-    \ : limit_(root_limit) {\n        using U = std::uint64_t;\n        std::vector<bool>\
-    \ composite;\n        if (U(limit_) >= composite.max_size()) throw std::length_error(\"\
-    base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SegmentedPrimeSieve.hpp
+  bundledCode: "#line 2 \"daily/math/SegmentedPrimeSieve.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t limit_;\n\
+    \    std::vector<std::uint32_t> primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t\
+    \ root_limit) : limit_(root_limit) {\n        using U = std::uint64_t;\n     \
+    \   std::vector<bool> composite;\n        if (U(limit_) >= composite.max_size())\
+    \ throw std::length_error(\"base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
     \ + 1));\n        for (U p = 2; p <= limit_; ++p) {\n            if (composite[p])\
     \ continue;\n            primes_.push_back(static_cast<std::uint32_t>(p));\n \
     \           if (p > limit_ / p) continue;\n            for (U j = p * p; j <=\
@@ -51,13 +53,14 @@ data:
     \   std::vector<std::uint64_t> out;\n        for (std::size_t i = 0; i < f.size();\
     \ ++i) if (f[i]) out.push_back(lo + i);\n        return out;\n    }\n};\n\n} \
     \ // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n \
-    \   std::uint32_t limit_;\n    std::vector<std::uint32_t> primes_;\n\npublic:\n\
-    \    explicit SegmentedPrimeSieve(std::uint32_t root_limit) : limit_(root_limit)\
-    \ {\n        using U = std::uint64_t;\n        std::vector<bool> composite;\n\
-    \        if (U(limit_) >= composite.max_size()) throw std::length_error(\"base\
-    \ sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SegmentedPrimeSieve.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SegmentedPrimeSieve.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SegmentedPrimeSieve {\n    std::uint32_t limit_;\n\
+    \    std::vector<std::uint32_t> primes_;\n\npublic:\n    explicit SegmentedPrimeSieve(std::uint32_t\
+    \ root_limit) : limit_(root_limit) {\n        using U = std::uint64_t;\n     \
+    \   std::vector<bool> composite;\n        if (U(limit_) >= composite.max_size())\
+    \ throw std::length_error(\"base sieve too large\");\n        composite.resize(static_cast<std::size_t>(U(limit_)\
     \ + 1));\n        for (U p = 2; p <= limit_; ++p) {\n            if (composite[p])\
     \ continue;\n            primes_.push_back(static_cast<std::uint32_t>(p));\n \
     \           if (p > limit_ / p) continue;\n            for (U j = p * p; j <=\
@@ -88,8 +91,8 @@ data:
   - daily/math/SegmentedMultiplicativeValues.hpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_math_complements.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-enumerate-primes.test.cpp
 documentation_of: daily/math/SegmentedPrimeSieve.hpp

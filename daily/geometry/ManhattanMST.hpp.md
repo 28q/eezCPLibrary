@@ -6,16 +6,17 @@ data:
     path: tests/manhattan_mst.cpp
     title: tests/manhattan_mst.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/geometry/ManhattanMST.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/geometry/ManhattanMST.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ManhattanMST.hpp
+  bundledCode: "#line 2 \"daily/geometry/ManhattanMST.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ManhattanMST.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\nstruct ManhattanPoint { std::int64_t x, y; };\nstruct\
@@ -72,7 +73,8 @@ data:
     \     size[a] += size[b];\n        result.weight += e.weight;\n        result.edges.push_back(e);\n\
     \        if (result.edges.size() + 1 == points.size()) break;\n    }\n    return\
     \ result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ManhattanMST.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/ManhattanMST.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\nstruct ManhattanPoint { std::int64_t x, y; };\nstruct\
@@ -134,8 +136,8 @@ data:
   path: daily/geometry/ManhattanMST.hpp
   requiredBy:
   - tests/manhattan_mst.cpp
-  timestamp: '2026-12-16 01:04:29+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-manhattanmst.test.cpp
 documentation_of: daily/geometry/ManhattanMST.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RollbackLiChao.hpp
     title: "\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u4ED8\u304D Li Chao \u6728 (RollbackLiChao)"
   _extendedRequiredBy: []
@@ -11,17 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Lines over a fixed discrete\
-    \ domain. Ties prefer the smallest line ID.\nclass RollbackLiChao {\npublic:\n\
-    \    using Coord=std::int64_t;\n    using Wide=__int128_t;\n    struct Line {\
-    \ Coord slope,intercept,id; };\n    struct Answer { Wide value; Coord id; };\n\
-    \nprivate:\n    using Index=std::size_t;\n    struct Edit { Index node; std::optional<Line>\
-    \ old; };\n    std::vector<Coord> x;\n    std::vector<std::optional<Line>> tree;\n\
-    \    std::vector<Edit> history;\n    bool maximize;\n\n    static Answer evaluate(Line\
-    \ line,Coord x) {\n        return {Wide(line.slope)*x+line.intercept,line.id};\n\
+  bundledCode: "#line 2 \"daily/data-structure/RollbackLiChao.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackLiChao.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Lines over a fixed discrete domain. Ties prefer the smallest line ID.\n\
+    class RollbackLiChao {\npublic:\n    using Coord=std::int64_t;\n    using Wide=__int128_t;\n\
+    \    struct Line { Coord slope,intercept,id; };\n    struct Answer { Wide value;\
+    \ Coord id; };\n\nprivate:\n    using Index=std::size_t;\n    struct Edit { Index\
+    \ node; std::optional<Line> old; };\n    std::vector<Coord> x;\n    std::vector<std::optional<Line>>\
+    \ tree;\n    std::vector<Edit> history;\n    bool maximize;\n\n    static Answer\
+    \ evaluate(Line line,Coord x) {\n        return {Wide(line.slope)*x+line.intercept,line.id};\n\
     \    }\n    bool better(Answer a,Answer b) const {\n        if(a.value==b.value)\
     \ return a.id<b.id;\n        return maximize ? a.value>b.value : a.value<b.value;\n\
     \    }\n    bool better(Line a,Line b,Coord at) const {\n        return better(evaluate(a,at),evaluate(b,at));\n\
@@ -144,7 +143,7 @@ data:
   isVerificationFile: false
   path: tests/rollback_li_chao.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:42:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rollback_li_chao.cpp

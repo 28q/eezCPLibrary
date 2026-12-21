@@ -11,32 +11,34 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/DamerauLevenshtein.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Unrestricted\
-    \ unit-cost distance, not optimal string alignment (OSA).\ninline std::size_t\
-    \ damerau_levenshtein(std::string_view a, std::string_view b) {\n    const auto\
-    \ n = a.size(), m = b.size();\n    if (!n || !m) return std::max(n, m);\n    constexpr\
-    \ auto max = std::numeric_limits<std::size_t>::max();\n    std::vector<std::size_t>\
-    \ dp;\n    if (n == max || m == max || n + 1 > dp.max_size() / (m + 1))\n    \
-    \    throw std::length_error(\"Damerau-Levenshtein table too large\");\n    dp.resize((n\
-    \ + 1) * (m + 1));\n    const auto at = [&](std::size_t i, std::size_t j) -> std::size_t&\
-    \ { return dp[i * (m + 1) + j]; };\n    for (std::size_t i = 1; i <= n; ++i) at(i,\
-    \ 0) = i;\n    for (std::size_t j = 1; j <= m; ++j) at(0, j) = j;\n    std::array<std::size_t,\
-    \ 256> last_a{};\n    for (std::size_t i = 1; i <= n; ++i) {\n        std::size_t\
-    \ last_b = 0;\n        for (std::size_t j = 1; j <= m; ++j) {\n            const\
-    \ auto bi = static_cast<unsigned char>(b[j - 1]);\n            const auto p =\
-    \ last_a[bi], q = last_b;\n            const bool equal = a[i - 1] == b[j - 1];\n\
-    \            if (equal) last_b = j;\n            auto value = std::min({at(i -\
-    \ 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + !equal});\n            if (p\
-    \ && q)\n                value = std::min(value, at(p - 1, q - 1) + (i - p - 1)\
-    \ + 1 + (j - q - 1));\n            at(i, j) = value;\n        }\n        last_a[static_cast<unsigned\
-    \ char>(a[i - 1])] = i;\n    }\n    return at(n, m);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/DamerauLevenshtein.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DamerauLevenshtein.hpp
+  bundledCode: "#line 2 \"daily/string/DamerauLevenshtein.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DamerauLevenshtein.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unrestricted unit-cost distance, not optimal string\
+    \ alignment (OSA).\ninline std::size_t damerau_levenshtein(std::string_view a,\
+    \ std::string_view b) {\n    const auto n = a.size(), m = b.size();\n    if (!n\
+    \ || !m) return std::max(n, m);\n    constexpr auto max = std::numeric_limits<std::size_t>::max();\n\
+    \    std::vector<std::size_t> dp;\n    if (n == max || m == max || n + 1 > dp.max_size()\
+    \ / (m + 1))\n        throw std::length_error(\"Damerau-Levenshtein table too\
+    \ large\");\n    dp.resize((n + 1) * (m + 1));\n    const auto at = [&](std::size_t\
+    \ i, std::size_t j) -> std::size_t& { return dp[i * (m + 1) + j]; };\n    for\
+    \ (std::size_t i = 1; i <= n; ++i) at(i, 0) = i;\n    for (std::size_t j = 1;\
+    \ j <= m; ++j) at(0, j) = j;\n    std::array<std::size_t, 256> last_a{};\n   \
+    \ for (std::size_t i = 1; i <= n; ++i) {\n        std::size_t last_b = 0;\n  \
+    \      for (std::size_t j = 1; j <= m; ++j) {\n            const auto bi = static_cast<unsigned\
+    \ char>(b[j - 1]);\n            const auto p = last_a[bi], q = last_b;\n     \
+    \       const bool equal = a[i - 1] == b[j - 1];\n            if (equal) last_b\
+    \ = j;\n            auto value = std::min({at(i - 1, j) + 1, at(i, j - 1) + 1,\
+    \ at(i - 1, j - 1) + !equal});\n            if (p && q)\n                value\
+    \ = std::min(value, at(p - 1, q - 1) + (i - p - 1) + 1 + (j - q - 1));\n     \
+    \       at(i, j) = value;\n        }\n        last_a[static_cast<unsigned char>(a[i\
+    \ - 1])] = i;\n    }\n    return at(n, m);\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DamerauLevenshtein.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DamerauLevenshtein.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Unrestricted unit-cost distance, not optimal string\
     \ alignment (OSA).\ninline std::size_t damerau_levenshtein(std::string_view a,\
     \ std::string_view b) {\n    const auto n = a.size(), m = b.size();\n    if (!n\
@@ -61,7 +63,7 @@ data:
   path: daily/string/DamerauLevenshtein.hpp
   requiredBy:
   - tests/daily_text_structure.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DamerauLevenshtein.hpp

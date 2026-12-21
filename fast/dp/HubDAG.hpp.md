@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/HubDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/HubDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/HubDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/HubDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/HubDAG.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Path sums in\
     \ a fixed forward DAG with updates touching a designated set of hubs.\n// Products\
@@ -80,13 +81,14 @@ data:
     \ (h == b) return dp[h];\n            if (b < 0) accum(ans,dp[h],leave[h][j]);\n\
     \            for (int t=h+1; t<k; ++t) accum(dp[t],dp[h],transfer[h][t]);\n  \
     \      }\n        return ans;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Path sums in\
-    \ a fixed forward DAG with updates touching a designated set of hubs.\n// Products\
-    \ are ordered along the path. No commutativity of mul or division.\ntemplate<class\
-    \ Ring>\nclass HubDAG {\npublic:\n    using T = typename Ring::value_type;\n \
-    \   struct Edge { int from, to; T weight; };\n\nprivate:\n    static_assert(!std::is_same_v<T,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/HubDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/HubDAG.hpp.html\n#include <algorithm>\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n// Path sums in a fixed forward DAG\
+    \ with updates touching a designated set of hubs.\n// Products are ordered along\
+    \ the path. No commutativity of mul or division.\ntemplate<class Ring>\nclass\
+    \ HubDAG {\npublic:\n    using T = typename Ring::value_type;\n    struct Edge\
+    \ { int from, to; T weight; };\n\nprivate:\n    static_assert(!std::is_same_v<T,\
     \ bool>, \"use an integer or wrapper for GF(2)\");\n    using V = std::vector<T>;\n\
     \    using M = std::vector<V>;\n    Ring op;\n    T zero, one;\n    int n, f,\
     \ k;\n    std::vector<int> hub, fixed;\n    M p, pt, in, out, enter, leave, direct,\
@@ -153,7 +155,7 @@ data:
   path: fast/dp/HubDAG.hpp
   requiredBy:
   - tests/hub_dag.cpp
-  timestamp: '2026-12-15 23:33:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/HubDAG.hpp

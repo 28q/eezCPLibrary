@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/string/PalindromeDeque.hpp
     title: "\u4E21\u7AEF\u66F4\u65B0\u3067\u304D\u308B\u56DE\u6587\u6728"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/palindromes_in_deque
@@ -16,23 +16,24 @@ data:
     - https://judge.yosupo.jp/problem/palindromes_in_deque
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/palindromes_in_deque\"\n#line\
-    \ 2 \"fast/string/PalindromeDeque.hpp\"\n\n#include <algorithm>\n#include <array>\n\
-    #include <climits>\n#include <deque>\n#include <stdexcept>\n\nnamespace eez::fast\
-    \ {\n\n// Double-ended palindromic tree. End 0 reads from the back, 1 from the\
-    \ front.\n// A surface is not a proper prefix or suffix of any longer palindrome\
-    \ occurrence.\ntemplate<int Sigma = 26>\nclass PalindromeDeque {\n    static_assert(1\
-    \ <= Sigma && Sigma <= 256);\n\n    struct Node {\n        std::array<int, Sigma>\
-    \ child{}, quick{};\n        int length = 0, link = 0, inner = 0, depth = 0;\n\
-    \        int heads = 0, incoming = 0;\n    };\n    struct Cell {\n        int\
-    \ c;\n        int surface[2]{};\n    };\n\n    // 0 = empty, 1 = imaginary root,\
-    \ also the fallback for quick links.\n    std::deque<Node> tree_;\n    std::deque<Cell>\
-    \ text_;\n    std::deque<int> freq_{0};\n    long long occurrences_ = 0;\n   \
-    \ int free_ = 0, distinct_ = 0, longest_ = 0;\n\n    Cell& at(int i, int end)\
-    \ { return text_[end ? i : size()-1-i]; }\n    int outer(int end) const {\n  \
-    \      if (text_.empty()) return 0;\n        return (end ? text_.front() : text_.back()).surface[end];\n\
-    \    }\n    int allocate() {\n        if (!free_) {\n            tree_.emplace_back();\n\
-    \            return int(tree_.size())-1;\n        }\n        int x = free_;\n\
-    \        free_ = tree_[x].inner;\n        tree_[x] = Node{};\n        return x;\n\
+    \ 2 \"fast/string/PalindromeDeque.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/PalindromeDeque.hpp.html\n\
+    \n#include <algorithm>\n#include <array>\n#include <climits>\n#include <deque>\n\
+    #include <stdexcept>\n\nnamespace eez::fast {\n\n// Double-ended palindromic tree.\
+    \ End 0 reads from the back, 1 from the front.\n// A surface is not a proper prefix\
+    \ or suffix of any longer palindrome occurrence.\ntemplate<int Sigma = 26>\nclass\
+    \ PalindromeDeque {\n    static_assert(1 <= Sigma && Sigma <= 256);\n\n    struct\
+    \ Node {\n        std::array<int, Sigma> child{}, quick{};\n        int length\
+    \ = 0, link = 0, inner = 0, depth = 0;\n        int heads = 0, incoming = 0;\n\
+    \    };\n    struct Cell {\n        int c;\n        int surface[2]{};\n    };\n\
+    \n    // 0 = empty, 1 = imaginary root, also the fallback for quick links.\n \
+    \   std::deque<Node> tree_;\n    std::deque<Cell> text_;\n    std::deque<int>\
+    \ freq_{0};\n    long long occurrences_ = 0;\n    int free_ = 0, distinct_ = 0,\
+    \ longest_ = 0;\n\n    Cell& at(int i, int end) { return text_[end ? i : size()-1-i];\
+    \ }\n    int outer(int end) const {\n        if (text_.empty()) return 0;\n  \
+    \      return (end ? text_.front() : text_.back()).surface[end];\n    }\n    int\
+    \ allocate() {\n        if (!free_) {\n            tree_.emplace_back();\n   \
+    \         return int(tree_.size())-1;\n        }\n        int x = free_;\n   \
+    \     free_ = tree_[x].inner;\n        tree_[x] = Node{};\n        return x;\n\
     \    }\n\n    void push(int c, int end) {\n        if (c < 0 || c >= Sigma) throw\
     \ std::out_of_range(\"PalindromeDeque character\");\n        if (size() >= INT_MAX-2)\
     \ throw std::length_error(\"PalindromeDeque size\");\n        int t = outer(end);\n\
@@ -94,8 +95,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:07:48+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-palindromes-in-deque.test.cpp
 layout: document

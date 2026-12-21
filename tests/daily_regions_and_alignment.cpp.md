@@ -5,7 +5,7 @@ data:
     path: daily/geometry/HalfPlanePolygon.hpp
     title: "\u6574\u6570\u534A\u5E73\u9762\u3068\u7BB1\u306E\u5171\u901A\u90E8\u5206\
       \u306E\u9802\u70B9\u5217"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -34,16 +34,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/HalfPlanePolygon.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <deque>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct HalfPlaneBound\
-    \ {std::int64_t a,b,c;}; // ax+by <= c\nstruct HalfPlaneBox {std::int64_t xl,xr,yl,yr;};\n\
-    struct HalfPlaneVertex {\n    std::int64_t x,y,denominator;\n    friend bool operator==(const\
-    \ HalfPlaneVertex&,const HalfPlaneVertex&)=default;\n};\n\n// Exact intersection\
-    \ of closed half-planes clipped to a box. Lower dimensions return empty.\ninline\
-    \ std::vector<HalfPlaneVertex> half_plane_polygon(\n    HalfPlaneBox box,std::span<const\
-    \ HalfPlaneBound> inequalities){\n    using I=std::int64_t;\n    const auto valid=[](I\
-    \ x){return -1'000'000<=x&&x<=1'000'000;};\n    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n\
+  bundledCode: "#line 2 \"daily/geometry/HalfPlanePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/HalfPlanePolygon.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <deque>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct HalfPlaneBound {std::int64_t a,b,c;}; // ax+by <= c\nstruct HalfPlaneBox\
+    \ {std::int64_t xl,xr,yl,yr;};\nstruct HalfPlaneVertex {\n    std::int64_t x,y,denominator;\n\
+    \    friend bool operator==(const HalfPlaneVertex&,const HalfPlaneVertex&)=default;\n\
+    };\n\n// Exact intersection of closed half-planes clipped to a box. Lower dimensions\
+    \ return empty.\ninline std::vector<HalfPlaneVertex> half_plane_polygon(\n   \
+    \ HalfPlaneBox box,std::span<const HalfPlaneBound> inequalities){\n    using I=std::int64_t;\n\
+    \    const auto valid=[](I x){return -1'000'000<=x&&x<=1'000'000;};\n    if(!valid(box.xl)||!valid(box.xr)||!valid(box.yl)||!valid(box.yr)||\n\
     \       box.xl>=box.xr||box.yl>=box.yr)throw std::invalid_argument(\"invalid half-plane\
     \ box\");\n    std::vector<HalfPlaneBound> h{{1,0,box.xr},{-1,0,-box.xl},{0,1,box.yr},{0,-1,-box.yl}};\n\
     \    for(auto v:inequalities){\n        if(!valid(v.a)||!valid(v.b)||!valid(v.c)||(!v.a&&!v.b))\n\
@@ -67,26 +67,29 @@ data:
     \        auto a=intersection(q[i],q[(i+1)%q.size()]);\n        auto g=std::gcd(std::gcd(a.x,a.y),a.denominator);\n\
     \        a.x/=g;a.y/=g;a.denominator/=g;\n        if(p.empty()||p.back()!=a)p.push_back(a);\n\
     \    }\n    if(p.size()>1&&p.front()==p.back())p.pop_back();\n    if(p.size()<3)return\
-    \ {};\n    return p;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/PlanarProjection.hpp\"\
-    \n#include <complex>\n#line 5 \"daily/geometry/PlanarProjection.hpp\"\n\nnamespace\
-    \ eez::daily::planar {\n\nusing Point = std::complex<long double>;\ninline long\
-    \ double dot(Point a, Point b) {\n    return a.real() * b.real() + a.imag() *\
-    \ b.imag();\n}\ninline long double cross(Point a, Point b) {\n    return a.real()\
-    \ * b.imag() - a.imag() * b.real();\n}\ninline Point unit_vector(Point a) {\n\
-    \    auto len = std::abs(a);\n    if (len == 0) throw std::invalid_argument(\"\
-    zero planar direction\");\n    return a / len;\n}\ninline Point project_line(Point\
-    \ p, Point a, Point b) {\n    const auto u = unit_vector(b - a);\n    return a\
-    \ + dot(p - a, u) * u;\n}\ninline Point project_segment(Point p, Point a, Point\
-    \ b) {\n    const auto d = b - a;\n    const auto len = std::abs(d);\n    if (len\
-    \ == 0) return a;\n    const auto u = d / len;\n    const auto t = dot(p - a,\
-    \ u);\n    return t <= 0 ? a : t >= len ? b : a + t * u;\n}\ninline Point reflect_line(Point\
-    \ p, Point a, Point b) {\n    auto foot = project_line(p, a, b);\n    return foot\
-    \ + (foot - p);\n}\ninline long double distance_line(Point p, Point a, Point b)\
-    \ {\n    return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double\
-    \ distance_segment(Point p, Point a, Point b) {\n    return std::abs(p - project_segment(p,\
-    \ a, b));\n}\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/LargestInscribedDisk.hpp\"\
-    \n#include <cmath>\n#include <cstddef>\n#line 7 \"daily/geometry/LargestInscribedDisk.hpp\"\
-    \n#include <queue>\n#line 10 \"daily/geometry/LargestInscribedDisk.hpp\"\n\nnamespace\
+    \ {};\n    return p;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/LargestInscribedDisk.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/LargestInscribedDisk.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #line 4 \"daily/geometry/PlanarProjection.hpp\"\n#include <complex>\n#line 6 \"\
+    daily/geometry/PlanarProjection.hpp\"\n\nnamespace eez::daily::planar {\n\nusing\
+    \ Point = std::complex<long double>;\ninline long double dot(Point a, Point b)\
+    \ {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long double\
+    \ cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag() * b.real();\n\
+    }\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n    if (len\
+    \ == 0) throw std::invalid_argument(\"zero planar direction\");\n    return a\
+    \ / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n    const\
+    \ auto u = unit_vector(b - a);\n    return a + dot(p - a, u) * u;\n}\ninline Point\
+    \ project_segment(Point p, Point a, Point b) {\n    const auto d = b - a;\n  \
+    \  const auto len = std::abs(d);\n    if (len == 0) return a;\n    const auto\
+    \ u = d / len;\n    const auto t = dot(p - a, u);\n    return t <= 0 ? a : t >=\
+    \ len ? b : a + t * u;\n}\ninline Point reflect_line(Point p, Point a, Point b)\
+    \ {\n    auto foot = project_line(p, a, b);\n    return foot + (foot - p);\n}\n\
+    inline long double distance_line(Point p, Point a, Point b) {\n    return std::abs(cross(unit_vector(b\
+    \ - a), p - a));\n}\ninline long double distance_segment(Point p, Point a, Point\
+    \ b) {\n    return std::abs(p - project_segment(p, a, b));\n}\n\n} // namespace\
+    \ eez::daily::planar\n#line 5 \"daily/geometry/LargestInscribedDisk.hpp\"\n#include\
+    \ <cmath>\n#include <cstddef>\n#line 8 \"daily/geometry/LargestInscribedDisk.hpp\"\
+    \n#include <queue>\n#line 11 \"daily/geometry/LargestInscribedDisk.hpp\"\n\nnamespace\
     \ eez::daily::planar {\n\nstruct InscribedDiskEstimate {\n    Point center;\n\
     \    long double radius,upper_estimate;\n    std::size_t evaluated_cells;\n  \
     \  bool converged;\n};\n\ninline InscribedDiskEstimate largest_inscribed_disk(std::span<const\
@@ -117,30 +120,33 @@ data:
     \        if(!can_x&&!can_y)break;\n        q.pop();\n        if(can_x&&(!can_y||r-l>=t-b)){eval(l,x,b,t);eval(x,r,b,t);}\n\
     \        else{eval(l,r,b,y);eval(l,r,y,t);}\n    }\n    out.upper_estimate=q.empty()?out.radius:std::max(out.radius,q.top().upper);\n\
     \    out.converged=out.upper_estimate-out.radius<=radius_gap;\n    return out;\n\
-    }\n\n} // namespace eez::daily::planar\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint\
-    \ {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&, const\
-    \ IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint\
-    \ b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x\
-    \ - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint c) {\n\
-    \    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool\
-    \ on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b, p)\
-    \ == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
-    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
-    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
-    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
-    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
-    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
-    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
-    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
-    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
-    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
-    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
-    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 5 \"daily/geometry/SimplePolygon.hpp\"\n#include\
-    \ <limits>\n#line 8 \"daily/geometry/SimplePolygon.hpp\"\n#include <utility>\n\
-    \nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
+    }\n\n} // namespace eez::daily::planar\n#line 2 \"daily/geometry/MonotonePolygonIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/MonotonePolygonIndex.hpp.html\n\
+    #line 2 \"daily/geometry/SimplePolygon.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygon.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
+    #line 6 \"daily/geometry/SimplePolygon.hpp\"\n#include <limits>\n#line 9 \"daily/geometry/SimplePolygon.hpp\"\
+    \n#include <utility>\n\nnamespace eez::daily {\n\ninline std::int64_t signed_area_twice(std::span<const\
     \ IntPoint> p) {\n    std::int64_t sum = 0;\n    for (std::size_t i = 0, j = p.empty()\
     \ ? 0 : p.size() - 1; i < p.size(); j = i++) {\n        const auto a = p[j], b\
     \ = p[i];\n        const auto v = a.x * b.y - a.y * b.x;\n        if ((v > 0 &&\
@@ -154,7 +160,7 @@ data:
     \ (on_segment(a, b, q)) return PolygonLocation::boundary;\n        if (a.y > b.y)\
     \ std::swap(a, b);\n        if (a.y <= q.y && q.y < b.y && cross(a, b, q) > 0)\
     \ inside = !inside;\n    }\n    return inside ? PolygonLocation::inside : PolygonLocation::outside;\n\
-    }\n\n} // namespace eez::daily\n#line 8 \"daily/geometry/MonotonePolygonIndex.hpp\"\
+    }\n\n} // namespace eez::daily\n#line 9 \"daily/geometry/MonotonePolygonIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass MonotonePolygonIndex {\n    std::vector<IntPoint>\
     \ lower_,upper_;\n\n    static int relative(const std::vector<IntPoint>& chain,IntPoint\
     \ q){\n        const auto it=std::lower_bound(chain.begin(),chain.end(),q.x,[](IntPoint\
@@ -179,14 +185,16 @@ data:
     \ PolygonLocation::outside;\n        auto l=relative(lower_,q),u=relative(upper_,q);\n\
     \        if(l<0||u>0)return PolygonLocation::outside;\n        if(l==0||u==0)return\
     \ PolygonLocation::boundary;\n        return PolygonLocation::inside;\n    }\n\
-    };\n\n} // namespace eez::daily\n#line 8 \"daily/geometry/PlanarRigidAlignment.hpp\"\
-    \n\nnamespace eez::daily::planar {\n\nstruct PlanarAlignmentPair {Point source,target;long\
-    \ double weight=1;};\nstruct PlanarRigidTransform {\n    Point unit_rotation,\
-    \ translation;\n    bool reflected;\n    long double weighted_squared_error;\n\
-    \    Point apply(Point p)const{return unit_rotation*(reflected?std::conj(p):p)+translation;}\n\
-    };\n\ninline PlanarRigidTransform planar_rigid_alignment(std::span<const PlanarAlignmentPair>\
-    \ pairs,\n                                                   bool allow_reflection=false){\n\
-    \    long double total=0;\n    Point p{},q{},anchor_p{},anchor_q{};\n    for(const\
+    };\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/PlanarRigidAlignment.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarRigidAlignment.hpp.html\n\
+    #line 9 \"daily/geometry/PlanarRigidAlignment.hpp\"\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct PlanarAlignmentPair {Point source,target;long double weight=1;};\n\
+    struct PlanarRigidTransform {\n    Point unit_rotation, translation;\n    bool\
+    \ reflected;\n    long double weighted_squared_error;\n    Point apply(Point p)const{return\
+    \ unit_rotation*(reflected?std::conj(p):p)+translation;}\n};\n\ninline PlanarRigidTransform\
+    \ planar_rigid_alignment(std::span<const PlanarAlignmentPair> pairs,\n       \
+    \                                            bool allow_reflection=false){\n \
+    \   long double total=0;\n    Point p{},q{},anchor_p{},anchor_q{};\n    for(const\
     \ auto& [a,b,w]:pairs){\n        const auto valid=[](Point x){return std::abs(x.real())<=1e12L&&std::abs(x.imag())<=1e12L;};\n\
     \        if(!valid(a)||!valid(b)||!(0<=w&&w<=1e12L))throw std::invalid_argument(\"\
     invalid alignment data\");\n        if(w==0)continue;\n        if(total==0){anchor_p=a;anchor_q=b;}\n\
@@ -359,7 +367,7 @@ data:
   isVerificationFile: false
   path: tests/daily_regions_and_alignment.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_regions_and_alignment.cpp

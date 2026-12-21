@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
@@ -21,7 +21,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/StableMatching.hpp
     title: "\u4E8C\u90E8\u5B89\u5B9A\u30DE\u30C3\u30C1\u30F3\u30B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -32,8 +32,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/DAGPathCover.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DAGPathCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGPathCover.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
     \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
@@ -84,21 +84,22 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/TopologicalSort.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/TopologicalSort.hpp\"\
-    \n#include <functional>\n#include <queue>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order,\
-    \ cycle; // cycle omits the repeated closing vertex\n    bool unique; // false\
-    \ if the graph is cyclic\n    bool acyclic() const { return cycle.empty(); }\n\
-    };\n\ninline TopologicalOrder topological_sort(const std::vector<std::vector<int>>&\
-    \ g,\n                                         bool lexicographic = false) {\n\
-    \    int n = static_cast<int>(g.size());\n    std::vector<std::size_t> deg(n);\n\
-    \    for (const auto& row : g) for (int v : row) ++deg.at(v);\n    TopologicalOrder\
-    \ r{ {}, {}, true };\n    auto kahn = [&](auto& q, auto top) {\n        for (int\
-    \ v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n        while (!q.empty()) {\n \
-    \           r.unique &= q.size() == 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n\
-    \            for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n\
-    \    if (lexicographic) {\n        std::priority_queue<int,std::vector<int>,std::greater<int>>\
-    \ q;\n        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
+    // https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n#line\
+    \ 5 \"daily/graph/TopologicalSort.hpp\"\n#include <functional>\n#include <queue>\n\
+    #line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ TopologicalOrder {\n    std::vector<int> order, cycle; // cycle omits the repeated\
+    \ closing vertex\n    bool unique; // false if the graph is cyclic\n    bool acyclic()\
+    \ const { return cycle.empty(); }\n};\n\ninline TopologicalOrder topological_sort(const\
+    \ std::vector<std::vector<int>>& g,\n                                        \
+    \ bool lexicographic = false) {\n    int n = static_cast<int>(g.size());\n   \
+    \ std::vector<std::size_t> deg(n);\n    for (const auto& row : g) for (int v :\
+    \ row) ++deg.at(v);\n    TopologicalOrder r{ {}, {}, true };\n    auto kahn =\
+    \ [&](auto& q, auto top) {\n        for (int v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n\
+    \        while (!q.empty()) {\n            r.unique &= q.size() == 1;\n      \
+    \      int v = top(q); q.pop(); r.order.push_back(v);\n            for (int w\
+    \ : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n    if (lexicographic)\
+    \ {\n        std::priority_queue<int,std::vector<int>,std::greater<int>> q;\n\
+    \        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
     \ q;\n        kahn(q, [](auto& h){return h.front();});\n    }\n    if (static_cast<int>(r.order.size())\
     \ != n) {\n        r.unique = false;\n        // Every remaining vertex has a\
     \ remaining predecessor. Follow them to a cycle.\n        std::vector<int> pred(n,\
@@ -124,22 +125,23 @@ data:
     \ {\n            path.push_back(v); result.path_of[v]=c;\n            int e=result.next_edge[v];\n\
     \            v=e==-1 ? -1:edges[e].second;\n        }\n    }\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/DAGReachability.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/DAGReachability.hpp\"\
-    \n#include <bit>\n#line 7 \"daily/graph/DAGReachability.hpp\"\n#include <cstdint>\n\
-    #line 12 \"daily/graph/DAGReachability.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ DAGReachability {\n    using Word=std::uint64_t;\n    std::vector<std::vector<Word>>\
-    \ reach_;\n    std::vector<std::pair<int,int>> reduction_;\n    void check(int\
-    \ u) const {\n        if (u<0 || std::size_t(u)>=reach_.size()) throw std::out_of_range(\"\
-    DAG reachability vertex\");\n    }\n    bool test(int u,int v) const { return\
-    \ (reach_[u][v/64]>>(v%64)&Word(1))!=0; }\n\npublic:\n    DAGReachability(int\
-    \ n,std::span<const std::pair<int,int>> edges) {\n        if (n<0) throw std::invalid_argument(\"\
-    negative DAG size\");\n        const std::size_t blocks=(std::size_t(n)+63)/64;\n\
-    \        reach_.resize(n);\n        std::vector<std::vector<int>> g(n);\n    \
-    \    for (auto [u,v]:edges) { check(u); check(v); g[u].push_back(v); }\n     \
-    \   auto t=topological_sort(g);\n        if (!t.acyclic()) throw std::invalid_argument(\"\
-    reachability input is not a DAG\");\n        std::vector<int> rank(n);\n     \
-    \   for (int i=0;i<n;++i) rank[t.order[i]]=i;\n        for (auto i=t.order.rbegin();i!=t.order.rend();++i)\
-    \ {\n            int u=*i;\n            auto& row=reach_[u];\n            row.assign(blocks,0);\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html\n#line\
+    \ 5 \"daily/graph/DAGReachability.hpp\"\n#include <bit>\n#line 7 \"daily/graph/DAGReachability.hpp\"\
+    \n#include <cstdint>\n#line 12 \"daily/graph/DAGReachability.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass DAGReachability {\n    using Word=std::uint64_t;\n   \
+    \ std::vector<std::vector<Word>> reach_;\n    std::vector<std::pair<int,int>>\
+    \ reduction_;\n    void check(int u) const {\n        if (u<0 || std::size_t(u)>=reach_.size())\
+    \ throw std::out_of_range(\"DAG reachability vertex\");\n    }\n    bool test(int\
+    \ u,int v) const { return (reach_[u][v/64]>>(v%64)&Word(1))!=0; }\n\npublic:\n\
+    \    DAGReachability(int n,std::span<const std::pair<int,int>> edges) {\n    \
+    \    if (n<0) throw std::invalid_argument(\"negative DAG size\");\n        const\
+    \ std::size_t blocks=(std::size_t(n)+63)/64;\n        reach_.resize(n);\n    \
+    \    std::vector<std::vector<int>> g(n);\n        for (auto [u,v]:edges) { check(u);\
+    \ check(v); g[u].push_back(v); }\n        auto t=topological_sort(g);\n      \
+    \  if (!t.acyclic()) throw std::invalid_argument(\"reachability input is not a\
+    \ DAG\");\n        std::vector<int> rank(n);\n        for (int i=0;i<n;++i) rank[t.order[i]]=i;\n\
+    \        for (auto i=t.order.rbegin();i!=t.order.rend();++i) {\n            int\
+    \ u=*i;\n            auto& row=reach_[u];\n            row.assign(blocks,0);\n\
     \            row[u/64] |= Word(1)<<(u%64);\n            // Earlier outgoing neighbors\
     \ are the only ones that can reach a\n            // later neighbor. Skip an edge\
     \ when an alternate path is known.\n            std::sort(g[u].begin(),g[u].end(),[&](int\
@@ -151,10 +153,11 @@ data:
     \        for (Word w:reach_[u]) count+=std::popcount(w);\n        return count;\n\
     \    }\n    const std::vector<std::pair<int,int>>& reduction_edges() const { return\
     \ reduction_; }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/FundamentalCycles.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/graph/FundamentalCycles.hpp\"\
-    \n#include <optional>\n#line 9 \"daily/graph/FundamentalCycles.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass FundamentalCycles {\n    using Id=std::size_t;\n    std::vector<std::pair<int,int>>\
-    \ edges_;\n    std::vector<int> parent_,depth_;\n    std::vector<Id> incoming_,basis_;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/FundamentalCycles.hpp.html\n\
+    #line 4 \"daily/graph/FundamentalCycles.hpp\"\n#include <optional>\n#line 9 \"\
+    daily/graph/FundamentalCycles.hpp\"\n\nnamespace eez::daily {\n\nclass FundamentalCycles\
+    \ {\n    using Id=std::size_t;\n    std::vector<std::pair<int,int>> edges_;\n\
+    \    std::vector<int> parent_,depth_;\n    std::vector<Id> incoming_,basis_;\n\
     \    std::vector<bool> tree_;\n    void check(int v) const {\n        if (v<0\
     \ || Id(v)>=parent_.size()) throw std::out_of_range(\"cycle-space vertex\");\n\
     \    }\n\npublic:\n    struct Cycle {\n        // The closing vertex is not repeated.\n\
@@ -186,10 +189,11 @@ data:
     \        c.vertices.pop_back(); // do not repeat a when the path closes\n    \
     \    c.edges.insert(c.edges.end(),edges_right.rbegin(),edges_right.rend());\n\
     \        return c;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/GraphDegreeRealization.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 11 \"daily/graph/GraphDegreeRealization.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Havel-Hakimi: construct a simple graph with the\
-    \ prescribed labelled degrees.\ninline std::optional<std::vector<std::pair<int,int>>>\
-    \ realize_graph_degrees(std::span<const int> degrees) {\n    if (degrees.size()>std::size_t(std::numeric_limits<int>::max()))\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/GraphDegreeRealization.hpp.html\n\
+    #line 11 \"daily/graph/GraphDegreeRealization.hpp\"\n\nnamespace eez::daily {\n\
+    \n// Havel-Hakimi: construct a simple graph with the prescribed labelled degrees.\n\
+    inline std::optional<std::vector<std::pair<int,int>>> realize_graph_degrees(std::span<const\
+    \ int> degrees) {\n    if (degrees.size()>std::size_t(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many vertices for degree realization\"\
     );\n    const int n=int(degrees.size());\n    using Entry=std::pair<int,int>;\n\
     \    std::priority_queue<Entry> todo;\n    bool odd=false;\n    for (int u=0;u<n;++u)\
@@ -201,19 +205,19 @@ data:
     \ {\n            auto [other,v]=todo.top(); todo.pop();\n            edges.emplace_back(u,v);\n\
     \            if (other>1) changed.emplace_back(other-1,v);\n        }\n      \
     \  for (auto ent:changed) todo.push(ent);\n    }\n    return edges;\n}\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/graph/StableMatching.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 10 \"daily/graph/StableMatching.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct StableMatching {\n    std::vector<int> left_match,right_match;\n\
-    };\n\n// Preferences are strict, best first. A pair is acceptable only if both\
-    \ list it.\ninline StableMatching stable_matching(std::span<const std::vector<int>>\
-    \ left,\n                                      std::span<const std::vector<int>>\
-    \ right) {\n    using Size=std::size_t;\n    constexpr auto max=Size(std::numeric_limits<int>::max());\n\
-    \    if (left.size()>max || right.size()>max) throw std::length_error(\"stable\
-    \ matching side too large\");\n    std::vector<int> stamp(right.size(),-1),queue;\n\
-    \    for (int u=0;u<int(left.size());++u) {\n        if (!left[u].empty()) queue.push_back(u);\n\
-    \        for (int v:left[u]) {\n            if (v<0 || Size(v)>=right.size() ||\
-    \ stamp[v]==u)\n                throw std::invalid_argument(\"invalid or duplicate\
-    \ left preference\");\n            stamp[v]=u;\n        }\n    }\n    std::vector<std::vector<std::pair<int,Size>>>\
+    \ namespace eez::daily\n#line 2 \"daily/graph/StableMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StableMatching.hpp.html\n\
+    #line 10 \"daily/graph/StableMatching.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ StableMatching {\n    std::vector<int> left_match,right_match;\n};\n\n// Preferences\
+    \ are strict, best first. A pair is acceptable only if both list it.\ninline StableMatching\
+    \ stable_matching(std::span<const std::vector<int>> left,\n                  \
+    \                    std::span<const std::vector<int>> right) {\n    using Size=std::size_t;\n\
+    \    constexpr auto max=Size(std::numeric_limits<int>::max());\n    if (left.size()>max\
+    \ || right.size()>max) throw std::length_error(\"stable matching side too large\"\
+    );\n    std::vector<int> stamp(right.size(),-1),queue;\n    for (int u=0;u<int(left.size());++u)\
+    \ {\n        if (!left[u].empty()) queue.push_back(u);\n        for (int v:left[u])\
+    \ {\n            if (v<0 || Size(v)>=right.size() || stamp[v]==u)\n          \
+    \      throw std::invalid_argument(\"invalid or duplicate left preference\");\n\
+    \            stamp[v]=u;\n        }\n    }\n    std::vector<std::vector<std::pair<int,Size>>>\
     \ rank(right.size());\n    for (Size v=0;v<right.size();++v) {\n        for (Size\
     \ i=0;i<right[v].size();++i) {\n            int u=right[v][i];\n            if\
     \ (u<0 || Size(u)>=left.size()) throw std::invalid_argument(\"invalid right preference\"\
@@ -449,7 +453,7 @@ data:
   isVerificationFile: false
   path: tests/daily_constructive_graph.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:41:17+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_constructive_graph.cpp

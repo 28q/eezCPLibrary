@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/MinimumMonotoneChainCover.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct MonotoneChainCover {\n    std::vector<std::vector<std::size_t>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumMonotoneChainCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MinimumMonotoneChainCover.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MinimumMonotoneChainCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumMonotoneChainCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct MonotoneChainCover {\n    std::vector<std::vector<std::size_t>>\
     \ chains;\n    std::vector<std::size_t> obstruction;\n};\n\ntemplate<class Sequence,class\
     \ Compare=std::less<>>\nMonotoneChainCover minimum_monotone_chain_cover(\n   \
     \ const Sequence& a,bool strict=false,Compare less={}) {\n    MonotoneChainCover\
@@ -27,14 +29,16 @@ data:
     \  }\n    if(!tail.empty())for(auto i=tail.back();i!=a.size();i=prev[i])ans.obstruction.push_back(i);\n\
     \    std::reverse(ans.obstruction.begin(),ans.obstruction.end());\n    return\
     \ ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <functional>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct MonotoneChainCover {\n \
-    \   std::vector<std::vector<std::size_t>> chains;\n    std::vector<std::size_t>\
-    \ obstruction;\n};\n\ntemplate<class Sequence,class Compare=std::less<>>\nMonotoneChainCover\
-    \ minimum_monotone_chain_cover(\n    const Sequence& a,bool strict=false,Compare\
-    \ less={}) {\n    MonotoneChainCover ans;\n    std::vector<std::size_t> tail,prev(a.size(),a.size());\n\
-    \    const auto reverse_value=[&](auto x,auto y){return less(a[y],a[x]);};\n \
-    \   for(std::size_t i=0;i<a.size();++i){\n        const auto at=strict?std::upper_bound(tail.begin(),tail.end(),i,reverse_value)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MinimumMonotoneChainCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MinimumMonotoneChainCover.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct MonotoneChainCover {\n    std::vector<std::vector<std::size_t>>\
+    \ chains;\n    std::vector<std::size_t> obstruction;\n};\n\ntemplate<class Sequence,class\
+    \ Compare=std::less<>>\nMonotoneChainCover minimum_monotone_chain_cover(\n   \
+    \ const Sequence& a,bool strict=false,Compare less={}) {\n    MonotoneChainCover\
+    \ ans;\n    std::vector<std::size_t> tail,prev(a.size(),a.size());\n    const\
+    \ auto reverse_value=[&](auto x,auto y){return less(a[y],a[x]);};\n    for(std::size_t\
+    \ i=0;i<a.size();++i){\n        const auto at=strict?std::upper_bound(tail.begin(),tail.end(),i,reverse_value)\n\
     \                            :std::lower_bound(tail.begin(),tail.end(),i,reverse_value);\n\
     \        const auto p=std::size_t(at-tail.begin());\n        if(p)prev[i]=tail[p-1];\n\
     \        if(at==tail.end()){\n            tail.push_back(i);\n            ans.chains.push_back({i});\n\
@@ -47,7 +51,7 @@ data:
   path: daily/algorithm/MinimumMonotoneChainCover.hpp
   requiredBy:
   - tests/daily_chain_and_anchored_plans.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/MinimumMonotoneChainCover.hpp
@@ -66,6 +70,6 @@ title: "\u5217\u3092\u6700\u5C11\u672C\u6570\u306E\u5358\u8ABF\u90E8\u5206\u5217
 ## 制約（適用条件）
 
 - 比較器は狭義弱順序を与えること。`std::greater<>{}` なら通常の値での減少列へ分け、障害列の向きも逆になる。列は `size()` と $0$ 始まりの添字で読み出せること。鎖の外側の並び順には意味を持たせない。
-- 追加できる末尾のうち、比較順で最後のものへ割り当てる。障害列のうち二つを同じ鎖へ入れられないため、その長さが必要本数の下界になる。最小本数を $C$、列長を $N$ とすると、二分探索する末尾の数は高々 $C$。時間 $O(1+N\log(C+1))$、領域 $O(N+1)$。
+- 追加できる末尾のうち、比較順で最後のものへ割り当てる。障害列のうち二つを同じ鎖へ入れられないため、その長さが必要本数の下界になる。最小本数を $C$、列長を $N$ とすると、二分探索する末尾の数は高々 $C$。時間 $O(N\log(C+1))$、領域 $O(N)$。空列なら定数時間・領域。
 
 検索例：列を最少本数の昇順列に分ける、Dilworthの証拠列、minimum monotone subsequence chain cover.

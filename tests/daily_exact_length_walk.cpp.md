@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/ExactLengthWalk.hpp\"\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nstruct ExactWalkArc { int from,to; std::int64_t cost; };\nstruct\
-    \ ExactLengthWalk { std::int64_t cost;std::vector<int> vertices;std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/graph/ExactLengthWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactLengthWalk.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nstruct ExactWalkArc { int from,to; std::int64_t\
+    \ cost; };\nstruct ExactLengthWalk { std::int64_t cost;std::vector<int> vertices;std::vector<std::size_t>\
     \ edges; };\n\nclass ExactLengthWalkIndex {\n    using Id=std::size_t;\n    using\
     \ I=std::int64_t;\n    using U=std::uint64_t;\n    struct Cell { I cost=0;Id choice=0;bool\
     \ reached=false; };\n    struct Layer {unsigned bit;std::vector<int> predecessor;};\n\
@@ -141,7 +141,7 @@ data:
   isVerificationFile: false
   path: tests/daily_exact_length_walk.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_exact_length_walk.cpp

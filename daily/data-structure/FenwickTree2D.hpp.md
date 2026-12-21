@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/FenwickTree2D.hpp\"\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass FenwickTree2D {\n    using S = std::size_t;\n    S h_, w_;\n    std::vector<T>\
-    \ a_;\n\n    static S lowbit(S i) { return i & (S(0) - i); }\n    T& cell(S y,\
-    \ S x) { return a_[(y - 1) * w_ + x - 1]; }\n    const T& cell(S y, S x) const\
-    \ { return a_[(y - 1) * w_ + x - 1]; }\n\npublic:\n    FenwickTree2D(S height,\
-    \ S width) : h_(height), w_(width) {\n        if (w_ && h_ > a_.max_size() / w_)\
-    \ throw std::length_error(\"FenwickTree2D dimensions\");\n        a_.resize(h_\
-    \ * w_);\n    }\n    explicit FenwickTree2D(const std::vector<std::vector<T>>&\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree2D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FenwickTree2D.hpp
+  bundledCode: "#line 2 \"daily/data-structure/FenwickTree2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree2D.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass FenwickTree2D {\n    using S = std::size_t;\n\
+    \    S h_, w_;\n    std::vector<T> a_;\n\n    static S lowbit(S i) { return i\
+    \ & (S(0) - i); }\n    T& cell(S y, S x) { return a_[(y - 1) * w_ + x - 1]; }\n\
+    \    const T& cell(S y, S x) const { return a_[(y - 1) * w_ + x - 1]; }\n\npublic:\n\
+    \    FenwickTree2D(S height, S width) : h_(height), w_(width) {\n        if (w_\
+    \ && h_ > a_.max_size() / w_) throw std::length_error(\"FenwickTree2D dimensions\"\
+    );\n        a_.resize(h_ * w_);\n    }\n    explicit FenwickTree2D(const std::vector<std::vector<T>>&\
     \ grid)\n        : FenwickTree2D(grid.size(), grid.empty() ? 0 : grid.front().size())\
     \ {\n        for (S y = 0; y < h_; ++y) {\n            if (grid[y].size() != w_)\
     \ throw std::invalid_argument(\"FenwickTree2D ragged input\");\n            for\
@@ -45,25 +47,27 @@ data:
     \ h_ || x >= w_) throw std::out_of_range(\"FenwickTree2D cell\");\n        return\
     \ sum(y, x, y + 1, x + 1);\n    }\n    void set(S y, S x, const T& value) { add(y,\
     \ x, value - get(y, x)); }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree2D {\n    using\
-    \ S = std::size_t;\n    S h_, w_;\n    std::vector<T> a_;\n\n    static S lowbit(S\
-    \ i) { return i & (S(0) - i); }\n    T& cell(S y, S x) { return a_[(y - 1) * w_\
-    \ + x - 1]; }\n    const T& cell(S y, S x) const { return a_[(y - 1) * w_ + x\
-    \ - 1]; }\n\npublic:\n    FenwickTree2D(S height, S width) : h_(height), w_(width)\
-    \ {\n        if (w_ && h_ > a_.max_size() / w_) throw std::length_error(\"FenwickTree2D\
-    \ dimensions\");\n        a_.resize(h_ * w_);\n    }\n    explicit FenwickTree2D(const\
-    \ std::vector<std::vector<T>>& grid)\n        : FenwickTree2D(grid.size(), grid.empty()\
-    \ ? 0 : grid.front().size()) {\n        for (S y = 0; y < h_; ++y) {\n       \
-    \     if (grid[y].size() != w_) throw std::invalid_argument(\"FenwickTree2D ragged\
-    \ input\");\n            for (S x = 0; x < w_; ++x) cell(y + 1, x + 1) = grid[y][x];\n\
-    \        }\n        if (a_.empty()) return;\n        for (S x = 1; x <= w_; ++x)\n\
-    \            if (lowbit(x) <= w_ - x)\n                for (S y = 1; y <= h_;\
-    \ ++y) cell(y, x + lowbit(x)) += cell(y, x);\n        for (S y = 1; y <= h_; ++y)\n\
-    \            if (lowbit(y) <= h_ - y)\n                for (S x = 1; x <= w_;\
-    \ ++x) cell(y + lowbit(y), x) += cell(y, x);\n    }\n    S height() const { return\
-    \ h_; }\n    S width() const { return w_; }\n    void add(S y, S x, const T& delta)\
-    \ {\n        if (y >= h_ || x >= w_) throw std::out_of_range(\"FenwickTree2D cell\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/FenwickTree2D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree2D.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass FenwickTree2D {\n    using S = std::size_t;\n\
+    \    S h_, w_;\n    std::vector<T> a_;\n\n    static S lowbit(S i) { return i\
+    \ & (S(0) - i); }\n    T& cell(S y, S x) { return a_[(y - 1) * w_ + x - 1]; }\n\
+    \    const T& cell(S y, S x) const { return a_[(y - 1) * w_ + x - 1]; }\n\npublic:\n\
+    \    FenwickTree2D(S height, S width) : h_(height), w_(width) {\n        if (w_\
+    \ && h_ > a_.max_size() / w_) throw std::length_error(\"FenwickTree2D dimensions\"\
+    );\n        a_.resize(h_ * w_);\n    }\n    explicit FenwickTree2D(const std::vector<std::vector<T>>&\
+    \ grid)\n        : FenwickTree2D(grid.size(), grid.empty() ? 0 : grid.front().size())\
+    \ {\n        for (S y = 0; y < h_; ++y) {\n            if (grid[y].size() != w_)\
+    \ throw std::invalid_argument(\"FenwickTree2D ragged input\");\n            for\
+    \ (S x = 0; x < w_; ++x) cell(y + 1, x + 1) = grid[y][x];\n        }\n       \
+    \ if (a_.empty()) return;\n        for (S x = 1; x <= w_; ++x)\n            if\
+    \ (lowbit(x) <= w_ - x)\n                for (S y = 1; y <= h_; ++y) cell(y, x\
+    \ + lowbit(x)) += cell(y, x);\n        for (S y = 1; y <= h_; ++y)\n         \
+    \   if (lowbit(y) <= h_ - y)\n                for (S x = 1; x <= w_; ++x) cell(y\
+    \ + lowbit(y), x) += cell(y, x);\n    }\n    S height() const { return h_; }\n\
+    \    S width() const { return w_; }\n    void add(S y, S x, const T& delta) {\n\
+    \        if (y >= h_ || x >= w_) throw std::out_of_range(\"FenwickTree2D cell\"\
     );\n        for (S i = y + 1;; i += lowbit(i)) {\n            for (S j = x + 1;;\
     \ j += lowbit(j)) {\n                cell(i, j) += delta;\n                if\
     \ (lowbit(j) > w_ - j) break;\n            }\n            if (lowbit(i) > h_ -\
@@ -83,7 +87,7 @@ data:
   path: daily/data-structure/FenwickTree2D.hpp
   requiredBy:
   - tests/daily_range_collections.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/FenwickTree2D.hpp

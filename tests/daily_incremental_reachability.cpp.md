@@ -12,18 +12,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/IncrementalReachability.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nclass IncrementalReachability\
-    \ {\n    using Word=std::uint64_t;\n    using Id=std::size_t;\n    int n_;\n \
-    \   Id width_;\n    std::vector<Word> bits_;\n    std::vector<int> counts_;\n\
-    \    Word pairs_=0;\n\n    void check(int v) const {\n        if(v<0 || v>=n_)\
-    \ throw std::out_of_range(\"incremental reachability vertex\");\n    }\n    static\
-    \ Word bit(int v) {return Word{1}<<(v%64);}\n    Word* row(int v) {return bits_.data()+static_cast<Id>(v)*width_;}\n\
-    \    const Word* row(int v) const {return bits_.data()+static_cast<Id>(v)*width_;}\n\
-    \    bool has(int u,int v) const {return (row(u)[v/64]&bit(v))!=0;}\n\npublic:\n\
-    \    explicit IncrementalReachability(int n,std::span<const std::pair<int,int>>\
-    \ initial={})\n        :n_(n),width_(n>0?static_cast<Id>(n)/64+Id(n%64!=0):0)\
+  bundledCode: "#line 2 \"daily/graph/IncrementalReachability.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalReachability.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    class IncrementalReachability {\n    using Word=std::uint64_t;\n    using Id=std::size_t;\n\
+    \    int n_;\n    Id width_;\n    std::vector<Word> bits_;\n    std::vector<int>\
+    \ counts_;\n    Word pairs_=0;\n\n    void check(int v) const {\n        if(v<0\
+    \ || v>=n_) throw std::out_of_range(\"incremental reachability vertex\");\n  \
+    \  }\n    static Word bit(int v) {return Word{1}<<(v%64);}\n    Word* row(int\
+    \ v) {return bits_.data()+static_cast<Id>(v)*width_;}\n    const Word* row(int\
+    \ v) const {return bits_.data()+static_cast<Id>(v)*width_;}\n    bool has(int\
+    \ u,int v) const {return (row(u)[v/64]&bit(v))!=0;}\n\npublic:\n    explicit IncrementalReachability(int\
+    \ n,std::span<const std::pair<int,int>> initial={})\n        :n_(n),width_(n>0?static_cast<Id>(n)/64+Id(n%64!=0):0)\
     \ {\n        if(n<0) throw std::invalid_argument(\"negative reachability size\"\
     );\n        if(width_ && static_cast<Id>(n)>bits_.max_size()/width_)\n       \
     \     throw std::length_error(\"reachability bit matrix\");\n        bits_.resize(static_cast<Id>(n)*width_);\n\
@@ -106,7 +106,7 @@ data:
   isVerificationFile: false
   path: tests/daily_incremental_reachability.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_incremental_reachability.cpp

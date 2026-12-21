@@ -10,32 +10,37 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/ParallelBinarySearch.hpp\"\n#include <algorithm>\n\
-    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Prefix t has exactly t applied\
-    \ updates; first true is in [0, updates], or updates+1.\ntemplate<class Reset,\
-    \ class Apply, class Pred>\nstd::vector<int> parallel_binary_search(int updates,\
-    \ int queries, Reset reset, Apply apply, Pred pred) {\n    if (updates < 0 ||\
-    \ updates == std::numeric_limits<int>::max() || queries < 0)\n        throw std::invalid_argument(\"\
-    parallel binary search dimensions\");\n    std::vector<int> lo(queries, -1), hi(queries,\
-    \ updates + 1);\n    std::vector<std::pair<int, int>> order;\n    order.reserve(queries);\n\
-    \    for (;;) {\n        order.clear();\n        for (int q = 0; q < queries;\
-    \ ++q) {\n            if (lo[q] + 1 >= hi[q]) continue;\n            const int\
-    \ t = std::midpoint(lo[q], hi[q]);\n            order.emplace_back(t, q);\n  \
-    \      }\n        if (order.empty()) return hi;\n        std::sort(order.begin(),\
-    \ order.end());\n        reset();\n        int done = 0;\n        for (auto [t,\
-    \ q] : order) {\n            while (done < t) apply(done++);\n            (pred(q)\
-    \ ? hi[q] : lo[q]) = t;\n        }\n    }\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <limits>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Prefix t has exactly t applied updates; first true is in [0, updates],\
-    \ or updates+1.\ntemplate<class Reset, class Apply, class Pred>\nstd::vector<int>\
-    \ parallel_binary_search(int updates, int queries, Reset reset, Apply apply, Pred\
-    \ pred) {\n    if (updates < 0 || updates == std::numeric_limits<int>::max() ||\
-    \ queries < 0)\n        throw std::invalid_argument(\"parallel binary search dimensions\"\
-    );\n    std::vector<int> lo(queries, -1), hi(queries, updates + 1);\n    std::vector<std::pair<int,\
-    \ int>> order;\n    order.reserve(queries);\n    for (;;) {\n        order.clear();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/ParallelBinarySearch.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/ParallelBinarySearch.hpp
+  bundledCode: "#line 2 \"daily/algorithm/ParallelBinarySearch.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/ParallelBinarySearch.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Prefix t\
+    \ has exactly t applied updates; first true is in [0, updates], or updates+1.\n\
+    template<class Reset, class Apply, class Pred>\nstd::vector<int> parallel_binary_search(int\
+    \ updates, int queries, Reset reset, Apply apply, Pred pred) {\n    if (updates\
+    \ < 0 || updates == std::numeric_limits<int>::max() || queries < 0)\n        throw\
+    \ std::invalid_argument(\"parallel binary search dimensions\");\n    std::vector<int>\
+    \ lo(queries, -1), hi(queries, updates + 1);\n    std::vector<std::pair<int, int>>\
+    \ order;\n    order.reserve(queries);\n    for (;;) {\n        order.clear();\n\
+    \        for (int q = 0; q < queries; ++q) {\n            if (lo[q] + 1 >= hi[q])\
+    \ continue;\n            const int t = std::midpoint(lo[q], hi[q]);\n        \
+    \    order.emplace_back(t, q);\n        }\n        if (order.empty()) return hi;\n\
+    \        std::sort(order.begin(), order.end());\n        reset();\n        int\
+    \ done = 0;\n        for (auto [t, q] : order) {\n            while (done < t)\
+    \ apply(done++);\n            (pred(q) ? hi[q] : lo[q]) = t;\n        }\n    }\n\
+    }\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/ParallelBinarySearch.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/ParallelBinarySearch.hpp.html\n\
+    #include <algorithm>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Prefix t\
+    \ has exactly t applied updates; first true is in [0, updates], or updates+1.\n\
+    template<class Reset, class Apply, class Pred>\nstd::vector<int> parallel_binary_search(int\
+    \ updates, int queries, Reset reset, Apply apply, Pred pred) {\n    if (updates\
+    \ < 0 || updates == std::numeric_limits<int>::max() || queries < 0)\n        throw\
+    \ std::invalid_argument(\"parallel binary search dimensions\");\n    std::vector<int>\
+    \ lo(queries, -1), hi(queries, updates + 1);\n    std::vector<std::pair<int, int>>\
+    \ order;\n    order.reserve(queries);\n    for (;;) {\n        order.clear();\n\
     \        for (int q = 0; q < queries; ++q) {\n            if (lo[q] + 1 >= hi[q])\
     \ continue;\n            const int t = std::midpoint(lo[q], hi[q]);\n        \
     \    order.emplace_back(t, q);\n        }\n        if (order.empty()) return hi;\n\
@@ -48,7 +53,7 @@ data:
   path: daily/algorithm/ParallelBinarySearch.hpp
   requiredBy:
   - tests/daily_offline_toolkit.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/ParallelBinarySearch.hpp

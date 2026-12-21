@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
   - icon: ':warning:'
@@ -13,34 +13,37 @@ data:
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
     title: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n#include <bit>\n\
-    #include <compare>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    \nnamespace eez::daily::wide_graph_detail {\n// Enough for sums of at most int-sized\
-    \ many int64 integers.\nstruct WideSum {\n    std::int64_t hi;\n    std::uint64_t\
-    \ lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value))\
-    \ {}\n    friend WideSum operator+(WideSum a,WideSum b) {\n        const auto\
-    \ sum=a.lo+b.lo;\n        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n  \
-    \      a.lo=sum;\n        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/detail/WideGraphSum.hpp
+  bundledCode: "#line 2 \"daily/graph/detail/WideGraphSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html\n\
+    #include <bit>\n#include <compare>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily::wide_graph_detail {\n// Enough for sums\
+    \ of at most int-sized many int64 integers.\nstruct WideSum {\n    std::int64_t\
+    \ hi;\n    std::uint64_t lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0\
+    \ ? -1 : 0),lo(static_cast<std::uint64_t>(value)) {}\n    friend WideSum operator+(WideSum\
+    \ a,WideSum b) {\n        const auto sum=a.lo+b.lo;\n        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n\
+    \        a.lo=sum;\n        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
     \    std::int64_t narrow() const {\n        constexpr auto sign=std::uint64_t{1}<<63;\n\
     \        if ((hi==0 && lo<sign) || (hi==-1 && lo>=sign)) return std::bit_cast<std::int64_t>(lo);\n\
     \        throw std::overflow_error(\"graph sum outside signed64\");\n    }\n};\n\
     }  // namespace eez::daily::wide_graph_detail\n"
-  code: "#pragma once\n#include <bit>\n#include <compare>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n\nnamespace eez::daily::wide_graph_detail {\n\
-    // Enough for sums of at most int-sized many int64 integers.\nstruct WideSum {\n\
-    \    std::int64_t hi;\n    std::uint64_t lo;\n    explicit WideSum(std::int64_t\
-    \ value=0):hi(value<0 ? -1 : 0),lo(static_cast<std::uint64_t>(value)) {}\n   \
-    \ friend WideSum operator+(WideSum a,WideSum b) {\n        const auto sum=a.lo+b.lo;\n\
-    \        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n        a.lo=sum;\n\
-    \        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/detail/WideGraphSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html\n\
+    #include <bit>\n#include <compare>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily::wide_graph_detail {\n// Enough for sums\
+    \ of at most int-sized many int64 integers.\nstruct WideSum {\n    std::int64_t\
+    \ hi;\n    std::uint64_t lo;\n    explicit WideSum(std::int64_t value=0):hi(value<0\
+    \ ? -1 : 0),lo(static_cast<std::uint64_t>(value)) {}\n    friend WideSum operator+(WideSum\
+    \ a,WideSum b) {\n        const auto sum=a.lo+b.lo;\n        a.hi+=b.hi+static_cast<std::int64_t>(sum<a.lo);\n\
+    \        a.lo=sum;\n        return a;\n    }\n    friend auto operator<=>(WideSum,WideSum)=default;\n\
     \    std::int64_t narrow() const {\n        constexpr auto sign=std::uint64_t{1}<<63;\n\
     \        if ((hi==0 && lo<sign) || (hi==-1 && lo>=sign)) return std::bit_cast<std::int64_t>(lo);\n\
     \        throw std::overflow_error(\"graph sum outside signed64\");\n    }\n};\n\
@@ -52,8 +55,8 @@ data:
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/graph/KBestSpanningTrees.hpp
   - tests/daily_graph_constrained_spanning.cpp
-  timestamp: '2026-12-19 02:33:59+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
 documentation_of: daily/graph/detail/WideGraphSum.hpp

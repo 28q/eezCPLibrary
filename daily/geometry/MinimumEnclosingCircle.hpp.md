@@ -3,26 +3,26 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy: []
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/geometry/MinimumEnclosingCircle.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n\
-    #include <optional>\n#include <random>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct CirclePoint { std::int64_t\
-    \ x, y; };\n\nclass MinimumEnclosingCircle {\n    using W = __int128_t;\n    using\
-    \ U = __uint128_t;\n    using Size = std::size_t;\n    struct Vec { W x, y; };\n\
-    \    std::array<CirclePoint, 3> points_{};\n    std::array<Size, 3> ids_{};\n\
-    \    Size size_ = 0;\n\n    static void validate(CirclePoint p) {\n        constexpr\
-    \ std::int64_t bound = std::int64_t(1) << 30;\n        if (p.x < -bound || p.x\
-    \ > bound || p.y < -bound || p.y > bound)\n            throw std::out_of_range(\"\
+    - https://28q.github.io/eezCPLibrary/daily/geometry/MinimumEnclosingCircle.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MinimumEnclosingCircle.hpp
+  bundledCode: "#line 2 \"daily/geometry/MinimumEnclosingCircle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/MinimumEnclosingCircle.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <random>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct CirclePoint { std::int64_t x, y; };\n\nclass MinimumEnclosingCircle\
+    \ {\n    using W = __int128_t;\n    using U = __uint128_t;\n    using Size = std::size_t;\n\
+    \    struct Vec { W x, y; };\n    std::array<CirclePoint, 3> points_{};\n    std::array<Size,\
+    \ 3> ids_{};\n    Size size_ = 0;\n\n    static void validate(CirclePoint p) {\n\
+    \        constexpr std::int64_t bound = std::int64_t(1) << 30;\n        if (p.x\
+    \ < -bound || p.x > bound || p.y < -bound || p.y > bound)\n            throw std::out_of_range(\"\
     minimum enclosing circle coordinates exceed 2^30\");\n    }\n    static Vec diff(CirclePoint\
     \ a, CirclePoint b) { return {W(a.x) - b.x, W(a.y) - b.y}; }\n    static W dot(Vec\
     \ a, Vec b) { return a.x * b.x + a.y * b.y; }\n    static W cross(Vec a, Vec b)\
@@ -80,12 +80,13 @@ data:
     \        return std::hypot(static_cast<long double>(dx), static_cast<long double>(dy))\
     \ /\n               static_cast<long double>(c->denominator);\n    }\n};\n\n}\
     \ // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <numeric>\n#include <optional>\n#include <random>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    struct CirclePoint { std::int64_t x, y; };\n\nclass MinimumEnclosingCircle {\n\
-    \    using W = __int128_t;\n    using U = __uint128_t;\n    using Size = std::size_t;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MinimumEnclosingCircle.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/MinimumEnclosingCircle.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <numeric>\n#include <optional>\n#include <random>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct CirclePoint { std::int64_t x, y; };\n\nclass MinimumEnclosingCircle\
+    \ {\n    using W = __int128_t;\n    using U = __uint128_t;\n    using Size = std::size_t;\n\
     \    struct Vec { W x, y; };\n    std::array<CirclePoint, 3> points_{};\n    std::array<Size,\
     \ 3> ids_{};\n    Size size_ = 0;\n\n    static void validate(CirclePoint p) {\n\
     \        constexpr std::int64_t bound = std::int64_t(1) << 30;\n        if (p.x\
@@ -151,8 +152,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/MinimumEnclosingCircle.hpp
   requiredBy: []
-  timestamp: '2026-12-16 01:25:27+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-minimum-enclosing-circle.test.cpp
 documentation_of: daily/geometry/MinimumEnclosingCircle.hpp

@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/DiscreteConvexMinimum.hpp\"\n#include\
-    \ <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <type_traits>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/DiscreteConvexMinimum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/DiscreteConvexMinimum.hpp
+  bundledCode: "#line 2 \"daily/optimization/DiscreteConvexMinimum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/DiscreteConvexMinimum.hpp.html\n\
+    #include <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <type_traits>\n\
     \nnamespace eez::daily {\ntemplate<class T>\nstruct DiscreteConvexMinimum {\n\
     \    std::int64_t first,last;\n    T value;\n};\n\n// f must be discrete convex\
     \ on [lo,hi]: adjacent differences are nondecreasing.\n// Only comparisons of\
@@ -25,9 +27,11 @@ data:
     \ l=m+1;\n            else r=m;\n        }\n        return l;\n    };\n    const\
     \ auto left=search(lo,hi,false),right=search(left,hi,true);\n    return DiscreteConvexMinimum<T>{left,right,f(left)};\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstdint>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <type_traits>\n\nnamespace eez::daily {\ntemplate<class T>\nstruct DiscreteConvexMinimum\
-    \ {\n    std::int64_t first,last;\n    T value;\n};\n\n// f must be discrete convex\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/DiscreteConvexMinimum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/DiscreteConvexMinimum.hpp.html\n\
+    #include <cstdint>\n#include <numeric>\n#include <stdexcept>\n#include <type_traits>\n\
+    \nnamespace eez::daily {\ntemplate<class T>\nstruct DiscreteConvexMinimum {\n\
+    \    std::int64_t first,last;\n    T value;\n};\n\n// f must be discrete convex\
     \ on [lo,hi]: adjacent differences are nondecreasing.\n// Only comparisons of\
     \ f's values are used, not their differences.\ntemplate<class Eval>\nauto discrete_convex_minimum(std::int64_t\
     \ lo,std::int64_t hi,Eval&& f) {\n    using I=std::int64_t;\n    using T=std::remove_cvref_t<decltype(f(lo))>;\n\
@@ -43,7 +47,7 @@ data:
   path: daily/optimization/DiscreteConvexMinimum.hpp
   requiredBy:
   - tests/daily_rank_carry_and_convex.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/DiscreteConvexMinimum.hpp

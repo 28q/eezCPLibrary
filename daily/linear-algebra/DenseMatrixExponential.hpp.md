@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrixExponential.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrixExponential.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/DenseMatrixExponential.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrixExponential.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrixExponential.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
     \ };\n\nstruct DenseMatrixExponential {\n    std::vector<std::vector<long double>>\
     \ value;\n    std::size_t required_squarings=0;\n    MatrixExponentialStatus status=MatrixExponentialStatus::arithmetic_failure;\n\
     };\n\n// Scaling and squaring with the [8/8] Pad\xE9 approximant on ||scaled A||_inf\
@@ -66,9 +68,11 @@ data:
     \ {\n        rhs=multiply(rhs,rhs);\n        if (!finite(rhs)) return result;\n\
     \    }\n    result.value=std::move(rhs);\n    result.status=MatrixExponentialStatus::success;\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cmath>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/DenseMatrixExponential.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrixExponential.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <cstddef>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatrixExponentialStatus { success,scaling_limit,arithmetic_failure\
     \ };\n\nstruct DenseMatrixExponential {\n    std::vector<std::vector<long double>>\
     \ value;\n    std::size_t required_squarings=0;\n    MatrixExponentialStatus status=MatrixExponentialStatus::arithmetic_failure;\n\
     };\n\n// Scaling and squaring with the [8/8] Pad\xE9 approximant on ||scaled A||_inf\
@@ -125,7 +129,7 @@ data:
   path: daily/linear-algebra/DenseMatrixExponential.hpp
   requiredBy:
   - tests/daily_dense_matrix_exponential.cpp
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/DenseMatrixExponential.hpp

@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/CertifiedMinimumMeanCycle.hpp\"\n\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge {\n    int from,\
-    \ to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate {\n\
-    \    __int128 numerator;\n    int denominator;\n    std::vector<int> cycle;  //\
-    \ Original directed edge IDs, in traversal order.\n    std::vector<__int128> potential;\n\
-    };\n\ninline std::optional<MinimumMeanCycleCertificate> certified_minimum_mean_cycle(\n\
+  bundledCode: "#line 2 \"daily/graph/CertifiedMinimumMeanCycle.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CertifiedMinimumMeanCycle.hpp.html\n\
+    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MeanCycleEdge {\n    int\
+    \ from, to;\n    std::int64_t weight;\n};\n\nstruct MinimumMeanCycleCertificate\
+    \ {\n    __int128 numerator;\n    int denominator;\n    std::vector<int> cycle;\
+    \  // Original directed edge IDs, in traversal order.\n    std::vector<__int128>\
+    \ potential;\n};\n\ninline std::optional<MinimumMeanCycleCertificate> certified_minimum_mean_cycle(\n\
     \    int n, std::span<const MeanCycleEdge> edges,\n    std::uint64_t max_relaxation_work\
     \ = std::numeric_limits<std::uint64_t>::max()) {\n    using Wide = __int128;\n\
     \    if (n < 0 || edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
@@ -201,7 +201,7 @@ data:
   isVerificationFile: false
   path: tests/certified_minimum_mean_cycle.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:31:57+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/certified_minimum_mean_cycle.cpp

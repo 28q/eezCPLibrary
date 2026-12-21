@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/shift_of_sampling_points_of_polynomial\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -75,11 +75,12 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 4 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include\
-    \ <limits>\n#line 8 \"daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Given f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\n\
-    template<class T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
-    \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #line 5 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include <limits>\n#line 9 \"\
+    daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily {\n\n// Given f(0),...,f(n-1)\
+    \ for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class T,class Convolution,class\
+    \ Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const T> y,const\
+    \ T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
     \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
     \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
     \        throw std::length_error(\"sample-shift length overflows\");\n    T factorial=one,idx=one;\n\
@@ -126,8 +127,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-daily-sample-shift.test.cpp
 layout: document

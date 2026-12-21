@@ -11,13 +11,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/ForwardJumpSequence.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T,class Op>\nclass ForwardJumpSequence {\n    using Index\
-    \ = std::size_t;\n    struct Shortcut {\n        Index destination,last,steps;\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/ForwardJumpSequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/ForwardJumpSequence.hpp
+  bundledCode: "#line 2 \"daily/data-structure/ForwardJumpSequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/ForwardJumpSequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T,class Op>\nclass ForwardJumpSequence\
+    \ {\n    using Index = std::size_t;\n    struct Shortcut {\n        Index destination,last,steps;\n\
     \        T aggregate;\n    };\n\npublic:\n    struct Walk {\n        Index destination,steps;\n\
     \        std::optional<Index> last_source;\n        T aggregate;\n    };\n\n \
     \   ForwardJumpSequence(std::vector<Index> next,std::vector<T> label,Op op,T identity,\n\
@@ -84,8 +84,9 @@ data:
     \ std::invoke(op_,out.aggregate,q.aggregate);\n        out.destination = q.destination;\n\
     \        out.steps += q.steps;\n        out.last_source = q.last;\n    }\n};\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/ForwardJumpSequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/ForwardJumpSequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\ntemplate<class T,class Op>\nclass ForwardJumpSequence\
     \ {\n    using Index = std::size_t;\n    struct Shortcut {\n        Index destination,last,steps;\n\
@@ -160,7 +161,7 @@ data:
   path: daily/data-structure/ForwardJumpSequence.hpp
   requiredBy:
   - tests/daily_forward_jump_sequence.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/ForwardJumpSequence.hpp

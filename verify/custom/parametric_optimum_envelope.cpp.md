@@ -17,7 +17,8 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/parametric_optimum_envelope.cpp\"\n#include\
     \ <iostream>\n#include <boost/multiprecision/cpp_int.hpp>\n#line 2 \"daily/optimization/ParametricOptimumEnvelope.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/ParametricOptimumEnvelope.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ Int>\nclass ParametricOptimumEnvelope {\npublic:\n    struct Rational{Int numerator,denominator;};\n\
     \    struct Line {\n        Int intercept,slope;\n        bool operator==(const\
@@ -107,7 +108,7 @@ data:
   path: verify/custom/parametric_optimum_envelope.cpp
   requiredBy:
   - tests/parametric_optimum_envelope.cpp
-  timestamp: '2026-12-16 22:22:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/parametric_optimum_envelope.cpp

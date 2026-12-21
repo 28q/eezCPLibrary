@@ -12,8 +12,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/CommonSubsequenceEmbeddings.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
+  bundledCode: "#line 2 \"daily/string/CommonSubsequenceEmbeddings.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/CommonSubsequenceEmbeddings.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T>\nstruct CommonSubsequenceEmbeddingFold {\n    T total;                  \
     \     // Includes the empty embedding pair.\n    std::vector<T> ending_at;   \
@@ -146,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/daily_common_subsequence_embeddings.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_common_subsequence_embeddings.cpp

@@ -6,16 +6,17 @@ data:
     path: tests/steiner_index.cpp
     title: tests/steiner_index.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
     title: verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/SteinerIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/SteinerIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/SteinerIndex.hpp
+  bundledCode: "#line 2 \"daily/graph/SteinerIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/SteinerIndex.hpp.html\n\
     #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
@@ -96,7 +97,8 @@ data:
     \ continue;\n                seen_vertex[v] = true;\n                order.push_back(v);\n\
     \                result.edges.push_back(a);\n            }\n        return result;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/SteinerIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/SteinerIndex.hpp.html\n#include\
     \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n#include\
     \ <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SteinerIndex\
@@ -181,8 +183,8 @@ data:
   path: daily/graph/SteinerIndex.hpp
   requiredBy:
   - tests/steiner_index.cpp
-  timestamp: '2026-12-16 02:05:10+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-minimum-steiner-tree.test.cpp
 documentation_of: daily/graph/SteinerIndex.hpp
@@ -237,7 +239,7 @@ int main() {
 復元時は保存した合流と経路をたどって有向辺を集め、その中から到達木を取ります。
 非負重みなので辺を重複して数えたり閉路を残したりする必要はありません。
 
-頂点数 $N$、弧数 $M$、端点候補数 $K$ に対し、前処理は $O(1+N3^K+2^K(N+M)\log(N+M+1))$ 時間、$O(1+N2^K+M)$ 領域。候補がない場合は非空マスクの前処理がなく、時間・領域とも $O(1+N+M)$。重みの照会は $O(1)$。木の復元は最悪 $O(1+N2^K+M)$ 時間・作業領域。マスクが空、または到達不能なら作業配列を作らず定数時間で返る。
+頂点数 $N$、弧数 $M$、端点候補数 $K$ に対し、前処理は $O(N3^K+2^K(N+M)\log(N+M+1))$ 時間、$O(N2^K+M)$ 領域。候補がない場合は非空マスクの前処理がなく、時間・領域とも $O(N+M)$。重みの照会は $O(1)$。木の復元は最悪 $O(N2^K+M)$ 時間・作業領域。マスクが空、または到達不能なら作業配列を作らず定数時間で返る。
 
 検証：[Minimum Steiner Tree](https://judge.yosupo.jp/problem/minimum_steiner_tree)（無向辺を両方向に登録）。
 有向グラフの全根・全端点集合は、別の辺部分集合オラクルで検証します。

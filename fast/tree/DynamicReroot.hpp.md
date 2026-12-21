@@ -6,19 +6,20 @@ data:
     path: tests/dynamic_reroot.cpp
     title: tests/dynamic_reroot.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/tree/DynamicReroot.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/tree/DynamicReroot.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/tree/DynamicReroot.hpp
+  bundledCode: "#line 2 \"fast/tree/DynamicReroot.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/DynamicReroot.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Fixed forest\
     \ and adjacency order. An incoming message goes through\n// lift(edge, message);\
@@ -127,7 +128,8 @@ data:
     \ ? e.u : e.v;\n        if (head_[c]==c) bubble(c);\n        else {\n        \
     \    refresh(c);\n            bubble(to(parent_[c]));\n        }\n    }\n};\n\n\
     } // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/tree/DynamicReroot.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/tree/DynamicReroot.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Fixed forest\
     \ and adjacency order. An incoming message goes through\n// lift(edge, message);\
@@ -241,8 +243,8 @@ data:
   path: fast/tree/DynamicReroot.hpp
   requiredBy:
   - tests/dynamic_reroot.cpp
-  timestamp: '2026-12-16 03:00:19+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
   - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp

@@ -11,18 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineDeletableLineMinimum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineDeletableLineMinimum.hpp
   bundledCode: "#line 2 \"daily/data-structure/OnlineDeletableLineMinimum.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Square-root blocks of lines\
-    \ by reusable ID, with online x queries.\n// Comparisons are exact for int64_t\
-    \ coefficients and abscissas.\nclass OnlineDeletableLineMinimum {\npublic:\n \
-    \   using I=std::size_t;\n    using Int=std::int64_t;\n    struct Line { Int slope,intercept;\
-    \ bool operator==(const Line&) const=default; };\n    struct Hit { I id; Line\
-    \ line; std::optional<Int> value; };\nprivate:\n    using U=std::uint64_t;\n \
-    \   static constexpr Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineDeletableLineMinimum.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <iterator>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Square-root\
+    \ blocks of lines by reusable ID, with online x queries.\n// Comparisons are exact\
+    \ for int64_t coefficients and abscissas.\nclass OnlineDeletableLineMinimum {\n\
+    public:\n    using I=std::size_t;\n    using Int=std::int64_t;\n    struct Line\
+    \ { Int slope,intercept; bool operator==(const Line&) const=default; };\n    struct\
+    \ Hit { I id; Line line; std::optional<Int> value; };\nprivate:\n    using U=std::uint64_t;\n\
+    \    static constexpr Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
     \    static constexpr U sign=U{1}<<63;\n    static constexpr I none=std::numeric_limits<I>::max();\n\
     \    struct Break { Int start; I id; };\n    struct Block { std::vector<I> sorted;\
     \ std::vector<Break> hull; };\n    I width_,size_=0;\n    std::vector<std::optional<Line>>\
@@ -92,14 +93,15 @@ data:
     \ return std::nullopt;\n        const auto line=*lines_[best];\n        return\
     \ Hit{best,line,compute(line,x)};\n    }\n    std::optional<Hit> minimum(Int x)\
     \ const { return minimum(0,capacity(),x); }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <iterator>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Square-root blocks\
-    \ of lines by reusable ID, with online x queries.\n// Comparisons are exact for\
-    \ int64_t coefficients and abscissas.\nclass OnlineDeletableLineMinimum {\npublic:\n\
-    \    using I=std::size_t;\n    using Int=std::int64_t;\n    struct Line { Int\
-    \ slope,intercept; bool operator==(const Line&) const=default; };\n    struct\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineDeletableLineMinimum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineDeletableLineMinimum.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <iterator>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Square-root\
+    \ blocks of lines by reusable ID, with online x queries.\n// Comparisons are exact\
+    \ for int64_t coefficients and abscissas.\nclass OnlineDeletableLineMinimum {\n\
+    public:\n    using I=std::size_t;\n    using Int=std::int64_t;\n    struct Line\
+    \ { Int slope,intercept; bool operator==(const Line&) const=default; };\n    struct\
     \ Hit { I id; Line line; std::optional<Int> value; };\nprivate:\n    using U=std::uint64_t;\n\
     \    static constexpr Int lo=std::numeric_limits<Int>::min(),hi=std::numeric_limits<Int>::max();\n\
     \    static constexpr U sign=U{1}<<63;\n    static constexpr I none=std::numeric_limits<I>::max();\n\
@@ -176,7 +178,7 @@ data:
   path: daily/data-structure/OnlineDeletableLineMinimum.hpp
   requiredBy:
   - tests/daily_online_deletable_line_minimum.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OnlineDeletableLineMinimum.hpp

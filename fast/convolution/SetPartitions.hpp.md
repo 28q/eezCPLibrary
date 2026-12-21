@@ -2,7 +2,7 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/HypergraphPotts.hpp
     title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
   - icon: ':warning:'
@@ -12,33 +12,33 @@ data:
     path: tests/set_partitions.cpp
     title: tests/set_partitions.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-log-of-set-power-series.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
     title: verify/verify-yosupo-fps/yosupo-power-projection-of-set-power-series.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
     title: verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/convolution/SetPartitions.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::set_partitions {\nnamespace detail {\n\
-    using Size = std::size_t;\n\ntemplate<class T>\nint dimension(const std::vector<T>&\
-    \ f) {\n    static_assert(!std::is_same_v<T,bool>);\n    if (!std::has_single_bit(f.size()))\n\
+    - https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SetPartitions.hpp
+  bundledCode: "#line 2 \"fast/convolution/SetPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
+    \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
+    \ std::vector<T>& f) {\n    static_assert(!std::is_same_v<T,bool>);\n    if (!std::has_single_bit(f.size()))\n\
     \        throw std::invalid_argument(\"expected power-of-two table\");\n    return\
     \ int(std::bit_width(f.size()))-1;\n}\n\n// Subset convolution by one fixed highest-bit\
     \ slice, shared by the\n// different coefficient shifts at this level. Reversing\
@@ -128,9 +128,10 @@ data:
     \ recurrence of one Horner step.\n        for (int k = 0; k < n; ++k) {\n    \
     \        z[k] = f[0]*z[k];\n            z[k] += T(k+1)*z[k+1];\n        }\n  \
     \      z[n] = f[0]*z[n];\n    }\n    return result;\n}\n} // namespace eez::fast::set_partitions\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include\
-    \ <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SetPartitions.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
     \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
     \ std::vector<T>& f) {\n    static_assert(!std::is_same_v<T,bool>);\n    if (!std::has_single_bit(f.size()))\n\
     \        throw std::invalid_argument(\"expected power-of-two table\");\n    return\
@@ -229,8 +230,8 @@ data:
   - fast/graph/HypergraphPotts.hpp
   - tests/hypergraph_potts.cpp
   - tests/set_partitions.cpp
-  timestamp: '2026-12-16 01:23:23+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-chromatic-polynomial.test.cpp
   - verify/verify-yosupo-fps/yosupo-polynomial-composite-set-power-series.test.cpp

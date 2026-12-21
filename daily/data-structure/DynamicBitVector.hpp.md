@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicBitVector.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicBitVector {\n    using\
-    \ S=std::size_t;\n    struct Node {std::uint64_t priority=0;S a=0,b=0,len=0,ones=0;bool\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitVector.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicBitVector.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitVector.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicBitVector\
+    \ {\n    using S=std::size_t;\n    struct Node {std::uint64_t priority=0;S a=0,b=0,len=0,ones=0;bool\
     \ bit=false,flip=false;};\n    std::vector<Node> nodes_{Node{}};\n    std::vector<S>\
     \ free_;\n    S root_=0;\n    std::uint64_t seed_;\n\n    std::uint64_t priority(){\n\
     \        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
@@ -60,13 +62,14 @@ data:
     DynamicBitVector range\");\n        if(l==r)return;\n        auto [a,b]=split(root_,l);auto\
     \ [mid,c]=split(b,r-l);\n        invert(mid);root_=merge(merge(a,mid),c);\n  \
     \  }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicBitVector {\n    using S=std::size_t;\n    struct Node {std::uint64_t\
-    \ priority=0;S a=0,b=0,len=0,ones=0;bool bit=false,flip=false;};\n    std::vector<Node>\
-    \ nodes_{Node{}};\n    std::vector<S> free_;\n    S root_=0;\n    std::uint64_t\
-    \ seed_;\n\n    std::uint64_t priority(){\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n\
-    \        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicBitVector.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitVector.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicBitVector\
+    \ {\n    using S=std::size_t;\n    struct Node {std::uint64_t priority=0;S a=0,b=0,len=0,ones=0;bool\
+    \ bit=false,flip=false;};\n    std::vector<Node> nodes_{Node{}};\n    std::vector<S>\
+    \ free_;\n    S root_=0;\n    std::uint64_t seed_;\n\n    std::uint64_t priority(){\n\
+    \        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
     \        return x^(x>>31);\n    }\n    S make(bool bit){\n        Node node{priority(),0,0,1,S(bit),bit,false};\n\
     \        if(free_.empty()){nodes_.push_back(node);return nodes_.size()-1;}\n \
     \       S p=free_.back();free_.pop_back();nodes_[p]=node;return p;\n    }\n  \
@@ -114,7 +117,7 @@ data:
   path: daily/data-structure/DynamicBitVector.hpp
   requiredBy:
   - tests/daily_version_bits_and_intervals.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicBitVector.hpp
@@ -137,5 +140,5 @@ title: "\u633F\u5165\u524A\u9664\u3064\u304D\u30D3\u30C3\u30C8\u5217\u306E rank\
 
 ## 計算量
 
-現在の長さを $N$ とすると、ランダムな優先度のモデルで木をたどる操作は期待 $O(1+\log(N+1))$。挿入時の節点配列と削除時の再利用リストの拡張は償却。初期構築は期待 $O(1+N\log(N+1))$。
-領域 $O(P+1)$（$P$ は過去の最大長）。木が偏った場合の一操作は最悪 $O(N+1)$。空の反転、`rank(0,bit)`、存在しない順位の `select` は定数時間。固定 seed を知る相手に対する均衡は保証しません。
+現在の長さを $N$ とすると、ランダムな優先度のモデルで木をたどる操作は期待 $O(\log(N+2))$。挿入時の節点配列と削除時の再利用リストの拡張は償却。初期構築は期待 $O(N\log N)$。$N\le1$ の構築は定数時間。
+領域 $O(P)$（$P$ は過去の最大長）。木が偏った場合の一操作は最悪 $O(N)$。空の反転、`rank(0,bit)`、存在しない順位の `select` は定数時間。固定 seed を知る相手に対する均衡は保証しません。

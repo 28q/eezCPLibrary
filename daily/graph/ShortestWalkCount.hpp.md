@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:
@@ -17,8 +17,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/ShortestPath.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ShortestWalkCount.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestWalkCount.hpp
+  bundledCode: "#line 2 \"daily/graph/ShortestWalkCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestWalkCount.hpp.html\n\
+    #line 2 \"daily/graph/ShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
     #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
@@ -61,24 +64,25 @@ data:
     \ q.empty();});\n}\ninline ShortestPaths zero_one_bfs(const WeightedDigraph& g,\
     \ int source) {\n    return zero_one_bfs(g, std::vector<int>{source});\n}\n} //\
     \ namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -86,7 +90,7 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 10 \"daily/graph/ShortestWalkCount.hpp\"\n\
+    }\n} // namespace eez::daily\n#line 11 \"daily/graph/ShortestWalkCount.hpp\"\n\
     \nnamespace eez::daily {\n\nstruct ShortestWalkCounts {\n    ShortestPaths paths;\n\
     \    std::vector<std::uint64_t> count;  // 0 if unreachable or infinite.\n   \
     \ std::vector<bool> infinite;\n};\n\ninline ShortestWalkCounts count_shortest_walks(\n\
@@ -112,8 +116,10 @@ data:
     \    for (int v:tight[u]) {\n                if (bad) out.infinite[v]=true;\n\
     \                else out.count[v]=add(out.count[v],out.count[u]);\n         \
     \   }\n        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"ShortestPath.hpp\"\n#include \"StronglyConnectedComponents.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestWalkCount.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ShortestWalkCount.hpp.html\n\
+    #include \"ShortestPath.hpp\"\n#include \"StronglyConnectedComponents.hpp\"\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ShortestWalkCounts\
     \ {\n    ShortestPaths paths;\n    std::vector<std::uint64_t> count;  // 0 if\
     \ unreachable or infinite.\n    std::vector<bool> infinite;\n};\n\ninline ShortestWalkCounts\
@@ -147,7 +153,7 @@ data:
   path: daily/graph/ShortestWalkCount.hpp
   requiredBy:
   - tests/daily_graph_batch_and_dynamic.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ShortestWalkCount.hpp

@@ -23,16 +23,17 @@ data:
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
     title: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/Lowlink.hpp
+  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -77,22 +78,22 @@ data:
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
     \   }\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink {\n\
-    \    struct Bridge { int from_component, to_component; std::size_t edge_id; };\n\
-    \    std::vector<int> order, low, component;\n    std::vector<bool> articulation,\
-    \ is_bridge;\n    std::vector<std::vector<int>> groups;\n    std::vector<Bridge>\
-    \ bridge_forest;\n\n    Lowlink(int n, std::span<const std::pair<int, int>> edges)\
-    \ {\n        if (n < 0) throw std::invalid_argument(\"negative graph size\");\n\
-    \        using Size = std::size_t;\n        const Size no_edge = edges.size();\n\
-    \        std::vector<std::vector<Size>> adj(n);\n        for (Size i = 0; i <\
-    \ edges.size(); ++i) {\n            auto [u, v] = edges[i];\n            if (u\
-    \ < 0 || u >= n || v < 0 || v >= n) throw std::out_of_range(\"lowlink vertex\"\
-    );\n            adj[u].push_back(i); adj[v].push_back(i);\n        }\n       \
-    \ const auto other = [&](int v, Size i) {\n            auto [a, b] = edges[i];\n\
-    \            return v == a ? b : a;\n        };\n        order.assign(n, -1);\
-    \ low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/Lowlink.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n#include <algorithm>\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink {\n    struct Bridge\
+    \ { int from_component, to_component; std::size_t edge_id; };\n    std::vector<int>\
+    \ order, low, component;\n    std::vector<bool> articulation, is_bridge;\n   \
+    \ std::vector<std::vector<int>> groups;\n    std::vector<Bridge> bridge_forest;\n\
+    \n    Lowlink(int n, std::span<const std::pair<int, int>> edges) {\n        if\
+    \ (n < 0) throw std::invalid_argument(\"negative graph size\");\n        using\
+    \ Size = std::size_t;\n        const Size no_edge = edges.size();\n        std::vector<std::vector<Size>>\
+    \ adj(n);\n        for (Size i = 0; i < edges.size(); ++i) {\n            auto\
+    \ [u, v] = edges[i];\n            if (u < 0 || u >= n || v < 0 || v >= n) throw\
+    \ std::out_of_range(\"lowlink vertex\");\n            adj[u].push_back(i); adj[v].push_back(i);\n\
+    \        }\n        const auto other = [&](int v, Size i) {\n            auto\
+    \ [a, b] = edges[i];\n            return v == a ? b : a;\n        };\n       \
+    \ order.assign(n, -1); low.resize(n);\n        articulation.resize(n); is_bridge.resize(edges.size());\n\
     \        struct Frame { int v; Size incoming, next = 0; };\n        std::vector<Frame>\
     \ dfs;\n        int timer = 0;\n        for (int r = 0; r < n; ++r) {\n      \
     \      if (order[r] != -1) continue;\n            dfs.push_back({r, no_edge});\n\
@@ -132,8 +133,8 @@ data:
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 00:15:04+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
 documentation_of: daily/graph/Lowlink.hpp

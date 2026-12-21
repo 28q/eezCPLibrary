@@ -11,9 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/MultiplicativePartitionIndex.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+  bundledCode: "#line 2 \"daily/math/MultiplicativePartitionIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativePartitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass MultiplicativePartitionIndex\
     \ {\n    using U=std::uint64_t;\n    static constexpr U max=std::numeric_limits<U>::max();\n\
     \    struct Direct {};\n\npublic:\n    struct Count { U value; bool truncated;\
@@ -145,7 +145,7 @@ data:
   isVerificationFile: false
   path: tests/daily_multiplicative_partition_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_multiplicative_partition_index.cpp

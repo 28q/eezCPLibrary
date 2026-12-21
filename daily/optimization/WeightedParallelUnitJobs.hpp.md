@@ -14,11 +14,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n#include\
-    \ <optional>\n#include <span>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    enum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedParallelUnitJobs.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedParallelUnitJobs.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedParallelUnitJobs.hpp.html\n\
+    #line 2 \"daily/optimization/WeightedMatroidGreedy.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedMatroidGreedy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <numeric>\n\
+    #include <optional>\n#include <span>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class MatroidGreedyMode { positive_only, basis };\nstruct MatroidGreedyStep\
     \ {\n    std::size_t element;\n    std::size_t prefix_rank;\n    bool accepted;\n\
     };\nstruct MatroidGreedyResult {\n    std::vector<std::size_t> selected;\n   \
     \ std::vector<MatroidGreedyStep> trace;\n    bool attained_requested_rank;\n};\n\
@@ -35,9 +38,9 @@ data:
     \ break;\n        const bool accepted=try_add(i);\n        if (accepted) result.selected.push_back(i);\n\
     \        if (trace) result.trace.push_back({i,result.selected.size(),accepted});\n\
     \    }\n    result.attained_requested_rank=!target_rank || result.selected.size()==*target_rank;\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
-    \n#include <limits>\n#line 8 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
-    \n#include <stdexcept>\n#line 10 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
+    \n#include <limits>\n#line 9 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
+    \n#include <stdexcept>\n#line 11 \"daily/optimization/WeightedParallelUnitJobs.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct WeightedParallelUnitJob { std::int64_t release,deadline,weight;\
     \ };\nstruct WeightedScheduledUnitJob { std::size_t id,machine;std::int64_t start;\
     \ };\nstruct WeightedParallelUnitSchedule {\n    std::uint64_t weight;\n    std::vector<WeightedScheduledUnitJob>\
@@ -78,9 +81,11 @@ data:
     \        out.weight+=w;\n    }\n    for (std::size_t i=0;i<m;++i)\n        for\
     \ (std::size_t j=0;j<owned[i].size();++j)\n            out.jobs.push_back({owned[i][j],j%machines,time[i]+I(j/machines)});\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"WeightedMatroidGreedy.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedParallelUnitJob\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedParallelUnitJobs.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedParallelUnitJobs.hpp.html\n\
+    #include \"WeightedMatroidGreedy.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedParallelUnitJob\
     \ { std::int64_t release,deadline,weight; };\nstruct WeightedScheduledUnitJob\
     \ { std::size_t id,machine;std::int64_t start; };\nstruct WeightedParallelUnitSchedule\
     \ {\n    std::uint64_t weight;\n    std::vector<WeightedScheduledUnitJob> jobs;\n\
@@ -127,7 +132,7 @@ data:
   path: daily/optimization/WeightedParallelUnitJobs.hpp
   requiredBy:
   - tests/daily_ranked_schedules_and_matroids.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedParallelUnitJobs.hpp

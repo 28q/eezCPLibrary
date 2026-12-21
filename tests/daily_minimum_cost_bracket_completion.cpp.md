@@ -12,8 +12,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/MinimumCostBracketCompletion.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
+  bundledCode: "#line 2 \"daily/string/MinimumCostBracketCompletion.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumCostBracketCompletion.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
     #include <queue>\n#include <span>\n#include <stdexcept>\n#include <string>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BracketChoiceCost\
     \ {\n    std::optional<std::int64_t> open, close;\n};\nstruct MinimumCostBracketCompletion\
@@ -125,7 +125,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_cost_bracket_completion.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_cost_bracket_completion.cpp

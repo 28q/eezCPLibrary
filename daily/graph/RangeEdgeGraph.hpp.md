@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/RangeEdgeGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/RangeEdgeGraph.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/RangeEdgeGraph.hpp
+  bundledCode: "#line 2 \"daily/graph/RangeEdgeGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/RangeEdgeGraph.hpp.html\n\
     \n#include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Directed Cartesian interval edges. Original vertices\
     \ retain IDs [0,n).\n// Preserves paths' weights between original vertices, not\
@@ -40,7 +41,8 @@ data:
     \ i) { edges[hub].emplace_back(down(i),w); });\n    }\n\n    int original_vertices()\
     \ const { return n; }\n    const Graph& graph() const { return edges; }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/RangeEdgeGraph.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/RangeEdgeGraph.hpp.html\n\n\
     #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Directed Cartesian interval edges. Original vertices\
     \ retain IDs [0,n).\n// Preserves paths' weights between original vertices, not\
@@ -73,7 +75,7 @@ data:
   path: daily/graph/RangeEdgeGraph.hpp
   requiredBy:
   - tests/range_edge_graph.cpp
-  timestamp: '2026-12-15 22:46:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/RangeEdgeGraph.hpp

@@ -19,34 +19,35 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/RunLengthPatternMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n\
-    #include <numeric>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Seq>\nstd::vector<std::size_t> prefix_function(const Seq& s) {\n    const std::size_t\
-    \ n = s.size();\n    std::vector<std::size_t> pi(n);\n    for (std::size_t i =\
-    \ 1; i < n; ++i) {\n        auto k = pi[i - 1];\n        while (k && !(s[i] ==\
-    \ s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n        pi[i] = k;\n\
-    \    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\nstd::vector<std::size_t>\
-    \ kmp_occurrences(const Text& text, const Pattern& pattern) {\n    const std::size_t\
-    \ n = text.size(), m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t>\
-    \ out(n + 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n  \
-    \      return out;\n    }\n    if (m > n) return {};\n    const auto pi = eez::daily::prefix_function(pattern);\n\
-    \    std::vector<std::size_t> out;\n    for (std::size_t i = 0, k = 0; i < n;\
-    \ ++i) {\n        while (k && !(text[i] == pattern[k])) k = pi[k - 1];\n     \
-    \   if (text[i] == pattern[k]) ++k;\n        if (k == m) {\n            out.push_back(i\
-    \ + 1 - m);\n            k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\
-    \n} // namespace eez::daily\n#line 5 \"daily/string/RunLengthPatternMatching.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#line 11 \"daily/string/RunLengthPatternMatching.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nstruct TextRun {\n    T symbol;\n\
-    \    std::uint64_t length;\n    friend bool operator==(const TextRun&, const TextRun&)\
-    \ = default;\n};\n\nnamespace run_length_pattern_detail {\ntemplate<class T>\n\
-    std::pair<std::vector<TextRun<T>>, std::vector<std::uint64_t>> normalized(std::span<const\
-    \ TextRun<T>> input) {\n    std::vector<TextRun<T>> runs;\n    std::vector<std::uint64_t>\
-    \ ends{0};\n    for (const auto& r : input) {\n        if (!r.length) continue;\n\
-    \        if (r.length > std::numeric_limits<std::uint64_t>::max() - ends.back())\n\
-    \            throw std::length_error(\"decoded length too large\");\n        if\
+  bundledCode: "#line 2 \"daily/string/RunLengthIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RunLengthIndex.hpp.html\n\
+    #line 2 \"daily/string/RunLengthPatternMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RunLengthPatternMatching.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const Seq&\
+    \ s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> pi(n);\n\
+    \    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n    \
+    \    while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k]) ++k;\n\
+    \        pi[i] = k;\n    }\n    return pi;\n}\n\ntemplate<class Text, class Pattern>\n\
+    std::vector<std::size_t> kmp_occurrences(const Text& text, const Pattern& pattern)\
+    \ {\n    const std::size_t n = text.size(), m = pattern.size();\n    if (!m) {\n\
+    \        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
+    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
+    \ {};\n    const auto pi = eez::daily::prefix_function(pattern);\n    std::vector<std::size_t>\
+    \ out;\n    for (std::size_t i = 0, k = 0; i < n; ++i) {\n        while (k &&\
+    \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
+    \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
+    \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n\
+    #line 5 \"daily/string/RunLengthPatternMatching.hpp\"\n#include <cstdint>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#line 11\
+    \ \"daily/string/RunLengthPatternMatching.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nstruct TextRun {\n    T symbol;\n    std::uint64_t length;\n\
+    \    friend bool operator==(const TextRun&, const TextRun&) = default;\n};\n\n\
+    namespace run_length_pattern_detail {\ntemplate<class T>\nstd::pair<std::vector<TextRun<T>>,\
+    \ std::vector<std::uint64_t>> normalized(std::span<const TextRun<T>> input) {\n\
+    \    std::vector<TextRun<T>> runs;\n    std::vector<std::uint64_t> ends{0};\n\
+    \    for (const auto& r : input) {\n        if (!r.length) continue;\n       \
+    \ if (r.length > std::numeric_limits<std::uint64_t>::max() - ends.back())\n  \
+    \          throw std::length_error(\"decoded length too large\");\n        if\
     \ (!runs.empty() && runs.back().symbol == r.symbol) {\n            runs.back().length\
     \ += r.length;\n            ends.back() += r.length;\n        } else {\n     \
     \       runs.push_back(r);\n            ends.push_back(ends.back() + r.length);\n\
@@ -68,10 +69,10 @@ data:
     \ >= p.front().length &&\n            t[k].symbol == p.back().symbol && t[k].length\
     \ >= p.back().length) {\n            const auto start = ends[j] - p.front().length;\n\
     \            result.emplace_back(start, start);\n        }\n    }\n    return\
-    \ result;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/string/RunLengthIndex.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/string/RunLengthIndex.hpp\"\n#include\
-    \ <functional>\n#line 8 \"daily/string/RunLengthIndex.hpp\"\n#include <map>\n\
-    #include <optional>\n#line 13 \"daily/string/RunLengthIndex.hpp\"\n\nnamespace\
+    \ result;\n}\n\n} // namespace eez::daily\n#line 4 \"daily/string/RunLengthIndex.hpp\"\
+    \n#include <algorithm>\n#line 7 \"daily/string/RunLengthIndex.hpp\"\n#include\
+    \ <functional>\n#line 9 \"daily/string/RunLengthIndex.hpp\"\n#include <map>\n\
+    #include <optional>\n#line 14 \"daily/string/RunLengthIndex.hpp\"\n\nnamespace\
     \ eez::daily {\n\ntemplate<class Token,class Less=std::less<Token>>\nclass RunLengthIndex\
     \ {\npublic:\n    using U=std::uint64_t;\n    struct Block { Token symbol; U begin,end;\
     \ };\n\nprivate:\n    struct Post { U begin,end,total; };\n    U size_=0;\n  \
@@ -185,7 +186,7 @@ data:
   isVerificationFile: false
   path: tests/daily_run_length_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_run_length_index.cpp

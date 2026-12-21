@@ -13,12 +13,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/CirclePolygonArea.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CirclePolygonArea.hpp
+  bundledCode: "#line 2 \"daily/geometry/CirclePolygonArea.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CirclePolygonArea.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -31,9 +34,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/CirclePolygonArea.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/CirclePolygonArea.hpp\"\
     \n#include <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n\
-    #include <span>\n#line 10 \"daily/geometry/CirclePolygonArea.hpp\"\n\nnamespace\
+    #include <span>\n#line 11 \"daily/geometry/CirclePolygonArea.hpp\"\n\nnamespace\
     \ eez::daily::planar {\n\n// Polygon in cyclic order, either orientation. Returns\
     \ a nonnegative area.\ninline long double circle_polygon_area(\n    std::span<const\
     \ Point> polygon, Point center, long double radius) {\n    if (!std::isfinite(radius)\
@@ -56,19 +59,20 @@ data:
     \                sum=next;\n            }\n        }\n        a=b;\n    }\n  \
     \  return std::min(std::abs(sum)/2,std::numbers::pi_v<long double>*radius*radius);\n\
     }\n\n} // namespace eez::daily::planar\n"
-  code: "#pragma once\n#include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n#include\
-    \ <span>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n// Polygon\
-    \ in cyclic order, either orientation. Returns a nonnegative area.\ninline long\
-    \ double circle_polygon_area(\n    std::span<const Point> polygon, Point center,\
-    \ long double radius) {\n    if (!std::isfinite(radius) || radius < 0) throw std::invalid_argument(\"\
-    invalid disk radius\");\n    if (polygon.size()<3 || radius==0) return 0;\n  \
-    \  long double sum=0, compensation=0;\n    auto a=polygon.back()-center;\n   \
-    \ for (auto p:polygon) {\n        auto b=p-center, delta=b-a;\n        const auto\
-    \ len=std::abs(delta);\n        if (len!=0) {\n            auto u=delta/len;\n\
-    \            const auto along=dot(a,u), away=std::abs(cross(a,u));\n         \
-    \   std::array<long double,4> cuts{0,len,0,0};\n            std::size_t n=2;\n\
-    \            if (away<radius) {\n                const auto h=std::sqrt((radius-away)*(radius+away));\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CirclePolygonArea.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/CirclePolygonArea.hpp.html\n\
+    #include \"PlanarProjection.hpp\"\n#include <algorithm>\n#include <array>\n#include\
+    \ <cmath>\n#include <cstddef>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n\
+    \nnamespace eez::daily::planar {\n\n// Polygon in cyclic order, either orientation.\
+    \ Returns a nonnegative area.\ninline long double circle_polygon_area(\n    std::span<const\
+    \ Point> polygon, Point center, long double radius) {\n    if (!std::isfinite(radius)\
+    \ || radius < 0) throw std::invalid_argument(\"invalid disk radius\");\n    if\
+    \ (polygon.size()<3 || radius==0) return 0;\n    long double sum=0, compensation=0;\n\
+    \    auto a=polygon.back()-center;\n    for (auto p:polygon) {\n        auto b=p-center,\
+    \ delta=b-a;\n        const auto len=std::abs(delta);\n        if (len!=0) {\n\
+    \            auto u=delta/len;\n            const auto along=dot(a,u), away=std::abs(cross(a,u));\n\
+    \            std::array<long double,4> cuts{0,len,0,0};\n            std::size_t\
+    \ n=2;\n            if (away<radius) {\n                const auto h=std::sqrt((radius-away)*(radius+away));\n\
     \                for (auto x:{-along-h,-along+h}) if (0<x && x<len) cuts[n++]=x;\n\
     \                // At most two interior chord crossings, already sorted by parameter.\n\
     \                if (n==3) std::swap(cuts[1],cuts[2]);\n                if (n==4)\
@@ -87,7 +91,7 @@ data:
   path: daily/geometry/CirclePolygonArea.hpp
   requiredBy:
   - tests/daily_convex_and_boundary.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/CirclePolygonArea.hpp

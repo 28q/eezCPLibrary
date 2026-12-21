@@ -13,13 +13,13 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/algorithm/OfflineSubarrayMultisetRelations.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <array>\n#include <bit>\n#include <cmath>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct SubarrayMultisetQuery\
-    \ { std::size_t a_left,a_right,b_left,b_right; };\nstruct SubarrayMultisetMismatch\
-    \ {\n    std::int64_t key;\n    std::size_t a_count,b_count;\n    friend bool\
-    \ operator==(const SubarrayMultisetMismatch&,const SubarrayMultisetMismatch&)\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineSubarrayMultisetRelations.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cmath>\n#include\
+    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    struct SubarrayMultisetQuery { std::size_t a_left,a_right,b_left,b_right; };\n\
+    struct SubarrayMultisetMismatch {\n    std::int64_t key;\n    std::size_t a_count,b_count;\n\
+    \    friend bool operator==(const SubarrayMultisetMismatch&,const SubarrayMultisetMismatch&)\
     \ = default;\n};\nstruct SubarrayMultisetRelation {\n    std::size_t a_size,b_size,a_distinct,b_distinct,multiset_intersection,set_intersection;\n\
     \    std::optional<SubarrayMultisetMismatch> first_multiplicity_difference,first_presence_difference;\n\
     \    std::size_t multiset_union() const { return a_size+b_size-multiset_intersection;\
@@ -207,7 +207,7 @@ data:
   isVerificationFile: false
   path: tests/daily_offline_subarray_multiset_relations.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_offline_subarray_multiset_relations.cpp

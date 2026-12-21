@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentFoldDeque.hpp
     title: "\u9806\u5E8F\u4ED8\u304D\u96C6\u7D04\u304C\u3067\u304D\u308B\u5B8C\u5168\
       \u6C38\u7D9A deque (PersistentFoldDeque)"
@@ -12,17 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Fully persistent deque over a (possibly noncommutative) monoid.\n\
-    // Version 0 is empty. Every update appends a new version.\ntemplate<class T,class\
-    \ Op>\nclass PersistentFoldDeque {\n    struct Node {\n        int parent,jump,depth;\n\
-    \        T value,up,down; // both jump aggregates exclude the jump endpoint\n\
-    \    };\n    struct Version { int first,last,size; };\n    T id;\n    [[no_unique_address]]\
-    \ Op op;\n    std::vector<Node> nodes;\n    std::vector<Version> versions;\n \
-    \   static constexpr int max_size=std::numeric_limits<int>::max()/2;\n\n    int\
-    \ new_node(int p,const T& x) {\n        if (nodes.size()>=std::size_t(max_size))\
+  bundledCode: "#line 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentFoldDeque.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Fully persistent deque over\
+    \ a (possibly noncommutative) monoid.\n// Version 0 is empty. Every update appends\
+    \ a new version.\ntemplate<class T,class Op>\nclass PersistentFoldDeque {\n  \
+    \  struct Node {\n        int parent,jump,depth;\n        T value,up,down; //\
+    \ both jump aggregates exclude the jump endpoint\n    };\n    struct Version {\
+    \ int first,last,size; };\n    T id;\n    [[no_unique_address]] Op op;\n    std::vector<Node>\
+    \ nodes;\n    std::vector<Version> versions;\n    static constexpr int max_size=std::numeric_limits<int>::max()/2;\n\
+    \n    int new_node(int p,const T& x) {\n        if (nodes.size()>=std::size_t(max_size))\
     \ throw std::length_error(\"deque nodes\");\n        const int v=int(nodes.size()),q=nodes[p].jump,r=nodes[q].jump;\n\
     \        const int depth=nodes[p].depth+1;\n        if (nodes[p].depth-nodes[q].depth==nodes[q].depth-nodes[r].depth)\
     \ {\n            T up=op(op(x,nodes[p].up),nodes[q].up);\n            T down=op(op(nodes[q].down,nodes[p].down),x);\n\
@@ -171,7 +170,7 @@ data:
   isVerificationFile: false
   path: tests/persistent_fold_deque.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:30:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/persistent_fold_deque.cpp

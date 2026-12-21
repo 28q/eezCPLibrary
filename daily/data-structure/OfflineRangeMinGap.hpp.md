@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/MoOrder.hpp\"\
-    \n#include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineRangeMinGap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OfflineRangeMinGap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/OfflineRangeMinGap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineRangeMinGap.hpp.html\n\
+    #line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
     #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
     \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
@@ -69,15 +70,16 @@ data:
     \        if (!gaps.empty()) {\n            auto [d,x,y]=*gaps.begin();\n     \
     \       answers[i]=RangeMinGapAnswer{d,x,y};\n        }\n    }\n    return answers;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <iterator>\n#include <optional>\n#include <set>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct RangeMinGapAnswer {\n    std::uint64_t\
-    \ gap;\n    int first,second;\n    bool operator==(const RangeMinGapAnswer&) const=default;\n\
-    };\n\n// Minimum absolute difference of two distinct positions in each range.\n\
-    // Among optimum pairs returns the lexicographically first sorted index pair.\n\
-    inline std::vector<std::optional<RangeMinGapAnswer>> offline_range_min_gap(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OfflineRangeMinGap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OfflineRangeMinGap.hpp.html\n\
+    #include \"../algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <iterator>\n#include <optional>\n#include <set>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct RangeMinGapAnswer {\n  \
+    \  std::uint64_t gap;\n    int first,second;\n    bool operator==(const RangeMinGapAnswer&)\
+    \ const=default;\n};\n\n// Minimum absolute difference of two distinct positions\
+    \ in each range.\n// Among optimum pairs returns the lexicographically first sorted\
+    \ index pair.\ninline std::vector<std::optional<RangeMinGapAnswer>> offline_range_min_gap(\n\
     \    std::span<const std::int64_t> a,std::span<const std::pair<int,int>> ranges)\
     \ {\n    if (!std::in_range<int>(a.size())) throw std::length_error(\"range min\
     \ gap length\");\n    const int n=static_cast<int>(a.size());\n    for (const\
@@ -108,7 +110,7 @@ data:
   path: daily/data-structure/OfflineRangeMinGap.hpp
   requiredBy:
   - tests/daily_allocation_and_retro.cpp
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OfflineRangeMinGap.hpp

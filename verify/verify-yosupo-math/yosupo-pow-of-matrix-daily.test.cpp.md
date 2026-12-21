@@ -1,21 +1,21 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/pow_of_matrix
@@ -23,40 +23,41 @@ data:
     - https://judge.yosupo.jp/problem/pow_of_matrix
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/pow_of_matrix\"\n#line 2 \"\
-    daily/linear-algebra/DenseMatrix.hpp\"\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t\
-    \ rows_, cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t\
-    \ n, std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m\
-    \ && n > data_.max_size() / m) throw std::length_error(\"matrix too large\");\n\
-    \        data_.assign(n * m, fill);\n    }\n    std::size_t rows() const { return\
-    \ rows_; }\n    std::size_t cols() const { return cols_; }\n    typename std::vector<T>::reference\
-    \ operator()(std::size_t i, std::size_t j) {\n        assert(i < rows_ && j <\
-    \ cols_);\n        return data_[i * cols_ + j];\n    }\n    typename std::vector<T>::const_reference\
-    \ operator()(std::size_t i, std::size_t j) const {\n        assert(i < rows_ &&\
-    \ j < cols_);\n        return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class\
-    \ T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T>\
-    \ matrix_product(const DenseMatrix<T>& a, const DenseMatrix<T>& b,\n         \
-    \                     T zero = T{}, Add add = {}, Mul mul = {}) {\n    if (a.cols()\
-    \ != b.rows()) throw std::invalid_argument(\"matrix product dimensions\");\n \
-    \   DenseMatrix<T> c(a.rows(), b.cols(), zero);\n    for (std::size_t i = 0; i\
-    \ < a.rows(); ++i)\n        for (std::size_t k = 0; k < a.cols(); ++k)\n     \
-    \       for (std::size_t j = 0; j < b.cols(); ++j)\n                c(i, j) =\
-    \ add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n}\n\ntemplate<class T,\
-    \ class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_power(DenseMatrix<T>\
-    \ a, std::uint64_t k, T zero = T{},\n                            T one = T{1},\
-    \ Add add = {}, Mul mul = {}) {\n    if (a.rows() != a.cols()) throw std::invalid_argument(\"\
-    matrix power needs square matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(),\
-    \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
-    \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
-    \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line\
-    \ 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 4 \"daily/math/ExtendedGcd.hpp\"\n\
-    #include <limits>\n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
-    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
-    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
-    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\
+    \npublic:\n    DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{})\
+    \ : rows_(n), cols_(m) {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"\
+    matrix too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t\
+    \ rows() const { return rows_; }\n    std::size_t cols() const { return cols_;\
+    \ }\n    typename std::vector<T>::reference operator()(std::size_t i, std::size_t\
+    \ j) {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_\
+    \ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
+    \ i, std::size_t j) const {\n        assert(i < rows_ && j < cols_);\n       \
+    \ return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class T, class Add = std::plus<T>,\
+    \ class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_product(const DenseMatrix<T>&\
+    \ a, const DenseMatrix<T>& b,\n                              T zero = T{}, Add\
+    \ add = {}, Mul mul = {}) {\n    if (a.cols() != b.rows()) throw std::invalid_argument(\"\
+    matrix product dimensions\");\n    DenseMatrix<T> c(a.rows(), b.cols(), zero);\n\
+    \    for (std::size_t i = 0; i < a.rows(); ++i)\n        for (std::size_t k =\
+    \ 0; k < a.cols(); ++k)\n            for (std::size_t j = 0; j < b.cols(); ++j)\n\
+    \                c(i, j) = add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n\
+    }\n\ntemplate<class T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\n\
+    DenseMatrix<T> matrix_power(DenseMatrix<T> a, std::uint64_t k, T zero = T{},\n\
+    \                            T one = T{1}, Add add = {}, Mul mul = {}) {\n   \
+    \ if (a.rows() != a.cols()) throw std::invalid_argument(\"matrix power needs square\
+    \ matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(), zero);\n    for (std::size_t\
+    \ i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for (; k; k >>= 1) {\n       \
+    \ if (k & 1) r = matrix_product(r, a, zero, add, mul);\n        if (k > 1) a =\
+    \ matrix_product(a, a, zero, add, mul);\n    }\n    return r;\n}\n\n}  // namespace\
+    \ eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <limits>\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -65,9 +66,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -117,8 +118,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
 layout: document

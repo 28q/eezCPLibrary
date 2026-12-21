@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/Eertree.hpp
     title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/eertree
@@ -16,23 +16,24 @@ data:
     - https://judge.yosupo.jp/problem/eertree
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-eertree.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/eertree\"\n#line 2 \"daily/string/Eertree.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass Eertree\
-    \ {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\nprivate:\n\
-    \    static constexpr int inf=std::numeric_limits<int>::max();\n    using Parts=std::array<int,2>;\n\
-    \    struct Node {\n        int len, suffix, parent, diff=0, series=0, first=-1;\n\
-    \        Parts best{inf,inf};\n    };\n    struct Edge { int to,next; char ch;\
-    \ };\n    std::vector<Node> nodes;\n    std::vector<Edge> edges;\n    std::vector<char>\
-    \ text;\n    std::vector<Parts> dp;\n    int last=even_root;\n\n    int next(int\
-    \ v,char c) const {\n        for (int i=nodes[v].first;i!=-1;i=edges[i].next)\n\
-    \            if (edges[i].ch==c) return edges[i].to;\n        return -1;\n   \
-    \ }\n    int extendable(int v,int i,char c) const {\n        for (;;) {\n    \
-    \        int j=i-1-nodes[v].len;\n            if (j>=0 && text[j]==c) return v;\n\
-    \            v=nodes[v].suffix;\n        }\n    }\n\npublic:\n    explicit Eertree(std::size_t\
-    \ expected=0) {\n        if (expected>std::size_t(inf-2)) throw std::length_error(\"\
-    eertree length\");\n        nodes.reserve(expected+2);\n        edges.reserve(expected);\n\
-    \        text.reserve(expected);\n        dp.reserve(expected+1);\n        nodes.push_back(Node{-1,odd_root,odd_root});\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/Eertree.hpp.html\n\n#include\
+    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass Eertree {\npublic:\n    static constexpr int odd_root=0, even_root=1;\n\
+    \nprivate:\n    static constexpr int inf=std::numeric_limits<int>::max();\n  \
+    \  using Parts=std::array<int,2>;\n    struct Node {\n        int len, suffix,\
+    \ parent, diff=0, series=0, first=-1;\n        Parts best{inf,inf};\n    };\n\
+    \    struct Edge { int to,next; char ch; };\n    std::vector<Node> nodes;\n  \
+    \  std::vector<Edge> edges;\n    std::vector<char> text;\n    std::vector<Parts>\
+    \ dp;\n    int last=even_root;\n\n    int next(int v,char c) const {\n       \
+    \ for (int i=nodes[v].first;i!=-1;i=edges[i].next)\n            if (edges[i].ch==c)\
+    \ return edges[i].to;\n        return -1;\n    }\n    int extendable(int v,int\
+    \ i,char c) const {\n        for (;;) {\n            int j=i-1-nodes[v].len;\n\
+    \            if (j>=0 && text[j]==c) return v;\n            v=nodes[v].suffix;\n\
+    \        }\n    }\n\npublic:\n    explicit Eertree(std::size_t expected=0) {\n\
+    \        if (expected>std::size_t(inf-2)) throw std::length_error(\"eertree length\"\
+    );\n        nodes.reserve(expected+2);\n        edges.reserve(expected);\n   \
+    \     text.reserve(expected);\n        dp.reserve(expected+1);\n        nodes.push_back(Node{-1,odd_root,odd_root});\n\
     \        nodes.push_back(Node{0,odd_root,even_root});\n        dp.push_back(Parts{0,inf});\n\
     \    }\n\n    // Append an English lowercase letter and return the longest suffix\
     \ ID.\n    int append(char c) {\n        if (c<'a' || c>'z') throw std::invalid_argument(\"\
@@ -82,8 +83,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-eertree.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:12:05+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-eertree.test.cpp
 layout: document

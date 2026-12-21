@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/BoundedILP2.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+  bundledCode: "#line 2 \"fast/geometry/RadicalGrid.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html\n\
+    #line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -96,8 +97,8 @@ data:
     );\n        for (auto h : constraints) if (h.a*x+h.b*y > h.c)\n            throw\
     \ std::logic_error(\"BoundedILP2: invalid witness\");\n        return Solution{static_cast<long\
     \ long>(x), static_cast<long long>(y), x*px+y*py};\n    }\n    return std::nullopt;\n\
-    }\n} // namespace eez::fast::ilp2\n#line 5 \"fast/geometry/RadicalGrid.hpp\"\n\
-    #include <cstdint>\n#include <numeric>\n#line 11 \"fast/geometry/RadicalGrid.hpp\"\
+    }\n} // namespace eez::fast::ilp2\n#line 6 \"fast/geometry/RadicalGrid.hpp\"\n\
+    #include <cstdint>\n#include <numeric>\n#line 12 \"fast/geometry/RadicalGrid.hpp\"\
     \n\nnamespace eez::fast {\n\n// Intersections of radical-affine half-planes on\
     \ a finite integer box.\n// All approximate square roots are integer floors with\
     \ proven error bands.\nclass RadicalGrid {\npublic:\n    using Box = ilp2::Box;\n\
@@ -284,7 +285,7 @@ data:
   isVerificationFile: false
   path: tests/radical_grid.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:46:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/radical_grid.cpp

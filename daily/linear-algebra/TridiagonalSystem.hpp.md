@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/TridiagonalSystem.hpp\"\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Exact field. Reuse a factorization for multiple\
-    \ right-hand sides.\ntemplate<class T>\nclass TridiagonalSystem {\n    std::vector<T>\
-    \ lower_,diag_,upper_,second_,invdiag_;\n    std::vector<bool> swapped_;\n   \
-    \ T determinant_;\n    bool singular_=false;\npublic:\n    template<class Inverse>\n\
-    \    TridiagonalSystem(std::vector<T> lower,std::vector<T> diag,std::vector<T>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/TridiagonalSystem.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/TridiagonalSystem.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/TridiagonalSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/TridiagonalSystem.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Exact field. Reuse a factorization\
+    \ for multiple right-hand sides.\ntemplate<class T>\nclass TridiagonalSystem {\n\
+    \    std::vector<T> lower_,diag_,upper_,second_,invdiag_;\n    std::vector<bool>\
+    \ swapped_;\n    T determinant_;\n    bool singular_=false;\npublic:\n    template<class\
+    \ Inverse>\n    TridiagonalSystem(std::vector<T> lower,std::vector<T> diag,std::vector<T>\
     \ upper,\n                      const T& zero,const T& one,Inverse inv)\n    \
     \    :lower_(std::move(lower)),diag_(std::move(diag)),upper_(std::move(upper)),\n\
     \         determinant_(one) {\n        const auto n=diag_.size(),adj=n?n-1:0;\n\
@@ -46,14 +48,16 @@ data:
     \            if(i+1<n)b[i]=b[i]-upper_[i]*b[i+1];\n            if(i+2<n)b[i]=b[i]-second_[i]*b[i+2];\n\
     \            b[i]=b[i]*invdiag_[i];\n        }\n        return b;\n    }\n};\n\
     \n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Exact field.\
-    \ Reuse a factorization for multiple right-hand sides.\ntemplate<class T>\nclass\
-    \ TridiagonalSystem {\n    std::vector<T> lower_,diag_,upper_,second_,invdiag_;\n\
-    \    std::vector<bool> swapped_;\n    T determinant_;\n    bool singular_=false;\n\
-    public:\n    template<class Inverse>\n    TridiagonalSystem(std::vector<T> lower,std::vector<T>\
-    \ diag,std::vector<T> upper,\n                      const T& zero,const T& one,Inverse\
-    \ inv)\n        :lower_(std::move(lower)),diag_(std::move(diag)),upper_(std::move(upper)),\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/TridiagonalSystem.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/TridiagonalSystem.hpp.html\n\
+    #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Exact field. Reuse a factorization\
+    \ for multiple right-hand sides.\ntemplate<class T>\nclass TridiagonalSystem {\n\
+    \    std::vector<T> lower_,diag_,upper_,second_,invdiag_;\n    std::vector<bool>\
+    \ swapped_;\n    T determinant_;\n    bool singular_=false;\npublic:\n    template<class\
+    \ Inverse>\n    TridiagonalSystem(std::vector<T> lower,std::vector<T> diag,std::vector<T>\
+    \ upper,\n                      const T& zero,const T& one,Inverse inv)\n    \
+    \    :lower_(std::move(lower)),diag_(std::move(diag)),upper_(std::move(upper)),\n\
     \         determinant_(one) {\n        const auto n=diag_.size(),adj=n?n-1:0;\n\
     \        if(lower_.size()!=adj||upper_.size()!=adj)\n            throw std::invalid_argument(\"\
     tridiagonal diagonal lengths do not match\");\n        second_.assign(n>=2?n-2:0,zero);\n\
@@ -85,7 +89,7 @@ data:
   path: daily/linear-algebra/TridiagonalSystem.hpp
   requiredBy:
   - tests/daily_exact_structure.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/TridiagonalSystem.hpp

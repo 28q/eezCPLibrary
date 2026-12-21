@@ -6,14 +6,14 @@ data:
     path: daily/linear-algebra/PatersonStockmeyer.hpp
     title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
       \u4FA1"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/math/SegmentedMultiplicativeValues.hpp
     title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
       \u6CD5\u7684\u95A2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SquarefreeCount.hpp
     title: "\u5E73\u65B9\u56E0\u5B50\u3092\u6301\u305F\u306A\u3044\u6574\u6570\u306E\
       \u500B\u6570"
@@ -33,35 +33,27 @@ data:
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-kth-root-integer-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntegerKthRoot.hpp\"\n\n#include <bit>\n#include\
-    \ <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\ninline constexpr\
-    \ std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n    if (!k) throw\
-    \ std::invalid_argument(\"zero root exponent\");\n    if (k == 1 || x <= 1) return\
-    \ x;\n    const unsigned bits = std::bit_width(x);\n    if (k >= bits) return\
-    \ 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t p = 1;\n\
-    \        for (unsigned j = 0; j < k; ++j) {\n            if (p > x / a) return\
-    \ false;\n            p *= a;\n        }\n        return true;\n    };\n    std::uint64_t\
-    \ lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n    while (hi - lo >\
-    \ 1) {\n        const auto m = lo + (hi - lo) / 2;\n        (fits(m) ? lo : hi)\
-    \ = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <bit>\n#include <cstdint>\n#include <stdexcept>\n\
-    \nnamespace eez::daily {\n\ninline constexpr std::uint64_t integer_kth_root(std::uint64_t\
-    \ x, unsigned k) {\n    if (!k) throw std::invalid_argument(\"zero root exponent\"\
-    );\n    if (k == 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerKthRoot.hpp
+  bundledCode: "#line 2 \"daily/math/IntegerKthRoot.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\
+    \n#include <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\ninline constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned\
+    \ k) {\n    if (!k) throw std::invalid_argument(\"zero root exponent\");\n   \
+    \ if (k == 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n\
     \    if (k >= bits) return 1;\n    auto fits = [x, k](std::uint64_t a) {\n   \
     \     std::uint64_t p = 1;\n        for (unsigned j = 0; j < k; ++j) {\n     \
     \       if (p > x / a) return false;\n            p *= a;\n        }\n       \
@@ -69,6 +61,18 @@ data:
     \ - 1) / k + 1);\n    while (hi - lo > 1) {\n        const auto m = lo + (hi -\
     \ lo) / 2;\n        (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  //\
     \ namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerKthRoot.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\n#include\
+    \ <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n\
+    inline constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n\
+    \    if (!k) throw std::invalid_argument(\"zero root exponent\");\n    if (k ==\
+    \ 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n    if\
+    \ (k >= bits) return 1;\n    auto fits = [x, k](std::uint64_t a) {\n        std::uint64_t\
+    \ p = 1;\n        for (unsigned j = 0; j < k; ++j) {\n            if (p > x /\
+    \ a) return false;\n            p *= a;\n        }\n        return true;\n   \
+    \ };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n\
+    \    while (hi - lo > 1) {\n        const auto m = lo + (hi - lo) / 2;\n     \
+    \   (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/IntegerKthRoot.hpp
@@ -82,8 +86,8 @@ data:
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_number_algebra.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp

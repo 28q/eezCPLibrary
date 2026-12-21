@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/tree/CommonIntervalIndex.hpp
     title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/common_interval_decomposition_tree
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/common_interval_decomposition_tree
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/common_interval_decomposition_tree\"\
-    \n#line 2 \"fast/tree/CommonIntervalIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"fast/tree/CommonIntervalIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/CommonIntervalIndex.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Half-open\
     \ position intervals whose values are consecutive in every row.\n// The rows need\
@@ -143,8 +143,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:02:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-common-interval-decomposition-tree.test.cpp
 layout: document

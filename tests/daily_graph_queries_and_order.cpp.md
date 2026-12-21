@@ -8,23 +8,23 @@ data:
   - icon: ':warning:'
     path: daily/graph/KShortestSimplePaths.hpp
     title: "\u77ED\u3044\u9806\u306B K \u672C\u306E\u9802\u70B9\u5358\u7D14\u30D1\u30B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   - icon: ':warning:'
     path: daily/graph/StrongConnectivityAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u5F37\u9023\u7D50\u5316"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'
     path: daily/graph/TopologicalOrderIndex.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u306E\u500B\u6570\u30FB\
       \u9806\u4F4D\u30FB\u9078\u629E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineTreePathPositions.hpp
     title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\u62EC\
       \u53D6\u5F97"
@@ -35,7 +35,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/EdgeFailureConnectivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/EdgeFailureConnectivity.hpp.html\n\
+    #line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -79,7 +80,7 @@ data:
     \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
-    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/EdgeFailureConnectivity.hpp\"\
+    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/EdgeFailureConnectivity.hpp\"\
     \n\nnamespace eez::daily {\n\n// Preprocess a static undirected multigraph for\
     \ connectivity after one edge removal.\nclass EdgeFailureConnectivity {\n    std::vector<int>\
     \ block_, root_, in_, out_, child_;\n    int components_=0;\n\n    void check(int\
@@ -105,8 +106,9 @@ data:
     \        if (root_[u]!=root_[v]) return false;\n        if (c==-1) return true;\n\
     \        const auto within=[&](int x) { return in_[c]<=in_[x] && in_[x]<out_[c];\
     \ };\n        return within(u)==within(v);\n    }\n};\n}  // namespace eez::daily\n\
-    #line 4 \"daily/graph/KShortestSimplePaths.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <queue>\n#include <set>\n#line 13 \"\
+    #line 2 \"daily/graph/KShortestSimplePaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KShortestSimplePaths.hpp.html\n\
+    #line 5 \"daily/graph/KShortestSimplePaths.hpp\"\n#include <cstdint>\n#include\
+    \ <limits>\n#include <optional>\n#include <queue>\n#include <set>\n#line 14 \"\
     daily/graph/KShortestSimplePaths.hpp\"\n\nnamespace eez::daily {\n\nstruct SimplePathEdge\
     \ { int from,to; std::int64_t weight; };\nstruct SimplePath {\n    std::int64_t\
     \ weight;\n    std::vector<int> vertices;\n    std::vector<std::size_t> edges;\n\
@@ -160,25 +162,27 @@ data:
     \     blocked_vertex[base.vertices[i]]=true;\n            prefix+=edges[base.edges[i]].weight;\n\
     \        }\n        for (Id i=0;i<len;++i) blocked_vertex[base.vertices[i]]=false;\n\
     \        if (queue.empty()) break;\n        result.push_back(queue.top()); queue.pop();\n\
-    \    }\n    return result;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\
-    \n\nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
-    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
-    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
-    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
-    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
-    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
-    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
-    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
-    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
-    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
-    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
-    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
-    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
-    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
-    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
-    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
-    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    \    }\n    return result;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/StrongConnectivityAugmentation.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #line 7 \"daily/graph/StronglyConnectedComponents.hpp\"\n\nnamespace eez::daily\
+    \ {\n// Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
+    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
+    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
+    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
+    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
+    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
+    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
+    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
+    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
+    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
+    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
+    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
+    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
+    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
+    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
+    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
+    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -186,7 +190,7 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 9 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
+    }\n} // namespace eez::daily\n#line 10 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
     \n\nnamespace eez::daily {\nnamespace strong_augmentation_detail {\ninline SCCDecomposition\
     \ decomposition(const std::vector<std::vector<int>>& graph) {\n    if (graph.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many SCC augmentation vertices\");\n  \
@@ -219,7 +223,8 @@ data:
     \        add(i<free_sinks.size() ? free_sinks[i] : pair.front().second,\n    \
     \        i<free_sources.size() ? free_sources[i] : pair.front().first);\n    return\
     \ out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/TopologicalOrderIndex.hpp\"\
-    \n#include <bit>\n#line 10 \"daily/graph/TopologicalOrderIndex.hpp\"\n\nnamespace\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalOrderIndex.hpp.html\n\
+    #include <bit>\n#line 11 \"daily/graph/TopologicalOrderIndex.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct TopologicalOrderCount {\n    std::uint64_t value; //\
     \ UINT64_MAX when excess == true.\n    bool excess;\n};\n\nclass TopologicalOrderIndex\
     \ {\n    using Mask=std::uint32_t;\n    using Count=TopologicalOrderCount;\n \
@@ -255,9 +260,11 @@ data:
     \ std::invalid_argument(\"not a topological order\");\n            for (Mask todo=(full_^m)&(bit-1);todo;todo&=todo-1)\
     \ {\n                const int u=std::countr_zero(todo);\n                if (next(m,u))\
     \ rank=add(rank,at(m|(Mask{1}<<u)));\n            }\n            m|=bit;\n   \
-    \     }\n        return rank;\n    }\n};\n}  // namespace eez::daily\n#line 8\
-    \ \"daily/tree/OfflineLCA.hpp\"\n\nnamespace eez::daily {\n\n// Parent -1 denotes\
-    \ a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \     }\n        return rank;\n    }\n};\n}  // namespace eez::daily\n#line 2\
+    \ \"daily/tree/OfflineTreePathPositions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html\n\
+    #line 2 \"daily/tree/OfflineLCA.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n\
+    #line 9 \"daily/tree/OfflineLCA.hpp\"\n\nnamespace eez::daily {\n\n// Parent -1\
+    \ denotes a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
     \ int> parent,\n                                    std::span<const std::pair<int,int>>\
     \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
@@ -282,7 +289,7 @@ data:
     \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
     \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
     \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
-    \ ans;\n}\n}  // namespace eez::daily\n#line 7 \"daily/tree/OfflineTreePathPositions.hpp\"\
+    \ ans;\n}\n}  // namespace eez::daily\n#line 8 \"daily/tree/OfflineTreePathPositions.hpp\"\
     \n\nnamespace eez::daily {\nstruct TreePathPositionQuery { int from,to,k; };\n\
     \n// Returns the vertex k edges after from on the path to to, or -1.\ninline std::vector<int>\
     \ offline_tree_path_positions(\n    std::span<const int> parent,std::span<const\
@@ -489,7 +496,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_queries_and_order.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_queries_and_order.cpp

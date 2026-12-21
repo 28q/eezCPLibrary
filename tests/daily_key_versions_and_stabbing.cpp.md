@@ -16,19 +16,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentRadixMap.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <deque>\n#include <functional>\n#include <limits>\n#include <memory>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Branching snapshots of an unregistered unsigned-key map. Patricia\n\
-    // paths are compressed; internal nodes carry only key metadata.\ntemplate<std::unsigned_integral\
-    \ Key,class T>\nrequires (!std::same_as<Key,bool> && std::numeric_limits<Key>::digits<=64)\n\
-    class PersistentRadixMap {\n    using Id=std::uint32_t;\n    struct Node { Key\
-    \ key,bit; Id first,second,count; };\n    struct Arena {\n        std::deque<Node>\
-    \ nodes;\n        std::deque<T> values;\n        Node get(Id i) const { return\
-    \ nodes[i-1]; }\n        Id size(Id i) const { return i?get(i).count:0; }\n  \
-    \      Id add(Node p) {\n            if (nodes.size()==std::numeric_limits<Id>::max())\
+  bundledCode: "#line 2 \"daily/data-structure/PersistentRadixMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRadixMap.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <deque>\n#include <functional>\n#include <limits>\n\
+    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\n// Branching snapshots of an unregistered unsigned-key\
+    \ map. Patricia\n// paths are compressed; internal nodes carry only key metadata.\n\
+    template<std::unsigned_integral Key,class T>\nrequires (!std::same_as<Key,bool>\
+    \ && std::numeric_limits<Key>::digits<=64)\nclass PersistentRadixMap {\n    using\
+    \ Id=std::uint32_t;\n    struct Node { Key key,bit; Id first,second,count; };\n\
+    \    struct Arena {\n        std::deque<Node> nodes;\n        std::deque<T> values;\n\
+    \        Node get(Id i) const { return nodes[i-1]; }\n        Id size(Id i) const\
+    \ { return i?get(i).count:0; }\n        Id add(Node p) {\n            if (nodes.size()==std::numeric_limits<Id>::max())\
     \ throw std::length_error(\"radix map nodes\");\n            nodes.push_back(p);\n\
     \            return static_cast<Id>(nodes.size());\n        }\n        Id leaf(Key\
     \ key,const T& value) {\n            if (values.size()==std::numeric_limits<Id>::max())\
@@ -98,19 +97,19 @@ data:
     \ for the entire traversal, even if the\n        // callback updates an external\
     \ handle to the old versions.\n        const auto a=arena_,b=other.arena_;\n \
     \       diff(*a,root_,*b,other.root_,emit,eq);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 8 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\
-    \n#include <numeric>\n#line 12 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\
-    \n#include <vector>\n\nnamespace eez::daily {\n\n// Persistent sweep of active\
-    \ intervals, ordered by priority, then input id.\ntemplate<class Coord,class Priority,class\
-    \ PosLess=std::less<Coord>,class PriLess=std::less<Priority>>\nclass StaticIntervalStabbingIndex\
-    \ {\npublic:\n    struct Interval { Coord l,r; Priority priority; };\nprivate:\n\
-    \    using Id=std::uint32_t;\n    struct Node { Id left=0,right=0,count=0; };\n\
-    \    [[no_unique_address]] PosLess pos_less_;\n    [[no_unique_address]] PriLess\
-    \ pri_less_;\n    std::vector<Interval> input_;\n    std::vector<Id> order_,rank_;\n\
-    \    std::vector<Coord> times_;\n    std::vector<Id> versions_;\n    std::vector<Node>\
-    \ nodes_{Node{}};\n    Id save(Node n) {\n        if (nodes_.size()==std::numeric_limits<Id>::max())\
-    \ throw std::length_error(\"stabbing tree nodes\");\n        const auto id=static_cast<Id>(nodes_.size());\n\
+    #line 2 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticIntervalStabbingIndex.hpp.html\n\
+    #line 8 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\n#include <numeric>\n\
+    #line 12 \"daily/data-structure/StaticIntervalStabbingIndex.hpp\"\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Persistent sweep of active intervals, ordered by\
+    \ priority, then input id.\ntemplate<class Coord,class Priority,class PosLess=std::less<Coord>,class\
+    \ PriLess=std::less<Priority>>\nclass StaticIntervalStabbingIndex {\npublic:\n\
+    \    struct Interval { Coord l,r; Priority priority; };\nprivate:\n    using Id=std::uint32_t;\n\
+    \    struct Node { Id left=0,right=0,count=0; };\n    [[no_unique_address]] PosLess\
+    \ pos_less_;\n    [[no_unique_address]] PriLess pri_less_;\n    std::vector<Interval>\
+    \ input_;\n    std::vector<Id> order_,rank_;\n    std::vector<Coord> times_;\n\
+    \    std::vector<Id> versions_;\n    std::vector<Node> nodes_{Node{}};\n    Id\
+    \ save(Node n) {\n        if (nodes_.size()==std::numeric_limits<Id>::max()) throw\
+    \ std::length_error(\"stabbing tree nodes\");\n        const auto id=static_cast<Id>(nodes_.size());\n\
     \        nodes_.push_back(n);\n        return id;\n    }\n    Id put(Id p,Id l,Id\
     \ r,Id k,bool on) {\n        if (r-l==1) return on?save({0,0,1}):0;\n        auto\
     \ n=nodes_[p];\n        const auto m=l+(r-l)/2;\n        if (k<m) n.left=put(n.left,l,m,k,on);\n\
@@ -317,7 +316,7 @@ data:
   isVerificationFile: false
   path: tests/daily_key_versions_and_stabbing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_key_versions_and_stabbing.cpp

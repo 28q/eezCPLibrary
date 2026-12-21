@@ -10,11 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ReleasedCompletionJob\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/ReleasedWeightedCompletion.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ReleasedWeightedCompletion.hpp
+  bundledCode: "#line 2 \"daily/optimization/ReleasedWeightedCompletion.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/optimization/ReleasedWeightedCompletion.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ReleasedCompletionJob\
     \ { std::uint64_t release,duration,weight; };\nstruct ReleasedCompletionResult\
     \ {\n    std::uint64_t cost;\n    std::vector<std::size_t> order;\n    std::vector<std::uint64_t>\
     \ completion;\n};\n\ninline ReleasedCompletionResult released_weighted_completion(\n\
@@ -44,27 +47,28 @@ data:
     \ for(;i;i=pool[i].prev){\n        const auto p=pool[i];\n        result.order.push_back(p.last);result.completion[p.last]=p.finish;\n\
     \    }\n    std::reverse(result.order.begin(),result.order.end());\n    return\
     \ result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ReleasedCompletionJob { std::uint64_t release,duration,weight; };\n\
-    struct ReleasedCompletionResult {\n    std::uint64_t cost;\n    std::vector<std::size_t>\
-    \ order;\n    std::vector<std::uint64_t> completion;\n};\n\ninline ReleasedCompletionResult\
-    \ released_weighted_completion(\n    std::span<const ReleasedCompletionJob> jobs)\
-    \ {\n    using U=std::uint64_t;\n    constexpr U max=std::numeric_limits<U>::max();\n\
-    \    const auto n=jobs.size();\n    if (n>14) throw std::length_error(\"released\
-    \ weighted completion job count\");\n    U duration=0,release=0;\n    for(auto\
-    \ j:jobs){\n        release=std::max(release,j.release);\n        if(j.duration>max-duration)throw\
-    \ std::overflow_error(\"released weighted completion horizon\");\n        duration+=j.duration;\n\
-    \    }\n    if(duration>max-release)throw std::overflow_error(\"released weighted\
-    \ completion horizon\");\n    struct State{U finish,cost;std::size_t prev,last;};\n\
-    \    std::vector<State> pool{{0,0,0,0}};\n    const auto size=std::size_t{1}<<n;\n\
-    \    std::vector<std::vector<std::size_t>> frontier(size);\n    frontier[0].push_back(0);\n\
-    \    std::vector<State> candidates;\n    for(std::size_t s=1;s<size;++s){\n  \
-    \      candidates.clear();\n        for(auto bits=s;bits;bits&=bits-1){\n    \
-    \        const std::size_t i=std::countr_zero(bits);\n            const auto j=jobs[i];\n\
-    \            for(auto parent:frontier[s^(std::size_t{1}<<i)]){\n             \
-    \   auto p=pool[parent];\n                const auto finish=std::max(p.finish,j.release)+j.duration;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/ReleasedWeightedCompletion.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/ReleasedWeightedCompletion.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct ReleasedCompletionJob\
+    \ { std::uint64_t release,duration,weight; };\nstruct ReleasedCompletionResult\
+    \ {\n    std::uint64_t cost;\n    std::vector<std::size_t> order;\n    std::vector<std::uint64_t>\
+    \ completion;\n};\n\ninline ReleasedCompletionResult released_weighted_completion(\n\
+    \    std::span<const ReleasedCompletionJob> jobs) {\n    using U=std::uint64_t;\n\
+    \    constexpr U max=std::numeric_limits<U>::max();\n    const auto n=jobs.size();\n\
+    \    if (n>14) throw std::length_error(\"released weighted completion job count\"\
+    );\n    U duration=0,release=0;\n    for(auto j:jobs){\n        release=std::max(release,j.release);\n\
+    \        if(j.duration>max-duration)throw std::overflow_error(\"released weighted\
+    \ completion horizon\");\n        duration+=j.duration;\n    }\n    if(duration>max-release)throw\
+    \ std::overflow_error(\"released weighted completion horizon\");\n    struct State{U\
+    \ finish,cost;std::size_t prev,last;};\n    std::vector<State> pool{{0,0,0,0}};\n\
+    \    const auto size=std::size_t{1}<<n;\n    std::vector<std::vector<std::size_t>>\
+    \ frontier(size);\n    frontier[0].push_back(0);\n    std::vector<State> candidates;\n\
+    \    for(std::size_t s=1;s<size;++s){\n        candidates.clear();\n        for(auto\
+    \ bits=s;bits;bits&=bits-1){\n            const std::size_t i=std::countr_zero(bits);\n\
+    \            const auto j=jobs[i];\n            for(auto parent:frontier[s^(std::size_t{1}<<i)]){\n\
+    \                auto p=pool[parent];\n                const auto finish=std::max(p.finish,j.release)+j.duration;\n\
     \                if(finish && j.weight>(max-p.cost)/finish)continue;\n       \
     \         candidates.push_back({finish,p.cost+finish*j.weight,parent,i});\n  \
     \          }\n        }\n        std::sort(candidates.begin(),candidates.end(),[](const\
@@ -82,7 +86,7 @@ data:
   path: daily/optimization/ReleasedWeightedCompletion.hpp
   requiredBy:
   - tests/daily_cluster_and_ranked_assignment.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/ReleasedWeightedCompletion.hpp

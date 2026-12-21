@@ -16,23 +16,25 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/convolution/ResidueProduct.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Convolution\
-    \ on the multiplicative monoid of Z / p^k Z (including zero).\n// Coefficients\
-    \ need a commutative semiring, F(0), and an ordinary linear\n// convolution callback.\
-    \ No division or subtraction is used here.\nclass ResidueProduct {\n    using\
-    \ I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n    template<class\
-    \ F> using Level = std::vector<Row<F>>;\n    template<class F> using Triangle\
-    \ = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_ = 1;\n    // Coordinates\
-    \ at valuation t: (sign, exponent in a cyclic subgroup).\n    std::vector<Level<int>>\
-    \ ids_;\n\n    static int power(I x, int e, int m) {\n        I a = 1;\n     \
-    \   for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n        return int(a);\n\
-    \    }\n    int generator() const {\n        if (p_ == 2) return 5;\n        int\
-    \ t = p_-1;\n        std::vector<int> primes;\n        for (int d = 2; I(d)*d\
-    \ <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n            do t\
-    \ /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/convolution/ResidueProduct.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/ResidueProduct.hpp
+  bundledCode: "#line 2 \"fast/convolution/ResidueProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/ResidueProduct.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Convolution on the multiplicative monoid of Z / p^k Z (including zero).\n\
+    // Coefficients need a commutative semiring, F(0), and an ordinary linear\n//\
+    \ convolution callback. No division or subtraction is used here.\nclass ResidueProduct\
+    \ {\n    using I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n\
+    \    template<class F> using Level = std::vector<Row<F>>;\n    template<class\
+    \ F> using Triangle = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_\
+    \ = 1;\n    // Coordinates at valuation t: (sign, exponent in a cyclic subgroup).\n\
+    \    std::vector<Level<int>> ids_;\n\n    static int power(I x, int e, int m)\
+    \ {\n        I a = 1;\n        for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n\
+    \        return int(a);\n    }\n    int generator() const {\n        if (p_ ==\
+    \ 2) return 5;\n        int t = p_-1;\n        std::vector<int> primes;\n    \
+    \    for (int d = 2; I(d)*d <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n\
+    \            do t /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
     \        for (int g = 2; ; ++g) {\n            bool ok = true;\n            for\
     \ (int d : primes) if (power(g,(p_-1)/d,p_) == 1) {\n                ok = false;\n\
     \                break;\n            }\n            if (ok) return k_ > 1 && power(g,p_-1,p_*p_)\
@@ -106,28 +108,29 @@ data:
     \ weights[ij mod n].\n    template<class F, class Conv>\n    Row<F> transpose(const\
     \ Row<F>& fixed, const Row<F>& weights, Conv conv) const {\n        return run(fixed,weights,conv,true);\n\
     \    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// Convolution on the multiplicative monoid of Z / p^k\
-    \ Z (including zero).\n// Coefficients need a commutative semiring, F(0), and\
-    \ an ordinary linear\n// convolution callback. No division or subtraction is used\
-    \ here.\nclass ResidueProduct {\n    using I = std::int64_t;\n    template<class\
-    \ F> using Row = std::vector<F>;\n    template<class F> using Level = std::vector<Row<F>>;\n\
-    \    template<class F> using Triangle = std::vector<std::vector<Level<F>>>;\n\n\
-    \    int p_, k_, n_ = 1;\n    // Coordinates at valuation t: (sign, exponent in\
-    \ a cyclic subgroup).\n    std::vector<Level<int>> ids_;\n\n    static int power(I\
-    \ x, int e, int m) {\n        I a = 1;\n        for (; e; e /= 2, x = x*x%m) if\
-    \ (e&1) a = a*x%m;\n        return int(a);\n    }\n    int generator() const {\n\
-    \        if (p_ == 2) return 5;\n        int t = p_-1;\n        std::vector<int>\
-    \ primes;\n        for (int d = 2; I(d)*d <= t; ++d) if (!(t%d)) {\n         \
-    \   primes.push_back(d);\n            do t /= d; while (!(t%d));\n        }\n\
-    \        if (t > 1) primes.push_back(t);\n        for (int g = 2; ; ++g) {\n \
-    \           bool ok = true;\n            for (int d : primes) if (power(g,(p_-1)/d,p_)\
-    \ == 1) {\n                ok = false;\n                break;\n            }\n\
-    \            if (ok) return k_ > 1 && power(g,p_-1,p_*p_) == 1 ? g+p_ : g;\n \
-    \       }\n    }\n\n    template<class F>\n    Level<F> collect(const Row<F>&\
-    \ a, int t) const {\n        Level<F> y;\n        for (const auto& group : ids_[t])\
-    \ {\n            auto& b = y.emplace_back();\n            b.reserve(group.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/ResidueProduct.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/convolution/ResidueProduct.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Convolution on the multiplicative monoid of Z / p^k Z (including zero).\n\
+    // Coefficients need a commutative semiring, F(0), and an ordinary linear\n//\
+    \ convolution callback. No division or subtraction is used here.\nclass ResidueProduct\
+    \ {\n    using I = std::int64_t;\n    template<class F> using Row = std::vector<F>;\n\
+    \    template<class F> using Level = std::vector<Row<F>>;\n    template<class\
+    \ F> using Triangle = std::vector<std::vector<Level<F>>>;\n\n    int p_, k_, n_\
+    \ = 1;\n    // Coordinates at valuation t: (sign, exponent in a cyclic subgroup).\n\
+    \    std::vector<Level<int>> ids_;\n\n    static int power(I x, int e, int m)\
+    \ {\n        I a = 1;\n        for (; e; e /= 2, x = x*x%m) if (e&1) a = a*x%m;\n\
+    \        return int(a);\n    }\n    int generator() const {\n        if (p_ ==\
+    \ 2) return 5;\n        int t = p_-1;\n        std::vector<int> primes;\n    \
+    \    for (int d = 2; I(d)*d <= t; ++d) if (!(t%d)) {\n            primes.push_back(d);\n\
+    \            do t /= d; while (!(t%d));\n        }\n        if (t > 1) primes.push_back(t);\n\
+    \        for (int g = 2; ; ++g) {\n            bool ok = true;\n            for\
+    \ (int d : primes) if (power(g,(p_-1)/d,p_) == 1) {\n                ok = false;\n\
+    \                break;\n            }\n            if (ok) return k_ > 1 && power(g,p_-1,p_*p_)\
+    \ == 1 ? g+p_ : g;\n        }\n    }\n\n    template<class F>\n    Level<F> collect(const\
+    \ Row<F>& a, int t) const {\n        Level<F> y;\n        for (const auto& group\
+    \ : ids_[t]) {\n            auto& b = y.emplace_back();\n            b.reserve(group.size());\n\
     \            for (int i : group) b.push_back(a[i]);\n        }\n        return\
     \ y;\n    }\n    template<class F>\n    Level<F> zeros(int t) const {\n      \
     \  return Level<F>(ids_[t].size(),Row<F>(ids_[t][0].size(),F(0)));\n    }\n\n\
@@ -200,7 +203,7 @@ data:
   path: fast/convolution/ResidueProduct.hpp
   requiredBy:
   - tests/residue_product.cpp
-  timestamp: '2026-12-16 03:50:10+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/yosupo-mul-mod2n-convolution.test.cpp

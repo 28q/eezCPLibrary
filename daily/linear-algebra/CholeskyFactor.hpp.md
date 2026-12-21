@@ -10,27 +10,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/CholeskyFactor.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass CholeskyFactor {\n    using\
-    \ R=long double;\n    std::vector<std::vector<R>> l_;\n\npublic:\n    // Symmetric\
-    \ positive definite finite matrix. Pivot tolerance is after max-entry scaling.\n\
-    \    explicit CholeskyFactor(const std::vector<std::vector<R>>& a,R pivot_tolerance=0)\
-    \ : l_(a.size()) {\n        if(!(pivot_tolerance>=0 && pivot_tolerance<1)) throw\
-    \ std::invalid_argument(\"invalid Cholesky tolerance\");\n        const auto n=a.size();\n\
-    \        if(!n) return;\n        R scale=0;\n        for(const auto& row:a) {\n\
-    \            if(row.size()!=n) throw std::invalid_argument(\"Cholesky matrix must\
-    \ be square\");\n            for(auto x:row) {\n                if(!std::isfinite(x))\
-    \ throw std::invalid_argument(\"nonfinite Cholesky matrix\");\n              \
-    \  scale=std::max(scale,std::abs(x));\n            }\n        }\n        if(!scale)\
-    \ throw std::domain_error(\"Cholesky matrix must be positive definite\");\n  \
-    \      for(std::size_t i=0;i<n;++i) {\n            l_[i].resize(i+1);\n      \
-    \      for(std::size_t j=0;j<=i;++j) {\n                if(a[i][j]!=a[j][i]) throw\
-    \ std::invalid_argument(\"Cholesky matrix must be symmetric\");\n            \
-    \    auto v=a[i][j]/scale;\n                for(std::size_t k=0;k<j;++k) v=std::fma(-l_[i][k],l_[j][k],v);\n\
-    \                if(i==j && !(v>pivot_tolerance)) throw std::domain_error(\"nonpositive\
-    \ Cholesky pivot\");\n                l_[i][j]=i==j?std::sqrt(v):v/l_[j][j];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/CholeskyFactor.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/CholeskyFactor.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/CholeskyFactor.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/CholeskyFactor.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CholeskyFactor\
+    \ {\n    using R=long double;\n    std::vector<std::vector<R>> l_;\n\npublic:\n\
+    \    // Symmetric positive definite finite matrix. Pivot tolerance is after max-entry\
+    \ scaling.\n    explicit CholeskyFactor(const std::vector<std::vector<R>>& a,R\
+    \ pivot_tolerance=0) : l_(a.size()) {\n        if(!(pivot_tolerance>=0 && pivot_tolerance<1))\
+    \ throw std::invalid_argument(\"invalid Cholesky tolerance\");\n        const\
+    \ auto n=a.size();\n        if(!n) return;\n        R scale=0;\n        for(const\
+    \ auto& row:a) {\n            if(row.size()!=n) throw std::invalid_argument(\"\
+    Cholesky matrix must be square\");\n            for(auto x:row) {\n          \
+    \      if(!std::isfinite(x)) throw std::invalid_argument(\"nonfinite Cholesky\
+    \ matrix\");\n                scale=std::max(scale,std::abs(x));\n           \
+    \ }\n        }\n        if(!scale) throw std::domain_error(\"Cholesky matrix must\
+    \ be positive definite\");\n        for(std::size_t i=0;i<n;++i) {\n         \
+    \   l_[i].resize(i+1);\n            for(std::size_t j=0;j<=i;++j) {\n        \
+    \        if(a[i][j]!=a[j][i]) throw std::invalid_argument(\"Cholesky matrix must\
+    \ be symmetric\");\n                auto v=a[i][j]/scale;\n                for(std::size_t\
+    \ k=0;k<j;++k) v=std::fma(-l_[i][k],l_[j][k],v);\n                if(i==j && !(v>pivot_tolerance))\
+    \ throw std::domain_error(\"nonpositive Cholesky pivot\");\n                l_[i][j]=i==j?std::sqrt(v):v/l_[j][j];\n\
     \                if(!std::isfinite(l_[i][j])) throw std::overflow_error(\"Cholesky\
     \ factor overflows\");\n            }\n        }\n        const auto factor=std::sqrt(scale);\n\
     \        for(auto& row:l_) for(auto& v:row) v*=factor;\n        for(std::size_t\
@@ -64,15 +66,17 @@ data:
     \                x[i]=std::fma(-s,lower[i][k],c*x[i]);\n                if(!std::isfinite(lower[i][k])\
     \ || !std::isfinite(x[i])) return false;\n            }\n        }\n        l_.swap(lower);\n\
     \        return true;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass CholeskyFactor {\n    using R=long double;\n    std::vector<std::vector<R>>\
-    \ l_;\n\npublic:\n    // Symmetric positive definite finite matrix. Pivot tolerance\
-    \ is after max-entry scaling.\n    explicit CholeskyFactor(const std::vector<std::vector<R>>&\
-    \ a,R pivot_tolerance=0) : l_(a.size()) {\n        if(!(pivot_tolerance>=0 &&\
-    \ pivot_tolerance<1)) throw std::invalid_argument(\"invalid Cholesky tolerance\"\
-    );\n        const auto n=a.size();\n        if(!n) return;\n        R scale=0;\n\
-    \        for(const auto& row:a) {\n            if(row.size()!=n) throw std::invalid_argument(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/CholeskyFactor.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/CholeskyFactor.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CholeskyFactor\
+    \ {\n    using R=long double;\n    std::vector<std::vector<R>> l_;\n\npublic:\n\
+    \    // Symmetric positive definite finite matrix. Pivot tolerance is after max-entry\
+    \ scaling.\n    explicit CholeskyFactor(const std::vector<std::vector<R>>& a,R\
+    \ pivot_tolerance=0) : l_(a.size()) {\n        if(!(pivot_tolerance>=0 && pivot_tolerance<1))\
+    \ throw std::invalid_argument(\"invalid Cholesky tolerance\");\n        const\
+    \ auto n=a.size();\n        if(!n) return;\n        R scale=0;\n        for(const\
+    \ auto& row:a) {\n            if(row.size()!=n) throw std::invalid_argument(\"\
     Cholesky matrix must be square\");\n            for(auto x:row) {\n          \
     \      if(!std::isfinite(x)) throw std::invalid_argument(\"nonfinite Cholesky\
     \ matrix\");\n                scale=std::max(scale,std::abs(x));\n           \
@@ -121,7 +125,7 @@ data:
   path: daily/linear-algebra/CholeskyFactor.hpp
   requiredBy:
   - tests/daily_poset_codes_and_cholesky.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/CholeskyFactor.hpp

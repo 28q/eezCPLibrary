@@ -11,20 +11,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/PersistentRadixMap.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <deque>\n#include <functional>\n#include <limits>\n#include <memory>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Branching snapshots of an unregistered unsigned-key map. Patricia\n\
-    // paths are compressed; internal nodes carry only key metadata.\ntemplate<std::unsigned_integral\
-    \ Key,class T>\nrequires (!std::same_as<Key,bool> && std::numeric_limits<Key>::digits<=64)\n\
-    class PersistentRadixMap {\n    using Id=std::uint32_t;\n    struct Node { Key\
-    \ key,bit; Id first,second,count; };\n    struct Arena {\n        std::deque<Node>\
-    \ nodes;\n        std::deque<T> values;\n        Node get(Id i) const { return\
-    \ nodes[i-1]; }\n        Id size(Id i) const { return i?get(i).count:0; }\n  \
-    \      Id add(Node p) {\n            if (nodes.size()==std::numeric_limits<Id>::max())\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRadixMap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRadixMap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentRadixMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRadixMap.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <deque>\n#include <functional>\n#include <limits>\n\
+    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\n// Branching snapshots of an unregistered unsigned-key\
+    \ map. Patricia\n// paths are compressed; internal nodes carry only key metadata.\n\
+    template<std::unsigned_integral Key,class T>\nrequires (!std::same_as<Key,bool>\
+    \ && std::numeric_limits<Key>::digits<=64)\nclass PersistentRadixMap {\n    using\
+    \ Id=std::uint32_t;\n    struct Node { Key key,bit; Id first,second,count; };\n\
+    \    struct Arena {\n        std::deque<Node> nodes;\n        std::deque<T> values;\n\
+    \        Node get(Id i) const { return nodes[i-1]; }\n        Id size(Id i) const\
+    \ { return i?get(i).count:0; }\n        Id add(Node p) {\n            if (nodes.size()==std::numeric_limits<Id>::max())\
     \ throw std::length_error(\"radix map nodes\");\n            nodes.push_back(p);\n\
     \            return static_cast<Id>(nodes.size());\n        }\n        Id leaf(Key\
     \ key,const T& value) {\n            if (values.size()==std::numeric_limits<Id>::max())\
@@ -94,11 +94,12 @@ data:
     \ for the entire traversal, even if the\n        // callback updates an external\
     \ handle to the old versions.\n        const auto a=arena_,b=other.arena_;\n \
     \       diff(*a,root_,*b,other.root_,emit,eq);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <deque>\n#include <functional>\n#include <limits>\n#include\
-    \ <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\n\
-    namespace eez::daily {\n\n// Branching snapshots of an unregistered unsigned-key\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRadixMap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRadixMap.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <deque>\n#include <functional>\n#include <limits>\n\
+    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    \nnamespace eez::daily {\n\n// Branching snapshots of an unregistered unsigned-key\
     \ map. Patricia\n// paths are compressed; internal nodes carry only key metadata.\n\
     template<std::unsigned_integral Key,class T>\nrequires (!std::same_as<Key,bool>\
     \ && std::numeric_limits<Key>::digits<=64)\nclass PersistentRadixMap {\n    using\
@@ -180,7 +181,7 @@ data:
   path: daily/data-structure/PersistentRadixMap.hpp
   requiredBy:
   - tests/daily_key_versions_and_stabbing.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/PersistentRadixMap.hpp
@@ -212,4 +213,4 @@ title: "\u4EFB\u610F\u306E\u6574\u6570\u30AD\u30FC\u3092\u6301\u3064\u6C38\u7D9A
 キーのビット幅を $W$ とする。検索・順位・更新は $O(W)$、
 各更新の追加ノードは $O(W)$、新しい値は高々一つ。版のハンドルのコピーとサイズ取得は $O(1)$。
 圧縮した二分トライで版の差分をたどり、共有ノードを飛ばす。
-キー数が各 $N,M$ の二版の差分列挙は最悪 $O(1+N+M)$。同じアリーナで根も同じ版同士なら定数時間で終わる。コールバックの費用は別。値のコピーと比較は定数時間とする。
+キー数が各 $N,M$ の二版の差分列挙は最悪 $O(N+M)$。同じアリーナで根も同じ版同士なら定数時間で終わる。コールバックの費用は別。値のコピーと比較は定数時間とする。

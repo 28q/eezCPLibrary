@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   _extendedRequiredBy:
@@ -9,19 +9,22 @@ data:
     path: tests/daily_graph_queries_and_order.cpp
     title: tests/daily_graph_queries_and_order.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/OfflineLCA.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Parent -1 denotes a root. Answers are\
-    \ in input query order.\ninline std::vector<int> offline_lca(std::span<const int>\
-    \ parent,\n                                    std::span<const std::pair<int,int>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineTreePathPositions.hpp
+  bundledCode: "#line 2 \"daily/tree/OfflineTreePathPositions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html\n\
+    #line 2 \"daily/tree/OfflineLCA.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1\
+    \ denotes a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \ int> parent,\n                                    std::span<const std::pair<int,int>>\
     \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
@@ -45,7 +48,7 @@ data:
     \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
     \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
     \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
-    \ ans;\n}\n}  // namespace eez::daily\n#line 7 \"daily/tree/OfflineTreePathPositions.hpp\"\
+    \ ans;\n}\n}  // namespace eez::daily\n#line 8 \"daily/tree/OfflineTreePathPositions.hpp\"\
     \n\nnamespace eez::daily {\nstruct TreePathPositionQuery { int from,to,k; };\n\
     \n// Returns the vertex k edges after from on the path to to, or -1.\ninline std::vector<int>\
     \ offline_tree_path_positions(\n    std::span<const int> parent,std::span<const\
@@ -69,10 +72,12 @@ data:
     \            if (i==children[u].size()) { stack.pop_back(); path.pop_back(); }\n\
     \            else enter(children[u][i++]);\n        }\n    }\n    return ans;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"OfflineLCA.hpp\"\n#include <cstddef>\n#include <span>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreePathPositionQuery\
-    \ { int from,to,k; };\n\n// Returns the vertex k edges after from on the path\
-    \ to to, or -1.\ninline std::vector<int> offline_tree_path_positions(\n    std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/OfflineTreePathPositions.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html\n\
+    #include \"OfflineLCA.hpp\"\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct TreePathPositionQuery { int\
+    \ from,to,k; };\n\n// Returns the vertex k edges after from on the path to to,\
+    \ or -1.\ninline std::vector<int> offline_tree_path_positions(\n    std::span<const\
     \ int> parent,std::span<const TreePathPositionQuery> queries) {\n    using Id=std::size_t;\n\
     \    std::vector<std::pair<int,int>> pairs;\n    pairs.reserve(queries.size());\n\
     \    for (auto [a,b,k]:queries) { (void)k; pairs.emplace_back(a,b); }\n    const\
@@ -99,8 +104,8 @@ data:
   path: daily/tree/OfflineTreePathPositions.hpp
   requiredBy:
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
 documentation_of: daily/tree/OfflineTreePathPositions.hpp

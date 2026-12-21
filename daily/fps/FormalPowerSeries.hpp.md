@@ -3,10 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/fps_analytic998.cpp
+    title: benchmarks/fps_analytic998.cpp
+  - icon: ':warning:'
     path: daily/fps/BivariateRational.hpp
     title: "2 \u5909\u6570\u6709\u7406\u6BCD\u95A2\u6570\u306E\u5DE8\u5927\u306A\u884C\
       \u756A\u53F7\u306E\u4FC2\u6570\u62BD\u51FA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/BivariateSeriesInverse.hpp
     title: "2 \u5909\u6570\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143"
   - icon: ':warning:'
@@ -124,7 +127,7 @@ data:
     path: daily/fps/TridiagonalWalk.hpp
     title: "\u6570\u76F4\u7DDA\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u6B69\u9053\u30FB\
       \u521D\u5230\u9054\u30FB\u521D\u5E30\u9084\u306E\u6BCD\u95A2\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PartialBellPolynomials.hpp
     title: "\u30D6\u30ED\u30C3\u30AF\u306E\u5927\u304D\u3055\u306B\u91CD\u307F\u304C\
       \u3042\u308B\u96C6\u5408\u5206\u5272"
@@ -180,50 +183,53 @@ data:
     path: tests/daily_rational_queries.cpp
     title: tests/daily_rational_queries.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
     title: verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/FormalPowerSeries.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Convolution accepts two spans and returns their ordinary product.\n\
-    template<class F,class Convolution>\nclass FormalPowerSeries {\npublic:\n    using\
-    \ Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n    static std::size_t\
-    \ grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m); }\n\n    static\
-    \ F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"zero FPS denominator\"\
-    );\n        const F inv=[&] {\n            if constexpr(requires { a.inv(); })\
-    \ return a.inv();\n            else return F{1}/a;\n        }();\n        if(!(a*inv==F{1}))\
-    \ throw std::domain_error(\"FPS denominator is not a unit\");\n        return\
-    \ inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t k) {\n        F r{1};\n\
-    \        while(k) {\n            if(k&1) r=r*a;\n            k>>=1;\n        \
-    \    if(k) a=a*a;\n        }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
-    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
-    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
-    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
-    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
-    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
-    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
-    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/FormalPowerSeries.hpp
+  bundledCode: "#line 2 \"daily/fps/FormalPowerSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Convolution accepts two spans and returns their\
+    \ ordinary product.\ntemplate<class F,class Convolution>\nclass FormalPowerSeries\
+    \ {\npublic:\n    using Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n\
+    \    static std::size_t grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m);\
+    \ }\n\n    static F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"\
+    zero FPS denominator\");\n        const F inv=[&] {\n            if constexpr(requires\
+    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
+    \        if(!(a*inv==F{1})) throw std::domain_error(\"FPS denominator is not a\
+    \ unit\");\n        return inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t\
+    \ k) {\n        F r{1};\n        while(k) {\n            if(k&1) r=r*a;\n    \
+    \        k>>=1;\n            if(k) a=a*a;\n        }\n        return r;\n    }\n\
+    \n    static Poly integer_inverses(std::size_t n) {\n        Poly r(n,F{1});\n\
+    \        if(n<=1) return r;\n        for(std::size_t i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n\
+    \        auto inv=inv_unit(r.back());\n        for(auto i=n-1;i>0;--i) {\n   \
+    \         r[i]=r[i-1]*inv;\n            inv=inv*static_cast<F>(i);\n        }\n\
+    \        return r;\n    }\n\n    Poly log_with(std::span<const F> a,std::span<const\
+    \ F> divisions,std::size_t n) {\n        Poly result(n,F{0});\n        if(n<=1)\
+    \ return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n    \
+    \    for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
@@ -285,27 +291,29 @@ data:
     \ i=0;i<m;++i) t[i]=(t[i]+(i<g.size()?g[i]:F{0}))*half;\n            g=std::move(t);\n\
     \        }\n        std::copy(g.begin(),g.end(),result.begin()+v/2);\n       \
     \ return result;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Convolution accepts two spans\
-    \ and returns their ordinary product.\ntemplate<class F,class Convolution>\nclass\
-    \ FormalPowerSeries {\npublic:\n    using Poly=std::vector<F>;\nprivate:\n   \
-    \ Convolution conv_;\n    static std::size_t grow(std::size_t m,std::size_t n)\
-    \ { return m+std::min(m,n-m); }\n\n    static F inv_unit(F a) {\n        if(a==F{0})\
-    \ throw std::domain_error(\"zero FPS denominator\");\n        const F inv=[&]\
-    \ {\n            if constexpr(requires { a.inv(); }) return a.inv();\n       \
-    \     else return F{1}/a;\n        }();\n        if(!(a*inv==F{1})) throw std::domain_error(\"\
-    FPS denominator is not a unit\");\n        return inv;\n    }\n\n    static F\
-    \ scalar_power(F a,std::uint64_t k) {\n        F r{1};\n        while(k) {\n \
-    \           if(k&1) r=r*a;\n            k>>=1;\n            if(k) a=a*a;\n   \
-    \     }\n        return r;\n    }\n\n    static Poly integer_inverses(std::size_t\
-    \ n) {\n        Poly r(n,F{1});\n        if(n<=1) return r;\n        for(std::size_t\
-    \ i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n        auto inv=inv_unit(r.back());\n\
-    \        for(auto i=n-1;i>0;--i) {\n            r[i]=r[i-1]*inv;\n           \
-    \ inv=inv*static_cast<F>(i);\n        }\n        return r;\n    }\n\n    Poly\
-    \ log_with(std::span<const F> a,std::span<const F> divisions,std::size_t n) {\n\
-    \        Poly result(n,F{0});\n        if(n<=1) return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n\
-    \        for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/FormalPowerSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/FormalPowerSeries.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Convolution accepts two spans and returns their ordinary\
+    \ product.\ntemplate<class F,class Convolution>\nclass FormalPowerSeries {\npublic:\n\
+    \    using Poly=std::vector<F>;\nprivate:\n    Convolution conv_;\n    static\
+    \ std::size_t grow(std::size_t m,std::size_t n) { return m+std::min(m,n-m); }\n\
+    \n    static F inv_unit(F a) {\n        if(a==F{0}) throw std::domain_error(\"\
+    zero FPS denominator\");\n        const F inv=[&] {\n            if constexpr(requires\
+    \ { a.inv(); }) return a.inv();\n            else return F{1}/a;\n        }();\n\
+    \        if(!(a*inv==F{1})) throw std::domain_error(\"FPS denominator is not a\
+    \ unit\");\n        return inv;\n    }\n\n    static F scalar_power(F a,std::uint64_t\
+    \ k) {\n        F r{1};\n        while(k) {\n            if(k&1) r=r*a;\n    \
+    \        k>>=1;\n            if(k) a=a*a;\n        }\n        return r;\n    }\n\
+    \n    static Poly integer_inverses(std::size_t n) {\n        Poly r(n,F{1});\n\
+    \        if(n<=1) return r;\n        for(std::size_t i=1;i<n;++i) r[i]=r[i-1]*static_cast<F>(i);\n\
+    \        auto inv=inv_unit(r.back());\n        for(auto i=n-1;i>0;--i) {\n   \
+    \         r[i]=r[i-1]*inv;\n            inv=inv*static_cast<F>(i);\n        }\n\
+    \        return r;\n    }\n\n    Poly log_with(std::span<const F> a,std::span<const\
+    \ F> divisions,std::size_t n) {\n        Poly result(n,F{0});\n        if(n<=1)\
+    \ return result;\n        Poly derivative(std::min(n,a.size())-1,F{0});\n    \
+    \    for(std::size_t i=1;i<=derivative.size();++i) derivative[i-1]=a[i]*static_cast<F>(i);\n\
     \        const auto prod=multiply(derivative,inverse(a,n-1),n-1);\n        for(std::size_t\
     \ i=1;i<n;++i) result[i]=prod[i-1]*divisions[i];\n        return result;\n   \
     \ }\n\n    Poly exp_with(std::span<const F> a,std::span<const F> divisions,std::size_t\
@@ -371,6 +379,7 @@ data:
   isVerificationFile: false
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
+  - benchmarks/fps_analytic998.cpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/ImplicitAlgebraicSeries.hpp
   - daily/fps/SetSeries.hpp
@@ -418,8 +427,8 @@ data:
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-20 03:47:08+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp

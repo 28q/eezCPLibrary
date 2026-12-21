@@ -10,9 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/PreemptiveDeadlineSchedule.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/PreemptiveDeadlineSchedule.hpp
+  bundledCode: "#line 2 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/optimization/PreemptiveDeadlineSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct PreemptiveDeadlineJob { std::int64_t release,duration,deadline;\
@@ -44,20 +47,21 @@ data:
     \        auto x=completion[i]-jobs[i].deadline;\n        if (!lateness || x>*lateness)\
     \ lateness=x;\n    }\n    return {lateness,std::move(completion),std::move(pieces)};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct PreemptiveDeadlineJob {\
-    \ std::int64_t release,duration,deadline; };\nstruct PreemptiveSchedulePiece {\
-    \ std::size_t job;std::int64_t start,end; };\nstruct PreemptiveDeadlineResult\
-    \ {\n    std::optional<std::int64_t> max_lateness;\n    std::vector<std::int64_t>\
-    \ completion;\n    std::vector<PreemptiveSchedulePiece> pieces;\n};\n\ninline\
-    \ PreemptiveDeadlineResult preemptive_deadline_schedule(\n    std::span<const\
-    \ PreemptiveDeadlineJob> jobs) {\n    using I=std::int64_t;\n    const auto n=jobs.size();\n\
-    \    std::vector<I> rem,completion(n);\n    std::vector<std::size_t> order(n);\n\
-    \    for (auto j:jobs) {\n        if (j.release<0 || j.duration<0 || j.deadline<0)\n\
-    \            throw std::invalid_argument(\"negative scheduling time\");\n    \
-    \    rem.push_back(j.duration);\n    }\n    std::iota(order.begin(),order.end(),std::size_t{0});\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/PreemptiveDeadlineSchedule.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/PreemptiveDeadlineSchedule.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct PreemptiveDeadlineJob { std::int64_t release,duration,deadline;\
+    \ };\nstruct PreemptiveSchedulePiece { std::size_t job;std::int64_t start,end;\
+    \ };\nstruct PreemptiveDeadlineResult {\n    std::optional<std::int64_t> max_lateness;\n\
+    \    std::vector<std::int64_t> completion;\n    std::vector<PreemptiveSchedulePiece>\
+    \ pieces;\n};\n\ninline PreemptiveDeadlineResult preemptive_deadline_schedule(\n\
+    \    std::span<const PreemptiveDeadlineJob> jobs) {\n    using I=std::int64_t;\n\
+    \    const auto n=jobs.size();\n    std::vector<I> rem,completion(n);\n    std::vector<std::size_t>\
+    \ order(n);\n    for (auto j:jobs) {\n        if (j.release<0 || j.duration<0\
+    \ || j.deadline<0)\n            throw std::invalid_argument(\"negative scheduling\
+    \ time\");\n        rem.push_back(j.duration);\n    }\n    std::iota(order.begin(),order.end(),std::size_t{0});\n\
     \    std::sort(order.begin(),order.end(),[&](auto a,auto b) {\n        return\
     \ jobs[a].release<jobs[b].release;\n    });\n    using Entry=std::pair<I,std::size_t>;\n\
     \    std::priority_queue<Entry,std::vector<Entry>,std::greater<>> pending;\n \
@@ -82,7 +86,7 @@ data:
   path: daily/optimization/PreemptiveDeadlineSchedule.hpp
   requiredBy:
   - tests/daily_density_and_scheduling.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/PreemptiveDeadlineSchedule.hpp
@@ -105,7 +109,7 @@ title: "\u4E2D\u65AD\u53EF\u80FD\u306A\u4ED5\u4E8B\u306E\u6700\u5927\u9045\u308C
 ## 計算量
 
 切り替えに費用や時間がかからないものとする。開始可能な未完了の仕事のうち締切が最も早いものを実行する。
-仕事数 $N>0$ で時間 $O(N\log(N+1))$、空間 $O(N)$。実行片の個数も $O(N)$。
+仕事数 $N>0$ で時間 $O(N\log N)$、空間 $O(N)$。実行片の個数も $O(N)$。
 
 ~~~cpp
 #include "daily/optimization/PreemptiveDeadlineSchedule.hpp"

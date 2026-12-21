@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/KDistinctWalkDistances.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct DistinctWalkArc { int from,to; std::uint64_t\
-    \ length; };\n\nclass KDistinctWalkDistances {\n    using W = std::uint64_t;\n\
+  bundledCode: "#line 2 \"daily/graph/KDistinctWalkDistances.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KDistinctWalkDistances.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct DistinctWalkArc { int from,to;\
+    \ std::uint64_t length; };\n\nclass KDistinctWalkDistances {\n    using W = std::uint64_t;\n\
     \    using Id = std::size_t;\n    static constexpr Id absent = std::numeric_limits<Id>::max();\n\
     \    struct Label { W distance; Id prev,edge; };\n    std::vector<std::vector<Id>>\
     \ accepted;\n    std::vector<Label> labels;\n\n    void check(int v) const {\n\
@@ -111,7 +111,7 @@ data:
   isVerificationFile: false
   path: tests/daily_k_distinct_walk_distances.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_k_distinct_walk_distances.cpp

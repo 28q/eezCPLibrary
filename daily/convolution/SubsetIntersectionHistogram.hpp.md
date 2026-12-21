@@ -14,12 +14,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/SubsetZeta.hpp\"\n#include <bit>\n#include <cassert>\n\
-    #include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n// When superset\
-    \ is false, collect from subsets; otherwise collect from supersets.\ntemplate<class\
-    \ T>\nvoid subset_zeta(std::vector<T>& a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n\
-    \    for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/SubsetIntersectionHistogram.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/SubsetIntersectionHistogram.hpp
+  bundledCode: "#line 2 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/convolution/SubsetIntersectionHistogram.hpp.html\n\
+    #line 2 \"daily/dp/SubsetZeta.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html\n\
+    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <vector>\n\n\
+    namespace eez::daily {\n// When superset is false, collect from subsets; otherwise\
+    \ collect from supersets.\ntemplate<class T>\nvoid subset_zeta(std::vector<T>&\
+    \ a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n  \
+    \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] += a[k + bit];\n         \
     \       else a[k + bit] += a[k];\n}\n\ntemplate<class T>\nvoid subset_mobius(std::vector<T>&\
@@ -27,9 +32,9 @@ data:
     \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] -= a[k + bit];\n         \
-    \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n#line 3 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
-    \n#include <stdexcept>\n#line 8 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \       else a[k + bit] -= a[k];\n}\n} // namespace eez::daily\n#line 4 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \n#include <algorithm>\n#line 7 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
+    \n#include <stdexcept>\n#line 9 \"daily/convolution/SubsetIntersectionHistogram.hpp\"\
     \n\nnamespace eez::daily {\n\n// Histogram by |A intersect B|, or |A union B|\
     \ if by_union is true.\ntemplate<class T>\nstd::vector<T> subset_intersection_histogram(std::vector<T>\
     \ a,std::vector<T> b,bool by_union=false) {\n    if(a.size()!=b.size() || (!a.empty()\
@@ -45,17 +50,19 @@ data:
     \        for(std::size_t j=1;j<i;++j) choose[j]=choose[j]-choose[j-1];\n    }\n\
     \    if(by_union) std::reverse(moments.begin(),moments.end());\n    return moments;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../dp/SubsetZeta.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Histogram by |A intersect B|, or |A union B| if by_union\
-    \ is true.\ntemplate<class T>\nstd::vector<T> subset_intersection_histogram(std::vector<T>\
-    \ a,std::vector<T> b,bool by_union=false) {\n    if(a.size()!=b.size() || (!a.empty()\
-    \ && !std::has_single_bit(a.size())))\n        throw std::invalid_argument(\"\
-    invalid subset histogram dimensions\");\n    if(a.empty()) return {};\n    const\
-    \ auto d=static_cast<std::size_t>(std::countr_zero(a.size()));\n    subset_zeta(a,!by_union);\n\
-    \    subset_zeta(b,!by_union);\n    std::vector<T> moments(d+1,T{0}),choose(d+1,T{0});\n\
-    \    for(std::size_t i=0;i<a.size();++i) {\n        const auto rank=static_cast<std::size_t>(std::popcount(i));\n\
-    \        auto& r=moments[by_union?d-rank:rank];\n        r=r+a[i]*b[i];\n    }\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/SubsetIntersectionHistogram.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/SubsetIntersectionHistogram.hpp.html\n\
+    #include \"../dp/SubsetZeta.hpp\"\n#include <algorithm>\n#include <bit>\n#include\
+    \ <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Histogram by |A intersect B|, or |A union B| if by_union is true.\ntemplate<class\
+    \ T>\nstd::vector<T> subset_intersection_histogram(std::vector<T> a,std::vector<T>\
+    \ b,bool by_union=false) {\n    if(a.size()!=b.size() || (!a.empty() && !std::has_single_bit(a.size())))\n\
+    \        throw std::invalid_argument(\"invalid subset histogram dimensions\");\n\
+    \    if(a.empty()) return {};\n    const auto d=static_cast<std::size_t>(std::countr_zero(a.size()));\n\
+    \    subset_zeta(a,!by_union);\n    subset_zeta(b,!by_union);\n    std::vector<T>\
+    \ moments(d+1,T{0}),choose(d+1,T{0});\n    for(std::size_t i=0;i<a.size();++i)\
+    \ {\n        const auto rank=static_cast<std::size_t>(std::popcount(i));\n   \
+    \     auto& r=moments[by_union?d-rank:rank];\n        r=r+a[i]*b[i];\n    }\n\
     \    choose[0]=T{1};\n    for(std::size_t i=1;i<=d;++i)\n        for(auto j=i;j>0;--j)\
     \ choose[j]=choose[j]+choose[j-1];\n    // moments[j] = sum_{i>=j} C(i,j)*histogram[i].\n\
     \    for(auto i=d;i>0;--i) {\n        for(std::size_t j=0;j<i;++j) moments[j]=moments[j]-choose[j]*moments[i];\n\
@@ -68,7 +75,7 @@ data:
   path: daily/convolution/SubsetIntersectionHistogram.hpp
   requiredBy:
   - tests/daily_quadratic_rank_and_symmetric.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/convolution/SubsetIntersectionHistogram.hpp

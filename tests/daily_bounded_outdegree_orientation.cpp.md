@@ -5,7 +5,7 @@ data:
     path: daily/graph/BoundedOutdegreeOrientation.hpp
     title: "\u51FA\u6B21\u6570\u4E0A\u9650\u4ED8\u304D\u306E\u8FBA\u306E\u5411\u304D\
       \u4ED8\u3051 (BoundedOutdegreeOrientation)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
@@ -19,7 +19,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BoundedOutdegreeOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BoundedOutdegreeOrientation.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -74,16 +75,18 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"\
-    daily/graph/OutdegreeParityOrientation.hpp\"\n#include <span>\n#line 6 \"daily/graph/OutdegreeParityOrientation.hpp\"\
-    \n#include <utility>\n#line 8 \"daily/graph/OutdegreeParityOrientation.hpp\"\n\
-    \nnamespace eez::daily {\nenum class EdgeOrientation { Free, Forward, Backward\
-    \ };\nstruct ParityOrientationEdge { int u,v; EdgeOrientation fixed=EdgeOrientation::Free;\
-    \ };\nstruct OutdegreeParityOrientation {\n    bool feasible;\n    std::vector<bool>\
-    \ reversed;\n    // An entire free-edge component with incompatible total parity.\n\
-    \    std::vector<int> obstruction;\n};\n\ninline OutdegreeParityOrientation orient_outdegree_parity(\n\
-    \    std::span<const unsigned char> desired,std::span<const ParityOrientationEdge>\
-    \ edges) {\n    using Id=std::size_t;\n    if(desired.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/graph/OutdegreeParityOrientation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OutdegreeParityOrientation.hpp.html\n\
+    #line 5 \"daily/graph/OutdegreeParityOrientation.hpp\"\n#include <span>\n#line\
+    \ 7 \"daily/graph/OutdegreeParityOrientation.hpp\"\n#include <utility>\n#line\
+    \ 9 \"daily/graph/OutdegreeParityOrientation.hpp\"\n\nnamespace eez::daily {\n\
+    enum class EdgeOrientation { Free, Forward, Backward };\nstruct ParityOrientationEdge\
+    \ { int u,v; EdgeOrientation fixed=EdgeOrientation::Free; };\nstruct OutdegreeParityOrientation\
+    \ {\n    bool feasible;\n    std::vector<bool> reversed;\n    // An entire free-edge\
+    \ component with incompatible total parity.\n    std::vector<int> obstruction;\n\
+    };\n\ninline OutdegreeParityOrientation orient_outdegree_parity(\n    std::span<const\
+    \ unsigned char> desired,std::span<const ParityOrientationEdge> edges) {\n   \
+    \ using Id=std::size_t;\n    if(desired.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"parity orientation vertex count\");\n    const\
     \ int n=static_cast<int>(desired.size());\n    std::vector<unsigned char> need(desired.begin(),desired.end());\n\
     \    for(auto x:need) if(x>1) throw std::invalid_argument(\"nonbinary outdegree\
@@ -110,7 +113,7 @@ data:
     \ orient_even_outdegree(\n    int n,std::span<const ParityOrientationEdge> edges)\
     \ {\n    if(n<0) throw std::invalid_argument(\"negative parity orientation size\"\
     );\n    return orient_outdegree_parity(std::vector<unsigned char>(n),edges);\n\
-    }\n}  // namespace eez::daily\n#line 11 \"daily/graph/BoundedOutdegreeOrientation.hpp\"\
+    }\n}  // namespace eez::daily\n#line 12 \"daily/graph/BoundedOutdegreeOrientation.hpp\"\
     \n\nnamespace eez::daily {\nstruct OutdegreeBoundResult {\n    bool feasible;\n\
     \    std::vector<bool> reversed;\n    std::vector<int> obstruction;\n};\nstruct\
     \ MinimaxOutdegreeResult {\n    int maximum_outdegree;\n    std::vector<bool>\
@@ -248,7 +251,7 @@ data:
   isVerificationFile: false
   path: tests/daily_bounded_outdegree_orientation.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_bounded_outdegree_orientation.cpp

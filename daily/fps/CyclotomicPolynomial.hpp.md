@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/CyclotomicPolynomial.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Monic Phi_n coefficients, stored in increasing\
-    \ degree order. Only + and - are needed.\ntemplate<class Ring>\nstd::vector<Ring>\
-    \ cyclotomic_polynomial(std::uint32_t n,std::size_t max_degree=1000000) {\n  \
-    \  if (!n) throw std::invalid_argument(\"cyclotomic index must be positive\");\n\
-    \    std::vector<std::uint32_t> primes;\n    std::uint32_t remaining=n,phi=n;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/CyclotomicPolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/CyclotomicPolynomial.hpp
+  bundledCode: "#line 2 \"daily/fps/CyclotomicPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/CyclotomicPolynomial.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Monic Phi_n coefficients, stored\
+    \ in increasing degree order. Only + and - are needed.\ntemplate<class Ring>\n\
+    std::vector<Ring> cyclotomic_polynomial(std::uint32_t n,std::size_t max_degree=1000000)\
+    \ {\n    if (!n) throw std::invalid_argument(\"cyclotomic index must be positive\"\
+    );\n    std::vector<std::uint32_t> primes;\n    std::uint32_t remaining=n,phi=n;\n\
     \    for (std::uint32_t p=2;p<=remaining/p;++p) if (remaining%p==0) {\n      \
     \  primes.push_back(p);\n        phi-=phi/p;\n        do { remaining/=p; } while\
     \ (remaining%p==0);\n    }\n    if (remaining>1) {\n        primes.push_back(remaining);\n\
@@ -36,15 +38,17 @@ data:
     \ reconstructed coefficients.\n            for (std::size_t i=shift;i<=degree;++i)\
     \ result[i]=result[i]+result[i-shift];\n        }\n    }\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Monic Phi_n\
-    \ coefficients, stored in increasing degree order. Only + and - are needed.\n\
-    template<class Ring>\nstd::vector<Ring> cyclotomic_polynomial(std::uint32_t n,std::size_t\
-    \ max_degree=1000000) {\n    if (!n) throw std::invalid_argument(\"cyclotomic\
-    \ index must be positive\");\n    std::vector<std::uint32_t> primes;\n    std::uint32_t\
-    \ remaining=n,phi=n;\n    for (std::uint32_t p=2;p<=remaining/p;++p) if (remaining%p==0)\
-    \ {\n        primes.push_back(p);\n        phi-=phi/p;\n        do { remaining/=p;\
-    \ } while (remaining%p==0);\n    }\n    if (remaining>1) {\n        primes.push_back(remaining);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/CyclotomicPolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/CyclotomicPolynomial.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Monic Phi_n coefficients, stored\
+    \ in increasing degree order. Only + and - are needed.\ntemplate<class Ring>\n\
+    std::vector<Ring> cyclotomic_polynomial(std::uint32_t n,std::size_t max_degree=1000000)\
+    \ {\n    if (!n) throw std::invalid_argument(\"cyclotomic index must be positive\"\
+    );\n    std::vector<std::uint32_t> primes;\n    std::uint32_t remaining=n,phi=n;\n\
+    \    for (std::uint32_t p=2;p<=remaining/p;++p) if (remaining%p==0) {\n      \
+    \  primes.push_back(p);\n        phi-=phi/p;\n        do { remaining/=p; } while\
+    \ (remaining%p==0);\n    }\n    if (remaining>1) {\n        primes.push_back(remaining);\n\
     \        phi-=phi/remaining;\n    }\n    if (phi>max_degree || phi>=std::vector<Ring>{}.max_size())\n\
     \        throw std::length_error(\"cyclotomic degree budget\");\n    if (n==1)\
     \ return {Ring{}-Ring{1},Ring{1}};\n    std::vector<std::pair<std::uint32_t,bool>>\
@@ -65,7 +69,7 @@ data:
   path: daily/fps/CyclotomicPolynomial.hpp
   requiredBy:
   - tests/daily_cyclotomic_polynomial.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/CyclotomicPolynomial.hpp

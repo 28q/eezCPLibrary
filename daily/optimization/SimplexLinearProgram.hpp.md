@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/SimplexLinearProgram.hpp\"\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class LinearProgramStatus { Optimal, Infeasible, Unbounded, NumericalLimit\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/SimplexLinearProgram.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimplexLinearProgram.hpp
+  bundledCode: "#line 2 \"daily/optimization/SimplexLinearProgram.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/SimplexLinearProgram.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class LinearProgramStatus { Optimal, Infeasible, Unbounded, NumericalLimit\
     \ };\nstruct LinearProgramResult {\n    LinearProgramStatus status;\n    long\
     \ double value=0;\n    std::vector<long double> x,ray;\n};\n\nnamespace simplex_lp_detail\
     \ {\nclass Solver {\n    using R=long double;\n    using I=std::size_t;\n    const\
@@ -87,26 +89,27 @@ data:
     \ double x){return x==0;}))\n            return {LinearProgramStatus::Infeasible,0,{},{}};\n\
     \    return simplex_lp_detail::Solver(a,b,c,tolerance,max_pivots).solve();\n}\n\
     }  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class LinearProgramStatus { Optimal, Infeasible,\
-    \ Unbounded, NumericalLimit };\nstruct LinearProgramResult {\n    LinearProgramStatus\
-    \ status;\n    long double value=0;\n    std::vector<long double> x,ray;\n};\n\
-    \nnamespace simplex_lp_detail {\nclass Solver {\n    using R=long double;\n  \
-    \  using I=std::size_t;\n    const I m_,n_,art_;\n    I remaining_;\n    const\
-    \ R tol_;\n    std::vector<I> basic_,nonbasic_;\n    std::vector<std::vector<R>>\
-    \ d_;\n    R scale_=1;\n\n    bool pivot(I r,I s) {\n        if(!remaining_) return\
-    \ false;\n        --remaining_;\n        const R inv=1/d_[r][s];\n        for(I\
-    \ i=0;i<m_+2;++i) if(i!=r) {\n            const auto k=d_[i][s]*inv;\n       \
-    \     for(I j=0;j<n_+2;++j) if(j!=s) d_[i][j]-=d_[r][j]*k;\n            d_[i][s]=-k;\n\
-    \        }\n        for(I j=0;j<n_+2;++j) if(j!=s) d_[r][j]*=inv;\n        d_[r][s]=inv;\n\
-    \        std::swap(basic_[r],nonbasic_[s]);\n        for(const auto& row:d_) for(const\
-    \ auto x:row) if(!std::isfinite(x)) return false;\n        return true;\n    }\n\
-    \n    LinearProgramStatus optimize(I objective,I& entering) {\n        for(;;)\
-    \ {\n            entering=n_+1;\n            for(I j=0;j<=n_;++j) {\n        \
-    \        if(nonbasic_[j]==art_ || d_[objective][j]>=-tol_) continue;\n       \
-    \         if(entering==n_+1 || nonbasic_[j]<nonbasic_[entering]) entering=j;\n\
-    \            }\n            if(entering==n_+1) return LinearProgramStatus::Optimal;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/SimplexLinearProgram.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/SimplexLinearProgram.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class LinearProgramStatus { Optimal, Infeasible, Unbounded, NumericalLimit\
+    \ };\nstruct LinearProgramResult {\n    LinearProgramStatus status;\n    long\
+    \ double value=0;\n    std::vector<long double> x,ray;\n};\n\nnamespace simplex_lp_detail\
+    \ {\nclass Solver {\n    using R=long double;\n    using I=std::size_t;\n    const\
+    \ I m_,n_,art_;\n    I remaining_;\n    const R tol_;\n    std::vector<I> basic_,nonbasic_;\n\
+    \    std::vector<std::vector<R>> d_;\n    R scale_=1;\n\n    bool pivot(I r,I\
+    \ s) {\n        if(!remaining_) return false;\n        --remaining_;\n       \
+    \ const R inv=1/d_[r][s];\n        for(I i=0;i<m_+2;++i) if(i!=r) {\n        \
+    \    const auto k=d_[i][s]*inv;\n            for(I j=0;j<n_+2;++j) if(j!=s) d_[i][j]-=d_[r][j]*k;\n\
+    \            d_[i][s]=-k;\n        }\n        for(I j=0;j<n_+2;++j) if(j!=s) d_[r][j]*=inv;\n\
+    \        d_[r][s]=inv;\n        std::swap(basic_[r],nonbasic_[s]);\n        for(const\
+    \ auto& row:d_) for(const auto x:row) if(!std::isfinite(x)) return false;\n  \
+    \      return true;\n    }\n\n    LinearProgramStatus optimize(I objective,I&\
+    \ entering) {\n        for(;;) {\n            entering=n_+1;\n            for(I\
+    \ j=0;j<=n_;++j) {\n                if(nonbasic_[j]==art_ || d_[objective][j]>=-tol_)\
+    \ continue;\n                if(entering==n_+1 || nonbasic_[j]<nonbasic_[entering])\
+    \ entering=j;\n            }\n            if(entering==n_+1) return LinearProgramStatus::Optimal;\n\
     \            I leaving=m_;\n            R best=0;\n            for(I i=0;i<m_;++i)\
     \ if(d_[i][entering]>tol_) {\n                const auto r=std::max(R{0},d_[i][n_+1])/d_[i][entering];\n\
     \                if(!std::isfinite(r)) return LinearProgramStatus::NumericalLimit;\n\
@@ -168,7 +171,7 @@ data:
   path: daily/optimization/SimplexLinearProgram.hpp
   requiredBy:
   - tests/daily_lp_and_euclid.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/SimplexLinearProgram.hpp

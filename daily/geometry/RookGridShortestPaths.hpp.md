@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/RookGridShortestPaths.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass RookGridShortestPaths {\n\
-    \    std::size_t h_,w_;\n    std::vector<std::int32_t> dist_;\n    std::vector<std::size_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/RookGridShortestPaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RookGridShortestPaths.hpp
+  bundledCode: "#line 2 \"daily/geometry/RookGridShortestPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/RookGridShortestPaths.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass RookGridShortestPaths\
+    \ {\n    std::size_t h_,w_;\n    std::vector<std::int32_t> dist_;\n    std::vector<std::size_t>\
     \ parent_;\n    std::size_t cell(std::size_t r,std::size_t c)const{\n        if(r>=h_||c>=w_)throw\
     \ std::out_of_range(\"rook grid cell\");\n        return r*w_+c;\n    }\npublic:\n\
     \    using Cell=std::pair<std::size_t,std::size_t>;\n\n    // True cells are passable.\
@@ -50,15 +52,16 @@ data:
     \    std::vector<Cell> path(std::size_t r,std::size_t c)const{\n        auto p=cell(r,c);\n\
     \        if(dist_[p]<0)return {};\n        std::vector<Cell> ans;\n        for(;p!=parent_.size();p=parent_[p])ans.emplace_back(p/w_,p%w_);\n\
     \        return {ans.rbegin(),ans.rend()};\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass RookGridShortestPaths {\n    std::size_t h_,w_;\n    std::vector<std::int32_t>\
-    \ dist_;\n    std::vector<std::size_t> parent_;\n    std::size_t cell(std::size_t\
-    \ r,std::size_t c)const{\n        if(r>=h_||c>=w_)throw std::out_of_range(\"rook\
-    \ grid cell\");\n        return r*w_+c;\n    }\npublic:\n    using Cell=std::pair<std::size_t,std::size_t>;\n\
-    \n    // True cells are passable. A move traverses any positive unobstructed axial\
-    \ distance.\n    RookGridShortestPaths(const std::vector<std::vector<bool>>& free,std::size_t\
-    \ r,std::size_t c)\n        :h_(free.size()),w_(free.empty()?0:free.front().size()){\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/RookGridShortestPaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/RookGridShortestPaths.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass RookGridShortestPaths\
+    \ {\n    std::size_t h_,w_;\n    std::vector<std::int32_t> dist_;\n    std::vector<std::size_t>\
+    \ parent_;\n    std::size_t cell(std::size_t r,std::size_t c)const{\n        if(r>=h_||c>=w_)throw\
+    \ std::out_of_range(\"rook grid cell\");\n        return r*w_+c;\n    }\npublic:\n\
+    \    using Cell=std::pair<std::size_t,std::size_t>;\n\n    // True cells are passable.\
+    \ A move traverses any positive unobstructed axial distance.\n    RookGridShortestPaths(const\
+    \ std::vector<std::vector<bool>>& free,std::size_t r,std::size_t c)\n        :h_(free.size()),w_(free.empty()?0:free.front().size()){\n\
     \        if(!h_||!w_||h_>static_cast<std::size_t>(std::numeric_limits<std::int32_t>::max())/w_)\n\
     \            throw std::invalid_argument(\"invalid rook grid dimensions\");\n\
     \        for(const auto& row:free)if(row.size()!=w_)throw std::invalid_argument(\"\
@@ -94,7 +97,7 @@ data:
   path: daily/geometry/RookGridShortestPaths.hpp
   requiredBy:
   - tests/daily_plane_and_rook.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/RookGridShortestPaths.hpp

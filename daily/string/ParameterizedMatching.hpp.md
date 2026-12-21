@@ -11,27 +11,28 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/ParameterizedMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <array>\n#include <cstddef>\n\
-    #include <map>\n#include <numeric>\n#include <span>\n#include <string_view>\n\
-    #include <type_traits>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace\
-    \ parameterized_matching_detail {\ninline std::vector<std::size_t> previous(std::string_view\
-    \ s) {\n    std::array<std::size_t, 256> pos{};\n    std::vector<std::size_t>\
-    \ out(s.size());\n    for (std::size_t i = 0; i < s.size(); ++i) {\n        auto&\
-    \ p = pos[static_cast<unsigned char>(s[i])];\n        out[i] = p ? i + 1 - p :\
-    \ 0;\n        p = i + 1;\n    }\n    return out;\n}\n\ntemplate<class T, std::size_t\
-    \ E>\nstd::vector<std::size_t> previous(std::span<T, E> s) {\n    std::map<std::remove_cv_t<T>,\
-    \ std::size_t> pos;\n    std::vector<std::size_t> out(s.size());\n    for (std::size_t\
-    \ i = 0; i < s.size(); ++i) {\n        auto [p, is_new] = pos.try_emplace(s[i],\
-    \ i);\n        if (!is_new) {\n            out[i] = i - p->second;\n         \
-    \   p->second = i;\n        }\n    }\n    return out;\n}\n} // namespace parameterized_matching_detail\n\
-    \n// Matches equality patterns, not the actual symbol values.\ntemplate<class\
-    \ Text, class Pattern>\nstd::vector<std::size_t> parameterized_occurrences(const\
-    \ Text& text, const Pattern& pattern) {\n    const std::size_t n = text.size(),\
-    \ m = pattern.size();\n    if (!m) {\n        std::vector<std::size_t> out(n +\
-    \ 1);\n        std::iota(out.begin(), out.end(), std::size_t{0});\n        return\
-    \ out;\n    }\n    if (m > n) return {};\n    const auto p = parameterized_matching_detail::previous(pattern);\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/ParameterizedMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ParameterizedMatching.hpp
+  bundledCode: "#line 2 \"daily/string/ParameterizedMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ParameterizedMatching.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <map>\n#include <numeric>\n#include\
+    \ <span>\n#include <string_view>\n#include <type_traits>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nnamespace parameterized_matching_detail {\ninline std::vector<std::size_t>\
+    \ previous(std::string_view s) {\n    std::array<std::size_t, 256> pos{};\n  \
+    \  std::vector<std::size_t> out(s.size());\n    for (std::size_t i = 0; i < s.size();\
+    \ ++i) {\n        auto& p = pos[static_cast<unsigned char>(s[i])];\n        out[i]\
+    \ = p ? i + 1 - p : 0;\n        p = i + 1;\n    }\n    return out;\n}\n\ntemplate<class\
+    \ T, std::size_t E>\nstd::vector<std::size_t> previous(std::span<T, E> s) {\n\
+    \    std::map<std::remove_cv_t<T>, std::size_t> pos;\n    std::vector<std::size_t>\
+    \ out(s.size());\n    for (std::size_t i = 0; i < s.size(); ++i) {\n        auto\
+    \ [p, is_new] = pos.try_emplace(s[i], i);\n        if (!is_new) {\n          \
+    \  out[i] = i - p->second;\n            p->second = i;\n        }\n    }\n   \
+    \ return out;\n}\n} // namespace parameterized_matching_detail\n\n// Matches equality\
+    \ patterns, not the actual symbol values.\ntemplate<class Text, class Pattern>\n\
+    std::vector<std::size_t> parameterized_occurrences(const Text& text, const Pattern&\
+    \ pattern) {\n    const std::size_t n = text.size(), m = pattern.size();\n   \
+    \ if (!m) {\n        std::vector<std::size_t> out(n + 1);\n        std::iota(out.begin(),\
+    \ out.end(), std::size_t{0});\n        return out;\n    }\n    if (m > n) return\
+    \ {};\n    const auto p = parameterized_matching_detail::previous(pattern);\n\
     \    const auto t = parameterized_matching_detail::previous(text);\n    const\
     \ auto ok = [&](std::size_t k, std::size_t d) {\n        return p[k] == 0 ? (d\
     \ == 0 || d > k) : p[k] == d;\n    };\n    std::vector<std::size_t> pi(m), out;\n\
@@ -41,10 +42,11 @@ data:
     \ t[i])) k = pi[k - 1];\n        if (ok(k, t[i])) ++k;\n        if (k == m) {\n\
     \            out.push_back(i + 1 - m);\n            k = pi[k - 1];\n        }\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <cstddef>\n#include <map>\n#include <numeric>\n#include <span>\n\
-    #include <string_view>\n#include <type_traits>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nnamespace parameterized_matching_detail {\ninline std::vector<std::size_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ParameterizedMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ParameterizedMatching.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <map>\n#include <numeric>\n#include\
+    \ <span>\n#include <string_view>\n#include <type_traits>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nnamespace parameterized_matching_detail {\ninline std::vector<std::size_t>\
     \ previous(std::string_view s) {\n    std::array<std::size_t, 256> pos{};\n  \
     \  std::vector<std::size_t> out(s.size());\n    for (std::size_t i = 0; i < s.size();\
     \ ++i) {\n        auto& p = pos[static_cast<unsigned char>(s[i])];\n        out[i]\
@@ -75,7 +77,7 @@ data:
   path: daily/string/ParameterizedMatching.hpp
   requiredBy:
   - tests/daily_text_toolbox.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ParameterizedMatching.hpp

@@ -8,11 +8,11 @@ data:
     path: daily/data-structure/FractionalCascade.hpp
     title: "\u8907\u6570\u306E\u6574\u5217\u6E08\u307F\u5217\u3067\u540C\u3058\u5024\
       \u3092\u4E8C\u5206\u63A2\u7D22"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/MinMaxHeap.hpp
     title: "\u6700\u5C0F\u30FB\u6700\u5927\u3092\u53D6\u308A\u51FA\u305B\u308B\u4E21\
       \u7AEF\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\u30FC"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/WaveletRangeSum.hpp
     title: "\u30AD\u30FC\u3068\u91CD\u307F\u3092\u5206\u96E2\u3057\u305F Wavelet Matrix\
       \ \u533A\u9593\u548C"
@@ -23,9 +23,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicPermutationCycles.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPermutationCycles\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicPermutationCycles.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicPermutationCycles.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DynamicPermutationCycles\
     \ {\n    static constexpr int nil = -1;\n    struct Node { std::uint64_t priority;\
     \ int left = nil, right = nil, parent = nil, size = 1; };\n    std::vector<Node>\
     \ nodes_;\n    int count_ = 0;\n    int len(int u) const { return u == nil ? 0\
@@ -80,9 +81,10 @@ data:
     \ a = rotate_after(a,i);\n        if (root_rank(v).first == a) {\n           \
     \ split(a,root_rank(v).second+1); ++count_;\n        } else {\n            merge(a,rotate_after(b,j));\
     \ --count_;\n        }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/FractionalCascade.hpp\"\
-    \n#include <algorithm>\n#line 4 \"daily/data-structure/FractionalCascade.hpp\"\
-    \n#include <functional>\n#line 8 \"daily/data-structure/FractionalCascade.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Key, class Less = std::less<Key>>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/FractionalCascade.hpp.html\n\
+    #include <algorithm>\n#line 5 \"daily/data-structure/FractionalCascade.hpp\"\n\
+    #include <functional>\n#line 9 \"daily/data-structure/FractionalCascade.hpp\"\n\
+    \nnamespace eez::daily {\n\ntemplate<class Key, class Less = std::less<Key>>\n\
     class FractionalCascade {\n    using S = std::size_t;\n    struct Entry { Key\
     \ key; S rank, down; };\n    std::vector<std::vector<Entry>> levels_;\n    std::vector<S>\
     \ sizes_;\n    [[no_unique_address]] Less less_;\n\n    bool before(const Key&\
@@ -121,8 +123,9 @@ data:
     \ l, S r, const Key& key) const { return query(l,r,key,false); }\n    std::vector<S>\
     \ upper_bounds(S l, S r, const Key& key) const { return query(l,r,key,true); }\n\
     };\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/MinMaxHeap.hpp\"\
-    \n#include <bit>\n#line 6 \"daily/data-structure/MinMaxHeap.hpp\"\n#include <type_traits>\n\
-    #line 9 \"daily/data-structure/MinMaxHeap.hpp\"\n\nnamespace eez::daily {\n\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/MinMaxHeap.hpp.html\n\
+    #include <bit>\n#line 7 \"daily/data-structure/MinMaxHeap.hpp\"\n#include <type_traits>\n\
+    #line 10 \"daily/data-structure/MinMaxHeap.hpp\"\n\nnamespace eez::daily {\n\n\
     template<class T, class Less = std::less<T>>\nclass MinMaxHeap {\n    using S\
     \ = std::size_t;\n    std::vector<T> a_;\n    [[no_unique_address]] Less less_;\n\
     \n    static S parent(S i) { return (i-1)/2; }\n    static bool min_level(S i)\
@@ -159,30 +162,32 @@ data:
     \        if (better(i,p,!min)) { exchange(i,p); i=p; min=!min; }\n        rise(i,min);\n\
     \    }\n    T pop_min() {\n        if (a_.empty()) throw std::out_of_range(\"\
     MinMaxHeap empty\");\n        return pop(0);\n    }\n    T pop_max() { return\
-    \ pop(max_index()); }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/data-structure/WaveletRangeSum.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\n\
-    class WaveletRangeSum {\n    using S = std::size_t;\n    struct Layer { std::vector<S>\
-    \ zero; std::vector<Weight> zero_weight; };\n    struct Item { S id; Weight weight;\
-    \ };\n    std::vector<Key> keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight>\
-    \ prefix_, tail_;\n    [[no_unique_address]] Less less_;\n\n    S key_rank(const\
-    \ Key& key) const {\n        return static_cast<S>(std::lower_bound(keys_.begin(),\
-    \ keys_.end(), key, less_) - keys_.begin());\n    }\n    Weight less_than(S l,\
-    \ S r, S rank) const {\n        if (!rank) return Weight{};\n        if (rank\
-    \ == keys_.size()) return prefix_[r] - prefix_[l];\n        Weight out{};\n  \
-    \      for (S b = levels_.size(); b-- > 0;) {\n            const auto& a = levels_[b];\n\
-    \            if ((rank >> b) & 1) {\n                out += a.zero_weight[r] -\
-    \ a.zero_weight[l];\n                const S zeros = a.zero.back();\n        \
-    \        l = zeros + (l - a.zero[l]); r = zeros + (r - a.zero[r]);\n         \
-    \   } else { l = a.zero[l]; r = a.zero[r]; }\n        }\n        return out;\n\
-    \    }\n    void check(S l, S r) const {\n        if (l > r || r > size()) throw\
-    \ std::out_of_range(\"WaveletRangeSum index range\");\n    }\n\npublic:\n    WaveletRangeSum(const\
-    \ std::vector<Key>& keys, const std::vector<Weight>& weights, Less less = {})\n\
-    \        : keys_(keys), less_(std::move(less)) {\n        if (keys.size() != weights.size())\
-    \ throw std::invalid_argument(\"WaveletRangeSum lengths\");\n        if (weights.size()\
-    \ >= prefix_.max_size()) throw std::length_error(\"WaveletRangeSum length\");\n\
-    \        std::sort(keys_.begin(), keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(),\
-    \ keys_.end(), [&](const Key& a,const Key& b){\n            return !less_(a,b)\
-    \ && !less_(b,a);\n        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
+    \ pop(max_index()); }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/WaveletRangeSum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletRangeSum.hpp.html\n\
+    #line 10 \"daily/data-structure/WaveletRangeSum.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Key, class Weight, class Less = std::less<Key>>\nclass WaveletRangeSum\
+    \ {\n    using S = std::size_t;\n    struct Layer { std::vector<S> zero; std::vector<Weight>\
+    \ zero_weight; };\n    struct Item { S id; Weight weight; };\n    std::vector<Key>\
+    \ keys_;\n    std::vector<Layer> levels_;\n    std::vector<Weight> prefix_, tail_;\n\
+    \    [[no_unique_address]] Less less_;\n\n    S key_rank(const Key& key) const\
+    \ {\n        return static_cast<S>(std::lower_bound(keys_.begin(), keys_.end(),\
+    \ key, less_) - keys_.begin());\n    }\n    Weight less_than(S l, S r, S rank)\
+    \ const {\n        if (!rank) return Weight{};\n        if (rank == keys_.size())\
+    \ return prefix_[r] - prefix_[l];\n        Weight out{};\n        for (S b = levels_.size();\
+    \ b-- > 0;) {\n            const auto& a = levels_[b];\n            if ((rank\
+    \ >> b) & 1) {\n                out += a.zero_weight[r] - a.zero_weight[l];\n\
+    \                const S zeros = a.zero.back();\n                l = zeros + (l\
+    \ - a.zero[l]); r = zeros + (r - a.zero[r]);\n            } else { l = a.zero[l];\
+    \ r = a.zero[r]; }\n        }\n        return out;\n    }\n    void check(S l,\
+    \ S r) const {\n        if (l > r || r > size()) throw std::out_of_range(\"WaveletRangeSum\
+    \ index range\");\n    }\n\npublic:\n    WaveletRangeSum(const std::vector<Key>&\
+    \ keys, const std::vector<Weight>& weights, Less less = {})\n        : keys_(keys),\
+    \ less_(std::move(less)) {\n        if (keys.size() != weights.size()) throw std::invalid_argument(\"\
+    WaveletRangeSum lengths\");\n        if (weights.size() >= prefix_.max_size())\
+    \ throw std::length_error(\"WaveletRangeSum length\");\n        std::sort(keys_.begin(),\
+    \ keys_.end(), less_);\n        keys_.erase(std::unique(keys_.begin(), keys_.end(),\
+    \ [&](const Key& a,const Key& b){\n            return !less_(a,b) && !less_(b,a);\n\
+    \        }), keys_.end());\n        if (!keys_.empty()) levels_.resize(std::bit_width(keys_.size()-1));\n\
     \        std::vector<Item> a;\n        a.reserve(keys.size());\n        prefix_.resize(keys.size()+1);\n\
     \        for (S i = 0; i < keys.size(); ++i) {\n            a.push_back({key_rank(keys[i]),\
     \ weights[i]});\n            prefix_[i+1] = prefix_[i]; prefix_[i+1] += weights[i];\n\
@@ -333,7 +338,7 @@ data:
   isVerificationFile: false
   path: tests/daily_ordered_query_structures.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_ordered_query_structures.cpp

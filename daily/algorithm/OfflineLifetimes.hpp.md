@@ -16,42 +16,44 @@ data:
     path: tests/rollback_potential_dsu.cpp
     title: tests/rollback_potential_dsu.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
     title: verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/OfflineLifetimes.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <span>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lifetime\
-    \ { int begin, end, id; };\n\n// At each time t, calls answer(t) with all begin\
-    \ <= t < end events applied\n// to the initial state. Overlapping occurrences\
-    \ of the same ID apply twice.\n// Application order is unspecified; answers must\
-    \ be independent of it.\n// State supplies snapshot(), apply(id), rollback(token),\
-    \ answer(t).\n// Outputs written by answer() must survive rollback.\ntemplate<class\
-    \ State>\nvoid run_lifetimes(int times, std::span<const Lifetime> events, State&\
-    \ state) {\n    assert(times >= 0);\n    std::size_t size = 1;\n    while (size\
-    \ < std::size_t(times)) size *= 2;\n    if (times == 0) return;\n    std::vector<std::vector<int>>\
-    \ buckets(2 * size);\n    for (auto [begin, end, id] : events) {\n        assert(0\
-    \ <= begin && begin <= end && end <= times);\n        auto l = size + begin, r\
-    \ = size + end;\n        for (; l < r; l /= 2, r /= 2) {\n            if (l %\
-    \ 2) buckets[l++].push_back(id);\n            if (r % 2) buckets[--r].push_back(id);\n\
-    \        }\n    }\n    auto visit = [&](auto&& self, std::size_t i, std::size_t\
-    \ l, std::size_t r) -> void {\n        if (l >= std::size_t(times)) return;\n\
-    \        const auto saved = state.snapshot();\n        for (int id : buckets[i])\
-    \ state.apply(id);\n        if (r-l == 1) state.answer(int(l));\n        else\
-    \ {\n            auto m = l+(r-l)/2;\n            self(self, 2*i, l, m);\n   \
-    \         self(self, 2*i+1, m, r);\n        }\n        state.rollback(saved);\n\
-    \    };\n    visit(visit, 1, 0, size);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cassert>\n#include <cstddef>\n#include <span>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct Lifetime { int begin, end, id; };\n\n// At each\
-    \ time t, calls answer(t) with all begin <= t < end events applied\n// to the\
-    \ initial state. Overlapping occurrences of the same ID apply twice.\n// Application\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineLifetimes.hpp
+  bundledCode: "#line 2 \"daily/algorithm/OfflineLifetimes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <span>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct Lifetime { int begin, end, id; };\n\n// At\
+    \ each time t, calls answer(t) with all begin <= t < end events applied\n// to\
+    \ the initial state. Overlapping occurrences of the same ID apply twice.\n// Application\
+    \ order is unspecified; answers must be independent of it.\n// State supplies\
+    \ snapshot(), apply(id), rollback(token), answer(t).\n// Outputs written by answer()\
+    \ must survive rollback.\ntemplate<class State>\nvoid run_lifetimes(int times,\
+    \ std::span<const Lifetime> events, State& state) {\n    assert(times >= 0);\n\
+    \    std::size_t size = 1;\n    while (size < std::size_t(times)) size *= 2;\n\
+    \    if (times == 0) return;\n    std::vector<std::vector<int>> buckets(2 * size);\n\
+    \    for (auto [begin, end, id] : events) {\n        assert(0 <= begin && begin\
+    \ <= end && end <= times);\n        auto l = size + begin, r = size + end;\n \
+    \       for (; l < r; l /= 2, r /= 2) {\n            if (l % 2) buckets[l++].push_back(id);\n\
+    \            if (r % 2) buckets[--r].push_back(id);\n        }\n    }\n    auto\
+    \ visit = [&](auto&& self, std::size_t i, std::size_t l, std::size_t r) -> void\
+    \ {\n        if (l >= std::size_t(times)) return;\n        const auto saved =\
+    \ state.snapshot();\n        for (int id : buckets[i]) state.apply(id);\n    \
+    \    if (r-l == 1) state.answer(int(l));\n        else {\n            auto m =\
+    \ l+(r-l)/2;\n            self(self, 2*i, l, m);\n            self(self, 2*i+1,\
+    \ m, r);\n        }\n        state.rollback(saved);\n    };\n    visit(visit,\
+    \ 1, 0, size);\n}\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineLifetimes.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <span>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct Lifetime { int begin, end, id; };\n\n// At\
+    \ each time t, calls answer(t) with all begin <= t < end events applied\n// to\
+    \ the initial state. Overlapping occurrences of the same ID apply twice.\n// Application\
     \ order is unspecified; answers must be independent of it.\n// State supplies\
     \ snapshot(), apply(id), rollback(token), answer(t).\n// Outputs written by answer()\
     \ must survive rollback.\ntemplate<class State>\nvoid run_lifetimes(int times,\
@@ -77,8 +79,8 @@ data:
   - tests/daily_offline_dynamic_reachability.cpp
   - tests/offline_lifetimes.cpp
   - tests/rollback_potential_dsu.cpp
-  timestamp: '2026-12-15 22:40:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-dynamic-graph-vertex-add-component-sum.test.cpp
 documentation_of: daily/algorithm/OfflineLifetimes.hpp

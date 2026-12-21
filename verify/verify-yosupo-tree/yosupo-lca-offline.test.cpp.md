@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/lca
@@ -16,9 +16,10 @@ data:
     - https://judge.yosupo.jp/problem/lca
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp\"\n\
     #define PROBLEM \"https://judge.yosupo.jp/problem/lca\"\n#line 2 \"daily/tree/OfflineLCA.hpp\"\
-    \n#include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1\
-    \ denotes a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Parent -1 denotes\
+    \ a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
     \ int> parent,\n                                    std::span<const std::pair<int,int>>\
     \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
@@ -62,8 +63,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
 layout: document

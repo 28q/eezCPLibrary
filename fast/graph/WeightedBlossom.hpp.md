@@ -6,16 +6,17 @@ data:
     path: tests/weighted_blossom.cpp
     title: tests/weighted_blossom.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
     title: verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/WeightedBlossom.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/WeightedBlossom.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/WeightedBlossom.hpp
+  bundledCode: "#line 2 \"fast/graph/WeightedBlossom.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/WeightedBlossom.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::weighted_blossom\
     \ {\n\nusing Wide = __int128_t;\nstruct Edge { int u,v; long long weight; };\n\
@@ -159,7 +160,8 @@ data:
     weighted_blossom size\");\n    if (n > 4096 || edges.size() > INT_MAX) throw std::length_error(\"\
     weighted_blossom size\");\n    return detail::Search(n,edges,cap >= 0).run(cap);\n\
     }\n\n} // namespace eez::fast::weighted_blossom\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/WeightedBlossom.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/WeightedBlossom.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::weighted_blossom\
     \ {\n\nusing Wide = __int128_t;\nstruct Edge { int u,v; long long weight; };\n\
@@ -308,8 +310,8 @@ data:
   path: fast/graph/WeightedBlossom.hpp
   requiredBy:
   - tests/weighted_blossom.cpp
-  timestamp: '2026-12-16 02:40:12+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-general-weighted-matching.test.cpp
 documentation_of: fast/graph/WeightedBlossom.hpp

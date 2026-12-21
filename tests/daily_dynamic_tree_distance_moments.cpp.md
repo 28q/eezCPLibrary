@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -23,46 +23,48 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/CentroidDecomposition.hpp\"\n#include <algorithm>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i] is the original-tree\
-    \ distance to the\n// centroid ancestor at depth i (if distances were requested).\n\
-    struct CentroidDecomposition {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>>\
-    \ dist;\n\n    CentroidDecomposition(int n, std::span<const std::pair<int,int>>\
-    \ edges,\n                          bool store_distances = false) {\n        if\
-    \ (n < 0 || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
-    expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
-    \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
-    \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
-    \ adj[v].push_back(u);\n        }\n        parent.assign(n, -1); level.assign(n,\
-    \ -1);\n        if (store_distances) dist.resize(n);\n        std::vector<int>\
-    \ tree_parent(n), sub(n), seen(n, -1), order;\n        std::vector<std::pair<int,int>>\
-    \ todo;\n        int epoch = 0;\n        for (int root = 0; root < n; ++root)\
-    \ if (level[root] < 0) {\n            todo.emplace_back(root, -1);\n         \
-    \   while (!todo.empty()) {\n                auto [s, p] = todo.back(); todo.pop_back();\n\
-    \                order.assign(1, s); tree_parent[s] = -1; seen[s] = epoch;\n \
-    \               for (std::size_t k = 0; k < order.size(); ++k) {\n           \
-    \         int u = order[k]; sub[u] = 1;\n                    for (int v : adj[u])\
-    \ if (level[v] < 0 && v != tree_parent[u]) {\n                        if (seen[v]\
-    \ == epoch) throw std::invalid_argument(\"forest has a cycle\");\n           \
-    \             seen[v] = epoch; tree_parent[v] = u; order.push_back(v);\n     \
-    \               }\n                }\n                ++epoch;\n             \
-    \   const int count = int(order.size());\n                // Follow the only child\
-    \ whose subtree exceeds half, if it exists.\n                int c = s;\n    \
-    \            for (auto it = order.rbegin(); it != order.rend(); ++it) {\n    \
-    \                int u = *it;\n                    if (tree_parent[u] >= 0) sub[tree_parent[u]]\
-    \ += sub[u];\n                    if (sub[u] > count / 2 && c == s) c = u;\n \
-    \               }\n                parent[c] = p; level[c] = p == -1 ? 0 : level[p]\
-    \ + 1;\n                if (store_distances) {\n                    order.assign(1,\
-    \ c); tree_parent[c] = -1; dist[c].push_back(0);\n                    for (std::size_t\
-    \ k = 0; k < order.size(); ++k) {\n                        int u = order[k];\n\
-    \                        for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
-    \ {\n                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
+  bundledCode: "#line 2 \"daily/tree/DynamicTreeDistanceMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeDistanceMoments.hpp.html\n\
+    #line 2 \"daily/tree/CentroidDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i]\
+    \ is the original-tree distance to the\n// centroid ancestor at depth i (if distances\
+    \ were requested).\nstruct CentroidDecomposition {\n    std::vector<int> parent,\
+    \ level;\n    std::vector<std::vector<int>> dist;\n\n    CentroidDecomposition(int\
+    \ n, std::span<const std::pair<int,int>> edges,\n                          bool\
+    \ store_distances = false) {\n        if (n < 0 || edges.size() > (n ? std::size_t(n\
+    \ - 1) : 0))\n            throw std::invalid_argument(\"expected a forest\");\n\
+    \        std::vector<std::vector<int>> adj(n);\n        for (auto [u, v] : edges)\
+    \ {\n            if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
+    forest endpoint\");\n            adj[u].push_back(v); adj[v].push_back(u);\n \
+    \       }\n        parent.assign(n, -1); level.assign(n, -1);\n        if (store_distances)\
+    \ dist.resize(n);\n        std::vector<int> tree_parent(n), sub(n), seen(n, -1),\
+    \ order;\n        std::vector<std::pair<int,int>> todo;\n        int epoch = 0;\n\
+    \        for (int root = 0; root < n; ++root) if (level[root] < 0) {\n       \
+    \     todo.emplace_back(root, -1);\n            while (!todo.empty()) {\n    \
+    \            auto [s, p] = todo.back(); todo.pop_back();\n                order.assign(1,\
+    \ s); tree_parent[s] = -1; seen[s] = epoch;\n                for (std::size_t\
+    \ k = 0; k < order.size(); ++k) {\n                    int u = order[k]; sub[u]\
+    \ = 1;\n                    for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
+    \ {\n                        if (seen[v] == epoch) throw std::invalid_argument(\"\
+    forest has a cycle\");\n                        seen[v] = epoch; tree_parent[v]\
+    \ = u; order.push_back(v);\n                    }\n                }\n       \
+    \         ++epoch;\n                const int count = int(order.size());\n   \
+    \             // Follow the only child whose subtree exceeds half, if it exists.\n\
+    \                int c = s;\n                for (auto it = order.rbegin(); it\
+    \ != order.rend(); ++it) {\n                    int u = *it;\n               \
+    \     if (tree_parent[u] >= 0) sub[tree_parent[u]] += sub[u];\n              \
+    \      if (sub[u] > count / 2 && c == s) c = u;\n                }\n         \
+    \       parent[c] = p; level[c] = p == -1 ? 0 : level[p] + 1;\n              \
+    \  if (store_distances) {\n                    order.assign(1, c); tree_parent[c]\
+    \ = -1; dist[c].push_back(0);\n                    for (std::size_t k = 0; k <\
+    \ order.size(); ++k) {\n                        int u = order[k];\n          \
+    \              for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u]) {\n\
+    \                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
-    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 3 \"daily/tree/DynamicTreeDistanceMoments.hpp\"\
-    \n#include <cstddef>\n#line 8 \"daily/tree/DynamicTreeDistanceMoments.hpp\"\n\n\
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/tree/DynamicTreeDistanceMoments.hpp\"\
+    \n#include <cstddef>\n#line 9 \"daily/tree/DynamicTreeDistanceMoments.hpp\"\n\n\
     namespace eez::daily {\ntemplate<class T>\nstruct TreeDistanceMomentQuery { T\
     \ weight=T(0),distance=T(0),squared_distance=T(0); };\n\ntemplate<class T>\nclass\
     \ DynamicTreeDistanceMoments {\n    using Moment=TreeDistanceMomentQuery<T>;\n\
@@ -95,8 +97,9 @@ data:
     \ + d(c,u).\n            answer.weight=answer.weight+w;\n            answer.distance=answer.distance+first+d*w;\n\
     \            answer.squared_distance=answer.squared_distance+second+T(2)*d*first+d*d*w;\n\
     \        }\n        return answer;\n    }\n};\n}  // namespace eez::daily\n#line\
-    \ 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\
+    \ 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
     inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
     \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
@@ -109,9 +112,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -212,7 +215,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_tree_distance_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_tree_distance_moments.cpp

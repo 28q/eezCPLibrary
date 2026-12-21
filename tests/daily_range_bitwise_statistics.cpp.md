@@ -12,14 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/RangeBitwiseStatistics.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<unsigned Width = 64>\n\
-    class RangeBitwiseStatistics {\n    static_assert(1 <= Width && Width <= 64);\n\
-    public:\n    using Word = std::uint64_t;\n    using Count = std::uint32_t;\n \
-    \   static constexpr Word mask = std::numeric_limits<Word>::max()>>(64-Width);\n\
+  bundledCode: "#line 2 \"daily/data-structure/RangeBitwiseStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeBitwiseStatistics.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<unsigned Width = 64>\nclass RangeBitwiseStatistics {\n    static_assert(1\
+    \ <= Width && Width <= 64);\npublic:\n    using Word = std::uint64_t;\n    using\
+    \ Count = std::uint32_t;\n    static constexpr Word mask = std::numeric_limits<Word>::max()>>(64-Width);\n\
     \    struct Sum {\n        Word hi = 0,lo = 0;\n        friend bool operator==(Sum,Sum)\
     \ = default;\n        std::string decimal() const {\n            std::array<std::uint32_t,4>\
     \ words{std::uint32_t(lo),std::uint32_t(lo>>32),\n                           \
@@ -238,7 +237,7 @@ data:
   isVerificationFile: false
   path: tests/daily_range_bitwise_statistics.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:36:24+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_range_bitwise_statistics.cpp

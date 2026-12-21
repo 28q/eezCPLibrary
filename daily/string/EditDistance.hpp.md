@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/EditDistance.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/EditDistance.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/EditDistance.hpp
+  bundledCode: "#line 2 \"daily/string/EditDistance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/EditDistance.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <optional>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class A, class B>\nstd::size_t\
     \ edit_distance(const A& a, const B& b) {\n    const std::size_t n = a.size(),\
@@ -58,7 +59,8 @@ data:
     \            --i;\n        } else {\n            out.operations.push_back(EditOp::Insert);\n\
     \            --j;\n        }\n    }\n    std::reverse(out.operations.begin(),\
     \ out.operations.end());\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/EditDistance.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/EditDistance.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <optional>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class A, class B>\nstd::size_t\
     \ edit_distance(const A& a, const B& b) {\n    const std::size_t n = a.size(),\
@@ -109,7 +111,7 @@ data:
   path: daily/string/EditDistance.hpp
   requiredBy:
   - tests/daily_string_combinatorial.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/EditDistance.hpp

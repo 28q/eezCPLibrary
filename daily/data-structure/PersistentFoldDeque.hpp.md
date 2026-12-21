@@ -6,26 +6,26 @@ data:
     path: tests/persistent_fold_deque.cpp
     title: tests/persistent_fold_deque.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
     title: verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Fully persistent deque over a (possibly noncommutative) monoid.\n\
-    // Version 0 is empty. Every update appends a new version.\ntemplate<class T,class\
-    \ Op>\nclass PersistentFoldDeque {\n    struct Node {\n        int parent,jump,depth;\n\
-    \        T value,up,down; // both jump aggregates exclude the jump endpoint\n\
-    \    };\n    struct Version { int first,last,size; };\n    T id;\n    [[no_unique_address]]\
-    \ Op op;\n    std::vector<Node> nodes;\n    std::vector<Version> versions;\n \
-    \   static constexpr int max_size=std::numeric_limits<int>::max()/2;\n\n    int\
-    \ new_node(int p,const T& x) {\n        if (nodes.size()>=std::size_t(max_size))\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentFoldDeque.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentFoldDeque.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentFoldDeque.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentFoldDeque.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Fully persistent deque over\
+    \ a (possibly noncommutative) monoid.\n// Version 0 is empty. Every update appends\
+    \ a new version.\ntemplate<class T,class Op>\nclass PersistentFoldDeque {\n  \
+    \  struct Node {\n        int parent,jump,depth;\n        T value,up,down; //\
+    \ both jump aggregates exclude the jump endpoint\n    };\n    struct Version {\
+    \ int first,last,size; };\n    T id;\n    [[no_unique_address]] Op op;\n    std::vector<Node>\
+    \ nodes;\n    std::vector<Version> versions;\n    static constexpr int max_size=std::numeric_limits<int>::max()/2;\n\
+    \n    int new_node(int p,const T& x) {\n        if (nodes.size()>=std::size_t(max_size))\
     \ throw std::length_error(\"deque nodes\");\n        const int v=int(nodes.size()),q=nodes[p].jump,r=nodes[q].jump;\n\
     \        const int depth=nodes[p].depth+1;\n        if (nodes[p].depth-nodes[q].depth==nodes[q].depth-nodes[r].depth)\
     \ {\n            T up=op(op(x,nodes[p].up),nodes[q].up);\n            T down=op(op(nodes[q].down,nodes[p].down),x);\n\
@@ -80,8 +80,9 @@ data:
     \  auto v=versions.at(version);\n        if (!v.size) return id;\n        int\
     \ w=lca(v.first,v.last);\n        return op(op(fold_to(v.first,w,false),nodes[w].value),fold_to(v.last,w,true));\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentFoldDeque.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentFoldDeque.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Fully persistent deque over\
     \ a (possibly noncommutative) monoid.\n// Version 0 is empty. Every update appends\
     \ a new version.\ntemplate<class T,class Op>\nclass PersistentFoldDeque {\n  \
@@ -149,8 +150,8 @@ data:
   path: daily/data-structure/PersistentFoldDeque.hpp
   requiredBy:
   - tests/persistent_fold_deque.cpp
-  timestamp: '2026-12-15 23:30:52+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-persistent-queue.test.cpp
 documentation_of: daily/data-structure/PersistentFoldDeque.hpp
@@ -203,7 +204,7 @@ int main() {
 ジャンプごとに両方向の集約を保持し、共通祖先を経由してパスを集約します。
 
 push と reverse は確保のため償却 O(1) です。
-pop・at・fold は $O(1+\log(P+1))$（$P$ はこれまでの push 回数）で、
+pop・at・fold は $O(\log(P+2))$（$P$ はこれまでの push 回数）で、
 pop にはバージョン追加の償却 O(1) が別にかかります。
 size・empty・front・back は O(1) です。
 これらは T のコピーと演算の費用を除いた計算量です。

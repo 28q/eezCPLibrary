@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/PeriodicTimetableRoutes.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct PeriodicTripArc {\n    int\
-    \ from,to;\n    std::uint64_t first,period,duration;\n    std::optional<std::uint64_t>\
+  bundledCode: "#line 2 \"daily/graph/PeriodicTimetableRoutes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/PeriodicTimetableRoutes.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct PeriodicTripArc\
+    \ {\n    int from,to;\n    std::uint64_t first,period,duration;\n    std::optional<std::uint64_t>\
     \ last = std::nullopt;\n};\nstruct TimedRouteStep { std::size_t arc_id; std::uint64_t\
     \ departure,arrival; };\nstruct PeriodicTimetableRoute { std::uint64_t departure,arrival;\
     \ std::vector<TimedRouteStep> rides; };\n\nclass PeriodicTimetableRoutes {\n \
@@ -166,7 +166,7 @@ data:
   isVerificationFile: false
   path: tests/daily_periodic_timetable_routes.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:50:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_periodic_timetable_routes.cpp

@@ -10,18 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntegerAliasSampler.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <random>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass IntegerAliasSampler {\n    using U=std::uint64_t;\n    struct Mass { std::size_t\
-    \ units; U rest; }; // units * total_ + rest\n    struct Bucket { U cut; std::size_t\
-    \ fallback; };\n    U total_=0;\n    std::vector<Bucket> buckets_;\n\n    Mass\
-    \ add(Mass a,Mass b) const noexcept {\n        a.units+=b.units;\n        if (a.rest>=total_-b.rest)\
-    \ {\n            a.rest-=total_-b.rest;\n            ++a.units;\n        } else\
-    \ a.rest+=b.rest;\n        return a;\n    }\n\n    Mass scale(U weight,std::size_t\
-    \ n) const noexcept {\n        // Use ordinary division whenever the scaled numerator\
-    \ fits.\n        if (std::in_range<U>(n) &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/IntegerAliasSampler.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerAliasSampler.hpp
+  bundledCode: "#line 2 \"daily/math/IntegerAliasSampler.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerAliasSampler.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IntegerAliasSampler {\n    using U=std::uint64_t;\n\
+    \    struct Mass { std::size_t units; U rest; }; // units * total_ + rest\n  \
+    \  struct Bucket { U cut; std::size_t fallback; };\n    U total_=0;\n    std::vector<Bucket>\
+    \ buckets_;\n\n    Mass add(Mass a,Mass b) const noexcept {\n        a.units+=b.units;\n\
+    \        if (a.rest>=total_-b.rest) {\n            a.rest-=total_-b.rest;\n  \
+    \          ++a.units;\n        } else a.rest+=b.rest;\n        return a;\n   \
+    \ }\n\n    Mass scale(U weight,std::size_t n) const noexcept {\n        // Use\
+    \ ordinary division whenever the scaled numerator fits.\n        if (std::in_range<U>(n)\
+    \ &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
     \ {\n            const U p=weight*static_cast<U>(n);\n            return {static_cast<std::size_t>(p/total_),p%total_};\n\
     \        }\n        Mass ans{0,0},x{weight==total_?1U:0U,weight==total_?U{0}:weight};\n\
     \        for (;n;n>>=1) {\n            if (n&1) ans=add(ans,x);\n            if\
@@ -52,17 +55,19 @@ data:
     \ sample(URBG& engine) const {\n        const auto column=std::uniform_int_distribution<std::size_t>(0,size()-1)(engine);\n\
     \        const auto ticket=std::uniform_int_distribution<U>(0,total_-1)(engine);\n\
     \        return pick(column,ticket);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <random>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass IntegerAliasSampler {\n \
-    \   using U=std::uint64_t;\n    struct Mass { std::size_t units; U rest; }; //\
-    \ units * total_ + rest\n    struct Bucket { U cut; std::size_t fallback; };\n\
-    \    U total_=0;\n    std::vector<Bucket> buckets_;\n\n    Mass add(Mass a,Mass\
-    \ b) const noexcept {\n        a.units+=b.units;\n        if (a.rest>=total_-b.rest)\
-    \ {\n            a.rest-=total_-b.rest;\n            ++a.units;\n        } else\
-    \ a.rest+=b.rest;\n        return a;\n    }\n\n    Mass scale(U weight,std::size_t\
-    \ n) const noexcept {\n        // Use ordinary division whenever the scaled numerator\
-    \ fits.\n        if (std::in_range<U>(n) &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerAliasSampler.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/IntegerAliasSampler.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <random>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass IntegerAliasSampler {\n    using U=std::uint64_t;\n\
+    \    struct Mass { std::size_t units; U rest; }; // units * total_ + rest\n  \
+    \  struct Bucket { U cut; std::size_t fallback; };\n    U total_=0;\n    std::vector<Bucket>\
+    \ buckets_;\n\n    Mass add(Mass a,Mass b) const noexcept {\n        a.units+=b.units;\n\
+    \        if (a.rest>=total_-b.rest) {\n            a.rest-=total_-b.rest;\n  \
+    \          ++a.units;\n        } else a.rest+=b.rest;\n        return a;\n   \
+    \ }\n\n    Mass scale(U weight,std::size_t n) const noexcept {\n        // Use\
+    \ ordinary division whenever the scaled numerator fits.\n        if (std::in_range<U>(n)\
+    \ &&\n            (weight==0 || static_cast<U>(n)<=std::numeric_limits<U>::max()/weight))\
     \ {\n            const U p=weight*static_cast<U>(n);\n            return {static_cast<std::size_t>(p/total_),p%total_};\n\
     \        }\n        Mass ans{0,0},x{weight==total_?1U:0U,weight==total_?U{0}:weight};\n\
     \        for (;n;n>>=1) {\n            if (n&1) ans=add(ans,x);\n            if\
@@ -98,7 +103,7 @@ data:
   path: daily/math/IntegerAliasSampler.hpp
   requiredBy:
   - tests/daily_alias_bernstein.cpp
-  timestamp: '2026-12-19 04:31:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/IntegerAliasSampler.hpp
@@ -123,7 +128,7 @@ title: "\u6574\u6570\u91CD\u307F\u306B\u6BD4\u4F8B\u3057\u305F\u96E2\u6563\u30B5
 
 ## 計算量
 
-保存領域 $O(N)$、前計算は最悪 $O(N(1+\log N))$。
+保存領域 $O(N)$、前計算は最悪 $O(N\log N)$。
 すべての $Nw_i$ が uint64_t に収まる場合は $O(N)$。
 pick は $O(1)$、sample は整数一様乱数をそれぞれ一回要求する（再試行は分布実装に依存）。
 

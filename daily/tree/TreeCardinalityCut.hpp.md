@@ -10,19 +10,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeCardinalityCut.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct TreeCutEdge { int u,v; std::int64_t\
-    \ weight; };\nenum class TreeCutObjective { Minimize, Maximize };\nstruct TreeCardinalityCut\
-    \ {\n    std::int64_t weight;\n    std::vector<int> selected;\n    std::vector<std::size_t>\
-    \ crossing_edges;\n};\n\ninline TreeCardinalityCut tree_cardinality_cut(int n,std::span<const\
-    \ TreeCutEdge> edges,\n    int count,TreeCutObjective objective=TreeCutObjective::Minimize)\
-    \ {\n    using I=std::int64_t;\n    using Id=std::size_t;\n    constexpr I max=std::numeric_limits<I>::max();\n\
-    \    if(n<0 || n==std::numeric_limits<int>::max() || count<0 || count>n)\n   \
-    \     throw std::invalid_argument(\"invalid cardinality cut size\");\n    const\
-    \ bool invert=count>n-count;\n    const Id cap=static_cast<Id>(invert?n-count:count),missing=edges.size();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeCardinalityCut.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeCardinalityCut.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeCardinalityCut.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeCardinalityCut.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreeCutEdge\
+    \ { int u,v; std::int64_t weight; };\nenum class TreeCutObjective { Minimize,\
+    \ Maximize };\nstruct TreeCardinalityCut {\n    std::int64_t weight;\n    std::vector<int>\
+    \ selected;\n    std::vector<std::size_t> crossing_edges;\n};\n\ninline TreeCardinalityCut\
+    \ tree_cardinality_cut(int n,std::span<const TreeCutEdge> edges,\n    int count,TreeCutObjective\
+    \ objective=TreeCutObjective::Minimize) {\n    using I=std::int64_t;\n    using\
+    \ Id=std::size_t;\n    constexpr I max=std::numeric_limits<I>::max();\n    if(n<0\
+    \ || n==std::numeric_limits<int>::max() || count<0 || count>n)\n        throw\
+    \ std::invalid_argument(\"invalid cardinality cut size\");\n    const bool invert=count>n-count;\n\
+    \    const Id cap=static_cast<Id>(invert?n-count:count),missing=edges.size();\n\
     \    const int root=n;\n    std::vector<std::vector<Id>> g(n);\n    I magnitude=0;\n\
     \    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v,w]=edges[i];\n\
     \        if(u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"cardinality\
@@ -63,18 +66,20 @@ data:
     \ v=0;v<n;++v) if(bool(color[v])!=invert) out.selected.push_back(v);\n    for(Id\
     \ i=0;i<edges.size();++i) if(color[edges[i].u]!=color[edges[i].v]) out.crossing_edges.push_back(i);\n\
     \    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct TreeCutEdge { int u,v; std::int64_t weight; };\nenum class TreeCutObjective\
-    \ { Minimize, Maximize };\nstruct TreeCardinalityCut {\n    std::int64_t weight;\n\
-    \    std::vector<int> selected;\n    std::vector<std::size_t> crossing_edges;\n\
-    };\n\ninline TreeCardinalityCut tree_cardinality_cut(int n,std::span<const TreeCutEdge>\
-    \ edges,\n    int count,TreeCutObjective objective=TreeCutObjective::Minimize)\
-    \ {\n    using I=std::int64_t;\n    using Id=std::size_t;\n    constexpr I max=std::numeric_limits<I>::max();\n\
-    \    if(n<0 || n==std::numeric_limits<int>::max() || count<0 || count>n)\n   \
-    \     throw std::invalid_argument(\"invalid cardinality cut size\");\n    const\
-    \ bool invert=count>n-count;\n    const Id cap=static_cast<Id>(invert?n-count:count),missing=edges.size();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeCardinalityCut.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeCardinalityCut.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreeCutEdge\
+    \ { int u,v; std::int64_t weight; };\nenum class TreeCutObjective { Minimize,\
+    \ Maximize };\nstruct TreeCardinalityCut {\n    std::int64_t weight;\n    std::vector<int>\
+    \ selected;\n    std::vector<std::size_t> crossing_edges;\n};\n\ninline TreeCardinalityCut\
+    \ tree_cardinality_cut(int n,std::span<const TreeCutEdge> edges,\n    int count,TreeCutObjective\
+    \ objective=TreeCutObjective::Minimize) {\n    using I=std::int64_t;\n    using\
+    \ Id=std::size_t;\n    constexpr I max=std::numeric_limits<I>::max();\n    if(n<0\
+    \ || n==std::numeric_limits<int>::max() || count<0 || count>n)\n        throw\
+    \ std::invalid_argument(\"invalid cardinality cut size\");\n    const bool invert=count>n-count;\n\
+    \    const Id cap=static_cast<Id>(invert?n-count:count),missing=edges.size();\n\
     \    const int root=n;\n    std::vector<std::vector<Id>> g(n);\n    I magnitude=0;\n\
     \    for(Id i=0;i<edges.size();++i) {\n        const auto [u,v,w]=edges[i];\n\
     \        if(u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"cardinality\
@@ -120,7 +125,7 @@ data:
   path: daily/tree/TreeCardinalityCut.hpp
   requiredBy:
   - tests/daily_tree_color_and_cardinality.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeCardinalityCut.hpp

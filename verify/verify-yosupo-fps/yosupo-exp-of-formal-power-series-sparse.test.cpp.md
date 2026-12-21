@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/EulerEquation.hpp
     title: "Euler \u4F5C\u7528\u7D20\u306E\u758E\u306A\u4FC2\u6570\u65B9\u7A0B\u5F0F"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse
@@ -19,35 +19,36 @@ data:
     - https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/exp_of_formal_power_series_sparse\"\
-    \n#line 2 \"fast/fps/EulerEquation.hpp\"\n#include <algorithm>\n#include <climits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// E=x*d/dx. Solve sum x^d P_d(E)y=f modulo x^n over an exact field,\n\
-    // optionally fixing individual coefficients of y (repeated pins allowed).\ntemplate<class\
-    \ F>\nclass EulerEquation {\n    using Vec = std::vector<F>;\npublic:\n    struct\
-    \ Term { int shift; Vec polynomial; }; // low coefficient first\n    struct Pin\
-    \ { int index; F value; };\n    struct Result {\n        bool feasible;\n    \
-    \    Vec particular;\n        std::vector<Vec> kernel;\n        Vec obstruction;\
-    \ // left null-vector, equations first then pins\n    };\nprivate:\n    static\
-    \ F eval(const Vec& p, int j) {\n        if (p.empty()) return F(0);\n       \
-    \ F y = p.back();\n        for (auto it = p.rbegin()+1; it != p.rend(); ++it)\
-    \ y = y*F(j)+*it;\n        return y;\n    }\npublic:\n    // limit bounds the\
-    \ number of zero diagonal entries with no pin.\n    static Result solve(const\
-    \ std::vector<Term>& terms, const Vec& rhs,\n                        const std::vector<Pin>&\
-    \ pins = {}, int limit = 128) {\n        if (limit < 0) throw std::invalid_argument(\"\
-    EulerEquation: limit\");\n        if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n\
-    \            throw std::length_error(\"EulerEquation: size\");\n        const\
-    \ int n = int(rhs.size()), p = int(pins.size());\n        std::vector<int> fixed(n,-1),\
-    \ free_id(n,-1), singular;\n        for (int j = 0; j < p; ++j) {\n          \
-    \  int i = pins[j].index;\n            if (i < 0 || i >= n) throw std::out_of_range(\"\
-    EulerEquation: pin\");\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\
-    \n        Vec inv(n,F(0));\n        std::vector<const Term*> lower;\n        for\
-    \ (const auto& t : terms) {\n            if (t.shift < 0) throw std::invalid_argument(\"\
-    EulerEquation: negative shift\");\n            if (t.shift == 0) {\n         \
-    \       for (int i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n  \
-    \          } else if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n\
-    \        }\n        int r = 0;\n        // Batch invert nonzero diagonal entries.\n\
-    \        F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i\
-    \ < n; ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
+    \n#line 2 \"fast/fps/EulerEquation.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/EulerEquation.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// E=x*d/dx. Solve sum x^d P_d(E)y=f\
+    \ modulo x^n over an exact field,\n// optionally fixing individual coefficients\
+    \ of y (repeated pins allowed).\ntemplate<class F>\nclass EulerEquation {\n  \
+    \  using Vec = std::vector<F>;\npublic:\n    struct Term { int shift; Vec polynomial;\
+    \ }; // low coefficient first\n    struct Pin { int index; F value; };\n    struct\
+    \ Result {\n        bool feasible;\n        Vec particular;\n        std::vector<Vec>\
+    \ kernel;\n        Vec obstruction; // left null-vector, equations first then\
+    \ pins\n    };\nprivate:\n    static F eval(const Vec& p, int j) {\n        if\
+    \ (p.empty()) return F(0);\n        F y = p.back();\n        for (auto it = p.rbegin()+1;\
+    \ it != p.rend(); ++it) y = y*F(j)+*it;\n        return y;\n    }\npublic:\n \
+    \   // limit bounds the number of zero diagonal entries with no pin.\n    static\
+    \ Result solve(const std::vector<Term>& terms, const Vec& rhs,\n             \
+    \           const std::vector<Pin>& pins = {}, int limit = 128) {\n        if\
+    \ (limit < 0) throw std::invalid_argument(\"EulerEquation: limit\");\n       \
+    \ if (rhs.size() > INT_MAX || pins.size() > INT_MAX-rhs.size())\n            throw\
+    \ std::length_error(\"EulerEquation: size\");\n        const int n = int(rhs.size()),\
+    \ p = int(pins.size());\n        std::vector<int> fixed(n,-1), free_id(n,-1),\
+    \ singular;\n        for (int j = 0; j < p; ++j) {\n            int i = pins[j].index;\n\
+    \            if (i < 0 || i >= n) throw std::out_of_range(\"EulerEquation: pin\"\
+    );\n            if (fixed[i] < 0) fixed[i] = j;\n        }\n\n        Vec inv(n,F(0));\n\
+    \        std::vector<const Term*> lower;\n        for (const auto& t : terms)\
+    \ {\n            if (t.shift < 0) throw std::invalid_argument(\"EulerEquation:\
+    \ negative shift\");\n            if (t.shift == 0) {\n                for (int\
+    \ i = 0; i < n; ++i) inv[i] = inv[i]+eval(t.polynomial,i);\n            } else\
+    \ if (t.shift < n && !t.polynomial.empty()) lower.push_back(&t);\n        }\n\
+    \        int r = 0;\n        // Batch invert nonzero diagonal entries.\n     \
+    \   F product(1);\n        Vec prefix(n,F(1));\n        for (int i = 0; i < n;\
+    \ ++i) {\n            if (inv[i] == F(0)) {\n                singular.push_back(i);\n\
     \                if (fixed[i] < 0) free_id[i] = r++;\n            } else {\n \
     \               prefix[i] = product;\n                product = product*inv[i];\n\
     \            }\n        }\n        const int s = int(singular.size()), m = s+p;\n\
@@ -97,17 +98,16 @@ data:
     \        }\n\n        if (r) sweep(base,true);\n        Result ans{true,y,{},{}};\n\
     \        for (int j = rank; j < r; ++j) {\n            sweep(cols[j],false);\n\
     \            ans.kernel.push_back(y);\n        }\n        return ans;\n    }\n\
-    };\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/convolution/ntt998.hpp\"\
-    \n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    };\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -178,8 +178,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:08:39+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-exp-of-formal-power-series-sparse.test.cpp
 layout: document

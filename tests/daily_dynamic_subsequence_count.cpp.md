@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DynamicSubsequenceCount.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass DynamicSubsequenceCount {\npublic:\n    static\
-    \ constexpr std::size_t max_pattern_size = 64;\n\n    DynamicSubsequenceCount(std::string_view\
+  bundledCode: "#line 2 \"daily/string/DynamicSubsequenceCount.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicSubsequenceCount.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicSubsequenceCount {\n\
+    public:\n    static constexpr std::size_t max_pattern_size = 64;\n\n    DynamicSubsequenceCount(std::string_view\
     \ text,std::string_view pattern,std::uint32_t mod)\n        : n_(text.size()),\
     \ mod_(mod) {\n        if (!mod_) throw std::invalid_argument(\"dynamic subsequence\
     \ count modulus is zero\");\n        if (pattern.size()>max_pattern_size) throw\
@@ -146,7 +146,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_subsequence_count.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_subsequence_count.cpp

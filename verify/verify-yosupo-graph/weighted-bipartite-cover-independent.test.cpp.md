@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986 (BipartiteWeightedVertexCover)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/bipartite_independent_set
@@ -20,7 +20,8 @@ data:
     - https://judge.yosupo.jp/problem/bipartite_independent_set
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/bipartite_independent_set\"\
-    \n#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteWeightedVertexCover.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -75,9 +76,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/BipartiteWeightedVertexCover.hpp\"\n#include <span>\n#line 7 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/BipartiteWeightedVertexCover.hpp\"\n#include <span>\n#line 8 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
+    \n#include <utility>\n#line 10 \"daily/graph/BipartiteWeightedVertexCover.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct BipartiteWeightedVertexCover {\n    long\
     \ long cover_cost, independent_weight;\n    std::vector<int> left_cover,right_cover,left_independent,right_independent;\n\
     \    std::vector<long long> edge_packing;\n};\n\ninline BipartiteWeightedVertexCover\
@@ -124,8 +125,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:12:55+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
 layout: document

@@ -12,22 +12,22 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/OnlineIntervalPriorityIndex.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
-    \ <memory>\n#include <numeric>\n#include <optional>\n#include <queue>\n#include\
-    \ <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<bool Maximize = false>\nclass OnlineIntervalPriorityIndex\
-    \ {\npublic:\n    using Coord = std::int64_t;\n    using Priority = std::int64_t;\n\
-    \    using Id = std::size_t;\n    struct Interval { Coord left,right; Priority\
-    \ priority; };\n    struct Hit {\n        Priority priority;\n        Id id;\n\
-    \        friend bool operator==(const Hit&,const Hit&) = default;\n    };\n\n\
-    private:\n    using U = std::uint64_t;\n    static constexpr auto last_ = std::numeric_limits<U>::max();\n\
-    \    struct Order {\n        bool operator()(Hit a,Hit b) const noexcept {\n \
-    \           if (a.priority != b.priority)\n                return Maximize ? a.priority\
-    \ > b.priority : a.priority < b.priority;\n            return a.id < b.id;\n \
-    \       }\n    };\n    using Items = std::set<Hit,Order>;\n    struct Node {\n\
-    \        std::unique_ptr<Node> left,right;\n        Items items;\n    };\n   \
-    \ using Ptr = std::unique_ptr<Node>;\n    Ptr root_;\n    std::map<Id,Interval>\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineIntervalPriorityIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <memory>\n#include <numeric>\n#include <optional>\n#include\
+    \ <queue>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<bool Maximize = false>\nclass\
+    \ OnlineIntervalPriorityIndex {\npublic:\n    using Coord = std::int64_t;\n  \
+    \  using Priority = std::int64_t;\n    using Id = std::size_t;\n    struct Interval\
+    \ { Coord left,right; Priority priority; };\n    struct Hit {\n        Priority\
+    \ priority;\n        Id id;\n        friend bool operator==(const Hit&,const Hit&)\
+    \ = default;\n    };\n\nprivate:\n    using U = std::uint64_t;\n    static constexpr\
+    \ auto last_ = std::numeric_limits<U>::max();\n    struct Order {\n        bool\
+    \ operator()(Hit a,Hit b) const noexcept {\n            if (a.priority != b.priority)\n\
+    \                return Maximize ? a.priority > b.priority : a.priority < b.priority;\n\
+    \            return a.id < b.id;\n        }\n    };\n    using Items = std::set<Hit,Order>;\n\
+    \    struct Node {\n        std::unique_ptr<Node> left,right;\n        Items items;\n\
+    \    };\n    using Ptr = std::unique_ptr<Node>;\n    Ptr root_;\n    std::map<Id,Interval>\
     \ active_;\n    Id next_ = 0;\n\n    static U encode(Coord x) { return U(x)^(U{1}<<63);\
     \ }\n    static void add(Ptr& p,U l,U r,U x,U y,Hit h) {\n        if (!p) p =\
     \ std::make_unique<Node>();\n        if (x <= l && r <= y) {\n            p->items.insert(h);\n\
@@ -184,7 +184,7 @@ data:
   isVerificationFile: false
   path: tests/daily_online_interval_priority_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_online_interval_priority_index.cpp

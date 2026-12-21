@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LzwCompression.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/LzwCompression.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LzwCompression.hpp
+  bundledCode: "#line 2 \"daily/string/LzwCompression.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LzwCompression.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
     #include <unordered_map>\n#include <vector>\n\nnamespace eez::daily {\n\n// Codes\
@@ -51,7 +52,8 @@ data:
     \ first(code == next ? prev : code), first(prev), size + 1});\n        }\n   \
     \     if (!emit(code)) return std::nullopt;\n        prev = code;\n    }\n   \
     \ return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LzwCompression.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LzwCompression.hpp.html\n#include\
     \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
     \ <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n#include\
     \ <unordered_map>\n#include <vector>\n\nnamespace eez::daily {\n\n// Codes are\
@@ -95,7 +97,7 @@ data:
   path: daily/string/LzwCompression.hpp
   requiredBy:
   - tests/daily_text_arithmetic_and_cyclic.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LzwCompression.hpp

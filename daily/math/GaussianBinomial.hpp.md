@@ -6,23 +6,25 @@ data:
     path: tests/daily_q_binomial_and_krylov.cpp
     title: tests/daily_q_binomial_and_krylov.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/GaussianBinomial.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstd::vector<T>\
-    \ gaussian_binomial_row(std::size_t n,std::size_t max_k,const T& q,\n        \
-    \                             const T& zero,const T& one) {\n    if(n==std::numeric_limits<std::size_t>::max())\n\
-    \        throw std::length_error(\"q-binomial row too large\");\n    const auto\
-    \ k=std::min(n,max_k);\n    std::vector<T> row(k+1,zero), powers(k+1,one);\n \
-    \   for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n    row[0]=one;\n \
-    \   for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussianBinomial.hpp
+  bundledCode: "#line 2 \"daily/math/GaussianBinomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nstd::vector<T> gaussian_binomial_row(std::size_t n,std::size_t max_k,const\
+    \ T& q,\n                                     const T& zero,const T& one) {\n\
+    \    if(n==std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
+    q-binomial row too large\");\n    const auto k=std::min(n,max_k);\n    std::vector<T>\
+    \ row(k+1,zero), powers(k+1,one);\n    for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n\
+    \    row[0]=one;\n    for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
     \    return row;\n}\n\nclass GaussianBinomialPrime {\n    using U=std::uint32_t;\n\
     \    using W=std::uint64_t;\n    U p_,q_;\n    std::size_t limit_,order_=0;\n\
     \    std::vector<U> f_,fi_,ordinary_,ordinary_inverse_;\n    U mul(U a,U b) const\
@@ -57,13 +59,15 @@ data:
     \            n%=order_;k%=order_;\n            if(k>n)return 0;\n        }\n \
     \       return mul(upper,mul(f_[n],mul(fi_[k],fi_[n-k])));\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nstd::vector<T> gaussian_binomial_row(std::size_t n,std::size_t\
-    \ max_k,const T& q,\n                                     const T& zero,const\
-    \ T& one) {\n    if(n==std::numeric_limits<std::size_t>::max())\n        throw\
-    \ std::length_error(\"q-binomial row too large\");\n    const auto k=std::min(n,max_k);\n\
-    \    std::vector<T> row(k+1,zero), powers(k+1,one);\n    for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussianBinomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/GaussianBinomial.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\n\
+    std::vector<T> gaussian_binomial_row(std::size_t n,std::size_t max_k,const T&\
+    \ q,\n                                     const T& zero,const T& one) {\n   \
+    \ if(n==std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
+    q-binomial row too large\");\n    const auto k=std::min(n,max_k);\n    std::vector<T>\
+    \ row(k+1,zero), powers(k+1,one);\n    for(std::size_t i=1;i<=k;++i)powers[i]=powers[i-1]*q;\n\
     \    row[0]=one;\n    for(std::size_t i=1;i<=n;++i)\n        for(auto j=std::min(k,i);j>0;--j)row[j]=row[j-1]+powers[j]*row[j];\n\
     \    return row;\n}\n\nclass GaussianBinomialPrime {\n    using U=std::uint32_t;\n\
     \    using W=std::uint64_t;\n    U p_,q_;\n    std::size_t limit_,order_=0;\n\
@@ -104,8 +108,8 @@ data:
   path: daily/math/GaussianBinomial.hpp
   requiredBy:
   - tests/daily_q_binomial_and_krylov.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-q-binomial.test.cpp
 documentation_of: daily/math/GaussianBinomial.hpp

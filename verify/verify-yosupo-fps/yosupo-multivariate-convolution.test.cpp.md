@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/BoxSeries.hpp
     title: "\u7BB1\u578B\u6253\u3061\u5207\u308A\u591A\u5909\u6570\u7D1A\u6570"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/multivariate_convolution
@@ -19,57 +19,58 @@ data:
     - https://judge.yosupo.jp/problem/multivariate_convolution
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/multivariate_convolution\"\
-    \n#line 2 \"fast/fps/BoxSeries.hpp\"\n#include <algorithm>\n#include <bit>\n#include\
-    \ <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::fast {\n\n// Mixed-radix truncation modulo x_i^shape[i]. The first axis\
-    \ varies fastest.\n// Transform(v, false) turns cyclic convolution into pointwise\
-    \ product;\n// Transform(v, true) is its normalized inverse. Exact commutative\
-    \ ring.\ntemplate<class F, class Transform>\nclass BoxSeries {\n    using Vec\
-    \ = std::vector<F>;\n    using Shape = std::vector<int>;\n    Shape shape_;\n\
-    \    int n_ = 1;\n    Transform transform_;\n\n    void check(const Vec& a) const\
-    \ {\n        if (a.size() != std::size_t(n_)) throw std::invalid_argument(\"box\
-    \ volume mismatch\");\n    }\n    void run(Vec& a, bool inverse) {\n        const\
-    \ auto n = a.size();\n        transform_(a, inverse);\n        if (a.size() !=\
-    \ n) throw std::invalid_argument(\"transform resized vector\");\n    }\n\n   \
-    \ // For i+j=s < volume, chi(s)-chi(i)-chi(j) counts carries\n    // across the\
-    \ k-1 internal radix boundaries, modulo k.\n    Vec product(const Shape& shape,\
-    \ const Vec& a, const Vec& b, int n) {\n        if (n == 1) return {a[0]*b[0]};\n\
-    \        const int k = int(shape.size());\n        const int length = int(std::bit_ceil(unsigned(2*n-1)));\n\
-    \        std::vector<unsigned char> chi(n, 0);\n        int stride = 1;\n    \
-    \    for (int t = 1; t < k; ++t) {\n            stride *= shape[t-1];\n      \
-    \      for (int block = 1, i = stride; i < n; ++block, i += stride) {\n      \
-    \          const int delta = block % k;\n                for (int j = i; j < i+stride;\
-    \ ++j) {\n                    int c = chi[j] + delta;\n                    chi[j]\
-    \ = static_cast<unsigned char>(c < k ? c : c-k);\n                }\n        \
-    \    }\n        }\n        std::vector<Vec> x(k, Vec(length, F(0))), y(k, Vec(length,\
-    \ F(0)));\n        for (int i = 0; i < n; ++i) x[chi[i]][i] = a[i], y[chi[i]][i]\
-    \ = b[i];\n        for (int c = 0; c < k; ++c) {\n            run(x[c], false);\n\
-    \            run(y[c], false);\n        }\n        // Form the cyclic product\
-    \ in the carry coordinate at each frequency.\n        Vec z(k, F(0));\n      \
-    \  for (int f = 0; f < length; ++f) {\n            std::fill(z.begin(), z.end(),\
-    \ F(0));\n            for (int i = 0; i < k; ++i) {\n                const F u\
-    \ = x[i][f];\n                for (int j = 0; j < k-i; ++j) z[i+j] = z[i+j] +\
-    \ u*y[j][f];\n                for (int j = k-i; j < k; ++j) z[i+j-k] = z[i+j-k]\
-    \ + u*y[j][f];\n            }\n            for (int i = 0; i < k; ++i) x[i][f]\
-    \ = z[i];\n        }\n        for (auto& row : x) run(row, true);\n        Vec\
-    \ out;\n        out.reserve(n);\n        for (int i = 0; i < n; ++i) out.push_back(x[chi[i]][i]);\n\
-    \        return out;\n    }\n\n    // Lift along the last axis over the smaller\
-    \ quotient ring.\n    // If a*g = 1 + X^h r, extend by appending -g*r mod X^(d-h).\n\
-    \    Vec invert(Shape shape, const Vec& a, const F& unit, int n) {\n        if\
-    \ (n == 1) return {unit};\n        const int d = shape.back(), h = (d+1)/2, slice\
-    \ = n/d;\n        const int low = h*slice;\n        Shape half = shape;\n    \
-    \    if (h == 1) half.pop_back();\n        else half.back() = h;\n        Vec\
-    \ g = invert(std::move(half), a, unit, low);\n        g.resize(n, F(0));\n   \
-    \     Vec r = product(shape, a, g, n);\n        r.erase(r.begin(), r.begin()+low);\n\
-    \        if (d-h == 1) shape.pop_back();\n        else shape.back() = d-h;\n \
-    \       Vec extra = product(shape, g, r, n-low);\n        for (int i = low; i\
-    \ < n; ++i) g[i] = F(0) - extra[i-low];\n        return g;\n    }\n\npublic:\n\
-    \    BoxSeries(const Shape& dimensions, Transform transform)\n        : transform_(std::move(transform))\
-    \ {\n        for (int d : dimensions) {\n            if (d <= 0) throw std::invalid_argument(\"\
-    nonpositive radix\");\n            if (d > (1 << 29)/n_) throw std::length_error(\"\
-    box volume\");\n            if (d != 1) shape_.push_back(d);\n            n_ *=\
-    \ d;\n        }\n    }\n    int size() const { return n_; }\n\n    Vec multiply(const\
-    \ Vec& a, const Vec& b) {\n        check(a); check(b);\n        return product(shape_,\
+    \n#line 2 \"fast/fps/BoxSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/BoxSeries.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Mixed-radix\
+    \ truncation modulo x_i^shape[i]. The first axis varies fastest.\n// Transform(v,\
+    \ false) turns cyclic convolution into pointwise product;\n// Transform(v, true)\
+    \ is its normalized inverse. Exact commutative ring.\ntemplate<class F, class\
+    \ Transform>\nclass BoxSeries {\n    using Vec = std::vector<F>;\n    using Shape\
+    \ = std::vector<int>;\n    Shape shape_;\n    int n_ = 1;\n    Transform transform_;\n\
+    \n    void check(const Vec& a) const {\n        if (a.size() != std::size_t(n_))\
+    \ throw std::invalid_argument(\"box volume mismatch\");\n    }\n    void run(Vec&\
+    \ a, bool inverse) {\n        const auto n = a.size();\n        transform_(a,\
+    \ inverse);\n        if (a.size() != n) throw std::invalid_argument(\"transform\
+    \ resized vector\");\n    }\n\n    // For i+j=s < volume, chi(s)-chi(i)-chi(j)\
+    \ counts carries\n    // across the k-1 internal radix boundaries, modulo k.\n\
+    \    Vec product(const Shape& shape, const Vec& a, const Vec& b, int n) {\n  \
+    \      if (n == 1) return {a[0]*b[0]};\n        const int k = int(shape.size());\n\
+    \        const int length = int(std::bit_ceil(unsigned(2*n-1)));\n        std::vector<unsigned\
+    \ char> chi(n, 0);\n        int stride = 1;\n        for (int t = 1; t < k; ++t)\
+    \ {\n            stride *= shape[t-1];\n            for (int block = 1, i = stride;\
+    \ i < n; ++block, i += stride) {\n                const int delta = block % k;\n\
+    \                for (int j = i; j < i+stride; ++j) {\n                    int\
+    \ c = chi[j] + delta;\n                    chi[j] = static_cast<unsigned char>(c\
+    \ < k ? c : c-k);\n                }\n            }\n        }\n        std::vector<Vec>\
+    \ x(k, Vec(length, F(0))), y(k, Vec(length, F(0)));\n        for (int i = 0; i\
+    \ < n; ++i) x[chi[i]][i] = a[i], y[chi[i]][i] = b[i];\n        for (int c = 0;\
+    \ c < k; ++c) {\n            run(x[c], false);\n            run(y[c], false);\n\
+    \        }\n        // Form the cyclic product in the carry coordinate at each\
+    \ frequency.\n        Vec z(k, F(0));\n        for (int f = 0; f < length; ++f)\
+    \ {\n            std::fill(z.begin(), z.end(), F(0));\n            for (int i\
+    \ = 0; i < k; ++i) {\n                const F u = x[i][f];\n                for\
+    \ (int j = 0; j < k-i; ++j) z[i+j] = z[i+j] + u*y[j][f];\n                for\
+    \ (int j = k-i; j < k; ++j) z[i+j-k] = z[i+j-k] + u*y[j][f];\n            }\n\
+    \            for (int i = 0; i < k; ++i) x[i][f] = z[i];\n        }\n        for\
+    \ (auto& row : x) run(row, true);\n        Vec out;\n        out.reserve(n);\n\
+    \        for (int i = 0; i < n; ++i) out.push_back(x[chi[i]][i]);\n        return\
+    \ out;\n    }\n\n    // Lift along the last axis over the smaller quotient ring.\n\
+    \    // If a*g = 1 + X^h r, extend by appending -g*r mod X^(d-h).\n    Vec invert(Shape\
+    \ shape, const Vec& a, const F& unit, int n) {\n        if (n == 1) return {unit};\n\
+    \        const int d = shape.back(), h = (d+1)/2, slice = n/d;\n        const\
+    \ int low = h*slice;\n        Shape half = shape;\n        if (h == 1) half.pop_back();\n\
+    \        else half.back() = h;\n        Vec g = invert(std::move(half), a, unit,\
+    \ low);\n        g.resize(n, F(0));\n        Vec r = product(shape, a, g, n);\n\
+    \        r.erase(r.begin(), r.begin()+low);\n        if (d-h == 1) shape.pop_back();\n\
+    \        else shape.back() = d-h;\n        Vec extra = product(shape, g, r, n-low);\n\
+    \        for (int i = low; i < n; ++i) g[i] = F(0) - extra[i-low];\n        return\
+    \ g;\n    }\n\npublic:\n    BoxSeries(const Shape& dimensions, Transform transform)\n\
+    \        : transform_(std::move(transform)) {\n        for (int d : dimensions)\
+    \ {\n            if (d <= 0) throw std::invalid_argument(\"nonpositive radix\"\
+    );\n            if (d > (1 << 29)/n_) throw std::length_error(\"box volume\");\n\
+    \            if (d != 1) shape_.push_back(d);\n            n_ *= d;\n        }\n\
+    \    }\n    int size() const { return n_; }\n\n    Vec multiply(const Vec& a,\
+    \ const Vec& b) {\n        check(a); check(b);\n        return product(shape_,\
     \ a, b, n_);\n    }\n    Vec transpose(const Vec& a, const Vec& weights) {\n \
     \       check(a); check(weights);\n        Vec out = product(shape_, a, Vec(weights.rbegin(),\
     \ weights.rend()), n_);\n        std::reverse(out.begin(), out.end());\n     \
@@ -77,16 +78,16 @@ data:
     \        check(a);\n        if (!(a[0]*inv_constant == F(1))) throw std::invalid_argument(\"\
     invalid inverse\");\n        return invert(shape_, a, inv_constant, n_);\n   \
     \ }\n};\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/convolution/ntt998.hpp\"\
-    \n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n\
-    #include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
+    \ 5 \"daily/convolution/ntt998.hpp\"\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -157,8 +158,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:12:16+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-multivariate-convolution.test.cpp
 layout: document

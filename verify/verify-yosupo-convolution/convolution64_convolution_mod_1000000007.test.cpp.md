@@ -16,8 +16,8 @@ data:
     - https://judge.yosupo.jp/problem/convolution_mod_1000000007
   bundledCode: "#line 1 \"verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/convolution_mod_1000000007\"\
-    \n#include <iostream>\n#line 2 \"fast/convolution/Convolution64.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \n#include <iostream>\n#line 2 \"fast/convolution/Convolution64.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
     \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
     \ W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
@@ -96,7 +96,7 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 23:02:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: TEST_ACCEPTED
   verifiedWith: []
 documentation_of: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp

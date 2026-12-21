@@ -5,10 +5,10 @@ data:
     path: daily/graph/DirectedVertexFailureSCC.hpp
     title: "\u9802\u70B91\u3064\u3092\u9664\u3044\u305F\u5F8C\u306E\u5F37\u9023\u7D50\
       \u6027"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -20,27 +20,28 @@ data:
   attributes:
     links: []
   bundledCode: "#line 1 \"verify/custom/directed_vertex_failure_scc.cpp\"\n#include\
-    \ <iostream>\n#line 2 \"daily/graph/DirectedVertexFailureSCC.hpp\"\n#include <bit>\n\
-    #include <cstddef>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n#line 2 \"daily/graph/DominatorTree.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cassert>\n#line 11 \"daily/graph/DominatorTree.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
-    \ vertices map to -1. Vertices are indexed from zero.\ninline std::vector<int>\
-    \ dominator_tree(const std::vector<std::vector<int>>& graph,\n               \
-    \                       int root) {\n    assert(graph.size() < std::size_t(std::numeric_limits<int>::max()));\n\
-    \    const int n=int(graph.size());\n    assert(0<=root && root<n);\n    std::vector<int>\
-    \ number(n,0), vertex{0,root}, parent{0,0};\n    number[root]=1;\n    {\n    \
-    \    std::vector<std::pair<int,std::size_t>> stack;\n        stack.emplace_back(root,0);\n\
-    \        while (!stack.empty()) {\n            auto& [v,i]=stack.back();\n   \
-    \         if (i==graph[v].size()) { stack.pop_back(); continue; }\n          \
-    \  const int u=graph[v][i++];\n            assert(0<=u && u<n);\n            if\
-    \ (number[u]) continue;\n            number[u]=int(vertex.size());\n         \
-    \   vertex.push_back(u);\n            parent.push_back(number[v]);\n         \
-    \   stack.emplace_back(u,0);\n        }\n    }\n    const int size=int(vertex.size());\n\
-    \    std::vector<std::vector<int>> pred(size), bucket(size);\n    for(int i=1;i<size;++i)\
-    \ for(int u:graph[vertex[i]])\n        pred[number[u]].push_back(i); // every\
-    \ successor of a reachable vertex is reachable\n\n    std::vector<int> semi(size),label(size),ancestor(size),idom(size),path;\n\
+    \ <iostream>\n#line 2 \"daily/graph/DirectedVertexFailureSCC.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedVertexFailureSCC.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n#line 2\
+    \ \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
+    \n#include <algorithm>\n#include <cassert>\n#line 11 \"daily/graph/DominatorTree.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Immediate dominators in a directed graph. Root\
+    \ maps to itself;\n// unreachable vertices map to -1. Vertices are indexed from\
+    \ zero.\ninline std::vector<int> dominator_tree(const std::vector<std::vector<int>>&\
+    \ graph,\n                                      int root) {\n    assert(graph.size()\
+    \ < std::size_t(std::numeric_limits<int>::max()));\n    const int n=int(graph.size());\n\
+    \    assert(0<=root && root<n);\n    std::vector<int> number(n,0), vertex{0,root},\
+    \ parent{0,0};\n    number[root]=1;\n    {\n        std::vector<std::pair<int,std::size_t>>\
+    \ stack;\n        stack.emplace_back(root,0);\n        while (!stack.empty())\
+    \ {\n            auto& [v,i]=stack.back();\n            if (i==graph[v].size())\
+    \ { stack.pop_back(); continue; }\n            const int u=graph[v][i++];\n  \
+    \          assert(0<=u && u<n);\n            if (number[u]) continue;\n      \
+    \      number[u]=int(vertex.size());\n            vertex.push_back(u);\n     \
+    \       parent.push_back(number[v]);\n            stack.emplace_back(u,0);\n \
+    \       }\n    }\n    const int size=int(vertex.size());\n    std::vector<std::vector<int>>\
+    \ pred(size), bucket(size);\n    for(int i=1;i<size;++i) for(int u:graph[vertex[i]])\n\
+    \        pred[number[u]].push_back(i); // every successor of a reachable vertex\
+    \ is reachable\n\n    std::vector<int> semi(size),label(size),ancestor(size),idom(size),path;\n\
     \    std::iota(semi.begin(),semi.end(),0);\n    std::iota(label.begin(),label.end(),0);\n\
     \    auto eval = [&](int v) {\n        int x=v;\n        path.clear();\n     \
     \   while (ancestor[ancestor[x]] != 0) {\n            path.push_back(x);\n   \
@@ -55,10 +56,10 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\
-    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
-    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment\
+    \ { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
     \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
@@ -119,7 +120,7 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 12 \"daily/graph/DirectedVertexFailureSCC.hpp\"\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 13 \"daily/graph/DirectedVertexFailureSCC.hpp\"\
     \n\nnamespace eez::daily {\nclass DirectedVertexFailureSCC {\n    using Graph=std::vector<std::vector<int>>;\n\
     \    struct DFS { std::vector<int> parent,order,tin,tout,finish; };\n    static\
     \ DFS dfs(const Graph& g) {\n        const int n=int(g.size());\n        DFS d{std::vector<int>(n,-1),{},std::vector<int>(n),std::vector<int>(n),{}};\n\
@@ -215,7 +216,7 @@ data:
   isVerificationFile: false
   path: verify/custom/directed_vertex_failure_scc.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:41:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/directed_vertex_failure_scc.cpp

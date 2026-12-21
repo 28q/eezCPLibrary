@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/FornbergStencil.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <concepts>\n#include <cstddef>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Derivative weights\
-    \ of the interpolating polynomial at a fixed point on distinct nodes.\ntemplate<class\
-    \ Field>\nclass FornbergStencil {\n    std::vector<std::vector<Field>> weights_;\n\
-    \n    static void check_finite(const Field& x) {\n        if constexpr (std::floating_point<Field>)\n\
-    \            if (!std::isfinite(x)) throw std::overflow_error(\"finite-difference\
-    \ weight or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/FornbergStencil.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/FornbergStencil.hpp
+  bundledCode: "#line 2 \"daily/math/FornbergStencil.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FornbergStencil.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Derivative weights of the interpolating polynomial at a fixed point\
+    \ on distinct nodes.\ntemplate<class Field>\nclass FornbergStencil {\n    std::vector<std::vector<Field>>\
+    \ weights_;\n\n    static void check_finite(const Field& x) {\n        if constexpr\
+    \ (std::floating_point<Field>)\n            if (!std::isfinite(x)) throw std::overflow_error(\"\
+    finite-difference weight or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const\
     \ Field> nodes,Field point,std::size_t order) {\n        const auto n=nodes.size();\n\
     \        if (!n||order>=n) throw std::invalid_argument(\"finite-difference stencil\
     \ order\");\n        if constexpr (std::floating_point<Field>) {\n           \
@@ -51,15 +53,16 @@ data:
     \ sample count\");\n        const auto w=weights(derivative);\n        Field result{};\n\
     \        for (std::size_t i=0;i<size();++i) result=result+w[i]*samples[i];\n \
     \       return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <concepts>\n\
-    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Derivative weights of the interpolating polynomial\
-    \ at a fixed point on distinct nodes.\ntemplate<class Field>\nclass FornbergStencil\
-    \ {\n    std::vector<std::vector<Field>> weights_;\n\n    static void check_finite(const\
-    \ Field& x) {\n        if constexpr (std::floating_point<Field>)\n           \
-    \ if (!std::isfinite(x)) throw std::overflow_error(\"finite-difference weight\
-    \ or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const Field>\
-    \ nodes,Field point,std::size_t order) {\n        const auto n=nodes.size();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/FornbergStencil.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/FornbergStencil.hpp.html\n#include\
+    \ <algorithm>\n#include <cmath>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    // Derivative weights of the interpolating polynomial at a fixed point on distinct\
+    \ nodes.\ntemplate<class Field>\nclass FornbergStencil {\n    std::vector<std::vector<Field>>\
+    \ weights_;\n\n    static void check_finite(const Field& x) {\n        if constexpr\
+    \ (std::floating_point<Field>)\n            if (!std::isfinite(x)) throw std::overflow_error(\"\
+    finite-difference weight or gap overflow\");\n    }\n\npublic:\n    FornbergStencil(std::span<const\
+    \ Field> nodes,Field point,std::size_t order) {\n        const auto n=nodes.size();\n\
     \        if (!n||order>=n) throw std::invalid_argument(\"finite-difference stencil\
     \ order\");\n        if constexpr (std::floating_point<Field>) {\n           \
     \ if (!std::isfinite(point)||std::any_of(nodes.begin(),nodes.end(),[](Field x){return\
@@ -96,7 +99,7 @@ data:
   path: daily/math/FornbergStencil.hpp
   requiredBy:
   - tests/daily_fornberg_stencil.cpp
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/FornbergStencil.hpp

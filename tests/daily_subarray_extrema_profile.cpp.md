@@ -12,15 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/SubarrayExtremaProfile.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <functional>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Assign each nonempty window to its earliest minimum\
-    \ under Less.\ntemplate<class T, class Less = std::less<>>\nclass SubarrayExtremaProfile\
-    \ {\npublic:\n    struct Span { std::size_t left, right; };\n    struct Window\
-    \ { std::size_t left, right, extremum; };\n\nprivate:\n    struct ValueOnly {\n\
-    \        template<class U>\n        const U& operator()(std::size_t, const U&\
-    \ x) const { return x; }\n    };\n    std::vector<T> a_;\n    [[no_unique_address]]\
+  bundledCode: "#line 2 \"daily/algorithm/SubarrayExtremaProfile.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/SubarrayExtremaProfile.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Assign each nonempty window\
+    \ to its earliest minimum under Less.\ntemplate<class T, class Less = std::less<>>\n\
+    class SubarrayExtremaProfile {\npublic:\n    struct Span { std::size_t left, right;\
+    \ };\n    struct Window { std::size_t left, right, extremum; };\n\nprivate:\n\
+    \    struct ValueOnly {\n        template<class U>\n        const U& operator()(std::size_t,\
+    \ const U& x) const { return x; }\n    };\n    std::vector<T> a_;\n    [[no_unique_address]]\
     \ Less less_;\n    std::vector<Span> spans_;\n\npublic:\n    explicit SubarrayExtremaProfile(std::vector<T>\
     \ a, Less less = {})\n        : a_(std::move(a)), less_(std::move(less)), spans_(a_.size())\
     \ {\n        std::vector<std::size_t> stack;\n        stack.reserve(size());\n\
@@ -160,7 +159,7 @@ data:
   isVerificationFile: false
   path: tests/daily_subarray_extrema_profile.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_subarray_extrema_profile.cpp

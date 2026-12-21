@@ -4,7 +4,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/DirectedShortestCycles.hpp
     title: "\u9802\u70B9\u3054\u3068\u306E\u6709\u5411\u6700\u77ED\u9589\u8DEF (DirectedShortestCycles)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy: []
@@ -14,26 +14,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+  bundledCode: "#line 2 \"daily/graph/DirectedShortestCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedShortestCycles.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -41,9 +41,9 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedShortestCycles.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedShortestCycles.hpp\"\
     \n#include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#line 13 \"daily/graph/DirectedShortestCycles.hpp\"\
+    #include <span>\n#include <stdexcept>\n#line 14 \"daily/graph/DirectedShortestCycles.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct DirectedCycleArc { int from,to; long long\
     \ cost; };\nstruct MinimumDirectedCycle { long long cost; std::vector<std::size_t>\
     \ edge_ids; };\n\nclass DirectedShortestCycles {\n    using Id = std::size_t;\n\
@@ -167,7 +167,7 @@ data:
   isVerificationFile: false
   path: tests/daily_directed_shortest_cycles.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_directed_shortest_cycles.cpp

@@ -1,21 +1,21 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/ForestPartition.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
       \u304D\u7DCF\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/counting_spanning_tree_directed
@@ -23,10 +23,10 @@ data:
     - https://judge.yosupo.jp/problem/counting_spanning_tree_directed
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/counting_spanning_tree_directed\"\
-    \n#define DIRECTED\n#line 2 \"fast/graph/ForestPartition.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <climits>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    #line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#define DIRECTED\n#line 2 \"fast/graph/ForestPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/ForestPartition.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"fast/linear-algebra/MinorIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
     #line 6 \"fast/linear-algebra/MinorIndex.hpp\"\n#include <type_traits>\n#line\
     \ 9 \"fast/linear-algebra/MinorIndex.hpp\"\n\nnamespace eez::fast {\n\n// Static\
     \ rectangular matrix over an exact field. Deletes and additive edits\n// describe\
@@ -173,16 +173,17 @@ data:
     \ return F(0);\n            changes.push_back({i,F(0)});\n        }\n        F\
     \ answer=evaluate(required,changes);\n        for (int i : required) answer=answer*edges_[i].weight;\n\
     \        return answer;\n    }\n};\n\n} // namespace eez::fast\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/convolution/ntt998.hpp\"\
-    \n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
-    \n#include <cstdint>\n#include <span>\n#line 11 \"daily/convolution/ntt998.hpp\"\
-    \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
-    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
-    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
-    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
-    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
-    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
-    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#line\
+    \ 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n#line\
+    \ 7 \"daily/convolution/ntt998.hpp\"\n#include <cstdint>\n#include <span>\n#line\
+    \ 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\nusing\
+    \ u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -252,8 +253,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:58:26+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-counting-spanning-tree-directed.test.cpp
 layout: document

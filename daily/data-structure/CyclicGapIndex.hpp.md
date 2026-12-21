@@ -11,32 +11,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/CyclicGapIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <compare>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <iterator>\n#include <memory>\n#include <optional>\n\
-    #include <set>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\nclass CyclicGapIndex {\npublic:\n    using Index=std::uint64_t;\n    struct\
-    \ Gap {\n        Index length,from,to;\n        auto operator<=>(const Gap&) const=default;\n\
-    \    };\nprivate:\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n  \
-    \  struct Node {\n        Gap gap;\n        Index priority;\n        std::size_t\
-    \ size=1;\n        Ptr left,right;\n        Node(Gap x,Index p):gap(x),priority(p)\
-    \ {}\n    };\n    Index period_,rng_;\n    std::set<Index> points_;\n    Ptr root_;\n\
-    \    static std::size_t size(const Ptr& p) { return p?p->size:0; }\n    static\
-    \ void pull(Node& p) { p.size=1+size(p.left)+size(p.right); }\n    Index random()\
-    \ {\n        auto x=(rng_+=0x9e3779b97f4a7c15ULL);\n        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n\
-    \        x=(x^(x>>27))*0x94d049bb133111ebULL;\n        return x^(x>>31);\n   \
-    \ }\n    Gap gap(Index a,Index b) const { return {a<b?b-a:period_-(a-b),a,b};\
-    \ }\n    static void rotate(Ptr& p,bool right) {\n        auto x=std::move(right?p->left:p->right);\n\
-    \        if (right) { p->left=std::move(x->right); pull(*p); x->right=std::move(p);\
-    \ }\n        else { p->right=std::move(x->left); pull(*p); x->left=std::move(p);\
-    \ }\n        pull(*x); p=std::move(x);\n    }\n    static void add(Ptr& p,Ptr\
-    \ x) {\n        if (!p) { p=std::move(x); return; }\n        const bool left=x->gap<p->gap;\n\
-    \        auto& q=left?p->left:p->right;\n        add(q,std::move(x));\n      \
-    \  if (q->priority>p->priority) rotate(p,left);\n        else pull(*p);\n    }\n\
-    \    static Ptr join(Ptr a,Ptr b) {\n        if (!a || !b) return a?std::move(a):std::move(b);\n\
-    \        if (a->priority>b->priority) {\n            a->right=join(std::move(a->right),std::move(b));\n\
-    \            pull(*a);\n            return a;\n        }\n        b->left=join(std::move(a),std::move(b->left));\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/CyclicGapIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CyclicGapIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/CyclicGapIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/CyclicGapIndex.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <memory>\n#include <optional>\n#include <set>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\nclass CyclicGapIndex {\npublic:\n\
+    \    using Index=std::uint64_t;\n    struct Gap {\n        Index length,from,to;\n\
+    \        auto operator<=>(const Gap&) const=default;\n    };\nprivate:\n    struct\
+    \ Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Gap\
+    \ gap;\n        Index priority;\n        std::size_t size=1;\n        Ptr left,right;\n\
+    \        Node(Gap x,Index p):gap(x),priority(p) {}\n    };\n    Index period_,rng_;\n\
+    \    std::set<Index> points_;\n    Ptr root_;\n    static std::size_t size(const\
+    \ Ptr& p) { return p?p->size:0; }\n    static void pull(Node& p) { p.size=1+size(p.left)+size(p.right);\
+    \ }\n    Index random() {\n        auto x=(rng_+=0x9e3779b97f4a7c15ULL);\n   \
+    \     x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n        x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
+    \        return x^(x>>31);\n    }\n    Gap gap(Index a,Index b) const { return\
+    \ {a<b?b-a:period_-(a-b),a,b}; }\n    static void rotate(Ptr& p,bool right) {\n\
+    \        auto x=std::move(right?p->left:p->right);\n        if (right) { p->left=std::move(x->right);\
+    \ pull(*p); x->right=std::move(p); }\n        else { p->right=std::move(x->left);\
+    \ pull(*p); x->left=std::move(p); }\n        pull(*x); p=std::move(x);\n    }\n\
+    \    static void add(Ptr& p,Ptr x) {\n        if (!p) { p=std::move(x); return;\
+    \ }\n        const bool left=x->gap<p->gap;\n        auto& q=left?p->left:p->right;\n\
+    \        add(q,std::move(x));\n        if (q->priority>p->priority) rotate(p,left);\n\
+    \        else pull(*p);\n    }\n    static Ptr join(Ptr a,Ptr b) {\n        if\
+    \ (!a || !b) return a?std::move(a):std::move(b);\n        if (a->priority>b->priority)\
+    \ {\n            a->right=join(std::move(a->right),std::move(b));\n          \
+    \  pull(*a);\n            return a;\n        }\n        b->left=join(std::move(a),std::move(b->left));\n\
     \        pull(*b);\n        return b;\n    }\n    static void remove(Ptr& p,Gap\
     \ x) {\n        if (p->gap==x) { p=join(std::move(p->left),std::move(p->right));\
     \ return; }\n        remove(x<p->gap?p->left:p->right,x);\n        pull(*p);\n\
@@ -69,11 +70,12 @@ data:
     \ auto* p=root_.get();\n        while (p) {\n            if (p->gap.length>=len)\
     \ p=p->left.get();\n            else { total+=size(p->left)+1; p=p->right.get();\
     \ }\n        }\n        return total;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <compare>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n#include\
-    \ <memory>\n#include <optional>\n#include <set>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\nclass CyclicGapIndex {\npublic:\n   \
-    \ using Index=std::uint64_t;\n    struct Gap {\n        Index length,from,to;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CyclicGapIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/CyclicGapIndex.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <memory>\n#include <optional>\n#include <set>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\nclass CyclicGapIndex {\npublic:\n\
+    \    using Index=std::uint64_t;\n    struct Gap {\n        Index length,from,to;\n\
     \        auto operator<=>(const Gap&) const=default;\n    };\nprivate:\n    struct\
     \ Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node {\n        Gap\
     \ gap;\n        Index priority;\n        std::size_t size=1;\n        Ptr left,right;\n\
@@ -131,7 +133,7 @@ data:
   path: daily/data-structure/CyclicGapIndex.hpp
   requiredBy:
   - tests/daily_ranked_coverage_and_gaps.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/CyclicGapIndex.hpp
@@ -161,6 +163,6 @@ title: "\u5186\u74B0\u4E0A\u306E\u96A3\u63A5\u70B9\u9593\u8DDD\u96E2\u306E\u9806
 
 ## 計算量
 
-$M$ 点に対して領域 $O(M+1)$。`size` は $O(1)$、`contains` は最悪 $O(1+\log(M+1))$。
-追加・削除と弧の照会は期待 $O(1+\log(M+1))$。
-距離順の乱数木が偏った場合は最悪 $O(M+1)$。
+$M$ 点に対して領域 $O(M)$。`size` は $O(1)$、`contains` は最悪 $O(\log(M+2))$。
+追加・削除と弧の照会は期待 $O(\log(M+2))$。
+距離順の乱数木が偏った場合は最悪 $O(M)$。

@@ -6,16 +6,18 @@ data:
     path: tests/black_box_determinant.cpp
     title: tests/black_box_determinant.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
     title: verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n#include\
-    \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/linear-algebra/BlackBoxDeterminant.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/BlackBoxDeterminant.hpp
+  bundledCode: "#line 2 \"fast/linear-algebra/BlackBoxDeterminant.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/BlackBoxDeterminant.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast::black_box {\n//\
     \ The random stream only affects whether a certificate is found.\n// apply must\
     \ be one fixed linear map over the exact field F.\nenum class Status { invertible,\
@@ -94,10 +96,12 @@ data:
     \ apply, rhs);\n    const F a = F(0) - c.relation.front().inv();\n    for (auto&\
     \ t : x) t = t * a;\n    if (!(detail::product(apply, x) == rhs)) throw std::logic_error(\"\
     nonzero residual\");\n    return x;\n}\n} // namespace eez::fast::black_box\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::black_box\
-    \ {\n// The random stream only affects whether a certificate is found.\n// apply\
-    \ must be one fixed linear map over the exact field F.\nenum class Status { invertible,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/BlackBoxDeterminant.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/linear-algebra/BlackBoxDeterminant.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast::black_box {\n//\
+    \ The random stream only affects whether a certificate is found.\n// apply must\
+    \ be one fixed linear map over the exact field F.\nenum class Status { invertible,\
     \ singular, unknown };\ntemplate<class F> struct Certificate {\n    int n;\n \
     \   Status status;\n    F determinant;\n    std::vector<F> kernel, diagonal, row,\
     \ column, relation;\n};\n\nnamespace detail {\ntemplate<class F> using Vec = std::vector<F>;\n\
@@ -178,8 +182,8 @@ data:
   path: fast/linear-algebra/BlackBoxDeterminant.hpp
   requiredBy:
   - tests/black_box_determinant.cpp
-  timestamp: '2026-12-16 03:03:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-sparse-matrix-det.test.cpp
 documentation_of: fast/linear-algebra/BlackBoxDeterminant.hpp

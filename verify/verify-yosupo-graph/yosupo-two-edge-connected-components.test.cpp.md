@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/IncrementalBridgeForest.hpp
     title: "\u8FBA\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u6A4B\u30FB\u4E8C\u8FBA\
       \u9023\u7D50\u6210\u5206 (IncrementalBridgeForest)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/two_edge_connected_components
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/two_edge_connected_components
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/two_edge_connected_components\"\
-    \n#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/graph/IncrementalBridgeForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalBridgeForest.hpp.html\n\
     \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Bridges under edge insertions\
@@ -98,8 +98,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:26:09+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-two-edge-connected-components.test.cpp
 layout: document

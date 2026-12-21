@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/fps/PolyEuclid.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9AD8\u901F\u9664\u7B97\u30FB\u62E1\u5F35 gcd\u30FB\
       \u6709\u7406\u5FA9\u5143"
@@ -12,29 +12,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/fps/PolyEuclid.hpp\"\n#include <algorithm>\n#include\
-    \ <climits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\n\n// Exact field, low coefficient first,\
-    \ empty zero. Conv(a,b) is an ordinary\n// full linear convolution (not a cyclic\
-    \ or truncated product).\ntemplate<class F, class Conv>\nclass PolyEuclid {\n\
-    public:\n    using Poly = std::vector<F>;\n    struct Bezout { Poly gcd, x, y;\
-    \ };\nprivate:\n    struct Mat { Poly a, b, c, d; };\n    Conv conv_;\n\n    static\
-    \ int len(const Poly& a) { return int(a.size()); }\n    static void trim(Poly&\
-    \ a) {\n        while (!a.empty() && a.back() == F(0)) a.pop_back();\n    }\n\
-    \    static void normalize(Poly& a) {\n        if (a.size() > INT_MAX/16) throw\
-    \ std::length_error(\"PolyEuclid: size\");\n        trim(a);\n    }\n    static\
-    \ void scale(Poly& a, F k) {\n        for (auto& x : a) x = x*k;\n    }\n    static\
-    \ Poly sub(Poly a, const Poly& b) {\n        if (a.size() < b.size()) a.resize(b.size(),\
-    \ F(0));\n        for (int i = 0; i < len(b); ++i) a[i] = a[i] - b[i];\n     \
-    \   trim(a);\n        return a;\n    }\n    static Poly add(Poly a, const Poly&\
-    \ b) {\n        if (a.size() < b.size()) a.resize(b.size(), F(0));\n        for\
-    \ (int i = 0; i < len(b); ++i) a[i] = a[i] + b[i];\n        trim(a);\n       \
-    \ return a;\n    }\n    Poly product(const Poly& a, const Poly& b) const {\n \
-    \       if (a.empty() || b.empty()) return {};\n        if (std::min(len(a), len(b))\
-    \ <= 24) {\n            Poly c(a.size()+b.size()-1,F(0));\n            for (int\
-    \ i = 0; i < len(a); ++i)\n                for (int j = 0; j < len(b); ++j)\n\
-    \                    c[i+j] = c[i+j] + a[i]*b[j];\n            return c;\n   \
-    \     }\n        Poly c = conv_(a,b);\n        if (c.size() != a.size()+b.size()-1)\n\
+  bundledCode: "#line 2 \"fast/fps/PolyEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/PolyEuclid.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Exact field,\
+    \ low coefficient first, empty zero. Conv(a,b) is an ordinary\n// full linear\
+    \ convolution (not a cyclic or truncated product).\ntemplate<class F, class Conv>\n\
+    class PolyEuclid {\npublic:\n    using Poly = std::vector<F>;\n    struct Bezout\
+    \ { Poly gcd, x, y; };\nprivate:\n    struct Mat { Poly a, b, c, d; };\n    Conv\
+    \ conv_;\n\n    static int len(const Poly& a) { return int(a.size()); }\n    static\
+    \ void trim(Poly& a) {\n        while (!a.empty() && a.back() == F(0)) a.pop_back();\n\
+    \    }\n    static void normalize(Poly& a) {\n        if (a.size() > INT_MAX/16)\
+    \ throw std::length_error(\"PolyEuclid: size\");\n        trim(a);\n    }\n  \
+    \  static void scale(Poly& a, F k) {\n        for (auto& x : a) x = x*k;\n   \
+    \ }\n    static Poly sub(Poly a, const Poly& b) {\n        if (a.size() < b.size())\
+    \ a.resize(b.size(), F(0));\n        for (int i = 0; i < len(b); ++i) a[i] = a[i]\
+    \ - b[i];\n        trim(a);\n        return a;\n    }\n    static Poly add(Poly\
+    \ a, const Poly& b) {\n        if (a.size() < b.size()) a.resize(b.size(), F(0));\n\
+    \        for (int i = 0; i < len(b); ++i) a[i] = a[i] + b[i];\n        trim(a);\n\
+    \        return a;\n    }\n    Poly product(const Poly& a, const Poly& b) const\
+    \ {\n        if (a.empty() || b.empty()) return {};\n        if (std::min(len(a),\
+    \ len(b)) <= 24) {\n            Poly c(a.size()+b.size()-1,F(0));\n          \
+    \  for (int i = 0; i < len(a); ++i)\n                for (int j = 0; j < len(b);\
+    \ ++j)\n                    c[i+j] = c[i+j] + a[i]*b[j];\n            return c;\n\
+    \        }\n        Poly c = conv_(a,b);\n        if (c.size() != a.size()+b.size()-1)\n\
     \            throw std::invalid_argument(\"PolyEuclid: convolution length\");\n\
     \        return c;\n    }\n    Poly reciprocal(const Poly& a, int count) const\
     \ {\n        Poly b{a[0].inv()};\n        for (int k = 1; k < count; k *= 2) {\n\
@@ -192,7 +192,7 @@ data:
   isVerificationFile: false
   path: tests/poly_euclid.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:39:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/poly_euclid.cpp

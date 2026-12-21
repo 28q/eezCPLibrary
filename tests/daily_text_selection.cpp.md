@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -32,21 +32,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DictionarySegmentation.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
-    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
-    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
-    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
-    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
-    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
-    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
-    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
-    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
-    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+  bundledCode: "#line 2 \"daily/string/DictionarySegmentation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DictionarySegmentation.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
     \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
     );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
     \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
@@ -126,10 +125,11 @@ data:
     \    }\n};\n\nstruct SegmentationByteAlphabet {\n    unsigned char operator()(char\
     \ c) const { return static_cast<unsigned char>(c); }\n};\nusing ByteDictionarySegmentation\
     \ = DictionarySegmentation<256, SegmentationByteAlphabet>;\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/DynamicParentheses.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n#include <bit>\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\
-    \n\nnamespace eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t\
-    \ leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
+    #line 2 \"daily/string/DynamicParentheses.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicParentheses.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace\
+    \ eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t leaves(std::size_t\
+    \ n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
     \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
     \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
@@ -199,13 +199,14 @@ data:
     \ auto j = tree_.min_left(i, [](Summary s) { return !s.unmatched_open; });\n \
     \       if (!j) return std::nullopt;\n        return j - 1;\n    }\n};\n\n} //\
     \ namespace eez::daily\n#line 2 \"daily/string/LexicographicQuotaSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/LexicographicQuotaSubsequence.hpp\"\
-    \n#include <functional>\n#include <map>\n#line 10 \"daily/string/LexicographicQuotaSubsequence.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Choose exactly the requested multiplicities.\
-    \ Symbols with no quota are not selected.\n// Repeated quota entries are summed.\
-    \ Result is a list of positions, or no solution.\ntemplate<class T, class Compare\
-    \ = std::less<T>>\nstd::optional<std::vector<std::size_t>> lexicographic_quota_subsequence(\n\
-    \    std::span<const T> text, std::span<const std::pair<T, std::size_t>> quotas,\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicQuotaSubsequence.hpp.html\n\
+    #line 4 \"daily/string/LexicographicQuotaSubsequence.hpp\"\n#include <functional>\n\
+    #include <map>\n#line 10 \"daily/string/LexicographicQuotaSubsequence.hpp\"\n\n\
+    namespace eez::daily {\n\n// Choose exactly the requested multiplicities. Symbols\
+    \ with no quota are not selected.\n// Repeated quota entries are summed. Result\
+    \ is a list of positions, or no solution.\ntemplate<class T, class Compare = std::less<T>>\n\
+    std::optional<std::vector<std::size_t>> lexicographic_quota_subsequence(\n   \
+    \ std::span<const T> text, std::span<const std::pair<T, std::size_t>> quotas,\
     \ Compare cmp = {}) {\n    struct Count { std::size_t quota = 0, remaining = 0,\
     \ used = 0; };\n    std::map<T, Count, Compare> counts(cmp);\n    std::size_t\
     \ total = 0;\n    for (const auto& [value, k] : quotas) {\n        if (k > text.size()\
@@ -224,8 +225,9 @@ data:
     \       }\n        ++x.used;\n        stack.emplace_back(it, i);\n    }\n    std::vector<std::size_t>\
     \ out;\n    out.reserve(total);\n    for (const auto& [it, pos] : stack) out.push_back(pos);\n\
     \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/MinimumSubsequenceWindow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 10 \"daily/string/MinimumSubsequenceWindow.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass MinimumSubsequenceWindow {\n    std::array<std::vector<std::size_t>,\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/MinimumSubsequenceWindow.hpp.html\n\
+    #line 10 \"daily/string/MinimumSubsequenceWindow.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass MinimumSubsequenceWindow {\n    std::array<std::vector<std::size_t>,\
     \ 256> positions_;\n    std::size_t m_;\npublic:\n    using Interval = std::pair<std::size_t,\
     \ std::size_t>;\n    explicit MinimumSubsequenceWindow(std::string_view pattern)\
     \ : m_(pattern.size()) {\n        for (std::size_t i = m_; i > 0; --i)\n     \
@@ -450,7 +452,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_selection.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_selection.cpp

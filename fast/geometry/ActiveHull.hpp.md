@@ -6,16 +6,17 @@ data:
     path: tests/active_hull.cpp
     title: tests/active_hull.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
     title: verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/geometry/ActiveHull.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/ActiveHull.hpp
+  bundledCode: "#line 2 \"fast/geometry/ActiveHull.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <numeric>\n\
     #include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Pre-register points, then toggle\
@@ -110,7 +111,8 @@ data:
     \  std::vector<int> layer(points.size());\n    for (int d=1; hull.size(); ++d)\
     \ {\n        for (int i : hull.peel_boundary()) layer[i] = d;\n    }\n    return\
     \ layer;\n}\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/ActiveHull.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstdint>\n#include <numeric>\n#include\
     \ <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::fast {\n\n// Pre-register points, then toggle each\
@@ -210,8 +212,8 @@ data:
   path: fast/geometry/ActiveHull.hpp
   requiredBy:
   - tests/active_hull.cpp
-  timestamp: '2026-12-16 02:21:15+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-geometry/yosupo-convex-layers.test.cpp
 documentation_of: fast/geometry/ActiveHull.hpp

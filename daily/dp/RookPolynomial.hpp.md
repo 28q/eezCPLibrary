@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/RookPolynomial.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Coefficient k is the total product\
-    \ of weights over placements of k nonattacking rooks.\n// Semiring multiplication\
-    \ must be commutative (the board may be transposed).\ntemplate<class Weight>\n\
-    std::vector<Weight> rook_polynomial(std::span<const Weight> board,std::size_t\
-    \ rows,\n                                    std::size_t cols,std::size_t max_states=1048576)\
-    \ {\n    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n      \
-    \  throw std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/RookPolynomial.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/RookPolynomial.hpp
+  bundledCode: "#line 2 \"daily/dp/RookPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/RookPolynomial.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Coefficient k is the total product of weights over placements of k nonattacking\
+    \ rooks.\n// Semiring multiplication must be commutative (the board may be transposed).\n\
+    template<class Weight>\nstd::vector<Weight> rook_polynomial(std::span<const Weight>\
+    \ board,std::size_t rows,\n                                    std::size_t cols,std::size_t\
+    \ max_states=1048576) {\n    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n\
+    \        throw std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols)\
     \ throw std::invalid_argument(\"rook board shape\");\n    const auto width=std::min(rows,cols),height=std::max(rows,cols);\n\
     \    if (!width) return {Weight{1}};\n    if (width>=std::numeric_limits<std::size_t>::digits)\n\
     \        throw std::length_error(\"rook board mask width\");\n    const auto states=std::size_t{1}<<width,full=states-1;\n\
@@ -40,16 +42,17 @@ data:
     \ i=0;i<row_lengths.size();++i)\n        for (auto k=std::min({i+1,cap,row_lengths[i]});k>0;--k)\n\
     \            dp[k]=dp[k]+dp[k-1]*Count(row_lengths[i]-(k-1));\n    return dp;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// Coefficient k is the total product of weights over\
-    \ placements of k nonattacking rooks.\n// Semiring multiplication must be commutative\
-    \ (the board may be transposed).\ntemplate<class Weight>\nstd::vector<Weight>\
-    \ rook_polynomial(std::span<const Weight> board,std::size_t rows,\n          \
-    \                          std::size_t cols,std::size_t max_states=1048576) {\n\
-    \    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n        throw\
-    \ std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols) throw\
-    \ std::invalid_argument(\"rook board shape\");\n    const auto width=std::min(rows,cols),height=std::max(rows,cols);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/RookPolynomial.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/RookPolynomial.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <limits>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    // Coefficient k is the total product of weights over placements of k nonattacking\
+    \ rooks.\n// Semiring multiplication must be commutative (the board may be transposed).\n\
+    template<class Weight>\nstd::vector<Weight> rook_polynomial(std::span<const Weight>\
+    \ board,std::size_t rows,\n                                    std::size_t cols,std::size_t\
+    \ max_states=1048576) {\n    if (cols&&rows>std::numeric_limits<std::size_t>::max()/cols)\n\
+    \        throw std::length_error(\"rook board size\");\n    if (board.size()!=rows*cols)\
+    \ throw std::invalid_argument(\"rook board shape\");\n    const auto width=std::min(rows,cols),height=std::max(rows,cols);\n\
     \    if (!width) return {Weight{1}};\n    if (width>=std::numeric_limits<std::size_t>::digits)\n\
     \        throw std::length_error(\"rook board mask width\");\n    const auto states=std::size_t{1}<<width,full=states-1;\n\
     \    if (states>max_states) throw std::length_error(\"rook state budget\");\n\
@@ -74,7 +77,7 @@ data:
   path: daily/dp/RookPolynomial.hpp
   requiredBy:
   - tests/daily_rook_polynomial.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/RookPolynomial.hpp
@@ -108,7 +111,7 @@ title: "Rook \u591A\u9805\u5F0F"
 各行につき列のマスクを降順に更新するので、一つの行に同じ反復でルークを二つ置くことはない。
 
 Ferrers 盤面は行数 \\(N\\)、\\(K=\min(N,\max_i \mathrm{row\_lengths}[i])\\) として、
-時間 \\(O(N\log(N+1)+NK)\\)、DP 領域 $O(K+1)$。入力を左辺値で渡す場合は、行長配列のコピーに $O(N)$ の追加領域が必要。
+時間 \\(O(N\log N+NK)\\)、DP 領域 $O(K)$（$K=0$ は定数）。入力を左辺値で渡す場合は、行長配列のコピーに $O(N)$ の追加領域が必要。
 行長の昇順では、すでに使った列はすべて次の行でも使える範囲に含まれる。
 そのため列の集合ではなく、使用済み列数だけを状態にできる。
 

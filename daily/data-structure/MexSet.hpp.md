@@ -14,11 +14,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IntervalSet.hpp\"\n#include <cassert>\n\
-    #include <concepts>\n#include <iterator>\n#include <map>\n#include <optional>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\ntemplate<std::integral Int>\n\
-    class IntervalSet {\n    // Maximal nonempty, disjoint, non-adjacent half-open\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/MexSet.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/MexSet.hpp
+  bundledCode: "#line 2 \"daily/data-structure/MexSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/MexSet.hpp.html\n\
+    #line 2 \"daily/data-structure/IntervalSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalSet.hpp.html\n\
+    #include <cassert>\n#include <concepts>\n#include <iterator>\n#include <map>\n\
+    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<std::integral\
+    \ Int>\nclass IntervalSet {\n    // Maximal nonempty, disjoint, non-adjacent half-open\
     \ components.\n    std::map<Int, Int> ranges_;\n\npublic:\n    const std::map<Int,\
     \ Int>& intervals() const noexcept { return ranges_; }\n\n    std::optional<std::pair<Int,\
     \ Int>> component(Int x) const {\n        auto it = ranges_.upper_bound(x);\n\
@@ -39,8 +42,8 @@ data:
     \     const auto [a, b] = *it;\n            it = ranges_.erase(it);\n        \
     \    if (a < l) ranges_.emplace_hint(it, a, l);\n            if (r < b) {\n  \
     \              ranges_.emplace_hint(it, r, b);\n                break;\n     \
-    \       }\n        }\n    }\n};\n\n} // namespace eez::daily\n#line 3 \"daily/data-structure/MexSet.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#line 6 \"daily/data-structure/MexSet.hpp\"\
+    \       }\n        }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/data-structure/MexSet.hpp\"\
+    \n#include <cstddef>\n#include <cstdint>\n#line 7 \"daily/data-structure/MexSet.hpp\"\
     \n\nnamespace eez::daily {\n\nclass MexSet {\n    std::map<std::int32_t, std::size_t>\
     \ freq_;\n    IntervalSet<std::int64_t> present_;\n\n    static std::int64_t end_after(std::int32_t\
     \ x) { return std::int64_t(x) + 1; }\n\npublic:\n    void insert(std::int32_t\
@@ -53,27 +56,28 @@ data:
     \ ? 0 : it->second;\n    }\n\n    std::int64_t mex() const {\n        const auto&\
     \ ranges = present_.intervals();\n        return !ranges.empty() && ranges.begin()->first\
     \ == 0 ? ranges.begin()->second : 0;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"IntervalSet.hpp\"\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <map>\n\nnamespace eez::daily {\n\nclass MexSet {\n    std::map<std::int32_t,\
-    \ std::size_t> freq_;\n    IntervalSet<std::int64_t> present_;\n\n    static std::int64_t\
-    \ end_after(std::int32_t x) { return std::int64_t(x) + 1; }\n\npublic:\n    void\
-    \ insert(std::int32_t x) {\n        if (++freq_[x] == 1 && x >= 0) present_.add(x,\
-    \ end_after(x));\n    }\n\n    bool erase_one(std::int32_t x) {\n        const\
-    \ auto it = freq_.find(x);\n        if (it == freq_.end()) return false;\n   \
-    \     if (--it->second == 0) {\n            freq_.erase(it);\n            if (x\
-    \ >= 0) present_.erase(x, end_after(x));\n        }\n        return true;\n  \
-    \  }\n\n    std::size_t count(std::int32_t x) const {\n        const auto it =\
-    \ freq_.find(x);\n        return it == freq_.end() ? 0 : it->second;\n    }\n\n\
-    \    std::int64_t mex() const {\n        const auto& ranges = present_.intervals();\n\
-    \        return !ranges.empty() && ranges.begin()->first == 0 ? ranges.begin()->second\
-    \ : 0;\n    }\n};\n\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/MexSet.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/MexSet.hpp.html\n#include\
+    \ \"IntervalSet.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include <map>\n\
+    \nnamespace eez::daily {\n\nclass MexSet {\n    std::map<std::int32_t, std::size_t>\
+    \ freq_;\n    IntervalSet<std::int64_t> present_;\n\n    static std::int64_t end_after(std::int32_t\
+    \ x) { return std::int64_t(x) + 1; }\n\npublic:\n    void insert(std::int32_t\
+    \ x) {\n        if (++freq_[x] == 1 && x >= 0) present_.add(x, end_after(x));\n\
+    \    }\n\n    bool erase_one(std::int32_t x) {\n        const auto it = freq_.find(x);\n\
+    \        if (it == freq_.end()) return false;\n        if (--it->second == 0)\
+    \ {\n            freq_.erase(it);\n            if (x >= 0) present_.erase(x, end_after(x));\n\
+    \        }\n        return true;\n    }\n\n    std::size_t count(std::int32_t\
+    \ x) const {\n        const auto it = freq_.find(x);\n        return it == freq_.end()\
+    \ ? 0 : it->second;\n    }\n\n    std::int64_t mex() const {\n        const auto&\
+    \ ranges = present_.intervals();\n        return !ranges.empty() && ranges.begin()->first\
+    \ == 0 ? ranges.begin()->second : 0;\n    }\n};\n\n} // namespace eez::daily\n"
   dependsOn:
   - daily/data-structure/IntervalSet.hpp
   isVerificationFile: false
   path: daily/data-structure/MexSet.hpp
   requiredBy:
   - tests/daily_range_queries_and_sets.cpp
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/MexSet.hpp

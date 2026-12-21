@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   _extendedRequiredBy:
@@ -13,27 +13,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/StrongConnectivityAugmentation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StrongConnectivityAugmentation.hpp
+  bundledCode: "#line 2 \"daily/graph/StrongConnectivityAugmentation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StrongConnectivityAugmentation.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -41,8 +43,8 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
-    \n#include <limits>\n#include <stdexcept>\n#line 9 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
+    \n#include <limits>\n#include <stdexcept>\n#line 10 \"daily/graph/StrongConnectivityAugmentation.hpp\"\
     \n\nnamespace eez::daily {\nnamespace strong_augmentation_detail {\ninline SCCDecomposition\
     \ decomposition(const std::vector<std::vector<int>>& graph) {\n    if (graph.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many SCC augmentation vertices\");\n  \
@@ -75,11 +77,12 @@ data:
     \        add(i<free_sinks.size() ? free_sinks[i] : pair.front().second,\n    \
     \        i<free_sources.size() ? free_sources[i] : pair.front().first);\n    return\
     \ out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"StronglyConnectedComponents.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nnamespace strong_augmentation_detail\
-    \ {\ninline SCCDecomposition decomposition(const std::vector<std::vector<int>>&\
-    \ graph) {\n    if (graph.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/StrongConnectivityAugmentation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/StrongConnectivityAugmentation.hpp.html\n\
+    #include \"StronglyConnectedComponents.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nnamespace strong_augmentation_detail {\ninline SCCDecomposition\
+    \ decomposition(const std::vector<std::vector<int>>& graph) {\n    if (graph.size()>static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many SCC augmentation vertices\");\n  \
     \  for (const auto& adj:graph) for (int w:adj)\n        if (w<0 || static_cast<std::size_t>(w)>=graph.size())\
     \ throw std::out_of_range(\"SCC augmentation edge\");\n    return strongly_connected_components(graph);\n\
@@ -116,7 +119,7 @@ data:
   path: daily/graph/StrongConnectivityAugmentation.hpp
   requiredBy:
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/StrongConnectivityAugmentation.hpp
@@ -137,8 +140,8 @@ title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u5F37\u9023\u7D50\u5316"
 
 ## 計算量
 
-本数のみは時間・領域 $O(1+N+M)$。強連結成分が二つ以上なら、縮約 DAG の入次数 $0$ の頂点数を $S$、出次数 $0$ の頂点数を $T$ とすると、答えは $\max(S,T)$。
-縮約 DAG で孤立する成分は、源と吸収点の両方に数える。縮約 DAG の頂点数 $C$ と辺数 $D$ に対し、構成の時間は $O(1+N+M+S(C+D))$、領域は $O(1+N+M)$。各源から到達できる未使用の吸収点を選び、選んだ対を環につなぐ。成分が二つ未満なら縮約後の探索は行わない。
+本数のみは時間・領域 $O(N+M)$。強連結成分が二つ以上なら、縮約 DAG の入次数 $0$ の頂点数を $S$、出次数 $0$ の頂点数を $T$ とすると、答えは $\max(S,T)$。
+縮約 DAG で孤立する成分は、源と吸収点の両方に数える。縮約 DAG の頂点数 $C$ と辺数 $D$ に対し、構成の時間は $O(N+M+S(C+D))$、領域は $O(N+M)$。各源から到達できる未使用の吸収点を選び、選んだ対を環につなぐ。成分が二つ未満なら縮約後の探索は行わない。
 
 ```cpp
 #include "daily/graph/StrongConnectivityAugmentation.hpp"

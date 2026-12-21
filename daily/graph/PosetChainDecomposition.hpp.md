@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
   - icon: ':warning:'
     path: daily/graph/DAGReachability.hpp
     title: "DAG \u306E\u5230\u9054\u53EF\u80FD\u6027\u3068\u63A8\u79FB\u7C21\u7D04"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -21,19 +21,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n  \
-    \  // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/PosetChainDecomposition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/PosetChainDecomposition.hpp
+  bundledCode: "#line 2 \"daily/graph/PosetChainDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/PosetChainDecomposition.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -74,22 +76,23 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/DAGReachability.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/graph/TopologicalSort.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/TopologicalSort.hpp\"\
-    \n#include <functional>\n#include <queue>\n#line 8 \"daily/graph/TopologicalSort.hpp\"\
-    \n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int> order,\
-    \ cycle; // cycle omits the repeated closing vertex\n    bool unique; // false\
-    \ if the graph is cyclic\n    bool acyclic() const { return cycle.empty(); }\n\
-    };\n\ninline TopologicalOrder topological_sort(const std::vector<std::vector<int>>&\
-    \ g,\n                                         bool lexicographic = false) {\n\
-    \    int n = static_cast<int>(g.size());\n    std::vector<std::size_t> deg(n);\n\
-    \    for (const auto& row : g) for (int v : row) ++deg.at(v);\n    TopologicalOrder\
-    \ r{ {}, {}, true };\n    auto kahn = [&](auto& q, auto top) {\n        for (int\
-    \ v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n        while (!q.empty()) {\n \
-    \           r.unique &= q.size() == 1;\n            int v = top(q); q.pop(); r.order.push_back(v);\n\
-    \            for (int w : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n\
-    \    if (lexicographic) {\n        std::priority_queue<int,std::vector<int>,std::greater<int>>\
-    \ q;\n        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGReachability.hpp.html\n#line\
+    \ 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
+    #line 5 \"daily/graph/TopologicalSort.hpp\"\n#include <functional>\n#include <queue>\n\
+    #line 8 \"daily/graph/TopologicalSort.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ TopologicalOrder {\n    std::vector<int> order, cycle; // cycle omits the repeated\
+    \ closing vertex\n    bool unique; // false if the graph is cyclic\n    bool acyclic()\
+    \ const { return cycle.empty(); }\n};\n\ninline TopologicalOrder topological_sort(const\
+    \ std::vector<std::vector<int>>& g,\n                                        \
+    \ bool lexicographic = false) {\n    int n = static_cast<int>(g.size());\n   \
+    \ std::vector<std::size_t> deg(n);\n    for (const auto& row : g) for (int v :\
+    \ row) ++deg.at(v);\n    TopologicalOrder r{ {}, {}, true };\n    auto kahn =\
+    \ [&](auto& q, auto top) {\n        for (int v = 0; v < n; ++v) if (!deg[v]) q.push(v);\n\
+    \        while (!q.empty()) {\n            r.unique &= q.size() == 1;\n      \
+    \      int v = top(q); q.pop(); r.order.push_back(v);\n            for (int w\
+    \ : g[v]) if (!--deg[w]) q.push(w);\n        }\n    };\n    if (lexicographic)\
+    \ {\n        std::priority_queue<int,std::vector<int>,std::greater<int>> q;\n\
+    \        kahn(q, [](auto& h){return h.top();});\n    } else {\n        std::queue<int>\
     \ q;\n        kahn(q, [](auto& h){return h.front();});\n    }\n    if (static_cast<int>(r.order.size())\
     \ != n) {\n        r.unique = false;\n        // Every remaining vertex has a\
     \ remaining predecessor. Follow them to a cycle.\n        std::vector<int> pred(n,\
@@ -125,7 +128,7 @@ data:
     \ }\n    int reachable_count(int u) const {\n        check(u);\n        int count=0;\n\
     \        for (Word w:reach_[u]) count+=std::popcount(w);\n        return count;\n\
     \    }\n    const std::vector<std::pair<int,int>>& reduction_edges() const { return\
-    \ reduction_; }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/PosetChainDecomposition.hpp\"\
+    \ reduction_; }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/PosetChainDecomposition.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct PosetChains {\n    std::vector<std::vector<int>>\
     \ chains;\n    std::vector<int> maximum_antichain;\n};\n\n// A chain only requires\
     \ comparability; missing direct arcs are allowed.\ninline PosetChains decompose_reachability_poset(\n\
@@ -140,11 +143,13 @@ data:
     \ v=u;v!=-1;) {\n            chain.push_back(v);\n            const auto e=match.left_edge[v];\n\
     \            v=e==-1 ? -1 : strict[e].second;\n        }\n    }\n    return out;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"BipartiteMatching.hpp\"\n#include \"DAGReachability.hpp\"\
-    \n#include <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct PosetChains {\n    std::vector<std::vector<int>>\
-    \ chains;\n    std::vector<int> maximum_antichain;\n};\n\n// A chain only requires\
-    \ comparability; missing direct arcs are allowed.\ninline PosetChains decompose_reachability_poset(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/PosetChainDecomposition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/PosetChainDecomposition.hpp.html\n\
+    #include \"BipartiteMatching.hpp\"\n#include \"DAGReachability.hpp\"\n#include\
+    \ <cstddef>\n#include <span>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct PosetChains {\n    std::vector<std::vector<int>> chains;\n\
+    \    std::vector<int> maximum_antichain;\n};\n\n// A chain only requires comparability;\
+    \ missing direct arcs are allowed.\ninline PosetChains decompose_reachability_poset(\n\
     \    int n,std::span<const std::pair<int,int>> edges) {\n    const DAGReachability\
     \ reach(n,edges);\n    std::vector<std::pair<int,int>> strict;\n    for (int u=0;u<n;++u)\
     \ for (int v=0;v<n;++v)\n        if (u!=v && reach.reachable(u,v)) strict.emplace_back(u,v);\n\
@@ -164,7 +169,7 @@ data:
   path: daily/graph/PosetChainDecomposition.hpp
   requiredBy:
   - tests/daily_graph_optimal_certificates.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/PosetChainDecomposition.hpp

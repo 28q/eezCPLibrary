@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/OfflineLifetimes.hpp
     title: "\u6709\u52B9\u671F\u9593\u4ED8\u304D\u306E\u8FFD\u52A0\u30FB\u524A\u9664\
       \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u51E6\u7406\u3059\u308B (OfflineLifetimes)"
@@ -16,37 +16,37 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/OfflineLifetimes.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <span>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lifetime\
-    \ { int begin, end, id; };\n\n// At each time t, calls answer(t) with all begin\
-    \ <= t < end events applied\n// to the initial state. Overlapping occurrences\
-    \ of the same ID apply twice.\n// Application order is unspecified; answers must\
-    \ be independent of it.\n// State supplies snapshot(), apply(id), rollback(token),\
-    \ answer(t).\n// Outputs written by answer() must survive rollback.\ntemplate<class\
-    \ State>\nvoid run_lifetimes(int times, std::span<const Lifetime> events, State&\
-    \ state) {\n    assert(times >= 0);\n    std::size_t size = 1;\n    while (size\
-    \ < std::size_t(times)) size *= 2;\n    if (times == 0) return;\n    std::vector<std::vector<int>>\
-    \ buckets(2 * size);\n    for (auto [begin, end, id] : events) {\n        assert(0\
-    \ <= begin && begin <= end && end <= times);\n        auto l = size + begin, r\
-    \ = size + end;\n        for (; l < r; l /= 2, r /= 2) {\n            if (l %\
-    \ 2) buckets[l++].push_back(id);\n            if (r % 2) buckets[--r].push_back(id);\n\
-    \        }\n    }\n    auto visit = [&](auto&& self, std::size_t i, std::size_t\
-    \ l, std::size_t r) -> void {\n        if (l >= std::size_t(times)) return;\n\
-    \        const auto saved = state.snapshot();\n        for (int id : buckets[i])\
-    \ state.apply(id);\n        if (r-l == 1) state.answer(int(l));\n        else\
-    \ {\n            auto m = l+(r-l)/2;\n            self(self, 2*i, l, m);\n   \
-    \         self(self, 2*i+1, m, r);\n        }\n        state.rollback(saved);\n\
-    \    };\n    visit(visit, 1, 0, size);\n}\n\n} // namespace eez::daily\n#line\
-    \ 3 \"daily/graph/OfflineDynamicReachability.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#line 6 \"daily/graph/OfflineDynamicReachability.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#line 9 \"daily/graph/OfflineDynamicReachability.hpp\"\n#include\
-    \ <stdexcept>\n#line 11 \"daily/graph/OfflineDynamicReachability.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct DirectedArcLifetime { int from,to; long long begin,end;\
-    \ };\nenum class ReachabilityQueryKind { pair, from_count, total_pairs };\nstruct\
-    \ TimedReachabilityQuery {\n    long long time;\n    ReachabilityQueryKind kind;\n\
-    \    int from = 0, to = 0;\n};\n\n// Answers include length-zero paths. Arc lifetimes\
-    \ are half-open.\ninline std::vector<std::uint64_t> offline_dynamic_reachability(\n\
+  bundledCode: "#line 2 \"daily/graph/OfflineDynamicReachability.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicReachability.hpp.html\n\
+    #line 2 \"daily/algorithm/OfflineLifetimes.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <span>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct Lifetime { int begin, end, id; };\n\n// At\
+    \ each time t, calls answer(t) with all begin <= t < end events applied\n// to\
+    \ the initial state. Overlapping occurrences of the same ID apply twice.\n// Application\
+    \ order is unspecified; answers must be independent of it.\n// State supplies\
+    \ snapshot(), apply(id), rollback(token), answer(t).\n// Outputs written by answer()\
+    \ must survive rollback.\ntemplate<class State>\nvoid run_lifetimes(int times,\
+    \ std::span<const Lifetime> events, State& state) {\n    assert(times >= 0);\n\
+    \    std::size_t size = 1;\n    while (size < std::size_t(times)) size *= 2;\n\
+    \    if (times == 0) return;\n    std::vector<std::vector<int>> buckets(2 * size);\n\
+    \    for (auto [begin, end, id] : events) {\n        assert(0 <= begin && begin\
+    \ <= end && end <= times);\n        auto l = size + begin, r = size + end;\n \
+    \       for (; l < r; l /= 2, r /= 2) {\n            if (l % 2) buckets[l++].push_back(id);\n\
+    \            if (r % 2) buckets[--r].push_back(id);\n        }\n    }\n    auto\
+    \ visit = [&](auto&& self, std::size_t i, std::size_t l, std::size_t r) -> void\
+    \ {\n        if (l >= std::size_t(times)) return;\n        const auto saved =\
+    \ state.snapshot();\n        for (int id : buckets[i]) state.apply(id);\n    \
+    \    if (r-l == 1) state.answer(int(l));\n        else {\n            auto m =\
+    \ l+(r-l)/2;\n            self(self, 2*i, l, m);\n            self(self, 2*i+1,\
+    \ m, r);\n        }\n        state.rollback(saved);\n    };\n    visit(visit,\
+    \ 1, 0, size);\n}\n\n} // namespace eez::daily\n#line 4 \"daily/graph/OfflineDynamicReachability.hpp\"\
+    \n#include <algorithm>\n#include <bit>\n#line 7 \"daily/graph/OfflineDynamicReachability.hpp\"\
+    \n#include <cstdint>\n#include <limits>\n#line 10 \"daily/graph/OfflineDynamicReachability.hpp\"\
+    \n#include <stdexcept>\n#line 12 \"daily/graph/OfflineDynamicReachability.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct DirectedArcLifetime { int from,to; long long\
+    \ begin,end; };\nenum class ReachabilityQueryKind { pair, from_count, total_pairs\
+    \ };\nstruct TimedReachabilityQuery {\n    long long time;\n    ReachabilityQueryKind\
+    \ kind;\n    int from = 0, to = 0;\n};\n\n// Answers include length-zero paths.\
+    \ Arc lifetimes are half-open.\ninline std::vector<std::uint64_t> offline_dynamic_reachability(\n\
     \    int n,std::span<const DirectedArcLifetime> arcs,\n    std::span<const TimedReachabilityQuery>\
     \ queries) {\n    using Word = std::uint64_t;\n    using Id = std::size_t;\n \
     \   if (n < 0) throw std::invalid_argument(\"negative dynamic reachability size\"\
@@ -173,7 +173,7 @@ data:
   isVerificationFile: false
   path: tests/daily_offline_dynamic_reachability.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_offline_dynamic_reachability.cpp

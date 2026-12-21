@@ -10,25 +10,28 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/DistinctLcsIndex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <iterator>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass DistinctLcsIndex\
-    \ {\npublic:\n    using Token=std::int64_t;\n    struct Count { std::uint64_t\
-    \ value=0; bool overflow=false; };\n\nprivate:\n    struct Cell { std::size_t\
-    \ length=0; Count count; };\n    std::size_t n_,m_;\n    std::vector<Token> alphabet_;\n\
-    \    std::vector<std::size_t> next_a_,next_b_;\n    std::vector<Cell> table_;\n\
-    \n    static std::vector<Token> bytes(std::string_view s) {\n        std::vector<Token>\
-    \ out;\n        out.reserve(s.size());\n        for (unsigned char c:s) out.push_back(c);\n\
-    \        return out;\n    }\n    static std::vector<Token> symbols(std::span<const\
-    \ Token> a) {\n        std::vector<Token> out(a.begin(),a.end());\n        std::sort(out.begin(),out.end());\n\
-    \        out.erase(std::unique(out.begin(),out.end()),out.end());\n        return\
-    \ out;\n    }\n    Cell& at(std::size_t i,std::size_t j) { return table_[i*(m_+1)+j];\
-    \ }\n    const Cell& at(std::size_t i,std::size_t j) const { return table_[i*(m_+1)+j];\
-    \ }\n    static void add(Count& a,Count b) {\n        constexpr auto max=std::numeric_limits<std::uint64_t>::max();\n\
-    \        if (a.overflow || b.overflow || b.value>max-a.value) a={max,true};\n\
-    \        else a.value+=b.value;\n    }\n    std::vector<std::size_t> next_table(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/DistinctLcsIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctLcsIndex.hpp
+  bundledCode: "#line 2 \"daily/string/DistinctLcsIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DistinctLcsIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass DistinctLcsIndex {\npublic:\n    using Token=std::int64_t;\n    struct\
+    \ Count { std::uint64_t value=0; bool overflow=false; };\n\nprivate:\n    struct\
+    \ Cell { std::size_t length=0; Count count; };\n    std::size_t n_,m_;\n    std::vector<Token>\
+    \ alphabet_;\n    std::vector<std::size_t> next_a_,next_b_;\n    std::vector<Cell>\
+    \ table_;\n\n    static std::vector<Token> bytes(std::string_view s) {\n     \
+    \   std::vector<Token> out;\n        out.reserve(s.size());\n        for (unsigned\
+    \ char c:s) out.push_back(c);\n        return out;\n    }\n    static std::vector<Token>\
+    \ symbols(std::span<const Token> a) {\n        std::vector<Token> out(a.begin(),a.end());\n\
+    \        std::sort(out.begin(),out.end());\n        out.erase(std::unique(out.begin(),out.end()),out.end());\n\
+    \        return out;\n    }\n    Cell& at(std::size_t i,std::size_t j) { return\
+    \ table_[i*(m_+1)+j]; }\n    const Cell& at(std::size_t i,std::size_t j) const\
+    \ { return table_[i*(m_+1)+j]; }\n    static void add(Count& a,Count b) {\n  \
+    \      constexpr auto max=std::numeric_limits<std::uint64_t>::max();\n       \
+    \ if (a.overflow || b.overflow || b.value>max-a.value) a={max,true};\n       \
+    \ else a.value+=b.value;\n    }\n    std::vector<std::size_t> next_table(std::span<const\
     \ Token> a) const {\n        std::vector<std::size_t> out;\n        const auto\
     \ k=alphabet_.size(),n=a.size();\n        if (!k) return out;\n        if (n+1>out.max_size()/k)\
     \ throw std::length_error(\"LCS transition table too large\");\n        out.resize((n+1)*k,n);\n\
@@ -73,24 +76,26 @@ data:
     \            const auto s=step(i,j,c);\n            if (!s) return std::nullopt;\n\
     \            i=s->i; j=s->j;\n        }\n        return out;\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <iterator>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass DistinctLcsIndex {\npublic:\n    using Token=std::int64_t;\n\
-    \    struct Count { std::uint64_t value=0; bool overflow=false; };\n\nprivate:\n\
-    \    struct Cell { std::size_t length=0; Count count; };\n    std::size_t n_,m_;\n\
-    \    std::vector<Token> alphabet_;\n    std::vector<std::size_t> next_a_,next_b_;\n\
-    \    std::vector<Cell> table_;\n\n    static std::vector<Token> bytes(std::string_view\
-    \ s) {\n        std::vector<Token> out;\n        out.reserve(s.size());\n    \
-    \    for (unsigned char c:s) out.push_back(c);\n        return out;\n    }\n \
-    \   static std::vector<Token> symbols(std::span<const Token> a) {\n        std::vector<Token>\
-    \ out(a.begin(),a.end());\n        std::sort(out.begin(),out.end());\n       \
-    \ out.erase(std::unique(out.begin(),out.end()),out.end());\n        return out;\n\
-    \    }\n    Cell& at(std::size_t i,std::size_t j) { return table_[i*(m_+1)+j];\
-    \ }\n    const Cell& at(std::size_t i,std::size_t j) const { return table_[i*(m_+1)+j];\
-    \ }\n    static void add(Count& a,Count b) {\n        constexpr auto max=std::numeric_limits<std::uint64_t>::max();\n\
-    \        if (a.overflow || b.overflow || b.value>max-a.value) a={max,true};\n\
-    \        else a.value+=b.value;\n    }\n    std::vector<std::size_t> next_table(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctLcsIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DistinctLcsIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <iterator>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nclass DistinctLcsIndex {\npublic:\n    using Token=std::int64_t;\n    struct\
+    \ Count { std::uint64_t value=0; bool overflow=false; };\n\nprivate:\n    struct\
+    \ Cell { std::size_t length=0; Count count; };\n    std::size_t n_,m_;\n    std::vector<Token>\
+    \ alphabet_;\n    std::vector<std::size_t> next_a_,next_b_;\n    std::vector<Cell>\
+    \ table_;\n\n    static std::vector<Token> bytes(std::string_view s) {\n     \
+    \   std::vector<Token> out;\n        out.reserve(s.size());\n        for (unsigned\
+    \ char c:s) out.push_back(c);\n        return out;\n    }\n    static std::vector<Token>\
+    \ symbols(std::span<const Token> a) {\n        std::vector<Token> out(a.begin(),a.end());\n\
+    \        std::sort(out.begin(),out.end());\n        out.erase(std::unique(out.begin(),out.end()),out.end());\n\
+    \        return out;\n    }\n    Cell& at(std::size_t i,std::size_t j) { return\
+    \ table_[i*(m_+1)+j]; }\n    const Cell& at(std::size_t i,std::size_t j) const\
+    \ { return table_[i*(m_+1)+j]; }\n    static void add(Count& a,Count b) {\n  \
+    \      constexpr auto max=std::numeric_limits<std::uint64_t>::max();\n       \
+    \ if (a.overflow || b.overflow || b.value>max-a.value) a={max,true};\n       \
+    \ else a.value+=b.value;\n    }\n    std::vector<std::size_t> next_table(std::span<const\
     \ Token> a) const {\n        std::vector<std::size_t> out;\n        const auto\
     \ k=alphabet_.size(),n=a.size();\n        if (!k) return out;\n        if (n+1>out.max_size()/k)\
     \ throw std::length_error(\"LCS transition table too large\");\n        out.resize((n+1)*k,n);\n\
@@ -140,7 +145,7 @@ data:
   path: daily/string/DistinctLcsIndex.hpp
   requiredBy:
   - tests/daily_distinct_lcs_index.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DistinctLcsIndex.hpp

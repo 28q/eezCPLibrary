@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/WaveletMatrix.hpp
     title: "\u9759\u7684 Wavelet Matrix\uFF08\u533A\u9593\u9806\u4F4D\u30FB\u5EA6\u6570\
       \uFF09"
@@ -9,7 +9,7 @@ data:
     path: daily/string/SubstringDocumentFrequency.hpp
     title: "\u90E8\u5206\u6587\u5B57\u5217\u3092\u542B\u3080\u6587\u66F8\u6570\u306E\
       \u7167\u4F1A"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -20,10 +20,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/WaveletMatrix.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <optional>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass WaveletMatrix {\n    struct Level {\n        std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/string/SubstringDocumentFrequency.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SubstringDocumentFrequency.hpp.html\n\
+    #line 2 \"daily/data-structure/WaveletMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/WaveletMatrix.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass WaveletMatrix {\n    struct Level {\n        std::vector<std::size_t>\
     \ zeros;\n        std::size_t split;\n    };\n    std::vector<T> values_;\n  \
     \  std::vector<Level> levels_;\n    std::size_t n_;\n\n    std::size_t id(const\
     \ T& x) const {\n        return std::lower_bound(values_.begin(), values_.end(),\
@@ -71,13 +72,13 @@ data:
     \  std::optional<T> successor(std::size_t l, std::size_t r, const T& x) const\
     \ {\n        const auto k = count_less(l, r, x);\n        return k < r - l ? std::optional<T>(kth(l,\
     \ r, k)) : std::nullopt;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/SuffixIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 6 \"daily/string/SuffixIndex.hpp\"\
-    \n#include <concepts>\n#line 8 \"daily/string/SuffixIndex.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <string_view>\n#line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n  \
-    \  std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n \
-    \   std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\n\
+    #line 6 \"daily/string/SuffixIndex.hpp\"\n#include <concepts>\n#line 8 \"daily/string/SuffixIndex.hpp\"\
+    \n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n\
+    #include <stdexcept>\n#include <string_view>\n#line 16 \"daily/string/SuffixIndex.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass SuffixIndex {\n    static constexpr int block=64;\n\
+    \    std::vector<int> sa_,rank_,lcp_;\n    std::vector<std::uint64_t> masks;\n\
+    \    std::vector<std::vector<int>> top;\n\n    static int checked_size(std::size_t\
     \ n) {\n        if(n>=std::size_t(std::numeric_limits<int>::max()))\n        \
     \    throw std::length_error(\"suffix index too large\");\n        return int(n);\n\
     \    }\n    int partial(int l,int r) const {\n        const auto mask=masks[r]\
@@ -149,7 +150,7 @@ data:
     \    check_pos(l); check_pos(r); check_pos(a); check_pos(b);\n        if(l>r ||\
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 13 \"daily/string/SubstringDocumentFrequency.hpp\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 14 \"daily/string/SubstringDocumentFrequency.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SubstringDocumentFrequency {\n    std::size_t\
     \ documents_,longest_=0;\n    std::vector<std::uint16_t> text_;\n    std::vector<int>\
     \ sa_;\n    std::optional<WaveletMatrix<int>> previous_;\n\n    int compare(std::size_t\
@@ -247,7 +248,7 @@ data:
   isVerificationFile: false
   path: tests/daily_substring_document_frequency.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_substring_document_frequency.cpp

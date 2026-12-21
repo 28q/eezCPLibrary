@@ -11,48 +11,48 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicBitset.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <bit>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n#include <string>\n\
-    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass DynamicBitset {\n    using Word = std::uint64_t;\n    using Size\
-    \ = std::size_t;\n    std::vector<Word> words_;\n    Size n_ = 0;\n\n    static\
-    \ Size blocks(Size n) { return n / 64 + (n % 64 != 0); }\n    static Word bit(Size\
-    \ i) { return Word{1} << (i % 64); }\n    static Word tail(Size n) { return ~Word{0}\
-    \ >> ((64 - n % 64) % 64); }\n\n    // Unused high bits stay zero, including after\
-    \ shrinking.\n    void trim() {\n        if (n_ % 64) words_.back() &= tail(n_);\n\
-    \    }\n    void check(Size i) const {\n        if (i >= n_) throw std::out_of_range(\"\
-    DynamicBitset index\");\n    }\n    void same_size(const DynamicBitset& b) const\
-    \ {\n        if (n_ != b.n_) throw std::invalid_argument(\"DynamicBitset size\
-    \ mismatch\");\n    }\n\n    // Visit destinations before overwriting their sources,\
-    \ even for in-place OR.\n    template<bool Left, bool Merge>\n    DynamicBitset&\
-    \ shift(Size k) {\n        if (!k) return *this;\n        if (k >= n_) {\n   \
-    \         if constexpr (!Merge) reset();\n            return *this;\n        }\n\
-    \        const Size q = k / 64, r = k % 64, m = words_.size();\n        auto put\
-    \ = [&](Size i, Word x) {\n            if constexpr (Merge) words_[i] |= x;\n\
-    \            else words_[i] = x;\n        };\n        if constexpr (Left) {\n\
-    \            for (Size i = m; i > q;) {\n                --i;\n              \
-    \  Word x = words_[i - q] << r;\n                if (r && i > q) x |= words_[i\
-    \ - q - 1] >> (64 - r);\n                put(i, x);\n            }\n         \
-    \   if constexpr (!Merge) std::fill_n(words_.begin(), q, Word{0});\n         \
-    \   trim();\n        } else {\n            for (Size i = 0; i < m - q; ++i) {\n\
-    \                Word x = words_[i + q] >> r;\n                if (r && i + q\
-    \ + 1 < m) x |= words_[i + q + 1] << (64 - r);\n                put(i, x);\n \
-    \           }\n            if constexpr (!Merge) std::fill(words_.end() - q, words_.end(),\
-    \ Word{0});\n        }\n        return *this;\n    }\n\npublic:\n    class reference\
-    \ {\n        friend class DynamicBitset;\n        Word& word_;\n        Word mask_;\n\
-    \        reference(Word& word, Word mask) : word_(word), mask_(mask) {}\n    public:\n\
-    \        reference(const reference&) = default;\n        operator bool() const\
-    \ { return (word_ & mask_) != 0; }\n        reference& operator=(bool value) {\n\
-    \            if (value) word_ |= mask_;\n            else word_ &= ~mask_;\n \
-    \           return *this;\n        }\n        reference& operator=(const reference&\
-    \ b) { return *this = bool(b); }\n        reference& flip() { word_ ^= mask_;\
-    \ return *this; }\n        bool operator~() const { return !bool(*this); }\n \
-    \   };\n\n    DynamicBitset() = default;\n    DynamicBitset(const DynamicBitset&)\
-    \ = default;\n    DynamicBitset& operator=(const DynamicBitset&) = default;\n\
-    \    DynamicBitset(DynamicBitset&& b) noexcept : n_(std::exchange(b.n_, 0)) {\n\
-    \        words_.swap(b.words_);\n    }\n    DynamicBitset& operator=(DynamicBitset&&\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitset.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicBitset.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicBitset.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitset.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicBitset {\n    using\
+    \ Word = std::uint64_t;\n    using Size = std::size_t;\n    std::vector<Word>\
+    \ words_;\n    Size n_ = 0;\n\n    static Size blocks(Size n) { return n / 64\
+    \ + (n % 64 != 0); }\n    static Word bit(Size i) { return Word{1} << (i % 64);\
+    \ }\n    static Word tail(Size n) { return ~Word{0} >> ((64 - n % 64) % 64); }\n\
+    \n    // Unused high bits stay zero, including after shrinking.\n    void trim()\
+    \ {\n        if (n_ % 64) words_.back() &= tail(n_);\n    }\n    void check(Size\
+    \ i) const {\n        if (i >= n_) throw std::out_of_range(\"DynamicBitset index\"\
+    );\n    }\n    void same_size(const DynamicBitset& b) const {\n        if (n_\
+    \ != b.n_) throw std::invalid_argument(\"DynamicBitset size mismatch\");\n   \
+    \ }\n\n    // Visit destinations before overwriting their sources, even for in-place\
+    \ OR.\n    template<bool Left, bool Merge>\n    DynamicBitset& shift(Size k) {\n\
+    \        if (!k) return *this;\n        if (k >= n_) {\n            if constexpr\
+    \ (!Merge) reset();\n            return *this;\n        }\n        const Size\
+    \ q = k / 64, r = k % 64, m = words_.size();\n        auto put = [&](Size i, Word\
+    \ x) {\n            if constexpr (Merge) words_[i] |= x;\n            else words_[i]\
+    \ = x;\n        };\n        if constexpr (Left) {\n            for (Size i = m;\
+    \ i > q;) {\n                --i;\n                Word x = words_[i - q] << r;\n\
+    \                if (r && i > q) x |= words_[i - q - 1] >> (64 - r);\n       \
+    \         put(i, x);\n            }\n            if constexpr (!Merge) std::fill_n(words_.begin(),\
+    \ q, Word{0});\n            trim();\n        } else {\n            for (Size i\
+    \ = 0; i < m - q; ++i) {\n                Word x = words_[i + q] >> r;\n     \
+    \           if (r && i + q + 1 < m) x |= words_[i + q + 1] << (64 - r);\n    \
+    \            put(i, x);\n            }\n            if constexpr (!Merge) std::fill(words_.end()\
+    \ - q, words_.end(), Word{0});\n        }\n        return *this;\n    }\n\npublic:\n\
+    \    class reference {\n        friend class DynamicBitset;\n        Word& word_;\n\
+    \        Word mask_;\n        reference(Word& word, Word mask) : word_(word),\
+    \ mask_(mask) {}\n    public:\n        reference(const reference&) = default;\n\
+    \        operator bool() const { return (word_ & mask_) != 0; }\n        reference&\
+    \ operator=(bool value) {\n            if (value) word_ |= mask_;\n          \
+    \  else word_ &= ~mask_;\n            return *this;\n        }\n        reference&\
+    \ operator=(const reference& b) { return *this = bool(b); }\n        reference&\
+    \ flip() { word_ ^= mask_; return *this; }\n        bool operator~() const { return\
+    \ !bool(*this); }\n    };\n\n    DynamicBitset() = default;\n    DynamicBitset(const\
+    \ DynamicBitset&) = default;\n    DynamicBitset& operator=(const DynamicBitset&)\
+    \ = default;\n    DynamicBitset(DynamicBitset&& b) noexcept : n_(std::exchange(b.n_,\
+    \ 0)) {\n        words_.swap(b.words_);\n    }\n    DynamicBitset& operator=(DynamicBitset&&\
     \ b) noexcept {\n        words_.swap(b.words_);\n        std::swap(n_, b.n_);\n\
     \        return *this;\n    }\n    explicit DynamicBitset(Size n, bool value =\
     \ false)\n        : words_(blocks(n), value ? ~Word{0} : 0), n_(n) { trim(); }\n\
@@ -121,9 +121,10 @@ data:
     \       std::string s(n_, '0');\n        for (Size i = find_first(); i < n_; i\
     \ = find_next(i)) s[n_ - 1 - i] = '1';\n        return s;\n    }\n};\n\n}  //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicBitset.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitset.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass DynamicBitset {\n    using\
     \ Word = std::uint64_t;\n    using Size = std::size_t;\n    std::vector<Word>\
     \ words_;\n    Size n_ = 0;\n\n    static Size blocks(Size n) { return n / 64\
@@ -234,7 +235,7 @@ data:
   path: daily/data-structure/DynamicBitset.hpp
   requiredBy:
   - tests/daily_dynamic_bitset.cpp
-  timestamp: '2026-12-19 22:15:06+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicBitset.hpp
@@ -293,5 +294,5 @@ bool possible = dp[S];
 - 区間の個数は $O(1+\lfloor (r-l)/64\rfloor)$。前後検索は調べたワード数に比例し、
   `find_first()` と `find_next(i)` による全列挙は 1 の個数を $K$ として $O(W+K)$。
 - 長さ指定の構築は $O(W)$、文字列変換は $O(N)$。
-  `resize` は変更前後のワード数を $W,W'$ として最悪 $O(1+W+W')$。同じワード数なら $O(1)$。
+  `resize` は変更前後のワード数を $W,W'$ として最悪 $O(W+W')$。同じワード数なら $O(1)$。
 - 保持領域は過去の最大ワード数に比例する。複合代入とシフト付き OR の追加領域は $O(1)$。

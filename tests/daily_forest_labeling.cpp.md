@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/ForestLabeling.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\
+  bundledCode: "#line 2 \"daily/tree/ForestLabeling.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/ForestLabeling.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nusing ForestLabelCost=std::optional<std::int64_t>;\n\
     \nstruct ForestLabelEdge {\n    int u,v;\n    std::vector<std::vector<ForestLabelCost>>\
     \ cost; // Label at u, then label at v.\n};\nstruct ForestLabelingResult {\n \
     \   std::int64_t cost;\n    std::vector<std::size_t> labels;\n    std::vector<std::vector<ForestLabelCost>>\
@@ -161,7 +161,7 @@ data:
   isVerificationFile: false
   path: tests/daily_forest_labeling.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_forest_labeling.cpp

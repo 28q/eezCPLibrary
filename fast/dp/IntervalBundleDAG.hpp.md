@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/dp/IntervalBundleDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/dp/IntervalBundleDAG.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/dp/IntervalBundleDAG.hpp
+  bundledCode: "#line 2 \"fast/dp/IntervalBundleDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/IntervalBundleDAG.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <map>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\n// Vertices 0..n-1, fixed arc i->i+1 of weight skip,\
@@ -95,7 +96,8 @@ data:
     \    }\n    T path(long long u, long long v) const {\n        if (u < 0 || u >=\
     \ n_ || v < 0 || v >= n_) throw std::out_of_range(\"bundle vertex\");\n      \
     \  return fold(u,u+1,v,v+1);\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/IntervalBundleDAG.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/dp/IntervalBundleDAG.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <map>\n#include\
     \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::fast {\n\n// Vertices 0..n-1, fixed arc i->i+1 of weight skip,\
@@ -183,7 +185,7 @@ data:
   path: fast/dp/IntervalBundleDAG.hpp
   requiredBy:
   - tests/interval_bundle_dag.cpp
-  timestamp: '2026-12-16 02:33:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/dp/IntervalBundleDAG.hpp

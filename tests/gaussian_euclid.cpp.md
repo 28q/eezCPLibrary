@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/GaussianEuclid.hpp
     title: "\u30AC\u30A6\u30B9\u6574\u6570\u306E\u9664\u7B97\u30FB\u6700\u5927\u516C\
       \u7D04\u6570\u30FBB\xE9zout \u4FC2\u6570"
@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/GaussianEuclid.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/GaussianEuclid.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html\n\
     #include <cstdint>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
     \ {\n\nstruct GaussianInteger {\n    std::int64_t real, imag;\n    friend constexpr\
     \ bool operator==(GaussianInteger, GaussianInteger) = default;\n};\n\nstruct GaussianBezout\
@@ -147,7 +147,7 @@ data:
   isVerificationFile: false
   path: tests/gaussian_euclid.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:27:44+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/gaussian_euclid.cpp

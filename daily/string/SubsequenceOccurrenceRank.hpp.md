@@ -11,31 +11,31 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <string>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass SubsequenceOccurrenceRank {\npublic:\n    struct Count {\n      \
-    \  std::uint64_t value = 0;\n        bool overflow = false;\n        friend bool\
-    \ operator==(Count, Count) = default;\n    };\nprivate:\n    static Count add(Count\
-    \ a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
-    \        if (a.overflow || b.overflow || b.value > max - a.value) return {max,\
-    \ true};\n        return {a.value + b.value, false};\n    }\n    std::string text_,\
-    \ pattern_;\n    std::vector<Count> ways_;\n    const Count& at(std::size_t i,\
-    \ std::size_t j) const { return ways_[i * (pattern_.size() + 1) + j]; }\npublic:\n\
-    \    SubsequenceOccurrenceRank(std::string_view text, std::string_view pattern)\n\
-    \        : text_(text), pattern_(pattern) {\n        const auto n = text_.size(),\
-    \ m = pattern_.size();\n        if (n + 1 > ways_.max_size() / (m + 1))\n    \
-    \        throw std::length_error(\"subsequence rank table too large\");\n    \
-    \    ways_.resize((n + 1) * (m + 1));\n        for (std::size_t i = n + 1; i--\
-    \ > 0;) {\n            ways_[i * (m + 1) + m] = {1, false};\n            if (i\
-    \ == n) continue;\n            for (std::size_t j = m; j-- > 0;) {\n         \
-    \       auto x = at(i + 1, j);\n                if (text_[i] == pattern_[j]) x\
-    \ = add(x, at(i + 1, j + 1));\n                ways_[i * (m + 1) + j] = x;\n \
-    \           }\n        }\n    }\n    Count count_suffix(std::size_t text_start\
-    \ = 0, std::size_t pattern_start = 0) const {\n        if (text_start > text_.size()\
-    \ || pattern_start > pattern_.size())\n            throw std::out_of_range(\"\
+    - https://28q.github.io/eezCPLibrary/daily/string/SubsequenceOccurrenceRank.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/SubsequenceOccurrenceRank.hpp
+  bundledCode: "#line 2 \"daily/string/SubsequenceOccurrenceRank.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SubsequenceOccurrenceRank.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass SubsequenceOccurrenceRank\
+    \ {\npublic:\n    struct Count {\n        std::uint64_t value = 0;\n        bool\
+    \ overflow = false;\n        friend bool operator==(Count, Count) = default;\n\
+    \    };\nprivate:\n    static Count add(Count a, Count b) {\n        constexpr\
+    \ auto max = std::numeric_limits<std::uint64_t>::max();\n        if (a.overflow\
+    \ || b.overflow || b.value > max - a.value) return {max, true};\n        return\
+    \ {a.value + b.value, false};\n    }\n    std::string text_, pattern_;\n    std::vector<Count>\
+    \ ways_;\n    const Count& at(std::size_t i, std::size_t j) const { return ways_[i\
+    \ * (pattern_.size() + 1) + j]; }\npublic:\n    SubsequenceOccurrenceRank(std::string_view\
+    \ text, std::string_view pattern)\n        : text_(text), pattern_(pattern) {\n\
+    \        const auto n = text_.size(), m = pattern_.size();\n        if (n + 1\
+    \ > ways_.max_size() / (m + 1))\n            throw std::length_error(\"subsequence\
+    \ rank table too large\");\n        ways_.resize((n + 1) * (m + 1));\n       \
+    \ for (std::size_t i = n + 1; i-- > 0;) {\n            ways_[i * (m + 1) + m]\
+    \ = {1, false};\n            if (i == n) continue;\n            for (std::size_t\
+    \ j = m; j-- > 0;) {\n                auto x = at(i + 1, j);\n               \
+    \ if (text_[i] == pattern_[j]) x = add(x, at(i + 1, j + 1));\n               \
+    \ ways_[i * (m + 1) + j] = x;\n            }\n        }\n    }\n    Count count_suffix(std::size_t\
+    \ text_start = 0, std::size_t pattern_start = 0) const {\n        if (text_start\
+    \ > text_.size() || pattern_start > pattern_.size())\n            throw std::out_of_range(\"\
     subsequence suffix range\");\n        return at(text_start, pattern_start);\n\
     \    }\n    std::optional<std::vector<std::size_t>> kth(std::uint64_t rank) const\
     \ {\n        const auto n = text_.size(), m = pattern_.size();\n        const\
@@ -52,29 +52,30 @@ data:
     \ return std::nullopt;\n            for (; i < end; ++i) if (text_[i] == pattern_[j])\
     \ out = add(out, at(i + 1, j + 1));\n            ++i;\n        }\n        return\
     \ out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass SubsequenceOccurrenceRank {\npublic:\n\
-    \    struct Count {\n        std::uint64_t value = 0;\n        bool overflow =\
-    \ false;\n        friend bool operator==(Count, Count) = default;\n    };\nprivate:\n\
-    \    static Count add(Count a, Count b) {\n        constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n\
-    \        if (a.overflow || b.overflow || b.value > max - a.value) return {max,\
-    \ true};\n        return {a.value + b.value, false};\n    }\n    std::string text_,\
-    \ pattern_;\n    std::vector<Count> ways_;\n    const Count& at(std::size_t i,\
-    \ std::size_t j) const { return ways_[i * (pattern_.size() + 1) + j]; }\npublic:\n\
-    \    SubsequenceOccurrenceRank(std::string_view text, std::string_view pattern)\n\
-    \        : text_(text), pattern_(pattern) {\n        const auto n = text_.size(),\
-    \ m = pattern_.size();\n        if (n + 1 > ways_.max_size() / (m + 1))\n    \
-    \        throw std::length_error(\"subsequence rank table too large\");\n    \
-    \    ways_.resize((n + 1) * (m + 1));\n        for (std::size_t i = n + 1; i--\
-    \ > 0;) {\n            ways_[i * (m + 1) + m] = {1, false};\n            if (i\
-    \ == n) continue;\n            for (std::size_t j = m; j-- > 0;) {\n         \
-    \       auto x = at(i + 1, j);\n                if (text_[i] == pattern_[j]) x\
-    \ = add(x, at(i + 1, j + 1));\n                ways_[i * (m + 1) + j] = x;\n \
-    \           }\n        }\n    }\n    Count count_suffix(std::size_t text_start\
-    \ = 0, std::size_t pattern_start = 0) const {\n        if (text_start > text_.size()\
-    \ || pattern_start > pattern_.size())\n            throw std::out_of_range(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SubsequenceOccurrenceRank.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/SubsequenceOccurrenceRank.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass SubsequenceOccurrenceRank\
+    \ {\npublic:\n    struct Count {\n        std::uint64_t value = 0;\n        bool\
+    \ overflow = false;\n        friend bool operator==(Count, Count) = default;\n\
+    \    };\nprivate:\n    static Count add(Count a, Count b) {\n        constexpr\
+    \ auto max = std::numeric_limits<std::uint64_t>::max();\n        if (a.overflow\
+    \ || b.overflow || b.value > max - a.value) return {max, true};\n        return\
+    \ {a.value + b.value, false};\n    }\n    std::string text_, pattern_;\n    std::vector<Count>\
+    \ ways_;\n    const Count& at(std::size_t i, std::size_t j) const { return ways_[i\
+    \ * (pattern_.size() + 1) + j]; }\npublic:\n    SubsequenceOccurrenceRank(std::string_view\
+    \ text, std::string_view pattern)\n        : text_(text), pattern_(pattern) {\n\
+    \        const auto n = text_.size(), m = pattern_.size();\n        if (n + 1\
+    \ > ways_.max_size() / (m + 1))\n            throw std::length_error(\"subsequence\
+    \ rank table too large\");\n        ways_.resize((n + 1) * (m + 1));\n       \
+    \ for (std::size_t i = n + 1; i-- > 0;) {\n            ways_[i * (m + 1) + m]\
+    \ = {1, false};\n            if (i == n) continue;\n            for (std::size_t\
+    \ j = m; j-- > 0;) {\n                auto x = at(i + 1, j);\n               \
+    \ if (text_[i] == pattern_[j]) x = add(x, at(i + 1, j + 1));\n               \
+    \ ways_[i * (m + 1) + j] = x;\n            }\n        }\n    }\n    Count count_suffix(std::size_t\
+    \ text_start = 0, std::size_t pattern_start = 0) const {\n        if (text_start\
+    \ > text_.size() || pattern_start > pattern_.size())\n            throw std::out_of_range(\"\
     subsequence suffix range\");\n        return at(text_start, pattern_start);\n\
     \    }\n    std::optional<std::vector<std::size_t>> kth(std::uint64_t rank) const\
     \ {\n        const auto n = text_.size(), m = pattern_.size();\n        const\
@@ -96,7 +97,7 @@ data:
   path: daily/string/SubsequenceOccurrenceRank.hpp
   requiredBy:
   - tests/daily_text_edits_and_ladders.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/SubsequenceOccurrenceRank.hpp
@@ -131,4 +132,4 @@ int main() {
 ## 計算量
 
 テキスト長 $N$、パターン長 $M$ に対して構築時間・空間 $O((N+1)(M+1))$。
-個数照会 $O(1)$、順位・順位選択は時間 $O(N+M+1)$。
+個数照会 $O(1)$、順位・順位選択は時間 $O(N+M)$。

@@ -12,16 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/UndirectedShortestCycles.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct UndirectedCycleEdge { int u,v; std::uint64_t weight; };\nstruct\
-    \ MinimumUndirectedCycle {\n    std::uint64_t weight;\n    std::vector<int> vertices;\
-    \ // Starts and ends at the requested vertex.\n    std::vector<std::size_t> edge_ids;\n\
-    };\n\nclass UndirectedShortestCycles {\n    using W = std::uint64_t;\n    using\
-    \ Id = std::size_t;\n    using Label = std::tuple<W,Id,Id>; // distance, edge\
-    \ count, first incident edge ID\n    std::vector<UndirectedCycleEdge> edges;\n\
+  bundledCode: "#line 2 \"daily/graph/UndirectedShortestCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/UndirectedShortestCycles.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct UndirectedCycleEdge { int u,v; std::uint64_t weight;\
+    \ };\nstruct MinimumUndirectedCycle {\n    std::uint64_t weight;\n    std::vector<int>\
+    \ vertices; // Starts and ends at the requested vertex.\n    std::vector<std::size_t>\
+    \ edge_ids;\n};\n\nclass UndirectedShortestCycles {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    using Label = std::tuple<W,Id,Id>; // distance,\
+    \ edge count, first incident edge ID\n    std::vector<UndirectedCycleEdge> edges;\n\
     \    std::vector<std::vector<Id>> graph;\n\n    static std::size_t checked(int\
     \ n) {\n        if (n < 0) throw std::invalid_argument(\"negative undirected shortest\
     \ cycle graph size\");\n        return n;\n    }\n    void check(int v) const\
@@ -134,7 +134,7 @@ data:
   isVerificationFile: false
   path: tests/daily_undirected_shortest_cycles.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_undirected_shortest_cycles.cpp

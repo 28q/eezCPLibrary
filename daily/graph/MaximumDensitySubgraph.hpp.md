@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   _extendedRequiredBy:
@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/MaximumDensitySubgraph.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MaximumDensitySubgraph.hpp
+  bundledCode: "#line 2 \"daily/graph/MaximumDensitySubgraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaximumDensitySubgraph.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -69,9 +72,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
     daily/graph/MaximumDensitySubgraph.hpp\"\n#include <numeric>\n#include <span>\n\
-    #line 9 \"daily/graph/MaximumDensitySubgraph.hpp\"\n\nnamespace eez::daily {\n\
+    #line 10 \"daily/graph/MaximumDensitySubgraph.hpp\"\n\nnamespace eez::daily {\n\
     struct DensityEdge { int a,b; long long weight; };\nstruct DensitySubgraph { long\
     \ long numerator,denominator; std::vector<int> vertices; };\n\ninline DensitySubgraph\
     \ maximum_density_subgraph(int n,std::span<const DensityEdge> edges) {\n    using\
@@ -99,23 +102,24 @@ data:
     \ W count=static_cast<W>(best.vertices.size());\n        const W gcd=std::gcd(internal,count);\n\
     \        best.numerator=internal/gcd; best.denominator=count/gcd;\n    }\n   \
     \ return best;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct DensityEdge { int a,b; long long weight; };\n\
-    struct DensitySubgraph { long long numerator,denominator; std::vector<int> vertices;\
-    \ };\n\ninline DensitySubgraph maximum_density_subgraph(int n,std::span<const\
-    \ DensityEdge> edges) {\n    using W=long long;\n    if (n<0) throw std::invalid_argument(\"\
-    negative density graph size\");\n    constexpr W max=std::numeric_limits<W>::max();\n\
-    \    if (n>std::numeric_limits<int>::max()-2) throw std::length_error(\"density\
-    \ network size\");\n    std::vector<W> origin_weight(n);\n    W total=0;\n   \
-    \ for (auto [a,b,w]:edges) {\n        if (a<0 || a>=n || b<0 || b>=n) throw std::out_of_range(\"\
-    density edge endpoint\");\n        if (w<0) throw std::invalid_argument(\"negative\
-    \ density edge weight\");\n        if (w>max-total) throw std::overflow_error(\"\
-    density edge sum\");\n        total+=w; origin_weight[a]+=w;\n    }\n    if (!n)\
-    \ return {0,1,{}};\n    DensitySubgraph best{0,1,{0}};\n    const int source=n,sink=n+1;\n\
-    \    while (total) {\n        if (best.denominator>max/total) throw std::overflow_error(\"\
-    density scaled edge sum\");\n        const W bound=best.denominator*total;\n \
-    \       MaxFlow network(sink+1);\n        // Orient each undirected edge once,\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MaximumDensitySubgraph.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/MaximumDensitySubgraph.hpp.html\n\
+    #include \"MaxFlow.hpp\"\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct DensityEdge { int a,b; long long weight; };\nstruct DensitySubgraph\
+    \ { long long numerator,denominator; std::vector<int> vertices; };\n\ninline DensitySubgraph\
+    \ maximum_density_subgraph(int n,std::span<const DensityEdge> edges) {\n    using\
+    \ W=long long;\n    if (n<0) throw std::invalid_argument(\"negative density graph\
+    \ size\");\n    constexpr W max=std::numeric_limits<W>::max();\n    if (n>std::numeric_limits<int>::max()-2)\
+    \ throw std::length_error(\"density network size\");\n    std::vector<W> origin_weight(n);\n\
+    \    W total=0;\n    for (auto [a,b,w]:edges) {\n        if (a<0 || a>=n || b<0\
+    \ || b>=n) throw std::out_of_range(\"density edge endpoint\");\n        if (w<0)\
+    \ throw std::invalid_argument(\"negative density edge weight\");\n        if (w>max-total)\
+    \ throw std::overflow_error(\"density edge sum\");\n        total+=w; origin_weight[a]+=w;\n\
+    \    }\n    if (!n) return {0,1,{}};\n    DensitySubgraph best{0,1,{0}};\n   \
+    \ const int source=n,sink=n+1;\n    while (total) {\n        if (best.denominator>max/total)\
+    \ throw std::overflow_error(\"density scaled edge sum\");\n        const W bound=best.denominator*total;\n\
+    \        MaxFlow network(sink+1);\n        // Orient each undirected edge once,\
     \ arbitrarily. Its source charge\n        // is erased exactly when both endpoints\
     \ lie on the selected side:\n        // selecting only the tail incurs an equally\
     \ large crossing arc.\n        for (int v=0;v<n;++v) {\n            if (origin_weight[v])\
@@ -135,7 +139,7 @@ data:
   path: daily/graph/MaximumDensitySubgraph.hpp
   requiredBy:
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/MaximumDensitySubgraph.hpp
@@ -159,7 +163,7 @@ $N>0$ なら非空集合から選ぶ。0 頂点だけは空集合と比 $0/1$ �
 
 ## 計算量
 
-最大流を高々 $N+1$ 回解く。Dinic の一般上界では時間 $O((N+1)(N+2)^2(N+M+1))$、領域 $O(N+M)$。現在の比を $p/q$ として $q$ 倍の辺重みから選択頂点ごとに $p$ を引く最適集合を最小カットで得る。最初の最小カットで得た集合を基準にすると、以降の厳密な改善では選択頂点数が減る。初期の仮解（密度 $0$・頂点 $0$ のみ）から最初の集合へは、頂点数が増えることがある。全辺の重みが $0$ の場合は最大流を構築せず時間・領域 $O(1+N+M)$ で返る。
+最大流を高々 $N+1$ 回解く。非空グラフでは Dinic の一般上界で時間 $O(N^3(N+M))$、領域 $O(N+M)$。現在の比を $p/q$ として $q$ 倍の辺重みから選択頂点ごとに $p$ を引く最適集合を最小カットで得る。最初の最小カットで得た集合を基準にすると、以降の厳密な改善では選択頂点数が減る。初期の仮解（密度 $0$・頂点 $0$ のみ）から最初の集合へは、頂点数が増えることがある。全辺の重みが $0$ の場合は最大流を構築せず時間・領域 $O(N+M)$ で返る。
 
 ```cpp
 #include "daily/graph/MaximumDensitySubgraph.hpp"

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []
@@ -11,48 +11,48 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <climits>\n#include <cstddef>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Static rectangular matrix over an exact field. Deletes\
-    \ and additive edits\n// describe independent queries in ORIGINAL coordinates,\
-    \ not accumulated edits.\ntemplate<class F>\nclass MinorIndex {\n    static_assert(!std::is_same_v<F,bool>,\
-    \ \"use a field type, not bool\");\npublic:\n    using Row = std::vector<F>;\n\
-    \    using Matrix = std::vector<Row>;\n    struct Edit { int row, col; F delta;\
-    \ };\n\nprivate:\n    // P A C = [ I B ; 0 0 ], with C gathering pivot columns\
-    \ then free columns.\n    // Q = C [ I -B ; 0 I ]. factor = 1/(det(P) det(Q)).\n\
-    \    int n_, m_, r_ = 0;\n    Matrix p_, reduced_;\n    std::vector<int> pivot_,\
-    \ free_;\n    F factor_ = F(1);\n\n    static int size_of(std::size_t n) {\n \
-    \       if (n > INT_MAX/4) throw std::length_error(\"MinorIndex dimension\");\n\
-    \        return int(n);\n    }\n    static void check(int x, int n) {\n      \
-    \  if (x < 0 || x >= n) throw std::out_of_range(\"MinorIndex coordinate\");\n\
-    \    }\n    static int parity(const std::vector<int>& ids, int n) {\n        int\
-    \ last = -1, odd = 0;\n        for (int x : ids) {\n            check(x,n);\n\
-    \            if (x <= last) throw std::invalid_argument(\"MinorIndex order\");\n\
-    \            odd ^= x & 1;\n            last = x;\n        }\n        return odd\
-    \ ^ ((int(ids.size()) >> 1) & 1); // sum(ids) + binomial(size,2)\n    }\n    F\
-    \ tail(int i, int h) const {\n        int row = pivot_[i], col = free_[h];\n \
-    \       return row < 0 ? F(i == col ? 1 : 0) : F(0)-reduced_[row][col];\n    }\n\
-    \    static F determinant(Matrix& a) {\n        F value(1);\n        int n = int(a.size());\n\
-    \        for (int j=0; j<n; ++j) {\n            int p = j;\n            while\
-    \ (p<n && a[p][j] == F(0)) ++p;\n            if (p == n) return F(0);\n      \
-    \      if (p != j) {\n                std::swap(a[j],a[p]);\n                value\
-    \ = F(0)-value;\n            }\n            value = value*a[j][j];\n         \
-    \   F inv = a[j][j].inv();\n            for (int i=j+1; i<n; ++i) if (!(a[i][j]\
-    \ == F(0))) {\n                F t = a[i][j]*inv;\n                for (int k=j+1;\
-    \ k<n; ++k) a[i][k] = a[i][k]-t*a[j][k];\n            }\n        }\n        return\
-    \ value;\n    }\n\npublic:\n    MinorIndex(int cols, Matrix a)\n        : n_(size_of(a.size())),\
-    \ m_(cols), reduced_(std::move(a)) {\n        if (m_ < 0) throw std::invalid_argument(\"\
-    MinorIndex columns\");\n        size_of(m_);\n        for (const auto& row : reduced_)\n\
-    \            if (row.size() != std::size_t(m_)) throw std::invalid_argument(\"\
-    MinorIndex shape\");\n        pivot_.assign(m_,-1);\n        p_.resize(n_);\n\
-    \        for (int i=0; i<n_; ++i) {\n            p_[i].assign(n_,F(0));\n    \
-    \        p_[i][i] = F(1);\n        }\n        for (int j=0; j<m_; ++j) {\n   \
-    \         int r = r_, u = r;\n            while (u<n_ && reduced_[u][j] == F(0))\
-    \ ++u;\n            if (u == n_) {\n                free_.push_back(j);\n    \
-    \            continue;\n            }\n            // The new pivot passes j-r\
-    \ free columns when brought to position r.\n            if (((j-r)&1) != (u!=r))\
-    \ factor_ = F(0)-factor_;\n            if (u != r) {\n                std::swap(reduced_[r],reduced_[u]);\n\
+  bundledCode: "#line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
+    #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
+    \ matrix over an exact field. Deletes and additive edits\n// describe independent\
+    \ queries in ORIGINAL coordinates, not accumulated edits.\ntemplate<class F>\n\
+    class MinorIndex {\n    static_assert(!std::is_same_v<F,bool>, \"use a field type,\
+    \ not bool\");\npublic:\n    using Row = std::vector<F>;\n    using Matrix = std::vector<Row>;\n\
+    \    struct Edit { int row, col; F delta; };\n\nprivate:\n    // P A C = [ I B\
+    \ ; 0 0 ], with C gathering pivot columns then free columns.\n    // Q = C [ I\
+    \ -B ; 0 I ]. factor = 1/(det(P) det(Q)).\n    int n_, m_, r_ = 0;\n    Matrix\
+    \ p_, reduced_;\n    std::vector<int> pivot_, free_;\n    F factor_ = F(1);\n\n\
+    \    static int size_of(std::size_t n) {\n        if (n > INT_MAX/4) throw std::length_error(\"\
+    MinorIndex dimension\");\n        return int(n);\n    }\n    static void check(int\
+    \ x, int n) {\n        if (x < 0 || x >= n) throw std::out_of_range(\"MinorIndex\
+    \ coordinate\");\n    }\n    static int parity(const std::vector<int>& ids, int\
+    \ n) {\n        int last = -1, odd = 0;\n        for (int x : ids) {\n       \
+    \     check(x,n);\n            if (x <= last) throw std::invalid_argument(\"MinorIndex\
+    \ order\");\n            odd ^= x & 1;\n            last = x;\n        }\n   \
+    \     return odd ^ ((int(ids.size()) >> 1) & 1); // sum(ids) + binomial(size,2)\n\
+    \    }\n    F tail(int i, int h) const {\n        int row = pivot_[i], col = free_[h];\n\
+    \        return row < 0 ? F(i == col ? 1 : 0) : F(0)-reduced_[row][col];\n   \
+    \ }\n    static F determinant(Matrix& a) {\n        F value(1);\n        int n\
+    \ = int(a.size());\n        for (int j=0; j<n; ++j) {\n            int p = j;\n\
+    \            while (p<n && a[p][j] == F(0)) ++p;\n            if (p == n) return\
+    \ F(0);\n            if (p != j) {\n                std::swap(a[j],a[p]);\n  \
+    \              value = F(0)-value;\n            }\n            value = value*a[j][j];\n\
+    \            F inv = a[j][j].inv();\n            for (int i=j+1; i<n; ++i) if\
+    \ (!(a[i][j] == F(0))) {\n                F t = a[i][j]*inv;\n               \
+    \ for (int k=j+1; k<n; ++k) a[i][k] = a[i][k]-t*a[j][k];\n            }\n    \
+    \    }\n        return value;\n    }\n\npublic:\n    MinorIndex(int cols, Matrix\
+    \ a)\n        : n_(size_of(a.size())), m_(cols), reduced_(std::move(a)) {\n  \
+    \      if (m_ < 0) throw std::invalid_argument(\"MinorIndex columns\");\n    \
+    \    size_of(m_);\n        for (const auto& row : reduced_)\n            if (row.size()\
+    \ != std::size_t(m_)) throw std::invalid_argument(\"MinorIndex shape\");\n   \
+    \     pivot_.assign(m_,-1);\n        p_.resize(n_);\n        for (int i=0; i<n_;\
+    \ ++i) {\n            p_[i].assign(n_,F(0));\n            p_[i][i] = F(1);\n \
+    \       }\n        for (int j=0; j<m_; ++j) {\n            int r = r_, u = r;\n\
+    \            while (u<n_ && reduced_[u][j] == F(0)) ++u;\n            if (u ==\
+    \ n_) {\n                free_.push_back(j);\n                continue;\n    \
+    \        }\n            // The new pivot passes j-r free columns when brought\
+    \ to position r.\n            if (((j-r)&1) != (u!=r)) factor_ = F(0)-factor_;\n\
+    \            if (u != r) {\n                std::swap(reduced_[r],reduced_[u]);\n\
     \                std::swap(p_[r],p_[u]);\n            }\n            auto& w =\
     \ reduced_[r];\n            factor_ = factor_*w[j];\n            F inv = w[j].inv();\n\
     \            for (int k=j; k<m_; ++k) w[k] = w[k]*inv;\n            for (auto&\
@@ -178,7 +178,7 @@ data:
   isVerificationFile: false
   path: tests/minor_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:17:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/minor_index.cpp

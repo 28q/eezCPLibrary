@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/AssignmentSensitivity.hpp
     title: "\u5272\u5F53\u554F\u984C\u306E\u5358\u4E00\u8FBA\u5909\u66F4\u306B\u5BFE\
       \u3059\u308B\u611F\u5EA6\u5206\u6790"
@@ -12,17 +12,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/AssignmentSensitivity.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n// A rectangular assignment\
-    \ covers every row with distinct columns.\n// Sensitivity queries change just\
-    \ one entry of the original feasible instance.\nclass AssignmentSensitivity {\n\
-    public:\n    using Cost = __int128_t;\n    using Entry = std::optional<long long>;\n\
-    \    using Matrix = std::vector<std::vector<Entry>>;\n    using Matching = std::vector<int>;\n\
-    \nprivate:\n    static constexpr Cost inf = Cost(1) << 120;\n    int rows, n;\n\
-    \    Matrix cost;\n    Matching match, owner;\n    std::optional<Cost> total;\n\
-    \    struct Plan { Cost value; int next; };\n    std::vector<Plan> alternate;\n\
+  bundledCode: "#line 2 \"fast/optimization/AssignmentSensitivity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/AssignmentSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// A rectangular assignment covers every row with distinct columns.\n// Sensitivity\
+    \ queries change just one entry of the original feasible instance.\nclass AssignmentSensitivity\
+    \ {\npublic:\n    using Cost = __int128_t;\n    using Entry = std::optional<long\
+    \ long>;\n    using Matrix = std::vector<std::vector<Entry>>;\n    using Matching\
+    \ = std::vector<int>;\n\nprivate:\n    static constexpr Cost inf = Cost(1) <<\
+    \ 120;\n    int rows, n;\n    Matrix cost;\n    Matching match, owner;\n    std::optional<Cost>\
+    \ total;\n    struct Plan { Cost value; int next; };\n    std::vector<Plan> alternate;\n\
     \    std::vector<std::vector<Cost>> dist;\n    std::vector<Matching> hop;\n\n\
     \    // Zero-weight dummy rows form a square problem. Use Hungarian search\n \
     \   // over allowed edges only; a failed augmentation implies infeasibility.\n\
@@ -216,7 +215,7 @@ data:
   isVerificationFile: false
   path: tests/assignment_sensitivity.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:49:20+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/assignment_sensitivity.cpp

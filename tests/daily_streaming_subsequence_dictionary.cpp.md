@@ -12,9 +12,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/StreamingSubsequenceDictionary.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
+  bundledCode: "#line 2 \"daily/string/StreamingSubsequenceDictionary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StreamingSubsequenceDictionary.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <string_view>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass StreamingSubsequenceDictionary\
     \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
     \    struct Node { Z parent=none,first=none,terminal=none,boundary=none; };\n\
@@ -132,7 +132,7 @@ data:
   isVerificationFile: false
   path: tests/daily_streaming_subsequence_dictionary.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_streaming_subsequence_dictionary.cpp

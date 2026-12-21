@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/WidePrefixSum.hpp
     title: "\u9AD8\u5206\u5C90\u30FB\u7B26\u53F7\u306A\u3057\u70B9\u52A0\u7B97\u3068\
       \u533A\u9593\u548C"
@@ -22,30 +22,30 @@ data:
     \ 2 /tmp/bench64 250000 5; taskset -c 2 /tmp/bench32 250000 5\n// Both implementations\
     \ use identical traces. Alternating order; warm-up excluded.\n// Select an available\
     \ core on your own machine. The CSV reports buffer sizes, not RSS.\n#line 2 \"\
-    fast/data-structure/WidePrefixSum.hpp\"\n#include <array>\n#include <bit>\n#include\
-    \ <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <type_traits>\n#include <vector>\n#if defined(__AVX2__)\n\
-    #include <immintrin.h>\n#endif\n\nnamespace eez::fast {\n\n// Point addition and\
-    \ half-open range sums modulo 2^32/2^64.\n// Store each node's *exclusive* child\
-    \ prefixes in one aligned cache line.\ntemplate<class U = std::uint64_t>\nclass\
-    \ WidePrefixSum {\n    static_assert(std::is_same_v<U, std::uint32_t> || std::is_same_v<U,\
-    \ std::uint64_t>);\n    static constexpr unsigned B = 64 / sizeof(U);\n    static\
-    \ constexpr unsigned LOG = B == 8 ? 3 : 4;\n    static constexpr int MAX_LEVELS\
-    \ = (31 + LOG - 1) / LOG;\n    struct alignas(64) Block { U value[B]{}; };\n \
-    \   std::vector<Block> data_;\n    std::array<unsigned, MAX_LEVELS> offset_{};\n\
-    \    int n_ = 0, levels_ = 0;\n    void init(int n) {\n        if (n < 0) throw\
-    \ std::length_error(\"WidePrefixSum: negative size\");\n        n_ = n;\n    \
-    \    // Materialise a sentinel slot for prefix_sum(n), even on a block boundary.\n\
-    \        unsigned slots = static_cast<unsigned>(n) + 1, total = 0;\n        do\
-    \ {\n            unsigned blocks = (slots - 1) / B + 1;\n            offset_[levels_++]\
-    \ = total;\n            total += blocks;\n            slots = blocks;\n      \
-    \  } while (slots > 1);\n        data_.resize(total);\n    }\n    static constexpr\
-    \ auto masks() {\n        std::array<Block, B> a{};\n        for (unsigned j =\
-    \ 0; j < B; ++j)\n            for (unsigned k = j + 1; k < B; ++k) a[j].value[k]\
-    \ = ~U(0);\n        return a;\n    }\n    static inline void add_block(Block&\
-    \ b, unsigned j, U delta) noexcept {\n#if defined(__AVX2__)\n        alignas(64)\
-    \ static constexpr auto mask = masks();\n        __m256i val;\n        if constexpr\
-    \ (sizeof(U) == 8) val = _mm256_set1_epi64x(std::bit_cast<std::int64_t>(delta));\n\
+    fast/data-structure/WidePrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace\
+    \ eez::fast {\n\n// Point addition and half-open range sums modulo 2^32/2^64.\n\
+    // Store each node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
+    \ U = std::uint64_t>\nclass WidePrefixSum {\n    static_assert(std::is_same_v<U,\
+    \ std::uint32_t> || std::is_same_v<U, std::uint64_t>);\n    static constexpr unsigned\
+    \ B = 64 / sizeof(U);\n    static constexpr unsigned LOG = B == 8 ? 3 : 4;\n \
+    \   static constexpr int MAX_LEVELS = (31 + LOG - 1) / LOG;\n    struct alignas(64)\
+    \ Block { U value[B]{}; };\n    std::vector<Block> data_;\n    std::array<unsigned,\
+    \ MAX_LEVELS> offset_{};\n    int n_ = 0, levels_ = 0;\n    void init(int n) {\n\
+    \        if (n < 0) throw std::length_error(\"WidePrefixSum: negative size\");\n\
+    \        n_ = n;\n        // Materialise a sentinel slot for prefix_sum(n), even\
+    \ on a block boundary.\n        unsigned slots = static_cast<unsigned>(n) + 1,\
+    \ total = 0;\n        do {\n            unsigned blocks = (slots - 1) / B + 1;\n\
+    \            offset_[levels_++] = total;\n            total += blocks;\n     \
+    \       slots = blocks;\n        } while (slots > 1);\n        data_.resize(total);\n\
+    \    }\n    static constexpr auto masks() {\n        std::array<Block, B> a{};\n\
+    \        for (unsigned j = 0; j < B; ++j)\n            for (unsigned k = j + 1;\
+    \ k < B; ++k) a[j].value[k] = ~U(0);\n        return a;\n    }\n    static inline\
+    \ void add_block(Block& b, unsigned j, U delta) noexcept {\n#if defined(__AVX2__)\n\
+    \        alignas(64) static constexpr auto mask = masks();\n        __m256i val;\n\
+    \        if constexpr (sizeof(U) == 8) val = _mm256_set1_epi64x(std::bit_cast<std::int64_t>(delta));\n\
     \        else val = _mm256_set1_epi32(std::bit_cast<std::int32_t>(delta));\n \
     \       auto* dst = reinterpret_cast<__m256i*>(b.value);\n        auto* bits =\
     \ reinterpret_cast<const __m256i*>(mask[j].value);\n        for (unsigned k =\
@@ -189,7 +189,7 @@ data:
   isVerificationFile: false
   path: benchmarks/wide_prefix_sum.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:09:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/wide_prefix_sum.cpp

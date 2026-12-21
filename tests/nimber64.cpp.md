@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/Nimber64.hpp
     title: "64\u30D3\u30C3\u30C8 nimber \u306E\u7A4D\u3068\u4F53\u6F14\u7B97"
   _extendedRequiredBy: []
@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/Nimber64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/Nimber64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Nimber64.hpp.html\n\
     #include <array>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
     \nnamespace eez::daily {\nnamespace nimber64_detail {\nusing U = std::uint64_t;\n\
     \ntemplate<unsigned W>\nconstexpr U small(U a, U b) {\n    if constexpr (W ==\
@@ -135,7 +135,7 @@ data:
   isVerificationFile: false
   path: tests/nimber64.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:00:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/nimber64.cpp

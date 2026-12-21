@@ -10,15 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/IncrementalWeightedForest.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nstruct WeightedForestDiameter { int u,v;\
-    \ std::int64_t distance; };\nstruct WeightedForestFarthest { int vertex; std::int64_t\
-    \ distance; };\n\n// Only links between distinct components. Existing edges never\
-    \ change.\nclass IncrementalWeightedForest {\n    using I = std::int64_t;\n  \
-    \  int columns;\n    std::vector<int> component,parent_size,level,up;\n    std::vector<I>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/IncrementalWeightedForest.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/IncrementalWeightedForest.hpp
+  bundledCode: "#line 2 \"daily/tree/IncrementalWeightedForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/IncrementalWeightedForest.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedForestDiameter\
+    \ { int u,v; std::int64_t distance; };\nstruct WeightedForestFarthest { int vertex;\
+    \ std::int64_t distance; };\n\n// Only links between distinct components. Existing\
+    \ edges never change.\nclass IncrementalWeightedForest {\n    using I = std::int64_t;\n\
+    \    int columns;\n    std::vector<int> component,parent_size,level,up;\n    std::vector<I>\
     \ depth,total;\n    std::vector<WeightedForestDiameter> diam;\n    std::vector<std::vector<std::pair<int,I>>>\
     \ adj;\n\n    static std::size_t valid(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
     negative incremental forest size\");\n        return static_cast<std::size_t>(n);\n\
@@ -76,20 +78,21 @@ data:
     \        const int a = lca(u,v),l = level[u]-level[a],r = level[v]-level[a];\n\
     \        if (k > l+r) return std::nullopt;\n        return k <= l ? climb(u,k)\
     \ : climb(v,l+r-k);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct WeightedForestDiameter { int u,v; std::int64_t distance; };\nstruct\
-    \ WeightedForestFarthest { int vertex; std::int64_t distance; };\n\n// Only links\
-    \ between distinct components. Existing edges never change.\nclass IncrementalWeightedForest\
-    \ {\n    using I = std::int64_t;\n    int columns;\n    std::vector<int> component,parent_size,level,up;\n\
-    \    std::vector<I> depth,total;\n    std::vector<WeightedForestDiameter> diam;\n\
-    \    std::vector<std::vector<std::pair<int,I>>> adj;\n\n    static std::size_t\
-    \ valid(int n) {\n        if (n < 0) throw std::invalid_argument(\"negative incremental\
-    \ forest size\");\n        return static_cast<std::size_t>(n);\n    }\n    void\
-    \ check(int u) const {\n        if (u < 0 || static_cast<std::size_t>(u) >= component.size())\n\
-    \            throw std::out_of_range(\"incremental forest vertex\");\n    }\n\
-    \    int& ancestor(int u,int j) { return up[static_cast<std::size_t>(u)*columns+j];\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/IncrementalWeightedForest.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/IncrementalWeightedForest.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct WeightedForestDiameter\
+    \ { int u,v; std::int64_t distance; };\nstruct WeightedForestFarthest { int vertex;\
+    \ std::int64_t distance; };\n\n// Only links between distinct components. Existing\
+    \ edges never change.\nclass IncrementalWeightedForest {\n    using I = std::int64_t;\n\
+    \    int columns;\n    std::vector<int> component,parent_size,level,up;\n    std::vector<I>\
+    \ depth,total;\n    std::vector<WeightedForestDiameter> diam;\n    std::vector<std::vector<std::pair<int,I>>>\
+    \ adj;\n\n    static std::size_t valid(int n) {\n        if (n < 0) throw std::invalid_argument(\"\
+    negative incremental forest size\");\n        return static_cast<std::size_t>(n);\n\
+    \    }\n    void check(int u) const {\n        if (u < 0 || static_cast<std::size_t>(u)\
+    \ >= component.size())\n            throw std::out_of_range(\"incremental forest\
+    \ vertex\");\n    }\n    int& ancestor(int u,int j) { return up[static_cast<std::size_t>(u)*columns+j];\
     \ }\n    int ancestor(int u,int j) const { return up[static_cast<std::size_t>(u)*columns+j];\
     \ }\n    int root(int u) const {\n        while (component[u] != u) u = component[u];\n\
     \        return u;\n    }\n    int climb(int u,int steps) const {\n        for\
@@ -146,7 +149,7 @@ data:
   path: daily/tree/IncrementalWeightedForest.hpp
   requiredBy:
   - tests/daily_incremental_weighted_forest.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/IncrementalWeightedForest.hpp
@@ -171,7 +174,7 @@ title: "\u8FBA\u8FFD\u52A0\u3067\u6210\u9577\u3059\u308B\u68EE\u306E\u8DDD\u96E2
 ## 計算量
 
 初期化と全追加の合計 $O(N\log^2(N+2)+Q\log(N+2))$、各クエリ $O(\log(N+2))$、領域 $O(N\log(N+2))$。
-初期化だけなら $O(N\log(N+2))$。小さい側に $S$ 頂点ある成功追加は $O((S+1)\log(N+2))$。$N$ は頂点数、$Q$ は試した辺追加の回数。成功した辺追加は高々 $N-1$ 回。 C++20、AVX2 不要です。
+初期化だけなら $O(N\log(N+2))$。小さい側に $S$ 頂点ある成功追加は $O(S\log(N+2))$。$N$ は頂点数、$Q$ は試した辺追加の回数。成功した辺追加は高々 $N-1$ 回。 C++20、AVX2 不要です。
 
 成分を結合するとき、小さい側だけを付け直して二分累乗の表を更新する。新しい直径は旧直径二つと、追加した辺を通る最長パスの最大値。
 

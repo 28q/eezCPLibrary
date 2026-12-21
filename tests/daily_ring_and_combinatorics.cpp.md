@@ -1,20 +1,20 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/TaylorShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u5E73\u884C\u79FB\u52D5"
   - icon: ':warning:'
     path: daily/linear-algebra/RingCharacteristicPolynomial.hpp
     title: "\u53EF\u63DB\u74B0\u4E0A\u306E\u7279\u6027\u591A\u9805\u5F0F"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerPartitions.hpp
     title: "\u6574\u6570\u5206\u5272\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -30,22 +30,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/linear-algebra/RingCharacteristicPolynomial.hpp\"\
-    \n#include <cstddef>\n#include <limits>\n#include <span>\n#line 6 \"daily/linear-algebra/RingCharacteristicPolynomial.hpp\"\
+  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/linear-algebra/RingCharacteristicPolynomial.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RingCharacteristicPolynomial.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <span>\n#line 7 \"daily/linear-algebra/RingCharacteristicPolynomial.hpp\"\
     \n#include <vector>\n\nnamespace eez::daily {\n\n// Coefficients of det(xI-A),\
     \ low degree first. Addition, subtraction and\n// multiplication in a commutative\
     \ ring suffice; no division or pivoting.\ntemplate<class T>\nstd::vector<T> ring_characteristic_polynomial(std::size_t\
@@ -66,13 +67,14 @@ data:
     \        if (j<q.size()) p[j] = q[j];\n            p[j] = p[j] - a[i*n+i]*q[j-1];\n\
     \            for (std::size_t k=0; k+2<=j; ++k)\n                p[j] = p[j] -\
     \ moments[k]*q[j-k-2];\n        }\n        q.swap(p);\n    }\n    return std::vector<T>(q.rbegin(),\
-    \ q.rend());\n}\n\n} // namespace eez::daily\n#line 6 \"daily/fps/TaylorShift.hpp\"\
-    \n\nnamespace eez::daily {\n\n// ascending coefficients of f(x+shift); convolution\
-    \ must return a full product\n// (it may omit trailing zeros). inv is called once,\
-    \ at (n-1)!.\ntemplate<class T, class Convolution, class Inverse>\nstd::vector<T>\
-    \ taylor_shift(std::span<const T> f, const T& shift, const T& zero,\n        \
-    \                   const T& one, Convolution conv, Inverse inv) {\n    const\
-    \ std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
+    \ q.rend());\n}\n\n} // namespace eez::daily\n#line 2 \"daily/fps/TaylorShift.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html\n#line\
+    \ 7 \"daily/fps/TaylorShift.hpp\"\n\nnamespace eez::daily {\n\n// ascending coefficients\
+    \ of f(x+shift); convolution must return a full product\n// (it may omit trailing\
+    \ zeros). inv is called once, at (n-1)!.\ntemplate<class T, class Convolution,\
+    \ class Inverse>\nstd::vector<T> taylor_shift(std::span<const T> f, const T& shift,\
+    \ const T& zero,\n                           const T& one, Convolution conv, Inverse\
+    \ inv) {\n    const std::size_t n = f.size();\n    if (n <= 1) return std::vector<T>(f.begin(),\
     \ f.end());\n    std::vector<T> fact(n, one), ifact(n, one), a(n, zero), b(n,\
     \ zero);\n    T integer = one;\n    for (std::size_t i=1; i<n; ++i) {\n      \
     \  fact[i] = fact[i-1]*integer;\n        integer = integer + one;\n    }\n   \
@@ -84,15 +86,15 @@ data:
     \        b[i] = power*ifact[i];\n        power = power*shift;\n    }\n    auto\
     \ ab = conv(a, b);\n    for (std::size_t i=0; i<n; ++i)\n        a[i] = n-1-i\
     \ < ab.size() ? ab[n-1-i]*ifact[i] : zero;\n    return a;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/IntegerPartitions.hpp\"\n#include <algorithm>\n\
-    #line 7 \"daily/math/IntegerPartitions.hpp\"\n\nnamespace eez::daily {\n\n// Result[s]\
-    \ is the number of partitions of s with each part <= max_part.\ntemplate<class\
-    \ T>\nstd::vector<T> integer_partitions(std::size_t n, std::size_t max_part,\n\
-    \                                  const T& zero, const T& one) {\n    if (n ==\
-    \ std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
-    partition table size overflows\");\n    std::vector<T> p(n+1, zero);\n    p[0]\
-    \ = one;\n    for (std::size_t part=1; part<=std::min(n, max_part); ++part)\n\
-    \        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
+    \ eez::daily\n#line 2 \"daily/math/IntegerPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html\n\
+    #include <algorithm>\n#line 8 \"daily/math/IntegerPartitions.hpp\"\n\nnamespace\
+    \ eez::daily {\n\n// Result[s] is the number of partitions of s with each part\
+    \ <= max_part.\ntemplate<class T>\nstd::vector<T> integer_partitions(std::size_t\
+    \ n, std::size_t max_part,\n                                  const T& zero, const\
+    \ T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw\
+    \ std::length_error(\"partition table size overflows\");\n    std::vector<T> p(n+1,\
+    \ zero);\n    p[0] = one;\n    for (std::size_t part=1; part<=std::min(n, max_part);\
+    \ ++part)\n        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
     \    return p;\n}\n\n// Result[s] is the unrestricted partition count p(s), using\
     \ Euler's\n// pentagonal recurrence. Unlike the bounded version, requires subtraction.\n\
     template<class T>\nstd::vector<T> partition_numbers(std::size_t n, const T& zero,\
@@ -115,12 +117,13 @@ data:
     \ a partition of n-k\n    // with at most k parts. Conjugation exchanges part\
     \ count and largest part.\n    for (std::size_t k=1; k<=kmax; ++k) {\n       \
     \ for (std::size_t s=k; s<=n-k; ++s) p[s] = p[s]+p[s-k];\n        result[k] =\
-    \ p[n-k];\n    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 7\
-    \ \"daily/math/StirlingNumbers.hpp\"\n\nnamespace eez::daily {\n\nenum class StirlingKind\
-    \ { unsigned_first, signed_first, second };\n\n// Computes entries 0..min(n,max_k)\
-    \ of a single Stirling row.\ntemplate<class T>\nstd::vector<T> stirling_row(std::size_t\
-    \ n, std::size_t max_k, StirlingKind kind,\n                            const\
-    \ T& zero, const T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n\
+    \ p[n-k];\n    }\n    return result;\n}\n\n} // namespace eez::daily\n#line 2\
+    \ \"daily/math/StirlingNumbers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/StirlingNumbers.hpp.html\n\
+    #line 8 \"daily/math/StirlingNumbers.hpp\"\n\nnamespace eez::daily {\n\nenum class\
+    \ StirlingKind { unsigned_first, signed_first, second };\n\n// Computes entries\
+    \ 0..min(n,max_k) of a single Stirling row.\ntemplate<class T>\nstd::vector<T>\
+    \ stirling_row(std::size_t n, std::size_t max_k, StirlingKind kind,\n        \
+    \                    const T& zero, const T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n\
     \        throw std::length_error(\"Stirling row size overflows\");\n    const\
     \ auto kmax = std::min(n, max_k);\n    std::vector<T> row(kmax+1, zero);\n   \
     \ row[0] = one;\n    T previous=zero, top=zero;\n    for (std::size_t i=1; i<=n;\
@@ -130,11 +133,13 @@ data:
     \ row[j] = row[j-1]-previous*row[j];\n            else row[j] = row[j-1]+previous*row[j];\n\
     \            j_ring=j_ring-one;\n        }\n        row[0]=zero;\n        previous=previous+one;\n\
     \    }\n    return row;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\
-    \n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#line 5 \"daily/math/ExtendedGcd.hpp\"\
-    \n#include <optional>\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t\
-    \ a, std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2\
+    \ \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -143,9 +148,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -353,7 +358,7 @@ data:
   isVerificationFile: false
   path: tests/daily_ring_and_combinatorics.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_ring_and_combinatorics.cpp

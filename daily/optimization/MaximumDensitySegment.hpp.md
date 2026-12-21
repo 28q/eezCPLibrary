@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/MaximumDensitySegment.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct DensitySegment {\n    std::int64_t numerator, denominator;\n    std::size_t\
-    \ left,right;\n};\n\ninline std::optional<DensitySegment> maximum_density_segment(\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/MaximumDensitySegment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumDensitySegment.hpp
+  bundledCode: "#line 2 \"daily/optimization/MaximumDensitySegment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/MaximumDensitySegment.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct DensitySegment {\n    std::int64_t numerator, denominator;\n   \
+    \ std::size_t left,right;\n};\n\ninline std::optional<DensitySegment> maximum_density_segment(\n\
     \    std::span<const std::int64_t> a, std::size_t minimum_length) {\n    using\
     \ I=std::int64_t;\n    if (!minimum_length) throw std::invalid_argument(\"empty\
     \ density segment\");\n    if (a.size()>1'000'000) throw std::length_error(\"\
@@ -36,13 +38,15 @@ data:
     \ ||\n            (c.numerator*ans->denominator==ans->numerator*c.denominator\
     \ &&\n             std::tie(c.left,c.right)<std::tie(ans->left,ans->right))) ans=c;\n\
     \    }\n    return ans;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct DensitySegment {\n    std::int64_t numerator,\
-    \ denominator;\n    std::size_t left,right;\n};\n\ninline std::optional<DensitySegment>\
-    \ maximum_density_segment(\n    std::span<const std::int64_t> a, std::size_t minimum_length)\
-    \ {\n    using I=std::int64_t;\n    if (!minimum_length) throw std::invalid_argument(\"\
-    empty density segment\");\n    if (a.size()>1'000'000) throw std::length_error(\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaximumDensitySegment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/MaximumDensitySegment.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct DensitySegment {\n    std::int64_t numerator, denominator;\n   \
+    \ std::size_t left,right;\n};\n\ninline std::optional<DensitySegment> maximum_density_segment(\n\
+    \    std::span<const std::int64_t> a, std::size_t minimum_length) {\n    using\
+    \ I=std::int64_t;\n    if (!minimum_length) throw std::invalid_argument(\"empty\
+    \ density segment\");\n    if (a.size()>1'000'000) throw std::length_error(\"\
     density segment size\");\n    if (minimum_length>a.size()) return std::nullopt;\n\
     \    const I n=a.size();\n    std::vector<I> p(n+1);\n    for (I i=0;i<n;++i)\
     \ {\n        if (a[i]<-1'000'000 || a[i]>1'000'000)\n            throw std::out_of_range(\"\
@@ -65,7 +69,7 @@ data:
   path: daily/optimization/MaximumDensitySegment.hpp
   requiredBy:
   - tests/daily_density_and_scheduling.cpp
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/MaximumDensitySegment.hpp

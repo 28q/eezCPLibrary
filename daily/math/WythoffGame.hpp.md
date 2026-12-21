@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/WythoffGame.hpp\"\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n\nnamespace eez::daily {\nnamespace wythoff_detail\
-    \ {\n// A_k=floor(phi*k); for x>=k, x<=A_k iff x*(x-k)<=k*k.\ntemplate<class Z>\n\
-    bool at_least(const Z& k,const Z& x) { return x<k || x*(x-k)<=k*k; }\n\ntemplate<class\
-    \ Z>\nZ lower_point(const Z& k) {\n    Z l=k,r=k+k;\n    while(l<r) {\n      \
-    \  const Z mid=l+(r-l+Z{1})/Z{2};\n        if(at_least(k,mid)) l=mid;\n      \
-    \  else r=mid-Z{1};\n    }\n    return l;\n}\n\ntemplate<class Z,class Test>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/WythoffGame.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/WythoffGame.hpp
+  bundledCode: "#line 2 \"daily/math/WythoffGame.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/WythoffGame.hpp.html\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\nnamespace wythoff_detail {\n// A_k=floor(phi*k); for x>=k, x<=A_k iff x*(x-k)<=k*k.\n\
+    template<class Z>\nbool at_least(const Z& k,const Z& x) { return x<k || x*(x-k)<=k*k;\
+    \ }\n\ntemplate<class Z>\nZ lower_point(const Z& k) {\n    Z l=k,r=k+k;\n    while(l<r)\
+    \ {\n        const Z mid=l+(r-l+Z{1})/Z{2};\n        if(at_least(k,mid)) l=mid;\n\
+    \        else r=mid-Z{1};\n    }\n    return l;\n}\n\ntemplate<class Z,class Test>\n\
     Z first_true(const Z& limit,Test test) {\n    Z l{0},r=limit;\n    while(l<r)\
     \ {\n        const Z mid=l+(r-l)/Z{2};\n        if(test(mid)) r=mid;\n       \
     \ else l=mid+Z{1};\n    }\n    return l;\n}\n}  // namespace wythoff_detail\n\n\
@@ -33,34 +35,35 @@ data:
     \            });\n            y=a-j;\n        }\n    } else {\n        x=lower_point(d);\n\
     \        y=x+d;\n    }\n    if(swapped) std::swap(x,y);\n    return std::pair<Z,Z>{x,y};\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    \nnamespace eez::daily {\nnamespace wythoff_detail {\n// A_k=floor(phi*k); for\
-    \ x>=k, x<=A_k iff x*(x-k)<=k*k.\ntemplate<class Z>\nbool at_least(const Z& k,const\
-    \ Z& x) { return x<k || x*(x-k)<=k*k; }\n\ntemplate<class Z>\nZ lower_point(const\
-    \ Z& k) {\n    Z l=k,r=k+k;\n    while(l<r) {\n        const Z mid=l+(r-l+Z{1})/Z{2};\n\
-    \        if(at_least(k,mid)) l=mid;\n        else r=mid-Z{1};\n    }\n    return\
-    \ l;\n}\n\ntemplate<class Z,class Test>\nZ first_true(const Z& limit,Test test)\
-    \ {\n    Z l{0},r=limit;\n    while(l<r) {\n        const Z mid=l+(r-l)/Z{2};\n\
-    \        if(test(mid)) r=mid;\n        else l=mid+Z{1};\n    }\n    return l;\n\
-    }\n}  // namespace wythoff_detail\n\n// Returns one move to a cold position, preserving\
-    \ the input pile order.\ntemplate<class Z>\nstd::optional<std::pair<Z,Z>> wythoff_winning_move(Z\
-    \ a,Z b) {\n    using namespace wythoff_detail;\n    if(a<Z{0} || b<Z{0}) throw\
-    \ std::invalid_argument(\"negative Wythoff heap\");\n    const auto swapped=b<a;\n\
-    \    if(swapped) std::swap(a,b);\n    const Z d=b-a;\n    Z x=a,y=b;\n    if(at_least(d,a))\
-    \ {\n        const Z next=a+Z{1};\n        if(!at_least(d,next)) return std::nullopt;\n\
-    \        const Z k=first_true(a,[&](const Z& i){return at_least(i,a);});\n   \
-    \     const Z k_next=a+Z{1};\n        if(!at_least(k,k_next)) y=a+k;\n       \
-    \ else {\n            const Z j=first_true(a,[&](const Z& i) {\n             \
-    \   const Z rest=a-i;\n                return at_least(i,rest);\n            });\n\
-    \            y=a-j;\n        }\n    } else {\n        x=lower_point(d);\n    \
-    \    y=x+d;\n    }\n    if(swapped) std::swap(x,y);\n    return std::pair<Z,Z>{x,y};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/WythoffGame.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/WythoffGame.hpp.html\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
+    \ {\nnamespace wythoff_detail {\n// A_k=floor(phi*k); for x>=k, x<=A_k iff x*(x-k)<=k*k.\n\
+    template<class Z>\nbool at_least(const Z& k,const Z& x) { return x<k || x*(x-k)<=k*k;\
+    \ }\n\ntemplate<class Z>\nZ lower_point(const Z& k) {\n    Z l=k,r=k+k;\n    while(l<r)\
+    \ {\n        const Z mid=l+(r-l+Z{1})/Z{2};\n        if(at_least(k,mid)) l=mid;\n\
+    \        else r=mid-Z{1};\n    }\n    return l;\n}\n\ntemplate<class Z,class Test>\n\
+    Z first_true(const Z& limit,Test test) {\n    Z l{0},r=limit;\n    while(l<r)\
+    \ {\n        const Z mid=l+(r-l)/Z{2};\n        if(test(mid)) r=mid;\n       \
+    \ else l=mid+Z{1};\n    }\n    return l;\n}\n}  // namespace wythoff_detail\n\n\
+    // Returns one move to a cold position, preserving the input pile order.\ntemplate<class\
+    \ Z>\nstd::optional<std::pair<Z,Z>> wythoff_winning_move(Z a,Z b) {\n    using\
+    \ namespace wythoff_detail;\n    if(a<Z{0} || b<Z{0}) throw std::invalid_argument(\"\
+    negative Wythoff heap\");\n    const auto swapped=b<a;\n    if(swapped) std::swap(a,b);\n\
+    \    const Z d=b-a;\n    Z x=a,y=b;\n    if(at_least(d,a)) {\n        const Z\
+    \ next=a+Z{1};\n        if(!at_least(d,next)) return std::nullopt;\n        const\
+    \ Z k=first_true(a,[&](const Z& i){return at_least(i,a);});\n        const Z k_next=a+Z{1};\n\
+    \        if(!at_least(k,k_next)) y=a+k;\n        else {\n            const Z j=first_true(a,[&](const\
+    \ Z& i) {\n                const Z rest=a-i;\n                return at_least(i,rest);\n\
+    \            });\n            y=a-j;\n        }\n    } else {\n        x=lower_point(d);\n\
+    \        y=x+d;\n    }\n    if(swapped) std::swap(x,y);\n    return std::pair<Z,Z>{x,y};\n\
     }\n}  // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/WythoffGame.hpp
   requiredBy:
   - tests/daily_factorial_coprime_and_chain.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/WythoffGame.hpp

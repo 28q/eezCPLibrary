@@ -11,15 +11,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/GreedyEgyptianFraction.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct GreedyEgyptianFraction {\n\
-    \    enum class Status { complete, term_limit, denominator_overflow };\n    std::uint64_t\
-    \ integer_part;\n    std::vector<std::uint64_t> denominators;\n    std::uint64_t\
-    \ remainder_numerator, remainder_denominator;\n    Status status;\n};\n\n// At\
-    \ each step, take the largest unit fraction not exceeding the remainder.\ninline\
-    \ GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t numerator,\n \
-    \   std::uint64_t denominator,std::size_t max_terms=64) {\n    if (!denominator)\
+  bundledCode: "#line 2 \"daily/math/GreedyEgyptianFraction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GreedyEgyptianFraction.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GreedyEgyptianFraction\
+    \ {\n    enum class Status { complete, term_limit, denominator_overflow };\n \
+    \   std::uint64_t integer_part;\n    std::vector<std::uint64_t> denominators;\n\
+    \    std::uint64_t remainder_numerator, remainder_denominator;\n    Status status;\n\
+    };\n\n// At each step, take the largest unit fraction not exceeding the remainder.\n\
+    inline GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t numerator,\n\
+    \    std::uint64_t denominator,std::size_t max_terms=64) {\n    if (!denominator)\
     \ throw std::invalid_argument(\"zero rational denominator\");\n    using Status=GreedyEgyptianFraction::Status;\n\
     \    GreedyEgyptianFraction out{numerator/denominator,{},0,1,Status::complete};\n\
     \    numerator%=denominator;\n    const auto common=std::gcd(numerator,denominator);\n\
@@ -59,7 +59,7 @@ data:
   isVerificationFile: false
   path: tests/daily_greedy_egyptian_fraction.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_greedy_egyptian_fraction.cpp

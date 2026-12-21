@@ -10,11 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/LexicographicWithinAdjacentSwaps.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t> indices;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/LexicographicWithinAdjacentSwaps.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicWithinAdjacentSwaps.hpp
+  bundledCode: "#line 2 \"daily/string/LexicographicWithinAdjacentSwaps.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/string/LexicographicWithinAdjacentSwaps.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t> indices;\n\
     \    std::uint64_t swaps_used = 0;\n};\n\n// Lexicographically smallest order\
     \ reachable within the given unit-cost swap budget.\ntemplate<class Seq, class\
     \ Compare = std::less<>>\nLexicographicAdjacentSwapOrder\nlexicographic_within_adjacent_swaps(const\
@@ -41,12 +44,14 @@ data:
     \ (v>1) {\n            if (v&1) rank+=tree[v-1].live;\n            v/=2;\n   \
     \         pull(v);\n        }\n        out.swaps_used+=rank;\n        budget-=rank;\n\
     \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t>\
-    \ indices;\n    std::uint64_t swaps_used = 0;\n};\n\n// Lexicographically smallest\
-    \ order reachable within the given unit-cost swap budget.\ntemplate<class Seq,\
-    \ class Compare = std::less<>>\nLexicographicAdjacentSwapOrder\nlexicographic_within_adjacent_swaps(const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicWithinAdjacentSwaps.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LexicographicWithinAdjacentSwaps.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LexicographicAdjacentSwapOrder {\n    std::vector<std::size_t> indices;\n\
+    \    std::uint64_t swaps_used = 0;\n};\n\n// Lexicographically smallest order\
+    \ reachable within the given unit-cost swap budget.\ntemplate<class Seq, class\
+    \ Compare = std::less<>>\nLexicographicAdjacentSwapOrder\nlexicographic_within_adjacent_swaps(const\
     \ Seq& seq,std::uint64_t budget,Compare cmp={}) {\n    using Id=std::size_t;\n\
     \    using U=std::uint64_t;\n    const Id n=seq.size();\n    LexicographicAdjacentSwapOrder\
     \ out;\n    if (!n) return out;\n    const auto minimum=[&](Id a,Id b) {\n   \
@@ -75,7 +80,7 @@ data:
   path: daily/string/LexicographicWithinAdjacentSwaps.hpp
   requiredBy:
   - tests/daily_lexicographic_within_adjacent_swaps.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LexicographicWithinAdjacentSwaps.hpp

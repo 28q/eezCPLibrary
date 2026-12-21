@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/string/WordSubsequences.hpp
     title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\
       \u8F9E\u66F8\u9806\u7D22\u5F15"
@@ -12,13 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/string/WordSubsequences.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
-    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Distinct nonempty subsequence words accepted by\
-    \ a weighted deterministic\n// automaton. The representative of each word is its\
-    \ greedy embedding.\ntemplate<class S>\nclass WordSubsequences {\npublic:\n  \
-    \  using T = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
+  bundledCode: "#line 2 \"fast/string/WordSubsequences.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/WordSubsequences.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <optional>\n#include <stdexcept>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Distinct nonempty subsequence\
+    \ words accepted by a weighted deterministic\n// automaton. The representative\
+    \ of each word is its greedy embedding.\ntemplate<class S>\nclass WordSubsequences\
+    \ {\npublic:\n    using T = std::remove_cvref_t<decltype(std::declval<const S&>().zero())>;\n\
     \    using Count = __uint128_t;\n    struct Profile { Count count; T total; };\n\
     \    struct Step { int to; T weight; }; // -1 means no transition\nprivate:\n\
     \    static constexpr Count cap = Count(1)<<64;\n    struct Node {\n        std::uint64_t\
@@ -197,7 +197,7 @@ data:
   isVerificationFile: false
   path: tests/word_subsequences.cpp
   requiredBy: []
-  timestamp: '2026-12-16 22:36:18+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/word_subsequences.cpp

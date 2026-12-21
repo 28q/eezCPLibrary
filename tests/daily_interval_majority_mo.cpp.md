@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/MoOrder.hpp
     title: "Mo \u306E\u30A2\u30EB\u30B4\u30EA\u30BA\u30E0\uFF08\u5DE6\u53F3\u306E\u8FFD\
       \u52A0\u30FB\u524A\u9664\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
@@ -16,7 +16,7 @@ data:
     path: daily/data-structure/MeldableHeap.hpp
     title: "\u4F75\u5408\u3067\u304D\u308B\u512A\u5148\u5EA6\u4ED8\u304D\u30AD\u30E5\
       \u30FC\uFF08\u5DE6\u504F\u6728\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/OfflinePointRectangleSum.hpp
     title: "\u9759\u7684\u306A\u70B9\u96C6\u5408\u306E\u9577\u65B9\u5F62\u548C"
   - icon: ':warning:'
@@ -29,15 +29,15 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n#include <algorithm>\n#include\
-    \ <cassert>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    inline std::vector<std::size_t> mo_order(int n, std::span<const std::pair<int,int>>\
-    \ ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t> order(ranges.size());\n\
-    \    if (order.empty()) return order;\n    for (auto [l, r] : ranges) {\n    \
-    \    assert(0 <= l && l <= r && r <= n);\n        (void)l; (void)r;\n    }\n \
-    \   std::iota(order.begin(), order.end(), std::size_t{0});\n    const int width\
-    \ = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
+  bundledCode: "#line 2 \"daily/algorithm/MoOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoOrder.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cmath>\n#include <cstddef>\n\
+    #include <numeric>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ninline std::vector<std::size_t> mo_order(int n, std::span<const\
+    \ std::pair<int,int>> ranges) {\n    assert(n >= 0);\n    std::vector<std::size_t>\
+    \ order(ranges.size());\n    if (order.empty()) return order;\n    for (auto [l,\
+    \ r] : ranges) {\n        assert(0 <= l && l <= r && r <= n);\n        (void)l;\
+    \ (void)r;\n    }\n    std::iota(order.begin(), order.end(), std::size_t{0});\n\
+    \    const int width = std::max(1, int(n / std::sqrt(static_cast<long double>(ranges.size()))));\n\
     \    std::sort(order.begin(), order.end(), [&](auto a, auto b) {\n        const\
     \ auto [l, r] = ranges[a];\n        const auto [x, y] = ranges[b];\n        const\
     \ int block = l / width;\n        if (block != x / width) return block < x / width;\n\
@@ -48,41 +48,44 @@ data:
     \ state.add_left(--l);\n        while (r < qr) state.add_right(r++);\n       \
     \ while (l < ql) state.remove_left(l++);\n        while (r > qr) state.remove_right(--r);\n\
     \        state.answer(i);\n    }\n    while (l < r) state.remove_left(l++);\n\
-    }\n\n} // namespace eez::daily\n#line 3 \"daily/data-structure/IntervalAssignMap.hpp\"\
-    \n#include <concepts>\n#include <functional>\n#include <iterator>\n#include <map>\n\
-    #line 8 \"daily/data-structure/IntervalAssignMap.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Store only points where the value changes.\ntemplate<std::integral Int,\
-    \ class T, class Equal = std::equal_to<T>>\nclass IntervalAssignMap {\n    T initial_;\n\
-    \    std::map<Int, T> changes_;\n    [[no_unique_address]] Equal equal_;\n\n \
-    \   T before(typename std::map<Int, T>::const_iterator it) const {\n        return\
-    \ it == changes_.begin() ? initial_ : std::prev(it)->second;\n    }\n\npublic:\n\
-    \    explicit IntervalAssignMap(T initial, Equal eq = Equal{})\n        : initial_(std::move(initial)),\
-    \ equal_(std::move(eq)) {}\n\n    T get(Int x) const { return before(changes_.upper_bound(x));\
-    \ }\n    const std::map<Int, T>& changes() const { return changes_; }\n\n    void\
-    \ assign(Int l, Int r, T value) {\n        assert(l <= r);\n        if (l == r)\
-    \ return;\n        auto first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n\
-    \        const T left = before(first), right = before(last);\n        auto hint\
-    \ = changes_.erase(first, last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/IntervalAssignMap.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalAssignMap.hpp.html\n\
+    #line 4 \"daily/data-structure/IntervalAssignMap.hpp\"\n#include <concepts>\n\
+    #include <functional>\n#include <iterator>\n#include <map>\n#line 9 \"daily/data-structure/IntervalAssignMap.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Store only points where the value changes.\n\
+    template<std::integral Int, class T, class Equal = std::equal_to<T>>\nclass IntervalAssignMap\
+    \ {\n    T initial_;\n    std::map<Int, T> changes_;\n    [[no_unique_address]]\
+    \ Equal equal_;\n\n    T before(typename std::map<Int, T>::const_iterator it)\
+    \ const {\n        return it == changes_.begin() ? initial_ : std::prev(it)->second;\n\
+    \    }\n\npublic:\n    explicit IntervalAssignMap(T initial, Equal eq = Equal{})\n\
+    \        : initial_(std::move(initial)), equal_(std::move(eq)) {}\n\n    T get(Int\
+    \ x) const { return before(changes_.upper_bound(x)); }\n    const std::map<Int,\
+    \ T>& changes() const { return changes_; }\n\n    void assign(Int l, Int r, T\
+    \ value) {\n        assert(l <= r);\n        if (l == r) return;\n        auto\
+    \ first = changes_.lower_bound(l), last = changes_.upper_bound(r);\n        const\
+    \ T left = before(first), right = before(last);\n        auto hint = changes_.erase(first,\
+    \ last);\n        if (!equal_(value, right)) hint = changes_.emplace_hint(hint,\
     \ r, right);\n        if (!equal_(left, value)) changes_.emplace_hint(hint, l,\
-    \ std::move(value));\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/data-structure/MeldableHeap.hpp\"\
-    \n#include <memory>\n#line 7 \"daily/data-structure/MeldableHeap.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T, class Compare = std::less<T>>\nclass MeldableHeap\
-    \ {\n    struct Node {\n        T value;\n        Node *left = nullptr, *right\
-    \ = nullptr;\n        unsigned rank = 1;\n    };\n\n    [[no_unique_address]]\
-    \ Compare cmp_;\n    Node* root_ = nullptr;\n    std::size_t size_ = 0;\n\n  \
-    \  static unsigned rank(Node* n) { return n ? n->rank : 0; }\n\n    Node* join(Node*\
-    \ a, Node* b) {\n        if (!a) return b;\n        if (!b) return a;\n      \
-    \  if (cmp_(b->value, a->value)) std::swap(a, b);\n        a->right = join(a->right,\
-    \ b);\n        if (rank(a->left) < rank(a->right)) std::swap(a->left, a->right);\n\
-    \        a->rank = rank(a->right) + 1;\n        return a;\n    }\n\npublic:\n\
-    \    explicit MeldableHeap(Compare cmp = Compare{}) : cmp_(std::move(cmp)) {}\n\
-    \    MeldableHeap(const MeldableHeap&) = delete;\n    MeldableHeap& operator=(const\
-    \ MeldableHeap&) = delete;\n    MeldableHeap(MeldableHeap&& other)\n        :\
-    \ cmp_(std::move(other.cmp_)), root_(std::exchange(other.root_, nullptr)),\n \
-    \         size_(std::exchange(other.size_, 0)) {}\n    ~MeldableHeap() { clear();\
-    \ }\n\n    bool empty() const { return root_ == nullptr; }\n    std::size_t size()\
-    \ const { return size_; }\n    const T& top() const { assert(root_); return root_->value;\
-    \ }\n\n    void push(T value) {\n        auto node = std::unique_ptr<Node>(new\
+    \ std::move(value));\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/MeldableHeap.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/MeldableHeap.hpp.html\n\
+    #line 6 \"daily/data-structure/MeldableHeap.hpp\"\n#include <memory>\n#line 8\
+    \ \"daily/data-structure/MeldableHeap.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T, class Compare = std::less<T>>\nclass MeldableHeap {\n    struct Node {\n\
+    \        T value;\n        Node *left = nullptr, *right = nullptr;\n        unsigned\
+    \ rank = 1;\n    };\n\n    [[no_unique_address]] Compare cmp_;\n    Node* root_\
+    \ = nullptr;\n    std::size_t size_ = 0;\n\n    static unsigned rank(Node* n)\
+    \ { return n ? n->rank : 0; }\n\n    Node* join(Node* a, Node* b) {\n        if\
+    \ (!a) return b;\n        if (!b) return a;\n        if (cmp_(b->value, a->value))\
+    \ std::swap(a, b);\n        a->right = join(a->right, b);\n        if (rank(a->left)\
+    \ < rank(a->right)) std::swap(a->left, a->right);\n        a->rank = rank(a->right)\
+    \ + 1;\n        return a;\n    }\n\npublic:\n    explicit MeldableHeap(Compare\
+    \ cmp = Compare{}) : cmp_(std::move(cmp)) {}\n    MeldableHeap(const MeldableHeap&)\
+    \ = delete;\n    MeldableHeap& operator=(const MeldableHeap&) = delete;\n    MeldableHeap(MeldableHeap&&\
+    \ other)\n        : cmp_(std::move(other.cmp_)), root_(std::exchange(other.root_,\
+    \ nullptr)),\n          size_(std::exchange(other.size_, 0)) {}\n    ~MeldableHeap()\
+    \ { clear(); }\n\n    bool empty() const { return root_ == nullptr; }\n    std::size_t\
+    \ size() const { return size_; }\n    const T& top() const { assert(root_); return\
+    \ root_->value; }\n\n    void push(T value) {\n        auto node = std::unique_ptr<Node>(new\
     \ Node{std::move(value)});\n        root_ = join(root_, node.get());\n       \
     \ node.release();\n        ++size_;\n    }\n\n    void meld(MeldableHeap& other)\
     \ {\n        if (this == &other) return;\n        root_ = join(root_, other.root_);\n\
@@ -96,12 +99,14 @@ data:
     \         next->right = root_;\n            } else {\n                next = root_->right;\n\
     \                delete root_;\n            }\n            root_ = next;\n   \
     \     }\n        size_ = 0;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"\
-    daily/data-structure/FenwickTree.hpp\"\n#include <bit>\n#line 4 \"daily/data-structure/FenwickTree.hpp\"\
-    \n#include <stdexcept>\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n\
-    \    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n);\
-    \ }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
+    daily/data-structure/OfflinePointRectangleSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OfflinePointRectangleSum.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #include <bit>\n#line 5 \"daily/data-structure/FenwickTree.hpp\"\n#include <stdexcept>\n\
+    #line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static\
+    \ std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n); }\n\npublic:\n\
+    \    using size_type = std::size_t;\n    explicit FenwickTree(size_type n) : tree_(n,\
+    \ T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
     \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
     \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
     \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
@@ -144,7 +149,7 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 8 \"daily/data-structure/OfflinePointRectangleSum.hpp\"\n\nnamespace eez::daily\
+    \ 9 \"daily/data-structure/OfflinePointRectangleSum.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Coord, class Sum>\nstruct WeightedPoint2D { Coord x, y;\
     \ Sum weight; };\n\ntemplate<class Coord>\nstruct QueryRectangle { Coord xl, yl,\
     \ xr, yr; };\n\ntemplate<class Coord, class Sum>\nstd::vector<Sum> offline_point_rectangle_sum(\n\
@@ -171,9 +176,10 @@ data:
     \ value = fw.sum(id(q.yl), id(q.yr));\n        if (e.right) answer[e.id] = value\
     \ - answer[e.id];\n        else answer[e.id] = value; // Every nonempty query\
     \ has xl < xr.\n    }\n    return answer;\n}\n} // namespace eez::daily\n#line\
-    \ 5 \"daily/data-structure/RangeMajorityIndex.hpp\"\n#include <optional>\n#line\
-    \ 8 \"daily/data-structure/RangeMajorityIndex.hpp\"\n\nnamespace eez::daily {\n\
-    \ntemplate<class T>\nclass RangeMajorityIndex {\n    struct Vote { std::size_t\
+    \ 2 \"daily/data-structure/RangeMajorityIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeMajorityIndex.hpp.html\n\
+    #line 6 \"daily/data-structure/RangeMajorityIndex.hpp\"\n#include <optional>\n\
+    #line 9 \"daily/data-structure/RangeMajorityIndex.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nclass RangeMajorityIndex {\n    struct Vote { std::size_t\
     \ id = 0, weight = 0; };\n    std::vector<T> values_;\n    std::vector<Vote> tree_;\n\
     \    std::vector<std::vector<std::size_t>> positions_;\n    std::size_t n_;\n\n\
     \    static Vote combine(Vote a, Vote b) {\n        if (a.id == b.id) return {a.id,\
@@ -359,7 +365,7 @@ data:
   isVerificationFile: false
   path: tests/daily_interval_majority_mo.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_interval_majority_mo.cpp

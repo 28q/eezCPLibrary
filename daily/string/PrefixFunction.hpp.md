@@ -49,8 +49,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/PrefixFunction.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixFunction.hpp
+  bundledCode: "#line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
     #include <cstddef>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const Seq&\
     \ s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> pi(n);\n\
@@ -66,7 +67,8 @@ data:
     \ !(text[i] == pattern[k])) k = pi[k - 1];\n        if (text[i] == pattern[k])\
     \ ++k;\n        if (k == m) {\n            out.push_back(i + 1 - m);\n       \
     \     k = pi[k - 1];\n        }\n    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixFunction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n#include\
     \ <cstddef>\n#include <numeric>\n#include <vector>\n\nnamespace eez::daily {\n\
     \ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const Seq& s)\
     \ {\n    const std::size_t n = s.size();\n    std::vector<std::size_t> pi(n);\n\
@@ -98,7 +100,7 @@ data:
   - tests/daily_string.cpp
   - tests/daily_run_length_index.cpp
   - tests/daily_text_grammar_and_packing.cpp
-  timestamp: '2026-12-19 00:17:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/PrefixFunction.hpp

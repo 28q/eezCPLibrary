@@ -13,12 +13,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Count up/right\
-    \ paths from (0,0) to goal with some lattice vertices forbidden.\ntemplate<class\
-    \ Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/SparseObstaclePaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SparseObstaclePaths.hpp
+  bundledCode: "#line 2 \"daily/dp/SparseObstaclePaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SparseObstaclePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Count up/right paths from (0,0) to goal with some lattice vertices forbidden.\n\
+    template<class Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
     \ goal,\n        std::vector<std::pair<std::uint64_t,std::uint64_t>> blocked,\
     \ Choose choose) {\n    using Point = std::pair<std::uint64_t,std::uint64_t>;\n\
     \    const auto [x,y] = goal;\n    if (x > std::numeric_limits<std::uint64_t>::max()\
@@ -33,10 +35,12 @@ data:
     \    dp[i]=paths(Point{},blocked[i]);\n        for (std::size_t j=0;j<i;++j)\n\
     \            if (blocked[j].second <= blocked[i].second)\n                dp[i]-=dp[j]*paths(blocked[j],blocked[i]);\n\
     \    }\n    return dp.back();\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Count up/right paths from (0,0) to goal with some\
-    \ lattice vertices forbidden.\ntemplate<class Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SparseObstaclePaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/SparseObstaclePaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Count up/right paths from (0,0) to goal with some lattice vertices forbidden.\n\
+    template<class Count, class Choose>\nCount sparse_obstacle_paths(std::pair<std::uint64_t,std::uint64_t>\
     \ goal,\n        std::vector<std::pair<std::uint64_t,std::uint64_t>> blocked,\
     \ Choose choose) {\n    using Point = std::pair<std::uint64_t,std::uint64_t>;\n\
     \    const auto [x,y] = goal;\n    if (x > std::numeric_limits<std::uint64_t>::max()\
@@ -57,7 +61,7 @@ data:
   requiredBy:
   - verify/custom/atcoder-dp-y.cpp
   - tests/daily_quadrature_hermite_obstacles.cpp
-  timestamp: '2026-12-19 04:19:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/SparseObstaclePaths.hpp

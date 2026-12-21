@@ -43,14 +43,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\nconstexpr\
-    \ I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\n\
-    inline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 && x\
-    \ < lo - y))\n        throw std::overflow_error(\"signed prefix sum\");\n    return\
-    \ x + y;\n}\n\n// Compares x-y to k without forming a potentially overflowing\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/SignedPrefixSum.hpp
+  bundledCode: "#line 2 \"daily/algorithm/detail/SignedPrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
+    constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
+    \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
+    \ x < lo - y))\n        throw std::overflow_error(\"signed prefix sum\");\n  \
+    \  return x + y;\n}\n\n// Compares x-y to k without forming a potentially overflowing\
     \ difference.\ninline bool difference_less(I x, I y, I k) {\n    if (y > 0 &&\
     \ x < lo + y) return true;\n    if (y < 0 && x > hi + y) return false;\n    return\
     \ x - y < k;\n}\ninline bool difference_greater(I x, I y, I k) {\n    if (y >\
@@ -60,22 +62,23 @@ data:
     signed subarray sum\");\n    return x - y;\n}\ninline std::vector<I> prefix(std::span<const\
     \ I> a) {\n    std::vector<I> p{0};\n    for (auto x : a) p.push_back(checked_add(p.back(),\
     \ x));\n    return p;\n}\n} // namespace eez::daily::signed_prefix_detail\n"
-  code: "#pragma once\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily::signed_prefix_detail\
-    \ {\nusing I = std::int64_t;\nconstexpr I lo = std::numeric_limits<I>::min(),\
-    \ hi = std::numeric_limits<I>::max();\n\ninline I checked_add(I x, I y) {\n  \
-    \  if ((y > 0 && x > hi - y) || (y < 0 && x < lo - y))\n        throw std::overflow_error(\"\
-    signed prefix sum\");\n    return x + y;\n}\n\n// Compares x-y to k without forming\
-    \ a potentially overflowing difference.\ninline bool difference_less(I x, I y,\
-    \ I k) {\n    if (y > 0 && x < lo + y) return true;\n    if (y < 0 && x > hi +\
-    \ y) return false;\n    return x - y < k;\n}\ninline bool difference_greater(I\
-    \ x, I y, I k) {\n    if (y > 0 && x < lo + y) return false;\n    if (y < 0 &&\
-    \ x > hi + y) return true;\n    return x - y > k;\n}\ninline I checked_difference(I\
-    \ x, I y) {\n    if ((y > 0 && x < lo + y) || (y < 0 && x > hi + y))\n       \
-    \ throw std::overflow_error(\"signed subarray sum\");\n    return x - y;\n}\n\
-    inline std::vector<I> prefix(std::span<const I> a) {\n    std::vector<I> p{0};\n\
-    \    for (auto x : a) p.push_back(checked_add(p.back(), x));\n    return p;\n\
-    }\n} // namespace eez::daily::signed_prefix_detail\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/SignedPrefixSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/detail/SignedPrefixSum.hpp.html\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily::signed_prefix_detail {\nusing I = std::int64_t;\n\
+    constexpr I lo = std::numeric_limits<I>::min(), hi = std::numeric_limits<I>::max();\n\
+    \ninline I checked_add(I x, I y) {\n    if ((y > 0 && x > hi - y) || (y < 0 &&\
+    \ x < lo - y))\n        throw std::overflow_error(\"signed prefix sum\");\n  \
+    \  return x + y;\n}\n\n// Compares x-y to k without forming a potentially overflowing\
+    \ difference.\ninline bool difference_less(I x, I y, I k) {\n    if (y > 0 &&\
+    \ x < lo + y) return true;\n    if (y < 0 && x > hi + y) return false;\n    return\
+    \ x - y < k;\n}\ninline bool difference_greater(I x, I y, I k) {\n    if (y >\
+    \ 0 && x < lo + y) return false;\n    if (y < 0 && x > hi + y) return true;\n\
+    \    return x - y > k;\n}\ninline I checked_difference(I x, I y) {\n    if ((y\
+    \ > 0 && x < lo + y) || (y < 0 && x > hi + y))\n        throw std::overflow_error(\"\
+    signed subarray sum\");\n    return x - y;\n}\ninline std::vector<I> prefix(std::span<const\
+    \ I> a) {\n    std::vector<I> p{0};\n    for (auto x : a) p.push_back(checked_add(p.back(),\
+    \ x));\n    return p;\n}\n} // namespace eez::daily::signed_prefix_detail\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
@@ -90,7 +93,7 @@ data:
   - tests/daily_signed_sequence_dp.cpp
   - tests/daily_pair_ranks_and_dynamic_gcd.cpp
   - tests/daily_spliced_runs_and_thresholds.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/detail/SignedPrefixSum.hpp

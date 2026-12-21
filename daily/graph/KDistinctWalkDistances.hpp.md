@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/KDistinctWalkDistances.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct DistinctWalkArc { int from,to; std::uint64_t\
-    \ length; };\n\nclass KDistinctWalkDistances {\n    using W = std::uint64_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/KDistinctWalkDistances.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KDistinctWalkDistances.hpp
+  bundledCode: "#line 2 \"daily/graph/KDistinctWalkDistances.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/KDistinctWalkDistances.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct DistinctWalkArc { int from,to;\
+    \ std::uint64_t length; };\n\nclass KDistinctWalkDistances {\n    using W = std::uint64_t;\n\
     \    using Id = std::size_t;\n    static constexpr Id absent = std::numeric_limits<Id>::max();\n\
     \    struct Label { W distance; Id prev,edge; };\n    std::vector<std::vector<Id>>\
     \ accepted;\n    std::vector<Label> labels;\n\n    void check(int v) const {\n\
@@ -46,24 +48,25 @@ data:
     \ != absent; a = labels[a].prev)\n            answer.push_back(labels[a].edge);\n\
     \        std::reverse(answer.begin(),answer.end());\n        return answer;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DistinctWalkArc\
-    \ { int from,to; std::uint64_t length; };\n\nclass KDistinctWalkDistances {\n\
-    \    using W = std::uint64_t;\n    using Id = std::size_t;\n    static constexpr\
-    \ Id absent = std::numeric_limits<Id>::max();\n    struct Label { W distance;\
-    \ Id prev,edge; };\n    std::vector<std::vector<Id>> accepted;\n    std::vector<Label>\
-    \ labels;\n\n    void check(int v) const {\n        if (v < 0 || static_cast<Id>(v)\
-    \ >= accepted.size())\n            throw std::out_of_range(\"distinct walk distance\
-    \ vertex\");\n    }\npublic:\n    KDistinctWalkDistances(int n,std::span<const\
-    \ DistinctWalkArc> arcs,int source,Id k) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative distinct walk graph size\");\n        accepted.resize(n);\n        check(source);\n\
-    \        std::vector<std::vector<Id>> graph(n);\n        for (Id e = 0; e < arcs.size();\
-    \ ++e) {\n            const auto [u,v,w] = arcs[e];\n            check(u); check(v);\n\
-    \            graph[u].push_back(e);\n        }\n        if (!k) return;\n    \
-    \    struct Candidate { W distance; int vertex; Id prev,edge; };\n        auto\
-    \ compare = [](const Candidate& a,const Candidate& b) { return a.distance > b.distance;\
-    \ };\n        std::priority_queue<Candidate,std::vector<Candidate>,decltype(compare)>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KDistinctWalkDistances.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/KDistinctWalkDistances.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct DistinctWalkArc { int from,to;\
+    \ std::uint64_t length; };\n\nclass KDistinctWalkDistances {\n    using W = std::uint64_t;\n\
+    \    using Id = std::size_t;\n    static constexpr Id absent = std::numeric_limits<Id>::max();\n\
+    \    struct Label { W distance; Id prev,edge; };\n    std::vector<std::vector<Id>>\
+    \ accepted;\n    std::vector<Label> labels;\n\n    void check(int v) const {\n\
+    \        if (v < 0 || static_cast<Id>(v) >= accepted.size())\n            throw\
+    \ std::out_of_range(\"distinct walk distance vertex\");\n    }\npublic:\n    KDistinctWalkDistances(int\
+    \ n,std::span<const DistinctWalkArc> arcs,int source,Id k) {\n        if (n <\
+    \ 0) throw std::invalid_argument(\"negative distinct walk graph size\");\n   \
+    \     accepted.resize(n);\n        check(source);\n        std::vector<std::vector<Id>>\
+    \ graph(n);\n        for (Id e = 0; e < arcs.size(); ++e) {\n            const\
+    \ auto [u,v,w] = arcs[e];\n            check(u); check(v);\n            graph[u].push_back(e);\n\
+    \        }\n        if (!k) return;\n        struct Candidate { W distance; int\
+    \ vertex; Id prev,edge; };\n        auto compare = [](const Candidate& a,const\
+    \ Candidate& b) { return a.distance > b.distance; };\n        std::priority_queue<Candidate,std::vector<Candidate>,decltype(compare)>\
     \ todo(compare);\n        todo.push({0,source,absent,absent});\n        while\
     \ (!todo.empty()) {\n            const auto [d,u,p,edge] = todo.top(); todo.pop();\n\
     \            auto& row = accepted[u];\n            if (row.size() == k || (!row.empty()\
@@ -86,7 +89,7 @@ data:
   path: daily/graph/KDistinctWalkDistances.hpp
   requiredBy:
   - tests/daily_k_distinct_walk_distances.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/KDistinctWalkDistances.hpp

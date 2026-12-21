@@ -14,7 +14,8 @@ data:
     - https://codeforces.com/problemset/problem/612/E
   bundledCode: "#line 1 \"verify/custom/codeforces-612e.cpp\"\n// Local sample verifier\
     \ for https://codeforces.com/problemset/problem/612/E\n#line 2 \"daily/math/PermutationKthRoot.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PermutationKthRoot.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily {\n\n// Returns any q satisfying q^k=p, where p uses zero-based\
     \ images.\ninline std::optional<std::vector<std::size_t>> permutation_kth_root(\n\
@@ -59,7 +60,7 @@ data:
   isVerificationFile: false
   path: verify/custom/codeforces-612e.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/codeforces-612e.cpp

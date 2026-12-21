@@ -10,9 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentRankedMultiset.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRankedMultiset.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRankedMultiset.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentRankedMultiset.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRankedMultiset.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Key,class Less=std::less<Key>>\n\
     class PersistentRankedMultiset {\n    using S=std::size_t;\n    using I=std::uint32_t;\n\
@@ -55,14 +58,16 @@ data:
     \ std::nullopt;\n        S l=0,r=keys_.size();\n        while(r-l>1){\n      \
     \      S m=l+(r-l)/2;auto x=nodes_[p].left;U c=nodes_[x].count;\n            if(k<c){p=x;r=m;}else{k-=c;p=nodes_[p].right;l=m;}\n\
     \        }\n        return keys_[l];\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Key,class Less=std::less<Key>>\nclass PersistentRankedMultiset {\n    using\
-    \ S=std::size_t;\n    using I=std::uint32_t;\n    using U=std::uint64_t;\n   \
-    \ struct Node{U count=0;I left=0,right=0;};\n    std::vector<Key> keys_;\n   \
-    \ std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n    [[no_unique_address]]\
-    \ Less less_;\n\n    S rank(const Key& key)const{return static_cast<S>(std::lower_bound(keys_.begin(),keys_.end(),key,less_)-keys_.begin());}\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentRankedMultiset.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRankedMultiset.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Key,class Less=std::less<Key>>\n\
+    class PersistentRankedMultiset {\n    using S=std::size_t;\n    using I=std::uint32_t;\n\
+    \    using U=std::uint64_t;\n    struct Node{U count=0;I left=0,right=0;};\n \
+    \   std::vector<Key> keys_;\n    std::vector<Node> nodes_{Node{}};\n    std::vector<I>\
+    \ roots_{0};\n    [[no_unique_address]] Less less_;\n\n    S rank(const Key& key)const{return\
+    \ static_cast<S>(std::lower_bound(keys_.begin(),keys_.end(),key,less_)-keys_.begin());}\n\
     \    bool registered(S i,const Key& key)const{return i<keys_.size()&&!less_(key,keys_[i]);}\n\
     \    I save(Node a){\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
     \ std::length_error(\"PersistentRankedMultiset nodes\");\n        nodes_.push_back(a);return\
@@ -103,7 +108,7 @@ data:
   path: daily/data-structure/PersistentRankedMultiset.hpp
   requiredBy:
   - tests/daily_temporal_rank_ranges.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/PersistentRankedMultiset.hpp

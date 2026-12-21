@@ -11,10 +11,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/optimization/LimitedMemoryBFGS.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <deque>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
+  bundledCode: "#line 2 \"daily/optimization/LimitedMemoryBFGS.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LimitedMemoryBFGS.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <deque>\n\
+    #include <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LBFGSStatus { converged,iteration_limit,line_search_failed,breakdown\
     \ };\nstruct LBFGSOptions {\n    std::size_t memory=8,max_iterations=300,max_backtracks=40;\n\
     \    long double gradient_tolerance=1e-8L,initial_step=1,armijo=1e-4L;\n};\nstruct\
     \ LBFGSEvaluation {\n    long double value;\n    std::vector<long double> gradient;\n\
@@ -159,7 +159,7 @@ data:
   isVerificationFile: false
   path: tests/daily_limited_memory_bfgs.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_limited_memory_bfgs.cpp

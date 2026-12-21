@@ -10,22 +10,24 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/LowRankFactorization.hpp\"\n#include\
-    \ <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class T>\nstruct LowRankFactorization {\n    std::vector<std::size_t>\
-    \ columns; // Independent original column indices.\n    std::vector<std::vector<T>>\
-    \ left,right; // A=left*right.\n};\n\ntemplate<class T,class Inverse>\nLowRankFactorization<T>\
-    \ low_rank_factorization(\n    const std::vector<std::vector<T>>& a,std::size_t\
-    \ columns,\n    const T& zero,const T& one,Inverse inv) {\n    const auto rows=a.size();\n\
-    \    for(const auto& row:a)if(row.size()!=columns)throw std::invalid_argument(\"\
-    low-rank matrix shape\");\n    LowRankFactorization<T> out;\n    out.left.resize(rows);\n\
-    \    std::vector<std::vector<T>> basis(rows),repr(rows);\n    std::vector<T> v(rows,zero);\n\
-    \    for(std::size_t j=0;j<columns;++j){\n        for(std::size_t i=0;i<rows;++i)v[i]=a[i][j];\n\
-    \        std::vector<T> coefficients(out.columns.size(),zero);\n        std::size_t\
-    \ k=0;\n        for(;k<rows;++k){\n            if(v[k]==zero)continue;\n     \
-    \       if(basis[k].empty())break;\n            const T scale=v[k];\n        \
-    \    for(auto i=k;i<rows;++i)v[i]=v[i]-scale*basis[k][i];\n            for(std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/LowRankFactorization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/LowRankFactorization.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/LowRankFactorization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LowRankFactorization.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nstruct LowRankFactorization {\n\
+    \    std::vector<std::size_t> columns; // Independent original column indices.\n\
+    \    std::vector<std::vector<T>> left,right; // A=left*right.\n};\n\ntemplate<class\
+    \ T,class Inverse>\nLowRankFactorization<T> low_rank_factorization(\n    const\
+    \ std::vector<std::vector<T>>& a,std::size_t columns,\n    const T& zero,const\
+    \ T& one,Inverse inv) {\n    const auto rows=a.size();\n    for(const auto& row:a)if(row.size()!=columns)throw\
+    \ std::invalid_argument(\"low-rank matrix shape\");\n    LowRankFactorization<T>\
+    \ out;\n    out.left.resize(rows);\n    std::vector<std::vector<T>> basis(rows),repr(rows);\n\
+    \    std::vector<T> v(rows,zero);\n    for(std::size_t j=0;j<columns;++j){\n \
+    \       for(std::size_t i=0;i<rows;++i)v[i]=a[i][j];\n        std::vector<T> coefficients(out.columns.size(),zero);\n\
+    \        std::size_t k=0;\n        for(;k<rows;++k){\n            if(v[k]==zero)continue;\n\
+    \            if(basis[k].empty())break;\n            const T scale=v[k];\n   \
+    \         for(auto i=k;i<rows;++i)v[i]=v[i]-scale*basis[k][i];\n            for(std::size_t\
     \ i=0;i<repr[k].size();++i)\n                coefficients[i]=coefficients[i]+scale*repr[k][i];\n\
     \        }\n        if(k==rows){\n            for(std::size_t i=0;i<coefficients.size();++i)out.right[i][j]=coefficients[i];\n\
     \            continue;\n        }\n        const T z=inv(v[k]);\n        basis[k].assign(rows,zero);\n\
@@ -34,9 +36,11 @@ data:
     \    out.columns.push_back(j);\n        out.right.emplace_back(columns,zero)[j]=one;\n\
     \        for(std::size_t i=0;i<rows;++i)out.left[i].push_back(a[i][j]);\n    }\n\
     \    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct LowRankFactorization\
-    \ {\n    std::vector<std::size_t> columns; // Independent original column indices.\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/LowRankFactorization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/LowRankFactorization.hpp.html\n\
+    #include <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T>\nstruct LowRankFactorization {\n\
+    \    std::vector<std::size_t> columns; // Independent original column indices.\n\
     \    std::vector<std::vector<T>> left,right; // A=left*right.\n};\n\ntemplate<class\
     \ T,class Inverse>\nLowRankFactorization<T> low_rank_factorization(\n    const\
     \ std::vector<std::vector<T>>& a,std::size_t columns,\n    const T& zero,const\
@@ -61,7 +65,7 @@ data:
   path: daily/linear-algebra/LowRankFactorization.hpp
   requiredBy:
   - tests/daily_polynomial_and_count_indices.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/LowRankFactorization.hpp

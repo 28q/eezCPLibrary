@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeKthRootCosets.hpp
     title: "\u7D20\u6570\u6CD5\u306E k \u4E57\u6839\u96C6\u5408"
   _extendedRequiredBy: []
@@ -18,9 +18,10 @@ data:
   bundledCode: "#line 1 \"tests/prime_kth_root_cosets.cpp\"\n#include <algorithm>\n\
     #include <cassert>\n#include <cstdint>\n#include <iostream>\n#include <limits>\n\
     #include <numeric>\n#include <random>\n#include <vector>\n#line 2 \"daily/math/PrimeKthRootCosets.hpp\"\
-    \n// Compressed exact k-th-root solution sets in a 64-bit prime field.\n\n#line\
-    \ 7 \"daily/math/PrimeKthRootCosets.hpp\"\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/PrimeKthRootCosets.hpp.html\n\
+    // Compressed exact k-th-root solution sets in a 64-bit prime field.\n\n#line\
+    \ 8 \"daily/math/PrimeKthRootCosets.hpp\"\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#include <bit>\n#include\
     \ <cstddef>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily {\n\n\
     namespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr std::array<U,\
@@ -71,7 +72,7 @@ data:
     \ j = 0; j < old; ++j) {\n                const auto d = result[j] * power; //\
     \ A divisor of n.\n                result.push_back(d);\n            }\n     \
     \   }\n    }\n    std::sort(result.begin(), result.end());\n    return result;\n\
-    }\n} // namespace eez::daily\n#line 12 \"daily/math/PrimeKthRootCosets.hpp\"\n\
+    }\n} // namespace eez::daily\n#line 13 \"daily/math/PrimeKthRootCosets.hpp\"\n\
     \nnamespace eez::daily {\n\nclass PrimeKthRootCosets {\npublic:\n    using Word=std::uint64_t;\n\
     \n    class Coset {\n        friend class PrimeKthRootCosets;\n        Word p_,\
     \ rep_, step_, count_;\n        bool all_;\n        Coset(Word p,Word rep,Word\
@@ -205,7 +206,7 @@ data:
   isVerificationFile: false
   path: tests/prime_kth_root_cosets.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:51:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/prime_kth_root_cosets.cpp

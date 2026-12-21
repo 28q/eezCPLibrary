@@ -11,32 +11,33 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/geometry/DynamicConvexHull.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cstdint>\n\
-    #include <memory>\n#include <optional>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n\n// Online multiset. Leaf-oriented AVL with two implicit\
-    \ convex chains.\n// O(log^2 n) worst-case updates, O(log n) searches, O(n) space.\n\
-    // See Jacob & Brodal, arXiv:1902.11169, sec. 1.1 (Overmars--van Leeuwen).\nclass\
-    \ DynamicConvexHull {\npublic:\n    using Point = std::pair<std::int32_t, std::int32_t>;\n\
-    \    using Wide = __int128_t;\n    using Pair = std::pair<Point, Point>;\n   \
-    \ enum class Location { outside, boundary, inside };\n\nprivate:\n    // Prefix\
-    \ of a chain: number of edges and sum of determinants.\n    struct Prefix {\n\
-    \        Wide area = 0;\n        int rank = 0;\n        void add(const Prefix&\
-    \ d) { area += d.area; rank += d.rank; }\n    };\n    struct Bridge {\n      \
-    \  Point a, b;\n        int cut;       // rank of a in the left child\n      \
-    \  Prefix shift;  // add to prefixes in the right child to get parent prefixes\n\
-    \    };\n    struct Node;\n    using Ptr = std::unique_ptr<Node>;\n    struct\
-    \ Node {\n        Ptr child[2];\n        Point first;\n        int height = 0,\
-    \ copies = 1;\n        Bridge link[2]; // lower, upper, both in lexicographic\
-    \ order\n        explicit Node(Point p) : first(p) {}\n        bool leaf() const\
-    \ { return height == 0; }\n        int balance() const { return child[0]->height\
-    \ - child[1]->height; }\n    };\n    Ptr root;\n    int total = 0;\n    Point\
-    \ last{};\n    Prefix end[2]{};\n\n    static Wide det(Point a, Point b) {\n \
-    \       return Wide(a.first)*b.second - Wide(a.second)*b.first;\n    }\n    static\
-    \ Wide turn(Point a, Point b, Point p) {\n        return (Wide(b.first)-a.first)*(Wide(p.second)-a.second)\n\
-    \             - (Wide(b.second)-a.second)*(Wide(p.first)-a.first);\n    }\n  \
-    \  static Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
+    - https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/DynamicConvexHull.hpp
+  bundledCode: "#line 2 \"fast/geometry/DynamicConvexHull.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online multiset.\
+    \ Leaf-oriented AVL with two implicit convex chains.\n// O(log^2 n) worst-case\
+    \ updates, O(log n) searches, O(n) space.\n// See Jacob & Brodal, arXiv:1902.11169,\
+    \ sec. 1.1 (Overmars--van Leeuwen).\nclass DynamicConvexHull {\npublic:\n    using\
+    \ Point = std::pair<std::int32_t, std::int32_t>;\n    using Wide = __int128_t;\n\
+    \    using Pair = std::pair<Point, Point>;\n    enum class Location { outside,\
+    \ boundary, inside };\n\nprivate:\n    // Prefix of a chain: number of edges and\
+    \ sum of determinants.\n    struct Prefix {\n        Wide area = 0;\n        int\
+    \ rank = 0;\n        void add(const Prefix& d) { area += d.area; rank += d.rank;\
+    \ }\n    };\n    struct Bridge {\n        Point a, b;\n        int cut;      \
+    \ // rank of a in the left child\n        Prefix shift;  // add to prefixes in\
+    \ the right child to get parent prefixes\n    };\n    struct Node;\n    using\
+    \ Ptr = std::unique_ptr<Node>;\n    struct Node {\n        Ptr child[2];\n   \
+    \     Point first;\n        int height = 0, copies = 1;\n        Bridge link[2];\
+    \ // lower, upper, both in lexicographic order\n        explicit Node(Point p)\
+    \ : first(p) {}\n        bool leaf() const { return height == 0; }\n        int\
+    \ balance() const { return child[0]->height - child[1]->height; }\n    };\n  \
+    \  Ptr root;\n    int total = 0;\n    Point last{};\n    Prefix end[2]{};\n\n\
+    \    static Wide det(Point a, Point b) {\n        return Wide(a.first)*b.second\
+    \ - Wide(a.second)*b.first;\n    }\n    static Wide turn(Point a, Point b, Point\
+    \ p) {\n        return (Wide(b.first)-a.first)*(Wide(p.second)-a.second)\n   \
+    \          - (Wide(b.second)-a.second)*(Wide(p.first)-a.first);\n    }\n    static\
+    \ Wide dot(Point p, Wide x, Wide y) {\n        return x*p.first + y*p.second;\n\
     \    }\n\n    // x' = x + eps*y makes lexicographic order strict even on vertical\
     \ edges.\n    // Evaluate each candidate line at the first point of the right\
     \ subtree.\n    struct Line {\n        long long dx, dy;\n        Wide h;\n  \
@@ -175,9 +176,10 @@ data:
     \ last, out);\n            out.pop_back();\n            std::reverse(out.begin()+n,\
     \ out.end());\n            out.pop_back();\n        }\n        return out;\n \
     \   }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online multiset.\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/DynamicConvexHull.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <memory>\n#include <optional>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Online multiset.\
     \ Leaf-oriented AVL with two implicit convex chains.\n// O(log^2 n) worst-case\
     \ updates, O(log n) searches, O(n) space.\n// See Jacob & Brodal, arXiv:1902.11169,\
     \ sec. 1.1 (Overmars--van Leeuwen).\nclass DynamicConvexHull {\npublic:\n    using\
@@ -343,7 +345,7 @@ data:
   path: fast/geometry/DynamicConvexHull.hpp
   requiredBy:
   - tests/dynamic_convex_hull.cpp
-  timestamp: '2026-12-21 16:20:35+09:00'
+  timestamp: '2026-12-21 16:49:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/geometry/DynamicConvexHull.hpp
@@ -356,6 +358,8 @@ title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762
 例えば、各操作後に面積を出力する問題では `area2()` だけで済みます。
 外部の点から見える辺の両端は `tangents(q)`、直線の集合からある x で最小の直線を探すには
 係数 (a,b) を点として登録して `minimum(x,1)` を使えます。
+
+更新が多い場合は、[AmortizedDynamicHull](AmortizedDynamicHull.md) で挿入・削除を償却 O(log N) にできます。既定の支持点・接線は O(N^(1/8) log N) です。
 
 ```cpp
 #include "fast/geometry/DynamicConvexHull.hpp"

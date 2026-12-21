@@ -13,15 +13,15 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/CanonicalPersistentArray.hpp\"\n//\
-    \ eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <map>\n\
-    #include <memory>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Exact hash-free interning of\
-    \ immutable, fixed-coordinate arrays.\ntemplate<class T,class Less = std::less<>>\n\
-    class CanonicalPersistentArray {\npublic:\n    using Index = std::uint64_t;\n\n\
-    private:\n    using Id = std::size_t;\n\npublic:\n    class Version {\n      \
-    \  friend CanonicalPersistentArray;\n        const CanonicalPersistentArray* owner_\
-    \ = nullptr;\n        Id root_ = 0;\n        Version(const CanonicalPersistentArray*\
+    \ https://28q.github.io/eezCPLibrary/daily/data-structure/CanonicalPersistentArray.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <map>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Exact hash-free\
+    \ interning of immutable, fixed-coordinate arrays.\ntemplate<class T,class Less\
+    \ = std::less<>>\nclass CanonicalPersistentArray {\npublic:\n    using Index =\
+    \ std::uint64_t;\n\nprivate:\n    using Id = std::size_t;\n\npublic:\n    class\
+    \ Version {\n        friend CanonicalPersistentArray;\n        const CanonicalPersistentArray*\
+    \ owner_ = nullptr;\n        Id root_ = 0;\n        Version(const CanonicalPersistentArray*\
     \ owner,Id root) : owner_(owner),root_(root) {}\n    public:\n        Version()\
     \ = default;\n        friend bool operator==(const Version&,const Version&) =\
     \ default;\n    };\n    struct MergeResult {\n        std::optional<Version> version;\n\
@@ -227,7 +227,7 @@ data:
   isVerificationFile: false
   path: tests/daily_canonical_persistent_array.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:03:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_canonical_persistent_array.cpp

@@ -23,14 +23,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/optimization/DeadlineScheduling.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <numeric>\n#include <queue>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct DeadlineJob { long long duration, deadline; };\nstruct DeadlineSchedule\
-    \ { long long finish; std::vector<std::size_t> indices; };\n\n// One machine,\
-    \ time starts at 0, no release dates. Keep the maximum number of jobs on time.\n\
-    inline DeadlineSchedule deadline_scheduling(const std::vector<DeadlineJob>& jobs)\
-    \ {\n    std::vector<std::size_t> order(jobs.size());\n    std::iota(order.begin(),\
+  bundledCode: "#line 2 \"daily/optimization/DeadlineScheduling.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/DeadlineScheduling.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <queue>\n\
+    #include <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct DeadlineJob { long long duration, deadline; };\n\
+    struct DeadlineSchedule { long long finish; std::vector<std::size_t> indices;\
+    \ };\n\n// One machine, time starts at 0, no release dates. Keep the maximum number\
+    \ of jobs on time.\ninline DeadlineSchedule deadline_scheduling(const std::vector<DeadlineJob>&\
+    \ jobs) {\n    std::vector<std::size_t> order(jobs.size());\n    std::iota(order.begin(),\
     \ order.end(), std::size_t{0});\n    for (auto [p,d] : jobs)\n        if (p <\
     \ 0 || d < 0) throw std::invalid_argument(\"negative duration or deadline\");\n\
     \    std::sort(order.begin(), order.end(), [&](auto i, auto j) {\n        return\
@@ -44,19 +44,20 @@ data:
     \ = true;\n        queue.emplace(p,i);\n    }\n    DeadlineSchedule result{finish,\
     \ {}};\n    result.indices.reserve(queue.size());\n    for (auto i : order) if\
     \ (keep[i]) result.indices.push_back(i);\n    return result;\n}\n} // namespace\
-    \ eez::daily\n#line 3 \"daily/optimization/HuffmanTree.hpp\"\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#line 10 \"daily/optimization/HuffmanTree.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct HuffmanTree {\n    static constexpr auto\
-    \ none = std::numeric_limits<std::size_t>::max();\n    struct Node { std::uint64_t\
-    \ weight; std::size_t left = none, right = none; };\n    std::vector<Node> nodes;\n\
-    \    std::vector<std::size_t> length;\n    std::size_t root = none;\n    std::uint64_t\
-    \ cost = 0;\n};\n\n// Leaf i is the i-th symbol. Internal nodes are appended in\
-    \ merge order.\ninline HuffmanTree huffman_tree(const std::vector<std::uint64_t>&\
-    \ weights) {\n    HuffmanTree out;\n    using Entry = std::pair<std::uint64_t,\
-    \ std::size_t>;\n    std::vector<Entry> leaves;\n    leaves.reserve(weights.size());\n\
-    \    if (weights.size() > (out.nodes.max_size() + 1) / 2)\n        throw std::length_error(\"\
-    Huffman tree too large\");\n    if (!weights.empty()) out.nodes.reserve(weights.size()\
-    \ * 2 - 1);\n    for (std::size_t i = 0; i < weights.size(); ++i) {\n        leaves.emplace_back(weights[i],i);\n\
+    \ eez::daily\n#line 2 \"daily/optimization/HuffmanTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/HuffmanTree.hpp.html\n\
+    #line 4 \"daily/optimization/HuffmanTree.hpp\"\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#line 11 \"daily/optimization/HuffmanTree.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nstruct HuffmanTree {\n    static constexpr auto none = std::numeric_limits<std::size_t>::max();\n\
+    \    struct Node { std::uint64_t weight; std::size_t left = none, right = none;\
+    \ };\n    std::vector<Node> nodes;\n    std::vector<std::size_t> length;\n   \
+    \ std::size_t root = none;\n    std::uint64_t cost = 0;\n};\n\n// Leaf i is the\
+    \ i-th symbol. Internal nodes are appended in merge order.\ninline HuffmanTree\
+    \ huffman_tree(const std::vector<std::uint64_t>& weights) {\n    HuffmanTree out;\n\
+    \    using Entry = std::pair<std::uint64_t, std::size_t>;\n    std::vector<Entry>\
+    \ leaves;\n    leaves.reserve(weights.size());\n    if (weights.size() > (out.nodes.max_size()\
+    \ + 1) / 2)\n        throw std::length_error(\"Huffman tree too large\");\n  \
+    \  if (!weights.empty()) out.nodes.reserve(weights.size() * 2 - 1);\n    for (std::size_t\
+    \ i = 0; i < weights.size(); ++i) {\n        leaves.emplace_back(weights[i],i);\n\
     \        out.nodes.push_back({weights[i]});\n    }\n    std::priority_queue<Entry,\
     \ std::vector<Entry>, std::greater<>> queue(std::greater<>{}, std::move(leaves));\n\
     \    constexpr auto max = std::numeric_limits<std::uint64_t>::max();\n    while\
@@ -69,12 +70,13 @@ data:
     \ depth(out.nodes.size());\n    for (std::size_t i = out.nodes.size(); i-- > weights.size();)\
     \ {\n        auto node = out.nodes[i];\n        depth[node.left] = depth[node.right]\
     \ = depth[i] + 1;\n    }\n    out.length.assign(depth.begin(), depth.begin() +\
-    \ weights.size());\n    return out;\n}\n} // namespace eez::daily\n#line 11 \"\
-    daily/optimization/KSmallestSubsetSums.hpp\"\n\nnamespace eez::daily {\n\n// Enumerates\
-    \ by multiplicity of index subsets. Includes the empty subset.\ninline std::vector<std::int64_t>\
-    \ k_smallest_subset_sums(const std::vector<std::int64_t>& a,\n               \
-    \                                         std::size_t k) {\n    if (k == 0) return\
-    \ {};\n    constexpr auto max = std::uint64_t(std::numeric_limits<std::int64_t>::max());\n\
+    \ weights.size());\n    return out;\n}\n} // namespace eez::daily\n#line 2 \"\
+    daily/optimization/KSmallestSubsetSums.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/KSmallestSubsetSums.hpp.html\n\
+    #line 12 \"daily/optimization/KSmallestSubsetSums.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Enumerates by multiplicity of index subsets. Includes the empty subset.\n\
+    inline std::vector<std::int64_t> k_smallest_subset_sums(const std::vector<std::int64_t>&\
+    \ a,\n                                                        std::size_t k) {\n\
+    \    if (k == 0) return {};\n    constexpr auto max = std::uint64_t(std::numeric_limits<std::int64_t>::max());\n\
     \    std::uint64_t neg = 0, pos = 0;\n    std::vector<std::uint64_t> cost;\n \
     \   cost.reserve(a.size());\n    for (auto x : a) {\n        auto mag = x < 0\
     \ ? std::uint64_t(-(x + 1)) + 1 : std::uint64_t(x);\n        auto& total = x <\
@@ -91,26 +93,28 @@ data:
     \        queue.pop();\n        out.push_back(apply(d));\n        if (i + 1 < cost.size())\
     \ {\n            queue.emplace(d + cost[i + 1], i + 1);\n            queue.emplace(d\
     \ - cost[i] + cost[i + 1], i + 1);\n        }\n    }\n    return out;\n}\n} //\
-    \ namespace eez::daily\n#line 9 \"daily/optimization/WeightedIntervalScheduling.hpp\"\
-    \n\nnamespace eez::daily {\nstruct WeightedInterval { long long start, end, value;\
-    \ };\nstruct WeightedIntervalSchedule { long long value; std::vector<std::size_t>\
-    \ indices; };\n\n// Select pairwise disjoint half-open intervals; touching endpoints\
-    \ are allowed.\ninline WeightedIntervalSchedule weighted_interval_scheduling(const\
-    \ std::vector<WeightedInterval>& intervals) {\n    const auto n = intervals.size();\n\
-    \    std::vector<std::size_t> order(n);\n    std::iota(order.begin(), order.end(),\
-    \ std::size_t{0});\n    for (const auto& x : intervals)\n        if (x.start >=\
-    \ x.end) throw std::invalid_argument(\"interval must have positive length\");\n\
-    \    std::sort(order.begin(), order.end(), [&](auto i, auto j) {\n        const\
-    \ auto& a = intervals[i];\n        const auto& b = intervals[j];\n        return\
-    \ std::tie(a.end, a.start, i) < std::tie(b.end, b.start, j);\n    });\n    std::vector<long\
-    \ long> ends, dp(n + 1);\n    std::vector<std::size_t> prev(n + 1);\n    ends.reserve(n);\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        const auto [l,r,v] = intervals[order[i]];\n\
-    \        const auto p = std::upper_bound(ends.begin(), ends.end(), l) - ends.begin();\n\
-    \        if (v > 0 && dp[p] > std::numeric_limits<long long>::max() - v)\n   \
-    \         throw std::overflow_error(\"weighted interval objective\");\n      \
-    \  const auto take = v > 0 ? dp[p] + v : 0;\n        dp[i + 1] = dp[i];\n    \
-    \    prev[i + 1] = i;\n        if (take > dp[i]) {\n            dp[i + 1] = take;\n\
-    \            prev[i + 1] = static_cast<std::size_t>(p);\n        }\n        ends.push_back(r);\n\
+    \ namespace eez::daily\n#line 2 \"daily/optimization/WeightedIntervalScheduling.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/WeightedIntervalScheduling.hpp.html\n\
+    #line 10 \"daily/optimization/WeightedIntervalScheduling.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct WeightedInterval { long long start, end, value; };\nstruct WeightedIntervalSchedule\
+    \ { long long value; std::vector<std::size_t> indices; };\n\n// Select pairwise\
+    \ disjoint half-open intervals; touching endpoints are allowed.\ninline WeightedIntervalSchedule\
+    \ weighted_interval_scheduling(const std::vector<WeightedInterval>& intervals)\
+    \ {\n    const auto n = intervals.size();\n    std::vector<std::size_t> order(n);\n\
+    \    std::iota(order.begin(), order.end(), std::size_t{0});\n    for (const auto&\
+    \ x : intervals)\n        if (x.start >= x.end) throw std::invalid_argument(\"\
+    interval must have positive length\");\n    std::sort(order.begin(), order.end(),\
+    \ [&](auto i, auto j) {\n        const auto& a = intervals[i];\n        const\
+    \ auto& b = intervals[j];\n        return std::tie(a.end, a.start, i) < std::tie(b.end,\
+    \ b.start, j);\n    });\n    std::vector<long long> ends, dp(n + 1);\n    std::vector<std::size_t>\
+    \ prev(n + 1);\n    ends.reserve(n);\n    for (std::size_t i = 0; i < n; ++i)\
+    \ {\n        const auto [l,r,v] = intervals[order[i]];\n        const auto p =\
+    \ std::upper_bound(ends.begin(), ends.end(), l) - ends.begin();\n        if (v\
+    \ > 0 && dp[p] > std::numeric_limits<long long>::max() - v)\n            throw\
+    \ std::overflow_error(\"weighted interval objective\");\n        const auto take\
+    \ = v > 0 ? dp[p] + v : 0;\n        dp[i + 1] = dp[i];\n        prev[i + 1] =\
+    \ i;\n        if (take > dp[i]) {\n            dp[i + 1] = take;\n           \
+    \ prev[i + 1] = static_cast<std::size_t>(p);\n        }\n        ends.push_back(r);\n\
     \    }\n    WeightedIntervalSchedule res{dp[n], {}};\n    for (auto i = n; i;\
     \ i = prev[i])\n        if (dp[i] != dp[i - 1]) res.indices.push_back(order[i\
     \ - 1]);\n    std::reverse(res.indices.begin(), res.indices.end());\n    return\
@@ -259,7 +263,7 @@ data:
   isVerificationFile: false
   path: tests/daily_greedy_optimization.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_greedy_optimization.cpp

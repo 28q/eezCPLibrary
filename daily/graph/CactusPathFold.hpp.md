@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BlockCutForest.hpp
     title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
       \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -21,16 +21,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/CactusPathFold.hpp\"\n// Sum of ordered path\
-    \ products in a static cactus multigraph.\n\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n#line 11\
-    \ \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool reversed;\
-    \ };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n    void\
-    \ check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CactusPathFold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusPathFold.hpp
+  bundledCode: "#line 2 \"daily/graph/CactusPathFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CactusPathFold.hpp.html\n\
+    // Sum of ordered path products in a static cactus multigraph.\n\n#include <cstddef>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment\
+    \ { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
     \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
@@ -91,21 +93,22 @@ data:
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
     \      }\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/BlockCutForest.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #line 10 \"daily/graph/BlockCutForest.hpp\"\n\nnamespace eez::daily {\n\nclass\
-    \ BlockCutForest {\n    std::vector<std::vector<int>> blocks_, cuts_;\n    std::vector<std::size_t>\
-    \ edge_block_;\n    std::vector<int> tin_, tout_, component_;\n    int components_\
-    \ = 0;\n\n    void check(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
-    \ >= tin_.size())\n            throw std::out_of_range(\"block-cut forest vertex\
-    \ outside graph\");\n    }\n\n    int part(int v, int x) const {\n        const\
-    \ auto& children = cuts_[x];\n        auto it = std::upper_bound(children.begin(),\
-    \ children.end(), tin_[v],\n                                   [&](int time, int\
-    \ child) { return time < tin_[child]; });\n        if (it != children.begin()\
-    \ && tin_[v] < tout_[*--it]) return *it;\n        return -1;\n    }\n\n    int\
-    \ local_parts(int x) const {\n        return static_cast<int>(cuts_[x].size())\
-    \ + (component_[x] != x);\n    }\n\npublic:\n    BlockCutForest(int n, std::span<const\
-    \ std::pair<int, int>> edges) {\n        if (n < 0) throw std::invalid_argument(\"\
-    negative block-cut forest size\");\n        if (edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n\
+    #include <algorithm>\n#line 10 \"daily/graph/BlockCutForest.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_,\
+    \ cuts_;\n    std::vector<std::size_t> edge_block_;\n    std::vector<int> tin_,\
+    \ tout_, component_;\n    int components_ = 0;\n\n    void check(int v) const\
+    \ {\n        if (v < 0 || static_cast<std::size_t>(v) >= tin_.size())\n      \
+    \      throw std::out_of_range(\"block-cut forest vertex outside graph\");\n \
+    \   }\n\n    int part(int v, int x) const {\n        const auto& children = cuts_[x];\n\
+    \        auto it = std::upper_bound(children.begin(), children.end(), tin_[v],\n\
+    \                                   [&](int time, int child) { return time < tin_[child];\
+    \ });\n        if (it != children.begin() && tin_[v] < tout_[*--it]) return *it;\n\
+    \        return -1;\n    }\n\n    int local_parts(int x) const {\n        return\
+    \ static_cast<int>(cuts_[x].size()) + (component_[x] != x);\n    }\n\npublic:\n\
+    \    BlockCutForest(int n, std::span<const std::pair<int, int>> edges) {\n   \
+    \     if (n < 0) throw std::invalid_argument(\"negative block-cut forest size\"\
+    );\n        if (edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"too many block-cut forest edges\");\n \
     \       tin_.assign(n, -1);\n        tout_.resize(n);\n        component_.resize(n);\n\
     \        cuts_.resize(n);\n        edge_block_.resize(edges.size());\n\n     \
@@ -158,7 +161,7 @@ data:
     \ std::size_t>> incidence_edges() const {\n        std::vector<std::pair<std::size_t,\
     \ std::size_t>> out;\n        for (std::size_t i = 0; i < blocks_.size(); ++i)\n\
     \            for (int v : blocks_[i]) out.emplace_back(v, tin_.size() + i);\n\
-    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 13 \"daily/graph/CactusPathFold.hpp\"\
+    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 14 \"daily/graph/CactusPathFold.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T, class Add, class Multiply>\nclass\
     \ CactusPathFold {\npublic:\n    struct Edge { int u, v; T uv, vu; };\n\n    CactusPathFold(int\
     \ n, std::span<const Edge> edges, T one, Add add, Multiply multiply)\n       \
@@ -271,9 +274,11 @@ data:
     \ start, y);\n        const auto after = range(cycle_fold_, x, end);\n       \
     \ return add_(middle.r, mul_(after.f, before.f));\n    }\n};\n\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// Sum of ordered path products in a static cactus multigraph.\n\
-    \n#include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n#include \"../tree/HeavyLightDecomposition.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusPathFold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CactusPathFold.hpp.html\n//\
+    \ Sum of ordered path products in a static cactus multigraph.\n\n#include <cstddef>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n#include \"../tree/HeavyLightDecomposition.hpp\"\
     \n#include \"BlockCutForest.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T, class Add, class Multiply>\nclass CactusPathFold {\npublic:\n    struct Edge\
     \ { int u, v; T uv, vu; };\n\n    CactusPathFold(int n, std::span<const Edge>\
@@ -394,7 +399,7 @@ data:
   requiredBy:
   - verify/custom/cactus_path_fold.cpp
   - tests/cactus_path_fold.cpp
-  timestamp: '2026-12-16 03:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CactusPathFold.hpp
@@ -417,7 +422,7 @@ title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
 - `fold(u,v)`：単純路の積和。同じ頂点では空路1本の `one`、
   非連結なら `nullopt`。範囲外の頂点は例外です。
 
-頂点数 $N$、辺数 $M$ とすると、前処理・領域は $O(1+N+M)$、照会は $O(1+\log^2(N+M+1))$。コピー・演算を定数時間とする。同じ頂点の照会と別成分の照会は定数時間。
+頂点数 $N$、辺数 $M$ とすると、前処理・領域は $O(N+M)$、照会は $O(\log^2(N+M+1))$。コピー・演算を定数時間とする。同じ頂点の照会と別成分の照会は定数時間。
 各閉路を根側の頂点から出る星に置き換え、通常は重軽分解で星の値を畳み込みます。
 折り返すところで同じ閉路を通る左右の星辺は、閉路上の直接の2経路で置き換えます。
 これにより、同じ閉路を通り直す組を数えずに済みます。

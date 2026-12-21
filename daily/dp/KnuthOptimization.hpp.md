@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/KnuthOptimization.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T> struct KnuthResult {\n    std::vector<std::vector<T>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/KnuthOptimization.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/KnuthOptimization.hpp
+  bundledCode: "#line 2 \"daily/dp/KnuthOptimization.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/KnuthOptimization.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\ntemplate<class T> struct KnuthResult {\n    std::vector<std::vector<T>>\
     \ dp;\n    std::vector<std::vector<int>> split;\n};\n\n// dp[l][r] = cost(l,r)\
     \ + min_{l<k<r}(dp[l][k]+dp[k][r]); intervals [l,r).\n// Optimal split (leftmost\
     \ tie) must satisfy the Knuth monotonicity property.\ntemplate<class T, class\
@@ -33,33 +35,35 @@ data:
     \          best = v;\n                    opt[l][r] = k;\n                }\n\
     \            }\n            dp[l][r] = best + cost(static_cast<int>(l), static_cast<int>(r));\n\
     \        }\n    return result;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T> struct KnuthResult\
-    \ {\n    std::vector<std::vector<T>> dp;\n    std::vector<std::vector<int>> split;\n\
-    };\n\n// dp[l][r] = cost(l,r) + min_{l<k<r}(dp[l][k]+dp[k][r]); intervals [l,r).\n\
-    // Optimal split (leftmost tie) must satisfy the Knuth monotonicity property.\n\
-    template<class T, class Cost>\nKnuthResult<T> knuth_optimization(int n, Cost cost)\
-    \ {\n    if (n < 0) throw std::invalid_argument(\"knuth size\");\n    const auto\
-    \ d = static_cast<std::size_t>(n) + 1;\n    KnuthResult<T> result{std::vector(d,\
-    \ std::vector<T>(d)),\n                           std::vector(d, std::vector<int>(d,\
-    \ -1))};\n    auto& [dp, opt] = result;\n    for (std::size_t l = 0; l + 1 < d;\
-    \ ++l) opt[l][l + 1] = static_cast<int>(l + 1);\n    for (std::size_t len = 2;\
-    \ len < d; ++len)\n        for (std::size_t l = 0; l + len < d; ++l) {\n     \
-    \       const std::size_t r = l + len;\n            int lo = std::max(static_cast<int>(l)\
-    \ + 1, opt[l][r - 1]);\n            const int hi = std::min(static_cast<int>(r)\
-    \ - 1, opt[l + 1][r]);\n            if (lo > hi) throw std::invalid_argument(\"\
-    empty Knuth split range\");\n            opt[l][r] = lo;\n            T best =\
-    \ dp[l][lo] + dp[lo][r];\n            for (int k = lo + 1; k <= hi; ++k) {\n \
-    \               T v = dp[l][k] + dp[k][r];\n                if (v < best) {\n\
-    \                    best = v;\n                    opt[l][r] = k;\n         \
-    \       }\n            }\n            dp[l][r] = best + cost(static_cast<int>(l),\
-    \ static_cast<int>(r));\n        }\n    return result;\n}\n} // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/KnuthOptimization.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/KnuthOptimization.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ntemplate<class T> struct KnuthResult {\n    std::vector<std::vector<T>>\
+    \ dp;\n    std::vector<std::vector<int>> split;\n};\n\n// dp[l][r] = cost(l,r)\
+    \ + min_{l<k<r}(dp[l][k]+dp[k][r]); intervals [l,r).\n// Optimal split (leftmost\
+    \ tie) must satisfy the Knuth monotonicity property.\ntemplate<class T, class\
+    \ Cost>\nKnuthResult<T> knuth_optimization(int n, Cost cost) {\n    if (n < 0)\
+    \ throw std::invalid_argument(\"knuth size\");\n    const auto d = static_cast<std::size_t>(n)\
+    \ + 1;\n    KnuthResult<T> result{std::vector(d, std::vector<T>(d)),\n       \
+    \                    std::vector(d, std::vector<int>(d, -1))};\n    auto& [dp,\
+    \ opt] = result;\n    for (std::size_t l = 0; l + 1 < d; ++l) opt[l][l + 1] =\
+    \ static_cast<int>(l + 1);\n    for (std::size_t len = 2; len < d; ++len)\n  \
+    \      for (std::size_t l = 0; l + len < d; ++l) {\n            const std::size_t\
+    \ r = l + len;\n            int lo = std::max(static_cast<int>(l) + 1, opt[l][r\
+    \ - 1]);\n            const int hi = std::min(static_cast<int>(r) - 1, opt[l +\
+    \ 1][r]);\n            if (lo > hi) throw std::invalid_argument(\"empty Knuth\
+    \ split range\");\n            opt[l][r] = lo;\n            T best = dp[l][lo]\
+    \ + dp[lo][r];\n            for (int k = lo + 1; k <= hi; ++k) {\n           \
+    \     T v = dp[l][k] + dp[k][r];\n                if (v < best) {\n          \
+    \          best = v;\n                    opt[l][r] = k;\n                }\n\
+    \            }\n            dp[l][r] = best + cost(static_cast<int>(l), static_cast<int>(r));\n\
+    \        }\n    return result;\n}\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/dp/KnuthOptimization.hpp
   requiredBy:
   - tests/daily_dp_optimization.cpp
-  timestamp: '2026-12-19 00:34:00+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/KnuthOptimization.hpp

@@ -12,8 +12,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/CappedDistinctSubsequenceLengths.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+  bundledCode: "#line 2 \"daily/string/CappedDistinctSubsequenceLengths.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/string/CappedDistinctSubsequenceLengths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <map>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class Token, class Compare\
     \ = std::less<>>\nclass CappedDistinctSubsequenceLengths {\npublic:\n    explicit\
@@ -133,7 +134,7 @@ data:
   isVerificationFile: false
   path: tests/daily_capped_distinct_subsequence_lengths.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_capped_distinct_subsequence_lengths.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
@@ -17,10 +17,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/CausalMongeDP.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n#line\
-    \ 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/CausalMongeDP.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/CausalMongeDP.hpp
+  bundledCode: "#line 2 \"daily/dp/CausalMongeDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/CausalMongeDP.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n#line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #line 5 \"daily/algorithm/Smawk.hpp\"\n#include <numeric>\n#line 8 \"daily/algorithm/Smawk.hpp\"\
     \n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent) is strict;\
     \ equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a) must imply\
@@ -44,7 +46,7 @@ data:
     \            Size best = l;\n            for (Size j = l + 1; j <= r; ++j) if\
     \ (better(rr[i], keep[j], keep[best])) best = j;\n            ans[rr[i]] = keep[best];\n\
     \            l = r;\n        }\n    };\n    solve(solve, row_ids, col_ids);\n\
-    \    return ans;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/dp/CausalMongeDP.hpp\"\
+    \    return ans;\n}\n\n} // namespace eez::daily\n#line 9 \"daily/dp/CausalMongeDP.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct CausalMongeResult {\n\
     \    std::vector<T> values;\n    std::vector<std::size_t> predecessor;\n};\n\n\
     // The caller supplies exact arithmetic and a fixed Monge transition matrix.\n\
@@ -75,15 +77,17 @@ data:
     \  r=j-1;c=j+1;memo_end=p+1;restart=true;break;\n            }\n        }\n  \
     \      if(!restart){c=p+1;r=std::max(r,best.back().from);}\n    }\n    return\
     \ out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n#include \"../algorithm/Smawk.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nstruct CausalMongeResult {\n    std::vector<T>\
-    \ values;\n    std::vector<std::size_t> predecessor;\n};\n\n// The caller supplies\
-    \ exact arithmetic and a fixed Monge transition matrix.\ntemplate<class T,class\
-    \ Cost,class RowWeight>\nCausalMongeResult<T> causal_monge_dp(std::size_t n,T\
-    \ initial,Cost cost,RowWeight row_weight){\n    using S=std::size_t;\n    struct\
-    \ Choice {T value;S from;};\n    CausalMongeResult<T> out;\n    if(!n)return out;\n\
-    \    std::vector<T> weight;\n    out.values.reserve(n);out.predecessor.reserve(n);weight.reserve(n);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/CausalMongeDP.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/CausalMongeDP.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n#include \"../algorithm/Smawk.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct CausalMongeResult {\n    std::vector<T> values;\n\
+    \    std::vector<std::size_t> predecessor;\n};\n\n// The caller supplies exact\
+    \ arithmetic and a fixed Monge transition matrix.\ntemplate<class T,class Cost,class\
+    \ RowWeight>\nCausalMongeResult<T> causal_monge_dp(std::size_t n,T initial,Cost\
+    \ cost,RowWeight row_weight){\n    using S=std::size_t;\n    struct Choice {T\
+    \ value;S from;};\n    CausalMongeResult<T> out;\n    if(!n)return out;\n    std::vector<T>\
+    \ weight;\n    out.values.reserve(n);out.predecessor.reserve(n);weight.reserve(n);\n\
     \    const auto emit=[&](Choice value){\n        const S j=out.values.size();\n\
     \        out.values.push_back(std::move(value.value));\n        out.predecessor.push_back(value.from);\n\
     \        weight.push_back(row_weight(j,std::as_const(out.values.back())));\n \
@@ -114,7 +118,7 @@ data:
   requiredBy:
   - verify/custom/causal_monge_dp.cpp
   - tests/causal_monge_dp.cpp
-  timestamp: '2026-12-16 23:25:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/CausalMongeDP.hpp

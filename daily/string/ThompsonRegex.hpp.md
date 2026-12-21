@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/ThompsonRegex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass ThompsonRegex {\n    using\
-    \ Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/ThompsonRegex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/ThompsonRegex.hpp
+  bundledCode: "#line 2 \"daily/string/ThompsonRegex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ThompsonRegex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass ThompsonRegex\
+    \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
     \    enum class Kind { epsilon,byte,any,accept };\n    struct State { Kind kind;\
     \ Z x,y; unsigned char byte; };\n    struct Frag { Z first,last; };\n    std::vector<State>\
     \ states_;\n    Z start_=0,accept_=0;\n\n    Z state(Kind kind=Kind::epsilon,Z\
@@ -77,23 +79,24 @@ data:
     \ scan(text,true,[](Z){return true;});\n    }\n    std::vector<Z> prefix_lengths(std::string_view\
     \ text) const {\n        std::vector<Z> out;\n        scan(text,false,[&](Z end){out.push_back(end);return\
     \ false;});\n        return out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <stdexcept>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass ThompsonRegex {\n    using Z=std::size_t;\n    static constexpr Z\
-    \ none=std::numeric_limits<Z>::max();\n    enum class Kind { epsilon,byte,any,accept\
-    \ };\n    struct State { Kind kind; Z x,y; unsigned char byte; };\n    struct\
-    \ Frag { Z first,last; };\n    std::vector<State> states_;\n    Z start_=0,accept_=0;\n\
-    \n    Z state(Kind kind=Kind::epsilon,Z x=none,Z y=none,unsigned char c=0) {\n\
-    \        states_.push_back({kind,x,y,c});\n        return states_.size()-1;\n\
-    \    }\n    template<class Visit>\n    bool scan(std::string_view text,bool restart,Visit\
-    \ visit) const {\n        std::vector<unsigned char> seen(states_.size());\n \
-    \       std::vector<Z> active,next,work;\n        auto add=[&](std::vector<Z>&\
-    \ dst,Z v) {\n            if (seen[v]) return;\n            seen[v]=1;\n     \
-    \       work.push_back(v);\n            while (!work.empty()) {\n            \
-    \    const auto i=work.back();\n                work.pop_back();\n           \
-    \     const auto s=states_[i];\n                if (s.kind!=Kind::epsilon) {\n\
-    \                    dst.push_back(i);\n                    continue;\n      \
-    \          }\n                for (auto j:{s.x,s.y}) if (j!=none && !seen[j])\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/ThompsonRegex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/ThompsonRegex.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
+    \ <string_view>\n#include <vector>\n\nnamespace eez::daily {\n\nclass ThompsonRegex\
+    \ {\n    using Z=std::size_t;\n    static constexpr Z none=std::numeric_limits<Z>::max();\n\
+    \    enum class Kind { epsilon,byte,any,accept };\n    struct State { Kind kind;\
+    \ Z x,y; unsigned char byte; };\n    struct Frag { Z first,last; };\n    std::vector<State>\
+    \ states_;\n    Z start_=0,accept_=0;\n\n    Z state(Kind kind=Kind::epsilon,Z\
+    \ x=none,Z y=none,unsigned char c=0) {\n        states_.push_back({kind,x,y,c});\n\
+    \        return states_.size()-1;\n    }\n    template<class Visit>\n    bool\
+    \ scan(std::string_view text,bool restart,Visit visit) const {\n        std::vector<unsigned\
+    \ char> seen(states_.size());\n        std::vector<Z> active,next,work;\n    \
+    \    auto add=[&](std::vector<Z>& dst,Z v) {\n            if (seen[v]) return;\n\
+    \            seen[v]=1;\n            work.push_back(v);\n            while (!work.empty())\
+    \ {\n                const auto i=work.back();\n                work.pop_back();\n\
+    \                const auto s=states_[i];\n                if (s.kind!=Kind::epsilon)\
+    \ {\n                    dst.push_back(i);\n                    continue;\n  \
+    \              }\n                for (auto j:{s.x,s.y}) if (j!=none && !seen[j])\
     \ {\n                    seen[j]=1;\n                    work.push_back(j);\n\
     \                }\n            }\n        };\n        add(active,start_);\n \
     \       if (seen[accept_] && visit(Z{0})) return true;\n        for (Z i=0;i<text.size();++i)\
@@ -148,7 +151,7 @@ data:
   path: daily/string/ThompsonRegex.hpp
   requiredBy:
   - tests/daily_thompson_regex.cpp
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/ThompsonRegex.hpp
@@ -180,6 +183,6 @@ int main() {
 
 ## 計算量
 
-パターン長 $P$ に対し、構築時間・領域は $O(P+1)$（空式も少数の状態を作る）。本文長 $N$ の照会は時間 $O((N+1)(P+1))$、出力を除く追加領域 $O(P)$。
+パターン長 $P$ に対し、構築時間・領域は $O(P)$（空式は定数時間・領域）。本文長 $N$ の照会は時間 $O((N+1)(P+1))$、出力を除く追加領域 $O(P)$。
 
 Thompson 構成で空遷移付き非決定性有限オートマトンに変換する。各入力位置で到達可能な状態をまとめて更新し、選択肢をバックトラックで個別に探索しない。

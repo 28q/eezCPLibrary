@@ -10,34 +10,37 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/RequiredEdgeWalk.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RequiredWalkEdge\
-    \ {\n    int from, to;\n    long long cost;\n    bool reversible = false; // Reverse\
-    \ traversal has the same cost.\n};\nstruct RequiredWalkStep { std::size_t index;\
-    \ bool reversed; };\nstruct RequiredEdgeWalk { long long cost; std::vector<RequiredWalkStep>\
-    \ service; };\n\n// distance(u,v) returns an optional nonnegative shortest-walk\
-    \ cost (or nullopt).\n// Each request must be serviced by a distinct traversal,\
-    \ even for repeated requests.\ntemplate<class Distance>\nstd::optional<RequiredEdgeWalk>\
-    \ minimum_required_edge_walk(\n    int source, int target, std::span<const RequiredWalkEdge>\
-    \ required, Distance distance) {\n    using U = unsigned long long;\n    constexpr\
-    \ U large = static_cast<U>(std::numeric_limits<long long>::max()) + 1;\n    constexpr\
-    \ U none = std::numeric_limits<U>::max();\n    auto add = [](U a, U b) -> U {\n\
-    \        if (a == none || b == none) return none;\n        return b >= large -\
-    \ a ? large : a + b;\n    };\n    auto link = [&](int u,int v) -> U {\n      \
-    \  const std::optional<long long> w = distance(u,v);\n        if (!w) return none;\n\
-    \        if (*w < 0) throw std::invalid_argument(\"negative connecting distance\"\
-    );\n        return static_cast<U>(*w);\n    };\n    if (required.size() > 16)\
-    \ throw std::length_error(\"at most 16 required edge requests\");\n    if (required.empty())\
-    \ {\n        const auto d = link(source,target);\n        return d == none ? std::nullopt\
-    \ : std::optional{RequiredEdgeWalk{static_cast<long long>(d),{}}};\n    }\n  \
-    \  struct Option { int from, to; U cost; unsigned bit; bool reversed; };\n   \
-    \ std::vector<Option> options;\n    for (std::size_t i = 0; i < required.size();\
-    \ ++i) {\n        auto [u,v,w,rev] = required[i];\n        if (w < 0) throw std::invalid_argument(\"\
-    negative required edge cost\");\n        options.push_back({u,v,static_cast<U>(w),1u<<i,false});\n\
-    \        if (rev && u != v) options.push_back({v,u,static_cast<U>(w),1u<<i,true});\n\
-    \    }\n    const std::size_t q = options.size();\n    std::vector<U> links(q*q,none),\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/RequiredEdgeWalk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/RequiredEdgeWalk.hpp
+  bundledCode: "#line 2 \"daily/graph/RequiredEdgeWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/RequiredEdgeWalk.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct RequiredWalkEdge {\n    int from, to;\n    long long cost;\n   \
+    \ bool reversible = false; // Reverse traversal has the same cost.\n};\nstruct\
+    \ RequiredWalkStep { std::size_t index; bool reversed; };\nstruct RequiredEdgeWalk\
+    \ { long long cost; std::vector<RequiredWalkStep> service; };\n\n// distance(u,v)\
+    \ returns an optional nonnegative shortest-walk cost (or nullopt).\n// Each request\
+    \ must be serviced by a distinct traversal, even for repeated requests.\ntemplate<class\
+    \ Distance>\nstd::optional<RequiredEdgeWalk> minimum_required_edge_walk(\n   \
+    \ int source, int target, std::span<const RequiredWalkEdge> required, Distance\
+    \ distance) {\n    using U = unsigned long long;\n    constexpr U large = static_cast<U>(std::numeric_limits<long\
+    \ long>::max()) + 1;\n    constexpr U none = std::numeric_limits<U>::max();\n\
+    \    auto add = [](U a, U b) -> U {\n        if (a == none || b == none) return\
+    \ none;\n        return b >= large - a ? large : a + b;\n    };\n    auto link\
+    \ = [&](int u,int v) -> U {\n        const std::optional<long long> w = distance(u,v);\n\
+    \        if (!w) return none;\n        if (*w < 0) throw std::invalid_argument(\"\
+    negative connecting distance\");\n        return static_cast<U>(*w);\n    };\n\
+    \    if (required.size() > 16) throw std::length_error(\"at most 16 required edge\
+    \ requests\");\n    if (required.empty()) {\n        const auto d = link(source,target);\n\
+    \        return d == none ? std::nullopt : std::optional{RequiredEdgeWalk{static_cast<long\
+    \ long>(d),{}}};\n    }\n    struct Option { int from, to; U cost; unsigned bit;\
+    \ bool reversed; };\n    std::vector<Option> options;\n    for (std::size_t i\
+    \ = 0; i < required.size(); ++i) {\n        auto [u,v,w,rev] = required[i];\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative required edge cost\"\
+    );\n        options.push_back({u,v,static_cast<U>(w),1u<<i,false});\n        if\
+    \ (rev && u != v) options.push_back({v,u,static_cast<U>(w),1u<<i,true});\n   \
+    \ }\n    const std::size_t q = options.size();\n    std::vector<U> links(q*q,none),\
     \ tail(q);\n    const unsigned full = (1u<<required.size())-1;\n    std::vector<U>\
     \ dp((full+1)*q,none);\n    std::vector<int> prev(dp.size(),-1);\n    for (std::size_t\
     \ i = 0; i < q; ++i) {\n        const auto a = options[i];\n        dp[a.bit*q+i]\
@@ -61,33 +64,35 @@ data:
     \ = prev[mask*q+end];\n        mask ^= opt.bit;\n        end = p;\n    }\n   \
     \ std::reverse(result.service.begin(),result.service.end());\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct RequiredWalkEdge {\n    int from, to;\n   \
-    \ long long cost;\n    bool reversible = false; // Reverse traversal has the same\
-    \ cost.\n};\nstruct RequiredWalkStep { std::size_t index; bool reversed; };\n\
-    struct RequiredEdgeWalk { long long cost; std::vector<RequiredWalkStep> service;\
-    \ };\n\n// distance(u,v) returns an optional nonnegative shortest-walk cost (or\
-    \ nullopt).\n// Each request must be serviced by a distinct traversal, even for\
-    \ repeated requests.\ntemplate<class Distance>\nstd::optional<RequiredEdgeWalk>\
-    \ minimum_required_edge_walk(\n    int source, int target, std::span<const RequiredWalkEdge>\
-    \ required, Distance distance) {\n    using U = unsigned long long;\n    constexpr\
-    \ U large = static_cast<U>(std::numeric_limits<long long>::max()) + 1;\n    constexpr\
-    \ U none = std::numeric_limits<U>::max();\n    auto add = [](U a, U b) -> U {\n\
-    \        if (a == none || b == none) return none;\n        return b >= large -\
-    \ a ? large : a + b;\n    };\n    auto link = [&](int u,int v) -> U {\n      \
-    \  const std::optional<long long> w = distance(u,v);\n        if (!w) return none;\n\
-    \        if (*w < 0) throw std::invalid_argument(\"negative connecting distance\"\
-    );\n        return static_cast<U>(*w);\n    };\n    if (required.size() > 16)\
-    \ throw std::length_error(\"at most 16 required edge requests\");\n    if (required.empty())\
-    \ {\n        const auto d = link(source,target);\n        return d == none ? std::nullopt\
-    \ : std::optional{RequiredEdgeWalk{static_cast<long long>(d),{}}};\n    }\n  \
-    \  struct Option { int from, to; U cost; unsigned bit; bool reversed; };\n   \
-    \ std::vector<Option> options;\n    for (std::size_t i = 0; i < required.size();\
-    \ ++i) {\n        auto [u,v,w,rev] = required[i];\n        if (w < 0) throw std::invalid_argument(\"\
-    negative required edge cost\");\n        options.push_back({u,v,static_cast<U>(w),1u<<i,false});\n\
-    \        if (rev && u != v) options.push_back({v,u,static_cast<U>(w),1u<<i,true});\n\
-    \    }\n    const std::size_t q = options.size();\n    std::vector<U> links(q*q,none),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/RequiredEdgeWalk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/RequiredEdgeWalk.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct RequiredWalkEdge {\n    int from, to;\n    long long cost;\n   \
+    \ bool reversible = false; // Reverse traversal has the same cost.\n};\nstruct\
+    \ RequiredWalkStep { std::size_t index; bool reversed; };\nstruct RequiredEdgeWalk\
+    \ { long long cost; std::vector<RequiredWalkStep> service; };\n\n// distance(u,v)\
+    \ returns an optional nonnegative shortest-walk cost (or nullopt).\n// Each request\
+    \ must be serviced by a distinct traversal, even for repeated requests.\ntemplate<class\
+    \ Distance>\nstd::optional<RequiredEdgeWalk> minimum_required_edge_walk(\n   \
+    \ int source, int target, std::span<const RequiredWalkEdge> required, Distance\
+    \ distance) {\n    using U = unsigned long long;\n    constexpr U large = static_cast<U>(std::numeric_limits<long\
+    \ long>::max()) + 1;\n    constexpr U none = std::numeric_limits<U>::max();\n\
+    \    auto add = [](U a, U b) -> U {\n        if (a == none || b == none) return\
+    \ none;\n        return b >= large - a ? large : a + b;\n    };\n    auto link\
+    \ = [&](int u,int v) -> U {\n        const std::optional<long long> w = distance(u,v);\n\
+    \        if (!w) return none;\n        if (*w < 0) throw std::invalid_argument(\"\
+    negative connecting distance\");\n        return static_cast<U>(*w);\n    };\n\
+    \    if (required.size() > 16) throw std::length_error(\"at most 16 required edge\
+    \ requests\");\n    if (required.empty()) {\n        const auto d = link(source,target);\n\
+    \        return d == none ? std::nullopt : std::optional{RequiredEdgeWalk{static_cast<long\
+    \ long>(d),{}}};\n    }\n    struct Option { int from, to; U cost; unsigned bit;\
+    \ bool reversed; };\n    std::vector<Option> options;\n    for (std::size_t i\
+    \ = 0; i < required.size(); ++i) {\n        auto [u,v,w,rev] = required[i];\n\
+    \        if (w < 0) throw std::invalid_argument(\"negative required edge cost\"\
+    );\n        options.push_back({u,v,static_cast<U>(w),1u<<i,false});\n        if\
+    \ (rev && u != v) options.push_back({v,u,static_cast<U>(w),1u<<i,true});\n   \
+    \ }\n    const std::size_t q = options.size();\n    std::vector<U> links(q*q,none),\
     \ tail(q);\n    const unsigned full = (1u<<required.size())-1;\n    std::vector<U>\
     \ dp((full+1)*q,none);\n    std::vector<int> prev(dp.size(),-1);\n    for (std::size_t\
     \ i = 0; i < q; ++i) {\n        const auto a = options[i];\n        dp[a.bit*q+i]\
@@ -116,7 +121,7 @@ data:
   path: daily/graph/RequiredEdgeWalk.hpp
   requiredBy:
   - tests/daily_required_edge_walk.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/RequiredEdgeWalk.hpp

@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ExactGraphColoring.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u53B3\u5BC6\u306A\u6700\u5C0F\u5F69\
       \u8272"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/chromatic_number
@@ -17,20 +17,20 @@ data:
     - https://judge.yosupo.jp/problem/chromatic_number
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/chromatic_number\"\n#line\
-    \ 2 \"daily/graph/ExactGraphColoring.hpp\"\n#include <algorithm>\n#include <bit>\n\
-    #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct ExactColoring {\n    int\
-    \ color_count;\n    std::vector<int> color;  // Colors numbered from zero.\n};\n\
-    \n// DSATUR branch and bound on n <= 63. Exponential worst case.\ninline ExactColoring\
-    \ exact_graph_coloring(int n,std::span<const std::pair<int,int>> edges) {\n  \
-    \  using Mask=std::uint64_t;\n    if (n<0 || n>63) throw std::invalid_argument(\"\
-    graph coloring requires 0 <= n <= 63\");\n    std::vector<Mask> adj(n);\n    auto\
-    \ bit=[](int u) { return Mask{1}<<u; };\n    for (auto [u,v]:edges) {\n      \
-    \  if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"graph coloring vertex\"\
-    );\n        if (u==v) throw std::invalid_argument(\"self-loop has no coloring\"\
-    );\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const Mask all=bit(n)-1;\n\
-    \    std::vector<Mask> adjacent_colors(n);\n    std::vector<int> now(n,-1);\n\
-    \    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
+    \ 2 \"daily/graph/ExactGraphColoring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactGraphColoring.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstdint>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct ExactColoring {\n    int color_count;\n    std::vector<int> color;  //\
+    \ Colors numbered from zero.\n};\n\n// DSATUR branch and bound on n <= 63. Exponential\
+    \ worst case.\ninline ExactColoring exact_graph_coloring(int n,std::span<const\
+    \ std::pair<int,int>> edges) {\n    using Mask=std::uint64_t;\n    if (n<0 ||\
+    \ n>63) throw std::invalid_argument(\"graph coloring requires 0 <= n <= 63\");\n\
+    \    std::vector<Mask> adj(n);\n    auto bit=[](int u) { return Mask{1}<<u; };\n\
+    \    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"\
+    graph coloring vertex\");\n        if (u==v) throw std::invalid_argument(\"self-loop\
+    \ has no coloring\");\n        adj[u]|=bit(v); adj[v]|=bit(u);\n    }\n    const\
+    \ Mask all=bit(n)-1;\n    std::vector<Mask> adjacent_colors(n);\n    std::vector<int>\
+    \ now(n,-1);\n    auto pick=[&](Mask left) {\n        int u=-1,best_sat=-1,best_degree=-1;\n\
     \        for (Mask todo=left;todo;todo&=todo-1) {\n            const int v=std::countr_zero(todo);\n\
     \            const int sat=std::popcount(adjacent_colors[v]),degree=std::popcount(adj[v]&left);\n\
     \            if (sat>best_sat || (sat==best_sat && degree>best_degree)) {\n  \
@@ -75,8 +75,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-chromatic-number-dsatur.test.cpp
 layout: document

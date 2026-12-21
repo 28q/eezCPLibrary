@@ -9,7 +9,7 @@ data:
     path: daily/graph/GraphGameRetrograde.hpp
     title: "\u6709\u5411\u30B2\u30FC\u30E0\u30B0\u30E9\u30D5\u306E\u52DD\u6557\u3068\
       \u624B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
@@ -20,11 +20,11 @@ data:
     path: daily/tree/AncestorClosedKnapsack.hpp
     title: "\u7956\u5148\u9078\u629E\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\
       \u30C3\u30AF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineTreePathMo.hpp
     title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
       \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -35,7 +35,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/DisjointDirectedPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DisjointDirectedPaths.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -90,9 +91,9 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 7 \"daily/graph/DisjointDirectedPaths.hpp\"\
-    \n#include <utility>\n#line 9 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/DisjointDirectedPaths.hpp\"\n#include <span>\n#line 8 \"daily/graph/DisjointDirectedPaths.hpp\"\
+    \n#include <utility>\n#line 10 \"daily/graph/DisjointDirectedPaths.hpp\"\n\nnamespace\
     \ eez::daily {\nenum class PathDisjointness { edge, internal_vertex };\nstruct\
     \ DisjointPath { std::vector<int> vertices; std::vector<std::size_t> edge_ids;\
     \ };\nstruct DisjointPathCertificate {\n    std::vector<DisjointPath> paths;\n\
@@ -130,13 +131,14 @@ data:
     \ path_edges.pop_back();\n                }\n            }\n        }\n      \
     \  result.paths.push_back({path,path_edges});\n        for (int v:path) position[v]=-1;\n\
     \        path.clear(); path_edges.clear();\n    }\n    return result;\n}\n}  //\
-    \ namespace eez::daily\n#line 8 \"daily/graph/GraphGameRetrograde.hpp\"\n\nnamespace\
-    \ eez::daily {\nenum class GraphGameOutcome { draw, win, lose };\nstruct GraphGameState\
-    \ {\n    GraphGameOutcome outcome=GraphGameOutcome::draw;\n    int plies=-1; \
-    \ // A winner minimizes termination time, a loser maximizes it.\n    int next=-1;\n\
-    };\n\ninline std::vector<GraphGameState> solve_graph_game(const std::vector<std::vector<int>>&\
-    \ graph) {\n    using Size=std::size_t;\n    if (graph.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"game graph size\");\n    const int n=static_cast<int>(graph.size());\n\
+    \ namespace eez::daily\n#line 2 \"daily/graph/GraphGameRetrograde.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/GraphGameRetrograde.hpp.html\n\
+    #line 9 \"daily/graph/GraphGameRetrograde.hpp\"\n\nnamespace eez::daily {\nenum\
+    \ class GraphGameOutcome { draw, win, lose };\nstruct GraphGameState {\n    GraphGameOutcome\
+    \ outcome=GraphGameOutcome::draw;\n    int plies=-1;  // A winner minimizes termination\
+    \ time, a loser maximizes it.\n    int next=-1;\n};\n\ninline std::vector<GraphGameState>\
+    \ solve_graph_game(const std::vector<std::vector<int>>& graph) {\n    using Size=std::size_t;\n\
+    \    if (graph.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n  \
+    \      throw std::length_error(\"game graph size\");\n    const int n=static_cast<int>(graph.size());\n\
     \    using Outcome=GraphGameOutcome;\n    std::vector<GraphGameState> ans(n);\n\
     \    std::vector<std::vector<int>> reverse(n);\n    std::vector<Size> remaining(n);\n\
     \    std::vector<int> queue;\n    for (int u=0;u<n;++u) {\n        remaining[u]=graph[u].size();\n\
@@ -151,12 +153,13 @@ data:
     \  queue.push_back(u);\n            }\n        }\n    }\n    for (int u=0;u<n;++u)\
     \ if (ans[u].outcome==Outcome::draw)\n        for (int v:graph[u]) if (ans[v].outcome==Outcome::draw)\
     \ { ans[u].next=v; break; }\n    return ans;\n}\n}  // namespace eez::daily\n\
-    #line 2 \"daily/graph/TournamentHamiltonian.hpp\"\n#include <array>\n#line 4 \"\
-    daily/graph/TournamentHamiltonian.hpp\"\n#include <optional>\n#line 7 \"daily/graph/TournamentHamiltonian.hpp\"\
-    \n\nnamespace eez::daily {\n\n// beats(a,b) represents one orientation for each\
-    \ distinct unordered pair.\ntemplate<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int\
-    \ n,Beats beats) {\n    if (n<0) throw std::invalid_argument(\"negative tournament\
-    \ size\");\n    std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v)\
+    #line 2 \"daily/graph/TournamentHamiltonian.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TournamentHamiltonian.hpp.html\n\
+    #include <array>\n#line 5 \"daily/graph/TournamentHamiltonian.hpp\"\n#include\
+    \ <optional>\n#line 8 \"daily/graph/TournamentHamiltonian.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// beats(a,b) represents one orientation for each distinct unordered pair.\n\
+    template<class Beats>\nstd::vector<int> tournament_hamiltonian_path(int n,Beats\
+    \ beats) {\n    if (n<0) throw std::invalid_argument(\"negative tournament size\"\
+    );\n    std::vector<int> path;\n    path.reserve(n);\n    for (int v=0;v<n;++v)\
     \ {\n        std::size_t lo=0,hi=path.size();\n        while (lo<hi) {\n     \
     \       const auto mid=lo+(hi-lo)/2;\n            if (beats(path[mid],v)) lo=mid+1;\
     \ else hi=mid;\n        }\n        path.insert(path.begin()+lo,v);\n    }\n  \
@@ -180,14 +183,15 @@ data:
     \ if (beats(x,y)) { a=x;b=y; break; }\n            if (a!=-1) break;\n       \
     \ }\n        if (a==-1) return std::nullopt;\n        const std::array pair{a,b};\n\
     \        cycle.insert(cycle.begin()+1,pair.begin(),pair.end());\n        enter(a);\
-    \ enter(b);\n    }\n    return cycle;\n}\n}  // namespace eez::daily\n#line 3\
-    \ \"daily/tree/AncestorClosedKnapsack.hpp\"\n#include <cstdint>\n#line 10 \"daily/tree/AncestorClosedKnapsack.hpp\"\
-    \n\nnamespace eez::daily {\nstruct PrerequisiteItem { int parent; std::size_t\
-    \ weight; std::int64_t value; };\nstruct PrerequisiteSelection {\n    std::size_t\
-    \ weight;\n    std::int64_t value;\n    std::vector<int> vertices;\n};\n\nclass\
-    \ AncestorClosedKnapsack {\n    using Size=std::size_t;\n    using Val=std::int64_t;\n\
-    \    Size width_;\n    std::vector<PrerequisiteItem> item_;\n    std::vector<int>\
-    \ order_;\n    std::vector<Size> after_;\n    std::vector<std::optional<Val>>\
+    \ enter(b);\n    }\n    return cycle;\n}\n}  // namespace eez::daily\n#line 2\
+    \ \"daily/tree/AncestorClosedKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/AncestorClosedKnapsack.hpp.html\n\
+    #line 4 \"daily/tree/AncestorClosedKnapsack.hpp\"\n#include <cstdint>\n#line 11\
+    \ \"daily/tree/AncestorClosedKnapsack.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ PrerequisiteItem { int parent; std::size_t weight; std::int64_t value; };\n\
+    struct PrerequisiteSelection {\n    std::size_t weight;\n    std::int64_t value;\n\
+    \    std::vector<int> vertices;\n};\n\nclass AncestorClosedKnapsack {\n    using\
+    \ Size=std::size_t;\n    using Val=std::int64_t;\n    Size width_;\n    std::vector<PrerequisiteItem>\
+    \ item_;\n    std::vector<int> order_;\n    std::vector<Size> after_;\n    std::vector<std::optional<Val>>\
     \ dp_;\n\n    static Val add(Val a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b)\
     \ ||\n            (b<0 && a<std::numeric_limits<Val>::min()-b))\n            throw\
     \ std::overflow_error(\"prerequisite value sum\");\n        return a+b;\n    }\n\
@@ -226,7 +230,8 @@ data:
     \ capacity) const {\n        check(capacity);\n        Size best=0;\n        for\
     \ (Size w=1;w<=capacity;++w)\n            if (at(0,w) && *at(0,w)>*at(0,best))\
     \ best=w;\n        return *exact(best);\n    }\n};\n}  // namespace eez::daily\n\
-    #line 2 \"daily/tree/TreePathLift.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/tree/OfflineTreePathMo.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathMo.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
     #line 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\
     \n\nnamespace eez::daily {\n\n// Binary lifting with an independently labelled\
     \ value in each edge direction.\ntemplate<class T,class Op>\nclass TreePathLift\
@@ -283,7 +288,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/tree/OfflineTreePathMo.hpp\"\n#include <cmath>\n#line 9 \"daily/tree/OfflineTreePathMo.hpp\"\
+    #line 5 \"daily/tree/OfflineTreePathMo.hpp\"\n#include <cmath>\n#line 10 \"daily/tree/OfflineTreePathMo.hpp\"\
     \n\nnamespace eez::daily {\n\n// answer(id,connected) sees exactly the vertex\
     \ set of the path, or the empty set.\n// add(v) and remove(v) act on an initially\
     \ empty set; the final set is empty.\ntemplate<class Add,class Remove,class Answer>\n\
@@ -530,7 +535,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_games_and_forests.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_games_and_forests.cpp

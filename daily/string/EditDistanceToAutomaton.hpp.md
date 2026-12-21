@@ -11,18 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/EditDistanceToAutomaton.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <deque>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass EditDistanceToAutomaton\
-    \ {\npublic:\n    enum class Operation { keep, replace, erase, insert };\n   \
-    \ struct Edit { Operation operation; unsigned char byte; };\n    struct Result\
-    \ { std::size_t cost; std::string accepted; std::vector<Edit> edits; };\nprivate:\n\
-    \    using I = std::size_t;\n    static constexpr auto none = std::numeric_limits<I>::max();\n\
-    \    struct Edge { I to; unsigned char byte; };\n    std::vector<std::vector<Edge>>\
-    \ edges_;\n    std::vector<bool> accept_;\n    I start_;\npublic:\n    EditDistanceToAutomaton(std::string_view\
+    - https://28q.github.io/eezCPLibrary/daily/string/EditDistanceToAutomaton.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/EditDistanceToAutomaton.hpp
+  bundledCode: "#line 2 \"daily/string/EditDistanceToAutomaton.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/EditDistanceToAutomaton.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass EditDistanceToAutomaton {\npublic:\n    enum\
+    \ class Operation { keep, replace, erase, insert };\n    struct Edit { Operation\
+    \ operation; unsigned char byte; };\n    struct Result { std::size_t cost; std::string\
+    \ accepted; std::vector<Edit> edits; };\nprivate:\n    using I = std::size_t;\n\
+    \    static constexpr auto none = std::numeric_limits<I>::max();\n    struct Edge\
+    \ { I to; unsigned char byte; };\n    std::vector<std::vector<Edge>> edges_;\n\
+    \    std::vector<bool> accept_;\n    I start_;\npublic:\n    EditDistanceToAutomaton(std::string_view\
     \ alphabet, const std::vector<std::vector<int>>& transition,\n               \
     \             I start, std::span<const I> accepting)\n        : edges_(transition.size()),\
     \ accept_(transition.size()), start_(start) {\n        const I n = transition.size();\n\
@@ -68,17 +69,18 @@ data:
     \ c;\n                    relax((i + 1) * states + to, !match, {match ? Operation::keep\
     \ : Operation::replace, c});\n                }\n            }\n        }\n  \
     \      return std::nullopt;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <deque>\n#include\
-    \ <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nclass EditDistanceToAutomaton {\npublic:\n    enum class\
-    \ Operation { keep, replace, erase, insert };\n    struct Edit { Operation operation;\
-    \ unsigned char byte; };\n    struct Result { std::size_t cost; std::string accepted;\
-    \ std::vector<Edit> edits; };\nprivate:\n    using I = std::size_t;\n    static\
-    \ constexpr auto none = std::numeric_limits<I>::max();\n    struct Edge { I to;\
-    \ unsigned char byte; };\n    std::vector<std::vector<Edge>> edges_;\n    std::vector<bool>\
-    \ accept_;\n    I start_;\npublic:\n    EditDistanceToAutomaton(std::string_view\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/EditDistanceToAutomaton.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/EditDistanceToAutomaton.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <deque>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass EditDistanceToAutomaton {\npublic:\n    enum\
+    \ class Operation { keep, replace, erase, insert };\n    struct Edit { Operation\
+    \ operation; unsigned char byte; };\n    struct Result { std::size_t cost; std::string\
+    \ accepted; std::vector<Edit> edits; };\nprivate:\n    using I = std::size_t;\n\
+    \    static constexpr auto none = std::numeric_limits<I>::max();\n    struct Edge\
+    \ { I to; unsigned char byte; };\n    std::vector<std::vector<Edge>> edges_;\n\
+    \    std::vector<bool> accept_;\n    I start_;\npublic:\n    EditDistanceToAutomaton(std::string_view\
     \ alphabet, const std::vector<std::vector<int>>& transition,\n               \
     \             I start, std::span<const I> accepting)\n        : edges_(transition.size()),\
     \ accept_(transition.size()), start_(start) {\n        const I n = transition.size();\n\
@@ -129,7 +131,7 @@ data:
   path: daily/string/EditDistanceToAutomaton.hpp
   requiredBy:
   - tests/daily_edit_distance_to_automaton.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/EditDistanceToAutomaton.hpp

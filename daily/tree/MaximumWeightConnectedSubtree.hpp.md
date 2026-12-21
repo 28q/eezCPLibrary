@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/MaximumWeightConnectedSubtree.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct ConnectedSubtreeEdge { int u,v; long long score; };\n\
-    struct WeightedConnectedSubtree {\n    long long score;\n    std::vector<int>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/MaximumWeightConnectedSubtree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/MaximumWeightConnectedSubtree.hpp
+  bundledCode: "#line 2 \"daily/tree/MaximumWeightConnectedSubtree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/MaximumWeightConnectedSubtree.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct ConnectedSubtreeEdge { int u,v; long long score;\
+    \ };\nstruct WeightedConnectedSubtree {\n    long long score;\n    std::vector<int>\
     \ vertices;\n    std::vector<std::size_t> edge_ids;\n};\n\nclass MaximumWeightConnectedSubtree\
     \ {\n    using I = long long;\n    using U = unsigned long long;\n    using Id\
     \ = std::size_t;\n    using Link = std::pair<int,Id>;\n    std::vector<std::vector<Link>>\
@@ -74,21 +76,23 @@ data:
     \  return recover(w,edges[e].u,edges[e].v,e);\n    }\n    std::optional<WeightedConnectedSubtree>\
     \ recover_maximum() const {\n        if (best < 0) return std::nullopt;\n    \
     \    return recover_vertex(best);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct ConnectedSubtreeEdge { int\
-    \ u,v; long long score; };\nstruct WeightedConnectedSubtree {\n    long long score;\n\
-    \    std::vector<int> vertices;\n    std::vector<std::size_t> edge_ids;\n};\n\n\
-    class MaximumWeightConnectedSubtree {\n    using I = long long;\n    using U =\
-    \ unsigned long long;\n    using Id = std::size_t;\n    using Link = std::pair<int,Id>;\n\
-    \    std::vector<std::vector<Link>> positive;\n    std::vector<I> vertex_best,\
-    \ edge_best;\n    std::vector<ConnectedSubtreeEdge> edges;\n    int best = -1;\n\
-    \n    void check(int v) const {\n        if (v < 0 || static_cast<Id>(v) >= vertex_best.size())\n\
-    \            throw std::out_of_range(\"connected subtree vertex\");\n    }\n \
-    \   WeightedConnectedSubtree recover(I value,int u,int v = -1,Id required = 0)\
-    \ const {\n        std::vector<std::pair<int,int>> todo{ {u,v} };\n        WeightedConnectedSubtree\
-    \ ans{value,{},{}};\n        if (v >= 0) { todo.emplace_back(v,u); ans.edge_ids.push_back(required);\
-    \ }\n        while (!todo.empty()) {\n            const auto [x,p] = todo.back();\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/MaximumWeightConnectedSubtree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/MaximumWeightConnectedSubtree.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct ConnectedSubtreeEdge { int u,v; long long score;\
+    \ };\nstruct WeightedConnectedSubtree {\n    long long score;\n    std::vector<int>\
+    \ vertices;\n    std::vector<std::size_t> edge_ids;\n};\n\nclass MaximumWeightConnectedSubtree\
+    \ {\n    using I = long long;\n    using U = unsigned long long;\n    using Id\
+    \ = std::size_t;\n    using Link = std::pair<int,Id>;\n    std::vector<std::vector<Link>>\
+    \ positive;\n    std::vector<I> vertex_best, edge_best;\n    std::vector<ConnectedSubtreeEdge>\
+    \ edges;\n    int best = -1;\n\n    void check(int v) const {\n        if (v <\
+    \ 0 || static_cast<Id>(v) >= vertex_best.size())\n            throw std::out_of_range(\"\
+    connected subtree vertex\");\n    }\n    WeightedConnectedSubtree recover(I value,int\
+    \ u,int v = -1,Id required = 0) const {\n        std::vector<std::pair<int,int>>\
+    \ todo{ {u,v} };\n        WeightedConnectedSubtree ans{value,{},{}};\n       \
+    \ if (v >= 0) { todo.emplace_back(v,u); ans.edge_ids.push_back(required); }\n\
+    \        while (!todo.empty()) {\n            const auto [x,p] = todo.back();\
     \ todo.pop_back();\n            ans.vertices.push_back(x);\n            for (auto\
     \ [y,e] : positive[x]) if (y != p) {\n                todo.emplace_back(y,x);\n\
     \                ans.edge_ids.push_back(e);\n            }\n        }\n      \
@@ -141,7 +145,7 @@ data:
   path: daily/tree/MaximumWeightConnectedSubtree.hpp
   requiredBy:
   - tests/daily_maximum_weight_connected_subtree.cpp
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/MaximumWeightConnectedSubtree.hpp

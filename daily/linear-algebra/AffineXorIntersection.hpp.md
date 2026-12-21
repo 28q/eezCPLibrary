@@ -6,22 +6,22 @@ data:
     path: tests/affine_xor_intersection.cpp
     title: tests/affine_xor_intersection.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
     title: verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorIntersection.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
-    #include <type_traits>\n#include <variant>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class Word = std::uint64_t>\nclass AffineXorIntersection {\n \
-    \   static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word> && !std::is_same_v<Word,\
-    \ bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorIntersection.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorIntersection.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorIntersection.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <span>\n#include <type_traits>\n#include <variant>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Word = std::uint64_t>\n\
+    class AffineXorIntersection {\n    static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word>\
+    \ && !std::is_same_v<Word, bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
     \    static_assert(width == 8 || width == 16 || width == 32 || width == 64);\n\
     \n    struct Row { Word value = 0, left = 0; };\n    std::array<Row, width> pivots_{};\n\
     \    std::vector<Word> directions_;\n\n    static Word bit(int i) { return Word(Word(1)\
@@ -50,12 +50,13 @@ data:
     \        for (int h = r + 1; h < width; ++h)\n            if (std::popcount(Word(mask\
     \ & pivots_[h].value)) % 2) mask |= bit(h);\n        return Disjoint{mask};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <type_traits>\n#include <variant>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class Word = std::uint64_t>\nclass AffineXorIntersection\
-    \ {\n    static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word> &&\
-    \ !std::is_same_v<Word, bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorIntersection.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorIntersection.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <span>\n#include <type_traits>\n#include <variant>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Word = std::uint64_t>\n\
+    class AffineXorIntersection {\n    static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word>\
+    \ && !std::is_same_v<Word, bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
     \    static_assert(width == 8 || width == 16 || width == 32 || width == 64);\n\
     \n    struct Row { Word value = 0, left = 0; };\n    std::array<Row, width> pivots_{};\n\
     \    std::vector<Word> directions_;\n\n    static Word bit(int i) { return Word(Word(1)\
@@ -89,8 +90,8 @@ data:
   path: daily/linear-algebra/AffineXorIntersection.hpp
   requiredBy:
   - tests/affine_xor_intersection.cpp
-  timestamp: '2026-12-16 02:52:34+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-intersection-of-f2-vector-spaces.test.cpp
 documentation_of: daily/linear-algebra/AffineXorIntersection.hpp

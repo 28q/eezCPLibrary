@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/CombinationIndex.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ninline std::optional<std::uint64_t> bounded_binomial_count(\n\
-    \    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CombinationIndex.hpp
+  bundledCode: "#line 2 \"daily/algorithm/CombinationIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ninline std::optional<std::uint64_t>\
+    \ bounded_binomial_count(\n    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
     \ {\n    using U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
     \    k=std::min(k,n-k);\n    U v=1;\n    for(U i=1;i<=k;++i){\n        const U\
     \ top=n-k+i,g=std::gcd(top,i);\n        // After common factors are removed, validity\
@@ -38,9 +40,11 @@ data:
     \            else r=mid-1;\n        }\n        rank-=*bounded_binomial_count(l,i,rank);\n\
     \        ans[i-1]=l;\n        n=l;\n    }\n    return ans;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <numeric>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ninline std::optional<std::uint64_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CombinationIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ninline std::optional<std::uint64_t>\
     \ bounded_binomial_count(\n    std::uint64_t n,std::uint64_t k,std::uint64_t cap=std::numeric_limits<std::uint64_t>::max())\
     \ {\n    using U=std::uint64_t;\n    if(k>n)return U{0};\n    if(!cap)return std::nullopt;\n\
     \    k=std::min(k,n-k);\n    U v=1;\n    for(U i=1;i<=k;++i){\n        const U\
@@ -69,7 +73,7 @@ data:
   path: daily/algorithm/CombinationIndex.hpp
   requiredBy:
   - tests/daily_polynomial_and_count_indices.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/CombinationIndex.hpp

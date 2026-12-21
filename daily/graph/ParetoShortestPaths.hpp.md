@@ -6,21 +6,23 @@ data:
     path: tests/daily_graph_pareto_and_moments.cpp
     title: tests/daily_graph_pareto_and_moments.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path-pareto-zero-resource.test.cpp
     title: verify/verify-yosupo-graph/yosupo-shortest-path-pareto-zero-resource.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/ParetoShortestPaths.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <iterator>\n\
-    #include <limits>\n#include <map>\n#include <optional>\n#include <queue>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nstruct ParetoPathEdge { int from,to; std::uint64_t resource,cost;\
-    \ };\nstruct ParetoPathChoice { std::uint64_t resource,cost; std::size_t handle;\
-    \ };\nstruct ParetoRoute {\n    std::uint64_t resource,cost;\n    std::vector<int>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ParetoShortestPaths.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ParetoShortestPaths.hpp
+  bundledCode: "#line 2 \"daily/graph/ParetoShortestPaths.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ParetoShortestPaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <optional>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nstruct ParetoPathEdge { int from,to; std::uint64_t\
+    \ resource,cost; };\nstruct ParetoPathChoice { std::uint64_t resource,cost; std::size_t\
+    \ handle; };\nstruct ParetoRoute {\n    std::uint64_t resource,cost;\n    std::vector<int>\
     \ vertices;\n    std::vector<std::size_t> edges;\n};\n\nclass ParetoShortestPaths\
     \ {\n    using Id=std::size_t;\n    using W=std::uint64_t;\n    static constexpr\
     \ Id nil=std::numeric_limits<Id>::max();\n    struct Label { W resource,cost;\
@@ -61,26 +63,27 @@ data:
     \        }\n        std::reverse(result.vertices.begin(),result.vertices.end());\n\
     \        std::reverse(result.edges.begin(),result.edges.end());\n        return\
     \ result;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <iterator>\n#include <limits>\n#include <map>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\nstruct ParetoPathEdge\
-    \ { int from,to; std::uint64_t resource,cost; };\nstruct ParetoPathChoice { std::uint64_t\
-    \ resource,cost; std::size_t handle; };\nstruct ParetoRoute {\n    std::uint64_t\
-    \ resource,cost;\n    std::vector<int> vertices;\n    std::vector<std::size_t>\
-    \ edges;\n};\n\nclass ParetoShortestPaths {\n    using Id=std::size_t;\n    using\
-    \ W=std::uint64_t;\n    static constexpr Id nil=std::numeric_limits<Id>::max();\n\
-    \    struct Label { W resource,cost; int vertex; Id prev,edge; };\n    std::vector<Label>\
-    \ labels_;\n    std::vector<std::map<W,Id>> front_;\n    void check(int v) const\
-    \ {\n        if (v<0 || static_cast<Id>(v)>=front_.size()) throw std::out_of_range(\"\
-    Pareto path vertex\");\n    }\n    ParetoPathChoice choice(Id id) const { return\
-    \ {labels_[id].resource,labels_[id].cost,id}; }\n\npublic:\n    ParetoShortestPaths(int\
-    \ n,std::span<const ParetoPathEdge> edges,int source,W resource_limit) {\n   \
-    \     if (n<0) throw std::invalid_argument(\"negative Pareto path size\");\n \
-    \       front_.resize(n); check(source);\n        std::vector<std::vector<Id>>\
-    \ adj(n);\n        for (Id i=0;i<edges.size();++i) {\n            check(edges[i].from);\
-    \ check(edges[i].to); adj[edges[i].from].push_back(i);\n        }\n        using\
-    \ Item=std::tuple<W,W,Id>;\n        std::priority_queue<Item,std::vector<Item>,std::greater<Item>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ParetoShortestPaths.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ParetoShortestPaths.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <iterator>\n#include <limits>\n#include <map>\n#include <optional>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <tuple>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nstruct ParetoPathEdge { int from,to; std::uint64_t\
+    \ resource,cost; };\nstruct ParetoPathChoice { std::uint64_t resource,cost; std::size_t\
+    \ handle; };\nstruct ParetoRoute {\n    std::uint64_t resource,cost;\n    std::vector<int>\
+    \ vertices;\n    std::vector<std::size_t> edges;\n};\n\nclass ParetoShortestPaths\
+    \ {\n    using Id=std::size_t;\n    using W=std::uint64_t;\n    static constexpr\
+    \ Id nil=std::numeric_limits<Id>::max();\n    struct Label { W resource,cost;\
+    \ int vertex; Id prev,edge; };\n    std::vector<Label> labels_;\n    std::vector<std::map<W,Id>>\
+    \ front_;\n    void check(int v) const {\n        if (v<0 || static_cast<Id>(v)>=front_.size())\
+    \ throw std::out_of_range(\"Pareto path vertex\");\n    }\n    ParetoPathChoice\
+    \ choice(Id id) const { return {labels_[id].resource,labels_[id].cost,id}; }\n\
+    \npublic:\n    ParetoShortestPaths(int n,std::span<const ParetoPathEdge> edges,int\
+    \ source,W resource_limit) {\n        if (n<0) throw std::invalid_argument(\"\
+    negative Pareto path size\");\n        front_.resize(n); check(source);\n    \
+    \    std::vector<std::vector<Id>> adj(n);\n        for (Id i=0;i<edges.size();++i)\
+    \ {\n            check(edges[i].from); check(edges[i].to); adj[edges[i].from].push_back(i);\n\
+    \        }\n        using Item=std::tuple<W,W,Id>;\n        std::priority_queue<Item,std::vector<Item>,std::greater<Item>>\
     \ queue;\n        auto offer=[&](int v,W a,W b,Id parent,Id e) {\n           \
     \ auto& f=front_[v];\n            auto where=f.lower_bound(a);\n            if\
     \ (where!=f.begin() && labels_[std::prev(where)->second].cost<=b) return;\n  \
@@ -113,8 +116,8 @@ data:
   path: daily/graph/ParetoShortestPaths.hpp
   requiredBy:
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-shortest-path-pareto-zero-resource.test.cpp
 documentation_of: daily/graph/ParetoShortestPaths.hpp

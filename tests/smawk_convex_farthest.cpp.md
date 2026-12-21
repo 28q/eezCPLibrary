@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/algorithm/Smawk.hpp
     title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
       \u9069\u5316"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
@@ -16,7 +16,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/algorithm/Smawk.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
     \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
@@ -41,29 +41,29 @@ data:
     \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
     \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
     \  }\n    };\n    solve(solve, row_ids, col_ids);\n    return ans;\n}\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/geometry/ConvexFarthest.hpp\"\
-    \n#include <cstdint>\n#include <limits>\n#include <span>\n#line 9 \"daily/geometry/ConvexFarthest.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/geometry/ConvexFarthest.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct ConvexFarthestPoint { std::int64_t x, y; };\n\ninline\
-    \ std::vector<std::size_t> convex_farthest_vertices(std::span<const ConvexFarthestPoint>\
-    \ points) {\n    using Size = std::size_t;\n    using I = __int128_t;\n    using\
-    \ U = __uint128_t;\n    const Size n = points.size();\n    if (n == 0) return\
-    \ {};\n    if (n == 1) return {0};\n    if (n == 2) return {1, 0};\n    if (n\
-    \ > std::numeric_limits<Size>::max() / 2 + 1)\n        throw std::length_error(\"\
-    too many convex polygon vertices\");\n\n    // Two full 64-bit coordinate differences\
-    \ can require 129 bits after squaring and adding.\n    const auto distance = [&](Size\
-    \ i, Size j) {\n        const auto a = points[i], b = points[j < n ? j : j - n];\n\
-    \        const I dx = I(a.x) - b.x, dy = I(a.y) - b.y;\n        const U x = dx\
-    \ < 0 ? U(-dx) : U(dx), y = dy < 0 ? U(-dy) : U(dy);\n        const U xx = x *\
-    \ x, total = xx + y * y;\n        return std::pair<bool, U>{total < xx, total};\n\
-    \    };\n    auto ans = smawk(n, n + (n - 1), [&](Size i, Size a, Size b) {\n\
-    \        const bool va = a > i && a - i < n, vb = b > i && b - i < n;\n      \
-    \  if (va != vb) return va;\n        if (va) return distance(i, a) > distance(i,\
-    \ b);\n        // Left padding decreases in later rows; right padding stays at\
-    \ -1.\n        const I x = a <= i ? I(a) - I(i) : -1, y = b <= i ? I(b) - I(i)\
-    \ : -1;\n        return x > y;\n    });\n    for (Size& j : ans) if (j >= n) j\
-    \ -= n;\n    return ans;\n}\n\n} // namespace eez::daily\n#line 4 \"tests/smawk_convex_farthest.cpp\"\
+    \ namespace eez::daily\n#line 2 \"daily/geometry/ConvexFarthest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexFarthest.hpp.html\n\
+    #line 5 \"daily/geometry/ConvexFarthest.hpp\"\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#line 9 \"daily/geometry/ConvexFarthest.hpp\"\n#include <utility>\n\
+    #line 11 \"daily/geometry/ConvexFarthest.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ ConvexFarthestPoint { std::int64_t x, y; };\n\ninline std::vector<std::size_t>\
+    \ convex_farthest_vertices(std::span<const ConvexFarthestPoint> points) {\n  \
+    \  using Size = std::size_t;\n    using I = __int128_t;\n    using U = __uint128_t;\n\
+    \    const Size n = points.size();\n    if (n == 0) return {};\n    if (n == 1)\
+    \ return {0};\n    if (n == 2) return {1, 0};\n    if (n > std::numeric_limits<Size>::max()\
+    \ / 2 + 1)\n        throw std::length_error(\"too many convex polygon vertices\"\
+    );\n\n    // Two full 64-bit coordinate differences can require 129 bits after\
+    \ squaring and adding.\n    const auto distance = [&](Size i, Size j) {\n    \
+    \    const auto a = points[i], b = points[j < n ? j : j - n];\n        const I\
+    \ dx = I(a.x) - b.x, dy = I(a.y) - b.y;\n        const U x = dx < 0 ? U(-dx) :\
+    \ U(dx), y = dy < 0 ? U(-dy) : U(dy);\n        const U xx = x * x, total = xx\
+    \ + y * y;\n        return std::pair<bool, U>{total < xx, total};\n    };\n  \
+    \  auto ans = smawk(n, n + (n - 1), [&](Size i, Size a, Size b) {\n        const\
+    \ bool va = a > i && a - i < n, vb = b > i && b - i < n;\n        if (va != vb)\
+    \ return va;\n        if (va) return distance(i, a) > distance(i, b);\n      \
+    \  // Left padding decreases in later rows; right padding stays at -1.\n     \
+    \   const I x = a <= i ? I(a) - I(i) : -1, y = b <= i ? I(b) - I(i) : -1;\n  \
+    \      return x > y;\n    });\n    for (Size& j : ans) if (j >= n) j -= n;\n \
+    \   return ans;\n}\n\n} // namespace eez::daily\n#line 4 \"tests/smawk_convex_farthest.cpp\"\
     \n#include <array>\n#include <cassert>\n#line 8 \"tests/smawk_convex_farthest.cpp\"\
     \n#include <iostream>\n#line 10 \"tests/smawk_convex_farthest.cpp\"\n#include\
     \ <random>\n#line 13 \"tests/smawk_convex_farthest.cpp\"\n\nusing P = eez::daily::ConvexFarthestPoint;\n\
@@ -211,7 +211,7 @@ data:
   isVerificationFile: false
   path: tests/smawk_convex_farthest.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:09:18+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/smawk_convex_farthest.cpp

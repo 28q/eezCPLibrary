@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/ScheduledEarliestArrival.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <numeric>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct ScheduledTrip { int from,to; std::int64_t departure,arrival; };\n\
-    \nclass ScheduledEarliestArrival {\n    using I=std::int64_t;\n    using Id=std::size_t;\n\
-    \    struct Link { int to; std::vector<Id> ordered,suffix_best; };\n    int n_;\n\
-    \    std::vector<ScheduledTrip> trips_;\n    std::vector<std::vector<Link>> links_;\n\
-    \n    void check(int v) const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ScheduledEarliestArrival.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ScheduledEarliestArrival.hpp
+  bundledCode: "#line 2 \"daily/graph/ScheduledEarliestArrival.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ScheduledEarliestArrival.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <numeric>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct ScheduledTrip { int from,to; std::int64_t departure,arrival;\
+    \ };\n\nclass ScheduledEarliestArrival {\n    using I=std::int64_t;\n    using\
+    \ Id=std::size_t;\n    struct Link { int to; std::vector<Id> ordered,suffix_best;\
+    \ };\n    int n_;\n    std::vector<ScheduledTrip> trips_;\n    std::vector<std::vector<Link>>\
+    \ links_;\n\n    void check(int v) const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"\
     scheduled route vertex\");\n    }\n\npublic:\n    class Paths {\n        friend\
     \ class ScheduledEarliestArrival;\n        int source_;\n        std::vector<std::optional<I>>\
     \ times_;\n        std::vector<int> parent_;\n        std::vector<Id> trip_;\n\
@@ -58,20 +60,21 @@ data:
     \ || arrive<*out.times_[link.to]) {\n                    out.times_[link.to]=arrive;out.parent_[link.to]=u;out.trip_[link.to]=id;\n\
     \                    queue.emplace(arrive,link.to);\n                }\n     \
     \       }\n        }\n        return out;\n    }\n};\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <numeric>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct ScheduledTrip { int from,to;\
-    \ std::int64_t departure,arrival; };\n\nclass ScheduledEarliestArrival {\n   \
-    \ using I=std::int64_t;\n    using Id=std::size_t;\n    struct Link { int to;\
-    \ std::vector<Id> ordered,suffix_best; };\n    int n_;\n    std::vector<ScheduledTrip>\
-    \ trips_;\n    std::vector<std::vector<Link>> links_;\n\n    void check(int v)\
-    \ const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"scheduled route\
-    \ vertex\");\n    }\n\npublic:\n    class Paths {\n        friend class ScheduledEarliestArrival;\n\
-    \        int source_;\n        std::vector<std::optional<I>> times_;\n       \
-    \ std::vector<int> parent_;\n        std::vector<Id> trip_;\n\n        Paths(int\
-    \ n,int s):source_(s),times_(n),parent_(n,-1),trip_(n) {}\n\n    public:\n   \
-    \     std::optional<I> arrival(int target) const {return times_.at(target);}\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ScheduledEarliestArrival.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ScheduledEarliestArrival.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <numeric>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\nstruct ScheduledTrip { int from,to; std::int64_t departure,arrival;\
+    \ };\n\nclass ScheduledEarliestArrival {\n    using I=std::int64_t;\n    using\
+    \ Id=std::size_t;\n    struct Link { int to; std::vector<Id> ordered,suffix_best;\
+    \ };\n    int n_;\n    std::vector<ScheduledTrip> trips_;\n    std::vector<std::vector<Link>>\
+    \ links_;\n\n    void check(int v) const {\n        if(v<0 || v>=n_) throw std::out_of_range(\"\
+    scheduled route vertex\");\n    }\n\npublic:\n    class Paths {\n        friend\
+    \ class ScheduledEarliestArrival;\n        int source_;\n        std::vector<std::optional<I>>\
+    \ times_;\n        std::vector<int> parent_;\n        std::vector<Id> trip_;\n\
+    \n        Paths(int n,int s):source_(s),times_(n),parent_(n,-1),trip_(n) {}\n\n\
+    \    public:\n        std::optional<I> arrival(int target) const {return times_.at(target);}\n\
     \        const std::vector<std::optional<I>>& arrivals() const {return times_;}\n\
     \        std::optional<std::vector<Id>> itinerary(int target) const {\n      \
     \      if(!arrival(target)) return std::nullopt;\n            std::vector<Id>\
@@ -110,7 +113,7 @@ data:
   path: daily/graph/ScheduledEarliestArrival.hpp
   requiredBy:
   - tests/daily_reduction_and_timetable.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ScheduledEarliestArrival.hpp
@@ -138,7 +141,7 @@ title: "\u6642\u523B\u8868\u30CD\u30C3\u30C8\u30EF\u30FC\u30AF\u306E\u6700\u65E9
 
 ## 計算量
 
-地点数 $N$、便数 $M$ に対し構築 $O(1+N+M\log(M+1))$、保持領域 $O(1+N+M)$。
+地点数 $N$、便数 $M$ に対し構築 $O(N+M\log(M+1))$、保持領域 $O(N+M)$。
 検索で到達済み地点から調べる有向地点対の集合を $A$、その対 $a$ の便数を $m_a$、キューへの到着時刻の登録回数（開始地点を含む）を $S$ とすると、時間 $O(N+\sum_{a\in A}\log(m_a+1)+S\log(S+1))$、一時領域 $O(N+S)$。$S\le |A|+1$。
 結果が持つ領域は $O(N)$、長さ $L$ の経路復元は $O(L+1)$。
 

@@ -6,18 +6,20 @@ data:
     path: tests/daily_sparse_and_polynomial.cpp
     title: tests/daily_sparse_and_polynomial.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/QuotientIntervals.hpp\"\n#include <algorithm>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\nstruct QuotientInterval {\n    std::uint64_t first, last, quotient; //\
-    \ Closed interval.\n};\n\ntemplate<class Visit>\nvoid for_each_quotient_interval(std::uint64_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/QuotientIntervals.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/QuotientIntervals.hpp
+  bundledCode: "#line 2 \"daily/math/QuotientIntervals.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/QuotientIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    \nnamespace eez::daily {\n\nstruct QuotientInterval {\n    std::uint64_t first,\
+    \ last, quotient; // Closed interval.\n};\n\ntemplate<class Visit>\nvoid for_each_quotient_interval(std::uint64_t\
     \ n, std::uint64_t first,\n                                 std::uint64_t last,\
     \ Visit visit, bool reverse=false) {\n    using U=std::uint64_t;\n    if (!first)\
     \ throw std::invalid_argument(\"quotient intervals need positive denominators\"\
@@ -29,28 +31,29 @@ data:
     \  const U q=n/l;\n            const U r=q ? std::min(last,n/q) : last;\n    \
     \        visit(QuotientInterval{l,r,q});\n            if (r==last) break;\n  \
     \          l=r+1;\n        }\n    }\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstdint>\n#include <limits>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct QuotientInterval {\n\
-    \    std::uint64_t first, last, quotient; // Closed interval.\n};\n\ntemplate<class\
-    \ Visit>\nvoid for_each_quotient_interval(std::uint64_t n, std::uint64_t first,\n\
-    \                                 std::uint64_t last, Visit visit, bool reverse=false)\
-    \ {\n    using U=std::uint64_t;\n    if (!first) throw std::invalid_argument(\"\
-    quotient intervals need positive denominators\");\n    if (first>last) return;\n\
-    \    if (reverse) {\n        for (U r=last;;) {\n            const U q=n/r;\n\
-    \            const U start = q == std::numeric_limits<U>::max() ? 1 : n/(q+1)+1;\n\
-    \            const U l=std::max(first,start);\n            visit(QuotientInterval{l,r,q});\n\
-    \            if (l==first) break;\n            r=l-1;\n        }\n    } else {\n\
-    \        for (U l=first;;) {\n            const U q=n/l;\n            const U\
-    \ r=q ? std::min(last,n/q) : last;\n            visit(QuotientInterval{l,r,q});\n\
-    \            if (r==last) break;\n            l=r+1;\n        }\n    }\n}\n\n\
-    } // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/QuotientIntervals.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/QuotientIntervals.hpp.html\n\
+    #include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    \nnamespace eez::daily {\n\nstruct QuotientInterval {\n    std::uint64_t first,\
+    \ last, quotient; // Closed interval.\n};\n\ntemplate<class Visit>\nvoid for_each_quotient_interval(std::uint64_t\
+    \ n, std::uint64_t first,\n                                 std::uint64_t last,\
+    \ Visit visit, bool reverse=false) {\n    using U=std::uint64_t;\n    if (!first)\
+    \ throw std::invalid_argument(\"quotient intervals need positive denominators\"\
+    );\n    if (first>last) return;\n    if (reverse) {\n        for (U r=last;;)\
+    \ {\n            const U q=n/r;\n            const U start = q == std::numeric_limits<U>::max()\
+    \ ? 1 : n/(q+1)+1;\n            const U l=std::max(first,start);\n           \
+    \ visit(QuotientInterval{l,r,q});\n            if (l==first) break;\n        \
+    \    r=l-1;\n        }\n    } else {\n        for (U l=first;;) {\n          \
+    \  const U q=n/l;\n            const U r=q ? std::min(last,n/q) : last;\n    \
+    \        visit(QuotientInterval{l,r,q});\n            if (r==last) break;\n  \
+    \          l=r+1;\n        }\n    }\n}\n\n} // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/QuotientIntervals.hpp
   requiredBy:
   - tests/daily_sparse_and_polynomial.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-enumerate-quotients-daily.test.cpp
 documentation_of: daily/math/QuotientIntervals.hpp

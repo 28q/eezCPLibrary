@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/SeriesParallelOrder.hpp
     title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
       \u6700\u9069\u5316"
@@ -12,14 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/optimization/SeriesParallelOrder.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <climits>\n\
-    #include <cstdint>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::series_order {\n\n// ID n+i for the\
-    \ i-th join. Series requires every left job before every right job.\nstruct Join\
-    \ {\n    int left, right;\n    bool series;\n};\n\ntemplate<class B>\nstruct Plan\
-    \ {\n    std::vector<int> order, cuts;\n    std::optional<B> total;\n};\n\n//\
-    \ Minimize sum_{i before j} d[i] * c[j]. Initial costs 0, d >= 0.\n// Require\
+  bundledCode: "#line 2 \"fast/optimization/SeriesParallelOrder.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/SeriesParallelOrder.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::series_order\
+    \ {\n\n// ID n+i for the i-th join. Series requires every left job before every\
+    \ right job.\nstruct Join {\n    int left, right;\n    bool series;\n};\n\ntemplate<class\
+    \ B>\nstruct Plan {\n    std::vector<int> order, cuts;\n    std::optional<B> total;\n\
+    };\n\n// Minimize sum_{i before j} d[i] * c[j]. Initial costs 0, d >= 0.\n// Require\
     \ sum abs(c), sum d <= LLONG_MAX; signed c and zero durations are OK.\nstruct\
     \ Inversion {\n    long long c, d;\n    __int128_t cost = 0;\n};\nstruct InversionRule\
     \ {\n    bool before(const Inversion& a, const Inversion& b) const {\n       \
@@ -228,7 +227,7 @@ data:
   isVerificationFile: false
   path: tests/series_parallel_order.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:13:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/series_parallel_order.cpp

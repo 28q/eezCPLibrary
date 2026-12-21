@@ -32,21 +32,21 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cmath>\n\
-    #include <cstddef>\n#include <numeric>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TimedRange\
-    \ {\n    int l,r;\n    std::size_t time; // use the first 'time' assignments\n\
-    };\ntemplate<class T>\nstruct MoPointAssignment { int index; T value; };\n\n//\
-    \ State initially represents the empty range. Adds/removes get actions in\n//\
-    \ their boundary order; replace is called only for an active index.\ntemplate<class\
-    \ T,class State>\nvoid run_mo_with_updates(std::span<const T> initial,std::span<const\
-    \ MoPointAssignment<T>> changes,\n                         std::span<const TimedRange>\
-    \ queries,State& state,int block_size=0) {\n    if (!std::in_range<int>(initial.size()))\
-    \ throw std::length_error(\"Mo array length\");\n    const int n=static_cast<int>(initial.size());\n\
-    \    if (block_size<0) throw std::invalid_argument(\"Mo block size\");\n    if\
-    \ (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MoWithUpdates.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MoWithUpdates.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t\
+    \ time; // use the first 'time' assignments\n};\ntemplate<class T>\nstruct MoPointAssignment\
+    \ { int index; T value; };\n\n// State initially represents the empty range. Adds/removes\
+    \ get actions in\n// their boundary order; replace is called only for an active\
+    \ index.\ntemplate<class T,class State>\nvoid run_mo_with_updates(std::span<const\
+    \ T> initial,std::span<const MoPointAssignment<T>> changes,\n                \
+    \         std::span<const TimedRange> queries,State& state,int block_size=0) {\n\
+    \    if (!std::in_range<int>(initial.size())) throw std::length_error(\"Mo array\
+    \ length\");\n    const int n=static_cast<int>(initial.size());\n    if (block_size<0)\
+    \ throw std::invalid_argument(\"Mo block size\");\n    if (!block_size) block_size=std::max(1,static_cast<int>(std::pow(n,2.0/3)));\n\
     \    for (const auto& [i,value]:changes) {\n        if (i<0 || i>=n) throw std::out_of_range(\"\
     Mo update index\");\n    }\n    for (auto [l,r,t]:queries)\n        if (l<0 ||\
     \ l>r || r>n || t>changes.size()) throw std::out_of_range(\"Mo query\");\n   \
@@ -70,11 +70,12 @@ data:
     \ state.remove_right(r,T(current[r])); }\n        state.answer(i);\n    }\n  \
     \  while (l<r) { --r; state.remove_right(r,T(current[r])); }\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t time; //\
-    \ use the first 'time' assignments\n};\ntemplate<class T>\nstruct MoPointAssignment\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MoWithUpdates.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MoWithUpdates.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct TimedRange {\n    int l,r;\n    std::size_t\
+    \ time; // use the first 'time' assignments\n};\ntemplate<class T>\nstruct MoPointAssignment\
     \ { int index; T value; };\n\n// State initially represents the empty range. Adds/removes\
     \ get actions in\n// their boundary order; replace is called only for an active\
     \ index.\ntemplate<class T,class State>\nvoid run_mo_with_updates(std::span<const\
@@ -117,7 +118,7 @@ data:
   - tests/daily_offline_range_frequency_profile.cpp
   - tests/daily_offline_range_absolute_differences.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/MoWithUpdates.hpp

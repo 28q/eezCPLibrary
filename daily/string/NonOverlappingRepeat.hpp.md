@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/NonOverlappingRepeat.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/NonOverlappingRepeat.hpp
+  bundledCode: "#line 2 \"daily/string/NonOverlappingRepeat.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/NonOverlappingRepeat.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
     \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
@@ -93,8 +96,8 @@ data:
     \    check_pos(l); check_pos(r); check_pos(a); check_pos(b);\n        if(l>r ||\
     \ a>b) throw std::out_of_range(\"inverted substring range\");\n        int x=r-l,y=b-a;\n\
     \        if(lce(l,a)>=std::min(x,y)) return (x>y)-(x<y);\n        return rank_[l]<rank_[a]?-1:1;\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/string/NonOverlappingRepeat.hpp\"\
-    \n#include <optional>\n#line 6 \"daily/string/NonOverlappingRepeat.hpp\"\n\nnamespace\
+    \    }\n};\n\n} // namespace eez::daily\n#line 5 \"daily/string/NonOverlappingRepeat.hpp\"\
+    \n#include <optional>\n#line 7 \"daily/string/NonOverlappingRepeat.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct NonOverlappingRepeat {\n    int first, second, length;\n\
     };\n\n// On ties choose the lexicographically first word by index order; return\n\
     // its leftmost and rightmost occurrences. gap counts unused elements.\ninline\
@@ -114,11 +117,13 @@ data:
     \  if (auto candidate = find(mid)) {\n            low = mid;\n            result\
     \ = candidate;\n        } else {\n            high = mid;\n        }\n    }\n\
     \    return result;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include\
-    \ <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\nstruct NonOverlappingRepeat\
-    \ {\n    int first, second, length;\n};\n\n// On ties choose the lexicographically\
-    \ first word by index order; return\n// its leftmost and rightmost occurrences.\
-    \ gap counts unused elements.\ninline std::optional<NonOverlappingRepeat> longest_nonoverlapping_repeat(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/NonOverlappingRepeat.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/NonOverlappingRepeat.hpp.html\n\
+    #include \"SuffixIndex.hpp\"\n#include <algorithm>\n#include <optional>\n#include\
+    \ <stdexcept>\n\nnamespace eez::daily {\nstruct NonOverlappingRepeat {\n    int\
+    \ first, second, length;\n};\n\n// On ties choose the lexicographically first\
+    \ word by index order; return\n// its leftmost and rightmost occurrences. gap\
+    \ counts unused elements.\ninline std::optional<NonOverlappingRepeat> longest_nonoverlapping_repeat(\n\
     \    const SuffixIndex& index, int gap = 0) {\n    if (gap < 0) throw std::invalid_argument(\"\
     negative repeat gap\");\n    const int n = index.size();\n    if (gap >= n) return\
     \ std::nullopt;\n    const auto sa = index.suffix_array(), lcp = index.adjacent_lcp();\n\
@@ -140,7 +145,7 @@ data:
   path: daily/string/NonOverlappingRepeat.hpp
   requiredBy:
   - tests/daily_nonoverlapping_repeat.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/NonOverlappingRepeat.hpp

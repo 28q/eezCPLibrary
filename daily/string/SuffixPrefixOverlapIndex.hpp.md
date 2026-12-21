@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -14,10 +14,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/SuffixPrefixOverlapIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/SuffixPrefixOverlapIndex.hpp
+  bundledCode: "#line 2 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixPrefixOverlapIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -39,9 +42,9 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 6 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
-    \n#include <map>\n#include <numeric>\n#include <span>\n#line 10 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
-    \n#include <string_view>\n#line 13 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 7 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
+    \n#include <map>\n#include <numeric>\n#include <span>\n#line 11 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
+    \n#include <string_view>\n#line 14 \"daily/string/SuffixPrefixOverlapIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass SuffixPrefixOverlapIndex {\npublic:\n    explicit\
     \ SuffixPrefixOverlapIndex(std::span<const std::string_view> words) {\n      \
     \  if (words.size() >= std::size_t(std::numeric_limits<std::int32_t>::max()))\n\
@@ -90,12 +93,14 @@ data:
     \                groups.merge(l, l + 1);\n                next[groups.leader(l)]\
     \ = after;\n                l = after;\n            }\n        }\n        return\
     \ out;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <map>\n#include <numeric>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <string_view>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass SuffixPrefixOverlapIndex {\npublic:\n\
-    \    explicit SuffixPrefixOverlapIndex(std::span<const std::string_view> words)\
-    \ {\n        if (words.size() >= std::size_t(std::numeric_limits<std::int32_t>::max()))\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SuffixPrefixOverlapIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/SuffixPrefixOverlapIndex.hpp.html\n\
+    #include \"../data-structure/UnionFind.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <map>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass SuffixPrefixOverlapIndex {\npublic:\n    explicit\
+    \ SuffixPrefixOverlapIndex(std::span<const std::string_view> words) {\n      \
+    \  if (words.size() >= std::size_t(std::numeric_limits<std::int32_t>::max()))\n\
     \            throw std::length_error(\"too many words for suffix-prefix overlap\
     \ index\");\n        terminal_.reserve(words.size());\n        for (const auto\
     \ word : words) {\n            Id v = 0;\n            for (unsigned char c : word)\
@@ -147,7 +152,7 @@ data:
   path: daily/string/SuffixPrefixOverlapIndex.hpp
   requiredBy:
   - tests/daily_suffix_prefix_overlap_index.cpp
-  timestamp: '2026-12-19 04:36:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/SuffixPrefixOverlapIndex.hpp

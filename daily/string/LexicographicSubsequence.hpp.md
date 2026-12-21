@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\
       \u7F6E"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/LexicographicSubsequence.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\
-    \n// Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/LexicographicSubsequence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicSubsequence.hpp
+  bundledCode: "#line 2 \"daily/string/LexicographicSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicSubsequence.hpp.html\n\
+    #line 2 \"daily/data-structure/RangeExtremumIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html\n\
+    // Owning O(1) static arg-extremum with stable ties.\n\n#include <algorithm>\n\
     #include <bit>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
@@ -87,10 +88,11 @@ data:
     \ pos = *extrema_.arg_extremum(l, r - k + 1);\n            out.push_back(pos);\n\
     \            l = pos + 1;\n        }\n        return out;\n    }\n};\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"../data-structure/RangeExtremumIndex.hpp\"\n#include <cstddef>\n#include <functional>\n\
-    #include <optional>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class Seq, class Less = std::less<>>\nstd::optional<std::vector<std::size_t>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LexicographicSubsequence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/LexicographicSubsequence.hpp.html\n\
+    #include \"../data-structure/RangeExtremumIndex.hpp\"\n#include <cstddef>\n#include\
+    \ <functional>\n#include <optional>\n#include <utility>\n#include <vector>\n\n\
+    namespace eez::daily {\n\ntemplate<class Seq, class Less = std::less<>>\nstd::optional<std::vector<std::size_t>>\
     \ lexicographic_subsequence_indices(\n    const Seq& s, std::size_t k, Less less\
     \ = {}) {\n    const std::size_t n = s.size();\n    if (k > n) return std::nullopt;\n\
     \    std::vector<std::size_t> chosen;\n    chosen.reserve(k);\n    for (std::size_t\
@@ -113,7 +115,7 @@ data:
   path: daily/string/LexicographicSubsequence.hpp
   requiredBy:
   - tests/daily_string_matching.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/LexicographicSubsequence.hpp

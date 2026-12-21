@@ -14,9 +14,10 @@ data:
   bundledCode: "#line 1 \"tests/rectangular_permanent.cpp\"\n#include <algorithm>\n\
     #include <cassert>\n#include <cstdint>\n#include <iostream>\n#include <limits>\n\
     #include <random>\n#include <vector>\n#line 2 \"daily/linear-algebra/RectangularPermanent.hpp\"\
-    \n// Rectangular permanent and optionally every formal entry derivative, division-free.\n\
-    \n#include <bit>\n#include <cstddef>\n#line 8 \"daily/linear-algebra/RectangularPermanent.hpp\"\
-    \n#include <span>\n#include <stdexcept>\n#line 11 \"daily/linear-algebra/RectangularPermanent.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html\n\
+    // Rectangular permanent and optionally every formal entry derivative, division-free.\n\
+    \n#include <bit>\n#include <cstddef>\n#line 9 \"daily/linear-algebra/RectangularPermanent.hpp\"\
+    \n#include <span>\n#include <stdexcept>\n#line 12 \"daily/linear-algebra/RectangularPermanent.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct RectangularPermanent {\n\
     \    T value;\n    std::vector<T> gradient; // row-major, empty if not requested\n\
     };\n\ntemplate<class T>\n[[nodiscard]] RectangularPermanent<T> rectangular_permanent(\n\
@@ -140,7 +141,7 @@ data:
   isVerificationFile: false
   path: tests/rectangular_permanent.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:07:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/rectangular_permanent.cpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -15,22 +15,22 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/weighted_aho_corasick.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
-    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
-    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
-    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
-    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
-    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
-    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
-    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
-    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
-    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/weighted_aho_corasick.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/weighted_aho_corasick.hpp
+  bundledCode: "#line 2 \"daily/string/weighted_aho_corasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/weighted_aho_corasick.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
     \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
     );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
     \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
@@ -115,29 +115,30 @@ data:
     \ v = bfs[i];\n            total[v] = own_[v] + total[machine_.failure(v)];\n\
     \        }\n        return std::vector<Weight>(total.begin(), total.end());\n\
     \    }\n};\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"AhoCorasick.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
-    #include <string>\n#include <string_view>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n// Fixed dictionary, dynamic pattern weights (initially zero).\nclass WeightedAhoCorasick\
-    \ {\n    using U = std::uint64_t;\n    AhoCorasick<> machine_;\n    std::vector<int>\
-    \ in_, out_;\n    std::vector<U> own_, bit_;\n\n    static AhoCorasick<> make_machine(const\
-    \ std::vector<std::string>& patterns) {\n        for (const auto& p : patterns)\
-    \ if (p.empty()) throw std::invalid_argument(\"empty pattern\");\n        return\
-    \ AhoCorasick<>(patterns);\n    }\n\n    void update(int pos, U delta) {\n   \
-    \     for (auto i = std::size_t(pos) + 1; i < bit_.size(); i += i & (U(0) - i))\n\
-    \            bit_[i] += delta;\n    }\n\n    U point(int state) const {\n    \
-    \    U result = 0;\n        for (auto i = std::size_t(in_[state]) + 1; i; i &=\
-    \ i - 1) result += bit_[i];\n        return result;\n    }\n\npublic:\n    using\
-    \ Weight = std::int64_t;\n\n    explicit WeightedAhoCorasick(const std::vector<std::string>&\
-    \ patterns)\n        : machine_(make_machine(patterns)), in_(states()), out_(states()),\
-    \ own_(states()),\n          bit_(std::size_t(states()) + 1) {\n        // Euler\
-    \ order of the failure tree, using first-child / next-sibling links.\n       \
-    \ const int n = states();\n        std::vector<int> head(n, -1), next(n, -1),\
-    \ stack{0};\n        for (int v = 1; v < n; ++v) {\n            const int p =\
-    \ machine_.failure(v);\n            next[v] = head[p];\n            head[p] =\
-    \ v;\n        }\n        int clock = 1;\n        while (!stack.empty()) {\n  \
-    \          const int v = stack.back();\n            const int u = head[v];\n \
-    \           if (u < 0) {\n                out_[v] = clock;\n                stack.pop_back();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/weighted_aho_corasick.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/weighted_aho_corasick.hpp.html\n\
+    #include \"AhoCorasick.hpp\"\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <stdexcept>\n#include <string>\n#include <string_view>\n#include <vector>\n\n\
+    namespace eez::daily {\n// Fixed dictionary, dynamic pattern weights (initially\
+    \ zero).\nclass WeightedAhoCorasick {\n    using U = std::uint64_t;\n    AhoCorasick<>\
+    \ machine_;\n    std::vector<int> in_, out_;\n    std::vector<U> own_, bit_;\n\
+    \n    static AhoCorasick<> make_machine(const std::vector<std::string>& patterns)\
+    \ {\n        for (const auto& p : patterns) if (p.empty()) throw std::invalid_argument(\"\
+    empty pattern\");\n        return AhoCorasick<>(patterns);\n    }\n\n    void\
+    \ update(int pos, U delta) {\n        for (auto i = std::size_t(pos) + 1; i <\
+    \ bit_.size(); i += i & (U(0) - i))\n            bit_[i] += delta;\n    }\n\n\
+    \    U point(int state) const {\n        U result = 0;\n        for (auto i =\
+    \ std::size_t(in_[state]) + 1; i; i &= i - 1) result += bit_[i];\n        return\
+    \ result;\n    }\n\npublic:\n    using Weight = std::int64_t;\n\n    explicit\
+    \ WeightedAhoCorasick(const std::vector<std::string>& patterns)\n        : machine_(make_machine(patterns)),\
+    \ in_(states()), out_(states()), own_(states()),\n          bit_(std::size_t(states())\
+    \ + 1) {\n        // Euler order of the failure tree, using first-child / next-sibling\
+    \ links.\n        const int n = states();\n        std::vector<int> head(n, -1),\
+    \ next(n, -1), stack{0};\n        for (int v = 1; v < n; ++v) {\n            const\
+    \ int p = machine_.failure(v);\n            next[v] = head[p];\n            head[p]\
+    \ = v;\n        }\n        int clock = 1;\n        while (!stack.empty()) {\n\
+    \            const int v = stack.back();\n            const int u = head[v];\n\
+    \            if (u < 0) {\n                out_[v] = clock;\n                stack.pop_back();\n\
     \            } else {\n                head[v] = next[u];\n                in_[u]\
     \ = clock++;\n                stack.push_back(u);\n            }\n        }\n\
     \    }\n\n    int states() const { return machine_.states(); }\n    int advance(int\
@@ -165,7 +166,7 @@ data:
   path: daily/string/weighted_aho_corasick.hpp
   requiredBy:
   - tests/weighted_aho_corasick.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/weighted_aho_corasick.hpp

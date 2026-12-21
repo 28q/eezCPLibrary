@@ -1,12 +1,12 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
   _extendedRequiredBy:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteEdgeColoring.hpp
     title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
       \u8272"
@@ -17,31 +17,31 @@ data:
     path: tests/bipartite_matching_analysis.cpp
     title: tests/bipartite_matching_analysis.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
     title: verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
     title: verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/BipartiteMatchingAnalysis.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BipartiteMatching\
-    \ {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
-    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
-    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
-    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
-    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
-    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
-    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatchingAnalysis.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMatchingAnalysis.hpp
+  bundledCode: "#line 2 \"daily/graph/BipartiteMatchingAnalysis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatchingAnalysis.hpp.html\n\
+    \n#line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it\
+    \ is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
+    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
+    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
+    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
+    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
+    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -113,15 +113,16 @@ data:
     \ {\n        auto [u,v]=edges[id];\n        result.status.push_back(component[u]==component[nl+v]\
     \ ? MatchingEdge::optional :\n                                left[u]==id ? MatchingEdge::forced\
     \ : MatchingEdge::never);\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include \"BipartiteMatching.hpp\"\n#include <cstddef>\n#include <limits>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nenum class MatchingEdge { never, optional, forced };\nstruct\
-    \ BipartiteMatchingAnalysis {\n    std::vector<int> matching;\n    std::vector<MatchingEdge>\
-    \ status;\n};\n\n// Input edge IDs are their indices, including parallel edges.\n\
-    inline BipartiteMatchingAnalysis analyze_bipartite_matching(\n    int nl,int nr,std::span<const\
-    \ std::pair<int,int>> edges) {\n    if (nl<0 || nr<0) throw std::invalid_argument(\"\
-    negative bipartite size\");\n    if (nl>std::numeric_limits<int>::max()-2-nr)\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/BipartiteMatchingAnalysis.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatchingAnalysis.hpp.html\n\
+    \n#include \"BipartiteMatching.hpp\"\n#include <cstddef>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class MatchingEdge { never, optional, forced\
+    \ };\nstruct BipartiteMatchingAnalysis {\n    std::vector<int> matching;\n   \
+    \ std::vector<MatchingEdge> status;\n};\n\n// Input edge IDs are their indices,\
+    \ including parallel edges.\ninline BipartiteMatchingAnalysis analyze_bipartite_matching(\n\
+    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    if (nl<0\
+    \ || nr<0) throw std::invalid_argument(\"negative bipartite size\");\n    if (nl>std::numeric_limits<int>::max()-2-nr)\n\
     \        throw std::length_error(\"bipartite graph too large\");\n    auto match=bipartite_matching(nl,nr,edges);\n\
     \    const auto& left=match.left_edge;\n    const auto& right=match.right_edge;\n\
     \    // Residual arcs of the unit flow network. Keep source/sink arcs: they\n\
@@ -155,8 +156,8 @@ data:
   - daily/graph/BipartiteEdgeColoring.hpp
   - tests/bipartite_edge_coloring.cpp
   - tests/bipartite_matching_analysis.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
@@ -203,6 +204,6 @@ Hopcroft–Karp 法のあと、始点・終点も含めた単位容量ネット�
 辺の状態を変えられることと、対応する残余辺が有向閉路にあることが同値です。
 始点と終点を残すことで、どの頂点が未マッチになるかの交換も扱えます。
 
-左右の頂点数の合計を $N$、入力辺数を $M$ とすると、時間 $O(1+(N+M)\sqrt N)$、
-領域 $O(1+N+M)$。定数項は空グラフでも置く始点・終点の分。
+左右の頂点数の合計を $N$、入力辺数を $M$ とすると、時間 $O((N+M)\sqrt N)$、
+領域 $O(N+M)$。空グラフでは補助の始点・終点だけなので時間・領域とも定数。
 マッチング・強連結成分とも反復処理です。C++20・SIMD 不要です。

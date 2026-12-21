@@ -6,23 +6,25 @@ data:
     path: tests/daily_advanced_range_maps.cpp
     title: tests/daily_advanced_range_maps.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
     title: verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/OrderedFoldMap.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <memory>\n#include <optional>\n\
-    #include <utility>\n\nnamespace eez::daily {\n\ntemplate<class Key,class T,class\
-    \ Op,class Less=std::less<Key>>\nclass OrderedFoldMap {\n    using S=std::size_t;\n\
-    \    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n    struct Node{\n  \
-    \      Key key;\n        T value,fold;\n        std::uint64_t priority;\n    \
-    \    S size=1;\n        Ptr left,right;\n        Node(Key k,T v,std::uint64_t\
-    \ p):key(std::move(k)),value(std::move(v)),fold(value),priority(p){}\n    };\n\
-    \    Ptr root_;\n    T id_;\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]]\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OrderedFoldMap.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OrderedFoldMap.hpp
+  bundledCode: "#line 2 \"daily/data-structure/OrderedFoldMap.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OrderedFoldMap.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <memory>\n\
+    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Key,class T,class Op,class Less=std::less<Key>>\nclass OrderedFoldMap {\n  \
+    \  using S=std::size_t;\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
+    \    struct Node{\n        Key key;\n        T value,fold;\n        std::uint64_t\
+    \ priority;\n        S size=1;\n        Ptr left,right;\n        Node(Key k,T\
+    \ v,std::uint64_t p):key(std::move(k)),value(std::move(v)),fold(value),priority(p){}\n\
+    \    };\n    Ptr root_;\n    T id_;\n    [[no_unique_address]] Op op_;\n    [[no_unique_address]]\
     \ Less less_;\n    std::uint64_t seed_;\n\n    std::uint64_t priority(){\n   \
     \     auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;\n\
     \        x=(x^(x>>27))*0x94d049bb133111ebULL;\n        return x^(x>>31);\n   \
@@ -67,10 +69,12 @@ data:
     \ op_(from(p->left,lo),op_(p->value,before(p->right,hi)));\n        }\n      \
     \  return id_;\n    }\n    T all_fold() const {return fold(root_);}\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <memory>\n#include <optional>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class Key,class T,class Op,class Less=std::less<Key>>\nclass OrderedFoldMap\
-    \ {\n    using S=std::size_t;\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OrderedFoldMap.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OrderedFoldMap.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <memory>\n\
+    #include <optional>\n#include <utility>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Key,class T,class Op,class Less=std::less<Key>>\nclass OrderedFoldMap {\n  \
+    \  using S=std::size_t;\n    struct Node;\n    using Ptr=std::unique_ptr<Node>;\n\
     \    struct Node{\n        Key key;\n        T value,fold;\n        std::uint64_t\
     \ priority;\n        S size=1;\n        Ptr left,right;\n        Node(Key k,T\
     \ v,std::uint64_t p):key(std::move(k)),value(std::move(v)),fold(value),priority(p){}\n\
@@ -124,8 +128,8 @@ data:
   path: daily/data-structure/OrderedFoldMap.hpp
   requiredBy:
   - tests/daily_advanced_range_maps.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-ordered-map-composition.test.cpp
 documentation_of: daily/data-structure/OrderedFoldMap.hpp
@@ -150,5 +154,5 @@ title: "\u672A\u767B\u9332\u30AD\u30FC\u3067\u4F5C\u308B\u9806\u5E8F\u4ED8\u304D
 
 ## 計算量
 
-要素数 $N$ で更新・区間照会・順位照会は期待 $O(1+\log(N+1))$、全体集約と要素数取得は $O(1)$、領域は $O(N+1)$。木が偏ったときは探索・更新・区間照会の最悪時間が $O(N+1)$。
+要素数 $N$ で更新・区間照会・順位照会は期待 $O(\log(N+2))$、全体集約と要素数取得は $O(1)$、領域は $O(N)$。木が偏ったときは探索・更新・区間照会の最悪時間が $O(N)$。
 各比較、値のコピー、集約演算の費用を定数とした場合。

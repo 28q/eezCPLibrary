@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/SpanningForestSensitivity.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u611F\u5EA6\u5206\u6790"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/minimum_spanning_tree
@@ -20,14 +20,15 @@ data:
     - https://judge.yosupo.jp/problem/minimum_spanning_tree
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/minimum_spanning_tree\"\n\
-    #include <iostream>\n#line 2 \"daily/graph/SpanningForestSensitivity.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <tuple>\n#include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace eez::daily {\n\
-    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
-    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    #include <iostream>\n#line 2 \"daily/graph/SpanningForestSensitivity.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/graph/SpanningForestSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <tuple>\n#include <utility>\n#include <vector>\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#line 11 \"daily/tree/HeavyLightDecomposition.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nclass HeavyLightDecomposition {\npublic:\n    struct Segment\
+    \ { int l,r; bool reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
     \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
     tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
     \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
@@ -88,7 +89,7 @@ data:
     \        if(v==root) emit(0,size());\n        else if(pos[root]<l || pos[root]>=r)\
     \ emit(l,r);\n        else {\n            auto [a,b]=subtree(ancestor(root,dep[root]-dep[v]-1));\n\
     \            if(a>0) emit(0,a);\n            if(b<size()) emit(b,size());\n  \
-    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 14 \"daily/graph/SpanningForestSensitivity.hpp\"\
+    \      }\n    }\n};\n\n} // namespace eez::daily\n#line 15 \"daily/graph/SpanningForestSensitivity.hpp\"\
     \n\nnamespace eez::daily {\nclass SpanningForestSensitivity {\npublic:\n    using\
     \ Wide=__int128_t;\n    struct Edge{int u,v; std::int64_t weight;};\n    // Relative\
     \ to forest(); -1,-1 means retain it unchanged.\n    struct Change{Wide cost;\
@@ -173,8 +174,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:20:52+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/spanning_forest_sensitivity.test.cpp
 layout: document

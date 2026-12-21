@@ -6,10 +6,10 @@ data:
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
       \u9805\u5F0F\u5FA9\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MinimumSpanningForestCount.hpp
     title: "\u6700\u5C0F\u5168\u57DF\u68EE\u306E\u500B\u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
@@ -26,31 +26,33 @@ data:
     path: tests/daily_number_algebra.cpp
     title: tests/daily_number_algebra.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
     title: verify/verify-yosupo-math/yosupo-system-of-linear-equations-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n\n#include <cassert>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass DenseMatrix\
-    \ {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\npublic:\n   \
-    \ DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{}) : rows_(n), cols_(m)\
-    \ {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"matrix\
-    \ too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t rows()\
-    \ const { return rows_; }\n    std::size_t cols() const { return cols_; }\n  \
-    \  typename std::vector<T>::reference operator()(std::size_t i, std::size_t j)\
-    \ {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_ +\
-    \ j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/DenseMatrix.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\
+    \npublic:\n    DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{})\
+    \ : rows_(n), cols_(m) {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"\
+    matrix too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t\
+    \ rows() const { return rows_; }\n    std::size_t cols() const { return cols_;\
+    \ }\n    typename std::vector<T>::reference operator()(std::size_t i, std::size_t\
+    \ j) {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_\
+    \ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
     \ i, std::size_t j) const {\n        assert(i < rows_ && j < cols_);\n       \
     \ return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class T, class Add = std::plus<T>,\
     \ class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_product(const DenseMatrix<T>&\
@@ -69,16 +71,18 @@ data:
     \ if (k & 1) r = matrix_product(r, a, zero, add, mul);\n        if (k > 1) a =\
     \ matrix_product(a, a, zero, add, mul);\n    }\n    return r;\n}\n\n}  // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n\
-    \    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t n, std::size_t\
-    \ m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m && n > data_.max_size()\
-    \ / m) throw std::length_error(\"matrix too large\");\n        data_.assign(n\
-    \ * m, fill);\n    }\n    std::size_t rows() const { return rows_; }\n    std::size_t\
-    \ cols() const { return cols_; }\n    typename std::vector<T>::reference operator()(std::size_t\
-    \ i, std::size_t j) {\n        assert(i < rows_ && j < cols_);\n        return\
-    \ data_[i * cols_ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/DenseMatrix.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\
+    \npublic:\n    DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{})\
+    \ : rows_(n), cols_(m) {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"\
+    matrix too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t\
+    \ rows() const { return rows_; }\n    std::size_t cols() const { return cols_;\
+    \ }\n    typename std::vector<T>::reference operator()(std::size_t i, std::size_t\
+    \ j) {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_\
+    \ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
     \ i, std::size_t j) const {\n        assert(i < rows_ && j < cols_);\n       \
     \ return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class T, class Add = std::plus<T>,\
     \ class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_product(const DenseMatrix<T>&\
@@ -108,8 +112,8 @@ data:
   - tests/daily_certificates_and_digits.cpp
   - tests/daily_banded_and_counting.cpp
   - tests/daily_number_algebra.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
   - verify/verify-yosupo-math/yosupo-pow-of-matrix-daily.test.cpp

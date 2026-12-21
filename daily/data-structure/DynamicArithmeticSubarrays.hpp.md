@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicArithmeticSubarrays.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicArithmeticSubarrays.hpp
   bundledCode: "#line 2 \"daily/data-structure/DynamicArithmeticSubarrays.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicArithmeticSubarrays.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -108,27 +110,28 @@ data:
     \ l,std::size_t r) const {\n        if (l>r || r>size()) throw std::out_of_range(\"\
     arithmetic subarray range\");\n        if (l==r) return {};\n        return stats(tree_.fold(l,r-1),l,r-l);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Point replacement;\
-    \ count and find the longest nonempty arithmetic\n// subarrays wholly contained\
-    \ in a half-open query interval.\nclass DynamicArithmeticSubarrays {\npublic:\n\
-    \    using Value=std::int64_t;\n    struct Stats {\n        std::uint64_t count=0;\n\
-    \        std::optional<std::pair<std::size_t,std::size_t>> longest;\n        bool\
-    \ operator==(const Stats&) const=default;\n    };\nprivate:\n    using N=std::uint32_t;\n\
-    \    struct Difference {\n        std::uint64_t magnitude=0;\n        bool negative=false;\n\
-    \        bool operator==(const Difference&) const=default;\n    };\n    static\
-    \ Difference difference(Value after,Value before) {\n        const auto a=std::uint64_t(after),b=std::uint64_t(before);\n\
-    \        // Magnitude can exceed INT64_MAX. Distinct opposite signs must\n   \
-    \     // not collide even if their unsigned low words are equal.\n        return\
-    \ after<before?Difference{b-a,true}:Difference{a-b,false};\n    }\n    struct\
-    \ Summary {\n        Difference first,last;\n        std::uint64_t count=0;\n\
-    \        N len=0,pre=0,suf=0,best=0,pos=0;\n        void consider(N length,N start)\
-    \ {\n            if (length>best || (length==best && start<pos)) { best=length;\
-    \ pos=start; }\n        }\n    };\n    struct Join {\n        Summary operator()(const\
-    \ Summary& a,const Summary& b) const {\n            if (!a.len) return b;\n  \
-    \          if (!b.len) return a;\n            Summary c{a.first,b.last,a.count+b.count,a.len+b.len,a.pre,b.suf,a.best,a.pos};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicArithmeticSubarrays.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicArithmeticSubarrays.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \n// Point replacement; count and find the longest nonempty arithmetic\n// subarrays\
+    \ wholly contained in a half-open query interval.\nclass DynamicArithmeticSubarrays\
+    \ {\npublic:\n    using Value=std::int64_t;\n    struct Stats {\n        std::uint64_t\
+    \ count=0;\n        std::optional<std::pair<std::size_t,std::size_t>> longest;\n\
+    \        bool operator==(const Stats&) const=default;\n    };\nprivate:\n    using\
+    \ N=std::uint32_t;\n    struct Difference {\n        std::uint64_t magnitude=0;\n\
+    \        bool negative=false;\n        bool operator==(const Difference&) const=default;\n\
+    \    };\n    static Difference difference(Value after,Value before) {\n      \
+    \  const auto a=std::uint64_t(after),b=std::uint64_t(before);\n        // Magnitude\
+    \ can exceed INT64_MAX. Distinct opposite signs must\n        // not collide even\
+    \ if their unsigned low words are equal.\n        return after<before?Difference{b-a,true}:Difference{a-b,false};\n\
+    \    }\n    struct Summary {\n        Difference first,last;\n        std::uint64_t\
+    \ count=0;\n        N len=0,pre=0,suf=0,best=0,pos=0;\n        void consider(N\
+    \ length,N start) {\n            if (length>best || (length==best && start<pos))\
+    \ { best=length; pos=start; }\n        }\n    };\n    struct Join {\n        Summary\
+    \ operator()(const Summary& a,const Summary& b) const {\n            if (!a.len)\
+    \ return b;\n            if (!b.len) return a;\n            Summary c{a.first,b.last,a.count+b.count,a.len+b.len,a.pre,b.suf,a.best,a.pos};\n\
     \            c.consider(b.best,a.len+b.pos);\n            if (a.last==b.first)\
     \ {\n                c.count+=std::uint64_t(a.suf)*b.pre;\n                if\
     \ (a.pre==a.len) c.pre+=b.pre;\n                if (b.suf==b.len) c.suf+=a.suf;\n\
@@ -160,7 +163,7 @@ data:
   path: daily/data-structure/DynamicArithmeticSubarrays.hpp
   requiredBy:
   - tests/daily_dynamic_arithmetic_subarrays.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicArithmeticSubarrays.hpp
@@ -190,7 +193,7 @@ title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u7B49\u5DEE\u90E8\u5206\u914D\u5217
 
 ## 計算量
 
-$N$ 要素で構築・領域 $O(N+1)$、点代入と区間照会 $O(1+\log(N+1))$。
+$N$ 要素で構築・領域 $O(N)$、点代入と区間照会 $O(\log(N+2))$。
 同じ値の再代入、空・1 要素の照会、全体集計、点の取得は定数時間。
 長さ $2$ 以上の等差部分配列は隣接差が等しいランに対応するため、
 隣接差のセグメント木を持ち、点代入では二つ以下の差を更新する。

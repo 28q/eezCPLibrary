@@ -10,21 +10,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/MultistageSwitchingPlan.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct MultistageSwitchingPlan {\n    std::int64_t\
-    \ cost;\n    std::vector<std::size_t> states;\n};\n\ninline std::optional<MultistageSwitchingPlan>\
-    \ multistage_switching_plan(\n    std::span<const std::int64_t> positions,\n \
-    \   const std::vector<std::vector<std::optional<std::int64_t>>>& fees,\n    std::span<const\
-    \ std::uint64_t> rates) {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
-    \    const auto k=positions.size(),t=fees.size();\n    if(rates.size()!=(t?t-1:0))throw\
-    \ std::invalid_argument(\"switching rate count\");\n    if(!std::is_sorted(positions.begin(),positions.end()))throw\
-    \ std::invalid_argument(\"unsorted switching positions\");\n    for(const auto&\
-    \ row:fees)if(row.size()!=k)throw std::invalid_argument(\"ragged switching fees\"\
-    );\n    if(!t)return MultistageSwitchingPlan{0,{}};\n    if(!k)return std::nullopt;\n\
-    \    const auto add=[](I a,I b){\n        if((b>0&&a>std::numeric_limits<I>::max()-b)||(b<0&&a<std::numeric_limits<I>::min()-b))\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/MultistageSwitchingPlan.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MultistageSwitchingPlan.hpp
+  bundledCode: "#line 2 \"daily/dp/MultistageSwitchingPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/MultistageSwitchingPlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MultistageSwitchingPlan\
+    \ {\n    std::int64_t cost;\n    std::vector<std::size_t> states;\n};\n\ninline\
+    \ std::optional<MultistageSwitchingPlan> multistage_switching_plan(\n    std::span<const\
+    \ std::int64_t> positions,\n    const std::vector<std::vector<std::optional<std::int64_t>>>&\
+    \ fees,\n    std::span<const std::uint64_t> rates) {\n    using I=std::int64_t;\n\
+    \    using U=std::uint64_t;\n    const auto k=positions.size(),t=fees.size();\n\
+    \    if(rates.size()!=(t?t-1:0))throw std::invalid_argument(\"switching rate count\"\
+    );\n    if(!std::is_sorted(positions.begin(),positions.end()))throw std::invalid_argument(\"\
+    unsorted switching positions\");\n    for(const auto& row:fees)if(row.size()!=k)throw\
+    \ std::invalid_argument(\"ragged switching fees\");\n    if(!t)return MultistageSwitchingPlan{0,{}};\n\
+    \    if(!k)return std::nullopt;\n    const auto add=[](I a,I b){\n        if((b>0&&a>std::numeric_limits<I>::max()-b)||(b<0&&a<std::numeric_limits<I>::min()-b))\n\
     \            throw std::overflow_error(\"switching total cost\");\n        return\
     \ a+b;\n    };\n    // Compute signed cost plus an unsigned move cost without\
     \ requiring\n    // the move cost itself to fit in a signed integer.\n    const\
@@ -52,9 +54,11 @@ data:
     \    }\n    if(!best)return std::nullopt;\n    MultistageSwitchingPlan res{best->first,std::vector<std::size_t>(t)};\n\
     \    for(auto i=best->second,s=t;s--;){res.states[s]=i;i=pred[s][i];}\n    return\
     \ res;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MultistageSwitchingPlan\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/MultistageSwitchingPlan.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/MultistageSwitchingPlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct MultistageSwitchingPlan\
     \ {\n    std::int64_t cost;\n    std::vector<std::size_t> states;\n};\n\ninline\
     \ std::optional<MultistageSwitchingPlan> multistage_switching_plan(\n    std::span<const\
     \ std::int64_t> positions,\n    const std::vector<std::vector<std::optional<std::int64_t>>>&\
@@ -97,7 +101,7 @@ data:
   path: daily/dp/MultistageSwitchingPlan.hpp
   requiredBy:
   - tests/daily_chain_and_anchored_plans.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/MultistageSwitchingPlan.hpp

@@ -24,20 +24,22 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/CircleIntersection.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <limits>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\nstruct RealPoint { long double x, y; };\nstruct Circle\
-    \ { RealPoint center; long double radius; };\nenum class IntersectionCount { none,\
-    \ one, two, coincident };\nstruct CircleIntersection {\n    IntersectionCount\
-    \ count;\n    std::array<RealPoint, 2> points{};\n};\n\nnamespace circle_intersection_detail\
-    \ {\ninline CircleIntersection chord(RealPoint p, RealPoint normal, long double\
-    \ half, bool tangent) {\n    if (tangent) return {IntersectionCount::one, {p,\
-    \ p}};\n    return {IntersectionCount::two, {{{p.x - half * normal.x, p.y - half\
-    \ * normal.y},\n                                      {p.x + half * normal.x,\
-    \ p.y + half * normal.y}}}};\n}\ninline void validate(Circle c, long double eps)\
-    \ {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps) ||\
-    \ eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleIntersection.hpp
+  bundledCode: "#line 2 \"daily/geometry/CircleIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint { long double\
+    \ x, y; };\nstruct Circle { RealPoint center; long double radius; };\nenum class\
+    \ IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
+    \ {\n    IntersectionCount count;\n    std::array<RealPoint, 2> points{};\n};\n\
+    \nnamespace circle_intersection_detail {\ninline CircleIntersection chord(RealPoint\
+    \ p, RealPoint normal, long double half, bool tangent) {\n    if (tangent) return\
+    \ {IntersectionCount::one, {p, p}};\n    return {IntersectionCount::two, {{{p.x\
+    \ - half * normal.x, p.y - half * normal.y},\n                               \
+    \       {p.x + half * normal.x, p.y + half * normal.y}}}};\n}\ninline void validate(Circle\
+    \ c, long double eps) {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps)\
+    \ || eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
     );\n}\n}\n\ninline constexpr long double circle_intersection_epsilon =\n    64\
     \ * std::numeric_limits<long double>::epsilon();\n\n// Intersection with the infinite\
     \ line through distinct points a and b.\ninline CircleIntersection intersect_circle_line(Circle\
@@ -67,10 +69,12 @@ data:
     \    auto half = tangent ? 0 : std::sqrt((outer * (sum + d)) * ((inner / d) *\
     \ ((d + diff) / d))) / 2;\n    return chord(mid, {-v.y, v.x}, half, tangent);\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cmath>\n\
-    #include <limits>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint\
-    \ { long double x, y; };\nstruct Circle { RealPoint center; long double radius;\
-    \ };\nenum class IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/CircleIntersection.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint { long double\
+    \ x, y; };\nstruct Circle { RealPoint center; long double radius; };\nenum class\
+    \ IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
     \ {\n    IntersectionCount count;\n    std::array<RealPoint, 2> points{};\n};\n\
     \nnamespace circle_intersection_detail {\ninline CircleIntersection chord(RealPoint\
     \ p, RealPoint normal, long double half, bool tangent) {\n    if (tangent) return\
@@ -117,7 +121,7 @@ data:
   - tests/daily_geometric_search.cpp
   - tests/daily_geometry_basics.cpp
   - tests/daily_solid_and_visibility.cpp
-  timestamp: '2026-12-19 00:27:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/CircleIntersection.hpp

@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/AlternatingForm.hpp
     title: "\u4EA4\u4EE3\u5F62\u5F0F\u306E\u6A19\u6E96\u5F62\u30FB\u30E9\u30F3\u30AF\
       \u30FB\u30D1\u30D5\u30A3\u30A2\u30F3"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/pfaffian_of_matrix
@@ -20,7 +20,7 @@ data:
     - https://judge.yosupo.jp/problem/pfaffian_of_matrix
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/pfaffian_of_matrix\"\n#line\
-    \ 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -76,13 +76,14 @@ data:
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
     \    return out;\n}\n}\n#line 2 \"daily/linear-algebra/AlternatingForm.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/linear-algebra/AlternatingForm.hpp\"\
-    \n#include <limits>\n#include <optional>\n#line 8 \"daily/linear-algebra/AlternatingForm.hpp\"\
-    \n#include <utility>\n#line 10 \"daily/linear-algebra/AlternatingForm.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nstruct AlternatingForm {\n    T pfaffian;\n\
-    \    std::vector<T> pivots;\n    std::optional<std::vector<T>> basis; // Row-major\
-    \ Q, columns are the new basis.\n    std::size_t rank() const { return 2 * pivots.size();\
-    \ }\n};\n\ntemplate<class T, class Inverse>\nAlternatingForm<T> reduce_alternating_form(\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/AlternatingForm.hpp.html\n\
+    #line 4 \"daily/linear-algebra/AlternatingForm.hpp\"\n#include <limits>\n#include\
+    \ <optional>\n#line 8 \"daily/linear-algebra/AlternatingForm.hpp\"\n#include <utility>\n\
+    #line 10 \"daily/linear-algebra/AlternatingForm.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct AlternatingForm {\n    T pfaffian;\n    std::vector<T>\
+    \ pivots;\n    std::optional<std::vector<T>> basis; // Row-major Q, columns are\
+    \ the new basis.\n    std::size_t rank() const { return 2 * pivots.size(); }\n\
+    };\n\ntemplate<class T, class Inverse>\nAlternatingForm<T> reduce_alternating_form(\n\
     \    std::size_t n, std::span<const T> matrix, const T& zero, const T& one,\n\
     \    Inverse inverse, bool with_basis = false) {\n    using Size = std::size_t;\n\
     \    if ((n && n > std::numeric_limits<Size>::max() / n) || matrix.size() != n\
@@ -142,8 +143,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:15:04+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-pfaffian-of-matrix.test.cpp
 layout: document

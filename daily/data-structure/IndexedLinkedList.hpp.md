@@ -11,40 +11,41 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/IndexedLinkedList.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// One doubly linked order over\
-    \ reusable integer handles. Links use a\n// circular sentinel, and reversing the\
-    \ logical direction is constant time.\nclass IndexedLinkedList {\npublic:\n  \
-    \  using Id=std::uint32_t;\nprivate:\n    struct Link { Id prev,next; };\n   \
-    \ Id head_;\n    std::vector<Link> links_;\n    std::size_t size_=0;\n    bool\
-    \ reversed_=false;\n\n    static Id check_capacity(std::size_t n) {\n        if\
-    \ (n>=std::numeric_limits<Id>::max()) throw std::length_error(\"indexed list capacity\"\
-    );\n        return static_cast<Id>(n);\n    }\n    void check(Id i) const {\n\
-    \        if (i>=head_) throw std::out_of_range(\"indexed list handle\");\n   \
-    \ }\n    bool linked(Id i) const { return links_[i].next!=i; }\n    Id forward(Id\
-    \ i) const { return reversed_?links_[i].prev:links_[i].next; }\n    Id backward(Id\
-    \ i) const { return reversed_?links_[i].next:links_[i].prev; }\n    void connect(Id\
-    \ a,Id b) {\n        if (reversed_) { links_[a].prev=b; links_[b].next=a; }\n\
-    \        else { links_[a].next=b; links_[b].prev=a; }\n    }\n    void unlink(Id\
-    \ i) {\n        connect(backward(i),forward(i));\n        links_[i]={i,i};\n \
-    \   }\n    void link_after(Id pos,Id i) {\n        const auto next=forward(pos);\n\
-    \        connect(pos,i);\n        connect(i,next);\n    }\n    bool add_after(Id\
-    \ pos,Id i) {\n        if (linked(i)) return false;\n        link_after(pos,i);\n\
-    \        ++size_;\n        return true;\n    }\n    std::optional<Id> item(Id\
-    \ i) const { return i==head_?std::nullopt:std::optional<Id>(i); }\npublic:\n \
-    \   explicit IndexedLinkedList(std::size_t capacity,std::span<const Id> initial={})\n\
-    \        :head_(check_capacity(capacity)),links_(capacity+1) {\n        for(Id\
-    \ i=0;i<=head_;++i) links_[i]={i,i};\n        for(Id i:initial)\n            if(!push_back(i))\
-    \ throw std::invalid_argument(\"repeated indexed list handle\");\n    }\n    std::size_t\
-    \ capacity() const { return head_; }\n    std::size_t size() const { return size_;\
-    \ }\n    bool empty() const { return size_==0; }\n    bool contains(Id i) const\
-    \ { check(i); return linked(i); }\n    std::optional<Id> first() const { return\
-    \ item(forward(head_)); }\n    std::optional<Id> last() const { return item(backward(head_));\
-    \ }\n    std::optional<Id> next(Id i) const { check(i); return linked(i)?item(forward(i)):std::nullopt;\
-    \ }\n    std::optional<Id> previous(Id i) const { check(i); return linked(i)?item(backward(i)):std::nullopt;\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedLinkedList.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IndexedLinkedList.hpp
+  bundledCode: "#line 2 \"daily/data-structure/IndexedLinkedList.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedLinkedList.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// One doubly linked order over reusable integer handles. Links use a\n\
+    // circular sentinel, and reversing the logical direction is constant time.\n\
+    class IndexedLinkedList {\npublic:\n    using Id=std::uint32_t;\nprivate:\n  \
+    \  struct Link { Id prev,next; };\n    Id head_;\n    std::vector<Link> links_;\n\
+    \    std::size_t size_=0;\n    bool reversed_=false;\n\n    static Id check_capacity(std::size_t\
+    \ n) {\n        if (n>=std::numeric_limits<Id>::max()) throw std::length_error(\"\
+    indexed list capacity\");\n        return static_cast<Id>(n);\n    }\n    void\
+    \ check(Id i) const {\n        if (i>=head_) throw std::out_of_range(\"indexed\
+    \ list handle\");\n    }\n    bool linked(Id i) const { return links_[i].next!=i;\
+    \ }\n    Id forward(Id i) const { return reversed_?links_[i].prev:links_[i].next;\
+    \ }\n    Id backward(Id i) const { return reversed_?links_[i].next:links_[i].prev;\
+    \ }\n    void connect(Id a,Id b) {\n        if (reversed_) { links_[a].prev=b;\
+    \ links_[b].next=a; }\n        else { links_[a].next=b; links_[b].prev=a; }\n\
+    \    }\n    void unlink(Id i) {\n        connect(backward(i),forward(i));\n  \
+    \      links_[i]={i,i};\n    }\n    void link_after(Id pos,Id i) {\n        const\
+    \ auto next=forward(pos);\n        connect(pos,i);\n        connect(i,next);\n\
+    \    }\n    bool add_after(Id pos,Id i) {\n        if (linked(i)) return false;\n\
+    \        link_after(pos,i);\n        ++size_;\n        return true;\n    }\n \
+    \   std::optional<Id> item(Id i) const { return i==head_?std::nullopt:std::optional<Id>(i);\
+    \ }\npublic:\n    explicit IndexedLinkedList(std::size_t capacity,std::span<const\
+    \ Id> initial={})\n        :head_(check_capacity(capacity)),links_(capacity+1)\
+    \ {\n        for(Id i=0;i<=head_;++i) links_[i]={i,i};\n        for(Id i:initial)\n\
+    \            if(!push_back(i)) throw std::invalid_argument(\"repeated indexed\
+    \ list handle\");\n    }\n    std::size_t capacity() const { return head_; }\n\
+    \    std::size_t size() const { return size_; }\n    bool empty() const { return\
+    \ size_==0; }\n    bool contains(Id i) const { check(i); return linked(i); }\n\
+    \    std::optional<Id> first() const { return item(forward(head_)); }\n    std::optional<Id>\
+    \ last() const { return item(backward(head_)); }\n    std::optional<Id> next(Id\
+    \ i) const { check(i); return linked(i)?item(forward(i)):std::nullopt; }\n   \
+    \ std::optional<Id> previous(Id i) const { check(i); return linked(i)?item(backward(i)):std::nullopt;\
     \ }\n    bool push_front(Id i) { check(i); return add_after(head_,i); }\n    bool\
     \ push_back(Id i) { check(i); return add_after(backward(head_),i); }\n    bool\
     \ insert_after(Id pos,Id i) {\n        check(pos); check(i);\n        return linked(pos)\
@@ -64,38 +65,40 @@ data:
     \ true;\n    }\n    std::vector<Id> materialize() const {\n        std::vector<Id>\
     \ a;\n        a.reserve(size_);\n        for(auto i=forward(head_);i!=head_;i=forward(i))\
     \ a.push_back(i);\n        return a;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n\
-    // One doubly linked order over reusable integer handles. Links use a\n// circular\
-    \ sentinel, and reversing the logical direction is constant time.\nclass IndexedLinkedList\
-    \ {\npublic:\n    using Id=std::uint32_t;\nprivate:\n    struct Link { Id prev,next;\
-    \ };\n    Id head_;\n    std::vector<Link> links_;\n    std::size_t size_=0;\n\
-    \    bool reversed_=false;\n\n    static Id check_capacity(std::size_t n) {\n\
-    \        if (n>=std::numeric_limits<Id>::max()) throw std::length_error(\"indexed\
-    \ list capacity\");\n        return static_cast<Id>(n);\n    }\n    void check(Id\
-    \ i) const {\n        if (i>=head_) throw std::out_of_range(\"indexed list handle\"\
-    );\n    }\n    bool linked(Id i) const { return links_[i].next!=i; }\n    Id forward(Id\
-    \ i) const { return reversed_?links_[i].prev:links_[i].next; }\n    Id backward(Id\
-    \ i) const { return reversed_?links_[i].next:links_[i].prev; }\n    void connect(Id\
-    \ a,Id b) {\n        if (reversed_) { links_[a].prev=b; links_[b].next=a; }\n\
-    \        else { links_[a].next=b; links_[b].prev=a; }\n    }\n    void unlink(Id\
-    \ i) {\n        connect(backward(i),forward(i));\n        links_[i]={i,i};\n \
-    \   }\n    void link_after(Id pos,Id i) {\n        const auto next=forward(pos);\n\
-    \        connect(pos,i);\n        connect(i,next);\n    }\n    bool add_after(Id\
-    \ pos,Id i) {\n        if (linked(i)) return false;\n        link_after(pos,i);\n\
-    \        ++size_;\n        return true;\n    }\n    std::optional<Id> item(Id\
-    \ i) const { return i==head_?std::nullopt:std::optional<Id>(i); }\npublic:\n \
-    \   explicit IndexedLinkedList(std::size_t capacity,std::span<const Id> initial={})\n\
-    \        :head_(check_capacity(capacity)),links_(capacity+1) {\n        for(Id\
-    \ i=0;i<=head_;++i) links_[i]={i,i};\n        for(Id i:initial)\n            if(!push_back(i))\
-    \ throw std::invalid_argument(\"repeated indexed list handle\");\n    }\n    std::size_t\
-    \ capacity() const { return head_; }\n    std::size_t size() const { return size_;\
-    \ }\n    bool empty() const { return size_==0; }\n    bool contains(Id i) const\
-    \ { check(i); return linked(i); }\n    std::optional<Id> first() const { return\
-    \ item(forward(head_)); }\n    std::optional<Id> last() const { return item(backward(head_));\
-    \ }\n    std::optional<Id> next(Id i) const { check(i); return linked(i)?item(forward(i)):std::nullopt;\
-    \ }\n    std::optional<Id> previous(Id i) const { check(i); return linked(i)?item(backward(i)):std::nullopt;\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/IndexedLinkedList.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedLinkedList.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// One doubly linked order over reusable integer handles. Links use a\n\
+    // circular sentinel, and reversing the logical direction is constant time.\n\
+    class IndexedLinkedList {\npublic:\n    using Id=std::uint32_t;\nprivate:\n  \
+    \  struct Link { Id prev,next; };\n    Id head_;\n    std::vector<Link> links_;\n\
+    \    std::size_t size_=0;\n    bool reversed_=false;\n\n    static Id check_capacity(std::size_t\
+    \ n) {\n        if (n>=std::numeric_limits<Id>::max()) throw std::length_error(\"\
+    indexed list capacity\");\n        return static_cast<Id>(n);\n    }\n    void\
+    \ check(Id i) const {\n        if (i>=head_) throw std::out_of_range(\"indexed\
+    \ list handle\");\n    }\n    bool linked(Id i) const { return links_[i].next!=i;\
+    \ }\n    Id forward(Id i) const { return reversed_?links_[i].prev:links_[i].next;\
+    \ }\n    Id backward(Id i) const { return reversed_?links_[i].next:links_[i].prev;\
+    \ }\n    void connect(Id a,Id b) {\n        if (reversed_) { links_[a].prev=b;\
+    \ links_[b].next=a; }\n        else { links_[a].next=b; links_[b].prev=a; }\n\
+    \    }\n    void unlink(Id i) {\n        connect(backward(i),forward(i));\n  \
+    \      links_[i]={i,i};\n    }\n    void link_after(Id pos,Id i) {\n        const\
+    \ auto next=forward(pos);\n        connect(pos,i);\n        connect(i,next);\n\
+    \    }\n    bool add_after(Id pos,Id i) {\n        if (linked(i)) return false;\n\
+    \        link_after(pos,i);\n        ++size_;\n        return true;\n    }\n \
+    \   std::optional<Id> item(Id i) const { return i==head_?std::nullopt:std::optional<Id>(i);\
+    \ }\npublic:\n    explicit IndexedLinkedList(std::size_t capacity,std::span<const\
+    \ Id> initial={})\n        :head_(check_capacity(capacity)),links_(capacity+1)\
+    \ {\n        for(Id i=0;i<=head_;++i) links_[i]={i,i};\n        for(Id i:initial)\n\
+    \            if(!push_back(i)) throw std::invalid_argument(\"repeated indexed\
+    \ list handle\");\n    }\n    std::size_t capacity() const { return head_; }\n\
+    \    std::size_t size() const { return size_; }\n    bool empty() const { return\
+    \ size_==0; }\n    bool contains(Id i) const { check(i); return linked(i); }\n\
+    \    std::optional<Id> first() const { return item(forward(head_)); }\n    std::optional<Id>\
+    \ last() const { return item(backward(head_)); }\n    std::optional<Id> next(Id\
+    \ i) const { check(i); return linked(i)?item(forward(i)):std::nullopt; }\n   \
+    \ std::optional<Id> previous(Id i) const { check(i); return linked(i)?item(backward(i)):std::nullopt;\
     \ }\n    bool push_front(Id i) { check(i); return add_after(head_,i); }\n    bool\
     \ push_back(Id i) { check(i); return add_after(backward(head_),i); }\n    bool\
     \ insert_after(Id pos,Id i) {\n        check(pos); check(i);\n        return linked(pos)\
@@ -120,7 +123,7 @@ data:
   path: daily/data-structure/IndexedLinkedList.hpp
   requiredBy:
   - tests/daily_indexed_linked_list.cpp
-  timestamp: '2026-12-19 04:00:37+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/IndexedLinkedList.hpp

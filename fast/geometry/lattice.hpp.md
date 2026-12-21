@@ -14,8 +14,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/geometry/lattice.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/lattice.hpp
+  bundledCode: "#line 2 \"fast/geometry/lattice.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html\n\
     // C++20, GCC/Clang. All entry points are in namespace lattice.\n// Totals on\
     \ [l,r): floor_sum(l,r,a,b,m), floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D),\
     \ quadratic_floor_sum(l,r,a,b,c,m), convex_floor_sum.\n// Closed box: count_points(region,box),\
@@ -634,9 +635,10 @@ data:
     \ || !lin.units || lin.complement)\n        throw std::invalid_argument(\"expected\
     \ intersection of half-planes\");\n    return lin.solve<false>().count;\n}\n}\n\
     using fast::count_halfplanes;\nusing fast::count_2cnf;\n} // lattice\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n//\
-    \ C++20, GCC/Clang. All entry points are in namespace lattice.\n// Totals on [l,r):\
-    \ floor_sum(l,r,a,b,m), floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m),\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/lattice.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/geometry/lattice.hpp.html\n// C++20,\
+    \ GCC/Clang. All entry points are in namespace lattice.\n// Totals on [l,r): floor_sum(l,r,a,b,m),\
+    \ floor_sum(l,r,expr),\n// sqrt_floor_sum(l,r,D), quadratic_floor_sum(l,r,a,b,c,m),\
     \ convex_floor_sum.\n// Closed box: count_points(region,box), sum_points(region,box),\
     \ contains.\n// Example: auto x=X(), y=Y(); auto region=(y<=sqrt_expr(2)*x)&&(x>0);\n\
     // See docs/geometry/lattice.md for the API, exactness and numeric limits.\n#include\
@@ -1259,7 +1261,7 @@ data:
   requiredBy:
   - tests/lattice.cpp
   - geometry/lattice.hpp
-  timestamp: '2026-12-14 19:41:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/geometry/lattice.hpp

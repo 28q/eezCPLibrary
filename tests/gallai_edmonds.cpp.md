@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/graph/GallaiEdmonds.hpp
     title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\u66F4\
       \u3068 Gallai\u2013Edmonds \u5206\u89E3"
@@ -12,17 +12,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/graph/GallaiEdmonds.hpp\"\n#include <algorithm>\n#include\
-    \ <climits>\n#include <numeric>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\n\n// Maximum-cardinality matching, tight\
-    \ Tutte barrier and sensitivity to a\n// single missing or additional vertex.\
-    \ Edges retain their input IDs.\nclass GallaiEdmonds {\npublic:\n    enum class\
-    \ Region { D, A, C };\nprivate:\n    using List = std::vector<int>;\n    using\
-    \ Edge = std::pair<int,int>;\n    struct Matching {\n        List mate, id;\n\
-    \        explicit Matching(int n) : mate(n, -1), id(n, -1) {}\n        void pair(int\
-    \ a, int b, int e) {\n            mate[a] = b;\n            mate[b] = a;\n   \
-    \         id[a] = id[b] = e;\n        }\n        List edges(int omit = -1) const\
-    \ {\n            List ans;\n            for (int i = 0; i < int(mate.size());\
+  bundledCode: "#line 2 \"fast/graph/GallaiEdmonds.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/GallaiEdmonds.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Maximum-cardinality\
+    \ matching, tight Tutte barrier and sensitivity to a\n// single missing or additional\
+    \ vertex. Edges retain their input IDs.\nclass GallaiEdmonds {\npublic:\n    enum\
+    \ class Region { D, A, C };\nprivate:\n    using List = std::vector<int>;\n  \
+    \  using Edge = std::pair<int,int>;\n    struct Matching {\n        List mate,\
+    \ id;\n        explicit Matching(int n) : mate(n, -1), id(n, -1) {}\n        void\
+    \ pair(int a, int b, int e) {\n            mate[a] = b;\n            mate[b] =\
+    \ a;\n            id[a] = id[b] = e;\n        }\n        List edges(int omit =\
+    \ -1) const {\n            List ans;\n            for (int i = 0; i < int(mate.size());\
     \ ++i)\n                if (i < mate[i] && i != omit && mate[i] != omit)\n   \
     \                 ans.push_back(id[i]);\n            return ans;\n        }\n\
     \    };\n\n    int n_, size_ = 0, odd_ = 0;\n    Matching m_;\n    List pred_,\
@@ -195,7 +195,7 @@ data:
   isVerificationFile: false
   path: tests/gallai_edmonds.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:28:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/gallai_edmonds.cpp

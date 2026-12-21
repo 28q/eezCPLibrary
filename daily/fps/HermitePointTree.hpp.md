@@ -13,30 +13,32 @@ data:
     path: tests/hermite_point_tree.cpp
     title: tests/hermite_point_tree.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
     title: verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
     title: verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/HermitePointTree.hpp\"\n// Product tree for exact\
-    \ multipoint Hasse jets and confluent interpolation.\n\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T,\
-    \ class Convolve>\nclass HermitePointTree {\n    using Poly = std::vector<T>;\n\
-    \    using Span = std::span<const T>;\n    using Size = std::size_t;\n    static\
-    \ constexpr Size cutoff = 32;\n\npublic:\n    struct Point { T x; Size multiplicity;\
-    \ };\n\nprivate:\n    std::vector<Point> points_;\n    std::vector<Size> offsets_;\n\
-    \    std::vector<Poly> product_;\n    T zero_, one_;\n    Convolve convolve_;\n\
-    \n    Poly multiply(Span a,Span b) const {\n        if (a.empty() || b.empty())\
-    \ return {};\n        const Size limit=Poly().max_size();\n        if (b.size()>limit\
-    \ || a.size()>limit-(b.size()-1))\n            throw std::length_error(\"Hermite\
-    \ convolution too large\");\n        const Size length=a.size()+b.size()-1;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/HermitePointTree.hpp
+  bundledCode: "#line 2 \"daily/fps/HermitePointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html\n\
+    // Product tree for exact multipoint Hasse jets and confluent interpolation.\n\
+    \n#include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T, class Convolve>\nclass HermitePointTree {\n    using\
+    \ Poly = std::vector<T>;\n    using Span = std::span<const T>;\n    using Size\
+    \ = std::size_t;\n    static constexpr Size cutoff = 32;\n\npublic:\n    struct\
+    \ Point { T x; Size multiplicity; };\n\nprivate:\n    std::vector<Point> points_;\n\
+    \    std::vector<Size> offsets_;\n    std::vector<Poly> product_;\n    T zero_,\
+    \ one_;\n    Convolve convolve_;\n\n    Poly multiply(Span a,Span b) const {\n\
+    \        if (a.empty() || b.empty()) return {};\n        const Size limit=Poly().max_size();\n\
+    \        if (b.size()>limit || a.size()>limit-(b.size()-1))\n            throw\
+    \ std::length_error(\"Hermite convolution too large\");\n        const Size length=a.size()+b.size()-1;\n\
     \        if (std::min(a.size(),b.size())>cutoff) {\n            auto c=convolve_(a,b);\n\
     \            if (c.size()!=length) throw std::length_error(\"wrong Hermite convolution\
     \ length\");\n            return c;\n        }\n        Poly c(length,zero_);\n\
@@ -130,28 +132,30 @@ data:
     \                f.resize(m,zero_);\n                local[i]=shifted(f,zero_-points_[i].x);\n\
     \            }\n        }\n        return recover(1,0,size(),local);\n    }\n\
     };\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Product tree for exact multipoint Hasse jets and confluent\
-    \ interpolation.\n\n#include <algorithm>\n#include <bit>\n#include <cstddef>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T, class Convolve>\nclass HermitePointTree\
-    \ {\n    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n\
-    \    using Size = std::size_t;\n    static constexpr Size cutoff = 32;\n\npublic:\n\
-    \    struct Point { T x; Size multiplicity; };\n\nprivate:\n    std::vector<Point>\
-    \ points_;\n    std::vector<Size> offsets_;\n    std::vector<Poly> product_;\n\
-    \    T zero_, one_;\n    Convolve convolve_;\n\n    Poly multiply(Span a,Span\
-    \ b) const {\n        if (a.empty() || b.empty()) return {};\n        const Size\
-    \ limit=Poly().max_size();\n        if (b.size()>limit || a.size()>limit-(b.size()-1))\n\
-    \            throw std::length_error(\"Hermite convolution too large\");\n   \
-    \     const Size length=a.size()+b.size()-1;\n        if (std::min(a.size(),b.size())>cutoff)\
-    \ {\n            auto c=convolve_(a,b);\n            if (c.size()!=length) throw\
-    \ std::length_error(\"wrong Hermite convolution length\");\n            return\
-    \ c;\n        }\n        Poly c(length,zero_);\n        for (Size i=0;i<a.size();++i)\n\
-    \            for (Size j=0;j<b.size();++j) c[i+j]=c[i+j]+a[i]*b[j];\n        return\
-    \ c;\n    }\n\n    Poly linear_power(T c,Size n) const {\n        if (n==1) return\
-    \ {std::move(c),one_};\n        Poly ans{one_}, base{c,one_};\n        while (n)\
-    \ {\n            if (n&1) ans=multiply(ans,base);\n            n>>=1;\n      \
-    \      if (n) base=multiply(base,base);\n        }\n        return ans;\n    }\n\
-    \n    void build(Size v,Size l,Size r) {\n        if (r-l==1) {\n            product_[v]=linear_power(zero_-points_[l].x,points_[l].multiplicity);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/HermitePointTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html\n//\
+    \ Product tree for exact multipoint Hasse jets and confluent interpolation.\n\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class T, class Convolve>\nclass HermitePointTree {\n    using Poly\
+    \ = std::vector<T>;\n    using Span = std::span<const T>;\n    using Size = std::size_t;\n\
+    \    static constexpr Size cutoff = 32;\n\npublic:\n    struct Point { T x; Size\
+    \ multiplicity; };\n\nprivate:\n    std::vector<Point> points_;\n    std::vector<Size>\
+    \ offsets_;\n    std::vector<Poly> product_;\n    T zero_, one_;\n    Convolve\
+    \ convolve_;\n\n    Poly multiply(Span a,Span b) const {\n        if (a.empty()\
+    \ || b.empty()) return {};\n        const Size limit=Poly().max_size();\n    \
+    \    if (b.size()>limit || a.size()>limit-(b.size()-1))\n            throw std::length_error(\"\
+    Hermite convolution too large\");\n        const Size length=a.size()+b.size()-1;\n\
+    \        if (std::min(a.size(),b.size())>cutoff) {\n            auto c=convolve_(a,b);\n\
+    \            if (c.size()!=length) throw std::length_error(\"wrong Hermite convolution\
+    \ length\");\n            return c;\n        }\n        Poly c(length,zero_);\n\
+    \        for (Size i=0;i<a.size();++i)\n            for (Size j=0;j<b.size();++j)\
+    \ c[i+j]=c[i+j]+a[i]*b[j];\n        return c;\n    }\n\n    Poly linear_power(T\
+    \ c,Size n) const {\n        if (n==1) return {std::move(c),one_};\n        Poly\
+    \ ans{one_}, base{c,one_};\n        while (n) {\n            if (n&1) ans=multiply(ans,base);\n\
+    \            n>>=1;\n            if (n) base=multiply(base,base);\n        }\n\
+    \        return ans;\n    }\n\n    void build(Size v,Size l,Size r) {\n      \
+    \  if (r-l==1) {\n            product_[v]=linear_power(zero_-points_[l].x,points_[l].multiplicity);\n\
     \            return;\n        }\n        const Size m=l+(r-l)/2;\n        build(2*v,l,m);\n\
     \        build(2*v+1,m,r);\n        product_[v]=multiply(product_[2*v],product_[2*v+1]);\n\
     \    }\n\n    Poly reciprocal(Span a,T a0inv,Size n) const {\n        Poly h{std::move(a0inv)};\n\
@@ -242,8 +246,8 @@ data:
   - daily/fps/PartialFractions.hpp
   - tests/hermite_point_tree.cpp
   - tests/daily_rational_queries.cpp
-  timestamp: '2026-12-16 03:46:56+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
   - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp

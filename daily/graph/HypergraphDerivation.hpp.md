@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/HypergraphDerivation.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DerivationRule\
-    \ {\n    int head;\n    std::uint64_t cost;\n    std::vector<int> premises;\n\
-    };\nenum class DerivationCost { sum, parallel_max };\nstruct HypergraphDerivation\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/HypergraphDerivation.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/HypergraphDerivation.hpp
+  bundledCode: "#line 2 \"daily/graph/HypergraphDerivation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/HypergraphDerivation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct DerivationRule {\n    int head;\n    std::uint64_t cost;\n    std::vector<int>\
+    \ premises;\n};\nenum class DerivationCost { sum, parallel_max };\nstruct HypergraphDerivation\
     \ {\n    std::vector<std::optional<std::uint64_t>> cost;\n    std::vector<std::optional<std::size_t>>\
     \ chosen_rule;\n    std::vector<int> order; // Premises of each chosen rule precede\
     \ its head.\n};\n\n// One rule may require multiple copies of the same premise.\
@@ -47,24 +49,26 @@ data:
     \                else *value += d;\n            }\n            if (--unresolved[r]\
     \ == 0) enqueue(r);\n        }\n    }\n    return result;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
-    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nstruct DerivationRule {\n    int head;\n    std::uint64_t\
-    \ cost;\n    std::vector<int> premises;\n};\nenum class DerivationCost { sum,\
-    \ parallel_max };\nstruct HypergraphDerivation {\n    std::vector<std::optional<std::uint64_t>>\
-    \ cost;\n    std::vector<std::optional<std::size_t>> chosen_rule;\n    std::vector<int>\
-    \ order; // Premises of each chosen rule precede its head.\n};\n\n// One rule\
-    \ may require multiple copies of the same premise. In sum mode\n// costs are counted\
-    \ per occurrence in a derivation tree, not shared globally.\ninline HypergraphDerivation\
-    \ minimum_hypergraph_derivation(\n    int n,std::span<const DerivationRule> rules,DerivationCost\
-    \ mode = DerivationCost::sum) {\n    using W = std::uint64_t;\n    using Id =\
-    \ std::size_t;\n    using Item = std::tuple<W,int,Id>;\n    if (n < 0) throw std::invalid_argument(\"\
-    negative derivation graph size\");\n    if (mode != DerivationCost::sum && mode\
-    \ != DerivationCost::parallel_max)\n        throw std::invalid_argument(\"unknown\
-    \ derivation cost mode\");\n    auto check = [&](int v) {\n        if (v < 0 ||\
-    \ v >= n) throw std::out_of_range(\"derivation graph vertex\");\n    };\n    std::vector<std::vector<Id>>\
-    \ uses(n);\n    std::vector<std::optional<W>> accum(rules.size(),W{0});\n    std::vector<Id>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/HypergraphDerivation.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/HypergraphDerivation.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <optional>\n#include <queue>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nstruct DerivationRule {\n    int head;\n    std::uint64_t cost;\n    std::vector<int>\
+    \ premises;\n};\nenum class DerivationCost { sum, parallel_max };\nstruct HypergraphDerivation\
+    \ {\n    std::vector<std::optional<std::uint64_t>> cost;\n    std::vector<std::optional<std::size_t>>\
+    \ chosen_rule;\n    std::vector<int> order; // Premises of each chosen rule precede\
+    \ its head.\n};\n\n// One rule may require multiple copies of the same premise.\
+    \ In sum mode\n// costs are counted per occurrence in a derivation tree, not shared\
+    \ globally.\ninline HypergraphDerivation minimum_hypergraph_derivation(\n    int\
+    \ n,std::span<const DerivationRule> rules,DerivationCost mode = DerivationCost::sum)\
+    \ {\n    using W = std::uint64_t;\n    using Id = std::size_t;\n    using Item\
+    \ = std::tuple<W,int,Id>;\n    if (n < 0) throw std::invalid_argument(\"negative\
+    \ derivation graph size\");\n    if (mode != DerivationCost::sum && mode != DerivationCost::parallel_max)\n\
+    \        throw std::invalid_argument(\"unknown derivation cost mode\");\n    auto\
+    \ check = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"\
+    derivation graph vertex\");\n    };\n    std::vector<std::vector<Id>> uses(n);\n\
+    \    std::vector<std::optional<W>> accum(rules.size(),W{0});\n    std::vector<Id>\
     \ unresolved(rules.size());\n    std::priority_queue<Item,std::vector<Item>,std::greater<Item>>\
     \ ready;\n    const W max = std::numeric_limits<W>::max();\n    auto enqueue =\
     \ [&](Id r) {\n        if (accum[r] && rules[r].cost <= max-*accum[r])\n     \
@@ -87,7 +91,7 @@ data:
   path: daily/graph/HypergraphDerivation.hpp
   requiredBy:
   - tests/daily_hypergraph_derivation.cpp
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/HypergraphDerivation.hpp

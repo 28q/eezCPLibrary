@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/algorithm/LongestIncreasingSubsequence.hpp
     title: "\u6700\u9577\u5897\u52A0\u90E8\u5206\u5217\uFF08LIS\uFF09\u306E\u9577\u3055\
       \u3068\u5FA9\u5143"
@@ -16,14 +16,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SmallAlphabetRangeLIS.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nenum class LisOrder { strict, nondecreasing };\nstruct LisResult {\n  \
-    \  std::vector<std::size_t> indices, ending_length;\n};\nnamespace lis_detail\
-    \ {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t> tails(const\
-    \ Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
+  bundledCode: "#line 2 \"daily/data-structure/SmallAlphabetRangeLIS.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SmallAlphabetRangeLIS.hpp.html\n\
+    #line 2 \"daily/algorithm/LongestIncreasingSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class LisOrder { strict, nondecreasing };\nstruct\
+    \ LisResult {\n    std::vector<std::size_t> indices, ending_length;\n};\nnamespace\
+    \ lis_detail {\ntemplate<class Seq, class Less, class Visit>\nstd::vector<std::size_t>\
+    \ tails(const Seq& a, LisOrder order, Less less, Visit visit) {\n    std::vector<std::size_t>\
     \ t;\n    for (std::size_t i=0; i<a.size(); ++i) {\n        auto before = [&](auto\
     \ x, auto y) { return less(a[x],a[y]); };\n        auto it = order == LisOrder::strict\
     \ ? std::lower_bound(t.begin(),t.end(),i,before)\n                           \
@@ -192,7 +191,7 @@ data:
   isVerificationFile: false
   path: tests/daily_small_alphabet_range_lis.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_small_alphabet_range_lis.cpp

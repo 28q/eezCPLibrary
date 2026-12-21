@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentRangeFold.hpp
     title: "\u533A\u9593\u4F5C\u7528\u30FB\u5C65\u6B74\u9593\u30B3\u30D4\u30FC\u30FB\
       \u9806\u5E8F\u4ED8\u304D\u96C6\u7D04 (PersistentRangeFold)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/persistent_range_affine_range_sum
@@ -20,20 +20,20 @@ data:
     - https://judge.yosupo.jp/problem/persistent_range_affine_range_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/persistent_range_affine_range_sum\"\
-    \n#line 2 \"daily/data-structure/PersistentRangeFold.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Fixed-size persistent lazy segment\
-    \ tree. Apply(action,value,length) acts\n// on an aggregate; Compose(newer,older)\
-    \ represents newer after older.\ntemplate<class T,class Action,class Combine,class\
-    \ Map,class Compose>\nclass PersistentRangeFold {\npublic:\n    using Version=std::size_t;\n\
-    \nprivate:\n    using Tag=std::optional<Action>;\n    struct Node { T value; Tag\
-    \ tag; int left,right; };\n    int n;\n    T id;\n    [[no_unique_address]] Combine\
-    \ combine;\n    [[no_unique_address]] Map map;\n    [[no_unique_address]] Compose\
-    \ compose;\n    std::vector<Node> arena;\n    std::vector<int> roots;\n\n    static\
-    \ int checked_size(std::size_t size) {\n        if(size>std::size_t(std::numeric_limits<int>::max()/2))\n\
-    \            throw std::length_error(\"persistent range too large\");\n      \
-    \  return int(size);\n    }\n    int save(Node node) {\n        if(arena.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
+    \n#line 2 \"daily/data-structure/PersistentRangeFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentRangeFold.hpp.html\n\
+    \n#include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Fixed-size persistent lazy segment tree. Apply(action,value,length)\
+    \ acts\n// on an aggregate; Compose(newer,older) represents newer after older.\n\
+    template<class T,class Action,class Combine,class Map,class Compose>\nclass PersistentRangeFold\
+    \ {\npublic:\n    using Version=std::size_t;\n\nprivate:\n    using Tag=std::optional<Action>;\n\
+    \    struct Node { T value; Tag tag; int left,right; };\n    int n;\n    T id;\n\
+    \    [[no_unique_address]] Combine combine;\n    [[no_unique_address]] Map map;\n\
+    \    [[no_unique_address]] Compose compose;\n    std::vector<Node> arena;\n  \
+    \  std::vector<int> roots;\n\n    static int checked_size(std::size_t size) {\n\
+    \        if(size>std::size_t(std::numeric_limits<int>::max()/2))\n           \
+    \ throw std::length_error(\"persistent range too large\");\n        return int(size);\n\
+    \    }\n    int save(Node node) {\n        if(arena.size()>=std::size_t(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"persistent node index overflow\");\n  \
     \      int i=int(arena.size());\n        arena.push_back(std::move(node));\n \
     \       return i;\n    }\n    Version version(int root) {\n        roots.push_back(root);\n\
@@ -82,9 +82,9 @@ data:
     \ fold(Version v,int l,int r) const {\n        check_range(l,r);\n        const\
     \ int root=roots.at(v);\n        return l==r?id:read(root,0,n,l,r,std::nullopt);\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\n\
-    #include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#line 7 \"daily/convolution/ntt998.hpp\"\
+    \n#include <cstdint>\n#line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998\
     \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
     inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
     \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
@@ -178,8 +178,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:20:46+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-persistent-range-affine-range-sum.test.cpp
 layout: document

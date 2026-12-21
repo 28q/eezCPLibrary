@@ -11,11 +11,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/FloatingInterval.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <concepts>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\n// Closed enclosure of finite\
-    \ reals; either endpoint may be unbounded.\ntemplate<std::floating_point F=double>\n\
-    class FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
+  bundledCode: "#line 2 \"daily/math/FloatingInterval.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FloatingInterval.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Closed\
+    \ enclosure of finite reals; either endpoint may be unbounded.\ntemplate<std::floating_point\
+    \ F=double>\nclass FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
     \    static constexpr F inf=std::numeric_limits<F>::infinity();\n    F lo_,hi_;\n\
     \n    static F down(F x) { return std::nextafter(x,-inf); }\n    static F up(F\
     \ x) { return std::nextafter(x,inf); }\n    static F extended_product(F x,F y)\
@@ -126,7 +126,7 @@ data:
   isVerificationFile: false
   path: tests/daily_floating_interval.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_floating_interval.cpp

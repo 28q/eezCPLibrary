@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexPolygonIndex.hpp
     title: "\u51F8\u5305\u3068\u70B9\u306E\u5305\u542B\u30FB\u652F\u6301\u8FBA\u306E\
       \u554F\u3044\u5408\u308F\u305B (ConvexPolygonIndex)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_convex_hull
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/static_convex_hull
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_convex_hull\"\n#line\
-    \ 2 \"daily/geometry/ConvexPolygonIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ 2 \"daily/geometry/ConvexPolygonIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonIndex.hpp.html\n\
     \n#include <algorithm>\n#include <compare>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\nclass ConvexPolygonIndex {\npublic:\n\
@@ -94,8 +94,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:36:49+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-static-convex-hull.test.cpp
 layout: document

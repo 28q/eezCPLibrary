@@ -10,10 +10,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/MultiplicativePartitionIndex.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/MultiplicativePartitionIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultiplicativePartitionIndex.hpp
+  bundledCode: "#line 2 \"daily/math/MultiplicativePartitionIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/MultiplicativePartitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass MultiplicativePartitionIndex\
     \ {\n    using U=std::uint64_t;\n    static constexpr U max=std::numeric_limits<U>::max();\n\
     \    struct Direct {};\n\npublic:\n    struct Count { U value; bool truncated;\
@@ -73,26 +75,27 @@ data:
     \ return std::nullopt;\n                rank+=ways;\n            }\n         \
     \   rest/=f;\n            least=f;\n        }\n        return rest==1?std::optional<U>{rank}:std::nullopt;\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <map>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass MultiplicativePartitionIndex {\n    using U=std::uint64_t;\n    static\
-    \ constexpr U max=std::numeric_limits<U>::max();\n    struct Direct {};\n\npublic:\n\
-    \    struct Count { U value; bool truncated; }; // value=min(actual,cap); truncated\
-    \ iff actual>cap.\n\nprivate:\n    U n_=1,cap_;\n    std::size_t state_limit_;\n\
-    \    std::vector<U> divisors_{1};\n    std::map<std::pair<U,U>,Count> memo_;\n\
-    \n    static std::vector<U> trial(U n,U max_trial) {\n        if (!n) throw std::invalid_argument(\"\
-    zero has no finite multiplicative partitions\");\n        std::vector<U> primes;\n\
-    \        for (U d=2;d<=n/d;d+=(d==2?1:2)) {\n            if (d>max_trial) throw\
-    \ std::length_error(\"multiplicative trial division budget\");\n            while\
-    \ (n%d==0) { primes.push_back(d);n/=d; }\n        }\n        if (n>1) primes.push_back(n);\n\
-    \        return primes;\n    }\n\n    MultiplicativePartitionIndex(std::vector<U>\
-    \ factors,U cap,std::size_t states,Direct):\n        cap_(cap),state_limit_(states)\
-    \ {\n        if (!cap_) throw std::invalid_argument(\"multiplicative count cap\
-    \ must be positive\");\n        for (const auto p:factors) {\n            if (p<2)\
-    \ throw std::invalid_argument(\"invalid multiplicative prime factor\");\n    \
-    \        if (n_>max/p) throw std::overflow_error(\"factor product exceeds uint64\"\
-    );\n            n_*=p;\n        }\n        std::sort(factors.begin(),factors.end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MultiplicativePartitionIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/MultiplicativePartitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass MultiplicativePartitionIndex\
+    \ {\n    using U=std::uint64_t;\n    static constexpr U max=std::numeric_limits<U>::max();\n\
+    \    struct Direct {};\n\npublic:\n    struct Count { U value; bool truncated;\
+    \ }; // value=min(actual,cap); truncated iff actual>cap.\n\nprivate:\n    U n_=1,cap_;\n\
+    \    std::size_t state_limit_;\n    std::vector<U> divisors_{1};\n    std::map<std::pair<U,U>,Count>\
+    \ memo_;\n\n    static std::vector<U> trial(U n,U max_trial) {\n        if (!n)\
+    \ throw std::invalid_argument(\"zero has no finite multiplicative partitions\"\
+    );\n        std::vector<U> primes;\n        for (U d=2;d<=n/d;d+=(d==2?1:2)) {\n\
+    \            if (d>max_trial) throw std::length_error(\"multiplicative trial division\
+    \ budget\");\n            while (n%d==0) { primes.push_back(d);n/=d; }\n     \
+    \   }\n        if (n>1) primes.push_back(n);\n        return primes;\n    }\n\n\
+    \    MultiplicativePartitionIndex(std::vector<U> factors,U cap,std::size_t states,Direct):\n\
+    \        cap_(cap),state_limit_(states) {\n        if (!cap_) throw std::invalid_argument(\"\
+    multiplicative count cap must be positive\");\n        for (const auto p:factors)\
+    \ {\n            if (p<2) throw std::invalid_argument(\"invalid multiplicative\
+    \ prime factor\");\n            if (n_>max/p) throw std::overflow_error(\"factor\
+    \ product exceeds uint64\");\n            n_*=p;\n        }\n        std::sort(factors.begin(),factors.end());\n\
     \        for (std::size_t i=0;i<factors.size();) {\n            const auto p=factors[i];\n\
     \            const auto old=divisors_.size();\n            U power=1;\n      \
     \      do {\n                power*=p;\n                for (std::size_t k=0;k<old;++k)\
@@ -140,7 +143,7 @@ data:
   path: daily/math/MultiplicativePartitionIndex.hpp
   requiredBy:
   - tests/daily_multiplicative_partition_index.cpp
-  timestamp: '2026-12-19 05:14:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/MultiplicativePartitionIndex.hpp

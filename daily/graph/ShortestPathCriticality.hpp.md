@@ -1,10 +1,10 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
@@ -17,8 +17,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/DominatorTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ShortestPathCriticality.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestPathCriticality.hpp
+  bundledCode: "#line 2 \"daily/graph/ShortestPathCriticality.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPathCriticality.hpp.html\n\
+    #line 2 \"daily/graph/DominatorTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html\n\
     \n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <limits>\n\
     #include <numeric>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\n// Immediate dominators in a directed graph. Root maps to itself;\n// unreachable\
@@ -51,9 +54,10 @@ data:
     \        if (idom[v]!=semi[v]) idom[v]=idom[idom[v]];\n    std::vector<int> result(n,-1);\n\
     \    result[root]=root;\n    for (int v=2;v<size;++v) result[vertex[v]]=vertex[idom[v]];\n\
     \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/ShortestPath.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/ShortestPath.hpp\"\
-    \n#include <cstdint>\n#include <deque>\n#include <functional>\n#line 9 \"daily/graph/ShortestPath.hpp\"\
-    \n#include <optional>\n#include <queue>\n#include <stdexcept>\n#line 14 \"daily/graph/ShortestPath.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n#line\
+    \ 5 \"daily/graph/ShortestPath.hpp\"\n#include <cstdint>\n#include <deque>\n#include\
+    \ <functional>\n#line 9 \"daily/graph/ShortestPath.hpp\"\n#include <optional>\n\
+    #include <queue>\n#include <stdexcept>\n#line 14 \"daily/graph/ShortestPath.hpp\"\
     \n\nnamespace eez::daily {\nstruct WeightedArc { int to; std::int64_t cost; };\n\
     using WeightedDigraph = std::vector<std::vector<WeightedArc>>;\nstruct ShortestPaths\
     \ {\n    std::vector<std::optional<std::int64_t>> dist;\n    std::vector<int>\
@@ -93,8 +97,8 @@ data:
     \                 [&]{auto x = q.front(); q.pop_front(); return x;}, [&]{return\
     \ q.empty();});\n}\ninline ShortestPaths zero_one_bfs(const WeightedDigraph& g,\
     \ int source) {\n    return zero_one_bfs(g, std::vector<int>{source});\n}\n} //\
-    \ namespace eez::daily\n#line 9 \"daily/graph/ShortestPathCriticality.hpp\"\n\
-    #include <span>\n#line 13 \"daily/graph/ShortestPathCriticality.hpp\"\n\nnamespace\
+    \ namespace eez::daily\n#line 10 \"daily/graph/ShortestPathCriticality.hpp\"\n\
+    #include <span>\n#line 14 \"daily/graph/ShortestPathCriticality.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct CriticalShortestArc { int from,to; std::int64_t cost; };\n\
     struct ShortestPathRequirements { std::vector<int> vertices; std::vector<std::size_t>\
     \ edges; };\n\nclass ShortestPathCriticality {\n    int n_,source_;\n    std::vector<std::optional<std::int64_t>>\
@@ -138,14 +142,15 @@ data:
     \ break;\n        }\n        std::reverse(out.vertices.begin(),out.vertices.end());\n\
     \        std::reverse(out.edges.begin(),out.edges.end());\n        return out;\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"DominatorTree.hpp\"\n#include \"ShortestPath.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct CriticalShortestArc { int\
-    \ from,to; std::int64_t cost; };\nstruct ShortestPathRequirements { std::vector<int>\
-    \ vertices; std::vector<std::size_t> edges; };\n\nclass ShortestPathCriticality\
-    \ {\n    int n_,source_;\n    std::vector<std::optional<std::int64_t>> dist_;\n\
-    \    std::vector<int> edge_node_,parent_,entry_,exit_;\n    std::vector<std::size_t>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestPathCriticality.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ShortestPathCriticality.hpp.html\n\
+    #include \"DominatorTree.hpp\"\n#include \"ShortestPath.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct CriticalShortestArc { int from,to; std::int64_t\
+    \ cost; };\nstruct ShortestPathRequirements { std::vector<int> vertices; std::vector<std::size_t>\
+    \ edges; };\n\nclass ShortestPathCriticality {\n    int n_,source_;\n    std::vector<std::optional<std::int64_t>>\
+    \ dist_;\n    std::vector<int> edge_node_,parent_,entry_,exit_;\n    std::vector<std::size_t>\
     \ edge_id_;\n    void check(int v) const {\n        if (v<0 || v>=n_) throw std::out_of_range(\"\
     shortest criticality vertex\");\n    }\n    bool dominates(int a,int b) const\
     \ {\n        return a>=0 && entry_[a]>=0 && entry_[a]<=entry_[b] && entry_[b]<exit_[a];\n\
@@ -192,7 +197,7 @@ data:
   path: daily/graph/ShortestPathCriticality.hpp
   requiredBy:
   - tests/daily_graph_constrained_spanning.cpp
-  timestamp: '2026-12-19 02:33:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ShortestPathCriticality.hpp

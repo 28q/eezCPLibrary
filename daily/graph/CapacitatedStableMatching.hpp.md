@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/CapacitatedStableMatching.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <queue>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct CapacitatedStableMatching {\n    std::vector<int> resident_match;\n \
-    \   std::vector<std::vector<int>> assigned;\n};\n\ninline CapacitatedStableMatching\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CapacitatedStableMatching.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CapacitatedStableMatching.hpp
+  bundledCode: "#line 2 \"daily/graph/CapacitatedStableMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CapacitatedStableMatching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct CapacitatedStableMatching {\n    std::vector<int>\
+    \ resident_match;\n    std::vector<std::vector<int>> assigned;\n};\n\ninline CapacitatedStableMatching\
     \ capacitated_stable_matching(\n    std::span<const std::vector<int>> resident_preference,\n\
     \    std::span<const std::vector<int>> facility_preference,\n    std::span<const\
     \ std::size_t> capacity) {\n    using Id=std::size_t;\n    using Entry=std::pair<int,int>;\n\
@@ -48,17 +50,18 @@ data:
     \ {\n            result.assigned[f].push_back(accepted[f].top().second);accepted[f].pop();\n\
     \        }\n        std::reverse(result.assigned[f].begin(),result.assigned[f].end());\n\
     \    }\n    return result;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct CapacitatedStableMatching\
-    \ {\n    std::vector<int> resident_match;\n    std::vector<std::vector<int>> assigned;\n\
-    };\n\ninline CapacitatedStableMatching capacitated_stable_matching(\n    std::span<const\
-    \ std::vector<int>> resident_preference,\n    std::span<const std::vector<int>>\
-    \ facility_preference,\n    std::span<const std::size_t> capacity) {\n    using\
-    \ Id=std::size_t;\n    using Entry=std::pair<int,int>;\n    constexpr Id limit=std::numeric_limits<int>::max();\n\
-    \    if(resident_preference.size()>limit || facility_preference.size()>limit)\n\
-    \        throw std::length_error(\"capacitated matching size\");\n    const int\
-    \ nr=static_cast<int>(resident_preference.size()),nf=static_cast<int>(facility_preference.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CapacitatedStableMatching.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CapacitatedStableMatching.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct CapacitatedStableMatching {\n    std::vector<int>\
+    \ resident_match;\n    std::vector<std::vector<int>> assigned;\n};\n\ninline CapacitatedStableMatching\
+    \ capacitated_stable_matching(\n    std::span<const std::vector<int>> resident_preference,\n\
+    \    std::span<const std::vector<int>> facility_preference,\n    std::span<const\
+    \ std::size_t> capacity) {\n    using Id=std::size_t;\n    using Entry=std::pair<int,int>;\n\
+    \    constexpr Id limit=std::numeric_limits<int>::max();\n    if(resident_preference.size()>limit\
+    \ || facility_preference.size()>limit)\n        throw std::length_error(\"capacitated\
+    \ matching size\");\n    const int nr=static_cast<int>(resident_preference.size()),nf=static_cast<int>(facility_preference.size());\n\
     \    if(capacity.size()!=Id(nf)) throw std::invalid_argument(\"wrong capacity\
     \ count\");\n    std::vector<int> stamp(nf,-1);\n    for(int r=0;r<nr;++r) for(int\
     \ f:resident_preference[r]) {\n        if(f<0 || f>=nf) throw std::out_of_range(\"\
@@ -90,7 +93,7 @@ data:
   path: daily/graph/CapacitatedStableMatching.hpp
   requiredBy:
   - tests/daily_capacity_and_euler.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CapacitatedStableMatching.hpp

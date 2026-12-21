@@ -5,7 +5,7 @@ data:
     path: daily/dp/StockTradePlan.hpp
     title: "\u624B\u6570\u6599\u30FB\u51B7\u5374\u671F\u9593\u3064\u304D\u306E\u6700\
       \u5927\u53D6\u5F15\u76CA"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
@@ -30,18 +30,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/StockTradePlan.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct StockTradePlanResult {\n    std::int64_t profit;\n  \
-    \  std::vector<std::pair<std::size_t,std::size_t>> trades;\n};\n\n// A completed\
-    \ trade pays fee. After selling on d the next buy is at least d+cooldown+1.\n\
-    inline StockTradePlanResult stock_trade_plan(\n    std::span<const std::int64_t>\
-    \ price,std::size_t k,std::int64_t fee,std::size_t cooldown=0) {\n    using I=std::int64_t;\n\
-    \    if (fee<0) throw std::invalid_argument(\"negative trade fee\");\n    for\
-    \ (auto x:price) if (x<0) throw std::invalid_argument(\"negative trade price\"\
-    );\n    const auto n=price.size();\n    k=std::min(k,n/2);\n    if (!k) return\
-    \ {0,{}};\n    k=std::min(k,1+(cooldown>n-2?std::size_t{0}:(n-2)/(cooldown+2)));\n\
+  bundledCode: "#line 2 \"daily/dp/StockTradePlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/StockTradePlan.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct StockTradePlanResult {\n\
+    \    std::int64_t profit;\n    std::vector<std::pair<std::size_t,std::size_t>>\
+    \ trades;\n};\n\n// A completed trade pays fee. After selling on d the next buy\
+    \ is at least d+cooldown+1.\ninline StockTradePlanResult stock_trade_plan(\n \
+    \   std::span<const std::int64_t> price,std::size_t k,std::int64_t fee,std::size_t\
+    \ cooldown=0) {\n    using I=std::int64_t;\n    if (fee<0) throw std::invalid_argument(\"\
+    negative trade fee\");\n    for (auto x:price) if (x<0) throw std::invalid_argument(\"\
+    negative trade price\");\n    const auto n=price.size();\n    k=std::min(k,n/2);\n\
+    \    if (!k) return {0,{}};\n    k=std::min(k,1+(cooldown>n-2?std::size_t{0}:(n-2)/(cooldown+2)));\n\
     \    struct State {\n        std::optional<I> profit;\n        bool advanced=false;\n\
     \    };\n    std::vector<std::vector<State>> cash(k+1,std::vector<State>(n+1)),hold=cash;\n\
     \    cash[0][0].profit=0;\n    const auto previous=[&](std::size_t d) {return\
@@ -63,22 +63,24 @@ data:
     \ t=best,d=n;t;) {\n        while (!cash[t][d].advanced) --d;\n        const auto\
     \ sale=d;\n        for (--t,--d;!hold[t][d].advanced;--d) {}\n        out.trades.emplace_back(d-1,sale-1);\n\
     \        d=previous(d);\n    }\n    std::reverse(out.trades.begin(),out.trades.end());\n\
-    \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 11 \"daily/graph/BipartiteMatching.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct BipartiteMatching {\n    // Edge ID at each\
-    \ vertex, or -1 if it is unmatched.\n    std::vector<int> left_edge, right_edge;\n\
-    \    std::vector<int> edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching\
-    \ bipartite_matching(\n    int nl,int nr,std::span<const std::pair<int,int>> edges)\
-    \ {\n    constexpr int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0)\
-    \ throw std::invalid_argument(\"negative bipartite size\");\n    if (nl==inf ||\
-    \ edges.size()>std::size_t(inf))\n        throw std::length_error(\"bipartite\
-    \ graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n    for(int\
-    \ id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n        if(u<0\
-    \ || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"invalid bipartite\
-    \ endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int> left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n\
-    \    std::vector<std::size_t> cursor(nl);\n    // Hopcroft-Karp; find the shortest\
-    \ augmenting length in left-vertex layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n\
-    \        queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
+    \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/BottleneckAssignment.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/BottleneckAssignment.hpp.html\n\
+    #line 2 \"daily/graph/BipartiteMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#line 11 \"daily/graph/BipartiteMatching.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct BipartiteMatching {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n\
+    \    std::vector<int> left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover,\
+    \ right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int\
+    \ nr,std::span<const std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
+    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
+    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
+    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
+    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
+    invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
+    \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
+    \ cursor(nl);\n    // Hopcroft-Karp; find the shortest augmenting length in left-vertex\
+    \ layers.\n    for (;;) {\n        std::fill(dist.begin(),dist.end(),inf);\n \
+    \       queue.clear();\n        for(int u=0;u<nl;++u) if(left[u]==-1) {dist[u]=0;queue.push_back(u);}\n\
     \        int limit=inf;\n        for(std::size_t i=0;i<queue.size();++i) {\n \
     \           int u=queue[i];\n            if(dist[u]>=limit) break;\n         \
     \   for(int id:adj[u]) {\n                int other=right[edges[id].second];\n\
@@ -112,7 +114,7 @@ data:
     \    for (int u=0;u<nl;++u) {\n        if (result.left_edge[u]!=-1) result.edge_ids.push_back(result.left_edge[u]);\n\
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
-    }\n\n} // namespace eez::daily\n#line 12 \"daily/optimization/BottleneckAssignment.hpp\"\
+    }\n\n} // namespace eez::daily\n#line 13 \"daily/optimization/BottleneckAssignment.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct BottleneckAssignmentEdge { int row,column;std::int64_t\
     \ cost; };\nstruct BottleneckAssignmentResult {\n    std::optional<std::int64_t>\
     \ maximum_cost;\n    std::vector<std::size_t> edge;\n};\n\ninline std::optional<BottleneckAssignmentResult>\
@@ -137,49 +139,53 @@ data:
     \ result;\n    };\n    std::size_t lo=0,hi=costs.size();\n    while (lo<hi) {\n\
     \        const auto m=lo+(hi-lo)/2;\n        if (try_cost(costs[m],false)) hi=m;\n\
     \        else lo=m+1;\n    }\n    return lo==costs.size()?std::nullopt:try_cost(costs[lo],true);\n\
-    }\n\n} // namespace eez::daily\n#line 5 \"daily/optimization/MaxCoverageByIntervals.hpp\"\
-    \n#include <deque>\n#line 12 \"daily/optimization/MaxCoverageByIntervals.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct IntervalCoverageChoice {\n    std::uint64_t\
-    \ weight;\n    std::vector<std::size_t> indices;\n};\n\ninline IntervalCoverageChoice\
-    \ max_coverage_by_intervals(\n    std::span<const std::uint64_t> weights,\n  \
-    \  std::span<const std::pair<std::size_t,std::size_t>> intervals, std::size_t\
-    \ k) {\n    using U=std::uint64_t;\n    struct Interval { std::size_t l,r,id;\
-    \ };\n    std::vector<Interval> a;\n    for (std::size_t i=0;i<intervals.size();++i)\
-    \ {\n        const auto [l,r]=intervals[i];\n        if (l>r || r>weights.size())\
-    \ throw std::out_of_range(\"coverage interval\");\n        if (l<r) a.push_back({l,r,i});\n\
-    \    }\n    std::sort(a.begin(),a.end(),[](auto x,auto y) {\n        if (x.l!=y.l)\
-    \ return x.l<y.l;\n        if (x.r!=y.r) return x.r>y.r;\n        return x.id<y.id;\n\
-    \    });\n    std::size_t n=0;\n    for (auto x:a) if (!n || x.r>a[n-1].r) a[n++]=x;\n\
-    \    a.resize(n);\n    k=std::min(k,n);\n    if (!k) return {0,{}};\n    std::vector<U>\
-    \ p{0};\n    for (auto v:weights) {\n        if (v>std::numeric_limits<U>::max()-p.back())\
-    \ throw std::overflow_error(\"coverage weight\");\n        p.push_back(p.back()+v);\n\
-    \    }\n    std::vector<std::vector<std::size_t>> parent(k,std::vector<std::size_t>(n,n));\n\
-    \    std::vector<std::optional<U>> dp(n),next(n);\n    U best=0;\n    std::size_t\
-    \ layer=0,last=n;\n    for (std::size_t i=0;i<n;++i) {\n        dp[i]=p[a[i].r]-p[a[i].l];\n\
-    \        if (*dp[i]>best) {best=*dp[i];last=i;}\n    }\n    for (std::size_t t=1;t<k;++t)\
-    \ {\n        std::deque<std::size_t> overlap;\n        std::size_t split=0,disjoint=n;\n\
-    \        const auto slack=[&](std::size_t j) {return p[a[j].r]-*dp[j];};\n   \
-    \     for (std::size_t i=0;i<n;++i) {\n            if (i && dp[i-1]) {\n     \
-    \           while (!overlap.empty() && slack(overlap.back())>slack(i-1)) overlap.pop_back();\n\
-    \                overlap.push_back(i-1);\n            }\n            while (split<i\
-    \ && a[split].r<=a[i].l) {\n                if (dp[split] && (disjoint==n || *dp[disjoint]<*dp[split]))\
-    \ disjoint=split;\n                ++split;\n            }\n            while\
-    \ (!overlap.empty() && overlap.front()<split) overlap.pop_front();\n         \
-    \   next[i]=std::nullopt;\n            if (disjoint!=n) {\n                next[i]=*dp[disjoint]+(p[a[i].r]-p[a[i].l]);\n\
-    \                parent[t][i]=disjoint;\n            }\n            if (!overlap.empty())\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/MaxCoverageByIntervals.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/MaxCoverageByIntervals.hpp.html\n\
+    #line 6 \"daily/optimization/MaxCoverageByIntervals.hpp\"\n#include <deque>\n\
+    #line 13 \"daily/optimization/MaxCoverageByIntervals.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct IntervalCoverageChoice {\n    std::uint64_t weight;\n    std::vector<std::size_t>\
+    \ indices;\n};\n\ninline IntervalCoverageChoice max_coverage_by_intervals(\n \
+    \   std::span<const std::uint64_t> weights,\n    std::span<const std::pair<std::size_t,std::size_t>>\
+    \ intervals, std::size_t k) {\n    using U=std::uint64_t;\n    struct Interval\
+    \ { std::size_t l,r,id; };\n    std::vector<Interval> a;\n    for (std::size_t\
+    \ i=0;i<intervals.size();++i) {\n        const auto [l,r]=intervals[i];\n    \
+    \    if (l>r || r>weights.size()) throw std::out_of_range(\"coverage interval\"\
+    );\n        if (l<r) a.push_back({l,r,i});\n    }\n    std::sort(a.begin(),a.end(),[](auto\
+    \ x,auto y) {\n        if (x.l!=y.l) return x.l<y.l;\n        if (x.r!=y.r) return\
+    \ x.r>y.r;\n        return x.id<y.id;\n    });\n    std::size_t n=0;\n    for\
+    \ (auto x:a) if (!n || x.r>a[n-1].r) a[n++]=x;\n    a.resize(n);\n    k=std::min(k,n);\n\
+    \    if (!k) return {0,{}};\n    std::vector<U> p{0};\n    for (auto v:weights)\
+    \ {\n        if (v>std::numeric_limits<U>::max()-p.back()) throw std::overflow_error(\"\
+    coverage weight\");\n        p.push_back(p.back()+v);\n    }\n    std::vector<std::vector<std::size_t>>\
+    \ parent(k,std::vector<std::size_t>(n,n));\n    std::vector<std::optional<U>>\
+    \ dp(n),next(n);\n    U best=0;\n    std::size_t layer=0,last=n;\n    for (std::size_t\
+    \ i=0;i<n;++i) {\n        dp[i]=p[a[i].r]-p[a[i].l];\n        if (*dp[i]>best)\
+    \ {best=*dp[i];last=i;}\n    }\n    for (std::size_t t=1;t<k;++t) {\n        std::deque<std::size_t>\
+    \ overlap;\n        std::size_t split=0,disjoint=n;\n        const auto slack=[&](std::size_t\
+    \ j) {return p[a[j].r]-*dp[j];};\n        for (std::size_t i=0;i<n;++i) {\n  \
+    \          if (i && dp[i-1]) {\n                while (!overlap.empty() && slack(overlap.back())>slack(i-1))\
+    \ overlap.pop_back();\n                overlap.push_back(i-1);\n            }\n\
+    \            while (split<i && a[split].r<=a[i].l) {\n                if (dp[split]\
+    \ && (disjoint==n || *dp[disjoint]<*dp[split])) disjoint=split;\n            \
+    \    ++split;\n            }\n            while (!overlap.empty() && overlap.front()<split)\
+    \ overlap.pop_front();\n            next[i]=std::nullopt;\n            if (disjoint!=n)\
+    \ {\n                next[i]=*dp[disjoint]+(p[a[i].r]-p[a[i].l]);\n          \
+    \      parent[t][i]=disjoint;\n            }\n            if (!overlap.empty())\
     \ {\n                auto j=overlap.front();\n                auto value=p[a[i].r]-slack(j);\n\
     \                if (!next[i] || *next[i]<value) { next[i]=value;parent[t][i]=j;\
     \ }\n            }\n            if (next[i] && *next[i]>best) {best=*next[i];layer=t;last=i;}\n\
     \        }\n        dp.swap(next);\n    }\n    IntervalCoverageChoice result{best,{}};\n\
     \    while (last!=n) {\n        result.indices.push_back(a[last].id);\n      \
     \  last=parent[layer][last];\n        if (layer) --layer;\n    }\n    std::reverse(result.indices.begin(),result.indices.end());\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/optimization/MaximumDensitySegment.hpp\"\
-    \n#include <tuple>\n#line 9 \"daily/optimization/MaximumDensitySegment.hpp\"\n\
-    \nnamespace eez::daily {\n\nstruct DensitySegment {\n    std::int64_t numerator,\
-    \ denominator;\n    std::size_t left,right;\n};\n\ninline std::optional<DensitySegment>\
-    \ maximum_density_segment(\n    std::span<const std::int64_t> a, std::size_t minimum_length)\
-    \ {\n    using I=std::int64_t;\n    if (!minimum_length) throw std::invalid_argument(\"\
-    empty density segment\");\n    if (a.size()>1'000'000) throw std::length_error(\"\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/MaximumDensitySegment.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/MaximumDensitySegment.hpp.html\n\
+    #line 8 \"daily/optimization/MaximumDensitySegment.hpp\"\n#include <tuple>\n#line\
+    \ 10 \"daily/optimization/MaximumDensitySegment.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct DensitySegment {\n    std::int64_t numerator, denominator;\n   \
+    \ std::size_t left,right;\n};\n\ninline std::optional<DensitySegment> maximum_density_segment(\n\
+    \    std::span<const std::int64_t> a, std::size_t minimum_length) {\n    using\
+    \ I=std::int64_t;\n    if (!minimum_length) throw std::invalid_argument(\"empty\
+    \ density segment\");\n    if (a.size()>1'000'000) throw std::length_error(\"\
     density segment size\");\n    if (minimum_length>a.size()) return std::nullopt;\n\
     \    const I n=a.size();\n    std::vector<I> p(n+1);\n    for (I i=0;i<n;++i)\
     \ {\n        if (a[i]<-1'000'000 || a[i]>1'000'000)\n            throw std::out_of_range(\"\
@@ -196,11 +202,13 @@ data:
     \        if (!ans || c.numerator*ans->denominator>ans->numerator*c.denominator\
     \ ||\n            (c.numerator*ans->denominator==ans->numerator*c.denominator\
     \ &&\n             std::tie(c.left,c.right)<std::tie(ans->left,ans->right))) ans=c;\n\
-    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\
-    \n#include <functional>\n#line 7 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\
-    \n#include <numeric>\n#line 9 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\
-    \n#include <queue>\n#line 14 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct PreemptiveDeadlineJob { std::int64_t release,duration,deadline;\
+    \    }\n    return ans;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/PreemptiveDeadlineSchedule.hpp.html\n\
+    #line 6 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n#include <functional>\n\
+    #line 8 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n#include <numeric>\n\
+    #line 10 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n#include <queue>\n\
+    #line 15 \"daily/optimization/PreemptiveDeadlineSchedule.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct PreemptiveDeadlineJob { std::int64_t release,duration,deadline;\
     \ };\nstruct PreemptiveSchedulePiece { std::size_t job;std::int64_t start,end;\
     \ };\nstruct PreemptiveDeadlineResult {\n    std::optional<std::int64_t> max_lateness;\n\
     \    std::vector<std::int64_t> completion;\n    std::vector<PreemptiveSchedulePiece>\
@@ -396,7 +404,7 @@ data:
   isVerificationFile: false
   path: tests/daily_density_and_scheduling.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:11:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_density_and_scheduling.cpp

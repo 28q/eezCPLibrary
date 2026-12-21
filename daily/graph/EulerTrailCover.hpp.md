@@ -6,19 +6,20 @@ data:
     path: tests/euler_trail_cover.cpp
     title: tests/euler_trail_cover.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
     title: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
     title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/EulerTrailCover.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/EulerTrailCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/EulerTrailCover.hpp
+  bundledCode: "#line 2 \"daily/graph/EulerTrailCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/EulerTrailCover.hpp.html\n\
     #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class\
     \ EulerGraph { directed, undirected };\n\nstruct EulerTrail {\n    std::vector<int>\
@@ -64,7 +65,8 @@ data:
     \   reverse.clear();\n    };\n    if (has_next(super)) walk(super);\n    for (int\
     \ v = 0; v < n; ++v)\n        if (has_next(v)) walk(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/EulerTrailCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/EulerTrailCover.hpp.html\n#include\
     \ <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nenum class EulerGraph\
     \ { directed, undirected };\n\nstruct EulerTrail {\n    std::vector<int> vertices;\n\
@@ -115,8 +117,8 @@ data:
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
   - tests/euler_trail_cover.cpp
-  timestamp: '2026-12-16 01:33:48+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
   - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp

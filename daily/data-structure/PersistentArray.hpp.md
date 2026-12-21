@@ -11,16 +11,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/PersistentArray.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <cstdint>\n#include <memory>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Immutable array; copying a handle does not copy elements.\ntemplate<class\
-    \ T>\nclass PersistentArray {\npublic:\n    using Index=std::uint64_t;\nprivate:\n\
-    \    struct Node;\n    using Ptr=std::shared_ptr<const Node>;\n    struct Node\
-    \ {\n        std::optional<T> uniform;\n        Ptr left,right;\n        explicit\
-    \ Node(const T& x):uniform(x) {}\n        Node(Ptr a,Ptr b):left(std::move(a)),right(std::move(b))\
-    \ {}\n    };\n    Index n_;\n    Ptr root_;\n    PersistentArray(Index n,Ptr root):n_(n),root_(std::move(root))\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentArray.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentArray.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentArray.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentArray.hpp.html\n\
+    #include <cstdint>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Immutable array; copying a\
+    \ handle does not copy elements.\ntemplate<class T>\nclass PersistentArray {\n\
+    public:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n    using\
+    \ Ptr=std::shared_ptr<const Node>;\n    struct Node {\n        std::optional<T>\
+    \ uniform;\n        Ptr left,right;\n        explicit Node(const T& x):uniform(x)\
+    \ {}\n        Node(Ptr a,Ptr b):left(std::move(a)),right(std::move(b)) {}\n  \
+    \  };\n    Index n_;\n    Ptr root_;\n    PersistentArray(Index n,Ptr root):n_(n),root_(std::move(root))\
     \ {}\n    static const Ptr& child(const Ptr& p,bool right) {\n        return p->uniform\
     \ ? p : (right?p->right:p->left);\n    }\n    static Ptr overlay(const Ptr& dst,const\
     \ Ptr& src,Index a,Index b,Index l,Index r) {\n        if (dst==src || r<=a ||\
@@ -54,14 +55,16 @@ data:
     \ other,Emit emit) const {\n        check(l,r);\n        if (n_!=other.n_) throw\
     \ std::invalid_argument(\"PersistentArray length\");\n        if (l<r) diff(root_,other.root_,0,n_,l,r,emit);\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstdint>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\n// Immutable array; copying a handle\
-    \ does not copy elements.\ntemplate<class T>\nclass PersistentArray {\npublic:\n\
-    \    using Index=std::uint64_t;\nprivate:\n    struct Node;\n    using Ptr=std::shared_ptr<const\
-    \ Node>;\n    struct Node {\n        std::optional<T> uniform;\n        Ptr left,right;\n\
-    \        explicit Node(const T& x):uniform(x) {}\n        Node(Ptr a,Ptr b):left(std::move(a)),right(std::move(b))\
-    \ {}\n    };\n    Index n_;\n    Ptr root_;\n    PersistentArray(Index n,Ptr root):n_(n),root_(std::move(root))\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentArray.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentArray.hpp.html\n\
+    #include <cstdint>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Immutable array; copying a\
+    \ handle does not copy elements.\ntemplate<class T>\nclass PersistentArray {\n\
+    public:\n    using Index=std::uint64_t;\nprivate:\n    struct Node;\n    using\
+    \ Ptr=std::shared_ptr<const Node>;\n    struct Node {\n        std::optional<T>\
+    \ uniform;\n        Ptr left,right;\n        explicit Node(const T& x):uniform(x)\
+    \ {}\n        Node(Ptr a,Ptr b):left(std::move(a)),right(std::move(b)) {}\n  \
+    \  };\n    Index n_;\n    Ptr root_;\n    PersistentArray(Index n,Ptr root):n_(n),root_(std::move(root))\
     \ {}\n    static const Ptr& child(const Ptr& p,bool right) {\n        return p->uniform\
     \ ? p : (right?p->right:p->left);\n    }\n    static Ptr overlay(const Ptr& dst,const\
     \ Ptr& src,Index a,Index b,Index l,Index r) {\n        if (dst==src || r<=a ||\
@@ -100,7 +103,7 @@ data:
   path: daily/data-structure/PersistentArray.hpp
   requiredBy:
   - tests/daily_distinct_modulo_snapshots.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/PersistentArray.hpp

@@ -6,18 +6,20 @@ data:
     path: tests/daily_ring_and_combinatorics.cpp
     title: tests/daily_ring_and_combinatorics.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/IntegerPartitions.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Result[s] is the number of partitions of s with\
-    \ each part <= max_part.\ntemplate<class T>\nstd::vector<T> integer_partitions(std::size_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerPartitions.hpp
+  bundledCode: "#line 2 \"daily/math/IntegerPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Result[s] is the number of partitions\
+    \ of s with each part <= max_part.\ntemplate<class T>\nstd::vector<T> integer_partitions(std::size_t\
     \ n, std::size_t max_part,\n                                  const T& zero, const\
     \ T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw\
     \ std::length_error(\"partition table size overflows\");\n    std::vector<T> p(n+1,\
@@ -46,15 +48,16 @@ data:
     \ count and largest part.\n    for (std::size_t k=1; k<=kmax; ++k) {\n       \
     \ for (std::size_t s=k; s<=n-k; ++s) p[s] = p[s]+p[s-k];\n        result[k] =\
     \ p[n-k];\n    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Result[s]\
-    \ is the number of partitions of s with each part <= max_part.\ntemplate<class\
-    \ T>\nstd::vector<T> integer_partitions(std::size_t n, std::size_t max_part,\n\
-    \                                  const T& zero, const T& one) {\n    if (n ==\
-    \ std::numeric_limits<std::size_t>::max())\n        throw std::length_error(\"\
-    partition table size overflows\");\n    std::vector<T> p(n+1, zero);\n    p[0]\
-    \ = one;\n    for (std::size_t part=1; part<=std::min(n, max_part); ++part)\n\
-    \        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/IntegerPartitions.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/IntegerPartitions.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Result[s] is the number of partitions\
+    \ of s with each part <= max_part.\ntemplate<class T>\nstd::vector<T> integer_partitions(std::size_t\
+    \ n, std::size_t max_part,\n                                  const T& zero, const\
+    \ T& one) {\n    if (n == std::numeric_limits<std::size_t>::max())\n        throw\
+    \ std::length_error(\"partition table size overflows\");\n    std::vector<T> p(n+1,\
+    \ zero);\n    p[0] = one;\n    for (std::size_t part=1; part<=std::min(n, max_part);\
+    \ ++part)\n        for (std::size_t s=part; s<=n; ++s)\n            p[s] = p[s]+p[s-part];\n\
     \    return p;\n}\n\n// Result[s] is the unrestricted partition count p(s), using\
     \ Euler's\n// pentagonal recurrence. Unlike the bounded version, requires subtraction.\n\
     template<class T>\nstd::vector<T> partition_numbers(std::size_t n, const T& zero,\
@@ -83,8 +86,8 @@ data:
   path: daily/math/IntegerPartitions.hpp
   requiredBy:
   - tests/daily_ring_and_combinatorics.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-partition-function.test.cpp
 documentation_of: daily/math/IntegerPartitions.hpp

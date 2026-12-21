@@ -17,8 +17,9 @@ data:
   bundledCode: "#line 1 \"tests/daily_prefix_and_imos.cpp\"\n#include <algorithm>\n\
     #include <cassert>\n#include <limits>\n#include <numeric>\n#include <random>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n#line 2 \"daily/data-structure/DifferenceArray.hpp\"\
-    \n#include <cstddef>\n#line 5 \"daily/data-structure/DifferenceArray.hpp\"\n\n\
-    namespace eez::daily {\n\ntemplate<class T>\nclass DifferenceArray {\n    std::vector<T>\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/DifferenceArray.hpp.html\n\
+    #include <cstddef>\n#line 6 \"daily/data-structure/DifferenceArray.hpp\"\n\nnamespace\
+    \ eez::daily {\n\ntemplate<class T>\nclass DifferenceArray {\n    std::vector<T>\
     \ diff_;\n\npublic:\n    explicit DifferenceArray(std::size_t n) : diff_(n, T{})\
     \ {}\n    std::size_t size() const noexcept { return diff_.size(); }\n\n    void\
     \ add(std::size_t l, std::size_t r, const T& value) {\n        if (l > r || r\
@@ -43,7 +44,8 @@ data:
     \ result[y][x - 1];\n        for (std::size_t y = 1; y < height(); ++y)\n    \
     \        for (std::size_t x = 0; x < width(); ++x) result[y][x] += result[y -\
     \ 1][x];\n        return result;\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 6 \"daily/data-structure/PrefixSum.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ 2 \"daily/data-structure/PrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PrefixSum.hpp.html\n\
+    #line 7 \"daily/data-structure/PrefixSum.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T>\nclass PrefixSum {\n    std::vector<T> prefix_{T{}};\n\npublic:\n    template<class\
     \ U>\n    explicit PrefixSum(const std::vector<U>& a) {\n        if (a.size()\
     \ >= prefix_.max_size()) throw std::length_error(\"PrefixSum too large\");\n \
@@ -176,7 +178,7 @@ data:
   isVerificationFile: false
   path: tests/daily_prefix_and_imos.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:07:05+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_prefix_and_imos.cpp

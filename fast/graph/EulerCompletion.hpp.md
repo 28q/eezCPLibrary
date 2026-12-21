@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy:
@@ -9,17 +9,18 @@ data:
     path: tests/euler_completion.cpp
     title: tests/euler_completion.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/graph/EulerCompletion.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EulerCompletion.hpp
+  bundledCode: "#line 2 \"fast/graph/EulerCompletion.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html\n\
+    #line 2 \"fast/linear-algebra/MinorIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
     #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
     \ matrix over an exact field. Deletes and additive edits\n// describe independent\
@@ -175,7 +176,8 @@ data:
     \ : ids) {\n            auto [s,t] = edge(id);\n            if (s != v) valid\
     \ = false;\n            v = t;\n        }\n        return valid ? local_prefix(ids)\
     \ : F(0);\n    }\n};\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EulerCompletion.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html\n#include\
     \ \"../linear-algebra/MinorIndex.hpp\"\n#include <algorithm>\n#include <climits>\n\
     #include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Counts ordered directed Euler\
@@ -264,8 +266,8 @@ data:
   path: fast/graph/EulerCompletion.hpp
   requiredBy:
   - tests/euler_completion.cpp
-  timestamp: '2026-12-16 02:44:05+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-counting-eulerian-circuits.test.cpp
 documentation_of: fast/graph/EulerCompletion.hpp

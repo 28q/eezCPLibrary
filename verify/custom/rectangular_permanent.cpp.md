@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':warning:'
@@ -16,9 +16,9 @@ data:
     links: []
   bundledCode: "#line 1 \"verify/custom/rectangular_permanent.cpp\"\n#include <iostream>\n\
     #include <limits>\n#include <vector>\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <span>\n#include <stdexcept>\n#line 11 \"daily/convolution/ntt998.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#line 11 \"daily/convolution/ntt998.hpp\"\
     \n\nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
     using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
     \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
@@ -72,8 +72,9 @@ data:
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
     \    return out;\n}\n}\n#line 2 \"daily/linear-algebra/RectangularPermanent.hpp\"\
-    \n// Rectangular permanent and optionally every formal entry derivative, division-free.\n\
-    \n#line 11 \"daily/linear-algebra/RectangularPermanent.hpp\"\n\nnamespace eez::daily\
+    \n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/RectangularPermanent.hpp.html\n\
+    // Rectangular permanent and optionally every formal entry derivative, division-free.\n\
+    \n#line 12 \"daily/linear-algebra/RectangularPermanent.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nstruct RectangularPermanent {\n    T value;\n    std::vector<T>\
     \ gradient; // row-major, empty if not requested\n};\n\ntemplate<class T>\n[[nodiscard]]\
     \ RectangularPermanent<T> rectangular_permanent(\n        std::size_t rows,std::size_t\
@@ -139,7 +140,7 @@ data:
   isVerificationFile: false
   path: verify/custom/rectangular_permanent.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:07:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/rectangular_permanent.cpp

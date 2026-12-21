@@ -6,27 +6,29 @@ data:
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/SternBrocotPath.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct SternBrocotFraction {\n    std::uint64_t numerator,denominator;\n\
-    \    friend bool operator==(const SternBrocotFraction&,const SternBrocotFraction&)=default;\n\
-    };\nstruct SternBrocotRun {\n    bool right;\n    std::uint64_t count;\n    friend\
-    \ bool operator==(const SternBrocotRun&,const SternBrocotRun&)=default;\n};\n\n\
-    inline std::vector<SternBrocotRun> stern_brocot_encode(std::uint64_t a,std::uint64_t\
-    \ b) {\n    if(!a||!b)throw std::invalid_argument(\"Stern-Brocot needs positive\
-    \ numerator and denominator\");\n    std::vector<SternBrocotRun> path;\n    while(a!=b){\n\
-    \        if(a>b){const auto t=(a-1)/b;path.push_back({true,t});a-=t*b;}\n    \
-    \    else {const auto t=(b-1)/a;path.push_back({false,t});b-=t*a;}\n    }\n  \
-    \  return path;\n}\n\nnamespace stern_brocot_detail {\ninline void validate(std::span<const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SternBrocotPath.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SternBrocotPath.hpp
+  bundledCode: "#line 2 \"daily/math/SternBrocotPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SternBrocotPath.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct SternBrocotFraction {\n\
+    \    std::uint64_t numerator,denominator;\n    friend bool operator==(const SternBrocotFraction&,const\
+    \ SternBrocotFraction&)=default;\n};\nstruct SternBrocotRun {\n    bool right;\n\
+    \    std::uint64_t count;\n    friend bool operator==(const SternBrocotRun&,const\
+    \ SternBrocotRun&)=default;\n};\n\ninline std::vector<SternBrocotRun> stern_brocot_encode(std::uint64_t\
+    \ a,std::uint64_t b) {\n    if(!a||!b)throw std::invalid_argument(\"Stern-Brocot\
+    \ needs positive numerator and denominator\");\n    std::vector<SternBrocotRun>\
+    \ path;\n    while(a!=b){\n        if(a>b){const auto t=(a-1)/b;path.push_back({true,t});a-=t*b;}\n\
+    \        else {const auto t=(b-1)/a;path.push_back({false,t});b-=t*a;}\n    }\n\
+    \    return path;\n}\n\nnamespace stern_brocot_detail {\ninline void validate(std::span<const\
     \ SternBrocotRun> path) {\n    for(std::size_t i=0;i<path.size();++i)\n      \
     \  if(!path[i].count||(i&&path[i-1].right==path[i].right))\n            throw\
     \ std::invalid_argument(\"noncanonical Stern-Brocot path\");\n}\ninline std::uint64_t\
@@ -53,18 +55,20 @@ data:
     \  const auto used=std::min(depth,k);\n        out.push_back({right,used});\n\
     \        depth-=used;\n    }\n    if(depth)return std::nullopt;\n    return out;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct SternBrocotFraction\
-    \ {\n    std::uint64_t numerator,denominator;\n    friend bool operator==(const\
-    \ SternBrocotFraction&,const SternBrocotFraction&)=default;\n};\nstruct SternBrocotRun\
-    \ {\n    bool right;\n    std::uint64_t count;\n    friend bool operator==(const\
-    \ SternBrocotRun&,const SternBrocotRun&)=default;\n};\n\ninline std::vector<SternBrocotRun>\
-    \ stern_brocot_encode(std::uint64_t a,std::uint64_t b) {\n    if(!a||!b)throw\
-    \ std::invalid_argument(\"Stern-Brocot needs positive numerator and denominator\"\
-    );\n    std::vector<SternBrocotRun> path;\n    while(a!=b){\n        if(a>b){const\
-    \ auto t=(a-1)/b;path.push_back({true,t});a-=t*b;}\n        else {const auto t=(b-1)/a;path.push_back({false,t});b-=t*a;}\n\
-    \    }\n    return path;\n}\n\nnamespace stern_brocot_detail {\ninline void validate(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SternBrocotPath.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SternBrocotPath.hpp.html\n#include\
+    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
+    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct SternBrocotFraction {\n    std::uint64_t\
+    \ numerator,denominator;\n    friend bool operator==(const SternBrocotFraction&,const\
+    \ SternBrocotFraction&)=default;\n};\nstruct SternBrocotRun {\n    bool right;\n\
+    \    std::uint64_t count;\n    friend bool operator==(const SternBrocotRun&,const\
+    \ SternBrocotRun&)=default;\n};\n\ninline std::vector<SternBrocotRun> stern_brocot_encode(std::uint64_t\
+    \ a,std::uint64_t b) {\n    if(!a||!b)throw std::invalid_argument(\"Stern-Brocot\
+    \ needs positive numerator and denominator\");\n    std::vector<SternBrocotRun>\
+    \ path;\n    while(a!=b){\n        if(a>b){const auto t=(a-1)/b;path.push_back({true,t});a-=t*b;}\n\
+    \        else {const auto t=(b-1)/a;path.push_back({false,t});b-=t*a;}\n    }\n\
+    \    return path;\n}\n\nnamespace stern_brocot_detail {\ninline void validate(std::span<const\
     \ SternBrocotRun> path) {\n    for(std::size_t i=0;i<path.size();++i)\n      \
     \  if(!path[i].count||(i&&path[i-1].right==path[i].right))\n            throw\
     \ std::invalid_argument(\"noncanonical Stern-Brocot path\");\n}\ninline std::uint64_t\
@@ -96,8 +100,8 @@ data:
   path: daily/math/SternBrocotPath.hpp
   requiredBy:
   - tests/daily_polynomial_and_count_indices.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-stern-brocot.test.cpp
 documentation_of: daily/math/SternBrocotPath.hpp

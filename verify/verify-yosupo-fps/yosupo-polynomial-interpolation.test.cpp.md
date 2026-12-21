@@ -1,17 +1,17 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/PolynomialPointTree.hpp
     title: "\u7A4D\u6728\u306B\u3088\u308B\u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/polynomial_interpolation
@@ -19,7 +19,7 @@ data:
     - https://judge.yosupo.jp/problem/polynomial_interpolation
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/polynomial_interpolation\"\
-    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -74,9 +74,8 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n// Product tree for multipoint\
-    \ evaluation and interpolation.\n#line 8 \"daily/fps/PolynomialPointTree.hpp\"\
+    \    return out;\n}\n}\n#line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html\n\
+    // Product tree for multipoint evaluation and interpolation.\n#line 8 \"daily/fps/PolynomialPointTree.hpp\"\
     \n#include <utility>\n#line 10 \"daily/fps/PolynomialPointTree.hpp\"\n\nnamespace\
     \ eez::daily {\ntemplate<class T, class Convolve>\nclass PolynomialPointTree {\n\
     \    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n    using\
@@ -177,8 +176,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
   requiredBy: []
-  timestamp: '2026-12-20 13:02:43+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
 layout: document

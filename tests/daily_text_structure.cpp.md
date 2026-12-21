@@ -30,36 +30,35 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DamerauLevenshtein.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <array>\n\
-    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Unrestricted\
-    \ unit-cost distance, not optimal string alignment (OSA).\ninline std::size_t\
-    \ damerau_levenshtein(std::string_view a, std::string_view b) {\n    const auto\
-    \ n = a.size(), m = b.size();\n    if (!n || !m) return std::max(n, m);\n    constexpr\
-    \ auto max = std::numeric_limits<std::size_t>::max();\n    std::vector<std::size_t>\
-    \ dp;\n    if (n == max || m == max || n + 1 > dp.max_size() / (m + 1))\n    \
-    \    throw std::length_error(\"Damerau-Levenshtein table too large\");\n    dp.resize((n\
-    \ + 1) * (m + 1));\n    const auto at = [&](std::size_t i, std::size_t j) -> std::size_t&\
-    \ { return dp[i * (m + 1) + j]; };\n    for (std::size_t i = 1; i <= n; ++i) at(i,\
-    \ 0) = i;\n    for (std::size_t j = 1; j <= m; ++j) at(0, j) = j;\n    std::array<std::size_t,\
-    \ 256> last_a{};\n    for (std::size_t i = 1; i <= n; ++i) {\n        std::size_t\
-    \ last_b = 0;\n        for (std::size_t j = 1; j <= m; ++j) {\n            const\
-    \ auto bi = static_cast<unsigned char>(b[j - 1]);\n            const auto p =\
-    \ last_a[bi], q = last_b;\n            const bool equal = a[i - 1] == b[j - 1];\n\
-    \            if (equal) last_b = j;\n            auto value = std::min({at(i -\
-    \ 1, j) + 1, at(i, j - 1) + 1, at(i - 1, j - 1) + !equal});\n            if (p\
-    \ && q)\n                value = std::min(value, at(p - 1, q - 1) + (i - p - 1)\
-    \ + 1 + (j - q - 1));\n            at(i, j) = value;\n        }\n        last_a[static_cast<unsigned\
-    \ char>(a[i - 1])] = i;\n    }\n    return at(n, m);\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/LongestPalindromicSubsequence.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 8 \"daily/string/LongestPalindromicSubsequence.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct LongestPalindromicSubsequence {\n    std::size_t\
-    \ length;\n    std::vector<std::size_t> positions;\n};\n\ntemplate<class Sequence>\n\
-    LongestPalindromicSubsequence longest_palindromic_subsequence(const Sequence&\
-    \ s, bool traceback = true) {\n    const auto n = s.size();\n    if (!n) return\
-    \ {};\n    std::vector<unsigned char> trace;\n    if (traceback) {\n        if\
-    \ (n > trace.max_size() / n) throw std::length_error(\"palindromic subsequence\
+  bundledCode: "#line 2 \"daily/string/DamerauLevenshtein.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DamerauLevenshtein.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unrestricted unit-cost distance, not optimal string\
+    \ alignment (OSA).\ninline std::size_t damerau_levenshtein(std::string_view a,\
+    \ std::string_view b) {\n    const auto n = a.size(), m = b.size();\n    if (!n\
+    \ || !m) return std::max(n, m);\n    constexpr auto max = std::numeric_limits<std::size_t>::max();\n\
+    \    std::vector<std::size_t> dp;\n    if (n == max || m == max || n + 1 > dp.max_size()\
+    \ / (m + 1))\n        throw std::length_error(\"Damerau-Levenshtein table too\
+    \ large\");\n    dp.resize((n + 1) * (m + 1));\n    const auto at = [&](std::size_t\
+    \ i, std::size_t j) -> std::size_t& { return dp[i * (m + 1) + j]; };\n    for\
+    \ (std::size_t i = 1; i <= n; ++i) at(i, 0) = i;\n    for (std::size_t j = 1;\
+    \ j <= m; ++j) at(0, j) = j;\n    std::array<std::size_t, 256> last_a{};\n   \
+    \ for (std::size_t i = 1; i <= n; ++i) {\n        std::size_t last_b = 0;\n  \
+    \      for (std::size_t j = 1; j <= m; ++j) {\n            const auto bi = static_cast<unsigned\
+    \ char>(b[j - 1]);\n            const auto p = last_a[bi], q = last_b;\n     \
+    \       const bool equal = a[i - 1] == b[j - 1];\n            if (equal) last_b\
+    \ = j;\n            auto value = std::min({at(i - 1, j) + 1, at(i, j - 1) + 1,\
+    \ at(i - 1, j - 1) + !equal});\n            if (p && q)\n                value\
+    \ = std::min(value, at(p - 1, q - 1) + (i - p - 1) + 1 + (j - q - 1));\n     \
+    \       at(i, j) = value;\n        }\n        last_a[static_cast<unsigned char>(a[i\
+    \ - 1])] = i;\n    }\n    return at(n, m);\n}\n\n} // namespace eez::daily\n#line\
+    \ 2 \"daily/string/LongestPalindromicSubsequence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/LongestPalindromicSubsequence.hpp.html\n\
+    #line 8 \"daily/string/LongestPalindromicSubsequence.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct LongestPalindromicSubsequence {\n    std::size_t length;\n    std::vector<std::size_t>\
+    \ positions;\n};\n\ntemplate<class Sequence>\nLongestPalindromicSubsequence longest_palindromic_subsequence(const\
+    \ Sequence& s, bool traceback = true) {\n    const auto n = s.size();\n    if\
+    \ (!n) return {};\n    std::vector<unsigned char> trace;\n    if (traceback) {\n\
+    \        if (n > trace.max_size() / n) throw std::length_error(\"palindromic subsequence\
     \ trace too large\");\n        trace.resize(n * n);\n    }\n    std::vector<std::size_t>\
     \ dp(n);\n    for (std::size_t i = n; i-- > 0;) {\n        std::size_t old_diagonal\
     \ = 0;\n        dp[i] = 1;\n        for (std::size_t j = i + 1; j < n; ++j) {\n\
@@ -74,10 +73,10 @@ data:
     \ move = trace[i * n + j];\n        if (move == 0) { out.positions[left++] = i++;\
     \ out.positions[--right] = j--; }\n        else if (move == 1) ++i;\n        else\
     \ --j;\n    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/string/PrefixBorderIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/PrefixFunction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/string/PrefixFunction.hpp\"\
-    \n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/PrefixBorderIndex.hpp.html\n\
+    #line 2 \"daily/string/PrefixFunction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunction.hpp.html\n\
+    #line 4 \"daily/string/PrefixFunction.hpp\"\n#include <numeric>\n#line 6 \"daily/string/PrefixFunction.hpp\"\
+    \n\nnamespace eez::daily {\n\ntemplate<class Seq>\nstd::vector<std::size_t> prefix_function(const\
     \ Seq& s) {\n    const std::size_t n = s.size();\n    std::vector<std::size_t>\
     \ pi(n);\n    for (std::size_t i = 1; i < n; ++i) {\n        auto k = pi[i - 1];\n\
     \        while (k && !(s[i] == s[k])) k = pi[k - 1];\n        if (s[i] == s[k])\
@@ -123,11 +122,12 @@ data:
     \        if (up_[k - 1][n] != up_[k - 1][m]) {\n                n = up_[k - 1][n];\n\
     \                m = up_[k - 1][m];\n            }\n        return up_[0][n];\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/PrefixFunctionReconstruction.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/string/PrefixFunctionReconstruction.hpp\"\
-    \n#include <cstdint>\n#line 7 \"daily/string/PrefixFunctionReconstruction.hpp\"\
-    \n#include <optional>\n#include <span>\n#line 11 \"daily/string/PrefixFunctionReconstruction.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Lexicographically smallest symbol sequence in\
-    \ [0, alphabet_size).\ninline std::optional<std::vector<unsigned>>\nreconstruct_prefix_function(std::span<const\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunctionReconstruction.hpp.html\n\
+    #line 5 \"daily/string/PrefixFunctionReconstruction.hpp\"\n#include <cstdint>\n\
+    #line 7 \"daily/string/PrefixFunctionReconstruction.hpp\"\n#include <optional>\n\
+    #include <span>\n#line 11 \"daily/string/PrefixFunctionReconstruction.hpp\"\n\n\
+    namespace eez::daily {\n\n// Lexicographically smallest symbol sequence in [0,\
+    \ alphabet_size).\ninline std::optional<std::vector<unsigned>>\nreconstruct_prefix_function(std::span<const\
     \ std::size_t> pi, unsigned alphabet_size = 64) {\n    if (alphabet_size > 64)\
     \ throw std::invalid_argument(\"at most 64 symbols\");\n    std::vector<unsigned>\
     \ out(pi.size());\n    std::vector<std::uint64_t> outgoing(pi.size());\n    for\
@@ -139,16 +139,16 @@ data:
     \ != out[i]) q = pi[q - 1];\n        if (i && out[q] == out[i]) ++q;\n       \
     \ if (q != pi[i]) return std::nullopt;\n        outgoing[i] = (i ? outgoing[k]\
     \ : 0) | (std::uint64_t{1} << out[i]);\n    }\n    return out;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/string/RunLengthPatternMatching.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#line 11 \"daily/string/RunLengthPatternMatching.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nstruct TextRun {\n    T symbol;\n\
-    \    std::uint64_t length;\n    friend bool operator==(const TextRun&, const TextRun&)\
-    \ = default;\n};\n\nnamespace run_length_pattern_detail {\ntemplate<class T>\n\
-    std::pair<std::vector<TextRun<T>>, std::vector<std::uint64_t>> normalized(std::span<const\
-    \ TextRun<T>> input) {\n    std::vector<TextRun<T>> runs;\n    std::vector<std::uint64_t>\
-    \ ends{0};\n    for (const auto& r : input) {\n        if (!r.length) continue;\n\
-    \        if (r.length > std::numeric_limits<std::uint64_t>::max() - ends.back())\n\
-    \            throw std::length_error(\"decoded length too large\");\n        if\
+    \ eez::daily\n#line 2 \"daily/string/RunLengthPatternMatching.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/RunLengthPatternMatching.hpp.html\n\
+    #line 11 \"daily/string/RunLengthPatternMatching.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class T>\nstruct TextRun {\n    T symbol;\n    std::uint64_t length;\n\
+    \    friend bool operator==(const TextRun&, const TextRun&) = default;\n};\n\n\
+    namespace run_length_pattern_detail {\ntemplate<class T>\nstd::pair<std::vector<TextRun<T>>,\
+    \ std::vector<std::uint64_t>> normalized(std::span<const TextRun<T>> input) {\n\
+    \    std::vector<TextRun<T>> runs;\n    std::vector<std::uint64_t> ends{0};\n\
+    \    for (const auto& r : input) {\n        if (!r.length) continue;\n       \
+    \ if (r.length > std::numeric_limits<std::uint64_t>::max() - ends.back())\n  \
+    \          throw std::length_error(\"decoded length too large\");\n        if\
     \ (!runs.empty() && runs.back().symbol == r.symbol) {\n            runs.back().length\
     \ += r.length;\n            ends.back() += r.length;\n        } else {\n     \
     \       runs.push_back(r);\n            ends.push_back(ends.back() + r.length);\n\
@@ -387,7 +387,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_structure.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_structure.cpp

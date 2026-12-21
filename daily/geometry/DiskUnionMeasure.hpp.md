@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -17,20 +17,23 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/CircleIntersection.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cmath>\n#include <limits>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\nstruct RealPoint { long double x, y; };\nstruct Circle\
-    \ { RealPoint center; long double radius; };\nenum class IntersectionCount { none,\
-    \ one, two, coincident };\nstruct CircleIntersection {\n    IntersectionCount\
-    \ count;\n    std::array<RealPoint, 2> points{};\n};\n\nnamespace circle_intersection_detail\
-    \ {\ninline CircleIntersection chord(RealPoint p, RealPoint normal, long double\
-    \ half, bool tangent) {\n    if (tangent) return {IntersectionCount::one, {p,\
-    \ p}};\n    return {IntersectionCount::two, {{{p.x - half * normal.x, p.y - half\
-    \ * normal.y},\n                                      {p.x + half * normal.x,\
-    \ p.y + half * normal.y}}}};\n}\ninline void validate(Circle c, long double eps)\
-    \ {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps) ||\
-    \ eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/DiskUnionMeasure.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskUnionMeasure.hpp
+  bundledCode: "#line 2 \"daily/geometry/DiskUnionMeasure.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/DiskUnionMeasure.hpp.html\n\
+    #line 2 \"daily/geometry/CircleIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/CircleIntersection.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cmath>\n#include <limits>\n\
+    #include <stdexcept>\n\nnamespace eez::daily {\n\nstruct RealPoint { long double\
+    \ x, y; };\nstruct Circle { RealPoint center; long double radius; };\nenum class\
+    \ IntersectionCount { none, one, two, coincident };\nstruct CircleIntersection\
+    \ {\n    IntersectionCount count;\n    std::array<RealPoint, 2> points{};\n};\n\
+    \nnamespace circle_intersection_detail {\ninline CircleIntersection chord(RealPoint\
+    \ p, RealPoint normal, long double half, bool tangent) {\n    if (tangent) return\
+    \ {IntersectionCount::one, {p, p}};\n    return {IntersectionCount::two, {{{p.x\
+    \ - half * normal.x, p.y - half * normal.y},\n                               \
+    \       {p.x + half * normal.x, p.y + half * normal.y}}}};\n}\ninline void validate(Circle\
+    \ c, long double eps) {\n    if (!std::isfinite(c.radius) || c.radius < 0 || !std::isfinite(eps)\
+    \ || eps < 0)\n        throw std::invalid_argument(\"invalid radius or epsilon\"\
     );\n}\n}\n\ninline constexpr long double circle_intersection_epsilon =\n    64\
     \ * std::numeric_limits<long double>::epsilon();\n\n// Intersection with the infinite\
     \ line through distinct points a and b.\ninline CircleIntersection intersect_circle_line(Circle\
@@ -60,7 +63,8 @@ data:
     \    auto half = tangent ? 0 : std::sqrt((outer * (sum + d)) * ((inner / d) *\
     \ ((d + diff) / d))) / 2;\n    return chord(mid, {-v.y, v.x}, half, tangent);\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/UnionFind.hpp\"\
-    \n#include <cstddef>\n#include <cstdint>\n#line 6 \"daily/data-structure/UnionFind.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#line 7 \"daily/data-structure/UnionFind.hpp\"\
     \n#include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
@@ -83,8 +87,8 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 9 \"daily/geometry/DiskUnionMeasure.hpp\"\
-    \n#include <numbers>\n#include <span>\n#line 14 \"daily/geometry/DiskUnionMeasure.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 10 \"daily/geometry/DiskUnionMeasure.hpp\"\
+    \n#include <numbers>\n#include <span>\n#line 15 \"daily/geometry/DiskUnionMeasure.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct DiskUnionMeasure {long double area,perimeter;};\n\
     \ninline DiskUnionMeasure disk_union_measure(std::span<const Circle> circles){\n\
     \    constexpr auto pi=std::numbers::pi_v<long double>;\n    constexpr auto full=2*pi;\n\
@@ -120,7 +124,9 @@ data:
     \ end=0;\n        for(auto [l,h]:covered){add_arc(end,l);end=std::max(end,h);}\n\
     \        add_arc(end,full);\n    }\n    return {std::max(0.L,area),perimeter};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"CircleIntersection.hpp\"\n#include \"../data-structure/UnionFind.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskUnionMeasure.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/DiskUnionMeasure.hpp.html\n\
+    #include \"CircleIntersection.hpp\"\n#include \"../data-structure/UnionFind.hpp\"\
     \n#include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
     #include <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DiskUnionMeasure\
@@ -166,7 +172,7 @@ data:
   path: daily/geometry/DiskUnionMeasure.hpp
   requiredBy:
   - tests/daily_solid_and_visibility.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/DiskUnionMeasure.hpp

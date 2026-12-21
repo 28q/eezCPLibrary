@@ -13,17 +13,19 @@ data:
     path: tests/daily_cluster_and_ranked_assignment.cpp
     title: tests/daily_cluster_and_ranked_assignment.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
     title: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/RectangularAssignment.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/RectangularAssignment.hpp
+  bundledCode: "#line 2 \"daily/optimization/RectangularAssignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
     \ {\n    std::int64_t cost = 0;\n    std::vector<std::size_t> column;\n    std::vector<std::int64_t>\
     \ row_dual, column_dual;\n};\n\n// Complete N\xD7M cost matrix (N<=M): choose\
     \ distinct columns, one per row.\ninline RectangularAssignmentResult rectangular_assignment(\n\
@@ -53,20 +55,22 @@ data:
     \        result.column[i]=j-1;\n        result.cost+=cost[i][j-1];\n    }\n  \
     \  result.row_dual.assign(u.begin()+1,u.end());\n    result.column_dual.assign(v.begin()+1,v.end());\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct RectangularAssignmentResult {\n    std::int64_t cost = 0;\n    std::vector<std::size_t>\
-    \ column;\n    std::vector<std::int64_t> row_dual, column_dual;\n};\n\n// Complete\
-    \ N\xD7M cost matrix (N<=M): choose distinct columns, one per row.\ninline RectangularAssignmentResult\
-    \ rectangular_assignment(\n    const std::vector<std::vector<std::int64_t>>& cost)\
-    \ {\n    using I = std::int64_t;\n    const auto n=cost.size();\n    if (!n) return\
-    \ {};\n    const auto m=cost.front().size();\n    if (n>m) throw std::invalid_argument(\"\
-    assignment has more rows than columns\");\n    constexpr auto inf = std::numeric_limits<I>::max();\n\
-    \    const auto lim = n <= static_cast<std::uint64_t>(inf/8)-1 ? inf/8/(I(n)+1)\
-    \ : 0;\n    std::vector<I> u(n+1),v(m+1);\n    for (std::size_t i=0;i<n;++i) {\n\
-    \        if (cost[i].size()!=m) throw std::invalid_argument(\"ragged cost matrix\"\
-    );\n        for (auto x:cost[i]) if (x < -lim || x > lim)\n            throw std::overflow_error(\"\
-    assignment cost bound\");\n        u[i+1]=*std::min_element(cost[i].begin(),cost[i].end());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/RectangularAssignment.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
+    \ {\n    std::int64_t cost = 0;\n    std::vector<std::size_t> column;\n    std::vector<std::int64_t>\
+    \ row_dual, column_dual;\n};\n\n// Complete N\xD7M cost matrix (N<=M): choose\
+    \ distinct columns, one per row.\ninline RectangularAssignmentResult rectangular_assignment(\n\
+    \    const std::vector<std::vector<std::int64_t>>& cost) {\n    using I = std::int64_t;\n\
+    \    const auto n=cost.size();\n    if (!n) return {};\n    const auto m=cost.front().size();\n\
+    \    if (n>m) throw std::invalid_argument(\"assignment has more rows than columns\"\
+    );\n    constexpr auto inf = std::numeric_limits<I>::max();\n    const auto lim\
+    \ = n <= static_cast<std::uint64_t>(inf/8)-1 ? inf/8/(I(n)+1) : 0;\n    std::vector<I>\
+    \ u(n+1),v(m+1);\n    for (std::size_t i=0;i<n;++i) {\n        if (cost[i].size()!=m)\
+    \ throw std::invalid_argument(\"ragged cost matrix\");\n        for (auto x:cost[i])\
+    \ if (x < -lim || x > lim)\n            throw std::overflow_error(\"assignment\
+    \ cost bound\");\n        u[i+1]=*std::min_element(cost[i].begin(),cost[i].end());\n\
     \    }\n    std::vector<std::size_t> owner(m+1),from(m+1);\n    for (std::size_t\
     \ i=1;i<=n;++i) {\n        owner[0]=i;\n        std::size_t j=0;\n        std::vector<I>\
     \ slack(m+1,inf);\n        std::vector<bool> seen(m+1);\n        do {\n      \
@@ -91,8 +95,8 @@ data:
   - daily/optimization/KBestAssignments.hpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_assignment_and_schedules.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
 documentation_of: daily/optimization/RectangularAssignment.hpp

@@ -10,18 +10,21 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/WeightedForestDomination.hpp\"\n#include <array>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\nenum class DominationSite { Free, Required, Forbidden\
-    \ };\nstruct ForestDominationVertex {\n    std::int64_t cost;\n    bool must_be_covered=true;\n\
-    \    DominationSite site=DominationSite::Free;\n};\nstruct WeightedForestDomination\
-    \ { std::int64_t cost; std::vector<int> selected; };\n\ninline std::optional<WeightedForestDomination>\
-    \ minimum_weight_forest_domination(\n    std::span<const ForestDominationVertex>\
-    \ vertices,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
-    \    using I=std::int64_t;\n    using Cost=std::optional<I>;\n    if(vertices.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n\
-    \        throw std::length_error(\"weighted forest domination size\");\n    const\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/WeightedForestDomination.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/WeightedForestDomination.hpp
+  bundledCode: "#line 2 \"daily/tree/WeightedForestDomination.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/WeightedForestDomination.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nenum class DominationSite { Free,\
+    \ Required, Forbidden };\nstruct ForestDominationVertex {\n    std::int64_t cost;\n\
+    \    bool must_be_covered=true;\n    DominationSite site=DominationSite::Free;\n\
+    };\nstruct WeightedForestDomination { std::int64_t cost; std::vector<int> selected;\
+    \ };\n\ninline std::optional<WeightedForestDomination> minimum_weight_forest_domination(\n\
+    \    std::span<const ForestDominationVertex> vertices,std::span<const std::pair<int,int>>\
+    \ edges) {\n    using Id=std::size_t;\n    using I=std::int64_t;\n    using Cost=std::optional<I>;\n\
+    \    if(vertices.size()>static_cast<Id>(std::numeric_limits<int>::max()))\n  \
+    \      throw std::length_error(\"weighted forest domination size\");\n    const\
     \ int n=static_cast<int>(vertices.size());\n    constexpr I max=std::numeric_limits<I>::max();\n\
     \    I magnitude=0;\n    for(const auto& x:vertices) {\n        if(x.cost< -max)\
     \ throw std::overflow_error(\"domination absolute cost\");\n        const I a=x.cost<0?-x.cost:x.cost;\n\
@@ -69,11 +72,13 @@ data:
     \                auto [old,st]=decisions[*it][flag];\n                state[*it]=st;flag=old;\n\
     \            }\n        }\n    }\n    for(int u=0;u<n;++u) if(state[u]==Picked)\
     \ ans.selected.push_back(u);\n    return ans;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nenum class DominationSite\
-    \ { Free, Required, Forbidden };\nstruct ForestDominationVertex {\n    std::int64_t\
-    \ cost;\n    bool must_be_covered=true;\n    DominationSite site=DominationSite::Free;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/WeightedForestDomination.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/WeightedForestDomination.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nenum class DominationSite { Free,\
+    \ Required, Forbidden };\nstruct ForestDominationVertex {\n    std::int64_t cost;\n\
+    \    bool must_be_covered=true;\n    DominationSite site=DominationSite::Free;\n\
     };\nstruct WeightedForestDomination { std::int64_t cost; std::vector<int> selected;\
     \ };\n\ninline std::optional<WeightedForestDomination> minimum_weight_forest_domination(\n\
     \    std::span<const ForestDominationVertex> vertices,std::span<const std::pair<int,int>>\
@@ -132,7 +137,7 @@ data:
   path: daily/tree/WeightedForestDomination.hpp
   requiredBy:
   - tests/daily_weighted_forest_domination.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/WeightedForestDomination.hpp

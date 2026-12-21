@@ -16,12 +16,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/convolution/Convolution64.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\nnamespace\
-    \ convolution64_detail {\nusing U=std::uint64_t;\nusing W=__uint128_t;\nusing\
-    \ F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/Convolution64.hpp
+  bundledCode: "#line 2 \"fast/convolution/Convolution64.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
+    \ W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
     constexpr W product=W(p01)*p2;\nconstexpr S max_length=S(1)<<23;\nstatic_assert(W(max_length)*(W(0xffffffff)*0xffffffff)<product);\n\
     \ntemplate<U P>\nconstexpr F power(U x,U n){\n    U out=1;\n    while(n){if(n&1)out=out*x%P;x=x*x%P;n>>=1;}\n\
     \    return F(out);\n}\ntemplate<U P,U G>\nstd::vector<F> roots(S n){\n    std::vector<F>\
@@ -80,12 +82,13 @@ data:
     \ std::uint64_t> a,std::span<const std::uint64_t> b,\n        std::size_t memory_budget=std::size_t(512)<<20){\n\
     \    return convolution64_detail::run(a,b,0,memory_budget);\n}\n} // namespace\
     \ eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <bit>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\n\
-    using W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr\
-    \ U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\nconstexpr W product=W(p01)*p2;\n\
-    constexpr S max_length=S(1)<<23;\nstatic_assert(W(max_length)*(W(0xffffffff)*0xffffffff)<product);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/Convolution64.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
+    \ W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
+    constexpr W product=W(p01)*p2;\nconstexpr S max_length=S(1)<<23;\nstatic_assert(W(max_length)*(W(0xffffffff)*0xffffffff)<product);\n\
     \ntemplate<U P>\nconstexpr F power(U x,U n){\n    U out=1;\n    while(n){if(n&1)out=out*x%P;x=x*x%P;n>>=1;}\n\
     \    return F(out);\n}\ntemplate<U P,U G>\nstd::vector<F> roots(S n){\n    std::vector<F>\
     \ r(n);\n    for(S k=1;k<n;k*=2){\n        const U w=power<P>(G,(P-1)/(2*k));\n\
@@ -148,7 +151,7 @@ data:
   path: fast/convolution/Convolution64.hpp
   requiredBy:
   - tests/convolution64.cpp
-  timestamp: '2026-12-16 23:02:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp

@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/GridIndependentSets.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// True cells may be selected. Counts all sets without an orthogonal adjacency.\n\
-    template<class Count>\nCount grid_independent_sets(const std::vector<std::vector<bool>>&\
-    \ permitted,Count one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/GridIndependentSets.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/GridIndependentSets.hpp
+  bundledCode: "#line 2 \"daily/dp/GridIndependentSets.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/GridIndependentSets.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// True cells may be selected. Counts all sets without\
+    \ an orthogonal adjacency.\ntemplate<class Count>\nCount grid_independent_sets(const\
+    \ std::vector<std::vector<bool>>& permitted,Count one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
     \    for (const auto& row:permitted) if (row.size()!=w) throw std::invalid_argument(\"\
     ragged independent-set grid\");\n    if (!h || !w) return one;\n    const auto\
     \ width=std::min(h,w),height=std::max(h,w);\n    if (width>20) throw std::length_error(\"\
@@ -29,11 +31,12 @@ data:
     \        for (auto s:row_masks) dp[s]=((s&allowed)==s)?z[(size-1)^s]:Count{};\n\
     \    }\n    Count ans{};\n    for (auto s:row_masks) ans+=dp[s];\n    return ans;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// True cells may be selected.\
-    \ Counts all sets without an orthogonal adjacency.\ntemplate<class Count>\nCount\
-    \ grid_independent_sets(const std::vector<std::vector<bool>>& permitted,Count\
-    \ one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/GridIndependentSets.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/GridIndependentSets.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// True cells may be selected. Counts all sets without\
+    \ an orthogonal adjacency.\ntemplate<class Count>\nCount grid_independent_sets(const\
+    \ std::vector<std::vector<bool>>& permitted,Count one) {\n    const auto h=permitted.size(),w=h?permitted.front().size():0;\n\
     \    for (const auto& row:permitted) if (row.size()!=w) throw std::invalid_argument(\"\
     ragged independent-set grid\");\n    if (!h || !w) return one;\n    const auto\
     \ width=std::min(h,w),height=std::max(h,w);\n    if (width>20) throw std::length_error(\"\
@@ -52,7 +55,7 @@ data:
   path: daily/dp/GridIndependentSets.hpp
   requiredBy:
   - tests/daily_profiles_and_bounded_partitions.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/GridIndependentSets.hpp

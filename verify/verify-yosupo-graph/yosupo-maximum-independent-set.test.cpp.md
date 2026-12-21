@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/IndependentSetIndex.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u6700\u5927\u72EC\u7ACB\u96C6\u5408\u3068\u9802\
       \u70B9\u5236\u7D04"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/maximum_independent_set
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/maximum_independent_set
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/maximum_independent_set\"\n\
-    #line 2 \"daily/graph/IndependentSetIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/graph/IndependentSetIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/IndependentSetIndex.hpp.html\n\
     #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass IndependentSetIndex {\npublic:\n    using Mask\
@@ -97,8 +97,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:48:57+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-maximum-independent-set.test.cpp
 layout: document

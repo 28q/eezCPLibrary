@@ -6,19 +6,20 @@ data:
     path: tests/prime_floor_table.cpp
     title: tests/prime_floor_table.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
     title: verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
     title: verify/verify-yosupo-math/yosupo-counting-primes.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/math/PrimeFloorTable.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeFloorTable.hpp
+  bundledCode: "#line 2 \"daily/math/PrimeFloorTable.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\ntemplate<class T>\nclass PrimeFloorTable {\n    using U = std::uint64_t;\n\
@@ -58,7 +59,8 @@ data:
     \ std::size_t max_entries = 4'000'000) {\n    using U = std::uint64_t;\n    const\
     \ PrimeFloorTable<U> table(\n        n, 0, [](U) { return U(1); }, [](U v) { return\
     \ v - 1; }, max_entries);\n    return table.at(n);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeFloorTable.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     \ntemplate<class T>\nclass PrimeFloorTable {\n    using U = std::uint64_t;\n \
@@ -103,8 +105,8 @@ data:
   path: daily/math/PrimeFloorTable.hpp
   requiredBy:
   - tests/prime_floor_table.cpp
-  timestamp: '2026-12-16 02:56:32+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/sum_of_multiplicative_function.test.cpp
   - verify/verify-yosupo-math/yosupo-counting-primes.test.cpp

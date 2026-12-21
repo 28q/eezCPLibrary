@@ -19,16 +19,17 @@ data:
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
     title: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/graph/ShortestPath.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestPath.hpp
+  bundledCode: "#line 2 \"daily/graph/ShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n\
     #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
@@ -71,7 +72,8 @@ data:
     \ q.empty();});\n}\ninline ShortestPaths zero_one_bfs(const WeightedDigraph& g,\
     \ int source) {\n    return zero_one_bfs(g, std::vector<int>{source});\n}\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ShortestPath.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n#include\
     \ <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
@@ -123,8 +125,8 @@ data:
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_directed_core.cpp
-  timestamp: '2026-12-18 18:23:49+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
 documentation_of: daily/graph/ShortestPath.hpp

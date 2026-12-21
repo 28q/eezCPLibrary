@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
@@ -13,30 +13,33 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/geometry/IntegerGeometry.hpp\"\n#include <algorithm>\n\
-    #include <compare>\n#include <cstdint>\n\nnamespace eez::daily {\n\n// Each coordinate\
-    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
-    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
-    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
-    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
-    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
-    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
-    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
-    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
-    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
-    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
-    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
-    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
-    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/PointMultisetCongruence.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PointMultisetCongruence.hpp
+  bundledCode: "#line 2 \"daily/geometry/PointMultisetCongruence.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PointMultisetCongruence.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #include <algorithm>\n#include <compare>\n#include <cstdint>\n\nnamespace eez::daily\
+    \ {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t\
+    \ x, y;\n    friend auto operator<=>(const IntPoint&, const IntPoint&) = default;\n\
+    };\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n   \
+    \ return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr\
+    \ int orientation(IntPoint a, IntPoint b, IntPoint c) {\n    auto v = cross(a,\
+    \ b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint\
+    \ a, IntPoint b, IntPoint p) {\n    return cross(a, b, p) == 0 && std::min(a,\
+    \ b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t squared_distance(IntPoint\
+    \ a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x +\
+    \ y * y;\n}\n\nenum class SegmentRelation { disjoint, touch, proper_cross, overlap\
+    \ };\nconstexpr SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint\
+    \ c, IntPoint d) {\n    using R = SegmentRelation;\n    int x = orientation(a,\
+    \ b, c), y = orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
     \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
     \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
     \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
     \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
     \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
     \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
-    #line 4 \"daily/geometry/PointMultisetCongruence.hpp\"\n#include <cstddef>\n#line\
-    \ 6 \"daily/geometry/PointMultisetCongruence.hpp\"\n#include <optional>\n#include\
+    #line 5 \"daily/geometry/PointMultisetCongruence.hpp\"\n#include <cstddef>\n#line\
+    \ 7 \"daily/geometry/PointMultisetCongruence.hpp\"\n#include <optional>\n#include\
     \ <span>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\nstruct PointMultisetCongruence {\n   \
     \ IntPoint source_anchor,target_anchor,source_axis,target_axis;\n    bool reflected;\n\
@@ -78,10 +81,12 @@ data:
     \            if (squared_distance(p,q)!=distance) continue;\n            if (auto\
     \ x=try_axis(p,q)) return x;\n            if (auto x=try_axis(q,p)) return x;\n\
     \        }\n    return std::nullopt;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct PointMultisetCongruence {\n    IntPoint source_anchor,target_anchor,source_axis,target_axis;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PointMultisetCongruence.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/PointMultisetCongruence.hpp.html\n\
+    #include \"IntegerGeometry.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n\
+    struct PointMultisetCongruence {\n    IntPoint source_anchor,target_anchor,source_axis,target_axis;\n\
     \    bool reflected;\n};\n\ninline std::optional<PointMultisetCongruence> point_multiset_congruence(\n\
     \    std::span<const IntPoint> source,std::span<const IntPoint> target,bool allow_reflection=false)\
     \ {\n    using I=std::int64_t;\n    using Entry=std::pair<IntPoint,std::size_t>;\n\
@@ -126,7 +131,7 @@ data:
   path: daily/geometry/PointMultisetCongruence.hpp
   requiredBy:
   - tests/daily_point_multiset_congruence.cpp
-  timestamp: '2026-12-19 03:34:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/PointMultisetCongruence.hpp
@@ -161,6 +166,6 @@ int main() {
 ## 計算量
 
 各列の長さ $N$、1列にある異なる点の個数の最大値 $U$ に対し、
-時間 $O(N\log N+U^2\log(U+1))$、追加領域 $O(N)$。
+時間 $O(N\log N+U^2\log U)$、追加領域 $O(N)$。
 
 最初の点集合の直径を1本選び、もう片方の直径を候補として、各点の内積・外積・多重度の組を照合する。平面の異なる $U$ 点の直径対は[高々 $U$ 組](https://www.renyi.hu/~pach/publications/beginnings020713.pdf)。浮動小数点は使わない。

@@ -11,7 +11,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/ProductShortestPath.hpp
     title: "\u72B6\u614B\u5236\u7D04\u4ED8\u304D\u6700\u77ED\u7D4C\u8DEF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ShortestPath.hpp
     title: "\u975E\u8CA0\u8FBA\u306E\u6700\u77ED\u8DEF\uFF1ABFS\u30FB0\u20131 BFS\u30FB\
       Dijkstra"
@@ -19,7 +19,7 @@ data:
     path: daily/graph/ShortestWalkCount.hpp
     title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
       \u5224\u5B9A"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
   - icon: ':warning:'
@@ -36,26 +36,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+  bundledCode: "#line 2 \"daily/graph/DirectedReachabilityBatch.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedReachabilityBatch.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -63,9 +63,9 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedReachabilityBatch.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedReachabilityBatch.hpp\"\
     \n#include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #line 11 \"daily/graph/DirectedReachabilityBatch.hpp\"\n\nnamespace eez::daily\
+    #line 12 \"daily/graph/DirectedReachabilityBatch.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Answers many directed reachability queries with only linear working\
     \ space.\ninline std::vector<bool> directed_reachability_batch(\n    const std::vector<std::vector<int>>&\
     \ graph,std::span<const std::pair<int,int>> query) {\n    using Id=std::size_t;\n\
@@ -94,9 +94,10 @@ data:
     \      for (int v=n;v-->0;) for (int w:scc.dag[v]) mask[v]|=mask[w];\n       \
     \ }\n        for (Id i=0;i<size;++i)\n            for (auto [v,q]:by[keys[start+i]])\
     \ ans[q]=bool((mask[v]>>i)&1);\n    }\n    return ans;\n}\n}  // namespace eez::daily\n\
-    #line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n#include <cassert>\n\
-    #line 4 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n#include <functional>\n\
-    #include <optional>\n#line 8 \"daily/data-structure/IndexedPriorityQueue.hpp\"\
+    #line 2 \"daily/graph/ProductShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ProductShortestPath.hpp.html\n\
+    #line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html\n\
+    #include <cassert>\n#line 5 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n\
+    #include <functional>\n#include <optional>\n#line 9 \"daily/data-structure/IndexedPriorityQueue.hpp\"\
     \n\nnamespace eez::daily {\n\ntemplate<class T, class Compare = std::less<T>>\n\
     class IndexedPriorityQueue {\n    static constexpr auto missing = std::size_t(-1);\n\
     \    std::vector<std::optional<T>> key_;\n    std::vector<std::size_t> heap_,\
@@ -127,7 +128,7 @@ data:
     \       assert(!empty());\n        return heap_.front();\n    }\n\n    std::pair<std::size_t,\
     \ T> pop() {\n        const auto id = top_id();\n        T value = std::move(*key_[id]);\n\
     \        erase(id);\n        return {id, std::move(value)};\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 11 \"daily/graph/ProductShortestPath.hpp\"\n\nnamespace\
+    \ namespace eez::daily\n#line 12 \"daily/graph/ProductShortestPath.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct ProductPathArc { int to; std::int64_t weight; int label;\
     \ };\nstruct ProductPath {\n    std::int64_t distance;\n    std::vector<int> vertices,states;\n\
     \    std::vector<std::size_t> edge_slots;  // Local adjacency index at each departure.\n\
@@ -163,36 +164,37 @@ data:
     \ continue;\n            const Id next=static_cast<Id>(v)*k+to;\n            if\
     \ (!reached[next] || d+w<dist[next]) {\n                reached[next]=true; dist[next]=d+w;\
     \ prev[next]=id; slot[next]=i; queue.set(next,d+w);\n            }\n        }\n\
-    \    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/ShortestPath.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/graph/ShortestPath.hpp\"\
-    \n#include <deque>\n#line 10 \"daily/graph/ShortestPath.hpp\"\n#include <queue>\n\
-    #line 14 \"daily/graph/ShortestPath.hpp\"\n\nnamespace eez::daily {\nstruct WeightedArc\
-    \ { int to; std::int64_t cost; };\nusing WeightedDigraph = std::vector<std::vector<WeightedArc>>;\n\
-    struct ShortestPaths {\n    std::vector<std::optional<std::int64_t>> dist;\n \
-    \   std::vector<int> parent; // -1 at sources and unreachable vertices\n    std::vector<int>\
-    \ path(int to) const {\n        if (!dist.at(to)) return {};\n        std::vector<int>\
-    \ vs;\n        for (int v = to; v != -1; v = parent[v]) vs.push_back(v);\n   \
-    \     std::reverse(vs.begin(), vs.end()); return vs;\n    }\n};\n\ninline ShortestPaths\
-    \ bfs(const std::vector<std::vector<int>>& g, const std::vector<int>& sources)\
-    \ {\n    ShortestPaths r; r.dist.resize(g.size()); r.parent.assign(g.size(), -1);\n\
-    \    std::queue<int> q;\n    for (int s : sources) if (!r.dist.at(s)) { r.dist[s]\
-    \ = 0; q.push(s); }\n    while (!q.empty()) {\n        int v = q.front(); q.pop();\n\
-    \        for (int u : g[v]) if (!r.dist.at(u)) {\n            r.dist[u] = *r.dist[v]+1;\
-    \ r.parent[u] = v; q.push(u);\n        }\n    }\n    return r;\n}\ninline ShortestPaths\
-    \ bfs(const std::vector<std::vector<int>>& g, int source) {\n    return bfs(g,\
-    \ std::vector<int>{source});\n}\n\nnamespace shortest_path_detail {\nusing Item\
-    \ = std::pair<std::int64_t,int>;\ntemplate<class Push, class Pop, class Empty>\n\
-    ShortestPaths search(const WeightedDigraph& g, const std::vector<int>& sources,\n\
-    \                     bool binary, Push push, Pop pop, Empty empty) {\n    ShortestPaths\
-    \ r; r.dist.resize(g.size()); r.parent.assign(g.size(), -1);\n    for (int s :\
-    \ sources) if (!r.dist.at(s)) { r.dist[s] = 0; push(Item{0,s}, 0); }\n    while\
-    \ (!empty()) {\n        auto [d,v] = pop();\n        if (d != *r.dist[v]) continue;\n\
-    \        for (auto [w,c] : g[v]) {\n            auto& best = r.dist.at(w);\n \
-    \           if (c < 0 || (binary && c > 1)) throw std::invalid_argument(\"edge\
-    \ cost\");\n            if (c > std::numeric_limits<std::int64_t>::max() - d)\
-    \ continue;\n            if (!best || d+c < *best) {\n                best = d+c;\
-    \ r.parent[w] = v; push(Item{*best,w}, c);\n            }\n        }\n    }\n\
-    \    return r;\n}\n} // namespace shortest_path_detail\n\ninline ShortestPaths\
+    \    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/ShortestWalkCount.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestWalkCount.hpp.html\n\
+    #line 2 \"daily/graph/ShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ShortestPath.hpp.html\n\
+    #line 6 \"daily/graph/ShortestPath.hpp\"\n#include <deque>\n#line 10 \"daily/graph/ShortestPath.hpp\"\
+    \n#include <queue>\n#line 14 \"daily/graph/ShortestPath.hpp\"\n\nnamespace eez::daily\
+    \ {\nstruct WeightedArc { int to; std::int64_t cost; };\nusing WeightedDigraph\
+    \ = std::vector<std::vector<WeightedArc>>;\nstruct ShortestPaths {\n    std::vector<std::optional<std::int64_t>>\
+    \ dist;\n    std::vector<int> parent; // -1 at sources and unreachable vertices\n\
+    \    std::vector<int> path(int to) const {\n        if (!dist.at(to)) return {};\n\
+    \        std::vector<int> vs;\n        for (int v = to; v != -1; v = parent[v])\
+    \ vs.push_back(v);\n        std::reverse(vs.begin(), vs.end()); return vs;\n \
+    \   }\n};\n\ninline ShortestPaths bfs(const std::vector<std::vector<int>>& g,\
+    \ const std::vector<int>& sources) {\n    ShortestPaths r; r.dist.resize(g.size());\
+    \ r.parent.assign(g.size(), -1);\n    std::queue<int> q;\n    for (int s : sources)\
+    \ if (!r.dist.at(s)) { r.dist[s] = 0; q.push(s); }\n    while (!q.empty()) {\n\
+    \        int v = q.front(); q.pop();\n        for (int u : g[v]) if (!r.dist.at(u))\
+    \ {\n            r.dist[u] = *r.dist[v]+1; r.parent[u] = v; q.push(u);\n     \
+    \   }\n    }\n    return r;\n}\ninline ShortestPaths bfs(const std::vector<std::vector<int>>&\
+    \ g, int source) {\n    return bfs(g, std::vector<int>{source});\n}\n\nnamespace\
+    \ shortest_path_detail {\nusing Item = std::pair<std::int64_t,int>;\ntemplate<class\
+    \ Push, class Pop, class Empty>\nShortestPaths search(const WeightedDigraph& g,\
+    \ const std::vector<int>& sources,\n                     bool binary, Push push,\
+    \ Pop pop, Empty empty) {\n    ShortestPaths r; r.dist.resize(g.size()); r.parent.assign(g.size(),\
+    \ -1);\n    for (int s : sources) if (!r.dist.at(s)) { r.dist[s] = 0; push(Item{0,s},\
+    \ 0); }\n    while (!empty()) {\n        auto [d,v] = pop();\n        if (d !=\
+    \ *r.dist[v]) continue;\n        for (auto [w,c] : g[v]) {\n            auto&\
+    \ best = r.dist.at(w);\n            if (c < 0 || (binary && c > 1)) throw std::invalid_argument(\"\
+    edge cost\");\n            if (c > std::numeric_limits<std::int64_t>::max() -\
+    \ d) continue;\n            if (!best || d+c < *best) {\n                best\
+    \ = d+c; r.parent[w] = v; push(Item{*best,w}, c);\n            }\n        }\n\
+    \    }\n    return r;\n}\n} // namespace shortest_path_detail\n\ninline ShortestPaths\
     \ dijkstra(const WeightedDigraph& g, const std::vector<int>& sources) {\n    using\
     \ namespace shortest_path_detail;\n    std::priority_queue<Item,std::vector<Item>,std::greater<Item>>\
     \ q;\n    return search(g, sources, false, [&](Item x, auto){q.push(x);},\n  \
@@ -205,7 +207,7 @@ data:
     \                 [&]{auto x = q.front(); q.pop_front(); return x;}, [&]{return\
     \ q.empty();});\n}\ninline ShortestPaths zero_one_bfs(const WeightedDigraph& g,\
     \ int source) {\n    return zero_one_bfs(g, std::vector<int>{source});\n}\n} //\
-    \ namespace eez::daily\n#line 10 \"daily/graph/ShortestWalkCount.hpp\"\n\nnamespace\
+    \ namespace eez::daily\n#line 11 \"daily/graph/ShortestWalkCount.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct ShortestWalkCounts {\n    ShortestPaths paths;\n    std::vector<std::uint64_t>\
     \ count;  // 0 if unreachable or infinite.\n    std::vector<bool> infinite;\n\
     };\n\ninline ShortestWalkCounts count_shortest_walks(\n    const WeightedDigraph&\
@@ -231,10 +233,12 @@ data:
     \    for (int v:tight[u]) {\n                if (bad) out.infinite[v]=true;\n\
     \                else out.count[v]=add(out.count[v],out.count[u]);\n         \
     \   }\n        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line\
-    \ 7 \"daily/tree/CentroidDecomposition.hpp\"\n\nnamespace eez::daily {\n\n// Unweighted\
-    \ forest. dist[v][i] is the original-tree distance to the\n// centroid ancestor\
-    \ at depth i (if distances were requested).\nstruct CentroidDecomposition {\n\
-    \    std::vector<int> parent, level;\n    std::vector<std::vector<int>> dist;\n\
+    \ 2 \"daily/tree/NearestActiveTreeVertex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/NearestActiveTreeVertex.hpp.html\n\
+    #line 2 \"daily/tree/CentroidDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #line 8 \"daily/tree/CentroidDecomposition.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Unweighted forest. dist[v][i] is the original-tree distance to the\n// centroid\
+    \ ancestor at depth i (if distances were requested).\nstruct CentroidDecomposition\
+    \ {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>> dist;\n\
     \n    CentroidDecomposition(int n, std::span<const std::pair<int,int>> edges,\n\
     \                          bool store_distances = false) {\n        if (n < 0\
     \ || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
@@ -268,8 +272,8 @@ data:
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
-    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"daily/tree/NearestActiveTreeVertex.hpp\"\
-    \n#include <set>\n#line 11 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace\
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 7 \"daily/tree/NearestActiveTreeVertex.hpp\"\
+    \n#include <set>\n#line 12 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct NearestActiveTreeHit { int vertex; std::int64_t distance;\
     \ };\n\nclass NearestActiveTreeVertex {\n    CentroidDecomposition tree_;\n  \
     \  std::vector<std::set<std::pair<int,int>>> available_;\n    std::vector<bool>\
@@ -455,7 +459,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_batch_and_dynamic.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_batch_and_dynamic.cpp

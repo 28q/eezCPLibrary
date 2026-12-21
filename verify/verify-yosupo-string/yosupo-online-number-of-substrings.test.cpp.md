@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/string/OnlineSubstrings.hpp
     title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
       \u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/number_of_substrings
@@ -17,34 +17,34 @@ data:
     - https://judge.yosupo.jp/problem/number_of_substrings
   bundledCode: "#line 1 \"verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/number_of_substrings\"\n#line\
-    \ 2 \"fast/string/OnlineSubstrings.hpp\"\n#include <climits>\n#include <deque>\n\
-    #include <cstdint>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// Append-only byte string. End-position counts live\
-    \ on the suffix-link tree;\n// the auxiliary trees store root-to-state paths with\
-    \ no orientation changes.\nclass OnlineSubstrings {\n    struct State {\n    \
-    \    std::uint64_t mass = 0;\n        int child[2]{}, parent = 0, span = 0, count\
-    \ = 0, pending = 0;\n        int link = 0, length = 0, end = 0, head = -1;\n \
-    \   };\n    struct Arc { int to, next; unsigned char ch; };\n    std::deque<State>\
-    \ s = std::deque<State>(2); // 0 null, 1 empty string\n    std::deque<Arc> arcs;\n\
-    \    std::vector<int> path;\n    int last = 1;\n    std::uint64_t kinds = 0;\n\
-    \    __uint128_t pairs = 0;\n\n    int edge(int v, unsigned char c) const {\n\
-    \        for (int i = s[v].head; i >= 0; i = arcs[i].next)\n            if (arcs[i].ch\
-    \ == c) return i;\n        return -1;\n    }\n    void add_edge(int v, unsigned\
-    \ char c, int to) {\n        arcs.push_back({to,s[v].head,c});\n        s[v].head\
-    \ = int(arcs.size())-1;\n    }\n    bool root(int v) const {\n        const auto&\
-    \ p = s[s[v].parent];\n        return p.child[0] != v && p.child[1] != v;\n  \
-    \  }\n    void apply(int v, int delta) {\n        if (!v) return;\n        auto&\
-    \ x = s[v];\n        x.count += delta;\n        x.pending += delta;\n        x.mass\
-    \ += std::uint64_t(x.span)*delta;\n    }\n    void push(int v) {\n        auto&\
-    \ x = s[v];\n        if (!x.pending) return;\n        for (int w : x.child) apply(w,x.pending);\n\
-    \        x.pending = 0;\n    }\n    void pull(int v) {\n        auto& x = s[v];\n\
-    \        int own = x.length-s[x.link].length;\n        x.span = own;\n       \
-    \ x.mass = std::uint64_t(own)*x.count;\n        for (int w : x.child) {\n    \
-    \        x.span += s[w].span;\n            x.mass += s[w].mass;\n        }\n \
-    \   }\n    void rotate(int v) {\n        int p = s[v].parent, g = s[p].parent;\n\
-    \        int d = s[p].child[1] == v;\n        int mid = s[v].child[1-d];\n   \
-    \     if (!root(p)) s[g].child[s[g].child[1] == p] = v;\n        s[v].parent =\
-    \ g;\n        s[v].child[1-d] = p;\n        s[p].parent = v;\n        s[p].child[d]\
+    \ 2 \"fast/string/OnlineSubstrings.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/OnlineSubstrings.hpp.html\n\
+    #include <climits>\n#include <deque>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <vector>\n\nnamespace eez::fast {\n// Append-only\
+    \ byte string. End-position counts live on the suffix-link tree;\n// the auxiliary\
+    \ trees store root-to-state paths with no orientation changes.\nclass OnlineSubstrings\
+    \ {\n    struct State {\n        std::uint64_t mass = 0;\n        int child[2]{},\
+    \ parent = 0, span = 0, count = 0, pending = 0;\n        int link = 0, length\
+    \ = 0, end = 0, head = -1;\n    };\n    struct Arc { int to, next; unsigned char\
+    \ ch; };\n    std::deque<State> s = std::deque<State>(2); // 0 null, 1 empty string\n\
+    \    std::deque<Arc> arcs;\n    std::vector<int> path;\n    int last = 1;\n  \
+    \  std::uint64_t kinds = 0;\n    __uint128_t pairs = 0;\n\n    int edge(int v,\
+    \ unsigned char c) const {\n        for (int i = s[v].head; i >= 0; i = arcs[i].next)\n\
+    \            if (arcs[i].ch == c) return i;\n        return -1;\n    }\n    void\
+    \ add_edge(int v, unsigned char c, int to) {\n        arcs.push_back({to,s[v].head,c});\n\
+    \        s[v].head = int(arcs.size())-1;\n    }\n    bool root(int v) const {\n\
+    \        const auto& p = s[s[v].parent];\n        return p.child[0] != v && p.child[1]\
+    \ != v;\n    }\n    void apply(int v, int delta) {\n        if (!v) return;\n\
+    \        auto& x = s[v];\n        x.count += delta;\n        x.pending += delta;\n\
+    \        x.mass += std::uint64_t(x.span)*delta;\n    }\n    void push(int v) {\n\
+    \        auto& x = s[v];\n        if (!x.pending) return;\n        for (int w\
+    \ : x.child) apply(w,x.pending);\n        x.pending = 0;\n    }\n    void pull(int\
+    \ v) {\n        auto& x = s[v];\n        int own = x.length-s[x.link].length;\n\
+    \        x.span = own;\n        x.mass = std::uint64_t(own)*x.count;\n       \
+    \ for (int w : x.child) {\n            x.span += s[w].span;\n            x.mass\
+    \ += s[w].mass;\n        }\n    }\n    void rotate(int v) {\n        int p = s[v].parent,\
+    \ g = s[p].parent;\n        int d = s[p].child[1] == v;\n        int mid = s[v].child[1-d];\n\
+    \        if (!root(p)) s[g].child[s[g].child[1] == p] = v;\n        s[v].parent\
+    \ = g;\n        s[v].child[1-d] = p;\n        s[p].parent = v;\n        s[p].child[d]\
     \ = mid;\n        if (mid) s[mid].parent = p;\n        pull(p);\n        pull(v);\n\
     \    }\n    void splay(int v) {\n        path.clear();\n        for (int x = v;;\
     \ x = s[x].parent) {\n            path.push_back(x);\n            if (root(x))\
@@ -119,8 +119,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:06:18+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
 layout: document

@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/DirectedSimpleCycles.hpp
     title: "\u6709\u5411\u5358\u7D14\u9589\u8DEF\u306E\u5168\u5217\u6319"
   - icon: ':warning:'
     path: daily/graph/GomoryHuTree.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
       \u30AB\u30C3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
@@ -18,14 +18,14 @@ data:
     path: daily/graph/OfflineDynamicBipartite.hpp
     title: "\u6642\u9593\u533A\u9593\u4ED8\u304D\u4E8C\u90E8\u30B0\u30E9\u30D5\u5224\
       \u5B9A"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathOrderStatistics.hpp
     title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
   _extendedRequiredBy: []
@@ -35,26 +35,26 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    // Vertices are 0..n-1. IDs increase along every edge between distinct SCCs.\n\
-    struct SCCIds { int count; std::vector<int> id; };\n\ninline SCCIds scc_ids(const\
-    \ std::vector<std::vector<int>>& g) {\n    const int n = static_cast<int>(g.size());\n\
-    \    std::vector<std::vector<int>> rev(n);\n    for (int v = 0; v < n; ++v) for\
-    \ (int u : g[v]) rev.at(u).push_back(v);\n    std::vector<int> order, stack, id(n,\
-    \ -1);\n    std::vector<unsigned char> seen(n);\n    std::vector<std::size_t>\
-    \ next(n);\n    for (int s = 0; s < n; ++s) if (!seen[s]) {\n        seen[s] =\
-    \ 1; stack.push_back(s);\n        while (!stack.empty()) {\n            int v\
-    \ = stack.back();\n            if (next[v] == g[v].size()) { order.push_back(v);\
-    \ stack.pop_back(); }\n            else if (int u = g[v][next[v]++]; !seen[u])\
-    \ {\n                seen[u] = 1; stack.push_back(u);\n            }\n       \
-    \ }\n    }\n    int k = 0;\n    std::reverse(order.begin(), order.end());\n  \
-    \  for (int s : order) if (id[s] < 0) {\n        id[s] = k; stack.push_back(s);\n\
-    \        while (!stack.empty()) {\n            int v = stack.back(); stack.pop_back();\n\
-    \            for (int u : rev[v]) if (id[u] < 0) { id[u] = k; stack.push_back(u);\
-    \ }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n}\n\nstruct\
-    \ SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
+  bundledCode: "#line 2 \"daily/graph/DirectedSimpleCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DirectedSimpleCycles.hpp.html\n\
+    #line 2 \"daily/graph/StronglyConnectedComponents.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/StronglyConnectedComponents.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n// Vertices are 0..n-1. IDs increase along every edge\
+    \ between distinct SCCs.\nstruct SCCIds { int count; std::vector<int> id; };\n\
+    \ninline SCCIds scc_ids(const std::vector<std::vector<int>>& g) {\n    const int\
+    \ n = static_cast<int>(g.size());\n    std::vector<std::vector<int>> rev(n);\n\
+    \    for (int v = 0; v < n; ++v) for (int u : g[v]) rev.at(u).push_back(v);\n\
+    \    std::vector<int> order, stack, id(n, -1);\n    std::vector<unsigned char>\
+    \ seen(n);\n    std::vector<std::size_t> next(n);\n    for (int s = 0; s < n;\
+    \ ++s) if (!seen[s]) {\n        seen[s] = 1; stack.push_back(s);\n        while\
+    \ (!stack.empty()) {\n            int v = stack.back();\n            if (next[v]\
+    \ == g[v].size()) { order.push_back(v); stack.pop_back(); }\n            else\
+    \ if (int u = g[v][next[v]++]; !seen[u]) {\n                seen[u] = 1; stack.push_back(u);\n\
+    \            }\n        }\n    }\n    int k = 0;\n    std::reverse(order.begin(),\
+    \ order.end());\n    for (int s : order) if (id[s] < 0) {\n        id[s] = k;\
+    \ stack.push_back(s);\n        while (!stack.empty()) {\n            int v = stack.back();\
+    \ stack.pop_back();\n            for (int u : rev[v]) if (id[u] < 0) { id[u] =\
+    \ k; stack.push_back(u); }\n        }\n        ++k;\n    }\n    return {k, std::move(id)};\n\
+    }\n\nstruct SCCDecomposition {\n    std::vector<int> id;\n    std::vector<std::vector<int>>\
     \ groups, dag;\n};\n\ninline SCCDecomposition strongly_connected_components(const\
     \ std::vector<std::vector<int>>& g) {\n    auto [k, id] = scc_ids(g);\n    std::vector<std::vector<int>>\
     \ groups(k), dag(k);\n    for (int v = 0; v < static_cast<int>(g.size()); ++v)\
@@ -62,9 +62,9 @@ data:
     \ i = 0; i < k; ++i) for (int v : groups[i]) for (int u : g[v]) {\n        int\
     \ j = id[u];\n        if (j != i && last[j] != i) { dag[i].push_back(j); last[j]\
     \ = i; }\n    }\n    return {std::move(id), std::move(groups), std::move(dag)};\n\
-    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DirectedSimpleCycles.hpp\"\
+    }\n} // namespace eez::daily\n#line 6 \"daily/graph/DirectedSimpleCycles.hpp\"\
     \n#include <limits>\n#include <set>\n#include <span>\n#include <stdexcept>\n#line\
-    \ 10 \"daily/graph/DirectedSimpleCycles.hpp\"\n\nnamespace eez::daily {\n\n//\
+    \ 11 \"daily/graph/DirectedSimpleCycles.hpp\"\n\nnamespace eez::daily {\n\n//\
     \ Johnson's cycle listing; emit receives a non-closed vertex sequence.\n// Returning\
     \ false from emit stops immediately and the function returns false.\ntemplate<class\
     \ Emit>\nbool enumerate_directed_simple_cycles(std::vector<std::vector<int>> graph,Emit\
@@ -98,11 +98,12 @@ data:
     \            else for (int w:rest[v]) if (scc.id[w]==component) waits[w].insert(v);\n\
     \            stack.pop_back(); path.pop_back();\n            if (!stack.empty()\
     \ && found) stack.back().found=true;\n        }\n        low=s+1;\n    }\n   \
-    \ return true;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/MaxFlow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/graph/MaxFlow.hpp\"\
-    \n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Dinic's algorithm with an explicit DFS stack.\nclass MaxFlow {\n   \
-    \ struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
+    \ return true;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/GomoryHuTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/GomoryHuTree.hpp.html\n#line\
+    \ 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
+    #line 6 \"daily/graph/MaxFlow.hpp\"\n#include <queue>\n#line 9 \"daily/graph/MaxFlow.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Dinic's algorithm with an explicit DFS stack.\n\
+    class MaxFlow {\n    struct Arc { int to; long long cap; };\n    std::vector<std::vector<std::size_t>>\
     \ adj_;\n    std::vector<Arc> arcs_;\n\n    void check(int v) const {\n      \
     \  if (v < 0 || static_cast<std::size_t>(v) >= adj_.size())\n            throw\
     \ std::out_of_range(\"max-flow vertex\");\n    }\n\npublic:\n    struct Edge {\
@@ -154,15 +155,14 @@ data:
     \              auto [v, c] = arcs_[i];\n                if (c > 0 && !reachable[v])\
     \ {\n                    reachable[v] = true;\n                    q.push(v);\n\
     \                }\n            }\n        }\n        return reachable;\n    }\n\
-    };\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/tree/TreePathLift.hpp\"\
-    \n#include <bit>\n#line 6 \"daily/tree/TreePathLift.hpp\"\n#include <optional>\n\
-    #line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily {\n\n// Binary\
-    \ lifting with an independently labelled value in each edge direction.\ntemplate<class\
-    \ T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int a,b; T a_to_b,b_to_a;\
-    \ };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int> component_,depth_;\n\
-    \    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>> asc_,desc_;\n\
-    \n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
+    };\n\n} // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
+    #line 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 6 \"daily/tree/TreePathLift.hpp\"\
+    \n#include <optional>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
+    \ {\n\n// Binary lifting with an independently labelled value in each edge direction.\n\
+    template<class T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int\
+    \ a,b; T a_to_b,b_to_a; };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int>\
+    \ component_,depth_;\n    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>>\
+    \ asc_,desc_;\n\n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
     \ throw std::out_of_range(\"tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int\
     \ n,std::span<const Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n\
     \        :one_(std::move(one)),op_(std::move(op)) {\n        using Id=std::size_t;\n\
@@ -213,7 +213,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 12 \"daily/graph/GomoryHuTree.hpp\"\n\nnamespace eez::daily {\nstruct UndirectedCutEdge\
+    #line 13 \"daily/graph/GomoryHuTree.hpp\"\n\nnamespace eez::daily {\nstruct UndirectedCutEdge\
     \ { int u,v; long long capacity; };\n\nclass GomoryHuTree {\n    using Label=std::pair<long\
     \ long,int>;\n    struct Min { Label operator()(Label a,Label b) const { return\
     \ std::min(a,b); } };\n    using Lift=TreePathLift<Label,Min>;\n    static constexpr\
@@ -253,7 +253,8 @@ data:
     \ side(n_);\n        std::vector<int> todo{a}; side[a]=true;\n        for (std::size_t\
     \ i=0;i<todo.size();++i)\n            for (int v:g[todo[i]]) if (!side[v]) { side[v]=true;\
     \ todo.push_back(v); }\n        return side;\n    }\n};\n}  // namespace eez::daily\n\
-    #line 5 \"daily/graph/MinimumFeedbackArcSet.hpp\"\n#include <cstdint>\n#line 10\
+    #line 2 \"daily/graph/MinimumFeedbackArcSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumFeedbackArcSet.hpp.html\n\
+    #line 6 \"daily/graph/MinimumFeedbackArcSet.hpp\"\n#include <cstdint>\n#line 11\
     \ \"daily/graph/MinimumFeedbackArcSet.hpp\"\n\nnamespace eez::daily {\n\nstruct\
     \ FeedbackArcEdge { int from,to; std::uint64_t cost; };\nstruct FeedbackArcSet\
     \ {\n    std::uint64_t cost;\n    std::vector<int> order;\n    std::vector<std::size_t>\
@@ -280,27 +281,29 @@ data:
     \    std::reverse(out.order.begin(),out.order.end());\n    std::vector<int> pos(n);\n\
     \    for (int i=0;i<n;++i) pos[out.order[i]]=i;\n    for (std::size_t i=0;i<edges.size();++i)\
     \ if (pos[edges[i].from]>=pos[edges[i].to]) out.removed.push_back(i);\n    return\
-    \ out;\n}\n}  // namespace eez::daily\n#line 6 \"daily/graph/OfflineDynamicBipartite.hpp\"\
-    \n#include <numeric>\n#line 11 \"daily/graph/OfflineDynamicBipartite.hpp\"\n\n\
-    namespace eez::daily {\n\nstruct ActiveBipartiteEdge { std::int64_t begin,end;\
-    \ int u,v; };\nstruct TemporalParityQuery { std::int64_t time; int u=-1,v=-1;\
-    \ };\nenum class ParityStatus { not_queried, disconnected, inconsistent, same,\
-    \ opposite };\nstruct TemporalBipartiteAnswer {\n    int components,non_bipartite;\n\
-    \    ParityStatus relation;\n    bool bipartite() const { return non_bipartite==0;\
-    \ }\n};\n\ninline std::vector<TemporalBipartiteAnswer> offline_dynamic_bipartite(\n\
-    \    int n,std::span<const ActiveBipartiteEdge> edges,std::span<const TemporalParityQuery>\
-    \ queries) {\n    using Size=std::size_t;\n    if (n<0) throw std::invalid_argument(\"\
-    negative temporal graph size\");\n    auto check=[&](int a) { if (a<0 || a>=n)\
-    \ throw std::out_of_range(\"temporal vertex\"); };\n    for (auto [l,r,u,v]:edges)\
-    \ {\n        check(u);check(v);\n        if (l>r) throw std::invalid_argument(\"\
-    reversed temporal interval\");\n    }\n    for (auto [time,u,v]:queries) { (void)time;\
-    \ if (u!=-1 || v!=-1) { check(u); check(v); } }\n    const Size q=queries.size();\n\
-    \    if (!q) return {};\n    std::vector<Size> order(q);\n    std::iota(order.begin(),order.end(),Size{0});\n\
-    \    std::sort(order.begin(),order.end(),[&](Size a,Size b){return queries[a].time<queries[b].time;});\n\
-    \    Size base=1;\n    while (base<q) {\n        if (base>std::numeric_limits<Size>::max()/2)\
-    \ throw std::length_error(\"too many temporal queries\");\n        base*=2;\n\
-    \    }\n    if (base>std::vector<std::vector<std::pair<int,int>>>{}.max_size()/2)\n\
-    \        throw std::length_error(\"too many temporal queries\");\n    std::vector<std::vector<std::pair<int,int>>>\
+    \ out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/OfflineDynamicBipartite.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicBipartite.hpp.html\n\
+    #line 7 \"daily/graph/OfflineDynamicBipartite.hpp\"\n#include <numeric>\n#line\
+    \ 12 \"daily/graph/OfflineDynamicBipartite.hpp\"\n\nnamespace eez::daily {\n\n\
+    struct ActiveBipartiteEdge { std::int64_t begin,end; int u,v; };\nstruct TemporalParityQuery\
+    \ { std::int64_t time; int u=-1,v=-1; };\nenum class ParityStatus { not_queried,\
+    \ disconnected, inconsistent, same, opposite };\nstruct TemporalBipartiteAnswer\
+    \ {\n    int components,non_bipartite;\n    ParityStatus relation;\n    bool bipartite()\
+    \ const { return non_bipartite==0; }\n};\n\ninline std::vector<TemporalBipartiteAnswer>\
+    \ offline_dynamic_bipartite(\n    int n,std::span<const ActiveBipartiteEdge> edges,std::span<const\
+    \ TemporalParityQuery> queries) {\n    using Size=std::size_t;\n    if (n<0) throw\
+    \ std::invalid_argument(\"negative temporal graph size\");\n    auto check=[&](int\
+    \ a) { if (a<0 || a>=n) throw std::out_of_range(\"temporal vertex\"); };\n   \
+    \ for (auto [l,r,u,v]:edges) {\n        check(u);check(v);\n        if (l>r) throw\
+    \ std::invalid_argument(\"reversed temporal interval\");\n    }\n    for (auto\
+    \ [time,u,v]:queries) { (void)time; if (u!=-1 || v!=-1) { check(u); check(v);\
+    \ } }\n    const Size q=queries.size();\n    if (!q) return {};\n    std::vector<Size>\
+    \ order(q);\n    std::iota(order.begin(),order.end(),Size{0});\n    std::sort(order.begin(),order.end(),[&](Size\
+    \ a,Size b){return queries[a].time<queries[b].time;});\n    Size base=1;\n   \
+    \ while (base<q) {\n        if (base>std::numeric_limits<Size>::max()/2) throw\
+    \ std::length_error(\"too many temporal queries\");\n        base*=2;\n    }\n\
+    \    if (base>std::vector<std::vector<std::pair<int,int>>>{}.max_size()/2)\n \
+    \       throw std::length_error(\"too many temporal queries\");\n    std::vector<std::vector<std::pair<int,int>>>\
     \ bucket(2*base);\n    auto rank=[&](std::int64_t t) {\n        return base+static_cast<Size>(std::lower_bound(order.begin(),order.end(),t,[&](Size\
     \ i,std::int64_t x){\n            return queries[i].time<x;\n        })-order.begin());\n\
     \    };\n    for (auto [a,b,u,v]:edges) {\n        for (Size l=rank(a),r=rank(b);l<r;l/=2,r/=2)\
@@ -332,14 +335,15 @@ data:
     \            components=h.prev_components; broken=h.prev_broken;\n           \
     \ if (h.child!=-1) { parent[h.child]=h.child; parity[h.child]=0; }\n        }\n\
     \    };\n    dfs(dfs,1);\n    return ans;\n}\n}  // namespace eez::daily\n#line\
-    \ 5 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#line 12\
-    \ \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics {\n    using Size=std::size_t;\n\
-    \    struct Unit { char operator()(char,char) const { return 0; } };\n    using\
-    \ Lift=TreePathLift<char,Unit>;\n    struct Node { Size left=0,right=0; int count=0;\
-    \ };\n    std::vector<Key> keys_;\n    [[no_unique_address]] Less less_;\n   \
-    \ Lift tree_;\n    std::vector<Node> nodes_{{}};\n    std::vector<Size> version_;\n\
-    \n    Size rank(const Key& value) const {\n        return static_cast<Size>(std::lower_bound(keys_.begin(),keys_.end(),value,less_)-keys_.begin());\n\
+    \ 2 \"daily/tree/TreePathOrderStatistics.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathOrderStatistics.hpp.html\n\
+    #line 6 \"daily/tree/TreePathOrderStatistics.hpp\"\n#include <functional>\n#line\
+    \ 13 \"daily/tree/TreePathOrderStatistics.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class Key,class Less=std::less<Key>>\nclass TreePathOrderStatistics {\n\
+    \    using Size=std::size_t;\n    struct Unit { char operator()(char,char) const\
+    \ { return 0; } };\n    using Lift=TreePathLift<char,Unit>;\n    struct Node {\
+    \ Size left=0,right=0; int count=0; };\n    std::vector<Key> keys_;\n    [[no_unique_address]]\
+    \ Less less_;\n    Lift tree_;\n    std::vector<Node> nodes_{{}};\n    std::vector<Size>\
+    \ version_;\n\n    Size rank(const Key& value) const {\n        return static_cast<Size>(std::lower_bound(keys_.begin(),keys_.end(),value,less_)-keys_.begin());\n\
     \    }\n    static int checked(Size n) {\n        if (n>static_cast<Size>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"order-statistic forest size\");\n        return static_cast<int>(n);\n\
     \    }\n    static std::vector<typename Lift::Edge> lift_edges(std::span<const\
@@ -582,7 +586,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_cuts_paths_cycles.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:13:58+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_cuts_paths_cycles.cpp

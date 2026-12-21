@@ -1,30 +1,30 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredFenwick2D.hpp
     title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/RegisteredRectangleAddSum.hpp
     title: "\u767B\u9332\u6E08\u307F\u9577\u65B9\u5F62\u306E\u52A0\u7B97\u3068\u683C\
       \u5B50\u70B9\u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u7DCF\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum
@@ -32,17 +32,18 @@ data:
     - https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/static_rectangle_add_rectangle_sum\"\
-    \n#line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include <cstddef>\n\
-    #include <span>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// T is an additive abelian group with identity T{}.\ntemplate<class T>\n\
-    class RegisteredFenwick2D {\npublic:\n    using Coord = long long;\n    using\
-    \ Point = std::pair<Coord,Coord>;\n\nprivate:\n    struct Node {\n        std::vector<Coord>\
-    \ ys;\n        std::vector<T> tree;\n    };\n    std::vector<Point> points;\n\
-    \    std::vector<Coord> xs;\n    std::vector<Node> nodes;\n\n    static std::size_t\
-    \ lowbit(std::size_t i) { return i & (0-i); }\n\npublic:\n    explicit RegisteredFenwick2D(std::span<const\
-    \ Point> registered) {\n        points.assign(registered.begin(),registered.end());\n\
-    \        std::sort(points.begin(),points.end());\n        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
+    \n#line 2 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredRectangleAddSum.hpp.html\n\
+    #line 2 \"daily/data-structure/RegisteredFenwick2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RegisteredFenwick2D.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// T is an additive abelian group\
+    \ with identity T{}.\ntemplate<class T>\nclass RegisteredFenwick2D {\npublic:\n\
+    \    using Coord = long long;\n    using Point = std::pair<Coord,Coord>;\n\nprivate:\n\
+    \    struct Node {\n        std::vector<Coord> ys;\n        std::vector<T> tree;\n\
+    \    };\n    std::vector<Point> points;\n    std::vector<Coord> xs;\n    std::vector<Node>\
+    \ nodes;\n\n    static std::size_t lowbit(std::size_t i) { return i & (0-i); }\n\
+    \npublic:\n    explicit RegisteredFenwick2D(std::span<const Point> registered)\
+    \ {\n        points.assign(registered.begin(),registered.end());\n        std::sort(points.begin(),points.end());\n\
+    \        points.erase(std::unique(points.begin(),points.end()),points.end());\n\
     \        // Release input-duplicate capacity before keeping this table.\n    \
     \    std::vector<Point>(points).swap(points);\n        for (auto [x,y] : points)\n\
     \            if (xs.empty() || xs.back()!=x) xs.push_back(x);\n        nodes.resize(xs.size()+1);\n\
@@ -67,18 +68,19 @@ data:
     \ sum;\n    }\n\n    T rectangle(Coord l,Coord r,Coord d,Coord u) const {\n  \
     \      if (l>=r || d>=u) return T{};\n        return (prefix(r,u)-prefix(l,u))-(prefix(r,d)-prefix(l,d));\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n#include <array>\n#line 8 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n#include <stdexcept>\n#line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle\
-    \ { Coord left,bottom,right,top; };\ntemplate<class Coord,class T>\nstruct WeightedRectangle\
-    \ { HalfOpenRectangle<Coord> box; T weight; };\n\n// Sum over the intersection\
-    \ of every update and each query, measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)).\
-    \ T is a commutative ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T>\
-    \ separable_rectangle_sum(\n    std::span<const WeightedRectangle<Coord,T>> updates,\n\
-    \    std::span<const HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T\
-    \ zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right };\n\
-    \    struct Event { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#line 5 \"daily/data-structure/SeparableRectangleSum.hpp\"\n#include <array>\n\
+    #line 8 \"daily/data-structure/SeparableRectangleSum.hpp\"\n#include <stdexcept>\n\
+    #line 10 \"daily/data-structure/SeparableRectangleSum.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top;\
+    \ };\ntemplate<class Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord>\
+    \ box; T weight; };\n\n// Sum over the intersection of every update and each query,\
+    \ measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)). T is a commutative\
+    \ ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T> separable_rectangle_sum(\n\
+    \    std::span<const WeightedRectangle<Coord,T>> updates,\n    std::span<const\
+    \ HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T zero=T{}) {\n\
+    \    enum Kind { query_left,query_right,add_left,add_right };\n    struct Event\
+    \ { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
     \    std::vector<Event> events;\n    std::vector<Coord> ys;\n    auto nonempty=[](const\
     \ HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left || b.top<b.bottom)\n\
     \            throw std::invalid_argument(\"inverted rectangle\");\n        return\
@@ -109,10 +111,10 @@ data:
     \ : a+delta;\n        } else {\n            const auto& item=updates[e.index];\n\
     \            const T w=e.kind==add_left ? item.weight : zero-item.weight;\n  \
     \          add(item.box.bottom,x,w);\n            add(item.box.top,x,zero-w);\n\
-    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 6\
+    \        }\n    }\n    return answer;\n}\n\n} // namespace eez::daily\n#line 7\
     \ \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <optional>\n\
-    #line 8 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <tuple>\n\
-    #line 10 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
+    #line 9 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n#include <tuple>\n\
+    #line 11 \"daily/data-structure/RegisteredRectangleAddSum.hpp\"\n\nnamespace eez::daily\
     \ {\n\n// Ring weights; updates apply to integer lattice points of a half-open\
     \ rectangle.\ntemplate<class T>\nclass RegisteredRectangleAddSum {\n    using\
     \ C=long long;\n    struct Moment {\n        T w{},wx{},wy{},wxy{};\n        friend\
@@ -144,12 +146,14 @@ data:
     \        const T x(a),y(b);\n        return (m.w*x-m.wx)*y-m.wy*x+m.wxy;\n   \
     \ }\n    T sum(const Rectangle& r) const {\n        if(!nonempty(r))return T{};\n\
     \        return (prefix(r.right,r.top)-prefix(r.left,r.top))\n             - (prefix(r.right,r.bottom)-prefix(r.left,r.bottom));\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n\
-    #line 2 \"daily/math/ExtendedGcd.hpp\"\n\n#include <cstdint>\n#include <limits>\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
-    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
-    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
-    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\n#line 2 \"\
+    daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#line 8 \"daily/math/ExtendedGcd.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\n\
+    inline Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I =\
+    \ std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n    if\
+    \ (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
     );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
     \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
     \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
@@ -158,9 +162,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -216,8 +220,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:03:33+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
 layout: document

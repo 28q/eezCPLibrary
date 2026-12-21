@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/FunctionalGraph.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/FunctionalRendezvous.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalRendezvous.hpp
+  bundledCode: "#line 2 \"daily/graph/FunctionalRendezvous.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalRendezvous.hpp.html\n\
+    #line 2 \"daily/graph/FunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FunctionalGraph.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
     class FunctionalGraph {\n    template<class, class> friend class FunctionalGraphFold;\n\
@@ -71,9 +74,9 @@ data:
     \ || tail(from, b.depth, [](int,bool){}) != target) return -1;\n            return\
     \ a.depth - b.depth;\n        }\n        const U len = cycles_[a.cycle].second;\n\
     \        return static_cast<int>(U(a.depth) + (U(b.pos) + len - a.pos) % len);\n\
-    \    }\n};\n} // namespace eez::daily\n#line 3 \"daily/graph/FunctionalRendezvous.hpp\"\
-    \n#include <algorithm>\n#line 5 \"daily/graph/FunctionalRendezvous.hpp\"\n#include\
-    \ <numeric>\n#include <optional>\n#line 10 \"daily/graph/FunctionalRendezvous.hpp\"\
+    \    }\n};\n} // namespace eez::daily\n#line 4 \"daily/graph/FunctionalRendezvous.hpp\"\
+    \n#include <algorithm>\n#line 6 \"daily/graph/FunctionalRendezvous.hpp\"\n#include\
+    \ <numeric>\n#include <optional>\n#line 11 \"daily/graph/FunctionalRendezvous.hpp\"\
     \n\nnamespace eez::daily {\nstruct RendezvousMeeting { std::uint64_t round; int\
     \ vertex; };\n\nclass FunctionalRendezvous {\n    using U=std::uint64_t;\n   \
     \ using I=std::int64_t;\n    FunctionalGraph graph_;\n    std::vector<int> phase_;\n\
@@ -106,15 +109,17 @@ data:
     \ I t=lower+mod(t0-lower,period);\n        const I pos=mod(mod(pu,l)+aa*(t%l),l);\n\
     \        return RendezvousMeeting{U(t),cycle[static_cast<std::size_t>(pos)]};\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"FunctionalGraph.hpp\"\n#include <algorithm>\n#include\
-    \ <cstdint>\n#include <numeric>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct RendezvousMeeting\
-    \ { std::uint64_t round; int vertex; };\n\nclass FunctionalRendezvous {\n    using\
-    \ U=std::uint64_t;\n    using I=std::int64_t;\n    FunctionalGraph graph_;\n \
-    \   std::vector<int> phase_;\n    static I mod(I x,I m) { x%=m;return x<0?x+m:x;\
-    \ }\n    static I inverse(I x,I m) {\n        I a=1,b=0,n=m;\n        while(n)\
-    \ {\n            const I q=x/n, t=x-q*n,c=a-q*b;\n            x=n;n=t;a=b;b=c;\n\
-    \        }\n        return mod(a,m);\n    }\npublic:\n    explicit FunctionalRendezvous(std::span<const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/FunctionalRendezvous.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/FunctionalRendezvous.hpp.html\n\
+    #include \"FunctionalGraph.hpp\"\n#include <algorithm>\n#include <cstdint>\n#include\
+    \ <numeric>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nstruct RendezvousMeeting { std::uint64_t\
+    \ round; int vertex; };\n\nclass FunctionalRendezvous {\n    using U=std::uint64_t;\n\
+    \    using I=std::int64_t;\n    FunctionalGraph graph_;\n    std::vector<int>\
+    \ phase_;\n    static I mod(I x,I m) { x%=m;return x<0?x+m:x; }\n    static I\
+    \ inverse(I x,I m) {\n        I a=1,b=0,n=m;\n        while(n) {\n           \
+    \ const I q=x/n, t=x-q*n,c=a-q*b;\n            x=n;n=t;a=b;b=c;\n        }\n \
+    \       return mod(a,m);\n    }\npublic:\n    explicit FunctionalRendezvous(std::span<const\
     \ int> successor):graph_(successor),phase_(graph_.size()) {\n        for(int c=0;c<graph_.cycle_count();++c)\
     \ {\n            const auto cycle=graph_.cycle(c);\n            for(std::size_t\
     \ i=0;i<cycle.size();++i) phase_[cycle[i]]=static_cast<int>(i);\n        }\n \
@@ -147,7 +152,7 @@ data:
   path: daily/graph/FunctionalRendezvous.hpp
   requiredBy:
   - tests/daily_rendezvous_and_routing.cpp
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/FunctionalRendezvous.hpp

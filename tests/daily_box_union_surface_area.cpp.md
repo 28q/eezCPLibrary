@@ -16,16 +16,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/BoxUnionVolume.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct AxisAlignedBox3 {std::int64_t xl,xr,yl,yr,zl,zr;};\n\ninline std::uint64_t\
-    \ box_union_volume(std::span<const AxisAlignedBox3> boxes){\n    using I=std::int64_t;\n\
-    \    using U=std::uint64_t;\n    struct Event{I x;bool enter;std::size_t box;};\n\
-    \    std::vector<I> z;\n    std::vector<Event> ex,ey;\n    for(std::size_t i=0;i<boxes.size();++i){\n\
-    \        auto b=boxes[i];\n        if(b.xl>b.xr||b.yl>b.yr||b.zl>b.zr)throw std::invalid_argument(\"\
-    reversed box bounds\");\n        if(b.xl==b.xr||b.yl==b.yr||b.zl==b.zr)continue;\n\
-    \        ex.push_back({b.xl,true,i});ex.push_back({b.xr,false,i});\n        ey.push_back({b.yl,true,i});ey.push_back({b.yr,false,i});\n\
+  bundledCode: "#line 2 \"daily/geometry/BoxUnionSurfaceArea.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/BoxUnionSurfaceArea.hpp.html\n\
+    #line 2 \"daily/geometry/BoxUnionVolume.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/BoxUnionVolume.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct AxisAlignedBox3 {std::int64_t xl,xr,yl,yr,zl,zr;};\n\
+    \ninline std::uint64_t box_union_volume(std::span<const AxisAlignedBox3> boxes){\n\
+    \    using I=std::int64_t;\n    using U=std::uint64_t;\n    struct Event{I x;bool\
+    \ enter;std::size_t box;};\n    std::vector<I> z;\n    std::vector<Event> ex,ey;\n\
+    \    for(std::size_t i=0;i<boxes.size();++i){\n        auto b=boxes[i];\n    \
+    \    if(b.xl>b.xr||b.yl>b.yr||b.zl>b.zr)throw std::invalid_argument(\"reversed\
+    \ box bounds\");\n        if(b.xl==b.xr||b.yl==b.yr||b.zl==b.zr)continue;\n  \
+    \      ex.push_back({b.xl,true,i});ex.push_back({b.xr,false,i});\n        ey.push_back({b.yl,true,i});ey.push_back({b.yr,false,i});\n\
     \        z.push_back(b.zl);z.push_back(b.zr);\n    }\n    if(ex.empty())return\
     \ 0;\n    const auto order=[](Event a,Event b){return std::tie(a.x,a.enter,a.box)<std::tie(b.x,b.enter,b.box);};\n\
     \    std::sort(ex.begin(),ex.end(),order);std::sort(ey.begin(),ey.end(),order);\n\
@@ -50,8 +52,8 @@ data:
     \        return area;\n    };\n    U volume=0;\n    for(std::size_t i=0;i<ex.size();){\n\
     \        auto x=ex[i].x;\n        do{auto e=ex[i++];active[e.box]=e.enter;}while(i<ex.size()&&ex[i].x==x);\n\
     \        if(i<ex.size())add_product(volume,section(),U(ex[i].x)-U(x));\n    }\n\
-    \    return volume;\n}\n\n} // namespace eez::daily\n#line 4 \"daily/geometry/BoxUnionSurfaceArea.hpp\"\
-    \n#include <array>\n#line 11 \"daily/geometry/BoxUnionSurfaceArea.hpp\"\n\nnamespace\
+    \    return volume;\n}\n\n} // namespace eez::daily\n#line 5 \"daily/geometry/BoxUnionSurfaceArea.hpp\"\
+    \n#include <array>\n#line 12 \"daily/geometry/BoxUnionSurfaceArea.hpp\"\n\nnamespace\
     \ eez::daily {\n\ninline std::uint64_t box_union_surface_area(std::span<const\
     \ AxisAlignedBox3> input) {\n    using I=std::int64_t;\n    using U=std::uint64_t;\n\
     \    using Z=std::size_t;\n    struct Box { std::array<I,3> lo,hi; };\n    std::vector<Box>\
@@ -150,7 +152,7 @@ data:
   isVerificationFile: false
   path: tests/daily_box_union_surface_area.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:05:43+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_box_union_surface_area.cpp

@@ -10,9 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/MinimumCostBracketCompletion.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/MinimumCostBracketCompletion.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumCostBracketCompletion.hpp
+  bundledCode: "#line 2 \"daily/string/MinimumCostBracketCompletion.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/MinimumCostBracketCompletion.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
     #include <queue>\n#include <span>\n#include <stdexcept>\n#include <string>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BracketChoiceCost\
     \ {\n    std::optional<std::int64_t> open, close;\n};\nstruct MinimumCostBracketCompletion\
@@ -36,20 +38,21 @@ data:
     \    for (std::size_t i = 0; i < n; ++i)\n        cost += *(word[i] == '(' ? choices[i].open\
     \ : choices[i].close);\n    return MinimumCostBracketCompletion{cost, std::move(word)};\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <optional>\n#include <queue>\n#include <span>\n#include <stdexcept>\n\
-    #include <string>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct BracketChoiceCost {\n    std::optional<std::int64_t> open, close;\n\
-    };\nstruct MinimumCostBracketCompletion {\n    std::int64_t cost;\n    std::string\
-    \ word;\n};\n\ninline std::optional<MinimumCostBracketCompletion>\nminimum_cost_bracket_completion(std::span<const\
-    \ BracketChoiceCost> choices) {\n    const auto n = choices.size();\n    if (n\
-    \ > 9000000) throw std::length_error(\"minimum cost bracket completion length\
-    \ limit\");\n    const auto validate = [](std::optional<std::int64_t> c) {\n \
-    \       constexpr auto limit = 1000000000000LL;\n        if (c && (*c < -limit\
-    \ || *c > limit))\n            throw std::invalid_argument(\"minimum cost bracket\
-    \ completion cost outside [-1e12,1e12]\");\n    };\n    for (const auto& [a,b]\
-    \ : choices) { validate(a); validate(b); }\n    if (n % 2) return std::nullopt;\n\
-    \    using Flip = std::pair<std::int64_t, std::size_t>;\n    std::priority_queue<Flip,std::vector<Flip>,std::greater<>>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumCostBracketCompletion.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/MinimumCostBracketCompletion.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <optional>\n\
+    #include <queue>\n#include <span>\n#include <stdexcept>\n#include <string>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BracketChoiceCost\
+    \ {\n    std::optional<std::int64_t> open, close;\n};\nstruct MinimumCostBracketCompletion\
+    \ {\n    std::int64_t cost;\n    std::string word;\n};\n\ninline std::optional<MinimumCostBracketCompletion>\n\
+    minimum_cost_bracket_completion(std::span<const BracketChoiceCost> choices) {\n\
+    \    const auto n = choices.size();\n    if (n > 9000000) throw std::length_error(\"\
+    minimum cost bracket completion length limit\");\n    const auto validate = [](std::optional<std::int64_t>\
+    \ c) {\n        constexpr auto limit = 1000000000000LL;\n        if (c && (*c\
+    \ < -limit || *c > limit))\n            throw std::invalid_argument(\"minimum\
+    \ cost bracket completion cost outside [-1e12,1e12]\");\n    };\n    for (const\
+    \ auto& [a,b] : choices) { validate(a); validate(b); }\n    if (n % 2) return\
+    \ std::nullopt;\n    using Flip = std::pair<std::int64_t, std::size_t>;\n    std::priority_queue<Flip,std::vector<Flip>,std::greater<>>\
     \ pending;\n    std::string word(n, ')');\n    std::int64_t balance = 0;\n   \
     \ for (std::size_t i = 0; i < n; ++i) {\n        const auto [a,b] = choices[i];\n\
     \        if (b) {\n            --balance;\n            if (a) pending.emplace(*a\
@@ -66,7 +69,7 @@ data:
   path: daily/string/MinimumCostBracketCompletion.hpp
   requiredBy:
   - tests/daily_minimum_cost_bracket_completion.cpp
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/MinimumCostBracketCompletion.hpp

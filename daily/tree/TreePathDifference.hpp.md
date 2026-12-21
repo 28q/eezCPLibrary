@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -15,17 +15,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/TreePathDifference.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#include <array>\n\
-    #include <cstddef>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass HeavyLightDecomposition\
-    \ {\npublic:\n    struct Segment { int l,r; bool reversed; };\n\nprivate:\n  \
-    \  std::vector<int> par,dep,sub,head,pos,vertex;\n    void check(int v) const\
-    \ {\n        if(v<0 || v>=size()) throw std::out_of_range(\"tree vertex\");\n\
-    \    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const std::pair<int,int>>\
-    \ edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreePathDifference.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathDifference.hpp
+  bundledCode: "#line 2 \"daily/tree/TreePathDifference.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathDifference.hpp.html\n\
+    #line 2 \"daily/tree/HeavyLightDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html\n\
+    \n#include <array>\n#include <cstddef>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \nclass HeavyLightDecomposition {\npublic:\n    struct Segment { int l,r; bool\
+    \ reversed; };\n\nprivate:\n    std::vector<int> par,dep,sub,head,pos,vertex;\n\
+    \    void check(int v) const {\n        if(v<0 || v>=size()) throw std::out_of_range(\"\
+    tree vertex\");\n    }\n\npublic:\n    HeavyLightDecomposition(int n,std::span<const\
+    \ std::pair<int,int>> edges,int root=0) {\n        if(n<0 || edges.size()!=(n==0?0:std::size_t(n-1))\
     \ ||\n           root<0 || (n ? root>=n : root!=0))\n            throw std::invalid_argument(\"\
     invalid tree size or root\");\n        if(!n) return;\n        std::vector<std::vector<int>>\
     \ graph(n);\n        for(auto [u,v]:edges) {\n            if(u<0 || u>=n || v<0\
@@ -104,10 +104,11 @@ data:
     \       auto d=collect(de_);\n        std::vector<T> answer;\n        answer.reserve(edge_child_.size());\n\
     \        for (int u:edge_child_) answer.push_back(std::move(d[u]));\n        return\
     \ answer;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"HeavyLightDecomposition.hpp\"\n#include <span>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Offline additive updates on fixed tree\
-    \ paths; snapshots do not consume them.\ntemplate<class T>\nclass TreePathDifference\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathDifference.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreePathDifference.hpp.html\n\
+    #include \"HeavyLightDecomposition.hpp\"\n#include <span>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Offline additive updates on\
+    \ fixed tree paths; snapshots do not consume them.\ntemplate<class T>\nclass TreePathDifference\
     \ {\n    HeavyLightDecomposition hld_;\n    std::vector<T> dv_,de_;\n    std::vector<int>\
     \ edge_child_;\n\n    std::vector<T> collect(std::vector<T> d) const {\n     \
     \   for (int i=hld_.size();i-->0;) {\n            int u=hld_.vertex_at(i), p=hld_.parent(u);\n\
@@ -132,7 +133,7 @@ data:
   path: daily/tree/TreePathDifference.hpp
   requiredBy:
   - tests/daily_structured_graph.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreePathDifference.hpp
@@ -158,7 +159,7 @@ title: "\u6728\u306E\u30D1\u30B9\u4E00\u62EC\u52A0\u7B97\uFF08\u6728\u30A4\u30E2
 
 ## 計算量
 
-非空の木の頂点数を $N$ とする。構築・領域・全値集計は $O(N)$、更新は最小共通祖先を求めるため $O(1+\log N)$。空木の構築と全値集計は定数時間。
+非空の木の頂点数を $N$ とする。構築・領域・全値集計は $O(N)$、更新は最小共通祖先を求めるため $O(\log N)$。空木の構築と全値集計は定数時間。
 `T` の加減算とコピーを定数時間とした計算量。
 
 ```cpp

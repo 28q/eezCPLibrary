@@ -13,26 +13,26 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/BoundedCounterTransitionIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nclass BoundedCounterTransitionIndex {\npublic:\n    using Value = std::int64_t;\n\
-    \    struct Bounds {\n        Value lo,hi;\n        bool contains(Value v) const\
-    \ { return lo <= v && v <= hi; }\n        friend bool operator==(const Bounds&,const\
-    \ Bounds&) = default;\n    };\n    struct Step {\n        Bounds delta;\n    \
-    \    Bounds before{0,std::numeric_limits<Value>::max()};\n        Bounds after{0,std::numeric_limits<Value>::max()};\n\
-    \    };\n    class Relation {\n        friend BoundedCounterTransitionIndex;\n\
-    \        Bounds from_{1,0},to_{1,0},delta_{1,0};\n        Relation(Bounds f,Bounds\
-    \ t,Bounds d) : from_(f),to_(t),delta_(d) {}\n\n    public:\n        Relation()\
-    \ = default;\n        bool empty() const { return from_.lo > from_.hi; }\n   \
-    \     std::optional<Bounds> inputs() const { if (empty()) return std::nullopt;\
-    \ return from_; }\n        std::optional<Bounds> outputs() const { if (empty())\
-    \ return std::nullopt; return to_; }\n        std::optional<Bounds> deltas() const\
-    \ { if (empty()) return std::nullopt; return delta_; }\n        bool reachable(Value\
-    \ x,Value y) const {\n            return from_.contains(x) && to_.contains(y)\
-    \ && delta_.contains(y-x);\n        }\n        std::optional<Bounds> forward(Value\
-    \ x) const {\n            if (!from_.contains(x)) return std::nullopt;\n     \
-    \       return Bounds{std::max(to_.lo,x+delta_.lo),std::min(to_.hi,x+delta_.hi)};\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/BoundedCounterTransitionIndex.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass BoundedCounterTransitionIndex {\npublic:\n \
+    \   using Value = std::int64_t;\n    struct Bounds {\n        Value lo,hi;\n \
+    \       bool contains(Value v) const { return lo <= v && v <= hi; }\n        friend\
+    \ bool operator==(const Bounds&,const Bounds&) = default;\n    };\n    struct\
+    \ Step {\n        Bounds delta;\n        Bounds before{0,std::numeric_limits<Value>::max()};\n\
+    \        Bounds after{0,std::numeric_limits<Value>::max()};\n    };\n    class\
+    \ Relation {\n        friend BoundedCounterTransitionIndex;\n        Bounds from_{1,0},to_{1,0},delta_{1,0};\n\
+    \        Relation(Bounds f,Bounds t,Bounds d) : from_(f),to_(t),delta_(d) {}\n\
+    \n    public:\n        Relation() = default;\n        bool empty() const { return\
+    \ from_.lo > from_.hi; }\n        std::optional<Bounds> inputs() const { if (empty())\
+    \ return std::nullopt; return from_; }\n        std::optional<Bounds> outputs()\
+    \ const { if (empty()) return std::nullopt; return to_; }\n        std::optional<Bounds>\
+    \ deltas() const { if (empty()) return std::nullopt; return delta_; }\n      \
+    \  bool reachable(Value x,Value y) const {\n            return from_.contains(x)\
+    \ && to_.contains(y) && delta_.contains(y-x);\n        }\n        std::optional<Bounds>\
+    \ forward(Value x) const {\n            if (!from_.contains(x)) return std::nullopt;\n\
+    \            return Bounds{std::max(to_.lo,x+delta_.lo),std::min(to_.hi,x+delta_.hi)};\n\
     \        }\n        std::optional<Bounds> inverse(Value y) const {\n         \
     \   if (!to_.contains(y)) return std::nullopt;\n            return Bounds{std::max(from_.lo,y-delta_.hi),std::min(from_.hi,y-delta_.lo)};\n\
     \        }\n    };\n\nprivate:\n    std::size_t n_,base_ = 1;\n    Value cap_;\n\
@@ -223,7 +223,7 @@ data:
   isVerificationFile: false
   path: tests/daily_bounded_counter_transition_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:52:52+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_bounded_counter_transition_index.cpp

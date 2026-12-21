@@ -14,7 +14,8 @@ data:
     - https://atcoder.jp/contests/dp/tasks/dp_k
   bundledCode: "#line 1 \"verify/custom/atcoder-dp-k.cpp\"\n// Local sample verifier\
     \ for https://atcoder.jp/contests/dp/tasks/dp_k\n#line 2 \"daily/dp/SubtractionGameGrundy.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/SubtractionGameGrundy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <optional>\n#include <stdexcept>\n#include <unordered_map>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SubtractionGameGrundy\
     \ {\n    using U=std::uint64_t;\n    using I=std::size_t;\n    std::vector<I>\
@@ -67,7 +68,7 @@ data:
   isVerificationFile: false
   path: verify/custom/atcoder-dp-k.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/atcoder-dp-k.cpp

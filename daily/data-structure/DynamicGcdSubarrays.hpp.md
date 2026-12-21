@@ -11,26 +11,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicGcdSubarrays.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n#include\
-    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\n// Nonempty subarrays whose GCD equals one fixed target.\nclass\
-    \ DynamicGcdSubarrays {\npublic:\n    using Value=std::uint64_t;\n    struct Stats\
-    \ { std::uint64_t count=0; std::size_t longest=0; bool operator==(const Stats&)\
-    \ const=default; };\nprivate:\n    struct Bucket { Value gcd; std::size_t count;\
-    \ };\n    struct Node {\n        std::vector<Bucket> pre,suf;\n        bool all=true;\n\
-    \        Value whole=0;\n        Stats stats{};\n    };\n    Value target_;\n\
-    \    std::size_t n_,base_=1;\n    std::vector<Node> tree_;\n\n    static void\
-    \ push(std::vector<Bucket>& runs,Value x,std::size_t count) {\n        if (!runs.empty()\
-    \ && runs.back().gcd==x) runs.back().count+=count;\n        else runs.push_back({x,count});\n\
-    \    }\n    Node leaf(Value x) const {\n        Node out;\n        if (target_?x%target_!=0:x!=0)\
-    \ { out.all=false; return out; }\n        const Value v=target_?x/target_:0;\n\
-    \        out.pre.push_back({v,1});\n        out.suf.push_back({v,1});\n      \
-    \  out.whole=v;\n        if (v==wanted()) out.stats={1,1};\n        return out;\n\
-    \    }\n    Value wanted() const { return target_?1:0; }\n\n    Node merge(const\
-    \ Node& a,const Node& b) const {\n        Node out;\n        out.stats={a.stats.count+b.stats.count,std::max(a.stats.longest,b.stats.longest)};\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicGcdSubarrays.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicGcdSubarrays.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicGcdSubarrays.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicGcdSubarrays.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Nonempty subarrays whose GCD\
+    \ equals one fixed target.\nclass DynamicGcdSubarrays {\npublic:\n    using Value=std::uint64_t;\n\
+    \    struct Stats { std::uint64_t count=0; std::size_t longest=0; bool operator==(const\
+    \ Stats&) const=default; };\nprivate:\n    struct Bucket { Value gcd; std::size_t\
+    \ count; };\n    struct Node {\n        std::vector<Bucket> pre,suf;\n       \
+    \ bool all=true;\n        Value whole=0;\n        Stats stats{};\n    };\n   \
+    \ Value target_;\n    std::size_t n_,base_=1;\n    std::vector<Node> tree_;\n\n\
+    \    static void push(std::vector<Bucket>& runs,Value x,std::size_t count) {\n\
+    \        if (!runs.empty() && runs.back().gcd==x) runs.back().count+=count;\n\
+    \        else runs.push_back({x,count});\n    }\n    Node leaf(Value x) const\
+    \ {\n        Node out;\n        if (target_?x%target_!=0:x!=0) { out.all=false;\
+    \ return out; }\n        const Value v=target_?x/target_:0;\n        out.pre.push_back({v,1});\n\
+    \        out.suf.push_back({v,1});\n        out.whole=v;\n        if (v==wanted())\
+    \ out.stats={1,1};\n        return out;\n    }\n    Value wanted() const { return\
+    \ target_?1:0; }\n\n    Node merge(const Node& a,const Node& b) const {\n    \
+    \    Node out;\n        out.stats={a.stats.count+b.stats.count,std::max(a.stats.longest,b.stats.longest)};\n\
     \        std::size_t x=0;\n        for (const auto& left:a.suf) {\n          \
     \  x+=left.count;\n            std::size_t y=0;\n            for (const auto&\
     \ right:b.pre) {\n                y+=right.count;\n                if (std::gcd(left.gcd,right.gcd)!=wanted())\
@@ -58,11 +59,12 @@ data:
     \      for (l+=base_,r+=base_;l<r;l/=2,r/=2) {\n            if (l%2) left=merge(left,tree_[l++]);\n\
     \            if (r%2) right=merge(tree_[--r],right);\n        }\n        return\
     \ merge(left,right).stats;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\n// Nonempty subarrays whose GCD equals\
-    \ one fixed target.\nclass DynamicGcdSubarrays {\npublic:\n    using Value=std::uint64_t;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicGcdSubarrays.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicGcdSubarrays.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Nonempty subarrays whose GCD\
+    \ equals one fixed target.\nclass DynamicGcdSubarrays {\npublic:\n    using Value=std::uint64_t;\n\
     \    struct Stats { std::uint64_t count=0; std::size_t longest=0; bool operator==(const\
     \ Stats&) const=default; };\nprivate:\n    struct Bucket { Value gcd; std::size_t\
     \ count; };\n    struct Node {\n        std::vector<Bucket> pre,suf;\n       \
@@ -109,7 +111,7 @@ data:
   path: daily/data-structure/DynamicGcdSubarrays.hpp
   requiredBy:
   - tests/daily_pair_ranks_and_dynamic_gcd.cpp
-  timestamp: '2026-12-19 03:20:11+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicGcdSubarrays.hpp

@@ -13,7 +13,7 @@ data:
     path: daily/geometry/GridRegionBoundary.hpp
     title: "\u30B0\u30EA\u30C3\u30C9\u306E\u5883\u754C\u8F2A\u90ED\u30FB\u7A74\u30FB\
       \u659C\u3081\u63A5\u89E6"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -34,16 +34,17 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/BoxUnionVolume.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nstruct AxisAlignedBox3 {std::int64_t xl,xr,yl,yr,zl,zr;};\n\ninline std::uint64_t\
-    \ box_union_volume(std::span<const AxisAlignedBox3> boxes){\n    using I=std::int64_t;\n\
-    \    using U=std::uint64_t;\n    struct Event{I x;bool enter;std::size_t box;};\n\
-    \    std::vector<I> z;\n    std::vector<Event> ex,ey;\n    for(std::size_t i=0;i<boxes.size();++i){\n\
-    \        auto b=boxes[i];\n        if(b.xl>b.xr||b.yl>b.yr||b.zl>b.zr)throw std::invalid_argument(\"\
-    reversed box bounds\");\n        if(b.xl==b.xr||b.yl==b.yr||b.zl==b.zr)continue;\n\
-    \        ex.push_back({b.xl,true,i});ex.push_back({b.xr,false,i});\n        ey.push_back({b.yl,true,i});ey.push_back({b.yr,false,i});\n\
+  bundledCode: "#line 2 \"daily/geometry/BoxUnionVolume.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/BoxUnionVolume.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <span>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nstruct AxisAlignedBox3 {std::int64_t xl,xr,yl,yr,zl,zr;};\n\
+    \ninline std::uint64_t box_union_volume(std::span<const AxisAlignedBox3> boxes){\n\
+    \    using I=std::int64_t;\n    using U=std::uint64_t;\n    struct Event{I x;bool\
+    \ enter;std::size_t box;};\n    std::vector<I> z;\n    std::vector<Event> ex,ey;\n\
+    \    for(std::size_t i=0;i<boxes.size();++i){\n        auto b=boxes[i];\n    \
+    \    if(b.xl>b.xr||b.yl>b.yr||b.zl>b.zr)throw std::invalid_argument(\"reversed\
+    \ box bounds\");\n        if(b.xl==b.xr||b.yl==b.yr||b.zl==b.zr)continue;\n  \
+    \      ex.push_back({b.xl,true,i});ex.push_back({b.xr,false,i});\n        ey.push_back({b.yl,true,i});ey.push_back({b.yr,false,i});\n\
     \        z.push_back(b.zl);z.push_back(b.zr);\n    }\n    if(ex.empty())return\
     \ 0;\n    const auto order=[](Event a,Event b){return std::tie(a.x,a.enter,a.box)<std::tie(b.x,b.enter,b.box);};\n\
     \    std::sort(ex.begin(),ex.end(),order);std::sort(ey.begin(),ey.end(),order);\n\
@@ -68,33 +69,35 @@ data:
     \        return area;\n    };\n    U volume=0;\n    for(std::size_t i=0;i<ex.size();){\n\
     \        auto x=ex[i].x;\n        do{auto e=ex[i++];active[e.box]=e.enter;}while(i<ex.size()&&ex[i].x==x);\n\
     \        if(i<ex.size())add_product(volume,section(),U(ex[i].x)-U(x));\n    }\n\
-    \    return volume;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/IntegerGeometry.hpp\"\
-    \n#include <compare>\n#line 5 \"daily/geometry/IntegerGeometry.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct IntPoint\
-    \ {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&, const\
-    \ IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a, IntPoint\
-    \ b, IntPoint c) {\n    return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x\
-    \ - a.x);\n}\nconstexpr int orientation(IntPoint a, IntPoint b, IntPoint c) {\n\
-    \    auto v = cross(a, b, c);\n    return (v > 0) - (v < 0);\n}\nconstexpr bool\
-    \ on_segment(IntPoint a, IntPoint b, IntPoint p) {\n    return cross(a, b, p)\
-    \ == 0 && std::min(a, b) <= p && p <= std::max(a, b);\n}\nconstexpr std::int64_t\
-    \ squared_distance(IntPoint a, IntPoint b) {\n    auto x = a.x - b.x, y = a.y\
-    \ - b.y;\n    return x * x + y * y;\n}\n\nenum class SegmentRelation { disjoint,\
-    \ touch, proper_cross, overlap };\nconstexpr SegmentRelation segment_relation(IntPoint\
-    \ a, IntPoint b, IntPoint c, IntPoint d) {\n    using R = SegmentRelation;\n \
-    \   int x = orientation(a, b, c), y = orientation(a, b, d);\n    int u = orientation(c,\
-    \ d, a), v = orientation(c, d, b);\n    if (!(x || y || u || v)) {\n        auto\
-    \ lo = std::max(std::min(a, b), std::min(c, d));\n        auto hi = std::min(std::max(a,\
-    \ b), std::max(c, d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch\
-    \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
-    \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
-    \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 7 \"daily/geometry/DiscreteFrechet.hpp\"\n\
-    #include <optional>\n#line 10 \"daily/geometry/DiscreteFrechet.hpp\"\n#include\
-    \ <utility>\n#line 12 \"daily/geometry/DiscreteFrechet.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct DiscreteFrechetResult {\n    std::int64_t distance_squared;\n  \
-    \  std::vector<std::pair<std::size_t,std::size_t>> correspondence;\n};\n\ninline\
-    \ std::optional<DiscreteFrechetResult> discrete_frechet(\n    std::span<const\
+    \    return volume;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/DiscreteFrechet.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/DiscreteFrechet.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#line 6 \"\
+    daily/geometry/IntegerGeometry.hpp\"\n\nnamespace eez::daily {\n\n// Each coordinate\
+    \ must lie in [-10^9, 10^9].\nstruct IntPoint {\n    std::int64_t x, y;\n    friend\
+    \ auto operator<=>(const IntPoint&, const IntPoint&) = default;\n};\n\nconstexpr\
+    \ std::int64_t cross(IntPoint a, IntPoint b, IntPoint c) {\n    return (b.x -\
+    \ a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);\n}\nconstexpr int orientation(IntPoint\
+    \ a, IntPoint b, IntPoint c) {\n    auto v = cross(a, b, c);\n    return (v >\
+    \ 0) - (v < 0);\n}\nconstexpr bool on_segment(IntPoint a, IntPoint b, IntPoint\
+    \ p) {\n    return cross(a, b, p) == 0 && std::min(a, b) <= p && p <= std::max(a,\
+    \ b);\n}\nconstexpr std::int64_t squared_distance(IntPoint a, IntPoint b) {\n\
+    \    auto x = a.x - b.x, y = a.y - b.y;\n    return x * x + y * y;\n}\n\nenum\
+    \ class SegmentRelation { disjoint, touch, proper_cross, overlap };\nconstexpr\
+    \ SegmentRelation segment_relation(IntPoint a, IntPoint b, IntPoint c, IntPoint\
+    \ d) {\n    using R = SegmentRelation;\n    int x = orientation(a, b, c), y =\
+    \ orientation(a, b, d);\n    int u = orientation(c, d, a), v = orientation(c,\
+    \ d, b);\n    if (!(x || y || u || v)) {\n        auto lo = std::max(std::min(a,\
+    \ b), std::min(c, d));\n        auto hi = std::min(std::max(a, b), std::max(c,\
+    \ d));\n        return hi < lo ? R::disjoint : hi == lo ? R::touch : R::overlap;\n\
+    \    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n    if (on_segment(a,\
+    \ b, c) || on_segment(a, b, d) ||\n        on_segment(c, d, a) || on_segment(c,\
+    \ d, b)) return R::touch;\n    return R::disjoint;\n}\n\n} // namespace eez::daily\n\
+    #line 8 \"daily/geometry/DiscreteFrechet.hpp\"\n#include <optional>\n#line 11\
+    \ \"daily/geometry/DiscreteFrechet.hpp\"\n#include <utility>\n#line 13 \"daily/geometry/DiscreteFrechet.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct DiscreteFrechetResult {\n    std::int64_t\
+    \ distance_squared;\n    std::vector<std::pair<std::size_t,std::size_t>> correspondence;\n\
+    };\n\ninline std::optional<DiscreteFrechetResult> discrete_frechet(\n    std::span<const\
     \ IntPoint> a,std::span<const IntPoint> b,bool reconstruct=true) {\n    const\
     \ auto n=a.size(),m=b.size();\n    if(!n||!m){\n        if(n||m)return std::nullopt;\n\
     \        return DiscreteFrechetResult{0,{}};\n    }\n    constexpr auto inf=std::numeric_limits<std::int64_t>::max();\n\
@@ -111,30 +114,33 @@ data:
     \      auto i=n-1,j=m-1;\n        for(;;){\n            out.correspondence.emplace_back(i,j);\n\
     \            auto k=parent[i*m+j];\n            if(!k)break;\n            if(k==1||k==2)--i;\n\
     \            if(k==1||k==3)--j;\n        }\n        std::reverse(out.correspondence.begin(),out.correspondence.end());\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/geometry/PlanarProjection.hpp\"\
-    \n#include <complex>\n#line 5 \"daily/geometry/PlanarProjection.hpp\"\n\nnamespace\
-    \ eez::daily::planar {\n\nusing Point = std::complex<long double>;\ninline long\
-    \ double dot(Point a, Point b) {\n    return a.real() * b.real() + a.imag() *\
-    \ b.imag();\n}\ninline long double cross(Point a, Point b) {\n    return a.real()\
-    \ * b.imag() - a.imag() * b.real();\n}\ninline Point unit_vector(Point a) {\n\
-    \    auto len = std::abs(a);\n    if (len == 0) throw std::invalid_argument(\"\
-    zero planar direction\");\n    return a / len;\n}\ninline Point project_line(Point\
-    \ p, Point a, Point b) {\n    const auto u = unit_vector(b - a);\n    return a\
-    \ + dot(p - a, u) * u;\n}\ninline Point project_segment(Point p, Point a, Point\
-    \ b) {\n    const auto d = b - a;\n    const auto len = std::abs(d);\n    if (len\
-    \ == 0) return a;\n    const auto u = d / len;\n    const auto t = dot(p - a,\
-    \ u);\n    return t <= 0 ? a : t >= len ? b : a + t * u;\n}\ninline Point reflect_line(Point\
-    \ p, Point a, Point b) {\n    auto foot = project_line(p, a, b);\n    return foot\
-    \ + (foot - p);\n}\ninline long double distance_line(Point p, Point a, Point b)\
-    \ {\n    return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double\
-    \ distance_segment(Point p, Point a, Point b) {\n    return std::abs(p - project_segment(p,\
-    \ a, b));\n}\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/MovingPointProximity.hpp\"\
-    \n#include <cmath>\n#line 8 \"daily/geometry/MovingPointProximity.hpp\"\n\nnamespace\
-    \ eez::daily::planar {\n\nstruct MovingPlanarPoint {Point position,velocity;};\
-    \ // position at t=0\n\ninline std::optional<std::pair<long double,long double>>\
-    \ moving_point_proximity(\n    MovingPlanarPoint a,MovingPlanarPoint b,long double\
-    \ radius,long double lo,long double hi){\n    const auto valid=[](Point p){return\
-    \ std::abs(p.real())<=1e12L&&std::abs(p.imag())<=1e12L;};\n    if(!(std::abs(lo)<=1e12L&&std::abs(hi)<=1e12L&&lo<=hi&&0<=radius&&radius<=1e12L&&\n\
+    \    }\n    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/MovingPointProximity.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/MovingPointProximity.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #line 4 \"daily/geometry/PlanarProjection.hpp\"\n#include <complex>\n#line 6 \"\
+    daily/geometry/PlanarProjection.hpp\"\n\nnamespace eez::daily::planar {\n\nusing\
+    \ Point = std::complex<long double>;\ninline long double dot(Point a, Point b)\
+    \ {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long double\
+    \ cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag() * b.real();\n\
+    }\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n    if (len\
+    \ == 0) throw std::invalid_argument(\"zero planar direction\");\n    return a\
+    \ / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n    const\
+    \ auto u = unit_vector(b - a);\n    return a + dot(p - a, u) * u;\n}\ninline Point\
+    \ project_segment(Point p, Point a, Point b) {\n    const auto d = b - a;\n  \
+    \  const auto len = std::abs(d);\n    if (len == 0) return a;\n    const auto\
+    \ u = d / len;\n    const auto t = dot(p - a, u);\n    return t <= 0 ? a : t >=\
+    \ len ? b : a + t * u;\n}\ninline Point reflect_line(Point p, Point a, Point b)\
+    \ {\n    auto foot = project_line(p, a, b);\n    return foot + (foot - p);\n}\n\
+    inline long double distance_line(Point p, Point a, Point b) {\n    return std::abs(cross(unit_vector(b\
+    \ - a), p - a));\n}\ninline long double distance_segment(Point p, Point a, Point\
+    \ b) {\n    return std::abs(p - project_segment(p, a, b));\n}\n\n} // namespace\
+    \ eez::daily::planar\n#line 5 \"daily/geometry/MovingPointProximity.hpp\"\n#include\
+    \ <cmath>\n#line 9 \"daily/geometry/MovingPointProximity.hpp\"\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct MovingPlanarPoint {Point position,velocity;}; // position at t=0\n\
+    \ninline std::optional<std::pair<long double,long double>> moving_point_proximity(\n\
+    \    MovingPlanarPoint a,MovingPlanarPoint b,long double radius,long double lo,long\
+    \ double hi){\n    const auto valid=[](Point p){return std::abs(p.real())<=1e12L&&std::abs(p.imag())<=1e12L;};\n\
+    \    if(!(std::abs(lo)<=1e12L&&std::abs(hi)<=1e12L&&lo<=hi&&0<=radius&&radius<=1e12L&&\n\
     \         valid(a.position)&&valid(a.velocity)&&valid(b.position)&&valid(b.velocity)))\n\
     \        throw std::invalid_argument(\"invalid proximity query\");\n    auto base=a.position-b.position,\
     \ v=a.velocity-b.velocity;\n    auto speed=std::abs(v);\n    if(speed==0){\n \
@@ -144,10 +150,13 @@ data:
     \    const auto half=side==0?radius:product>0?std::sqrt(product):\n        std::sqrt(radius-side)*std::sqrt(radius+side);\n\
     \    auto enter=std::max(lo,(-half-along)/speed);\n    auto leave=std::min(hi,(half-along)/speed);\n\
     \    if(enter>leave)return std::nullopt;\n    return std::pair{enter,leave};\n\
-    }\n\n} // namespace eez::daily::planar\n#line 8 \"daily/geometry/GridRegionBoundary.hpp\"\
-    \n\nnamespace eez::daily {\n\nusing GridCorner=std::pair<std::size_t,std::size_t>;\
-    \ // (row,column), row grows with y\n\n// Contours oriented with occupied cells\
-    \ on the left. At diagonal contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
+    }\n\n} // namespace eez::daily::planar\n#line 2 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalPolygonBoolean.hpp.html\n\
+    #line 2 \"daily/geometry/GridRegionBoundary.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/GridRegionBoundary.hpp.html\n\
+    #line 9 \"daily/geometry/GridRegionBoundary.hpp\"\n\nnamespace eez::daily {\n\n\
+    using GridCorner=std::pair<std::size_t,std::size_t>; // (row,column), row grows\
+    \ with y\n\n// Contours oriented with occupied cells on the left. At diagonal\
+    \ contacts use 4-connectivity.\ninline std::vector<std::vector<GridCorner>>\n\
     grid_region_boundary(const std::vector<std::vector<bool>>& occupied){\n    const\
     \ auto h=occupied.size(), w=occupied.empty()?0:occupied.front().size();\n    constexpr\
     \ auto limit=std::numeric_limits<std::size_t>::max();\n    if(w==limit||h==limit||h+1>limit/(w+1))throw\
@@ -168,7 +177,7 @@ data:
     \            v=advance(v,d);\n            for(int turn:{1,0,3}){\n           \
     \     auto k=(d+turn)%4;\n                if(out[v]&(1u<<k)){d=k;break;}\n   \
     \         }\n        }while(v!=i||d!=start);\n    }\n    return answer;\n}\n\n\
-    } // namespace eez::daily\n#line 12 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\
+    } // namespace eez::daily\n#line 13 \"daily/geometry/OrthogonalPolygonBoolean.hpp\"\
     \n\nnamespace eez::daily {\n\nenum class OrthogonalBoolean : unsigned {\n    intersection=8,\
     \ combine=14, difference=2, reverse_difference=4, symmetric_difference=6\n};\n\
     struct OrthogonalBooleanResult {\n    std::uint64_t area=0,perimeter=0;\n    std::vector<std::vector<IntPoint>>\
@@ -360,7 +369,7 @@ data:
   isVerificationFile: false
   path: tests/daily_curve_and_box.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:36:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_curve_and_box.cpp

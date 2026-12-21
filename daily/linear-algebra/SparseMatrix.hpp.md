@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/SparseMatrix.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <numeric>\n#include <tuple>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass SparseMatrix {\npublic:\n\
-    \    struct Entry { std::size_t row, col; T value; };\n    struct Cell { std::size_t\
-    \ col; T value; };\nprivate:\n    std::size_t cols_;\n    std::vector<std::size_t>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/SparseMatrix.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SparseMatrix.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/SparseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SparseMatrix.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <tuple>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass SparseMatrix\
+    \ {\npublic:\n    struct Entry { std::size_t row, col; T value; };\n    struct\
+    \ Cell { std::size_t col; T value; };\nprivate:\n    std::size_t cols_;\n    std::vector<std::size_t>\
     \ offsets_;\n    std::vector<Cell> cells_;\n    static std::size_t offset_count(std::size_t\
     \ rows) {\n        if(rows==std::numeric_limits<std::size_t>::max())\n       \
     \     throw std::length_error(\"CSR row offsets overflow\");\n        return rows+1;\n\
@@ -58,27 +60,28 @@ data:
     );\n        std::vector<T> result(cols_,zero);\n        for(std::size_t i=0;i<rows();++i)\n\
     \            for(const auto& [j,v]:row(i)) result[j]=add(result[j],mul(x[i],v));\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <tuple>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass SparseMatrix {\npublic:\n    struct Entry { std::size_t row, col;\
-    \ T value; };\n    struct Cell { std::size_t col; T value; };\nprivate:\n    std::size_t\
-    \ cols_;\n    std::vector<std::size_t> offsets_;\n    std::vector<Cell> cells_;\n\
-    \    static std::size_t offset_count(std::size_t rows) {\n        if(rows==std::numeric_limits<std::size_t>::max())\n\
-    \            throw std::length_error(\"CSR row offsets overflow\");\n        return\
-    \ rows+1;\n    }\n    SparseMatrix(std::size_t rows,std::size_t cols)\n      \
-    \  : cols_(cols),offsets_(offset_count(rows)) {}\npublic:\n    // Duplicate coordinates\
-    \ are folded in input order; explicit zeros may remain.\n    template<class Add>\n\
-    \    SparseMatrix(std::size_t rows,std::size_t cols,std::vector<Entry> entries,Add\
-    \ add)\n        : SparseMatrix(rows,cols) {\n        for(const auto& e:entries)\n\
-    \            if(e.row>=rows||e.col>=cols) throw std::out_of_range(\"CSR entry\"\
-    );\n        std::vector<std::size_t> order(entries.size());\n        std::iota(order.begin(),order.end(),std::size_t{0});\n\
-    \        std::sort(order.begin(),order.end(),[&](std::size_t i,std::size_t j){\n\
-    \            return std::tuple{entries[i].row,entries[i].col,i}<\n           \
-    \        std::tuple{entries[j].row,entries[j].col,j};\n        });\n        std::size_t\
-    \ i=0;\n        for(std::size_t r=0;r<rows;++r){\n            while(i<order.size()&&entries[order[i]].row==r){\n\
-    \                auto& e=entries[order[i]];\n                auto j=i+1;\n   \
-    \             while(j<order.size()&&entries[order[j]].row==r&&entries[order[j]].col==e.col){\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SparseMatrix.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/SparseMatrix.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <tuple>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\nclass SparseMatrix\
+    \ {\npublic:\n    struct Entry { std::size_t row, col; T value; };\n    struct\
+    \ Cell { std::size_t col; T value; };\nprivate:\n    std::size_t cols_;\n    std::vector<std::size_t>\
+    \ offsets_;\n    std::vector<Cell> cells_;\n    static std::size_t offset_count(std::size_t\
+    \ rows) {\n        if(rows==std::numeric_limits<std::size_t>::max())\n       \
+    \     throw std::length_error(\"CSR row offsets overflow\");\n        return rows+1;\n\
+    \    }\n    SparseMatrix(std::size_t rows,std::size_t cols)\n        : cols_(cols),offsets_(offset_count(rows))\
+    \ {}\npublic:\n    // Duplicate coordinates are folded in input order; explicit\
+    \ zeros may remain.\n    template<class Add>\n    SparseMatrix(std::size_t rows,std::size_t\
+    \ cols,std::vector<Entry> entries,Add add)\n        : SparseMatrix(rows,cols)\
+    \ {\n        for(const auto& e:entries)\n            if(e.row>=rows||e.col>=cols)\
+    \ throw std::out_of_range(\"CSR entry\");\n        std::vector<std::size_t> order(entries.size());\n\
+    \        std::iota(order.begin(),order.end(),std::size_t{0});\n        std::sort(order.begin(),order.end(),[&](std::size_t\
+    \ i,std::size_t j){\n            return std::tuple{entries[i].row,entries[i].col,i}<\n\
+    \                   std::tuple{entries[j].row,entries[j].col,j};\n        });\n\
+    \        std::size_t i=0;\n        for(std::size_t r=0;r<rows;++r){\n        \
+    \    while(i<order.size()&&entries[order[i]].row==r){\n                auto& e=entries[order[i]];\n\
+    \                auto j=i+1;\n                while(j<order.size()&&entries[order[j]].row==r&&entries[order[j]].col==e.col){\n\
     \                    e.value=add(e.value,entries[order[j]].value);\n         \
     \           ++j;\n                }\n                cells_.push_back({e.col,std::move(e.value)});\n\
     \                i=j;\n            }\n            offsets_[r+1]=cells_.size();\n\
@@ -110,7 +113,7 @@ data:
   path: daily/linear-algebra/SparseMatrix.hpp
   requiredBy:
   - tests/daily_sparse_and_polynomial.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/SparseMatrix.hpp

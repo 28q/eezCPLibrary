@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   _extendedRequiredBy:
@@ -13,8 +13,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/EdgeFailureConnectivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/EdgeFailureConnectivity.hpp
+  bundledCode: "#line 2 \"daily/graph/EdgeFailureConnectivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/EdgeFailureConnectivity.hpp.html\n\
+    #line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -58,7 +61,7 @@ data:
     \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
-    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/EdgeFailureConnectivity.hpp\"\
+    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/EdgeFailureConnectivity.hpp\"\
     \n\nnamespace eez::daily {\n\n// Preprocess a static undirected multigraph for\
     \ connectivity after one edge removal.\nclass EdgeFailureConnectivity {\n    std::vector<int>\
     \ block_, root_, in_, out_, child_;\n    int components_=0;\n\n    void check(int\
@@ -84,20 +87,21 @@ data:
     \        if (root_[u]!=root_[v]) return false;\n        if (c==-1) return true;\n\
     \        const auto within=[&](int x) { return in_[c]<=in_[x] && in_[x]<out_[c];\
     \ };\n        return within(u)==within(v);\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"Lowlink.hpp\"\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Preprocess a static undirected multigraph for connectivity after one\
-    \ edge removal.\nclass EdgeFailureConnectivity {\n    std::vector<int> block_,\
-    \ root_, in_, out_, child_;\n    int components_=0;\n\n    void check(int v) const\
-    \ {\n        if (v<0 || static_cast<std::size_t>(v)>=block_.size())\n        \
-    \    throw std::out_of_range(\"edge failure vertex\");\n    }\npublic:\n    EdgeFailureConnectivity(int\
-    \ n,std::span<const std::pair<int,int>> edges) {\n        auto cut=Lowlink(n,edges);\n\
-    \        block_=std::move(cut.component);\n        const int k=static_cast<int>(cut.groups.size());\n\
-    \        root_.assign(k,-1); in_.resize(k); out_.resize(k); child_.assign(edges.size(),-1);\n\
-    \        std::vector<std::vector<std::pair<int,std::size_t>>> adj(k);\n      \
-    \  for (auto [u,v,i]:cut.bridge_forest) { adj[u].emplace_back(v,i); adj[v].emplace_back(u,i);\
-    \ }\n        int timer=0;\n        std::vector<std::pair<int,std::size_t>> stack;\n\
-    \        for (int r=0;r<k;++r) if (root_[r]==-1) {\n            ++components_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/EdgeFailureConnectivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/EdgeFailureConnectivity.hpp.html\n\
+    #include \"Lowlink.hpp\"\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Preprocess\
+    \ a static undirected multigraph for connectivity after one edge removal.\nclass\
+    \ EdgeFailureConnectivity {\n    std::vector<int> block_, root_, in_, out_, child_;\n\
+    \    int components_=0;\n\n    void check(int v) const {\n        if (v<0 || static_cast<std::size_t>(v)>=block_.size())\n\
+    \            throw std::out_of_range(\"edge failure vertex\");\n    }\npublic:\n\
+    \    EdgeFailureConnectivity(int n,std::span<const std::pair<int,int>> edges)\
+    \ {\n        auto cut=Lowlink(n,edges);\n        block_=std::move(cut.component);\n\
+    \        const int k=static_cast<int>(cut.groups.size());\n        root_.assign(k,-1);\
+    \ in_.resize(k); out_.resize(k); child_.assign(edges.size(),-1);\n        std::vector<std::vector<std::pair<int,std::size_t>>>\
+    \ adj(k);\n        for (auto [u,v,i]:cut.bridge_forest) { adj[u].emplace_back(v,i);\
+    \ adj[v].emplace_back(u,i); }\n        int timer=0;\n        std::vector<std::pair<int,std::size_t>>\
+    \ stack;\n        for (int r=0;r<k;++r) if (root_[r]==-1) {\n            ++components_;\n\
     \            root_[r]=r; in_[r]=timer++; stack.emplace_back(r,0);\n          \
     \  while (!stack.empty()) {\n                auto &[u,i]=stack.back();\n     \
     \           if (i==adj[u].size()) { out_[u]=timer; stack.pop_back(); continue;\
@@ -117,7 +121,7 @@ data:
   path: daily/graph/EdgeFailureConnectivity.hpp
   requiredBy:
   - tests/daily_graph_queries_and_order.cpp
-  timestamp: '2026-12-19 01:57:31+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/EdgeFailureConnectivity.hpp

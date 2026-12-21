@@ -26,28 +26,29 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/DigitDP.hpp\"\n#include <array>\n#include <cassert>\n\
-    #include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n// Counts 0 <=\
-    \ x <= bound. Padding zeros are not consumed; accept(state,false) decides for\
-    \ 0.\ntemplate<class Count, class Next, class Accept>\nCount digit_dp(const std::vector<int>&\
-    \ bound, int base, int states, int initial,\n               Next next, Accept\
-    \ accept) {\n    assert(base >= 2 && states > 0 && 0 <= initial && initial < states);\n\
-    \    using Cell = std::array<Count, 4>;\n    std::vector<Cell> dp(states), ndp(states);\n\
-    \    dp[initial][2] += Count{1};\n    for (int lim : bound) {\n        assert(0\
-    \ <= lim && lim < base);\n        ndp.assign(states, Cell{});\n        for (int\
-    \ s = 0; s < states; ++s)\n            for (int tight = 0; tight <= 1; ++tight)\n\
-    \                for (int begun = 0; begun <= 1; ++begun)\n                  \
-    \  for (int d = 0; d <= (tight ? lim : base - 1); ++d) {\n                   \
-    \     const bool b = begun || d;\n                        const int t = b ? next(s,\
-    \ d) : s;\n                        assert(-1 <= t && t < states);\n          \
-    \              if (t == -1) continue;\n                        ndp[t][2 * (tight\
-    \ && d == lim) + b] += dp[s][2 * tight + begun];\n                    }\n    \
-    \    dp.swap(ndp);\n    }\n    Count ans{};\n    for (int s = 0; s < states; ++s)\n\
-    \        for (int b = 0; b <= 1; ++b)\n            if (accept(s, b)) {\n     \
-    \           ans += dp[s][b];\n                ans += dp[s][2 + b];\n         \
-    \   }\n    return ans;\n}\n} // namespace eez::daily\n#line 2 \"daily/dp/HeldKarp.hpp\"\
-    \n#include <algorithm>\n#line 4 \"daily/dp/HeldKarp.hpp\"\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n#line 9 \"daily/dp/HeldKarp.hpp\"\
+  bundledCode: "#line 2 \"daily/dp/DigitDP.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/DigitDP.hpp.html\n\
+    #include <array>\n#include <cassert>\n#include <cstddef>\n#include <vector>\n\n\
+    namespace eez::daily {\n// Counts 0 <= x <= bound. Padding zeros are not consumed;\
+    \ accept(state,false) decides for 0.\ntemplate<class Count, class Next, class\
+    \ Accept>\nCount digit_dp(const std::vector<int>& bound, int base, int states,\
+    \ int initial,\n               Next next, Accept accept) {\n    assert(base >=\
+    \ 2 && states > 0 && 0 <= initial && initial < states);\n    using Cell = std::array<Count,\
+    \ 4>;\n    std::vector<Cell> dp(states), ndp(states);\n    dp[initial][2] += Count{1};\n\
+    \    for (int lim : bound) {\n        assert(0 <= lim && lim < base);\n      \
+    \  ndp.assign(states, Cell{});\n        for (int s = 0; s < states; ++s)\n   \
+    \         for (int tight = 0; tight <= 1; ++tight)\n                for (int begun\
+    \ = 0; begun <= 1; ++begun)\n                    for (int d = 0; d <= (tight ?\
+    \ lim : base - 1); ++d) {\n                        const bool b = begun || d;\n\
+    \                        const int t = b ? next(s, d) : s;\n                 \
+    \       assert(-1 <= t && t < states);\n                        if (t == -1) continue;\n\
+    \                        ndp[t][2 * (tight && d == lim) + b] += dp[s][2 * tight\
+    \ + begun];\n                    }\n        dp.swap(ndp);\n    }\n    Count ans{};\n\
+    \    for (int s = 0; s < states; ++s)\n        for (int b = 0; b <= 1; ++b)\n\
+    \            if (accept(s, b)) {\n                ans += dp[s][b];\n         \
+    \       ans += dp[s][2 + b];\n            }\n    return ans;\n}\n} // namespace\
+    \ eez::daily\n#line 2 \"daily/dp/HeldKarp.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/HeldKarp.hpp.html\n\
+    #include <algorithm>\n#line 5 \"daily/dp/HeldKarp.hpp\"\n#include <limits>\n#include\
+    \ <optional>\n#include <stdexcept>\n#include <utility>\n#line 10 \"daily/dp/HeldKarp.hpp\"\
     \n\nnamespace eez::daily {\nstruct HeldKarpResult {\n    long long cost;\n   \
     \ std::vector<int> path;\n};\n\n// Dense directed nonnegative cost matrix; inf\
     \ means absent. Cycle includes its repeated start.\ninline std::optional<HeldKarpResult>\
@@ -86,7 +87,8 @@ data:
     \        const int prev = parent[id(mask, last)];\n        mask ^= std::size_t{1}\
     \ << last;\n        last = prev;\n    }\n    std::reverse(path.begin(), path.end());\n\
     \    return HeldKarpResult{best, std::move(path)};\n}\n} // namespace eez::daily\n\
-    #line 6 \"daily/dp/Knapsack.hpp\"\n\nnamespace eez::daily {\nstruct KnapsackItem\
+    #line 2 \"daily/dp/Knapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/Knapsack.hpp.html\n\
+    #line 7 \"daily/dp/Knapsack.hpp\"\n\nnamespace eez::daily {\nstruct KnapsackItem\
     \ { int weight; long long value; };\nstruct KnapsackResult {\n    long long value;\n\
     \    std::vector<int> multiplicities;\n};\n\n// At most capacity; the empty choice\
     \ is allowed. All item weights must be positive.\ninline KnapsackResult knapsack(const\
@@ -107,25 +109,26 @@ data:
     \  int c = capacity;\n    for (auto i = items.size(); i-- > 0;)\n        while\
     \ (chosen[i][c]) {\n            ++result.multiplicities[i];\n            c -=\
     \ items[i].weight;\n            if (!unbounded) break;\n        }\n    return\
-    \ result;\n}\n} // namespace eez::daily\n#line 3 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\
-    \n#include <bit>\n#line 5 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n#include <cstdint>\n\
-    #line 10 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n\nnamespace eez::daily {\nclass\
-    \ MeetInMiddleSubsetSum {\n    struct Entry { long long sum; std::uint32_t mask;\
-    \ };\n    std::vector<Entry> left_, right_;\n    std::size_t split_;\n\n    static\
-    \ std::vector<Entry> build(const std::vector<long long>& a, std::size_t l, std::size_t\
-    \ r) {\n        const auto n = std::uint32_t{1} << (r - l);\n        std::vector<Entry>\
-    \ e(n);\n        for (std::uint32_t m = 1; m < n; ++m)\n            e[m] = {e[m\
-    \ & (m - 1)].sum + a[l + std::countr_zero(m)], m};\n        return e;\n    }\n\
-    \n    // Counts via comparisons to (bound - x), avoiding overflow on a wide query.\n\
-    \    auto cut(long long bound, long long x, bool inclusive) const {\n        if\
-    \ (x > 0 && bound < std::numeric_limits<long long>::min() + x) return right_.begin();\n\
-    \        if (x < 0 && bound > std::numeric_limits<long long>::max() + x) return\
-    \ right_.end();\n        const auto y = bound - x;\n        if (inclusive)\n \
-    \           return std::upper_bound(right_.begin(), right_.end(), y,\n       \
-    \                             [](long long t, const Entry& e) { return t < e.sum;\
-    \ });\n        return std::lower_bound(right_.begin(), right_.end(), y,\n    \
-    \                            [](const Entry& e, long long t) { return e.sum <\
-    \ t; });\n    }\n\npublic:\n    explicit MeetInMiddleSubsetSum(const std::vector<long\
+    \ result;\n}\n} // namespace eez::daily\n#line 2 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/MeetInMiddleSubsetSum.hpp.html\n\
+    #line 4 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n#include <bit>\n#line 6 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\
+    \n#include <cstdint>\n#line 11 \"daily/dp/MeetInMiddleSubsetSum.hpp\"\n\nnamespace\
+    \ eez::daily {\nclass MeetInMiddleSubsetSum {\n    struct Entry { long long sum;\
+    \ std::uint32_t mask; };\n    std::vector<Entry> left_, right_;\n    std::size_t\
+    \ split_;\n\n    static std::vector<Entry> build(const std::vector<long long>&\
+    \ a, std::size_t l, std::size_t r) {\n        const auto n = std::uint32_t{1}\
+    \ << (r - l);\n        std::vector<Entry> e(n);\n        for (std::uint32_t m\
+    \ = 1; m < n; ++m)\n            e[m] = {e[m & (m - 1)].sum + a[l + std::countr_zero(m)],\
+    \ m};\n        return e;\n    }\n\n    // Counts via comparisons to (bound - x),\
+    \ avoiding overflow on a wide query.\n    auto cut(long long bound, long long\
+    \ x, bool inclusive) const {\n        if (x > 0 && bound < std::numeric_limits<long\
+    \ long>::min() + x) return right_.begin();\n        if (x < 0 && bound > std::numeric_limits<long\
+    \ long>::max() + x) return right_.end();\n        const auto y = bound - x;\n\
+    \        if (inclusive)\n            return std::upper_bound(right_.begin(), right_.end(),\
+    \ y,\n                                    [](long long t, const Entry& e) { return\
+    \ t < e.sum; });\n        return std::lower_bound(right_.begin(), right_.end(),\
+    \ y,\n                                [](const Entry& e, long long t) { return\
+    \ e.sum < t; });\n    }\n\npublic:\n    explicit MeetInMiddleSubsetSum(const std::vector<long\
     \ long>& a) : split_(a.size() / 2) {\n        if (a.size() > 44) throw std::invalid_argument(\"\
     meet-in-the-middle subset count\");\n        left_ = build(a, 0, split_);\n  \
     \      right_ = build(a, split_, a.size());\n        std::sort(right_.begin(),\
@@ -139,11 +142,12 @@ data:
     \   for (auto [x, m] : left_) {\n            auto it = cut(target, x, false);\n\
     \            if (it != cut(target, x, true))\n                return std::uint64_t(m)\
     \ | (std::uint64_t(it->mask) << split_);\n        }\n        return std::nullopt;\n\
-    \    }\n};\n} // namespace eez::daily\n#line 6 \"daily/dp/SubsetZeta.hpp\"\n\n\
-    namespace eez::daily {\n// When superset is false, collect from subsets; otherwise\
-    \ collect from supersets.\ntemplate<class T>\nvoid subset_zeta(std::vector<T>&\
-    \ a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n  \
-    \  for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
+    \    }\n};\n} // namespace eez::daily\n#line 2 \"daily/dp/SubsetZeta.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/dp/SubsetZeta.hpp.html\n#line 7 \"\
+    daily/dp/SubsetZeta.hpp\"\n\nnamespace eez::daily {\n// When superset is false,\
+    \ collect from subsets; otherwise collect from supersets.\ntemplate<class T>\n\
+    void subset_zeta(std::vector<T>& a, bool superset = false) {\n    assert(std::has_single_bit(a.size()));\n\
+    \    for (std::size_t bit = 1; bit < a.size(); bit <<= 1)\n        for (std::size_t\
     \ j = 0; j < a.size(); j += bit * 2)\n            for (std::size_t k = j; k <\
     \ j + bit; ++k)\n                if (superset) a[k] += a[k + bit];\n         \
     \       else a[k + bit] += a[k];\n}\n\ntemplate<class T>\nvoid subset_mobius(std::vector<T>&\
@@ -302,7 +306,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dp_toolkit.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:24:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dp_toolkit.cpp

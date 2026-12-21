@@ -13,20 +13,20 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/pell_orbits.cpp\"\n#include <algorithm>\n#include\
     \ <cassert>\n#include <limits>\n#include <set>\n#include <boost/multiprecision/cpp_int.hpp>\n\
-    #line 2 \"daily/math/PellOrbits.hpp\"\n#include <cstddef>\n#include <cstdint>\n\
-    #line 5 \"daily/math/PellOrbits.hpp\"\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// The order\
-    \ Z[sqrt(D)], not necessarily the maximal quadratic order.\ntemplate<class Int>\n\
-    class PellOrbits {\npublic:\n    struct Pair { Int x,y; };\nprivate:\n    using\
-    \ U=std::uint64_t;\n    U d_;\n    Pair epsilon_{1,0};\n    std::optional<Pair>\
-    \ negative_;\n\n    static U sqrt_word(U d){\n        U l=0,r=U(1)<<32;\n    \
-    \    while(r-l>1){\n            const U m=l+(r-l)/2;\n            if(m<=d/m)l=m;else\
-    \ r=m;\n        }\n        return l;\n    }\n    static Int sqrt_int(const Int&\
-    \ z){\n        if(z<=1)return z;\n        std::size_t l=0,r=1;\n        while((z>>r)!=0){\n\
-    \            if(r>std::numeric_limits<std::size_t>::max()/2)\n               \
-    \ throw std::length_error(\"Pell square-root bit length\");\n            r*=2;\n\
-    \        }\n        while(r-l>1){\n            const auto m=l+(r-l)/2;\n     \
-    \       if((z>>m)==0)r=m;else l=m;\n        }\n        Int s=Int(1)<<(r/2+r%2);\n\
+    #line 2 \"daily/math/PellOrbits.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PellOrbits.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#line 6 \"daily/math/PellOrbits.hpp\"\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// The order Z[sqrt(D)], not necessarily the maximal\
+    \ quadratic order.\ntemplate<class Int>\nclass PellOrbits {\npublic:\n    struct\
+    \ Pair { Int x,y; };\nprivate:\n    using U=std::uint64_t;\n    U d_;\n    Pair\
+    \ epsilon_{1,0};\n    std::optional<Pair> negative_;\n\n    static U sqrt_word(U\
+    \ d){\n        U l=0,r=U(1)<<32;\n        while(r-l>1){\n            const U m=l+(r-l)/2;\n\
+    \            if(m<=d/m)l=m;else r=m;\n        }\n        return l;\n    }\n  \
+    \  static Int sqrt_int(const Int& z){\n        if(z<=1)return z;\n        std::size_t\
+    \ l=0,r=1;\n        while((z>>r)!=0){\n            if(r>std::numeric_limits<std::size_t>::max()/2)\n\
+    \                throw std::length_error(\"Pell square-root bit length\");\n \
+    \           r*=2;\n        }\n        while(r-l>1){\n            const auto m=l+(r-l)/2;\n\
+    \            if((z>>m)==0)r=m;else l=m;\n        }\n        Int s=Int(1)<<(r/2+r%2);\n\
     \        for(;;){\n            Int t=(s+z/s)/2;\n            if(t>=s)return s;\n\
     \            s=std::move(t);\n        }\n    }\n    static int cmp_zero(const\
     \ Int& a){return (a>0)-(a<0);}\n\npublic:\n    explicit PellOrbits(U d,std::size_t\
@@ -160,7 +160,7 @@ data:
   isVerificationFile: false
   path: tests/pell_orbits.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:37:04+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/pell_orbits.cpp

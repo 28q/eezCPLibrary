@@ -12,24 +12,23 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicSubarrayBudget.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass DynamicSubarrayBudget {\n    using U = std::uint64_t;\n    using Len =\
-    \ std::uint32_t;\n    struct Entry {\n        U count = 0;\n        Len prefix\
-    \ = 0, suffix = 0, best = 0, begin = 0;\n        void offer(Len length, Len start)\
-    \ {\n            if (length > best || (length == best && start < begin)) {\n \
-    \               best = length;\n                begin = start;\n            }\n\
-    \        }\n    };\n    struct Summary {\n        Len length = 0;\n        unsigned\
-    \ total = 0;\n        std::vector<Entry> budget;\n        explicit Summary(unsigned\
-    \ cap) : budget(cap+1) {}\n    };\n\npublic:\n    struct Interval {\n        std::size_t\
-    \ l, r;\n    };\n    struct Result {\n        U count;\n        std::optional<Interval>\
-    \ longest;\n    };\n\n    DynamicSubarrayBudget(std::vector<U> costs, unsigned\
-    \ cap, std::size_t block_size = 32)\n        : a_(std::move(costs)), cap_(cap)\
-    \ {\n        if (cap_ > 64 || !block_size) throw std::invalid_argument(\"DynamicSubarrayBudget\
-    \ settings\");\n        if (size() > std::numeric_limits<Len>::max()) throw std::length_error(\"\
-    DynamicSubarrayBudget size\");\n        width_ = std::min(block_size,std::max<std::size_t>(1,size()));\n\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicSubarrayBudget.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubarrayBudget.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass DynamicSubarrayBudget {\n    using U = std::uint64_t;\n\
+    \    using Len = std::uint32_t;\n    struct Entry {\n        U count = 0;\n  \
+    \      Len prefix = 0, suffix = 0, best = 0, begin = 0;\n        void offer(Len\
+    \ length, Len start) {\n            if (length > best || (length == best && start\
+    \ < begin)) {\n                best = length;\n                begin = start;\n\
+    \            }\n        }\n    };\n    struct Summary {\n        Len length =\
+    \ 0;\n        unsigned total = 0;\n        std::vector<Entry> budget;\n      \
+    \  explicit Summary(unsigned cap) : budget(cap+1) {}\n    };\n\npublic:\n    struct\
+    \ Interval {\n        std::size_t l, r;\n    };\n    struct Result {\n       \
+    \ U count;\n        std::optional<Interval> longest;\n    };\n\n    DynamicSubarrayBudget(std::vector<U>\
+    \ costs, unsigned cap, std::size_t block_size = 32)\n        : a_(std::move(costs)),\
+    \ cap_(cap) {\n        if (cap_ > 64 || !block_size) throw std::invalid_argument(\"\
+    DynamicSubarrayBudget settings\");\n        if (size() > std::numeric_limits<Len>::max())\
+    \ throw std::length_error(\"DynamicSubarrayBudget size\");\n        width_ = std::min(block_size,std::max<std::size_t>(1,size()));\n\
     \        const auto blocks = size()/width_ + (size()%width_ != 0);\n        while\
     \ (base_ < blocks) {\n            if (base_ > tree_.max_size()/4) throw std::length_error(\"\
     DynamicSubarrayBudget tree\");\n            base_ *= 2;\n        }\n        tree_.reserve(2*base_);\n\
@@ -172,7 +171,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_subarray_budget.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:59:35+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_subarray_budget.cpp

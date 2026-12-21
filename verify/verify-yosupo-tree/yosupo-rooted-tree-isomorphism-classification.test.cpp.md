@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/tree/ForestTypes.hpp
     title: "\u8272\u4ED8\u304D\u68EE\u306E\u540C\u578B\u5206\u985E\u30FB\u81EA\u5DF1\
       \u540C\u578B\u6570\u3068\u5BFE\u5FDC\u5199\u50CF"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification
@@ -17,42 +17,42 @@ data:
     - https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification
   bundledCode: "#line 1 \"verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/rooted_tree_isomorphism_classification\"\
-    \n#line 2 \"fast/tree/ForestTypes.hpp\"\n#include <algorithm>\n#include <climits>\n\
-    #include <cstdint>\n#include <map>\n#include <optional>\n#include <stdexcept>\n\
-    #include <tuple>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
-    \ {\n\n// Compare type IDs only for one method on the same instance.\n// Counts\
-    \ are automorphism group sizes modulo mod (including composite mod).\nclass ForestTypes\
-    \ {\npublic:\n    struct Info { int type; std::uint32_t count; };\nprivate:\n\
-    \    using U = std::uint32_t;\n    using Label = std::pair<int,int>;\n    using\
-    \ List = std::vector<int>;\n    int n_, types_;\n    U mod_;\n    List parent_;\n\
-    \    std::vector<List> children_;\n    std::vector<Info> sub_, pinned_, free_;\n\
-    \n    U mul(U x, U y) const { return std::uint64_t(x) * y % mod_; }\n    void\
-    \ check(int x) const {\n        if (x < 0 || x >= n_) throw std::out_of_range(\"\
-    ForestTypes: vertex\");\n    }\n\n    List orient() {\n        int m = int(parent_.size());\n\
-    \        List order;\n        order.reserve(m);\n        children_.clear();\n\
-    \        children_.resize(m);\n        for (int i = 0; i < m; ++i) {\n       \
-    \     if (parent_[i] < 0) order.push_back(i);\n            else children_[parent_[i]].push_back(i);\n\
-    \        }\n        for (int i = 0; i < int(order.size()); ++i)\n            for\
-    \ (int u : children_[order[i]]) order.push_back(u);\n        if (int(order.size())\
-    \ != m) throw std::invalid_argument(\"ForestTypes: cycle\");\n        return order;\n\
-    \    }\n\n    // For two centroids the virtual root records the original edge\
-    \ color.\n    int classify(const List& order, const List& color, const List& edge,\n\
-    \                 std::vector<Info>& info) {\n        using Key = std::tuple<bool,int,std::vector<Label>>;\n\
-    \        std::map<Key,int> classes;\n        info.resize(order.size());\n    \
-    \    auto label = [&](int x) { return Label{edge[x], info[x].type}; };\n     \
-    \   for (auto it = order.rbegin(); it != order.rend(); ++it) {\n            int\
-    \ v = *it;\n            List& c = children_[v];\n            std::sort(c.begin(),\
-    \ c.end(), [&](int a, int b) {\n                return std::pair{label(a), a}\
-    \ < std::pair{label(b), b};\n            });\n            std::vector<Label> parts;\n\
-    \            parts.reserve(c.size());\n            U ways = 1 % mod_, same = 0;\n\
-    \            for (int u : c) {\n                if (parts.empty() || parts.back()\
-    \ != label(u)) same = 0;\n                ways = mul(ways, mul(++same, info[u].count));\n\
-    \                parts.push_back(label(u));\n            }\n            auto pos\
-    \ = classes.try_emplace(Key{v >= n_, color[v], std::move(parts)},\n          \
-    \                                 int(classes.size())).first;\n            info[v]\
-    \ = {pos->second, ways};\n        }\n        return int(classes.size());\n   \
-    \ }\n\n    void center(const List& order, List& color, List& edge) {\n       \
-    \ List size(n_, 1), roots;\n        for (auto i = order.rbegin(); i != order.rend();\
+    \n#line 2 \"fast/tree/ForestTypes.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/tree/ForestTypes.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstdint>\n#include <map>\n\
+    #include <optional>\n#include <stdexcept>\n#include <tuple>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\n\n// Compare type IDs only for one\
+    \ method on the same instance.\n// Counts are automorphism group sizes modulo\
+    \ mod (including composite mod).\nclass ForestTypes {\npublic:\n    struct Info\
+    \ { int type; std::uint32_t count; };\nprivate:\n    using U = std::uint32_t;\n\
+    \    using Label = std::pair<int,int>;\n    using List = std::vector<int>;\n \
+    \   int n_, types_;\n    U mod_;\n    List parent_;\n    std::vector<List> children_;\n\
+    \    std::vector<Info> sub_, pinned_, free_;\n\n    U mul(U x, U y) const { return\
+    \ std::uint64_t(x) * y % mod_; }\n    void check(int x) const {\n        if (x\
+    \ < 0 || x >= n_) throw std::out_of_range(\"ForestTypes: vertex\");\n    }\n\n\
+    \    List orient() {\n        int m = int(parent_.size());\n        List order;\n\
+    \        order.reserve(m);\n        children_.clear();\n        children_.resize(m);\n\
+    \        for (int i = 0; i < m; ++i) {\n            if (parent_[i] < 0) order.push_back(i);\n\
+    \            else children_[parent_[i]].push_back(i);\n        }\n        for\
+    \ (int i = 0; i < int(order.size()); ++i)\n            for (int u : children_[order[i]])\
+    \ order.push_back(u);\n        if (int(order.size()) != m) throw std::invalid_argument(\"\
+    ForestTypes: cycle\");\n        return order;\n    }\n\n    // For two centroids\
+    \ the virtual root records the original edge color.\n    int classify(const List&\
+    \ order, const List& color, const List& edge,\n                 std::vector<Info>&\
+    \ info) {\n        using Key = std::tuple<bool,int,std::vector<Label>>;\n    \
+    \    std::map<Key,int> classes;\n        info.resize(order.size());\n        auto\
+    \ label = [&](int x) { return Label{edge[x], info[x].type}; };\n        for (auto\
+    \ it = order.rbegin(); it != order.rend(); ++it) {\n            int v = *it;\n\
+    \            List& c = children_[v];\n            std::sort(c.begin(), c.end(),\
+    \ [&](int a, int b) {\n                return std::pair{label(a), a} < std::pair{label(b),\
+    \ b};\n            });\n            std::vector<Label> parts;\n            parts.reserve(c.size());\n\
+    \            U ways = 1 % mod_, same = 0;\n            for (int u : c) {\n   \
+    \             if (parts.empty() || parts.back() != label(u)) same = 0;\n     \
+    \           ways = mul(ways, mul(++same, info[u].count));\n                parts.push_back(label(u));\n\
+    \            }\n            auto pos = classes.try_emplace(Key{v >= n_, color[v],\
+    \ std::move(parts)},\n                                           int(classes.size())).first;\n\
+    \            info[v] = {pos->second, ways};\n        }\n        return int(classes.size());\n\
+    \    }\n\n    void center(const List& order, List& color, List& edge) {\n    \
+    \    List size(n_, 1), roots;\n        for (auto i = order.rbegin(); i != order.rend();\
     \ ++i) {\n            if (parent_[*i] >= 0) size[parent_[*i]] += size[*i];\n \
     \           else roots.push_back(*i);\n        }\n        // Walk down the unique\
     \ strictly-heavy side from each given root.\n        for (int root : roots) {\n\
@@ -139,8 +139,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:19:10+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-tree/yosupo-rooted-tree-isomorphism-classification.test.cpp
 layout: document

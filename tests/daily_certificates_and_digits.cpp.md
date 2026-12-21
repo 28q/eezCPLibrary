@@ -5,22 +5,22 @@ data:
     path: daily/fps/ReedSolomonDecode.hpp
     title: "\u8AA4\u308A\u3092\u542B\u3080\u6A19\u672C\u70B9\u304B\u3089\u306E\u591A\
       \u9805\u5F0F\u5FA9\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/DenseMatrix.hpp
     title: "\u5BC6\u884C\u5217\u306E\u7A4D\u30FB\u7D2F\u4E57"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/FieldLinearSystem.hpp
     title: "\u4F53\u4E0A\u306E\u9023\u7ACB\u4E00\u6B21\u65B9\u7A0B\u5F0F\u30FB\u968E\
       \u6570"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/LinearConsistencyPlan.hpp
     title: "\u53F3\u8FBA\u3092\u53D6\u308A\u66FF\u3048\u308B\u9023\u7ACB\u4E00\u6B21\
       \u65B9\u7A0B\u5F0F\u3068\u77DB\u76FE\u8A3C\u660E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -37,38 +37,40 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\n#line 2\
-    \ \"daily/linear-algebra/DenseMatrix.hpp\"\n\n#include <cassert>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <functional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass DenseMatrix {\n    std::size_t\
-    \ rows_, cols_;\n    std::vector<T> data_;\n\npublic:\n    DenseMatrix(std::size_t\
-    \ n, std::size_t m, const T& fill = T{}) : rows_(n), cols_(m) {\n        if (m\
-    \ && n > data_.max_size() / m) throw std::length_error(\"matrix too large\");\n\
-    \        data_.assign(n * m, fill);\n    }\n    std::size_t rows() const { return\
-    \ rows_; }\n    std::size_t cols() const { return cols_; }\n    typename std::vector<T>::reference\
-    \ operator()(std::size_t i, std::size_t j) {\n        assert(i < rows_ && j <\
-    \ cols_);\n        return data_[i * cols_ + j];\n    }\n    typename std::vector<T>::const_reference\
-    \ operator()(std::size_t i, std::size_t j) const {\n        assert(i < rows_ &&\
-    \ j < cols_);\n        return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class\
-    \ T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T>\
-    \ matrix_product(const DenseMatrix<T>& a, const DenseMatrix<T>& b,\n         \
-    \                     T zero = T{}, Add add = {}, Mul mul = {}) {\n    if (a.cols()\
-    \ != b.rows()) throw std::invalid_argument(\"matrix product dimensions\");\n \
-    \   DenseMatrix<T> c(a.rows(), b.cols(), zero);\n    for (std::size_t i = 0; i\
-    \ < a.rows(); ++i)\n        for (std::size_t k = 0; k < a.cols(); ++k)\n     \
-    \       for (std::size_t j = 0; j < b.cols(); ++j)\n                c(i, j) =\
-    \ add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n}\n\ntemplate<class T,\
-    \ class Add = std::plus<T>, class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_power(DenseMatrix<T>\
-    \ a, std::uint64_t k, T zero = T{},\n                            T one = T{1},\
-    \ Add add = {}, Mul mul = {}) {\n    if (a.rows() != a.cols()) throw std::invalid_argument(\"\
-    matrix power needs square matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(),\
-    \ zero);\n    for (std::size_t i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for\
-    \ (; k; k >>= 1) {\n        if (k & 1) r = matrix_product(r, a, zero, add, mul);\n\
-    \        if (k > 1) a = matrix_product(a, a, zero, add, mul);\n    }\n    return\
-    \ r;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <algorithm>\n#line 6 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <limits>\n#include <optional>\n#line 9 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
+  bundledCode: "#line 2 \"daily/fps/ReedSolomonDecode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ReedSolomonDecode.hpp.html\n\
+    #line 2 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/FieldLinearSystem.hpp.html\n\
+    \n#line 2 \"daily/linear-algebra/DenseMatrix.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/DenseMatrix.hpp.html\n\
+    \n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass DenseMatrix {\n    std::size_t rows_, cols_;\n    std::vector<T> data_;\n\
+    \npublic:\n    DenseMatrix(std::size_t n, std::size_t m, const T& fill = T{})\
+    \ : rows_(n), cols_(m) {\n        if (m && n > data_.max_size() / m) throw std::length_error(\"\
+    matrix too large\");\n        data_.assign(n * m, fill);\n    }\n    std::size_t\
+    \ rows() const { return rows_; }\n    std::size_t cols() const { return cols_;\
+    \ }\n    typename std::vector<T>::reference operator()(std::size_t i, std::size_t\
+    \ j) {\n        assert(i < rows_ && j < cols_);\n        return data_[i * cols_\
+    \ + j];\n    }\n    typename std::vector<T>::const_reference operator()(std::size_t\
+    \ i, std::size_t j) const {\n        assert(i < rows_ && j < cols_);\n       \
+    \ return data_[i * cols_ + j];\n    }\n};\n\ntemplate<class T, class Add = std::plus<T>,\
+    \ class Mul = std::multiplies<T>>\nDenseMatrix<T> matrix_product(const DenseMatrix<T>&\
+    \ a, const DenseMatrix<T>& b,\n                              T zero = T{}, Add\
+    \ add = {}, Mul mul = {}) {\n    if (a.cols() != b.rows()) throw std::invalid_argument(\"\
+    matrix product dimensions\");\n    DenseMatrix<T> c(a.rows(), b.cols(), zero);\n\
+    \    for (std::size_t i = 0; i < a.rows(); ++i)\n        for (std::size_t k =\
+    \ 0; k < a.cols(); ++k)\n            for (std::size_t j = 0; j < b.cols(); ++j)\n\
+    \                c(i, j) = add(c(i, j), mul(a(i, k), b(k, j)));\n    return c;\n\
+    }\n\ntemplate<class T, class Add = std::plus<T>, class Mul = std::multiplies<T>>\n\
+    DenseMatrix<T> matrix_power(DenseMatrix<T> a, std::uint64_t k, T zero = T{},\n\
+    \                            T one = T{1}, Add add = {}, Mul mul = {}) {\n   \
+    \ if (a.rows() != a.cols()) throw std::invalid_argument(\"matrix power needs square\
+    \ matrix\");\n    DenseMatrix<T> r(a.rows(), a.cols(), zero);\n    for (std::size_t\
+    \ i = 0; i < r.rows(); ++i) r(i, i) = one;\n    for (; k; k >>= 1) {\n       \
+    \ if (k & 1) r = matrix_product(r, a, zero, add, mul);\n        if (k > 1) a =\
+    \ matrix_product(a, a, zero, add, mul);\n    }\n    return r;\n}\n\n}  // namespace\
+    \ eez::daily\n#line 5 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n#include\
+    \ <algorithm>\n#line 7 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n#include\
+    \ <limits>\n#include <optional>\n#line 10 \"daily/linear-algebra/FieldLinearSystem.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/linear-algebra/FieldLinearSystem.hpp\"\n\
     \nnamespace eez::daily {\n\ntemplate<class T>\nstruct FieldReduction {\n    DenseMatrix<T>\
     \ matrix;\n    std::vector<std::size_t> pivots;\n    std::optional<T> determinant;\
     \  // Present iff the coefficient block is square.\n};\n\ntemplate<class T>\n\
@@ -114,8 +116,8 @@ data:
     \ n);\n    if (r.pivots.size() != n) return std::nullopt;\n    DenseMatrix<T>\
     \ inv(n, n);\n    for (std::size_t i = 0; i < n; ++i)\n        for (std::size_t\
     \ j = 0; j < n; ++j) inv(i, j) = r.matrix(i, j + n);\n    return inv;\n}\n\n}\
-    \  // namespace eez::daily\n#line 5 \"daily/fps/ReedSolomonDecode.hpp\"\n#include\
-    \ <span>\n#line 9 \"daily/fps/ReedSolomonDecode.hpp\"\n\nnamespace eez::daily\
+    \  // namespace eez::daily\n#line 6 \"daily/fps/ReedSolomonDecode.hpp\"\n#include\
+    \ <span>\n#line 10 \"daily/fps/ReedSolomonDecode.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<class F>\nstruct ReedSolomonDecoded {\n    std::vector<F> coefficients;\n\
     \    std::vector<std::size_t> errors;\n};\n\n// Recover a degree < k polynomial\
     \ from >= k+2e samples with <= e errors.\ntemplate<class F>\nstd::optional<ReedSolomonDecoded<F>>\
@@ -141,15 +143,16 @@ data:
     \ i=0;i<n;++i) {\n        F v{0};\n        for(auto j=k;j-- >0;) v=v*x[i]+out.coefficients[j];\n\
     \        if(!(v==y[i])) {\n            out.errors.push_back(i);\n            if(out.errors.size()>e)\
     \ return std::nullopt;\n        }\n    }\n    return out;\n}\n}  // namespace\
-    \ eez::daily\n#line 7 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\n\nnamespace\
-    \ eez::daily {\n\ntemplate<class F>\nstruct LinearConsistencyResult {\n    bool\
-    \ consistent;\n    std::vector<F> particular,contradiction;\n};\n\n// Exact field.\
-    \ Reuses the same row operations for many right-hand sides.\ntemplate<class F>\n\
-    class LinearConsistencyPlan {\n    using I=std::size_t;\n    using Row=std::vector<F>;\n\
-    \    I cols_;\n    std::vector<Row> rref_, transform_;\n    std::vector<I> pivots_;\n\
-    \n    static F invert(F x) {\n        if constexpr(requires { x.inv(); }) return\
-    \ x.inv();\n        else return F{1}/x;\n    }\n\npublic:\n    LinearConsistencyPlan(I\
-    \ cols,std::vector<Row> a)\n        : cols_(cols),rref_(std::move(a)),transform_(rref_.size(),Row(rref_.size(),F{0}))\
+    \ eez::daily\n#line 2 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/LinearConsistencyPlan.hpp.html\n\
+    #line 8 \"daily/linear-algebra/LinearConsistencyPlan.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<class F>\nstruct LinearConsistencyResult {\n    bool consistent;\n\
+    \    std::vector<F> particular,contradiction;\n};\n\n// Exact field. Reuses the\
+    \ same row operations for many right-hand sides.\ntemplate<class F>\nclass LinearConsistencyPlan\
+    \ {\n    using I=std::size_t;\n    using Row=std::vector<F>;\n    I cols_;\n \
+    \   std::vector<Row> rref_, transform_;\n    std::vector<I> pivots_;\n\n    static\
+    \ F invert(F x) {\n        if constexpr(requires { x.inv(); }) return x.inv();\n\
+    \        else return F{1}/x;\n    }\n\npublic:\n    LinearConsistencyPlan(I cols,std::vector<Row>\
+    \ a)\n        : cols_(cols),rref_(std::move(a)),transform_(rref_.size(),Row(rref_.size(),F{0}))\
     \ {\n        const auto m=rref_.size();\n        for(I i=0;i<m;++i) {\n      \
     \      if(rref_[i].size()!=cols_) throw std::invalid_argument(\"ragged linear\
     \ consistency matrix\");\n            transform_[i][i]=F{1};\n        }\n    \
@@ -178,35 +181,36 @@ data:
     \                for(I j=0;j<rank();++j) v[pivots_[j]]=F{0}-rref_[j][i];\n   \
     \         }\n        return basis;\n    }\n\n    std::vector<Row> left_kernel()\
     \ const {\n        return {transform_.begin()+rank(),transform_.end()};\n    }\n\
-    };\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"\
-    daily/math/ExtendedGcd.hpp\"\n\n#line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline Bezout64\
-    \ extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
-    \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
-    \ min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\");\n    I r =\
-    \ a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0, v = 1;\n   \
-    \ while (s) {\n        const I q = r / s, rem = r % s;\n        const I nx = x\
-    \ - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u = nx;\n\
-    \        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ? -y : y};\n\
-    }\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t a, std::int64_t\
-    \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
-    \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
-    \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
-    \n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
-    #line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
-    \ 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
-    \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
-    public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
-    \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
-    \            auto r = static_cast<std::int64_t>(x) % static_cast<std::int64_t>(P);\n\
-    \            v_ = static_cast<std::uint32_t>(r < 0 ? r + P : r);\n        } else\
-    \ {\n            v_ = static_cast<std::uint64_t>(x) % P;\n        }\n    }\n \
-    \   static constexpr std::uint32_t modulus() { return P; }\n    constexpr std::uint32_t\
-    \ value() const { return v_; }\n    constexpr ModInt& operator+=(ModInt b) {\n\
-    \        const auto s = std::uint64_t(v_) + b.v_;\n        v_ = static_cast<std::uint32_t>(s\
-    \ < P ? s : s - P);\n        return *this;\n    }\n    constexpr ModInt& operator-=(ModInt\
-    \ b) {\n        v_ = v_ >= b.v_ ? v_ - b.v_ : P - (b.v_ - v_);\n        return\
-    \ *this;\n    }\n    constexpr ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
+    };\n}  // namespace eez::daily\n#line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
+    \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
+    \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
+    );\n    I r = a < 0 ? -a : a, s = b < 0 ? -b : b;\n    I x = 1, u = 0, y = 0,\
+    \ v = 1;\n    while (s) {\n        const I q = r / s, rem = r % s;\n        const\
+    \ I nx = x - q * u, ny = y - q * v;\n        r = s; s = rem;\n        x = u; u\
+    \ = nx;\n        y = v; v = ny;\n    }\n    return {r, a < 0 ? -x : x, b < 0 ?\
+    \ -y : y};\n}\n\ninline std::optional<std::int64_t> modular_inverse(std::int64_t\
+    \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
+    \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
+    \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
+    \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
+    \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
+    \ (std::signed_integral<I>) {\n            auto r = static_cast<std::int64_t>(x)\
+    \ % static_cast<std::int64_t>(P);\n            v_ = static_cast<std::uint32_t>(r\
+    \ < 0 ? r + P : r);\n        } else {\n            v_ = static_cast<std::uint64_t>(x)\
+    \ % P;\n        }\n    }\n    static constexpr std::uint32_t modulus() { return\
+    \ P; }\n    constexpr std::uint32_t value() const { return v_; }\n    constexpr\
+    \ ModInt& operator+=(ModInt b) {\n        const auto s = std::uint64_t(v_) + b.v_;\n\
+    \        v_ = static_cast<std::uint32_t>(s < P ? s : s - P);\n        return *this;\n\
+    \    }\n    constexpr ModInt& operator-=(ModInt b) {\n        v_ = v_ >= b.v_\
+    \ ? v_ - b.v_ : P - (b.v_ - v_);\n        return *this;\n    }\n    constexpr\
+    \ ModInt& operator*=(ModInt b) {\n        v_ = static_cast<std::uint32_t>(std::uint64_t(v_)\
     \ * b.v_ % P);\n        return *this;\n    }\n    constexpr ModInt pow(std::uint64_t\
     \ k) const {\n        ModInt a = *this, r = 1;\n        for (; k; k >>= 1, a *=\
     \ a) if (k & 1) r *= a;\n        return r;\n    }\n    ModInt inv() const {\n\
@@ -221,26 +225,28 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 5 \"daily/math/NonAdjacentForm.hpp\"\
-    \n\nnamespace eez::daily {\nstruct SignedBinaryDigit {\n    unsigned bit;\n  \
-    \  std::int64_t digit;\n};\n\n// n=sum(digit*2^bit), nonzero digits separated\
-    \ by at least width positions.\ninline std::vector<SignedBinaryDigit> non_adjacent_form(std::uint64_t\
-    \ n,unsigned width=2) {\n    using U=std::uint64_t;\n    using I=std::int64_t;\n\
-    \    if(width<2 || width>64) throw std::invalid_argument(\"invalid signed binary\
-    \ window width\");\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/NonAdjacentForm.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/NonAdjacentForm.hpp.html\n\
+    #line 6 \"daily/math/NonAdjacentForm.hpp\"\n\nnamespace eez::daily {\nstruct SignedBinaryDigit\
+    \ {\n    unsigned bit;\n    std::int64_t digit;\n};\n\n// n=sum(digit*2^bit),\
+    \ nonzero digits separated by at least width positions.\ninline std::vector<SignedBinaryDigit>\
+    \ non_adjacent_form(std::uint64_t n,unsigned width=2) {\n    using U=std::uint64_t;\n\
+    \    using I=std::int64_t;\n    if(width<2 || width>64) throw std::invalid_argument(\"\
+    invalid signed binary window width\");\n    const auto mask=width==64?~U{0}:(U{1}<<width)-1,half=U{1}<<(width-1);\n\
     \    std::vector<SignedBinaryDigit> out;\n    for(unsigned bit=0;n;++bit) {\n\
     \        if(!(n&1)) { n>>=1;continue; }\n        const auto r=n&mask;\n      \
     \  if(r<half) {\n            out.push_back({bit,static_cast<I>(r)});\n       \
     \     n=(n-r)>>1;\n        } else {\n            const auto magnitude=(U{0}-r)&mask;\n\
     \            out.push_back({bit,-static_cast<I>(magnitude)});\n            //\
     \ n and magnitude are odd; their sum may require a 65th bit.\n            n=(n>>1)+(magnitude>>1)+1;\n\
-    \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 6 \"\
-    daily/optimization/LargeTargetCoinChange.hpp\"\n#include <numeric>\n#include <set>\n\
-    #line 9 \"daily/optimization/LargeTargetCoinChange.hpp\"\n#include <tuple>\n#line\
-    \ 12 \"daily/optimization/LargeTargetCoinChange.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nenum class CoinChangeStatus { Optimal, Impossible, OutsideBudget };\nstruct\
-    \ CoinChangeCount { CoinChangeStatus status; std::uint64_t count=0; };\nstruct\
-    \ CoinChangePlan {\n    CoinChangeCount summary;\n    std::vector<std::pair<std::uint64_t,std::uint64_t>>\
+    \        }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"\
+    daily/optimization/LargeTargetCoinChange.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/LargeTargetCoinChange.hpp.html\n\
+    #line 7 \"daily/optimization/LargeTargetCoinChange.hpp\"\n#include <numeric>\n\
+    #include <set>\n#line 10 \"daily/optimization/LargeTargetCoinChange.hpp\"\n#include\
+    \ <tuple>\n#line 13 \"daily/optimization/LargeTargetCoinChange.hpp\"\n\nnamespace\
+    \ eez::daily {\n\nenum class CoinChangeStatus { Optimal, Impossible, OutsideBudget\
+    \ };\nstruct CoinChangeCount { CoinChangeStatus status; std::uint64_t count=0;\
+    \ };\nstruct CoinChangePlan {\n    CoinChangeCount summary;\n    std::vector<std::pair<std::uint64_t,std::uint64_t>>\
     \ denomination_counts;\n};\n\nclass LargeTargetCoinChange {\n    using U=std::uint64_t;\n\
     \    using I=std::size_t;\n    static constexpr auto inf=std::numeric_limits<U>::max();\n\
     \    struct Label { U deficit=inf, paid=inf; I coin=0; };\n    U gcd_=0,mod_=0;\n\
@@ -459,7 +465,7 @@ data:
   isVerificationFile: false
   path: tests/daily_certificates_and_digits.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_certificates_and_digits.cpp

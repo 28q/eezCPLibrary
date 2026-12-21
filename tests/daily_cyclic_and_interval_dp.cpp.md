@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/FenwickTree.hpp
     title: "Fenwick \u6728\uFF081 \u70B9\u30FB\u533A\u9593\u52A0\u7B97\u3068\u533A\
       \u9593\u548C\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -35,11 +35,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/CircularCapacityPartition.hpp\"\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass CircularCapacityPartition {\n  \
-    \  std::size_t n_;\n    bool possible_=true;\n    std::vector<std::vector<std::size_t>>\
+  bundledCode: "#line 2 \"daily/dp/CircularCapacityPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/CircularCapacityPartition.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass CircularCapacityPartition\
+    \ {\n    std::size_t n_;\n    bool possible_=true;\n    std::vector<std::vector<std::size_t>>\
     \ jump_;\n    void check(std::size_t start)const{\n        if(start>=n_)throw\
     \ std::out_of_range(\"circular partition start\");\n    }\npublic:\n    CircularCapacityPartition(std::span<const\
     \ std::uint64_t> a,std::uint64_t capacity):n_(a.size()){\n        if(n_>(std::numeric_limits<std::size_t>::max()-1)/2)\n\
@@ -65,17 +65,21 @@ data:
     \ std::nullopt;\n        std::vector<std::size_t> ans;\n        const auto end=start+n_;\n\
     \        for(auto curr=start;curr<end;){\n            const auto after=std::min(end,jump_[0][curr]);\n\
     \            ans.push_back(after-curr);curr=after;\n        }\n        return\
-    \ ans;\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\
-    \n\nnamespace eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t\
-    \ leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
-    \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
-    \    return std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S,\
-    \ class Op>\nclass SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n\
-    \    S identity_;\n    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\
-    \n    void pull(I k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n   \
-    \ void check(I l, I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"\
-    segment tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op\
-    \ op)\n        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
+    \ ans;\n    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/dp/MinDistinctWeightPartition.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/dp/MinDistinctWeightPartition.hpp.html\n\
+    #line 2 \"daily/data-structure/LazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace eez::daily {\nnamespace\
+    \ segment_tree_detail {\ninline std::size_t leaves(std::size_t n) {\n    constexpr\
+    \ auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max() / 2);\n\
+    \    if (n > limit) throw std::length_error(\"segment tree size\");\n    return\
+    \ std::bit_ceil(n ? n : std::size_t(1));\n}\n}\n\ntemplate<class S, class Op>\n\
+    class SegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n\
+    \    [[no_unique_address]] Op op_;\n    std::vector<S> tree_;\n\n    void pull(I\
+    \ k) { tree_[k] = op_(tree_[2 * k], tree_[2 * k + 1]); }\n    void check(I l,\
+    \ I r) const {\n        if (l > r || r > n_) throw std::out_of_range(\"segment\
+    \ tree range\");\n    }\n\npublic:\n    SegmentTree(I n, S identity, Op op)\n\
+    \        : n_(n), base_(segment_tree_detail::leaves(n)), identity_(std::move(identity)),\n\
     \          op_(std::move(op)), tree_(2 * base_, identity_) {}\n    SegmentTree(std::vector<S>\
     \ a, S identity, Op op)\n        : SegmentTree(a.size(), std::move(identity),\
     \ std::move(op)) {\n        for (I i = 0; i < n_; ++i) tree_[base_ + i] = std::move(a[i]);\n\
@@ -109,7 +113,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 5 \"daily/data-structure/LazySegmentTree.hpp\"\
     \n\nnamespace eez::daily {\n\n// compose(newer, older) applies older first, then\
     \ newer.\ntemplate<class S, class F, class Op, class Mapping, class Compose>\n\
     class LazySegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n\
@@ -174,7 +178,7 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 12 \"daily/dp/MinDistinctWeightPartition.hpp\"\
+    }\n\n} // namespace eez::daily\n#line 13 \"daily/dp/MinDistinctWeightPartition.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct DistinctWeightPartitionResult {\n    std::int64_t\
     \ cost;\n    std::vector<std::size_t> cuts;\n};\n\ninline std::optional<DistinctWeightPartitionResult>\
     \ min_distinct_weight_partition(\n    std::span<const std::size_t> category,std::span<const\
@@ -205,11 +209,14 @@ data:
     \ std::nullopt;\n    DistinctWeightPartitionResult ans{*old.back(),{n}};\n   \
     \ for(auto r=n,t=groups;t--;){\n        r=pred[t][r];ans.cuts.push_back(r);\n\
     \    }\n    std::reverse(ans.cuts.begin(),ans.cuts.end());\n    return ans;\n\
-    }\n\n} // namespace eez::daily\n#line 7 \"daily/data-structure/FenwickTree.hpp\"\
-    \n\nnamespace eez::daily {\n\ntemplate<class T>\nclass FenwickTree {\n    std::vector<T>\
-    \ tree_;\n    static std::size_t lowbit(std::size_t n) { return n & (std::size_t(0)\
-    \ - n); }\n\npublic:\n    using size_type = std::size_t;\n    explicit FenwickTree(size_type\
-    \ n) : tree_(n, T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
+    }\n\n} // namespace eez::daily\n#line 2 \"daily/optimization/IntervalPointQuotaCover.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/IntervalPointQuotaCover.hpp.html\n\
+    #line 2 \"daily/data-structure/FenwickTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/FenwickTree.hpp.html\n\
+    #line 8 \"daily/data-structure/FenwickTree.hpp\"\n\nnamespace eez::daily {\n\n\
+    template<class T>\nclass FenwickTree {\n    std::vector<T> tree_;\n    static\
+    \ std::size_t lowbit(std::size_t n) { return n & (std::size_t(0) - n); }\n\npublic:\n\
+    \    using size_type = std::size_t;\n    explicit FenwickTree(size_type n) : tree_(n,\
+    \ T{}) {}\n    explicit FenwickTree(std::vector<T> values) : tree_(std::move(values))\
     \ {\n        for (size_type i = 1; i <= size(); ++i) {\n            const auto\
     \ step = lowbit(i);\n            if (step <= size() - i) tree_[i + step - 1] +=\
     \ tree_[i - 1];\n        }\n    }\n    size_type size() const noexcept { return\
@@ -252,8 +259,8 @@ data:
     \     return prefix_sum(r) - prefix_sum(l);\n    }\n    T get(size_type i) const\
     \ {\n        if (i >= size()) throw std::out_of_range(\"RangeFenwick index\");\n\
     \        return sum(i, i + 1);\n    }\n};\n\n} // namespace eez::daily\n#line\
-    \ 5 \"daily/optimization/IntervalPointQuotaCover.hpp\"\n#include <cassert>\n#line\
-    \ 13 \"daily/optimization/IntervalPointQuotaCover.hpp\"\n\nnamespace eez::daily\
+    \ 6 \"daily/optimization/IntervalPointQuotaCover.hpp\"\n#include <cassert>\n#line\
+    \ 14 \"daily/optimization/IntervalPointQuotaCover.hpp\"\n\nnamespace eez::daily\
     \ {\n\nstruct IntervalPointQuota { std::int64_t left,right;std::uint64_t minimum;\
     \ };\nstruct IntervalPointCover {\n    std::uint64_t count;\n    std::vector<std::pair<std::int64_t,std::int64_t>>\
     \ ranges;\n};\n\ninline std::optional<IntervalPointCover> interval_point_quota_cover(std::span<const\
@@ -281,10 +288,12 @@ data:
     \    for(std::size_t i=0;i<n;++i)if(amounts[i]){\n        const auto left=std::bit_cast<I>(U(positions[i+1])-amounts[i]),right=positions[i+1];\n\
     \        if(!ans.ranges.empty()&&ans.ranges.back().second==left)ans.ranges.back().second=right;\n\
     \        else ans.ranges.emplace_back(left,right);\n    }\n    return ans;\n}\n\
-    \n} // namespace eez::daily\n#line 4 \"daily/optimization/MaximumSubarrayModulo.hpp\"\
-    \n#include <map>\n#line 8 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n#include\
-    \ <tuple>\n\nnamespace eez::daily {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t\
-    \ residue;\n    std::size_t left,right;\n};\n\ninline std::optional<MaximumModuloSubarray>\
+    \n} // namespace eez::daily\n#line 2 \"daily/optimization/MaximumSubarrayModulo.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/optimization/MaximumSubarrayModulo.hpp.html\n\
+    #line 5 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n#include <map>\n#line\
+    \ 9 \"daily/optimization/MaximumSubarrayModulo.hpp\"\n#include <tuple>\n\nnamespace\
+    \ eez::daily {\n\nstruct MaximumModuloSubarray {\n    std::uint64_t residue;\n\
+    \    std::size_t left,right;\n};\n\ninline std::optional<MaximumModuloSubarray>\
     \ maximum_subarray_modulo(\n    std::span<const std::int64_t> a,std::uint64_t\
     \ modulus) {\n    using U=std::uint64_t;\n    if(!modulus)throw std::invalid_argument(\"\
     zero subarray modulus\");\n    std::map<U,std::size_t> prefix{{0,0}};\n    U p=0;\n\
@@ -451,7 +460,7 @@ data:
   isVerificationFile: false
   path: tests/daily_cyclic_and_interval_dp.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_cyclic_and_interval_dp.cpp

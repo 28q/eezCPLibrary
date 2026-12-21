@@ -6,16 +6,18 @@ data:
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/PackedBitMatrixProduct.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PackedBitMatrixProduct.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/PackedBitMatrixProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PackedBitMatrixProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// Dense F_2 matrix with a portable\
     \ block-table product.\nclass PackedBitMatrix {\n    using U=std::uint64_t;\n\
     \    std::size_t rows_,cols_,words_;\n    std::vector<U> data_;\n    void check(std::size_t\
@@ -51,15 +53,17 @@ data:
     \                for(std::size_t j=0;j<c.words_;++j)to[j]^=from[j];\n        \
     \    }\n            first+=bits;\n        }\n        return c;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dense\
-    \ F_2 matrix with a portable block-table product.\nclass PackedBitMatrix {\n \
-    \   using U=std::uint64_t;\n    std::size_t rows_,cols_,words_;\n    std::vector<U>\
-    \ data_;\n    void check(std::size_t i,std::size_t j) const {\n        if(i>=rows_||j>=cols_)throw\
-    \ std::out_of_range(\"bit matrix coordinate\");\n    }\npublic:\n    PackedBitMatrix(std::size_t\
-    \ rows,std::size_t cols)\n        :rows_(rows),cols_(cols),words_(cols/64+(cols%64!=0))\
-    \ {\n        if(words_&&rows>data_.max_size()/words_)throw std::length_error(\"\
-    bit matrix is too large\");\n        data_.resize(rows*words_);\n    }\n    std::size_t\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PackedBitMatrixProduct.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PackedBitMatrixProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Dense F_2 matrix with a portable\
+    \ block-table product.\nclass PackedBitMatrix {\n    using U=std::uint64_t;\n\
+    \    std::size_t rows_,cols_,words_;\n    std::vector<U> data_;\n    void check(std::size_t\
+    \ i,std::size_t j) const {\n        if(i>=rows_||j>=cols_)throw std::out_of_range(\"\
+    bit matrix coordinate\");\n    }\npublic:\n    PackedBitMatrix(std::size_t rows,std::size_t\
+    \ cols)\n        :rows_(rows),cols_(cols),words_(cols/64+(cols%64!=0)) {\n   \
+    \     if(words_&&rows>data_.max_size()/words_)throw std::length_error(\"bit matrix\
+    \ is too large\");\n        data_.resize(rows*words_);\n    }\n    std::size_t\
     \ rows() const{return rows_;}\n    std::size_t cols() const{return cols_;}\n \
     \   bool get(std::size_t i,std::size_t j) const{\n        check(i,j);return (data_[i*words_+j/64]>>(j%64))&1;\n\
     \    }\n    void set(std::size_t i,std::size_t j,bool value=true) {\n        check(i,j);\n\
@@ -92,8 +96,8 @@ data:
   path: daily/linear-algebra/PackedBitMatrixProduct.hpp
   requiredBy:
   - tests/daily_integer_and_sparse_tools.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-packed-bit-product.test.cpp
 documentation_of: daily/linear-algebra/PackedBitMatrixProduct.hpp

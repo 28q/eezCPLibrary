@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BlockCutForest.hpp
     title: "\u4E8C\u91CD\u9023\u7D50\u6210\u5206\u30FB\u95A2\u7BC0\u70B9\u30FB1\u9802\
       \u70B9\u524A\u9664\u5F8C\u306E\u9023\u7D50\u6027"
@@ -17,27 +17,29 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/CactusConvexFlow.hpp\"\n// Exact bounded convex-cost\
-    \ balances on a cactus multigraph.\n\n#include <algorithm>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <variant>\n#include <vector>\n#line 2 \"daily/graph/BlockCutForest.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/graph/BlockCutForest.hpp\"\
-    \n#include <cstddef>\n#line 10 \"daily/graph/BlockCutForest.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>> blocks_,\
-    \ cuts_;\n    std::vector<std::size_t> edge_block_;\n    std::vector<int> tin_,\
-    \ tout_, component_;\n    int components_ = 0;\n\n    void check(int v) const\
-    \ {\n        if (v < 0 || static_cast<std::size_t>(v) >= tin_.size())\n      \
-    \      throw std::out_of_range(\"block-cut forest vertex outside graph\");\n \
-    \   }\n\n    int part(int v, int x) const {\n        const auto& children = cuts_[x];\n\
-    \        auto it = std::upper_bound(children.begin(), children.end(), tin_[v],\n\
-    \                                   [&](int time, int child) { return time < tin_[child];\
-    \ });\n        if (it != children.begin() && tin_[v] < tout_[*--it]) return *it;\n\
-    \        return -1;\n    }\n\n    int local_parts(int x) const {\n        return\
-    \ static_cast<int>(cuts_[x].size()) + (component_[x] != x);\n    }\n\npublic:\n\
-    \    BlockCutForest(int n, std::span<const std::pair<int, int>> edges) {\n   \
-    \     if (n < 0) throw std::invalid_argument(\"negative block-cut forest size\"\
-    );\n        if (edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/CactusConvexFlow.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusConvexFlow.hpp
+  bundledCode: "#line 2 \"daily/graph/CactusConvexFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/CactusConvexFlow.hpp.html\n\
+    // Exact bounded convex-cost balances on a cactus multigraph.\n\n#include <algorithm>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <variant>\n#include <vector>\n#line 2 \"daily/graph/BlockCutForest.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/BlockCutForest.hpp.html\n\
+    #line 4 \"daily/graph/BlockCutForest.hpp\"\n#include <cstddef>\n#line 10 \"daily/graph/BlockCutForest.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass BlockCutForest {\n    std::vector<std::vector<int>>\
+    \ blocks_, cuts_;\n    std::vector<std::size_t> edge_block_;\n    std::vector<int>\
+    \ tin_, tout_, component_;\n    int components_ = 0;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || static_cast<std::size_t>(v) >= tin_.size())\n\
+    \            throw std::out_of_range(\"block-cut forest vertex outside graph\"\
+    );\n    }\n\n    int part(int v, int x) const {\n        const auto& children\
+    \ = cuts_[x];\n        auto it = std::upper_bound(children.begin(), children.end(),\
+    \ tin_[v],\n                                   [&](int time, int child) { return\
+    \ time < tin_[child]; });\n        if (it != children.begin() && tin_[v] < tout_[*--it])\
+    \ return *it;\n        return -1;\n    }\n\n    int local_parts(int x) const {\n\
+    \        return static_cast<int>(cuts_[x].size()) + (component_[x] != x);\n  \
+    \  }\n\npublic:\n    BlockCutForest(int n, std::span<const std::pair<int, int>>\
+    \ edges) {\n        if (n < 0) throw std::invalid_argument(\"negative block-cut\
+    \ forest size\");\n        if (edges.size() > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
     \            throw std::length_error(\"too many block-cut forest edges\");\n \
     \       tin_.assign(n, -1);\n        tout_.resize(n);\n        component_.resize(n);\n\
     \        cuts_.resize(n);\n        edge_block_.resize(edges.size());\n\n     \
@@ -90,7 +92,7 @@ data:
     \ std::size_t>> incidence_edges() const {\n        std::vector<std::pair<std::size_t,\
     \ std::size_t>> out;\n        for (std::size_t i = 0; i < blocks_.size(); ++i)\n\
     \            for (int v : blocks_[i]) out.emplace_back(v, tin_.size() + i);\n\
-    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 13 \"daily/graph/CactusConvexFlow.hpp\"\
+    \        return out;\n    }\n};\n\n} // namespace eez::daily\n#line 14 \"daily/graph/CactusConvexFlow.hpp\"\
     \n\nnamespace eez::daily {\n\nusing CactusFlowWide = __int128_t;\nstruct CactusFlowHinge\
     \ { std::int64_t at, jump; };\nstruct CactusFlowEdge {\n    int u, v;\n    std::int64_t\
     \ lower, upper, left_slope;\n    std::span<const CactusFlowHinge> hinges;\n};\n\
@@ -184,25 +186,27 @@ data:
     \  result.cost += W(e.left_slope)*f;\n        for (const auto h : e.hinges)\n\
     \            result.cost += W(h.jump)*(positive(f-h.at)-positive(-W(h.at)));\n\
     \    }\n    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// Exact bounded convex-cost balances on a cactus multigraph.\n\
-    \n#include <algorithm>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <variant>\n#include <vector>\n\
-    #include \"BlockCutForest.hpp\"\n\nnamespace eez::daily {\n\nusing CactusFlowWide\
-    \ = __int128_t;\nstruct CactusFlowHinge { std::int64_t at, jump; };\nstruct CactusFlowEdge\
-    \ {\n    int u, v;\n    std::int64_t lower, upper, left_slope;\n    std::span<const\
-    \ CactusFlowHinge> hinges;\n};\nstruct CactusFlowSolution {\n    CactusFlowWide\
-    \ cost;\n    std::vector<std::int64_t> flow;\n};\nstruct CactusFlowFailure {\n\
-    \    enum Kind { component_balance, bridge_bound, cycle_bounds } kind;\n    //\
-    \ A root vertex, bridge edge, or lower-bound edge of a cycle, respectively.\n\
-    \    int first;\n    // Upper-bound edge of a cycle, or -1 for the other two kinds.\n\
-    \    int second;\n    // Component supply, required bridge flow, or lower-minus-upper\
-    \ cycle gap.\n    CactusFlowWide discrepancy;\n};\nusing CactusFlowResult = std::variant<CactusFlowSolution,\
-    \ CactusFlowFailure>;\n\ninline CactusFlowResult cactus_convex_flow(std::span<const\
-    \ std::int64_t> supply,\n                                          std::span<const\
-    \ CactusFlowEdge> edges) {\n    using W = CactusFlowWide;\n    using Failure =\
-    \ CactusFlowFailure;\n    const auto limit = std::size_t(std::numeric_limits<int>::max());\n\
-    \    if (supply.size() > limit || edges.size() > limit)\n        throw std::length_error(\"\
-    cactus flow graph too large\");\n    const int n = int(supply.size()), m = int(edges.size());\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CactusConvexFlow.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/CactusConvexFlow.hpp.html\n\
+    // Exact bounded convex-cost balances on a cactus multigraph.\n\n#include <algorithm>\n\
+    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
+    #include <utility>\n#include <variant>\n#include <vector>\n#include \"BlockCutForest.hpp\"\
+    \n\nnamespace eez::daily {\n\nusing CactusFlowWide = __int128_t;\nstruct CactusFlowHinge\
+    \ { std::int64_t at, jump; };\nstruct CactusFlowEdge {\n    int u, v;\n    std::int64_t\
+    \ lower, upper, left_slope;\n    std::span<const CactusFlowHinge> hinges;\n};\n\
+    struct CactusFlowSolution {\n    CactusFlowWide cost;\n    std::vector<std::int64_t>\
+    \ flow;\n};\nstruct CactusFlowFailure {\n    enum Kind { component_balance, bridge_bound,\
+    \ cycle_bounds } kind;\n    // A root vertex, bridge edge, or lower-bound edge\
+    \ of a cycle, respectively.\n    int first;\n    // Upper-bound edge of a cycle,\
+    \ or -1 for the other two kinds.\n    int second;\n    // Component supply, required\
+    \ bridge flow, or lower-minus-upper cycle gap.\n    CactusFlowWide discrepancy;\n\
+    };\nusing CactusFlowResult = std::variant<CactusFlowSolution, CactusFlowFailure>;\n\
+    \ninline CactusFlowResult cactus_convex_flow(std::span<const std::int64_t> supply,\n\
+    \                                          std::span<const CactusFlowEdge> edges)\
+    \ {\n    using W = CactusFlowWide;\n    using Failure = CactusFlowFailure;\n \
+    \   const auto limit = std::size_t(std::numeric_limits<int>::max());\n    if (supply.size()\
+    \ > limit || edges.size() > limit)\n        throw std::length_error(\"cactus flow\
+    \ graph too large\");\n    const int n = int(supply.size()), m = int(edges.size());\n\
     \    const auto bad = [] { throw std::invalid_argument(\"graph is not a cactus\"\
     ); };\n    constexpr W slope_limit = W(1) << 30;\n    std::vector<std::pair<int,\
     \ int>> ends;\n    std::vector<W> right_slope;\n    ends.reserve(m);\n    right_slope.reserve(m);\n\
@@ -287,7 +291,7 @@ data:
   requiredBy:
   - verify/custom/cactus_convex_flow.cpp
   - tests/cactus_convex_flow.cpp
-  timestamp: '2026-12-16 03:25:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/CactusConvexFlow.hpp
@@ -319,7 +323,7 @@ title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC
 
 各閉路の辺を1本除いた森で基準流量を求めます。残る自由度は閉路ごとの循環だけです。
 閉路ごとに容量の共通部分を取り、費用の傾きが負でなくなる最初の点を選びます。
-時間 $O(1+N+M+K+\sum_b K_b\log(K_b+1))$、領域 $O(1+N+M+K)$。$K$ は全折点数、$K_b$ は閉路 $b$ の折点数。橋の折点を含む全 $K$ 項は検査・費用計算に使い、ソートは閉路内の候補だけ。
+時間 $O(N+M+K+\sum_b K_b\log(K_b+1))$、領域 $O(N+M+K)$。$K$ は全折点数、$K_b$ は閉路 $b$ の折点数。橋の折点を含む全 $K$ 項は検査・費用計算に使い、ソートは閉路内の候補だけ。
 
 ```cpp
 #include <cassert>

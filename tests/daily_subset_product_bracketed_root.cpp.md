@@ -16,19 +16,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/ExactSubsetProduct.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <map>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct ExactSubsetProduct {\n    std::uint64_t count=0;\n  \
-    \  std::optional<std::vector<std::size_t>> indices;\n};\n\ninline ExactSubsetProduct\
-    \ exact_subset_product(std::span<const std::uint64_t> values,\n              \
-    \                                 std::uint64_t target) {\n    using U=std::uint64_t;\n\
-    \    if (values.size()>=std::numeric_limits<U>::digits)\n        throw std::length_error(\"\
-    subset product count can exceed uint64_t\");\n    if (!target) {\n        std::size_t\
-    \ nonzero=0, first_zero=values.size();\n        for (std::size_t i=0;i<values.size();++i)\
-    \ {\n            if (values[i]) ++nonzero;\n            else if (first_zero==values.size())\
-    \ first_zero=i;\n        }\n        if (first_zero==values.size()) return {};\n\
-    \        return {(U{1}<<values.size())-(U{1}<<nonzero),std::vector<std::size_t>{first_zero}};\n\
+  bundledCode: "#line 2 \"daily/dp/ExactSubsetProduct.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/ExactSubsetProduct.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <map>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct ExactSubsetProduct {\n    std::uint64_t\
+    \ count=0;\n    std::optional<std::vector<std::size_t>> indices;\n};\n\ninline\
+    \ ExactSubsetProduct exact_subset_product(std::span<const std::uint64_t> values,\n\
+    \                                               std::uint64_t target) {\n    using\
+    \ U=std::uint64_t;\n    if (values.size()>=std::numeric_limits<U>::digits)\n \
+    \       throw std::length_error(\"subset product count can exceed uint64_t\");\n\
+    \    if (!target) {\n        std::size_t nonzero=0, first_zero=values.size();\n\
+    \        for (std::size_t i=0;i<values.size();++i) {\n            if (values[i])\
+    \ ++nonzero;\n            else if (first_zero==values.size()) first_zero=i;\n\
+    \        }\n        if (first_zero==values.size()) return {};\n        return\
+    \ {(U{1}<<values.size())-(U{1}<<nonzero),std::vector<std::size_t>{first_zero}};\n\
     \    }\n    struct State { U count; U previous; std::size_t picked; };\n    std::map<U,State>\
     \ states;\n    states.emplace(1,State{1,0,0});\n    for (std::size_t i=0;i<values.size();++i)\
     \ {\n        const auto v=values[i];\n        if (!v||target%v) continue;\n  \
@@ -43,12 +44,13 @@ data:
     \    for (auto p=target;p!=1;) {\n        const auto& state=states.find(p)->second;\n\
     \        out.indices->push_back(state.picked);\n        p=state.previous;\n  \
     \  }\n    // Reverse the witness so that indices are in input order.\n    std::reverse(out.indices->begin(),out.indices->end());\n\
-    \    return out;\n}\n\n} // namespace eez::daily\n#line 3 \"daily/math/BracketedRoot.hpp\"\
-    \n#include <cmath>\n#line 5 \"daily/math/BracketedRoot.hpp\"\n#include <numeric>\n\
-    #line 8 \"daily/math/BracketedRoot.hpp\"\n\nnamespace eez::daily {\n\nstruct BracketedRoot\
-    \ {\n    long double left,right,best,f_best;\n    std::size_t evaluations;\n \
-    \   bool converged;\n};\n\n// Bisection guarantees interval contraction; a Ridder\
-    \ step may refine it further.\ntemplate<class Function>\nstd::optional<BracketedRoot>\
+    \    return out;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/math/BracketedRoot.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/BracketedRoot.hpp.html\n#line\
+    \ 4 \"daily/math/BracketedRoot.hpp\"\n#include <cmath>\n#line 6 \"daily/math/BracketedRoot.hpp\"\
+    \n#include <numeric>\n#line 9 \"daily/math/BracketedRoot.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct BracketedRoot {\n    long double left,right,best,f_best;\n    std::size_t\
+    \ evaluations;\n    bool converged;\n};\n\n// Bisection guarantees interval contraction;\
+    \ a Ridder step may refine it further.\ntemplate<class Function>\nstd::optional<BracketedRoot>\
     \ bracketed_root(Function&& f,long double left,long double right,\n    long double\
     \ abs_tol=0,long double rel_tol=1e-12L,std::size_t max_iterations=128) {\n   \
     \ if (!std::isfinite(left)||!std::isfinite(right)||left>right||\n        !std::isfinite(abs_tol)||!(abs_tol>=0)||!(rel_tol>=0&&rel_tol<=1))\n\
@@ -172,7 +174,7 @@ data:
   isVerificationFile: false
   path: tests/daily_subset_product_bracketed_root.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_subset_product_bracketed_root.cpp

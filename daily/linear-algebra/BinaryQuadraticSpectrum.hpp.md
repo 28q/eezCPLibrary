@@ -10,17 +10,19 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <span>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\nstruct BinaryQuadraticBias\
-    \ {\n    int sign;       // 0, +1, or -1\n    unsigned exponent;\n};\nstruct BinaryQuadraticCount\
-    \ { std::uint64_t value=0;bool two_to_64=false; };\n\n// q(x) = constant + linear*x\
-    \ + sum_{i<j} upper[i][j]*x_i*x_j over F2.\nclass BinaryQuadraticSpectrum {\n\
-    \    using U=std::uint64_t;\n    struct Step { U first,second,a,b; };\n    unsigned\
-    \ n_=0;\n    U all_=0,remaining_=0,linear_;\n    bool constant_;\n    std::vector<Step>\
-    \ steps_;\n\npublic:\n    explicit BinaryQuadraticSpectrum(std::span<const U>\
-    \ upper,U linear=0,bool constant=false)\n        : linear_(linear),constant_(constant)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/BinaryQuadraticSpectrum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BinaryQuadraticSpectrum.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/BinaryQuadraticSpectrum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/BinaryQuadraticSpectrum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct BinaryQuadraticBias {\n    int sign;       // 0, +1, or -1\n    unsigned\
+    \ exponent;\n};\nstruct BinaryQuadraticCount { std::uint64_t value=0;bool two_to_64=false;\
+    \ };\n\n// q(x) = constant + linear*x + sum_{i<j} upper[i][j]*x_i*x_j over F2.\n\
+    class BinaryQuadraticSpectrum {\n    using U=std::uint64_t;\n    struct Step {\
+    \ U first,second,a,b; };\n    unsigned n_=0;\n    U all_=0,remaining_=0,linear_;\n\
+    \    bool constant_;\n    std::vector<Step> steps_;\n\npublic:\n    explicit BinaryQuadraticSpectrum(std::span<const\
+    \ U> upper,U linear=0,bool constant=false)\n        : linear_(linear),constant_(constant)\
     \ {\n        if(upper.size()>64) throw std::invalid_argument(\"quadratic form\
     \ dimension exceeds 64\");\n        n_=static_cast<unsigned>(upper.size());\n\
     \        all_=n_==64?~U{0}:(U{1}<<n_)-1;\n        remaining_=all_;\n        if(linear_&~all_)\
@@ -52,13 +54,15 @@ data:
     \ auto delta=bias.sign?U{1}<<(bias.exponent-1):0;\n            out[0].value=bias.sign<0?half-delta:half+delta;\n\
     \            out[1].value=bias.sign<0?half+delta:half-delta;\n        }\n    \
     \    return out;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nstruct BinaryQuadraticBias {\n    int sign;       // 0, +1, or\
-    \ -1\n    unsigned exponent;\n};\nstruct BinaryQuadraticCount { std::uint64_t\
-    \ value=0;bool two_to_64=false; };\n\n// q(x) = constant + linear*x + sum_{i<j}\
-    \ upper[i][j]*x_i*x_j over F2.\nclass BinaryQuadraticSpectrum {\n    using U=std::uint64_t;\n\
-    \    struct Step { U first,second,a,b; };\n    unsigned n_=0;\n    U all_=0,remaining_=0,linear_;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/BinaryQuadraticSpectrum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/BinaryQuadraticSpectrum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\
+    struct BinaryQuadraticBias {\n    int sign;       // 0, +1, or -1\n    unsigned\
+    \ exponent;\n};\nstruct BinaryQuadraticCount { std::uint64_t value=0;bool two_to_64=false;\
+    \ };\n\n// q(x) = constant + linear*x + sum_{i<j} upper[i][j]*x_i*x_j over F2.\n\
+    class BinaryQuadraticSpectrum {\n    using U=std::uint64_t;\n    struct Step {\
+    \ U first,second,a,b; };\n    unsigned n_=0;\n    U all_=0,remaining_=0,linear_;\n\
     \    bool constant_;\n    std::vector<Step> steps_;\n\npublic:\n    explicit BinaryQuadraticSpectrum(std::span<const\
     \ U> upper,U linear=0,bool constant=false)\n        : linear_(linear),constant_(constant)\
     \ {\n        if(upper.size()>64) throw std::invalid_argument(\"quadratic form\
@@ -97,7 +101,7 @@ data:
   path: daily/linear-algebra/BinaryQuadraticSpectrum.hpp
   requiredBy:
   - tests/daily_quadratic_rank_and_symmetric.cpp
-  timestamp: '2026-12-19 03:56:42+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/BinaryQuadraticSpectrum.hpp

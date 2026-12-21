@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/TreeIndependentSetSensitivity.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct TreeIndependentSet { std::int64_t\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeIndependentSetSensitivity.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeIndependentSetSensitivity.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeIndependentSetSensitivity.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeIndependentSetSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct TreeIndependentSet { std::int64_t\
     \ weight; std::vector<int> vertices; };\n\nclass TreeIndependentSetSensitivity\
     \ {\n    using Val=std::int64_t;\n    std::vector<int> root_,parent_,order_;\n\
     \    std::vector<Val> down0_,down1_,all0_,all1_;\n    Val total_=0;\n    static\
@@ -56,10 +58,12 @@ data:
     \           const int p=parent_[v];\n            if (placed[v]<0) placed[v]=int((p==-1\
     \ || !placed[p]) && down1_[v]>down0_[v]);\n            if (placed[v]) out.vertices.push_back(v);\n\
     \        }\n        return out;\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nstruct TreeIndependentSet\
-    \ { std::int64_t weight; std::vector<int> vertices; };\n\nclass TreeIndependentSetSensitivity\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeIndependentSetSensitivity.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeIndependentSetSensitivity.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\nstruct TreeIndependentSet { std::int64_t\
+    \ weight; std::vector<int> vertices; };\n\nclass TreeIndependentSetSensitivity\
     \ {\n    using Val=std::int64_t;\n    std::vector<int> root_,parent_,order_;\n\
     \    std::vector<Val> down0_,down1_,all0_,all1_;\n    Val total_=0;\n    static\
     \ Val add(Val a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b)\
@@ -105,7 +109,7 @@ data:
   path: daily/tree/TreeIndependentSetSensitivity.hpp
   requiredBy:
   - tests/daily_graph_pareto_and_moments.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeIndependentSetSensitivity.hpp

@@ -6,20 +6,22 @@ data:
     path: tests/inversion_table.cpp
     title: tests/inversion_table.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
     title: verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/data-structure/InversionTable.hpp\"\n#include <algorithm>\n\
-    #include <climits>\n#include <cstddef>\n#include <functional>\n#include <numeric>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::fast {\n// Static, arbitrary\
-    \ query order. For i<j with key[j]<key[i], add\n// left[i]*right[j] in this order.\
-    \ Multiplication need not commute.\ntemplate<class F>\nclass InversionTable {\n\
-    \    int n_, width_;\n    std::vector<int> rank_, ordered_;\n    std::vector<F>\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/data-structure/InversionTable.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/InversionTable.hpp
+  bundledCode: "#line 2 \"fast/data-structure/InversionTable.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/InversionTable.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <functional>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Static, arbitrary query order. For i<j with key[j]<key[i], add\n// left[i]*right[j]\
+    \ in this order. Multiplication need not commute.\ntemplate<class F>\nclass InversionTable\
+    \ {\n    int n_, width_;\n    std::vector<int> rank_, ordered_;\n    std::vector<F>\
     \ left_, right_;\n    std::vector<std::vector<F>> table_;\n\n    int end(int base)\
     \ const { return base+std::min(width_,n_-base); }\n    // Each interval lies within\
     \ one sorted block.\n    F fringe(int l, int r, int a, int b) const {\n      \
@@ -83,20 +85,21 @@ data:
     \ b>c || c>d || d>n_)\n            throw std::out_of_range(\"ordered disjoint\
     \ inversion intervals\");\n        return query(a,d)-query(a,c)-query(b,d)+query(b,c);\n\
     \    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstddef>\n\
-    #include <functional>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// Static, arbitrary query order. For i<j with key[j]<key[i],\
-    \ add\n// left[i]*right[j] in this order. Multiplication need not commute.\ntemplate<class\
-    \ F>\nclass InversionTable {\n    int n_, width_;\n    std::vector<int> rank_,\
-    \ ordered_;\n    std::vector<F> left_, right_;\n    std::vector<std::vector<F>>\
-    \ table_;\n\n    int end(int base) const { return base+std::min(width_,n_-base);\
-    \ }\n    // Each interval lies within one sorted block.\n    F fringe(int l, int\
-    \ r, int a, int b) const {\n        F sum(0), result(0);\n        if (l==r ||\
-    \ a==b) return result;\n        int first=l/width_*width_, last=end(first);\n\
-    \        int p=a/width_*width_, stop=end(p);\n        for (int i=first;i<last;++i)\
-    \ {\n            int x=ordered_[i];\n            if (x<l || x>=r) continue;\n\
-    \            while (p<stop && rank_[ordered_[p]]<rank_[x]) {\n               \
-    \ int y=ordered_[p++];\n                if (a<=y && y<b) sum=sum+right_[y];\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/InversionTable.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/data-structure/InversionTable.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <functional>\n\
+    #include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Static, arbitrary query order. For i<j with key[j]<key[i], add\n// left[i]*right[j]\
+    \ in this order. Multiplication need not commute.\ntemplate<class F>\nclass InversionTable\
+    \ {\n    int n_, width_;\n    std::vector<int> rank_, ordered_;\n    std::vector<F>\
+    \ left_, right_;\n    std::vector<std::vector<F>> table_;\n\n    int end(int base)\
+    \ const { return base+std::min(width_,n_-base); }\n    // Each interval lies within\
+    \ one sorted block.\n    F fringe(int l, int r, int a, int b) const {\n      \
+    \  F sum(0), result(0);\n        if (l==r || a==b) return result;\n        int\
+    \ first=l/width_*width_, last=end(first);\n        int p=a/width_*width_, stop=end(p);\n\
+    \        for (int i=first;i<last;++i) {\n            int x=ordered_[i];\n    \
+    \        if (x<l || x>=r) continue;\n            while (p<stop && rank_[ordered_[p]]<rank_[x])\
+    \ {\n                int y=ordered_[p++];\n                if (a<=y && y<b) sum=sum+right_[y];\n\
     \            }\n            result=result+left_[x]*sum;\n        }\n        return\
     \ result;\n    }\n\npublic:\n    template<class Key, class Compare = std::less<>>\n\
     \    InversionTable(const std::vector<Key>& key,const std::vector<F>& left,\n\
@@ -157,8 +160,8 @@ data:
   path: fast/data-structure/InversionTable.hpp
   requiredBy:
   - tests/inversion_table.cpp
-  timestamp: '2026-12-16 04:15:19+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-query.test.cpp
 documentation_of: fast/data-structure/InversionTable.hpp

@@ -12,11 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/WeightedReservoir.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <cstddef>\n#include <cstdint>\n#include <random>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Mergeable\
-    \ exponential-race sample without replacement. IDs must be globally unique.\n\
-    class WeightedReservoir {\n    using R=long double;\n    using Id=std::uint64_t;\n\
+  bundledCode: "#line 2 \"daily/math/WeightedReservoir.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/WeightedReservoir.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <random>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Mergeable exponential-race sample without replacement. IDs must be globally\
+    \ unique.\nclass WeightedReservoir {\n    using R=long double;\n    using Id=std::uint64_t;\n\
     \    struct Entry {\n        R key;\n        Id id;\n        bool operator<(const\
     \ Entry& other) const noexcept {\n            return key<other.key||(key==other.key&&id<other.id);\n\
     \        }\n    };\n\n    std::size_t capacity_;\n    std::vector<Entry> heap_;\n\
@@ -114,7 +114,7 @@ data:
   isVerificationFile: false
   path: tests/daily_weighted_reservoir.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_weighted_reservoir.cpp

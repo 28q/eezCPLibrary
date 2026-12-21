@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/optimization/RectangularAssignment.hpp
     title: "\u9577\u65B9\u5F62\u306E\u6700\u5C0F\u8CBB\u7528\u5272\u5F53"
   _extendedRequiredBy:
@@ -13,10 +13,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/RectangularAssignment.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/KBestAssignments.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KBestAssignments.hpp
+  bundledCode: "#line 2 \"daily/optimization/KBestAssignments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/KBestAssignments.hpp.html\n\
+    #line 2 \"daily/optimization/RectangularAssignment.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/RectangularAssignment.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct RectangularAssignmentResult\
     \ {\n    std::int64_t cost = 0;\n    std::vector<std::size_t> column;\n    std::vector<std::int64_t>\
     \ row_dual, column_dual;\n};\n\n// Complete N\xD7M cost matrix (N<=M): choose\
     \ distinct columns, one per row.\ninline RectangularAssignmentResult rectangular_assignment(\n\
@@ -45,9 +48,9 @@ data:
     \    for (std::size_t j=1;j<=m;++j) if (owner[j]) {\n        const auto i=owner[j]-1;\n\
     \        result.column[i]=j-1;\n        result.cost+=cost[i][j-1];\n    }\n  \
     \  result.row_dual.assign(u.begin()+1,u.end());\n    result.column_dual.assign(v.begin()+1,v.end());\n\
-    \    return result;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/optimization/KBestAssignments.hpp\"\
-    \n#include <optional>\n#include <queue>\n#line 10 \"daily/optimization/KBestAssignments.hpp\"\
-    \n#include <utility>\n#line 12 \"daily/optimization/KBestAssignments.hpp\"\n\n\
+    \    return result;\n}\n\n} // namespace eez::daily\n#line 8 \"daily/optimization/KBestAssignments.hpp\"\
+    \n#include <optional>\n#include <queue>\n#line 11 \"daily/optimization/KBestAssignments.hpp\"\
+    \n#include <utility>\n#line 13 \"daily/optimization/KBestAssignments.hpp\"\n\n\
     namespace eez::daily {\n\nstruct RankedAssignment {\n    std::int64_t cost;\n\
     \    std::vector<std::size_t> column;\n};\n\n// Murty partitioning: the child\
     \ reuses the fixed prefix and excludes one\n// more column on its first free row.\n\
@@ -85,13 +88,15 @@ data:
     \            }\n        }\n        result.push_back(std::move(node.best));\n \
     \       if(result.size()==k)break;\n    }\n    return result;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include \"RectangularAssignment.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct RankedAssignment {\n    std::int64_t cost;\n\
-    \    std::vector<std::size_t> column;\n};\n\n// Murty partitioning: the child\
-    \ reuses the fixed prefix and excludes one\n// more column on its first free row.\n\
-    inline std::vector<RankedAssignment> k_best_assignments(\n    const std::vector<std::vector<std::optional<std::int64_t>>>&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/KBestAssignments.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/KBestAssignments.hpp.html\n\
+    #include \"RectangularAssignment.hpp\"\n#include <algorithm>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct RankedAssignment {\n    std::int64_t cost;\n    std::vector<std::size_t>\
+    \ column;\n};\n\n// Murty partitioning: the child reuses the fixed prefix and\
+    \ excludes one\n// more column on its first free row.\ninline std::vector<RankedAssignment>\
+    \ k_best_assignments(\n    const std::vector<std::vector<std::optional<std::int64_t>>>&\
     \ cost,std::size_t k) {\n    using I=std::int64_t;\n    const auto n=cost.size(),\
     \ m=n?cost.front().size():0;\n    constexpr I max=std::numeric_limits<I>::max();\n\
     \    if(n>std::size_t(max/8-1))throw std::length_error(\"ranked assignment row\
@@ -131,7 +136,7 @@ data:
   path: daily/optimization/KBestAssignments.hpp
   requiredBy:
   - tests/daily_cluster_and_ranked_assignment.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/KBestAssignments.hpp

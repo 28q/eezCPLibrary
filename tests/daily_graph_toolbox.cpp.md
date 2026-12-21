@@ -4,11 +4,11 @@ data:
   - icon: ':warning:'
     path: daily/graph/BellmanFord.hpp
     title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/BipartiteMatching.hpp
     title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\
       \u9802\u70B9\u88AB\u8986"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/ComplementGraph.hpp
     title: "\u88DC\u30B0\u30E9\u30D5\u306E BFS\u30FB\u9023\u7D50\u6210\u5206"
   - icon: ':warning:'
@@ -31,7 +31,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <span>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct BellmanFordEdge\
     \ { int from, to; long long cost; };\n\nstruct BellmanFordResult {\n    enum class\
@@ -72,16 +72,17 @@ data:
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
     \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 2 \"daily/graph/BipartiteMatching.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 9 \"daily/graph/BipartiteMatching.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/graph/BipartiteMatching.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nstruct BipartiteMatching {\n    // Edge ID at each vertex, or\
-    \ -1 if it is unmatched.\n    std::vector<int> left_edge, right_edge;\n    std::vector<int>\
-    \ edge_ids, left_cover, right_cover;\n};\n\ninline BipartiteMatching bipartite_matching(\n\
-    \    int nl,int nr,std::span<const std::pair<int,int>> edges) {\n    constexpr\
-    \ int inf=std::numeric_limits<int>::max();\n    if(nl<0 || nr<0) throw std::invalid_argument(\"\
-    negative bipartite size\");\n    if (nl==inf || edges.size()>std::size_t(inf))\n\
-    \        throw std::length_error(\"bipartite graph too large\");\n    std::vector<std::vector<int>>\
-    \ adj(nl);\n    for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/BipartiteMatching.hpp.html\n\
+    \n#line 9 \"daily/graph/BipartiteMatching.hpp\"\n#include <utility>\n#line 11\
+    \ \"daily/graph/BipartiteMatching.hpp\"\n\nnamespace eez::daily {\n\nstruct BipartiteMatching\
+    \ {\n    // Edge ID at each vertex, or -1 if it is unmatched.\n    std::vector<int>\
+    \ left_edge, right_edge;\n    std::vector<int> edge_ids, left_cover, right_cover;\n\
+    };\n\ninline BipartiteMatching bipartite_matching(\n    int nl,int nr,std::span<const\
+    \ std::pair<int,int>> edges) {\n    constexpr int inf=std::numeric_limits<int>::max();\n\
+    \    if(nl<0 || nr<0) throw std::invalid_argument(\"negative bipartite size\"\
+    );\n    if (nl==inf || edges.size()>std::size_t(inf))\n        throw std::length_error(\"\
+    bipartite graph too large\");\n    std::vector<std::vector<int>> adj(nl);\n  \
+    \  for(int id=0;id<int(edges.size());++id) {\n        auto [u,v]=edges[id];\n\
     \        if(u<0 || u>=nl || v<0 || v>=nr)\n            throw std::out_of_range(\"\
     invalid bipartite endpoint\");\n        adj[u].push_back(id);\n    }\n\n    std::vector<int>\
     \ left(nl,-1),right(nr,-1),dist(nl),queue,stack,path;\n    std::vector<std::size_t>\
@@ -122,10 +123,10 @@ data:
     \        if (!reach_l[u]) result.left_cover.push_back(u);\n    }\n    for (int\
     \ v=0;v<nr;++v) if (reach_r[v]) result.right_cover.push_back(v);\n    return result;\n\
     }\n\n} // namespace eez::daily\n#line 2 \"daily/graph/ComplementGraph.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/graph/ComplementGraph.hpp\"\
-    \n#include <numeric>\n#line 9 \"daily/graph/ComplementGraph.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// The input describes the original graph, not its potentially\
-    \ dense complement.\nclass ComplementGraph {\n    std::vector<std::vector<int>>\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ComplementGraph.hpp.html\n#line\
+    \ 4 \"daily/graph/ComplementGraph.hpp\"\n#include <numeric>\n#line 9 \"daily/graph/ComplementGraph.hpp\"\
+    \n\nnamespace eez::daily {\n\n// The input describes the original graph, not its\
+    \ potentially dense complement.\nclass ComplementGraph {\n    std::vector<std::vector<int>>\
     \ adj_;\n    void check(int v) const {\n        if (v < 0 || std::size_t(v) >=\
     \ adj_.size()) throw std::out_of_range(\"complement graph vertex\");\n    }\n\n\
     \    std::vector<int> remaining() const {\n        std::vector<int> rest(adj_.size());\n\
@@ -157,7 +158,7 @@ data:
     \        b.distance[s] = 0;\n        scan(queue, rest, stamp, [&](int u, int v)\
     \ {\n            b.distance[v] = b.distance[u] + 1;\n            b.parent[v] =\
     \ u;\n        });\n        return b;\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/graph/FloydWarshall.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/graph/FloydWarshall.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/FloydWarshall.hpp.html\n\
     #line 5 \"daily/graph/FloydWarshall.hpp\"\n#include <optional>\n#line 9 \"daily/graph/FloydWarshall.hpp\"\
     \n\nnamespace eez::daily {\n\nclass FloydWarshall {\npublic:\n    struct Edge\
     \ { int from, to; long long cost; };\n    enum class State { unreachable, finite,\
@@ -202,38 +203,39 @@ data:
     \       if (state(u,v)!=State::finite) return {};\n        std::vector<int> p{u};\n\
     \        while (u!=v) { u=next_[u][v]; p.push_back(u); }\n        return p;\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/graph/GlobalMinCut.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 10 \"daily/graph/GlobalMinCut.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct GlobalCutEdge { int a,b; long long weight;\
-    \ };\nstruct GlobalMinCut { long long weight; std::vector<bool> side; };\n\n//\
-    \ Stoer-Wagner. Each phase contracts the last two vertices of a maximum\n// adjacency\
-    \ search and checks the cut isolating the last one.\ninline GlobalMinCut global_min_cut(int\
-    \ n,std::span<const GlobalCutEdge> edges) {\n    if (n<0) throw std::invalid_argument(\"\
-    negative graph size\");\n    std::vector<std::vector<long long>> w(n,std::vector<long\
-    \ long>(n));\n    long long total=0;\n    for (auto [u,v,x]:edges) {\n       \
-    \ if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"min-cut vertex\");\n\
-    \        if (x<0) throw std::invalid_argument(\"negative cut weight\");\n    \
-    \    if (u==v) continue;\n        if (x>std::numeric_limits<long long>::max()-total)\n\
-    \            throw std::overflow_error(\"total cut edge weight overflow\");\n\
-    \        total+=x;\n        w[u][v]+=x; w[v][u]+=x;\n    }\n    if (n<2) return\
-    \ {0,std::vector<bool>(n,false)};\n    std::vector<int> active(n);\n    std::iota(active.begin(),active.end(),0);\n\
-    \    std::vector<std::vector<int>> members(n);\n    for (int u=0;u<n;++u) members[u].push_back(u);\n\
-    \    GlobalMinCut best{total,std::vector<bool>(n,false)};\n    best.side[0]=true;\n\
-    \    while (active.size()>1) {\n        std::vector<long long> weight(n);\n  \
-    \      std::vector<bool> used(n);\n        int prev=-1;\n        for (std::size_t\
-    \ i=0;i<active.size();++i) {\n            int v=-1;\n            std::size_t pos=0;\n\
-    \            for (std::size_t j=0;j<active.size();++j) {\n                int\
-    \ u=active[j];\n                if (!used[u] && (v<0 || weight[u]>weight[v]))\
-    \ { v=u; pos=j; }\n            }\n            if (i+1==active.size()) {\n    \
-    \            if (weight[v]<best.weight) {\n                    best={weight[v],std::vector<bool>(n,false)};\n\
-    \                    for (int u:members[v]) best.side[u]=true;\n             \
-    \   }\n                for (int u:active) if (u!=prev && u!=v) {\n           \
-    \         w[prev][u]+=w[v][u];\n                    w[u][prev]=w[prev][u];\n \
-    \               }\n                members[prev].insert(members[prev].end(),members[v].begin(),members[v].end());\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/GlobalMinCut.hpp.html\n#line\
+    \ 10 \"daily/graph/GlobalMinCut.hpp\"\n\nnamespace eez::daily {\n\nstruct GlobalCutEdge\
+    \ { int a,b; long long weight; };\nstruct GlobalMinCut { long long weight; std::vector<bool>\
+    \ side; };\n\n// Stoer-Wagner. Each phase contracts the last two vertices of a\
+    \ maximum\n// adjacency search and checks the cut isolating the last one.\ninline\
+    \ GlobalMinCut global_min_cut(int n,std::span<const GlobalCutEdge> edges) {\n\
+    \    if (n<0) throw std::invalid_argument(\"negative graph size\");\n    std::vector<std::vector<long\
+    \ long>> w(n,std::vector<long long>(n));\n    long long total=0;\n    for (auto\
+    \ [u,v,x]:edges) {\n        if (u<0 || u>=n || v<0 || v>=n) throw std::out_of_range(\"\
+    min-cut vertex\");\n        if (x<0) throw std::invalid_argument(\"negative cut\
+    \ weight\");\n        if (u==v) continue;\n        if (x>std::numeric_limits<long\
+    \ long>::max()-total)\n            throw std::overflow_error(\"total cut edge\
+    \ weight overflow\");\n        total+=x;\n        w[u][v]+=x; w[v][u]+=x;\n  \
+    \  }\n    if (n<2) return {0,std::vector<bool>(n,false)};\n    std::vector<int>\
+    \ active(n);\n    std::iota(active.begin(),active.end(),0);\n    std::vector<std::vector<int>>\
+    \ members(n);\n    for (int u=0;u<n;++u) members[u].push_back(u);\n    GlobalMinCut\
+    \ best{total,std::vector<bool>(n,false)};\n    best.side[0]=true;\n    while (active.size()>1)\
+    \ {\n        std::vector<long long> weight(n);\n        std::vector<bool> used(n);\n\
+    \        int prev=-1;\n        for (std::size_t i=0;i<active.size();++i) {\n \
+    \           int v=-1;\n            std::size_t pos=0;\n            for (std::size_t\
+    \ j=0;j<active.size();++j) {\n                int u=active[j];\n             \
+    \   if (!used[u] && (v<0 || weight[u]>weight[v])) { v=u; pos=j; }\n          \
+    \  }\n            if (i+1==active.size()) {\n                if (weight[v]<best.weight)\
+    \ {\n                    best={weight[v],std::vector<bool>(n,false)};\n      \
+    \              for (int u:members[v]) best.side[u]=true;\n                }\n\
+    \                for (int u:active) if (u!=prev && u!=v) {\n                 \
+    \   w[prev][u]+=w[v][u];\n                    w[u][prev]=w[prev][u];\n       \
+    \         }\n                members[prev].insert(members[prev].end(),members[v].begin(),members[v].end());\n\
     \                std::vector<int>().swap(members[v]);\n                active[pos]=active.back();\
     \ active.pop_back();\n                break;\n            }\n            used[v]=true;\
     \ prev=v;\n            for (int u:active) if (!used[u]) weight[u]+=w[v][u];\n\
     \        }\n    }\n    return best;\n}\n\n} // namespace eez::daily\n#line 2 \"\
-    daily/graph/MinCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/graph/MinCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinCostFlow.hpp.html\n\
     #line 5 \"daily/graph/MinCostFlow.hpp\"\n#include <functional>\n#line 8 \"daily/graph/MinCostFlow.hpp\"\
     \n#include <queue>\n#line 12 \"daily/graph/MinCostFlow.hpp\"\n\nnamespace eez::daily\
     \ {\n\nclass MinCostFlow {\n    using Int = long long;\n    using Id = std::size_t;\n\
@@ -296,17 +298,17 @@ data:
     \  if (last && *last==marginal) curve.pop_back();\n            curve.push_back({f,cost});\n\
     \            last=marginal;\n        }\n        return curve;\n    }\n\n    Point\
     \ flow(int s,int t,Int limit) { return slope(s,t,limit).back(); }\n};\n\n} //\
-    \ namespace eez::daily\n#line 2 \"daily/tree/PruferCode.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 11 \"daily/tree/PruferCode.hpp\"\n\
-    \nnamespace eez::daily {\n\n// Vertices are 0 .. n-1. Trees with fewer than two\
-    \ vertices have no code here.\ninline std::vector<int> encode_prufer(int n,std::span<const\
-    \ std::pair<int,int>> edges) {\n    if (n<2 || edges.size()!=std::size_t(n-1))\
-    \ throw std::invalid_argument(\"invalid Prufer tree size\");\n    std::vector<std::vector<int>>\
-    \ adj(n);\n    std::vector<int> degree(n);\n    for (auto [u,v]:edges) {\n   \
-    \     if (u<0 || u>=n || v<0 || v>=n || u==v) throw std::invalid_argument(\"invalid\
-    \ Prufer tree edge\");\n        adj[u].push_back(v); adj[v].push_back(u);\n  \
-    \      ++degree[u]; ++degree[v];\n    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>>\
-    \ leaves;\n    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<int>\
+    \ namespace eez::daily\n#line 2 \"daily/tree/PruferCode.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/PruferCode.hpp.html\n\
+    #line 11 \"daily/tree/PruferCode.hpp\"\n\nnamespace eez::daily {\n\n// Vertices\
+    \ are 0 .. n-1. Trees with fewer than two vertices have no code here.\ninline\
+    \ std::vector<int> encode_prufer(int n,std::span<const std::pair<int,int>> edges)\
+    \ {\n    if (n<2 || edges.size()!=std::size_t(n-1)) throw std::invalid_argument(\"\
+    invalid Prufer tree size\");\n    std::vector<std::vector<int>> adj(n);\n    std::vector<int>\
+    \ degree(n);\n    for (auto [u,v]:edges) {\n        if (u<0 || u>=n || v<0 ||\
+    \ v>=n || u==v) throw std::invalid_argument(\"invalid Prufer tree edge\");\n \
+    \       adj[u].push_back(v); adj[v].push_back(u);\n        ++degree[u]; ++degree[v];\n\
+    \    }\n    std::priority_queue<int,std::vector<int>,std::greater<int>> leaves;\n\
+    \    for (int u=0;u<n;++u) if (degree[u]==1) leaves.push(u);\n    std::vector<int>\
     \ code;\n    code.reserve(n-2);\n    for (int i=0;i<n-2;++i) {\n        if (leaves.empty())\
     \ throw std::invalid_argument(\"Prufer input is not a tree\");\n        int u=leaves.top();\
     \ leaves.pop();\n        degree[u]=0;\n        for (int v:adj[u]) if (degree[v]>0)\
@@ -608,7 +610,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_toolbox.cpp
   requiredBy: []
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_toolbox.cpp

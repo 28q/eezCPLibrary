@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/GreedyEgyptianFraction.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct GreedyEgyptianFraction {\n\
-    \    enum class Status { complete, term_limit, denominator_overflow };\n    std::uint64_t\
-    \ integer_part;\n    std::vector<std::uint64_t> denominators;\n    std::uint64_t\
-    \ remainder_numerator, remainder_denominator;\n    Status status;\n};\n\n// At\
-    \ each step, take the largest unit fraction not exceeding the remainder.\ninline\
-    \ GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t numerator,\n \
-    \   std::uint64_t denominator,std::size_t max_terms=64) {\n    if (!denominator)\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/GreedyEgyptianFraction.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/GreedyEgyptianFraction.hpp
+  bundledCode: "#line 2 \"daily/math/GreedyEgyptianFraction.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/GreedyEgyptianFraction.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GreedyEgyptianFraction\
+    \ {\n    enum class Status { complete, term_limit, denominator_overflow };\n \
+    \   std::uint64_t integer_part;\n    std::vector<std::uint64_t> denominators;\n\
+    \    std::uint64_t remainder_numerator, remainder_denominator;\n    Status status;\n\
+    };\n\n// At each step, take the largest unit fraction not exceeding the remainder.\n\
+    inline GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t numerator,\n\
+    \    std::uint64_t denominator,std::size_t max_terms=64) {\n    if (!denominator)\
     \ throw std::invalid_argument(\"zero rational denominator\");\n    using Status=GreedyEgyptianFraction::Status;\n\
     \    GreedyEgyptianFraction out{numerator/denominator,{},0,1,Status::complete};\n\
     \    numerator%=denominator;\n    const auto common=std::gcd(numerator,denominator);\n\
@@ -37,19 +39,20 @@ data:
     \ out.status=Status::term_limit;\n    out.remainder_numerator=numerator;\n   \
     \ out.remainder_denominator=denominator;\n    return out;\n}\n\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct GreedyEgyptianFraction {\n    enum class Status { complete, term_limit,\
-    \ denominator_overflow };\n    std::uint64_t integer_part;\n    std::vector<std::uint64_t>\
-    \ denominators;\n    std::uint64_t remainder_numerator, remainder_denominator;\n\
-    \    Status status;\n};\n\n// At each step, take the largest unit fraction not\
-    \ exceeding the remainder.\ninline GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t\
-    \ numerator,\n    std::uint64_t denominator,std::size_t max_terms=64) {\n    if\
-    \ (!denominator) throw std::invalid_argument(\"zero rational denominator\");\n\
-    \    using Status=GreedyEgyptianFraction::Status;\n    GreedyEgyptianFraction\
-    \ out{numerator/denominator,{},0,1,Status::complete};\n    numerator%=denominator;\n\
-    \    const auto common=std::gcd(numerator,denominator);\n    numerator/=common;\n\
-    \    denominator/=common;\n    while (numerator&&out.denominators.size()<max_terms)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GreedyEgyptianFraction.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/GreedyEgyptianFraction.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct GreedyEgyptianFraction\
+    \ {\n    enum class Status { complete, term_limit, denominator_overflow };\n \
+    \   std::uint64_t integer_part;\n    std::vector<std::uint64_t> denominators;\n\
+    \    std::uint64_t remainder_numerator, remainder_denominator;\n    Status status;\n\
+    };\n\n// At each step, take the largest unit fraction not exceeding the remainder.\n\
+    inline GreedyEgyptianFraction greedy_egyptian_fraction(std::uint64_t numerator,\n\
+    \    std::uint64_t denominator,std::size_t max_terms=64) {\n    if (!denominator)\
+    \ throw std::invalid_argument(\"zero rational denominator\");\n    using Status=GreedyEgyptianFraction::Status;\n\
+    \    GreedyEgyptianFraction out{numerator/denominator,{},0,1,Status::complete};\n\
+    \    numerator%=denominator;\n    const auto common=std::gcd(numerator,denominator);\n\
+    \    numerator/=common;\n    denominator/=common;\n    while (numerator&&out.denominators.size()<max_terms)\
     \ {\n        const auto tail=denominator%numerator;\n        const auto term=denominator/numerator+(tail!=0);\n\
     \        if (!tail) {\n            out.denominators.push_back(term);\n       \
     \     return out;\n        }\n        auto next=numerator-tail;\n        // Cancel\
@@ -68,7 +71,7 @@ data:
   path: daily/math/GreedyEgyptianFraction.hpp
   requiredBy:
   - tests/daily_greedy_egyptian_fraction.cpp
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/GreedyEgyptianFraction.hpp

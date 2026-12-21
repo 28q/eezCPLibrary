@@ -6,16 +6,18 @@ data:
     path: tests/daily_advanced_range_maps.cpp
     title: tests/daily_advanced_range_maps.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp
     title: verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/PersistentDistinctRange.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentDistinctRange.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentDistinctRange.hpp
+  bundledCode: "#line 2 \"daily/data-structure/PersistentDistinctRange.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentDistinctRange.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
     #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nclass PersistentDistinctRange {\n    using S=std::size_t;\n\
     \    using I=std::uint32_t;\n    struct Node { I left=0,right=0,total=0; };\n\
@@ -42,14 +44,16 @@ data:
     \ size() const { return n_; }\n    S count(S l,S r) const {\n        if(l>r||r>n_)throw\
     \ std::out_of_range(\"PersistentDistinctRange range\");\n        return l==r ?\
     \ 0 : suffix(roots_[r],0,n_,l);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <functional>\n#include <limits>\n#include <numeric>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nclass PersistentDistinctRange {\n\
-    \    using S=std::size_t;\n    using I=std::uint32_t;\n    struct Node { I left=0,right=0,total=0;\
-    \ };\n    std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n \
-    \   S n_;\n\n    I write(I p,S l,S r,S i,bool add) {\n        Node a=nodes_[p];\n\
-    \        if(r-l==1)a.total=add;\n        else {\n            S m=l+(r-l)/2;\n\
-    \            if(i<m)a.left=write(a.left,l,m,i,add);\n            else a.right=write(a.right,m,r,i,add);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/PersistentDistinctRange.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentDistinctRange.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
+    #include <limits>\n#include <numeric>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentDistinctRange {\n    using S=std::size_t;\n\
+    \    using I=std::uint32_t;\n    struct Node { I left=0,right=0,total=0; };\n\
+    \    std::vector<Node> nodes_{Node{}};\n    std::vector<I> roots_{0};\n    S n_;\n\
+    \n    I write(I p,S l,S r,S i,bool add) {\n        Node a=nodes_[p];\n       \
+    \ if(r-l==1)a.total=add;\n        else {\n            S m=l+(r-l)/2;\n       \
+    \     if(i<m)a.left=write(a.left,l,m,i,add);\n            else a.right=write(a.right,m,r,i,add);\n\
     \            a.total=nodes_[a.left].total+nodes_[a.right].total;\n        }\n\
     \        if(!a.total)return 0;\n        if(nodes_.size()>std::numeric_limits<I>::max())throw\
     \ std::length_error(\"PersistentDistinctRange node index\");\n        nodes_.push_back(a);return\
@@ -74,8 +78,8 @@ data:
   path: daily/data-structure/PersistentDistinctRange.hpp
   requiredBy:
   - tests/daily_advanced_range_maps.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-online-persistent-distinct.test.cpp
 documentation_of: daily/data-structure/PersistentDistinctRange.hpp

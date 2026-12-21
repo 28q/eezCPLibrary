@@ -12,13 +12,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/DynamicWeightedTreeDiameter.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct DynamicDiameterEdge { int u,v; long long weight; };\nstruct DynamicDiameterResult\
-    \ { long long length; int u,v; };\n\nclass DynamicWeightedTreeDiameter {\n   \
-    \ using I = long long;\n    using Id = std::size_t;\n    static constexpr I limit\
-    \ = std::numeric_limits<I>::max()/4;\n    struct Peak { I value; int endpoint;\
+  bundledCode: "#line 2 \"daily/tree/DynamicWeightedTreeDiameter.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/DynamicWeightedTreeDiameter.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct DynamicDiameterEdge { int u,v; long long weight;\
+    \ };\nstruct DynamicDiameterResult { long long length; int u,v; };\n\nclass DynamicWeightedTreeDiameter\
+    \ {\n    using I = long long;\n    using Id = std::size_t;\n    static constexpr\
+    \ I limit = std::numeric_limits<I>::max()/4;\n    struct Peak { I value; int endpoint;\
     \ };\n    struct Node {\n        Peak high{}, left{}, right{};\n        I low\
     \ = 0, lazy = 0;\n        DynamicDiameterResult path{};\n    };\n    struct Euler\
     \ { int v; I depth; };\n    std::vector<Node> data;\n    std::vector<std::pair<Id,Id>>\
@@ -147,7 +147,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dynamic_weighted_tree_diameter.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dynamic_weighted_tree_diameter.cpp

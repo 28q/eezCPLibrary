@@ -16,8 +16,9 @@ data:
   attributes:
     links: []
   bundledCode: "#line 2 \"daily/data-structure/StaticRangeDistinctValueIndex.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/StaticBitVector.hpp\"\
-    \n#include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeDistinctValueIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/StaticBitVector.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticBitVector.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n\
     #include <cstdint>\n#include <vector>\n\nnamespace eez::daily {\n\nclass StaticBitVector\
     \ {\n    std::size_t n_;\n    std::vector<std::uint64_t> words_;\n    std::vector<std::size_t>\
     \ prefix_;\n\n    static std::uint64_t mask(std::size_t n) {\n        return n\
@@ -214,7 +215,7 @@ data:
   isVerificationFile: false
   path: tests/daily_static_range_distinct_value_index.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_static_range_distinct_value_index.cpp

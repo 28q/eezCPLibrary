@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DistinctPalindromicSubsequences.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <map>\n#include <ranges>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass DistinctPalindromicSubsequences {\n    using Z=std::size_t;\n\
+  bundledCode: "#line 2 \"daily/string/DistinctPalindromicSubsequences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DistinctPalindromicSubsequences.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <map>\n#include <ranges>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass DistinctPalindromicSubsequences {\n    using Z=std::size_t;\n\
     \    using U=std::uint64_t;\n    Z n_;\n    U mod_;\n    std::vector<Z> offset_;\n\
     \    std::vector<U> dp_;\n    U get(Z l,Z r) const { return l==r?0:dp_[offset_[l]+r-l-1];\
     \ }\n    U add(U a,U b) const { return a>=mod_-b?a-(mod_-b):a+b; }\n    U sub(U\
@@ -96,7 +96,7 @@ data:
   isVerificationFile: false
   path: tests/daily_distinct_palindromic_subsequences.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_distinct_palindromic_subsequences.cpp

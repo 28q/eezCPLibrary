@@ -12,14 +12,14 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/ComplexPolynomialRoots.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <complex>\n#include <cstddef>\n#include <limits>\n\
-    #include <numbers>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nenum class ComplexRootsStatus { converged,iteration_limit,breakdown\
-    \ };\nstruct ComplexRootsOptions {\n    std::size_t max_iterations=240;\n    long\
-    \ double tolerance=1e-12L;\n};\nstruct ComplexPolynomialRoots {\n    std::vector<std::complex<long\
-    \ double>> roots;\n    long double max_scaled_relative_residual=0;\n    std::size_t\
-    \ iterations=0;\n    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n\
+  bundledCode: "#line 2 \"daily/math/ComplexPolynomialRoots.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ComplexPolynomialRoots.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <complex>\n#include <cstddef>\n\
+    #include <limits>\n#include <numbers>\n#include <span>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nenum class ComplexRootsStatus {\
+    \ converged,iteration_limit,breakdown };\nstruct ComplexRootsOptions {\n    std::size_t\
+    \ max_iterations=240;\n    long double tolerance=1e-12L;\n};\nstruct ComplexPolynomialRoots\
+    \ {\n    std::vector<std::complex<long double>> roots;\n    long double max_scaled_relative_residual=0;\n\
+    \    std::size_t iterations=0;\n    ComplexRootsStatus status=ComplexRootsStatus::breakdown;\n\
     };\n\n// Aberth-Ehrlich approximation of all roots, with one global power-of-two\
     \ scaling.\ninline ComplexPolynomialRoots complex_polynomial_roots(\n        std::span<const\
     \ std::complex<long double>> coefficients,ComplexRootsOptions options={}) {\n\
@@ -172,7 +172,7 @@ data:
   isVerificationFile: false
   path: tests/daily_complex_polynomial_roots.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_complex_polynomial_roots.cpp

@@ -10,33 +10,38 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/algorithm/CombinationGrayWalk.hpp\"\n#include <bit>\n\
-    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\nstruct CombinationGrayStep\
-    \ {\n    std::uint64_t mask;\n    unsigned removed,added; // Both equal n on the\
-    \ first combination.\n};\n\n// Consecutive k-subsets differ by exactly one removal\
-    \ and one insertion.\n// Return false from visit to stop early.\ntemplate<class\
-    \ Visit>\nbool combination_gray_walk(unsigned n,unsigned k,Visit visit) {\n  \
-    \  if(n>64||k>n)throw std::invalid_argument(\"combination Gray walk dimensions\"\
-    );\n    using U=std::uint64_t;\n    U previous=0;\n    bool first=true;\n    const\
-    \ auto dfs=[&](auto&& self,unsigned left,unsigned need,U prefix,bool reverse)->bool\
-    \ {\n        if(!need||need==left){\n            const U low=left==64?~U{0}:(U{1}<<left)-1;\n\
-    \            const U mask=need?prefix|low:prefix;\n            const bool keep=first\
-    \ ? visit(CombinationGrayStep{mask,n,n}) :\n                visit(CombinationGrayStep{mask,unsigned(std::countr_zero(previous&~mask)),\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationGrayWalk.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CombinationGrayWalk.hpp
+  bundledCode: "#line 2 \"daily/algorithm/CombinationGrayWalk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationGrayWalk.hpp.html\n\
+    #include <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\nstruct CombinationGrayStep {\n    std::uint64_t mask;\n    unsigned removed,added;\
+    \ // Both equal n on the first combination.\n};\n\n// Consecutive k-subsets differ\
+    \ by exactly one removal and one insertion.\n// Return false from visit to stop\
+    \ early.\ntemplate<class Visit>\nbool combination_gray_walk(unsigned n,unsigned\
+    \ k,Visit visit) {\n    if(n>64||k>n)throw std::invalid_argument(\"combination\
+    \ Gray walk dimensions\");\n    using U=std::uint64_t;\n    U previous=0;\n  \
+    \  bool first=true;\n    const auto dfs=[&](auto&& self,unsigned left,unsigned\
+    \ need,U prefix,bool reverse)->bool {\n        if(!need||need==left){\n      \
+    \      const U low=left==64?~U{0}:(U{1}<<left)-1;\n            const U mask=need?prefix|low:prefix;\n\
+    \            const bool keep=first ? visit(CombinationGrayStep{mask,n,n}) :\n\
+    \                visit(CombinationGrayStep{mask,unsigned(std::countr_zero(previous&~mask)),\n\
     \                                                unsigned(std::countr_zero(mask&~previous))});\n\
     \            previous=mask;first=false;\n            return keep;\n        }\n\
     \        const U top=U{1}<<(left-1);\n        if(reverse)\n            return\
     \ self(self,left-1,need-1,prefix|top,false)&&self(self,left-1,need,prefix,true);\n\
     \        return self(self,left-1,need,prefix,false)&&self(self,left-1,need-1,prefix|top,true);\n\
     \    };\n    return dfs(dfs,n,k,U{0},false);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <bit>\n#include <cstdint>\n#include <stdexcept>\n\n\
-    namespace eez::daily {\n\nstruct CombinationGrayStep {\n    std::uint64_t mask;\n\
-    \    unsigned removed,added; // Both equal n on the first combination.\n};\n\n\
-    // Consecutive k-subsets differ by exactly one removal and one insertion.\n//\
-    \ Return false from visit to stop early.\ntemplate<class Visit>\nbool combination_gray_walk(unsigned\
-    \ n,unsigned k,Visit visit) {\n    if(n>64||k>n)throw std::invalid_argument(\"\
-    combination Gray walk dimensions\");\n    using U=std::uint64_t;\n    U previous=0;\n\
-    \    bool first=true;\n    const auto dfs=[&](auto&& self,unsigned left,unsigned\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/CombinationGrayWalk.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/CombinationGrayWalk.hpp.html\n\
+    #include <bit>\n#include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily\
+    \ {\n\nstruct CombinationGrayStep {\n    std::uint64_t mask;\n    unsigned removed,added;\
+    \ // Both equal n on the first combination.\n};\n\n// Consecutive k-subsets differ\
+    \ by exactly one removal and one insertion.\n// Return false from visit to stop\
+    \ early.\ntemplate<class Visit>\nbool combination_gray_walk(unsigned n,unsigned\
+    \ k,Visit visit) {\n    if(n>64||k>n)throw std::invalid_argument(\"combination\
+    \ Gray walk dimensions\");\n    using U=std::uint64_t;\n    U previous=0;\n  \
+    \  bool first=true;\n    const auto dfs=[&](auto&& self,unsigned left,unsigned\
     \ need,U prefix,bool reverse)->bool {\n        if(!need||need==left){\n      \
     \      const U low=left==64?~U{0}:(U{1}<<left)-1;\n            const U mask=need?prefix|low:prefix;\n\
     \            const bool keep=first ? visit(CombinationGrayStep{mask,n,n}) :\n\
@@ -52,7 +57,7 @@ data:
   path: daily/algorithm/CombinationGrayWalk.hpp
   requiredBy:
   - tests/daily_integer_and_sparse_tools.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/CombinationGrayWalk.hpp

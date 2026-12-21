@@ -6,30 +6,30 @@ data:
     path: tests/rollback_potential_dsu.cpp
     title: tests/rollback_potential_dsu.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
     title: verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/RollbackPotentialDSU.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\n// Constraints A_u = A_v * x in\
-    \ an arbitrary group, not necessarily abelian.\ntemplate<class T,class Op,class\
-    \ Inv,class Eq=std::equal_to<T>>\nclass RollbackPotentialDSU {\n    struct Change\
-    \ {\n        int winner, loser, parent_winner, parent_loser, bad_count;\n    \
-    \    bool bad_winner;\n    };\n    T id;\n    [[no_unique_address]] Op op;\n \
-    \   [[no_unique_address]] Inv inv;\n    [[no_unique_address]] Eq eq;\n    std::vector<int>\
-    \ parent;\n    std::vector<T> link;\n    std::vector<bool> bad;\n    std::vector<Change>\
-    \ history;\n    int bad_count=0;\n\n    static std::size_t valid_size(int n) {\n\
-    \        if (n<0) throw std::invalid_argument(\"negative DSU size\");\n      \
-    \  return std::size_t(n);\n    }\n    // link[v] = inverse(A_parent[v]) * A_v.\
-    \ Prepend while climbing.\n    std::pair<int,T> locate(int v) const {\n      \
-    \  T p=id;\n        while (parent.at(v)>=0) {\n            p=op(link[v],p);\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackPotentialDSU.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackPotentialDSU.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RollbackPotentialDSU.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackPotentialDSU.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Constraints\
+    \ A_u = A_v * x in an arbitrary group, not necessarily abelian.\ntemplate<class\
+    \ T,class Op,class Inv,class Eq=std::equal_to<T>>\nclass RollbackPotentialDSU\
+    \ {\n    struct Change {\n        int winner, loser, parent_winner, parent_loser,\
+    \ bad_count;\n        bool bad_winner;\n    };\n    T id;\n    [[no_unique_address]]\
+    \ Op op;\n    [[no_unique_address]] Inv inv;\n    [[no_unique_address]] Eq eq;\n\
+    \    std::vector<int> parent;\n    std::vector<T> link;\n    std::vector<bool>\
+    \ bad;\n    std::vector<Change> history;\n    int bad_count=0;\n\n    static std::size_t\
+    \ valid_size(int n) {\n        if (n<0) throw std::invalid_argument(\"negative\
+    \ DSU size\");\n        return std::size_t(n);\n    }\n    // link[v] = inverse(A_parent[v])\
+    \ * A_v. Prepend while climbing.\n    std::pair<int,T> locate(int v) const {\n\
+    \        T p=id;\n        while (parent.at(v)>=0) {\n            p=op(link[v],p);\n\
     \            v=parent[v];\n        }\n        return {v,std::move(p)};\n    }\n\
     \    void remember(int a,int b) {\n        history.push_back({a,b,parent[a],b<0?0:parent[b],bad_count,bad[a]});\n\
     \    }\n\npublic:\n    RollbackPotentialDSU(int n,T identity,Op multiply,Inv inverse,Eq\
@@ -58,8 +58,9 @@ data:
     \    std::optional<T> relation(int u,int v) const {\n        auto [ru,U]=locate(u);\n\
     \        auto [rv,V]=locate(v);\n        if (ru!=rv || bad[ru]) return std::nullopt;\n\
     \        return op(inv(V),U);\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\n\
-    #include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RollbackPotentialDSU.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RollbackPotentialDSU.hpp.html\n\
+    \n#include <cstddef>\n#include <functional>\n#include <optional>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Constraints\
     \ A_u = A_v * x in an arbitrary group, not necessarily abelian.\ntemplate<class\
     \ T,class Op,class Inv,class Eq=std::equal_to<T>>\nclass RollbackPotentialDSU\
@@ -105,8 +106,8 @@ data:
   path: daily/data-structure/RollbackPotentialDSU.hpp
   requiredBy:
   - tests/rollback_potential_dsu.cpp
-  timestamp: '2026-12-15 23:24:02+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-ds/yosupo-unionfind-with-potential-non-commutative-group.test.cpp
 documentation_of: daily/data-structure/RollbackPotentialDSU.hpp
@@ -162,7 +163,7 @@ int main() {
 u 側の根を v 側の根の下につなぐ辺の値は `V * x * inverse(U)` です。
 
 経路圧縮はせず、サイズで併合します。制約追加・相対値取得・連結判定・
-成分の矛盾判定は、有効な頂点に対し $O(1+\log(N+1))$ 回以下の群演算。履歴配列の拡張を含む制約追加の時間は償却上界。
+成分の矛盾判定は、有効な頂点に対し $O(\log(N+2))$ 回以下の群演算。履歴配列の拡張を含む制約追加の時間は償却上界。
 全体の矛盾判定とスナップショットは O(1)、ロールバックは
 戻す変更が $K$ 件なら $O(K+1)$（値の代入を定数時間とする）。真の併合は最大 n−1 回で、
 矛盾の記録は新たに矛盾成分に入る頂点へ割り当てられるため、

@@ -6,21 +6,24 @@ data:
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
     title: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/SignedDecimalInteger.hpp\"\n#include <compare>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
-    #include <string>\n#include <string_view>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Signed decimal I/O and ordinary integer arithmetic.\
-    \ Multiplication is schoolbook.\nclass SignedDecimalInteger {\n    using U=std::uint32_t;\n\
-    \    using W=std::uint64_t;\n    static constexpr U base=1'000'000'000;\n    std::vector<U>\
-    \ limbs_;\n    bool negative_=false;\n    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/SignedDecimalInteger.hpp
+  bundledCode: "#line 2 \"daily/math/SignedDecimalInteger.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Signed decimal I/O and ordinary\
+    \ integer arithmetic. Multiplication is schoolbook.\nclass SignedDecimalInteger\
+    \ {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n    static constexpr\
+    \ U base=1'000'000'000;\n    std::vector<U> limbs_;\n    bool negative_=false;\n\
+    \    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
     \        if(limbs_.empty())negative_=false;\n    }\n    static std::strong_ordering\
     \ compare_abs(const SignedDecimalInteger& a,const SignedDecimalInteger& b) {\n\
     \        if(a.limbs_.size()!=b.limbs_.size())return a.limbs_.size()<=>b.limbs_.size();\n\
@@ -73,10 +76,12 @@ data:
     \        }\n        a.normalize();\n        const auto signed_r=std::int64_t(r);\n\
     \        return {std::move(a),negative_?-signed_r:signed_r};\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n#include <compare>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <stdexcept>\n#include <string>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Signed decimal\
-    \ I/O and ordinary integer arithmetic. Multiplication is schoolbook.\nclass SignedDecimalInteger\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SignedDecimalInteger.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Signed decimal I/O and ordinary\
+    \ integer arithmetic. Multiplication is schoolbook.\nclass SignedDecimalInteger\
     \ {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n    static constexpr\
     \ U base=1'000'000'000;\n    std::vector<U> limbs_;\n    bool negative_=false;\n\
     \    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
@@ -137,8 +142,8 @@ data:
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
   - tests/daily_integer_and_sparse_tools.cpp
-  timestamp: '2026-12-19 02:23:30+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
 documentation_of: daily/math/SignedDecimalInteger.hpp

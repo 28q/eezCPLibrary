@@ -10,16 +10,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/fps/PolynomialResultant.hpp\"\n#include <cstddef>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Sylvester\
-    \ resultant over an exact field, using classical Euclidean reductions.\n// Zero\
-    \ input polynomial gives zero. Nonzero constants against constants give one.\n\
-    template<class T,class Inverse>\nT polynomial_resultant(std::vector<T> a,std::vector<T>\
-    \ b,const T& zero,\n                        const T& one,Inverse inverse) {\n\
-    \    const auto trim=[&](auto& p){ while(!p.empty()&&p.back()==zero) p.pop_back();\
-    \ };\n    const auto power=[&](T x,std::size_t k){\n        T result=one;\n  \
-    \      while(k) {\n            if(k&1) result=result*x;\n            k>>=1;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/PolynomialResultant.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialResultant.hpp
+  bundledCode: "#line 2 \"daily/fps/PolynomialResultant.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialResultant.hpp.html\n\
+    #include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Sylvester resultant over an exact field, using classical Euclidean reductions.\n\
+    // Zero input polynomial gives zero. Nonzero constants against constants give\
+    \ one.\ntemplate<class T,class Inverse>\nT polynomial_resultant(std::vector<T>\
+    \ a,std::vector<T> b,const T& zero,\n                        const T& one,Inverse\
+    \ inverse) {\n    const auto trim=[&](auto& p){ while(!p.empty()&&p.back()==zero)\
+    \ p.pop_back(); };\n    const auto power=[&](T x,std::size_t k){\n        T result=one;\n\
+    \        while(k) {\n            if(k&1) result=result*x;\n            k>>=1;\n\
     \            if(k) x=x*x;\n        }\n        return result;\n    };\n    trim(a);\
     \ trim(b);\n    if(a.empty()||b.empty()) return zero;\n    T result=one;\n   \
     \ if(a.size()<b.size()){\n        if((a.size()%2==0)&&(b.size()%2==0)) result=zero-result;\n\
@@ -30,10 +32,12 @@ data:
     \        if(a.empty()) return zero;\n        if((m&1)&&(n&1)) result=zero-result;\n\
     \        result=result*power(lead,m-(a.size()-1));\n        a.swap(b);\n    }\n\
     \    return result*power(b[0],a.size()-1);\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Sylvester resultant over an exact field, using\
-    \ classical Euclidean reductions.\n// Zero input polynomial gives zero. Nonzero\
-    \ constants against constants give one.\ntemplate<class T,class Inverse>\nT polynomial_resultant(std::vector<T>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialResultant.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/PolynomialResultant.hpp.html\n\
+    #include <cstddef>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\n// Sylvester resultant over an exact field, using classical Euclidean reductions.\n\
+    // Zero input polynomial gives zero. Nonzero constants against constants give\
+    \ one.\ntemplate<class T,class Inverse>\nT polynomial_resultant(std::vector<T>\
     \ a,std::vector<T> b,const T& zero,\n                        const T& one,Inverse\
     \ inverse) {\n    const auto trim=[&](auto& p){ while(!p.empty()&&p.back()==zero)\
     \ p.pop_back(); };\n    const auto power=[&](T x,std::size_t k){\n        T result=one;\n\
@@ -53,7 +57,7 @@ data:
   path: daily/fps/PolynomialResultant.hpp
   requiredBy:
   - tests/daily_sparse_and_polynomial.cpp
-  timestamp: '2026-12-19 01:55:39+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/PolynomialResultant.hpp

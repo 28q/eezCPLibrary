@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/FloatingInterval.hpp\"\n#include <algorithm>\n\
-    #include <cmath>\n#include <concepts>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n\nnamespace eez::daily {\n\n// Closed enclosure of finite\
-    \ reals; either endpoint may be unbounded.\ntemplate<std::floating_point F=double>\n\
-    class FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/FloatingInterval.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/FloatingInterval.hpp
+  bundledCode: "#line 2 \"daily/math/FloatingInterval.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FloatingInterval.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <concepts>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Closed\
+    \ enclosure of finite reals; either endpoint may be unbounded.\ntemplate<std::floating_point\
+    \ F=double>\nclass FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
     \    static constexpr F inf=std::numeric_limits<F>::infinity();\n    F lo_,hi_;\n\
     \n    static F down(F x) { return std::nextafter(x,-inf); }\n    static F up(F\
     \ x) { return std::nextafter(x,inf); }\n    static F extended_product(F x,F y)\
@@ -52,10 +54,12 @@ data:
     \ std::domain_error(\"interval square root includes negative values\");\n    \
     \    if (hi_==0) return FloatingInterval(F{0});\n        return {lo_==0?F{0}:std::max(F{0},down(std::sqrt(lo_))),up(std::sqrt(hi_))};\n\
     \    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cmath>\n#include <concepts>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n\nnamespace eez::daily\
-    \ {\n\n// Closed enclosure of finite reals; either endpoint may be unbounded.\n\
-    template<std::floating_point F=double>\nclass FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/FloatingInterval.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/FloatingInterval.hpp.html\n#include\
+    \ <algorithm>\n#include <cmath>\n#include <concepts>\n#include <limits>\n#include\
+    \ <optional>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Closed enclosure\
+    \ of finite reals; either endpoint may be unbounded.\ntemplate<std::floating_point\
+    \ F=double>\nclass FloatingInterval {\n    static_assert(std::numeric_limits<F>::is_iec559);\n\
     \    static constexpr F inf=std::numeric_limits<F>::infinity();\n    F lo_,hi_;\n\
     \n    static F down(F x) { return std::nextafter(x,-inf); }\n    static F up(F\
     \ x) { return std::nextafter(x,inf); }\n    static F extended_product(F x,F y)\
@@ -97,7 +101,7 @@ data:
   path: daily/math/FloatingInterval.hpp
   requiredBy:
   - tests/daily_floating_interval.cpp
-  timestamp: '2026-12-19 04:41:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/FloatingInterval.hpp

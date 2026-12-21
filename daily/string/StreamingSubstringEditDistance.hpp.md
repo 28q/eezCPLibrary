@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/StreamingSubstringEditDistance.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nenum class StreamingEditMode { any_suffix, entire_prefix\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/StreamingSubstringEditDistance.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/StreamingSubstringEditDistance.hpp
+  bundledCode: "#line 2 \"daily/string/StreamingSubstringEditDistance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StreamingSubstringEditDistance.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class StreamingEditMode { any_suffix, entire_prefix\
     \ };\n\nclass StreamingSubstringEditDistance {\n    using Word=std::uint64_t;\n\
     \    std::size_t size_,words_,distance_,fed_=0;\n    StreamingEditMode mode_;\n\
     \    Word last_=0;\n    std::array<std::size_t,256> mask_index_{};\n    std::vector<Word>\
@@ -45,15 +47,17 @@ data:
     \  pos_carry=next_pos; neg_carry=next_neg;\n            pv_[i]=mh|~(xv|ph);\n\
     \            mv_[i]=ph&xv;\n        }\n        return distance_;\n    }\n};\n\n\
     } // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nenum class StreamingEditMode {\
-    \ any_suffix, entire_prefix };\n\nclass StreamingSubstringEditDistance {\n   \
-    \ using Word=std::uint64_t;\n    std::size_t size_,words_,distance_,fed_=0;\n\
-    \    StreamingEditMode mode_;\n    Word last_=0;\n    std::array<std::size_t,256>\
-    \ mask_index_{};\n    std::vector<Word> masks_,pv_,mv_;\n\npublic:\n    explicit\
-    \ StreamingSubstringEditDistance(std::string_view pattern,\n        StreamingEditMode\
-    \ mode=StreamingEditMode::any_suffix)\n        : size_(pattern.size()),words_(size_/64+(size_%64!=0)),distance_(size_),mode_(mode)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/StreamingSubstringEditDistance.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/StreamingSubstringEditDistance.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class StreamingEditMode { any_suffix, entire_prefix\
+    \ };\n\nclass StreamingSubstringEditDistance {\n    using Word=std::uint64_t;\n\
+    \    std::size_t size_,words_,distance_,fed_=0;\n    StreamingEditMode mode_;\n\
+    \    Word last_=0;\n    std::array<std::size_t,256> mask_index_{};\n    std::vector<Word>\
+    \ masks_,pv_,mv_;\n\npublic:\n    explicit StreamingSubstringEditDistance(std::string_view\
+    \ pattern,\n        StreamingEditMode mode=StreamingEditMode::any_suffix)\n  \
+    \      : size_(pattern.size()),words_(size_/64+(size_%64!=0)),distance_(size_),mode_(mode)\
     \ {\n        if (!words_) return;\n        last_=Word{1}<<((size_-1)%64);\n  \
     \      std::size_t rows=1;\n        for (unsigned char c:pattern) if (!mask_index_[c])\
     \ mask_index_[c]=rows++;\n        if (words_>masks_.max_size()/rows) throw std::length_error(\"\
@@ -83,7 +87,7 @@ data:
   path: daily/string/StreamingSubstringEditDistance.hpp
   requiredBy:
   - tests/daily_streaming_substring_edit_distance.cpp
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/StreamingSubstringEditDistance.hpp

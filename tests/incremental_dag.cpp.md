@@ -11,7 +11,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/dp/IncrementalDAG.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"fast/dp/IncrementalDAG.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/dp/IncrementalDAG.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <limits>\n\
     #include <queue>\n#include <stdexcept>\n#include <utility>\n#include <variant>\n\
     #include <vector>\n\nnamespace eez::fast {\n\n// Editable forward DAG, one edge\
@@ -196,7 +196,7 @@ data:
   isVerificationFile: false
   path: tests/incremental_dag.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:46:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/incremental_dag.cpp

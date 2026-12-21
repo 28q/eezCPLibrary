@@ -6,36 +6,41 @@ data:
     path: tests/daily_range_collections.cpp
     title: tests/daily_range_collections.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
     title: verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/CartesianTree.hpp\"\n#include <cstddef>\n\
-    #include <functional>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct CartesianTree\
-    \ {\n    // The index n represents an absent node, including root for an empty\
-    \ input.\n    std::size_t root;\n    std::vector<std::size_t> parent, left, right;\n\
-    };\n\ntemplate<class Seq, class Less = std::less<>>\nCartesianTree cartesian_tree(const\
-    \ Seq& a, Less less = {}) {\n    const std::size_t n = a.size();\n    CartesianTree\
-    \ out{n, std::vector<std::size_t>(n, n),\n                         std::vector<std::size_t>(n,\
-    \ n), std::vector<std::size_t>(n, n)};\n    std::vector<std::size_t> spine;\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        auto last = n;\n        while\
-    \ (!spine.empty() && less(a[i], a[spine.back()])) {\n            last = spine.back();\n\
-    \            spine.pop_back();\n        }\n        if (!spine.empty()) {\n   \
-    \         out.parent[i] = spine.back();\n            out.right[spine.back()] =\
-    \ i;\n        } else out.root = i;\n        if (last != n) {\n            out.left[i]\
-    \ = last;\n            out.parent[last] = i;\n        }\n        spine.push_back(i);\n\
-    \    }\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <functional>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct CartesianTree {\n    // The index n represents\
-    \ an absent node, including root for an empty input.\n    std::size_t root;\n\
-    \    std::vector<std::size_t> parent, left, right;\n};\n\ntemplate<class Seq,\
-    \ class Less = std::less<>>\nCartesianTree cartesian_tree(const Seq& a, Less less\
-    \ = {}) {\n    const std::size_t n = a.size();\n    CartesianTree out{n, std::vector<std::size_t>(n,\
-    \ n),\n                         std::vector<std::size_t>(n, n), std::vector<std::size_t>(n,\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/CartesianTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CartesianTree.hpp
+  bundledCode: "#line 2 \"daily/data-structure/CartesianTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/CartesianTree.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct CartesianTree {\n    // The index n represents an absent node, including\
+    \ root for an empty input.\n    std::size_t root;\n    std::vector<std::size_t>\
+    \ parent, left, right;\n};\n\ntemplate<class Seq, class Less = std::less<>>\n\
+    CartesianTree cartesian_tree(const Seq& a, Less less = {}) {\n    const std::size_t\
+    \ n = a.size();\n    CartesianTree out{n, std::vector<std::size_t>(n, n),\n  \
+    \                       std::vector<std::size_t>(n, n), std::vector<std::size_t>(n,\
+    \ n)};\n    std::vector<std::size_t> spine;\n    for (std::size_t i = 0; i < n;\
+    \ ++i) {\n        auto last = n;\n        while (!spine.empty() && less(a[i],\
+    \ a[spine.back()])) {\n            last = spine.back();\n            spine.pop_back();\n\
+    \        }\n        if (!spine.empty()) {\n            out.parent[i] = spine.back();\n\
+    \            out.right[spine.back()] = i;\n        } else out.root = i;\n    \
+    \    if (last != n) {\n            out.left[i] = last;\n            out.parent[last]\
+    \ = i;\n        }\n        spine.push_back(i);\n    }\n    return out;\n}\n\n\
+    } // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/CartesianTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/CartesianTree.hpp.html\n\
+    #include <cstddef>\n#include <functional>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct CartesianTree {\n    // The index n represents an absent node, including\
+    \ root for an empty input.\n    std::size_t root;\n    std::vector<std::size_t>\
+    \ parent, left, right;\n};\n\ntemplate<class Seq, class Less = std::less<>>\n\
+    CartesianTree cartesian_tree(const Seq& a, Less less = {}) {\n    const std::size_t\
+    \ n = a.size();\n    CartesianTree out{n, std::vector<std::size_t>(n, n),\n  \
+    \                       std::vector<std::size_t>(n, n), std::vector<std::size_t>(n,\
     \ n)};\n    std::vector<std::size_t> spine;\n    for (std::size_t i = 0; i < n;\
     \ ++i) {\n        auto last = n;\n        while (!spine.empty() && less(a[i],\
     \ a[spine.back()])) {\n            last = spine.back();\n            spine.pop_back();\n\
@@ -49,8 +54,8 @@ data:
   path: daily/data-structure/CartesianTree.hpp
   requiredBy:
   - tests/daily_range_collections.cpp
-  timestamp: '2026-12-19 01:53:38+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-daily-cartesian-tree.test.cpp
 documentation_of: daily/data-structure/CartesianTree.hpp

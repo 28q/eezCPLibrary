@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ConvexHull.hpp
     title: "\u70B9\u96C6\u5408\u306E\u51F8\u5305"
   - icon: ':warning:'
     path: daily/geometry/DiskPolygonMoments.hpp
     title: "\u5186\u76E4\u3068\u591A\u89D2\u5F62\u306E\u5171\u901A\u90E8\u5206\u306E\
       \u9762\u7A4D\u30FB\u91CD\u5FC3\u30FB\u4E8C\u6B21\u30E2\u30FC\u30E1\u30F3\u30C8"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/IntegerGeometry.hpp
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   - icon: ':warning:'
@@ -25,11 +25,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/geometry/PlanarProjection.hpp\"\n#include <algorithm>\n\
-    #include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar {\n\n\
-    using Point = std::complex<long double>;\ninline long double dot(Point a, Point\
-    \ b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline long\
-    \ double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
+  bundledCode: "#line 2 \"daily/geometry/DiskPolygonMoments.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/DiskPolygonMoments.hpp.html\n\
+    #line 2 \"daily/geometry/PlanarProjection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/PlanarProjection.hpp.html\n\
+    #include <algorithm>\n#include <complex>\n#include <stdexcept>\n\nnamespace eez::daily::planar\
+    \ {\n\nusing Point = std::complex<long double>;\ninline long double dot(Point\
+    \ a, Point b) {\n    return a.real() * b.real() + a.imag() * b.imag();\n}\ninline\
+    \ long double cross(Point a, Point b) {\n    return a.real() * b.imag() - a.imag()\
     \ * b.real();\n}\ninline Point unit_vector(Point a) {\n    auto len = std::abs(a);\n\
     \    if (len == 0) throw std::invalid_argument(\"zero planar direction\");\n \
     \   return a / len;\n}\ninline Point project_line(Point p, Point a, Point b) {\n\
@@ -42,9 +43,9 @@ data:
     \ - p);\n}\ninline long double distance_line(Point p, Point a, Point b) {\n  \
     \  return std::abs(cross(unit_vector(b - a), p - a));\n}\ninline long double distance_segment(Point\
     \ p, Point a, Point b) {\n    return std::abs(p - project_segment(p, a, b));\n\
-    }\n\n} // namespace eez::daily::planar\n#line 4 \"daily/geometry/DiskPolygonMoments.hpp\"\
+    }\n\n} // namespace eez::daily::planar\n#line 5 \"daily/geometry/DiskPolygonMoments.hpp\"\
     \n#include <array>\n#include <cmath>\n#include <cstddef>\n#include <numbers>\n\
-    #include <optional>\n#include <span>\n#line 11 \"daily/geometry/DiskPolygonMoments.hpp\"\
+    #include <optional>\n#include <span>\n#line 12 \"daily/geometry/DiskPolygonMoments.hpp\"\
     \n\nnamespace eez::daily::planar {\n\nstruct DiskPolygonMoments {\n    long double\
     \ area = 0;\n    std::optional<Point> centroid;\n    long double xx = 0, xy =\
     \ 0, yy = 0; // raw area moments about the disk center\n};\n\ninline DiskPolygonMoments\n\
@@ -92,7 +93,9 @@ data:
     \ ? 1 : -1;\n    return {area*r2,center+radius*Point{s[1].get()/oriented_area,s[2].get()/oriented_area},\n\
     \            std::max(0.0L,sign*s[3].get()*r4),sign*s[4].get()*r4,\n         \
     \   std::max(0.0L,sign*s[5].get()*r4)};\n}\n\n} // namespace eez::daily::planar\n\
-    #line 3 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
+    #line 2 \"daily/geometry/ConvexHull.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexHull.hpp.html\n\
+    #line 2 \"daily/geometry/IntegerGeometry.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/IntegerGeometry.hpp.html\n\
+    #line 4 \"daily/geometry/IntegerGeometry.hpp\"\n#include <compare>\n#include <cstdint>\n\
     \nnamespace eez::daily {\n\n// Each coordinate must lie in [-10^9, 10^9].\nstruct\
     \ IntPoint {\n    std::int64_t x, y;\n    friend auto operator<=>(const IntPoint&,\
     \ const IntPoint&) = default;\n};\n\nconstexpr std::int64_t cross(IntPoint a,\
@@ -112,7 +115,7 @@ data:
     \ : R::overlap;\n    }\n    if (x * y < 0 && u * v < 0) return R::proper_cross;\n\
     \    if (on_segment(a, b, c) || on_segment(a, b, d) ||\n        on_segment(c,\
     \ d, a) || on_segment(c, d, b)) return R::touch;\n    return R::disjoint;\n}\n\
-    \n} // namespace eez::daily\n#line 5 \"daily/geometry/ConvexHull.hpp\"\n#include\
+    \n} // namespace eez::daily\n#line 6 \"daily/geometry/ConvexHull.hpp\"\n#include\
     \ <vector>\n\nnamespace eez::daily {\n\n// Counterclockwise from the lexicographic\
     \ minimum, without a repeated endpoint.\ninline std::vector<IntPoint> convex_hull(std::vector<IntPoint>\
     \ p, bool keep_collinear = false) {\n    std::sort(p.begin(), p.end());\n    p.erase(std::unique(p.begin(),\
@@ -125,18 +128,20 @@ data:
     \        }\n        h.push_back(x);\n    };\n    for (auto x : p) add(x, 0);\n\
     \    const auto start = h.size() - 1;\n    for (std::size_t i = p.size() - 1;\
     \ i > 0; --i) add(p[i - 1], start);\n    h.pop_back();\n    return h;\n}\n\n}\
-    \ // namespace eez::daily\n#line 8 \"daily/geometry/PolygonMassProperties.hpp\"\
-    \n\nnamespace eez::daily::planar {\n\nstruct PolygonMassProperties {\n    long\
-    \ double area;\n    Point centroid;\n    long double xx,xy,yy; // centered area\
-    \ integrals of x*x, x*y, y*y\n};\n\ninline PolygonMassProperties polygon_mass_properties(std::span<const\
-    \ Point> outer,\n    std::span<const std::span<const Point>> holes={}) {\n   \
-    \ auto validate=[](std::span<const Point> ring) {\n        if (ring.size()<3)\
-    \ throw std::invalid_argument(\"polygon mass ring has fewer than three vertices\"\
-    );\n        for (auto p:ring)\n            if (!std::isfinite(p.real()) || !std::isfinite(p.imag())\
-    \ ||\n                std::abs(p.real())>1e12L || std::abs(p.imag())>1e12L)\n\
-    \                throw std::out_of_range(\"polygon mass coordinate outside range\"\
-    );\n    };\n    validate(outer);\n    for (auto h:holes) validate(h);\n    const\
-    \ Point origin=outer.front();\n    struct Sum {\n        long double value=0,error=0;\n\
+    \ // namespace eez::daily\n#line 2 \"daily/geometry/PolygonMassProperties.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonMassProperties.hpp.html\n\
+    #line 9 \"daily/geometry/PolygonMassProperties.hpp\"\n\nnamespace eez::daily::planar\
+    \ {\n\nstruct PolygonMassProperties {\n    long double area;\n    Point centroid;\n\
+    \    long double xx,xy,yy; // centered area integrals of x*x, x*y, y*y\n};\n\n\
+    inline PolygonMassProperties polygon_mass_properties(std::span<const Point> outer,\n\
+    \    std::span<const std::span<const Point>> holes={}) {\n    auto validate=[](std::span<const\
+    \ Point> ring) {\n        if (ring.size()<3) throw std::invalid_argument(\"polygon\
+    \ mass ring has fewer than three vertices\");\n        for (auto p:ring)\n   \
+    \         if (!std::isfinite(p.real()) || !std::isfinite(p.imag()) ||\n      \
+    \          std::abs(p.real())>1e12L || std::abs(p.imag())>1e12L)\n           \
+    \     throw std::out_of_range(\"polygon mass coordinate outside range\");\n  \
+    \  };\n    validate(outer);\n    for (auto h:holes) validate(h);\n    const Point\
+    \ origin=outer.front();\n    struct Sum {\n        long double value=0,error=0;\n\
     \        void add(long double x) {\n            const auto y=value+x;\n      \
     \      error+=std::abs(value)>=std::abs(x)?(value-y)+x:(x-y)+value;\n        \
     \    value=y;\n        }\n        long double total() const { return value+error;\
@@ -314,7 +319,7 @@ data:
   isVerificationFile: false
   path: tests/daily_disk_polygon_moments.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:20:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_disk_polygon_moments.cpp

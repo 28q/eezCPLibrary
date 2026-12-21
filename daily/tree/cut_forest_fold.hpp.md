@@ -11,8 +11,9 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/tree/cut_forest_fold.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/tree/cut_forest_fold.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/cut_forest_fold.hpp
+  bundledCode: "#line 2 \"daily/tree/cut_forest_fold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/cut_forest_fold.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n// Nonempty undirected\
     \ tree. Fold order is DFS preorder from root, visiting\n// adjacency in input\
@@ -73,7 +74,8 @@ data:
     \            parent.next = tout_[v];\n            push(v);\n        }\n      \
     \  while (!stack.empty()) finish();\n        return answer;\n    }\n};\n} // namespace\
     \ eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/cut_forest_fold.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/cut_forest_fold.hpp.html\n#include\
     \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n// Nonempty undirected\
     \ tree. Fold order is DFS preorder from root, visiting\n// adjacency in input\
@@ -139,7 +141,7 @@ data:
   path: daily/tree/cut_forest_fold.hpp
   requiredBy:
   - tests/cut_forest_fold.cpp
-  timestamp: '2026-12-15 22:42:19+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/cut_forest_fold.hpp

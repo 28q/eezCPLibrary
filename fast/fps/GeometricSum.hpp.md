@@ -6,22 +6,23 @@ data:
     path: tests/geometric_sum.cpp
     title: tests/geometric_sum.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
     title: verify/verify-yosupo-fps/yosupo-prefix-sum-of-polynomial.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
     title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
     title: verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/fps/GeometricSum.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/fps/GeometricSum.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/fps/GeometricSum.hpp
+  bundledCode: "#line 2 \"fast/fps/GeometricSum.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/fps/GeometricSum.hpp.html\n\
     #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
     \ {\n\n// Weighted discrete antiderivatives over an exact field, in sample or\n\
@@ -93,7 +94,8 @@ data:
     \        for (int i=0;i<m;++i) {\n            int j=i+int(integrate);\n      \
     \      answer[j]=b[m-1-i]*inv[j];\n        }\n        return answer;\n    }\n\
     };\n\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/GeometricSum.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/fps/GeometricSum.hpp.html\n#include\
     \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
     \n// Weighted discrete antiderivatives over an exact field, in sample or\n// coefficient\
@@ -170,8 +172,8 @@ data:
   path: fast/fps/GeometricSum.hpp
   requiredBy:
   - tests/geometric_sum.cpp
-  timestamp: '2026-12-16 23:05:37+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial-limit.test.cpp
   - verify/verify-yosupo-other/yosupo-sum-of-exponential-times-polynomial.test.cpp

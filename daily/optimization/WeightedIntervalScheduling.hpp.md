@@ -10,11 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/optimization/WeightedIntervalScheduling.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n#include\
-    \ <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily {\n\
-    struct WeightedInterval { long long start, end, value; };\nstruct WeightedIntervalSchedule\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/optimization/WeightedIntervalScheduling.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedIntervalScheduling.hpp
+  bundledCode: "#line 2 \"daily/optimization/WeightedIntervalScheduling.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/optimization/WeightedIntervalScheduling.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct WeightedInterval { long long start, end, value; };\nstruct WeightedIntervalSchedule\
     \ { long long value; std::vector<std::size_t> indices; };\n\n// Select pairwise\
     \ disjoint half-open intervals; touching endpoints are allowed.\ninline WeightedIntervalSchedule\
     \ weighted_interval_scheduling(const std::vector<WeightedInterval>& intervals)\
@@ -37,27 +40,29 @@ data:
     \ i = prev[i])\n        if (dp[i] != dp[i - 1]) res.indices.push_back(order[i\
     \ - 1]);\n    std::reverse(res.indices.begin(), res.indices.end());\n    return\
     \ res;\n}\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <tuple>\n#include <vector>\n\
-    \nnamespace eez::daily {\nstruct WeightedInterval { long long start, end, value;\
-    \ };\nstruct WeightedIntervalSchedule { long long value; std::vector<std::size_t>\
-    \ indices; };\n\n// Select pairwise disjoint half-open intervals; touching endpoints\
-    \ are allowed.\ninline WeightedIntervalSchedule weighted_interval_scheduling(const\
-    \ std::vector<WeightedInterval>& intervals) {\n    const auto n = intervals.size();\n\
-    \    std::vector<std::size_t> order(n);\n    std::iota(order.begin(), order.end(),\
-    \ std::size_t{0});\n    for (const auto& x : intervals)\n        if (x.start >=\
-    \ x.end) throw std::invalid_argument(\"interval must have positive length\");\n\
-    \    std::sort(order.begin(), order.end(), [&](auto i, auto j) {\n        const\
-    \ auto& a = intervals[i];\n        const auto& b = intervals[j];\n        return\
-    \ std::tie(a.end, a.start, i) < std::tie(b.end, b.start, j);\n    });\n    std::vector<long\
-    \ long> ends, dp(n + 1);\n    std::vector<std::size_t> prev(n + 1);\n    ends.reserve(n);\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        const auto [l,r,v] = intervals[order[i]];\n\
-    \        const auto p = std::upper_bound(ends.begin(), ends.end(), l) - ends.begin();\n\
-    \        if (v > 0 && dp[p] > std::numeric_limits<long long>::max() - v)\n   \
-    \         throw std::overflow_error(\"weighted interval objective\");\n      \
-    \  const auto take = v > 0 ? dp[p] + v : 0;\n        dp[i + 1] = dp[i];\n    \
-    \    prev[i + 1] = i;\n        if (take > dp[i]) {\n            dp[i + 1] = take;\n\
-    \            prev[i + 1] = static_cast<std::size_t>(p);\n        }\n        ends.push_back(r);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/WeightedIntervalScheduling.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/optimization/WeightedIntervalScheduling.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <tuple>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct WeightedInterval { long long start, end, value; };\nstruct WeightedIntervalSchedule\
+    \ { long long value; std::vector<std::size_t> indices; };\n\n// Select pairwise\
+    \ disjoint half-open intervals; touching endpoints are allowed.\ninline WeightedIntervalSchedule\
+    \ weighted_interval_scheduling(const std::vector<WeightedInterval>& intervals)\
+    \ {\n    const auto n = intervals.size();\n    std::vector<std::size_t> order(n);\n\
+    \    std::iota(order.begin(), order.end(), std::size_t{0});\n    for (const auto&\
+    \ x : intervals)\n        if (x.start >= x.end) throw std::invalid_argument(\"\
+    interval must have positive length\");\n    std::sort(order.begin(), order.end(),\
+    \ [&](auto i, auto j) {\n        const auto& a = intervals[i];\n        const\
+    \ auto& b = intervals[j];\n        return std::tie(a.end, a.start, i) < std::tie(b.end,\
+    \ b.start, j);\n    });\n    std::vector<long long> ends, dp(n + 1);\n    std::vector<std::size_t>\
+    \ prev(n + 1);\n    ends.reserve(n);\n    for (std::size_t i = 0; i < n; ++i)\
+    \ {\n        const auto [l,r,v] = intervals[order[i]];\n        const auto p =\
+    \ std::upper_bound(ends.begin(), ends.end(), l) - ends.begin();\n        if (v\
+    \ > 0 && dp[p] > std::numeric_limits<long long>::max() - v)\n            throw\
+    \ std::overflow_error(\"weighted interval objective\");\n        const auto take\
+    \ = v > 0 ? dp[p] + v : 0;\n        dp[i + 1] = dp[i];\n        prev[i + 1] =\
+    \ i;\n        if (take > dp[i]) {\n            dp[i + 1] = take;\n           \
+    \ prev[i + 1] = static_cast<std::size_t>(p);\n        }\n        ends.push_back(r);\n\
     \    }\n    WeightedIntervalSchedule res{dp[n], {}};\n    for (auto i = n; i;\
     \ i = prev[i])\n        if (dp[i] != dp[i - 1]) res.indices.push_back(order[i\
     \ - 1]);\n    std::reverse(res.indices.begin(), res.indices.end());\n    return\
@@ -67,7 +72,7 @@ data:
   path: daily/optimization/WeightedIntervalScheduling.hpp
   requiredBy:
   - tests/daily_greedy_optimization.cpp
-  timestamp: '2026-12-19 00:43:51+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/optimization/WeightedIntervalScheduling.hpp

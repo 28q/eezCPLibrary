@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/linear-algebra/AffineXorIntersection.hpp
     title: "XOR \u30A2\u30D5\u30A3\u30F3\u7A7A\u9593\u306E\u5171\u901A\u90E8\u5206\
       \u3068\u5206\u96E2\u8A3C\u660E"
@@ -12,13 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorIntersection.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n\
-    #include <type_traits>\n#include <variant>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class Word = std::uint64_t>\nclass AffineXorIntersection {\n \
-    \   static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word> && !std::is_same_v<Word,\
-    \ bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
+  bundledCode: "#line 2 \"daily/linear-algebra/AffineXorIntersection.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorIntersection.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <span>\n#include <type_traits>\n#include <variant>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Word = std::uint64_t>\n\
+    class AffineXorIntersection {\n    static_assert(std::is_integral_v<Word> && std::is_unsigned_v<Word>\
+    \ && !std::is_same_v<Word, bool>);\n    static constexpr int width = std::numeric_limits<Word>::digits;\n\
     \    static_assert(width == 8 || width == 16 || width == 32 || width == 64);\n\
     \n    struct Row { Word value = 0, left = 0; };\n    std::array<Row, width> pivots_{};\n\
     \    std::vector<Word> directions_;\n\n    static Word bit(int i) { return Word(Word(1)\
@@ -172,7 +171,7 @@ data:
   isVerificationFile: false
   path: tests/affine_xor_intersection.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:52:34+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/affine_xor_intersection.cpp

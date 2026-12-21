@@ -13,16 +13,18 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/SubtractionGameGrundy.hpp\"\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <unordered_map>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass SubtractionGameGrundy {\n    using U=std::uint64_t;\n\
-    \    using I=std::size_t;\n    std::vector<I> values_;\n    std::optional<std::pair<I,I>>\
-    \ period_;\n\npublic:\n    // Compute at most max_values entries. Zero-sized moves\
-    \ are invalid.\n    explicit SubtractionGameGrundy(std::vector<U> moves,I max_values)\
-    \ {\n        static_assert(std::numeric_limits<I>::digits<=64);\n        if(!max_values\
-    \ || max_values>values_.max_size())\n            throw std::invalid_argument(\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/SubtractionGameGrundy.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubtractionGameGrundy.hpp
+  bundledCode: "#line 2 \"daily/dp/SubtractionGameGrundy.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubtractionGameGrundy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <unordered_map>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SubtractionGameGrundy\
+    \ {\n    using U=std::uint64_t;\n    using I=std::size_t;\n    std::vector<I>\
+    \ values_;\n    std::optional<std::pair<I,I>> period_;\n\npublic:\n    // Compute\
+    \ at most max_values entries. Zero-sized moves are invalid.\n    explicit SubtractionGameGrundy(std::vector<U>\
+    \ moves,I max_values) {\n        static_assert(std::numeric_limits<I>::digits<=64);\n\
+    \        if(!max_values || max_values>values_.max_size())\n            throw std::invalid_argument(\"\
     invalid subtraction game budget\");\n        std::sort(moves.begin(),moves.end());\n\
     \        moves.erase(std::unique(moves.begin(),moves.end()),moves.end());\n  \
     \      if(moves.empty()) { values_.push_back(0);period_={{0,1}};return; }\n  \
@@ -49,9 +51,11 @@ data:
     \ throw std::out_of_range(\"subtraction game beyond computed prefix\");\n    \
     \    const auto [start,length]=*period_;\n        return values_[start+static_cast<I>((heap-start)%length)];\n\
     \    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <unordered_map>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SubtractionGameGrundy\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubtractionGameGrundy.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/SubtractionGameGrundy.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <unordered_map>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nclass SubtractionGameGrundy\
     \ {\n    using U=std::uint64_t;\n    using I=std::size_t;\n    std::vector<I>\
     \ values_;\n    std::optional<std::pair<I,I>> period_;\n\npublic:\n    // Compute\
     \ at most max_values entries. Zero-sized moves are invalid.\n    explicit SubtractionGameGrundy(std::vector<U>\
@@ -89,7 +93,7 @@ data:
   requiredBy:
   - verify/custom/atcoder-dp-k.cpp
   - tests/daily_periodic_and_radial.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/SubtractionGameGrundy.hpp
@@ -114,7 +118,7 @@ title: "\u77F3\u53D6\u308A\u30B2\u30FC\u30E0\u306E Grundy \u6570\u3068\u5468\u67
 
 ## 計算量
 
-移動量がある場合の前処理 \(O(K\log(K+1)+BK+CM)\)、領域 \(O(B+K)\)、照会 \(O(1)\)。ハッシュ窓は最大移動量 \(M\) が予算以下のときだけ構成する。
+移動量がある場合の前処理 \(O(K\log K+BK+CM)\)、領域 \(O(B+K)\)、照会 \(O(1)\)。ハッシュ窓は最大移動量 \(M\) が予算以下のときだけ構成する。
 
 ## 使用例
 

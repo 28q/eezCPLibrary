@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -15,10 +15,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/ClampedWalkIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/ClampedWalkIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/ClampedWalkIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/ClampedWalkIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/ClampedWalkIndex.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace segment_tree_detail\
     \ {\ninline std::size_t leaves(std::size_t n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -112,17 +113,18 @@ data:
     \ { tree_.set(i,single(capacity_,step)); }\n    Transfer query(std::size_t l,std::size_t\
     \ r) const { return tree_.fold(l,r); }\n    Transfer all() const { return tree_.all_fold();\
     \ }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Fixed timeline of shifts followed by optional clipping.\
-    \ Values are\n// integer states in the closed universe [0,capacity].\nclass ClampedWalkIndex\
-    \ {\npublic:\n    using Value=std::uint64_t;\n    struct Bounds {\n        Value\
-    \ lo,hi;\n        bool operator==(const Bounds&) const=default;\n    };\n    enum\
-    \ class Direction { add,subtract };\n    struct Step {\n        Value amount;\n\
-    \        Direction direction=Direction::add;\n        std::optional<Bounds> bounds=std::nullopt;\n\
-    \        static Step shift(std::int64_t delta,std::optional<Bounds> b=std::nullopt)\
-    \ {\n            return delta<0?Step{0-Value(delta),Direction::subtract,b}:Step{Value(delta),Direction::add,b};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/ClampedWalkIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/ClampedWalkIndex.hpp.html\n\
+    #include \"SegmentTree.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <optional>\n#include <span>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\n// Fixed timeline of shifts followed by\
+    \ optional clipping. Values are\n// integer states in the closed universe [0,capacity].\n\
+    class ClampedWalkIndex {\npublic:\n    using Value=std::uint64_t;\n    struct\
+    \ Bounds {\n        Value lo,hi;\n        bool operator==(const Bounds&) const=default;\n\
+    \    };\n    enum class Direction { add,subtract };\n    struct Step {\n     \
+    \   Value amount;\n        Direction direction=Direction::add;\n        std::optional<Bounds>\
+    \ bounds=std::nullopt;\n        static Step shift(std::int64_t delta,std::optional<Bounds>\
+    \ b=std::nullopt) {\n            return delta<0?Step{0-Value(delta),Direction::subtract,b}:Step{Value(delta),Direction::add,b};\n\
     \        }\n    };\n    class Transfer {\n        friend class ClampedWalkIndex;\n\
     \        Value capacity_,start_,lo_,hi_;\n\n        Transfer(Value capacity,Value\
     \ start,Value lo,Value hi)\n            :capacity_(capacity),start_(start),lo_(lo),hi_(hi)\
@@ -168,7 +170,7 @@ data:
   path: daily/data-structure/ClampedWalkIndex.hpp
   requiredBy:
   - tests/daily_clamped_walk.cpp
-  timestamp: '2026-12-19 03:51:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/ClampedWalkIndex.hpp
@@ -202,7 +204,7 @@ title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408
 
 ## 計算量
 
-$N$ 操作で構築・領域 $O(N+1)$、操作変更・区間取得 $O(1+\log(N+1))$。空の区間取得は定数時間。
+$N$ 操作で構築・領域 $O(N)$、操作変更・区間取得 $O(\log(N+2))$。空の区間取得は定数時間。
 全区間の取得、写像の合成・適用・逆像の取得は $O(1)$。
 最小出力 $A$、最大出力 $B$、立ち上がり位置 $p$ から
 $f(x)=A+\min(B-A,\max(0,x-p))$ と表せるため、累積増分の大きな符号付き整数は不要。

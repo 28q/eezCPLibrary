@@ -10,11 +10,13 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/DistinctPalindromicSubsequences.hpp\"\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n#include\
-    \ <map>\n#include <ranges>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nclass DistinctPalindromicSubsequences {\n    using Z=std::size_t;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/DistinctPalindromicSubsequences.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctPalindromicSubsequences.hpp
+  bundledCode: "#line 2 \"daily/string/DistinctPalindromicSubsequences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DistinctPalindromicSubsequences.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <map>\n#include <ranges>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass DistinctPalindromicSubsequences {\n    using Z=std::size_t;\n\
     \    using U=std::uint64_t;\n    Z n_;\n    U mod_;\n    std::vector<Z> offset_;\n\
     \    std::vector<U> dp_;\n    U get(Z l,Z r) const { return l==r?0:dp_[offset_[l]+r-l-1];\
     \ }\n    U add(U a,U b) const { return a>=mod_-b?a-(mod_-b):a+b; }\n    U sub(U\
@@ -43,14 +45,16 @@ data:
     \n    std::uint64_t count(Z l,Z r) const {\n        if (l>r || r>n_) throw std::out_of_range(\"\
     invalid distinct palindrome interval\");\n        return get(l,r);\n    }\n  \
     \  std::uint64_t count() const { return get(0,n_); }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <map>\n#include <ranges>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nclass DistinctPalindromicSubsequences\
-    \ {\n    using Z=std::size_t;\n    using U=std::uint64_t;\n    Z n_;\n    U mod_;\n\
-    \    std::vector<Z> offset_;\n    std::vector<U> dp_;\n    U get(Z l,Z r) const\
-    \ { return l==r?0:dp_[offset_[l]+r-l-1]; }\n    U add(U a,U b) const { return\
-    \ a>=mod_-b?a-(mod_-b):a+b; }\n    U sub(U a,U b) const { return a>=b?a-b:mod_-(b-a);\
-    \ }\n\npublic:\n    template<class Seq,class Less=std::less<>>\n    explicit DistinctPalindromicSubsequences(const\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DistinctPalindromicSubsequences.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/DistinctPalindromicSubsequences.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <functional>\n#include <limits>\n\
+    #include <map>\n#include <ranges>\n#include <stdexcept>\n#include <vector>\n\n\
+    namespace eez::daily {\n\nclass DistinctPalindromicSubsequences {\n    using Z=std::size_t;\n\
+    \    using U=std::uint64_t;\n    Z n_;\n    U mod_;\n    std::vector<Z> offset_;\n\
+    \    std::vector<U> dp_;\n    U get(Z l,Z r) const { return l==r?0:dp_[offset_[l]+r-l-1];\
+    \ }\n    U add(U a,U b) const { return a>=mod_-b?a-(mod_-b):a+b; }\n    U sub(U\
+    \ a,U b) const { return a>=b?a-b:mod_-(b-a); }\n\npublic:\n    template<class\
+    \ Seq,class Less=std::less<>>\n    explicit DistinctPalindromicSubsequences(const\
     \ Seq& s,U mod=1000000007,Less less={})\n        : n_(s.size()),mod_(mod) {\n\
     \        if (!mod_) throw std::invalid_argument(\"zero palindrome count modulus\"\
     );\n        using Token=std::ranges::range_value_t<const Seq>;\n        if (n_==std::numeric_limits<Z>::max())\
@@ -79,7 +83,7 @@ data:
   path: daily/string/DistinctPalindromicSubsequences.hpp
   requiredBy:
   - tests/daily_distinct_palindromic_subsequences.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/DistinctPalindromicSubsequences.hpp

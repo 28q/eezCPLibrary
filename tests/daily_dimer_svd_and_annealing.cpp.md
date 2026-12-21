@@ -9,11 +9,11 @@ data:
     path: daily/linear-algebra/JacobiSVD.hpp
     title: "Jacobi \u6CD5\u306B\u3088\u308B\u5B9F\u884C\u5217\u306E\u7279\u7570\u5024\
       \u5206\u89E3"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   - icon: ':warning:'
@@ -31,17 +31,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/dp/GridDimerCover.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <string>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\nenum class GridDimerPlacement { Monomer, Horizontal, Vertical\
-    \ };\n\n// Blocked cells are '#'; all other cells must be covered by a weighted\
-    \ piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const std::vector<std::string>&\
-    \ grid,Weight weight,\n                            const T& zero=T{0},const T&\
-    \ one=T{1},\n                            std::size_t state_budget=1<<20) {\n \
-    \   using I=std::size_t;\n    if(grid.empty()) return one;\n    const auto h=grid.size(),w=grid.front().size();\n\
-    \    for(const auto& row:grid) {\n        if(row.size()!=w) throw std::invalid_argument(\"\
-    ragged dimer grid\");\n        for(auto x:row) if(x!='.' && x!='#') throw std::invalid_argument(\"\
-    invalid dimer cell\");\n    }\n    if(!w) return one;\n    if(w>=std::numeric_limits<I>::digits\
+  bundledCode: "#line 2 \"daily/dp/GridDimerCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/GridDimerCover.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string>\n\
+    #include <vector>\n\nnamespace eez::daily {\nenum class GridDimerPlacement { Monomer,\
+    \ Horizontal, Vertical };\n\n// Blocked cells are '#'; all other cells must be\
+    \ covered by a weighted piece.\ntemplate<class T,class Weight>\nT weighted_grid_dimer_cover(const\
+    \ std::vector<std::string>& grid,Weight weight,\n                            const\
+    \ T& zero=T{0},const T& one=T{1},\n                            std::size_t state_budget=1<<20)\
+    \ {\n    using I=std::size_t;\n    if(grid.empty()) return one;\n    const auto\
+    \ h=grid.size(),w=grid.front().size();\n    for(const auto& row:grid) {\n    \
+    \    if(row.size()!=w) throw std::invalid_argument(\"ragged dimer grid\");\n \
+    \       for(auto x:row) if(x!='.' && x!='#') throw std::invalid_argument(\"invalid\
+    \ dimer cell\");\n    }\n    if(!w) return one;\n    if(w>=std::numeric_limits<I>::digits\
     \ || (I{1}<<w)>state_budget)\n        throw std::length_error(\"dimer frontier\
     \ budget exceeded\");\n    const auto count=I{1}<<w,high=count/2;\n    std::vector<T>\
     \ dp(count,zero),next(count,zero);\n    dp[0]=one;\n    using P=GridDimerPlacement;\n\
@@ -62,9 +63,10 @@ data:
     \ state_budget=1<<20) {\n    return weighted_grid_dimer_cover<T>(grid,[](std::size_t,std::size_t,GridDimerPlacement\
     \ p) {\n        return p==GridDimerPlacement::Monomer?T{0}:T{1};\n    },T{0},T{1},state_budget);\n\
     }\n}  // namespace eez::daily\n#line 2 \"daily/linear-algebra/JacobiSVD.hpp\"\n\
-    #include <algorithm>\n#include <cmath>\n#line 6 \"daily/linear-algebra/JacobiSVD.hpp\"\
-    \n#include <numeric>\n#include <span>\n#line 9 \"daily/linear-algebra/JacobiSVD.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/linear-algebra/JacobiSVD.hpp\"\n\nnamespace\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/JacobiSVD.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#line 7 \"daily/linear-algebra/JacobiSVD.hpp\"\
+    \n#include <numeric>\n#include <span>\n#line 10 \"daily/linear-algebra/JacobiSVD.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/linear-algebra/JacobiSVD.hpp\"\n\nnamespace\
     \ eez::daily {\nstruct JacobiSVDOptions {\n    long double rank_tolerance=1e-12L;\n\
     \    long double orthogonality_tolerance=64*std::numeric_limits<long double>::epsilon();\n\
     \    std::size_t max_sweeps=64;\n};\n\n// One-sided Jacobi. Stores singular vectors\
@@ -126,9 +128,10 @@ data:
     \     projection/=values_[k];\n            for(std::size_t i=0;i<cols_;++i) x[i]=std::fma(projection,right_[k][i],x[i]);\n\
     \        }\n        for(auto v:x) if(!std::isfinite(v)) throw std::overflow_error(\"\
     SVD solution overflows\");\n        return x;\n    }\n};\n}  // namespace eez::daily\n\
-    #line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\n\n\
-    #include <cstdint>\n#line 5 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
-    #line 7 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#line 6 \"daily/math/ExtendedGcd.hpp\"\n#include <optional>\n\
+    #line 8 \"daily/math/ExtendedGcd.hpp\"\n\nnamespace eez::daily {\n\nstruct Bezout64\
     \ { std::int64_t gcd, x, y; };\n\ninline Bezout64 extended_gcd(std::int64_t a,\
     \ std::int64_t b) {\n    using I = std::int64_t;\n    constexpr I min = std::numeric_limits<I>::min();\n\
     \    if (a == min || b == min) throw std::invalid_argument(\"INT64_MIN in extended_gcd\"\
@@ -140,9 +143,9 @@ data:
     \ a, std::int64_t m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive\
     \ modulus\");\n    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] =\
     \ extended_gcd(a, m);\n    if (g != 1) return std::nullopt;\n    return x < 0\
-    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\
-    \n#include <concepts>\n#line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
-    #include <ostream>\n#line 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
+    \ ? x + m : x;\n}\n\n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\
+    \n#include <concepts>\n#line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n\
+    #include <ostream>\n#line 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily\
     \ {\n\ntemplate<std::uint32_t P>\nclass ModInt {\n    static_assert(P >= 2);\n\
     \    std::uint32_t v_ = 0;\n\npublic:\n    constexpr ModInt() = default;\n   \
     \ template<std::integral I>\n    constexpr ModInt(I x) {\n        if constexpr\
@@ -170,10 +173,11 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 5 \"daily/math/MultipleUnionCounter.hpp\"\
-    \n#include <map>\n#line 10 \"daily/math/MultipleUnionCounter.hpp\"\n\nnamespace\
-    \ eez::daily {\n\n// Sparse inclusion-exclusion for the union of positive multiples.\n\
-    template<class T>\nclass MultipleUnionCounter {\n    using U=std::uint64_t;\n\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 2 \"daily/math/MultipleUnionCounter.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/MultipleUnionCounter.hpp.html\n\
+    #line 6 \"daily/math/MultipleUnionCounter.hpp\"\n#include <map>\n#line 11 \"daily/math/MultipleUnionCounter.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Sparse inclusion-exclusion for the union of positive\
+    \ multiples.\ntemplate<class T>\nclass MultipleUnionCounter {\n    using U=std::uint64_t;\n\
     \    U limit_;\n    std::map<U,T> coeff_;\n\npublic:\n    MultipleUnionCounter(std::vector<U>\
     \ divisors,U max_query,std::size_t state_budget=100000)\n        : limit_(max_query)\
     \ {\n        if(!state_budget) throw std::invalid_argument(\"multiple union budget\
@@ -202,9 +206,10 @@ data:
     \           if(l>x) break;\n            const auto q=x/l;\n            const T\
     \ triangular=q%2?T(q)*T(q/2+1):T(q/2)*(T(q)+T{1});\n            result=result+w*T(l)*triangular;\n\
     \        }\n        return result;\n    }\n};\n}  // namespace eez::daily\n#line\
-    \ 8 \"daily/optimization/SimulatedAnnealing.hpp\"\n#include <random>\n#line 10\
-    \ \"daily/optimization/SimulatedAnnealing.hpp\"\n#include <type_traits>\n#line\
-    \ 12 \"daily/optimization/SimulatedAnnealing.hpp\"\n\nnamespace eez::daily {\n\
+    \ 2 \"daily/optimization/SimulatedAnnealing.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/optimization/SimulatedAnnealing.hpp.html\n\
+    #line 9 \"daily/optimization/SimulatedAnnealing.hpp\"\n#include <random>\n#line\
+    \ 11 \"daily/optimization/SimulatedAnnealing.hpp\"\n#include <type_traits>\n#line\
+    \ 13 \"daily/optimization/SimulatedAnnealing.hpp\"\n\nnamespace eez::daily {\n\
     \nstruct SimulatedAnnealingOptions {\n    std::size_t restarts=1,iterations=10000;\n\
     \    long double hot=1,cold=0.001L;\n    std::uint64_t seed=0x3af9d830591f37a3ULL;\n\
     \    bool maximize=true;\n};\n\ntemplate<class State>\nstruct SimulatedAnnealingResult\
@@ -414,7 +419,7 @@ data:
   isVerificationFile: false
   path: tests/daily_dimer_svd_and_annealing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_dimer_svd_and_annealing.cpp

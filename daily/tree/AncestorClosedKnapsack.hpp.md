@@ -10,14 +10,16 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/AncestorClosedKnapsack.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\nstruct PrerequisiteItem { int parent; std::size_t weight; std::int64_t value;\
-    \ };\nstruct PrerequisiteSelection {\n    std::size_t weight;\n    std::int64_t\
-    \ value;\n    std::vector<int> vertices;\n};\n\nclass AncestorClosedKnapsack {\n\
-    \    using Size=std::size_t;\n    using Val=std::int64_t;\n    Size width_;\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/AncestorClosedKnapsack.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/AncestorClosedKnapsack.hpp
+  bundledCode: "#line 2 \"daily/tree/AncestorClosedKnapsack.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/AncestorClosedKnapsack.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct PrerequisiteItem { int parent; std::size_t weight;\
+    \ std::int64_t value; };\nstruct PrerequisiteSelection {\n    std::size_t weight;\n\
+    \    std::int64_t value;\n    std::vector<int> vertices;\n};\n\nclass AncestorClosedKnapsack\
+    \ {\n    using Size=std::size_t;\n    using Val=std::int64_t;\n    Size width_;\n\
     \    std::vector<PrerequisiteItem> item_;\n    std::vector<int> order_;\n    std::vector<Size>\
     \ after_;\n    std::vector<std::optional<Val>> dp_;\n\n    static Val add(Val\
     \ a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b) ||\n  \
@@ -57,22 +59,23 @@ data:
     \ capacity) const {\n        check(capacity);\n        Size best=0;\n        for\
     \ (Size w=1;w<=capacity;++w)\n            if (at(0,w) && *at(0,w)>*at(0,best))\
     \ best=w;\n        return *exact(best);\n    }\n};\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::daily {\nstruct PrerequisiteItem { int parent;\
-    \ std::size_t weight; std::int64_t value; };\nstruct PrerequisiteSelection {\n\
-    \    std::size_t weight;\n    std::int64_t value;\n    std::vector<int> vertices;\n\
-    };\n\nclass AncestorClosedKnapsack {\n    using Size=std::size_t;\n    using Val=std::int64_t;\n\
-    \    Size width_;\n    std::vector<PrerequisiteItem> item_;\n    std::vector<int>\
-    \ order_;\n    std::vector<Size> after_;\n    std::vector<std::optional<Val>>\
-    \ dp_;\n\n    static Val add(Val a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b)\
-    \ ||\n            (b<0 && a<std::numeric_limits<Val>::min()-b))\n            throw\
-    \ std::overflow_error(\"prerequisite value sum\");\n        return a+b;\n    }\n\
-    \    auto& at(Size row,Size w) { return dp_[row*width_+w]; }\n    const auto&\
-    \ at(Size row,Size w) const { return dp_[row*width_+w]; }\n    void check(Size\
-    \ w) const { if (w>=width_) throw std::out_of_range(\"prerequisite capacity\"\
-    ); }\n\npublic:\n    AncestorClosedKnapsack(std::span<const PrerequisiteItem>\
-    \ items,Size capacity)\n        :width_(capacity+1),item_(items.begin(),items.end())\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/AncestorClosedKnapsack.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/AncestorClosedKnapsack.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\nstruct PrerequisiteItem { int parent; std::size_t weight;\
+    \ std::int64_t value; };\nstruct PrerequisiteSelection {\n    std::size_t weight;\n\
+    \    std::int64_t value;\n    std::vector<int> vertices;\n};\n\nclass AncestorClosedKnapsack\
+    \ {\n    using Size=std::size_t;\n    using Val=std::int64_t;\n    Size width_;\n\
+    \    std::vector<PrerequisiteItem> item_;\n    std::vector<int> order_;\n    std::vector<Size>\
+    \ after_;\n    std::vector<std::optional<Val>> dp_;\n\n    static Val add(Val\
+    \ a,Val b) {\n        if ((b>0 && a>std::numeric_limits<Val>::max()-b) ||\n  \
+    \          (b<0 && a<std::numeric_limits<Val>::min()-b))\n            throw std::overflow_error(\"\
+    prerequisite value sum\");\n        return a+b;\n    }\n    auto& at(Size row,Size\
+    \ w) { return dp_[row*width_+w]; }\n    const auto& at(Size row,Size w) const\
+    \ { return dp_[row*width_+w]; }\n    void check(Size w) const { if (w>=width_)\
+    \ throw std::out_of_range(\"prerequisite capacity\"); }\n\npublic:\n    AncestorClosedKnapsack(std::span<const\
+    \ PrerequisiteItem> items,Size capacity)\n        :width_(capacity+1),item_(items.begin(),items.end())\
     \ {\n        if (!width_ || items.size()>static_cast<Size>(std::numeric_limits<int>::max())\
     \ ||\n            items.size()+1>dp_.max_size()/width_) throw std::length_error(\"\
     prerequisite table size\");\n        const int n=static_cast<int>(items.size());\n\
@@ -108,7 +111,7 @@ data:
   path: daily/tree/AncestorClosedKnapsack.hpp
   requiredBy:
   - tests/daily_graph_games_and_forests.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/AncestorClosedKnapsack.hpp
@@ -137,7 +140,7 @@ title: "\u7956\u5148\u9078\u629E\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5
 ## 計算量
 
 品物数 $N$、構築時の容量上限 $W$ として、構築時間・領域は $O((N+1)(W+1))$。品物なしでも容量軸の初期化があり、容量が $0$ でも重さ $0$ の品物を判定する。
-`exact_value` は $O(1)$、`exact` は $O(N+1)$、照会時の容量を $C$ とした `best_at_most(C)` は $O(N+C+1)$。前順走査で、選ばない頂点の子孫を一度に飛ばす。
+`exact_value` は $O(1)$、`exact` は $O(N)$、照会時の容量を $C$ とした `best_at_most(C)` は $O(N+C)$。品物も照会容量も $0$ なら復元・照会は定数時間。前順走査で、選ばない頂点の子孫を一度に飛ばす。
 
 ```cpp
 #include "daily/tree/AncestorClosedKnapsack.hpp"

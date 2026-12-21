@@ -1,28 +1,28 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/fps/ConsecutiveSampleShift.hpp
     title: "\u591A\u9805\u5F0F\u306E\u9023\u7D9A\u30B5\u30F3\u30D7\u30EB\u306E\u79FB\
       \u52D5"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
       \u89E3\u30FB\u7D04\u6570\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/IntegerKthRoot.hpp
     title: "\u6574\u6570 k \u4E57\u6839"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/factorial
@@ -30,16 +30,16 @@ data:
     - https://judge.yosupo.jp/problem/factorial
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/factorial\"\n#line 2 \"daily/convolution/ntt998.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <concepts>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily::ntt998\
-    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
-    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
-    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
-    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
-    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
-    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
-    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n#include\
+    \ <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
+    using usize = std::size_t;\ninline constexpr u32 mod = 998244353;\ninline constexpr\
+    \ usize max_size = usize{1} << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n\
+    \    constexpr mint() = default;\n    template<std::integral T> requires (sizeof(T)\
+    \ <= sizeof(u64))\n    constexpr mint(T v) {\n        if constexpr (std::signed_integral<T>)\
+    \ {\n            auto r = static_cast<std::int64_t>(v) % mod;\n            x =\
+    \ static_cast<u32>(r < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
     \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
     \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
     \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
@@ -85,11 +85,13 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 4 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include\
-    \ <limits>\n#line 8 \"daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Given f(0),...,f(n-1) for deg f<n over a field, find f(c),...,f(c+m-1).\n\
-    template<class T,class Convolution,class Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const\
-    \ T> y,const T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
+    \    return out;\n}\n}\n#line 2 \"daily/math/PrimeFactorialIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/PrimeFactorialIndex.hpp.html\n\
+    #line 2 \"daily/fps/ConsecutiveSampleShift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/ConsecutiveSampleShift.hpp.html\n\
+    #line 5 \"daily/fps/ConsecutiveSampleShift.hpp\"\n#include <limits>\n#line 9 \"\
+    daily/fps/ConsecutiveSampleShift.hpp\"\n\nnamespace eez::daily {\n\n// Given f(0),...,f(n-1)\
+    \ for deg f<n over a field, find f(c),...,f(c+m-1).\ntemplate<class T,class Convolution,class\
+    \ Inverse>\nstd::vector<T> consecutive_sample_shift(std::span<const T> y,const\
+    \ T& c,std::size_t m,\n    const T& zero,const T& one,Convolution conv,Inverse\
     \ inv) {\n    const auto n=y.size();\n    if(!m||!n)return std::vector<T>(m,zero);\n\
     \    if(n==1)return std::vector<T>(m,y[0]);\n    if(n>std::numeric_limits<std::size_t>::max()-m)\n\
     \        throw std::length_error(\"sample-shift length overflows\");\n    T factorial=one,idx=one;\n\
@@ -113,7 +115,7 @@ data:
     \        else if(i<sum.size())values[j]=sum[i]*product;\n        if(j+1<m){\n\
     \            if(terms[j]==zero)--zeros;\n            else product=product*reciprocal[j];\n\
     \            enter(i+1);\n        }\n    }\n    return values;\n}\n\n} // namespace\
-    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ eez::daily\n#line 2 \"daily/math/Factor64.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/Factor64.hpp.html\n\
     #line 4 \"daily/math/Factor64.hpp\"\n#include <array>\n#line 8 \"daily/math/Factor64.hpp\"\
     \n#include <numeric>\n#line 11 \"daily/math/Factor64.hpp\"\n\nnamespace eez::daily\
     \ {\n\nnamespace factor64_detail {\nusing U = std::uint64_t;\ninline constexpr\
@@ -165,7 +167,8 @@ data:
     \ d = result[j] * power; // A divisor of n.\n                result.push_back(d);\n\
     \            }\n        }\n    }\n    std::sort(result.begin(), result.end());\n\
     \    return result;\n}\n} // namespace eez::daily\n#line 2 \"daily/math/IntegerKthRoot.hpp\"\
-    \n\n#line 6 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
+    \n// https://28q.github.io/eezCPLibrary/daily/math/IntegerKthRoot.hpp.html\n\n\
+    #line 7 \"daily/math/IntegerKthRoot.hpp\"\n\nnamespace eez::daily {\n\ninline\
     \ constexpr std::uint64_t integer_kth_root(std::uint64_t x, unsigned k) {\n  \
     \  if (!k) throw std::invalid_argument(\"zero root exponent\");\n    if (k ==\
     \ 1 || x <= 1) return x;\n    const unsigned bits = std::bit_width(x);\n    if\
@@ -175,7 +178,7 @@ data:
     \ };\n    std::uint64_t lo = 1, hi = std::uint64_t(1) << ((bits - 1) / k + 1);\n\
     \    while (hi - lo > 1) {\n        const auto m = lo + (hi - lo) / 2;\n     \
     \   (fits(m) ? lo : hi) = m;\n    }\n    return lo;\n}\n\n}  // namespace eez::daily\n\
-    #line 10 \"daily/math/PrimeFactorialIndex.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 11 \"daily/math/PrimeFactorialIndex.hpp\"\n\nnamespace eez::daily {\n\n\
     // The convolution callback multiplies coefficient vectors over F, of characteristic\
     \ p.\ntemplate<class F>\nclass PrimeFactorialIndex {\n    using U=std::uint32_t;\n\
     \    U p_,limit_,block_=1;\n    std::vector<F> prefix_;\n\n    static F inverse(F\
@@ -224,8 +227,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:00:37+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
 layout: document

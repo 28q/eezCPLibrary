@@ -11,16 +11,16 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/algorithm/MonotoneWindowFrontiers.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nstruct MonotoneWindowInterval {\n    std::size_t l,r;\n\
-    \    bool operator==(const MonotoneWindowInterval&) const=default;\n};\nstruct\
-    \ MonotoneWindowFrontiers {\n    std::vector<std::size_t> right;\n    std::uint64_t\
-    \ nonempty_count=0;\n    std::optional<MonotoneWindowInterval> shortest,longest;\n\
-    };\n\nnamespace monotone_windows_detail {\ninline void check(std::size_t n) {\n\
-    \    if (n>std::numeric_limits<std::uint32_t>::max() || n==std::numeric_limits<std::size_t>::max())\n\
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneWindowFrontiers.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MonotoneWindowFrontiers.hpp
+  bundledCode: "#line 2 \"daily/algorithm/MonotoneWindowFrontiers.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneWindowFrontiers.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MonotoneWindowInterval\
+    \ {\n    std::size_t l,r;\n    bool operator==(const MonotoneWindowInterval&)\
+    \ const=default;\n};\nstruct MonotoneWindowFrontiers {\n    std::vector<std::size_t>\
+    \ right;\n    std::uint64_t nonempty_count=0;\n    std::optional<MonotoneWindowInterval>\
+    \ shortest,longest;\n};\n\nnamespace monotone_windows_detail {\ninline void check(std::size_t\
+    \ n) {\n    if (n>std::numeric_limits<std::uint32_t>::max() || n==std::numeric_limits<std::size_t>::max())\n\
     \        throw std::length_error(\"monotone window size\");\n}\ninline void add(MonotoneWindowFrontiers&\
     \ out,std::size_t l,std::size_t first,std::size_t last) {\n    if (first>last)\
     \ return;\n    out.nonempty_count+=last-first+1;\n    // Left endpoints are processed\
@@ -48,9 +48,10 @@ data:
     \       }\n        out.right.push_back(valid?r:n+1);\n        if (valid) monotone_windows_detail::add(out,l,r==l?l+1:r,n);\n\
     \        if (l<r) state.pop_left(l);\n        else ++r;\n    }\n    return out;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MonotoneWindowInterval\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/MonotoneWindowFrontiers.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/MonotoneWindowFrontiers.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct MonotoneWindowInterval\
     \ {\n    std::size_t l,r;\n    bool operator==(const MonotoneWindowInterval&)\
     \ const=default;\n};\nstruct MonotoneWindowFrontiers {\n    std::vector<std::size_t>\
     \ right;\n    std::uint64_t nonempty_count=0;\n    std::optional<MonotoneWindowInterval>\
@@ -88,7 +89,7 @@ data:
   path: daily/algorithm/MonotoneWindowFrontiers.hpp
   requiredBy:
   - tests/daily_window_frontiers_and_co_ranks.cpp
-  timestamp: '2026-12-19 03:25:49+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/MonotoneWindowFrontiers.hpp
@@ -116,5 +117,5 @@ title: "\u5C3A\u53D6\u308A\u6CD5\u306B\u3088\u308B\u53EF\u5909\u9577\u533A\u9593
 
 ## 計算量
 
-$N$ 要素について状態操作 $O(N)$ 回、結果の領域 $O(N+1)$。成功した右追加と左削除はそれぞれ高々 $N$ 回。最大右端版の追加失敗は高々 $N$ 回、最小右端版の判定は高々 $2N$ 回。$N=0$ ではコールバックなし。
+$N$ 要素について状態操作 $O(N)$ 回、結果の領域 $O(N)$。成功した右追加と左削除はそれぞれ高々 $N$ 回。最大右端版の追加失敗は高々 $N$ 回、最小右端版の判定は高々 $2N$ 回。$N=0$ ではコールバックなし。
 対象区間の内側だけを保持する作業状態の時間・領域は別に求める。

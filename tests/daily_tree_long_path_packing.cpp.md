@@ -12,18 +12,18 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/tree/TreeLongPathPacking.hpp\"\n\n#include <algorithm>\n\
-    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass TreeLongPathPacking {\npublic:\n    using Length\
-    \ = std::uint64_t;\n    struct Edge { int u, v; Length length; };\n    struct\
-    \ Path { int u, v; Length length; };\n    struct Optimum { Length minimum_length;\
-    \ std::vector<Path> paths; };\n\n    TreeLongPathPacking(int n, std::span<const\
-    \ Edge> edges) {\n        if (n < 0) throw std::invalid_argument(\"TreeLongPathPacking:\
-    \ negative vertex count\");\n        std::vector<std::vector<std::pair<int, std::size_t>>>\
-    \ adj(n);\n        for (std::size_t i = 0; i < edges.size(); ++i) {\n        \
-    \    const auto [u, v, w] = edges[i];\n            if (u < 0 || u >= n || v <\
-    \ 0 || v >= n)\n                throw std::invalid_argument(\"TreeLongPathPacking:\
+  bundledCode: "#line 2 \"daily/tree/TreeLongPathPacking.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeLongPathPacking.hpp.html\n\
+    \n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass TreeLongPathPacking {\npublic:\n\
+    \    using Length = std::uint64_t;\n    struct Edge { int u, v; Length length;\
+    \ };\n    struct Path { int u, v; Length length; };\n    struct Optimum { Length\
+    \ minimum_length; std::vector<Path> paths; };\n\n    TreeLongPathPacking(int n,\
+    \ std::span<const Edge> edges) {\n        if (n < 0) throw std::invalid_argument(\"\
+    TreeLongPathPacking: negative vertex count\");\n        std::vector<std::vector<std::pair<int,\
+    \ std::size_t>>> adj(n);\n        for (std::size_t i = 0; i < edges.size(); ++i)\
+    \ {\n            const auto [u, v, w] = edges[i];\n            if (u < 0 || u\
+    \ >= n || v < 0 || v >= n)\n                throw std::invalid_argument(\"TreeLongPathPacking:\
     \ invalid vertex\");\n            if (w > std::numeric_limits<Length>::max() -\
     \ total_)\n                throw std::overflow_error(\"TreeLongPathPacking: total\
     \ length overflow\");\n            total_ += w;\n            adj[u].emplace_back(v,\
@@ -192,7 +192,7 @@ data:
   isVerificationFile: false
   path: tests/daily_tree_long_path_packing.cpp
   requiredBy: []
-  timestamp: '2026-12-19 06:04:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_tree_long_path_packing.cpp

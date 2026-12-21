@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/DynamicSubsetSumMex.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <memory>\n\
-    #include <optional>\n#include <stdexcept>\n#include <utility>\n\nnamespace eez::daily\
-    \ {\n\n// Multiset of positive items: first unachievable subset sum, dynamically.\n\
-    class DynamicSubsetSumMex {\npublic:\n    using UInt=std::uint64_t;\n    struct\
-    \ Frontier {\n        std::optional<UInt> mex;\n        std::optional<UInt> blocking_key;\n\
-    \        bool operator==(const Frontier&) const=default;\n    };\nprivate:\n \
-    \   static constexpr UInt cap=std::numeric_limits<UInt>::max();\n    struct Summary\
-    \ {\n        UInt need=0,sum=0;\n        bool overflow=false;\n    };\n    static\
-    \ Summary combine(Summary a,Summary b) {\n        // A saturated sum already meets\
-    \ every possible uint64 requirement.\n        const auto need=std::max(a.need,b.need-std::min(a.sum,b.need));\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubsetSumMex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicSubsetSumMex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/DynamicSubsetSumMex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubsetSumMex.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Multiset of positive items:\
+    \ first unachievable subset sum, dynamically.\nclass DynamicSubsetSumMex {\npublic:\n\
+    \    using UInt=std::uint64_t;\n    struct Frontier {\n        std::optional<UInt>\
+    \ mex;\n        std::optional<UInt> blocking_key;\n        bool operator==(const\
+    \ Frontier&) const=default;\n    };\nprivate:\n    static constexpr UInt cap=std::numeric_limits<UInt>::max();\n\
+    \    struct Summary {\n        UInt need=0,sum=0;\n        bool overflow=false;\n\
+    \    };\n    static Summary combine(Summary a,Summary b) {\n        // A saturated\
+    \ sum already meets every possible uint64 requirement.\n        const auto need=std::max(a.need,b.need-std::min(a.sum,b.need));\n\
     \        const bool over=a.overflow || b.overflow || b.sum>cap-a.sum;\n      \
     \  return {need,over?cap:a.sum+b.sum,over};\n    }\n    struct Node;\n    using\
     \ Ptr=std::unique_ptr<Node>;\n    struct Node {\n        UInt key,bit,count;\n\
@@ -69,11 +69,12 @@ data:
     \   return out;\n    }\n    std::optional<UInt> mex(UInt seed=1) const { return\
     \ frontier(seed).mex; }\n    UInt minimum_seed() const { return root_?root_->info.need:1;\
     \ }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n\nnamespace eez::daily {\n\n// Multiset of positive items: first\
-    \ unachievable subset sum, dynamically.\nclass DynamicSubsetSumMex {\npublic:\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicSubsetSumMex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSubsetSumMex.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <memory>\n#include <optional>\n#include <stdexcept>\n\
+    #include <utility>\n\nnamespace eez::daily {\n\n// Multiset of positive items:\
+    \ first unachievable subset sum, dynamically.\nclass DynamicSubsetSumMex {\npublic:\n\
     \    using UInt=std::uint64_t;\n    struct Frontier {\n        std::optional<UInt>\
     \ mex;\n        std::optional<UInt> blocking_key;\n        bool operator==(const\
     \ Frontier&) const=default;\n    };\nprivate:\n    static constexpr UInt cap=std::numeric_limits<UInt>::max();\n\
@@ -130,7 +131,7 @@ data:
   path: daily/data-structure/DynamicSubsetSumMex.hpp
   requiredBy:
   - tests/daily_dynamic_subset_sum_mex.cpp
-  timestamp: '2026-12-19 03:30:21+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/DynamicSubsetSumMex.hpp
@@ -163,7 +164,7 @@ $x>m$ なら $m$ は以降の値でも作れない。
 ## 計算量
 
 キーのビット幅 $W$、異なる値の個数 $D$（変更では操作前後の最大）に対し、変更・出現数照会・最小欠損値の照会は $O(1+\min(W,D))$。圧縮トライでは成功した部分木を要約で飛ばし、最初の停止点への経路だけを深くたどる。
-領域は $O(D+1)$、`minimum_seed` と `distinct` は $O(1)$。
+領域は $O(D)$、`minimum_seed` と `distinct` は $O(1)$。
 圧縮二分トライの各部分木に、全要素を処理するための必要初期値と総和を保存する。
 必要初期値と総和を $(a,s)$、$(b,t)$ とする二つの並びを連結すると、
 新しい要約は $(\max(a,\max(0,b-s)),s+t)$。

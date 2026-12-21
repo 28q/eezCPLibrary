@@ -10,13 +10,15 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/MatrixKrylov.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
-    \ T>\nclass MatrixKrylov {\n    T zero_,one_;\n    std::size_t dimension_;\n \
-    \   std::vector<std::vector<T>> terms_;\n    std::vector<T> recurrence_;\n\n \
-    \   std::vector<T> reduce_product(const std::vector<T>& a,const std::vector<T>&\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixKrylov.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/MatrixKrylov.hpp
+  bundledCode: "#line 2 \"daily/linear-algebra/MatrixKrylov.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixKrylov.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class T>\nclass MatrixKrylov {\n    T zero_,one_;\n    std::size_t\
+    \ dimension_;\n    std::vector<std::vector<T>> terms_;\n    std::vector<T> recurrence_;\n\
+    \n    std::vector<T> reduce_product(const std::vector<T>& a,const std::vector<T>&\
     \ b) const {\n        const auto d=a.size();\n        std::vector<T> c(d+d-1,zero_);\n\
     \        for(std::size_t i=0;i<d;++i)\n            for(std::size_t j=0;j<d;++j)c[i+j]=c[i+j]+a[i]*b[j];\n\
     \        for(std::size_t i=c.size();i-- >d;) {\n            const T x=c[i];\n\
@@ -49,15 +51,17 @@ data:
     \            if(k)q=reduce_product(q,q);\n        }\n        std::vector<T> result(dimension_,zero_);\n\
     \        for(std::size_t i=0;i<d;++i)\n            for(std::size_t j=0;j<dimension_;++j)result[j]=result[j]+p[i]*terms_[i][j];\n\
     \        return result;\n    }\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\ntemplate<class T>\nclass MatrixKrylov {\n    T zero_,one_;\n\
-    \    std::size_t dimension_;\n    std::vector<std::vector<T>> terms_;\n    std::vector<T>\
-    \ recurrence_;\n\n    std::vector<T> reduce_product(const std::vector<T>& a,const\
-    \ std::vector<T>& b) const {\n        const auto d=a.size();\n        std::vector<T>\
-    \ c(d+d-1,zero_);\n        for(std::size_t i=0;i<d;++i)\n            for(std::size_t\
-    \ j=0;j<d;++j)c[i+j]=c[i+j]+a[i]*b[j];\n        for(std::size_t i=c.size();i--\
-    \ >d;) {\n            const T x=c[i];\n            for(std::size_t j=0;j<d;++j)c[i-d+j]=c[i-d+j]+x*recurrence_[j];\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/MatrixKrylov.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/MatrixKrylov.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
+    \ntemplate<class T>\nclass MatrixKrylov {\n    T zero_,one_;\n    std::size_t\
+    \ dimension_;\n    std::vector<std::vector<T>> terms_;\n    std::vector<T> recurrence_;\n\
+    \n    std::vector<T> reduce_product(const std::vector<T>& a,const std::vector<T>&\
+    \ b) const {\n        const auto d=a.size();\n        std::vector<T> c(d+d-1,zero_);\n\
+    \        for(std::size_t i=0;i<d;++i)\n            for(std::size_t j=0;j<d;++j)c[i+j]=c[i+j]+a[i]*b[j];\n\
+    \        for(std::size_t i=c.size();i-- >d;) {\n            const T x=c[i];\n\
+    \            for(std::size_t j=0;j<d;++j)c[i-d+j]=c[i-d+j]+x*recurrence_[j];\n\
     \        }\n        return std::vector<T>(c.begin(),c.begin()+d);\n    }\npublic:\n\
     \    template<class Apply,class Inverse>\n    MatrixKrylov(std::span<const T>\
     \ start,const T& zero,const T& one,Apply apply,Inverse inv)\n        :zero_(zero),one_(one),dimension_(start.size())\
@@ -91,7 +95,7 @@ data:
   path: daily/linear-algebra/MatrixKrylov.hpp
   requiredBy:
   - tests/daily_q_binomial_and_krylov.cpp
-  timestamp: '2026-12-19 02:03:33+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/MatrixKrylov.hpp

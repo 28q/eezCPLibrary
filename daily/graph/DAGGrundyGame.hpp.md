@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/TopologicalSort.hpp
     title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\
       \u8DEF"
@@ -14,8 +14,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/graph/TopologicalSort.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/DAGGrundyGame.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGGrundyGame.hpp
+  bundledCode: "#line 2 \"daily/graph/DAGGrundyGame.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DAGGrundyGame.hpp.html\n\
+    #line 2 \"daily/graph/TopologicalSort.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/TopologicalSort.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <functional>\n#include <queue>\n\
     #include <vector>\n\nnamespace eez::daily {\nstruct TopologicalOrder {\n    std::vector<int>\
     \ order, cycle; // cycle omits the repeated closing vertex\n    bool unique; //\
@@ -39,9 +42,9 @@ data:
     \ = static_cast<int>(r.cycle.size());\n            r.cycle.push_back(v); v = pred[v];\n\
     \        }\n        r.cycle.erase(r.cycle.begin(), r.cycle.begin()+seen[v]);\n\
     \        std::reverse(r.cycle.begin(), r.cycle.end());\n    }\n    return r;\n\
-    }\n} // namespace eez::daily\n#line 4 \"daily/graph/DAGGrundyGame.hpp\"\n#include\
+    }\n} // namespace eez::daily\n#line 5 \"daily/graph/DAGGrundyGame.hpp\"\n#include\
     \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#line\
-    \ 9 \"daily/graph/DAGGrundyGame.hpp\"\n\nnamespace eez::daily {\nstruct GrundyTransition\
+    \ 10 \"daily/graph/DAGGrundyGame.hpp\"\n\nnamespace eez::daily {\nstruct GrundyTransition\
     \ { int to; std::size_t edge; };\nstruct GrundyWinningMove { std::size_t token;\
     \ int from,to; std::size_t edge; };\n\nclass DAGGrundyGame {\n    using Id=std::size_t;\n\
     \    std::vector<unsigned> value_;\n    std::vector<std::vector<GrundyTransition>>\
@@ -74,14 +77,15 @@ data:
     \                return GrundyWinningMove{i,u,v,e};\n            }\n        }\n\
     \        throw std::logic_error(\"nonzero nim sum has no reduction\");\n    }\n\
     };\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"TopologicalSort.hpp\"\n#include <cstddef>\n#include\
-    \ <optional>\n#include <span>\n#include <stdexcept>\n#include <utility>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nstruct GrundyTransition { int to; std::size_t\
-    \ edge; };\nstruct GrundyWinningMove { std::size_t token; int from,to; std::size_t\
-    \ edge; };\n\nclass DAGGrundyGame {\n    using Id=std::size_t;\n    std::vector<unsigned>\
-    \ value_;\n    std::vector<std::vector<GrundyTransition>> lower_;\n\n    void\
-    \ check(int v) const {\n        if(v<0 || static_cast<Id>(v)>=value_.size()) throw\
-    \ std::out_of_range(\"Grundy position\");\n    }\n\npublic:\n    DAGGrundyGame(int\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DAGGrundyGame.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/DAGGrundyGame.hpp.html\n#include\
+    \ \"TopologicalSort.hpp\"\n#include <cstddef>\n#include <optional>\n#include <span>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct GrundyTransition { int to; std::size_t edge; };\nstruct GrundyWinningMove\
+    \ { std::size_t token; int from,to; std::size_t edge; };\n\nclass DAGGrundyGame\
+    \ {\n    using Id=std::size_t;\n    std::vector<unsigned> value_;\n    std::vector<std::vector<GrundyTransition>>\
+    \ lower_;\n\n    void check(int v) const {\n        if(v<0 || static_cast<Id>(v)>=value_.size())\
+    \ throw std::out_of_range(\"Grundy position\");\n    }\n\npublic:\n    DAGGrundyGame(int\
     \ n,std::span<const std::pair<int,int>> edges) {\n        if(n<0) throw std::invalid_argument(\"\
     negative Grundy graph size\");\n        value_.resize(n);lower_.resize(n);\n \
     \       std::vector<std::vector<int>> g(n);\n        std::vector<std::vector<Id>>\
@@ -115,7 +119,7 @@ data:
   path: daily/graph/DAGGrundyGame.hpp
   requiredBy:
   - tests/daily_dag_grundy_game.cpp
-  timestamp: '2026-12-19 03:39:45+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DAGGrundyGame.hpp

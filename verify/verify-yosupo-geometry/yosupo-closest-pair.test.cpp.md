@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/geometry/ClosestPair2D.hpp
     title: "\u5E73\u9762\u30FB\u5186\u7B52\u30FB\u30C8\u30FC\u30E9\u30B9\u306E\u6700\
       \u8FD1\u70B9\u5BFE"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/closest_pair
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/closest_pair
   bundledCode: "#line 1 \"verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/closest_pair\"\n#line 2 \"\
-    daily/geometry/ClosestPair2D.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    daily/geometry/ClosestPair2D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/ClosestPair2D.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <optional>\n\
     #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily {\n\nstruct ClosestPoint2D { std::int64_t x, y; };\nstruct\
@@ -102,8 +102,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:42:12+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-geometry/yosupo-closest-pair.test.cpp
 layout: document

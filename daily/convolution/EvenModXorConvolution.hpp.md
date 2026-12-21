@@ -13,29 +13,32 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/convolution/WalshHadamard.hpp\"\n\n#include <bit>\n\
-    #include <cstddef>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Unnormalised transform (its square is N times the identity).\ntemplate<class\
-    \ T>\nvoid walsh_hadamard(std::vector<T>& a) {\n    const auto n = a.size();\n\
-    \    if (!n) return;\n    if (!std::has_single_bit(n)) throw std::invalid_argument(\"\
-    WHT size must be a power of two\");\n    for (std::size_t k = 1; k < n; k <<=\
-    \ 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k) for (std::size_t j\
-    \ = 0; j < k; ++j) {\n            const T x = a[i + j], y = a[i + k + j];\n  \
-    \          a[i + j] = x + y;\n            a[i + k + j] = x - y;\n        }\n \
-    \   }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>& a)\
-    \ {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n = static_cast<T>(a.size());\n\
-    \    if constexpr (requires { n.inv(); }) {\n        const auto scale = n.inv();\n\
-    \        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] * scale;\n   \
-    \ } else {\n        for (std::size_t i = 0; i < a.size(); ++i) a[i] = a[i] / n;\n\
-    \    }\n}\n\ntemplate<class T>\nstd::vector<T> xor_convolution(std::vector<T>\
-    \ a, std::vector<T> b) {\n    if (a.size() != b.size()) throw std::invalid_argument(\"\
-    XOR convolution size mismatch\");\n    if (a.empty()) return a;\n    walsh_hadamard(a);\n\
-    \    walsh_hadamard(b);\n    for (std::size_t i = 0; i < a.size(); ++i) a[i] =\
-    \ a[i] * b[i];\n    inverse_walsh_hadamard(a);\n    return a;\n}\n\n}  // namespace\
-    \ eez::daily\n#line 3 \"daily/convolution/EvenModXorConvolution.hpp\"\n\n#line\
-    \ 5 \"daily/convolution/EvenModXorConvolution.hpp\"\n#include <cstdint>\n#include\
-    \ <limits>\n#include <span>\n#line 10 \"daily/convolution/EvenModXorConvolution.hpp\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/convolution/EvenModXorConvolution.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/EvenModXorConvolution.hpp
+  bundledCode: "#line 2 \"daily/convolution/EvenModXorConvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/EvenModXorConvolution.hpp.html\n\
+    #line 2 \"daily/convolution/WalshHadamard.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html\n\
+    \n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Unnormalised transform (its square is N times the\
+    \ identity).\ntemplate<class T>\nvoid walsh_hadamard(std::vector<T>& a) {\n  \
+    \  const auto n = a.size();\n    if (!n) return;\n    if (!std::has_single_bit(n))\
+    \ throw std::invalid_argument(\"WHT size must be a power of two\");\n    for (std::size_t\
+    \ k = 1; k < n; k <<= 1) {\n        for (std::size_t i = 0; i < n; i += 2 * k)\
+    \ for (std::size_t j = 0; j < k; ++j) {\n            const T x = a[i + j], y =\
+    \ a[i + k + j];\n            a[i + j] = x + y;\n            a[i + k + j] = x -\
+    \ y;\n        }\n    }\n}\n\ntemplate<class T>\nvoid inverse_walsh_hadamard(std::vector<T>&\
+    \ a) {\n    if (a.empty()) return;\n    walsh_hadamard(a);\n    const auto n =\
+    \ static_cast<T>(a.size());\n    if constexpr (requires { n.inv(); }) {\n    \
+    \    const auto scale = n.inv();\n        for (std::size_t i = 0; i < a.size();\
+    \ ++i) a[i] = a[i] * scale;\n    } else {\n        for (std::size_t i = 0; i <\
+    \ a.size(); ++i) a[i] = a[i] / n;\n    }\n}\n\ntemplate<class T>\nstd::vector<T>\
+    \ xor_convolution(std::vector<T> a, std::vector<T> b) {\n    if (a.size() != b.size())\
+    \ throw std::invalid_argument(\"XOR convolution size mismatch\");\n    if (a.empty())\
+    \ return a;\n    walsh_hadamard(a);\n    walsh_hadamard(b);\n    for (std::size_t\
+    \ i = 0; i < a.size(); ++i) a[i] = a[i] * b[i];\n    inverse_walsh_hadamard(a);\n\
+    \    return a;\n}\n\n}  // namespace eez::daily\n#line 4 \"daily/convolution/EvenModXorConvolution.hpp\"\
+    \n\n#line 6 \"daily/convolution/EvenModXorConvolution.hpp\"\n#include <cstdint>\n\
+    #include <limits>\n#include <span>\n#line 11 \"daily/convolution/EvenModXorConvolution.hpp\"\
     \n\nnamespace eez::daily {\nnamespace even_xor_detail {\n// The low 128 bits suffice\
     \ for the transform, including its exact final division.\nstruct Wide {\n    using\
     \ U=std::uint64_t;\n    U lo=0,hi=0;\n    friend Wide operator+(Wide a,Wide b)\
@@ -65,13 +68,15 @@ data:
     \ x[i]=x[i]*y[i];\n    walsh_hadamard(x);\n    for(std::size_t i=0;i<x.size();++i)\n\
     \        out[i]=((x[i].lo>>shift)|(x[i].hi<<(64-shift)))&mask;\n    return out;\n\
     }\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"WalshHadamard.hpp\"\n\n#include <bit>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\nnamespace even_xor_detail {\n// The low\
-    \ 128 bits suffice for the transform, including its exact final division.\nstruct\
-    \ Wide {\n    using U=std::uint64_t;\n    U lo=0,hi=0;\n    friend Wide operator+(Wide\
-    \ a,Wide b) {\n        const auto lo=a.lo+b.lo;\n        return {lo,a.hi+b.hi+(lo<a.lo)};\n\
-    \    }\n    friend Wide operator-(Wide a,Wide b) {\n        return {a.lo-b.lo,a.hi-b.hi-(a.lo<b.lo)};\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/EvenModXorConvolution.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/EvenModXorConvolution.hpp.html\n\
+    #include \"WalshHadamard.hpp\"\n\n#include <bit>\n#include <cstdint>\n#include\
+    \ <limits>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\nnamespace even_xor_detail {\n// The low 128 bits suffice for the\
+    \ transform, including its exact final division.\nstruct Wide {\n    using U=std::uint64_t;\n\
+    \    U lo=0,hi=0;\n    friend Wide operator+(Wide a,Wide b) {\n        const auto\
+    \ lo=a.lo+b.lo;\n        return {lo,a.hi+b.hi+(lo<a.lo)};\n    }\n    friend Wide\
+    \ operator-(Wide a,Wide b) {\n        return {a.lo-b.lo,a.hi-b.hi-(a.lo<b.lo)};\n\
     \    }\n    friend Wide operator*(Wide a,Wide b) {\n        constexpr auto mask=U{0xffffffff};\n\
     \        const auto ll=(a.lo&mask)*(b.lo&mask);\n        const auto lh=(a.lo&mask)*(b.lo>>32);\n\
     \        const auto hl=(a.lo>>32)*(b.lo&mask);\n        const auto mid=(ll>>32)+(lh&mask)+(hl&mask);\n\
@@ -102,7 +107,7 @@ data:
   path: daily/convolution/EvenModXorConvolution.hpp
   requiredBy:
   - tests/daily_dyadic_field_and_cover.cpp
-  timestamp: '2026-12-19 03:12:55+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/convolution/EvenModXorConvolution.hpp

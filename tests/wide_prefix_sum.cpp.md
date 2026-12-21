@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/data-structure/WidePrefixSum.hpp
     title: "\u9AD8\u5206\u5C90\u30FB\u7B26\u53F7\u306A\u3057\u70B9\u52A0\u7B97\u3068\
       \u533A\u9593\u548C"
@@ -12,12 +12,12 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"fast/data-structure/WidePrefixSum.hpp\"\n#include <array>\n\
-    #include <bit>\n#include <cassert>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <type_traits>\n#include <vector>\n\
-    #if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast {\n\
-    \n// Point addition and half-open range sums modulo 2^32/2^64.\n// Store each\
-    \ node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
+  bundledCode: "#line 2 \"fast/data-structure/WidePrefixSum.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/data-structure/WidePrefixSum.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <cassert>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <type_traits>\n\
+    #include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace\
+    \ eez::fast {\n\n// Point addition and half-open range sums modulo 2^32/2^64.\n\
+    // Store each node's *exclusive* child prefixes in one aligned cache line.\ntemplate<class\
     \ U = std::uint64_t>\nclass WidePrefixSum {\n    static_assert(std::is_same_v<U,\
     \ std::uint32_t> || std::is_same_v<U, std::uint64_t>);\n    static constexpr unsigned\
     \ B = 64 / sizeof(U);\n    static constexpr unsigned LOG = B == 8 ? 3 : 4;\n \
@@ -136,7 +136,7 @@ data:
   isVerificationFile: false
   path: tests/wide_prefix_sum.cpp
   requiredBy: []
-  timestamp: '2026-12-18 18:09:50+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/wide_prefix_sum.cpp

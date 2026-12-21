@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/DynamicSequenceFold.hpp
     title: "\u9577\u3055\u304C\u5909\u308F\u308B\u5217\u306E\u533A\u9593\u96C6\u7D04\
       \u30FB\u4F5C\u7528\u30FB\u53CD\u8EE2 (DynamicSequenceFold)"
@@ -12,12 +12,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DynamicSequenceFold.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n\n#include <cstddef>\n#include\
-    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \n// Implicit treap with ordered aggregates. Map(action,aggregate,length)\n//\
-    \ distributes over concatenation; Compose(newer,older) is newer after older.\n\
+  bundledCode: "#line 2 \"daily/data-structure/DynamicSequenceFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicSequenceFold.hpp.html\n\
+    \n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\n// Implicit treap with ordered aggregates. Map(action,aggregate,length)\n\
+    // distributes over concatenation; Compose(newer,older) is newer after older.\n\
     template<class T,class Action,class Combine,class Map,class Compose>\nclass DynamicSequenceFold\
     \ {\n    struct Node {\n        T value,forward,backward;\n        std::optional<Action>\
     \ lazy;\n        std::uint64_t priority;\n        int left=0,right=0,size=1;\n\
@@ -185,7 +184,7 @@ data:
   isVerificationFile: false
   path: tests/dynamic_sequence_fold.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:50:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/dynamic_sequence_fold.cpp

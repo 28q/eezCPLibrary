@@ -11,10 +11,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/linear-algebra/SymmetricJacobiEigen.hpp\"\n#include\
-    \ <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nenum class SymmetricEigenStatus { converged,sweep_limit,overflow };\nstruct\
+  bundledCode: "#line 2 \"daily/linear-algebra/SymmetricJacobiEigen.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SymmetricJacobiEigen.hpp.html\n\
+    #include <algorithm>\n#include <cmath>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nenum class SymmetricEigenStatus { converged,sweep_limit,overflow };\nstruct\
     \ SymmetricJacobiEigen {\n    std::vector<long double> eigenvalues;\n    std::vector<std::vector<long\
     \ double>> eigenvectors; // eigenvectors[j][i]\n    long double max_scaled_off_diagonal=0;\n\
     \    std::size_t sweeps=0;\n    SymmetricEigenStatus status=SymmetricEigenStatus::sweep_limit;\n\
@@ -141,7 +141,7 @@ data:
   isVerificationFile: false
   path: tests/daily_symmetric_jacobi_eigen.cpp
   requiredBy: []
-  timestamp: '2026-12-19 05:30:53+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_symmetric_jacobi_eigen.cpp

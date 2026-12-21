@@ -10,14 +10,17 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/dp/SubsetPartition.hpp\"\n#include <cstddef>\n#include\
-    \ <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
-    \ eez::daily {\n\nstruct SubsetPartitionResult {\n    long long cost;\n    std::vector<std::size_t>\
-    \ blocks;\n};\n\n// block_cost(mask) returns optional<long long>; nullopt forbids\
-    \ the block.\ntemplate<class Cost>\nstd::optional<SubsetPartitionResult> subset_partition(int\
-    \ n, Cost block_cost) {\n    if (n < 0 || n > 20) throw std::invalid_argument(\"\
-    subset partition size\");\n    const auto size = std::size_t{1} << n;\n    std::vector<std::optional<long\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/dp/SubsetPartition.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubsetPartition.hpp
+  bundledCode: "#line 2 \"daily/dp/SubsetPartition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/dp/SubsetPartition.hpp.html\n\
+    #include <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct SubsetPartitionResult {\n\
+    \    long long cost;\n    std::vector<std::size_t> blocks;\n};\n\n// block_cost(mask)\
+    \ returns optional<long long>; nullopt forbids the block.\ntemplate<class Cost>\n\
+    std::optional<SubsetPartitionResult> subset_partition(int n, Cost block_cost)\
+    \ {\n    if (n < 0 || n > 20) throw std::invalid_argument(\"subset partition size\"\
+    );\n    const auto size = std::size_t{1} << n;\n    std::vector<std::optional<long\
     \ long>> cost(size), dp(size);\n    std::vector<std::size_t> choice(size);\n \
     \   for (std::size_t s = 1; s < size; ++s) cost[s] = block_cost(s);\n    dp[0]\
     \ = 0;\n    for (std::size_t s = 1; s < size; ++s) {\n        const auto first\
@@ -33,9 +36,11 @@ data:
     \ }\n    }\n    if (!dp.back()) return std::nullopt;\n    SubsetPartitionResult\
     \ result{*dp.back(), {}};\n    for (auto s = size - 1; s; s ^= choice[s]) result.blocks.push_back(choice[s]);\n\
     \    return result;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <cstddef>\n#include <limits>\n#include <optional>\n\
-    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct SubsetPartitionResult\
-    \ {\n    long long cost;\n    std::vector<std::size_t> blocks;\n};\n\n// block_cost(mask)\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/SubsetPartition.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/dp/SubsetPartition.hpp.html\n#include\
+    \ <cstddef>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\n\nstruct SubsetPartitionResult {\n    long\
+    \ long cost;\n    std::vector<std::size_t> blocks;\n};\n\n// block_cost(mask)\
     \ returns optional<long long>; nullopt forbids the block.\ntemplate<class Cost>\n\
     std::optional<SubsetPartitionResult> subset_partition(int n, Cost block_cost)\
     \ {\n    if (n < 0 || n > 20) throw std::invalid_argument(\"subset partition size\"\
@@ -60,7 +65,7 @@ data:
   path: daily/dp/SubsetPartition.hpp
   requiredBy:
   - tests/daily_partition_and_order.cpp
-  timestamp: '2026-12-19 01:49:09+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/dp/SubsetPartition.hpp

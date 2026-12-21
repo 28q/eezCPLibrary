@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/convolution/RelaxedConvolution.hpp
     title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
       \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
-  - icon: ':heavy_check_mark:'
+  - icon: ':question:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy:
@@ -33,9 +33,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/fps/OnlineSeries.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/convolution/ntt998.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/daily/fps/OnlineSeries.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/OnlineSeries.hpp
+  bundledCode: "#line 2 \"daily/fps/OnlineSeries.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/OnlineSeries.hpp.html\n\
+    #line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n\
     #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\
     \nnamespace eez::daily::ntt998 {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\n\
@@ -91,14 +92,15 @@ data:
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
     \    return out;\n}\n}\n#line 2 \"daily/convolution/RelaxedConvolution.hpp\"\n\
-    // eez CP Library: https://github.com/28q/eezCPLibrary\n\n#line 5 \"daily/convolution/RelaxedConvolution.hpp\"\
-    \n#include <functional>\n#line 8 \"daily/convolution/RelaxedConvolution.hpp\"\n\
-    #include <utility>\n#line 10 \"daily/convolution/RelaxedConvolution.hpp\"\n\n\
-    namespace eez::daily {\n\n// Both input streams are extended together. Returns\
-    \ c_t = sum_i a_i*b_(t-i)\n// on the push at timestamp t. The block backend must\
-    \ preserve operand order.\ntemplate<class T,class Convolution,class Add=std::plus<T>,class\
-    \ Multiply=std::multiplies<T>>\nclass RelaxedConvolution {\n    T zero;\n    [[no_unique_address]]\
-    \ Convolution convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
+    // https://28q.github.io/eezCPLibrary/daily/convolution/RelaxedConvolution.hpp.html\n\
+    \n#line 5 \"daily/convolution/RelaxedConvolution.hpp\"\n#include <functional>\n\
+    #line 8 \"daily/convolution/RelaxedConvolution.hpp\"\n#include <utility>\n#line\
+    \ 10 \"daily/convolution/RelaxedConvolution.hpp\"\n\nnamespace eez::daily {\n\n\
+    // Both input streams are extended together. Returns c_t = sum_i a_i*b_(t-i)\n\
+    // on the push at timestamp t. The block backend must preserve operand order.\n\
+    template<class T,class Convolution,class Add=std::plus<T>,class Multiply=std::multiplies<T>>\n\
+    class RelaxedConvolution {\n    T zero;\n    [[no_unique_address]] Convolution\
+    \ convolution;\n    [[no_unique_address]] Add add;\n    [[no_unique_address]]\
     \ Multiply mul;\n    std::vector<T> a,b,out;\n\n    void accumulate(std::size_t\
     \ i,const T& x) { out[i]=add(out[i],x); }\n\n    void schedule(std::size_t p,std::size_t\
     \ w,std::size_t x,std::size_t y) {\n        if(w<=32) {\n            for(std::size_t\
@@ -184,7 +186,8 @@ data:
     \      if (!k.empty()) edges.push_back({u,v,std::move(k)});\n    }\n    Table\
     \ solve() const {\n        Table a=base;\n        solve_range(a,0,len);\n    \
     \    return a;\n    }\n};\n} // namespace eez::daily::fps998\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/OnlineSeries.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/OnlineSeries.hpp.html\n#include\
     \ \"../convolution/ntt998.hpp\"\n#include \"../convolution/RelaxedConvolution.hpp\"\
     \n\nnamespace eez::daily::fps998 {\nusing ntt998::mint;\nusing ntt998::usize;\n\
     \n// Return [x^t] A(x)K(x) on receipt of a_t. K is known in advance.\nclass SemiRelaxedConvolution\
@@ -259,7 +262,7 @@ data:
   - tests/daily_fps_system.cpp
   - tests/daily_fps_toolkit.cpp
   - tests/daily_online_functions.cpp
-  timestamp: '2026-12-20 02:32:20+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/fps/OnlineSeries.hpp

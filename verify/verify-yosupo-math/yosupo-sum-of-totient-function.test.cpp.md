@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/SummatoryDeconvolution.hpp
     title: "Dirichlet \u7573\u307F\u8FBC\u307F\u304B\u3089\u7DCF\u548C\u3092\u5FA9\
       \u5143 (SummatoryDeconvolution)"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/sum_of_totient_function
@@ -17,7 +17,7 @@ data:
     - https://judge.yosupo.jp/problem/sum_of_totient_function
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/sum_of_totient_function\"\n\
-    #line 2 \"daily/math/SummatoryDeconvolution.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/math/SummatoryDeconvolution.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SummatoryDeconvolution.hpp.html\n\
     \n#include <cstddef>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// small[x] = sum_{i<=x} f(i),\
     \ g_sum and h_sum are prefix sums of\n// g and g*f (Dirichlet convolution), where\
@@ -68,8 +68,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
   requiredBy: []
-  timestamp: '2026-12-15 23:26:52+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-sum-of-totient-function.test.cpp
 layout: document

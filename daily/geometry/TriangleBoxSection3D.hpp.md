@@ -17,24 +17,28 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/RationalCompare.hpp\"\n#include <cstdint>\n#include\
-    \ <stdexcept>\n\nnamespace eez::daily {\n\n// Compare a/b and c/d without forming\
-    \ cross-products. Denominators must be nonzero.\nconstexpr int rational_compare(std::int64_t\
-    \ a, std::int64_t b,\n                               std::int64_t c, std::int64_t\
-    \ d) {\n    using U = std::uint64_t;\n    if (!b || !d) throw std::invalid_argument(\"\
-    zero rational denominator\");\n    const auto magnitude = [](std::int64_t x) {\n\
-    \        const auto y = static_cast<U>(x);\n        return x < 0 ? U{0} - y :\
-    \ y;\n    };\n    const bool na = a != 0 && ((a < 0) != (b < 0));\n    const bool\
-    \ nc = c != 0 && ((c < 0) != (d < 0));\n    if (na != nc) return na ? -1 : 1;\n\
-    \    int sign = na ? -1 : 1;\n    U p = magnitude(a), q = magnitude(b), r = magnitude(c),\
-    \ s = magnitude(d);\n    while (true) {\n        const U i = p / q, j = r / s;\n\
-    \        if (i != j) return i < j ? -sign : sign;\n        const U x = p % q,\
-    \ y = r % s;\n        if (!x || !y) return x == y ? 0 : (!x ? -sign : sign);\n\
-    \        p = q; q = x;\n        r = s; s = y;\n        sign = -sign;\n    }\n\
-    }\n\n} // namespace eez::daily\n#line 2 \"daily/geometry/SegmentTriangleSection3D.hpp\"\
-    \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#line 6 \"daily/geometry/SegmentTriangleSection3D.hpp\"\
-    \n#include <numeric>\n#include <optional>\n#line 9 \"daily/geometry/SegmentTriangleSection3D.hpp\"\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/geometry/TriangleBoxSection3D.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/TriangleBoxSection3D.hpp
+  bundledCode: "#line 2 \"daily/geometry/TriangleBoxSection3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/TriangleBoxSection3D.hpp.html\n\
+    #line 2 \"daily/math/RationalCompare.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/RationalCompare.hpp.html\n\
+    #include <cstdint>\n#include <stdexcept>\n\nnamespace eez::daily {\n\n// Compare\
+    \ a/b and c/d without forming cross-products. Denominators must be nonzero.\n\
+    constexpr int rational_compare(std::int64_t a, std::int64_t b,\n             \
+    \                  std::int64_t c, std::int64_t d) {\n    using U = std::uint64_t;\n\
+    \    if (!b || !d) throw std::invalid_argument(\"zero rational denominator\");\n\
+    \    const auto magnitude = [](std::int64_t x) {\n        const auto y = static_cast<U>(x);\n\
+    \        return x < 0 ? U{0} - y : y;\n    };\n    const bool na = a != 0 && ((a\
+    \ < 0) != (b < 0));\n    const bool nc = c != 0 && ((c < 0) != (d < 0));\n   \
+    \ if (na != nc) return na ? -1 : 1;\n    int sign = na ? -1 : 1;\n    U p = magnitude(a),\
+    \ q = magnitude(b), r = magnitude(c), s = magnitude(d);\n    while (true) {\n\
+    \        const U i = p / q, j = r / s;\n        if (i != j) return i < j ? -sign\
+    \ : sign;\n        const U x = p % q, y = r % s;\n        if (!x || !y) return\
+    \ x == y ? 0 : (!x ? -sign : sign);\n        p = q; q = x;\n        r = s; s =\
+    \ y;\n        sign = -sign;\n    }\n}\n\n} // namespace eez::daily\n#line 2 \"\
+    daily/geometry/SegmentTriangleSection3D.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#line 7 \"daily/geometry/SegmentTriangleSection3D.hpp\"\
+    \n#include <numeric>\n#include <optional>\n#line 10 \"daily/geometry/SegmentTriangleSection3D.hpp\"\
     \n\nnamespace eez::daily::geo3d {\n\nstruct IntegerPoint3D { std::int64_t x,y,z;\
     \ };\nstruct SectionParameter3D { std::uint64_t numerator,denominator; };\nstruct\
     \ SegmentTriangleInterval3D { SectionParameter3D first,last; };\n\nnamespace segment_triangle_detail\
@@ -77,7 +81,7 @@ data:
     \    const I t=sign*cross(w,e)[k],s=sign*cross(w,d)[k];\n    if (t<0 || t>den\
     \ || s<0 || s>den) return std::nullopt;\n    const auto f=fraction(t,den);\n \
     \   return SegmentTriangleInterval3D{f,f};\n}\n\n} // namespace eez::daily::geo3d\n\
-    #line 10 \"daily/geometry/TriangleBoxSection3D.hpp\"\n#include <utility>\n#include\
+    #line 11 \"daily/geometry/TriangleBoxSection3D.hpp\"\n#include <utility>\n#include\
     \ <vector>\n\nnamespace eez::daily::geo3d {\n\nstruct RationalSectionPoint3D {\n\
     \    IntegerPoint3D numerator;\n    std::int64_t denominator;\n};\nstruct TriangleBoxSection3D\
     \ {\n    std::vector<RationalSectionPoint3D> vertices;\n    bool meets_box_interior=false;\n\
@@ -132,7 +136,9 @@ data:
     \          if (next==param.size()) throw std::logic_error(\"triangle-box section\
     \ adjacency\");\n            prev=cur;cur=next;\n        }\n    }\n    return\
     \ out;\n}\n\n} // namespace eez::daily::geo3d\n"
-  code: "#pragma once\n#include \"../math/RationalCompare.hpp\"\n#include \"SegmentTriangleSection3D.hpp\"\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/TriangleBoxSection3D.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/geometry/TriangleBoxSection3D.hpp.html\n\
+    #include \"../math/RationalCompare.hpp\"\n#include \"SegmentTriangleSection3D.hpp\"\
     \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
     #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
     \nnamespace eez::daily::geo3d {\n\nstruct RationalSectionPoint3D {\n    IntegerPoint3D\
@@ -196,7 +202,7 @@ data:
   path: daily/geometry/TriangleBoxSection3D.hpp
   requiredBy:
   - tests/daily_triangle_box_section_3d.cpp
-  timestamp: '2026-12-19 05:43:07+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/geometry/TriangleBoxSection3D.hpp

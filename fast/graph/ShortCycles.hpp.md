@@ -6,56 +6,59 @@ data:
     path: tests/short_cycles.cpp
     title: tests/short_cycles.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
     title: verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
     title: verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"fast/graph/ShortCycles.hpp\"\n#include <algorithm>\n#include\
-    \ <climits>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::fast {\n// Vertex-simple undirected\
-    \ cycles; different parallel input edges are\n// different choices. F is a commutative\
-    \ semiring with F(0), + and *.\ntemplate<class F>\nclass ShortCycles {\npublic:\n\
-    \    struct Profile {\n        F total;\n        // Partial derivatives, not contributions\
-    \ multiplied by own weight.\n        std::vector<F> vertex, edge;\n    };\nprivate:\n\
-    \    struct Arc { int to, id; };\n    int n_, unique_ = 0;\n    std::vector<int>\
-    \ group_, rank_;\n    std::vector<std::vector<Arc>> adj_;\n\n    template<bool\
-    \ four>\n    Profile evaluate(const std::vector<F>& x, const std::vector<F>& w)\
-    \ const {\n        if (x.size() != adj_.size() || w.size() != group_.size())\n\
-    \            throw std::invalid_argument(\"cycle weight count\");\n        std::vector<F>\
-    \ y(unique_,F(0)), g(unique_,F(0)), h(n_,F(0));\n        for (std::size_t i =\
-    \ 0; i < group_.size(); ++i) {\n            int j = group_[i];\n            if\
-    \ (j >= 0) y[j] = y[j] + w[i];\n        }\n        std::vector<int> mark(n_,INT_MIN);\n\
-    \        std::vector<int> direct(four ? 0 : n_);\n        std::vector<F> sums(four\
-    \ ? n_ : 0,F(0));\n        F total(0);\n        for (int a = 0; a < n_; ++a) {\n\
-    \            // a is the unique maximum in degree order.\n            int lower\
-    \ = 0;\n            for (auto [b,i] : adj_[a]) {\n                if (rank_[b]\
-    \ >= rank_[a]) break;\n                ++lower;\n                if constexpr\
-    \ (!four) { mark[b] = a; direct[b] = i; }\n            }\n            if (lower\
-    \ < 2) continue;\n            for (int pass = 0; pass < (four ? 2 : 1); ++pass)\
-    \ {\n                int stamp = pass ? -a-1 : a;\n                for (int t\
-    \ = 0; t < lower; ++t) {\n                    auto [b,i] = adj_[a][pass ? lower-1-t\
-    \ : t];\n                    F via = x[b]*y[i];\n                    F leave(0);\n\
-    \                    for (auto [c,j] : adj_[b]) {\n                        if\
-    \ (rank_[c] >= (four ? rank_[a] : rank_[b])) break;\n                        if\
-    \ constexpr (four) {\n                            // Sums of earlier a-d-c wedges\
-    \ excluding both\n                            // endpoints. Reverse order supplies\
-    \ the other side.\n                            F path = via*y[j];\n          \
-    \                  if (mark[c] != stamp) {\n                                mark[c]\
-    \ = stamp;\n                                sums[c] = path;\n                \
-    \                continue;\n                            }\n                  \
-    \          F rest = x[a]*x[c]*sums[c];\n                            leave = leave\
-    \ + rest*y[j];\n                            g[j] = g[j] + rest*via;\n        \
-    \                    if (!pass) {\n                                F both = path*sums[c];\n\
-    \                                h[a] = h[a] + x[c]*both;\n                  \
-    \              h[c] = h[c] + x[a]*both;\n                            }\n     \
-    \                       sums[c] = sums[c] + path;\n                        } else\
+    links:
+    - https://28q.github.io/eezCPLibrary/fast/graph/ShortCycles.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/graph/ShortCycles.hpp
+  bundledCode: "#line 2 \"fast/graph/ShortCycles.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/graph/ShortCycles.hpp.html\n\
+    #include <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
+    \ {\n// Vertex-simple undirected cycles; different parallel input edges are\n\
+    // different choices. F is a commutative semiring with F(0), + and *.\ntemplate<class\
+    \ F>\nclass ShortCycles {\npublic:\n    struct Profile {\n        F total;\n \
+    \       // Partial derivatives, not contributions multiplied by own weight.\n\
+    \        std::vector<F> vertex, edge;\n    };\nprivate:\n    struct Arc { int\
+    \ to, id; };\n    int n_, unique_ = 0;\n    std::vector<int> group_, rank_;\n\
+    \    std::vector<std::vector<Arc>> adj_;\n\n    template<bool four>\n    Profile\
+    \ evaluate(const std::vector<F>& x, const std::vector<F>& w) const {\n       \
+    \ if (x.size() != adj_.size() || w.size() != group_.size())\n            throw\
+    \ std::invalid_argument(\"cycle weight count\");\n        std::vector<F> y(unique_,F(0)),\
+    \ g(unique_,F(0)), h(n_,F(0));\n        for (std::size_t i = 0; i < group_.size();\
+    \ ++i) {\n            int j = group_[i];\n            if (j >= 0) y[j] = y[j]\
+    \ + w[i];\n        }\n        std::vector<int> mark(n_,INT_MIN);\n        std::vector<int>\
+    \ direct(four ? 0 : n_);\n        std::vector<F> sums(four ? n_ : 0,F(0));\n \
+    \       F total(0);\n        for (int a = 0; a < n_; ++a) {\n            // a\
+    \ is the unique maximum in degree order.\n            int lower = 0;\n       \
+    \     for (auto [b,i] : adj_[a]) {\n                if (rank_[b] >= rank_[a])\
+    \ break;\n                ++lower;\n                if constexpr (!four) { mark[b]\
+    \ = a; direct[b] = i; }\n            }\n            if (lower < 2) continue;\n\
+    \            for (int pass = 0; pass < (four ? 2 : 1); ++pass) {\n           \
+    \     int stamp = pass ? -a-1 : a;\n                for (int t = 0; t < lower;\
+    \ ++t) {\n                    auto [b,i] = adj_[a][pass ? lower-1-t : t];\n  \
+    \                  F via = x[b]*y[i];\n                    F leave(0);\n     \
+    \               for (auto [c,j] : adj_[b]) {\n                        if (rank_[c]\
+    \ >= (four ? rank_[a] : rank_[b])) break;\n                        if constexpr\
+    \ (four) {\n                            // Sums of earlier a-d-c wedges excluding\
+    \ both\n                            // endpoints. Reverse order supplies the other\
+    \ side.\n                            F path = via*y[j];\n                    \
+    \        if (mark[c] != stamp) {\n                                mark[c] = stamp;\n\
+    \                                sums[c] = path;\n                           \
+    \     continue;\n                            }\n                            F\
+    \ rest = x[a]*x[c]*sums[c];\n                            leave = leave + rest*y[j];\n\
+    \                            g[j] = g[j] + rest*via;\n                       \
+    \     if (!pass) {\n                                F both = path*sums[c];\n \
+    \                               h[a] = h[a] + x[c]*both;\n                   \
+    \             h[c] = h[c] + x[a]*both;\n                            }\n      \
+    \                      sums[c] = sums[c] + path;\n                        } else\
     \ {\n                            if (mark[c] != a) continue;\n               \
     \             int k = direct[c];\n                            F ends = x[a]*x[c];\n\
     \                            F rest = ends*y[k];\n                           \
@@ -94,45 +97,47 @@ data:
     \ edge) const {\n        return evaluate<false>(vertex,edge);\n    }\n    Profile\
     \ quadrangles(const std::vector<F>& vertex, const std::vector<F>& edge) const\
     \ {\n        return evaluate<true>(vertex,edge);\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n#include <algorithm>\n#include <climits>\n#include <cstddef>\n\
-    #include <numeric>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::fast {\n// Vertex-simple undirected cycles; different parallel\
-    \ input edges are\n// different choices. F is a commutative semiring with F(0),\
-    \ + and *.\ntemplate<class F>\nclass ShortCycles {\npublic:\n    struct Profile\
-    \ {\n        F total;\n        // Partial derivatives, not contributions multiplied\
-    \ by own weight.\n        std::vector<F> vertex, edge;\n    };\nprivate:\n   \
-    \ struct Arc { int to, id; };\n    int n_, unique_ = 0;\n    std::vector<int>\
-    \ group_, rank_;\n    std::vector<std::vector<Arc>> adj_;\n\n    template<bool\
-    \ four>\n    Profile evaluate(const std::vector<F>& x, const std::vector<F>& w)\
-    \ const {\n        if (x.size() != adj_.size() || w.size() != group_.size())\n\
-    \            throw std::invalid_argument(\"cycle weight count\");\n        std::vector<F>\
-    \ y(unique_,F(0)), g(unique_,F(0)), h(n_,F(0));\n        for (std::size_t i =\
-    \ 0; i < group_.size(); ++i) {\n            int j = group_[i];\n            if\
-    \ (j >= 0) y[j] = y[j] + w[i];\n        }\n        std::vector<int> mark(n_,INT_MIN);\n\
-    \        std::vector<int> direct(four ? 0 : n_);\n        std::vector<F> sums(four\
-    \ ? n_ : 0,F(0));\n        F total(0);\n        for (int a = 0; a < n_; ++a) {\n\
-    \            // a is the unique maximum in degree order.\n            int lower\
-    \ = 0;\n            for (auto [b,i] : adj_[a]) {\n                if (rank_[b]\
-    \ >= rank_[a]) break;\n                ++lower;\n                if constexpr\
-    \ (!four) { mark[b] = a; direct[b] = i; }\n            }\n            if (lower\
-    \ < 2) continue;\n            for (int pass = 0; pass < (four ? 2 : 1); ++pass)\
-    \ {\n                int stamp = pass ? -a-1 : a;\n                for (int t\
-    \ = 0; t < lower; ++t) {\n                    auto [b,i] = adj_[a][pass ? lower-1-t\
-    \ : t];\n                    F via = x[b]*y[i];\n                    F leave(0);\n\
-    \                    for (auto [c,j] : adj_[b]) {\n                        if\
-    \ (rank_[c] >= (four ? rank_[a] : rank_[b])) break;\n                        if\
-    \ constexpr (four) {\n                            // Sums of earlier a-d-c wedges\
-    \ excluding both\n                            // endpoints. Reverse order supplies\
-    \ the other side.\n                            F path = via*y[j];\n          \
-    \                  if (mark[c] != stamp) {\n                                mark[c]\
-    \ = stamp;\n                                sums[c] = path;\n                \
-    \                continue;\n                            }\n                  \
-    \          F rest = x[a]*x[c]*sums[c];\n                            leave = leave\
-    \ + rest*y[j];\n                            g[j] = g[j] + rest*via;\n        \
-    \                    if (!pass) {\n                                F both = path*sums[c];\n\
-    \                                h[a] = h[a] + x[c]*both;\n                  \
-    \              h[c] = h[c] + x[a]*both;\n                            }\n     \
-    \                       sums[c] = sums[c] + path;\n                        } else\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/ShortCycles.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/graph/ShortCycles.hpp.html\n#include\
+    \ <algorithm>\n#include <climits>\n#include <cstddef>\n#include <numeric>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
+    // Vertex-simple undirected cycles; different parallel input edges are\n// different\
+    \ choices. F is a commutative semiring with F(0), + and *.\ntemplate<class F>\n\
+    class ShortCycles {\npublic:\n    struct Profile {\n        F total;\n       \
+    \ // Partial derivatives, not contributions multiplied by own weight.\n      \
+    \  std::vector<F> vertex, edge;\n    };\nprivate:\n    struct Arc { int to, id;\
+    \ };\n    int n_, unique_ = 0;\n    std::vector<int> group_, rank_;\n    std::vector<std::vector<Arc>>\
+    \ adj_;\n\n    template<bool four>\n    Profile evaluate(const std::vector<F>&\
+    \ x, const std::vector<F>& w) const {\n        if (x.size() != adj_.size() ||\
+    \ w.size() != group_.size())\n            throw std::invalid_argument(\"cycle\
+    \ weight count\");\n        std::vector<F> y(unique_,F(0)), g(unique_,F(0)), h(n_,F(0));\n\
+    \        for (std::size_t i = 0; i < group_.size(); ++i) {\n            int j\
+    \ = group_[i];\n            if (j >= 0) y[j] = y[j] + w[i];\n        }\n     \
+    \   std::vector<int> mark(n_,INT_MIN);\n        std::vector<int> direct(four ?\
+    \ 0 : n_);\n        std::vector<F> sums(four ? n_ : 0,F(0));\n        F total(0);\n\
+    \        for (int a = 0; a < n_; ++a) {\n            // a is the unique maximum\
+    \ in degree order.\n            int lower = 0;\n            for (auto [b,i] :\
+    \ adj_[a]) {\n                if (rank_[b] >= rank_[a]) break;\n             \
+    \   ++lower;\n                if constexpr (!four) { mark[b] = a; direct[b] =\
+    \ i; }\n            }\n            if (lower < 2) continue;\n            for (int\
+    \ pass = 0; pass < (four ? 2 : 1); ++pass) {\n                int stamp = pass\
+    \ ? -a-1 : a;\n                for (int t = 0; t < lower; ++t) {\n           \
+    \         auto [b,i] = adj_[a][pass ? lower-1-t : t];\n                    F via\
+    \ = x[b]*y[i];\n                    F leave(0);\n                    for (auto\
+    \ [c,j] : adj_[b]) {\n                        if (rank_[c] >= (four ? rank_[a]\
+    \ : rank_[b])) break;\n                        if constexpr (four) {\n       \
+    \                     // Sums of earlier a-d-c wedges excluding both\n       \
+    \                     // endpoints. Reverse order supplies the other side.\n \
+    \                           F path = via*y[j];\n                            if\
+    \ (mark[c] != stamp) {\n                                mark[c] = stamp;\n   \
+    \                             sums[c] = path;\n                              \
+    \  continue;\n                            }\n                            F rest\
+    \ = x[a]*x[c]*sums[c];\n                            leave = leave + rest*y[j];\n\
+    \                            g[j] = g[j] + rest*via;\n                       \
+    \     if (!pass) {\n                                F both = path*sums[c];\n \
+    \                               h[a] = h[a] + x[c]*both;\n                   \
+    \             h[c] = h[c] + x[a]*both;\n                            }\n      \
+    \                      sums[c] = sums[c] + path;\n                        } else\
     \ {\n                            if (mark[c] != a) continue;\n               \
     \             int k = direct[c];\n                            F ends = x[a]*x[c];\n\
     \                            F rest = ends*y[k];\n                           \
@@ -176,8 +181,8 @@ data:
   path: fast/graph/ShortCycles.hpp
   requiredBy:
   - tests/short_cycles.cpp
-  timestamp: '2026-12-16 03:43:45+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-counting-c4.test.cpp
   - verify/verify-yosupo-graph/yosupo-enumerate-triangles.test.cpp

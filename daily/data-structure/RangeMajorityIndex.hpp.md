@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/RangeMajorityIndex.hpp\"\n#include\
-    \ <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T>\n\
-    class RangeMajorityIndex {\n    struct Vote { std::size_t id = 0, weight = 0;\
-    \ };\n    std::vector<T> values_;\n    std::vector<Vote> tree_;\n    std::vector<std::vector<std::size_t>>\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/RangeMajorityIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeMajorityIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/RangeMajorityIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeMajorityIndex.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass RangeMajorityIndex {\n    struct Vote { std::size_t id = 0, weight\
+    \ = 0; };\n    std::vector<T> values_;\n    std::vector<Vote> tree_;\n    std::vector<std::vector<std::size_t>>\
     \ positions_;\n    std::size_t n_;\n\n    static Vote combine(Vote a, Vote b)\
     \ {\n        if (a.id == b.id) return {a.id, a.weight + b.weight};\n        if\
     \ (a.weight >= b.weight) return {a.id, a.weight - b.weight};\n        return {b.id,\
@@ -45,24 +47,26 @@ data:
     \ auto p = combine(a, b);\n        if (p.weight && frequency(l, r, p.id) > (r\
     \ - l)/2) return values_[p.id];\n        return std::nullopt;\n    }\n};\n\n}\
     \ // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cassert>\n#include <cstddef>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T>\nclass RangeMajorityIndex {\n    struct Vote { std::size_t\
-    \ id = 0, weight = 0; };\n    std::vector<T> values_;\n    std::vector<Vote> tree_;\n\
-    \    std::vector<std::vector<std::size_t>> positions_;\n    std::size_t n_;\n\n\
-    \    static Vote combine(Vote a, Vote b) {\n        if (a.id == b.id) return {a.id,\
-    \ a.weight + b.weight};\n        if (a.weight >= b.weight) return {a.id, a.weight\
-    \ - b.weight};\n        return {b.id, b.weight - a.weight};\n    }\n\n    std::size_t\
-    \ id(const T& x) const {\n        return std::lower_bound(values_.begin(), values_.end(),\
-    \ x) - values_.begin();\n    }\n    std::size_t frequency(std::size_t l, std::size_t\
-    \ r, std::size_t i) const {\n        const auto& p = positions_[i];\n        return\
-    \ std::lower_bound(p.begin(), p.end(), r) - std::lower_bound(p.begin(), p.end(),\
-    \ l);\n    }\n\npublic:\n    explicit RangeMajorityIndex(const std::vector<T>&\
-    \ a) : values_(a), n_(a.size()) {\n        if (n_ > tree_.max_size() / 2) throw\
-    \ std::length_error(\"range majority table too large\");\n        std::sort(values_.begin(),\
-    \ values_.end());\n        values_.erase(std::unique(values_.begin(), values_.end(),\n\
-    \                                  [](const T& x, const T& y) { return !(x < y)\
-    \ && !(y < x); }),\n                      values_.end());\n        tree_.resize(2*n_);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeMajorityIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/RangeMajorityIndex.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ T>\nclass RangeMajorityIndex {\n    struct Vote { std::size_t id = 0, weight\
+    \ = 0; };\n    std::vector<T> values_;\n    std::vector<Vote> tree_;\n    std::vector<std::vector<std::size_t>>\
+    \ positions_;\n    std::size_t n_;\n\n    static Vote combine(Vote a, Vote b)\
+    \ {\n        if (a.id == b.id) return {a.id, a.weight + b.weight};\n        if\
+    \ (a.weight >= b.weight) return {a.id, a.weight - b.weight};\n        return {b.id,\
+    \ b.weight - a.weight};\n    }\n\n    std::size_t id(const T& x) const {\n   \
+    \     return std::lower_bound(values_.begin(), values_.end(), x) - values_.begin();\n\
+    \    }\n    std::size_t frequency(std::size_t l, std::size_t r, std::size_t i)\
+    \ const {\n        const auto& p = positions_[i];\n        return std::lower_bound(p.begin(),\
+    \ p.end(), r) - std::lower_bound(p.begin(), p.end(), l);\n    }\n\npublic:\n \
+    \   explicit RangeMajorityIndex(const std::vector<T>& a) : values_(a), n_(a.size())\
+    \ {\n        if (n_ > tree_.max_size() / 2) throw std::length_error(\"range majority\
+    \ table too large\");\n        std::sort(values_.begin(), values_.end());\n  \
+    \      values_.erase(std::unique(values_.begin(), values_.end(),\n           \
+    \                       [](const T& x, const T& y) { return !(x < y) && !(y <\
+    \ x); }),\n                      values_.end());\n        tree_.resize(2*n_);\n\
     \        positions_.resize(values_.size());\n        for (std::size_t i = 0; i\
     \ < n_; ++i) {\n            const auto p = id(a[i]);\n            positions_[p].push_back(i);\n\
     \            tree_[n_ + i] = {p, 1};\n        }\n        for (auto i = n_; i >\
@@ -83,7 +87,7 @@ data:
   path: daily/data-structure/RangeMajorityIndex.hpp
   requiredBy:
   - tests/daily_interval_majority_mo.cpp
-  timestamp: '2026-12-19 00:38:28+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/RangeMajorityIndex.hpp

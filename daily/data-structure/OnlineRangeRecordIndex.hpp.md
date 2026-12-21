@@ -11,39 +11,39 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/OnlineRangeRecordIndex.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <functional>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\n\n// With std::less, a record exceeds the running maximum\
-    \ (or equals it in weak mode).\ntemplate<class T, class Less = std::less<>>\n\
-    class OnlineRangeRecordIndex {\npublic:\n    enum class Direction { forward, backward\
-    \ };\n    enum class Ties { strict, weak };\n    struct Profile {\n        std::size_t\
-    \ count = 0;\n        std::optional<std::size_t> last;\n        friend bool operator==(const\
-    \ Profile&, const Profile&) = default;\n    };\n\nprivate:\n    using List = std::vector<std::size_t>;\n\
-    \    std::vector<T> values_;\n    [[no_unique_address]] Less less_;\n    std::size_t\
-    \ width_;\n    std::vector<std::array<List,4>> records_;\n\n    static std::size_t\
-    \ default_width(std::size_t n) {\n        return n < 2 ? 1 : std::size_t(1) <<\
-    \ ((std::bit_width(n-1)+1)/2);\n    }\n    bool qualifies(std::size_t i, std::size_t\
-    \ best, bool weak) const {\n        return best == size() || (weak ? !less_(values_[i],\
-    \ values_[best])\n                                     : less_(values_[best],\
-    \ values_[i]));\n    }\n    void rebuild(std::size_t b) {\n        const auto\
-    \ l = b*width_, len = std::min(width_,size()-l);\n        for (int d = 0; d <\
-    \ 2; ++d) {\n            auto& strict = records_[b][2*d];\n            auto& weak\
-    \ = records_[b][2*d+1];\n            strict.clear();\n            weak.clear();\n\
-    \            auto best = size();\n            for (std::size_t t = 0; t < len;\
-    \ ++t) {\n                const auto i = l + (d != 0 ? len-1-t : t);\n       \
-    \         if (qualifies(i,best,false)) strict.push_back(i);\n                if\
-    \ (qualifies(i,best,true)) { weak.push_back(i); best = i; }\n            }\n \
-    \       }\n    }\n\n    // If kth is engaged, stop once it is found and use result.last\
-    \ to return it.\n    Profile run(std::size_t l, std::size_t r, Direction dir,\
-    \ Ties ties,\n                std::optional<std::size_t> kth) const {\n      \
-    \  if (l > r || r > size()) throw std::out_of_range(\"record index range\");\n\
-    \        const bool reverse = dir == Direction::backward, weak = ties == Ties::weak;\n\
-    \        auto best = size();\n        std::size_t count = 0;\n        while (l\
-    \ < r) {\n            const auto i = reverse ? r-1 : l, b = i/width_, begin =\
-    \ b*width_;\n            const auto end = begin + std::min(width_,size()-begin);\n\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeRecordIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineRangeRecordIndex.hpp
+  bundledCode: "#line 2 \"daily/data-structure/OnlineRangeRecordIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeRecordIndex.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// With std::less, a record exceeds\
+    \ the running maximum (or equals it in weak mode).\ntemplate<class T, class Less\
+    \ = std::less<>>\nclass OnlineRangeRecordIndex {\npublic:\n    enum class Direction\
+    \ { forward, backward };\n    enum class Ties { strict, weak };\n    struct Profile\
+    \ {\n        std::size_t count = 0;\n        std::optional<std::size_t> last;\n\
+    \        friend bool operator==(const Profile&, const Profile&) = default;\n \
+    \   };\n\nprivate:\n    using List = std::vector<std::size_t>;\n    std::vector<T>\
+    \ values_;\n    [[no_unique_address]] Less less_;\n    std::size_t width_;\n \
+    \   std::vector<std::array<List,4>> records_;\n\n    static std::size_t default_width(std::size_t\
+    \ n) {\n        return n < 2 ? 1 : std::size_t(1) << ((std::bit_width(n-1)+1)/2);\n\
+    \    }\n    bool qualifies(std::size_t i, std::size_t best, bool weak) const {\n\
+    \        return best == size() || (weak ? !less_(values_[i], values_[best])\n\
+    \                                     : less_(values_[best], values_[i]));\n \
+    \   }\n    void rebuild(std::size_t b) {\n        const auto l = b*width_, len\
+    \ = std::min(width_,size()-l);\n        for (int d = 0; d < 2; ++d) {\n      \
+    \      auto& strict = records_[b][2*d];\n            auto& weak = records_[b][2*d+1];\n\
+    \            strict.clear();\n            weak.clear();\n            auto best\
+    \ = size();\n            for (std::size_t t = 0; t < len; ++t) {\n           \
+    \     const auto i = l + (d != 0 ? len-1-t : t);\n                if (qualifies(i,best,false))\
+    \ strict.push_back(i);\n                if (qualifies(i,best,true)) { weak.push_back(i);\
+    \ best = i; }\n            }\n        }\n    }\n\n    // If kth is engaged, stop\
+    \ once it is found and use result.last to return it.\n    Profile run(std::size_t\
+    \ l, std::size_t r, Direction dir, Ties ties,\n                std::optional<std::size_t>\
+    \ kth) const {\n        if (l > r || r > size()) throw std::out_of_range(\"record\
+    \ index range\");\n        const bool reverse = dir == Direction::backward, weak\
+    \ = ties == Ties::weak;\n        auto best = size();\n        std::size_t count\
+    \ = 0;\n        while (l < r) {\n            const auto i = reverse ? r-1 : l,\
+    \ b = i/width_, begin = b*width_;\n            const auto end = begin + std::min(width_,size()-begin);\n\
     \            const bool whole = reverse ? r == end && l <= begin : l == begin\
     \ && end <= r;\n            if (whole) {\n                const auto& a = records_[b][2*reverse+weak];\n\
     \                const auto it = std::partition_point(a.begin(),a.end(),\n   \
@@ -71,8 +71,9 @@ data:
     \ k,\n                                  Direction d = Direction::forward, Ties\
     \ t = Ties::strict) const {\n        return run(l,r,d,t,k).last;\n    }\n};\n\n\
     }  // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/OnlineRangeRecordIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/OnlineRangeRecordIndex.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
     \ <functional>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\n// With std::less, a record exceeds\
     \ the running maximum (or equals it in weak mode).\ntemplate<class T, class Less\
@@ -134,7 +135,7 @@ data:
   path: daily/data-structure/OnlineRangeRecordIndex.hpp
   requiredBy:
   - tests/daily_online_range_record_index.cpp
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/OnlineRangeRecordIndex.hpp

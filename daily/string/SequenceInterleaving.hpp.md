@@ -10,12 +10,14 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/string/SequenceInterleaving.hpp\"\n#include <algorithm>\n\
-    #include <array>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <optional>\n#include <stdexcept>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nstruct SequenceInterleaving {\n    std::uint64_t embeddings=0;\n    bool\
-    \ overflow=false;\n    std::optional<std::size_t> min_switches;\n    std::vector<unsigned\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/string/SequenceInterleaving.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/SequenceInterleaving.hpp
+  bundledCode: "#line 2 \"daily/string/SequenceInterleaving.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SequenceInterleaving.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct SequenceInterleaving {\n    std::uint64_t embeddings=0;\n\
+    \    bool overflow=false;\n    std::optional<std::size_t> min_switches;\n    std::vector<unsigned\
     \ char> source;\n};\n\nnamespace sequence_interleaving_detail {\nusing Z=std::size_t;\n\
     using U=std::uint64_t;\ninline constexpr auto inf=std::numeric_limits<Z>::max();\n\
     inline constexpr auto max_count=std::numeric_limits<U>::max();\n\nstruct Cell\
@@ -53,12 +55,14 @@ data:
     \    if (n>total || m!=total-n) return {};\n    if (n>=m) return sequence_interleaving_detail::solve(a,b,target,reconstruct);\n\
     \    auto out=sequence_interleaving_detail::solve(b,a,target,reconstruct);\n \
     \   for (auto& v:out.source) v^=1;\n    return out;\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <array>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
-    #include <vector>\n\nnamespace eez::daily {\n\nstruct SequenceInterleaving {\n\
-    \    std::uint64_t embeddings=0;\n    bool overflow=false;\n    std::optional<std::size_t>\
-    \ min_switches;\n    std::vector<unsigned char> source;\n};\n\nnamespace sequence_interleaving_detail\
-    \ {\nusing Z=std::size_t;\nusing U=std::uint64_t;\ninline constexpr auto inf=std::numeric_limits<Z>::max();\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SequenceInterleaving.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/SequenceInterleaving.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct SequenceInterleaving {\n    std::uint64_t embeddings=0;\n\
+    \    bool overflow=false;\n    std::optional<std::size_t> min_switches;\n    std::vector<unsigned\
+    \ char> source;\n};\n\nnamespace sequence_interleaving_detail {\nusing Z=std::size_t;\n\
+    using U=std::uint64_t;\ninline constexpr auto inf=std::numeric_limits<Z>::max();\n\
     inline constexpr auto max_count=std::numeric_limits<U>::max();\n\nstruct Cell\
     \ {\n    U count=0;\n    bool overflow=false;\n    std::array<Z,2> switches{inf,inf};\n\
     };\n\ntemplate<class A,class B,class T>\nSequenceInterleaving solve(const A& a,const\
@@ -99,7 +103,7 @@ data:
   path: daily/string/SequenceInterleaving.hpp
   requiredBy:
   - tests/daily_sequence_interleaving.cpp
-  timestamp: '2026-12-19 04:13:01+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/SequenceInterleaving.hpp

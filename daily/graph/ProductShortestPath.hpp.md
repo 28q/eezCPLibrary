@@ -13,9 +13,12 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n#include\
-    \ <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/graph/ProductShortestPath.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ProductShortestPath.hpp
+  bundledCode: "#line 2 \"daily/graph/ProductShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ProductShortestPath.hpp.html\n\
+    #line 2 \"daily/data-structure/IndexedPriorityQueue.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/IndexedPriorityQueue.hpp.html\n\
+    #include <cassert>\n#include <cstddef>\n#include <functional>\n#include <optional>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
     \ T, class Compare = std::less<T>>\nclass IndexedPriorityQueue {\n    static constexpr\
     \ auto missing = std::size_t(-1);\n    std::vector<std::optional<T>> key_;\n \
@@ -47,10 +50,10 @@ data:
     \       assert(!empty());\n        return heap_.front();\n    }\n\n    std::pair<std::size_t,\
     \ T> pop() {\n        const auto id = top_id();\n        T value = std::move(*key_[id]);\n\
     \        erase(id);\n        return {id, std::move(value)};\n    }\n};\n\n} //\
-    \ namespace eez::daily\n#line 3 \"daily/graph/ProductShortestPath.hpp\"\n#include\
-    \ <algorithm>\n#line 5 \"daily/graph/ProductShortestPath.hpp\"\n#include <cstdint>\n\
-    #include <limits>\n#line 8 \"daily/graph/ProductShortestPath.hpp\"\n#include <stdexcept>\n\
-    #line 11 \"daily/graph/ProductShortestPath.hpp\"\n\nnamespace eez::daily {\nstruct\
+    \ namespace eez::daily\n#line 4 \"daily/graph/ProductShortestPath.hpp\"\n#include\
+    \ <algorithm>\n#line 6 \"daily/graph/ProductShortestPath.hpp\"\n#include <cstdint>\n\
+    #include <limits>\n#line 9 \"daily/graph/ProductShortestPath.hpp\"\n#include <stdexcept>\n\
+    #line 12 \"daily/graph/ProductShortestPath.hpp\"\n\nnamespace eez::daily {\nstruct\
     \ ProductPathArc { int to; std::int64_t weight; int label; };\nstruct ProductPath\
     \ {\n    std::int64_t distance;\n    std::vector<int> vertices,states;\n    std::vector<std::size_t>\
     \ edge_slots;  // Local adjacency index at each departure.\n};\n\n// transition(state,label)\
@@ -87,15 +90,17 @@ data:
     \ (!reached[next] || d+w<dist[next]) {\n                reached[next]=true; dist[next]=d+w;\
     \ prev[next]=id; slot[next]=i; queue.set(next,d+w);\n            }\n        }\n\
     \    }\n    return std::nullopt;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../data-structure/IndexedPriorityQueue.hpp\"\n#include\
-    \ <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n#include\
-    \ <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::daily {\nstruct ProductPathArc { int to; std::int64_t weight; int\
-    \ label; };\nstruct ProductPath {\n    std::int64_t distance;\n    std::vector<int>\
-    \ vertices,states;\n    std::vector<std::size_t> edge_slots;  // Local adjacency\
-    \ index at each departure.\n};\n\n// transition(state,label) returns a state in\
-    \ [0,state_count), or -1 to forbid an arc.\ntemplate<class Transition,class Accept>\n\
-    std::optional<ProductPath> product_shortest_path(\n    const std::vector<std::vector<ProductPathArc>>&\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/ProductShortestPath.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/ProductShortestPath.hpp.html\n\
+    #include \"../data-structure/IndexedPriorityQueue.hpp\"\n#include <algorithm>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\nstruct ProductPathArc { int to; std::int64_t weight; int label; };\nstruct\
+    \ ProductPath {\n    std::int64_t distance;\n    std::vector<int> vertices,states;\n\
+    \    std::vector<std::size_t> edge_slots;  // Local adjacency index at each departure.\n\
+    };\n\n// transition(state,label) returns a state in [0,state_count), or -1 to\
+    \ forbid an arc.\ntemplate<class Transition,class Accept>\nstd::optional<ProductPath>\
+    \ product_shortest_path(\n    const std::vector<std::vector<ProductPathArc>>&\
     \ graph,int state_count,\n    int source,int initial,int target,Transition transition,Accept\
     \ accept) {\n    using Id=std::size_t;\n    using W=std::int64_t;\n    if (state_count<=0\
     \ || initial<0 || initial>=state_count) throw std::invalid_argument(\"product\
@@ -132,7 +137,7 @@ data:
   path: daily/graph/ProductShortestPath.hpp
   requiredBy:
   - tests/daily_graph_batch_and_dynamic.cpp
-  timestamp: '2026-12-19 02:00:46+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/ProductShortestPath.hpp

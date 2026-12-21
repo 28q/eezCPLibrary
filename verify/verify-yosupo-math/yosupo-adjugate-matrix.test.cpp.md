@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/linear-algebra/MinorIndex.hpp
     title: "\u5C0F\u884C\u5217\u5F0F\u30FB\u4F59\u56E0\u5B50\u306E\u7D22\u5F15"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/adjugate_matrix
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/adjugate_matrix
   bundledCode: "#line 1 \"verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/adjugate_matrix\"\n#line 2\
-    \ \"fast/linear-algebra/MinorIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"fast/linear-algebra/MinorIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/linear-algebra/MinorIndex.hpp.html\n\
     #include <climits>\n#include <cstddef>\n#include <stdexcept>\n#include <type_traits>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\n// Static rectangular\
     \ matrix over an exact field. Deletes and additive edits\n// describe independent\
@@ -117,8 +117,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:17:11+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-math/yosupo-adjugate-matrix.test.cpp
 layout: document

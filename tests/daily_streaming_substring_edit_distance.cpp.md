@@ -12,10 +12,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/StreamingSubstringEditDistance.hpp\"\n#include\
-    \ <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n#include\
-    \ <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\n\
-    namespace eez::daily {\n\nenum class StreamingEditMode { any_suffix, entire_prefix\
+  bundledCode: "#line 2 \"daily/string/StreamingSubstringEditDistance.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/StreamingSubstringEditDistance.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <limits>\n#include <stdexcept>\n#include <string_view>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nenum class StreamingEditMode { any_suffix, entire_prefix\
     \ };\n\nclass StreamingSubstringEditDistance {\n    using Word=std::uint64_t;\n\
     \    std::size_t size_,words_,distance_,fed_=0;\n    StreamingEditMode mode_;\n\
     \    Word last_=0;\n    std::array<std::size_t,256> mask_index_{};\n    std::vector<Word>\
@@ -101,7 +101,7 @@ data:
   isVerificationFile: false
   path: tests/daily_streaming_substring_edit_distance.cpp
   requiredBy: []
-  timestamp: '2026-12-19 03:44:27+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_streaming_substring_edit_distance.cpp

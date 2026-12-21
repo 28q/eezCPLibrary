@@ -22,33 +22,36 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/BatchInverse.hpp\"\n\n#include <cstddef>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\nnamespace batch_inverse_detail {\ntemplate<class\
-    \ T>\nT inverse_of(const T& x) {\n    if constexpr (requires { x.inv(); }) return\
-    \ x.inv();\n    else return T{1} / x;\n}\n}  // namespace batch_inverse_detail\n\
-    \n// Entries equal to zero stay zero. The other entries must be units.\ntemplate<class\
-    \ Seq>\nauto batch_inverse(const Seq& a) {\n    using T = typename Seq::value_type;\n\
-    \    const std::size_t n = a.size();\n    std::vector<T> out(n);\n    T product{1};\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        if (a[i] == T{}) continue;\n\
-    \        out[i] = product;\n        product = product * a[i];\n    }\n    product\
-    \ = batch_inverse_detail::inverse_of(product);\n    for (std::size_t i = n; i\
-    \ > 0; --i) {\n        const auto j = i - 1;\n        if (a[j] == T{}) continue;\n\
-    \        out[j] = out[j] * product;\n        product = product * a[j];\n    }\n\
-    \    return out;\n}\n\n}  // namespace eez::daily\n"
-  code: "#pragma once\n\n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\nnamespace batch_inverse_detail {\ntemplate<class T>\nT inverse_of(const\
-    \ T& x) {\n    if constexpr (requires { x.inv(); }) return x.inv();\n    else\
-    \ return T{1} / x;\n}\n}  // namespace batch_inverse_detail\n\n// Entries equal\
-    \ to zero stay zero. The other entries must be units.\ntemplate<class Seq>\nauto\
-    \ batch_inverse(const Seq& a) {\n    using T = typename Seq::value_type;\n   \
-    \ const std::size_t n = a.size();\n    std::vector<T> out(n);\n    T product{1};\n\
-    \    for (std::size_t i = 0; i < n; ++i) {\n        if (a[i] == T{}) continue;\n\
-    \        out[i] = product;\n        product = product * a[i];\n    }\n    product\
-    \ = batch_inverse_detail::inverse_of(product);\n    for (std::size_t i = n; i\
-    \ > 0; --i) {\n        const auto j = i - 1;\n        if (a[j] == T{}) continue;\n\
-    \        out[j] = out[j] * product;\n        product = product * a[j];\n    }\n\
-    \    return out;\n}\n\n}  // namespace eez::daily\n"
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/math/BatchInverse.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/math/BatchInverse.hpp
+  bundledCode: "#line 2 \"daily/math/BatchInverse.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/BatchInverse.hpp.html\n\
+    \n#include <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace\
+    \ batch_inverse_detail {\ntemplate<class T>\nT inverse_of(const T& x) {\n    if\
+    \ constexpr (requires { x.inv(); }) return x.inv();\n    else return T{1} / x;\n\
+    }\n}  // namespace batch_inverse_detail\n\n// Entries equal to zero stay zero.\
+    \ The other entries must be units.\ntemplate<class Seq>\nauto batch_inverse(const\
+    \ Seq& a) {\n    using T = typename Seq::value_type;\n    const std::size_t n\
+    \ = a.size();\n    std::vector<T> out(n);\n    T product{1};\n    for (std::size_t\
+    \ i = 0; i < n; ++i) {\n        if (a[i] == T{}) continue;\n        out[i] = product;\n\
+    \        product = product * a[i];\n    }\n    product = batch_inverse_detail::inverse_of(product);\n\
+    \    for (std::size_t i = n; i > 0; --i) {\n        const auto j = i - 1;\n  \
+    \      if (a[j] == T{}) continue;\n        out[j] = out[j] * product;\n      \
+    \  product = product * a[j];\n    }\n    return out;\n}\n\n}  // namespace eez::daily\n"
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/BatchInverse.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/math/BatchInverse.hpp.html\n\n#include\
+    \ <cstddef>\n#include <vector>\n\nnamespace eez::daily {\n\nnamespace batch_inverse_detail\
+    \ {\ntemplate<class T>\nT inverse_of(const T& x) {\n    if constexpr (requires\
+    \ { x.inv(); }) return x.inv();\n    else return T{1} / x;\n}\n}  // namespace\
+    \ batch_inverse_detail\n\n// Entries equal to zero stay zero. The other entries\
+    \ must be units.\ntemplate<class Seq>\nauto batch_inverse(const Seq& a) {\n  \
+    \  using T = typename Seq::value_type;\n    const std::size_t n = a.size();\n\
+    \    std::vector<T> out(n);\n    T product{1};\n    for (std::size_t i = 0; i\
+    \ < n; ++i) {\n        if (a[i] == T{}) continue;\n        out[i] = product;\n\
+    \        product = product * a[i];\n    }\n    product = batch_inverse_detail::inverse_of(product);\n\
+    \    for (std::size_t i = n; i > 0; --i) {\n        const auto j = i - 1;\n  \
+    \      if (a[j] == T{}) continue;\n        out[j] = out[j] * product;\n      \
+    \  product = product * a[j];\n    }\n    return out;\n}\n\n}  // namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/math/BatchInverse.hpp
@@ -57,7 +60,7 @@ data:
   - daily/math/LagrangeInterpolation.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
-  timestamp: '2026-12-19 00:36:16+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/math/BatchInverse.hpp

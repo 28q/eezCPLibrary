@@ -8,7 +8,7 @@ data:
   - icon: ':warning:'
     path: daily/tree/NearestActiveTreeVertex.hpp
     title: "\u68EE\u4E0A\u306E\u6700\u5BC4\u308A\u6709\u52B9\u9802\u70B9"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -21,48 +21,53 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/tree/CentroidDecomposition.hpp\"\n#include <algorithm>\n\
-    #include <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i] is the original-tree\
-    \ distance to the\n// centroid ancestor at depth i (if distances were requested).\n\
-    struct CentroidDecomposition {\n    std::vector<int> parent, level;\n    std::vector<std::vector<int>>\
-    \ dist;\n\n    CentroidDecomposition(int n, std::span<const std::pair<int,int>>\
-    \ edges,\n                          bool store_distances = false) {\n        if\
-    \ (n < 0 || edges.size() > (n ? std::size_t(n - 1) : 0))\n            throw std::invalid_argument(\"\
-    expected a forest\");\n        std::vector<std::vector<int>> adj(n);\n       \
-    \ for (auto [u, v] : edges) {\n            if (u < 0 || v < 0 || u >= n || v >=\
-    \ n) throw std::out_of_range(\"forest endpoint\");\n            adj[u].push_back(v);\
-    \ adj[v].push_back(u);\n        }\n        parent.assign(n, -1); level.assign(n,\
-    \ -1);\n        if (store_distances) dist.resize(n);\n        std::vector<int>\
-    \ tree_parent(n), sub(n), seen(n, -1), order;\n        std::vector<std::pair<int,int>>\
-    \ todo;\n        int epoch = 0;\n        for (int root = 0; root < n; ++root)\
-    \ if (level[root] < 0) {\n            todo.emplace_back(root, -1);\n         \
-    \   while (!todo.empty()) {\n                auto [s, p] = todo.back(); todo.pop_back();\n\
-    \                order.assign(1, s); tree_parent[s] = -1; seen[s] = epoch;\n \
-    \               for (std::size_t k = 0; k < order.size(); ++k) {\n           \
-    \         int u = order[k]; sub[u] = 1;\n                    for (int v : adj[u])\
-    \ if (level[v] < 0 && v != tree_parent[u]) {\n                        if (seen[v]\
-    \ == epoch) throw std::invalid_argument(\"forest has a cycle\");\n           \
-    \             seen[v] = epoch; tree_parent[v] = u; order.push_back(v);\n     \
-    \               }\n                }\n                ++epoch;\n             \
-    \   const int count = int(order.size());\n                // Follow the only child\
-    \ whose subtree exceeds half, if it exists.\n                int c = s;\n    \
-    \            for (auto it = order.rbegin(); it != order.rend(); ++it) {\n    \
-    \                int u = *it;\n                    if (tree_parent[u] >= 0) sub[tree_parent[u]]\
-    \ += sub[u];\n                    if (sub[u] > count / 2 && c == s) c = u;\n \
-    \               }\n                parent[c] = p; level[c] = p == -1 ? 0 : level[p]\
-    \ + 1;\n                if (store_distances) {\n                    order.assign(1,\
-    \ c); tree_parent[c] = -1; dist[c].push_back(0);\n                    for (std::size_t\
-    \ k = 0; k < order.size(); ++k) {\n                        int u = order[k];\n\
-    \                        for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
-    \ {\n                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/tree/TreeRadiusCover.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeRadiusCover.hpp
+  bundledCode: "#line 2 \"daily/tree/TreeRadiusCover.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreeRadiusCover.hpp.html\n\
+    #line 2 \"daily/tree/NearestActiveTreeVertex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/NearestActiveTreeVertex.hpp.html\n\
+    #line 2 \"daily/tree/CentroidDecomposition.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/CentroidDecomposition.hpp.html\n\
+    #include <algorithm>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Unweighted forest. dist[v][i]\
+    \ is the original-tree distance to the\n// centroid ancestor at depth i (if distances\
+    \ were requested).\nstruct CentroidDecomposition {\n    std::vector<int> parent,\
+    \ level;\n    std::vector<std::vector<int>> dist;\n\n    CentroidDecomposition(int\
+    \ n, std::span<const std::pair<int,int>> edges,\n                          bool\
+    \ store_distances = false) {\n        if (n < 0 || edges.size() > (n ? std::size_t(n\
+    \ - 1) : 0))\n            throw std::invalid_argument(\"expected a forest\");\n\
+    \        std::vector<std::vector<int>> adj(n);\n        for (auto [u, v] : edges)\
+    \ {\n            if (u < 0 || v < 0 || u >= n || v >= n) throw std::out_of_range(\"\
+    forest endpoint\");\n            adj[u].push_back(v); adj[v].push_back(u);\n \
+    \       }\n        parent.assign(n, -1); level.assign(n, -1);\n        if (store_distances)\
+    \ dist.resize(n);\n        std::vector<int> tree_parent(n), sub(n), seen(n, -1),\
+    \ order;\n        std::vector<std::pair<int,int>> todo;\n        int epoch = 0;\n\
+    \        for (int root = 0; root < n; ++root) if (level[root] < 0) {\n       \
+    \     todo.emplace_back(root, -1);\n            while (!todo.empty()) {\n    \
+    \            auto [s, p] = todo.back(); todo.pop_back();\n                order.assign(1,\
+    \ s); tree_parent[s] = -1; seen[s] = epoch;\n                for (std::size_t\
+    \ k = 0; k < order.size(); ++k) {\n                    int u = order[k]; sub[u]\
+    \ = 1;\n                    for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u])\
+    \ {\n                        if (seen[v] == epoch) throw std::invalid_argument(\"\
+    forest has a cycle\");\n                        seen[v] = epoch; tree_parent[v]\
+    \ = u; order.push_back(v);\n                    }\n                }\n       \
+    \         ++epoch;\n                const int count = int(order.size());\n   \
+    \             // Follow the only child whose subtree exceeds half, if it exists.\n\
+    \                int c = s;\n                for (auto it = order.rbegin(); it\
+    \ != order.rend(); ++it) {\n                    int u = *it;\n               \
+    \     if (tree_parent[u] >= 0) sub[tree_parent[u]] += sub[u];\n              \
+    \      if (sub[u] > count / 2 && c == s) c = u;\n                }\n         \
+    \       parent[c] = p; level[c] = p == -1 ? 0 : level[p] + 1;\n              \
+    \  if (store_distances) {\n                    order.assign(1, c); tree_parent[c]\
+    \ = -1; dist[c].push_back(0);\n                    for (std::size_t k = 0; k <\
+    \ order.size(); ++k) {\n                        int u = order[k];\n          \
+    \              for (int v : adj[u]) if (level[v] < 0 && v != tree_parent[u]) {\n\
+    \                            tree_parent[v] = u; dist[v].push_back(dist[u].back()\
     \ + 1);\n                            order.push_back(v);\n                   \
     \     }\n                    }\n                }\n                for (int v\
     \ : adj[c]) if (level[v] < 0) todo.emplace_back(v, c);\n            }\n      \
-    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 3 \"daily/tree/NearestActiveTreeVertex.hpp\"\
+    \  }\n    }\n};\n\n} // namespace eez::daily\n#line 4 \"daily/tree/NearestActiveTreeVertex.hpp\"\
     \n#include <cstddef>\n#include <cstdint>\n#include <optional>\n#include <set>\n\
-    #line 11 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace eez::daily {\n\
+    #line 12 \"daily/tree/NearestActiveTreeVertex.hpp\"\n\nnamespace eez::daily {\n\
     \nstruct NearestActiveTreeHit { int vertex; std::int64_t distance; };\n\nclass\
     \ NearestActiveTreeVertex {\n    CentroidDecomposition tree_;\n    std::vector<std::set<std::pair<int,int>>>\
     \ available_;\n    std::vector<bool> active_;\n\n    void check(int v) const {\n\
@@ -82,18 +87,18 @@ data:
     \ (!best || candidate<*best) best=candidate;\n        }\n        if (!best) return\
     \ std::nullopt;\n        return NearestActiveTreeHit{best->second,best->first};\n\
     \    }\n};\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/tree/TreePathLift.hpp\"\
-    \n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Binary lifting with an independently labelled value in each edge direction.\n\
-    template<class T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int\
-    \ a,b; T a_to_b,b_to_a; };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int>\
-    \ component_,depth_;\n    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>>\
-    \ asc_,desc_;\n\n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
-    \ throw std::out_of_range(\"tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int\
-    \ n,std::span<const Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n\
-    \        :one_(std::move(one)),op_(std::move(op)) {\n        using Id=std::size_t;\n\
-    \        if (n<0) throw std::invalid_argument(\"negative forest size\");\n   \
-    \     const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n#line\
+    \ 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Binary lifting with an independently labelled\
+    \ value in each edge direction.\ntemplate<class T,class Op>\nclass TreePathLift\
+    \ {\npublic:\n    struct Edge { int a,b; T a_to_b,b_to_a; };\n\nprivate:\n   \
+    \ T one_;\n    Op op_;\n    std::vector<int> component_,depth_;\n    std::vector<std::vector<int>>\
+    \ up_;\n    std::vector<std::vector<T>> asc_,desc_;\n\n    void check(int v) const\
+    \ {\n        if (v<0 || std::size_t(v)>=depth_.size()) throw std::out_of_range(\"\
+    tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int n,std::span<const\
+    \ Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n        :one_(std::move(one)),op_(std::move(op))\
+    \ {\n        using Id=std::size_t;\n        if (n<0) throw std::invalid_argument(\"\
+    negative forest size\");\n        const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
     \        component_.assign(n,-1); depth_.assign(n,0);\n        up_.assign(levels,std::vector<int>(n));\n\
     \        asc_.assign(levels,std::vector<T>(n,one_));\n        desc_.assign(levels,std::vector<T>(n,one_));\n\
     \        std::vector<std::vector<Id>> adj(n);\n        for (Id i=0;i<edges.size();++i)\
@@ -139,7 +144,7 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 10 \"daily/tree/TreeRadiusCover.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    #line 11 \"daily/tree/TreeRadiusCover.hpp\"\n\nnamespace eez::daily {\n\nstruct\
     \ TreeRadiusCoverResult { std::vector<int> centers,separated; };\n\ninline TreeRadiusCoverResult\
     \ cover_tree_terminals(\n    int n,std::span<const std::pair<int,int>> edges,\n\
     \    std::span<const int> terminals,std::int64_t radius) {\n    if (radius<0)\
@@ -153,10 +158,12 @@ data:
     \     if (c && c->distance<=radius) continue;\n        const int a=tree.ancestor(v,static_cast<int>(std::min<std::int64_t>(-d,radius)));\n\
     \        nearest.set_active(a);\n        out.centers.push_back(a); out.separated.push_back(v);\n\
     \    }\n    return out;\n}\n}  // namespace eez::daily\n"
-  code: "#pragma once\n#include \"NearestActiveTreeVertex.hpp\"\n#include \"TreePathLift.hpp\"\
-    \n#include <algorithm>\n#include <cstdint>\n#include <span>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct TreeRadiusCoverResult\
-    \ { std::vector<int> centers,separated; };\n\ninline TreeRadiusCoverResult cover_tree_terminals(\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeRadiusCover.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/tree/TreeRadiusCover.hpp.html\n#include\
+    \ \"NearestActiveTreeVertex.hpp\"\n#include \"TreePathLift.hpp\"\n#include <algorithm>\n\
+    #include <cstdint>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nstruct TreeRadiusCoverResult {\
+    \ std::vector<int> centers,separated; };\n\ninline TreeRadiusCoverResult cover_tree_terminals(\n\
     \    int n,std::span<const std::pair<int,int>> edges,\n    std::span<const int>\
     \ terminals,std::int64_t radius) {\n    if (radius<0) throw std::invalid_argument(\"\
     negative tree cover radius\");\n    auto unit=[](char,char){return char(0);};\n\
@@ -177,7 +184,7 @@ data:
   path: daily/tree/TreeRadiusCover.hpp
   requiredBy:
   - tests/daily_graph_resilience_and_cover.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/tree/TreeRadiusCover.hpp
@@ -204,7 +211,7 @@ title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E
 
 ## 計算量
 
-頂点数 $N$、重複込みの指定頂点数 $T$、実際に選んだ中心数 $K$ とする。重心分解とダブリングを含む時間は $O(1+(N+T)\log(N+2)+T\log(T+2)+K\log(N+2)\log(K+2))$、領域 $O(1+N\log(N+2)+T)$。
+頂点数 $N$、重複込みの指定頂点数 $T$、実際に選んだ中心数 $K$ とする。重心分解とダブリングを含む時間は $O((N+T)\log(N+2)+T\log(T+2)+K\log(N+2)\log(K+2))$、領域 $O(N\log(N+2)+T)$。
 指定頂点ごとの最近傍探索は $O(\log(N+2))$。中心を追加する場合だけ各重心の集合を更新する。深い指定頂点から見て未被覆なら、半径分の祖先（途中で根に達すれば根）を選ぶ。
 
 ```cpp

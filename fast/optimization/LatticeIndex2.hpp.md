@@ -14,13 +14,13 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/LatticeIndex2.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"fast/optimization/BoundedILP2.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n#include <optional>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::ilp2\
-    \ {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/LatticeIndex2.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/LatticeIndex2.hpp
+  bundledCode: "#line 2 \"fast/optimization/LatticeIndex2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/LatticeIndex2.hpp.html\n\
+    #line 2 \"fast/optimization/BoundedILP2.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html\n\
+    #include <algorithm>\n#include <boost/multiprecision/cpp_int.hpp>\n#include <cstddef>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::ilp2 {\nusing Integer = boost::multiprecision::number<boost::multiprecision::cpp_int_backend<>,\n\
     \                                               boost::multiprecision::et_off>;\n\
     struct Box { long long xl, xr, yl, yr; };       // Inclusive.\nstruct Constraint\
     \ { long long a, b, c; };        // a*x + b*y <= c.\nstruct Solution { long long\
@@ -201,19 +201,20 @@ data:
     \ s.sum_before+scale_*n*(2*s.left+(n-1)*s.step)/2;\n        }\n        return\
     \ s.sum_before+scale_*(weighted(s.upper,s.neg_lower,s.left,t)+d*t);\n    }\n};\n\
     } // namespace eez::fast::ilp2\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"BoundedILP2.hpp\"\n#include <algorithm>\n#include <optional>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::fast::ilp2 {\n// Index\
-    \ all feasible integer points by the tuple (px*x + py*y, x, y).\n// No enumeration,\
-    \ including for a full signed 64-bit box.\nclass LatticeIndex2 {\n    using Z\
-    \ = Integer;\n    using Line = detail::Line;\n    struct Moments { Z sum, weighted,\
-    \ square; };\n    struct Slab {\n        Z left, right, before, after, sum_before;\n\
-    \        Line upper, neg_lower;\n        Z step = 0, a = 0, b = 0, error = 0;\n\
-    \        // Number of points strictly before t, assuming left <= t <= right+1.\n\
-    \        Z count(const Z& t) const {\n            if (t == left) return before;\n\
-    \            if (step != 0) return before+(t-left+step-1)/step;\n            return\
-    \ before+(t-left)+upper.sum(left,t-1)+neg_lower.sum(left,t-1);\n        }\n  \
-    \  };\n    Z p_, q_, u_, v_, scale_, total_ = 0, sum_ = 0;\n    std::vector<Slab>\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/LatticeIndex2.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/LatticeIndex2.hpp.html\n\
+    #include \"BoundedILP2.hpp\"\n#include <algorithm>\n#include <optional>\n#include\
+    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::ilp2\
+    \ {\n// Index all feasible integer points by the tuple (px*x + py*y, x, y).\n\
+    // No enumeration, including for a full signed 64-bit box.\nclass LatticeIndex2\
+    \ {\n    using Z = Integer;\n    using Line = detail::Line;\n    struct Moments\
+    \ { Z sum, weighted, square; };\n    struct Slab {\n        Z left, right, before,\
+    \ after, sum_before;\n        Line upper, neg_lower;\n        Z step = 0, a =\
+    \ 0, b = 0, error = 0;\n        // Number of points strictly before t, assuming\
+    \ left <= t <= right+1.\n        Z count(const Z& t) const {\n            if (t\
+    \ == left) return before;\n            if (step != 0) return before+(t-left+step-1)/step;\n\
+    \            return before+(t-left)+upper.sum(left,t-1)+neg_lower.sum(left,t-1);\n\
+    \        }\n    };\n    Z p_, q_, u_, v_, scale_, total_ = 0, sum_ = 0;\n    std::vector<Slab>\
     \ slabs_;\n\n    // f[i] = floor((a*i+b)/m), i=0..n-1. Compute the sums of\n \
     \   // f, i*f and f^2 jointly. After removing the affine part,\n    // transpose\
     \ the remaining staircase using the first index at each height.\n    static Moments\
@@ -312,7 +313,7 @@ data:
   path: fast/optimization/LatticeIndex2.hpp
   requiredBy:
   - tests/lattice_index2.cpp
-  timestamp: '2026-12-16 00:24:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/optimization/LatticeIndex2.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/AhoCorasick.hpp
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u7167\u5408\uFF08Aho\u2013\
       Corasick\uFF09"
@@ -22,7 +22,7 @@ data:
     path: daily/string/ShortestAbsentSubstring.hpp
     title: "\u9023\u7D9A\u90E8\u5206\u6587\u5B57\u5217\u3068\u3057\u3066\u73FE\u308C\
       \u306A\u3044\u6700\u77ED\u8A9E"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/string/SuffixIndex.hpp
     title: "\u63A5\u5C3E\u8F9E\u914D\u5217\u30FB\u6700\u9577\u5171\u901A\u63A5\u982D\
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
@@ -37,21 +37,20 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/string/DynamicDictionaryOccurrences.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n#line 2 \"daily/string/AhoCorasick.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include\
-    \ <cstddef>\n#include <limits>\n#include <stdexcept>\n#include <string_view>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct LowercaseAlphabet\
-    \ {\n    int operator()(char c) const { return c >= 'a' && c <= 'z' ? c - 'a'\
-    \ : -1; }\n};\n\ntemplate<std::size_t Sigma = 26, class Alphabet = LowercaseAlphabet>\n\
-    class AhoCorasick {\n    static_assert(Sigma > 0);\n    using Size = std::size_t;\n\
-    \    static constexpr auto none = std::numeric_limits<Size>::max();\n    struct\
-    \ Node {\n        std::array<int, Sigma> next{};\n        int parent = 0, failure\
-    \ = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet alphabet_;\n\
-    \    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_, bfs_{0};\n\
-    \    std::vector<Size> lengths_, next_id_;\n\n    void check(int v) const {\n\
-    \        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton state\"\
-    );\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
+  bundledCode: "#line 2 \"daily/string/DynamicDictionaryOccurrences.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/DynamicDictionaryOccurrences.hpp.html\n\
+    #line 2 \"daily/string/AhoCorasick.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/AhoCorasick.hpp.html\n\
+    #include <array>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <string_view>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
+    \ {\n\nstruct LowercaseAlphabet {\n    int operator()(char c) const { return c\
+    \ >= 'a' && c <= 'z' ? c - 'a' : -1; }\n};\n\ntemplate<std::size_t Sigma = 26,\
+    \ class Alphabet = LowercaseAlphabet>\nclass AhoCorasick {\n    static_assert(Sigma\
+    \ > 0);\n    using Size = std::size_t;\n    static constexpr auto none = std::numeric_limits<Size>::max();\n\
+    \    struct Node {\n        std::array<int, Sigma> next{};\n        int parent\
+    \ = 0, failure = 0, output = -1;\n        Size ids = none;\n    };\n    Alphabet\
+    \ alphabet_;\n    std::vector<Node> nodes_{1};\n    std::vector<int> terminals_,\
+    \ bfs_{0};\n    std::vector<Size> lengths_, next_id_;\n\n    void check(int v)\
+    \ const {\n        if (v < 0 || v >= states()) throw std::out_of_range(\"automaton\
+    \ state\");\n    }\n    Size letter(char c) const {\n        auto x = static_cast<Size>(alphabet_(c));\n\
     \        if (x >= Sigma) throw std::invalid_argument(\"character outside alphabet\"\
     );\n        return x;\n    }\n\npublic:\n    template<class Dict>\n    explicit\
     \ AhoCorasick(const Dict& patterns, Alphabet alphabet = {}) : alphabet_(std::move(alphabet))\
@@ -150,10 +149,10 @@ data:
     \ { return static_cast<unsigned char>(ch); }\n};\nusing ByteDynamicDictionaryOccurrences\
     \ = DynamicDictionaryOccurrences<256, DynamicDictionaryByteAlphabet>;\n\n} //\
     \ namespace eez::daily\n#line 2 \"daily/string/LexicographicConcatenationView.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #line 6 \"daily/string/LexicographicConcatenationView.hpp\"\n#include <numeric>\n\
-    #include <span>\n#line 13 \"daily/string/LexicographicConcatenationView.hpp\"\n\
-    \nnamespace eez::daily {\n\nclass LexicographicConcatenationView {\n    std::vector<std::string_view>\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/LexicographicConcatenationView.hpp.html\n\
+    #include <algorithm>\n#line 6 \"daily/string/LexicographicConcatenationView.hpp\"\
+    \n#include <numeric>\n#include <span>\n#line 13 \"daily/string/LexicographicConcatenationView.hpp\"\
+    \n\nnamespace eez::daily {\n\nclass LexicographicConcatenationView {\n    std::vector<std::string_view>\
     \ words_;\n    std::vector<std::size_t> order_, offsets_;\n    std::vector<std::pair<std::size_t,\
     \ std::size_t>> groups_;\n\n    static int compare(std::string_view a, std::string_view\
     \ b) {\n        if (a.empty() || b.empty()) return (!a.empty()) - (!b.empty());\n\
@@ -191,11 +190,12 @@ data:
     \ end = std::min(r, offsets_[i + 1]);\n            s.append(words_[order_[i]].substr(l\
     \ - offsets_[i], end - l));\n            l = end;\n        }\n        return s;\n\
     \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/string/MinimumUniqueAbbreviation.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 6 \"daily/string/MinimumUniqueAbbreviation.hpp\"\
-    \n#include <optional>\n#line 13 \"daily/string/MinimumUniqueAbbreviation.hpp\"\
-    \n\nnamespace eez::daily {\n\nstruct UniqueAbbreviation {\n    std::uint32_t keep_mask;\n\
-    \    std::string text;\n};\n\n// Decimal omitted-run lengths count by digits,\
-    \ literal bytes count by one.\ninline std::optional<UniqueAbbreviation> minimum_unique_abbreviation(\n\
+    \n// https://28q.github.io/eezCPLibrary/daily/string/MinimumUniqueAbbreviation.hpp.html\n\
+    #line 6 \"daily/string/MinimumUniqueAbbreviation.hpp\"\n#include <optional>\n\
+    #line 13 \"daily/string/MinimumUniqueAbbreviation.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nstruct UniqueAbbreviation {\n    std::uint32_t keep_mask;\n    std::string\
+    \ text;\n};\n\n// Decimal omitted-run lengths count by digits, literal bytes count\
+    \ by one.\ninline std::optional<UniqueAbbreviation> minimum_unique_abbreviation(\n\
     \    std::string_view target, std::span<const std::string_view> dictionary) {\n\
     \    const auto n = target.size();\n    if (n > 22) throw std::length_error(\"\
     unique abbreviation target length exceeds 22\");\n    const auto full = (std::uint32_t{1}\
@@ -220,9 +220,9 @@ data:
     \            if (run) text += std::to_string(run);\n            text += target[i];\n\
     \            run = 0;\n        } else ++run;\n    if (run) text += std::to_string(run);\n\
     \    return UniqueAbbreviation{keep, std::move(text)};\n}\n\n} // namespace eez::daily\n\
-    #line 2 \"daily/string/ShortestAbsentSubstring.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/SuffixTree.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"daily/string/SuffixIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"daily/string/ShortestAbsentSubstring.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/ShortestAbsentSubstring.hpp.html\n\
+    #line 2 \"daily/string/SuffixTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixTree.hpp.html\n\
+    #line 2 \"daily/string/SuffixIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SuffixIndex.hpp.html\n\
     \n#line 5 \"daily/string/SuffixIndex.hpp\"\n#include <bit>\n#include <concepts>\n\
     #line 16 \"daily/string/SuffixIndex.hpp\"\n\nnamespace eez::daily {\n\nclass SuffixIndex\
     \ {\n    static constexpr int block=64;\n    std::vector<int> sa_,rank_,lcp_;\n\
@@ -563,7 +563,7 @@ data:
   isVerificationFile: false
   path: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:31:26+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_text_dynamic_dictionary_and_abbreviation.cpp

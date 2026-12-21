@@ -10,8 +10,11 @@ data:
   _pathExtension: hpp
   _verificationStatusIcon: ':warning:'
   attributes:
-    links: []
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/linear-algebra/PolynomialMatrixDeterminant.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PolynomialMatrixDeterminant.hpp
   bundledCode: "#line 2 \"daily/linear-algebra/PolynomialMatrixDeterminant.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PolynomialMatrixDeterminant.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Entry polynomials\
     \ and the determinant have coefficients in ascending order.\ntemplate<class T,class\
@@ -54,17 +57,19 @@ data:
     \            basis[i]=((i?basis[i-1]:zero)-k_ring*basis[i])*inv_integer[k+1];\n\
     \    }\n    while(!out.empty()&&out.back()==zero)out.pop_back();\n    return out;\n\
     }\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include <algorithm>\n#include <cstddef>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Entry polynomials and the determinant have coefficients in ascending\
-    \ order.\ntemplate<class T,class Inverse>\nstd::vector<T> polynomial_matrix_determinant(\n\
-    \    const std::vector<std::vector<std::vector<T>>>& a,const T& zero,\n    const\
-    \ T& one,Inverse inv) {\n    const auto n=a.size();\n    if(!n)return {one};\n\
-    \    if(n>std::numeric_limits<std::size_t>::max()/n)\n        throw std::length_error(\"\
-    polynomial determinant matrix too large\");\n    std::vector<std::size_t> rows(n),cols(n);\n\
-    \    for(std::size_t i=0;i<n;++i){\n        if(a[i].size()!=n)throw std::invalid_argument(\"\
-    polynomial determinant needs a square matrix\");\n        for(std::size_t j=0;j<n;++j){\n\
-    \            auto count=a[i][j].size();\n            while(count&&a[i][j][count-1]==zero)--count;\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PolynomialMatrixDeterminant.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/linear-algebra/PolynomialMatrixDeterminant.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Entry polynomials\
+    \ and the determinant have coefficients in ascending order.\ntemplate<class T,class\
+    \ Inverse>\nstd::vector<T> polynomial_matrix_determinant(\n    const std::vector<std::vector<std::vector<T>>>&\
+    \ a,const T& zero,\n    const T& one,Inverse inv) {\n    const auto n=a.size();\n\
+    \    if(!n)return {one};\n    if(n>std::numeric_limits<std::size_t>::max()/n)\n\
+    \        throw std::length_error(\"polynomial determinant matrix too large\");\n\
+    \    std::vector<std::size_t> rows(n),cols(n);\n    for(std::size_t i=0;i<n;++i){\n\
+    \        if(a[i].size()!=n)throw std::invalid_argument(\"polynomial determinant\
+    \ needs a square matrix\");\n        for(std::size_t j=0;j<n;++j){\n         \
+    \   auto count=a[i][j].size();\n            while(count&&a[i][j][count-1]==zero)--count;\n\
     \            rows[i]=std::max(rows[i],count);\n            cols[j]=std::max(cols[j],count);\n\
     \        }\n    }\n    if(std::find(rows.begin(),rows.end(),0)!=rows.end()||\n\
     \       std::find(cols.begin(),cols.end(),0)!=cols.end())return {};\n    const\
@@ -101,7 +106,7 @@ data:
   path: daily/linear-algebra/PolynomialMatrixDeterminant.hpp
   requiredBy:
   - tests/daily_polynomial_and_count_indices.cpp
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/linear-algebra/PolynomialMatrixDeterminant.hpp

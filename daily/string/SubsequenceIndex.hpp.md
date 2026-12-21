@@ -11,44 +11,46 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/string/SubsequenceIndex.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#include <algorithm>\n#include <cassert>\n\
-    #include <cstddef>\n#include <functional>\n#include <map>\n#include <optional>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\ntemplate<class T, class Less = std::less<T>>\nclass SubsequenceIndex {\n\
-    \    using Size = std::size_t;\n    Size n_;\n    std::map<T, std::vector<Size>,\
-    \ Less> positions_;\n\npublic:\n    template<class Seq>\n    explicit SubsequenceIndex(const\
-    \ Seq& text, Less less = {})\n        : n_(text.size()), positions_(std::move(less))\
-    \ {\n        for (Size i = 0; i < n_; ++i) positions_[text[i]].push_back(i);\n\
-    \    }\n\n    Size size() const { return n_; }\n\n    std::optional<Size> next(Size\
-    \ from, const T& x) const {\n        assert(from <= n_);\n        const auto it\
-    \ = positions_.find(x);\n        if (it == positions_.end()) return std::nullopt;\n\
-    \        const auto& v = it->second;\n        const auto p = std::lower_bound(v.begin(),\
-    \ v.end(), from);\n        if (p == v.end()) return std::nullopt;\n        return\
-    \ *p;\n    }\n\n    std::optional<Size> prev(Size before, const T& x) const {\n\
-    \        assert(before <= n_);\n        const auto it = positions_.find(x);\n\
+    - https://28q.github.io/eezCPLibrary/daily/string/SubsequenceIndex.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/string/SubsequenceIndex.hpp
+  bundledCode: "#line 2 \"daily/string/SubsequenceIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/string/SubsequenceIndex.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <functional>\n\
+    #include <map>\n#include <optional>\n#include <type_traits>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T, class Less =\
+    \ std::less<T>>\nclass SubsequenceIndex {\n    using Size = std::size_t;\n   \
+    \ Size n_;\n    std::map<T, std::vector<Size>, Less> positions_;\n\npublic:\n\
+    \    template<class Seq>\n    explicit SubsequenceIndex(const Seq& text, Less\
+    \ less = {})\n        : n_(text.size()), positions_(std::move(less)) {\n     \
+    \   for (Size i = 0; i < n_; ++i) positions_[text[i]].push_back(i);\n    }\n\n\
+    \    Size size() const { return n_; }\n\n    std::optional<Size> next(Size from,\
+    \ const T& x) const {\n        assert(from <= n_);\n        const auto it = positions_.find(x);\n\
     \        if (it == positions_.end()) return std::nullopt;\n        const auto&\
     \ v = it->second;\n        const auto p = std::lower_bound(v.begin(), v.end(),\
-    \ before);\n        if (p == v.begin()) return std::nullopt;\n        return *(p\
-    \ - 1);\n    }\n\n    template<class Seq>\n    std::optional<std::vector<Size>>\
-    \ earliest(const Seq& pattern, Size l, Size r) const {\n        assert(l <= r\
-    \ && r <= n_);\n        if (pattern.size() > r - l) return std::nullopt;\n   \
-    \     std::vector<Size> out;\n        out.reserve(pattern.size());\n        for\
-    \ (const auto& x : pattern) {\n            const auto p = next(l, x);\n      \
-    \      if (!p || *p >= r) return std::nullopt;\n            out.push_back(*p);\n\
-    \            l = *p + 1;\n        }\n        return out;\n    }\n\n    template<class\
-    \ Seq>\n    std::optional<std::vector<Size>> latest(const Seq& pattern, Size l,\
-    \ Size r) const {\n        assert(l <= r && r <= n_);\n        if (pattern.size()\
-    \ > r - l) return std::nullopt;\n        std::vector<Size> out(pattern.size());\n\
-    \        for (Size i = out.size(); i > 0; --i) {\n            const auto p = prev(r,\
-    \ pattern[i - 1]);\n            if (!p || *p < l) return std::nullopt;\n     \
-    \       out[i - 1] = r = *p;\n        }\n        return out;\n    }\n};\n\ntemplate<class\
-    \ Seq, class Less = std::less<std::remove_cvref_t<decltype(std::declval<const\
-    \ Seq&>()[0])>>>\nSubsequenceIndex(const Seq&, Less = {}) -> SubsequenceIndex<std::remove_cvref_t<decltype(std::declval<const\
+    \ from);\n        if (p == v.end()) return std::nullopt;\n        return *p;\n\
+    \    }\n\n    std::optional<Size> prev(Size before, const T& x) const {\n    \
+    \    assert(before <= n_);\n        const auto it = positions_.find(x);\n    \
+    \    if (it == positions_.end()) return std::nullopt;\n        const auto& v =\
+    \ it->second;\n        const auto p = std::lower_bound(v.begin(), v.end(), before);\n\
+    \        if (p == v.begin()) return std::nullopt;\n        return *(p - 1);\n\
+    \    }\n\n    template<class Seq>\n    std::optional<std::vector<Size>> earliest(const\
+    \ Seq& pattern, Size l, Size r) const {\n        assert(l <= r && r <= n_);\n\
+    \        if (pattern.size() > r - l) return std::nullopt;\n        std::vector<Size>\
+    \ out;\n        out.reserve(pattern.size());\n        for (const auto& x : pattern)\
+    \ {\n            const auto p = next(l, x);\n            if (!p || *p >= r) return\
+    \ std::nullopt;\n            out.push_back(*p);\n            l = *p + 1;\n   \
+    \     }\n        return out;\n    }\n\n    template<class Seq>\n    std::optional<std::vector<Size>>\
+    \ latest(const Seq& pattern, Size l, Size r) const {\n        assert(l <= r &&\
+    \ r <= n_);\n        if (pattern.size() > r - l) return std::nullopt;\n      \
+    \  std::vector<Size> out(pattern.size());\n        for (Size i = out.size(); i\
+    \ > 0; --i) {\n            const auto p = prev(r, pattern[i - 1]);\n         \
+    \   if (!p || *p < l) return std::nullopt;\n            out[i - 1] = r = *p;\n\
+    \        }\n        return out;\n    }\n};\n\ntemplate<class Seq, class Less =\
+    \ std::less<std::remove_cvref_t<decltype(std::declval<const Seq&>()[0])>>>\nSubsequenceIndex(const\
+    \ Seq&, Less = {}) -> SubsequenceIndex<std::remove_cvref_t<decltype(std::declval<const\
     \ Seq&>()[0])>, Less>;\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <functional>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/SubsequenceIndex.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/string/SubsequenceIndex.hpp.html\n\
+    #include <algorithm>\n#include <cassert>\n#include <cstddef>\n#include <functional>\n\
     #include <map>\n#include <optional>\n#include <type_traits>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\n\ntemplate<class T, class Less =\
     \ std::less<T>>\nclass SubsequenceIndex {\n    using Size = std::size_t;\n   \
@@ -87,7 +89,7 @@ data:
   path: daily/string/SubsequenceIndex.hpp
   requiredBy:
   - tests/daily_string_combinatorial.cpp
-  timestamp: '2026-12-19 00:29:54+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/string/SubsequenceIndex.hpp

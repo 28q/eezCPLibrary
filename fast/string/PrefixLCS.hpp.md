@@ -6,16 +6,17 @@ data:
     path: tests/prefix_lcs.cpp
     title: tests/prefix_lcs.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
     title: verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/string/PrefixLCS.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    - https://28q.github.io/eezCPLibrary/fast/string/PrefixLCS.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/string/PrefixLCS.hpp
+  bundledCode: "#line 2 \"fast/string/PrefixLCS.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/string/PrefixLCS.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <deque>\n#include <limits>\n#include <numeric>\n#include <optional>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast\
@@ -84,7 +85,8 @@ data:
     \ query(x,l,r) >= k; });\n            r = *lower(l,r,[&](int y) { return query(i,l,y)\
     \ >= k; });\n            out[k-1] = {i-1,r-1};\n            --i;\n           \
     \ --r;\n        }\n        return out;\n    }\n};\n} // namespace eez::fast\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/string/PrefixLCS.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/string/PrefixLCS.hpp.html\n#include\
     \ <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include\
     \ <deque>\n#include <limits>\n#include <numeric>\n#include <optional>\n#include\
     \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
@@ -158,8 +160,8 @@ data:
   path: fast/string/PrefixLCS.hpp
   requiredBy:
   - tests/prefix_lcs.cpp
-  timestamp: '2026-12-16 01:42:09+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-string/yosupo-prefix-substring-lcs.test.cpp
 documentation_of: fast/string/PrefixLCS.hpp

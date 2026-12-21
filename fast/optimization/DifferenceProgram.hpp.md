@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/ConvexCostFlow.hpp
     title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
   _extendedRequiredBy:
@@ -9,38 +9,38 @@ data:
     path: tests/difference_program.cpp
     title: tests/difference_program.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
     title: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"fast/optimization/DifferenceProgram.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n#line 2 \"fast/optimization/ConvexCostFlow.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include <algorithm>\n\
-    #include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <functional>\n\
-    #include <limits>\n#include <optional>\n#include <queue>\n#include <stdexcept>\n\
-    #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::convex_flow\
-    \ {\nstruct Arc {\n    int from, to;\n    long long lower, upper;\n};\nstruct\
-    \ Solution {\n    __int128_t cost;\n    std::vector<long long> flow;\n};\n\nnamespace\
-    \ detail {\nusing Wide = __int128_t;\n\n// Optimize on the fiber of flows with\
-    \ the same divergence as x.\n// Each directed residual half-edge stores the cost\
-    \ for one block, not per unit.\ntemplate<class F>\nvoid optimize(int n, const\
-    \ std::vector<Arc>& edges, std::vector<long long>& x, F cost) {\n    const int\
-    \ m = int(edges.size());\n    constexpr Wide inf = Wide(1) << 124;\n    long long\
-    \ width = 0;\n    std::vector<std::vector<int>> adj(n);\n    for (int i = 0; i\
-    \ < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n        if (l == h) continue;\n\
-    \        width = std::max(width,h-l);\n        adj[u].push_back(2*i);\n      \
-    \  adj[v].push_back(2*i+1);\n    }\n    std::vector<Wide> price(n), dist(n,inf),\
-    \ marginal(2*m);\n    std::vector<int> pred(n), excess(n), touched;\n    auto\
-    \ to = [&](int a) { return (a&1) ? edges[a/2].from : edges[a/2].to; };\n    for\
-    \ (long long d = std::bit_floor(static_cast<unsigned long long>(width)); d; d\
-    \ >>= 1) {\n        for (auto& p : price) p = p/2 - (p%2 < 0);\n        auto refresh\
-    \ = [&](int i) {\n            const auto& e = edges[i];\n            const long\
-    \ long v = x[i];\n            Wide here = cost(i,v);\n            marginal[2*i]\
+    - https://28q.github.io/eezCPLibrary/fast/optimization/DifferenceProgram.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/DifferenceProgram.hpp
+  bundledCode: "#line 2 \"fast/optimization/DifferenceProgram.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/DifferenceProgram.hpp.html\n\
+    #line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
+    #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
+    #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast::convex_flow {\nstruct Arc {\n    int from, to;\n    long\
+    \ long lower, upper;\n};\nstruct Solution {\n    __int128_t cost;\n    std::vector<long\
+    \ long> flow;\n};\n\nnamespace detail {\nusing Wide = __int128_t;\n\n// Optimize\
+    \ on the fiber of flows with the same divergence as x.\n// Each directed residual\
+    \ half-edge stores the cost for one block, not per unit.\ntemplate<class F>\n\
+    void optimize(int n, const std::vector<Arc>& edges, std::vector<long long>& x,\
+    \ F cost) {\n    const int m = int(edges.size());\n    constexpr Wide inf = Wide(1)\
+    \ << 124;\n    long long width = 0;\n    std::vector<std::vector<int>> adj(n);\n\
+    \    for (int i = 0; i < m; ++i) {\n        const auto [u,v,l,h] = edges[i];\n\
+    \        if (l == h) continue;\n        width = std::max(width,h-l);\n       \
+    \ adj[u].push_back(2*i);\n        adj[v].push_back(2*i+1);\n    }\n    std::vector<Wide>\
+    \ price(n), dist(n,inf), marginal(2*m);\n    std::vector<int> pred(n), excess(n),\
+    \ touched;\n    auto to = [&](int a) { return (a&1) ? edges[a/2].from : edges[a/2].to;\
+    \ };\n    for (long long d = std::bit_floor(static_cast<unsigned long long>(width));\
+    \ d; d >>= 1) {\n        for (auto& p : price) p = p/2 - (p%2 < 0);\n        auto\
+    \ refresh = [&](int i) {\n            const auto& e = edges[i];\n            const\
+    \ long long v = x[i];\n            Wide here = cost(i,v);\n            marginal[2*i]\
     \ = e.upper-v >= d ? Wide(cost(i,v+d))-here : inf;\n            marginal[2*i+1]\
     \ = v-e.lower >= d ? Wide(cost(i,v-d))-here : inf;\n        };\n        auto push\
     \ = [&](int a) {\n            x[a/2] += (a&1) ? -d : d;\n            refresh(a/2);\n\
@@ -179,28 +179,29 @@ data:
     \ (!detail::potentials(x,residual).empty())\n        throw std::logic_error(\"\
     negative optimal residual cycle\");\n    return {Status::optimal,-dual->cost,std::move(x),std::move(dual->flow),{},{}};\n\
     }\n} // namespace eez::fast::difference_program\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ \"ConvexCostFlow.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <optional>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast::difference_program {\nusing Wide = __int128_t;\n\
-    struct Constraint {\n    int from, to;\n    long long bound;\n    std::optional<long\
-    \ long> penalty = std::nullopt;\n};\nenum class Status { optimal, infeasible,\
-    \ unbounded };\nstruct Result {\n    Status status;\n    Wide objective;\n   \
-    \ std::vector<Wide> x;\n    std::vector<long long> dual;\n    std::vector<int>\
-    \ cycle, ray;\n};\n\nnamespace detail {\nstruct Edge { int u,v,id; Wide cost;\
-    \ };\ninline Wide magnitude(Wide z) { return z < 0 ? -z : z; }\n\n// Distances\
-    \ from a virtual zero-cost source are feasible potentials unless\n// the hard\
-    \ constraints (or supplied residual graph) contain a negative cycle.\ninline std::vector<int>\
-    \ potentials(std::vector<Wide>& x,const std::vector<Edge>& g) {\n    const int\
-    \ n = int(x.size());\n    std::fill(x.begin(),x.end(),0);\n    std::vector<int>\
-    \ pred(n);\n    int changed = -1;\n    for (int round = 0; round < n; ++round)\
-    \ {\n        changed = -1;\n        for (int j = 0; j < int(g.size()); ++j) {\n\
-    \            const auto& e = g[j];\n            if (x[e.u]+e.cost < x[e.v]) {\n\
-    \                x[e.v] = x[e.u]+e.cost;\n                pred[e.v] = j;\n   \
-    \             changed = e.v;\n            }\n        }\n        if (changed <\
-    \ 0) return {};\n    }\n    if (changed < 0) return {};\n    for (int i = 0; i\
-    \ < n; ++i) changed = g[pred[changed]].u;\n    std::vector<int> cycle;\n    int\
-    \ u = changed;\n    do {\n        const auto& e = g[pred[u]];\n        cycle.push_back(e.id);\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/DifferenceProgram.hpp\n\
+    // https://28q.github.io/eezCPLibrary/fast/optimization/DifferenceProgram.hpp.html\n\
+    #include \"ConvexCostFlow.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::fast::difference_program {\n\
+    using Wide = __int128_t;\nstruct Constraint {\n    int from, to;\n    long long\
+    \ bound;\n    std::optional<long long> penalty = std::nullopt;\n};\nenum class\
+    \ Status { optimal, infeasible, unbounded };\nstruct Result {\n    Status status;\n\
+    \    Wide objective;\n    std::vector<Wide> x;\n    std::vector<long long> dual;\n\
+    \    std::vector<int> cycle, ray;\n};\n\nnamespace detail {\nstruct Edge { int\
+    \ u,v,id; Wide cost; };\ninline Wide magnitude(Wide z) { return z < 0 ? -z : z;\
+    \ }\n\n// Distances from a virtual zero-cost source are feasible potentials unless\n\
+    // the hard constraints (or supplied residual graph) contain a negative cycle.\n\
+    inline std::vector<int> potentials(std::vector<Wide>& x,const std::vector<Edge>&\
+    \ g) {\n    const int n = int(x.size());\n    std::fill(x.begin(),x.end(),0);\n\
+    \    std::vector<int> pred(n);\n    int changed = -1;\n    for (int round = 0;\
+    \ round < n; ++round) {\n        changed = -1;\n        for (int j = 0; j < int(g.size());\
+    \ ++j) {\n            const auto& e = g[j];\n            if (x[e.u]+e.cost < x[e.v])\
+    \ {\n                x[e.v] = x[e.u]+e.cost;\n                pred[e.v] = j;\n\
+    \                changed = e.v;\n            }\n        }\n        if (changed\
+    \ < 0) return {};\n    }\n    if (changed < 0) return {};\n    for (int i = 0;\
+    \ i < n; ++i) changed = g[pred[changed]].u;\n    std::vector<int> cycle;\n   \
+    \ int u = changed;\n    do {\n        const auto& e = g[pred[u]];\n        cycle.push_back(e.id);\n\
     \        u = e.u;\n    } while (u != changed);\n    std::reverse(cycle.begin(),cycle.end());\n\
     \    return cycle;\n}\n\n// A minimum artificial shipment leaves a residual source\
     \ shore whose\n// required net outflow strictly exceeds its outgoing capacity.\n\
@@ -264,8 +265,8 @@ data:
   path: fast/optimization/DifferenceProgram.hpp
   requiredBy:
   - tests/difference_program.cpp
-  timestamp: '2026-12-16 02:03:40+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 documentation_of: fast/optimization/DifferenceProgram.hpp

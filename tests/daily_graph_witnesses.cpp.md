@@ -7,7 +7,7 @@ data:
   - icon: ':warning:'
     path: daily/graph/BridgeAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/Lowlink.hpp
     title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"
   - icon: ':warning:'
@@ -20,13 +20,13 @@ data:
   - icon: ':warning:'
     path: daily/tree/BinaryTreeReconstruction.hpp
     title: "\u8D70\u67FB\u9806\u304B\u3089\u4E8C\u5206\u6728\u3092\u5FA9\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   - icon: ':warning:'
     path: daily/tree/TreePathIntersection.hpp
     title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -37,7 +37,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/Lowlink.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/BridgeAugmentation.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BridgeAugmentation.hpp.html\n\
+    #line 2 \"daily/graph/Lowlink.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/Lowlink.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n\
     #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct Lowlink\
     \ {\n    struct Bridge { int from_component, to_component; std::size_t edge_id;\
@@ -81,7 +82,7 @@ data:
     \  }\n            }\n        }\n        for (Size i = 0; i < edges.size(); ++i)\
     \ {\n            if (!is_bridge[i]) continue;\n            auto [u, v] = edges[i];\n\
     \            bridge_forest.push_back({component[u], component[v], i});\n     \
-    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 8 \"daily/graph/BridgeAugmentation.hpp\"\
+    \   }\n    }\n};\n\n} // namespace eez::daily\n#line 9 \"daily/graph/BridgeAugmentation.hpp\"\
     \n\nnamespace eez::daily {\n\n// Connected input. Added edges may be parallel\
     \ to previous input edges.\ninline std::vector<std::pair<int,int>> augment_bridges(\n\
     \    int n,std::span<const std::pair<int,int>> edges) {\n    const Lowlink cut(n,edges);\n\
@@ -96,34 +97,35 @@ data:
     \  for (int v:adj[u]) if (v!=p) stack.emplace_back(v,u);\n    }\n    if (leaf.size()%2)\
     \ leaf.push_back(leaf.front());\n    const auto half=leaf.size()/2;\n    std::vector<std::pair<int,int>>\
     \ out;\n    for (std::size_t i=0;i<half;++i) out.emplace_back(leaf[i],leaf[i+half]);\n\
-    \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/BellmanFord.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 5 \"daily/graph/BellmanFord.hpp\"\
-    \n#include <limits>\n#line 9 \"daily/graph/BellmanFord.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nstruct BellmanFordEdge { int from, to; long long cost; };\n\nstruct BellmanFordResult\
-    \ {\n    enum class State { unreachable, finite, negative_infinity };\n    int\
-    \ source;\n    std::vector<State> state;\n    std::vector<long long> distance;\n\
-    \    std::vector<int> parent;\n    std::vector<std::size_t> parent_edge;\n\n \
-    \   // Empty for a nonfinite target or the empty path to the source.\n    std::vector<std::size_t>\
-    \ edge_path(int target) const {\n        if (state.at(target) != State::finite)\
-    \ return {};\n        std::vector<std::size_t> p;\n        for (int v = target;\
-    \ v != source; v = parent[v]) p.push_back(parent_edge[v]);\n        std::reverse(p.begin(),\
-    \ p.end());\n        return p;\n    }\n};\n\ninline BellmanFordResult bellman_ford(int\
-    \ n, std::span<const BellmanFordEdge> edges, int source) {\n    using State =\
-    \ BellmanFordResult::State;\n    if (n < 0 || source < 0 || source >= n) throw\
-    \ std::invalid_argument(\"invalid graph size or source\");\n    const auto check\
-    \ = [&](int v) {\n        if (v < 0 || v >= n) throw std::out_of_range(\"Bellman-Ford\
-    \ vertex\");\n    };\n    std::vector<std::vector<int>> adj(n);\n    for (auto\
-    \ [u, v, w] : edges) {\n        check(u); check(v);\n        adj[u].push_back(v);\n\
-    \    }\n    BellmanFordResult res{source, std::vector<State>(n), std::vector<long\
-    \ long>(n),\n                          std::vector<int>(n, -1), std::vector<std::size_t>(n,\
-    \ edges.size())};\n    res.state[source] = State::finite;\n    std::vector<int>\
-    \ affected;\n    for (int k = 0; k < n; ++k) {\n        bool changed = false;\n\
-    \        for (std::size_t i = 0; i < edges.size(); ++i) {\n            auto [u,\
-    \ v, w] = edges[i];\n            if (res.state[u] != State::finite || res.state[v]\
-    \ == State::negative_infinity) continue;\n            auto d = res.distance[u];\n\
-    \            if ((w > 0 && d > std::numeric_limits<long long>::max() - w) ||\n\
-    \                (w < 0 && d < std::numeric_limits<long long>::min() - w))\n \
-    \               throw std::overflow_error(\"Bellman-Ford relaxation overflow\"\
+    \    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/graph/NegativeCycle.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/graph/NegativeCycle.hpp.html\n#line\
+    \ 2 \"daily/graph/BellmanFord.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/BellmanFord.hpp.html\n\
+    #line 5 \"daily/graph/BellmanFord.hpp\"\n#include <limits>\n#line 9 \"daily/graph/BellmanFord.hpp\"\
+    \n\nnamespace eez::daily {\n\nstruct BellmanFordEdge { int from, to; long long\
+    \ cost; };\n\nstruct BellmanFordResult {\n    enum class State { unreachable,\
+    \ finite, negative_infinity };\n    int source;\n    std::vector<State> state;\n\
+    \    std::vector<long long> distance;\n    std::vector<int> parent;\n    std::vector<std::size_t>\
+    \ parent_edge;\n\n    // Empty for a nonfinite target or the empty path to the\
+    \ source.\n    std::vector<std::size_t> edge_path(int target) const {\n      \
+    \  if (state.at(target) != State::finite) return {};\n        std::vector<std::size_t>\
+    \ p;\n        for (int v = target; v != source; v = parent[v]) p.push_back(parent_edge[v]);\n\
+    \        std::reverse(p.begin(), p.end());\n        return p;\n    }\n};\n\ninline\
+    \ BellmanFordResult bellman_ford(int n, std::span<const BellmanFordEdge> edges,\
+    \ int source) {\n    using State = BellmanFordResult::State;\n    if (n < 0 ||\
+    \ source < 0 || source >= n) throw std::invalid_argument(\"invalid graph size\
+    \ or source\");\n    const auto check = [&](int v) {\n        if (v < 0 || v >=\
+    \ n) throw std::out_of_range(\"Bellman-Ford vertex\");\n    };\n    std::vector<std::vector<int>>\
+    \ adj(n);\n    for (auto [u, v, w] : edges) {\n        check(u); check(v);\n \
+    \       adj[u].push_back(v);\n    }\n    BellmanFordResult res{source, std::vector<State>(n),\
+    \ std::vector<long long>(n),\n                          std::vector<int>(n, -1),\
+    \ std::vector<std::size_t>(n, edges.size())};\n    res.state[source] = State::finite;\n\
+    \    std::vector<int> affected;\n    for (int k = 0; k < n; ++k) {\n        bool\
+    \ changed = false;\n        for (std::size_t i = 0; i < edges.size(); ++i) {\n\
+    \            auto [u, v, w] = edges[i];\n            if (res.state[u] != State::finite\
+    \ || res.state[v] == State::negative_infinity) continue;\n            auto d =\
+    \ res.distance[u];\n            if ((w > 0 && d > std::numeric_limits<long long>::max()\
+    \ - w) ||\n                (w < 0 && d < std::numeric_limits<long long>::min()\
+    \ - w))\n                throw std::overflow_error(\"Bellman-Ford relaxation overflow\"\
     );\n            d += w;\n            if (res.state[v] == State::unreachable ||\
     \ d < res.distance[v]) {\n                changed = true;\n                if\
     \ (k == n - 1) {\n                    // Mark on enqueue, including during this\
@@ -136,8 +138,8 @@ data:
     \ i = 0; i < affected.size(); ++i)\n        for (int v : adj[affected[i]])\n \
     \           if (res.state[v] != State::negative_infinity) {\n                res.state[v]\
     \ = State::negative_infinity;\n                affected.push_back(v);\n      \
-    \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 6 \"daily/graph/NegativeCycle.hpp\"\
-    \n#include <optional>\n#line 10 \"daily/graph/NegativeCycle.hpp\"\n\nnamespace\
+    \      }\n    return res;\n}\n\n} // namespace eez::daily\n#line 7 \"daily/graph/NegativeCycle.hpp\"\
+    \n#include <optional>\n#line 11 \"daily/graph/NegativeCycle.hpp\"\n\nnamespace\
     \ eez::daily {\n\nstruct NegativeCycleWitness {\n    std::vector<int> vertices;\
     \ // Closed: vertices.front() == vertices.back().\n    std::vector<std::size_t>\
     \ edges;\n};\n\n// All vertices are initially reachable from a virtual source\
@@ -159,31 +161,33 @@ data:
     \ {\n        const auto e=prev[last];\n        last=edges[e].from;\n        out.edges.push_back(e);\
     \ out.vertices.push_back(last);\n    } while (last!=start);\n    std::reverse(out.edges.begin(),out.edges.end());\n\
     \    std::reverse(out.vertices.begin(),out.vertices.end());\n    return out;\n\
-    }\n}  // namespace eez::daily\n#line 8 \"daily/graph/StrongOrientation.hpp\"\n\
-    \nnamespace eez::daily {\n\n// The output at index i is an orientation of input\
-    \ edge i.\ninline std::optional<std::vector<std::pair<int,int>>> strong_orientation(\n\
-    \    int n,std::span<const std::pair<int,int>> edges) {\n    using Id=std::size_t;\n\
-    \    Lowlink cut(n,edges);\n    if (cut.groups.size()>1) return std::nullopt;\
-    \ // bridge or disconnected\n    std::vector<std::pair<int,int>> out(edges.size());\n\
-    \    if (!n) return out;\n    std::vector<std::vector<Id>> adj(n);\n    for (Id\
-    \ i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];\n        adj[u].push_back(i);\
-    \ adj[v].push_back(i);\n    }\n    std::vector<bool> seen(n),used(edges.size());\n\
-    \    std::vector<std::pair<int,Id>> stack{{0,0}};\n    seen[0]=true;\n    while\
-    \ (!stack.empty()) {\n        auto& [u,k]=stack.back();\n        if (k==adj[u].size())\
-    \ { stack.pop_back(); continue; }\n        const auto id=adj[u][k++];\n      \
-    \  if (used[id]) continue;\n        used[id]=true;\n        const auto [a,b]=edges[id];\n\
-    \        const int v=u==a ? b : a;\n        out[id]={u,v};\n        if (!seen[v])\
-    \ { seen[v]=true; stack.emplace_back(v,0); }\n    }\n    return out;\n}\n}  //\
-    \ namespace eez::daily\n#line 3 \"daily/tree/BinaryTreeReconstruction.hpp\"\n\
-    #include <functional>\n#line 5 \"daily/tree/BinaryTreeReconstruction.hpp\"\n#include\
-    \ <map>\n#line 10 \"daily/tree/BinaryTreeReconstruction.hpp\"\n\nnamespace eez::daily\
-    \ {\n\nenum class BinaryTreeOrder { preorder, postorder };\n\nstruct BinaryTreeShape\
-    \ {\n    int root = -1;\n    std::vector<int> left, right;  // All indices are\
-    \ positions in inorder.\n};\n\ntemplate<class T,class Compare=std::less<T>>\n\
-    std::optional<BinaryTreeShape> reconstruct_binary_tree(\n    std::span<const T>\
-    \ inorder, std::span<const T> order,\n    BinaryTreeOrder kind=BinaryTreeOrder::preorder,\
-    \ Compare comp={}) {\n    using Size=std::size_t;\n    if (inorder.size()!=order.size())\
-    \ return std::nullopt;\n    if (inorder.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
+    }\n}  // namespace eez::daily\n#line 2 \"daily/graph/StrongOrientation.hpp\"\n\
+    // https://28q.github.io/eezCPLibrary/daily/graph/StrongOrientation.hpp.html\n\
+    #line 9 \"daily/graph/StrongOrientation.hpp\"\n\nnamespace eez::daily {\n\n//\
+    \ The output at index i is an orientation of input edge i.\ninline std::optional<std::vector<std::pair<int,int>>>\
+    \ strong_orientation(\n    int n,std::span<const std::pair<int,int>> edges) {\n\
+    \    using Id=std::size_t;\n    Lowlink cut(n,edges);\n    if (cut.groups.size()>1)\
+    \ return std::nullopt; // bridge or disconnected\n    std::vector<std::pair<int,int>>\
+    \ out(edges.size());\n    if (!n) return out;\n    std::vector<std::vector<Id>>\
+    \ adj(n);\n    for (Id i=0;i<edges.size();++i) {\n        const auto [u,v]=edges[i];\n\
+    \        adj[u].push_back(i); adj[v].push_back(i);\n    }\n    std::vector<bool>\
+    \ seen(n),used(edges.size());\n    std::vector<std::pair<int,Id>> stack{{0,0}};\n\
+    \    seen[0]=true;\n    while (!stack.empty()) {\n        auto& [u,k]=stack.back();\n\
+    \        if (k==adj[u].size()) { stack.pop_back(); continue; }\n        const\
+    \ auto id=adj[u][k++];\n        if (used[id]) continue;\n        used[id]=true;\n\
+    \        const auto [a,b]=edges[id];\n        const int v=u==a ? b : a;\n    \
+    \    out[id]={u,v};\n        if (!seen[v]) { seen[v]=true; stack.emplace_back(v,0);\
+    \ }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/BinaryTreeReconstruction.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/BinaryTreeReconstruction.hpp.html\n\
+    #line 4 \"daily/tree/BinaryTreeReconstruction.hpp\"\n#include <functional>\n#line\
+    \ 6 \"daily/tree/BinaryTreeReconstruction.hpp\"\n#include <map>\n#line 11 \"daily/tree/BinaryTreeReconstruction.hpp\"\
+    \n\nnamespace eez::daily {\n\nenum class BinaryTreeOrder { preorder, postorder\
+    \ };\n\nstruct BinaryTreeShape {\n    int root = -1;\n    std::vector<int> left,\
+    \ right;  // All indices are positions in inorder.\n};\n\ntemplate<class T,class\
+    \ Compare=std::less<T>>\nstd::optional<BinaryTreeShape> reconstruct_binary_tree(\n\
+    \    std::span<const T> inorder, std::span<const T> order,\n    BinaryTreeOrder\
+    \ kind=BinaryTreeOrder::preorder, Compare comp={}) {\n    using Size=std::size_t;\n\
+    \    if (inorder.size()!=order.size()) return std::nullopt;\n    if (inorder.size()>static_cast<Size>(std::numeric_limits<int>::max()))\n\
     \        throw std::length_error(\"too many tree vertices\");\n    const int n=static_cast<int>(inorder.size());\n\
     \    std::map<T,int,Compare> index(comp);\n    for (int i=0; i<n; ++i) if (!index.emplace(inorder[i],i).second)\
     \ return std::nullopt;\n    BinaryTreeShape out{-1,std::vector<int>(n,-1),std::vector<int>(n,-1)};\n\
@@ -197,11 +201,12 @@ data:
     \        const auto left=[&] { if (l<v) stack.push_back({l,v,v,false}); };\n \
     \       const auto right_subtree=[&] { if (v+1<r) stack.push_back({v+1,r,v,true});\
     \ };\n        if (pre) { right_subtree(); left(); }\n        else { left(); right_subtree();\
-    \ }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 8 \"daily/tree/OfflineLCA.hpp\"\
-    \n\nnamespace eez::daily {\n\n// Parent -1 denotes a root. Answers are in input\
-    \ query order.\ninline std::vector<int> offline_lca(std::span<const int> parent,\n\
-    \                                    std::span<const std::pair<int,int>> queries)\
-    \ {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
+    \ }\n    }\n    return out;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/OfflineLCA.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/OfflineLCA.hpp.html\n#line\
+    \ 9 \"daily/tree/OfflineLCA.hpp\"\n\nnamespace eez::daily {\n\n// Parent -1 denotes\
+    \ a root. Answers are in input query order.\ninline std::vector<int> offline_lca(std::span<const\
+    \ int> parent,\n                                    std::span<const std::pair<int,int>>\
+    \ queries) {\n    using Id = std::size_t;\n    if (parent.size() > static_cast<Id>(std::numeric_limits<int>::max()))\
     \ throw std::length_error(\"too many vertices\");\n    const int n = static_cast<int>(parent.size());\n\
     \    std::vector<std::vector<int>> children(n);\n    for (int v=0; v<n; ++v) {\n\
     \        const int p=parent[v];\n        if (p < -1 || p >= n) throw std::out_of_range(\"\
@@ -224,19 +229,20 @@ data:
     \                if (size[a]<size[b]) std::swap(a,b);\n                dsu[b]=a;\
     \ size[a]+=size[b]; ancestor[a]=p;\n            }\n        }\n    }\n    if (seen!=n)\
     \ throw std::invalid_argument(\"parent array contains a cycle\");\n    return\
-    \ ans;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreePathLift.hpp\"\
-    \n// eez CP Library: https://github.com/28q/eezCPLibrary\n#line 4 \"daily/tree/TreePathLift.hpp\"\
-    \n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\n\nnamespace eez::daily\
-    \ {\n\n// Binary lifting with an independently labelled value in each edge direction.\n\
-    template<class T,class Op>\nclass TreePathLift {\npublic:\n    struct Edge { int\
-    \ a,b; T a_to_b,b_to_a; };\n\nprivate:\n    T one_;\n    Op op_;\n    std::vector<int>\
-    \ component_,depth_;\n    std::vector<std::vector<int>> up_;\n    std::vector<std::vector<T>>\
-    \ asc_,desc_;\n\n    void check(int v) const {\n        if (v<0 || std::size_t(v)>=depth_.size())\
-    \ throw std::out_of_range(\"tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int\
-    \ n,std::span<const Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n\
-    \        :one_(std::move(one)),op_(std::move(op)) {\n        using Id=std::size_t;\n\
-    \        if (n<0) throw std::invalid_argument(\"negative forest size\");\n   \
-    \     const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
+    \ ans;\n}\n}  // namespace eez::daily\n#line 2 \"daily/tree/TreePathIntersection.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathIntersection.hpp.html\n\
+    #line 2 \"daily/tree/TreePathLift.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html\n\
+    #line 4 \"daily/tree/TreePathLift.hpp\"\n#include <bit>\n#line 11 \"daily/tree/TreePathLift.hpp\"\
+    \n\nnamespace eez::daily {\n\n// Binary lifting with an independently labelled\
+    \ value in each edge direction.\ntemplate<class T,class Op>\nclass TreePathLift\
+    \ {\npublic:\n    struct Edge { int a,b; T a_to_b,b_to_a; };\n\nprivate:\n   \
+    \ T one_;\n    Op op_;\n    std::vector<int> component_,depth_;\n    std::vector<std::vector<int>>\
+    \ up_;\n    std::vector<std::vector<T>> asc_,desc_;\n\n    void check(int v) const\
+    \ {\n        if (v<0 || std::size_t(v)>=depth_.size()) throw std::out_of_range(\"\
+    tree lifting vertex\");\n    }\n\npublic:\n    TreePathLift(int n,std::span<const\
+    \ Edge> edges,T one,Op op,std::span<const int> preferred_roots={})\n        :one_(std::move(one)),op_(std::move(op))\
+    \ {\n        using Id=std::size_t;\n        if (n<0) throw std::invalid_argument(\"\
+    negative forest size\");\n        const auto levels=std::max(1,int(std::bit_width(static_cast<unsigned>(n))));\n\
     \        component_.assign(n,-1); depth_.assign(n,0);\n        up_.assign(levels,std::vector<int>(n));\n\
     \        asc_.assign(levels,std::vector<T>(n,one_));\n        desc_.assign(levels,std::vector<T>(n,one_));\n\
     \        std::vector<std::vector<Id>> adj(n);\n        for (Id i=0;i<edges.size();++i)\
@@ -282,8 +288,8 @@ data:
     \ left=*fold_up(a,depth_[a]-depth_[w]),right=one_;\n        for (int i=0,k=depth_[b]-depth_[w];k;++i,k>>=1)\
     \ if (k&1) {\n            right=op_(desc_[i][b],right); b=up_[i][b];\n       \
     \ }\n        return op_(left,right);\n    }\n};\n\n} // namespace eez::daily\n\
-    #line 3 \"daily/tree/TreePathIntersection.hpp\"\n#include <array>\n#include <cstdint>\n\
-    #line 7 \"daily/tree/TreePathIntersection.hpp\"\n\nnamespace eez::daily {\n\n\
+    #line 4 \"daily/tree/TreePathIntersection.hpp\"\n#include <array>\n#include <cstdint>\n\
+    #line 8 \"daily/tree/TreePathIntersection.hpp\"\n\nnamespace eez::daily {\n\n\
     // Endpoints are ordered along a -> b. A common singleton is returned twice.\n\
     template<class T,class Op>\nstd::optional<std::pair<int,int>> tree_path_intersection(\n\
     \    const TreePathLift<T,Op>& tree,int a,int b,int c,int d) {\n    const int\
@@ -508,7 +514,7 @@ data:
   isVerificationFile: false
   path: tests/daily_graph_witnesses.cpp
   requiredBy: []
-  timestamp: '2026-12-19 01:53:38+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_graph_witnesses.cpp

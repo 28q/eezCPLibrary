@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/UnionFind.hpp
     title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\
       \u6210\u5206\u4E00\u89A7\uFF09"
@@ -16,9 +16,10 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/UnionFind.hpp\"\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
+  bundledCode: "#line 2 \"daily/graph/ExactColorSpanningForest.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/ExactColorSpanningForest.hpp.html\n\
+    #line 2 \"daily/data-structure/UnionFind.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/UnionFind.hpp.html\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <stdexcept>\n\
+    #include <utility>\n#include <vector>\n\nstruct UnionFind {\n    explicit UnionFind(std::uint32_t\
     \ n) : parent_(checked(n), -1), components_(n) {}\n\n    std::int32_t leader(std::int32_t\
     \ x) noexcept {\n        while (parent_[x] >= 0) {\n            const auto p =\
     \ parent_[x];\n            if (parent_[p] >= 0) parent_[x] = parent_[p];\n   \
@@ -40,9 +41,9 @@ data:
     \  if (n > std::uint32_t(std::numeric_limits<std::int32_t>::max()))\n        \
     \    throw std::length_error(\"UnionFind size\");\n        return n;\n    }\n\
     \    std::vector<std::int32_t> parent_;\n    std::uint32_t components_;\n};\n\n\
-    namespace eez::daily { using ::UnionFind; }\n#line 3 \"daily/graph/ExactColorSpanningForest.hpp\"\
-    \n#include <algorithm>\n#line 7 \"daily/graph/ExactColorSpanningForest.hpp\"\n\
-    #include <optional>\n#include <span>\n#line 11 \"daily/graph/ExactColorSpanningForest.hpp\"\
+    namespace eez::daily { using ::UnionFind; }\n#line 4 \"daily/graph/ExactColorSpanningForest.hpp\"\
+    \n#include <algorithm>\n#line 8 \"daily/graph/ExactColorSpanningForest.hpp\"\n\
+    #include <optional>\n#include <span>\n#line 12 \"daily/graph/ExactColorSpanningForest.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct ColoredSpanningEdge { int u,v; std::int32_t\
     \ weight; bool marked; };\nstruct ExactColorSpanningForest { long long cost =\
     \ 0; std::vector<std::size_t> edge_ids; };\n\n// Span every original component\
@@ -171,7 +172,7 @@ data:
   isVerificationFile: false
   path: tests/daily_exact_color_spanning_forest.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:46:36+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_exact_color_spanning_forest.cpp

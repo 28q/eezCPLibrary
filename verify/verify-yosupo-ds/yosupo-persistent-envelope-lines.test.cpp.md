@@ -1,15 +1,15 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentLiChao.hpp
     title: "\u904E\u53BB\u306E\u7248\u304B\u3089\u5206\u5C90\u3067\u304D\u308B\u76F4\
       \u7DDA\u30FB\u7DDA\u5206\u6700\u5C0F\u5024"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/line_add_get_min
@@ -17,12 +17,12 @@ data:
     - https://judge.yosupo.jp/problem/line_add_get_min
   bundledCode: "#line 1 \"verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/line_add_get_min\"\n#line\
-    \ 2 \"daily/data-structure/PersistentLiChao.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\
-    \nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n    using Version=std::size_t;\n\
-    \    struct Line {I a,b,id;};\n    struct Result{I value,id;};\n\nprivate:\n \
-    \   using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
+    \ 2 \"daily/data-structure/PersistentLiChao.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentLiChao.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <optional>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n\
+    \    using Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I\
+    \ value,id;};\n\nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
     \ line;};\n    std::vector<I> x_;\n    std::vector<Node> nodes_{Node{}};\n   \
     \ std::vector<S> roots_{0};\n    bool max_;\n\n    static Result eval(Line f,I\
     \ x) {\n        constexpr I lo=std::numeric_limits<I>::min(),hi=std::numeric_limits<I>::max();\n\
@@ -87,8 +87,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-ds/yosupo-persistent-envelope-lines.test.cpp
 layout: document

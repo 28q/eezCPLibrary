@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SeparableRectangleSum.hpp
     title: "\u5206\u96E2\u91CD\u307F\u4ED8\u304D\u306E\u9759\u7684\u306A\u9577\u65B9\
       \u5F62\u52A0\u7B97\u30FB\u9577\u65B9\u5F62\u7DCF\u548C (SeparableRectangleSum)"
@@ -12,27 +12,27 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\n// eez\
-    \ CP Library: https://github.com/28q/eezCPLibrary\n\n#include <algorithm>\n#include\
-    \ <array>\n#include <cstddef>\n#include <span>\n#include <stdexcept>\n#include\
-    \ <vector>\n\nnamespace eez::daily {\n\ntemplate<class Coord>\nstruct HalfOpenRectangle\
-    \ { Coord left,bottom,right,top; };\ntemplate<class Coord,class T>\nstruct WeightedRectangle\
-    \ { HalfOpenRectangle<Coord> box; T weight; };\n\n// Sum over the intersection\
-    \ of every update and each query, measured by\n// (F(right)-F(left)) * (G(top)-G(bottom)).\
-    \ T is a commutative ring.\ntemplate<class Coord,class T,class F,class G>\nstd::vector<T>\
-    \ separable_rectangle_sum(\n    std::span<const WeightedRectangle<Coord,T>> updates,\n\
-    \    std::span<const HalfOpenRectangle<Coord>> queries,\n    F x_prefix,G y_prefix,T\
-    \ zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right };\n\
-    \    struct Event { Coord x; std::size_t index; Kind kind; };\n    using Moments=std::array<T,4>;\n\
-    \    std::vector<Event> events;\n    std::vector<Coord> ys;\n    auto nonempty=[](const\
-    \ HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left || b.top<b.bottom)\n\
-    \            throw std::invalid_argument(\"inverted rectangle\");\n        return\
-    \ b.left<b.right && b.bottom<b.top;\n    };\n    for(std::size_t i=0;i<updates.size();++i)\
-    \ {\n        const auto& b=updates[i].box;\n        if(!nonempty(b)) continue;\n\
-    \        events.push_back({b.left,i,add_left});\n        events.push_back({b.right,i,add_right});\n\
-    \        ys.push_back(b.bottom); ys.push_back(b.top);\n    }\n    for(std::size_t\
-    \ i=0;i<queries.size();++i) {\n        const auto& b=queries[i];\n        if(!nonempty(b))\
-    \ continue;\n        events.push_back({b.left,i,query_left});\n        events.push_back({b.right,i,query_right});\n\
+  bundledCode: "#line 2 \"daily/data-structure/SeparableRectangleSum.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SeparableRectangleSum.hpp.html\n\
+    \n#include <algorithm>\n#include <array>\n#include <cstddef>\n#include <span>\n\
+    #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\ntemplate<class\
+    \ Coord>\nstruct HalfOpenRectangle { Coord left,bottom,right,top; };\ntemplate<class\
+    \ Coord,class T>\nstruct WeightedRectangle { HalfOpenRectangle<Coord> box; T weight;\
+    \ };\n\n// Sum over the intersection of every update and each query, measured\
+    \ by\n// (F(right)-F(left)) * (G(top)-G(bottom)). T is a commutative ring.\ntemplate<class\
+    \ Coord,class T,class F,class G>\nstd::vector<T> separable_rectangle_sum(\n  \
+    \  std::span<const WeightedRectangle<Coord,T>> updates,\n    std::span<const HalfOpenRectangle<Coord>>\
+    \ queries,\n    F x_prefix,G y_prefix,T zero=T{}) {\n    enum Kind { query_left,query_right,add_left,add_right\
+    \ };\n    struct Event { Coord x; std::size_t index; Kind kind; };\n    using\
+    \ Moments=std::array<T,4>;\n    std::vector<Event> events;\n    std::vector<Coord>\
+    \ ys;\n    auto nonempty=[](const HalfOpenRectangle<Coord>& b) {\n        if(b.right<b.left\
+    \ || b.top<b.bottom)\n            throw std::invalid_argument(\"inverted rectangle\"\
+    );\n        return b.left<b.right && b.bottom<b.top;\n    };\n    for(std::size_t\
+    \ i=0;i<updates.size();++i) {\n        const auto& b=updates[i].box;\n       \
+    \ if(!nonempty(b)) continue;\n        events.push_back({b.left,i,add_left});\n\
+    \        events.push_back({b.right,i,add_right});\n        ys.push_back(b.bottom);\
+    \ ys.push_back(b.top);\n    }\n    for(std::size_t i=0;i<queries.size();++i) {\n\
+    \        const auto& b=queries[i];\n        if(!nonempty(b)) continue;\n     \
+    \   events.push_back({b.left,i,query_left});\n        events.push_back({b.right,i,query_right});\n\
     \    }\n    std::sort(events.begin(),events.end(),[](const Event& a,const Event&\
     \ b) {\n        if(a.x<b.x) return true;\n        if(b.x<a.x) return false;\n\
     \        return a.kind<b.kind; // query uses only updates at strictly smaller\
@@ -143,7 +143,7 @@ data:
   isVerificationFile: false
   path: tests/separable_rectangle_sum.cpp
   requiredBy: []
-  timestamp: '2026-12-16 00:00:40+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/separable_rectangle_sum.cpp

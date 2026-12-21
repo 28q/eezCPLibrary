@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/graph/MaxFlow.hpp
     title: "\u6700\u5927\u6D41\u30FB\u6700\u5C0F\u30AB\u30C3\u30C8"
   - icon: ':warning:'
@@ -14,7 +14,8 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/graph/MaxFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/graph/MinimumWeightVertexSeparator.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MinimumWeightVertexSeparator.hpp.html\n\
+    #line 2 \"daily/graph/MaxFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/MaxFlow.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <limits>\n#include <queue>\n\
     #include <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\n// Dinic's\
     \ algorithm with an explicit DFS stack.\nclass MaxFlow {\n    struct Arc { int\
@@ -69,10 +70,10 @@ data:
     \ (auto i : adj_[u]) {\n                auto [v, c] = arcs_[i];\n            \
     \    if (c > 0 && !reachable[v]) {\n                    reachable[v] = true;\n\
     \                    q.push(v);\n                }\n            }\n        }\n\
-    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 5 \"\
-    daily/graph/MinimumWeightVertexSeparator.hpp\"\n#include <optional>\n#line 7 \"\
-    daily/graph/MinimumWeightVertexSeparator.hpp\"\n#include <span>\n#line 9 \"daily/graph/MinimumWeightVertexSeparator.hpp\"\
-    \n#include <utility>\n#line 11 \"daily/graph/MinimumWeightVertexSeparator.hpp\"\
+    \        return reachable;\n    }\n};\n\n} // namespace eez::daily\n#line 6 \"\
+    daily/graph/MinimumWeightVertexSeparator.hpp\"\n#include <optional>\n#line 8 \"\
+    daily/graph/MinimumWeightVertexSeparator.hpp\"\n#include <span>\n#line 10 \"daily/graph/MinimumWeightVertexSeparator.hpp\"\
+    \n#include <utility>\n#line 12 \"daily/graph/MinimumWeightVertexSeparator.hpp\"\
     \n\nnamespace eez::daily {\n\nstruct VertexSeparator {\n    long long cost = 0;\n\
     \    std::vector<int> removed;\n    std::vector<bool> reachable;\n    // Empty\
     \ for feasible instances; otherwise an S-to-T path with protected vertices only.\n\
@@ -200,7 +201,7 @@ data:
   isVerificationFile: false
   path: tests/daily_minimum_weight_vertex_separator.cpp
   requiredBy: []
-  timestamp: '2026-12-19 04:24:59+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_minimum_weight_vertex_separator.cpp

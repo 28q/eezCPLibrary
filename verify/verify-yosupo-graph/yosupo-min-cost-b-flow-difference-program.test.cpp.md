@@ -1,18 +1,18 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/ConvexCostFlow.hpp
     title: "\u96E2\u6563\u51F8\u8CBB\u7528\u6700\u5C0F\u6D41"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/optimization/DifferenceProgram.hpp
     title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
       \u5206\u5236\u7D04\u6700\u9069\u5316"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/min_cost_b_flow
@@ -20,8 +20,8 @@ data:
     - https://judge.yosupo.jp/problem/min_cost_b_flow
   bundledCode: "#line 1 \"verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/min_cost_b_flow\"\n#line 2\
-    \ \"fast/optimization/DifferenceProgram.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
-    #line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    \ \"fast/optimization/DifferenceProgram.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/DifferenceProgram.hpp.html\n\
+    #line 2 \"fast/optimization/ConvexCostFlow.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
     #include <functional>\n#include <limits>\n#include <optional>\n#include <queue>\n\
     #include <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
@@ -204,8 +204,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 02:03:40+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-graph/yosupo-min-cost-b-flow-difference-program.test.cpp
 layout: document

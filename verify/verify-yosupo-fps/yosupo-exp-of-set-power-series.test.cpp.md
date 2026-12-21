@@ -1,14 +1,14 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: fast/convolution/SetPartitions.hpp
     title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: cpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     '*NOT_SPECIAL_COMMENTS*': ''
     PROBLEM: https://judge.yosupo.jp/problem/exp_of_set_power_series
@@ -16,7 +16,7 @@ data:
     - https://judge.yosupo.jp/problem/exp_of_set_power_series
   bundledCode: "#line 1 \"verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp\"\
     \n#define PROBLEM \"https://judge.yosupo.jp/problem/exp_of_set_power_series\"\n\
-    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+    #line 2 \"fast/convolution/SetPartitions.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html\n\
     #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <stdexcept>\n\
     #include <type_traits>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast::set_partitions\
     \ {\nnamespace detail {\nusing Size = std::size_t;\n\ntemplate<class T>\nint dimension(const\
@@ -135,8 +135,8 @@ data:
   isVerificationFile: true
   path: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
   requiredBy: []
-  timestamp: '2026-12-16 01:23:23+09:00'
-  verificationStatus: TEST_ACCEPTED
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: TEST_WRONG_ANSWER
   verifiedWith: []
 documentation_of: verify/verify-yosupo-fps/yosupo-exp-of-set-power-series.test.cpp
 layout: document

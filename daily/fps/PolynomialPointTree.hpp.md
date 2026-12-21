@@ -20,50 +20,50 @@ data:
     path: tests/polynomial_point_tree.cpp
     title: tests/polynomial_point_tree.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
     title: verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
     title: verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// eez CP Library:\
-    \ https://github.com/28q/eezCPLibrary\n// Product tree for multipoint evaluation\
-    \ and interpolation.\n#include <algorithm>\n#include <cstddef>\n#include <span>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\ntemplate<class T, class Convolve>\nclass PolynomialPointTree {\n    using\
-    \ Poly = std::vector<T>;\n    using Span = std::span<const T>;\n    using Size\
-    \ = std::size_t;\n    static constexpr Size cutoff = 32;\n\n    Poly points_;\n\
-    \    T zero_, one_;\n    Convolve convolve_;\n    std::vector<Poly> tree_;\n\n\
-    \    Poly multiply(Span a, Span b) const {\n        if (a.empty() || b.empty())\
-    \ return {};\n        if (std::min(a.size(), b.size()) > cutoff) {\n         \
-    \   Poly c = convolve_(a, b);\n            if (c.size() != a.size() + b.size()\
-    \ - 1)\n                throw std::length_error(\"invalid point-tree convolution\
-    \ length\");\n            return c;\n        }\n        Poly c(a.size() + b.size()\
-    \ - 1, zero_);\n        for (Size i = 0; i < a.size(); ++i)\n            for (Size\
-    \ j = 0; j < b.size(); ++j)\n                c[i + j] = c[i + j] + a[i] * b[j];\n\
-    \        return c;\n    }\n\n    void build(Size v, Size l, Size r) {\n      \
-    \  if (r - l == 1) {\n            tree_[v] = {zero_ - points_[l], one_};\n   \
-    \         return;\n        }\n        const Size m = l + (r - l) / 2;\n      \
-    \  build(2 * v, l, m);\n        build(2 * v + 1, m, r);\n        tree_[v] = multiply(tree_[2\
-    \ * v], tree_[2 * v + 1]);\n    }\n\n    Poly remainder(Span f, Span g) const\
-    \ {\n        if (f.size() < g.size()) return Poly(f.begin(), f.end());\n     \
-    \   const Size d = g.size() - 1, qn = f.size() - d;\n        if (std::min(d, qn)\
-    \ <= cutoff) {\n            Poly a(f.begin(), f.end());\n            for (Size\
-    \ k = qn; k-- > 0;)\n                for (Size j = 0; j < d; ++j)\n          \
-    \          a[k + j] = a[k + j] - a[k + d] * g[j];\n            a.resize(d, zero_);\n\
-    \            return a;\n        }\n\n        // Reverse the monic divisor, then\
-    \ compute its reciprocal modulo X^qn.\n        const Size gn = std::min(g.size(),\
-    \ qn);\n        Poly rev(g.rbegin(), g.rbegin() + gn), h{one_};\n        while\
-    \ (h.size() < qn) {\n            const Size k = h.size() + std::min(h.size(),\
-    \ qn - h.size());\n            Poly e = multiply(Span(rev).first(std::min(k, gn)),\
-    \ h);\n            e.resize(k, zero_);\n            for (T& x : e) x = zero_ -\
-    \ x;\n            e[0] = e[0] + one_ + one_;\n            h = multiply(h, e);\n\
+    - https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialPointTree.hpp
+  bundledCode: "#line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html\n\
+    // Product tree for multipoint evaluation and interpolation.\n#include <algorithm>\n\
+    #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\ntemplate<class T, class Convolve>\n\
+    class PolynomialPointTree {\n    using Poly = std::vector<T>;\n    using Span\
+    \ = std::span<const T>;\n    using Size = std::size_t;\n    static constexpr Size\
+    \ cutoff = 32;\n\n    Poly points_;\n    T zero_, one_;\n    Convolve convolve_;\n\
+    \    std::vector<Poly> tree_;\n\n    Poly multiply(Span a, Span b) const {\n \
+    \       if (a.empty() || b.empty()) return {};\n        if (std::min(a.size(),\
+    \ b.size()) > cutoff) {\n            Poly c = convolve_(a, b);\n            if\
+    \ (c.size() != a.size() + b.size() - 1)\n                throw std::length_error(\"\
+    invalid point-tree convolution length\");\n            return c;\n        }\n\
+    \        Poly c(a.size() + b.size() - 1, zero_);\n        for (Size i = 0; i <\
+    \ a.size(); ++i)\n            for (Size j = 0; j < b.size(); ++j)\n          \
+    \      c[i + j] = c[i + j] + a[i] * b[j];\n        return c;\n    }\n\n    void\
+    \ build(Size v, Size l, Size r) {\n        if (r - l == 1) {\n            tree_[v]\
+    \ = {zero_ - points_[l], one_};\n            return;\n        }\n        const\
+    \ Size m = l + (r - l) / 2;\n        build(2 * v, l, m);\n        build(2 * v\
+    \ + 1, m, r);\n        tree_[v] = multiply(tree_[2 * v], tree_[2 * v + 1]);\n\
+    \    }\n\n    Poly remainder(Span f, Span g) const {\n        if (f.size() < g.size())\
+    \ return Poly(f.begin(), f.end());\n        const Size d = g.size() - 1, qn =\
+    \ f.size() - d;\n        if (std::min(d, qn) <= cutoff) {\n            Poly a(f.begin(),\
+    \ f.end());\n            for (Size k = qn; k-- > 0;)\n                for (Size\
+    \ j = 0; j < d; ++j)\n                    a[k + j] = a[k + j] - a[k + d] * g[j];\n\
+    \            a.resize(d, zero_);\n            return a;\n        }\n\n       \
+    \ // Reverse the monic divisor, then compute its reciprocal modulo X^qn.\n   \
+    \     const Size gn = std::min(g.size(), qn);\n        Poly rev(g.rbegin(), g.rbegin()\
+    \ + gn), h{one_};\n        while (h.size() < qn) {\n            const Size k =\
+    \ h.size() + std::min(h.size(), qn - h.size());\n            Poly e = multiply(Span(rev).first(std::min(k,\
+    \ gn)), h);\n            e.resize(k, zero_);\n            for (T& x : e) x = zero_\
+    \ - x;\n            e[0] = e[0] + one_ + one_;\n            h = multiply(h, e);\n\
     \            h.resize(k, zero_);\n        }\n        Poly top(f.rbegin(), f.rbegin()\
     \ + qn);\n        Poly q = multiply(top, h);\n        q.resize(qn, zero_);\n \
     \       std::reverse(q.begin(), q.end());\n        Poly a = multiply(q, g.first(d));\n\
@@ -108,8 +108,9 @@ data:
     \        weights[j] = values[j] * prefix[j] * inv;\n            inv = next;\n\
     \        }\n        return recover(1, 0, size(), weights);\n    }\n};\n\n} //\
     \ namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n//\
-    \ Product tree for multipoint evaluation and interpolation.\n#include <algorithm>\n\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialPointTree.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html\n\
+    // Product tree for multipoint evaluation and interpolation.\n#include <algorithm>\n\
     #include <cstddef>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
     #include <vector>\n\nnamespace eez::daily {\ntemplate<class T, class Convolve>\n\
     class PolynomialPointTree {\n    using Poly = std::vector<T>;\n    using Span\
@@ -192,8 +193,8 @@ data:
   - tests/daily_fps_steps.cpp
   - tests/polynomial_point_tree.cpp
   - tests/daily_fps_points.cpp
-  timestamp: '2026-12-20 13:02:43+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-multipoint-evaluation.test.cpp
   - verify/verify-yosupo-fps/yosupo-polynomial-interpolation.test.cpp

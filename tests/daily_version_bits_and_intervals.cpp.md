@@ -13,7 +13,7 @@ data:
     path: daily/data-structure/IntervalOverlapIndex.hpp
     title: "\u5897\u6E1B\u3059\u308B\u533A\u9593\u306E\u4EA4\u5DEE\u3092ID\u4ED8\u304D\
       \u3067\u5217\u6319"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/LazySegmentTree.hpp
     title: "\u9045\u5EF6\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u533A\u9593\u4F5C\
       \u7528\u30FB\u533A\u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -21,11 +21,11 @@ data:
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
       \u90E8\u5206\u5217\u548C"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/PersistentLiChao.hpp
     title: "\u904E\u53BB\u306E\u7248\u304B\u3089\u5206\u5C90\u3067\u304D\u308B\u76F4\
       \u7DDA\u30FB\u7DDA\u5206\u6700\u5C0F\u5024"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
@@ -36,11 +36,11 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/data-structure/DeletableIndexSet.hpp\"\n#include <cstddef>\n\
-    #include <numeric>\n#include <optional>\n#include <stdexcept>\n#include <vector>\n\
-    \nnamespace eez::daily {\n\nclass DeletableIndexSet {\n    using S=std::size_t;\n\
-    \    std::vector<S> parent_,weight_,first_,last_;\n    std::vector<bool> dead_;\n\
-    \    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
+  bundledCode: "#line 2 \"daily/data-structure/DeletableIndexSet.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/DeletableIndexSet.hpp.html\n\
+    #include <cstddef>\n#include <numeric>\n#include <optional>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\nclass DeletableIndexSet {\n   \
+    \ using S=std::size_t;\n    std::vector<S> parent_,weight_,first_,last_;\n   \
+    \ std::vector<bool> dead_;\n    S alive_;\n    S root(S i) {\n        S p=i;while(parent_[p]!=p)p=parent_[p];\n\
     \        while(i!=p){S next=parent_[i];parent_[i]=p;i=next;}\n        return p;\n\
     \    }\n    void join(S a,S b){\n        a=root(a);b=root(b);if(a==b)return;\n\
     \        if(weight_[a]<weight_[b]){S c=a;a=b;b=c;}\n        parent_[b]=a;weight_[a]+=weight_[b];\n\
@@ -63,13 +63,15 @@ data:
     \    S erase_each(S l,S r,Visit visit){\n        if(l>r||r>size())throw std::out_of_range(\"\
     DeletableIndexSet range\");\n        S count=0;\n        for(S i=next(l);i<r;i=next(i)){erase(i);visit(i);++count;}\n\
     \        return count;\n    }\n    S erase_range(S l,S r){return erase_each(l,r,[](S){});}\n\
-    };\n\n} // namespace eez::daily\n#line 3 \"daily/data-structure/DynamicBitVector.hpp\"\
-    \n#include <cstdint>\n#line 6 \"daily/data-structure/DynamicBitVector.hpp\"\n\
-    #include <utility>\n#line 8 \"daily/data-structure/DynamicBitVector.hpp\"\n\n\
-    namespace eez::daily {\n\nclass DynamicBitVector {\n    using S=std::size_t;\n\
-    \    struct Node {std::uint64_t priority=0;S a=0,b=0,len=0,ones=0;bool bit=false,flip=false;};\n\
-    \    std::vector<Node> nodes_{Node{}};\n    std::vector<S> free_;\n    S root_=0;\n\
-    \    std::uint64_t seed_;\n\n    std::uint64_t priority(){\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n\
+    };\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/DynamicBitVector.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicBitVector.hpp.html\n\
+    #line 4 \"daily/data-structure/DynamicBitVector.hpp\"\n#include <cstdint>\n#line\
+    \ 7 \"daily/data-structure/DynamicBitVector.hpp\"\n#include <utility>\n#line 9\
+    \ \"daily/data-structure/DynamicBitVector.hpp\"\n\nnamespace eez::daily {\n\n\
+    class DynamicBitVector {\n    using S=std::size_t;\n    struct Node {std::uint64_t\
+    \ priority=0;S a=0,b=0,len=0,ones=0;bool bit=false,flip=false;};\n    std::vector<Node>\
+    \ nodes_{Node{}};\n    std::vector<S> free_;\n    S root_=0;\n    std::uint64_t\
+    \ seed_;\n\n    std::uint64_t priority(){\n        auto x=(seed_+=0x9e3779b97f4a7c15ULL);\n\
     \        x=(x^(x>>30))*0xbf58476d1ce4e5b9ULL;x=(x^(x>>27))*0x94d049bb133111ebULL;\n\
     \        return x^(x>>31);\n    }\n    S make(bool bit){\n        Node node{priority(),0,0,1,S(bit),bit,false};\n\
     \        if(free_.empty()){nodes_.push_back(node);return nodes_.size()-1;}\n \
@@ -113,8 +115,9 @@ data:
     DynamicBitVector range\");\n        if(l==r)return;\n        auto [a,b]=split(root_,l);auto\
     \ [mid,c]=split(b,r-l);\n        invert(mid);root_=merge(merge(a,mid),c);\n  \
     \  }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/IntervalOverlapIndex.hpp\"\
-    \n#include <algorithm>\n#line 5 \"daily/data-structure/IntervalOverlapIndex.hpp\"\
-    \n#include <limits>\n#include <map>\n#include <memory>\n#line 12 \"daily/data-structure/IntervalOverlapIndex.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/IntervalOverlapIndex.hpp.html\n\
+    #include <algorithm>\n#line 6 \"daily/data-structure/IntervalOverlapIndex.hpp\"\
+    \n#include <limits>\n#include <map>\n#include <memory>\n#line 13 \"daily/data-structure/IntervalOverlapIndex.hpp\"\
     \n\nnamespace eez::daily {\n\nclass IntervalOverlapIndex {\npublic:\n    using\
     \ Coord=std::int64_t;\n    using Id=std::size_t;\n    struct Interval{Coord begin,end;Id\
     \ id;};\n\nprivate:\n    using Key=std::pair<Coord,Id>;\n    struct Node;\n  \
@@ -155,8 +158,11 @@ data:
     \ query\");\n        std::vector<Interval> out;\n        if(l<r)report(root_,l,r,limit,out);\n\
     \        return out;\n    }\n    std::optional<Interval> first_overlap(Coord l,Coord\
     \ r) const{\n        auto a=overlaps(l,r,1);return a.empty()?std::nullopt:std::optional<Interval>(a.front());\n\
-    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/SegmentTree.hpp\"\
-    \n#include <bit>\n#line 8 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace\
+    \    }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/MaxSubarrayTree.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/MaxSubarrayTree.hpp.html\n\
+    #line 2 \"daily/data-structure/LazySegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/LazySegmentTree.hpp.html\n\
+    #line 2 \"daily/data-structure/SegmentTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/SegmentTree.hpp.html\n\
+    #include <bit>\n#line 9 \"daily/data-structure/SegmentTree.hpp\"\n\nnamespace\
     \ eez::daily {\nnamespace segment_tree_detail {\ninline std::size_t leaves(std::size_t\
     \ n) {\n    constexpr auto limit = std::bit_floor(std::numeric_limits<std::size_t>::max()\
     \ / 2);\n    if (n > limit) throw std::length_error(\"segment tree size\");\n\
@@ -200,7 +206,7 @@ data:
     \           if (ok(value)) { acc = std::move(value); --r; }\n                }\n\
     \                return r + 1 - base_;\n            }\n            acc = std::move(value);\n\
     \        } while (!std::has_single_bit(r));\n        return 0;\n    }\n};\n\n\
-    } // namespace eez::daily\n#line 4 \"daily/data-structure/LazySegmentTree.hpp\"\
+    } // namespace eez::daily\n#line 5 \"daily/data-structure/LazySegmentTree.hpp\"\
     \n\nnamespace eez::daily {\n\n// compose(newer, older) applies older first, then\
     \ newer.\ntemplate<class S, class F, class Op, class Mapping, class Compose>\n\
     class LazySegmentTree {\n    using I = std::size_t;\n    I n_, base_;\n    S identity_;\n\
@@ -265,12 +271,12 @@ data:
     auto make_lazy_segment_tree(std::vector<S> a, S identity, Op op, Mapping mapping,\
     \ Compose compose) {\n    return LazySegmentTree<S, F, Op, Mapping, Compose>(std::move(a),\
     \ std::move(identity),\n        std::move(op), std::move(mapping), std::move(compose));\n\
-    }\n\n} // namespace eez::daily\n#line 6 \"daily/data-structure/MaxSubarrayTree.hpp\"\
-    \n#include <tuple>\n#line 9 \"daily/data-structure/MaxSubarrayTree.hpp\"\n\nnamespace\
-    \ eez::daily {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n    using\
-    \ I=std::int64_t;\n\npublic:\n    struct Interval {I sum;S left,right;};\n\nprivate:\n\
-    \    struct Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I sum=0;Extrema\
-    \ max{},min{};};\n    static Interval shifted(Interval x,S p){x.left+=p;x.right+=p;return\
+    }\n\n} // namespace eez::daily\n#line 7 \"daily/data-structure/MaxSubarrayTree.hpp\"\
+    \n#include <tuple>\n#line 10 \"daily/data-structure/MaxSubarrayTree.hpp\"\n\n\
+    namespace eez::daily {\n\nclass MaxSubarrayTree {\n    using S=std::size_t;\n\
+    \    using I=std::int64_t;\n\npublic:\n    struct Interval {I sum;S left,right;};\n\
+    \nprivate:\n    struct Extrema {Interval pref,suf,sub;};\n    struct Data {S size=0;I\
+    \ sum=0;Extrema max{},min{};};\n    static Interval shifted(Interval x,S p){x.left+=p;x.right+=p;return\
     \ x;}\n    static Interval choose(Interval a,Interval b,bool max) {\n        if(a.sum!=b.sum)return\
     \ (max ? a.sum>b.sum : a.sum<b.sum)?a:b;\n        return std::tie(a.left,a.right)<std::tie(b.left,b.right)?a:b;\n\
     \    }\n    static Extrema combine(const Data& a,const Data& b,Extrema x,Extrema\
@@ -297,10 +303,12 @@ data:
     \    void negate(S l,S r){tree_.apply(l,r,true);}\n    std::optional<Result> fold(S\
     \ l,S r){\n        auto d=tree_.fold(l,r);\n        if(!d.size)return std::nullopt;\n\
     \        return Result{d.sum,shifted(d.max.sub,l),shifted(d.min.sub,l)};\n   \
-    \ }\n};\n\n} // namespace eez::daily\n#line 10 \"daily/data-structure/PersistentLiChao.hpp\"\
-    \n\nnamespace eez::daily {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n\
-    \    using Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I\
-    \ value,id;};\n\nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
+    \ }\n};\n\n} // namespace eez::daily\n#line 2 \"daily/data-structure/PersistentLiChao.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/daily/data-structure/PersistentLiChao.hpp.html\n\
+    #line 11 \"daily/data-structure/PersistentLiChao.hpp\"\n\nnamespace eez::daily\
+    \ {\n\nclass PersistentLiChao {\npublic:\n    using I=std::int64_t;\n    using\
+    \ Version=std::size_t;\n    struct Line {I a,b,id;};\n    struct Result{I value,id;};\n\
+    \nprivate:\n    using S=std::size_t;\n    struct Node {S left=0,right=0;std::optional<Line>\
     \ line;};\n    std::vector<I> x_;\n    std::vector<Node> nodes_{Node{}};\n   \
     \ std::vector<S> roots_{0};\n    bool max_;\n\n    static Result eval(Line f,I\
     \ x) {\n        constexpr I lo=std::numeric_limits<I>::min(),hi=std::numeric_limits<I>::max();\n\
@@ -505,7 +513,7 @@ data:
   isVerificationFile: false
   path: tests/daily_version_bits_and_intervals.cpp
   requiredBy: []
-  timestamp: '2026-12-19 02:18:32+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_version_bits_and_intervals.cpp

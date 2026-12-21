@@ -11,19 +11,19 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links:
-    - https://github.com/28q/eezCPLibrary
-  bundledCode: "#line 2 \"daily/data-structure/StaticRangeXorBasis.hpp\"\n// eez CP\
-    \ Library: https://github.com/28q/eezCPLibrary\n#include <array>\n#include <bit>\n\
-    #include <concepts>\n#include <cstddef>\n#include <limits>\n#include <stdexcept>\n\
-    #include <utility>\n#include <vector>\n\nnamespace eez::daily {\n\n// Position-prioritized\
-    \ elimination; every suffix of an indexed prefix\n// keeps a spanning basis by\
-    \ discarding pivots earlier than its left end.\ntemplate<std::unsigned_integral\
-    \ UInt>\nrequires (!std::same_as<UInt,bool>)\nclass StaticRangeXorBasis {\n  \
-    \  static constexpr int B=std::numeric_limits<UInt>::digits;\n    struct State\
-    \ {\n        std::array<UInt,B> v{};\n        std::array<std::size_t,B> pos{};\n\
-    \        void insert(UInt x,std::size_t i) {\n            while (x) {\n      \
-    \          int j=std::bit_width(x)-1;\n                if (!v[j]) { v[j]=x; pos[j]=i;\
-    \ return; }\n                if (pos[j]<i) { std::swap(v[j],x); std::swap(pos[j],i);\
+    - https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeXorBasis.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticRangeXorBasis.hpp
+  bundledCode: "#line 2 \"daily/data-structure/StaticRangeXorBasis.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeXorBasis.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Position-prioritized elimination; every suffix of an indexed\
+    \ prefix\n// keeps a spanning basis by discarding pivots earlier than its left\
+    \ end.\ntemplate<std::unsigned_integral UInt>\nrequires (!std::same_as<UInt,bool>)\n\
+    class StaticRangeXorBasis {\n    static constexpr int B=std::numeric_limits<UInt>::digits;\n\
+    \    struct State {\n        std::array<UInt,B> v{};\n        std::array<std::size_t,B>\
+    \ pos{};\n        void insert(UInt x,std::size_t i) {\n            while (x) {\n\
+    \                int j=std::bit_width(x)-1;\n                if (!v[j]) { v[j]=x;\
+    \ pos[j]=i; return; }\n                if (pos[j]<i) { std::swap(v[j],x); std::swap(pos[j],i);\
     \ }\n                x^=v[j];\n            }\n        }\n    };\npublic:\n   \
     \ class Basis {\n        friend class StaticRangeXorBasis;\n        std::array<UInt,B>\
     \ v_{};\n    public:\n        int rank() const {\n            int k=0;\n     \
@@ -48,17 +48,18 @@ data:
     \            if (state.pos[j]>=l) result.v_[j]=state.v[j];\n        return result;\n\
     \    }\nprivate:\n    std::vector<UInt> a_;\n    std::size_t stride_;\n    std::vector<State>\
     \ checkpoints_;\n};\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n// eez CP Library: https://github.com/28q/eezCPLibrary\n#include\
-    \ <array>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include <limits>\n\
-    #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
-    \ {\n\n// Position-prioritized elimination; every suffix of an indexed prefix\n\
-    // keeps a spanning basis by discarding pivots earlier than its left end.\ntemplate<std::unsigned_integral\
-    \ UInt>\nrequires (!std::same_as<UInt,bool>)\nclass StaticRangeXorBasis {\n  \
-    \  static constexpr int B=std::numeric_limits<UInt>::digits;\n    struct State\
-    \ {\n        std::array<UInt,B> v{};\n        std::array<std::size_t,B> pos{};\n\
-    \        void insert(UInt x,std::size_t i) {\n            while (x) {\n      \
-    \          int j=std::bit_width(x)-1;\n                if (!v[j]) { v[j]=x; pos[j]=i;\
-    \ return; }\n                if (pos[j]<i) { std::swap(v[j],x); std::swap(pos[j],i);\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/StaticRangeXorBasis.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/data-structure/StaticRangeXorBasis.hpp.html\n\
+    #include <array>\n#include <bit>\n#include <concepts>\n#include <cstddef>\n#include\
+    \ <limits>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace\
+    \ eez::daily {\n\n// Position-prioritized elimination; every suffix of an indexed\
+    \ prefix\n// keeps a spanning basis by discarding pivots earlier than its left\
+    \ end.\ntemplate<std::unsigned_integral UInt>\nrequires (!std::same_as<UInt,bool>)\n\
+    class StaticRangeXorBasis {\n    static constexpr int B=std::numeric_limits<UInt>::digits;\n\
+    \    struct State {\n        std::array<UInt,B> v{};\n        std::array<std::size_t,B>\
+    \ pos{};\n        void insert(UInt x,std::size_t i) {\n            while (x) {\n\
+    \                int j=std::bit_width(x)-1;\n                if (!v[j]) { v[j]=x;\
+    \ pos[j]=i; return; }\n                if (pos[j]<i) { std::swap(v[j],x); std::swap(pos[j],i);\
     \ }\n                x^=v[j];\n            }\n        }\n    };\npublic:\n   \
     \ class Basis {\n        friend class StaticRangeXorBasis;\n        std::array<UInt,B>\
     \ v_{};\n    public:\n        int rank() const {\n            int k=0;\n     \
@@ -88,7 +89,7 @@ data:
   path: daily/data-structure/StaticRangeXorBasis.hpp
   requiredBy:
   - tests/daily_distinct_modulo_snapshots.cpp
-  timestamp: '2026-12-19 02:28:29+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/data-structure/StaticRangeXorBasis.hpp

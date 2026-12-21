@@ -1,11 +1,11 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ExtendedGcd.hpp
     title: "\u62E1\u5F35\u30E6\u30FC\u30AF\u30EA\u30C3\u30C9\u4E92\u9664\u6CD5\u3068\
       \u9006\u5143"
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: daily/math/ModInt.hpp
     title: "\u56FA\u5B9A\u6CD5\u306E\u5270\u4F59\u578B"
   _extendedRequiredBy:
@@ -13,16 +13,20 @@ data:
     path: tests/daily_exact_structure.cpp
     title: tests/daily_exact_structure.cpp
   _extendedVerifiedWith:
-  - icon: ':heavy_check_mark:'
+  - icon: ':x:'
     path: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
     title: verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
-  _isVerificationFailed: false
+  _isVerificationFailed: true
   _pathExtension: hpp
-  _verificationStatusIcon: ':heavy_check_mark:'
+  _verificationStatusIcon: ':x:'
   attributes:
-    links: []
-  bundledCode: "#line 2 \"daily/math/ModInt.hpp\"\n\n#line 2 \"daily/math/ExtendedGcd.hpp\"\
-    \n\n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/fps/PrimeFieldPolynomialRoots.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PrimeFieldPolynomialRoots.hpp
+  bundledCode: "#line 2 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PrimeFieldPolynomialRoots.hpp.html\n\
+    #line 2 \"daily/math/ModInt.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ModInt.hpp.html\n\
+    \n#line 2 \"daily/math/ExtendedGcd.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/ExtendedGcd.hpp.html\n\
+    \n#include <cstdint>\n#include <limits>\n#include <optional>\n#include <stdexcept>\n\
     \nnamespace eez::daily {\n\nstruct Bezout64 { std::int64_t gcd, x, y; };\n\ninline\
     \ Bezout64 extended_gcd(std::int64_t a, std::int64_t b) {\n    using I = std::int64_t;\n\
     \    constexpr I min = std::numeric_limits<I>::min();\n    if (a == min || b ==\
@@ -35,9 +39,9 @@ data:
     \ m) {\n    if (m <= 0) throw std::invalid_argument(\"nonpositive modulus\");\n\
     \    a %= m;\n    if (a < 0) a += m;\n    const auto [g, x, y] = extended_gcd(a,\
     \ m);\n    if (g != 1) return std::nullopt;\n    return x < 0 ? x + m : x;\n}\n\
-    \n}  // namespace eez::daily\n#line 4 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
-    #line 6 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
-    \ 9 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
+    \n}  // namespace eez::daily\n#line 5 \"daily/math/ModInt.hpp\"\n#include <concepts>\n\
+    #line 7 \"daily/math/ModInt.hpp\"\n#include <istream>\n#include <ostream>\n#line\
+    \ 10 \"daily/math/ModInt.hpp\"\n\nnamespace eez::daily {\n\ntemplate<std::uint32_t\
     \ P>\nclass ModInt {\n    static_assert(P >= 2);\n    std::uint32_t v_ = 0;\n\n\
     public:\n    constexpr ModInt() = default;\n    template<std::integral I>\n  \
     \  constexpr ModInt(I x) {\n        if constexpr (std::signed_integral<I>) {\n\
@@ -64,9 +68,9 @@ data:
     \ }\n    friend std::ostream& operator<<(std::ostream& out, ModInt a) { return\
     \ out << a.v_; }\n    friend std::istream& operator>>(std::istream& in, ModInt&\
     \ a) {\n        std::int64_t x;\n        if (in >> x) a = x;\n        return in;\n\
-    \    }\n};\n\n}  // namespace eez::daily\n#line 3 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\
-    \n#include <algorithm>\n#include <cstddef>\n#line 6 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\
-    \n#include <random>\n#line 8 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\n#include\
+    \    }\n};\n\n}  // namespace eez::daily\n#line 4 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\
+    \n#include <algorithm>\n#include <cstddef>\n#line 7 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\
+    \n#include <random>\n#line 9 \"daily/fps/PrimeFieldPolynomialRoots.hpp\"\n#include\
     \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace prime_polynomial_roots_detail\
     \ {\ntemplate<std::uint32_t P>\nclass Arithmetic {\n    using F=ModInt<P>;\n \
     \   using Poly=std::vector<F>;\npublic:\n    static void trim(Poly& a) {\n   \
@@ -116,9 +120,11 @@ data:
     \ stack.push_back(std::move(part));\n                stack.push_back(std::move(rest));\n\
     \                break;\n            }\n        }\n        std::sort(ans.begin(),ans.end());\n\
     \        return ans;\n    }\n}\n\n} // namespace eez::daily\n"
-  code: "#pragma once\n#include \"../math/ModInt.hpp\"\n#include <algorithm>\n#include\
-    \ <cstddef>\n#include <cstdint>\n#include <random>\n#include <stdexcept>\n#include\
-    \ <utility>\n#include <vector>\n\nnamespace eez::daily {\nnamespace prime_polynomial_roots_detail\
+  code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PrimeFieldPolynomialRoots.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/fps/PrimeFieldPolynomialRoots.hpp.html\n\
+    #include \"../math/ModInt.hpp\"\n#include <algorithm>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <random>\n#include <stdexcept>\n#include <utility>\n#include\
+    \ <vector>\n\nnamespace eez::daily {\nnamespace prime_polynomial_roots_detail\
     \ {\ntemplate<std::uint32_t P>\nclass Arithmetic {\n    using F=ModInt<P>;\n \
     \   using Poly=std::vector<F>;\npublic:\n    static void trim(Poly& a) {\n   \
     \     while(!a.empty()&&a.back()==F{0})a.pop_back();\n    }\n    static std::pair<Poly,Poly>\
@@ -174,8 +180,8 @@ data:
   path: daily/fps/PrimeFieldPolynomialRoots.hpp
   requiredBy:
   - tests/daily_exact_structure.cpp
-  timestamp: '2026-12-19 02:13:58+09:00'
-  verificationStatus: LIBRARY_ALL_AC
+  timestamp: '2026-12-21 16:47:17+09:00'
+  verificationStatus: LIBRARY_ALL_WA
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-prime-polynomial-roots.test.cpp
 documentation_of: daily/fps/PrimeFieldPolynomialRoots.hpp

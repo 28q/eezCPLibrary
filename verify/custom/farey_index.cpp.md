@@ -12,7 +12,7 @@ data:
   _verificationStatusIcon: ':warning:'
   attributes:
     links: []
-  bundledCode: "#line 2 \"daily/math/FareyIndex.hpp\"\n// eez CP Library: https://github.com/28q/eezCPLibrary\n\
+  bundledCode: "#line 2 \"daily/math/FareyIndex.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/FareyIndex.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
     #include <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::daily\
     \ {\n\nclass FareyIndex {\npublic:\n    using U = std::uint64_t;\n    using Wide\
@@ -123,7 +123,7 @@ data:
   isVerificationFile: false
   path: verify/custom/farey_index.cpp
   requiredBy: []
-  timestamp: '2026-12-16 03:01:47+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: verify/custom/farey_index.cpp

@@ -13,11 +13,11 @@ data:
     links: []
   bundledCode: "#line 1 \"tests/blocked_static_fold.cpp\"\n#include <cassert>\n#include\
     \ <functional>\n#include <random>\n#include <string>\n#include <vector>\n#line\
-    \ 2 \"daily/data-structure/BlockedStaticFold.hpp\"\n#include <algorithm>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <optional>\n#include <stdexcept>\n#include\
-    \ <utility>\n#line 9 \"daily/data-structure/BlockedStaticFold.hpp\"\n\nnamespace\
-    \ eez::daily {\ntemplate<class T,class Op>\nclass BlockedStaticFold {\n    using\
-    \ S=std::size_t;\n    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>>\
+    \ 2 \"daily/data-structure/BlockedStaticFold.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/data-structure/BlockedStaticFold.hpp.html\n\
+    #include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <optional>\n\
+    #include <stdexcept>\n#include <utility>\n#line 10 \"daily/data-structure/BlockedStaticFold.hpp\"\
+    \n\nnamespace eez::daily {\ntemplate<class T,class Op>\nclass BlockedStaticFold\
+    \ {\n    using S=std::size_t;\n    std::vector<T> a_,pre_,suf_,blocks_;\n    std::vector<std::vector<T>>\
     \ table_;\n    [[no_unique_address]] Op op_;\n    S width_;\n\npublic:\n    explicit\
     \ BlockedStaticFold(std::vector<T> a,Op op,S block_size=32)\n        : a_(std::move(a)),pre_(a_),suf_(a_),op_(std::move(op)),width_(block_size)\
     \ {\n        if (!width_) throw std::invalid_argument(\"zero fold block size\"\
@@ -75,7 +75,7 @@ data:
   isVerificationFile: false
   path: tests/blocked_static_fold.cpp
   requiredBy: []
-  timestamp: '2026-12-16 04:13:22+09:00'
+  timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/blocked_static_fold.cpp
