@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineLCA.hpp
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   _extendedRequiredBy:
@@ -9,12 +9,12 @@ data:
     path: tests/daily_graph_queries_and_order.cpp
     title: tests/daily_graph_queries_and_order.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathPositions.hpp.html
@@ -105,7 +105,7 @@ data:
   requiredBy:
   - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
 documentation_of: daily/tree/OfflineTreePathPositions.hpp

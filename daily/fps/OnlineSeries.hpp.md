@@ -5,7 +5,7 @@ data:
     path: daily/convolution/RelaxedConvolution.hpp
     title: "\u9010\u6B21\u5165\u529B\u304B\u3089\u7573\u307F\u8FBC\u307F\u3092\u4E00\
       \u4FC2\u6570\u305A\u3064\u6C42\u3081\u308B (RelaxedConvolution)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   _extendedRequiredBy:
@@ -257,11 +257,11 @@ data:
   isVerificationFile: false
   path: daily/fps/OnlineSeries.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_system.cpp
-  - tests/daily_online_functions.cpp
-  - daily/fps/ImplicitSystem.hpp
   - daily/fps/OnlineFunctions.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - tests/daily_fps_system.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

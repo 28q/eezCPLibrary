@@ -9,7 +9,7 @@ data:
     path: daily/data-structure/SegmentTree.hpp
     title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"

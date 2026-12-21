@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/DynamicReroot.hpp
     title: "\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\u4F4D\u6728 DP"
   _extendedRequiredBy: []

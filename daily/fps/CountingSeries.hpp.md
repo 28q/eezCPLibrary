@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -754,18 +754,18 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_weighted_cycle_orbits.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_transforms.cpp
-  - daily/fps/WeightedCycleOrbits.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/RiordanArray.hpp
   - daily/fps/QPolynomial.hpp
   - daily/fps/GeometricMoments.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
+  - tests/daily_fps_steps.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
+  - tests/daily_fps_toolkit.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

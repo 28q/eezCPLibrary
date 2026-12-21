@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreeDistanceConvolution.hpp
     title: "\u6728\u4E0A\u306E\u91CD\u307F\u4ED8\u304D\u8DDD\u96E2\u7573\u307F\u8FBC\
       \u307F (TreeDistanceConvolution)"

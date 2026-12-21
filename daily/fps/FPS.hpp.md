@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -847,57 +847,57 @@ data:
   isVerificationFile: false
   path: daily/fps/FPS.hpp
   requiredBy:
-  - tests/daily_sparse_bivariate_series.cpp
-  - tests/daily_factored_partial_fractions.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_fps_system.cpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_weighted_cycle_orbits.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/daily_fps_shortcuts.cpp
-  - tests/daily_rational_queries.cpp
-  - tests/daily_fps_points.cpp
-  - tests/daily_online_functions.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_matrix.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_transforms.cpp
-  - tests/daily_fps_rational_algebra.cpp
   - benchmarks/fps_analytic998.cpp
-  - daily/fps/WeightedCycleOrbits.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/RiordanArray.hpp
   - daily/fps/QPolynomial.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/HomogeneousTransform.hpp
-  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/SetSeries.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PointPlan.hpp
   - daily/fps/GeometricMoments.hpp
   - daily/fps/RationalHadamard.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/ContinuedFraction.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/BivariateRational.hpp
   - daily/fps/DifferentialSeries.hpp
-  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/PolynomialTools.hpp
   - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/SetSeries.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
+  - tests/daily_fps_steps.cpp
+  - tests/daily_sparse_bivariate_series.cpp
+  - tests/daily_fps_system.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_shortcuts.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_factored_partial_fractions.cpp
+  - tests/daily_fps_points.cpp
+  - tests/daily_rational_queries.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
 documentation_of: daily/fps/FPS.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u56DB\u5247\u6F14\u7B97\u30FB\u5FAE\

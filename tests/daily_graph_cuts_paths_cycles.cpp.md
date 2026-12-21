@@ -21,11 +21,11 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/StronglyConnectedComponents.hpp
     title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathOrderStatistics.hpp
     title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
   _extendedRequiredBy: []

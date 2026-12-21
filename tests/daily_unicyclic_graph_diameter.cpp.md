@@ -5,7 +5,7 @@ data:
     path: daily/graph/UnicyclicGraphDiameter.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5358\u9589\u8DEF\u30B0\u30E9\u30D5\u306E\u76F4\
       \u5F84 (UnicyclicGraphDiameter)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"

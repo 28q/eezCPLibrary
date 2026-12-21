@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -210,11 +210,11 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
-  - tests/virtual_forest.cpp
-  - tests/tree_path_coverage_index.cpp
-  - verify/custom/virtual_forest.cpp
-  - verify/custom/tree_path_coverage_index.cpp
   - daily/tree/TreePathCoverageIndex.hpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - verify/custom/virtual_forest.cpp
+  - tests/tree_path_coverage_index.cpp
+  - tests/virtual_forest.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

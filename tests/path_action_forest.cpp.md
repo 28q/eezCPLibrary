@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/tree/PathActionForest.hpp
     title: "\u52D5\u7684\u306A\u68EE\u306E\u4F4D\u7F6E\u4ED8\u304D\u30D1\u30B9\u4F5C\
       \u7528"

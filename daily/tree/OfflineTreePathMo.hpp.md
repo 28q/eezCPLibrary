@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"
@@ -10,12 +10,12 @@ data:
     path: tests/daily_graph_games_and_forests.cpp
     title: tests/daily_graph_games_and_forests.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
     title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/OfflineTreePathMo.hpp.html
@@ -160,7 +160,7 @@ data:
   requiredBy:
   - tests/daily_graph_games_and_forests.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
 documentation_of: daily/tree/OfflineTreePathMo.hpp

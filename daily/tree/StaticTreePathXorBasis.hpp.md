@@ -5,7 +5,7 @@ data:
     path: daily/linear-algebra/XorBasis.hpp
     title: "\u9806\u4F4D\u691C\u7D22\u3068\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u304C\
       \u3067\u304D\u308B XOR \u57FA\u5E95 (XorBasis)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"

@@ -17,7 +17,7 @@ data:
     path: daily/tree/CentroidDecomposition.hpp
     title: "\u91CD\u5FC3\u5206\u89E3\uFF08\u91CD\u5FC3\u6728\u30FB\u91CD\u5FC3\u7956\
       \u5148\u307E\u3067\u306E\u8DDD\u96E2\uFF09"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreeDiameter.hpp
     title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\
       \u96E2"

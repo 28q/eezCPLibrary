@@ -20,11 +20,11 @@ data:
     path: daily/tree/AncestorClosedKnapsack.hpp
     title: "\u7956\u5148\u9078\u629E\u5236\u7D04\u4ED8\u304D\u30CA\u30C3\u30D7\u30B5\
       \u30C3\u30AF"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineTreePathMo.hpp
     title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
       \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathLift.hpp
     title: "\u9759\u7684\u306A\u68EE\u306E\u7956\u5148\u30FB\u7D4C\u8DEF\u96C6\u7D04\
       \u30C0\u30D6\u30EA\u30F3\u30B0"

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: fast/optimization/SeriesParallelOrder.hpp
     title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
       \u6700\u9069\u5316"

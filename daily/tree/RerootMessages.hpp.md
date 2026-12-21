@@ -6,12 +6,12 @@ data:
     path: tests/reroot_messages.cpp
     title: tests/reroot_messages.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html
@@ -117,7 +117,7 @@ data:
   requiredBy:
   - tests/reroot_messages.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-tree/yosupo-tree-path-composite-sum.test.cpp
 documentation_of: daily/tree/RerootMessages.hpp

@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -673,16 +673,16 @@ data:
   isVerificationFile: false
   path: daily/fps/SeriesComposition.hpp
   requiredBy:
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_transforms.cpp
-  - daily/fps/LabeledStructures.hpp
   - daily/fps/RiordanArray.hpp
+  - daily/fps/LabeledStructures.hpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_enumeration.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
 documentation_of: daily/fps/SeriesComposition.hpp
 layout: document
 title: "FPS \u5408\u6210\u30FB\u5408\u6210\u9006\u95A2\u6570\u30FBPower Projection\u30FB\

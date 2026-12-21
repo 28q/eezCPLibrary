@@ -6,14 +6,14 @@ data:
     path: daily/graph/GomoryHuTree.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
       \u30AB\u30C3\u30C8"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineTreePathMo.hpp
     title: "\u6728\u306E\u30D1\u30B9\u96C6\u5408\u306B\u5BFE\u3059\u308B\u4E00\u62EC\
       \u7167\u4F1A\uFF08Mo \u6CD5\uFF09"
   - icon: ':warning:'
     path: daily/tree/TreePathIntersection.hpp
     title: "\u6728\u306E\u4E8C\u3064\u306E\u30D1\u30B9\u306E\u5171\u901A\u90E8\u5206"
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/TreePathOrderStatistics.hpp
     title: "\u6728\u30D1\u30B9\u4E0A\u306E\u5024\u306E\u9806\u4F4D\u3068\u9078\u629E"
   - icon: ':warning:'
@@ -36,18 +36,18 @@ data:
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
     title: verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
     title: verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
     title: verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/tree/TreePathLift.hpp.html
@@ -173,21 +173,21 @@ data:
   isVerificationFile: false
   path: daily/tree/TreePathLift.hpp
   requiredBy:
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/daily_graph_games_and_forests.cpp
-  - tests/daily_structured_graph.cpp
-  - daily/tree/TreeRadiusCover.hpp
   - daily/tree/OfflineTreePathMo.hpp
+  - daily/tree/TreeRadiusCover.hpp
   - daily/tree/TreePathOrderStatistics.hpp
   - daily/tree/TreePathIntersection.hpp
   - daily/graph/GomoryHuTree.hpp
+  - tests/daily_graph_games_and_forests.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
   - verify/verify-yosupo-tree/yosupo-static-range-distinct-tree-mo.test.cpp
+  - verify/verify-yosupo-tree/yosupo-jump-on-tree-lift.test.cpp
   - verify/verify-yosupo-tree/yosupo-range-kth-smallest-tree-path.test.cpp
 documentation_of: daily/tree/TreePathLift.hpp
 layout: document

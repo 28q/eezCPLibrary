@@ -124,21 +124,21 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RegisteredFenwick2D.hpp
   requiredBy:
-  - tests/daily_online_range_inversions.cpp
-  - tests/daily_dynamic_range_heavy_hitters.cpp
-  - tests/daily_distinct_modulo_snapshots.cpp
-  - tests/registered_fenwick2d.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
   - daily/data-structure/OnlineRangeInversions.hpp
-  - daily/data-structure/DynamicInversionCount.hpp
-  - daily/data-structure/DynamicRangeHeavyHitters.hpp
   - daily/data-structure/RegisteredRectangleAddSum.hpp
   - daily/data-structure/OfflineDynamicDistinctCount.hpp
+  - daily/data-structure/DynamicRangeHeavyHitters.hpp
+  - daily/data-structure/DynamicInversionCount.hpp
+  - tests/daily_online_range_inversions.cpp
+  - tests/daily_distinct_modulo_snapshots.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - tests/registered_fenwick2d.cpp
+  - tests/daily_dynamic_range_heavy_hitters.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-registered-rectangle-add-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-point-add-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/RegisteredFenwick2D.hpp
 layout: document
 title: "\u5EA7\u6A19\u3092\u4E8B\u524D\u767B\u9332\u3059\u308B\u758E\u306A2\u6B21\u5143\

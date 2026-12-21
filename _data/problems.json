@@ -26828,5 +26828,48 @@
         "text": "。空範囲・点が 1 個の場合は定数時間。"
       }
     ]
+  },
+  "daily/fps/DifferenceProduct.hpp": {
+    "problem": "列 a に対し、元の添字順で i < j を満たす全ペアの差 (a_i−a_j) の積を求める。",
+    "how": "difference_product(a) で 998244353 法の値を返す。汎用の畳み込みを渡すと合成数法にも対応。点の積木を再利用できる。",
+    "cost": "サイズ N の畳み込みを M(N) として O(M(N) log² N) 時間。998244353 法では O(N log³ N)。積木は O(N log N) 領域。",
+    "tags": "Difference Product 差の積 差積 ペア差 ヴァンデルモンド Vandermonde 符号付き product tree 多点評価 合成数法 FPS 形式的冪級数",
+    "given": [
+      "元の添字順を保つ係数環の列。"
+    ],
+    "find": [
+      "i < j の各差 a_i−a_j を掛けた値。"
+    ],
+    "constraints": [
+      "空積は 1。等しい値が2個あれば 0。逆元不要。"
+    ],
+    "summary": "列 a に対し、元の添字順で i < j を満たす全ペアの差 (a_i−a_j) の積を求める。",
+    "statement": "列 a に対し、元の添字順で i < j を満たす全ペアの差 (a_i−a_j) の積を求める。",
+    "cost_parts": [
+      {
+        "text": "サイズ N の畳み込みを M(N) として "
+      },
+      {
+        "text": "O(M(N) log² N)",
+        "tex": "O(M(N)\\log^2 N)"
+      },
+      {
+        "text": " 時間。998244353 法では "
+      },
+      {
+        "text": "O(N log³ N)",
+        "tex": "O(N\\log^3 N)"
+      },
+      {
+        "text": "。積木は "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 領域。"
+      }
+    ]
   }
 }

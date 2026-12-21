@@ -4,7 +4,7 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/graph/DominatorTree.hpp
     title: "\u652F\u914D\u6728 (DominatorTree)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
@@ -289,8 +289,8 @@ data:
   isVerificationFile: false
   path: daily/graph/DirectedVertexFailureSCC.hpp
   requiredBy:
-  - tests/directed_vertex_failure_scc.cpp
   - verify/custom/directed_vertex_failure_scc.cpp
+  - tests/directed_vertex_failure_scc.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

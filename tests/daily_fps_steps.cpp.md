@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -905,61 +905,79 @@ data:
     #line 2 \"daily/fps/PointPlan.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PointPlan.hpp.html\n\
     #line 2 \"daily/fps/PolynomialPointTree.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html\n\
     // Product tree for multipoint evaluation and interpolation.\n#line 10 \"daily/fps/PolynomialPointTree.hpp\"\
-    \n\nnamespace eez::daily {\ntemplate<class T, class Convolve>\nclass PolynomialPointTree\
-    \ {\n    using Poly = std::vector<T>;\n    using Span = std::span<const T>;\n\
-    \    using Size = std::size_t;\n    static constexpr Size cutoff = 32;\n\n   \
-    \ Poly points_;\n    T zero_, one_;\n    Convolve convolve_;\n    std::vector<Poly>\
-    \ tree_;\n\n    Poly multiply(Span a, Span b) const {\n        if (a.empty() ||\
-    \ b.empty()) return {};\n        if (std::min(a.size(), b.size()) > cutoff) {\n\
-    \            Poly c = convolve_(a, b);\n            if (c.size() != a.size() +\
-    \ b.size() - 1)\n                throw std::length_error(\"invalid point-tree\
-    \ convolution length\");\n            return c;\n        }\n        Poly c(a.size()\
-    \ + b.size() - 1, zero_);\n        for (Size i = 0; i < a.size(); ++i)\n     \
-    \       for (Size j = 0; j < b.size(); ++j)\n                c[i + j] = c[i +\
-    \ j] + a[i] * b[j];\n        return c;\n    }\n\n    void build(Size v, Size l,\
-    \ Size r) {\n        if (r - l == 1) {\n            tree_[v] = {zero_ - points_[l],\
-    \ one_};\n            return;\n        }\n        const Size m = l + (r - l) /\
-    \ 2;\n        build(2 * v, l, m);\n        build(2 * v + 1, m, r);\n        tree_[v]\
-    \ = multiply(tree_[2 * v], tree_[2 * v + 1]);\n    }\n\n    Poly remainder(Span\
-    \ f, Span g) const {\n        if (f.size() < g.size()) return Poly(f.begin(),\
-    \ f.end());\n        const Size d = g.size() - 1, qn = f.size() - d;\n       \
-    \ if (std::min(d, qn) <= cutoff) {\n            Poly a(f.begin(), f.end());\n\
-    \            for (Size k = qn; k-- > 0;)\n                for (Size j = 0; j <\
-    \ d; ++j)\n                    a[k + j] = a[k + j] - a[k + d] * g[j];\n      \
-    \      a.resize(d, zero_);\n            return a;\n        }\n\n        // Reverse\
-    \ the monic divisor, then compute its reciprocal modulo X^qn.\n        const Size\
-    \ gn = std::min(g.size(), qn);\n        Poly rev(g.rbegin(), g.rbegin() + gn),\
-    \ h{one_};\n        while (h.size() < qn) {\n            const Size k = h.size()\
-    \ + std::min(h.size(), qn - h.size());\n            Poly e = multiply(Span(rev).first(std::min(k,\
-    \ gn)), h);\n            e.resize(k, zero_);\n            for (T& x : e) x = zero_\
-    \ - x;\n            e[0] = e[0] + one_ + one_;\n            h = multiply(h, e);\n\
-    \            h.resize(k, zero_);\n        }\n        Poly top(f.rbegin(), f.rbegin()\
-    \ + qn);\n        Poly q = multiply(top, h);\n        q.resize(qn, zero_);\n \
-    \       std::reverse(q.begin(), q.end());\n        Poly a = multiply(q, g.first(d));\n\
-    \        a.resize(d, zero_);\n        for (Size i = 0; i < d; ++i) a[i] = f[i]\
-    \ - a[i];\n        return a;\n    }\n\n    void evaluate_at(Size v, Size l, Size\
-    \ r, Span f, Poly& out) const {\n        if (r - l <= cutoff) {\n            for\
-    \ (Size i = l; i < r; ++i) {\n                T acc = zero_;\n               \
-    \ for (Size j = f.size(); j-- > 0;) acc = acc * points_[i] + f[j];\n         \
-    \       out[i] = acc;\n            }\n            return;\n        }\n       \
-    \ const Size m = l + (r - l) / 2;\n        evaluate_at(2 * v, l, m, remainder(f,\
-    \ tree_[2 * v]), out);\n        evaluate_at(2 * v + 1, m, r, remainder(f, tree_[2\
-    \ * v + 1]), out);\n    }\n\n    Poly recover(Size v, Size l, Size r, Span weights)\
-    \ const {\n        if (r - l == 1) return Poly{weights[l]};\n        const Size\
-    \ m = l + (r - l) / 2;\n        Poly a = multiply(recover(2 * v, l, m, weights),\
-    \ tree_[2 * v + 1]);\n        Poly b = multiply(recover(2 * v + 1, m, r, weights),\
-    \ tree_[2 * v]);\n        for (Size i = 0; i < a.size(); ++i) a[i] = a[i] + b[i];\n\
-    \        return a;\n    }\n\npublic:\n    PolynomialPointTree(Span points, T zero,\
+    \n\nnamespace eez::daily {\nnamespace polynomial_point_tree_detail {\n\ninline\
+    \ constexpr std::size_t direct_pair_cutoff = 32;\n\ntemplate<class T>\nT difference_product_naive(std::span<const\
+    \ T> a, T result) {\n    for (std::size_t i = 0; i < a.size(); ++i)\n        for\
+    \ (std::size_t j = i + 1; j < a.size(); ++j)\n            result = result * (a[i]\
+    \ - a[j]);\n    return result;\n}\n\n} // namespace polynomial_point_tree_detail\n\
+    \ntemplate<class T, class Convolve>\nclass PolynomialPointTree {\n    using Poly\
+    \ = std::vector<T>;\n    using Span = std::span<const T>;\n    using Size = std::size_t;\n\
+    \    static constexpr Size cutoff = 32;\n\n    Poly points_;\n    T zero_, one_;\n\
+    \    Convolve convolve_;\n    std::vector<Poly> tree_;\n\n    Poly multiply(Span\
+    \ a, Span b) const {\n        if (a.empty() || b.empty()) return {};\n       \
+    \ if (std::min(a.size(), b.size()) > cutoff) {\n            Poly c = convolve_(a,\
+    \ b);\n            if (c.size() != a.size() + b.size() - 1)\n                throw\
+    \ std::length_error(\"invalid point-tree convolution length\");\n            return\
+    \ c;\n        }\n        Poly c(a.size() + b.size() - 1, zero_);\n        for\
+    \ (Size i = 0; i < a.size(); ++i)\n            for (Size j = 0; j < b.size();\
+    \ ++j)\n                c[i + j] = c[i + j] + a[i] * b[j];\n        return c;\n\
+    \    }\n\n    void build(Size v, Size l, Size r) {\n        if (r - l == 1) {\n\
+    \            tree_[v] = {zero_ - points_[l], one_};\n            return;\n   \
+    \     }\n        const Size m = l + (r - l) / 2;\n        build(2 * v, l, m);\n\
+    \        build(2 * v + 1, m, r);\n        tree_[v] = multiply(tree_[2 * v], tree_[2\
+    \ * v + 1]);\n    }\n\n    Poly remainder(Span f, Span g) const {\n        if\
+    \ (f.size() < g.size()) return Poly(f.begin(), f.end());\n        const Size d\
+    \ = g.size() - 1, qn = f.size() - d;\n        if (std::min(d, qn) <= cutoff) {\n\
+    \            Poly a(f.begin(), f.end());\n            for (Size k = qn; k-- >\
+    \ 0;)\n                for (Size j = 0; j < d; ++j)\n                    a[k +\
+    \ j] = a[k + j] - a[k + d] * g[j];\n            a.resize(d, zero_);\n        \
+    \    return a;\n        }\n\n        // Reverse the monic divisor, then compute\
+    \ its reciprocal modulo X^qn.\n        const Size gn = std::min(g.size(), qn);\n\
+    \        Poly rev(g.rbegin(), g.rbegin() + gn), h{one_};\n        while (h.size()\
+    \ < qn) {\n            const Size k = h.size() + std::min(h.size(), qn - h.size());\n\
+    \            Poly e = multiply(Span(rev).first(std::min(k, gn)), h);\n       \
+    \     e.resize(k, zero_);\n            for (T& x : e) x = zero_ - x;\n       \
+    \     e[0] = e[0] + one_ + one_;\n            h = multiply(h, e);\n          \
+    \  h.resize(k, zero_);\n        }\n        Poly top(f.rbegin(), f.rbegin() + qn);\n\
+    \        Poly q = multiply(top, h);\n        q.resize(qn, zero_);\n        std::reverse(q.begin(),\
+    \ q.end());\n        Poly a = multiply(q, g.first(d));\n        a.resize(d, zero_);\n\
+    \        for (Size i = 0; i < d; ++i) a[i] = f[i] - a[i];\n        return a;\n\
+    \    }\n\n    void evaluate_at(Size v, Size l, Size r, Span f, Poly& out) const\
+    \ {\n        if (r - l <= cutoff) {\n            for (Size i = l; i < r; ++i)\
+    \ {\n                T acc = zero_;\n                for (Size j = f.size(); j--\
+    \ > 0;) acc = acc * points_[i] + f[j];\n                out[i] = acc;\n      \
+    \      }\n            return;\n        }\n        const Size m = l + (r - l) /\
+    \ 2;\n        evaluate_at(2 * v, l, m, remainder(f, tree_[2 * v]), out);\n   \
+    \     evaluate_at(2 * v + 1, m, r, remainder(f, tree_[2 * v + 1]), out);\n   \
+    \ }\n\n    T difference_product_at(Size v, Size l, Size r, Poly& values) const\
+    \ {\n        if (r - l <= polynomial_point_tree_detail::direct_pair_cutoff)\n\
+    \            return polynomial_point_tree_detail::difference_product_naive(Span(points_).subspan(l,\
+    \ r - l), one_);\n        const Size m = l + (r - l) / 2;\n        T left = difference_product_at(2\
+    \ * v, l, m, values);\n        if (left == zero_) return zero_;\n        T right\
+    \ = difference_product_at(2 * v + 1, m, r, values);\n        T result = left *\
+    \ right;\n        if (result == zero_) return zero_;\n        // At each left\
+    \ point, the right product contributes all cross pairs.\n        evaluate_at(2\
+    \ * v, l, m, remainder(tree_[2 * v + 1], tree_[2 * v]), values);\n        for\
+    \ (Size i = l; i < m; ++i) result = result * values[i];\n        return result;\n\
+    \    }\n\n    Poly recover(Size v, Size l, Size r, Span weights) const {\n   \
+    \     if (r - l == 1) return Poly{weights[l]};\n        const Size m = l + (r\
+    \ - l) / 2;\n        Poly a = multiply(recover(2 * v, l, m, weights), tree_[2\
+    \ * v + 1]);\n        Poly b = multiply(recover(2 * v + 1, m, r, weights), tree_[2\
+    \ * v]);\n        for (Size i = 0; i < a.size(); ++i) a[i] = a[i] + b[i];\n  \
+    \      return a;\n    }\n\npublic:\n    PolynomialPointTree(Span points, T zero,\
     \ T one, Convolve convolve)\n        : points_(points.begin(), points.end()),\
     \ zero_(std::move(zero)),\n          one_(std::move(one)), convolve_(std::move(convolve))\
     \ {\n        if (points_.size() > tree_.max_size() / 4)\n            throw std::length_error(\"\
     too many polynomial points\");\n        if (!points_.empty()) {\n            tree_.resize(4\
     \ * points_.size());\n            build(1, 0, points_.size());\n        }\n  \
     \  }\n\n    Size size() const { return points_.size(); }\n\n    Poly product()\
-    \ const { return size() ? tree_[1] : Poly{one_}; }\n\n    // sum_i w[i] product_{j!=i}\
-    \ (X - points[j]), including repeated points.\n    Poly weighted_sum(Span w) const\
-    \ {\n        if (w.size() != size()) throw std::invalid_argument(\"wrong number\
-    \ of weights\");\n        return size() ? recover(1, 0, size(), w) : Poly{};\n\
+    \ const { return size() ? tree_[1] : Poly{one_}; }\n\n    // Ordered product of\
+    \ (points[i] - points[j]) over i < j.\n    T difference_product() const {\n  \
+    \      if (size() < 2) return one_;\n        Poly values(size(), zero_);\n   \
+    \     return difference_product_at(1, 0, size(), values);\n    }\n\n    // sum_i\
+    \ w[i] product_{j!=i} (X - points[j]), including repeated points.\n    Poly weighted_sum(Span\
+    \ w) const {\n        if (w.size() != size()) throw std::invalid_argument(\"wrong\
+    \ number of weights\");\n        return size() ? recover(1, 0, size(), w) : Poly{};\n\
     \    }\n\n    Poly evaluate(Span coefficients) const {\n        Poly out(size(),\
     \ zero_);\n        if (size() <= cutoff) {\n            if (size()) evaluate_at(1,\
     \ 0, size(), coefficients, out);\n        } else {\n            evaluate_at(1,\
@@ -1439,7 +1457,7 @@ data:
   isVerificationFile: false
   path: tests/daily_fps_steps.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-22 03:04:51+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/daily_fps_steps.cpp

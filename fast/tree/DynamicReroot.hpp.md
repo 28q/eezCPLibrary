@@ -6,15 +6,15 @@ data:
     path: tests/dynamic_reroot.cpp
     title: tests/dynamic_reroot.cpp
   _extendedVerifiedWith:
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
-  - icon: ':x:'
+  - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
     title: verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
-  _isVerificationFailed: true
+  _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':x:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/fast/tree/DynamicReroot.hpp.html
@@ -244,10 +244,10 @@ data:
   requiredBy:
   - tests/dynamic_reroot.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_ALL_WA
+  verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
   - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum-fixed-root.test.cpp
+  - verify/verify-yosupo-tree/yosupo-point-set-tree-path-composite-sum.test.cpp
 documentation_of: fast/tree/DynamicReroot.hpp
 layout: document
 title: "\u5024\u66F4\u65B0\u4ED8\u304D\u5168\u65B9\u4F4D\u6728 DP"

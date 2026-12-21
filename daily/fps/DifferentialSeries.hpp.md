@@ -1,7 +1,7 @@
 ---
 data:
   _extendedDependsOn:
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/convolution/ntt998.hpp
     title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
   - icon: ':heavy_check_mark:'
@@ -611,10 +611,10 @@ data:
   isVerificationFile: false
   path: daily/fps/DifferentialSeries.hpp
   requiredBy:
+  - daily/fps/ImplicitSystem.hpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
   - tests/daily_online_functions.cpp
-  - daily/fps/ImplicitSystem.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

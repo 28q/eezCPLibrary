@@ -5,7 +5,7 @@ data:
     path: daily/tree/DynamicTreeMatching.hpp
     title: "\u8FBA\u91CD\u307F\u3092\u66F4\u65B0\u3067\u304D\u308B\u6728\u306E\u6700\
       \u5927\u91CD\u307F\u30DE\u30C3\u30C1\u30F3\u30B0 (DynamicTreeMatching)"
-  - icon: ':question:'
+  - icon: ':heavy_check_mark:'
     path: daily/tree/HeavyLightDecomposition.hpp
     title: "\u30D1\u30B9\u306E\u9806\u5E8F\u3068\u6839\u5909\u66F4\u306B\u5BFE\u5FDC\
       \u3059\u308B Heavy-Light \u5206\u89E3"
