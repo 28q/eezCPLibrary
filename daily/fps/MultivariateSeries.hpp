@@ -92,6 +92,21 @@ public:
         }
         return g;
     }
+    // Root of a unit with prescribed constant term; no claim about nonunit roots.
+    std::optional<Series> unit_root(const Series& f,std::uint64_t k,mint root_constant) const {
+        check(f);
+        if (!k) throw std::invalid_argument("box zeroth root");
+        const mint inv_c=f[0].inv(),inv_k=mint(k).inv();
+        if (root_constant.pow(k)!=f[0]) return std::nullopt;
+        if (k==1) return f;
+        return exp(log(f*inv_c)*inv_k)*root_constant;
+    }
+    std::optional<Series> unit_sqrt(const Series& f) const {
+        check(f);
+        if (f[0]==0) throw std::domain_error("box square root needs a unit");
+        auto r=modular_sqrt_prime(f[0].val(),ntt998::mod);
+        return r?unit_root(f,2,mint(*r)):std::nullopt;
+    }
     Series pow(Series f,std::uint64_t k) const {
         check(f);
         Series g(size());

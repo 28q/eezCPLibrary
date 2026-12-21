@@ -15,9 +15,12 @@ on:
       - 'tests/daily_rational_queries.cpp'
       - 'tests/daily_fps_system.cpp'
       - 'tests/daily_fps_enumeration.cpp'
+      - 'tests/daily_weighted_cycle_orbits.cpp'
+      - 'daily/math/NecklaceBraceletCount.hpp'
       - 'tests/daily_fps_moments.cpp'
       - 'tests/daily_mod_fps.cpp'
       - 'tests/daily_fps_rational_algebra.cpp'
+      - 'tests/daily_factored_partial_fractions.cpp'
       - 'tests/daily_online_functions.cpp'
       - 'tests/daily_fps_points.cpp'
       - 'tests/daily_fps_transforms.cpp'
@@ -51,6 +54,8 @@ jobs:
           /tmp/fps-toolkit
           "$CXX" "${flags[@]}" tests/daily_fps_advanced.cpp -o /tmp/fps-advanced
           /tmp/fps-advanced
+          "$CXX" "${flags[@]}" tests/daily_factored_partial_fractions.cpp -o /tmp/daily-factored-pf
+          /tmp/daily-factored-pf
           "$CXX" "${flags[@]}" tests/daily_fps_matrix.cpp -o /tmp/fps-matrix
           /tmp/fps-matrix
           "$CXX" "${flags[@]}" tests/daily_rational_queries.cpp -o /tmp/daily_rational_queries
@@ -59,6 +64,8 @@ jobs:
           /tmp/daily_fps_system
           "$CXX" "${flags[@]}" tests/daily_fps_enumeration.cpp -o /tmp/daily_fps_enumeration
           /tmp/daily_fps_enumeration
+          "$CXX" "${flags[@]}" tests/daily_weighted_cycle_orbits.cpp -o /tmp/daily-weighted-cycles
+          /tmp/daily-weighted-cycles
           "$CXX" "${flags[@]}" tests/daily_fps_moments.cpp -o /tmp/daily_fps_moments
           /tmp/daily_fps_moments
           "$CXX" "${flags[@]}" tests/daily_mod_fps.cpp -o /tmp/daily_mod_fps
@@ -75,7 +82,7 @@ jobs:
           /tmp/daily_fps_transforms
           "$CXX" "${flags[@]}" tests/daily_fps_steps.cpp -o /tmp/daily_fps_steps
           /tmp/daily_fps_steps
-          for h in ContinuedFraction TridiagonalWalk CyclicSeries PolynomialMatrixProduct PolynomialSamples RiordanArray QPolynomial PointPlan HomogeneousTransform OnlineFunctions RationalHadamard BivariateRational ../convolution/ArbitraryModConvolution ModFPS GeometricMoments ProductTree SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
+          for h in WeightedCycleOrbits ContinuedFraction TridiagonalWalk CyclicSeries PolynomialMatrixProduct PolynomialSamples RiordanArray QPolynomial PointPlan HomogeneousTransform OnlineFunctions RationalHadamard BivariateRational ../convolution/ArbitraryModConvolution ModFPS GeometricMoments ProductTree SetSeries LabeledStructures SeriesJet ImplicitSystem RationalQueries PartialFractions MatrixSeries FPS CountingSeries OnlineSeries SeriesComposition PolynomialTools DifferentialSeries MultivariateSeries; do
             sed -n '/^~~~cpp$/,/^~~~$/p' "docs/fps/$h.md" | sed '1d;$d' > /tmp/example.cpp
             # Liquid parses fenced examples before Markdown, even on newly generated pages.
             if grep -nF -e '{{' -e '{%' /tmp/example.cpp; then

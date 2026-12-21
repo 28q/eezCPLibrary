@@ -15,7 +15,11 @@
     "problem": "級数 f に g を代入する。逆に、g を代入した結果が x になる級数を求める。",
     "how": "内側の定数項を 0 にして compose や revert を使う。合成の転置で全ての冪の指定次数を取り出せる。",
     "cost": "長さ N で O(N log² N) 時間、合成は O(N log N) 領域。",
-    "tags": "FPS 形式的冪級数 関数合成 合成逆関数 逆写像 べき射影 冪射影 ラグランジュ反転公式 power projection compositional inverse reversion"
+    "tags": "FPS 形式的冪級数 関数合成 合成逆関数 逆写像 べき射影 冪射影 ラグランジュ反転公式 power projection compositional inverse reversion",
+    "examples": {
+      "composition_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp",
+      "compositional_inverse_of_formal_power_series": "verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp"
+    }
   },
   "daily/fps/PolynomialTools.hpp": {
     "problem": "多項式の最大公約式・剰余逆元・剰余累乗を計算し、共通因子をもつ複数の法での合同式を解く。",
@@ -31,9 +35,9 @@
   },
   "daily/fps/MultivariateSeries.hpp": {
     "problem": "複数の変数を含む母関数で、各変数に個別の次数上限を設けて積や逆元を計算する。",
-    "how": "各軸を広げて積で起こる添字の桁上がりを防ぐ。",
+    "how": "各軸を広げて積で起こる添字の桁上がりを防ぐ。 単元の累乗根は枝と次数を指定して求める。",
     "cost": "拡張後の要素数 P に対して積は O(P log P) 時間。",
-    "tags": "FPS 形式的冪級数 多変数 多次元 畳み込み 直方体 Kronecker substitution マルチ変数 母関数"
+    "tags": "FPS 形式的冪級数 多変数 多次元 畳み込み 直方体 Kronecker substitution マルチ変数 母関数 unit_root unit_sqrt 単元の冪根 枝指定 平方根"
   },
   "daily/fps/MatrixSeries.hpp": {
     "problem": "各成分が級数の行列を掛け、逆行列や連立一次方程式の解を低次から求める。",
@@ -178,5 +182,87 @@
     "how": "SampleSum に先頭 N 点と公比を渡す。区間和は半開区間で指定し、隣り合う部分和もまとめて取り出せる。",
     "cost": "構築 O(N)、右端 R の区間和は O(N + log(R+2)) 時間。",
     "tags": "FPS 形式的冪級数 連続サンプル 多項式補間 等比重み付き区間和 サンプル点シフト 前進差分 離散畳み込み 等比点 SampleSum shift_of_sampling_points"
+  },
+  "daily/fps/FactoredPartialFractions.hpp": {
+    "problem": "互いに素な多項式のべきの積を分母とする有理関数を部分分数に分解する",
+    "statement": "分子 P と分母因子の組 (Bᵢ,eᵢ) に対し、多項式部分と各 1/Bᵢʲ の分子を求める。",
+    "how": "FactoredPartialFractionPlan(factors) を構築し、decompose(p) を呼ぶ。分母を固定して再利用でき、非モニック・非線形の因子にも対応する。",
+    "cost": "D≥2 で構築 O(M(D) log D)、分解 O(M(N) log N)。D は分母次数、N は D・分子次数・2 の最大、M は乗算時間。",
+    "tags": "部分分数分解 多項式べき partial fraction decomposition rational function CRT 中国剰余 基数展開 Polynomial poles FactoredPartialFractionPlan",
+    "cost_parts": [
+      {
+        "text": "D≥2 で構築 "
+      },
+      {
+        "text": "O(M(D) log D)",
+        "tex": "O(M(D)\\log D)"
+      },
+      {
+        "text": "、分解 "
+      },
+      {
+        "text": "O(M(N) log N)",
+        "tex": "O(M(N)\\log N)"
+      },
+      {
+        "text": "。D は分母次数、N は D・分子次数・2 の最大、M は乗算時間。"
+      }
+    ]
+  },
+  "daily/fps/SparseBivariateSeries.hpp": {
+    "problem": "疎な2変数形式的冪級数の逆元・対数・指数・単元の冪と根",
+    "statement": "疎な係数表に対して、逆元・商・対数・指数・単元の整数乗・枝指定の累乗根を長方形内の全係数について求める。",
+    "how": "非零項をたどる係数漸化式を使う。横軸と縦軸の微分を使い分け、長辺の次数を超える整数で割らない。",
+    "search_how": "SparseBivariateSeries<F> inverse divide log exp unit_power unit_root / sparse two dimensional formal power series / 稀疎 二変数 母関数 格子路",
+    "tags": "FPS 形式的冪級数 2変数 二変数 疎 sparse bivariate 逆元 除算 指数 対数 整数乗 累乗根 格子路 Pascal",
+    "cost": "非定数の非零項数 S、係数表 H×W に対し、漸化式 O(HW(S+1))、追加領域 O(HW)。根・冪にはスカラー累乗のコストも加わる。",
+    "cost_parts": [
+      {
+        "text": "非定数の非零項数 S、係数表 H×W に対し、漸化式 "
+      },
+      {
+        "text": "O(HW(S+1))",
+        "tex": "O(HW(S+1))"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(HW)",
+        "tex": "O(HW)"
+      },
+      {
+        "text": "。根・冪にはスカラー累乗のコストも加わる。"
+      }
+    ],
+    "examples": {
+      "inv_of_formal_power_series_2d": "verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp"
+    }
+  },
+  "daily/fps/WeightedCycleOrbits.hpp": {
+    "problem": "重み付きビーズの輪を、回転・反転を同一視して数える",
+    "statement": "正の重さごとの色数が与えられたとき、各全重さのネックレス・ブレスレットと、そのうち繰り返しでないものの個数を求める。",
+    "how": "weighted_cycle_orbits(a) の 4 列を全重さで引く。necklaces は回転のみ、bracelets は裏返しも同一視し、primitive_ 付きは原始的な輪のみ。",
+    "cost": "時間 O(N log N)、追加領域 O(N)。N は入力長。",
+    "tags": "重み付きネックレス ブレスレット 原始ネックレス 巡回列 円環 同値類 二面体群 weighted necklace bracelet primitive Burnside Pólya ポリア FPS 母関数 weighted_cycle_orbits",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。N は入力長。"
+      }
+    ]
   }
 }
