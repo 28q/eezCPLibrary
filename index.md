@@ -3581,6 +3581,10 @@ data:
       title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
         \u6700\u9069\u5316"
     - icon: ':warning:'
+      path: fast/optimization/VectorShortestPath.hpp
+      title: "\u591A\u6B21\u5143\u306E\u6574\u6570\u30D9\u30AF\u30C8\u30EB\u79FB\u52D5\
+        \u306E\u6700\u5C0F\u30B3\u30B9\u30C8"
+    - icon: ':warning:'
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
@@ -5307,6 +5311,9 @@ data:
     - icon: ':warning:'
       path: tests/union_history.cpp
       title: tests/union_history.cpp
+    - icon: ':warning:'
+      path: tests/vector_shortest_path.cpp
+      title: tests/vector_shortest_path.cpp
     - icon: ':warning:'
       path: tests/virtual_forest.cpp
       title: tests/virtual_forest.cpp
