@@ -1,0 +1,25 @@
+name: Vector shortest path
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/VectorShortestPath.hpp"
+      - "docs/optimization/vector_shortest_path.md"
+      - "tests/vector_shortest_path.cpp"
+      - ".github/workflows/vector-shortest-path.yml"
+permissions:
+  contents: read
+jobs:
+  vector-shortest-path:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/vector_shortest_path.cpp -o /tmp/vector-shortest-path
+          /tmp/vector-shortest-path
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/vector_shortest_path.md | sed '1d;$d' > /tmp/vector-shortest-path-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/vector-shortest-path-example.cpp -o /tmp/vector-shortest-path-example
+          /tmp/vector-shortest-path-example
