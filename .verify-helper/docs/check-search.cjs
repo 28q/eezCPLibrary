@@ -29,15 +29,20 @@ function top(query, mode = "guide") {
 
 // New headers may not yet have a generated page in the preview checkout.
 // Check every available FPS card, including the tags used in guide mode.
-const fpsGuides = JSON.parse(fs.readFileSync(path.join(__dirname, "static/_data/fps_search.json"), "utf8"));
-for (const [file, guide] of Object.entries(fpsGuides)) {
+const readGuides = name => JSON.parse(fs.readFileSync(path.join(__dirname, "static/_data", name + ".json"), "utf8"));
+const fpsGuides = readGuides("fps_search");
+const problemGuides = readGuides("problems");
+for (const file of Object.keys(fpsGuides)) {
+  const guide = problemGuides[file] ?? fpsGuides[file];
   const record = records.find(r => r.path === file);
   if (!record) continue;
   const data = record.card.dataset;
   assert.equal(data.guideProblem, guide.problem, file);
   assert.equal(data.guideCost, guide.cost, file);
-  assert.equal(data.guideHow, guide.how, file);
-  assert.equal(data.tags.trim(), guide.tags, file);
+  assert.equal(data.guideHow, guide.search_how || guide.how, file);
+  // The card appends exactly the declared verifier problem IDs as search tags.
+  const expectedTags = [guide.tags, ...Object.keys(guide.examples ?? {})].join(" ").trim();
+  assert.equal(data.tags.trim(), expectedTags, file);
 }
 for (const [q, name] of [
   ["合成逆関数", "SeriesComposition"],

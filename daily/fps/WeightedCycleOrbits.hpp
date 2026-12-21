@@ -21,7 +21,11 @@ inline WeightedCycleOrbits weighted_cycle_orbits(const Series& a) {
     Series doubled(n); // one reflected pair must use the same color: A(x^2), not A(x)^2.
     for (usize i=1;i<=(n-1)/2;++i) doubled[2*i]=a[i];
     const mint half=mint(2).inv();
-    auto fixed=(a+(a.mul(a,n)+doubled)*half).div(1-doubled,n);
+    auto reflection=a+(a.mul(a,n)+doubled)*half;
+    // Reuse the length-n buffer for 1 - A(x^2).
+    doubled*=mint(-1);
+    doubled[0]=1;
+    auto fixed=reflection.div(doubled,n);
     auto bracelets=(necklaces+fixed)*half;
     // Unique primitive root of each word, compatible with rotation and reversal.
     // For either orbit relation: all[w] = sum_{k|w} primitive[w/k].
