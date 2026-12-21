@@ -26792,5 +26792,41 @@
         "text": "異なる座標数 N。更新は償却 O(log^(3/2) N)、支持点・接線・内外判定・隣接頂点・直線交差は最悪 O(log N)、空間 O(N)。"
       }
     ]
+  },
+  "fast/geometry/IntegerLineEnvelope.hpp": {
+    "problem": "直線集合と整数の閉区間に対し、最小または最大の直線が変わらない区間を列挙する。",
+    "how": "係数 (a,b) を登録した動的凸包に minimum_line_runs または maximum_line_runs を使う。直線が整数で勝つ閉区間だけを左から返す。",
+    "cost": "出力 K 区間、異なる点 N ≥ 2 に対し時間 O(K log N)、追加領域 O(K)。空範囲・点が 1 個の場合は定数時間。",
+    "tags": "整数包絡線 区分一次関数 切替位置 最適区間 削除可能CHT 直線最小値 直線最大値 整数区間 下包絡線 上包絡線 breakpoint line envelope IntegerLineEnvelope minimum_line_runs maximum_line_runs",
+    "given": [
+      "符号付き 32 bit の係数を持つ直線集合と、符号付き 64 bit の整数区間。"
+    ],
+    "find": [
+      "各極大区間の両端と、その区間で最適な直線。"
+    ],
+    "constraints": [
+      "同値なら係数 (a,b) の辞書順最小。空集合および逆向きの区間は空列。"
+    ],
+    "summary": "直線集合と整数の閉区間に対し、最小または最大の直線が変わらない区間を列挙する。",
+    "statement": "直線集合と整数の閉区間に対し、最小または最大の直線が変わらない区間を列挙する。",
+    "cost_parts": [
+      {
+        "text": "出力 K 区間、異なる点 N ≥ 2 に対し時間 "
+      },
+      {
+        "text": "O(K log N)",
+        "tex": "O(K\\log N)"
+      },
+      {
+        "text": "、追加領域 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。空範囲・点が 1 個の場合は定数時間。"
+      }
+    ]
   }
 }
