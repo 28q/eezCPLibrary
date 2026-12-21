@@ -388,87 +388,87 @@ data:
   isVerificationFile: false
   path: daily/math/Factor64.hpp
   requiredBy:
-  - daily/fps/QPolynomial.hpp
-  - daily/fps/OnlineFunctions.hpp
-  - daily/fps/SetSeries.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/TridiagonalWalk.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/RiordanArray.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/BivariateRational.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/HomogeneousTransform.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/ContinuedFraction.hpp
-  - daily/math/BinomialValuationHistogram.hpp
-  - daily/math/ModularPowerOrbit.hpp
-  - daily/math/PowerTower.hpp
-  - daily/math/ModularSquareRoots.hpp
-  - daily/math/SumTwoSquares.hpp
-  - daily/math/PrimeFactorialIndex.hpp
-  - daily/math/PrimeKthRootCosets.hpp
-  - daily/math/CompositeBinomial.hpp
-  - daily/math/PerfectPowerPairs.hpp
-  - daily/convolution/DivisorConvolution.hpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_formal_and_tensor.cpp
+  - tests/divisor_convolution.cpp
+  - tests/sum_two_squares.cpp
+  - tests/factor64.cpp
   - tests/daily_exact_math.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_steps.cpp
+  - tests/composite_binomial.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_transforms.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_rank_carry_and_convex.cpp
+  - tests/modular_square_roots.cpp
+  - tests/daily_factorial_coprime_and_chain.cpp
   - tests/prime_kth_root_cosets.cpp
   - tests/daily_fps_shortcuts.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/sum_two_squares.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_factorial_coprime_and_chain.cpp
-  - tests/divisor_convolution.cpp
-  - tests/daily_fps_matrix.cpp
-  - tests/daily_interval_counts_and_lattice.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/modular_square_roots.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/composite_binomial.cpp
-  - tests/daily_rank_carry_and_convex.cpp
-  - tests/daily_fps_points.cpp
   - tests/daily_rational_queries.cpp
-  - tests/factor64.cpp
+  - tests/daily_formal_and_tensor.cpp
   - tests/modular_power_orbit.cpp
-  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
+  - tests/daily_fps_points.cpp
   - tests/daily_online_functions.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - daily/math/ModularPowerOrbit.hpp
+  - daily/math/PerfectPowerPairs.hpp
+  - daily/math/BinomialValuationHistogram.hpp
+  - daily/math/SumTwoSquares.hpp
+  - daily/math/CompositeBinomial.hpp
+  - daily/math/PowerTower.hpp
+  - daily/math/PrimeKthRootCosets.hpp
+  - daily/math/PrimeFactorialIndex.hpp
+  - daily/math/ModularSquareRoots.hpp
+  - daily/convolution/DivisorConvolution.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/QPolynomial.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/PointPlan.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/OnlineFunctions.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
+  - daily/fps/SetSeries.hpp
   timestamp: '2026-12-16 01:10:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
-  - verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
-  - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
-  - verify/verify-yosupo-math/kth_root_mod.test.cpp
-  - verify/verify-yosupo-math/binomial_coefficient.test.cpp
-  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
-  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
-  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
-  - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
-  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
-  - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
+  - verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
+  - verify/verify-yosupo-convolution/divisor_lcm_convolution.test.cpp
+  - verify/verify-yosupo-math/yosupo-factorize.test.cpp
+  - verify/verify-yosupo-math/binomial_coefficient.test.cpp
+  - verify/verify-yosupo-math/kth_root_mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-discrete-logarithm-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-two-square-sum.test.cpp
+  - verify/verify-yosupo-math/yosupo-tetration-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-sqrt-mod.test.cpp
+  - verify/verify-yosupo-math/yosupo-primitive-root.test.cpp
+  - verify/verify-yosupo-math/yosupo-daily-prime-factorial-index.test.cpp
+  - verify/verify-yosupo-math/yosupo-primality-test.test.cpp
 documentation_of: daily/math/Factor64.hpp
 layout: document
 title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\

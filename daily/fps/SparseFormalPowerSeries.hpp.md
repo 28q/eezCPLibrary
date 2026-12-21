@@ -328,56 +328,56 @@ data:
   isVerificationFile: false
   path: daily/fps/SparseFormalPowerSeries.hpp
   requiredBy:
-  - daily/fps/QPolynomial.hpp
-  - daily/fps/SetSeries.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RationalHadamard.hpp
-  - daily/fps/DifferentialSeries.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/TridiagonalWalk.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/RiordanArray.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/BivariateRational.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/HomogeneousTransform.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/ContinuedFraction.hpp
+  - tests/daily_fps_toolkit.cpp
   - tests/daily_fps_steps.cpp
   - tests/daily_fps_system.cpp
   - tests/daily_fps_advanced.cpp
-  - tests/daily_fps_transforms.cpp
+  - tests/daily_mod_fps.cpp
   - tests/daily_fps_shortcuts.cpp
-  - tests/daily_fps_moments.cpp
+  - tests/daily_rational_queries.cpp
+  - tests/daily_fps_points.cpp
+  - tests/daily_online_functions.cpp
+  - tests/daily_sparse_and_spectrum.cpp
   - tests/daily_fps_enumeration.cpp
   - tests/daily_fps_matrix.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_points.cpp
-  - tests/daily_sparse_and_spectrum.cpp
-  - tests/daily_rational_queries.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_transforms.cpp
   - tests/daily_fps_rational_algebra.cpp
-  - tests/daily_online_functions.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/QPolynomial.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/GeometricMoments.hpp
+  - daily/fps/RationalHadamard.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PolynomialTools.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/PointPlan.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/DifferentialSeries.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/PolynomialMatrixProduct.hpp
+  - daily/fps/SetSeries.hpp
   timestamp: '2026-12-19 03:30:21+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
   - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-inv.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-sparse-fps-sqrt.test.cpp
 documentation_of: daily/fps/SparseFormalPowerSeries.hpp
 layout: document
 title: "\u975E\u96F6\u9805\u304C\u5C11\u306A\u3044\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\

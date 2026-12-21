@@ -110,9 +110,9 @@ data:
   isVerificationFile: false
   path: daily/string/AffineGapAlignment.hpp
   requiredBy:
-  - daily/string/LocalAffineAlignment.hpp
-  - tests/daily_text_toolbox.cpp
   - tests/daily_local_affine_alignment.cpp
+  - tests/daily_text_toolbox.cpp
+  - daily/string/LocalAffineAlignment.hpp
   timestamp: '2026-12-19 01:55:39+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

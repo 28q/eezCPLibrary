@@ -87,8 +87,8 @@ data:
   isVerificationFile: false
   path: daily/dp/SubtractionGameGrundy.hpp
   requiredBy:
-  - verify/custom/atcoder-dp-k.cpp
   - tests/daily_periodic_and_radial.cpp
+  - verify/custom/atcoder-dp-k.cpp
   timestamp: '2026-12-19 03:39:45+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

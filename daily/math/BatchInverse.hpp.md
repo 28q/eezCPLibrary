@@ -53,10 +53,10 @@ data:
   isVerificationFile: false
   path: daily/math/BatchInverse.hpp
   requiredBy:
-  - daily/fps/PolynomialSamples.hpp
-  - daily/math/LagrangeInterpolation.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
+  - daily/math/LagrangeInterpolation.hpp
+  - daily/fps/PolynomialSamples.hpp
   timestamp: '2026-12-19 00:36:16+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

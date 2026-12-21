@@ -3299,6 +3299,15 @@ data:
       path: fast/data-structure/LazyRectangle.hpp
       title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineIntervalScheduling.hpp
+      title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
+        \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u89E3\u304F (OfflineIntervalScheduling)"
+    - icon: ':warning:'
+      path: fast/data-structure/OnlineIntervalScheduling.hpp
+      title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
+        \u306E\u6700\u5927\u4EF6\u6570\u3092\u30AA\u30F3\u30E9\u30A4\u30F3\u3067\u7DAD\
+        \u6301\u3059\u308B (OnlineIntervalScheduling)"
+    - icon: ':warning:'
       path: fast/data-structure/OnlineRectangle.hpp
       title: "\u5B8C\u5168\u30AA\u30F3\u30E9\u30A4\u30F3\u4E8C\u6B21\u5143\u77E9\u5F62\
         \u96C6\u7D04"
@@ -5038,6 +5047,9 @@ data:
     - icon: ':warning:'
       path: tests/interval_msf.cpp
       title: tests/interval_msf.cpp
+    - icon: ':warning:'
+      path: tests/interval_scheduling.cpp
+      title: tests/interval_scheduling.cpp
     - icon: ':warning:'
       path: tests/inversion_table.cpp
       title: tests/inversion_table.cpp

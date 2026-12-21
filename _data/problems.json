@@ -25115,5 +25115,49 @@
         "text": "圧縮後の次元 k、種類 m。格子 G 点で O(kmG)、剰余 d 個で O(md log d)、箱 S 点・H 層で O(kHS²+km)。"
       }
     ]
+  },
+  "fast/data-structure/OnlineIntervalScheduling.hpp": {
+    "problem": "未知の予約をその場で挿入・削除し、重ならない最大件数を毎回求める。",
+    "how": "insert で得た ID を erase で削除。count() は現在の全体最適値。端点の事前登録は不要。",
+    "cost": "累計挿入数 N。挿入・削除は償却 O(log³ N)、件数 O(1)、空間 O(N log² N)。",
+    "tags": "動的区間スケジューリング 予約 区間選択 最大独立集合 区間グラフ 重複 削除 追加 貪欲 dynamic interval scheduling OnlineIntervalScheduling オンライン 永続AVL木 online",
+    "summary": "未知の予約をその場で挿入・削除し、重ならない最大件数を毎回求める。",
+    "given": [
+      "空集合から始め、次の更新を直前の答えに応じて決められる。"
+    ],
+    "find": [
+      "各更新直後の、互いに重ならない半開区間の最大個数。"
+    ],
+    "constraints": [
+      "重みなし・1 台。端点の接触、包含、同一区間の重複を許す。復元と時間帯の指定は daily 版。"
+    ],
+    "statement": "未知の予約をその場で挿入・削除し、重ならない最大件数を毎回求める。",
+    "cost_parts": [
+      {
+        "text": "累計挿入数 N。挿入・削除は償却 O(log³ N)、件数 O(1)、空間 O(N log² N)。"
+      }
+    ]
+  },
+  "fast/data-structure/OfflineIntervalScheduling.hpp": {
+    "problem": "予約の追加・取消しの列を先読みし、全更新直後の重ならない最大件数をまとめて求める。",
+    "how": "insert と erase で更新を記録し、solve() で各時刻の答えを得る。時間軸の分割統治で貪欲法をまとめる。",
+    "cost": "更新 Q 回の合計 O(Q log² Q)、空間 O(Q)。",
+    "tags": "動的区間スケジューリング 予約 区間選択 最大独立集合 区間グラフ 重複 削除 追加 貪欲 dynamic interval scheduling OfflineIntervalScheduling オフライン 分割統治 offline splay",
+    "summary": "予約の追加・取消しの列を先読みし、全更新直後の重ならない最大件数をまとめて求める。",
+    "given": [
+      "空集合から始まる Q 回の区間挿入と ID 指定の削除が与えられる。"
+    ],
+    "find": [
+      "各更新直後の、互いに重ならない半開区間の最大個数。"
+    ],
+    "constraints": [
+      "重みなし・1 台。端点の接触、包含、同一区間の重複を許す。復元と時間帯の指定は daily 版。"
+    ],
+    "statement": "予約の追加・取消しの列を先読みし、全更新直後の重ならない最大件数をまとめて求める。",
+    "cost_parts": [
+      {
+        "text": "更新 Q 回の合計 O(Q log² Q)、空間 O(Q)。"
+      }
+    ]
   }
 }

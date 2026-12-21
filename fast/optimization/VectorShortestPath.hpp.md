@@ -511,7 +511,7 @@ int main() {
     namespace V = eez::fast::vector_shortest_path;
     const long long n = 1000000000000000000LL;
     std::vector<V::Move> moves{
-        {{1,-1},1}, {{0,1},1}, {{-1,0},0}, {{1,1},5}
+        { {1,-1},1}, { {0,1},1}, { {-1,0},0}, { {1,1},5}
     };
     auto r = V::solve({0,0}, {n,0}, moves);
     assert(r.status == V::Status::optimal && r.cost == V::Wide(2)*n);

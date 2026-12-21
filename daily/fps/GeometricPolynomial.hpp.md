@@ -168,10 +168,10 @@ data:
   isVerificationFile: false
   path: daily/fps/GeometricPolynomial.hpp
   requiredBy:
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/CyclicSeries.hpp
   - tests/daily_fps_steps.cpp
   - tests/geometric_polynomial.cpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/CyclicSeries.hpp
   timestamp: '2026-12-16 01:56:28+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
