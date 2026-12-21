@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/IntervalSumPartitionCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/IntervalSumPartitionCount.hpp.html
 #include "../algorithm/detail/SignedPrefixSum.hpp"
 #include "../data-structure/FenwickTree.hpp"
 #include <algorithm>

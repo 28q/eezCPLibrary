@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskUnionMeasure.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/DiskUnionMeasure.hpp.html
 #include "CircleIntersection.hpp"
 #include "../data-structure/UnionFind.hpp"
 #include <algorithm>

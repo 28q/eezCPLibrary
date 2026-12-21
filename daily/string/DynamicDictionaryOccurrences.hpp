@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicDictionaryOccurrences.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/DynamicDictionaryOccurrences.hpp.html
 #include "AhoCorasick.hpp"
 #include <cstddef>
 #include <cstdint>

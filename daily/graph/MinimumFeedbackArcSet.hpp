@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumFeedbackArcSet.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/MinimumFeedbackArcSet.hpp.html
 #include <algorithm>
 #include <bit>
 #include <cstddef>

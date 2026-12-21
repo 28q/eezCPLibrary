@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/Rational64.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/Rational64.hpp.html
 #include <compare>
 #include <concepts>
 #include <cstdint>

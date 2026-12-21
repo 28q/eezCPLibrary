@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/PolynomialMatrixProduct.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/PolynomialMatrixProduct.hpp.html
 #include "ConsecutiveSampleShift.hpp"
 #include "MatrixSeries.hpp"
 #include "PointPlan.hpp"

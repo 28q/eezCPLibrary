@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/linear-algebra/HafnianMinors.hpp
+// https://28q.github.io/eezCPLibrary/fast/linear-algebra/HafnianMinors.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <stdexcept>

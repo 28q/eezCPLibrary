@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IsotonicL2.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/IsotonicL2.hpp.html
 #include <algorithm>
 #include <cmath>
 #include <cstddef>

@@ -58,6 +58,21 @@
 {{ include.content }}
 {% endhighlight %}
 
+{% elsif include.extension == "hpp" and include.content != empty %}
+{% comment %}
+  oj-bundle requires the guard on line 1 and drops it during expansion.
+  Put the two links above both views, keeping #line offsets in the bundle.
+{% endcomment %}
+{% capture source_link %}// eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/{{ page.data.path }}{% endcapture %}
+{% capture docs_link %}// https://28q.github.io/eezCPLibrary/{{ page.data.path }}.html{% endcapture %}
+{% assign inline_source = source_link | prepend: "  " %}
+{% assign inline_docs = docs_link | prepend: "  " %}
+{% highlight cpp %}
+{{ source_link }}
+{{ docs_link }}
+{{ include.content | remove_first: inline_source | remove_first: inline_docs | remove_first: docs_link }}
+{% endhighlight %}
+
 {% else %}
 {% highlight cpp %}
 {{ include.content }}

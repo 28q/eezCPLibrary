@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/RepeatedSubstringProfile.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/RepeatedSubstringProfile.hpp.html
 #include "../data-structure/UnionFind.hpp"
 #include "SuffixIndex.hpp"
 #include <algorithm>

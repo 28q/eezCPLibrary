@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussianEuclid.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/GaussianEuclid.hpp.html
 #include <cstdint>
 #include <stdexcept>
 #include <utility>

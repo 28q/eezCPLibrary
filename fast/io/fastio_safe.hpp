@@ -1,6 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#ifndef EEZCP_IO_FASTIO_SAFE_HPP
-#define EEZCP_IO_FASTIO_SAFE_HPP
+#ifndef EEZCP_IO_FASTIO_SAFE_HPP  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/io/fastio_safe.hpp
+#define EEZCP_IO_FASTIO_SAFE_HPP  // https://28q.github.io/eezCPLibrary/fast/io/fastio_safe.hpp.html
 
 #include <algorithm>
 #include <array>

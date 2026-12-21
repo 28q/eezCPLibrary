@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/DynamicTreeMedian.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/DynamicTreeMedian.hpp.html
 #include "HeavyLightDecomposition.hpp"
 #include "../data-structure/FenwickTree.hpp"
 #include <cstddef>

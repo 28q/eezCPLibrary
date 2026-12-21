@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/AxisAlignedSquareCoverage.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/AxisAlignedSquareCoverage.hpp.html
 #include "../data-structure/LazySegmentTree.hpp"
 #include <algorithm>
 #include <cstddef>

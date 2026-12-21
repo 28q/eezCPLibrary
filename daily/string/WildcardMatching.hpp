@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/WildcardMatching.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/WildcardMatching.hpp.html
 #include "../convolution/ntt998.hpp"
 #include <algorithm>
 #include <array>

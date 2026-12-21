@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/optimization/VectorShortestPath.hpp
+// https://28q.github.io/eezCPLibrary/fast/optimization/VectorShortestPath.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

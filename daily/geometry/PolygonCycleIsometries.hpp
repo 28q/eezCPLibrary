@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonCycleIsometries.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonCycleIsometries.hpp.html
 #include "../string/PrefixFunction.hpp"
 #include "IntegerGeometry.hpp"
 #include <algorithm>

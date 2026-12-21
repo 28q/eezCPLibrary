@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/DeadlineScheduling.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/DeadlineScheduling.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <numeric>

@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EdgeCutIndex.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/EdgeCutIndex.hpp.html
 #include <climits>
 #include <numeric>
 #include <stdexcept>

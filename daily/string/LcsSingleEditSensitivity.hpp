@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LcsSingleEditSensitivity.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/LcsSingleEditSensitivity.hpp.html
 #include <algorithm>
 #include <array>
 #include <cstddef>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolarSectorIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/PolarSectorIndex.hpp.html
 #include "../data-structure/WaveletMatrix.hpp"
 #include "ArgumentSort.hpp"
 #include "IntegerGeometry.hpp"

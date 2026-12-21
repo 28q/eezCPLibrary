@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/DirichletSeries.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/DirichletSeries.hpp.html
 #include <cstddef>
 #include <span>
 #include <stdexcept>

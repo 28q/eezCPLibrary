@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/SignedMaximumTreePath.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/SignedMaximumTreePath.hpp.html
 #include "TreeDiameter.hpp"
 #include "../graph/detail/WideGraphSum.hpp"
 #include <algorithm>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/CriticalPathSchedule.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/CriticalPathSchedule.hpp.html
 #include "TopologicalSort.hpp"
 #include <algorithm>
 #include <cstddef>

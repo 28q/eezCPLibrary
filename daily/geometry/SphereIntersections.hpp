@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SphereIntersections.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SphereIntersections.hpp.html
 #include "Geometry3D.hpp"
 #include <algorithm>
 #include <array>

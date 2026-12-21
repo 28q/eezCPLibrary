@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/KBestSpanningTrees.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/KBestSpanningTrees.hpp.html
 #include "KruskalForest.hpp"
 #include "detail/WideGraphSum.hpp"
 #include <algorithm>

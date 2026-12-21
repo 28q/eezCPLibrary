@@ -1,6 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#ifndef EEZCP_MATH_MODINT998_HPP
-#define EEZCP_MATH_MODINT998_HPP
+#ifndef EEZCP_MATH_MODINT998_HPP  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/modint998.hpp
+#define EEZCP_MATH_MODINT998_HPP  // https://28q.github.io/eezCPLibrary/fast/math/modint998.hpp.html
 
 #include <bit>
 #include <cassert>

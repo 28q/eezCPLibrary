@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/cut_forest_fold.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/cut_forest_fold.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <limits>

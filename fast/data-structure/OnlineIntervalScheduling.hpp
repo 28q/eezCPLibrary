@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/OnlineIntervalScheduling.hpp
+// https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html
 // Based on "Exact dynamic interval scheduling with polylogarithmic update time"
 // (iwiwi/algorithm-proofs, problem 07). See docs/data-structure/OnlineIntervalScheduling.md.
 #include <algorithm>

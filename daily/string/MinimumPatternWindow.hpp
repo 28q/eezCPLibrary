@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/MinimumPatternWindow.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/MinimumPatternWindow.hpp.html
 #include "AhoCorasick.hpp"
 #include <cstddef>
 #include <limits>

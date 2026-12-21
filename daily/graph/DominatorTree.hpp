@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DominatorTree.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/DominatorTree.hpp.html
 
 #include <algorithm>
 #include <cassert>

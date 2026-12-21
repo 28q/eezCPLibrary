@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/PolygonBoundaryIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/PolygonBoundaryIndex.hpp.html
 #include "PlanarProjection.hpp"
 #include <algorithm>
 #include <cmath>

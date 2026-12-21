@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/PrimeKthRootCosets.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/PrimeKthRootCosets.hpp.html
 // Compressed exact k-th-root solution sets in a 64-bit prime field.
 
 #include <algorithm>

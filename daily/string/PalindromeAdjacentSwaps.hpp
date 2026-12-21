@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeAdjacentSwaps.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/PalindromeAdjacentSwaps.hpp.html
 #include "../algorithm/InversionCount.hpp"
 #include <algorithm>
 #include <concepts>

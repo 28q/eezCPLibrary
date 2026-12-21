@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/TaylorShift.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/TaylorShift.hpp.html
 #include <cstddef>
 #include <span>
 #include <stdexcept>

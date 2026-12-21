@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/fps998.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/fps998.hpp.html
 #include "../convolution/ntt998.hpp"
 
 namespace eez::daily::fps998 {

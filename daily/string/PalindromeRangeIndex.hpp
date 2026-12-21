@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PalindromeRangeIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/PalindromeRangeIndex.hpp.html
 #include "Manacher.hpp"
 #include "../data-structure/RangeExtremumIndex.hpp"
 #include <cstddef>

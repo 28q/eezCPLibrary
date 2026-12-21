@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/DynamicComponents.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/DynamicComponents.hpp.html
 #include "../tree/TourForest.hpp"
 #include <algorithm>
 #include <cstddef>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/dp/CutwidthDAG.hpp
+// https://28q.github.io/eezCPLibrary/fast/dp/CutwidthDAG.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <climits>

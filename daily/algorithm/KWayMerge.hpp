@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/KWayMerge.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/KWayMerge.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <functional>

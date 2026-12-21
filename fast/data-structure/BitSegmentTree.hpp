@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/data-structure/BitSegmentTree.hpp
+// https://28q.github.io/eezCPLibrary/fast/data-structure/BitSegmentTree.hpp.html
 #include <bit>
 #include <cassert>
 #include <stdexcept>

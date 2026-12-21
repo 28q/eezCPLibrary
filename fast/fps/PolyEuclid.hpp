@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/PolyEuclid.hpp
+// https://28q.github.io/eezCPLibrary/fast/fps/PolyEuclid.hpp.html
 #include <algorithm>
 #include <climits>
 #include <optional>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/MinimumCostDisjointPaths.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/MinimumCostDisjointPaths.hpp.html
 #include "DisjointDirectedPaths.hpp"
 #include "MinCostFlow.hpp"
 #include <algorithm>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/DigitDP.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/DigitDP.hpp.html
 #include <array>
 #include <cassert>
 #include <cstddef>

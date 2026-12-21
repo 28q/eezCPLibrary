@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/DiscreteConvexMinimum.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/DiscreteConvexMinimum.hpp.html
 #include <cstdint>
 #include <numeric>
 #include <stdexcept>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeRadiusCover.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreeRadiusCover.hpp.html
 #include "NearestActiveTreeVertex.hpp"
 #include "TreePathLift.hpp"
 #include <algorithm>

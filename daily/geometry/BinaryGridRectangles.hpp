@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/BinaryGridRectangles.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/BinaryGridRectangles.hpp.html
 #include "../algorithm/MonotoneNeighbors.hpp"
 #include <cstddef>
 #include <cstdint>

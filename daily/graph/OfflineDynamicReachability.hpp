@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/OfflineDynamicReachability.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/OfflineDynamicReachability.hpp.html
 #include "../algorithm/OfflineLifetimes.hpp"
 #include <algorithm>
 #include <bit>

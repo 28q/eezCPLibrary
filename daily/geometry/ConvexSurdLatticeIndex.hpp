@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ConvexSurdLatticeIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/ConvexSurdLatticeIndex.hpp.html
 
 #include "../math/QuadraticSurdFloorMoments.hpp"
 

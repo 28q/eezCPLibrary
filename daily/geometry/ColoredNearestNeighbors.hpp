@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/ColoredNearestNeighbors.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/ColoredNearestNeighbors.hpp.html
 #include "IntegerGeometry.hpp"
 #include <algorithm>
 #include <cstddef>

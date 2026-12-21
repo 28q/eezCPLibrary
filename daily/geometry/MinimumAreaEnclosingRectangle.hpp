@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MinimumAreaEnclosingRectangle.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/MinimumAreaEnclosingRectangle.hpp.html
 #include "IntegerGeometry.hpp"
 #include "PlanarProjection.hpp"
 #include <array>

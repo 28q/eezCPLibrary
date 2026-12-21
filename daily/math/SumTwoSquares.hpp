@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SumTwoSquares.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/SumTwoSquares.hpp.html
 #include "Factor64.hpp"
 #include "ModularSquareRoots.hpp"
 #include <algorithm>

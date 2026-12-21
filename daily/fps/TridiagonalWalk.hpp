@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/TridiagonalWalk.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/TridiagonalWalk.hpp.html
 #include "ContinuedFraction.hpp"
 
 namespace eez::daily::fps998 {

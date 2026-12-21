@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreeDiameter.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreeDiameter.hpp.html
 #include <algorithm>
 #include <cstdint>
 #include <limits>

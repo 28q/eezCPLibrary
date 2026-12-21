@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicGcdSubarrays.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicGcdSubarrays.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

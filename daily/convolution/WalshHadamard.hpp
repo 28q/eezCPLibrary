@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/WalshHadamard.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/WalshHadamard.hpp.html
 
 #include <bit>
 #include <cstddef>

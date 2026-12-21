@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/ReedSolomonDecode.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/ReedSolomonDecode.hpp.html
 #include "../linear-algebra/FieldLinearSystem.hpp"
 #include <cstddef>
 #include <optional>

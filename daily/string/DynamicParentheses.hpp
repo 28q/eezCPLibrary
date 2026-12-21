@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DynamicParentheses.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/DynamicParentheses.hpp.html
 #include "../data-structure/SegmentTree.hpp"
 #include <algorithm>
 #include <cstddef>

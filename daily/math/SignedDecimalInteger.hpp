@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SignedDecimalInteger.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html
 #include <compare>
 #include <cstddef>
 #include <cstdint>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/fps/RecurrenceWindow.hpp
+// https://28q.github.io/eezCPLibrary/fast/fps/RecurrenceWindow.hpp.html
 #include <algorithm>
 #include <bit>
 #include <climits>

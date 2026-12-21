@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/IncrementalXorWalks.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/IncrementalXorWalks.hpp.html
 #include <bit>
 #include <concepts>
 #include <cstddef>

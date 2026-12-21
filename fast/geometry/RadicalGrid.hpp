@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/geometry/RadicalGrid.hpp
+// https://28q.github.io/eezCPLibrary/fast/geometry/RadicalGrid.hpp.html
 #include "../optimization/BoundedILP2.hpp"
 #include <algorithm>
 #include <cstddef>

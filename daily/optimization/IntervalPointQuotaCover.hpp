@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/IntervalPointQuotaCover.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/IntervalPointQuotaCover.hpp.html
 #include "../data-structure/FenwickTree.hpp"
 #include <algorithm>
 #include <bit>

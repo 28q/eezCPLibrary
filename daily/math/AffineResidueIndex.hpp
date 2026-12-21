@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/AffineResidueIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/AffineResidueIndex.hpp.html
 // Exact order statistics of a finite affine sequence modulo a 64-bit integer.
 
 #include <algorithm>

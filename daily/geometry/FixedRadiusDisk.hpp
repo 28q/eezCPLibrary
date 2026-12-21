@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/FixedRadiusDisk.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/FixedRadiusDisk.hpp.html
 #include "CircleIntersection.hpp"
 #include "IntegerGeometry.hpp"
 #include <algorithm>

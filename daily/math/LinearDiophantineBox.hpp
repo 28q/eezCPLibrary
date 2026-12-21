@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/LinearDiophantineBox.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/LinearDiophantineBox.hpp.html
 #include "ExtendedGcd.hpp"
 #include <algorithm>
 #include <cstdint>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/GaussLegendreQuadrature.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/GaussLegendreQuadrature.hpp.html
 #include <cmath>
 #include <cstddef>
 #include <limits>

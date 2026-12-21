@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/MonotoneCubicSpline.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/MonotoneCubicSpline.hpp.html
 #include <algorithm>
 #include <cmath>
 #include <cstddef>

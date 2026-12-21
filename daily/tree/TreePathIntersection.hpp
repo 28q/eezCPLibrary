@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathIntersection.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreePathIntersection.hpp.html
 #include "TreePathLift.hpp"
 #include <array>
 #include <cstdint>

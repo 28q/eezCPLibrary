@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/Convolution64.hpp
+// https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html
 #include <algorithm>
 #include <array>
 #include <bit>

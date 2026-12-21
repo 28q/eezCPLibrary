@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/OrthogonalPolygonBoolean.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/OrthogonalPolygonBoolean.hpp.html
 #include "GridRegionBoundary.hpp"
 #include "IntegerGeometry.hpp"
 #include <algorithm>

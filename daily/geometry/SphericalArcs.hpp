@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SphericalArcs.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SphericalArcs.hpp.html
 #include "Geometry3D.hpp"
 #include <cmath>
 #include <numbers>

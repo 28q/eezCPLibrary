@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/EditDistanceToAutomaton.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/EditDistanceToAutomaton.hpp.html
 #include <algorithm>
 #include <array>
 #include <cstddef>

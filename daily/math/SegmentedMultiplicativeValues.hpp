@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/math/SegmentedMultiplicativeValues.hpp
+// https://28q.github.io/eezCPLibrary/daily/math/SegmentedMultiplicativeValues.hpp.html
 #include "IntegerKthRoot.hpp"
 #include "SegmentedPrimeSieve.hpp"
 #include <cstddef>

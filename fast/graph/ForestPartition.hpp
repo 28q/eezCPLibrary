@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/ForestPartition.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/ForestPartition.hpp.html
 #include <algorithm>
 #include <climits>
 #include <cstddef>

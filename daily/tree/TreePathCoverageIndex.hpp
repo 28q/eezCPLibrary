@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathCoverageIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreePathCoverageIndex.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

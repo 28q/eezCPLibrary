@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/BerlekampMassey.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/BerlekampMassey.hpp.html
 
 #include <cstddef>
 #include <stdexcept>

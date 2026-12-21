@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/dp/GridIndependentSets.hpp
+// https://28q.github.io/eezCPLibrary/daily/dp/GridIndependentSets.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <stdexcept>

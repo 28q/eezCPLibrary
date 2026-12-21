@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/optimization/MaskSetCover.hpp
+// https://28q.github.io/eezCPLibrary/daily/optimization/MaskSetCover.hpp.html
 #include <algorithm>
 #include <cstddef>
 #include <cstdint>

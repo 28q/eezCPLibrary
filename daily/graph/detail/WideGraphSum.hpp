@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/detail/WideGraphSum.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/detail/WideGraphSum.hpp.html
 #include <bit>
 #include <compare>
 #include <cstdint>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/HalfPlanePolygon.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/HalfPlanePolygon.hpp.html
 #include <algorithm>
 #include <cstdint>
 #include <deque>

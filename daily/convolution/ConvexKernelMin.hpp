@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/convolution/ConvexKernelMin.hpp
+// https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html
 #include "../algorithm/Smawk.hpp"
 #include <algorithm>
 #include <cstddef>

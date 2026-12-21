@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/AdjacentSwapStringDistance.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/AdjacentSwapStringDistance.hpp.html
 #include "../algorithm/InversionCount.hpp"
 #include <array>
 #include <concepts>

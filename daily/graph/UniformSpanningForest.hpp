@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/UniformSpanningForest.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/UniformSpanningForest.hpp.html
 #include <cstddef>
 #include <random>
 #include <span>

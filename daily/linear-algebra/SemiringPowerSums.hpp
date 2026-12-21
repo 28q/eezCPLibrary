@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/SemiringPowerSums.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/SemiringPowerSums.hpp.html
 #include <cstdint>
 #include <utility>
 

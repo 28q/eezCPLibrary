@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/LongestBudgetAlignment.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/LongestBudgetAlignment.hpp.html
 #include <algorithm>
 #include <concepts>
 #include <cstddef>

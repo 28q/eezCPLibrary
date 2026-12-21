@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/PatersonStockmeyer.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/PatersonStockmeyer.hpp.html
 #include "../math/IntegerKthRoot.hpp"
 #include <algorithm>
 #include <cstddef>

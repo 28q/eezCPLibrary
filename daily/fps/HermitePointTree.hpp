@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/HermitePointTree.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/HermitePointTree.hpp.html
 // Product tree for exact multipoint Hasse jets and confluent interpolation.
 
 #include <algorithm>

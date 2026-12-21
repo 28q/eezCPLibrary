@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/RootedTreePatternEmbedding.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/RootedTreePatternEmbedding.hpp.html
 #include "../graph/BipartiteMatching.hpp"
 #include <concepts>
 #include <cstddef>

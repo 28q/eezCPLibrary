@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SphericalPolygonMeasure.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SphericalPolygonMeasure.hpp.html
 #include "Geometry3D.hpp"
 #include <cmath>
 #include <span>

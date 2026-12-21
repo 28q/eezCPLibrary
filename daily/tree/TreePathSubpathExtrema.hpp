@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/TreePathSubpathExtrema.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/TreePathSubpathExtrema.hpp.html
 #include "HeavyLightDecomposition.hpp"
 #include "../data-structure/LazySegmentTree.hpp"
 #include <algorithm>

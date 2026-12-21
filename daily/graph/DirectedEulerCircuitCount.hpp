@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DirectedEulerCircuitCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/graph/DirectedEulerCircuitCount.hpp.html
 #include "arborescence_weights.hpp"
 #include <cstddef>
 #include <limits>

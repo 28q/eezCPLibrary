@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/SignedActiveTreeExtrema.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/SignedActiveTreeExtrema.hpp.html
 #include "CentroidDecomposition.hpp"
 #include <array>
 #include <cstddef>

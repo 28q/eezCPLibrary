@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SegmentTriangleSection3D.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SegmentTriangleSection3D.hpp.html
 #include <algorithm>
 #include <array>
 #include <cstddef>

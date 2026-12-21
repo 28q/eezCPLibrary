@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/DocumentUniqueSubstrings.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/DocumentUniqueSubstrings.hpp.html
 #include "SuffixIndex.hpp"
 #include <algorithm>
 #include <cstddef>

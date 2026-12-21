@@ -1,5 +1,5 @@
-// eez CP Library: https://github.com/28q/eezCPLibrary
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/ntt998.hpp
+// https://28q.github.io/eezCPLibrary/fast/convolution/ntt998.hpp.html
 #if !defined(__AVX2__) && !defined(_M_AVX2)
 #error "Compile with -mavx2 (see README.md)."
 #endif

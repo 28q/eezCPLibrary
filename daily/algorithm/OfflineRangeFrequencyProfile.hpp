@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeFrequencyProfile.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeFrequencyProfile.hpp.html
 #include "MoOrder.hpp"
 #include "MoWithUpdates.hpp"
 #include <algorithm>

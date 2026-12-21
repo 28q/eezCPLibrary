@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/EulerCompletion.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/EulerCompletion.hpp.html
 #include "../linear-algebra/MinorIndex.hpp"
 #include <algorithm>
 #include <climits>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/SimplePolygonVisibility.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/SimplePolygonVisibility.hpp.html
 #include "../math/RationalCompare.hpp"
 #include "ArgumentSort.hpp"
 #include "SimplePolygon.hpp"

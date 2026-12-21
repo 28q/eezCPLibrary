@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/math/QuotientAlgebra.hpp
+// https://28q.github.io/eezCPLibrary/fast/math/QuotientAlgebra.hpp.html
 #include <cstdint>
 #include <stdexcept>
 #include <vector>

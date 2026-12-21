@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/linear-algebra/AffineXorIntersection.hpp
+// https://28q.github.io/eezCPLibrary/daily/linear-algebra/AffineXorIntersection.hpp.html
 #include <array>
 #include <bit>
 #include <cstddef>

@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/string/PrefixFunctionReconstruction.hpp
+// https://28q.github.io/eezCPLibrary/daily/string/PrefixFunctionReconstruction.hpp.html
 #include <bit>
 #include <cstddef>
 #include <cstdint>

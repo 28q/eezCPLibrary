@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/OfflineRangeInversions.hpp
+// https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineRangeInversions.hpp.html
 #include "MoOrder.hpp"
 #include "../data-structure/FenwickTree.hpp"
 #include <algorithm>

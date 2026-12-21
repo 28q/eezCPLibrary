@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MinimumEnclosingCircle.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/MinimumEnclosingCircle.hpp.html
 #include <algorithm>
 #include <array>
 #include <cmath>

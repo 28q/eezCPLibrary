@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/fps/BivariateSeriesInverse.hpp
+// https://28q.github.io/eezCPLibrary/daily/fps/BivariateSeriesInverse.hpp.html
 #include "FormalPowerSeries.hpp"
 #include <algorithm>
 #include <cstddef>

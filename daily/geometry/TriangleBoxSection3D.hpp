@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/TriangleBoxSection3D.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/TriangleBoxSection3D.hpp.html
 #include "../math/RationalCompare.hpp"
 #include "SegmentTriangleSection3D.hpp"
 #include <algorithm>

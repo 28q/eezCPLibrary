@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/MovingPointProximity.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/MovingPointProximity.hpp.html
 #include "PlanarProjection.hpp"
 #include <algorithm>
 #include <cmath>

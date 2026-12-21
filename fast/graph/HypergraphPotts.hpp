@@ -1,5 +1,5 @@
-#pragma once
-// eez CP Library: https://github.com/28q/eezCPLibrary
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/graph/HypergraphPotts.hpp
+// https://28q.github.io/eezCPLibrary/fast/graph/HypergraphPotts.hpp.html
 #include "../convolution/SetPartitions.hpp"
 #include <cstddef>
 #include <stdexcept>

@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/tree/NearestActiveTreeVertex.hpp
+// https://28q.github.io/eezCPLibrary/daily/tree/NearestActiveTreeVertex.hpp.html
 #include "CentroidDecomposition.hpp"
 #include <cstddef>
 #include <cstdint>

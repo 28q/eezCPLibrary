@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/geometry/DiskPolygonMoments.hpp
+// https://28q.github.io/eezCPLibrary/daily/geometry/DiskPolygonMoments.hpp.html
 #include "PlanarProjection.hpp"
 #include <algorithm>
 #include <array>

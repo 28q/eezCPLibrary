@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/RangeExtremumIndex.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html
 // Owning O(1) static arg-extremum with stable ties.
 
 #include <algorithm>

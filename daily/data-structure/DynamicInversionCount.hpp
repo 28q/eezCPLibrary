@@ -1,4 +1,5 @@
-#pragma once
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/data-structure/DynamicInversionCount.hpp
+// https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicInversionCount.hpp.html
 #include "RegisteredFenwick2D.hpp"
 #include <algorithm>
 #include <cstddef>
