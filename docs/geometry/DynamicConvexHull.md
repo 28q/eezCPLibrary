@@ -8,6 +8,8 @@ documentation_of: ../../fast/geometry/DynamicConvexHull.hpp
 外部の点から見える辺の両端は `tangents(q)`、直線の集合からある x で最小の直線を探すには
 係数 (a,b) を点として登録して `minimum(x,1)` を使えます。
 
+更新が多い場合は、[AmortizedDynamicHull](AmortizedDynamicHull.md) で挿入・削除を償却 O(log N) にできます。既定の支持点・接線は O(N^(1/8) log N) です。
+
 ```cpp
 #include "fast/geometry/DynamicConvexHull.hpp"
 #include <cassert>
