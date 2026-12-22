@@ -1,6 +1,6 @@
 ---
 title: XOR アフィン空間の共通部分と分離証明
-documentation_of: //daily/linear-algebra/AffineXorIntersection.hpp
+documentation_of: ../../daily/linear-algebra/AffineXorIntersection.hpp
 ---
 
 固定した2つの XOR 線形空間 U、V に対して、原点のずらし方を変えながら

@@ -1,6 +1,6 @@
 ---
 title: 交代形式の標準形・ランク・パフィアン
-documentation_of: //daily/linear-algebra/AlternatingForm.hpp
+documentation_of: ../../daily/linear-algebra/AlternatingForm.hpp
 ---
 
 体上の交代行列を、2次の交代ブロックとゼロ部分に合同変換します。

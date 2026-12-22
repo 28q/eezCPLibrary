@@ -19,7 +19,7 @@ documentation_of: ../../daily/dp/ArithmeticSubsequenceCounts.hpp
 
 ## 計算量
 
-時間 \(O(n^3)\)、領域 \(O(n^2)\)
+時間 $$O(n^3)$$、領域 $$O(n^2)$$
 
 ## 使用例
 
