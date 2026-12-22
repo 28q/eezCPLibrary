@@ -15,6 +15,9 @@ data:
       path: benchmarks/fps_analytic998.cpp
       title: benchmarks/fps_analytic998.cpp
     - icon: ':warning:'
+      path: benchmarks/multi_min_plus.cpp
+      title: benchmarks/multi_min_plus.cpp
+    - icon: ':warning:'
       path: benchmarks/point_segment_trees.cpp
       title: benchmarks/point_segment_trees.cpp
     - icon: ':warning:'
@@ -3321,6 +3324,11 @@ data:
       path: fast/convolution/Convolution64.hpp
       title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\
         \u307F"
+    - icon: ':warning:'
+      path: fast/convolution/MultiMinPlus.hpp
+      title: "\u591A\u6570\u306E\u77ED\u3044\u5217\u306E min-plus \u7573\u307F\u8FBC\
+        \u307F\uFF08\u5168\u4FC2\u6570\u30FB\u591A\u80A2\u9078\u629E\u30CA\u30C3\u30D7\
+        \u30B5\u30C3\u30AF\uFF09"
     - icon: ':heavy_check_mark:'
       path: fast/convolution/ResidueProduct.hpp
       title: "\u7D20\u6570\u51AA\u306E\u4E57\u6CD5\u7573\u307F\u8FBC\u307F\u3068\u8EE2\
@@ -5207,6 +5215,9 @@ data:
     - icon: ':warning:'
       path: tests/modular_square_roots.cpp
       title: tests/modular_square_roots.cpp
+    - icon: ':warning:'
+      path: tests/multi_min_plus.cpp
+      title: tests/multi_min_plus.cpp
     - icon: ':warning:'
       path: tests/multiplicative_floor_table.cpp
       title: tests/multiplicative_floor_table.cpp
