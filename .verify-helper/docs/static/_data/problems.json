@@ -27071,5 +27071,17 @@
     "how": "OfflineDistinctSubstringRanges::solve(a,queries) に列と区間をまとめて渡す。長さの範囲を指定でき、個数だけにも切り替えられる。",
     "cost": "広い区間が多数なら O((N log(N+1)+Q) log(N+1)) 時間、O(N+Q) 領域。共通端点・固定長には別経路。",
     "tags": "位置区間 異なる部分文字列 種類数 長さの和 接尾辞オートマトン SAM 重軽分解 distinct substring ranges count length sum"
+  },
+  "fast/geometry/OrthogonalRectanglePartition.hpp": {
+    "problem": "穴のない単純な直交多角形を、内部が重ならない軸平行の長方形に分割するとき、必要な長方形の最小個数と分割そのものを求める。",
+    "how": "OrthogonalRectanglePartition::solve(polygon) に境界頂点を巡回順で渡す。両回りと同一直線上の中間点を許す。返る長方形は元の座標系の閉区間。",
+    "cost": "頂点数 N。既定の交差列挙上限では O(N^(3/2) log² N) 時間、O(N log N) 領域。最小個数は凹頂点数+1−採用できる非交差対角線の最大数。",
+    "tags": "直交多角形 長方形分割 最小個数 凹頂点 穴なし 矩形分割 optimal rectangulation orthogonal polygon minimum rectangle partition"
+  },
+  "fast/data-structure/OfflineTripleOrderPatterns.hpp": {
+    "problem": "各位置区間で i<j<k となり、3つの値がすべて異なる添字の組を、値の大小関係123・132・213・231・312・321ごとに数える。",
+    "how": "OfflineTripleOrderPatterns::solve(a,queries) に整数列と半開区間を渡す。6種類を指定順の128ビット整数で返し、単調列・直接法・Mo法を自動で選ぶ。",
+    "cost": "列長 N、クエリ数 Q、値種類数 σ。Mo法は O((N√Q+Q) log(σ+1)+Q log(Q+1)) 時間、単調列は圧縮後 O(N+Q)、領域 O(N+Q)。",
+    "tags": "3添字 三つ組 順列パターン 大小関係 重複除外 区間クエリ Mo法 strict triple order patterns permutation pattern counts"
   }
 }

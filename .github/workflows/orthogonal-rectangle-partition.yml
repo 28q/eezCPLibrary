@@ -1,0 +1,28 @@
+name: Orthogonal rectangle partition
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/OrthogonalRectanglePartition.hpp"
+      - "fast/geometry/OrthogonalSegmentMatching.hpp"
+      - "daily/graph/BipartiteMatching.hpp"
+      - "tests/orthogonal_rectangle_partition.cpp"
+      - "docs/geometry/OrthogonalRectanglePartition.md"
+      - ".github/workflows/orthogonal-rectangle-partition.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare independent optimal partition and topology oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/orthogonal_rectangle_partition.cpp -o /tmp/orthogonal-partition && /tmp/orthogonal-partition
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/geometry/OrthogonalRectanglePartition.md | sed '1d;$d' > /tmp/orthogonal-partition-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/orthogonal-partition-example.cpp -o /tmp/orthogonal-partition-example && /tmp/orthogonal-partition-example
