@@ -6,6 +6,9 @@ data:
     path: benchmarks/orthogonal_segment_nearest.cpp
     title: benchmarks/orthogonal_segment_nearest.cpp
   - icon: ':warning:'
+    path: benchmarks/subarray_linear_support.cpp
+    title: benchmarks/subarray_linear_support.cpp
+  - icon: ':warning:'
     path: benchmarks/triangulated_polygon_path.cpp
     title: benchmarks/triangulated_polygon_path.cpp
   - icon: ':warning:'
@@ -210,6 +213,10 @@ data:
     title: "\u91CD\u307F\u4ED8\u304D\u8EF8\u5E73\u884C\u7DDA\u5206\u3078\u306E\u6700\
       \u8FD1\u8DDD\u96E2"
   - icon: ':warning:'
+    path: fast/geometry/SubarrayLinearSupport.hpp
+    title: "\u70B9\u5217\u306E\u533A\u9593\u3067\u5185\u7A4D\u306E\u6700\u5927\u30FB\
+      \u6700\u5C0F\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: fast/geometry/TriangulatedPolygonPath.hpp
     title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
       \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
@@ -337,6 +344,9 @@ data:
     path: tests/orthogonal_segment_nearest.cpp
     title: tests/orthogonal_segment_nearest.cpp
   - icon: ':warning:'
+    path: tests/subarray_linear_support.cpp
+    title: tests/subarray_linear_support.cpp
+  - icon: ':warning:'
     path: tests/triangulated_polygon_path.cpp
     title: tests/triangulated_polygon_path.cpp
   _extendedVerifiedWith:
@@ -401,8 +411,10 @@ data:
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
   - fast/geometry/OrthogonalSegmentNearest.hpp
+  - fast/geometry/SubarrayLinearSupport.hpp
   - fast/geometry/TriangulatedPolygonPath.hpp
   - benchmarks/triangulated_polygon_path.cpp
+  - benchmarks/subarray_linear_support.cpp
   - benchmarks/orthogonal_segment_nearest.cpp
   - daily/geometry/OrthogonalPolygonNesting.hpp
   - daily/geometry/MaximumCollinearPoints.hpp
@@ -494,6 +506,7 @@ data:
   - tests/daily_minimum_positive_triangle.cpp
   - tests/daily_maximum_weight_half_plane.cpp
   - tests/daily_grid_and_lattice.cpp
+  - tests/subarray_linear_support.cpp
   - tests/orthogonal_segment_nearest.cpp
   - tests/daily_geometry_checks.cpp
   - tests/daily_point_line_cover.cpp

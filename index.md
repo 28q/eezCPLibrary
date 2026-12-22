@@ -45,6 +45,9 @@ data:
       path: benchmarks/edge_trussness.cpp
       title: benchmarks/edge_trussness.cpp
     - icon: ':warning:'
+      path: benchmarks/forest_isotonic_regression.cpp
+      title: benchmarks/forest_isotonic_regression.cpp
+    - icon: ':warning:'
       path: benchmarks/fps_analytic998.cpp
       title: benchmarks/fps_analytic998.cpp
     - icon: ':warning:'
@@ -63,8 +66,14 @@ data:
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
     - icon: ':warning:'
+      path: benchmarks/offline_distinct_subarray_folds.cpp
+      title: benchmarks/offline_distinct_subarray_folds.cpp
+    - icon: ':warning:'
       path: benchmarks/offline_distinct_substring_ranges.cpp
       title: benchmarks/offline_distinct_substring_ranges.cpp
+    - icon: ':warning:'
+      path: benchmarks/offline_dynamic_spanning_forest.cpp
+      title: benchmarks/offline_dynamic_spanning_forest.cpp
     - icon: ':warning:'
       path: benchmarks/offline_rectangle_order_statistics.cpp
       title: benchmarks/offline_rectangle_order_statistics.cpp
@@ -113,6 +122,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/subarray_integer_gap_histogram.cpp
       title: benchmarks/subarray_integer_gap_histogram.cpp
+    - icon: ':warning:'
+      path: benchmarks/subarray_linear_support.cpp
+      title: benchmarks/subarray_linear_support.cpp
     - icon: ':warning:'
       path: benchmarks/tight_height_alphabetic_tree.cpp
       title: benchmarks/tight_height_alphabetic_tree.cpp
@@ -3468,6 +3480,10 @@ data:
       path: fast/data-structure/LazyRectangle.hpp
       title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineDistinctSubarrayFolds.hpp
+      title: "\u533A\u9593\u5185\u306E\u90E8\u5206\u914D\u5217 fold \u306E\u7A2E\u985E\
+        \u6570\u3068 k \u756A\u76EE"
+    - icon: ':warning:'
       path: fast/data-structure/OfflineIntervalScheduling.hpp
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u89E3\u304F (OfflineIntervalScheduling)"
@@ -3717,6 +3733,10 @@ data:
         \u5305\u306E\u66F4\u65B0\u3068\u554F\u3044\u5408\u308F\u305B\u3092 O(log N)\
         \ \u3067\u884C\u3046 (ScheduledDynamicHull)"
     - icon: ':warning:'
+      path: fast/geometry/SubarrayLinearSupport.hpp
+      title: "\u70B9\u5217\u306E\u533A\u9593\u3067\u5185\u7A4D\u306E\u6700\u5927\u30FB\
+        \u6700\u5C0F\u3092\u6C42\u3081\u308B"
+    - icon: ':warning:'
       path: fast/geometry/TriangulatedPolygonPath.hpp
       title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
         \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
@@ -3803,6 +3823,11 @@ data:
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
         \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
     - icon: ':warning:'
+      path: fast/graph/OfflineDynamicSpanningForest.hpp
+      title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\
+        \u3092\u307E\u3068\u3081\u3066\u51E6\u7406\u3059\u308B\u6700\u5C0F\u5168\u57DF\
+        \u68EE"
+    - icon: ':warning:'
       path: fast/graph/PathCoverReachability.hpp
       title: "\u5C11\u6570\u306E\u30D1\u30B9\u306B\u5206\u304B\u308C\u305F DAG \u306E\
         \u5230\u9054\u5224\u5B9A\u30FB\u63A8\u79FB\u7C21\u7D04"
@@ -3879,6 +3904,10 @@ data:
       path: fast/optimization/DifferenceProgram.hpp
       title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
         \u5206\u5236\u7D04\u6700\u9069\u5316"
+    - icon: ':warning:'
+      path: fast/optimization/ForestIsotonicRegression.hpp
+      title: "\u6839\u4ED8\u304D\u68EE\u306E\u91CD\u307F\u4ED8\u304D L1 \u5358\u8ABF\
+        \u56DE\u5E30"
     - icon: ':warning:'
       path: fast/optimization/LatticeIndex2.hpp
       title: "2 \u5909\u6570\u6574\u6570\u8A08\u753B\u306E\u9806\u4F4D\u3068\u7D2F\
@@ -5373,6 +5402,9 @@ data:
       path: tests/fast_edge_range_connectivity.cpp
       title: tests/fast_edge_range_connectivity.cpp
     - icon: ':warning:'
+      path: tests/fast_offline_distinct_subarray_folds.cpp
+      title: tests/fast_offline_distinct_subarray_folds.cpp
+    - icon: ':warning:'
       path: tests/fast_ranked_interval_schedule_index.cpp
       title: tests/fast_ranked_interval_schedule_index.cpp
     - icon: ':warning:'
@@ -5384,6 +5416,9 @@ data:
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
+    - icon: ':warning:'
+      path: tests/forest_isotonic_regression.cpp
+      title: tests/forest_isotonic_regression.cpp
     - icon: ':warning:'
       path: tests/forest_partition.cpp
       title: tests/forest_partition.cpp
@@ -5525,6 +5560,9 @@ data:
     - icon: ':warning:'
       path: tests/offline_distinct_substring_ranges.cpp
       title: tests/offline_distinct_substring_ranges.cpp
+    - icon: ':warning:'
+      path: tests/offline_dynamic_spanning_forest.cpp
+      title: tests/offline_dynamic_spanning_forest.cpp
     - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
@@ -5753,6 +5791,9 @@ data:
     - icon: ':warning:'
       path: tests/subarray_integer_gap_histogram.cpp
       title: tests/subarray_integer_gap_histogram.cpp
+    - icon: ':warning:'
+      path: tests/subarray_linear_support.cpp
+      title: tests/subarray_linear_support.cpp
     - icon: ':warning:'
       path: tests/subset_convolution.cpp
       title: tests/subset_convolution.cpp

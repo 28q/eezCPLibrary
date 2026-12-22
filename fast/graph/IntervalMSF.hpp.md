@@ -3,8 +3,19 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/offline_dynamic_spanning_forest.cpp
+    title: benchmarks/offline_dynamic_spanning_forest.cpp
+  - icon: ':warning:'
+    path: fast/graph/OfflineDynamicSpanningForest.hpp
+    title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4\
+      \u3092\u307E\u3068\u3081\u3066\u51E6\u7406\u3059\u308B\u6700\u5C0F\u5168\u57DF\
+      \u68EE"
+  - icon: ':warning:'
     path: tests/interval_msf.cpp
     title: tests/interval_msf.cpp
+  - icon: ':warning:'
+    path: tests/offline_dynamic_spanning_forest.cpp
+    title: tests/offline_dynamic_spanning_forest.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
@@ -145,6 +156,9 @@ data:
   isVerificationFile: false
   path: fast/graph/IntervalMSF.hpp
   requiredBy:
+  - fast/graph/OfflineDynamicSpanningForest.hpp
+  - benchmarks/offline_dynamic_spanning_forest.cpp
+  - tests/offline_dynamic_spanning_forest.cpp
   - tests/interval_msf.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

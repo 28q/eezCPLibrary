@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/offline_distinct_subarray_folds.cpp
+    title: benchmarks/offline_distinct_subarray_folds.cpp
+  - icon: ':warning:'
     path: benchmarks/offline_subarray_fold_counts.cpp
     title: benchmarks/offline_subarray_fold_counts.cpp
   - icon: ':warning:'
@@ -79,6 +82,7 @@ data:
   requiredBy:
   - fast/data-structure/OfflineSubarrayFoldCounts.hpp
   - benchmarks/offline_subarray_fold_counts.cpp
+  - benchmarks/offline_distinct_subarray_folds.cpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
   - tests/offline_subarray_fold_counts.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
