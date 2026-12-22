@@ -846,6 +846,88 @@ inline Status outlier_dense(const std::vector<Term>& a,const std::vector<Term>& 
     return Status::exact;
 }
 
+// Identical weighted short blocks can be factored into a shared local
+// polynomial and a polynomial of their origins. Combine repeated sums of
+// origins before expanding the shared local product.
+struct FactoredTiles {
+    std::vector<Term> origins, shape;
+    U mass=0,peak=0;
+};
+inline FactoredTiles factor_tiles(const std::vector<Term>& xs,S width) {
+    const auto tiles=make_tiles(xs,width,1);
+    if(tiles.size()<4 || tiles.size()>4096)return {};
+    const auto& first=tiles.front();
+    if(first.last-first.first<8)return {};
+    FactoredTiles result;
+    result.shape.reserve(first.last-first.first);
+    result.origins.reserve(tiles.size());
+    result.mass=first.mass;result.peak=first.peak;
+    for(S i=first.first;i<first.last;++i)
+        result.shape.push_back({xs[i].exponent-first.origin,xs[i].coefficient/first.factor});
+    for(const auto& t:tiles) {
+        if(t.last-t.first!=result.shape.size()||t.span!=first.span)return {};
+        for(S i=0;i<result.shape.size();++i) {
+            const auto x=xs[t.first+i];
+            if(x.exponent-t.origin!=result.shape[i].exponent ||
+               x.coefficient/t.factor!=result.shape[i].coefficient)return {};
+        }
+        result.origins.push_back({t.origin,t.factor});
+    }
+    return result;
+}
+inline bool factored_origin_product(const std::vector<Term>& a,const std::vector<Term>& b,
+                                    const Options& opts,S dense_limit,Result& result) {
+    const S cap=std::min(dense_limit,opts.max_transform);
+    if(std::min(a.size(),b.size())<2048 || cap<64 || !opts.max_pair_products)return false;
+    const S width=std::min(S(1024),std::bit_floor(cap)/2);
+    const auto x=factor_tiles(a,width);
+    if(x.origins.empty())return false;
+    const auto y=factor_tiles(b,width);
+    if(y.origins.empty())return false;
+    const W origin_pairs=W(x.origins.size())*y.origins.size();
+    if(origin_pairs>std::min(opts.max_pair_products,S(500'000)))return false;
+    if(origin_pairs>16384) {
+        const auto xp=ladder_periods(x.origins),yp=ladder_periods(y.origins);
+        bool repeat=false;
+        for(U d:xp)if(d&&std::find(yp.begin(),yp.end(),d)!=yp.end())repeat=true;
+        if(!repeat)return false;
+    }
+    std::vector<Term> high,low;
+    const auto commit=[&](Status status) {
+        result.method=Method::dense;
+        result.status=status;
+        return true;
+    };
+    const auto hs=direct(x.origins,y.origins,opts,high);
+    if(hs==Status::output_limit)return commit(hs);
+    if(hs!=Status::exact)return false;
+    const Plan p{0,1,1,static_cast<S>(x.shape.back().exponent+1),static_cast<S>(y.shape.back().exponent+1)};
+    if(dense(x.shape,y.shape,p,std::min(W(x.mass)*y.peak,W(y.mass)*x.peak),opts.max_output,low)==Status::output_limit)
+        return commit(Status::output_limit);
+    const W raw=W(high.size())*low.size();
+    const U wide=low.back().exponent;
+    bool separated=true;
+    for(S i=1;i<high.size();++i)
+        if(high[i].exponent-high[i-1].exponent<=wide){separated=false;break;}
+    if(separated&&raw>opts.max_output)return commit(Status::output_limit);
+    if(raw>std::min(W(1'250'000),W(opts.max_output)*3))return false;
+    std::vector<Term> out;
+    out.reserve(static_cast<S>(raw));
+    for(auto h:high)for(auto l:low)out.push_back({h.exponent+l.exponent,h.coefficient*l.coefficient});
+    if(!separated){
+        std::sort(out.begin(),out.end(),by_exponent);
+        S k=0;
+        for(auto t:out) {
+            if(k&&out[k-1].exponent==t.exponent)out[k-1].coefficient+=t.coefficient;
+            else out[k++]=t;
+        }
+        out.resize(k);
+        if(k>opts.max_output)return commit(Status::output_limit);
+    }
+    result.terms=std::move(out);
+    return commit(Status::exact);
+}
+
 inline U next_seed(U& state) {
     U x = (state += 0x9e3779b97f4a7c15ULL);
     x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
@@ -1734,7 +1816,8 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);
         else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);
         else res.status=Status::work_limit;
-    } else res.status=folded(x,y,sa,sb,cfg,res);
+    } else if (cfg.method!=Method::automatic || !factored_origin_product(x,y,cfg,dense_limit,res))
+        res.status=folded(x,y,sa,sb,cfg,res);
     if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);
     else for(auto& t:res.terms) {
         t.exponent=t.exponent*stride+s0+s1;
