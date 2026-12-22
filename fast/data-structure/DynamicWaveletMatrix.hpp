@@ -1358,6 +1358,65 @@ std::vector<EqualityWord> equal_mask_reverse(int first,int last,Project&& projec
     return current;
 }
 
+struct PackedThresholdStep{int left,right,less;};
+inline std::vector<EqualityWord> constant_position_mask(int len,bool value){
+    std::vector<EqualityWord> result((std::size_t(len)+63)/64,value?~EqualityWord(0):0);
+    if(value&&(len&63))result.back()&=equality_mask(len&63);
+    return result;
+}
+template<int Levels,class Project,class Visit,class Popcount>
+std::vector<EqualityWord> less_mask_reverse(int first,int last,Project&& project,Visit&& visit,
+                                            Popcount&& pc){
+    const auto words=[](int len){return (std::size_t(len)+63)/64;};
+    std::array<int,Levels+1> left{},right{};
+    std::array<int,Levels> lower{};
+    left[0]=first;right[0]=last;
+    int depth=0,total=0;
+    for(;depth<Levels&&left[depth]<right[depth];++depth){
+        const auto step=project(depth,left[depth],right[depth]);
+        left[depth+1]=step.left;right[depth+1]=step.right;
+        lower[depth]=step.less;total+=step.less;
+    }
+    const int size=last-first;
+    if(total==0||total==size)return constant_position_mask(size,total!=0);
+    int len=right[depth]-left[depth],ones=0;
+    std::vector<EqualityWord> current,previous;
+    // Exact equality at the terminal depth is not a strict predecessor.
+    // An empty equal cohort still needs its prior layers lifted.
+    while(depth-->0){
+        const int width=right[depth]-left[depth];
+        if(width==len)continue; // Every digit matches this step of the bound.
+        const int next_ones=ones+lower[depth];
+        if(next_ones==0||next_ones==width){
+            current.clear();len=width;ones=next_ones;
+            continue; // Keep a uniform child mask implicit until it mixes.
+        }
+        previous.assign(words(width),0);
+        int source=0,dest=0;
+        const bool read=0<ones&&ones<len;
+        visit(depth,left[depth],right[depth],[&](EqualityWord eq,EqualityWord small,int chunk){
+            const EqualityWord active=equality_mask(chunk);
+            eq&=active;
+            EqualityWord spread=small&active;
+            if(read&&eq){
+                const int count=eq==active?chunk:pc(eq);
+                const EqualityWord pick=equality_read(current,source,count);
+                source+=count;
+                if(pick)spread|=eq==active?pick:
+                    (pick==equality_mask(count)?eq:equality_deposit(pick,eq));
+            }else if(ones)spread|=eq;
+            const int shift=dest&63;
+            previous[dest>>6]|=spread<<shift;
+            if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);
+            dest+=chunk;
+        });
+        assert((!read||source==len)&&dest==width);
+        len=width;ones=next_ones;current.swap(previous);
+    }
+    assert(ones==total&&len==size);
+    return current;
+}
+
 // Undo a stable partition in original-position order. Each bucket is a
 // consecutive segment of the next layer; consume that segment front-to-back.
 template<class T>class WaveletInverse {
@@ -1458,6 +1517,28 @@ template<class T,int LOG> class QuadIndex {
             },
             [&](int level,int l,int r,int p){
                 return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);
+            },[](U x){return pc(x);});
+    }
+    std::vector<U> less_positions_packed(int first,int last,U bound)const{
+        const auto digit=[&](int level){return int((bound>>(2*(LEVELS-1-level)))&3);};
+        return detail::less_mask_reverse<LEVELS>(first,last,
+            [&](int level,int l,int r){
+                const int c=digit(level),base=start[level][c];
+                const auto [a,al]=rank_less(level,c,l);
+                const auto [b,bl]=rank_less(level,c,r);
+                return detail::PackedThresholdStep{base+a,base+b,bl-al};
+            },
+            [&](int level,int l,int r,const auto& emit){
+                assert(uniform[level]<0);
+                const int c=digit(level);
+                for(int i=l;i<r;){
+                    const int shift=i&63,len=std::min(64-shift,r-i);
+                    const auto& block=data[level][i>>6];
+                    const U smaller=c==0?0:c==1?~(block.low|block.high):
+                        c==2?~block.high:~(block.low&block.high);
+                    emit(matches(block,c)>>shift,smaller>>shift,len);
+                    i+=len;
+                }
             },[](U x){return pc(x);});
     }
     // Only the original prepared partition order may be used for inverse
@@ -2747,6 +2828,38 @@ public:
             },[](u64 x){return DynamicBitVector::pc(x);});
     }
     std::vector<std::uint64_t> equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}
+    // Bit j denotes whether the value at l+j is strictly below bound.
+    // No live slot or prepared index changes; high tail bits are zero.
+    std::vector<std::uint64_t> less_positions_packed(int l,int r,T bound)const{
+        range_check(l,r);
+        const int len=r-l;
+        if(!len||bound<=T(0))return detail::constant_position_mask(len,false);
+        if(!valid_value(bound))return detail::constant_position_mask(len,true);
+        if(len<=4){
+            u64 word=0;
+            if(quad_valid){
+                std::array<int,4> ids{};
+                std::array<T,4> values{};
+                for(int j=0;j<len;++j)ids[j]=l+j;
+                quad->access_many(ids.data(),std::size_t(len),values.data());
+                for(int j=0;j<len;++j)word|=u64(values[j]<bound)<<j;
+            }else for(int j=0;j<len;++j)word|=u64(access(l+j)<bound)<<j;
+            return {word};
+        }
+        const u64 value=as_u64(bound);
+        if(quad_valid)return quad->less_positions_packed(l,r,value);
+        return detail::less_mask_reverse<LOG>(l,r,
+            [&](int level,int a,int b){
+                const auto [u,v]=bv[level].rank1_pair(a,b);
+                if(bit(value,level))return detail::PackedThresholdStep{mid[level]+u,mid[level]+v,(b-v)-(a-u)};
+                return detail::PackedThresholdStep{a-u,b-v,0};
+            },
+            [&](int level,int a,int b,const auto& emit){
+                const bool one=bit(value,level);
+                bv[level].visit_packed_slice(a,b,[&](u64 x,int width){emit(one?x:~x,one?~x:0,width);});
+            },[](u64 x){return DynamicBitVector::pc(x);});
+    }
+    std::vector<std::uint64_t> less_positions_packed(T bound)const{return less_positions_packed(0,n,bound);}
     int count(int l,int r,T x)const{return rank(x,l,r);}
 
     Quantile kth_smallest_with_count(int l,int r,int k)const{
