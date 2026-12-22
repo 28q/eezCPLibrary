@@ -19,7 +19,7 @@ documentation_of: ../../fast/graph/EdgeRangeConnectivity.hpp
 
 - `EdgeRangeConnectivityIndex(n, edges)`：`EdgeRangeEdge{u,v}` の列を前処理する。
   `query(l,r)` は `{components,forest_edges,cycle_rank}` を返す。
-  閉路階数は $r-l-\text{forest\_edges}$。多重辺と自己ループも数え、`acyclic()` は階数が 0 かを返す。
+  閉路階数は $$r-l-\text{forest\_edges}$$。多重辺と自己ループも数え、`acyclic()` は階数が 0 かを返す。
 - `last_redundant_left(i)`：辺 $i$ の両端が $[l,i)$ だけで連結である最大の $l$。
   存在しなければ `nullopt`。自己ループなら $i$。
   これは端点間の連結性の閾値で、入力上の重みではない。

@@ -14,13 +14,13 @@ documentation_of: ../../daily/optimization/CoinSystemCanonicality.hpp
 入力は `span<const uint64_t>`。空ではなく、厳密降順、末尾は1、最大額面は $2^{63}$ 以下。条件に反すると `std::invalid_argument`。
 各硬貨を無制限に使える。並べ替えや重複除去は行わない。
 `nullopt` ならすべての金額で貪欲法が最適。それ以外では `amount` と、入力順に各額面を使う枚数 `greedy`, `better` を返す。
-より少ない硬貨の構成を返すが、その金額や構成が最小という保証はしない。\(m\) は額面の種類数。
+より少ない硬貨の構成を返すが、その金額や構成が最小という保証はしない。$$m$$ は額面の種類数。
 
 参考: [Pearson, A Polynomial-time Algorithm for the Change-Making Problem](https://ecommons.cornell.edu/entities/publication/4546a9d5-f224-4503-82bf-5b6a088d65ac)。
 
 ## 計算量
 
-時間 \(O(m^3)\)、領域 \(O(m)\)
+時間 $$O(m^3)$$、領域 $$O(m)$$
 
 ## 使用例
 

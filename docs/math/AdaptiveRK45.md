@@ -18,7 +18,7 @@ documentation_of: ../../daily/math/AdaptiveRK45.hpp
 - RK45Solution の time と state は最後に受理した時刻と状態。evaluations、accepted、rejected も返す。
 - `status` は `RK45Status::reached_end`（終了時刻に到達）、`attempt_limit`（試行上限）、`step_underflow`（時刻が進まない、または時刻差が非有限）、`nonfinite`（段階状態・微分・誤差推定が非有限）。途中で異常停止した試行は `accepted`, `rejected` のどちらにも加えず、呼んだ関数評価は `evaluations` に含む。非有限な初期値・不正な設定は `std::invalid_argument`。
 
-各成分の局所誤差推定を $\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|y_\mathrm{old}|,|y_\mathrm{new}|)$
+各成分の局所誤差推定を $$\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|y_\mathrm{old}|,|y_\mathrm{new}|)$$
 で割り、その最大値で刻みを受理する。大域誤差は保証しない。
 滑らかな非剛性の方程式向け。イベント検出や不連続での自動分割はしない。
 

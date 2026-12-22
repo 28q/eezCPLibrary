@@ -16,7 +16,7 @@ documentation_of: ../../daily/math/AbsorbingMarkovChain.hpp
 `probability` は到達確率、`almost_sure` は確率 1 で止まるかの構造的判定。到達不能なら `probability=0`、`almost_sure=false`、`conditional_steps=nullopt`。
 `almost_sure` は正の重みの辺の構造から判定する。丸めで `probability` が1になっても `almost_sure` が偽の場合がある。
 条件付き平均時間は成功した経路だけの平均。到達確率が 1 のときに通常の平均到達時間と一致する。
-\(A\) は停止集合へ到達可能な非停止状態の数。確率と時間は `long double` の近似で、極端なスケールでは `std::overflow_error`、ピボットや結果の信頼性検査に失敗すると `std::domain_error` になり得る。
+$$A$$ は停止集合へ到達可能な非停止状態の数。確率と時間は `long double` の近似で、極端なスケールでは `std::overflow_error`、ピボットや結果の信頼性検査に失敗すると `std::domain_error` になり得る。
 
 ## 計算量
 

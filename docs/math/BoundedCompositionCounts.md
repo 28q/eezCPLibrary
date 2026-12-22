@@ -5,16 +5,16 @@ documentation_of: ../../daily/math/BoundedCompositionCounts.hpp
 
 ## 問題
 
-各変数の整数区間 \([l_i,r_i]\) と上限 \(S\) が与えられる。各 \(s=0,\ldots,S\) について \(\sum_i x_i=s\) となる変数列を数える。
+各変数の整数区間 $$[l_i,r_i]$$ と上限 $$S$$ が与えられる。各 $$s=0,\ldots,S$$ について $$\sum_i x_i=s$$ となる変数列を数える。
 
 ## API
 
 `bounded_composition_counts<T>(ranges,max_sum)`
 
 区間は `span<const pair<size_t,size_t>>` で渡す非負整数の閉区間。$l_i>r_i$ なら `std::invalid_argument`。
-`max_sum == SIZE_MAX` なら `std::length_error`。全下限の和が $S$ を超える場合は、長さ $S+1$ のゼロ配列を返す。戻り値の添字 \(s\) が和 \(s\) の通り数。
+`max_sum == SIZE_MAX` なら `std::length_error`。全下限の和が $S$ を超える場合は、長さ $S+1$ のゼロ配列を返す。戻り値の添字 $$s$$ が和 $$s$$ の通り数。
 係数型には0と1、加算・減算が必要であり、法は素数でなくてよい。中間値や答えが固定幅整数の範囲を越えない型を選ぶ。
-変数がない場合は和 0 のみ 1 通り。\(N\) は変数数。
+変数がない場合は和 0 のみ 1 通り。$$N$$ は変数数。
 
 ## 計算量
 

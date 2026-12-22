@@ -15,7 +15,7 @@ documentation_of: ../../daily/optimization/LargeTargetCoinChange.hpp
 最大公約数で割った後の最大額面を $M$、入力額面数を $C$、割った単位での小額DP上限を $L$ とする。両予算の既定値は100000。
 `Optimal` は最適枚数、`Impossible` は表現不能。剰余類ごとのしきい値未満で DP の範囲外なら `OutsideBudget` を返し、不可能とは区別する。
 `representation` は `summary` に枚数照会と同じ状態を格納する。`Optimal` の場合に限り、
-`denomination_counts` に使った `(元の額面, 枚数)` を額面昇順で返す。金額0は `Optimal` の0枚で、内訳は空。必要な時間は最悪 \(O(C+M+L)\)。$M$ が剰余予算または `UINT32_MAX` を超えると `std::length_error`。
+`denomination_counts` に使った `(元の額面, 枚数)` を額面昇順で返す。金額0は `Optimal` の0枚で、内訳は空。必要な時間は最悪 $$O(C+M+L)$$。$M$ が剰余予算または `UINT32_MAX` を超えると `std::length_error`。
 
 ## 計算量
 

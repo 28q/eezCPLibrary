@@ -1,6 +1,6 @@
 ---
 title: 上ヘッセンベルグ相似変換と特性多項式
-documentation_of: //daily/linear-algebra/Hessenberg.hpp
+documentation_of: ../../daily/linear-algebra/Hessenberg.hpp
 ---
 
 体上の正方行列を上ヘッセンベルグ行列（第1下対角線より下がゼロ）へ相似変換します。

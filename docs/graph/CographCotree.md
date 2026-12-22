@@ -18,7 +18,7 @@ documentation_of: ../../fast/graph/CographCotree.hpp
 - `vertex_count()` は入力頂点数。`root()` と `nodes()`：空グラフの根は −1。葉の番号は元の頂点番号と同じで `left=right=-1`。他のノードは自分より小さい番号の `left,right` を合成する。`join` が真なら結合、偽なら非交和。同種の操作は二分木上で連続してもよく、正規形ではない。
 - `maximum_weight_clique(weights)`、`maximum_weight_independent_set(weights)`：頂点ごとの符号付き 64 bit 重みを渡し、`weight`（最大和）と `vertices`（選んだ入力頂点）を得る。空集合を許す。最適値が `INT64_MAX` を超える場合は `overflow_error`。
 - `coloring()`：`color_count` と、頂点ごとの 0 始まりの色 `color`。空グラフは 0 色。
-- 負の頂点数、自己ループ、重複辺、重み配列の長さ違いは `invalid_argument`。不正な端点は `out_of_range`。内部番号に `int` を使うため $n>\texttt{INT\_MAX}/2$ は `length_error`。
+- 負の頂点数、自己ループ、重複辺、重み配列の長さ違いは `invalid_argument`。不正な端点は `out_of_range`。内部番号に `int` を使うため $$n>\texttt{INT\_MAX}/2$$ は `length_error`。
 
 ~~~cpp
 #include "fast/graph/CographCotree.hpp"

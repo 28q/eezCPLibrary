@@ -24,7 +24,7 @@ documentation_of: ../../fast/dp/DisjointSubarrayCardinalityProfile.hpp
 | `with_fee(fee,cap=INT_MAX)` | $k\le cap$ で $F(k)-fee\cdot k$ を最大化し、`{score,segments}` を返す。同点なら区間数が少ないほう。負の `fee` も可。 |
 | `plan_exact(k)` | 最大和を達成する `k` 個の 0 始まり半開区間 `{l,r}` を左から順に返す。 |
 
-入力は `std::span<const std::int64_t>`。得点は符号付き128ビット整数。$0\le k\le N$ を外れた正確個数は `std::out_of_range`。負の上限は `std::invalid_argument`、大きすぎる上限は $N$ に丸める。復元を無効にして $k>0$ の区間を求めると `std::logic_error`。$N<\lfloor\texttt{INT\_MAX}/2\rfloor$ が必要。C++20、GCC/Clang の128ビット整数を使う。
+入力は `std::span<const std::int64_t>`。得点は符号付き128ビット整数。$0\le k\le N$ を外れた正確個数は `std::out_of_range`。負の上限は `std::invalid_argument`、大きすぎる上限は $N$ に丸める。復元を無効にして $k>0$ の区間を求めると `std::logic_error`。$$N<\lfloor\texttt{INT\_MAX}/2\rfloor$$ が必要。C++20、GCC/Clang の128ビット整数を使う。
 
 ## 計算量
 

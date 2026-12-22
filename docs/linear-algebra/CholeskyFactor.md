@@ -5,7 +5,7 @@ documentation_of: ../../daily/linear-algebra/CholeskyFactor.hpp
 
 ## 問題
 
-実対称正定値行列 \(A\) が与えられる。\(A=LL^\top\) の分解を作り、連立方程式や \(A\pm vv^\top\) の更新を処理する。
+実対称正定値行列 $$A$$ が与えられる。$$A=LL^\top$$ の分解を作り、連立方程式や $$A\pm vv^\top$$ の更新を処理する。
 
 ## API
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/linear-algebra/CholeskyFactor.hpp
 
 ## 計算量
 
-構築 \(O(n^3)\)、照会・更新 \(O(n^2)\)、領域 \(O(n^2)\)。
+構築 $$O(n^3)$$、照会・更新 $$O(n^2)$$、領域 $$O(n^2)$$。
 
 ## 使用例
 
