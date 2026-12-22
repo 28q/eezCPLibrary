@@ -332,6 +332,155 @@ inline Status dense(const std::vector<Term>& a, const std::vector<Term>& b,
     return Status::exact;
 }
 
+// A dense local span does not require the offsets of different clusters to
+// share any radix or cadence. Translate, multiply, and merge each tile pair.
+struct Tile {
+    S first,last,span;
+    U origin,mass,peak;
+};
+struct TiledPlan {
+    std::vector<Tile> a,b;
+    S n=0,slots=0;
+    unsigned moduli=0;
+};
+
+inline std::vector<Tile> make_tiles(const std::vector<Term>& a,S width) {
+    std::vector<Tile> out;
+    for(S i=0;i<a.size();) {
+        const U origin=a[i].exponent;
+        S j=i+1;
+        U mass=a[i].coefficient,peak=mass;
+        while(j<a.size()&&a[j].exponent-origin<width) {
+            mass+=a[j].coefficient;
+            peak=std::max(peak,a[j++].coefficient);
+        }
+        out.push_back({i,j,static_cast<S>(a[j-1].exponent-origin+1),origin,mass,peak});
+        i=j;
+    }
+    return out;
+}
+
+inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& b,
+                            const Options& opts,S dense_limit) {
+    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;
+    const W pairs=W(a.size())*b.size();
+    const S cap=std::min({S(2048),dense_limit,opts.max_transform});
+    const S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));
+    TiledPlan best;
+    const W lower=W(a.size())+b.size()-1;
+    if(cap<32 || pairs<=opts.max_pair_products || slots_cap<64 || lower>slots_cap) return best;
+    // The maximal width minimizes the number of tiles (greedy interval
+    // coverage). Reject uniformly sparse data without building trial vectors.
+    const auto fewest=[&](const std::vector<Term>& x) {
+        S count=0;
+        for(S i=0;i<x.size();) {
+            ++count;
+            const U origin=x[i++].exponent;
+            while(i<x.size() && x[i].exponent-origin<cap) ++i;
+        }
+        return count;
+    };
+    const W least_pairs=W(fewest(a))*fewest(b);
+    if(least_pairs>slots_cap || pairs/least_pairs<32) return best;
+    const S nl=static_cast<S>(lower);
+    W best_cost=std::min(W(25'000'000),W(128)*nl*std::bit_width(nl))+1;
+    const auto stats=[](const std::vector<Tile>& ts) {
+        std::array<U,3> r{};
+        for(const auto& t:ts) {
+            r[0]=std::max(r[0],U(t.span));r[1]=std::max(r[1],t.mass);r[2]=std::max(r[2],t.peak);
+        }
+        return r;
+    };
+    for(S width=16;width<=cap;width*=2) {
+        auto x=make_tiles(a,width), y=make_tiles(b,width);
+        const W m=W(x.size())*y.size();
+        if(m>slots_cap || pairs/m<32) continue;
+        const auto t=stats(x),u=stats(y);
+        const S span=static_cast<S>(t[0]+u[0]-1),n=std::bit_ceil(span);
+        if(n<8 || n>cap || m>slots_cap/span) continue;
+        const W bound=std::min(W(t[1])*u[2],W(t[2])*u[1]);
+        const unsigned fields=bound<p0 ? 1 : bound<W(p0)*p1 ? 2 : 3;
+        const W cost=(m+W(x.size())+y.size())*n*(std::bit_width(n)-1)*fields;
+        if(cost>=best_cost) continue;
+        best_cost=cost; best={std::move(x),std::move(y),n,static_cast<S>(m*span),fields};
+    }
+    return best;
+}
+
+template<U P,U G> struct TileField {
+    std::vector<F> roots;
+    std::vector<std::vector<F>> sa,sb;
+    void build(const std::vector<Term>& a,const std::vector<Term>& b,const TiledPlan& p) {
+        roots=convolution64_detail::roots<P,G>(p.n);
+        const auto take=[&](const std::vector<Term>& x,const std::vector<Tile>& ts) {
+            std::vector<std::vector<F>> out;
+            out.reserve(ts.size());
+            for(const auto& t:ts) {
+                auto& v=out.emplace_back(p.n);
+                for(S i=t.first;i<t.last;++i) v[x[i].exponent-t.origin]=static_cast<F>(x[i].coefficient%P);
+                convolution64_detail::forward<P>(v,roots);
+            }
+            return out;
+        };
+        sa=take(a,p.a);
+        sb=take(b,p.b);
+    }
+    void product(S i,S j,std::vector<F>& out)const {
+        const auto& x=sa[i];const auto& y=sb[j];
+        for(S k=0;k<out.size();++k)out[k]=static_cast<F>(U(x[k])*y[k]%P);
+        convolution64_detail::inverse<P>(out,roots);
+    }
+};
+
+inline Status tiled(const std::vector<Term>& a,const std::vector<Term>& b,
+                    const TiledPlan& p,S limit,std::vector<Term>& ans) {
+    using namespace convolution64_detail;
+    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);
+    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;
+    a0.build(a,b,p);
+    if(p.moduli>=2)a1.build(a,b,p);
+    if(p.moduli>=3)a2.build(a,b,p);
+    std::vector<F> r0(p.n), r1(p.n), r2(p.n);
+    struct Pair {U origin; S i,j;};
+    std::vector<Pair> ps;
+    ps.reserve(p.a.size()*p.b.size());
+    for(S i=0;i<p.a.size();++i)for(S j=0;j<p.b.size();++j)
+        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});
+    std::sort(ps.begin(),ps.end(),[](const Pair& x,const Pair& y){return x.origin<y.origin;});
+    const auto span=[&](const Pair& x){return p.a[x.i].span+p.b[x.j].span-1;};
+    bool disjoint=true;
+    for(S i=1;i<ps.size();++i)
+        if(ps[i].origin-ps[i-1].origin<span(ps[i-1])){disjoint=false;break;}
+    ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);
+    for(const auto [origin,i,j]:ps) {
+        a0.product(i,j,r0);
+        if(p.moduli>=2)a1.product(i,j,r1);
+        if(p.moduli>=3)a2.product(i,j,r2);
+        const S end=p.a[i].span+p.b[j].span-1;
+        for(S k=0;k<end;++k) {
+            U val=r0[k];
+            if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);
+            if(p.moduli>=3) {
+                const U d=(r2[k]+p2-val%p2)*inv01%p2;
+                val=static_cast<U>(W(val)+W(p01)*d);
+            }
+            if(val) {
+                if(disjoint && ans.size()==limit)return Status::output_limit;
+                ans.push_back({origin+k,val});
+            }
+        }
+    }
+    if(disjoint)return Status::exact;
+    std::sort(ans.begin(),ans.end(),by_exponent);
+    S n=0;
+    for(const auto t:ans) {
+        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;
+        else ans[n++]=t;
+    }
+    ans.resize(n);
+    return n<=limit ? Status::exact : Status::output_limit;
+}
+
 inline U next_seed(U& state) {
     U x = (state += 0x9e3779b97f4a7c15ULL);
     x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
@@ -690,7 +839,7 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
     };
     const U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);
     const W pairs=W(x.size())*y.size();
-    Plan p;MixedPlan mixed;
+    Plan p;MixedPlan mixed;TiledPlan tiles;
     const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);
     if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096 || pairs>cfg.max_pair_products)))
         p=dense_plan(x,y,dense_limit);
@@ -698,11 +847,14 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
     if (!p.a && (cfg.method==Method::dense || (cfg.method==Method::automatic
                                               && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))
         mixed=mixed_dense_plan(x,y,dense_limit);
+    if(!p.a && !mixed.a && cfg.method==Method::automatic && pairs>cfg.max_pair_products
+       && std::min(x.size(),y.size())>1)
+        tiles=tiled_plan(x,y,cfg,dense_limit);
     auto method=cfg.method;
     if(method==Method::automatic) {
         if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))
             method=Method::direct;
-        else if(p.a||mixed.a) method=Method::dense;
+        else if(p.a||mixed.a||tiles.n) method=Method::dense;
         else method=Method::folded;
     }
     res.method=method;
@@ -715,6 +867,7 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         const W bound=std::min(W(ma)*sb,W(mb)*sa);
         if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);
         else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);
+        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);
         else res.status=Status::work_limit;
     } else res.status=folded(x,y,sa,sb,cfg,res);
     if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);

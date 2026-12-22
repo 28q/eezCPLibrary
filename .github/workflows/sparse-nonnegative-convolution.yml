@@ -7,8 +7,10 @@ on:
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
+      - 'tests/sparse_nonnegative_local_tiles.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
+      - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
   pull_request:
@@ -17,8 +19,10 @@ on:
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
+      - 'tests/sparse_nonnegative_local_tiles.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
+      - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
 
@@ -41,6 +45,8 @@ jobs:
           /tmp/sparse-nonnegative-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_mixed_radix.cpp -o /tmp/sparse-nonnegative-mixed-test
           /tmp/sparse-nonnegative-mixed-test
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-test
+          /tmp/sparse-nonnegative-tile-test
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
@@ -48,11 +54,14 @@ jobs:
             /tmp/sparse-nonnegative-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_mixed_radix.cpp -o /tmp/sparse-nonnegative-mixed-avx2
             /tmp/sparse-nonnegative-mixed-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-avx2
+            /tmp/sparse-nonnegative-tile-avx2
           fi
       - name: Build the benchmark driver
         run: |
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-bench
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_mixed_radix.cpp -o /tmp/sparse-nonnegative-mixed-bench
+          "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-bench
       - name: Compile and run the documented example
         run: |
           sed -n '/^~~~cpp$/,/^~~~$/{ /^~~~/d; p; }' docs/convolution/SparseNonnegativeConvolution.md > /tmp/sparse-nonnegative-doc.cpp
