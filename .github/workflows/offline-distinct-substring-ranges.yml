@@ -1,0 +1,30 @@
+name: Offline distinct substring ranges
+on:
+  pull_request:
+    paths:
+      - "fast/string/OfflineDistinctSubstringRanges.hpp"
+      - "daily/string/SuffixIndex.hpp"
+      - "daily/data-structure/OfflineDistinctCount.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "tests/offline_distinct_substring_ranges.cpp"
+      - "docs/string/OfflineDistinctSubstringRanges.md"
+      - ".github/workflows/offline-distinct-substring-ranges.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exhaustive and trie oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/offline_distinct_substring_ranges.cpp -o /tmp/substring-ranges && /tmp/substring-ranges
+          "$CXX" -std=gnu++20 -Wall -Wextra -Werror -fsyntax-only tests/offline_distinct_substring_ranges.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/OfflineDistinctSubstringRanges.md | sed '1d;$d' > /tmp/substring-ranges-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/substring-ranges-example.cpp -o /tmp/distinct-ranges-example && /tmp/distinct-ranges-example
