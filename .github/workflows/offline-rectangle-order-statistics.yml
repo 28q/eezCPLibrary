@@ -1,0 +1,26 @@
+name: Offline rectangle order statistics
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/OfflineRectangleOrderStatistics.hpp"
+      - "tests/offline_rectangle_order_statistics.cpp"
+      - "docs/data-structure/OfflineRectangleOrderStatistics.md"
+      - ".github/workflows/offline-rectangle-order-statistics.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare sorted rectangle oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/offline_rectangle_order_statistics.cpp -o /tmp/rectangle-order && /tmp/rectangle-order
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/OfflineRectangleOrderStatistics.md | sed '1d;$d' > /tmp/rectangle-order-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/rectangle-order-example.cpp -o /tmp/order-example && /tmp/order-example
