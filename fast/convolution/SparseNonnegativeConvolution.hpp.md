@@ -696,6 +696,7 @@ layout: document
 title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\u307F"
 ---
 
+<!-- eez:problem-statement -->
 ## 問題
 
 非負整数係数の多項式 $$A(x),B(x)$$ が、零でない項の「指数・係数」の組として与えられる。積 $$A(x)B(x)$$ の零でない項を、指数の昇順で求める。

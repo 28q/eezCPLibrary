@@ -914,6 +914,7 @@ layout: document
 title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
 ---
 
+<!-- eez:problem-statement -->
 ## 問題
 
 非減少な整数列 $$a=(a_0,\ldots,a_{N-1})$$, $$b=(b_0,\ldots,b_{M-1})$$ が与えられる。
