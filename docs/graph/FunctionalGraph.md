@@ -15,7 +15,7 @@ documentation_of: ../../daily/graph/FunctionalGraph.hpp
 
 ## 計算量
 
-構築・領域 $\mathrm{O}(N)$、照会は最悪 $\mathrm{O}(\log(N+1))$。`jump(v,k)` は $k\geq\mathrm{depth}(v)$、`distance(v,w)` は $w$ が閉路上または別の閉路に属する場合に $\mathrm{O}(1)$。閉路情報の取得は $\mathrm{O}(1)$。
+構築・領域 $$O(N)$$、照会は最悪 $$O(\log N)$$（$N=1$ では定数時間）。`jump(v,k)` は $k\geq\mathrm{depth}(v)$、`distance(v,w)` は $w$ が閉路上または別の閉路に属する場合に $\mathrm{O}(1)$。閉路情報の取得は $\mathrm{O}(1)$。
 
 入次数が 0 の頂点を剥がし、残った各閉路を移動順に格納する。尾のジャンプには頂点ごとに一つのスキップ先を使う。辺ラベルを順に集約する場合は `FunctionalGraphFold` を使う。
 
