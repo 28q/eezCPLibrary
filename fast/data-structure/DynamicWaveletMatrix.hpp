@@ -13,7 +13,7 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
-#if (defined(__AVX2__) || defined(__BMI2__)) && !defined(EEZ_NO_SIMD)
+#if (defined(__AVX2__) || defined(__BMI2__) || defined(__SSE2__)) && !defined(EEZ_NO_SIMD)
 #include <immintrin.h>
 #endif
 
@@ -186,9 +186,11 @@ class DynamicBitVector {
     }
     static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }
     static int pc(u64 x) {
-#if defined(__GNUC__) || defined(__clang__)
+#if (defined(__GNUC__) || defined(__clang__)) && \
+    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__))
         return __builtin_popcountll(x);
 #else
+        // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.
         x -= (x >> 1) & 0x5555555555555555ull;
         x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);
         x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;
@@ -248,6 +250,21 @@ class DynamicBitVector {
         i = 0; while (i < FANOUT && !(bits & (u64(1) << i))) ++i;
 #endif
         return i < a.count ? i : a.count-1;
+#elif defined(__SSE2__) && !defined(EEZ_NO_SIMD) && EEZ_BV_SEARCH == 0
+        const auto key = _mm_set1_epi32(k);
+        // The last comparison is optional: if k is at the subtree end,
+        // the public clamp chooses the last live child anyway.
+        u64 bits = u64(1) << (FANOUT-1);
+        for (int j = 0; j < FANOUT; j += 4) {
+            const auto v = _mm_cmpgt_epi32(_mm_load_si128(reinterpret_cast<const __m128i*>(a.sizes+j)),key);
+            bits |= u64(unsigned(_mm_movemask_ps(_mm_castsi128_ps(v)))) << j;
+        }
+#if defined(__GNUC__) || defined(__clang__)
+        const int i = __builtin_ctzll(bits);
+#else
+        const int i = pc((bits&-bits)-1);
+#endif
+        return std::min(i,a.count-1);
 #else
         int i = 0;
         for (int step = FANOUT/2; step; step >>= 1) i += step*int(a.sizes[i+step-1] <= k);
@@ -751,8 +768,34 @@ public:
                 auto h = std::uint32_t(~_mm256_movemask_epi8(_mm256_cmpeq_epi8(hi,zero)));
                 leaf.words[j>>6] = u64(l) | (u64(h)<<32);
             }
-#endif
             for (; j < len; ++j) leaf.words[j>>6] |= u64(a[pos+j] != 0) << (j&63);
+#else
+#if defined(__SSE2__) && !defined(EEZ_NO_SIMD)
+            const auto zero = _mm_setzero_si128();
+            for (; j+64 <= len; j += 64) {
+                u64 word = 0;
+                for (int i = 0; i < 64; i += 16) {
+                    const auto bytes = _mm_loadu_si128(reinterpret_cast<const __m128i*>(a.data()+pos+j+i));
+                    const auto eq = _mm_movemask_epi8(_mm_cmpeq_epi8(bytes,zero));
+                    word |= u64(unsigned(eq) ^ 0xffffu) << i;
+                }
+                leaf.words[j>>6] = word;
+            }
+#else
+            // Pack complete words in registers without read-modify-write
+            // dependencies between individual bits.
+            for (; j+64 <= len; j += 64) {
+                u64 word = 0;
+                for (int i = 0; i < 64; ++i) word |= u64(a[pos+j+i] != 0) << i;
+                leaf.words[j>>6] = word;
+            }
+#endif
+            if (j < len) {
+                u64 word = 0;
+                for (int i = 0; j+i < len; ++i) word |= u64(a[pos+j+i] != 0) << i;
+                leaf.words[j>>6] = word;
+            }
+#endif
             leaf_counts(leaf); layer.push_back(p); pos += len;
         }
         while (layer.size() > 1) {
@@ -1017,6 +1060,42 @@ public:
 
 
 // Read-only 4-ary wavelet matrix, invalidated before any edit.
+#if !defined(__BMI2__) || !defined(__x86_64__) || defined(EEZ_NO_SIMD)
+namespace detail {
+// For a byte mask with k selected positions there are just 2^k possible
+// outputs. Store those outputs contiguously; the 256 rows total 3^8 bytes.
+struct QuadByteDeposit {
+    struct Row {std::uint16_t offset;std::uint8_t count,keep;};
+    std::array<Row,256> row{};
+    std::array<std::uint8_t,6561> bytes{};
+    constexpr QuadByteDeposit(){
+        int offset=0;
+        for(unsigned m=0;m<256;++m){
+            int count=0;for(unsigned r=m;r;r&=r-1)++count;
+            unsigned limit=1u<<count;
+            row[m]={std::uint16_t(offset),std::uint8_t(count),std::uint8_t(limit-1)};
+            for(unsigned x=0;x<limit;++x){
+                unsigned y=x,out=0;
+                for(unsigned r=m;r;r&=r-1,y>>=1)out|=(r&-r)*(y&1);
+                bytes[offset++]=std::uint8_t(out);
+            }
+        }
+    }
+    constexpr std::uint64_t deposit(std::uint64_t value,std::uint64_t mask)const noexcept{
+        if(mask==0||mask==~std::uint64_t(0))return value&mask;
+        std::uint64_t out=0;
+        for(int i=0;i<64;i+=8){
+            const auto& r=row[std::uint8_t(mask)];
+            out|=std::uint64_t(bytes[r.offset+(std::uint8_t(value)&r.keep)])<<i;
+            value>>=r.count;mask>>=8;
+        }
+        return out;
+    }
+};
+inline constexpr QuadByteDeposit quad_byte_deposit;
+}
+#endif
+
 template<class T,int LOG> class QuadIndex {
     using U=std::uint64_t;
     static constexpr int LEVELS=(LOG+1)/2;
@@ -1039,13 +1118,69 @@ template<class T,int LOG> class QuadIndex {
         if(k==n)return total[level][c];
         const auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));
     }
-    std::array<int,4> counts(int level,int l,int r)const{
-        std::array<int,4> out;
-        for(int c=0;c<4;++c)out[c]=rank(level,c,r)-rank(level,c,l);
-        return out;
+    static void accumulate(std::array<int,4>& count,U low,U high,int valid){
+        int lo=pc(low),hi=pc(high),both=pc(low&high);
+        count[0]+=valid-lo-hi+both;count[1]+=lo-both;
+        count[2]+=hi-both;count[3]+=both;
+    }
+    void finish(int level,bool single,const std::array<int,4>& count){
+        total[level]=count;uniform[level]=-1;
+        for(int c=0;c<4;++c)if(count[c]==n){
+            uniform[level]=c;std::vector<Block>().swap(data[level]);break;
+        }
+        int sum=0;
+        for(int j=0;j<4;++j){
+            int c=single?j:((j&1)<<1)|(j>>1);
+            start[level][c]=sum;sum+=count[c];
+        }
     }
 public:
     QuadIndex(){uniform.fill(-1);}
+    void append_uniform(int length,int binary_level,int digit){
+        n=length;std::array<int,4> count{};
+        count[digit]=n;finish((binary_level+1)/2,(LOG&1)&&binary_level==0,count);
+    }
+    // If one plane is constant, no inverse stable partition is needed to
+    // combine the two levels. The nonconstant plane remains in original order.
+    template<bool HIGH>void append_one_plane(const std::vector<U>& words,int length,int binary_level,int fixed){
+        n=length;
+        const bool single=(LOG&1)&&binary_level==0;
+        const int level=(binary_level+1)/2;
+        auto& blocks=data[level];blocks.resize((std::size_t(n)+63)/64);
+        std::array<int,4> count{};
+        for(int i=0;i<n;){
+            const int valid=std::min(64,n-i);
+            auto& b=blocks[i>>6];
+            for(int c=0;c<4;++c)b.prefix[c]=count[c];
+            const U w=words[i>>6]&mask(valid),other=fixed?mask(valid):0;
+            if constexpr(HIGH){b.high=w;b.low=other;}
+            else{b.high=other;b.low=w;}
+            const int ones=pc(w),base=HIGH?fixed:2*fixed;
+            count[base]+=valid-ones;count[base+(HIGH?2:1)]+=ones;
+            i+=valid;
+        }
+        finish(level,single,count);
+    }
+    template<class Membership>
+    void append_two_symbols(int length,int binary_level,int first,int second,Membership member){
+        assert(first!=second);
+        n=length;
+        const bool single=(LOG&1)&&binary_level==0;
+        const int level=(binary_level+1)/2;
+        auto& blocks=data[level];blocks.resize((std::size_t(n)+63)/64);
+        std::array<int,4> count{};
+        for(int pos=0;pos<n;){
+            const int valid=std::min(64,n-pos);
+            auto& b=blocks[pos>>6];
+            for(int c=0;c<4;++c)b.prefix[c]=count[c];
+            const U y=member(pos,valid),x=mask(valid)^y;
+            b.low=(first&1?x:0)|(second&1?y:0);
+            b.high=(first&2?x:0)|(second&2?y:0);
+            int ones=pc(y);count[first]+=valid-ones;count[second]+=ones;
+            pos+=valid;
+        }
+        finish(level,single,count);
+    }
     // The binary builder orders each pair's buckets 0,2,1,3.
     void append(const std::vector<T>& cur,int binary_level){
         bool single=(LOG&1)&&binary_level==0;
@@ -1054,14 +1189,14 @@ public:
         int shift=2*(LEVELS-level-1);
         auto& blocks=data[level];blocks.resize((std::size_t(n)+63)/64);
         std::array<int,4> count{};
-        for(int i=0;i<n;i+=64){
+        for(int i=0;i<n;){
             auto& b=blocks[i>>6];b.low=b.high=0;
             for(int c=0;c<4;++c)b.prefix[c]=count[c];
-            int end=std::min(n,i+64),j=i;
+            int end=i+std::min(64,n-i),j=i;
 #if defined(__AVX2__) && !defined(EEZ_NO_SIMD)
             if constexpr(sizeof(T)==4){
                 auto sh=_mm256_set1_epi32(shift),one=_mm256_set1_epi32(1);
-                for(;j+8<=end;j+=8){
+                for(;end-j>=8;j+=8){
                     auto v=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(cur.data()+j));v=_mm256_srlv_epi32(v,sh);
                     auto lo=_mm256_cmpeq_epi32(_mm256_and_si256(v,one),one);
                     auto hi=_mm256_cmpeq_epi32(_mm256_and_si256(_mm256_srli_epi32(v,1),one),one);
@@ -1071,13 +1206,27 @@ public:
             }
 #endif
             for(;j<end;++j){int c=int((U(cur[j])>>shift)&3);b.low|=U(c&1)<<(j-i);b.high|=U(c>>1)<<(j-i);}
-            U valid=mask(end-i);int lo=pc(b.low&valid),hi=pc(b.high&valid),both=pc(b.low&b.high&valid);
-            count[0]+=end-i-lo-hi+both;count[1]+=lo-both;count[2]+=hi-both;count[3]+=both;
+            accumulate(count,b.low,b.high,end-i);
+            i=end;
         }
-        total[level]=count;
-        for(int c=0;c<4;++c)if(count[c]==n){uniform[level]=c;std::vector<Block>().swap(blocks);break;}
-        int sum=0;
-        for(int j=0;j<4;++j){int c=single?j:((j&1)<<1)|(j>>1);start[level][c]=sum;sum+=count[c];}
+        finish(level,single,count);
+    }
+    std::array<int,4> append_planes(const std::vector<U>& high,const std::vector<U>& low,
+                                    int length,int binary_level){
+        n=length;int level=(binary_level+1)/2;
+        auto& blocks=data[level];blocks.resize((std::size_t(n)+63)/64);
+        std::array<int,4> count{};
+        for(int pos=0;pos<n;){
+            const int valid=std::min(64,n-pos);
+            auto& b=blocks[pos>>6];
+            for(int c=0;c<4;++c)b.prefix[c]=count[c];
+            b.high=high[pos>>6]&mask(valid);
+            b.low=low[pos>>6]&mask(valid);
+            accumulate(count,b.low,b.high,valid);
+            pos+=valid;
+        }
+        finish(level,false,count);
+        return count;
     }
     static U take(const std::vector<U>& words,int pos,int count){
         if(!count)return 0;
@@ -1086,32 +1235,30 @@ public:
         return value&mask(count);
     }
     static U deposit(U value,U positions){
-#if defined(__BMI2__) && !defined(EEZ_NO_SIMD)
+#if defined(__BMI2__) && defined(__x86_64__) && !defined(EEZ_NO_SIMD)
         return _pdep_u64(value,positions);
 #else
-        U out=0;while(positions){U bit=positions&-positions;out|=bit*U(value&1);positions&=positions-1;value>>=1;}return out;
+        return detail::quad_byte_deposit.deposit(value,positions);
 #endif
     }
     void append_binary(const std::vector<U>& high,const std::vector<U>& low,int length,int binary_level,int zeros){
-        bool single=(LOG&1)&&binary_level==0;
+        if((LOG&1)&&binary_level==0){
+            append_one_plane<false>(high,length,binary_level,0);
+            return;
+        }
         n=length;int level=(binary_level+1)/2;uniform[level]=-1;
         auto& blocks=data[level];blocks.resize((std::size_t(n)+63)/64);
         std::array<int,4> count{};int zp=0,op=zeros;
-        for(int i=0;i<n;i+=64){
+        for(int i=0;i<n;){
             int valid=std::min(64,n-i);auto& b=blocks[i>>6];
             for(int c=0;c<4;++c)b.prefix[c]=count[c];
-            if(single){b.low=high[i>>6]&mask(valid);b.high=0;}
-            else{
-                b.high=high[i>>6]&mask(valid);int ones=pc(b.high),zero=valid-ones;
-                b.low=deposit(take(low,zp,zero),~b.high&mask(valid))|deposit(take(low,op,ones),b.high);
-                zp+=zero;op+=ones;
-            }
-            int lo=pc(b.low),hi=pc(b.high),both=pc(b.low&b.high);
-            count[0]+=valid-lo-hi+both;count[1]+=lo-both;count[2]+=hi-both;count[3]+=both;
+            b.high=high[i>>6]&mask(valid);int ones=pc(b.high),zero=valid-ones;
+            b.low=deposit(take(low,zp,zero),~b.high&mask(valid))|deposit(take(low,op,ones),b.high);
+            zp+=zero;op+=ones;
+            accumulate(count,b.low,b.high,valid);
+            i+=valid;
         }
-        total[level]=count;
-        for(int c=0;c<4;++c)if(count[c]==n){uniform[level]=c;std::vector<Block>().swap(blocks);break;}
-        int sum=0;for(int j=0;j<4;++j){int c=single?j:((j&1)<<1)|(j>>1);start[level][c]=sum;sum+=count[c];}
+        finish(level,false,count);
     }
     int less_rank(int level,int c,int k)const{
         if(uniform[level]>=0)return uniform[level]<c?k:0;
@@ -1153,7 +1300,8 @@ public:
         if(k==n){int less=0;for(int j=0;j<c;++j)less+=total[level][j];return {total[level][c],less};}
         const auto& b=data[level][k>>6];U m=mask(k&63);
         int equal=b.prefix[c]+pc(matches(b,c)&m);
-        if(c==0)return {equal,0};if(c==3)return {equal,k-equal};
+        if(c==0)return {equal,0};
+        if(c==3)return {equal,k-equal};
         int less=c==1?b.prefix[0]+pc(~(b.high|b.low)&m):b.prefix[0]+b.prefix[1]+pc(~b.high&m);
         return {equal,less};
     }
@@ -1179,6 +1327,14 @@ public:
         if constexpr(NEXT){if(l<r)result.second=x;else if(next.level>=0)result.second=extreme(next.level,next.l,next.r,next.prefix,false);}
         return result;
     }
+    int less_from(U value,int l,int r,int level,int answer)const{
+        for(;level<LEVELS&&l<r;++level){
+            int c=int((value>>(2*(LEVELS-level-1)))&3);
+            auto a=rank_less(level,c,l),b=rank_less(level,c,r);answer+=b.second-a.second;
+            l=start[level][c]+a.first;r=start[level][c]+b.first;
+        }
+        return answer;
+    }
     int less(T value,int l,int r)const{
         int answer=0;
         for(int level=0;level<LEVELS&&l<r;++level){
@@ -1187,6 +1343,40 @@ public:
             l=start[level][c]+a.first;r=start[level][c]+b.first;
         }
         return answer;
+    }
+    // Continue together while both bounds choose the same radix-4 bucket.
+    // At divergence the two suffixes each see only their own bucket.
+    std::pair<int,int> less_pair(T lower,T upper,int l,int r)const{
+        U lo=U(lower),hi=U(upper);int common=0;
+        for(int level=0;level<LEVELS&&l<r;++level){
+            int shift=2*(LEVELS-level-1);
+            int a=int((lo>>shift)&3),b=int((hi>>shift)&3);
+            if(int d=uniform[level];d>=0){
+                if(a==b){
+                    if(d!=a){int ans=common+(d<a?r-l:0);return {ans,ans};}
+                    continue;
+                }
+                int width=r-l;
+                if(d<a)return {common+width,common+width};
+                if(d==a)return {less_from(lo,l,r,level+1,common),common+width};
+                if(d<b)return {common,common+width};
+                if(d==b)return {common,less_from(hi,l,r,level+1,common)};
+                return {common,common};
+            }
+            auto al=rank_less(level,a,l),ar=rank_less(level,a,r);
+            int before_a=common+(ar.second-al.second);
+            int a_start=start[level][a];
+            if(a==b){
+                common=before_a;l=a_start+al.first;r=a_start+ar.first;
+                continue;
+            }
+            auto bl=rank_less(level,b,l),br=rank_less(level,b,r);
+            int before_b=common+(br.second-bl.second);
+            int b_start=start[level][b];
+            return {less_from(lo,a_start+al.first,a_start+ar.first,level+1,before_a),
+                    less_from(hi,b_start+bl.first,b_start+br.first,level+1,before_b)};
+        }
+        return {common,common};
     }
     std::pair<int,int> less_equal(T value,int l,int r)const{
         int answer=0;
@@ -1327,11 +1517,22 @@ public:
     void prepare_quad_queries(){
         if constexpr(!EEZ_WM_QUAD_INDEX)return;
         if(quad_valid)return;
-        if(!quad)quad.emplace();auto& index=*quad;
+        if(!quad)quad.emplace();
+        auto& index=*quad;
         for(int level=0;level<LOG;){
-            auto high=bv[level].export_packed();
-            if((LOG&1)&&level==0){index.append_binary(high,{},n,level,mid[level]);++level;}
-            else{auto low=bv[level+1].export_packed();index.append_binary(high,low,n,level,mid[level]);level+=2;}
+            const bool single=(LOG&1)&&level==0;
+            int hi=mid[level]==0?1:mid[level]==n?0:-1;
+            if(single){
+                if(hi>=0)index.append_uniform(n,level,hi);
+                else index.template append_one_plane<false>(bv[level].export_packed(),n,level,0);
+            }else if constexpr(LOG>1){
+                int lo=mid[level+1]==0?1:mid[level+1]==n?0:-1;
+                if(hi>=0&&lo>=0)index.append_uniform(n,level,(hi<<1)|lo);
+                else if(hi>=0)index.template append_one_plane<false>(bv[level+1].export_packed(),n,level,hi);
+                else if(lo>=0)index.template append_one_plane<true>(bv[level].export_packed(),n,level,lo);
+                else index.append_binary(bv[level].export_packed(),bv[level+1].export_packed(),n,level,mid[level]);
+            }
+            level+=single?1:2;
         }
         quad_valid=true;
         for(auto& b:bv)b.discard_query_index();
@@ -1339,11 +1540,82 @@ public:
     void reserve(int m){
         for(auto& b:bv)b.reserve(m);
     }
-    void build(const std::vector<T>& a){
-        assert(a.size()<=std::size_t(INT_MAX));
-        invalidate_quad(); n=(int)a.size();
-        if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();
-        for([[maybe_unused]] T x:a)assert(valid_value(x));
+private:
+    void build_two_values(const std::vector<T>& a,u64 first,u64 second,int second_count){
+        const auto words_count=(std::size_t(n)+63)/64;
+        std::vector<u64> input_second(words_count),packed(words_count);
+        const int first_count=n-second_count;
+        auto mask=[](int bits){return bits==64?~u64(0):(u64(1)<<bits)-1;};
+        for(int pos=0;pos<n;){
+            int len=std::min(64,n-pos);u64 word=0;
+            for(int j=0;j<len;++j)word|=u64(as_u64(a[pos+j])==second)<<j;
+            input_second[pos>>6]=word;pos+=len;
+        }
+        bool grouped=false,second_first=false;
+        auto member=[&](int pos,int len)->u64{
+            if(!grouped)return input_second[pos>>6];
+            if(second_first)return mask(std::clamp(second_count-pos,0,len));
+            return mask(len)^mask(std::clamp(first_count-pos,0,len));
+        };
+        // After the first distinguishing bit, the sequence consists of two
+        // contiguous runs. Every later partition keeps or swaps those runs.
+        for(int level=0;level<LOG;++level){
+            const bool b0=bit(first,level),b1=bit(second,level);
+            if(quad){
+                const bool single=(LOG&1)&&level==0;
+                if(single||((LOG-level)&1)==0){
+                    const int shift=LOG-level-(single?1:2),digit_mask=single?1:3;
+                    const int x=int((first>>shift)&digit_mask),y=int((second>>shift)&digit_mask);
+                    if(x==y)quad->append_uniform(n,level,x);
+                    else quad->append_two_symbols(n,level,x,y,member);
+                }
+            }
+            for(int pos=0;pos<n;){
+                int len=std::min(64,n-pos);const u64 valid=mask(len);
+                if(b0==b1)packed[pos>>6]=b0?valid:0;
+                else{
+                    u64 y=member(pos,len);
+                    packed[pos>>6]=b1?y:valid^y;
+                }
+                pos+=len;
+            }
+            bv[level].build_packed(packed,n,!quad);
+            mid[level]=(b0?0:first_count)+(b1?0:second_count);
+            if(b0!=b1){grouped=true;second_first=!b1;}
+        }
+        quad_valid=bool(quad);
+    }
+
+    template<bool HAS_CONSTANT>void build_levels(const std::vector<T>& a,u64 first,u64 varying){
+        // For all-varying data, compile out the constant-layer checks in the
+        // original packing and stable partition loops.
+        std::array<std::vector<u64>,HAS_CONSTANT?2:0> constant_words;
+        auto build_uniform=[&](int level){
+            if(bit(varying,level))return false;
+            bool b=bit(first,level);
+            auto& words=constant_words[b];
+            if(words.empty()&&n)words.assign((std::size_t(n)+63)/64,b?~u64(0):u64(0));
+            bv[level].build_packed(words,n,!quad);
+            mid[level]=b?0:n;
+            return true;
+        };
+        auto build_quad_level=[&](const std::vector<T>& cur,int level){
+            if(!quad)return;
+            const bool single=(LOG&1)&&level==0;
+            if(!single&&((LOG-level)&1))return;
+            int shift=LOG-level-(single?1:2);
+            u64 mask=single?1:3;
+            if(((varying>>shift)&mask)==0)quad->append_uniform(n,level,int((u64(first)>>shift)&mask));
+            else quad->append(cur,level);
+        };
+        int last_varying=LOG-1;
+        if constexpr(HAS_CONSTANT){
+            if(!varying){
+                for(int level=0;level<LOG;++level){build_quad_level(a,level);build_uniform(level);}
+                quad_valid=bool(quad);return;
+            }
+            for(u64 tail=varying;!(tail&1);tail>>=1)--last_varying;
+        }
 
 #if defined(__AVX2__) && !defined(EEZ_NO_SIMD)
         // Extract 8 x 32-bit or 4 x 64-bit values per vector directly into
@@ -1351,8 +1623,81 @@ public:
         if constexpr(sizeof(T)==4 || sizeof(T)==8) {
             std::vector<T> cur=a,nxt(n);
             std::vector<u64> packed((std::size_t(n)+63)/64);
+#if defined(__BMI2__) && defined(__x86_64__)
+            std::vector<u64> low_original,low_binary;
+            auto append_bits=[](std::vector<u64>& out,int pos,u64 word,int count){
+                if(!count)return;
+                int offset=pos&63;
+                out[std::size_t(pos)/64]|=word<<offset;
+                if(offset&&count>64-offset)out[std::size_t(pos)/64+1]|=word>>(64-offset);
+            };
+#endif
             for(int level=0;level<LOG;++level){
-                if(quad)quad->append(cur,level);
+#if defined(__BMI2__) && defined(__x86_64__)
+                // Build both binary slices and their four-way read index from
+                // the same two original-order planes. The second binary slice
+                // is stable by the high bit; PEXT packs either high-bit cohort.
+                if constexpr(LOG>=2)
+                if(quad&&n>=1024&&level+1<LOG&&((LOG-level)&1)==0
+                   &&(!HAS_CONSTANT||(bit(varying,level)&&bit(varying,level+1)))){
+                    low_original.resize(packed.size());
+                    low_binary.assign(packed.size(),0);
+                    const int digit_shift=LOG-level-2;
+                    const auto shift=_mm_cvtsi32_si128(digit_shift);
+                    for(int pos=0;pos<n;){
+                        int len=std::min(64,n-pos),j=0;u64 high=0,low=0;
+                        if constexpr(sizeof(T)==4){
+                            for(;j+8<=len;j+=8){
+                                auto v=_mm256_srl_epi32(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(cur.data()+pos+j)),shift);
+                                auto lo=_mm256_slli_epi32(v,31),hi=_mm256_slli_epi32(v,30);
+                                low|=u64(unsigned(_mm256_movemask_ps(_mm256_castsi256_ps(lo))))<<j;
+                                high|=u64(unsigned(_mm256_movemask_ps(_mm256_castsi256_ps(hi))))<<j;
+                            }
+                        }else{
+                            for(;j+4<=len;j+=4){
+                                auto v=_mm256_srl_epi64(_mm256_loadu_si256(reinterpret_cast<const __m256i*>(cur.data()+pos+j)),shift);
+                                auto lo=_mm256_slli_epi64(v,63),hi=_mm256_slli_epi64(v,62);
+                                low|=u64(unsigned(_mm256_movemask_pd(_mm256_castsi256_pd(lo))))<<j;
+                                high|=u64(unsigned(_mm256_movemask_pd(_mm256_castsi256_pd(hi))))<<j;
+                            }
+                        }
+                        for(;j<len;++j){
+                            u64 c=(as_u64(cur[pos+j])>>digit_shift)&3;
+                            low|=(c&1)<<j;high|=(c>>1)<<j;
+                        }
+                        packed[pos>>6]=high;low_original[pos>>6]=low;pos+=len;
+                    }
+                    auto buckets=quad->append_planes(packed,low_original,n,level);
+                    int p0=0,p1=buckets[0]+buckets[1];
+                    mid[level]=p1;mid[level+1]=buckets[0]+buckets[2];
+                    for(int pos=0;pos<n;){
+                        const int len=std::min(64,n-pos);
+                        const u64 high=packed[pos>>6],low=low_original[pos>>6];
+                        const u64 selected0=~high&(len==64?~u64(0):(u64(1)<<len)-1);
+                        const int ones=__builtin_popcountll(high);
+                        append_bits(low_binary,p0,_pext_u64(low,selected0),len-ones);
+                        append_bits(low_binary,p1,_pext_u64(low,high),ones);
+                        p0+=len-ones;p1+=ones;pos+=len;
+                    }
+                    bv[level].build_packed(packed,n,false);
+                    bv[level+1].build_packed(low_binary,n,false);
+                    if(level+1<last_varying){
+                        // Low partitions the high-stable order, yielding 0,2,1,3.
+                        std::array<int,4> out{0,mid[level+1],buckets[0],mid[level+1]+buckets[1]};
+                        for(int i=0;i<n;++i){
+                            T x=cur[i];auto c=(as_u64(x)>>digit_shift)&3;
+                            nxt[out[c]++]=x;
+                        }
+                        cur.swap(nxt);
+                    }
+                    ++level;
+                    continue;
+                }
+#endif
+                if constexpr(HAS_CONSTANT){
+                    build_quad_level(cur,level);
+                    if(build_uniform(level))continue;
+                }else if(quad)quad->append(cur,level);
                 const auto shift=_mm_cvtsi32_si128(LOG-1-level);
                 for(int pos=0;pos<n;) {
                     int len=std::min(64,n-pos),j=0;u64 word=0;
@@ -1374,7 +1719,9 @@ public:
                 }
                 bv[level].build_packed(packed,n,!quad);
                 int z=n-bv[level].rank1(n);mid[level]=z;
-                if(level+1==LOG)break;
+                if constexpr(HAS_CONSTANT){
+                    if(level==last_varying)continue;
+                }else if(level+1==LOG)break;
                 int p0=0,p1=z;
                 for(int i=0;i<n;++i) {
                     int b=bit(as_u64(cur[i]),level);nxt[b?p1:p0]=cur[i];p1+=b;p0+=1-b;
@@ -1389,7 +1736,10 @@ public:
         std::vector<std::uint8_t> bits(n);
 
         for(int level=0;level<LOG;++level){
-                if(quad)quad->append(cur,level);
+            if constexpr(HAS_CONSTANT){
+                build_quad_level(cur,level);
+                if(build_uniform(level))continue;
+            }else if(quad)quad->append(cur,level);
             int z=0;
             for(int i=0;i<n;++i){
                 bool b=bit(as_u64(cur[i]),level);
@@ -1399,7 +1749,9 @@ public:
             mid[level]=z;
             bv[level].build(bits,!quad);
 
-            if(level+1==LOG)break;
+            if constexpr(HAS_CONSTANT){
+                if(level==last_varying)continue;
+            }else if(level+1==LOG)break;
 
             int p0=0,p1=z;
             for(int i=0;i<n;++i){
@@ -1409,6 +1761,42 @@ public:
         }
 
         quad_valid=bool(quad);
+    }
+public:
+    void build(const std::vector<T>& a){
+        assert(a.size()<=std::size_t(INT_MAX));
+        invalidate_quad(); n=(int)a.size();
+        if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();
+        for([[maybe_unused]] T x:a)assert(valid_value(x));
+
+        // Saturating OR: once all representable bits have varied, later
+        // samples cannot change the result. Use a short first block for wide
+        // data, then fully vectorizable chunks for narrow data.
+        constexpr int effective_bits=std::min(LOG,std::numeric_limits<T>::digits);
+        constexpr u64 full_mask=~u64(0)>>(64-effective_bits);
+        const U first=a.empty()?U(0):U(a.front());
+        U changed=0;std::size_t i=0;
+        if(n>=1024){
+            for(;i<a.size()&&U(a[i])==first;++i){}
+            if(i==a.size()){build_levels<true>(a,first,0);return;}
+            const U second=U(a[i]);changed=first^second;
+            int second_count=0;
+            bool two_values=true;
+            for(;i<a.size();++i){
+                const U x=U(a[i]);
+                if(x==second)++second_count;
+                else if(x!=first){changed|=first^x;++i;two_values=false;break;}
+            }
+            if(two_values){build_two_values(a,first,second,second_count);return;}
+        }
+        while(i<a.size()&&u64(changed)!=full_mask){
+            std::size_t end=i+std::min<std::size_t>(1024,a.size()-i);
+            for(;i<end;++i)changed|=U(a[i])^first;
+        }
+        if constexpr(LOG==effective_bits){
+            if(u64(changed)==full_mask){build_levels<false>(a,first,changed);return;}
+        }
+        build_levels<true>(a,first,changed);
     }
 
     T access(int k)const{
@@ -1606,12 +1994,12 @@ public:
         range_check(l,r);assert(lower<=upper);
         if(lower==upper){int c=range_freq(l,r,lower);return {c,c};}
         if(!valid_value(lower)||!valid_value(upper))return {range_freq(l,r,lower),range_freq(l,r,upper)};
-        if(quad_valid)return {quad->less(lower,l,r),quad->less(upper,l,r)};
+        if(quad_valid)return quad->less_pair(lower,upper,l,r);
         u64 lo=as_u64(lower),hi=as_u64(upper);int ans=0;
         for(int level=0;level<LOG&&l<r;++level){
             auto [ol,orr]=bv[level].rank1_pair(l,r);
             int zl=l-ol,zr=r-orr;bool a=bit(lo,level),b=bit(hi,level);
-            if(a!=b)return {less_suffix(level+1,zl,zr,lo,ans),less_suffix(level+1,mid[level]+ol,mid[level]+orr,hi,ans+zr-zl)};
+            if(a!=b)return {less_suffix(level+1,zl,zr,lo,ans),less_suffix(level+1,mid[level]+ol,mid[level]+orr,hi,ans+(zr-zl))};
             if(a){ans+=zr-zl;l=mid[level]+ol;r=mid[level]+orr;}else{l=zl;r=zr;}
         }
         return {ans,ans};
