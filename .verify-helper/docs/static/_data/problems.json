@@ -26974,5 +26974,29 @@
     "how": "SparseAffineChain::solve に候補点と各軸の開始・延長罰則を渡す。点列の前後は罰則なし。任意で選んだ入力番号を復元する。",
     "cost": "候補点数 R に対して O(R log R) 時間、O(R) 領域。同じ行または同じ列だけの場合は O(R) 時間。",
     "tags": "疎な対応点 アフィンギャップ 重み付き増加列 二次元DP 位置合わせ sparse weighted anchor chaining affine gap"
+  },
+  "fast/graph/BandedDistanceIndex.hpp": {
+    "problem": "細長い格子など、辺の端点番号の差が小さい非負重み付き有向グラフで、多数の始終点間の最短距離を求める。",
+    "how": "BandedDistanceIndex(n,arcs,max_bandwidth) に番号順と辺を与え、distance(s,t) を引く。到達不能と距離オーバーフローを区別する。",
+    "cost": "帯幅 B>0、頂点 N、辺 M として構築 O(B(N+M) log²N)、空間 O(N+M+BN log N)、照会 O(B log N)。B=0 は表不要。",
+    "tags": "帯幅 バンド幅 細い格子 細長いグリッド セパレータ 多点間最短距離 前処理 directed graph banded graph shortest path narrow strip small bandwidth distance oracle"
+  },
+  "fast/string/WeightedCommonBlocks.hpp": {
+    "problem": "2列に共通する長さ指定の連続区間を両方の列で重ならないように順番に選び、位置重みとブロック加点の合計を最大化する。",
+    "how": "WeightedCommonBlocks::solve に入力列・重み・長さの範囲・加点を指定する。長さの合計だけなら longest。疎密で方式を選び、選んだ区間を復元できる。",
+    "cost": "列の長さ N,M と長さ K の一致位置対数 H に対し、疎方式 O((N+M) log(N+M)+H log(max(2,min(N,M))))、密方式 O(NM) 時間。方式ごとに作業上限を設定できる。",
+    "tags": "ブロック部分列 共通部分列 長さ制限 位置重み 復元 部分文字列 LCSk LCSk+ LCSk++ weighted common blocks"
+  },
+  "fast/geometry/TriangulatedPolygonPath.hpp": {
+    "problem": "穴のない単純多角形、正しい三角形分割、始点と終点に対して、多角形の内部と境界だけを通る最短経路を求める。",
+    "how": "TriangulatedPolygonPath(vertices,triangles) に境界頂点のみの分割を渡し、shortest_path(s,t) で経路を取得。両端を含む三角形が既知なら番号を渡して位置探索を省ける。",
+    "cost": "頂点数 N に対して索引は O(N log N) 時間・O(N) 空間。問い合わせは O(N) または両端の三角形が既知なら通過する共有辺数に比例。三角形分割は別途。",
+    "tags": "単純多角形 最短経路 ユークリッド 幾何 ファネル法 三角形分割 双対木 共有辺 funnel algorithm geodesic shortest path triangulated polygon visibility"
+  },
+  "fast/string/MinCostBackcopyParse.hpp": {
+    "problem": "入力列を1要素のリテラルと以前の位置からのコピーに分割し、距離・長さ別の料金とリテラル料金の合計を最小化する。",
+    "how": "MinCostBackcopyParse::solve に列・位置別のリテラル料金と距離及び長さの範囲を指定した Tier の列を渡す。自己重なりの可否は各 Tier で指定し、元のコピー開始番号も復元できる。",
+    "cost": "距離の狭い Tier は距離を直接走査。距離の広い Tier は共有する接尾辞索引を使う。料金候補は単調キューで集約し、Tier と始点の組の個数に上限を設定できる。",
+    "tags": "後方コピー LZ分割 LZ77 距離制限 長さ制限 最小費用 コスト付き圧縮 backcopy minimum-cost parsing suffix array backreference"
   }
 }
