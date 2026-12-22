@@ -11,10 +11,12 @@ on:
       - 'tests/sparse_nonnegative_strided_tiles.cpp'
       - 'tests/sparse_nonnegative_fold_kernel.cpp'
       - 'tests/sparse_nonnegative_retained_folds.cpp'
+      - 'tests/sparse_nonnegative_tile_profiles.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
       - 'benchmarks/sparse_nonnegative_fold_retention.cpp'
+      - 'benchmarks/sparse_nonnegative_tile_profiles.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
   pull_request:
@@ -27,10 +29,12 @@ on:
       - 'tests/sparse_nonnegative_strided_tiles.cpp'
       - 'tests/sparse_nonnegative_fold_kernel.cpp'
       - 'tests/sparse_nonnegative_retained_folds.cpp'
+      - 'tests/sparse_nonnegative_tile_profiles.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
       - 'benchmarks/sparse_nonnegative_fold_retention.cpp'
+      - 'benchmarks/sparse_nonnegative_tile_profiles.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
 
@@ -61,6 +65,8 @@ jobs:
           /tmp/sparse-nonnegative-kernel-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_retained_folds.cpp -o /tmp/sparse-nonnegative-retained-test
           /tmp/sparse-nonnegative-retained-test
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_tile_profiles.cpp -o /tmp/sparse-nonnegative-profile-test
+          /tmp/sparse-nonnegative-profile-test
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
@@ -76,6 +82,8 @@ jobs:
             /tmp/sparse-nonnegative-kernel-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_retained_folds.cpp -o /tmp/sparse-nonnegative-retained-avx2
             /tmp/sparse-nonnegative-retained-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_tile_profiles.cpp -o /tmp/sparse-nonnegative-profile-avx2
+            /tmp/sparse-nonnegative-profile-avx2
           fi
       - name: Build the benchmark driver
         run: |
@@ -83,6 +91,7 @@ jobs:
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_mixed_radix.cpp -o /tmp/sparse-nonnegative-mixed-bench
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-bench
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_fold_retention.cpp -o /tmp/sparse-nonnegative-retained-bench
+          "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_tile_profiles.cpp -o /tmp/sparse-nonnegative-profile-bench
       - name: Compile and run the documented example
         run: |
           sed -n '/^~~~cpp$/,/^~~~$/{ /^~~~/d; p; }' docs/convolution/SparseNonnegativeConvolution.md > /tmp/sparse-nonnegative-doc.cpp
