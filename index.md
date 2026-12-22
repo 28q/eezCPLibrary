@@ -30,6 +30,9 @@ data:
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_min_plus.cpp
+      title: benchmarks/bounded_monotone_min_plus.cpp
+    - icon: ':warning:'
       path: benchmarks/cactus_distance_extrema.cpp
       title: benchmarks/cactus_distance_extrema.cpp
     - icon: ':warning:'
@@ -3508,6 +3511,9 @@ data:
       title: data-structure/UnionFind.hpp
   - name: fast/convolution
     pages:
+    - icon: ':warning:'
+      path: fast/convolution/BoundedMonotoneMinPlus.hpp
+      title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
     - icon: ':heavy_check_mark:'
       path: fast/convolution/Convolution64.hpp
       title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\
@@ -4234,6 +4240,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_linear_program_2.py
       title: tests/bounded_linear_program_2.py
+    - icon: ':warning:'
+      path: tests/bounded_monotone_min_plus.cpp
+      title: tests/bounded_monotone_min_plus.cpp
     - icon: ':warning:'
       path: tests/bounded_rational_neighbors.cpp
       title: tests/bounded_rational_neighbors.cpp

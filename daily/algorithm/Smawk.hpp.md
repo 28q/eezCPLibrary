@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: benchmarks/bounded_monotone_min_plus.cpp
+    title: benchmarks/bounded_monotone_min_plus.cpp
   - icon: ':heavy_check_mark:'
     path: daily/convolution/ConvexKernelMin.hpp
     title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
@@ -13,6 +16,12 @@ data:
     path: daily/geometry/ConvexFarthest.hpp
     title: "\u72ED\u7FA9\u51F8\u591A\u89D2\u5F62\u306E\u5168\u9802\u70B9\u306E\u6700\
       \u9060\u70B9"
+  - icon: ':warning:'
+    path: fast/convolution/BoundedMonotoneMinPlus.hpp
+    title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: tests/bounded_monotone_min_plus.cpp
+    title: tests/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
     path: tests/causal_monge_dp.cpp
     title: tests/causal_monge_dp.cpp
@@ -99,12 +108,15 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
+  - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - benchmarks/bounded_monotone_min_plus.cpp
   - daily/dp/CausalMongeDP.hpp
   - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
   - verify/custom/causal_monge_dp.cpp
   - tests/convex_kernel_min.cpp
   - tests/smawk_convex_farthest.cpp
+  - tests/bounded_monotone_min_plus.cpp
   - tests/causal_monge_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
