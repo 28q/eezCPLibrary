@@ -7,6 +7,11 @@ on:
       - 'daily/math/PrimeFieldIrreducibility.hpp'
       - 'daily/math/BinaryFieldAffinePlan.hpp'
       - 'daily/math/ModInt.hpp'
+      - 'daily/math/ModularSquareRoots.hpp'
+      - 'daily/math/Factor64.hpp'
+      - 'daily/math/Rational64.hpp'
+      - 'daily/math/IntegerKthRoot.hpp'
+      - 'daily/math/ExtendedGcd.hpp'
       - 'daily/linear-algebra/AffineXorMap.hpp'
       - 'daily/linear-algebra/XorBasis.hpp'
       - 'daily/**/LinearConsistencyPlan.hpp'
@@ -25,6 +30,11 @@ on:
       - 'daily/math/PrimeFieldIrreducibility.hpp'
       - 'daily/math/BinaryFieldAffinePlan.hpp'
       - 'daily/math/ModInt.hpp'
+      - 'daily/math/ModularSquareRoots.hpp'
+      - 'daily/math/Factor64.hpp'
+      - 'daily/math/Rational64.hpp'
+      - 'daily/math/IntegerKthRoot.hpp'
+      - 'daily/math/ExtendedGcd.hpp'
       - 'daily/linear-algebra/AffineXorMap.hpp'
       - 'daily/linear-algebra/XorBasis.hpp'
       - 'daily/**/LinearConsistencyPlan.hpp'
@@ -53,11 +63,11 @@ jobs:
       - name: Check arithmetic, independent oracles, and guide examples
         run: |
           flags=(-std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror -mno-avx -mno-avx2)
-          for test in polynomial_extension_field quadratic_extension finite_extension_transforms prime_field_irreducibility polynomial_extension_map binary_field_affine_plan field_extensions_interop; do
+          for test in polynomial_extension_field quadratic_extension finite_extension_transforms prime_field_irreducibility polynomial_extension_map binary_field_affine_plan field_extensions_interop unified_field_extension; do
             "$CXX" "${flags[@]}" "tests/$test.cpp" -o /tmp/eez-field-test
             /tmp/eez-field-test
           done
-          for guide in PolynomialExtensionField QuadraticExtension FiniteExtensionTransforms PrimeFieldIrreducibility PolynomialExtensionMap BinaryFieldAffinePlan; do
+          for guide in PolynomialExtensionField QuadraticExtension FiniteExtensionTransforms PrimeFieldIrreducibility PolynomialExtensionMap BinaryFieldAffinePlan FieldExtension; do
             awk '/^~~~cpp$|^```cpp$/ { body=1; next } /^(~~~|```)$/ { body=0; next } body' "docs/math/$guide.md" > /tmp/eez-field-example.cpp
             test -s /tmp/eez-field-example.cpp
             "$CXX" "${flags[@]}" -I. /tmp/eez-field-example.cpp -o /tmp/eez-field-example
