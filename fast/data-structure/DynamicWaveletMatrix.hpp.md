@@ -15,6 +15,9 @@ data:
     path: benchmarks/dynamic_wavelet_select.cpp
     title: benchmarks/dynamic_wavelet_select.cpp
   - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_select_prepared.cpp
+    title: benchmarks/dynamic_wavelet_select_prepared.cpp
+  - icon: ':warning:'
     path: benchmarks/experimental_hot_pivot_retune.cpp
     title: benchmarks/experimental_hot_pivot_retune.cpp
   - icon: ':warning:'
@@ -87,10 +90,12 @@ data:
     \ {\n        if (used_ == capacity_) reserve(capacity_ ? std::min(std::size_t(INT_MAX),std::size_t(capacity_)*2)\
     \ : 16);\n        if (used_ == std::uint32_t(INT_MAX)) throw std::bad_alloc();\n\
     \        ++used_; // The caller initializes the live fields, not padding/capacity.\n\
-    \    }\n};\n}\n\n// B+ tree with independently tuned leaf blocks and SIMD-searchable\
-    \ inner nodes.\n// A negative handle encodes a leaf index (~index); other handles\
-    \ are inner nodes.\nclass DynamicBitVector {\n    template<class,int> friend class\
-    \ DynamicWaveletMatrix;\n    using u64 = std::uint64_t;\n    static constexpr\
+    \    }\n};\n}\n\ntemplate<class T,int LOG> class QuadIndex;\ntemplate<class T,int\
+    \ LOG> class DynamicWaveletMatrix;\n\n// B+ tree with independently tuned leaf\
+    \ blocks and SIMD-searchable inner nodes.\n// A negative handle encodes a leaf\
+    \ index (~index); other handles are inner nodes.\nclass DynamicBitVector {\n \
+    \   template<class,int> friend class DynamicWaveletMatrix;\n    template<class,int>\
+    \ friend class QuadIndex;\n    using u64 = std::uint64_t;\n    static constexpr\
     \ int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;\n  \
     \  static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;\n\
     \    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100 > 0 ? WORDS*EEZ_BV_FILL/100\
@@ -737,31 +742,66 @@ data:
     \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
     \        if(constant)for(T& x:current)x=T(U(x)|constant);\n        return std::move(current);\n\
     \    }\n};\n} // namespace detail\n\ntemplate<class T,int LOG> class QuadIndex\
-    \ {\n    using U=std::uint64_t;\n    static constexpr int LEVELS=(LOG+1)/2;\n\
-    \    struct Block { U low,high; int prefix[4]; };\n    std::array<std::vector<Block>,LEVELS>\
-    \ data;\n    std::array<std::array<int,4>,LEVELS> start,total;\n    int n=0;\n\
-    \    std::array<int,LEVELS> uniform;\n    static U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n\
-    \    static int pc(U x){\n#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
-    \ && !defined(__POPCNT__)\n        // Stay inline on generic GCC x86-64, as in\
-    \ the mutable bitvector.\n        x -= (x >> 1) & 0x5555555555555555ull;\n   \
-    \     x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);\n\
-    \        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n        return int((x *\
-    \ 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__) || defined(__clang__)\n\
-    \        return __builtin_popcountll(x);\n#else\n        int n=0;while(x){x&=x-1;++n;}return\
-    \ n;\n#endif\n    }\n    static U matches(const Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n\
-    \    int rank(int level,int c,int k)const{\n        if(uniform[level]>=0)return\
-    \ uniform[level]==c?k:0;\n        if(k==n)return total[level][c];\n        const\
-    \ auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));\n\
-    \    }\n    static void accumulate(std::array<int,4>& count,U low,U high,int valid){\n\
-    \        int lo=pc(low),hi=pc(high),both=pc(low&high);\n        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n\
-    \        count[2]+=hi-both;count[3]+=both;\n    }\n    void finish(int level,bool\
-    \ single,const std::array<int,4>& count){\n        total[level]=count;uniform[level]=-1;\n\
-    \        for(int c=0;c<4;++c)if(count[c]==n){\n            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
+    \ {\n    template<class,int> friend class DynamicWaveletMatrix;\n    using U=std::uint64_t;\n\
+    \    static constexpr int LEVELS=(LOG+1)/2;\n    struct Block { U low,high; int\
+    \ prefix[4]; };\n    std::array<std::vector<Block>,LEVELS> data;\n    std::array<std::array<int,4>,LEVELS>\
+    \ start,total;\n    int n=0;\n    std::array<int,LEVELS> uniform;\n    static\
+    \ U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n    static int pc(U x){\n#if\
+    \ defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)\n\
+    \        // Stay inline on generic GCC x86-64, as in the mutable bitvector.\n\
+    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
+    \        return int((x * 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__)\
+    \ || defined(__clang__)\n        return __builtin_popcountll(x);\n#else\n    \
+    \    int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static U matches(const\
+    \ Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n    int rank(int\
+    \ level,int c,int k)const{\n        if(uniform[level]>=0)return uniform[level]==c?k:0;\n\
+    \        if(k==n)return total[level][c];\n        const auto& b=data[level][k>>6];return\
+    \ b.prefix[c]+pc(matches(b,c)&mask(k&63));\n    }\n    static void accumulate(std::array<int,4>&\
+    \ count,U low,U high,int valid){\n        int lo=pc(low),hi=pc(high),both=pc(low&high);\n\
+    \        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n        count[2]+=hi-both;count[3]+=both;\n\
+    \    }\n    void finish(int level,bool single,const std::array<int,4>& count){\n\
+    \        total[level]=count;uniform[level]=-1;\n        for(int c=0;c<4;++c)if(count[c]==n){\n\
+    \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
-    \        }\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n    void append_uniform(int\
-    \ length,int binary_level,int digit){\n        n=length;std::array<int,4> count{};\n\
-    \        count[digit]=n;finish((binary_level+1)/2,(LOG&1)&&binary_level==0,count);\n\
+    \        }\n    }\n    // Only the original prepared partition order may be used\
+    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
+    \ slice or\n    // searches the digit's prefix counts within that slice's source\
+    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
+    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
+    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
+    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
+    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
+    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
+    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
+    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
+    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
+    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
+    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
+    \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
+    \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
+    \            l=a;r=b;\n        }\n        if(level<LEVELS){\n            // When\
+    \ one candidate remains, confirm its suffix without then\n            // unwinding\
+    \ any of the partitions visited for that check.\n            int p=l;\n      \
+    \      for(int j=level;j<LEVELS;++j){\n                const int c=digit(j),fixed=uniform[j];\n\
+    \                if(fixed>=0){if(fixed!=c)return -1;continue;}\n             \
+    \   const auto& w=data[j][p>>6];const int shift=p&63;\n                const U\
+    \ bits=matches(w,c);\n                if(((bits>>shift)&1)==0)return -1;\n   \
+    \             if(j+1<LEVELS)p=start[j][c]+w.prefix[c]+pc(bits&mask(shift));\n\
+    \            }\n        }\n        if(r-l==initial)return original+k;\n      \
+    \  int p=l+k;\n        while(depth){\n            const auto t=path[--depth];\n\
+    \            if(t.hi<0){p+=t.lo;continue;}\n            const int c=digit(t.level),\
+    \ z=p-start[t.level][c];\n            const auto& blocks=data[t.level];\n    \
+    \        int lo=t.lo,hi=t.hi;\n            while(lo<hi){\n                const\
+    \ int mid=lo+(hi-lo+1)/2;\n                if(blocks[mid].prefix[c]<=z)lo=mid;else\
+    \ hi=mid-1;\n            }\n            const auto& w=blocks[lo];\n          \
+    \  U bits=matches(w,c);\n            if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);\n\
+    \            p=(lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);\n  \
+    \      }\n        return p;\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n\
+    \    void append_uniform(int length,int binary_level,int digit){\n        n=length;std::array<int,4>\
+    \ count{};\n        count[digit]=n;finish((binary_level+1)/2,(LOG&1)&&binary_level==0,count);\n\
     \    }\n    // If one plane is constant, no inverse stable partition is needed\
     \ to\n    // combine the two levels. The nonconstant plane remains in original\
     \ order.\n    template<bool HIGH>void append_one_plane(const std::vector<U>& words,int\
@@ -1198,16 +1238,17 @@ data:
     \ rank(T x,int r)const{return rank(x,0,r);}\n\n    // Original position of the\
     \ zero-based kth occurrence of x in [l,r), or -1.\n    int range_select(int l,int\
     \ r,T x,int k)const{\n        range_check(l,r);\n        if(k<0||k>=r-l||!valid_value(x))return\
-    \ -1;\n        if(r-l==1)return access(l)==x?l:-1;\n        // A prepared quad\
-    \ index makes prefix ranks cheaper than reversing\n        // many separate binary-tree\
-    \ paths. Do not build a second index.\n        if(quad_valid){\n            if(r-l<=16){\n\
+    \ -1;\n        if(r-l==1)return access(l)==x?l:-1;\n        // The prepared digit\
+    \ layout differs from two binary levels;\n        // invert within that same prepared\
+    \ layout without a second index.\n        if(quad_valid){\n            if(r-l<=16){\n\
     \                if(r-l>4&&quad->equal(x,l,r)<=k)return -1;\n                for(int\
     \ p=l;p<r;++p)if(quad->access(p)==x&&k--==0)return p;\n                return\
-    \ -1;\n            }\n            const int right=quad->equal(x,0,r);\n      \
-    \      if(right<=k)return -1;\n            const int left=l?quad->equal(x,0,l):0,\
-    \ count=right-left;\n            if(k>=count)return -1;\n            if(count==r-l)return\
-    \ l+k;\n            const int goal=left+k;\n            for(--r;l<r;){\n     \
-    \           const int m=l+(r-l)/2;\n                if(quad->equal(x,0,m+1)>goal)r=m;else\
+    \ -1;\n            }\n            if(n>=1024)return quad->select_value(x,l,r,k);\n\
+    \            const int right=quad->equal(x,0,r);\n            if(right<=k)return\
+    \ -1;\n            const int left=l?quad->equal(x,0,l):0, count=right-left;\n\
+    \            if(k>=count)return -1;\n            if(count==r-l)return l+k;\n \
+    \           const int goal=left+k;\n            for(--r;l<r;){\n             \
+    \   const int m=l+(r-l)/2;\n                if(quad->equal(x,0,m+1)>goal)r=m;else\
     \ l=m+1;\n            }\n            return l;\n        }\n        const u64 v=as_u64(x);\n\
     \        int level=0;\n        for(;level<LOG&&r-l>1;++level){\n            const\
     \ auto [a,b]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){l=mid[level]+a;r=mid[level]+b;}\n\
@@ -1308,10 +1349,12 @@ data:
     \ {\n        if (used_ == capacity_) reserve(capacity_ ? std::min(std::size_t(INT_MAX),std::size_t(capacity_)*2)\
     \ : 16);\n        if (used_ == std::uint32_t(INT_MAX)) throw std::bad_alloc();\n\
     \        ++used_; // The caller initializes the live fields, not padding/capacity.\n\
-    \    }\n};\n}\n\n// B+ tree with independently tuned leaf blocks and SIMD-searchable\
-    \ inner nodes.\n// A negative handle encodes a leaf index (~index); other handles\
-    \ are inner nodes.\nclass DynamicBitVector {\n    template<class,int> friend class\
-    \ DynamicWaveletMatrix;\n    using u64 = std::uint64_t;\n    static constexpr\
+    \    }\n};\n}\n\ntemplate<class T,int LOG> class QuadIndex;\ntemplate<class T,int\
+    \ LOG> class DynamicWaveletMatrix;\n\n// B+ tree with independently tuned leaf\
+    \ blocks and SIMD-searchable inner nodes.\n// A negative handle encodes a leaf\
+    \ index (~index); other handles are inner nodes.\nclass DynamicBitVector {\n \
+    \   template<class,int> friend class DynamicWaveletMatrix;\n    template<class,int>\
+    \ friend class QuadIndex;\n    using u64 = std::uint64_t;\n    static constexpr\
     \ int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;\n  \
     \  static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;\n\
     \    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100 > 0 ? WORDS*EEZ_BV_FILL/100\
@@ -1958,31 +2001,66 @@ data:
     \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
     \        if(constant)for(T& x:current)x=T(U(x)|constant);\n        return std::move(current);\n\
     \    }\n};\n} // namespace detail\n\ntemplate<class T,int LOG> class QuadIndex\
-    \ {\n    using U=std::uint64_t;\n    static constexpr int LEVELS=(LOG+1)/2;\n\
-    \    struct Block { U low,high; int prefix[4]; };\n    std::array<std::vector<Block>,LEVELS>\
-    \ data;\n    std::array<std::array<int,4>,LEVELS> start,total;\n    int n=0;\n\
-    \    std::array<int,LEVELS> uniform;\n    static U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n\
-    \    static int pc(U x){\n#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
-    \ && !defined(__POPCNT__)\n        // Stay inline on generic GCC x86-64, as in\
-    \ the mutable bitvector.\n        x -= (x >> 1) & 0x5555555555555555ull;\n   \
-    \     x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);\n\
-    \        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n        return int((x *\
-    \ 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__) || defined(__clang__)\n\
-    \        return __builtin_popcountll(x);\n#else\n        int n=0;while(x){x&=x-1;++n;}return\
-    \ n;\n#endif\n    }\n    static U matches(const Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n\
-    \    int rank(int level,int c,int k)const{\n        if(uniform[level]>=0)return\
-    \ uniform[level]==c?k:0;\n        if(k==n)return total[level][c];\n        const\
-    \ auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));\n\
-    \    }\n    static void accumulate(std::array<int,4>& count,U low,U high,int valid){\n\
-    \        int lo=pc(low),hi=pc(high),both=pc(low&high);\n        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n\
-    \        count[2]+=hi-both;count[3]+=both;\n    }\n    void finish(int level,bool\
-    \ single,const std::array<int,4>& count){\n        total[level]=count;uniform[level]=-1;\n\
-    \        for(int c=0;c<4;++c)if(count[c]==n){\n            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
+    \ {\n    template<class,int> friend class DynamicWaveletMatrix;\n    using U=std::uint64_t;\n\
+    \    static constexpr int LEVELS=(LOG+1)/2;\n    struct Block { U low,high; int\
+    \ prefix[4]; };\n    std::array<std::vector<Block>,LEVELS> data;\n    std::array<std::array<int,4>,LEVELS>\
+    \ start,total;\n    int n=0;\n    std::array<int,LEVELS> uniform;\n    static\
+    \ U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n    static int pc(U x){\n#if\
+    \ defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)\n\
+    \        // Stay inline on generic GCC x86-64, as in the mutable bitvector.\n\
+    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
+    \        return int((x * 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__)\
+    \ || defined(__clang__)\n        return __builtin_popcountll(x);\n#else\n    \
+    \    int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static U matches(const\
+    \ Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n    int rank(int\
+    \ level,int c,int k)const{\n        if(uniform[level]>=0)return uniform[level]==c?k:0;\n\
+    \        if(k==n)return total[level][c];\n        const auto& b=data[level][k>>6];return\
+    \ b.prefix[c]+pc(matches(b,c)&mask(k&63));\n    }\n    static void accumulate(std::array<int,4>&\
+    \ count,U low,U high,int valid){\n        int lo=pc(low),hi=pc(high),both=pc(low&high);\n\
+    \        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n        count[2]+=hi-both;count[3]+=both;\n\
+    \    }\n    void finish(int level,bool single,const std::array<int,4>& count){\n\
+    \        total[level]=count;uniform[level]=-1;\n        for(int c=0;c<4;++c)if(count[c]==n){\n\
+    \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
-    \        }\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n    void append_uniform(int\
-    \ length,int binary_level,int digit){\n        n=length;std::array<int,4> count{};\n\
-    \        count[digit]=n;finish((binary_level+1)/2,(LOG&1)&&binary_level==0,count);\n\
+    \        }\n    }\n    // Only the original prepared partition order may be used\
+    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
+    \ slice or\n    // searches the digit's prefix counts within that slice's source\
+    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
+    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
+    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
+    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
+    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
+    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
+    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
+    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
+    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
+    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
+    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
+    \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
+    \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
+    \            l=a;r=b;\n        }\n        if(level<LEVELS){\n            // When\
+    \ one candidate remains, confirm its suffix without then\n            // unwinding\
+    \ any of the partitions visited for that check.\n            int p=l;\n      \
+    \      for(int j=level;j<LEVELS;++j){\n                const int c=digit(j),fixed=uniform[j];\n\
+    \                if(fixed>=0){if(fixed!=c)return -1;continue;}\n             \
+    \   const auto& w=data[j][p>>6];const int shift=p&63;\n                const U\
+    \ bits=matches(w,c);\n                if(((bits>>shift)&1)==0)return -1;\n   \
+    \             if(j+1<LEVELS)p=start[j][c]+w.prefix[c]+pc(bits&mask(shift));\n\
+    \            }\n        }\n        if(r-l==initial)return original+k;\n      \
+    \  int p=l+k;\n        while(depth){\n            const auto t=path[--depth];\n\
+    \            if(t.hi<0){p+=t.lo;continue;}\n            const int c=digit(t.level),\
+    \ z=p-start[t.level][c];\n            const auto& blocks=data[t.level];\n    \
+    \        int lo=t.lo,hi=t.hi;\n            while(lo<hi){\n                const\
+    \ int mid=lo+(hi-lo+1)/2;\n                if(blocks[mid].prefix[c]<=z)lo=mid;else\
+    \ hi=mid-1;\n            }\n            const auto& w=blocks[lo];\n          \
+    \  U bits=matches(w,c);\n            if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);\n\
+    \            p=(lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);\n  \
+    \      }\n        return p;\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n\
+    \    void append_uniform(int length,int binary_level,int digit){\n        n=length;std::array<int,4>\
+    \ count{};\n        count[digit]=n;finish((binary_level+1)/2,(LOG&1)&&binary_level==0,count);\n\
     \    }\n    // If one plane is constant, no inverse stable partition is needed\
     \ to\n    // combine the two levels. The nonconstant plane remains in original\
     \ order.\n    template<bool HIGH>void append_one_plane(const std::vector<U>& words,int\
@@ -2419,16 +2497,17 @@ data:
     \ rank(T x,int r)const{return rank(x,0,r);}\n\n    // Original position of the\
     \ zero-based kth occurrence of x in [l,r), or -1.\n    int range_select(int l,int\
     \ r,T x,int k)const{\n        range_check(l,r);\n        if(k<0||k>=r-l||!valid_value(x))return\
-    \ -1;\n        if(r-l==1)return access(l)==x?l:-1;\n        // A prepared quad\
-    \ index makes prefix ranks cheaper than reversing\n        // many separate binary-tree\
-    \ paths. Do not build a second index.\n        if(quad_valid){\n            if(r-l<=16){\n\
+    \ -1;\n        if(r-l==1)return access(l)==x?l:-1;\n        // The prepared digit\
+    \ layout differs from two binary levels;\n        // invert within that same prepared\
+    \ layout without a second index.\n        if(quad_valid){\n            if(r-l<=16){\n\
     \                if(r-l>4&&quad->equal(x,l,r)<=k)return -1;\n                for(int\
     \ p=l;p<r;++p)if(quad->access(p)==x&&k--==0)return p;\n                return\
-    \ -1;\n            }\n            const int right=quad->equal(x,0,r);\n      \
-    \      if(right<=k)return -1;\n            const int left=l?quad->equal(x,0,l):0,\
-    \ count=right-left;\n            if(k>=count)return -1;\n            if(count==r-l)return\
-    \ l+k;\n            const int goal=left+k;\n            for(--r;l<r;){\n     \
-    \           const int m=l+(r-l)/2;\n                if(quad->equal(x,0,m+1)>goal)r=m;else\
+    \ -1;\n            }\n            if(n>=1024)return quad->select_value(x,l,r,k);\n\
+    \            const int right=quad->equal(x,0,r);\n            if(right<=k)return\
+    \ -1;\n            const int left=l?quad->equal(x,0,l):0, count=right-left;\n\
+    \            if(k>=count)return -1;\n            if(count==r-l)return l+k;\n \
+    \           const int goal=left+k;\n            for(--r;l<r;){\n             \
+    \   const int m=l+(r-l)/2;\n                if(quad->equal(x,0,m+1)>goal)r=m;else\
     \ l=m+1;\n            }\n            return l;\n        }\n        const u64 v=as_u64(x);\n\
     \        int level=0;\n        for(;level<LOG&&r-l>1;++level){\n            const\
     \ auto [a,b]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){l=mid[level]+a;r=mid[level]+b;}\n\
@@ -2492,19 +2571,20 @@ data:
   isVerificationFile: false
   path: fast/data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
-  - tests/fast_dynamic_wavelet_matrix.cpp
-  - tests/fast_dynamic_wavelet_export.cpp
-  - tests/experimental_hot_pivot_wavelet_matrix.cpp
-  - tests/fast_dynamic_wavelet_select.cpp
-  - data-structure/DynamicWaveletMatrix.hpp
   - fast/data-structure/HotPivotWaveletMatrix.hpp
-  - benchmarks/dynamic_wavelet_select.cpp
   - benchmarks/dynamic_wavelet_export.cpp
+  - benchmarks/dynamic_wavelet_select.cpp
+  - benchmarks/experimental_hot_pivot_retune.cpp
   - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_matrix.cpp
+  - benchmarks/dynamic_wavelet_select_prepared.cpp
   - benchmarks/dynamic_wavelet_range_freq.cpp
-  - benchmarks/experimental_hot_pivot_retune.cpp
-  timestamp: '2026-12-22 21:43:17+09:00'
+  - data-structure/DynamicWaveletMatrix.hpp
+  - tests/fast_dynamic_wavelet_export.cpp
+  - tests/fast_dynamic_wavelet_select.cpp
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_matrix.cpp
+  timestamp: '2026-12-22 21:55:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/DynamicWaveletMatrix.hpp
@@ -2561,8 +2641,10 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 安定分割なので、同じ値の出現順序は変わらない。ある接頭辞で候補が 1 個になれば、
 残りは候補の値を確認するだけで、その先の段を逆にたどる必要はない。
 
-2 ビットの索引が有効な場合、短い区間は直接調べ、それ以外は接頭辞の個数から
-位置を二分探索する。最悪 $O(W\log(N+1))$ 時間で、索引はそのまま使う。
+2 ビットの索引が有効な場合も同じ安定分割を逆にたどれる。各段で候補を含む
+64 ビットブロックだけを二分探索し、同じ桁が続く区間では添字をずらすだけでよい。
+最悪 $O(W\log(N+1))$ 時間、照会中の作業領域は $O(W)$、追加索引は不要。
+短い区間は直接調べ、それ以外でも要素数 1,024 未満の列では接頭辞の個数による二分探索を使う。
 
 ビット列だけを使う場合は、同じヘッダの `eez::DynamicBitVector::select0(k)` と
 `select1(k)` で、0 または 1 の $k$ 番目の添字を求められる。ここでも $k$ は 0 始まりで、
@@ -2617,7 +2699,7 @@ GCC 14.2・同じコアで照会部分を 9 回ずつ交互に測った。
 幅広い境界やほかの API と混ぜた照会では同程度か、測定によっては数％遅い場合もあった。
 比較コードは `benchmarks/dynamic_wavelet_range_freq.cpp`。
 
-### 出現位置の計測
+### 出現位置の計測（API 追加時）
 
 GCC 14.2・Xeon Platinum 8573C の同一コアで、従来の `rank` を使った位置の二分探索と
 同じ入力で交互に 5 回実行した。二分探索は、出現なし・区間のすべてが一致の場合に早期終了する。
@@ -2642,20 +2724,26 @@ GCC 14.2・Xeon Platinum 8573C の同一コアで、従来の `rank` を使っ�
 AVX・POPCNT なしでは順に 40.38、35.07、8.33 ms。AVX2・BMI2・POPCNT ありでは
 34.02、35.69、6.25 ms だった。ここでも構築時間は含まない。
 
-### 列全体の取り出し
+### 2 ビットの索引での出現位置
 
-GCC 14.2・Xeon Platinum 8573C の同じコアで、更新・索引の準備を済ませてから
-`access_many` に全添字を渡す旧方式と `to_vector()` を比較した。
-添字配列は計測前に用意し、交互に 5 回実行したスレッド CPU 時間の中央値を示す。
-旧版のヘッダは blob `a6cdd326`。全 24 条件で結果が一致した。
-比較コードは `benchmarks/dynamic_wavelet_export.cpp`。
+従来の 2 ビット索引での位置二分探索（列抽出と共通接頭辞の値域照会を含む版、
+ヘッダ blob `845b8d1`）と、同じ GCC 14.2・CPU で交互に 7 回計測した。
+スレッド CPU 時間の中央値（ミリ秒）で、初回の構築・準備は含まない。
+混合の条件には操作途中の再準備を含む。比較コードは
+`benchmarks/dynamic_wavelet_select_prepared.cpp`。参照ヘッダを
+`EEZ_WM_SELECT_REFERENCE` に指定すると、`m0` が従来版、`m1` が現行版になる。
 
-| 条件 | AVX・POPCNT なし：旧方式 → 抽出 | AVX2・BMI2・POPCNT：旧方式 → 抽出 |
-| --- | ---: | ---: |
-| 13 万要素・64 ビット一様・更新後に索引を作り直さない | 391.97 → 17.66 ms | 343.34 → 14.38 ms |
-| 13 万要素・31 ビット一様・更新後に二進索引を準備 | 51.10 → 7.50 ms | 33.44 → 8.10 ms |
-| 13 万要素・31 ビット一様・更新後に 2 ビットの索引を準備 | 15.86 → 3.23 ms | 9.18 → 2.58 ms |
-| 9 要素・更新後に索引を作り直さない・200 回 | 0.131 → 0.128 ms | 0.115 → 0.100 ms |
+| 入力 | 操作数 | AVX・BMI2・POPCNT なし：従来 → 現行 | AVX2・BMI2・POPCNT：従来 → 現行 |
+| --- | ---: | ---: | ---: |
+| 8 万要素、値 32 種類 | 12,600 | 24.65 → 7.72 | 15.16 → 3.98 |
+| 8 万要素、64 ビット一様 | 9,000 | 59.80 → 18.93 | 37.94 → 11.13 |
+| 8 万要素、約 94% が同じ値 | 9,000 | 135.10 → 17.12 | 108.36 → 10.58 |
+| 2.7 万要素、保存した状態への照会・更新・再準備の混合 | 7,500 | 23.57 → 13.31 | 14.93 → 7.50 |
+
+位置と更新前の値はすべて一致。小さな列や短い区間は別の経路を使うため、同じようには
+速くならない。AVX・BMI2・POPCNT なしの上書き混合では 34.03 → 35.87 ms、
+短い区間で該当なしの 1.6 万照会では 0.79 → 1.38 ms だった。AVX2・BMI2・POPCNT ありで
+索引なしの該当なし 1.6 万照会は 0.78 → 0.95 ms と、遅くなる条件もあった。
 
 ## 使用例
 

@@ -289,8 +289,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/DynamicManhattanClosestPair.hpp
   requiredBy:
-  - tests/dynamic_manhattan_closest_pair.cpp
   - benchmarks/dynamic_manhattan_closest_pair.cpp
+  - tests/dynamic_manhattan_closest_pair.cpp
   timestamp: '2026-12-22 12:44:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
