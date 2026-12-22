@@ -7,7 +7,7 @@ documentation_of: ../../daily/data-structure/DynamicIntervalScheduling.hpp
 重ならない予約の最大件数と、その選び方を求めます。
 区間は半開区間で、前の予約の終了時刻と次の開始時刻は一致しても構いません。
 
-全体の最大件数だけを知りたい場合は、fast の [オンラインで件数を維持](OnlineIntervalScheduling.md)・[更新列を一括処理](OfflineIntervalScheduling.md) も使えます。
+全体の最大件数だけを知りたい場合は、fast の [オンラインで件数を維持](https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html)・[更新列を一括処理](https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html) も使えます。
 
 ```cpp
 #include "daily/data-structure/DynamicIntervalScheduling.hpp"
@@ -64,7 +64,7 @@ int main() {
 | --- | --- |
 | 構築 | O(N log N) |
 | set | O(B) |
-| count | $O(M\log(B+1)+B)$ |
-| select | $O(M\log(B+1)+K)$ |
+| count | $O(M\log B+B)$ |
+| select | $O(M\log B+K)$ |
 
-登録が0件のときの復元は定数時間。保持領域は $O(N)$。C++20 で動作し、AVX2 は不要です。
+登録が1件以上なら $B\ge2$。登録が0件のときの照会・復元は定数時間。保持領域は $O(N)$。C++20 で動作し、AVX2 は不要です。

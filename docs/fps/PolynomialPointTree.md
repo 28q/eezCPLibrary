@@ -16,12 +16,12 @@ documentation_of: ../../daily/fps/PolynomialPointTree.hpp
 - `size()`：登録した点数。
 - `product()` は全点の一次因子の積を返します。空積は 1 です。
 - `difference_product()` は登録順のペア差の積 $\prod_{i<j}(x_i-x_j)$ を返します。
-  時間 $O(M(n)\log^2 n)$、一時領域 $O(n)$（畳み込み領域を除く）。係数環の逆元は不要。詳細は [Difference Product](DifferenceProduct.md)。
+  時間 $O(M(n)\log^2 n)$、一時領域 $O(n)$（畳み込み領域を除く）。係数環の逆元は不要。詳細は [Difference Product](https://28q.github.io/eezCPLibrary/daily/fps/DifferenceProduct.hpp.html)。
 - `weighted_sum(w)` は各点の一次因子を一つずつ除いた積の重み付き和を返します。重複点でも使えます。時間は補間と同じ上界です。
 - `evaluate(coefficients)`：係数列を各登録点で評価し、元の点順に返します。重複点も利用でき、逆元は不要です。
 - `interpolate(values, inverse)`：登録点で指定された値を取る、次数が点数未満の多項式を復元します。
-  返す係数列の長さは点数と同じです。点を $x_i$、積を $P(X)=\prod_i(X-x_i)$ とすると、すべての $P'(x_i)$ が係数環で可逆である必要があります。体なら相異なる点で十分です。
-  点が空でなければ `inverse(T)` を $\prod_i P'(x_i)$ に対して1回呼びます。補間値の個数が違うか、いずれかの $P'(x_i)$ が0なら `std::invalid_argument` を送出します。
+  返す係数列の長さは点数と同じです。点を $x_i$、積を $P(X)=\prod_i(X-x_i)$ とすると、すべての $$P'(x_i)$$ が係数環で可逆である必要があります。体なら相異なる点で十分です。
+  点が空でなければ `inverse(T)` を $$\prod_i P'(x_i)$$ に対して1回呼びます。補間値の個数が違うか、いずれかの $$P'(x_i)$$ が0なら `std::invalid_argument` を送出します。
   合成数法などで非零の非可逆元が含まれないことは、呼び出し側で保証してください。
   空の点列に空の入力を渡した場合は空を返します。
 

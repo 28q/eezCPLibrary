@@ -16,7 +16,7 @@ documentation_of: ../../daily/fps/SetSeries.hpp
 - `mul(f,g)` は $h[S]=\\sum_{T\\subseteq S} f[T]g[S\\setminus T]$。商は `sets::mul(f,sets::inv(g))`。
 - `inv(f), log(f), exp(f)` の空集合の値はそれぞれ非零、1、0 を要求する。`pow(f,k)` は非負の 64 ビット整数乗。
 - `compose(p,f)` は通常の多項式 p に集合べき級数 f を代入する。p は低次順で空集合の値 f[0] は任意。
-- `power_projection(f,w,count)` は $\\sum_S w[S](f^k)[S]$ を k=0 から count−1 まで返す。
+- `power_projection(f,w,count)` は $$\sum_S w[S](f^k)[S]$$ を k=0 から count−1 まで返す。
 - `partitions(f,c)` は各 S の順序なし分割について、各ブロック B の f[B] の積にブロック数 k の重み c[k] を掛けた総和を返す。f[0]=0、c の長さは n+1。空集合の分割は 0 ブロック 1 通り。
 - `partition_profile(f)` は全体集合の分割をブロック数別に集計。`partition_projection(f,w)` は各部分集合 S の集計に w[S] を掛けて全体で足す。いずれも f[0]=0。
 - `sets::exp(f)` は c がすべて 1 の集合分割。逆に `sets::log` で単一ブロックの重みを取り出せる。

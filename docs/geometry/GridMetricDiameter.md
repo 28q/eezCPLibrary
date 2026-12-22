@@ -7,7 +7,7 @@ documentation_of: ../../daily/geometry/GridMetricDiameter.hpp
 
 ## API
 
-- `eez::daily::grid_metric_diameter(points,metric)`：`IntPoint` の列を渡す。座標差を $dx,dy$ として、`GridMetric::manhattan`（既定）は $|dx|+|dy|$、`GridMetric::chebyshev` は $\max(|dx|,|dy|)$。
+- `eez::daily::grid_metric_diameter(points,metric)`：`IntPoint` の列を渡す。座標差を $dx,dy$ として、`GridMetric::manhattan`（既定）は $$\lvert dx\rvert+\lvert dy\rvert$$、`GridMetric::chebyshev` は $$\max(\lvert dx\rvert,\lvert dy\rvert)$$。
 - 結果は昇順の0始まり入力番号 `first,second` と距離 `distance`。同距離なら番号対が辞書順最小のものを返す。
 - 空なら `std::nullopt`、1点なら番号対 $(0,0)$ と距離 $0$。2点以上では異なる入力番号を返す。座標がすべて同じなら $(0,1)$ と距離0。
 

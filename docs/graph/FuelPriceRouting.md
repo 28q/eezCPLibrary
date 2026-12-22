@@ -24,7 +24,7 @@ documentation_of: ../../daily/graph/FuelPriceRouting.hpp
 
 ## 計算量
 
-頂点数 $N$、入力辺数 $M$、タンク容量 $B$ 以下の消費量の辺数 $F$ とする。$X=(N+F)(B+1)$ とすると、時間 $O(M+X\log(X+1))$、追加領域 $O(X)$。容量を超える辺は入力検査以外の費用に影響しない。
+頂点数 $N$、入力辺数 $M$、タンク容量 $B$ 以下の消費量の辺数 $F$ とする。$X=(N+F)(B+1)$ とすると、$X\ge2$ では時間 $O(M+X\log X)$、追加領域 $O(X)$。$X=1$ なら時間 $O(M+1)$、追加領域は定数。容量を超える辺は入力検査以外の費用に影響しない。
 
 ```cpp
 #include "daily/graph/FuelPriceRouting.hpp"

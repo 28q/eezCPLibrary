@@ -15,8 +15,8 @@ documentation_of: ../../daily/fps/ImplicitSystem.hpp
 
 - `implicit_system(f,initial,n)` は $F(x,y)=0$ を解く。f には左辺から右辺を引いた式を渡す。正の精度では $F(0,y_0)=0$ で、y に関するヤコビ行列の定数項が正則であること。条件を満たさないときは例外。
 - `implicit_series(f,y0,n)` は同じ条件で未知関数が 1 個のときに使う。
-- `ode_system(f,initial,n)` と `ode_auto(f,y0,n)` はそれぞれ連立と単一の $y'=F(x,y)$ を解く。f は右辺だけを返す。ヤコビ行列の正則性は不要。
-- `linear_ode_system(A,b,initial,n)` は $y'=A(x)y+b(x)$ を直接解く。A は `SeriesMatrix`、b は `SeriesVector`。A の零成分は空列でもよい。
+- `ode_system(f,initial,n)` と `ode_auto(f,y0,n)` はそれぞれ連立と単一の $$y'=F(x,y)$$ を解く。f は右辺だけを返す。ヤコビ行列の正則性は不要。
+- `linear_ode_system(A,b,initial,n)` は $$y'=A(x)y+b(x)$$ を直接解く。A は `SeriesMatrix`、b は `SeriesVector`。A の零成分は空列でもよい。
 - `series_jacobian(f,y,n)` は `SeriesVector` の y における値とヤコビ行列の組。行が式、列が変数。式の数と変数の数が違ってもよい。
 
 式は初期値の近くで展開可能で、各精度で同じ式を評価すること。微分項や未来の係数を参照しない。x 以外の既知の級数には `SeriesJet::constant(a,x.size())` が使える。

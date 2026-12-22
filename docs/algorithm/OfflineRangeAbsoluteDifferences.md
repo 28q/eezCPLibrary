@@ -13,9 +13,9 @@ documentation_of: ../../daily/algorithm/OfflineRangeAbsoluteDifferences.hpp
 - `offline_range_absolute_differences(initial,edits,queries)`：照会の結果を与えられた順に返す。
 - `MoPointAssignment<int64_t>{index,value}`：位置への代入。
 - `TimedRange{l,r,t}`：最初の $t$ 件の置換後の半開区間。
-- `pair_sum`： $\displaystyle\sum_{l\le i<j<r}|A_i-A_j|$。
+- `pair_sum`： $$\displaystyle\sum_{l\le i<j<r}\lvert A_i-A_j\rvert$$。
 - `lower_median`、`upper_median`：下側・上側中央値。空区間なら `nullopt`。
-- `minimum_l1`： $\displaystyle\min_{x\in\mathbb Z}\sum_{i=l}^{r-1}|A_i-x|$。
+- `minimum_l1`： $$\displaystyle\min_{x\in\mathbb Z}\sum_{i=l}^{r-1}\lvert A_i-x\rvert$$。
 - `RangeAbsoluteCost`：各総和は $hi\cdot 2^{64}+lo$ を表す符号なし 128 ビット相当の `RangeAbsoluteCost{hi,lo}`。 `decimal()` で十進文字列にできる。
 
 値は符号付き64ビットの全域を使える。 $N\le 2^{31}-1$。

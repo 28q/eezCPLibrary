@@ -18,7 +18,7 @@ documentation_of: ../../daily/graph/DAGReachability.hpp
 ## 計算量
 
 頂点数 $N$、辺数 $M$、簡約後の辺数 $R$、64ビットブロック数 $W=\lceil N/64\rceil$ とする。
-各頂点の入力出次数を $d_v$ とすると、構築 $O(M+\sum_v d_v\log(d_v+1)+(N+R)W)$。
+各頂点の入力出次数を $d_v$ とすると、構築 $O(M+\sum_{v:\,d_v\ge2} d_v\log d_v+(N+R)W)$。
 
 空グラフの構築・保持領域は定数。
 出辺を行き先のトポロジカル順に整列するので、平行辺も $d_v$ に含める。

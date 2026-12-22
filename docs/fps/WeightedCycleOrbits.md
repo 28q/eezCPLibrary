@@ -32,7 +32,7 @@ $A(x)=\sum_{w\ge1}a_w x^w$、$T=A(x^2)$ とする。鏡映で対になるビー�
 
 どの輪も原始的な輪の繰り返しに一意に分解でき、裏返しても繰り返し回数は変わらない。各全重さの個数から、その真の約数に対応する原始的な輪を引いて原始数を得る。
 
-時間 $O(N\log N)$、追加領域 $O(N)$。ビーズ数だけが固定された一様な色集合の単一クエリには [NecklaceBraceletCount](../math/NecklaceBraceletCount.md) も使える。
+時間 $O(N\log N)$、追加領域 $O(N)$。ビーズ数だけが固定された一様な色集合の単一クエリには [NecklaceBraceletCount](https://28q.github.io/eezCPLibrary/daily/math/NecklaceBraceletCount.hpp.html) も使える。
 
 ## 使用例
 

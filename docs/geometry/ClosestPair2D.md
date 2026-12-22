@@ -14,7 +14,7 @@ documentation_of: ../../daily/geometry/ClosestPair2D.hpp
 - 周期0の軸では座標差の絶対値を使う。周期 $P>0$ の軸では正規化した座標差の絶対値を $d$ とし、軸方向の距離を $\min(d,P-d)$ とする。周期1ではこの距離が常に0。2軸の距離を二乗して足した値を比較する。
 - 2点未満は `std::nullopt`。同一座標や周期の剰余が2軸とも一致する点は、入力添字が異なれば距離0の候補。
 - 戻り値の `first, second` は 0-index の入力番号で `first<second` です。同距離ならこの対が辞書順で最小のものを返します。
-- 二乗距離は上位ビット $c=\mathrm{squared\_carry}$ と下位 $u=\mathrm{squared\_low}$ で表す $c\cdot 2^{128}+u$。`squared_carry` は `bool`、`squared_low` は `__uint128_t`。上位ビットが立つ場合、下位値だけを比較すると大小関係が変わる。
+- 二乗距離は上位ビット $$c=\mathrm{squared\_carry}$$ と下位 $$u=\mathrm{squared\_low}$$ で表す $c\cdot 2^{128}+u$。`squared_carry` は `bool`、`squared_low` は `__uint128_t`。上位ビットが立つ場合、下位値だけを比較すると大小関係が変わる。
 - 周期軸ごとの複製を含む入力サイズが配列上限を超えるなら `length_error`。
 
 ```cpp

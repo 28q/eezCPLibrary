@@ -37,7 +37,7 @@ void rollback_mo(int n,
 正常終了時、状態と履歴は初期の空の状態に戻ります。空のクエリ列では何も呼び出しません。
 コールバックで例外が出た場合の復元は保証しません。
 
-状態の実装例は[区間最頻値の verify コード](../../verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp)にあります。
+状態の実装例は[区間最頻値の verify コード](https://github.com/28q/eezCPLibrary/blob/main/verify/verify-yosupo-ds/yosupo-static-range-mode-query.test.cpp)にあります。
 
 ## 仕組みと計算量
 
