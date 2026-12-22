@@ -6,6 +6,9 @@ data:
     path: benchmarks/bounded_monotone_min_plus.cpp
     title: benchmarks/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
+    path: benchmarks/bounded_monotone_one_width.cpp
+    title: benchmarks/bounded_monotone_one_width.cpp
+  - icon: ':warning:'
     path: benchmarks/bounded_monotone_periods.cpp
     title: benchmarks/bounded_monotone_periods.cpp
   - icon: ':warning:'
@@ -125,6 +128,7 @@ data:
   requiredBy:
   - fast/convolution/BoundedMonotoneMinPlus.hpp
   - benchmarks/bounded_monotone_value_dual.cpp
+  - benchmarks/bounded_monotone_one_width.cpp
   - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_periods.cpp
   - daily/dp/CausalMongeDP.hpp

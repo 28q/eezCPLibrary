@@ -33,6 +33,9 @@ data:
       path: benchmarks/bounded_monotone_min_plus.cpp
       title: benchmarks/bounded_monotone_min_plus.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_one_width.cpp
+      title: benchmarks/bounded_monotone_one_width.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_periods.cpp
       title: benchmarks/bounded_monotone_periods.cpp
     - icon: ':warning:'
@@ -3571,6 +3574,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
       title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+      title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
       title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
   - name: fast/data-structure
@@ -4281,6 +4287,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_min_plus.cpp
       title: tests/bounded_monotone_min_plus.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_one_width.cpp
+      title: tests/bounded_monotone_one_width.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_value_dual.cpp
       title: tests/bounded_monotone_value_dual.cpp

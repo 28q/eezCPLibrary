@@ -25,6 +25,9 @@ data:
     path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
     title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+    title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
     title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
   _extendedRequiredBy: []
@@ -563,7 +566,85 @@ data:
     \        stats->window_work=pa->work+pb->work;\n        stats->holes_a=int(pa->holes.size());stats->holes_b=int(pb->holes.size());\n\
     \    }\n    return solve_with_plans(a,b,*pa,*pb,std::min<u64>(16'000'000,14*u64(len)),stats);\n\
     }\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::periodic_low_runs\n\
-    #line 2 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneOneWidth.hpp.html\n\
+    \n#line 10 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::one_width {\n\nusing U64=std::uint64_t;\n\
+    \nstruct Work {\n    U64 direct=0, packed=0;\n    U64 direct_stripes=0,packed_stripes=0,visited_stripes=0;\n\
+    };\nenum class Strategy { adaptive, direct, packed };\n\n// Integer residual convolution;\
+    \ input maxima sums must fit T. A later\n// integration stage chooses the common\
+    \ affine profile; this internal helper\n// requires the bounded-width operand\
+    \ to have finite entries everywhere.\ntemplate<class T>\nstd::vector<T> product(const\
+    \ std::vector<T>& x,const std::vector<T>& y,\n                       Work* stat=nullptr,Strategy\
+    \ strategy=Strategy::adaptive,\n                       U64 max_width=96,U64 cap_direct=96'000'000,U64\
+    \ cap_packed=128'000'000){\n    if(x.empty()||y.empty())return {};\n    auto [xl,xh]=std::minmax_element(x.begin(),x.end());\n\
+    \    auto [yl,yh]=std::minmax_element(y.begin(),y.end());\n    T wx=*xh-*xl,wy=*yh-*yl;\n\
+    \    if(wy<wx||(wy==wx&&y.size()<x.size()))\n        return product(y,x,stat,strategy,max_width,cap_direct,cap_packed);\n\
+    \    if(wx>max_width||wx>8192)return {};\n    const int n=int(x.size()),m=int(y.size()),len=n+(m-1);\n\
+    \    if(wx==0){\n        std::vector<T> out(len);\n        std::vector<int> queue(m);\n\
+    \        int head=0,tail=0;\n        for(int k=0;k<len;++k){\n            if(k<m){\n\
+    \                while(head<tail&&y[queue[tail-1]]>=y[k])--tail;\n           \
+    \     queue[tail++]=k;\n            }\n            if(queue[head]<=k-n)++head;\n\
+    \            assert(head<tail);\n            out[k]=T(x[0]+y[queue[head]]);\n\
+    \        }\n        return out;\n    }\n\n    namespace ntt=eez::daily::ntt998;\n\
+    \    const T width=wx;\n    std::vector<T> out(len,~T(0));\n    std::vector<int>\
+    \ eligible;\n    Work measured;\n    struct Level {\n        int from=0,to=0;\n\
+    \        T id{},hi{},lo{};\n    };\n    const auto process=[&](int chunk,int blen,int\
+    \ d){\n        const int count=d?blen-1:n;\n        if(!count)return true;\n \
+    \       const auto a=[&](int i){return x[d?n-1-i:i];};\n        const auto b=[&](int\
+    \ j){return y[d?chunk+blen-1-j:chunk+j];};\n        const auto write=[&](int k,T\
+    \ z){\n            const int p=d?chunk+n+(blen-2-k):chunk+k;\n            out[p]=std::min(out[p],z);\n\
+    \        };\n        Level prev;\n        T origin=b(0),min_pref=origin;\n   \
+    \     Level cur{0,0,T(0),origin,origin};\n        const auto stripe=[&](const\
+    \ Level& level){\n            ++measured.visited_stripes;\n            const int\
+    \ s=(prev.to==level.from&&prev.to&&level.id-prev.id==1)?prev.from:level.from;\n\
+    \            const int bend=std::min(blen,level.to);\n            assert(0<=s&&s<bend&&0<level.to-s&&level.to-s<=n);\n\
+    \            const T low_allowed=level.lo,hi_allowed=T(level.hi+width);\n    \
+    \        eligible.clear();\n            T vlo=~T(0),vhi=0;\n            U64 brute_work=0;\n\
+    \            for(int j=s;j<bend;++j){\n                const T v=b(j);\n     \
+    \           if(low_allowed<=v&&v<=hi_allowed){\n                    eligible.push_back(j);\n\
+    \                    vlo=std::min(vlo,v);vhi=std::max(vhi,v);\n              \
+    \      brute_work+=U64(level.to-std::max(level.from,j));\n                }\n\
+    \            }\n            assert(!eligible.empty());\n            const int\
+    \ first=eligible.front(),last=eligible.back();\n            // No contributing\
+    \ pair in this output interval uses an A index\n            // outside [first_a,last_a).\
+    \ This also avoids retaining four\n            // whole prefix-min/max arrays\
+    \ for the forward/reverse passes.\n            const int first_a=std::max(0,level.from-last),last_a=level.to-first;\n\
+    \            assert(first_a<last_a&&last_a<=level.to-s);\n            T alo=a(first_a),ahi=alo;\n\
+    \            for(int i=first_a+1;i<last_a;++i){\n                const T z=a(i);\n\
+    \                alo=std::min(alo,z);ahi=std::max(ahi,z);\n            }\n   \
+    \         const U64 aw=U64(ahi-alo),bw=U64(vhi-vlo),stride=aw+bw+1;\n        \
+    \    const U64 la=U64(last_a-first_a-1)*stride+aw+1,lb=U64(last-first)*stride+bw+1;\n\
+    \            const U64 pack=la+lb-1;\n            const U64 pad=pack<=ntt::max_size?std::bit_ceil(pack):0;\n\
+    \            const U64 pack_work=pad?pad*std::max(1,int(std::bit_width(pad))-1):0;\n\
+    \            const bool direct_ok=brute_work<=cap_direct-measured.direct;\n  \
+    \          const bool packed_ok=pack_work&&pack_work<=cap_packed-measured.packed;\n\
+    \            const bool use_direct=strategy==Strategy::direct ||\n           \
+    \     (strategy==Strategy::adaptive&&direct_ok&&(!packed_ok||brute_work<=3*pack_work));\n\
+    \            if(use_direct){\n                if(!direct_ok)return false;\n  \
+    \              measured.direct+=brute_work;++measured.direct_stripes;\n      \
+    \          for(int j:eligible){\n                    const T z=b(j);\n       \
+    \             for(int k=std::max(level.from,j);k<level.to;++k)write(k,T(z+a(k-j)));\n\
+    \                }\n            }else{\n                if(!packed_ok)return false;\n\
+    \                measured.packed+=pack_work;++measured.packed_stripes;\n     \
+    \           std::vector<ntt::mint> aa(la),bb(lb);\n                for(int i=first_a;i<last_a;++i)aa[U64(i-first_a)*stride+U64(a(i)-alo)]=1;\n\
+    \                for(int j:eligible)bb[U64(j-first)*stride+U64(b(j)-vlo)]=1;\n\
+    \                const auto v=ntt::convolution(aa,bb);\n                for(int\
+    \ k=level.from;k<level.to;++k){\n                    const U64 p=U64(k-first-first_a)*stride;\n\
+    \                    if(p>=v.size())return false;\n                    U64 off=0,lim=std::min<U64>(stride,v.size()-p);\n\
+    \                    while(off<lim&&!v[p+off].val())++off;\n                 \
+    \   if(off==lim)return false; // Refuse an inconsistent stripe rather than using\
+    \ a candidate.\n                    write(k,T(alo+vlo+T(off)));\n            \
+    \    }\n            }\n            return true;\n        };\n        for(int k=1;k<count;++k){\n\
+    \            if(k<blen)min_pref=std::min(min_pref,b(k));\n            const T\
+    \ id=(origin-min_pref)/width;\n            if(id!=cur.id){\n                cur.to=k;\n\
+    \                if(!stripe(cur))return false;\n                prev=cur;cur={k,0,id,min_pref,min_pref};\n\
+    \            }else cur.lo=min_pref;\n        }\n        cur.to=count;\n      \
+    \  return stripe(cur);\n    };\n    for(int start=0;start<m;){\n        const\
+    \ int blen=std::min(n,m-start);\n        if(!process(start,blen,0)||!process(start,blen,1)){\n\
+    \            if(stat)*stat=measured;\n            return {};\n        }\n    \
+    \    start+=blen;\n    }\n    if(stat)*stat=measured;\n    return out;\n}\n\n\
+    } // namespace eez::fast::bounded_monotone_min_plus_detail::one_width\n#line 2\
+    \ \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
     \n#line 8 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::value_dual_detail {\nusing I =\
     \ __int128_t;\nusing Span = std::span<const std::int64_t>;\n\n// The differences\
@@ -578,7 +659,7 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 20 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 21 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -923,11 +1004,44 @@ data:
     \      auto independent = affine_periods::product(a, b, std::min<std::uint64_t>(24'000'000,\
     \ 16 * width));\n        if (!independent.empty()) return independent;\n    }\n\
     \    split = periodic_product(x, y);\n    if (split.empty()) split = periodic_low_runs::product(x,\
-    \ y);\n    if (!split.empty()) return restore(split, s);\n    std::reverse(y.begin(),\
-    \ y.end());\n    return restore(pruned(x, y, true), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\
-    \n// Exact min-plus for integer nondecreasing operands. No infinity sentinel.\n\
-    inline std::vector<__int128_t> bounded_monotone_min_plus(\n        std::span<const\
-    \ std::int64_t> a, std::span<const std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
+    \ y);\n    if (!split.empty()) return restore(split, s);\n    const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;\n\
+    \    if(std::min(x.size(),y.size())>=512&&std::max(w1,w2)>384){\n        // If\
+    \ the wider operand spends most of its time already near its\n        // global\
+    \ floor, long dense strips (and isolated upward outliers)\n        // favor the\
+    \ incumbent tree. Use this only as a dispatch hint.\n        const auto allow_stripes=[&](const\
+    \ Line& line,I aw,I bw){\n            const bool first_is_wider=aw>bw;\n     \
+    \       const Span wide=first_is_wider?a:b;\n            const I base=first_is_wider?line.alo:line.blo;\n\
+    \            const I w=std::min(aw,bw);\n            int nearby=0;\n         \
+    \   for(int h=0;h<64;++h){\n                const auto i=std::size_t(I(h)*(wide.size()-1)/63);\n\
+    \                nearby+=I(wide[i])*line.q-line.p*i-base<=w;\n            }\n\
+    \            return nearby<=48;\n        };\n        if(std::min(w1,w2)>0&&std::min(w1,w2)<=96&&allow_stripes(s,w1,w2)){\n\
+    \            if(auto stripe=one_width::product(x,y);!stripe.empty())return restore(stripe,s);\n\
+    \        }else if(std::min(w1,w2)>96){\n            // The best shared fit can\
+    \ hide a narrow individual operand.\n            // Probe each integer endpoint\
+    \ slope cheaply, then verify the\n            // actual widths before selecting\
+    \ any exact stripe computation.\n            const auto probe=[&](Span z)->Values\
+    \ {\n                const I den=I(z.size()-1);\n                const I p=((I(z.back())-z.front())+den/2)/den;\n\
+    \                if(p*s.q==s.p)return {};\n                I lo=z.front(),hi=lo;\n\
+    \                for(int h=1;h<=48;++h){\n                    const auto i=std::size_t(I(h)*den/48);\n\
+    \                    const I u=I(z[i])-p*i;\n                    lo=std::min(lo,u);hi=std::max(hi,u);\n\
+    \                    if(hi-lo>96)return {};\n                }\n             \
+    \   const auto v=profile(a,b,p,1);\n                const I u1=v.ahi-v.alo,u2=v.bhi-v.blo;\n\
+    \                if(std::min(u1,u2)==0||std::min(u1,u2)>96||std::max(u1,u2)<=384||\n\
+    \                   !allow_stripes(v,u1,u2))return {};\n                const\
+    \ auto run=[&]<class Z>()->Values{\n                    const auto left=residual<Z>(a,v.p,v.q,v.alo),right=residual<Z>(b,v.p,v.q,v.blo);\n\
+    \                    auto stripe=one_width::product(left,right);\n           \
+    \         return stripe.empty()?Values{}:restore(stripe,v);\n                };\n\
+    \                if(v.range()<=std::numeric_limits<std::uint32_t>::max())\n  \
+    \                  return run.template operator()<std::uint32_t>();\n        \
+    \        if(v.range()<=std::numeric_limits<std::uint64_t>::max())\n          \
+    \          return run.template operator()<std::uint64_t>();\n                return\
+    \ run.template operator()<U>();\n            };\n            if(auto stripe=probe(a);!stripe.empty())return\
+    \ stripe;\n            if(auto stripe=probe(b);!stripe.empty())return stripe;\n\
+    \        }\n    }\n    std::reverse(y.begin(), y.end());\n    return restore(pruned(x,\
+    \ y, true), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\n// Exact\
+    \ min-plus for integer nondecreasing operands. No infinity sentinel.\ninline std::vector<__int128_t>\
+    \ bounded_monotone_min_plus(\n        std::span<const std::int64_t> a, std::span<const\
+    \ std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
     \    if (a.empty() || b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
     \    if (a.size() > limit || b.size() > limit - a.size() + 1)\n        throw std::length_error(\"\
     min-plus result too long\");\n    const int n = int(a.size()), m = int(b.size()),\
@@ -1079,11 +1193,12 @@ data:
   - fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
   - fast/convolution/detail/BoundedMonotoneLowBand.hpp
   - fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+  - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - fast/convolution/detail/BoundedMonotoneValueDual.hpp
   isVerificationFile: false
   path: tests/bounded_monotone_affine_periods.cpp
   requiredBy: []
-  timestamp: '2026-12-23 03:25:05+09:00'
+  timestamp: '2026-12-23 03:44:35+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bounded_monotone_affine_periods.cpp

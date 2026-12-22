@@ -1,0 +1,1191 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: daily/algorithm/Smawk.hpp
+    title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\
+      \u9069\u5316"
+  - icon: ':heavy_check_mark:'
+    path: daily/convolution/ConvexKernelMin.hpp
+    title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
+      \u30EB\u6700\u5C0F\u5316\u3068 min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':heavy_check_mark:'
+    path: daily/convolution/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08daily\uFF09"
+  - icon: ':warning:'
+    path: fast/convolution/BoundedMonotoneMinPlus.hpp
+    title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+    title: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneLowBand.hpp
+    title: fast/convolution/detail/BoundedMonotoneLowBand.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+    title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+    title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+    title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/BoundedMonotoneMinPlus.hpp.html\n\
+    #line 2 \"daily/convolution/ConvexKernelMin.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ConvexKernelMin.hpp.html\n\
+    #line 2 \"daily/algorithm/Smawk.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/algorithm/Smawk.hpp.html\n\
+    #include <algorithm>\n#include <cstddef>\n#include <numeric>\n#include <stdexcept>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// better(row, candidate, incumbent)\
+    \ is strict; equal columns favor the earliest.\n// For i<j and a<b, better(i,b,a)\
+    \ must imply better(j,b,a).\ntemplate<class Better>\nstd::vector<std::size_t>\
+    \ smawk(std::size_t rows, std::size_t cols, Better better) {\n    using Size =\
+    \ std::size_t;\n    using List = std::vector<Size>;\n    if (!rows) return {};\n\
+    \    if (!cols) throw std::invalid_argument(\"SMAWK needs a column for every row\"\
+    );\n    List ans(rows), row_ids(rows), col_ids(cols);\n    std::iota(row_ids.begin(),\
+    \ row_ids.end(), Size(0));\n    std::iota(col_ids.begin(), col_ids.end(), Size(0));\n\
+    \    const auto solve = [&](const auto& self, const List& rr, const List& cc)\
+    \ -> void {\n        if (rr.empty()) return;\n        List keep, odd;\n      \
+    \  keep.reserve(std::min(rr.size(), cc.size()));\n        for (Size c : cc) {\n\
+    \            while (!keep.empty() && better(rr[keep.size() - 1], c, keep.back()))\
+    \ keep.pop_back();\n            if (keep.size() < rr.size()) keep.push_back(c);\n\
+    \        }\n        odd.reserve(rr.size() / 2);\n        for (Size i = 1; i <\
+    \ rr.size(); i += 2) odd.push_back(rr[i]);\n        self(self, odd, keep);\n \
+    \       Size l = 0;\n        for (Size i = 0; i < rr.size(); i += 2) {\n     \
+    \       Size r = keep.size() - 1;\n            if (i + 1 < rr.size()) {\n    \
+    \            r = l;\n                while (r < keep.size() && keep[r] != ans[rr[i\
+    \ + 1]]) ++r;\n                if (r == keep.size()) throw std::logic_error(\"\
+    inconsistent SMAWK comparator\");\n            }\n            Size best = l;\n\
+    \            for (Size j = l + 1; j <= r; ++j) if (better(rr[i], keep[j], keep[best]))\
+    \ best = j;\n            ans[rr[i]] = keep[best];\n            l = r;\n      \
+    \  }\n    };\n    solve(solve, row_ids, col_ids);\n    return ans;\n}\n\n} //\
+    \ namespace eez::daily\n#line 6 \"daily/convolution/ConvexKernelMin.hpp\"\n#include\
+    \ <cstdint>\n#include <limits>\n#include <optional>\n#include <span>\n#line 12\
+    \ \"daily/convolution/ConvexKernelMin.hpp\"\n\nnamespace eez::daily {\n\nstruct\
+    \ ConvexKernelMinimum {\n    __int128_t value;\n    std::size_t source;\n    friend\
+    \ bool operator==(const ConvexKernelMinimum&, const ConvexKernelMinimum&) = default;\n\
+    };\n\nnamespace convex_kernel_detail {\nusing I = __int128_t;\nusing Size = std::size_t;\n\
+    using Span = std::span<const std::int64_t>;\n\ninline void convex(Span kernel)\
+    \ {\n    for (Size i = 2; i < kernel.size(); ++i)\n        if (I(kernel[i]) -\
+    \ kernel[i - 1] < I(kernel[i - 1]) - kernel[i - 2])\n            throw std::invalid_argument(\"\
+    convex kernel differences must be nondecreasing\");\n}\n\ntemplate<class Source,\
+    \ class Target, class Output>\nvoid search(Span costs, Span kernel, Size rows,\
+    \ I first, Source source, Target target, Output output) {\n    if (!rows || kernel.empty()\
+    \ || costs.empty()) return;\n    const auto offset = [&](Size i, Size j) { return\
+    \ I(target(i)) - I(source(j)) - first; };\n    const auto category = [&](I v)\
+    \ {\n        if (v < 0) return 1;                   // Right of the valid interval.\n\
+    \        return v < I(kernel.size()) ? 2 : 0;    // Valid, or left of that interval.\n\
+    \    };\n    const auto value = [&](Size j, I v) { return I(costs[j]) + kernel[static_cast<Size>(v)];\
+    \ };\n    const auto minima = smawk(rows, costs.size(), [&](Size row, Size a,\
+    \ Size b) {\n        const I x = offset(row, a), y = offset(row, b);\n       \
+    \ const int xa = category(x), ya = category(y);\n        if (xa != ya) return\
+    \ xa > ya;\n        if (xa == 2) return value(a, x) < value(b, y);\n        //\
+    \ A rightward preference among left-padding columns survives later rows.\n   \
+    \     return xa == 0 && a > b;\n    });\n    for (Size row = 0; row < rows; ++row)\
+    \ {\n        const Size j = minima[row];\n        const I x = offset(row, j);\n\
+    \        if (category(x) == 2) output(row, ConvexKernelMinimum{value(j, x), j});\n\
+    \    }\n}\n} // namespace convex_kernel_detail\n\ninline std::vector<std::optional<ConvexKernelMinimum>>\
+    \ convex_kernel_min(\n    std::span<const std::int64_t> sources, std::span<const\
+    \ std::int64_t> costs,\n    std::span<const std::int64_t> targets, std::span<const\
+    \ std::int64_t> kernel,\n    std::int64_t first_offset) {\n    using namespace\
+    \ convex_kernel_detail;\n    if (sources.size() != costs.size()) throw std::invalid_argument(\"\
+    source and cost counts differ\");\n    if (!std::is_sorted(sources.begin(), sources.end())\
+    \ ||\n        !std::is_sorted(targets.begin(), targets.end()))\n        throw\
+    \ std::invalid_argument(\"convex kernel coordinates must be sorted\");\n    convex(kernel);\n\
+    \    std::vector<std::optional<ConvexKernelMinimum>> result(targets.size());\n\
+    \    search(costs, kernel, targets.size(), first_offset,\n           [&](Size\
+    \ j) { return sources[j]; }, [&](Size i) { return targets[i]; },\n           [&](Size\
+    \ i, ConvexKernelMinimum x) { result[i] = x; });\n    return result;\n}\n\ninline\
+    \ std::vector<__int128_t> minplus_convex_arbitrary(\n    std::span<const std::int64_t>\
+    \ convex_kernel, std::span<const std::int64_t> arbitrary) {\n    using namespace\
+    \ convex_kernel_detail;\n    if (convex_kernel.empty() || arbitrary.empty()) return\
+    \ {};\n    convex(convex_kernel);\n    if (convex_kernel.size() > std::numeric_limits<Size>::max()\
+    \ - (arbitrary.size() - 1))\n        throw std::length_error(\"min-plus result\
+    \ is too large\");\n    std::vector<I> result(convex_kernel.size() + (arbitrary.size()\
+    \ - 1));\n    const auto coordinate = [](Size i) { return i; };\n    search(arbitrary,\
+    \ convex_kernel, result.size(), 0, coordinate, coordinate,\n           [&](Size\
+    \ i, ConvexKernelMinimum x) { result[i] = x.value; });\n    return result;\n}\n\
+    \n} // namespace eez::daily\n#line 2 \"daily/convolution/ntt998.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/convolution/ntt998.hpp.html\n\
+    #line 4 \"daily/convolution/ntt998.hpp\"\n#include <bit>\n#include <concepts>\n\
+    #line 11 \"daily/convolution/ntt998.hpp\"\n\nnamespace eez::daily::ntt998 {\n\
+    using u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing usize = std::size_t;\n\
+    inline constexpr u32 mod = 998244353;\ninline constexpr usize max_size = usize{1}\
+    \ << 23;\n\nclass mint {\n    u32 x = 0;\npublic:\n    constexpr mint() = default;\n\
+    \    template<std::integral T> requires (sizeof(T) <= sizeof(u64))\n    constexpr\
+    \ mint(T v) {\n        if constexpr (std::signed_integral<T>) {\n            auto\
+    \ r = static_cast<std::int64_t>(v) % mod;\n            x = static_cast<u32>(r\
+    \ < 0 ? r + mod : r);\n        } else x = static_cast<u32>(static_cast<u64>(v)\
+    \ % mod);\n    }\n    constexpr u32 val() const { return x; }\n    constexpr mint&\
+    \ operator+=(mint b) { x += b.x; if (x >= mod) x -= mod; return *this; }\n   \
+    \ constexpr mint& operator-=(mint b) { x += mod - b.x; if (x >= mod) x -= mod;\
+    \ return *this; }\n    constexpr mint& operator*=(mint b) { x = static_cast<u32>(u64{x}\
+    \ * b.x % mod); return *this; }\n    friend constexpr mint operator+(mint a, mint\
+    \ b) { return a += b; }\n    friend constexpr mint operator-(mint a, mint b) {\
+    \ return a -= b; }\n    friend constexpr mint operator*(mint a, mint b) { return\
+    \ a *= b; }\n    friend constexpr bool operator==(mint, mint) = default;\n   \
+    \ constexpr mint operator-() const { return mint{} - *this; }\n    constexpr mint\
+    \ pow(u64 n) const {\n        mint a = *this, r = 1;\n        for (; n; n >>=\
+    \ 1, a *= a) if (n & 1) r *= a;\n        return r;\n    }\n    constexpr mint\
+    \ inv() const {\n        if (!x) throw std::domain_error(\"inverse of zero\");\n\
+    \        return pow(mod - 2);\n    }\n};\n\nnamespace detail {\n// DIF forward\
+    \ and DIT inverse: internal bit-reversed order, no permutation pass.\ntemplate<bool\
+    \ inverse> void transform(std::span<mint> a) {\n    const usize n = a.size();\n\
+    \    for (usize len = inverse ? 2 : n; len >= 2 && len <= n; len = inverse ? len\
+    \ * 2 : len / 2) {\n        const usize h = len / 2;\n        const mint step\
+    \ = mint{3}.pow(inverse ? mod - 1 - (mod - 1) / len : (mod - 1) / len);\n    \
+    \    for (usize i = 0; i < n; i += len) {\n            mint w = 1;\n         \
+    \   for (usize j = 0; j < h; ++j, w *= step) {\n                const mint x =\
+    \ a[i+j], y = a[i+j+h];\n                if constexpr (inverse) {\n          \
+    \          a[i+j] = x + y*w; a[i+j+h] = x - y*w;\n                } else {\n \
+    \                   a[i+j] = x + y; a[i+j+h] = (x - y)*w;\n                }\n\
+    \            }\n        }\n    }\n    if constexpr (inverse) {\n        const\
+    \ mint scale = mint{n}.inv();\n        for (auto& x : a) x *= scale;\n    }\n\
+    }\n}\n\ninline std::vector<mint> convolution(std::span<const mint> a, std::span<const\
+    \ mint> b) {\n    if (a.empty() || b.empty()) return {};\n    if (b.size() > max_size\
+    \ || a.size() > max_size - b.size() + 1)\n        throw std::length_error(\"daily\
+    \ NTT result exceeds 2^23\");\n    const usize need = a.size() + b.size() - 1;\n\
+    \    if (std::min(a.size(), b.size()) <= 32) {\n        std::vector<mint> c(need);\n\
+    \        if (a.size() > b.size()) std::swap(a, b);\n        for (usize i = 0;\
+    \ i < a.size(); ++i)\n            for (usize j = 0; j < b.size(); ++j) c[i+j]\
+    \ += a[i] * b[j];\n        return c;\n    }\n    const usize n = std::bit_ceil(need);\n\
+    \    std::vector<mint> x(a.begin(), a.end());\n    x.resize(n);\n    detail::transform<false>(x);\n\
+    \    if (a.data() == b.data() && a.size() == b.size()) {\n        for (auto& v\
+    \ : x) v *= v;\n    } else {\n        std::vector<mint> y(b.begin(), b.end());\n\
+    \        y.resize(n);\n        detail::transform<false>(y);\n        for (usize\
+    \ i = 0; i < n; ++i) x[i] *= y[i];\n    }\n    detail::transform<true>(x);\n \
+    \   x.resize(need);\n    return x;\n}\n\ninline std::vector<mint> square(std::span<const\
+    \ mint> a) { return convolution(a, a); }\n\ntemplate<std::integral T, std::integral\
+    \ U>\nrequires (sizeof(T) <= sizeof(u64) && sizeof(U) <= sizeof(u64))\nstd::vector<int>\
+    \ convolution_mod(const std::vector<T>& a, const std::vector<U>& b) {\n    const\
+    \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
+    \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
+    \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
+    \    return out;\n}\n}\n#line 2 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp.html\n\
+    \n#line 5 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\n#include\
+    \ <array>\n#line 11 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
+    \n#include <utility>\n#line 13 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
+    \n\nnamespace eez::fast::bounded_monotone_min_plus_detail::affine_periods {\n\
+    using I=__int128_t;\nusing u64=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\
+    inline constexpr I inf=I(1)<<110;\n\nstruct Period { int step; I rise; };\n\n\
+    // A d-period of the 2*cap prefix also leaves its shortest p-period block\n//\
+    \ invariant under cycle shift d: x[i+d]==x[i] for all i<p. Therefore gcd(p,d)\n\
+    // would itself be a prefix period, so p divides d. If the repeating\n// p-pattern\
+    \ fails later, every candidate d<=cap fails.\ninline Period detect(Span x,int\
+    \ cap) {\n    const int n=int(x.size()),len=n-1, sample=int(std::min<std::int64_t>(len,2LL*cap));\n\
+    \    if(sample<=0)return {n,0};\n    const auto value=[&](int i){return u64(x[i+1])-u64(x[i]);};\n\
+    \    // A short prefix of the differences must reappear at the true period.\n\
+    \    // Reject generic inputs without allocation when no shift can match.\n  \
+    \  constexpr int probe=8;\n    if(std::int64_t(cap)+probe<=len) {\n        std::array<u64,probe>\
+    \ initial{};\n        for(int i=0;i<probe;++i)initial[i]=value(i);\n        bool\
+    \ possible=false;\n        for(int d=1;d<=cap && !possible;++d) {\n          \
+    \  int i=0;\n            while(i<probe && initial[i]==value(i+d))++i;\n      \
+    \      possible=i==probe;\n        }\n        if(!possible)return {n,0};\n   \
+    \ }\n    std::vector<int> pi(sample);\n    for(int i=1;i<sample;++i) {\n     \
+    \   const u64 v=value(i);\n        int j=pi[i-1];\n        while(j && v!=value(j))j=pi[j-1];\n\
+    \        pi[i]=j+int(v==value(j));\n    }\n    const int p=sample-pi.back();\n\
+    \    if(p>cap)return {n,0};\n    for(int i=sample;i<len;++i)\n        if(value(i)!=value(i-p))return\
+    \ {n,0};\n    return {p,I(x[p])-x[0]};\n}\n\nenum class Middle { none, cyclic,\
+    \ sliding };\nstruct Plan { Period a,b; int modulus; Middle method; u64 work;\
+    \ };\ninline Plan plan(Span a,Span b,u64 budget,int cap) {\n    const int n=int(a.size()),m=int(b.size());\n\
+    \    if(!n || !m || n>m)return {};\n    const auto pa=detect(a,cap),pb=detect(b,cap);\n\
+    \    const int p=pa.step,q=pb.step,mid=m-n-1;\n    if(p==n && q==m)return {};\n\
+    \    const auto prefix=2*u64(p)*std::min(q,n);\n    if(prefix>budget)return {};\n\
+    \    Plan out{pa,pb,0,Middle::none,prefix};\n    if(mid<=0)return out;\n    const\
+    \ int g=std::gcd(p,q);\n    const bool covered_common=p<n && q<m && pa.rise*q==pb.rise*p\
+    \ && u64(p/g)*q<=u64(n);\n    const int mod=covered_common?g:q;\n    const auto\
+    \ cyclic=q<m?u64(std::min(n,mod))*mod:std::numeric_limits<u64>::max();\n    const\
+    \ auto sliding=p<n?u64(p)*mid+2*u64(m):std::numeric_limits<u64>::max();\n    if(std::min(cyclic,sliding)>budget-prefix)return\
+    \ {};\n    if(cyclic<=sliding) {\n        out.modulus=mod;out.method=Middle::cyclic;out.work+=cyclic;\n\
+    \    } else {\n        out.method=Middle::sliding;out.work+=sliding;\n    }\n\
+    \    return out;\n}\n\ninline void prefix(Span a,Span b,Period p,Period q,std::span<I>\
+    \ z,bool rev) {\n    const int n=int(a.size()),m=int(b.size()),l=int(z.size());\n\
+    \    // Every prefix diagonal k<n is unbounded above in each operand.\n    //\
+    \ An index >= its step can be reduced once with the known rise;\n    // either\
+    \ the remaining pair lies in the base rectangle or one term\n    // of this recurrence\
+    \ is tight.\n    const auto ax=[&](int i){return a[rev?n-1-i:i];};\n    const\
+    \ auto bx=[&](int i){return b[rev?m-1-i:i];};\n    const auto y=[&](int k)->I&{return\
+    \ z[rev?l-1-k:k];};\n    if(rev){p.rise=-p.rise;q.rise=-q.rise;}\n    for(int\
+    \ k=0;k<n;++k)y(k)=inf;\n    for(int i=0;i<p.step;++i) {\n        const auto v=I(ax(i));\n\
+    \        const int stop=std::min(q.step,n-i);\n        for(int j=0;j<stop;++j)y(i+j)=std::min(y(i+j),v+bx(j));\n\
+    \    }\n    for(int k=std::min(p.step,q.step);k<n;++k) {\n        I best=y(k);\n\
+    \        if(k>=p.step)best=std::min(best,y(k-p.step)+p.rise);\n        if(k>=q.step)best=std::min(best,y(k-q.step)+q.rise);\n\
+    \        y(k)=best;\n    }\n}\n\ninline std::vector<I> sliding_residue(std::span<const\
+    \ I> x,int p,int w) {\n    const int m=int(x.size());\n    std::vector<I> low(m);\n\
+    \    std::vector<int> que((m-1)/p+1);\n    const auto memory=std::int64_t(p)*w;\n\
+    \    for(int r=0;r<p;++r) {\n        int head=0,tail=0;\n        for(std::int64_t\
+    \ j=r;j<m;j+=p) {\n            while(head!=tail && que[head]<=j-memory)++head;\n\
+    \            while(head!=tail && x[que[tail-1]]>=x[std::size_t(j)])--tail;\n \
+    \           que[tail++]=int(j);\n            low[std::size_t(j)]=x[que[head]];\n\
+    \        }\n    }\n    return low;\n}\n\n// Nondecreasing signed-64 inputs and\
+    \ <=INT_MAX output length, as already\n// enforced by the public wrapper. There\
+    \ is no infinity input or output.\ninline std::vector<I> product(Span a,Span b,u64\
+    \ budget,int cap=4096) {\n    if(a.size()>b.size())std::swap(a,b);\n    const\
+    \ int n=int(a.size()),m=int(b.size());\n    const auto pl=plan(a,b,budget,cap);\n\
+    \    if(!pl.a.step)return {};\n    std::vector<I> z(n+(m-1));\n    prefix(a,b,pl.a,pl.b,z,false);\n\
+    \    prefix(a,b,pl.a,pl.b,z,true);\n    if(pl.method==Middle::cyclic) {\n    \
+    \    // In the middle all A positions are feasible. Remove the longer\n      \
+    \  // operand's slope with exact integer scaling, then compress A phases\n   \
+    \     // and perform one cyclic min-plus of the now-periodic B phases.\n     \
+    \   const int q=pl.b.step,d=pl.modulus;\n        const I rise=pl.b.rise;\n   \
+    \     std::vector<I> aa(d,inf),bb(d,inf),c(d,inf);\n        const int asize=d<q?pl.a.step:n;\n\
+    \        for(int i=0;i<asize;++i)aa[i%d]=std::min(aa[i%d],I(a[i])*q-I(i)*rise);\n\
+    \        for(int i=0;i<q;++i)bb[i%d]=std::min(bb[i%d],I(b[i])*q-I(i)*rise);\n\
+    \        for(int i=0;i<std::min(n,d);++i) {\n            int k=i;\n          \
+    \  for(int j=0;j<d;++j) {\n                c[k]=std::min(c[k],aa[i]+bb[j]);\n\
+    \                if(++k==d)k=0;\n            }\n        }\n        for(int k=n;k<m-1;++k)z[k]=(c[k%d]+I(k)*rise)/q;\n\
+    \    } else if(pl.method==Middle::sliding) {\n        // Instead remove the smaller\
+    \ operand's slope. A phase r contributes\n        // A[r]+the sliding minimum\
+    \ of the same residue of transformed B;\n        // the phase window lengths differ\
+    \ by at most one.\n        const int p=pl.a.step,small=n/p,extra=n%p;\n      \
+    \  const I rise=pl.a.rise;\n        std::vector<I> aphase(p),transformed(m);\n\
+    \        for(int i=0;i<p;++i)aphase[i]=I(a[i])*p-I(i)*rise;\n        for(int j=0;j<m;++j)transformed[j]=I(b[j])*p-I(j)*rise;\n\
+    \        const auto low=sliding_residue(transformed,p,small);\n        const auto\
+    \ high=extra?sliding_residue(transformed,p,small+1):std::vector<I>{};\n      \
+    \  for(int k=n;k<m-1;++k) {\n            I v=inf;\n            for(int i=0;i<extra;++i)v=std::min(v,aphase[i]+high[k-i]);\n\
+    \            for(int i=extra;i<p;++i)v=std::min(v,aphase[i]+low[k-i]);\n     \
+    \       z[k]=(v+I(k)*rise)/p;\n        }\n    }\n    return z;\n}\n} // namespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::affine_periods\n#line 2 \"fast/convolution/detail/BoundedMonotoneLowBand.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneLowBand.hpp.html\n\
+    #line 9 \"fast/convolution/detail/BoundedMonotoneLowBand.hpp\"\n\nnamespace eez::fast::bounded_monotone_min_plus_detail\
+    \ {\n\ntemplate<class T>\nstruct TiledBand {\n    static constexpr int log_width\
+    \ = 11;\n    static constexpr int width = 1 << log_width;\n    std::vector<T>\
+    \ best;\n    std::vector<int> cap;\n\n    bool has(int k) const {\n        const\
+    \ int threshold = cap[k >> log_width];\n        return threshold >= 0 && best[k]\
+    \ <= T(threshold);\n    }\n};\n\n// The score cutoff is chosen separately for\
+    \ each output tile. A candidate\n// belonging to a tile arrives from one of two\
+    \ adjacent input-block sums.\n// Counting the full block rectangle for both possible\
+    \ tiles deliberately\n// overestimates work. Enumerating every pair below its\
+    \ actual tile's cutoff\n// makes each returned finite score exact. Other rows\
+    \ need a separate solve.\ntemplate<class T>\nTiledBand<T> tiled_band(const std::vector<T>&\
+    \ a, const std::vector<T>& rb, bool zeros) {\n    using R=TiledBand<T>;\n    if\
+    \ (zeros || std::min(a.size(),rb.size())<64 || a.size()+rb.size()<16384)\n   \
+    \     return {};\n    const T ma=*std::max_element(a.begin(),a.end()), mb=*std::max_element(rb.begin(),rb.end());\n\
+    \    if (ma>384 || mb>384 || ma+mb>512) return {};\n    // Flat noise is already\
+    \ wide in a short window. A wandering trend\n    // usually has a much smaller\
+    \ short-window span: let the old tree handle it.\n    const auto flat = [](const\
+    \ std::vector<T>& x, T range) {\n        constexpr int samples = 16;\n       \
+    \ const std::size_t width = std::min<std::size_t>(512, x.size());\n        std::array<T,\
+    \ samples> spans{};\n        for (int i = 0; i < samples; ++i) {\n           \
+    \ const auto l = std::size_t(std::uint64_t(i) * (x.size()-width) / (samples-1));\n\
+    \            const auto [lo, hi] = std::minmax_element(x.begin()+l, x.begin()+l+width);\n\
+    \            spans[i] = *hi - *lo;\n        }\n        auto mid = spans.begin()\
+    \ + samples/2;\n        std::nth_element(spans.begin(), mid, spans.end());\n \
+    \       return 4 * (*mid) >= range;\n    };\n    if (!flat(a, ma) || !flat(rb,\
+    \ mb)) return {};\n    const int width=R::width, lev=int(ma+mb)+1;\n    const\
+    \ int n=int(a.size()),m=int(rb.size()),len=n+(m-1);\n    using Entry=std::pair<unsigned,std::vector<int>>;\n\
+    \    using Block=std::vector<Entry>;\n    const auto partition=[&](const std::vector<T>&\
+    \ x,int xmax,bool rev){\n        std::vector<Block> blocks((x.size()+width-1)>>R::log_width);\n\
+    \        std::vector<std::vector<int>> vals(xmax+1);\n        for(int l=0;l<int(x.size());)\
+    \ {\n            const int r=l+std::min(width,int(x.size())-l);\n            for(int\
+    \ i=l;i<r;++i) {\n                const auto v=x[rev?int(x.size())-1-i:i];\n \
+    \               vals[std::size_t(v)].push_back(i);\n            }\n          \
+    \  auto& b=blocks[l>>R::log_width];\n            for(unsigned v=0;v<vals.size();++v)\
+    \ if(!vals[v].empty()) {\n                b.emplace_back(v,std::move(vals[v]));\n\
+    \                vals[v].clear();\n            }\n            l=r;\n        }\n\
+    \        return blocks;\n    };\n    const auto x=partition(a,int(ma),false),\
+    \ y=partition(rb,int(mb),true);\n    std::uint64_t X=0,Y=0;\n    for(const auto&\
+    \ b:x)X+=b.size();\n    for(const auto& b:y)Y+=b.size();\n    if(X*Y>std::min<std::uint64_t>(18'000'000,48*std::uint64_t(len)))\
+    \ return {};\n    const int out_tiles=((len-1)>>R::log_width)+1;\n    std::vector<std::uint64_t>\
+    \ counts(std::size_t(out_tiles+1)*lev);\n    for(int i=0;i<int(x.size());++i)for(int\
+    \ j=0;j<int(y.size());++j){\n        auto* c=counts.data()+std::size_t(i+j)*lev;\n\
+    \        for(const auto& [u,xs]:x[i])for(const auto& [v,ys]:y[j]){\n         \
+    \   const auto w=std::uint64_t(xs.size())*ys.size();\n            c[u+v]+=w;c[lev+u+v]+=w;\n\
+    \        }\n    }\n    std::vector<int> cap(out_tiles+1,-1);\n    constexpr unsigned\
+    \ pairs_per_output=56;\n    std::uint64_t work=0;\n    for(int i=0;i<out_tiles;++i){\n\
+    \        std::uint64_t sofar=0;\n        const auto* c=counts.data()+std::size_t(i)*lev;\n\
+    \        const auto budget=unsigned(std::min(width,len-i*width))*pairs_per_output;\n\
+    \        for(int v=0;v<lev && sofar+c[v]<=budget;++v){\n            sofar+=c[v];\n\
+    \            cap[i]=v;\n        }\n        work+=sofar;\n    }\n    if(work<std::uint64_t(len)/4)return\
+    \ {};\n    std::vector<T> best(len,~T(0));\n    for(int i=0;i<int(x.size());++i)for(int\
+    \ j=0;j<int(y.size());++j){\n        const int ca=cap[i+j],cb=cap[i+j+1],c=std::max(ca,cb);\n\
+    \        if(c<0)continue;\n        for(const auto& [u,xs]:x[i]) {\n          \
+    \  if(int(u)>c)break;\n            for(const auto& [v,ys]:y[j]){\n           \
+    \     const int score=int(u+v);\n                if(score>c)break;\n         \
+    \       if(score<=ca && score<=cb) {\n                    for(const int xi:xs)for(const\
+    \ int yi:ys) {\n                        const int k=xi+yi;best[k]=std::min(best[k],T(score));\n\
+    \                    }\n                } else {\n                    for(const\
+    \ int xi:xs)for(const int yi:ys) {\n                        const int k=xi+yi;if(score<=cap[k>>R::log_width])best[k]=std::min(best[k],T(score));\n\
+    \                    }\n                }\n            }\n        }\n    }\n \
+    \   return {std::move(best), std::move(cap)};\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneLowRuns.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneLowRuns.hpp.html\n\
+    \n#line 7 \"fast/convolution/detail/BoundedMonotoneLowRuns.hpp\"\n#include <cassert>\n\
+    #line 13 \"fast/convolution/detail/BoundedMonotoneLowRuns.hpp\"\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::periodic_low_runs\
+    \ {\n\nusing u64 = std::uint64_t;\n\nstruct Statistics {\n    int pa=0,pb=0,groups_a=0,groups_b=0,unresolved=0;\n\
+    \    u64 window_work=0,remaining_work=0,repair_queries=0;\n    int holes_a=0,holes_b=0;\n\
+    \    u64 single_pairs=0,single_visits=0;\n    bool isolated=false;\n    u64 sparse_one_side_pairs=0;\n\
+    };\n\ntemplate<class T> struct Run { int first,count; T value; };\ntemplate<class\
+    \ T> struct HoleRun {\n    Run<T> stem;\n    std::vector<unsigned char> allowed;\n\
+    };\ntemplate<class T> struct Plan {\n    int period=0;\n    T high{};\n    u64\
+    \ work=0;\n    std::vector<Run<T>> runs;\n    std::vector<HoleRun<T>> holes;\n\
+    };\n\ninline u64 next_sample(u64& x) {\n    x^=x<<13;\n    x^=x>>7;\n    x^=x<<17;\n\
+    \    return x;\n}\n\ntemplate<class T>\nT pilot_cut(const std::vector<T>& x) {\n\
+    \    constexpr int samples=512;\n    std::array<T,samples> v;\n    u64 rng=0x8a016443a1cd82cfULL;\n\
+    \    for(T& e:v)e=x[next_sample(rng)%x.size()];\n    auto d=v.begin()+samples*9/10;\n\
+    \    std::nth_element(v.begin(),d,v.end());\n    return *d/4;\n}\n\ninline int\
+    \ exact_period(const std::vector<unsigned char>& a) {\n    std::vector<int> prefix(a.size());\n\
+    \    for(int i=1;i<int(a.size());++i){\n        int j=prefix[i-1];\n        while(j&&a[i]!=a[j])j=prefix[j-1];\n\
+    \        prefix[i]=j+int(a[i]==a[j]);\n    }\n    return int(a.size())-prefix.back();\n\
+    }\n\n// Sampling is solely a dispatch hint. Any proposed positive period works.\n\
+    template<bool Secondary=false>\ninline std::vector<int> proposed_periods(const\
+    \ std::vector<unsigned char>& a,const std::vector<int>& low,int max_d) {\n   \
+    \ if(const int d=exact_period(a);d<=max_d)return {d};\n    // A second probe keeps\
+    \ exact periods at any accepted density, but\n    // does not scan for approximate\
+    \ recurrence in broad flat noise.\n    if constexpr(Secondary)if(low.size()>a.size()/8)return\
+    \ {};\n    max_d=std::min(max_d,8192);\n    if(max_d<2)return {};\n    constexpr\
+    \ int cap=144;\n    const int size=int(a.size()),count=std::min(cap,int(low.size()));\n\
+    \    std::array<int,cap> sample;\n    // Spread sampled low occurrences throughout\
+    \ the entire sequence.\n    for(int i=0;i<count;++i)sample[i]=low[std::size_t(i)*(low.size()-1)/std::max(1,count-1)];\n\
+    \    struct Candidate {int score,d;};\n    std::vector<Candidate> candidates;\n\
+    \    for(int d=2;d<=max_d;++d){\n        int yes=0,total=0;\n        for(int j=0;j<count;++j){\n\
+    \            const int p=sample[j];\n            if(p>=d){yes+=a[p-d];++total;}\n\
+    \            if(p<size-d){yes+=a[p+d];++total;}\n        }\n        if(100*yes>=58*total)candidates.push_back({100000*yes/total,d});\n\
+    \    }\n    std::sort(candidates.begin(),candidates.end(),[](auto x,auto y){\n\
+    \        return x.score!=y.score?x.score>y.score:x.d<y.d;\n    });\n    std::vector<int>\
+    \ result;\n    if(candidates.empty())return result;\n    int smallest=candidates[0].d;\n\
+    \    for(const auto& c:candidates)\n        if(c.score+8000>=candidates[0].score)smallest=std::min(smallest,c.d);\n\
+    \    result.push_back(smallest);\n    for(const auto& c:candidates){\n       \
+    \ if(result.size()==8)break;\n        if(c.d!=smallest)result.push_back(c.d);\n\
+    \    }\n    return result;\n}\n\ntemplate<class T>\nu64 window_work(const std::vector<T>&\
+    \ a,const std::vector<int>& low,int d,int other){\n    u64 starts=0;\n    for(int\
+    \ i:low)starts+=i<d||a[i-d]!=a[i];\n    return starts*u64(other)+(u64(low.size())-starts)*u64(d);\n\
+    }\n\ntemplate<class T>\nPlan<T> canonical_plan(const std::vector<T>& a,const std::vector<int>&\
+    \ low,int d,T high,u64 work){\n    const int n=int(a.size());\n    Plan<T> p;\n\
+    \    p.period=d;p.high=high;p.work=work;\n    for(int i:low)if(i<d||a[i-d]!=a[i]){\n\
+    \        int end=i;\n        while(end<n-d&&a[end+d]==a[i])end+=d;\n        p.runs.push_back({i,(end-i)/d+1,a[i]});\n\
+    \    }\n    return p;\n}\n\n// Compress a strict majority of the identical low-value\
+    \ positions of a\n// residue into one progression hull, while retaining an exact\
+    \ hole mask.\ntemplate<class T>\nvoid fold_holes(const std::vector<T>& a,Plan<T>&\
+    \ p,int other){\n    const int d=p.period;\n    if(p.runs.size()<4)return;\n \
+    \   struct Pivot { T value{};int votes=0,count=0,runs=0,first=0,last=0;bool used=false;\
+    \ };\n    std::vector<Pivot> majority(d);\n    for(const auto& s:p.runs){\n  \
+    \      auto& m=majority[s.first%d];\n        if(!m.votes){m.value=s.value;m.votes=s.count;}\n\
+    \        else if(m.value==s.value)m.votes+=s.count;\n        else if(m.votes>=s.count)m.votes-=s.count;\n\
+    \        else{m.value=s.value;m.votes=s.count-m.votes;}\n    }\n    for(const\
+    \ auto& s:p.runs){\n        auto& m=majority[s.first%d];\n        if(m.value!=s.value)continue;\n\
+    \        if(!m.runs)m.first=s.first;\n        m.last=s.first+(s.count-1)*d;\n\
+    \        m.count+=s.count;++m.runs;\n    }\n    for(auto& m:majority)if(m.runs>=4&&m.count>=32){\n\
+    \        const int width=(m.last-m.first)/d+1;\n        if(3*u64(m.count)<2*u64(width))continue;\n\
+    \        const u64 old=u64(m.runs)*other+u64(m.count-m.runs)*d;\n        const\
+    \ u64 now=u64(other)+u64(width-1)*d;\n        if(old<=now)continue;\n        HoleRun<T>\
+    \ saved{{m.first,width,m.value},std::vector<unsigned char>(width)};\n        for(int\
+    \ j=0;j<width;++j)saved.allowed[j]=a[m.first+j*d]==m.value;\n        p.holes.push_back(std::move(saved));\n\
+    \        m.used=true;p.work-=old-now;\n    }\n    if(p.holes.empty())return;\n\
+    \    p.runs.erase(std::remove_if(p.runs.begin(),p.runs.end(),[&](const auto& s){\n\
+    \        const auto& m=majority[s.first%d];return m.used&&s.value==m.value;\n\
+    \    }),p.runs.end());\n}\n\ntemplate<bool Secondary=false,class T>\nstd::optional<Plan<T>>\
+    \ make_plan(const std::vector<T>& a,int other,u64 max_work){\n    const int n=int(a.size()),max_d=std::min(65536,std::min(n,other)/8);\n\
+    \    if(max_d<2)return {};\n    const T cut=pilot_cut(a);\n    T high=~T(0);\n\
+    \    std::vector<unsigned char> mask(a.size());\n    std::vector<int> low;\n \
+    \   for(int i=0;i<n;++i){\n        if((mask[i]=a[i]<=cut)!=0)low.push_back(i);\n\
+    \        else high=std::min(high,a[i]);\n    }\n    // Do not spend time looking\
+    \ for periodicity in broadly mixed residuals.\n    if(low.size()<16||low.size()>a.size()/3)return\
+    \ {};\n    std::array<int,8> spread{};\n    for(const int i:low)++spread[u64(8)*i/n];\n\
+    \    if(*std::min_element(spread.begin(),spread.end())<int(std::max<std::size_t>(1,low.size()/128)))return\
+    \ {};\n    const auto periods=proposed_periods<Secondary>(mask,low,max_d);\n \
+    \   std::optional<Plan<T>> best;\n    for(const int candidate:periods){\n    \
+    \    const u64 cost=window_work(a,low,candidate,other);\n        if(cost>4*max_work)continue;\
+    \ // Limit planning on dense nonperiodic noise.\n        auto plan=canonical_plan(a,low,candidate,high,cost);\n\
+    \        fold_holes(a,plan,other);\n        if(plan.work<=max_work&&(!best||plan.work<best->work))best=std::move(plan);\n\
+    \    }\n    return best;\n}\n\ninline std::vector<int> offsets(int size,int d){\n\
+    \    std::vector<int> start(std::size_t(d)+1);\n    for(int r=0;r<d;++r)start[r+1]=start[r]+size/d+int(r<size%d);\n\
+    \    return start;\n}\n\n// Argmin on contiguous slices of packed B. Prefix/suffix\
+    \ minima per\n// fixed block plus a sparse table of block minima use O(M) words\
+    \ here\n// (machine-word sized indices, fixed domain and block width).\ntemplate<class\
+    \ T> class Blocks {\n    const std::vector<T>& values;\n    static constexpr int\
+    \ width=16;\n    std::vector<int> prefix,suffix;\n    std::vector<std::vector<int>>\
+    \ levels;\n    int pick(int a,int b)const{return values[a]<values[b]?a:b;}\npublic:\n\
+    \    explicit Blocks(const std::vector<T>& v):values(v),prefix(v.size()),suffix(v.size()){\n\
+    \        const int n=int(v.size()),nb=n/width+int(n%width!=0);\n        levels.emplace_back(nb);\n\
+    \        for(int i=0;i<n;++i){\n            prefix[i]=i%width?pick(prefix[i-1],i):i;\n\
+    \            levels[0][i/width]=prefix[i];\n        }\n        for(int i=n;i-->0;)suffix[i]=i==n-1||i%width==width-1?i:pick(i,suffix[i+1]);\n\
+    \        for(int h=1;(unsigned(1)<<h)<=unsigned(nb);++h){\n            const int\
+    \ step=1<<(h-1),size=nb-(step<<1)+1;\n            const auto& prev=levels.back();\n\
+    \            std::vector<int> next(size);\n            for(int i=0;i<size;++i)next[i]=pick(prev[i],prev[i+step]);\n\
+    \            levels.push_back(std::move(next));\n        }\n    }\n    int min_pos(int\
+    \ l,int r)const{\n        assert(0<=l&&l<r&&r<=int(values.size()));\n        const\
+    \ int first=l/width,last=(r-1)/width;\n        if(first==last){\n            int\
+    \ answer=l;\n            for(int i=l+1;i<r;++i)answer=pick(answer,i);\n      \
+    \      return answer;\n        }\n        int answer=pick(suffix[l],prefix[r-1]);\n\
+    \        const int middle=last-first-1;\n        if(middle){\n            const\
+    \ int level=int(std::bit_width(unsigned(middle)))-1;\n            answer=pick(answer,pick(levels[level][first+1],levels[level][last-(1<<level)]));\n\
+    \        }\n        return answer;\n    }\n};\n\n// Exact products with the union\
+    \ of constant runs and hole-masked\n// progression hulls. Residue rows are contiguous\
+    \ during all updates.\ntemplate<bool SkipSingletons=false,class T>\nbool apply_runs(const\
+    \ Plan<T>& plan,const std::vector<T>& b,std::vector<T>& answer,\n            \
+    \    u64& repairs,u64 repair_cap){\n    const int d=plan.period,m=int(b.size()),len=int(answer.size());\n\
+    \    bool long_run=!plan.holes.empty();\n    for(const auto& s:plan.runs)if(s.count==1){\n\
+    \        if constexpr(!SkipSingletons){\n            T* dst=answer.data()+s.first;\n\
+    \            for(int j=0;j<m;++j)dst[j]=std::min(dst[j],T(s.value+b[j]));\n  \
+    \      }\n    }else long_run=true;\n    if(!long_run)return true;\n    const auto\
+    \ bi=offsets(m,d),ci=offsets(len,d);\n    std::vector<T> packed_b(b.size()),packed_c(answer.size(),~T(0));\n\
+    \    for(int r=0;r<d;++r)\n        for(std::size_t j=std::size_t(r),k=std::size_t(bi[r]);k<std::size_t(bi[r+1]);j+=d,++k)packed_b[k]=b[j];\n\
+    \    std::vector<int> queue(std::size_t(m/d)+1);\n    struct Part{int lo,hi,arg;};\n\
+    \    std::vector<Part> pending;\n    std::optional<Blocks<T>> rmq;\n    if(!plan.holes.empty())rmq.emplace(packed_b);\n\
+    \    const auto consume=[&]<bool HasHoles>(const Run<T>& s,const unsigned char*\
+    \ allowed){\n        const int h=s.count,r0=s.first%d,q0=s.first/d;\n        for(int\
+    \ r=0;r<d;++r){\n            const int n=bi[r+1]-bi[r];\n            if(!n)continue;\n\
+    \            const int mod=r+r0,start=q0+int(mod>=d);\n            T* const dst=packed_c.data()+ci[mod>=d?mod-d:mod]+start;\n\
+    \            const T* vals=packed_b.data()+bi[r];\n            int head=0,tail=0;\n\
+    \            for(int k=0;k<n+(h-1);++k){\n                if(k<n){\n         \
+    \           while(head!=tail&&vals[queue[tail-1]]>=vals[k])--tail;\n         \
+    \           queue[tail++]=k;\n                }\n                if(queue[head]<=k-h)++head;\n\
+    \                assert(head<tail);\n                const int j=queue[head];\n\
+    \                const T score=T(s.value+vals[j]);\n                if(score>=dst[k])continue;\n\
+    \                if constexpr(!HasHoles){\n                    dst[k]=score;continue;\n\
+    \                }else if(allowed[k-j]){dst[k]=score;continue;}\n            \
+    \    // The deque witness was a hole. Split out that point,\n                //\
+    \ then repair only intervals that can still improve.\n                pending.clear();\n\
+    \                const auto add=[&](int lo,int hi){\n                    if(lo>=hi)return\
+    \ true;\n                    if(++repairs>repair_cap)return false;\n         \
+    \           const int arg=rmq->min_pos(bi[r]+lo,bi[r]+hi)-bi[r];\n           \
+    \         if(T(s.value+vals[arg])<dst[k])pending.push_back({lo,hi,arg});\n   \
+    \                 return true;\n                };\n                const auto\
+    \ split=[&](int lo,int hi,int arg){\n                    const auto before=pending.size();\n\
+    \                    if(!add(lo,arg)||!add(arg+1,hi))return false;\n         \
+    \           if(pending.size()==before+2&&vals[pending.back().arg]>vals[pending[before].arg])\n\
+    \                        std::swap(pending.back(),pending[before]);\n        \
+    \            return true;\n                };\n                if(!split(std::max(0,k-h+1),std::min(n,k+1),j))return\
+    \ false;\n                while(!pending.empty()){\n                    const\
+    \ auto part=pending.back();pending.pop_back();\n                    const T value=T(s.value+vals[part.arg]);\n\
+    \                    if(value>=dst[k])continue;\n                    if(allowed[k-part.arg])dst[k]=value;\n\
+    \                    else if(!split(part.lo,part.hi,part.arg))return false;\n\
+    \                }\n            }\n        }\n        return true;\n    };\n \
+    \   for(const auto& s:plan.runs)if(s.count>1&&!consume.template operator()<false>(s,nullptr))return\
+    \ false;\n    for(const auto& s:plan.holes)if(!consume.template operator()<true>(s.stem,s.allowed.data()))return\
+    \ false;\n    for(int r=0;r<d;++r)\n        for(std::size_t j=std::size_t(r),k=std::size_t(ci[r]);k<std::size_t(ci[r+1]);j+=d,++k)answer[j]=std::min(answer[j],packed_c[k]);\n\
+    \    return true;\n}\n\n// After doing both non-singleton orientations, the only\
+    \ missed low-low\n// pairs are singleton x singleton. Any remaining omitted pair\
+    \ incident to\n// isolated low x must meet a high value on the other side.\ntemplate<class\
+    \ T>\nvoid finish_isolated(const Plan<T>& pa,const Plan<T>& pb,const std::vector<T>&\
+    \ a,\n                     const std::vector<T>& b,std::vector<T>& c,Statistics*\
+    \ stats){\n    std::vector<const Run<T>*> as,bs;\n    for(const auto& s:pa.runs)if(s.count==1)as.push_back(&s);\n\
+    \    for(const auto& s:pb.runs)if(s.count==1)bs.push_back(&s);\n    if(stats)stats->single_pairs=u64(as.size())*bs.size();\n\
+    \    for(const auto* x:as)for(const auto* y:bs)\n        c[x->first+y->first]=std::min(c[x->first+y->first],T(x->value+y->value));\n\
+    \n    const auto shifts=[&](const auto& singles,const std::vector<T>& opposite,T\
+    \ high){\n        if(singles.empty())return;\n        const int n=int(opposite.size()),cap=n/4;\n\
+    \        T low=~T(0);\n        for(const auto* s:singles)low=std::min(low,s->value);\n\
+    \        const T floor=T(low+high);\n        std::vector<int> live;\n        live.reserve(std::min(65'536,cap));\n\
+    \        for(int k=0;k<int(c.size());++k)if(c[k]>floor){\n            live.push_back(k);\n\
+    \            if(int(live.size())>cap)break;\n        }\n        if(int(live.size())>cap){\n\
+    \            if(stats)stats->single_visits+=u64(n)*singles.size();\n         \
+    \   for(const auto* s:singles){\n                T* dst=c.data()+s->first;\n \
+    \               for(int i=0;i<n;++i)dst[i]=std::min(dst[i],T(s->value+opposite[i]));\n\
+    \            }\n        }else{\n            for(const auto* s:singles){\n    \
+    \            auto it=std::lower_bound(live.begin(),live.end(),s->first);\n   \
+    \             const int end=s->first+n;\n                if(stats){\n        \
+    \            auto last=std::lower_bound(it,live.end(),end);\n                \
+    \    stats->single_visits+=u64(last-it);\n                }\n                for(;it!=live.end()&&*it<end;++it){\n\
+    \                    const int k=*it;\n                    c[k]=std::min(c[k],T(s->value+opposite[k-s->first]));\n\
+    \                }\n            }\n        }\n    };\n    shifts(as,b,pb.high);\n\
+    \    shifts(bs,a,pa.high);\n}\n\ntemplate<class T>\nstd::vector<T> certified_tail(const\
+    \ std::vector<T>& a,const std::vector<T>& b,std::vector<T> c,\n              \
+    \                T threshold,u64 tail_cap,Statistics* stats){\n    const int n=int(a.size()),m=int(b.size()),len=int(c.size());\n\
+    \    u64 tail=0;\n    for(int k=0;k<len;++k)if(c[k]>threshold){\n        tail+=std::min(n,k+1)-std::max(0,k+1-m);\n\
+    \        if(stats)++stats->unresolved;\n        if(tail>tail_cap){if(stats)stats->remaining_work=tail;return\
+    \ {};}\n    }\n    if(stats)stats->remaining_work=tail;\n    if(!tail)return c;\n\
+    \    std::vector<T> reversed(b.rbegin(),b.rend());\n    for(int k=0;k<len;++k)if(c[k]>threshold){\n\
+    \        const int from=std::max(0,k+1-m),to=std::min(n,k+1),shift=m-1-k;\n  \
+    \      T score=c[k];\n        for(int i=from;i<to;++i)score=std::min(score,T(a[i]+reversed[i+shift]));\n\
+    \        c[k]=score;\n    }\n    return c;\n}\n\n// With only one low cover, all\
+    \ candidates at/below threshold must use a\n// covered index AND an other-side\
+    \ value <=threshold-minimumCovered.\n// Exhaust this rectangle first when small.\
+    \ An engaged empty vector means\n// the exact uncovered workload exceeded its\
+    \ cap (do not try the deques);\n// nullopt just means sparse enumeration itself\
+    \ was not suitable.\ntemplate<class T>\nstd::optional<std::vector<T>> sparse_one_side(\n\
+    \        const std::vector<T>& a,const std::vector<T>& b,const Plan<T>& p,T other_floor,\n\
+    \        u64 tail_cap,Statistics* stats){\n    const int len=int(a.size())+(int(b.size())-1);\n\
+    \    u64 low_count=0;\n    T low_min=~T(0);\n    for(const auto& run:p.runs){low_count+=u64(run.count);low_min=std::min(low_min,run.value);}\n\
+    \    for(const auto& run:p.holes){\n        low_count+=u64(std::count(run.allowed.begin(),run.allowed.end(),1));\n\
+    \        low_min=std::min(low_min,run.stem.value);\n    }\n    assert(low_count>0);\n\
+    \    const u64 eligible_cap=std::min<u64>(16'000'000,4*u64(len))/low_count;\n\
+    \    if(!eligible_cap)return {};\n    const T threshold=T(p.high+other_floor),max_other=threshold-low_min;\n\
+    \    std::vector<int> eligible;\n    eligible.reserve(std::min<u64>(64,eligible_cap));\n\
+    \    for(int j=0;j<int(b.size());++j)if(b[j]<=max_other){\n        if(eligible.size()==eligible_cap)return\
+    \ {};\n        eligible.push_back(j);\n    }\n    if(stats)stats->sparse_one_side_pairs=low_count*eligible.size();\n\
+    \    std::vector<T> c(len,~T(0));\n    const auto cross=[&](int i,T weight){\n\
+    \        for(int j:eligible){\n            const T score=T(weight+b[j]);\n   \
+    \         if(score<=threshold)c[i+j]=std::min(c[i+j],score);\n        }\n    };\n\
+    \    for(const auto& run:p.runs)for(int t=0;t<run.count;++t)\n        cross(run.first+t*p.period,run.value);\n\
+    \    for(const auto& run:p.holes)for(int t=0;t<run.stem.count;++t)if(run.allowed[t])\n\
+    \        cross(run.stem.first+t*p.period,run.stem.value);\n    return certified_tail(a,b,std::move(c),threshold,tail_cap,stats);\n\
+    }\n\ntemplate<class T>\nstd::vector<T> solve_with_plans(const std::vector<T>&\
+    \ a,const std::vector<T>& b,\n                                const Plan<T>& pa,const\
+    \ Plan<T>& pb,u64 tail_cap,\n                                Statistics* stats=nullptr){\n\
+    \    const int n=int(a.size()),m=int(b.size()),len=n+(m-1);\n    std::vector<T>\
+    \ c(len,~T(0));\n    u64 repairs=0;\n    const u64 repair_cap=std::min<u64>(16'000'000,24*u64(len));\n\
+    \    const auto count_isolated=[](const Plan<T>& p){\n        return std::count_if(p.runs.begin(),p.runs.end(),[](const\
+    \ auto& s){return s.count==1;});\n    };\n    const bool defer=(!pa.holes.empty()||!pb.holes.empty())&&count_isolated(pa)+count_isolated(pb)>=24;\n\
+    \    const bool ok=defer?\n        apply_runs<true>(pa,b,c,repairs,repair_cap)&&apply_runs<true>(pb,a,c,repairs,repair_cap):\n\
+    \        apply_runs(pa,b,c,repairs,repair_cap)&&apply_runs(pb,a,c,repairs,repair_cap);\n\
+    \    if(stats)stats->repair_queries=repairs;\n    if(!ok)return {};\n    if(defer){\n\
+    \        if(stats)stats->isolated=true;\n        finish_isolated(pa,pb,a,b,c,stats);\n\
+    \    }\n    // Any missed pair is high on BOTH operands, independent of the periods.\n\
+    \    const T threshold=T(pa.high+pb.high);\n    u64 tail=0;\n    for(int k=0;k<len;++k)if(c[k]>threshold){\n\
+    \        tail+=std::min(n,k+1)-std::max(0,k+1-m);\n        if(stats)++stats->unresolved;\n\
+    \        if(tail>tail_cap){if(stats)stats->remaining_work=tail;return {};}\n \
+    \   }\n    if(stats)stats->remaining_work=tail;\n    if(!tail)return c;\n    std::vector<T>\
+    \ reversed(b.rbegin(),b.rend());\n    for(int k=0;k<len;++k)if(c[k]>threshold){\n\
+    \        const int from=std::max(0,k+1-m),to=std::min(n,k+1),shift=m-1-k;\n  \
+    \      T score=c[k];\n        for(int i=from;i<to;++i)score=std::min(score,T(a[i]+reversed[i+shift]));\n\
+    \        c[k]=score;\n    }\n    return c;\n}\n\n// With no periodic plan on this\
+    \ side, optionally keep a very short\n// minimum-value support. Otherwise no values\
+    \ are covered here, so the\n// true global minimum is the correct omitted-side\
+    \ floor.\ntemplate<class T>\nPlan<T> sparse_or_empty(const std::vector<T>& a,int\
+    \ other,u64 work){\n    const T min=*std::min_element(a.begin(),a.end());\n  \
+    \  Plan<T> empty;\n    empty.high=min;\n    const u64 cap=std::min<u64>(48,work/u64(other));\n\
+    \    if(!cap)return empty;\n    Plan<T> p;\n    p.period=1;\n    p.high=~T(0);\n\
+    \    for(int i=0;i<int(a.size());++i){\n        if(a[i]!=min)p.high=std::min(p.high,a[i]);\n\
+    \        else{\n            if(p.runs.size()==cap)return empty;\n            p.runs.push_back({i,1,min});\n\
+    \        }\n    }\n    p.work=u64(other)*p.runs.size();\n    return p;\n}\n\n\
+    // Cold exact one-sided continuation. Keep the original two-sided plan\n// construction\
+    \ and its tight solve separate from these fallback choices.\ntemplate<bool Mirrored,class\
+    \ T>\nstd::vector<T> solve_one_side(const std::vector<T>& patterned,const std::vector<T>&\
+    \ arbitrary,\n                              const Plan<T>& p,u64 work,Statistics*\
+    \ stats){\n    const int n=int(patterned.size()),m=int(arbitrary.size());\n  \
+    \  const u64 tail_cap=std::min<u64>(16'000'000,14*(u64(n)+m-1));\n    const auto\
+    \ other=sparse_or_empty(arbitrary,n,work-p.work);\n    if(stats){\n        stats->pa=Mirrored?other.period:p.period;\n\
+    \        stats->pb=Mirrored?p.period:other.period;\n        stats->groups_a=int((Mirrored?other.runs:p.runs).size());\n\
+    \        stats->groups_b=int((Mirrored?p.runs:other.runs).size());\n        stats->window_work=p.work+other.work;\n\
+    \        stats->holes_a=int((Mirrored?other.holes:p.holes).size());\n        stats->holes_b=int((Mirrored?p.holes:other.holes).size());\n\
+    \    }\n    if(!other.period)\n        if(auto result=sparse_one_side(patterned,arbitrary,p,other.high,tail_cap,stats))\n\
+    \            return std::move(*result);\n    return solve_with_plans(patterned,arbitrary,p,other,tail_cap,stats);\n\
+    }\n\ntemplate<class T>\nstd::vector<T> product(const std::vector<T>& a,const std::vector<T>&\
+    \ b,Statistics* stats=nullptr){\n    const int n=int(a.size()),m=int(b.size()),len=n+(m-1);\n\
+    \    if(std::min(n,m)<8192)return {};\n    const u64 max_work=std::min<u64>(260'000'000,512*u64(len));\n\
+    \    const auto pa=make_plan(a,m,max_work);\n    if(!pa){\n        if(const auto\
+    \ secondary=make_plan<true>(b,n,max_work))\n            return solve_one_side<true>(b,a,*secondary,max_work,stats);\n\
+    \        return {};\n    }\n    const auto pb=make_plan(b,n,max_work-pa->work);\n\
+    \    if(!pb)return solve_one_side<false>(a,b,*pa,max_work,stats);\n    if(stats){\n\
+    \        stats->pa=pa->period;stats->pb=pb->period;\n        stats->groups_a=int(pa->runs.size());stats->groups_b=int(pb->runs.size());\n\
+    \        stats->window_work=pa->work+pb->work;\n        stats->holes_a=int(pa->holes.size());stats->holes_b=int(pb->holes.size());\n\
+    \    }\n    return solve_with_plans(a,b,*pa,*pb,std::min<u64>(16'000'000,14*u64(len)),stats);\n\
+    }\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::periodic_low_runs\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneOneWidth.hpp.html\n\
+    \n#line 10 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::one_width {\n\nusing U64=std::uint64_t;\n\
+    \nstruct Work {\n    U64 direct=0, packed=0;\n    U64 direct_stripes=0,packed_stripes=0,visited_stripes=0;\n\
+    };\nenum class Strategy { adaptive, direct, packed };\n\n// Integer residual convolution;\
+    \ input maxima sums must fit T. A later\n// integration stage chooses the common\
+    \ affine profile; this internal helper\n// requires the bounded-width operand\
+    \ to have finite entries everywhere.\ntemplate<class T>\nstd::vector<T> product(const\
+    \ std::vector<T>& x,const std::vector<T>& y,\n                       Work* stat=nullptr,Strategy\
+    \ strategy=Strategy::adaptive,\n                       U64 max_width=96,U64 cap_direct=96'000'000,U64\
+    \ cap_packed=128'000'000){\n    if(x.empty()||y.empty())return {};\n    auto [xl,xh]=std::minmax_element(x.begin(),x.end());\n\
+    \    auto [yl,yh]=std::minmax_element(y.begin(),y.end());\n    T wx=*xh-*xl,wy=*yh-*yl;\n\
+    \    if(wy<wx||(wy==wx&&y.size()<x.size()))\n        return product(y,x,stat,strategy,max_width,cap_direct,cap_packed);\n\
+    \    if(wx>max_width||wx>8192)return {};\n    const int n=int(x.size()),m=int(y.size()),len=n+(m-1);\n\
+    \    if(wx==0){\n        std::vector<T> out(len);\n        std::vector<int> queue(m);\n\
+    \        int head=0,tail=0;\n        for(int k=0;k<len;++k){\n            if(k<m){\n\
+    \                while(head<tail&&y[queue[tail-1]]>=y[k])--tail;\n           \
+    \     queue[tail++]=k;\n            }\n            if(queue[head]<=k-n)++head;\n\
+    \            assert(head<tail);\n            out[k]=T(x[0]+y[queue[head]]);\n\
+    \        }\n        return out;\n    }\n\n    namespace ntt=eez::daily::ntt998;\n\
+    \    const T width=wx;\n    std::vector<T> out(len,~T(0));\n    std::vector<int>\
+    \ eligible;\n    Work measured;\n    struct Level {\n        int from=0,to=0;\n\
+    \        T id{},hi{},lo{};\n    };\n    const auto process=[&](int chunk,int blen,int\
+    \ d){\n        const int count=d?blen-1:n;\n        if(!count)return true;\n \
+    \       const auto a=[&](int i){return x[d?n-1-i:i];};\n        const auto b=[&](int\
+    \ j){return y[d?chunk+blen-1-j:chunk+j];};\n        const auto write=[&](int k,T\
+    \ z){\n            const int p=d?chunk+n+(blen-2-k):chunk+k;\n            out[p]=std::min(out[p],z);\n\
+    \        };\n        Level prev;\n        T origin=b(0),min_pref=origin;\n   \
+    \     Level cur{0,0,T(0),origin,origin};\n        const auto stripe=[&](const\
+    \ Level& level){\n            ++measured.visited_stripes;\n            const int\
+    \ s=(prev.to==level.from&&prev.to&&level.id-prev.id==1)?prev.from:level.from;\n\
+    \            const int bend=std::min(blen,level.to);\n            assert(0<=s&&s<bend&&0<level.to-s&&level.to-s<=n);\n\
+    \            const T low_allowed=level.lo,hi_allowed=T(level.hi+width);\n    \
+    \        eligible.clear();\n            T vlo=~T(0),vhi=0;\n            U64 brute_work=0;\n\
+    \            for(int j=s;j<bend;++j){\n                const T v=b(j);\n     \
+    \           if(low_allowed<=v&&v<=hi_allowed){\n                    eligible.push_back(j);\n\
+    \                    vlo=std::min(vlo,v);vhi=std::max(vhi,v);\n              \
+    \      brute_work+=U64(level.to-std::max(level.from,j));\n                }\n\
+    \            }\n            assert(!eligible.empty());\n            const int\
+    \ first=eligible.front(),last=eligible.back();\n            // No contributing\
+    \ pair in this output interval uses an A index\n            // outside [first_a,last_a).\
+    \ This also avoids retaining four\n            // whole prefix-min/max arrays\
+    \ for the forward/reverse passes.\n            const int first_a=std::max(0,level.from-last),last_a=level.to-first;\n\
+    \            assert(first_a<last_a&&last_a<=level.to-s);\n            T alo=a(first_a),ahi=alo;\n\
+    \            for(int i=first_a+1;i<last_a;++i){\n                const T z=a(i);\n\
+    \                alo=std::min(alo,z);ahi=std::max(ahi,z);\n            }\n   \
+    \         const U64 aw=U64(ahi-alo),bw=U64(vhi-vlo),stride=aw+bw+1;\n        \
+    \    const U64 la=U64(last_a-first_a-1)*stride+aw+1,lb=U64(last-first)*stride+bw+1;\n\
+    \            const U64 pack=la+lb-1;\n            const U64 pad=pack<=ntt::max_size?std::bit_ceil(pack):0;\n\
+    \            const U64 pack_work=pad?pad*std::max(1,int(std::bit_width(pad))-1):0;\n\
+    \            const bool direct_ok=brute_work<=cap_direct-measured.direct;\n  \
+    \          const bool packed_ok=pack_work&&pack_work<=cap_packed-measured.packed;\n\
+    \            const bool use_direct=strategy==Strategy::direct ||\n           \
+    \     (strategy==Strategy::adaptive&&direct_ok&&(!packed_ok||brute_work<=3*pack_work));\n\
+    \            if(use_direct){\n                if(!direct_ok)return false;\n  \
+    \              measured.direct+=brute_work;++measured.direct_stripes;\n      \
+    \          for(int j:eligible){\n                    const T z=b(j);\n       \
+    \             for(int k=std::max(level.from,j);k<level.to;++k)write(k,T(z+a(k-j)));\n\
+    \                }\n            }else{\n                if(!packed_ok)return false;\n\
+    \                measured.packed+=pack_work;++measured.packed_stripes;\n     \
+    \           std::vector<ntt::mint> aa(la),bb(lb);\n                for(int i=first_a;i<last_a;++i)aa[U64(i-first_a)*stride+U64(a(i)-alo)]=1;\n\
+    \                for(int j:eligible)bb[U64(j-first)*stride+U64(b(j)-vlo)]=1;\n\
+    \                const auto v=ntt::convolution(aa,bb);\n                for(int\
+    \ k=level.from;k<level.to;++k){\n                    const U64 p=U64(k-first-first_a)*stride;\n\
+    \                    if(p>=v.size())return false;\n                    U64 off=0,lim=std::min<U64>(stride,v.size()-p);\n\
+    \                    while(off<lim&&!v[p+off].val())++off;\n                 \
+    \   if(off==lim)return false; // Refuse an inconsistent stripe rather than using\
+    \ a candidate.\n                    write(k,T(alo+vlo+T(off)));\n            \
+    \    }\n            }\n            return true;\n        };\n        for(int k=1;k<count;++k){\n\
+    \            if(k<blen)min_pref=std::min(min_pref,b(k));\n            const T\
+    \ id=(origin-min_pref)/width;\n            if(id!=cur.id){\n                cur.to=k;\n\
+    \                if(!stripe(cur))return false;\n                prev=cur;cur={k,0,id,min_pref,min_pref};\n\
+    \            }else cur.lo=min_pref;\n        }\n        cur.to=count;\n      \
+    \  return stripe(cur);\n    };\n    for(int start=0;start<m;){\n        const\
+    \ int blen=std::min(n,m-start);\n        if(!process(start,blen,0)||!process(start,blen,1)){\n\
+    \            if(stat)*stat=measured;\n            return {};\n        }\n    \
+    \    start+=blen;\n    }\n    if(stat)*stat=measured;\n    return out;\n}\n\n\
+    } // namespace eez::fast::bounded_monotone_min_plus_detail::one_width\n#line 2\
+    \ \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
+    \n#line 8 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::value_dual_detail {\nusing I =\
+    \ __int128_t;\nusing Span = std::span<const std::int64_t>;\n\n// The differences\
+    \ of the reversed, complemented cumulative counts are the\n// value frequencies\
+    \ in descending order; a gap contributes a run of zeros.\ninline int inverse_drops(Span\
+    \ a) {\n    int prev=-1,drops=0;\n    const auto add=[&](int x) {\n        drops+=prev>=0\
+    \ && prev<x;\n        prev=x;\n    };\n    for(int i=0,n=int(a.size());i<n;){\n\
+    \        int j=i+1;\n        while(j<n && a[j]==a[i])++j;\n        if(i) {\n \
+    \           if(I(a[i])-a[i-1]>1)add(0);\n            add(j-i);\n            if(drops>4)return\
+    \ 5;\n        }\n        i=j;\n    }\n    return drops;\n}\n\ninline std::vector<std::int64_t>\
+    \ inverse_curve(Span a,int scale) {\n    std::vector<std::int64_t> g(scale+1);\n\
+    \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
+    \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
+    \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
+    #line 21 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
+    \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
+    \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
+    \ = true;\n    int runs = 1;\n    int drops = 0;\n};\n\ninline Shape shape(Span\
+    \ a) {\n    Shape out;\n    I prev = 0;\n    for (std::size_t i = 1; i < a.size();\
+    \ ++i) {\n        const I d = I(a[i]) - a[i - 1];\n        if (d < 0) throw std::invalid_argument(\"\
+    min-plus operands must be nondecreasing\");\n        out.runs += d != 0;\n   \
+    \     if (i != 1) {\n            out.convex &= prev <= d;\n            out.drops\
+    \ += prev > d;\n            out.concave &= prev >= d;\n        }\n        prev\
+    \ = d;\n    }\n    return out;\n}\n\ninline Values convex_both(Span a, Span b)\
+    \ {\n    Values c(a.size() + b.size() - 1);\n    std::size_t i = 1, j = 1;\n \
+    \   c[0] = I(a[0]) + b[0];\n    for (std::size_t k = 1; k < c.size(); ++k) {\n\
+    \        if (j == b.size() || (i != a.size() && I(a[i]) - a[i - 1] <= I(b[j])\
+    \ - b[j - 1])) {\n            c[k] = c[k - 1] + (I(a[i]) - a[i - 1]);\n      \
+    \      ++i;\n        } else {\n            c[k] = c[k - 1] + (I(b[j]) - b[j -\
+    \ 1]);\n            ++j;\n        }\n    }\n    return c;\n}\n\ninline Values\
+    \ concave_both(Span a, Span b) {\n    Values c(a.size() + b.size() - 1);\n   \
+    \ const int n = int(a.size()), m = int(b.size());\n    for (int k = 0; k < int(c.size());\
+    \ ++k) {\n        const int l = std::max(0, k - m + 1), h = std::min(n - 1, k);\n\
+    \        c[k] = std::min(I(a[l]) + b[k - l], I(a[h]) + b[k - h]);\n    }\n   \
+    \ return c;\n}\n\n// A valid band splits into maximal dyadic row rectangles. Reversing\
+    \ columns\n// makes every wholly valid rectangle Monge for a concave kernel.\n\
+    inline Values concave_arbitrary(Span kernel, Span other) {\n    const std::size_t\
+    \ L = kernel.size() + (other.size() - 1);\n    Values out(L, I(1) << 100);\n \
+    \   const auto rows = [&](auto&& self, std::size_t l, std::size_t r,\n       \
+    \                   std::size_t bl, std::size_t br) -> void {\n        const std::size_t\
+    \ lo = r > kernel.size() ? r - kernel.size() : 0;\n        const std::size_t hi\
+    \ = std::min(other.size(), l + 1);\n        const std::size_t a = std::max(lo,\
+    \ bl), b = std::min(hi, br);\n        if (a < b) {\n            const auto cost\
+    \ = [&](std::size_t i, std::size_t col) {\n                const std::size_t j\
+    \ = b - 1 - col;\n                return I(other[j]) + kernel[l + i - j];\n  \
+    \          };\n            if (r - l <= 12 || b - a <= 4) {\n                for\
+    \ (std::size_t i = 0; i < r - l; ++i)\n                    for (std::size_t j\
+    \ = 0; j < b - a; ++j)\n                        out[l + i] = std::min(out[l +\
+    \ i], cost(i, j));\n            } else {\n                const auto best = eez::daily::smawk(r\
+    \ - l, b - a,\n                    [&](std::size_t i, std::size_t x, std::size_t\
+    \ y) {\n                        return cost(i, x) < cost(i, y);\n            \
+    \        });\n                for (std::size_t i = 0; i < r - l; ++i)\n      \
+    \              out[l + i] = std::min(out[l + i], cost(i, best[i]));\n        \
+    \    }\n        }\n        if (r - l > 1) {\n            const std::size_t mid\
+    \ = l + (r - l) / 2;\n            self(self, l, mid, 0, lo);\n            self(self,\
+    \ mid, r, hi, other.size());\n        }\n    };\n    rows(rows, 0, L, 0, other.size());\n\
+    \    return out;\n}\n\ninline Values convex_pieces(Span a, Span b) {\n    Values\
+    \ out(a.size() + (b.size() - 1), I(1) << 100);\n    const auto consume = [&](std::size_t\
+    \ l, std::size_t r) {\n        const auto part = eez::daily::minplus_convex_arbitrary(a.subspan(l,\
+    \ r - l), b);\n        for (std::size_t j = 0; j < part.size(); ++j) out[l + j]\
+    \ = std::min(out[l + j], part[j]);\n    };\n    std::size_t l = 0;\n    for (std::size_t\
+    \ i = 2; i < a.size(); ++i)\n        if (i >= l + 2 && I(a[i]) - a[i - 1] < I(a[i\
+    \ - 1]) - a[i - 2]) {\n            consume(l, i);\n            l = i;\n      \
+    \  }\n    consume(l, a.size());\n    return out;\n}\n\ninline Values value_dual(Span\
+    \ a,Span b,int maximum=1'200'000) {\n    if(a.empty()||b.empty())return {};\n\
+    \    const I va=I(a.back())-a.front(),vb=I(b.back())-b.front();\n    if(va+vb>std::min<std::int64_t>(maximum,2*std::int64_t(a.size()+b.size())))return\
+    \ {};\n    int da=value_dual_detail::inverse_drops(a),db=value_dual_detail::inverse_drops(b);\n\
+    \    if(da>4&&db>4)return {};\n    const int sum=int(va+vb),out=int(a.size()+(b.size()-1));\n\
+    \    const I shift=I(a.front())+b.front();\n    auto x=value_dual_detail::inverse_curve(a,int(va)),y=value_dual_detail::inverse_curve(b,int(vb));\n\
+    \    if(db<da){x.swap(y);std::swap(da,db);}\n    const auto dual=da==0 && db==0?convex_both(x,y):\n\
+    \        da==0?eez::daily::minplus_convex_arbitrary(x,y):convex_pieces(x,y);\n\
+    \    Values result(out);\n    for(int k=0,t=0;k<out;++k) {\n        // Reachable\
+    \ index sums are downward closed, by monotonicity.\n        while(dual[sum-t]>out-1-k)++t;\n\
+    \        result[k]=shift+t;\n    }\n    return result;\n}\n\ntemplate<class T>\n\
+    std::vector<T> plateau_product(Span a, Span b) {\n    const auto pack = [](Span\
+    \ v) {\n        std::vector<std::pair<int, T>> out;\n        for (int i = 0; i\
+    \ < int(v.size()); ++i)\n            if (i + 1 == int(v.size()) || v[i] != v[i\
+    \ + 1])\n                out.emplace_back(i, T(I(v[i]) - v[0]));\n        return\
+    \ out;\n    };\n    auto x = pack(a), y = pack(b);\n    if (x.size() > y.size())\
+    \ x.swap(y);\n    std::vector<T> c(a.size() + b.size() - 1, ~T(0));\n    for (const\
+    \ auto& [i, u] : x) for (const auto& [j, v] : y)\n        c[i + j] = std::min(c[i\
+    \ + j], T(u + v));\n    for (int k = int(c.size()) - 1; k > 0; --k) c[k - 1] =\
+    \ std::min(c[k - 1], c[k]);\n    return c;\n}\n\nstruct Line {\n    I p;\n   \
+    \ std::int64_t q;\n    I alo, ahi, blo, bhi;\n    I range() const { return (ahi\
+    \ - alo) + (bhi - blo); }\n};\n\ninline Line profile(Span a, Span b, I p, std::int64_t\
+    \ q) {\n    auto band = [=](Span x) {\n        I lo = I(x.front()) * q, hi = lo,\
+    \ shift = 0;\n        for (const auto v : x) {\n            const I r = I(v) *\
+    \ q - shift;\n            lo = std::min(lo, r);\n            hi = std::max(hi,\
+    \ r);\n            shift += p;\n        }\n        return std::pair{lo, hi};\n\
+    \    };\n    const auto [al, ah] = band(a);\n    const auto [bl, bh] = band(b);\n\
+    \    return {p, q, al, ah, bl, bh};\n}\n\ntemplate<class T>\nstd::vector<T> residual(Span\
+    \ a, I p, std::int64_t q, I lo) {\n    std::vector<T> out(a.size());\n    I shift\
+    \ = lo;\n    for (std::size_t i = 0; i < a.size(); ++i) {\n        out[i] = T(I(a[i])\
+    \ * q - shift);\n        shift += p;\n    }\n    return out;\n}\n\ntemplate<class\
+    \ T>\nValues restore(const std::vector<T>& c, const Line& s) {\n    Values out(c.size());\n\
+    \    I base = s.alo + s.blo;\n    for (std::size_t k = 0; k < c.size(); ++k) {\n\
+    \        out[k] = (base + I(c[k])) / s.q;\n        base += s.p;\n    }\n    return\
+    \ out;\n}\n\ninline I gcd(I a, I b) {\n    while (b != 0) {\n        const I r\
+    \ = a % b;\n        a = b;\n        b = r;\n    }\n    return a;\n}\n\ninline\
+    \ I lattice(Span a, Span b, const Line& s) {\n    I d = gcd(s.ahi - s.alo, s.bhi\
+    \ - s.blo);\n    const auto collect = [&](Span x, I lo) {\n        I shift = lo;\n\
+    \        for (const std::int64_t v : x) {\n            if (d == 1) break;\n  \
+    \          d = gcd(d, I(v) * s.q - shift);\n            shift += s.p;\n      \
+    \  }\n    };\n    if (d) {\n        collect(a, s.alo);\n        collect(b, s.blo);\n\
+    \    }\n    return d == 0 ? 1 : d;\n}\n\ninline Values narrow_band(Span a, Span\
+    \ b, const Line& s, I step) {\n    namespace ntt = eez::daily::ntt998;\n    const\
+    \ std::size_t w = std::size_t(s.range() / step) + 1;\n    auto poly = [&](Span\
+    \ x, I lo, I hi) {\n        std::vector<ntt::mint> out((x.size() - 1) * w + std::size_t((hi\
+    \ - lo) / step) + 1);\n        I shift = lo;\n        for (std::size_t i = 0;\
+    \ i < x.size(); ++i) {\n            out[i * w + std::size_t((I(x[i]) * s.q - shift)\
+    \ / step)] = 1;\n            shift += s.p;\n        }\n        return out;\n \
+    \   };\n    const auto x = poly(a, s.alo, s.ahi), y = poly(b, s.blo, s.bhi);\n\
+    \    const auto z = ntt::convolution(x, y);\n    Values answer(a.size() + b.size()\
+    \ - 1);\n    I base = s.alo + s.blo;\n    for (std::size_t i = 0; i < answer.size();\
+    \ ++i) {\n        std::size_t d = 0;\n        while (!z[i * w + d].val()) ++d;\
+    \ // at least one pair; coefficient < modulus\n        answer[i] = (base + I(d)\
+    \ * step) / s.q;\n        base += s.p;\n    }\n    return answer;\n}\n\n// Encode\
+    \ each pair of residual values by a unique exponent instead of their\n// possibly\
+    \ huge sum. This is useful for small alphabets with incommensurate gaps.\ninline\
+    \ std::vector<I> few_values(Span a, Span b, const Line& s) {\n    namespace ntt\
+    \ = eez::daily::ntt998;\n    const std::size_t len = a.size() + (b.size() - 1),\
+    \ cap = ntt::max_size / len;\n    if (cap < 4 || std::min(a.size(), b.size())\
+    \ >= ntt::mod) return {};\n    constexpr std::size_t max_values = 5;\n    const\
+    \ auto ids = [&](Span x, I lo, std::vector<unsigned char>& id) {\n        std::vector<I>\
+    \ vals;\n        I shift = lo;\n        for (std::size_t i = 0; i < x.size();\
+    \ ++i) {\n            const I v = I(x[i]) * s.q - shift;\n            shift +=\
+    \ s.p;\n            const auto it = std::find(vals.begin(), vals.end(), v);\n\
+    \            const std::size_t pos = std::size_t(it - vals.begin());\n       \
+    \     if (pos == vals.size()) {\n                if (pos == max_values) return\
+    \ std::vector<I>{};\n                vals.push_back(v);\n            }\n     \
+    \       id[i] = static_cast<unsigned char>(pos);\n        }\n        return vals;\n\
+    \    };\n    std::vector<unsigned char> ai(a.size()), bi(b.size());\n    const\
+    \ auto va = ids(a, s.alo, ai);\n    if (va.empty()) return {};\n    const auto\
+    \ vb = ids(b, s.blo, bi);\n    if (vb.empty()) return {};\n    const std::size_t\
+    \ w = va.size() * vb.size();\n    if (w > cap || w > 16) return {};\n    std::vector<ntt::mint>\
+    \ x((a.size() - 1) * w + (va.size() - 1) * vb.size() + 1);\n    std::vector<ntt::mint>\
+    \ y((b.size() - 1) * w + vb.size());\n    for (std::size_t i = 0; i < ai.size();\
+    \ ++i) x[i * w + ai[i] * vb.size()] = 1;\n    for (std::size_t i = 0; i < bi.size();\
+    \ ++i) y[i * w + bi[i]] = 1;\n    std::vector<std::pair<I, std::size_t>> order;\n\
+    \    for (std::size_t i = 0; i < va.size(); ++i)\n        for (std::size_t j =\
+    \ 0; j < vb.size(); ++j)\n            order.emplace_back(va[i] + vb[j], i * vb.size()\
+    \ + j);\n    std::sort(order.begin(), order.end());\n    const auto z = ntt::convolution(x,\
+    \ y);\n    Values answer(len);\n    I base = s.alo + s.blo;\n    for (std::size_t\
+    \ k = 0; k < len; ++k) {\n        for (const auto& [score, index] : order) if\
+    \ (z[k * w + index].val()) {\n            answer[k] = (base + score) / s.q;\n\
+    \            break;\n        }\n        base += s.p;\n    }\n    return answer;\n\
+    }\n\ntemplate<class T>\nstd::vector<unsigned char> zero_hits(const std::vector<T>&\
+    \ a, const std::vector<T>& rb) {\n    namespace ntt = eez::daily::ntt998;\n  \
+    \  const std::size_t len = a.size() + (rb.size() - 1);\n    const auto ca = std::count(a.begin(),\
+    \ a.end(), T(0));\n    const auto cb = std::count(rb.begin(), rb.end(), T(0));\n\
+    \    const std::int64_t pairs = std::int64_t(ca) * cb;\n    if (pairs < std::int64_t(len))\
+    \ return {};\n    std::vector<unsigned char> yes(len);\n    if (pairs <= 8 * std::int64_t(len))\
+    \ {\n        std::vector<int> bj;\n        for (int j = 0; j < int(rb.size());\
+    \ ++j) if (rb[j] == 0)\n            bj.push_back(int(rb.size()) - 1 - j);\n  \
+    \      for (int i = 0; i < int(a.size()); ++i) if (a[i] == 0)\n            for\
+    \ (const int j : bj) yes[i + j] = 1;\n    } else {\n        if (len > ntt::max_size\
+    \ || std::min(a.size(), rb.size()) >= ntt::mod) return {};\n        std::vector<ntt::mint>\
+    \ x(a.size()), y(rb.size());\n        for (std::size_t i = 0; i < a.size(); ++i)\
+    \ x[i] = int(a[i] == 0);\n        for (std::size_t j = 0; j < rb.size(); ++j)\
+    \ y[rb.size() - 1 - j] = int(rb[j] == 0);\n        const auto z = ntt::convolution(x,\
+    \ y);\n        for (std::size_t k = 0; k < len; ++k) yes[k] = z[k].val() != 0;\n\
+    \    }\n    return yes;\n}\n\n// If zeros are abundant, certify all such diagonals\
+    \ with a single narrow\n// ordinary convolution. The samples only decide whether\
+    \ it is worth trying.\n// Nonzero diagonals are solved directly only under a proven\
+    \ work cap.\ninline Values dense_zero_band(Span a, Span b, const Line& s) {\n\
+    \    if (std::min(a.size(), b.size()) < 128 || a.size() + b.size() < 16384 ||\n\
+    \        s.range() > std::numeric_limits<std::uint32_t>::max()) return {};\n \
+    \   const auto x = residual<std::uint32_t>(a, s.p, s.q, s.alo);\n    auto rev\
+    \ = residual<std::uint32_t>(b, s.p, s.q, s.blo);\n    std::reverse(rev.begin(),\
+    \ rev.end());\n    const int n = int(a.size()), m = int(b.size()), len = n + (m\
+    \ - 1);\n    int misses = 0;\n    for (int p = 1; p <= 32; ++p) {\n        const\
+    \ int k = int(std::int64_t(p) * (len - 1) / 33);\n        const int l = std::max(0,\
+    \ k + 1 - m), r = std::min(n, k + 1);\n        bool ok = false;\n        for (int\
+    \ j = 0; j < 49; ++j) {\n            const int i = l + int(std::int64_t(j) * (r\
+    \ - l - 1) / 48);\n            if (x[i] == 0 && rev[m - 1 - (k - i)] == 0) { ok\
+    \ = true; break; }\n        }\n        if (!ok && ++misses > 1) return {};\n \
+    \   }\n    const auto known = zero_hits(x, rev);\n    if (known.empty()) return\
+    \ {};\n    std::uint64_t work = 0;\n    for (int k = 0; k < len; ++k) if (!known[k])\
+    \ {\n        work += std::min(n, k + 1) - std::max(0, k + 1 - m);\n        if\
+    \ (work > 12 * std::uint64_t(len)) return {};\n    }\n    std::vector<std::uint32_t>\
+    \ c(len);\n    for (int k = 0; k < len; ++k) if (!known[k]) {\n        const int\
+    \ l = std::max(0, k + 1 - m), r = std::min(n, k + 1);\n        std::uint32_t best\
+    \ = ~std::uint32_t(0);\n        for (int i = l; i < r; ++i) best = std::min(best,\
+    \ x[i] + rev[m - 1 - (k - i)]);\n        c[k] = best;\n    }\n    return restore(c,\
+    \ s);\n}\n\ntemplate<class T>\nstd::vector<T> direct(const std::vector<T>& a,\
+    \ const std::vector<T>& b) {\n    std::vector<T> c(a.size() + b.size() - 1, ~T(0));\n\
+    \    for (std::size_t i = 0; i < a.size(); ++i)\n        for (std::size_t j =\
+    \ 0; j < b.size(); ++j)\n            c[i + j] = std::min(c[i + j], T(a[i] + b[j]));\n\
+    \    return c;\n}\n\n// Minimum of the arbitrary operand in the sliding window\
+    \ generated\n// by a zero constant operand. The input may be physically reversed.\n\
+    template<class T>\nstd::vector<T> constant_product(const std::vector<T>& a, std::size_t\
+    \ width, bool reversed) {\n    std::vector<T> c(a.size() + (width - 1));\n   \
+    \ std::vector<std::size_t> deque(a.size());\n    const auto value = [&](std::size_t\
+    \ i) { return a[reversed ? a.size() - 1 - i : i]; };\n    std::size_t begin =\
+    \ 0, end = 0;\n    for (std::size_t k = 0; k < c.size(); ++k) {\n        if (k\
+    \ < a.size()) {\n            while (begin != end && value(deque[end - 1]) >= value(k))\
+    \ --end;\n            deque[end++] = k;\n        }\n        if (k >= width &&\
+    \ deque[begin] == k - width) ++begin;\n        c[k] = value(deque[begin]);\n \
+    \   }\n    return c;\n}\n\n// Cheap convolution of sparse, low residual values.\
+    \ A found score <= cut\n// is final: any omitted operand already exceeds cut,\
+    \ and neither is negative.\ntemplate<class T>\nstd::pair<std::vector<T>, T> small_band_seed(const\
+    \ std::vector<T>& a,\n                                              const std::vector<T>&\
+    \ rb, bool has_zero) {\n    const std::size_t len = a.size() + rb.size() - 1;\n\
+    \    if (has_zero || len < 16384 ||\n        *std::max_element(a.begin(), a.end())\
+    \ > 4096 ||\n        *std::max_element(rb.begin(), rb.end()) > 4096) return {};\n\
+    \    constexpr int cap = 96;\n    std::array<int, cap + 1> ac{}, bc{};\n    for\
+    \ (const T x : a) if (x <= cap) ++ac[std::size_t(x)];\n    for (const T x : rb)\
+    \ if (x <= cap) ++bc[std::size_t(x)];\n    std::int64_t x = 0, y = 0, count =\
+    \ 0;\n    int cut = 0;\n    for (int j = 0; j <= cap; ++j) {\n        x += ac[j];\
+    \ y += bc[j];\n        if (x * y > std::min<std::int64_t>(20'000'000, 56 * std::int64_t(len)))\
+    \ break;\n        count = x * y;\n        cut = j;\n    }\n    if (cut == 0 ||\
+    \ count < std::int64_t(len) / 2) return {};\n    std::vector<std::pair<int, T>>\
+    \ u, v;\n    for (int i = 0; i < int(a.size()); ++i) if (a[i] <= T(cut)) u.emplace_back(i,\
+    \ a[i]);\n    for (int j = 0; j < int(rb.size()); ++j) if (rb[j] <= T(cut))\n\
+    \        v.emplace_back(int(rb.size()) - 1 - j, rb[j]);\n    if (u.size() > v.size())\
+    \ u.swap(v);\n    std::vector<T> out(len, ~T(0));\n    for (const auto& [i, p]\
+    \ : u) for (const auto& [j, q] : v)\n        out[i + j] = std::min(out[i + j],\
+    \ T(p + q));\n    return {std::move(out), T(cut)};\n}\n\ntemplate<class T>\nstd::vector<T>\
+    \ pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,\n        \
+    \              bool allow_tiled = false) {\n    const int n = int(a.size()), m\
+    \ = int(reversed_b.size()), len = n + (m - 1);\n    if (std::all_of(a.begin(),\
+    \ a.end(), [](T x) { return x == 0; }))\n        return constant_product(reversed_b,\
+    \ a.size(), true);\n    if (std::all_of(reversed_b.begin(), reversed_b.end(),\
+    \ [](T x) { return x == 0; }))\n        return constant_product(a, reversed_b.size(),\
+    \ false);\n    if (std::min(n, m) <= 48) {\n        auto b = reversed_b;\n   \
+    \     std::reverse(b.begin(), b.end());\n        return a.size() <= b.size() ?\
+    \ direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a, reversed_b);\n\
+    \    const auto tiled = allow_tiled ? tiled_band(a, reversed_b, !zero.empty())\
+    \ : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n    \
+    \    ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
+    \ T>{};\n    constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
+    \    const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;\n\
+    \    using Row = std::vector<T>;\n    std::vector<Row> amin(std::size_t(levels),\
+    \ Row{}), bmin(std::size_t(levels), Row{});\n\n    amin[0].resize(n / block);\n\
+    \    for (int i = 0; i < int(amin[0].size()); ++i)\n        amin[0][i] = *std::min_element(a.begin()\
+    \ + i * block, a.begin() + (i + 1) * block);\n    bmin[0].resize(m - block + 1);\n\
+    \    // Sliding block minima, in two passes without a deque.\n    T v = ~T(0);\n\
+    \    std::vector<T> pre(m);\n    for (int i = 0; i < m; ++i) {\n        if (!(i\
+    \ & (block - 1))) v = ~T(0);\n        pre[i] = v = std::min(v, reversed_b[i]);\n\
+    \    }\n    for (int i = m - 1; i >= 0; --i) {\n        if (i == m - 1 || (i &\
+    \ (block - 1)) == block - 1) v = ~T(0);\n        v = std::min(v, reversed_b[i]);\n\
+    \        if (i <= m - block) bmin[0][i] = std::min(v, pre[i + block - 1]);\n \
+    \   }\n    for (int s = 1; s < levels; ++s) {\n        const int half = block\
+    \ << (s - 1), dx = half * 2;\n        amin[s].resize(n / dx);\n        bmin[s].resize(m\
+    \ - dx + 1);\n        for (int i = 0; i < int(amin[s].size()); ++i)\n        \
+    \    amin[s][i] = std::min(amin[s - 1][i * 2], amin[s - 1][i * 2 + 1]);\n    \
+    \    for (int i = 0; i < int(bmin[s].size()); ++i)\n            bmin[s][i] = std::min(bmin[s\
+    \ - 1][i], bmin[s - 1][i + half]);\n    }\n    std::vector<T> c(len);\n    int\
+    \ prev = 0;\n    for (int k = 0; k < len; ++k) {\n        if (!zero.empty() &&\
+    \ zero[k]) continue;\n        if (!tiled.best.empty() && tiled.has(k)) { c[k]\
+    \ = tiled.best[k]; continue; }\n        if (!seed.empty() && seed[k] <= cutoff)\
+    \ { c[k] = seed[k]; continue; }\n        const int offset = m - 1 - k;\n     \
+    \   const int lo = std::max(0, -offset), hi = std::min(n, k + 1);\n        int\
+    \ pos = std::clamp(prev, lo, hi - 1);\n        const T* br = reversed_b.data()\
+    \ + std::max(0, offset);\n        const int corr = std::min(0, offset);\n    \
+    \    // Use only valid indexes; never form a pointer before the allocation.\n\
+    \        const auto term = [&](int i) { return T(a[i] + br[i + corr]); };\n  \
+    \      T best = term(pos);\n        if (!seed.empty()) best = std::min(best, seed[k]);\n\
+    \        const auto visit = [&](int i) {\n            const T d = term(i);\n \
+    \           if (d < best) best = d, pos = i;\n        };\n        if (pos + 1\
+    \ < hi) visit(pos + 1);\n        visit(lo);\n        visit(hi - 1);\n\n      \
+    \  const auto lower = [&](int level, int i) {\n            return T(amin[level][i\
+    \ >> (log_block + level)] + bmin[level][i + offset]);\n        };\n        const\
+    \ auto search = [&](auto&& self, int s, int i, T bound) -> void {\n          \
+    \  if (bound >= best) return;\n            if (s == 0) {\n                T v\
+    \ = term(i);\n                for (int j = i + 1; j < i + block; ++j) v = std::min(v,\
+    \ term(j));\n                if (v < best) {\n                    int j = i;\n\
+    \                    while (term(j) != v) ++j;\n                    best = v;\n\
+    \                    pos = j;\n                }\n                return;\n  \
+    \          }\n            const int t = i + (block << (s - 1));\n            const\
+    \ T x = lower(s - 1, i), y = lower(s - 1, t);\n            if (x <= y) {\n   \
+    \             self(self, s - 1, i, x);\n                self(self, s - 1, t, y);\n\
+    \            } else {\n                self(self, s - 1, t, y);\n            \
+    \    self(self, s - 1, i, x);\n            }\n        };\n\n        int i = lo;\n\
+    \        for (; i < hi && (i & (block - 1)); ++i) visit(i);\n        while (hi\
+    \ - i >= block) {\n            const int lg = int(std::bit_width(unsigned(hi -\
+    \ i))) - 1;\n            const int align = i ? int(std::countr_zero(unsigned(i)))\
+    \ : lg;\n            const int s = std::min(align, lg) - log_block;\n        \
+    \    search(search, s, i, lower(s, i));\n            i += block << s;\n      \
+    \  }\n        for (; i < hi; ++i) visit(i);\n        c[k] = best;\n        prev\
+    \ = pos;\n    }\n    return c;\n}\n\ntemplate<class T>\nint period(const std::vector<T>&\
+    \ x, int cap) {\n    std::vector<int> pi(x.size());\n    for (int i = 1; i < int(x.size());\
+    \ ++i) {\n        int j = pi[i - 1];\n        while (j && x[i] != x[j]) j = pi[j\
+    \ - 1];\n        pi[i] = j + int(x[i] == x[j]);\n    }\n    const int d = int(x.size())\
+    \ - pi.back();\n    return d <= cap ? d : 0;\n}\n\ntemplate<class T>\nstd::vector<T>\
+    \ affine_periodic_product(const std::vector<T>& a, const std::vector<T>& b) {\n\
+    \    if (std::min(a.size(), b.size()) < 512) return {};\n    const int pa = period(a,\
+    \ 512);\n    if (!pa) return {};\n    const int pb = period(b, 512);\n    if (!pb)\
+    \ return {};\n    const std::size_t d = std::size_t(std::lcm(pa, pb));\n    if\
+    \ (d > 512 || d > std::min(a.size(), b.size())) return {};\n    const std::size_t\
+    \ ar = a.size() % d, br = b.size() % d;\n    const std::size_t base = a.size()\
+    \ / d + b.size() / d - 1;\n    std::array<T, 6> inf;\n    inf.fill(~T(0));\n \
+    \   std::vector<std::array<T, 6>> val(d, inf);\n    for (std::size_t i = 0; i\
+    \ < d; ++i) for (std::size_t j = 0; j < d; ++j) {\n        const std::size_t r\
+    \ = i + j, extra = std::size_t(i < ar) + std::size_t(j < br);\n        T& u =\
+    \ val[r % d][3 * (r / d) + extra];\n        u = std::min(u, T(a[i] + b[j]));\n\
+    \    }\n    std::vector<T> out(a.size() + b.size() - 1, ~T(0));\n    for (std::size_t\
+    \ k = 0; k < out.size(); ++k)\n        for (std::size_t z = 0; z < 6; ++z)\n \
+    \           if (z / 3 <= k / d && k / d < z / 3 + base + z % 3)\n            \
+    \    out[k] = std::min(out[k], val[k % d][z]);\n    return out;\n}\n\n// A periodic\
+    \ low/high mask is only a dispatch hint, not an assumption. A few\n// mask deviations\
+    \ are fine: the residue products still use the original costs.\ntemplate<class\
+    \ T>\nint low_period(const std::vector<T>& x) {\n    if (x.size() < 512) return\
+    \ 0;\n    constexpr int cap = 64;\n    const T cut = *std::max_element(x.begin(),\
+    \ x.end()) / 4;\n    int ones = 0;\n    std::vector<unsigned char> mask(x.size());\n\
+    \    for (std::size_t i = 0; i < x.size(); ++i) ones += (mask[i] = x[i] <= cut);\n\
+    \    if (ones == 0 || ones == int(x.size())) return 0;\n    if (const int d =\
+    \ period(mask, cap)) return d;\n    for (int d = 2; d <= cap; ++d) {\n       \
+    \ int loss = 0, low = 0, high = 0;\n        for (int r = 0; r < d; ++r) {\n  \
+    \          int yes = 0, no = 0;\n            for (int i = r; i < std::min(2048,\
+    \ int(x.size())); i += d)\n                (mask[i] ? yes : no)++;\n         \
+    \   low += yes; high += no;\n            loss += std::min(yes, no);\n        }\n\
+    \        if (4 * loss < std::min(low, high)) return d;\n    }\n    return 0;\n\
+    }\n\ntemplate<class T>\nstd::vector<T> periodic_product(const std::vector<T>&\
+    \ a, const std::vector<T>& b) {\n    const int pa = low_period(a);\n    if (!pa)\
+    \ return {};\n    const int pb = low_period(b);\n    if (!pb) return {};\n   \
+    \ const int d = std::lcm(pa, pb);\n    if (d > 64) return {};\n    std::vector<std::vector<T>>\
+    \ x(d), y(d);\n    const auto slice = [&](const std::vector<T>& in, std::vector<std::vector<T>>&\
+    \ out) {\n        std::vector<T> base(d, ~T(0));\n        for (int r = 0; r <\
+    \ d; ++r) {\n            out[r].reserve((in.size() - 1 - std::size_t(r)) / d +\
+    \ 1);\n            for (std::size_t i = r; i < in.size(); i += std::size_t(d))\
+    \ {\n                out[r].push_back(in[i]);\n                base[r] = std::min(base[r],\
+    \ in[i]);\n            }\n        }\n        return base;\n    };\n    const auto\
+    \ al = slice(a, x), bl = slice(b, y);\n    struct Task { T base; int i, j; };\n\
+    \    std::vector<Task> tasks;\n    for (int i = 0; i < d; ++i) for (int j = 0;\
+    \ j < d; ++j)\n        tasks.push_back({T(al[i] + bl[j]), i, j});\n    std::sort(tasks.begin(),\
+    \ tasks.end(), [](const Task& x, const Task& y) { return x.base < y.base; });\n\
+    \    const std::size_t len = a.size() + (b.size() - 1);\n    std::vector<std::vector<T>>\
+    \ rows(d);\n    for (int r = 0; r < d; ++r) rows[r].assign((len - 1 - std::size_t(r))\
+    \ / d + 1, ~T(0));\n    for (const auto& t : tasks) {\n        const auto& u =\
+    \ x[t.i];\n        const auto& v = y[t.j];\n        const std::size_t n = u.size(),\
+    \ m = v.size(), size = n + (m - 1);\n        const std::size_t shift = (t.i +\
+    \ t.j) / d;\n        auto& row = rows[(t.i + t.j) % d];\n        std::uint64_t\
+    \ work = 0;\n        for (std::size_t k = 0; k < size; ++k) if (row[k + shift]\
+    \ > t.base) {\n            work += std::min(n, k + 1) - (k >= m ? k - m + 1 :\
+    \ 0);\n            if (work > 12 * std::uint64_t(size)) break;\n        }\n  \
+    \      if (!work) continue;\n        const auto visit = [&](std::size_t k, T val)\
+    \ { row[k + shift] = std::min(row[k + shift], val); };\n        if (work <= 12\
+    \ * std::uint64_t(size)) {\n            for (std::size_t k = 0; k < size; ++k)\
+    \ if (row[k + shift] > t.base) {\n                const std::size_t lo = k >=\
+    \ m ? k - m + 1 : 0, hi = std::min(n, k + 1);\n                T best = row[k\
+    \ + shift];\n                for (std::size_t i = lo; i < hi; ++i) best = std::min(best,\
+    \ T(u[i] + v[k - i]));\n                visit(k, best);\n            }\n     \
+    \   } else {\n            std::vector<T> a0(n), b0(m);\n            for (std::size_t\
+    \ i = 0; i < n; ++i) a0[i] = u[i] - al[t.i];\n            for (std::size_t j =\
+    \ 0; j < m; ++j) b0[m - 1 - j] = v[j] - bl[t.j];\n            const auto z = pruned(a0,\
+    \ b0);\n            for (std::size_t k = 0; k < z.size(); ++k) visit(k, t.base\
+    \ + z[k]);\n        }\n    }\n    std::vector<T> c(len);\n    for (std::size_t\
+    \ k = 0; k < len; ++k) c[k] = rows[k % d][k / d];\n    return c;\n}\n\ntemplate<class\
+    \ T>\nValues branch(Span a, Span b, const Line& s) {\n    if (a.size() > b.size())\
+    \ {\n        const Line swapped{s.p, s.q, s.blo, s.bhi, s.alo, s.ahi};\n     \
+    \   return branch<T>(b, a, swapped);\n    }\n    auto x = residual<T>(a, s.p,\
+    \ s.q, s.alo), y = residual<T>(b, s.p, s.q, s.blo);\n    auto split = affine_periodic_product(x,\
+    \ y);\n    if (!split.empty()) return restore(split, s);\n    if (a.size() >=\
+    \ 1024) {\n        const auto width = std::uint64_t(a.size() + b.size());\n  \
+    \      auto independent = affine_periods::product(a, b, std::min<std::uint64_t>(24'000'000,\
+    \ 16 * width));\n        if (!independent.empty()) return independent;\n    }\n\
+    \    split = periodic_product(x, y);\n    if (split.empty()) split = periodic_low_runs::product(x,\
+    \ y);\n    if (!split.empty()) return restore(split, s);\n    const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;\n\
+    \    if(std::min(x.size(),y.size())>=512&&std::max(w1,w2)>384){\n        // If\
+    \ the wider operand spends most of its time already near its\n        // global\
+    \ floor, long dense strips (and isolated upward outliers)\n        // favor the\
+    \ incumbent tree. Use this only as a dispatch hint.\n        const auto allow_stripes=[&](const\
+    \ Line& line,I aw,I bw){\n            const bool first_is_wider=aw>bw;\n     \
+    \       const Span wide=first_is_wider?a:b;\n            const I base=first_is_wider?line.alo:line.blo;\n\
+    \            const I w=std::min(aw,bw);\n            int nearby=0;\n         \
+    \   for(int h=0;h<64;++h){\n                const auto i=std::size_t(I(h)*(wide.size()-1)/63);\n\
+    \                nearby+=I(wide[i])*line.q-line.p*i-base<=w;\n            }\n\
+    \            return nearby<=48;\n        };\n        if(std::min(w1,w2)>0&&std::min(w1,w2)<=96&&allow_stripes(s,w1,w2)){\n\
+    \            if(auto stripe=one_width::product(x,y);!stripe.empty())return restore(stripe,s);\n\
+    \        }else if(std::min(w1,w2)>96){\n            // The best shared fit can\
+    \ hide a narrow individual operand.\n            // Probe each integer endpoint\
+    \ slope cheaply, then verify the\n            // actual widths before selecting\
+    \ any exact stripe computation.\n            const auto probe=[&](Span z)->Values\
+    \ {\n                const I den=I(z.size()-1);\n                const I p=((I(z.back())-z.front())+den/2)/den;\n\
+    \                if(p*s.q==s.p)return {};\n                I lo=z.front(),hi=lo;\n\
+    \                for(int h=1;h<=48;++h){\n                    const auto i=std::size_t(I(h)*den/48);\n\
+    \                    const I u=I(z[i])-p*i;\n                    lo=std::min(lo,u);hi=std::max(hi,u);\n\
+    \                    if(hi-lo>96)return {};\n                }\n             \
+    \   const auto v=profile(a,b,p,1);\n                const I u1=v.ahi-v.alo,u2=v.bhi-v.blo;\n\
+    \                if(std::min(u1,u2)==0||std::min(u1,u2)>96||std::max(u1,u2)<=384||\n\
+    \                   !allow_stripes(v,u1,u2))return {};\n                const\
+    \ auto run=[&]<class Z>()->Values{\n                    const auto left=residual<Z>(a,v.p,v.q,v.alo),right=residual<Z>(b,v.p,v.q,v.blo);\n\
+    \                    auto stripe=one_width::product(left,right);\n           \
+    \         return stripe.empty()?Values{}:restore(stripe,v);\n                };\n\
+    \                if(v.range()<=std::numeric_limits<std::uint32_t>::max())\n  \
+    \                  return run.template operator()<std::uint32_t>();\n        \
+    \        if(v.range()<=std::numeric_limits<std::uint64_t>::max())\n          \
+    \          return run.template operator()<std::uint64_t>();\n                return\
+    \ run.template operator()<U>();\n            };\n            if(auto stripe=probe(a);!stripe.empty())return\
+    \ stripe;\n            if(auto stripe=probe(b);!stripe.empty())return stripe;\n\
+    \        }\n    }\n    std::reverse(y.begin(), y.end());\n    return restore(pruned(x,\
+    \ y, true), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\n// Exact\
+    \ min-plus for integer nondecreasing operands. No infinity sentinel.\ninline std::vector<__int128_t>\
+    \ bounded_monotone_min_plus(\n        std::span<const std::int64_t> a, std::span<const\
+    \ std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
+    \    if (a.empty() || b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
+    \    if (a.size() > limit || b.size() > limit - a.size() + 1)\n        throw std::length_error(\"\
+    min-plus result too long\");\n    const int n = int(a.size()), m = int(b.size()),\
+    \ len = n + (m - 1);\n    const auto sa = shape(a), sb = shape(b);\n    if (sa.convex\
+    \ && sb.convex) return convex_both(a, b);\n    if (sa.concave && sb.concave) return\
+    \ concave_both(a, b);\n    if (sa.convex) return eez::daily::minplus_convex_arbitrary(a,\
+    \ b);\n    if (sb.convex) return eez::daily::minplus_convex_arbitrary(b, a);\n\
+    \    if (sa.drops <= 4 && sa.drops <= sb.drops) return convex_pieces(a, b);\n\
+    \    if (sb.drops <= 4) return convex_pieces(b, a);\n    if (sa.concave) return\
+    \ concave_arbitrary(a, b);\n    if (sb.concave) return concave_arbitrary(b, a);\n\
+    \n    const Line natural{0, 1, a.front(), a.back(), b.front(), b.back()};\n  \
+    \  if (std::int64_t(sa.runs) * sb.runs <= std::min<std::int64_t>(16'000'000, 32LL\
+    \ * len)) {\n        if (natural.range() <= std::numeric_limits<std::uint32_t>::max())\n\
+    \            return restore(plateau_product<std::uint32_t>(a, b), natural);\n\
+    \        if (natural.range() <= std::numeric_limits<std::uint64_t>::max())\n \
+    \           return restore(plateau_product<std::uint64_t>(a, b), natural);\n \
+    \       return restore(plateau_product<U>(a, b), natural);\n    }\n\n    if (auto\
+    \ z = value_dual(a, b); !z.empty()) return z;\n\n    Line best = natural, packed\
+    \ = natural;\n    const I slope = natural.range(); // sum of rises\n    for (const\
+    \ std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n        const I den = std::int64_t(n)\
+    \ + m - 2;\n        const I p = (slope * q + den / 2) / den;\n        if (p %\
+    \ 2 == 0 && q != 1) continue; // already tried this exact line\n        const\
+    \ Line v = profile(a, b, p, q);\n        if (v.range() * best.q < best.range()\
+    \ * v.q) best = v;\n        if (v.range() < packed.range()) packed = v;\n    }\n\
+    \    namespace ntt = eez::daily::ntt998;\n    const auto fits = [&](I width) {\n\
+    \        return std::size_t(std::min(n, m)) < ntt::mod &&\n               width\
+    \ < I(ntt::max_size / std::size_t(len)) && width <= 16;\n    };\n    if (fits(packed.range()))\
+    \ {\n        if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;\n\
+    \        return narrow_band(a, b, packed, 1);\n    }\n    const I d = lattice(a,\
+    \ b, best);\n    if (d > 1 && fits(best.range() / d)) {\n        if (auto c =\
+    \ dense_zero_band(a, b, best); !c.empty()) return c;\n        return narrow_band(a,\
+    \ b, best, d);\n    }\n    if (auto c = few_values(a, b, best); !c.empty()) return\
+    \ c;\n    if (best.range() <= std::numeric_limits<std::uint32_t>::max()) return\
+    \ branch<std::uint32_t>(a, b, best);\n    if (best.range() <= std::numeric_limits<std::uint64_t>::max())\
+    \ return branch<std::uint64_t>(a, b, best);\n    return branch<U>(a, b, best);\n\
+    }\n\n} // namespace eez::fast\n#line 3 \"benchmarks/bounded_monotone_one_width.cpp\"\
+    \n#include <chrono>\n#line 5 \"benchmarks/bounded_monotone_one_width.cpp\"\n#include\
+    \ <ctime>\n#include <iostream>\n#line 8 \"benchmarks/bounded_monotone_one_width.cpp\"\
+    \n#include <random>\n#line 10 \"benchmarks/bounded_monotone_one_width.cpp\"\n\
+    #include <string>\n#include <sys/resource.h>\n#line 14 \"benchmarks/bounded_monotone_one_width.cpp\"\
+    \n\nusing V = std::vector<std::int64_t>;\nusing I = __int128_t;\nusing U = std::uint64_t;\n\
+    \nint main(int argc, char** argv) {\n    if (argc < 5 || argc > 6) return 1;\n\
+    \    const int n = std::stoi(argv[1]), m = std::stoi(argv[2]);\n    const int\
+    \ mode = std::stoi(argv[3]);\n    const auto seed = std::stoull(argv[4]);\n  \
+    \  if (n < 1 || m < 1 || n > 2'000'000 || m > 2'000'000 || mode < 130 || mode\
+    \ > 137) return 1;\n    std::mt19937_64 rng(seed);\n    constexpr std::int64_t\
+    \ slope = 173;\n    const auto narrow = [&](int size, int width) {\n        V\
+    \ x(size);\n        for (int i = 0; i < size; ++i) x[i] = slope * i + std::int64_t(rng()\
+    \ % unsigned(width + 1));\n        return x;\n    };\n    const auto wide = [&](int\
+    \ size) {\n        V x(size);\n        const auto tri = [](int i, int p) { const\
+    \ int t = i % p; return std::min(t, p - 1 - t); };\n        for (int i = 1; i\
+    \ < size; ++i) {\n            if (mode == 130 || mode == 131 || mode == 137) x[i]\
+    \ = x[i - 1] + slope + std::int64_t(rng() % 101) - 50;\n            if (mode ==\
+    \ 132) x[i] = slope * i + 9 * tri(i + 100, 3031) + 3 * tri(i, 1193) + std::int64_t(rng()\
+    \ % 71);\n            if (mode == 133) x[i] = (slope + 81) * i + std::int64_t(rng()\
+    \ % 57);\n            if (mode == 134) x[i] = x[i - 1] + slope + (i % 5921 < 3500\
+    \ ? 14 : -21) + std::int64_t(rng() % 41) - 20;\n            if (mode == 135) x[i]\
+    \ = slope * i + 96 * std::max(0, 7 - std::abs(i - size / 2)) + std::int64_t(rng()\
+    \ % 21);\n            if (mode == 136) x[i] = x[i - 1] + slope + std::int64_t(rng()\
+    \ % 141) - 70;\n        }\n        return x;\n    };\n    auto [a, b] = mode ==\
+    \ 131 ? std::pair{wide(n), narrow(m, 17)} :\n        mode == 136 ? std::pair{wide(n),\
+    \ wide(m)} :\n        std::pair{narrow(n, mode == 130 ? 12 : 31), wide(m)};\n\
+    \    if (argc == 6 && std::string(argv[5]) == \"wide\") {\n        for (auto*\
+    \ v : {&a, &b}) {\n            const auto base = std::numeric_limits<std::int64_t>::max()\
+    \ - v->back() - 256;\n            for (auto& x : *v) x += base;\n        }\n \
+    \   }\n    const auto cpu_ms = [] {\n        timespec x{};\n        if (clock_gettime(CLOCK_THREAD_CPUTIME_ID,\
+    \ &x)) throw std::logic_error(\"clock\");\n        return 1000.0 * double(x.tv_sec)\
+    \ + .000001 * double(x.tv_nsec);\n    };\n    const auto wall = std::chrono::steady_clock::now();\n\
+    \    const auto cpu = cpu_ms();\n    const auto c = eez::fast::bounded_monotone_min_plus(a,\
+    \ b);\n    const double t = cpu_ms() - cpu;\n    const auto elapsed = std::chrono::duration<double,\
+    \ std::milli>(std::chrono::steady_clock::now() - wall).count();\n    rusage rss{};\n\
+    \    getrusage(RUSAGE_SELF, &rss);\n    for (int z = 0; z <= 240; ++z) {\n   \
+    \     const int k = int(I(z) * (n + m - 2) / 240);\n        I expected = I(1)\
+    \ << 110;\n        for (int i = std::max(0, k + 1 - m); i < std::min(n, k + 1);\
+    \ ++i)\n            expected = std::min(expected, I(a[i]) + b[k - i]);\n     \
+    \   if (c[k] != expected) throw std::logic_error(\"direct comparison failed\"\
+    );\n    }\n    U digest = 0;\n    for (auto x : c) digest = digest * 199999997\
+    \ + U(x);\n    std::cout << n << ',' << m << ',' << mode << ',' << seed << ','\
+    \ << t << ','\n              << elapsed << ',' << rss.ru_maxrss << ',' << digest\
+    \ << '\\n';\n}\n"
+  code: "#include \"../fast/convolution/BoundedMonotoneMinPlus.hpp\"\n#include <algorithm>\n\
+    #include <chrono>\n#include <cstdint>\n#include <ctime>\n#include <iostream>\n\
+    #include <limits>\n#include <random>\n#include <stdexcept>\n#include <string>\n\
+    #include <sys/resource.h>\n#include <utility>\n#include <vector>\n\nusing V =\
+    \ std::vector<std::int64_t>;\nusing I = __int128_t;\nusing U = std::uint64_t;\n\
+    \nint main(int argc, char** argv) {\n    if (argc < 5 || argc > 6) return 1;\n\
+    \    const int n = std::stoi(argv[1]), m = std::stoi(argv[2]);\n    const int\
+    \ mode = std::stoi(argv[3]);\n    const auto seed = std::stoull(argv[4]);\n  \
+    \  if (n < 1 || m < 1 || n > 2'000'000 || m > 2'000'000 || mode < 130 || mode\
+    \ > 137) return 1;\n    std::mt19937_64 rng(seed);\n    constexpr std::int64_t\
+    \ slope = 173;\n    const auto narrow = [&](int size, int width) {\n        V\
+    \ x(size);\n        for (int i = 0; i < size; ++i) x[i] = slope * i + std::int64_t(rng()\
+    \ % unsigned(width + 1));\n        return x;\n    };\n    const auto wide = [&](int\
+    \ size) {\n        V x(size);\n        const auto tri = [](int i, int p) { const\
+    \ int t = i % p; return std::min(t, p - 1 - t); };\n        for (int i = 1; i\
+    \ < size; ++i) {\n            if (mode == 130 || mode == 131 || mode == 137) x[i]\
+    \ = x[i - 1] + slope + std::int64_t(rng() % 101) - 50;\n            if (mode ==\
+    \ 132) x[i] = slope * i + 9 * tri(i + 100, 3031) + 3 * tri(i, 1193) + std::int64_t(rng()\
+    \ % 71);\n            if (mode == 133) x[i] = (slope + 81) * i + std::int64_t(rng()\
+    \ % 57);\n            if (mode == 134) x[i] = x[i - 1] + slope + (i % 5921 < 3500\
+    \ ? 14 : -21) + std::int64_t(rng() % 41) - 20;\n            if (mode == 135) x[i]\
+    \ = slope * i + 96 * std::max(0, 7 - std::abs(i - size / 2)) + std::int64_t(rng()\
+    \ % 21);\n            if (mode == 136) x[i] = x[i - 1] + slope + std::int64_t(rng()\
+    \ % 141) - 70;\n        }\n        return x;\n    };\n    auto [a, b] = mode ==\
+    \ 131 ? std::pair{wide(n), narrow(m, 17)} :\n        mode == 136 ? std::pair{wide(n),\
+    \ wide(m)} :\n        std::pair{narrow(n, mode == 130 ? 12 : 31), wide(m)};\n\
+    \    if (argc == 6 && std::string(argv[5]) == \"wide\") {\n        for (auto*\
+    \ v : {&a, &b}) {\n            const auto base = std::numeric_limits<std::int64_t>::max()\
+    \ - v->back() - 256;\n            for (auto& x : *v) x += base;\n        }\n \
+    \   }\n    const auto cpu_ms = [] {\n        timespec x{};\n        if (clock_gettime(CLOCK_THREAD_CPUTIME_ID,\
+    \ &x)) throw std::logic_error(\"clock\");\n        return 1000.0 * double(x.tv_sec)\
+    \ + .000001 * double(x.tv_nsec);\n    };\n    const auto wall = std::chrono::steady_clock::now();\n\
+    \    const auto cpu = cpu_ms();\n    const auto c = eez::fast::bounded_monotone_min_plus(a,\
+    \ b);\n    const double t = cpu_ms() - cpu;\n    const auto elapsed = std::chrono::duration<double,\
+    \ std::milli>(std::chrono::steady_clock::now() - wall).count();\n    rusage rss{};\n\
+    \    getrusage(RUSAGE_SELF, &rss);\n    for (int z = 0; z <= 240; ++z) {\n   \
+    \     const int k = int(I(z) * (n + m - 2) / 240);\n        I expected = I(1)\
+    \ << 110;\n        for (int i = std::max(0, k + 1 - m); i < std::min(n, k + 1);\
+    \ ++i)\n            expected = std::min(expected, I(a[i]) + b[k - i]);\n     \
+    \   if (c[k] != expected) throw std::logic_error(\"direct comparison failed\"\
+    );\n    }\n    U digest = 0;\n    for (auto x : c) digest = digest * 199999997\
+    \ + U(x);\n    std::cout << n << ',' << m << ',' << mode << ',' << seed << ','\
+    \ << t << ','\n              << elapsed << ',' << rss.ru_maxrss << ',' << digest\
+    \ << '\\n';\n}\n"
+  dependsOn:
+  - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - daily/convolution/ConvexKernelMin.hpp
+  - daily/algorithm/Smawk.hpp
+  - daily/convolution/ntt998.hpp
+  - fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+  - fast/convolution/detail/BoundedMonotoneLowBand.hpp
+  - fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+  - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - fast/convolution/detail/BoundedMonotoneValueDual.hpp
+  isVerificationFile: false
+  path: benchmarks/bounded_monotone_one_width.cpp
+  requiredBy: []
+  timestamp: '2026-12-23 03:44:35+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: benchmarks/bounded_monotone_one_width.cpp
+layout: document
+redirect_from:
+- /library/benchmarks/bounded_monotone_one_width.cpp
+- /library/benchmarks/bounded_monotone_one_width.cpp.html
+title: benchmarks/bounded_monotone_one_width.cpp
+---
