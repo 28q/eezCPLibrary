@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/alignment_hamming_binary.cpp
+    title: benchmarks/alignment_hamming_binary.cpp
+  - icon: ':warning:'
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
   _extendedVerifiedWith: []
@@ -101,6 +104,7 @@ data:
   path: daily/string/PackedBinaryHamming.hpp
   requiredBy:
   - tests/daily_text_cover_and_fuzzy.cpp
+  - benchmarks/alignment_hamming_binary.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

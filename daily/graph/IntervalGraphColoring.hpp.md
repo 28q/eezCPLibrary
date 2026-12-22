@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/interval_graph_distance_index.cpp
+    title: benchmarks/interval_graph_distance_index.cpp
+  - icon: ':warning:'
+    path: fast/graph/IntervalGraphDistanceIndex.hpp
+    title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u7D4C\
+      \u8DEF\u5FA9\u5143"
+  - icon: ':warning:'
     path: tests/daily_interval_graph_coloring.cpp
     title: tests/daily_interval_graph_coloring.cpp
+  - icon: ':warning:'
+    path: tests/interval_graph_distance_index.cpp
+    title: tests/interval_graph_distance_index.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -79,6 +89,9 @@ data:
   path: daily/graph/IntervalGraphColoring.hpp
   requiredBy:
   - tests/daily_interval_graph_coloring.cpp
+  - tests/interval_graph_distance_index.cpp
+  - fast/graph/IntervalGraphDistanceIndex.hpp
+  - benchmarks/interval_graph_distance_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

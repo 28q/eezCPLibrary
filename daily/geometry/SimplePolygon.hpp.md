@@ -130,22 +130,22 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/MonotonePolygonIndex.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
-  - daily/geometry/PolygonClosestPair.hpp
-  - daily/geometry/MinimumCostPolygonTriangulation.hpp
-  - daily/geometry/SimplePolygonVisibility.hpp
-  - daily/geometry/PolygonTriangulation.hpp
-  - tests/daily_minimum_cost_polygon_triangulation.cpp
   - tests/daily_geometry_basics.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_orthogonal_polygon_nesting.cpp
+  - tests/daily_minimum_cost_polygon_triangulation.cpp
   - tests/daily_regions_and_alignment.cpp
-  - tests/daily_polygon_algorithms.cpp
   - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_grid_and_lattice.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_orthogonal_polygon_nesting.cpp
+  - daily/geometry/MinimumCostPolygonTriangulation.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/PolygonTriangulation.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -7,6 +7,9 @@ data:
       \u8DEF"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/path_cover_reachability.cpp
+    title: benchmarks/path_cover_reachability.cpp
+  - icon: ':warning:'
     path: daily/graph/PosetChainDecomposition.hpp
     title: "DAG \u5230\u9054\u9806\u5E8F\u306E\u9396\u5206\u5272\u3068\u53CD\u9396"
   - icon: ':warning:'
@@ -110,9 +113,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGReachability.hpp
   requiredBy:
-  - daily/graph/PosetChainDecomposition.hpp
-  - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_constructive_graph.cpp
+  - benchmarks/path_cover_reachability.cpp
+  - daily/graph/PosetChainDecomposition.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

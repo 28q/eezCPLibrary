@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/path_cover_reachability.cpp
+    title: benchmarks/path_cover_reachability.cpp
+  - icon: ':warning:'
     path: daily/graph/CriticalPathSchedule.hpp
     title: "\u5148\u884C\u5236\u7D04\u306E\u5DE5\u7A0B\u8A08\u753B\u3068\u30AF\u30EA\
       \u30C6\u30A3\u30AB\u30EB\u30D1\u30B9"
@@ -38,6 +41,10 @@ data:
     title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
       \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
   - icon: ':warning:'
+    path: fast/graph/PathCoverReachability.hpp
+    title: "\u5C11\u6570\u306E\u30D1\u30B9\u306B\u5206\u304B\u308C\u305F DAG \u306E\
+      \u5230\u9054\u5224\u5B9A\u30FB\u63A8\u79FB\u7C21\u7D04"
+  - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
   - icon: ':warning:'
@@ -67,6 +74,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
+  - icon: ':warning:'
+    path: tests/path_cover_reachability.cpp
+    title: tests/path_cover_reachability.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
@@ -133,26 +143,29 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - daily/graph/WeightedDAGPathCover.hpp
-  - daily/graph/OnlineIncrementalSCC.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/DAGReachability.hpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/path_cover_reachability.cpp
   - tests/daily_incremental_topological_order.cpp
+  - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_dag_grundy_game.cpp
-  - tests/daily_online_incremental_scc.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/daily_directed_core.cpp
+  - tests/daily_online_incremental_scc.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - fast/graph/PathCoverReachability.hpp
+  - benchmarks/path_cover_reachability.cpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGReachability.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/OnlineIncrementalSCC.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

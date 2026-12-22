@@ -75,10 +75,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/OfflineLifetimes.hpp
   requiredBy:
-  - daily/graph/OfflineDynamicReachability.hpp
-  - tests/daily_offline_dynamic_reachability.cpp
   - tests/offline_lifetimes.cpp
   - tests/rollback_potential_dsu.cpp
+  - tests/daily_offline_dynamic_reachability.cpp
+  - daily/graph/OfflineDynamicReachability.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

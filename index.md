@@ -12,11 +12,23 @@ data:
   - name: benchmarks
     pages:
     - icon: ':warning:'
+      path: benchmarks/alignment_hamming_binary.cpp
+      title: benchmarks/alignment_hamming_binary.cpp
+    - icon: ':warning:'
+      path: benchmarks/alignment_hamming_profile.cpp
+      title: benchmarks/alignment_hamming_profile.cpp
+    - icon: ':warning:'
+      path: benchmarks/edge_trussness.cpp
+      title: benchmarks/edge_trussness.cpp
+    - icon: ':warning:'
       path: benchmarks/fps_analytic998.cpp
       title: benchmarks/fps_analytic998.cpp
     - icon: ':warning:'
       path: benchmarks/internal_span_partition.cpp
       title: benchmarks/internal_span_partition.cpp
+    - icon: ':warning:'
+      path: benchmarks/interval_graph_distance_index.cpp
+      title: benchmarks/interval_graph_distance_index.cpp
     - icon: ':warning:'
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
@@ -24,11 +36,20 @@ data:
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
     - icon: ':warning:'
+      path: benchmarks/path_cover_reachability.cpp
+      title: benchmarks/path_cover_reachability.cpp
+    - icon: ':warning:'
       path: benchmarks/point_segment_trees.cpp
       title: benchmarks/point_segment_trees.cpp
     - icon: ':warning:'
       path: benchmarks/small_alphabet_range_lis.cpp
       title: benchmarks/small_alphabet_range_lis.cpp
+    - icon: ':warning:'
+      path: benchmarks/sparse_affine_chain.cpp
+      title: benchmarks/sparse_affine_chain.cpp
+    - icon: ':warning:'
+      path: benchmarks/weighted_interval_overlap.cpp
+      title: benchmarks/weighted_interval_overlap.cpp
     - icon: ':warning:'
       path: benchmarks/wide_prefix_sum.cpp
       title: benchmarks/wide_prefix_sum.cpp
@@ -3445,6 +3466,11 @@ data:
       path: fast/dp/RangeLIS.hpp
       title: "\u9759\u7684\u306A\u533A\u9593 LIS / LNDS \u9577\u306E\u30AA\u30F3\u30E9\
         \u30A4\u30F3\u554F\u3044\u5408\u308F\u305B"
+    - icon: ':warning:'
+      path: fast/dp/SparseAffineChain.hpp
+      title: "2\u5217\u306E\u5019\u88DC\u4F4D\u7F6E\u304B\u3089\u30AE\u30E3\u30C3\u30D7\
+        \u7F70\u5247\u4ED8\u304D\u6700\u5927\u5F97\u70B9\u306E\u5897\u52A0\u5217\u3092\
+        \u9078\u3076"
     - icon: ':heavy_check_mark:'
       path: fast/dp/SubunitMongeProduct.hpp
       title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
@@ -3582,6 +3608,10 @@ data:
       path: fast/graph/EdgeCutIndex.hpp
       title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
         \u5206"
+    - icon: ':warning:'
+      path: fast/graph/EdgeTrussness.hpp
+      title: "k-truss \u5206\u89E3\uFF1A\u5404\u8FBA\u3092\u652F\u3048\u308B\u4E09\
+        \u89D2\u5F62"
     - icon: ':heavy_check_mark:'
       path: fast/graph/EulerCompletion.hpp
       title: "\u5236\u7D04\u4ED8\u304D\u6709\u5411\u30AA\u30A4\u30E9\u30FC\u8DEF\u306E\
@@ -3597,6 +3627,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/graph/HypergraphPotts.hpp
       title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u6570"
+    - icon: ':warning:'
+      path: fast/graph/IntervalGraphDistanceIndex.hpp
+      title: "\u533A\u9593\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2\u3068\u7D4C\
+        \u8DEF\u5FA9\u5143"
     - icon: ':heavy_check_mark:'
       path: fast/graph/IntervalMSF.hpp
       title: "\u533A\u9593\u751F\u5B58\u8FBA\u306E\u6700\u5C0F\u5168\u57DF\u68EE"
@@ -3604,6 +3638,10 @@ data:
       path: fast/graph/NegativeEdgeSSSP.hpp
       title: "\u8CA0\u8FBA\u306E\u7AEF\u70B9\u88AB\u8986\u304C\u5C0F\u3055\u3044\u5358\
         \u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
+    - icon: ':warning:'
+      path: fast/graph/PathCoverReachability.hpp
+      title: "\u5C11\u6570\u306E\u30D1\u30B9\u306B\u5206\u304B\u308C\u305F DAG \u306E\
+        \u5230\u9054\u5224\u5B9A\u30FB\u63A8\u79FB\u7C21\u7D04"
     - icon: ':heavy_check_mark:'
       path: fast/graph/ShortCycles.hpp
       title: "\u4E09\u89D2\u5F62\u30FB\u56DB\u89D2\u5F62\u306E\u91CD\u307F\u548C\u3068\
@@ -3698,11 +3736,20 @@ data:
       title: "\u591A\u6B21\u5143\u306E\u6574\u6570\u30D9\u30AF\u30C8\u30EB\u79FB\u52D5\
         \u306E\u6700\u5C0F\u30B3\u30B9\u30C8"
     - icon: ':warning:'
+      path: fast/optimization/WeightedIntervalOverlap.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u91CD\u306A\u308A\u306E\u6700\u5927\u5024\u3068\
+        \u30D2\u30B9\u30C8\u30B0\u30E9\u30E0\u533A\u9593\u5185\u306E\u6700\u5927\u9577\
+        \u65B9\u5F62"
+    - icon: ':warning:'
       path: fast/optimization/WeightedMatroidIntersection.hpp
       title: "\u500B\u6570\u5225\u306E\u91CD\u307F\u4ED8\u304D\u30DE\u30C8\u30ED\u30A4\
         \u30C9\u4EA4\u5DEE"
   - name: fast/string
     pages:
+    - icon: ':warning:'
+      path: fast/string/AlignmentHammingProfile.hpp
+      title: "\u5168\u4F4D\u7F6E\u306E\u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2\uFF08\u51FA\
+        \u73FE\u5BFE\u5217\u6319\uFF0B\u7573\u307F\u8FBC\u307F\uFF09"
     - icon: ':heavy_check_mark:'
       path: fast/string/OnlineSubstrings.hpp
       title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
@@ -3789,6 +3836,9 @@ data:
     - icon: ':warning:'
       path: tests/affine_xor_intersection.cpp
       title: tests/affine_xor_intersection.cpp
+    - icon: ':warning:'
+      path: tests/alignment_hamming_profile.cpp
+      title: tests/alignment_hamming_profile.cpp
     - icon: ':warning:'
       path: tests/alternating_form.cpp
       title: tests/alternating_form.cpp
@@ -5083,6 +5133,9 @@ data:
       path: tests/edge_cut_index.cpp
       title: tests/edge_cut_index.cpp
     - icon: ':warning:'
+      path: tests/edge_trussness.cpp
+      title: tests/edge_trussness.cpp
+    - icon: ':warning:'
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
@@ -5191,6 +5244,9 @@ data:
       path: tests/interval_bundle_dag.cpp
       title: tests/interval_bundle_dag.cpp
     - icon: ':warning:'
+      path: tests/interval_graph_distance_index.cpp
+      title: tests/interval_graph_distance_index.cpp
+    - icon: ':warning:'
       path: tests/interval_msf.cpp
       title: tests/interval_msf.cpp
     - icon: ':warning:'
@@ -5274,6 +5330,9 @@ data:
     - icon: ':warning:'
       path: tests/path_action_forest.cpp
       title: tests/path_action_forest.cpp
+    - icon: ':warning:'
+      path: tests/path_cover_reachability.cpp
+      title: tests/path_cover_reachability.cpp
     - icon: ':warning:'
       path: tests/pell_orbits.cpp
       title: tests/pell_orbits.cpp
@@ -5434,6 +5493,9 @@ data:
       path: tests/spanning_forest_sensitivity.cpp
       title: tests/spanning_forest_sensitivity.cpp
     - icon: ':warning:'
+      path: tests/sparse_affine_chain.cpp
+      title: tests/sparse_affine_chain.cpp
+    - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'
@@ -5505,6 +5567,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_blossom.cpp
       title: tests/weighted_blossom.cpp
+    - icon: ':warning:'
+      path: tests/weighted_interval_overlap.cpp
+      title: tests/weighted_interval_overlap.cpp
     - icon: ':warning:'
       path: tests/weighted_matroid_intersection.cpp
       title: tests/weighted_matroid_intersection.cpp

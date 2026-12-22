@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/edge_trussness.cpp
+    title: benchmarks/edge_trussness.cpp
+  - icon: ':warning:'
+    path: fast/graph/EdgeTrussness.hpp
+    title: "k-truss \u5206\u89E3\uFF1A\u5404\u8FBA\u3092\u652F\u3048\u308B\u4E09\u89D2\
+      \u5F62"
+  - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
+  - icon: ':warning:'
+    path: tests/edge_trussness.cpp
+    title: tests/edge_trussness.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -60,7 +70,10 @@ data:
   isVerificationFile: false
   path: daily/graph/KCoreDecomposition.hpp
   requiredBy:
+  - tests/edge_trussness.cpp
   - tests/daily_structured_graph.cpp
+  - fast/graph/EdgeTrussness.hpp
+  - benchmarks/edge_trussness.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
