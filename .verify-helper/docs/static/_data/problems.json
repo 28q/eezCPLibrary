@@ -27016,5 +27016,17 @@
     "how": "dynamic_manhattan_closest_pair に全期間を渡す。異色制約を指定でき、最小値と点の入力番号を返す。",
     "cost": "時刻数 T、点数 N、時間木への格納数 P。ロールバックは O(T+(N+P)log²(N+1)) 時間。",
     "tags": "動的最近点対 マンハッタン距離 有効期間 点追加削除 異色 ロールバック オフライン dynamic closest pair Manhattan interval lifetime"
+  },
+  "fast/data-structure/SubarrayIntegerGapHistogram.hpp": {
+    "problem": "整数列の各空でない部分配列について、最小値と最大値の間に現れない整数の個数を数え、欠け数 0〜K の分布を求める。",
+    "how": "SubarrayIntegerGapHistogram::solve(a,k,options) に列と上限を渡す。長さの範囲と重複超過数の上限も指定できる。",
+    "cost": "K′=min(K,max(A)−min(A)) として一般の場合は集計 O((K′+1)N log N) 時間、O((K′+1)N) 領域。短区間・少種類では直接集計に切り替える。",
+    "tags": "部分配列 連続整数 欠け数 異なる値 重複 長さ制限 integer gaps hole histogram subarray distinct"
+  },
+  "fast/dp/DisjointSubarrayCardinalityProfile.hpp": {
+    "problem": "整数列に対し、互いに重ならない空でない部分配列をちょうど k 個選んだときの和の最大値を、すべての k について求める。隣接は可。",
+    "how": "DisjointSubarrayCardinalityProfile(a) で前処理し、exact_score(k)、at_most(cap)、with_fee(fee,cap) で問い合わせる。plan_exact(k) は区間を復元する。",
+    "cost": "前処理 O(N log N) 時間、O(N) 領域。個数指定・上限指定 O(1)、区間当たり料金付き O(log N)、区間復元 O(k log N)。",
+    "tags": "部分配列 互いに素 複数区間 最大和 全個数 区間数固定 手数料 復元 maximum sum k disjoint subarrays cardinality profile"
   }
 }
