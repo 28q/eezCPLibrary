@@ -642,17 +642,22 @@ data:
     \  std::array<std::vector<Block>,LEVELS> data;\n    std::array<std::array<int,4>,LEVELS>\
     \ start,total;\n    int n=0;\n    std::array<int,LEVELS> uniform;\n    static\
     \ U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n    static int pc(U x){\n#if\
-    \ defined(__GNUC__) || defined(__clang__)\n        return __builtin_popcountll(x);\n\
-    #else\n        int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static\
-    \ U matches(const Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n\
-    \    int rank(int level,int c,int k)const{\n        if(uniform[level]>=0)return\
-    \ uniform[level]==c?k:0;\n        if(k==n)return total[level][c];\n        const\
-    \ auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));\n\
-    \    }\n    static void accumulate(std::array<int,4>& count,U low,U high,int valid){\n\
-    \        int lo=pc(low),hi=pc(high),both=pc(low&high);\n        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n\
-    \        count[2]+=hi-both;count[3]+=both;\n    }\n    void finish(int level,bool\
-    \ single,const std::array<int,4>& count){\n        total[level]=count;uniform[level]=-1;\n\
-    \        for(int c=0;c<4;++c)if(count[c]==n){\n            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
+    \ defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)\n\
+    \        // Stay inline on generic GCC x86-64, as in the mutable bitvector.\n\
+    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
+    \        return int((x * 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__)\
+    \ || defined(__clang__)\n        return __builtin_popcountll(x);\n#else\n    \
+    \    int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static U matches(const\
+    \ Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n    int rank(int\
+    \ level,int c,int k)const{\n        if(uniform[level]>=0)return uniform[level]==c?k:0;\n\
+    \        if(k==n)return total[level][c];\n        const auto& b=data[level][k>>6];return\
+    \ b.prefix[c]+pc(matches(b,c)&mask(k&63));\n    }\n    static void accumulate(std::array<int,4>&\
+    \ count,U low,U high,int valid){\n        int lo=pc(low),hi=pc(high),both=pc(low&high);\n\
+    \        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n        count[2]+=hi-both;count[3]+=both;\n\
+    \    }\n    void finish(int level,bool single,const std::array<int,4>& count){\n\
+    \        total[level]=count;uniform[level]=-1;\n        for(int c=0;c<4;++c)if(count[c]==n){\n\
+    \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
     \        }\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n    void append_uniform(int\
@@ -1116,7 +1121,7 @@ data:
   isVerificationFile: false
   path: data-structure/DynamicWaveletMatrix.hpp
   requiredBy: []
-  timestamp: '2026-12-22 20:16:24+09:00'
+  timestamp: '2026-12-22 20:25:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: data-structure/DynamicWaveletMatrix.hpp

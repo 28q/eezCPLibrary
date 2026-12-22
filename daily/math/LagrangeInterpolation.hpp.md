@@ -110,9 +110,9 @@ data:
   isVerificationFile: false
   path: daily/math/LagrangeInterpolation.hpp
   requiredBy:
+  - daily/fps/PolynomialSamples.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_math_complements.cpp
-  - daily/fps/PolynomialSamples.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

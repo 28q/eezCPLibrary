@@ -85,10 +85,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/PotentialUnionFind.hpp
   requiredBy:
-  - tests/daily_standard_structures.cpp
-  - tests/fast_edge_range_connectivity.cpp
   - fast/graph/EdgeRangeConnectivity.hpp
   - benchmarks/edge_range_connectivity.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/fast_edge_range_connectivity.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
