@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/ranked_interval_schedule_index.cpp
+    title: benchmarks/ranked_interval_schedule_index.cpp
+  - icon: ':warning:'
     path: tests/k_shortest_walk.cpp
     title: tests/k_shortest_walk.cpp
   _extendedVerifiedWith:
@@ -185,6 +188,7 @@ data:
   isVerificationFile: false
   path: daily/graph/KShortestWalk.hpp
   requiredBy:
+  - benchmarks/ranked_interval_schedule_index.cpp
   - tests/k_shortest_walk.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

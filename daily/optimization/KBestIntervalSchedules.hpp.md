@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/ranked_interval_schedule_index.cpp
+    title: benchmarks/ranked_interval_schedule_index.cpp
+  - icon: ':warning:'
+    path: fast/optimization/RankedIntervalScheduleIndex.hpp
+    title: "\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u306E\u9045\u5EF6\u9806\
+      \u4F4D\u5217\u6319"
+  - icon: ':warning:'
     path: tests/daily_ranked_schedules_and_matroids.cpp
     title: tests/daily_ranked_schedules_and_matroids.cpp
+  - icon: ':warning:'
+    path: tests/fast_ranked_interval_schedule_index.cpp
+    title: tests/fast_ranked_interval_schedule_index.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -78,6 +88,9 @@ data:
   isVerificationFile: false
   path: daily/optimization/KBestIntervalSchedules.hpp
   requiredBy:
+  - fast/optimization/RankedIntervalScheduleIndex.hpp
+  - benchmarks/ranked_interval_schedule_index.cpp
+  - tests/fast_ranked_interval_schedule_index.cpp
   - tests/daily_ranked_schedules_and_matroids.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

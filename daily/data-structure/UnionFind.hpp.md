@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/rectangle_intersection_components.cpp
+    title: benchmarks/rectangle_intersection_components.cpp
+  - icon: ':warning:'
     path: daily/geometry/CircleBoundaryConnectivity.hpp
     title: "\u6574\u6570\u5186\u5468\u306E\u9023\u7D50\u6210\u5206\u3068\u7D4C\u8DEF"
   - icon: ':warning:'
@@ -51,6 +54,10 @@ data:
     path: data-structure/UnionFind.hpp
     title: data-structure/UnionFind.hpp
   - icon: ':warning:'
+    path: fast/geometry/RectangleIntersectionComponents.hpp
+    title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
+      \u6210\u5206\u3068\u5168\u57DF\u68EE"
+  - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
   - icon: ':warning:'
@@ -89,6 +96,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
+  - icon: ':warning:'
+    path: tests/rectangle_intersection_components.cpp
+    title: tests/rectangle_intersection_components.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -170,6 +180,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
+  - fast/geometry/RectangleIntersectionComponents.hpp
+  - benchmarks/rectangle_intersection_components.cpp
   - data-structure/UnionFind.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
@@ -183,6 +195,7 @@ data:
   - daily/string/RepeatedSubstringProfile.hpp
   - daily/string/SuffixPrefixOverlapIndex.hpp
   - daily/string/PalindromeRadiiReconstruction.hpp
+  - tests/rectangle_intersection_components.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily.cpp
   - tests/daily_circle_boundary_connectivity.cpp

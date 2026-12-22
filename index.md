@@ -84,6 +84,12 @@ data:
       path: benchmarks/point_segment_trees.cpp
       title: benchmarks/point_segment_trees.cpp
     - icon: ':warning:'
+      path: benchmarks/ranked_interval_schedule_index.cpp
+      title: benchmarks/ranked_interval_schedule_index.cpp
+    - icon: ':warning:'
+      path: benchmarks/rectangle_intersection_components.cpp
+      title: benchmarks/rectangle_intersection_components.cpp
+    - icon: ':warning:'
       path: benchmarks/small_alphabet_range_lis.cpp
       title: benchmarks/small_alphabet_range_lis.cpp
     - icon: ':warning:'
@@ -3682,6 +3688,10 @@ data:
       title: "\u9577\u65B9\u5F62\u306E\u88AB\u8986\u6DF1\u3055\u5225\u9762\u7A4D\u3068\
         \u5468\u9577"
     - icon: ':warning:'
+      path: fast/geometry/RectangleIntersectionComponents.hpp
+      title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
+        \u6210\u5206\u3068\u5168\u57DF\u68EE"
+    - icon: ':warning:'
       path: fast/geometry/ScheduledDynamicHull.hpp
       title: "\u5931\u52B9\u6642\u523B\u3092\u6307\u5B9A\u3057\u3066\u52D5\u7684\u51F8\
         \u5305\u306E\u66F4\u65B0\u3068\u554F\u3044\u5408\u308F\u305B\u3092 O(log N)\
@@ -3853,6 +3863,10 @@ data:
       path: fast/optimization/ProximityKnapsack.hpp
       title: "\u91CD\u3055\u4E0A\u9650\u4ED8\u304D\u6709\u754C\u30CA\u30C3\u30D7\u30B5\
         \u30C3\u30AF"
+    - icon: ':warning:'
+      path: fast/optimization/RankedIntervalScheduleIndex.hpp
+      title: "\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u306E\u9045\u5EF6\u9806\
+        \u4F4D\u5217\u6319"
     - icon: ':heavy_check_mark:'
       path: fast/optimization/SeriesParallelOrder.hpp
       title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
@@ -5322,6 +5336,9 @@ data:
       path: tests/fast_analytic998.cpp
       title: tests/fast_analytic998.cpp
     - icon: ':warning:'
+      path: tests/fast_ranked_interval_schedule_index.cpp
+      title: tests/fast_ranked_interval_schedule_index.cpp
+    - icon: ':warning:'
       path: tests/field_extensions_interop.cpp
       title: tests/field_extensions_interop.cpp
     - icon: ':warning:'
@@ -5615,6 +5632,9 @@ data:
     - icon: ':warning:'
       path: tests/rectangle_coverage.cpp
       title: tests/rectangle_coverage.cpp
+    - icon: ':warning:'
+      path: tests/rectangle_intersection_components.cpp
+      title: tests/rectangle_intersection_components.cpp
     - icon: ':warning:'
       path: tests/rectangular_permanent.cpp
       title: tests/rectangular_permanent.cpp

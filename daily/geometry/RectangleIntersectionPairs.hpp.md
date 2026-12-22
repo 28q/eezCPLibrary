@@ -7,8 +7,18 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/rectangle_intersection_components.cpp
+    title: benchmarks/rectangle_intersection_components.cpp
+  - icon: ':warning:'
+    path: fast/geometry/RectangleIntersectionComponents.hpp
+    title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
+      \u6210\u5206\u3068\u5168\u57DF\u68EE"
+  - icon: ':warning:'
     path: tests/daily_rectangle_intersection_pairs.cpp
     title: tests/daily_rectangle_intersection_pairs.cpp
+  - icon: ':warning:'
+    path: tests/rectangle_intersection_components.cpp
+    title: tests/rectangle_intersection_components.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -137,6 +147,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/RectangleIntersectionPairs.hpp
   requiredBy:
+  - fast/geometry/RectangleIntersectionComponents.hpp
+  - benchmarks/rectangle_intersection_components.cpp
+  - tests/rectangle_intersection_components.cpp
   - tests/daily_rectangle_intersection_pairs.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/rectangle_intersection_components.cpp
+    title: benchmarks/rectangle_intersection_components.cpp
+  - icon: ':warning:'
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
       \u6210\u3068\u9006\u50CF"
@@ -72,6 +75,10 @@ data:
     title: "\u30D1\u30B9\u66F4\u65B0\u306B\u5BFE\u5FDC\u3059\u308B\u6728\u306E\u6700\
       \u5927\u30FB\u6700\u5C0F\u90E8\u5206\u30D1\u30B9\u548C (TreePathSubpathExtrema)"
   - icon: ':warning:'
+    path: fast/geometry/RectangleIntersectionComponents.hpp
+    title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
+      \u6210\u5206\u3068\u5168\u57DF\u68EE"
+  - icon: ':warning:'
     path: tests/daily_advanced_range_maps.cpp
     title: tests/daily_advanced_range_maps.cpp
   - icon: ':warning:'
@@ -119,6 +126,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
+  - icon: ':warning:'
+    path: tests/rectangle_intersection_components.cpp
+    title: tests/rectangle_intersection_components.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
@@ -233,6 +243,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
+  - fast/geometry/RectangleIntersectionComponents.hpp
+  - benchmarks/rectangle_intersection_components.cpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/data-structure/RollbackLazySegmentTree.hpp
@@ -253,6 +265,7 @@ data:
   - daily/string/DynamicParentheses.hpp
   - tests/daily_text_edits_and_ladders.cpp
   - tests/daily_clamped_walk.cpp
+  - tests/rectangle_intersection_components.cpp
   - tests/daily_advanced_range_maps.cpp
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
