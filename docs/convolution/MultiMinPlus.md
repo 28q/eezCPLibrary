@@ -3,6 +3,8 @@ title: 多数の短い列の min-plus 畳み込み（全係数・多肢選択ナ
 documentation_of: ../../fast/convolution/MultiMinPlus.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 各グループから 1 つずつ選び、合計がちょうど $k$ になる最小費用を、すべての $k$ について求めます。
@@ -24,6 +26,10 @@ int main() {
 }
 ```
 
+## 制約（適用条件）
+
+各列の有限値の絶対値最大の総和は `LLONG_MAX` 未満。この条件を満たさない場合は `std::overflow_error`。列数・出力長が `INT_MAX-1` を超える場合は `std::length_error`。
+
 ## API
 
 名前空間は `eez::fast`。C++17 以降、GCC / Clang の 128 bit 整数を使用します。
@@ -33,9 +39,6 @@ int main() {
 - `multi_min_plus_inf` は選択禁止・到達不能を表す `LLONG_MAX` です。負のコストも使えます。
 - 0 列なら `{0}`、長さ 0 の列を含めば空列です。それ以外の出力長は $1+\sum_i (|f_i|-1)$。
   有限な選択肢のない列を含むと全項が到達不能です。
-- 各列の有限値の絶対値最大の総和を `LLONG_MAX` 未満にしてください。
-  この保守的な上限を超える場合は `std::overflow_error`、列数・出力長が
-  `INT_MAX-1` を超える場合は `std::length_error` です。
 
 ## 使い分け
 
