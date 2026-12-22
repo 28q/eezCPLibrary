@@ -9,6 +9,8 @@ on:
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
       - 'tests/fast_dynamic_wavelet_export.cpp'
       - 'tests/fast_dynamic_wavelet_select.cpp'
+      - 'tests/fast_dynamic_wavelet_equal_positions.cpp'
+      - 'benchmarks/dynamic_wavelet_equal_positions.cpp'
       - 'benchmarks/dynamic_wavelet_export.cpp'
       - 'benchmarks/dynamic_wavelet_matrix.cpp'
       - 'benchmarks/dynamic_wavelet_range_freq.cpp'
@@ -24,6 +26,8 @@ on:
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
       - 'tests/fast_dynamic_wavelet_export.cpp'
       - 'tests/fast_dynamic_wavelet_select.cpp'
+      - 'tests/fast_dynamic_wavelet_equal_positions.cpp'
+      - 'benchmarks/dynamic_wavelet_equal_positions.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
 
 permissions:
@@ -47,6 +51,9 @@ jobs:
           /tmp/eez-dynamic-wm-portable
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select
           /tmp/eez-dynamic-wm-select
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_equal_positions.cpp -o /tmp/eez-dynamic-wm-equal
+          /tmp/eez-dynamic-wm-equal
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_equal_positions.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_select.cpp
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export
           /tmp/eez-dynamic-wm-export
@@ -71,6 +78,8 @@ jobs:
           /tmp/eez-dynamic-wm-one-bit
           "$CXX" "${flags[@]}" "${tiny[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select-scalar
           /tmp/eez-dynamic-wm-select-scalar
+          "$CXX" "${flags[@]}" "${tiny[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_equal_positions.cpp -o /tmp/eez-dynamic-wm-equal-scalar
+          /tmp/eez-dynamic-wm-equal-scalar
       - name: Verify AVX2 and BMI2 paths when supported by the runner
         run: |
           if grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then
@@ -78,6 +87,8 @@ jobs:
             /tmp/eez-dynamic-wm-avx
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select-avx
             /tmp/eez-dynamic-wm-select-avx
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_equal_positions.cpp -o /tmp/eez-dynamic-wm-equal-avx
+            /tmp/eez-dynamic-wm-equal-avx
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export-avx
             /tmp/eez-dynamic-wm-export-avx
           else

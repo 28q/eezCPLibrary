@@ -218,6 +218,55 @@ class DynamicBitVector {
         return out;
     }
     std::vector<u64> packed_snapshot()const{return packed_copy(*this);}
+
+    // Scan only [l,r), with at most word-sized chunks in physical order.
+    template<class Emit>
+    static void visit_packed_leaf(const Leaf& leaf,int l,int r,Emit& emit){
+        for(int p=l;p<r;){
+            const int width=std::min(64-(p&63),r-p);
+            emit(leaf.words[p>>6]>>(p&63),width);
+            p+=width;
+        }
+    }
+    template<class Emit>
+    void visit_packed_subtree(int node,int l,int r,Emit& emit)const{
+        if(node<0){
+            const auto& leaf=leaves[~node];
+#if EEZ_BV_BUFFER > 0
+            if(leaf.edit_count){
+                auto flushed=leaf;
+                flush_leaf(flushed);
+                visit_packed_leaf(flushed,l,r,emit);
+                return;
+            }
+#endif
+            visit_packed_leaf(leaf,l,r,emit);
+            return;
+        }
+        const auto& row=pool[node];
+        int from=0;
+        for(int i=0;i<row.count&&from<r;++i){
+            const int to=row.sizes[i];
+            if(to>l)visit_packed_subtree(row.child[i],std::max(l,from)-from,std::min(r,to)-from,emit);
+            from=to;
+        }
+    }
+    template<class Emit>
+    void visit_packed_slice(int l,int r,Emit&& emit)const{
+        assert(0<=l&&l<=r&&r<=length);
+        if(l==r)return;
+#if EEZ_BV_STATIC_INDEX
+        if(read_index){
+            for(int p=l;p<r;){
+                const int width=std::min(64-(p&63),r-p);
+                emit(read_index[p>>6].bits>>(p&63),width);
+                p+=width;
+            }
+            return;
+        }
+#endif
+        visit_packed_subtree(root,l,r,emit);
+    }
     static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }
     static int pc(u64 x) {
 #if (defined(__GNUC__) || defined(__clang__)) && \
@@ -1225,6 +1274,90 @@ inline constexpr QuadByteDeposit quad_byte_deposit;
 #endif
 
 namespace detail {
+using EqualityWord=std::uint64_t;
+inline constexpr EqualityWord equality_mask(int n){
+    return n==64?~EqualityWord(0):(EqualityWord(1)<<n)-1;
+}
+inline EqualityWord equality_deposit(EqualityWord x,EqualityWord m){
+#if defined(__BMI2__) && defined(__x86_64__) && !defined(EEZ_NO_SIMD)
+    return _pdep_u64(x,m);
+#else
+    return quad_byte_deposit.deposit(x,m);
+#endif
+}
+inline EqualityWord equality_read(const std::vector<EqualityWord>& words,int p,int width){
+    assert(width>0);
+    const int shift=p&63;
+    EqualityWord x=words[p>>6]>>shift;
+    if(shift&&width>64-shift)x|=words[(p>>6)+1]<<(64-shift);
+    return x&equality_mask(width);
+}
+template<int Levels,class Project,class Visit,class Inverse,class Popcount>
+std::vector<EqualityWord> equal_mask_reverse(int first,int last,Project&& project,Visit&& visit,
+                                             Inverse&& inverse,Popcount&& pc){
+    const int n=last-first;
+    const auto words=[](int len){return (std::size_t(len)+63)/64;};
+    std::array<int,Levels+1> left{},right{};
+    left[0]=first;right[0]=last;
+    for(int l=0;l<Levels;++l){
+        if(left[l]==right[l])return std::vector<EqualityWord>(words(n));
+        const auto range=project(l,left[l],right[l]);
+        left[l+1]=range.first;right[l+1]=range.second;
+    }
+    int len=right.back()-left.back();
+    if(!len)return std::vector<EqualityWord>(words(n));
+    if(len==n){
+        std::vector<EqualityWord> out(words(n),~EqualityWord(0));
+        if(n&63)out.back()&=equality_mask(n&63);
+        return out;
+    }
+    // A few isolated matches are faster to invert individually in a
+    // long interval. Reuse the forward path; do not repeat any ranks.
+    if(len<=16&&len<=n/512){
+        std::vector<EqualityWord> out(words(n));
+        for(int k=0;k<len;++k){
+            int pos=left.back()+k;
+            for(int level=Levels;level-->0;){
+                if(right[level]-left[level]==right[level+1]-left[level+1])
+                    pos+=left[level]-left[level+1];
+                else pos=inverse(level,left[level],right[level],pos);
+            }
+            pos-=first;
+            assert(0<=pos&&pos<n);
+            out[pos>>6]|=EqualityWord(1)<<(pos&63);
+        }
+        return out;
+    }
+    std::vector<EqualityWord> current(words(len),~EqualityWord(0)),previous;
+    if(len&63)current.back()&=equality_mask(len&63);
+    for(int level=Levels;level-->0;){
+        const int width=right[level]-left[level];
+        if(width==len)continue; // All candidates survive; local order is unchanged.
+        previous.assign(words(width),0);
+        int source=0,dest=0;
+        visit(level,left[level],right[level],[&](EqualityWord selected,int chunk){
+            const EqualityWord active=equality_mask(chunk);
+            selected&=active;
+            if(selected){
+                const int count=selected==active?chunk:pc(selected);
+                const EqualityWord pick=equality_read(current,source,count);
+                source+=count;
+                if(pick){
+                    const EqualityWord spread=selected==active?pick:
+                        (pick==equality_mask(count)?selected:equality_deposit(pick,selected));
+                    const int shift=dest&63;
+                    previous[dest>>6]|=spread<<shift;
+                    if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);
+                }
+            }
+            dest+=chunk;
+        });
+        assert(source==len&&dest==width);
+        len=width;current.swap(previous);
+    }
+    return current;
+}
+
 // Undo a stable partition in original-position order. Each bucket is a
 // consecutive segment of the next layer; consume that segment front-to-back.
 template<class T>class WaveletInverse {
@@ -1294,6 +1427,38 @@ template<class T,int LOG> class QuadIndex {
             int c=single?j:((j&1)<<1)|(j>>1);
             start[level][c]=sum;sum+=count[c];
         }
+    }
+    int select_digit_in_blocks(int level,int c,int lo,int hi,int p)const{
+        const int z=p-start[level][c];
+        const auto& blocks=data[level];
+        while(lo<hi){
+            const int mid=lo+(hi-lo+1)/2;
+            if(blocks[mid].prefix[c]<=z)lo=mid;else hi=mid-1;
+        }
+        const auto& w=blocks[lo];
+        U bits=matches(w,c);
+        if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);
+        return (lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);
+    }
+    std::vector<U> equal_positions_packed(int first,int last,U value)const{
+        const auto digit=[&](int level){return int((value>>(2*(LEVELS-1-level)))&3);};
+        return detail::equal_mask_reverse<LEVELS>(first,last,
+            [&](int level,int l,int r){
+                const int c=digit(level),base=start[level][c];
+                return std::pair<int,int>{base+rank(level,c,l),base+rank(level,c,r)};
+            },
+            [&](int level,int l,int r,const auto& emit){
+                assert(uniform[level]<0); // Entirely uniform levels are skipped.
+                const int c=digit(level);
+                for(int i=l;i<r;){
+                    const int len=std::min(64-(i&63),r-i);
+                    emit(matches(data[level][i>>6],c)>>(i&63),len);
+                    i+=len;
+                }
+            },
+            [&](int level,int l,int r,int p){
+                return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);
+            },[](U x){return pc(x);});
     }
     // Only the original prepared partition order may be used for inverse
     // selection. Each nonuniform step either shifts an entire slice or
@@ -2441,6 +2606,39 @@ public:
         return p;
     }
     int select(T x,int k)const{return range_select(0,n,x,k);}
+    // Bit j denotes whether position l+j contains x. Padding bits are zero.
+    std::vector<std::uint64_t> equal_positions_packed(int l,int r,T x)const{
+        range_check(l,r);
+        const int len=r-l;
+        if(!len||!valid_value(x))return std::vector<u64>((std::size_t(len)+63)/64);
+        if(len<=4){
+            u64 word=0;
+            if(quad_valid){
+                std::array<int,4> ids{};
+                std::array<T,4> values{};
+                for(int j=0;j<len;++j)ids[j]=l+j;
+                quad->access_many(ids.data(),std::size_t(len),values.data());
+                for(int j=0;j<len;++j)word|=u64(values[j]==x)<<j;
+            }else for(int j=0;j<len;++j)word|=u64(access(l+j)==x)<<j;
+            return {word};
+        }
+        const u64 value=as_u64(x);
+        if(quad_valid)return quad->equal_positions_packed(l,r,value);
+        return detail::equal_mask_reverse<LOG>(l,r,
+            [&](int level,int a,int b){
+                const auto [u,v]=bv[level].rank1_pair(a,b);
+                if(bit(value,level))return std::pair<int,int>{mid[level]+u,mid[level]+v};
+                return std::pair<int,int>{a-u,b-v};
+            },
+            [&](int level,int a,int b,const auto& emit){
+                const bool want=bit(value,level);
+                bv[level].visit_packed_slice(a,b,[&](u64 bits,int width){emit(want?bits:~bits,width);});
+            },
+            [&](int level,int,int,int p){
+                return bit(value,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);
+            },[](u64 x){return DynamicBitVector::pc(x);});
+    }
+    std::vector<std::uint64_t> equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}
     int count(int l,int r,T x)const{return rank(x,l,r);}
 
     Quantile kth_smallest_with_count(int l,int r,int k)const{
