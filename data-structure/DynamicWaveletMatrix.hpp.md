@@ -1616,10 +1616,10 @@ data:
   isVerificationFile: false
   path: data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
-  - tests/fast_dynamic_wavelet_export.cpp
-  - tests/fast_dynamic_wavelet_select.cpp
-  - tests/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/fast_dynamic_wavelet_iota.cpp
+  - tests/fast_dynamic_wavelet_export.cpp
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_select.cpp
   timestamp: '2026-12-22 22:48:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

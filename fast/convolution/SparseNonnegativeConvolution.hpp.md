@@ -908,18 +908,19 @@ data:
     \ a,const std::vector<Term>& b,\n                                        U sa,U\
     \ sb,S m,S n,U high,U rem,\n                                        const std::vector<Term>&\
     \ xs,bool square,\n                                        std::vector<Term>*\
-    \ direct=nullptr,bool unit=false){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n\
-    \    out.mass.resize(m);out.queued.resize(m);\n    const FoldBuckets bucket(m);\n\
-    \    if constexpr(Even){\n        out.diagonal.resize((m+63)/64);\n        for(const\
-    \ auto t:a)if(t.coefficient&1){\n            const S h=bucket(t.exponent*2);\n\
+    \ direct=nullptr,bool unit=false,bool complete=false){\n    RetainedFold out;\n\
+    \    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n    out.mass.resize(m);out.queued.resize(m);\n\
+    \    const FoldBuckets bucket(m);\n    if constexpr(Even){\n        out.diagonal.resize((m+63)/64);\n\
+    \        for(const auto t:a)if(t.coefficient&1){\n            const S h=bucket(t.exponent*2);\n\
     \            out.diagonal[h>>6]|=U(1)<<(h&63);\n        }\n    }\n    const FoldLayout\
     \ layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),\n\
     \                            bucket_ids(xs,bucket),m,n};\n    const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);\n\
     \    const U cap=static_cast<U>(std::min({W(rem),W(am)*sb,W(bm)*sa}));\n    W\
-    \ range=1,qcap=W(cap)*out.upper;\n    const bool narrow=qcap<=std::numeric_limits<U>::max();\n\
-    \    if(narrow)out.first64.resize(m);\n    else out.first128.resize(m);\n    bool\
-    \ have_mass=cap==0,have_qu=qcap==0;\n    for(S fi=0;fi<fields.size();++fi){\n\
-    \        const auto f=fields[fi];\n        const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
+    \ range=1,qcap=W(cap)*out.upper;\n    unsigned completion_bits=0;\n    const bool\
+    \ narrow=qcap<=std::numeric_limits<U>::max();\n    if(narrow)out.first64.resize(m);\n\
+    \    else out.first128.resize(m);\n    bool have_mass=cap==0,have_qu=qcap==0;\n\
+    \    for(S fi=0;fi<fields.size();++fi){\n        const auto f=fields[fi];\n  \
+    \      const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
     \        out.second[fi]=std::move(v[2]);out.field_count=fi+1;\n        out.verified_bits+=static_cast<unsigned>(std::bit_width(p)-1);\n\
     \        if(unit&&out.pair_range<=wmax/p){\n            const U im=modpow(m,p-2,p);\n\
     \            out.im2[fi]=f.reduce(im*im);\n            out.pair_inverse[fi]=modpow(f.reduce_w(out.pair_range),p-2,p);\n\
@@ -935,13 +936,17 @@ data:
     \                    if(c>cap)throw std::logic_error(\"sparse convolution retained\
     \ mass\");\n                    ++out.occupied;largest=std::max(largest,c);\n\
     \                }\n                qcap=W(largest)*out.upper;\n             \
-    \   have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
-    \        }\n        if(have_mass&&have_qu){\n            bool more=false;\n  \
-    \          if(direct)direct->clear();\n            for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n\
-    \                // Only singletons count for the virtual legacy schedule.\n \
-    \               const auto g=out.guess<Even>(i);\n                more=g.incomplete;\n\
-    \                if(direct&&g.term.coefficient)direct->push_back(g.term);\n  \
-    \              if constexpr(Even){\n                    if(out.mass[i]<=4&&!g.term.coefficient){\n\
+    \   if(complete)completion_bits=std::bit_width(largest)+2*std::bit_width(out.upper);\n\
+    \                have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
+    \        }\n        if(have_mass&&have_qu){\n            // The unit-support replacement\
+    \ must dominate every singleton\n            // peel of the original weighted\
+    \ sketch, not merely decisions at\n            // build time. Residual bucket\
+    \ mass can only decrease.\n            if(out.verified_bits<completion_bits)continue;\n\
+    \            bool more=false;\n            if(direct)direct->clear();\n      \
+    \      for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n                // Only singletons\
+    \ count for the virtual legacy schedule.\n                const auto g=out.guess<Even>(i);\n\
+    \                more=g.incomplete;\n                if(direct&&g.term.coefficient)direct->push_back(g.term);\n\
+    \                if constexpr(Even){\n                    if(out.mass[i]<=4&&!g.term.coefficient){\n\
     \                        const U atom=out.atom_step(i);\n                    \
     \    if(out.mass[i]==2*atom){\n                            const U sum=static_cast<U>(out.first(i))>>(atom==2);\n\
     \                            more|=out.pair_range<=RetainedFold::unit_pair_bound(sum,out.upper-(i>out.tail));\n\
@@ -985,7 +990,8 @@ data:
     \    // at two, rather than one. This is just a route selection heuristic.\n \
     \   return !square&&sa==na&&sb==nb&&W(na)*nb<=W(4)*output_limit;\n}\n\ninline\
     \ Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,\n\
-    \                     const Options& cfg,Result& result) {\n    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
+    \                     const Options& cfg,Result& result,bool complete=false) {\n\
+    \    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
     \    if (cap < 64) return Status::work_limit;\n    const S lower=a.size()+b.size()-1;\n\
     \    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));\n    U seed=cfg.seed,\
     \ rem=sa*sb, shadow_rem=0;\n    const U high=a.back().exponent+b.back().exponent;\n\
@@ -1006,9 +1012,9 @@ data:
     \   // One transform sketch first classifies its virtual residual,\n         \
     \   // then becomes our true residual by subtracting extra terms.\n          \
     \  if(even_square)\n                tables.push_back(build_retained_fold<true>(a,b,sa,sb,m,len,high,shadow_rem,shadow,\n\
-    \                                                           square,&direct,true));\n\
+    \                                                           square,&direct,true,complete));\n\
     \            else\n                tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,\n\
-    \                                                     square,&direct,eligible));\n\
+    \                                                     square,&direct,eligible,complete));\n\
     \            cells+=m;\n            auto& f=tables.back();\n            if(f.occupied>cfg.max_output-shadow.size())return\
     \ Status::output_limit;\n            legacy_added=direct.size();legacy_buckets=f.occupied-legacy_added;\n\
     \            PeelQueue todo;\n            const auto slot=static_cast<unsigned>(tables.size()-1);\n\
@@ -1041,14 +1047,40 @@ data:
     \            legacy_added=x.added;legacy_buckets=x.occupied-x.added;\n       \
     \ }\n        stalled=legacy_added?0:stalled+1;\n        if((legacy_buckets>m/2||stalled>=3)&&len<cap){\n\
     \            len*=2;stalled=0;\n        }else if(legacy_added>=legacy_buckets&&legacy_buckets<m/8&&len>64)len/=2;\n\
-    \    }\n    return Status::work_limit;\n}\n\n} // namespace sparse_nonnegative_detail\n\
-    \n// The sum of all products of positive coefficients, and the largest possible\n\
-    // exponent, must each fit in uint64_t. Errors carry no partial answer.\ninline\
-    \ SparseNonnegativeResult sparse_nonnegative_convolution(\n        std::span<const\
-    \ SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm> b,\n       \
-    \ SparseNonnegativeOptions cfg={}) {\n    using namespace sparse_nonnegative_detail;\n\
-    \    const auto zero=[](Term x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero)\
-    \ || std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
+    \    }\n    return Status::work_limit;\n}\n\nstruct WeightExceptions {\n    U\
+    \ minimum=1;\n    S count=0;\n};\n\ninline WeightExceptions weight_exceptions(const\
+    \ std::vector<Term>& x,U mass) {\n    if(mass==x.size())return {};\n    U minimum=x.front().coefficient;\n\
+    \    for(const auto t:x){\n        minimum=std::min(minimum,t.coefficient);\n\
+    \        if(minimum==1)break;\n    }\n    return {minimum,static_cast<S>(std::count_if(x.begin(),x.end(),[&](Term\
+    \ t){\n        return t.coefficient>minimum;\n    }))};\n}\n\ninline bool folded_weight_exceptions(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \            U sa,U sb,const Options& cfg,Result& result) {\n    if(cfg.method!=Method::automatic||cfg.max_folds<=1||!cfg.max_pair_products||\n\
+    \       (sa==a.size()&&sb==b.size()))return false;\n    const W pairs=W(a.size())*b.size();\n\
+    \    if(pairs>4*W(cfg.max_output))return false;\n    const auto x=weight_exceptions(a,sa),y=weight_exceptions(b,sb);\n\
+    \    const W work=W(x.count)*b.size()+W(y.count)*a.size();\n    if(!work||work>std::min({W(cfg.max_pair_products),W(65536),8*(W(a.size())+b.size()),pairs/32}))\n\
+    \        return false;\n    const auto make_unit=[](const std::vector<Term>& v){\n\
+    \        std::vector<Term> u;\n        u.reserve(v.size());\n        for(const\
+    \ Term t:v)u.push_back({t.exponent,1});\n        return u;\n    };\n    {\n  \
+    \      const auto u=make_unit(a),v=make_unit(b);\n        result.status=folded(u,v,static_cast<U>(u.size()),static_cast<U>(v.size()),cfg,result,true);\n\
+    \    }\n    if(result.status!=Status::exact)return true;\n\n    // All weights\
+    \ are positive: the unit product and the original have the\n    // exact same\
+    \ support. Add nonnegative disjoint algebraic corrections.\n    // Each addition\
+    \ is bounded by the caller-validated total output mass.\n    for(auto& t:result.terms)t.coefficient*=x.minimum*y.minimum;\n\
+    \    const auto add=[&](U e,U c){\n        const auto it=std::lower_bound(result.terms.begin(),result.terms.end(),Term{e,0},by_exponent);\n\
+    \        if(it==result.terms.end()||it->exponent!=e)\n            throw std::logic_error(\"\
+    sparse convolution weighted exception absent\");\n        it->coefficient+=c;\n\
+    \    };\n    for(const Term t:a)if(t.coefficient>x.minimum)\n        for(const\
+    \ Term q:b)add(t.exponent+q.exponent,(t.coefficient-x.minimum)*q.coefficient);\n\
+    \    for(const Term t:b)if(t.coefficient>y.minimum){\n        const U surplus=(t.coefficient-y.minimum)*x.minimum;\n\
+    \        for(const Term q:a)add(t.exponent+q.exponent,surplus);\n    }\n    return\
+    \ true;\n}\n\n} // namespace sparse_nonnegative_detail\n\n// The sum of all products\
+    \ of positive coefficients, and the largest possible\n// exponent, must each fit\
+    \ in uint64_t. Errors carry no partial answer.\ninline SparseNonnegativeResult\
+    \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
+    \ a,std::span<const SparseNonnegativeTerm> b,\n        SparseNonnegativeOptions\
+    \ cfg={}) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
+    \ x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero) ||\
+    \ std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
     \    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);\n    if(W(sa)*sb>umax)\
     \ throw std::overflow_error(\"sparse convolution total output mass\");\n    if(W(x.back().exponent)+y.back().exponent>umax)\
     \ throw std::overflow_error(\"sparse convolution exponent\");\n    Result res;\n\
@@ -1088,11 +1120,12 @@ data:
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
-    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))\n\
-    \        res.status=folded(x,y,sa,sb,cfg,res);\n    if(res.status!=Status::exact)\
-    \ std::vector<Term>().swap(res.terms);\n    else for(auto& t:res.terms) {\n  \
-    \      t.exponent=t.exponent*stride+s0+s1;\n        t.coefficient*=coefficient_step;\n\
-    \    }\n    return res;\n}\n} // namespace eez::fast\n"
+    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)&&\n\
+    \                !folded_weight_exceptions(x,y,sa,sb,cfg,res)))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
+    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
+    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
+    \ eez::fast\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SparseNonnegativeConvolution.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html\n\
     #include \"Convolution64.hpp\"\n#include <algorithm>\n#include <array>\n#include\
@@ -1869,18 +1902,19 @@ data:
     \ a,const std::vector<Term>& b,\n                                        U sa,U\
     \ sb,S m,S n,U high,U rem,\n                                        const std::vector<Term>&\
     \ xs,bool square,\n                                        std::vector<Term>*\
-    \ direct=nullptr,bool unit=false){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n\
-    \    out.mass.resize(m);out.queued.resize(m);\n    const FoldBuckets bucket(m);\n\
-    \    if constexpr(Even){\n        out.diagonal.resize((m+63)/64);\n        for(const\
-    \ auto t:a)if(t.coefficient&1){\n            const S h=bucket(t.exponent*2);\n\
+    \ direct=nullptr,bool unit=false,bool complete=false){\n    RetainedFold out;\n\
+    \    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n    out.mass.resize(m);out.queued.resize(m);\n\
+    \    const FoldBuckets bucket(m);\n    if constexpr(Even){\n        out.diagonal.resize((m+63)/64);\n\
+    \        for(const auto t:a)if(t.coefficient&1){\n            const S h=bucket(t.exponent*2);\n\
     \            out.diagonal[h>>6]|=U(1)<<(h&63);\n        }\n    }\n    const FoldLayout\
     \ layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),\n\
     \                            bucket_ids(xs,bucket),m,n};\n    const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);\n\
     \    const U cap=static_cast<U>(std::min({W(rem),W(am)*sb,W(bm)*sa}));\n    W\
-    \ range=1,qcap=W(cap)*out.upper;\n    const bool narrow=qcap<=std::numeric_limits<U>::max();\n\
-    \    if(narrow)out.first64.resize(m);\n    else out.first128.resize(m);\n    bool\
-    \ have_mass=cap==0,have_qu=qcap==0;\n    for(S fi=0;fi<fields.size();++fi){\n\
-    \        const auto f=fields[fi];\n        const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
+    \ range=1,qcap=W(cap)*out.upper;\n    unsigned completion_bits=0;\n    const bool\
+    \ narrow=qcap<=std::numeric_limits<U>::max();\n    if(narrow)out.first64.resize(m);\n\
+    \    else out.first128.resize(m);\n    bool have_mass=cap==0,have_qu=qcap==0;\n\
+    \    for(S fi=0;fi<fields.size();++fi){\n        const auto f=fields[fi];\n  \
+    \      const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
     \        out.second[fi]=std::move(v[2]);out.field_count=fi+1;\n        out.verified_bits+=static_cast<unsigned>(std::bit_width(p)-1);\n\
     \        if(unit&&out.pair_range<=wmax/p){\n            const U im=modpow(m,p-2,p);\n\
     \            out.im2[fi]=f.reduce(im*im);\n            out.pair_inverse[fi]=modpow(f.reduce_w(out.pair_range),p-2,p);\n\
@@ -1896,13 +1930,17 @@ data:
     \                    if(c>cap)throw std::logic_error(\"sparse convolution retained\
     \ mass\");\n                    ++out.occupied;largest=std::max(largest,c);\n\
     \                }\n                qcap=W(largest)*out.upper;\n             \
-    \   have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
-    \        }\n        if(have_mass&&have_qu){\n            bool more=false;\n  \
-    \          if(direct)direct->clear();\n            for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n\
-    \                // Only singletons count for the virtual legacy schedule.\n \
-    \               const auto g=out.guess<Even>(i);\n                more=g.incomplete;\n\
-    \                if(direct&&g.term.coefficient)direct->push_back(g.term);\n  \
-    \              if constexpr(Even){\n                    if(out.mass[i]<=4&&!g.term.coefficient){\n\
+    \   if(complete)completion_bits=std::bit_width(largest)+2*std::bit_width(out.upper);\n\
+    \                have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
+    \        }\n        if(have_mass&&have_qu){\n            // The unit-support replacement\
+    \ must dominate every singleton\n            // peel of the original weighted\
+    \ sketch, not merely decisions at\n            // build time. Residual bucket\
+    \ mass can only decrease.\n            if(out.verified_bits<completion_bits)continue;\n\
+    \            bool more=false;\n            if(direct)direct->clear();\n      \
+    \      for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n                // Only singletons\
+    \ count for the virtual legacy schedule.\n                const auto g=out.guess<Even>(i);\n\
+    \                more=g.incomplete;\n                if(direct&&g.term.coefficient)direct->push_back(g.term);\n\
+    \                if constexpr(Even){\n                    if(out.mass[i]<=4&&!g.term.coefficient){\n\
     \                        const U atom=out.atom_step(i);\n                    \
     \    if(out.mass[i]==2*atom){\n                            const U sum=static_cast<U>(out.first(i))>>(atom==2);\n\
     \                            more|=out.pair_range<=RetainedFold::unit_pair_bound(sum,out.upper-(i>out.tail));\n\
@@ -1946,7 +1984,8 @@ data:
     \    // at two, rather than one. This is just a route selection heuristic.\n \
     \   return !square&&sa==na&&sb==nb&&W(na)*nb<=W(4)*output_limit;\n}\n\ninline\
     \ Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,\n\
-    \                     const Options& cfg,Result& result) {\n    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
+    \                     const Options& cfg,Result& result,bool complete=false) {\n\
+    \    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
     \    if (cap < 64) return Status::work_limit;\n    const S lower=a.size()+b.size()-1;\n\
     \    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));\n    U seed=cfg.seed,\
     \ rem=sa*sb, shadow_rem=0;\n    const U high=a.back().exponent+b.back().exponent;\n\
@@ -1967,9 +2006,9 @@ data:
     \   // One transform sketch first classifies its virtual residual,\n         \
     \   // then becomes our true residual by subtracting extra terms.\n          \
     \  if(even_square)\n                tables.push_back(build_retained_fold<true>(a,b,sa,sb,m,len,high,shadow_rem,shadow,\n\
-    \                                                           square,&direct,true));\n\
+    \                                                           square,&direct,true,complete));\n\
     \            else\n                tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,\n\
-    \                                                     square,&direct,eligible));\n\
+    \                                                     square,&direct,eligible,complete));\n\
     \            cells+=m;\n            auto& f=tables.back();\n            if(f.occupied>cfg.max_output-shadow.size())return\
     \ Status::output_limit;\n            legacy_added=direct.size();legacy_buckets=f.occupied-legacy_added;\n\
     \            PeelQueue todo;\n            const auto slot=static_cast<unsigned>(tables.size()-1);\n\
@@ -2002,14 +2041,40 @@ data:
     \            legacy_added=x.added;legacy_buckets=x.occupied-x.added;\n       \
     \ }\n        stalled=legacy_added?0:stalled+1;\n        if((legacy_buckets>m/2||stalled>=3)&&len<cap){\n\
     \            len*=2;stalled=0;\n        }else if(legacy_added>=legacy_buckets&&legacy_buckets<m/8&&len>64)len/=2;\n\
-    \    }\n    return Status::work_limit;\n}\n\n} // namespace sparse_nonnegative_detail\n\
-    \n// The sum of all products of positive coefficients, and the largest possible\n\
-    // exponent, must each fit in uint64_t. Errors carry no partial answer.\ninline\
-    \ SparseNonnegativeResult sparse_nonnegative_convolution(\n        std::span<const\
-    \ SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm> b,\n       \
-    \ SparseNonnegativeOptions cfg={}) {\n    using namespace sparse_nonnegative_detail;\n\
-    \    const auto zero=[](Term x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero)\
-    \ || std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
+    \    }\n    return Status::work_limit;\n}\n\nstruct WeightExceptions {\n    U\
+    \ minimum=1;\n    S count=0;\n};\n\ninline WeightExceptions weight_exceptions(const\
+    \ std::vector<Term>& x,U mass) {\n    if(mass==x.size())return {};\n    U minimum=x.front().coefficient;\n\
+    \    for(const auto t:x){\n        minimum=std::min(minimum,t.coefficient);\n\
+    \        if(minimum==1)break;\n    }\n    return {minimum,static_cast<S>(std::count_if(x.begin(),x.end(),[&](Term\
+    \ t){\n        return t.coefficient>minimum;\n    }))};\n}\n\ninline bool folded_weight_exceptions(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \            U sa,U sb,const Options& cfg,Result& result) {\n    if(cfg.method!=Method::automatic||cfg.max_folds<=1||!cfg.max_pair_products||\n\
+    \       (sa==a.size()&&sb==b.size()))return false;\n    const W pairs=W(a.size())*b.size();\n\
+    \    if(pairs>4*W(cfg.max_output))return false;\n    const auto x=weight_exceptions(a,sa),y=weight_exceptions(b,sb);\n\
+    \    const W work=W(x.count)*b.size()+W(y.count)*a.size();\n    if(!work||work>std::min({W(cfg.max_pair_products),W(65536),8*(W(a.size())+b.size()),pairs/32}))\n\
+    \        return false;\n    const auto make_unit=[](const std::vector<Term>& v){\n\
+    \        std::vector<Term> u;\n        u.reserve(v.size());\n        for(const\
+    \ Term t:v)u.push_back({t.exponent,1});\n        return u;\n    };\n    {\n  \
+    \      const auto u=make_unit(a),v=make_unit(b);\n        result.status=folded(u,v,static_cast<U>(u.size()),static_cast<U>(v.size()),cfg,result,true);\n\
+    \    }\n    if(result.status!=Status::exact)return true;\n\n    // All weights\
+    \ are positive: the unit product and the original have the\n    // exact same\
+    \ support. Add nonnegative disjoint algebraic corrections.\n    // Each addition\
+    \ is bounded by the caller-validated total output mass.\n    for(auto& t:result.terms)t.coefficient*=x.minimum*y.minimum;\n\
+    \    const auto add=[&](U e,U c){\n        const auto it=std::lower_bound(result.terms.begin(),result.terms.end(),Term{e,0},by_exponent);\n\
+    \        if(it==result.terms.end()||it->exponent!=e)\n            throw std::logic_error(\"\
+    sparse convolution weighted exception absent\");\n        it->coefficient+=c;\n\
+    \    };\n    for(const Term t:a)if(t.coefficient>x.minimum)\n        for(const\
+    \ Term q:b)add(t.exponent+q.exponent,(t.coefficient-x.minimum)*q.coefficient);\n\
+    \    for(const Term t:b)if(t.coefficient>y.minimum){\n        const U surplus=(t.coefficient-y.minimum)*x.minimum;\n\
+    \        for(const Term q:a)add(t.exponent+q.exponent,surplus);\n    }\n    return\
+    \ true;\n}\n\n} // namespace sparse_nonnegative_detail\n\n// The sum of all products\
+    \ of positive coefficients, and the largest possible\n// exponent, must each fit\
+    \ in uint64_t. Errors carry no partial answer.\ninline SparseNonnegativeResult\
+    \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
+    \ a,std::span<const SparseNonnegativeTerm> b,\n        SparseNonnegativeOptions\
+    \ cfg={}) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
+    \ x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero) ||\
+    \ std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
     \    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);\n    if(W(sa)*sb>umax)\
     \ throw std::overflow_error(\"sparse convolution total output mass\");\n    if(W(x.back().exponent)+y.back().exponent>umax)\
     \ throw std::overflow_error(\"sparse convolution exponent\");\n    Result res;\n\
@@ -2049,36 +2114,37 @@ data:
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
-    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))\n\
-    \        res.status=folded(x,y,sa,sb,cfg,res);\n    if(res.status!=Status::exact)\
-    \ std::vector<Term>().swap(res.terms);\n    else for(auto& t:res.terms) {\n  \
-    \      t.exponent=t.exponent*stride+s0+s1;\n        t.coefficient*=coefficient_step;\n\
-    \    }\n    return res;\n}\n} // namespace eez::fast\n"
+    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)&&\n\
+    \                !folded_weight_exceptions(x,y,sa,sb,cfg,res)))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
+    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
+    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
+    \ eez::fast\n"
   dependsOn:
   - fast/convolution/Convolution64.hpp
   isVerificationFile: false
   path: fast/convolution/SparseNonnegativeConvolution.hpp
   requiredBy:
-  - benchmarks/sparse_nonnegative_convolution.cpp
-  - benchmarks/sparse_nonnegative_factored_origins.cpp
-  - benchmarks/sparse_nonnegative_mixed_radix.cpp
-  - benchmarks/sparse_nonnegative_local_tiles.cpp
-  - benchmarks/sparse_nonnegative_fold_retention.cpp
+  - tests/sparse_nonnegative_residue_ladders.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
+  - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_factored_origins.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
+  - tests/sparse_nonnegative_local_tiles.cpp
+  - tests/sparse_nonnegative_unit_pairs.cpp
+  - tests/sparse_nonnegative_retained_folds.cpp
   - benchmarks/sparse_nonnegative_residue_ladders.cpp
   - benchmarks/sparse_nonnegative_tile_profiles.cpp
+  - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_dense_outliers.cpp
-  - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_factored_origins.cpp
-  - tests/sparse_nonnegative_unit_pairs.cpp
-  - tests/sparse_nonnegative_mixed_radix.cpp
-  - tests/sparse_nonnegative_local_tiles.cpp
-  - tests/sparse_nonnegative_retained_folds.cpp
-  - tests/sparse_nonnegative_residue_ladders.cpp
-  - tests/sparse_nonnegative_fold_kernel.cpp
-  - tests/sparse_nonnegative_tile_profiles.cpp
-  - tests/sparse_nonnegative_dense_outliers.cpp
-  - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 04:41:31+09:00'
+  - benchmarks/sparse_nonnegative_mixed_radix.cpp
+  - benchmarks/sparse_nonnegative_factored_origins.cpp
+  - benchmarks/sparse_nonnegative_local_tiles.cpp
+  - benchmarks/sparse_nonnegative_fold_retention.cpp
+  timestamp: '2026-12-23 05:02:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -2242,6 +2308,18 @@ $$(q_1-q_2)^2=2D-(S\bmod 2)^2.$$
 共通因子を除いた係数がすべて 1 で、同じ多項式を二乗する場合は、対角以外の組 $$(i,j)$$ と $$(j,i)$$ が同じ指数に寄与する。対角の指数 $$2e_i$$ が一つも入らないバケットでは、各指数の係数が偶数になる。復元済みの項を差し引いても、この性質は変わらない。
 
 このバケットの残りの係数総和が 4 なら、係数 4 の一項か、係数 2 の二項のどちらか。一次・二次モーメントの重みを 2 で割り、上の二項復元を適用する。法の選び方と試行上限は従来どおり。対角の有無はビット列に記録する。入力項数の積が `max_output` の 4 倍を超える場合や、共通因子を除いても係数が 1 にそろわない場合には、この経路を使わない。
+
+### 基本の係数より大きい項が少数だけある場合
+
+自動選択で折り畳みに進んだとき、係数をすべて 1 に置き換えた多項式を $$A_0,B_0$$ とする。正の係数しか持たないので、$$A_0B_0$$ と $$AB$$ の非零指数は同じ。
+
+最小の係数をそれぞれ $$a_0,b_0$$ とすると、次の二つの補正だけを直接足せばよい。
+
+$$AB=a_0b_0A_0B_0+(A-a_0A_0)B+a_0A_0(B-b_0B_0).$$
+
+通常の折り畳みで使うバケットの選び方は非零指数で決まる。保持表の法は、復元が進んだ後の一項も判定できるだけ確保する。従来の経路で上限内に完了した入力について、折り畳み回数と最大変換長を増やさない。ただし各回に使う NTT の法の個数は変わり得る。
+
+補正に必要な組数 $$P$$ が上限内に収まる場合だけ選ぶ。補正には $$O(P\log T)$$ 時間を加える。`max_pair_products=0` の場合や、折り畳みを明示指定した場合は従来の経路を使う。
 
 $$T$$ は $$n_a n_b$$ になることがあり、全項を出すだけで $$\Omega(T)$$ 時間が必要。圧縮できる入力では約 20 万項を短時間で処理できるが、広い指数域に散って折り畳みを要する場合には同じ保証はない。本実装は試行上限付きで、研究上の期待 $$O(T\log T)$$ を主張しない。
 
@@ -2435,6 +2513,19 @@ Xeon Platinum 8573C の同一コア、GCC 14.2 の `-O3 -mavx2 -DNDEBUG`。比�
 再現コードは `benchmarks/sparse_nonnegative_fold_retention.cpp` の `triangle-sq` と `triangle-shared`。既定上限と区別して順序付きの直接法を比べるときは旧版にも `--direct-relaxed` を加える。既定の自己畳み込みで大きく短縮したのは、折り畳み12回から直接に切り替わったため。指数集合が異なる散乱入力は 0.350 → 0.358 秒（5回ずつ）で、同じ折り畳みだった。
 
 `triangle-above-cap` は1,415項、積1,001,820個で上限を超えるため、この版でも折り畳み13回で998,660項を復元する。その他の小さい入力や密に詰められる入力に、同じ短縮は保証しない。すべての出力項を独立の順序付きの積と照合した。
+
+### 係数の例外を分けた折り畳みの再計測
+
+比較元は指数集合が同じときの直接法を加えた #416（ヘッダ `4495d466`）。GCC 14.2 の `-O3 -mavx2 -DNDEBUG`、同じ Xeon コアで二条件・二版を入れ替えながら各5回実行した関数全体の CPU 時間の中央値。入力生成と全項の独立照合は計測外。
+
+| 入力（各1,421項、既定の自動選択） | 出力項数 | #416 → 係数補正対応（CPU秒） | 折り畳み回数 |
+| --- | ---: | ---: | ---: |
+| 一部だけ係数が大きい（`exception-cap`） | 195,748 | 0.494 → 0.390 | 6 → 6 |
+| 総係数が64ビットの上限に近い（`exception-cap-mass`） | 195,748 | 0.727 → 0.363 | 7 → 6 |
+
+指数は広い範囲に散らばり、積の組数は両入力が仮に同じ指数集合でも1,010,331で、直接法の既定上限を超える。両版とも実際に折り畳みを選んだ。再現コードは `benchmarks/sparse_nonnegative_fold_retention.cpp`。積演算上限を20,000に下げた散乱入力（`exception-varied`、200,256項）では補正を使わず、同じ8回の折り畳みで 0.358 → 0.343 秒だった（各3回）。`exception-distinct` も同じ20,000の設定であり、既定設定の比較ではない。
+
+別の上限付き比較では2,149入力を独立な順序付きの積と照合した。#416で完了した589入力はすべて同じ出力で、折り畳み回数と最大変換長は増えなかった。
 
 ## 参考
 

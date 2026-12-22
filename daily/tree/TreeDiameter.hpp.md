@@ -138,27 +138,27 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/standard_trees_undirected.cpp
+  - tests/daily_unicyclic_graph_diameter.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_tree_edge_cut_metrics.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_active_tree_diameter.cpp
+  - tests/daily_dynamic_tree_transport.cpp
   - benchmarks/cactus_distance_extrema.cpp
-  - daily/tree/SignedMaximumTreePath.hpp
   - daily/tree/TreeDiameterPartition.hpp
   - daily/tree/DynamicTreeTransport.hpp
+  - daily/tree/SignedMaximumTreePath.hpp
+  - daily/tree/ActiveTreeDiameter.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/tree/TreeEdgeCutMetrics.hpp
-  - daily/tree/ActiveTreeDiameter.hpp
   - daily/graph/UnicyclicGraphDiameter.hpp
-  - tests/daily_unicyclic_graph_diameter.cpp
-  - tests/daily_tree_edge_cut_metrics.cpp
-  - tests/daily_equal_distance_tree_vertices.cpp
-  - tests/daily_dynamic_tree_transport.cpp
-  - tests/daily_graph_constrained_spanning.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_active_tree_diameter.cpp
-  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
   - verify/verify-yosupo-tree/yosupo-tree-diameter.test.cpp
+  - verify/verify-yosupo-tree/edge-cut-metrics-diameter-projection.test.cpp
 documentation_of: daily/tree/TreeDiameter.hpp
 layout: document
 title: "\u6728\u306E\u76F4\u5F84\u30FB\u5404\u9802\u70B9\u306E\u6700\u9060\u8DDD\u96E2"
