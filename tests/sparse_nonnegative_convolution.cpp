@@ -27,7 +27,34 @@ std::vector<T> naive(const std::vector<T>& a,const std::vector<T>& b) {
     return out;
 }
 
+static void triangular_direct_cases() {
+    SparseNonnegativeOptions opts;
+    opts.method=M::direct;
+    const U max=std::numeric_limits<U>::max(),g=(U(1)<<32)-1;
+    const std::vector<T> a{{max-101,g-1},{max-97,1}},b{{0,g-2},{4,2}};
+    opts.max_pair_products=2;
+    const auto too_few=sparse_nonnegative_convolution(a,b,opts);
+    assert(too_few.status==S::work_limit&&too_few.terms.empty());
+    opts.max_pair_products=3;
+    const auto tight=sparse_nonnegative_convolution(a,b,opts);
+    assert(tight.status==S::exact&&tight.method==M::direct&&tight.terms==naive(a,b));
+    const auto square=sparse_nonnegative_convolution(b,b,opts);
+    assert(square.status==S::exact&&square.terms==naive(b,b));
+    const std::vector<T> shifted{{3,g-2},{8,2}};
+    const auto not_aligned=sparse_nonnegative_convolution(a,shifted,opts);
+    assert(not_aligned.status==S::work_limit&&not_aligned.terms.empty());
+
+    // Keep an established fast dense route even when a direct triangle
+    // fits the work budget. The original ordered product does not fit.
+    std::vector<T> dense;
+    for(U i=0;i<1001;++i)dense.push_back({i,1});
+    const auto d=sparse_nonnegative_convolution(dense,dense);
+    assert(d.status==S::exact&&d.method==M::dense&&d.terms.size()==2001);
+    for(U k=0;k<d.terms.size();++k)
+        assert((d.terms[k]==T{k,1+std::min(k,2000-k)}));
+}
 int main() {
+    triangular_direct_cases();
     SparseNonnegativeOptions o;
     o.max_folds=32;
     o.max_transform=1024;
