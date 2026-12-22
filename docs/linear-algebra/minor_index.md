@@ -3,7 +3,7 @@ title: 小行列式・余因子の索引
 documentation_of: ../../fast/linear-algebra/MinorIndex.hpp
 ---
 
-一定の長方形行列を前処理し、少数の行・列を除いたり成分を加算したときの行列式を繰り返し求める。元の行列は特異でもよい。問い合わせは互いに独立で、[ランク 1 更新付き行列](rank_one_matrix.md) と異なり変更は蓄積しない。
+一定の長方形行列を前処理し、少数の行・列を除いたり成分を加算したときの行列式を繰り返し求める。元の行列は特異でもよい。問い合わせは互いに独立で、[ランク 1 更新付き行列](https://28q.github.io/eezCPLibrary/fast/linear-algebra/RankOneMatrix.hpp.html) と異なり変更は蓄積しない。
 
 ## API
 

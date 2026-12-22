@@ -55,8 +55,8 @@ int main() {
 - a,b は符号付き 64 bit、c は `Wide`。直線は (a,b) ≠ (0,0) を仮定します。
 - 接点対 (u,v) は全点 p で (u−q)×(p−q) ≥ 0、(v−q)×(p−q) ≤ 0 となる順です。
   辺に重なる接線は近い端を取ります。線分の端の隣接頂点は他方の端を 2 回返します。
-- 途中で予定を変えて削除する操作には [DynamicConvexHull](DynamicConvexHull.md) または
-  [AmortizedDynamicHull](AmortizedDynamicHull.md) が使えます。
+- 途中で予定を変えて削除する操作には [DynamicConvexHull](https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html) または
+  [AmortizedDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/AmortizedDynamicHull.hpp.html) が使えます。
   [Jacob・Brodal の定理 1](https://arxiv.org/abs/1902.11169) は削除時刻を仮定しない完全オンラインの結果です。
   この実装は時刻の分割と fractional cascading を組み合わせた期限指定版です。
 

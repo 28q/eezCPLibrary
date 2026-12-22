@@ -20,7 +20,7 @@ documentation_of: ../../fast/string/OnlineSubstrings.hpp
 
 `find` は内部の補助木を更新するため非 const。追加後の長さが `INT_MAX/4` を超える場合と、LCS の相手の長さが `INT_MAX` を超える場合は `std::length_error`。これは表現上の上限で、実用上はメモリが先に制約になる。
 
-実際に現れるバイト種類数を σ（最大 256）とすると、追加は償却 $O(σ+\log n)$、成功する検索は償却 $O(σ|pattern|+\log n)$、LCS は $O(σ|other|)$、3 つの統計の取得は $O(1)$。空など探索不要な場合はさらに短い。補助木は splay なので単発操作の対数時間を保証しない。SAM の状態・遷移、補助木、反復処理の作業領域は合計 $O(n)$。
+実際に現れるバイト種類数を σ（最大 256）とすると、追加は償却 $O(σ+\log n)$、成功する検索は償却 $$O(σ\lvert pattern\rvert+\log n)$$、LCS は $$O(σ\lvert other\rvert)$$、3 つの統計の取得は $$O(1)$$。空など探索不要な場合はさらに短い。補助木は splay なので単発操作の対数時間を保証しない。SAM の状態・遷移、補助木、反復処理の作業領域は合計 $$O(n)$$。
 
 ```cpp
 #include "fast/string/OnlineSubstrings.hpp"

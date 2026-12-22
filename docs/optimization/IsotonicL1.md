@@ -3,7 +3,7 @@ title: 絶対誤差を最小にする単調回帰
 documentation_of: ../../daily/optimization/IsotonicL1.hpp
 ---
 
-整数列 $a$ に対し、広義増加列 $b$ のうち $\sum_i |a_i-b_i|$ が最小のものを求める。
+整数列 $a$ に対し、広義増加列 $b$ のうち $$\sum_i \lvert a_i-b_i\rvert$$ が最小のものを求める。
 
 ## API
 

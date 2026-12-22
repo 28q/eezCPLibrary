@@ -17,7 +17,7 @@ documentation_of: ../../daily/optimization/GoldenSectionMinimum.hpp
 
 - left, right: 結果の探索区間。best, f_best: 区間内で評価済みの最良点とその値。
 - evaluations: 関数評価数。
-- status: tolerance は区間幅が \\(\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|a|,|b|)\\) 以下、
+- status: tolerance は区間幅が $$\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(\lvert a\rvert,\lvert b\rvert)$$ 以下、
   resolution は丸めにより必要な内点を分離できない、budget は反復上限で終了。
 - 不正な端点・許容誤差は std::invalid_argument、非有限な関数値は std::domain_error。
 
