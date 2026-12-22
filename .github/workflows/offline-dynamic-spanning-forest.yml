@@ -1,0 +1,40 @@
+name: Fast offline dynamic spanning forest
+on:
+  pull_request:
+    paths:
+      - "fast/graph/OfflineDynamicSpanningForest.hpp"
+      - "fast/graph/IntervalMSF.hpp"
+      - "docs/graph/OfflineDynamicSpanningForest.md"
+      - "tests/offline_dynamic_spanning_forest.cpp"
+      - "benchmarks/offline_dynamic_spanning_forest.cpp"
+      - ".github/workflows/offline-dynamic-spanning-forest.yml"
+  push:
+    paths:
+      - "fast/graph/OfflineDynamicSpanningForest.hpp"
+      - "fast/graph/IntervalMSF.hpp"
+      - "docs/graph/OfflineDynamicSpanningForest.md"
+      - "tests/offline_dynamic_spanning_forest.cpp"
+      - "benchmarks/offline_dynamic_spanning_forest.cpp"
+      - ".github/workflows/offline-dynamic-spanning-forest.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact signed snapshots and canonical forest deltas without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/offline_dynamic_spanning_forest.cpp -o /tmp/dynamic-spanning-forest-oracle
+          /tmp/dynamic-spanning-forest-oracle
+          printf '#include "fast/graph/OfflineDynamicSpanningForest.hpp"\nint main(){}\n' >/tmp/dynamic-spanning-forest-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/dynamic-spanning-forest-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/graph/OfflineDynamicSpanningForest.md >/tmp/dynamic-spanning-forest-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/dynamic-spanning-forest-example.cpp -o /tmp/dynamic-spanning-forest-example
+          /tmp/dynamic-spanning-forest-example
