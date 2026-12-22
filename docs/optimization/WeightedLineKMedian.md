@@ -12,6 +12,22 @@ documentation_of: ../../daily/optimization/WeightedLineKMedian.hpp
   設置する中心数は $\min(K,N)$ 個。重み0の点もいずれかのクラスタに含め、クラスタの割当そのものは距離最小の中心を選ぶ規約ではない。
 - 空点列の費用は $0$、非空で $K=0$ なら `nullopt`。
 
+## 使用例
+
+3点を1個の施設で担当する。重み付き中央値の座標3に置くと、距離の重み付き和は10。
+
+~~~cpp
+#include "daily/optimization/WeightedLineKMedian.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const WeightedLinePoint points[]{ {0,1}, {3,3}, {10,1}};
+    const auto r = weighted_line_k_median(points, 1);
+    assert(r && r->cost == 10 && r->centers[0] == 3);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 非空かつ $K>0$ で $N>10^6$ なら `std::length_error`。座標の絶対値が $10^9$ を超える場合、負の重み、または重みの総和が $10^9$ を超える場合は `std::out_of_range`。
