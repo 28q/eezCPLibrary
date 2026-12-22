@@ -4,15 +4,20 @@ on:
     paths:
       - 'fast/data-structure/DynamicWaveletMatrix.hpp'
       - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'daily/data-structure/DynamicBitVector.hpp'
       - 'docs/data-structure/DynamicWaveletMatrix.md'
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - 'tests/fast_dynamic_wavelet_select.cpp'
       - 'benchmarks/dynamic_wavelet_matrix.cpp'
+      - 'benchmarks/dynamic_wavelet_select.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
   push:
     paths:
       - 'fast/data-structure/DynamicWaveletMatrix.hpp'
       - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'daily/data-structure/DynamicBitVector.hpp'
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - 'tests/fast_dynamic_wavelet_select.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
 
 permissions:
@@ -34,6 +39,9 @@ jobs:
           flags=(-std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 -mno-popcnt)
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all -I. tests/fast_dynamic_wavelet_matrix.cpp -o /tmp/eez-dynamic-wm-portable
           /tmp/eez-dynamic-wm-portable
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select
+          /tmp/eez-dynamic-wm-select
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_select.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -I. -fsyntax-only benchmarks/dynamic_wavelet_matrix.cpp
           printf '#include "data-structure/DynamicWaveletMatrix.hpp"\nint main(){eez::DynamicWaveletMatrix<int,9> w;w.push_back(3);return w.kth_smallest(0,1,0)!=3;}\n' >/tmp/eez-dynamic-wm-wrapper.cpp
           "$CXX" "${flags[@]}" -I. /tmp/eez-dynamic-wm-wrapper.cpp -o /tmp/eez-dynamic-wm-wrapper
@@ -53,6 +61,8 @@ jobs:
           if grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all -I. tests/fast_dynamic_wavelet_matrix.cpp -o /tmp/eez-dynamic-wm-avx
             /tmp/eez-dynamic-wm-avx
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select-avx
+            /tmp/eez-dynamic-wm-select-avx
           else
             echo 'AVX2/BMI2/POPCNT not available on the test runner; portable suite was run.'
           fi

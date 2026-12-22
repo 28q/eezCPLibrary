@@ -285,6 +285,48 @@ class DynamicBitVector {
         return {locate(a,l),locate(a,r)};
 #endif
     }
+    template<bool One>
+    static int select_count(int size,int ones) {
+        return One ? ones : size-ones;
+    }
+    static int trailing_one(u64 word) {
+        assert(word);
+#if defined(__GNUC__) || defined(__clang__)
+        return __builtin_ctzll(word);
+#else
+        return pc((word & (u64(0)-word))-1);
+#endif
+    }
+    static int select_word(u64 word,int k) {
+        // At least k+1 bits are set. Therefore k<64 and the selected mask is nonzero.
+#if defined(__BMI2__) && defined(__x86_64__) && !defined(EEZ_NO_SIMD)
+        return trailing_one(_pdep_u64(u64(1)<<k,word));
+#else
+        // Count each byte, then form bytewise inclusive prefix sums.
+        u64 counts = word-((word>>1)&0x5555555555555555ull);
+        counts = (counts&0x3333333333333333ull)+((counts>>2)&0x3333333333333333ull);
+        counts = (counts+(counts>>4))&0x0f0f0f0f0f0f0f0full;
+        const u64 prefix = counts*0x0101010101010101ull;
+        const u64 target = u64(k+1)*0x0101010101010101ull;
+        // 128+prefix-target stays in [64,192] per byte: no inter-byte borrow.
+        const int shift = trailing_one(((prefix|0x8080808080808080ull)-target)&0x8080808080808080ull)&~7;
+        k -= int(((prefix<<8)>>shift)&255);
+        word >>= shift;
+        while(k-- > 0)word &= word-1;
+        return shift+trailing_one(word);
+#endif
+    }
+    template<bool One>
+    static int select_child(const Node& a,int k){
+        int l=0,r=a.count-1;
+        // Use only live counts: inactive one prefixes can be stale after an edit.
+        while(l<r){
+            const int m=l+(r-l)/2;
+            if(select_count<One>(a.sizes[m],a.ones[m])<=k)l=m+1;
+            else r=m;
+        }
+        return l;
+    }
     static void add_leaf_ones(Leaf& a,int first,int delta){
         int i=first;
 #if defined(__AVX2__) && !defined(EEZ_NO_SIMD) && EEZ_BV_LEAF_SIMD
@@ -355,6 +397,60 @@ class DynamicBitVector {
         else if ((l >> 6) == ((r-1) >> 6)) last = first+pc((a.words[l >> 6] >> (l & 63)) & mask(r-l));
         else last = leaf_rank_flat(a,r);
         return {first+dl,last+dr};
+    }
+    template<bool One>
+    static int leaf_select(const Leaf& a,int k) {
+#if EEZ_BV_BUFFER > 0
+        if(a.edit_count){
+            // Search logical ranks without materializing the edit journal.
+            int l=0,r=a.count-1;
+            while(l<r){
+                const int m=l+(r-l)/2, end=m+1;
+                if(select_count<One>(end,leaf_rank(a,end))<=k)l=m+1;
+                else r=m;
+            }
+            return l;
+        }
+#endif
+        const int words=(a.count+63)/64;
+        int l=0,r=(words-1)/GROUP;
+        // A tested midpoint is never the final group, so its bits are all live.
+        while(l<r){
+            const int m=l+(r-l)/2;
+            if(select_count<One>((m+1)*GROUP*64,a.ones[m])<=k)l=m+1;
+            else r=m;
+        }
+        int j=l*GROUP;
+        if(l)k-=select_count<One>(j*64,a.ones[l-1]);
+        const int end=std::min(words,j+GROUP);
+        for(;j<end;++j){
+            u64 word=One?a.words[j]:~a.words[j];
+            if(j+1==words&&(a.count&63))word&=mask(a.count&63);
+            const int count=pc(word);
+            if(k<count)return j*64+select_word(word,k);
+            k-=count;
+        }
+        assert(false); // The chosen group contains the requested occurrence.
+        return -1;
+    }
+    template<bool One>
+    int select_impl(int k) const {
+        const int count=select_count<One>(length,total_ones);
+        if(k<0||k>=count)return -1;
+        if(count==length)return k;
+        int p=root,offset=0;
+        while(p>=0){
+            const auto& a=pool[p];
+            const int i=select_child<One>(a,k);
+            if(i){
+                const int preceding=a.sizes[i-1];
+                offset+=preceding;k-=select_count<One>(preceding,a.ones[i-1]);
+            }
+            p=a.child[i];prefetch(p);
+        }
+        const int local=leaf_select<One>(leaves[~p],k);
+        assert(local>=0);
+        return offset+local;
     }
     static std::pair<bool,int> leaf_access_rank(const Leaf& a,int k) {
 #if EEZ_BV_BUFFER > 0
@@ -891,6 +987,9 @@ public:
         }
         auto q = leaf_pair(leaves[~p],l,r); q.first += base; q.second += base; return q;
     }
+    // Original position of the zero-based kth occurrence, or -1 if absent.
+    int select0(int k) const { return select_impl<false>(k); }
+    int select1(int k) const { return select_impl<true>(k); }
     int count1(int l,int r) const { auto q = rank1_pair(l,r); return q.second-q.first; }
     std::pair<bool,int> set_rank(int k,bool bit) {
         assert(0 <= k && k < size());
@@ -1921,6 +2020,57 @@ public:
         return r-l;
     }
     int rank(T x,int r)const{return rank(x,0,r);}
+
+    // Original position of the zero-based kth occurrence of x in [l,r), or -1.
+    int range_select(int l,int r,T x,int k)const{
+        range_check(l,r);
+        if(k<0||k>=r-l||!valid_value(x))return -1;
+        if(r-l==1)return access(l)==x?l:-1;
+        // A prepared quad index makes prefix ranks cheaper than reversing
+        // many separate binary-tree paths. Do not build a second index.
+        if(quad_valid){
+            if(r-l<=16){
+                if(r-l>4&&quad->equal(x,l,r)<=k)return -1;
+                for(int p=l;p<r;++p)if(quad->access(p)==x&&k--==0)return p;
+                return -1;
+            }
+            const int right=quad->equal(x,0,r);
+            if(right<=k)return -1;
+            const int left=l?quad->equal(x,0,l):0, count=right-left;
+            if(k>=count)return -1;
+            if(count==r-l)return l+k;
+            const int goal=left+k;
+            for(--r;l<r;){
+                const int m=l+(r-l)/2;
+                if(quad->equal(x,0,m+1)>goal)r=m;else l=m+1;
+            }
+            return l;
+        }
+        const u64 v=as_u64(x);
+        int level=0;
+        for(;level<LOG&&r-l>1;++level){
+            const auto [a,b]=bv[level].rank1_pair(l,r);
+            if(bit(v,level)){l=mid[level]+a;r=mid[level]+b;}
+            else{l-=a;r-=b;}
+            if(k>=r-l)return -1;
+        }
+        // A singleton needs only a suffix equality check; undoing its
+        // remaining partitions would take us back to this same position.
+        if(level<LOG){
+            int p=l;
+            for(int j=level;j<LOG;++j){
+                const auto [b,o]=bv[j].access_rank(p);
+                if(b!=bit(v,j))return -1;
+                p=b?mid[j]+o:p-o;
+            }
+        }
+        // Stable digit partitions preserve occurrence order within the value.
+        int p=l+k;
+        while(level-->0)
+            p=bit(v,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);
+        return p;
+    }
+    int select(T x,int k)const{return range_select(0,n,x,k);}
     int count(int l,int r,T x)const{return rank(x,l,r);}
 
     Quantile kth_smallest_with_count(int l,int r,int k)const{
