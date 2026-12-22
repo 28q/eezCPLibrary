@@ -28,8 +28,8 @@ documentation_of: ../../daily/data-structure/DynamicSubarrayMultiplicityTotals.h
 
 ## 計算量
 
-列長 $N$、現在の種類数 $D$ に対して、構築 $O(N(\log(N+1)+K)+K)$、
-領域 $O(N+(D+1)K)$。一点置換 $O(\log(N+1)+K^2)$。
+列長 $N$、現在の種類数 $D$、しきい値の上限 $K\ge1$ に対して、構築 $$O(N(K+\log N))$$、
+領域 $$O(N+(D+1)K)$$、一点置換 $$O(K^2+\log N)$$。空列の構築は $$O(K)$$。
 同じ値への置換は $O(1)$。全種類の集計の取得は $O(1)$、値を指定する照会は順序付き辞書の検索だけなので $O(\log(D+2))$。
 
 各値について、区間内での最初の出現を固定する。

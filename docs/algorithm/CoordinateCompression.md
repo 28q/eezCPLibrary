@@ -32,7 +32,7 @@ int main() {
 ## 計算量
 
 入力数 $N$、異なる値の数 $K$。構築はソートと重複除去で $O(N\log N)$。順位・境界・存在判定は二分探索で $O(\log K)$、長さ $M$ の列の変換は $O(M\log K)$。
-$K\leq 1$ なら各照会は定数時間。空辞書では `lower`・`upper` は $0$、`contains` は偽で、`rank` や空でない列の `encode` は `std::out_of_range`。
+$N\leq 1$ の構築と、$K\leq 1$ の各照会は定数時間。$K=1$ の列の変換には $$O(M)$$ 時間がかかる。空辞書では `lower`・`upper` は $0$、`contains` は偽で、`rank` や空でない列の `encode` は `std::out_of_range`。
 `values()[i]` での逆引きは $O(1)$。辞書は構築時に確保した $O(N)$ の領域を保持しうる。
 
 ## 検証
