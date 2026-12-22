@@ -1,5 +1,6 @@
 #include <fast/data-structure/DynamicWaveletMatrix.hpp>
 #include <algorithm>
+#include <array>
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
@@ -256,6 +257,32 @@ void bounded_frequency_cases(){
     bounded_frequency<U,64>(wide,{0,e64,e64+1,f64-1,f64,f64+1,f64+2});
 }
 
+template<class T,int W> void small_alphabet_build_cases(){
+    using U=std::uint64_t;
+    constexpr U mask=~U(0)>>(64-W);
+    std::mt19937_64 rng(8275651937ULL+W);
+    std::array<T,9> symbols;
+    for(int i=0;i<9;++i)symbols[i]=T((U(i)<<(W-4))|(rng()&(mask>>4)));
+    for(int n:{4095,4096,4097,16383,16384,16385})for(int d:{1,2,3,6,8,9}){
+        std::vector<T> a(n);for(int i=0;i<n;++i)a[i]=symbols[rng()%d];
+        eez::DynamicWaveletMatrix<T,W> w;
+        w.build_small_alphabet(a);
+        eq(w.to_vector()==a,"small alphabet initial",n,d);
+        const T new_value=T(mask);
+        w.insert(64,new_value);a.insert(a.begin()+64,new_value);
+        eq(w.erase(63)==a[63],"small alphabet arbitrary erase after build",n,d);
+        a.erase(a.begin()+63);
+        w.prepare_quad_queries();
+        eq(w.to_vector()==a,"small alphabet edit and refresh",n,d);
+        if(d==9){
+            for(int i=0;i<n;++i)a[i]=symbols[i%3];
+            for(int j=3;j<9;++j)a[n-2-j]=symbols[j]; // outside the 24 sample positions
+            w.build_small_alphabet(a);
+            eq(w.to_vector()==a,"small alphabet late ninth value",n,d);
+        }
+    }
+}
+
 void quad_odd_compatibility(){
     constexpr int n=65;
     const std::vector<std::uint64_t> blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};
@@ -271,6 +298,8 @@ void quad_odd_compatibility(){
 int main(){
     quad_odd_compatibility();
     bounded_frequency_cases();
+    small_alphabet_build_cases<std::int32_t,31>();
+    small_alphabet_build_cases<std::uint64_t,64>();
     bit_boundaries();
     // Exercise native pairing at and just above its build threshold, even
     // when this is the last pair and no stable scatter is required.
