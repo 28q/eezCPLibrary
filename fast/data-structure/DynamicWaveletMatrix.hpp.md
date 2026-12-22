@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_equal_positions.cpp
+    title: benchmarks/dynamic_wavelet_equal_positions.cpp
+  - icon: ':warning:'
     path: benchmarks/dynamic_wavelet_export.cpp
     title: benchmarks/dynamic_wavelet_export.cpp
   - icon: ':warning:'
@@ -36,6 +39,9 @@ data:
   - icon: ':warning:'
     path: tests/experimental_hot_pivot_wavelet_matrix.cpp
     title: tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_wavelet_equal_positions.cpp
+    title: tests/fast_dynamic_wavelet_equal_positions.cpp
   - icon: ':warning:'
     path: tests/fast_dynamic_wavelet_export.cpp
     title: tests/fast_dynamic_wavelet_export.cpp
@@ -154,12 +160,30 @@ data:
     \           int offset=0;collect_packed(self,self.root,out.data(),offset);assert(offset==n);\n\
     \        }\n        if((n&63)&&!out.empty())out.back()&=mask(n&63);\n        return\
     \ out;\n    }\n    std::vector<u64> packed_snapshot()const{return packed_copy(*this);}\n\
-    \    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n\
-    \    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__)) &&\
-    \ \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) &&\
-    \ !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n    \
-    \    // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n  \
-    \      x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \n    // Scan only [l,r), with at most word-sized chunks in physical order.\n\
+    \    template<class Emit>\n    static void visit_packed_leaf(const Leaf& leaf,int\
+    \ l,int r,Emit& emit){\n        for(int p=l;p<r;){\n            const int width=std::min(64-(p&63),r-p);\n\
+    \            emit(leaf.words[p>>6]>>(p&63),width);\n            p+=width;\n  \
+    \      }\n    }\n    template<class Emit>\n    void visit_packed_subtree(int node,int\
+    \ l,int r,Emit& emit)const{\n        if(node<0){\n            const auto& leaf=leaves[~node];\n\
+    #if EEZ_BV_BUFFER > 0\n            if(leaf.edit_count){\n                auto\
+    \ flushed=leaf;\n                flush_leaf(flushed);\n                visit_packed_leaf(flushed,l,r,emit);\n\
+    \                return;\n            }\n#endif\n            visit_packed_leaf(leaf,l,r,emit);\n\
+    \            return;\n        }\n        const auto& row=pool[node];\n       \
+    \ int from=0;\n        for(int i=0;i<row.count&&from<r;++i){\n            const\
+    \ int to=row.sizes[i];\n            if(to>l)visit_packed_subtree(row.child[i],std::max(l,from)-from,std::min(r,to)-from,emit);\n\
+    \            from=to;\n        }\n    }\n    template<class Emit>\n    void visit_packed_slice(int\
+    \ l,int r,Emit&& emit)const{\n        assert(0<=l&&l<=r&&r<=length);\n       \
+    \ if(l==r)return;\n#if EEZ_BV_STATIC_INDEX\n        if(read_index){\n        \
+    \    for(int p=l;p<r;){\n                const int width=std::min(64-(p&63),r-p);\n\
+    \                emit(read_index[p>>6].bits>>(p&63),width);\n                p+=width;\n\
+    \            }\n            return;\n        }\n#endif\n        visit_packed_subtree(root,l,r,emit);\n\
+    \    }\n    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k)\
+    \ - 1; }\n    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__))\
+    \ && \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
+    \ && !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n \
+    \       // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n\
+    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
     \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
     \        return int((x * 0x0101010101010101ull) >> 56);\n#endif\n    }\n    void\
     \ prefetch(int p) const noexcept {\n#if EEZ_BV_PREFETCH && (defined(__GNUC__)\
@@ -733,13 +757,55 @@ data:
     \ auto& r=row[std::uint8_t(mask)];\n            out|=std::uint64_t(bytes[r.offset+(std::uint8_t(value)&r.keep)])<<i;\n\
     \            value>>=r.count;mask>>=8;\n        }\n        return out;\n    }\n\
     };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\nnamespace\
-    \ detail {\n// Undo a stable partition in original-position order. Each bucket\
-    \ is a\n// consecutive segment of the next layer; consume that segment front-to-back.\n\
-    template<class T>class WaveletInverse {\n    using U=std::uint64_t;\n    int n;\n\
-    \    U constant=0;\n    std::vector<T> current,previous;\npublic:\n    explicit\
-    \ WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int shift){constant|=U(digit)<<shift;}\n\
-    \    template<std::size_t R,class Visit>\n    void scatter(std::array<int,R> start,int\
-    \ shift,const Visit& visit){\n        previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
+    \ detail {\nusing EqualityWord=std::uint64_t;\ninline constexpr EqualityWord equality_mask(int\
+    \ n){\n    return n==64?~EqualityWord(0):(EqualityWord(1)<<n)-1;\n}\ninline EqualityWord\
+    \ equality_deposit(EqualityWord x,EqualityWord m){\n#if defined(__BMI2__) && defined(__x86_64__)\
+    \ && !defined(EEZ_NO_SIMD)\n    return _pdep_u64(x,m);\n#else\n    return quad_byte_deposit.deposit(x,m);\n\
+    #endif\n}\ninline EqualityWord equality_read(const std::vector<EqualityWord>&\
+    \ words,int p,int width){\n    assert(width>0);\n    const int shift=p&63;\n \
+    \   EqualityWord x=words[p>>6]>>shift;\n    if(shift&&width>64-shift)x|=words[(p>>6)+1]<<(64-shift);\n\
+    \    return x&equality_mask(width);\n}\ntemplate<int Levels,class Project,class\
+    \ Visit,class Inverse,class Popcount>\nstd::vector<EqualityWord> equal_mask_reverse(int\
+    \ first,int last,Project&& project,Visit&& visit,\n                          \
+    \                   Inverse&& inverse,Popcount&& pc){\n    const int n=last-first;\n\
+    \    const auto words=[](int len){return (std::size_t(len)+63)/64;};\n    std::array<int,Levels+1>\
+    \ left{},right{};\n    left[0]=first;right[0]=last;\n    for(int l=0;l<Levels;++l){\n\
+    \        if(left[l]==right[l])return std::vector<EqualityWord>(words(n));\n  \
+    \      const auto range=project(l,left[l],right[l]);\n        left[l+1]=range.first;right[l+1]=range.second;\n\
+    \    }\n    int len=right.back()-left.back();\n    if(!len)return std::vector<EqualityWord>(words(n));\n\
+    \    if(len==n){\n        std::vector<EqualityWord> out(words(n),~EqualityWord(0));\n\
+    \        if(n&63)out.back()&=equality_mask(n&63);\n        return out;\n    }\n\
+    \    // A few isolated matches are faster to invert individually in a\n    //\
+    \ long interval. Reuse the forward path; do not repeat any ranks.\n    if(len<=16&&len<=n/512){\n\
+    \        std::vector<EqualityWord> out(words(n));\n        for(int k=0;k<len;++k){\n\
+    \            int pos=left.back()+k;\n            for(int level=Levels;level-->0;){\n\
+    \                if(right[level]-left[level]==right[level+1]-left[level+1])\n\
+    \                    pos+=left[level]-left[level+1];\n                else pos=inverse(level,left[level],right[level],pos);\n\
+    \            }\n            pos-=first;\n            assert(0<=pos&&pos<n);\n\
+    \            out[pos>>6]|=EqualityWord(1)<<(pos&63);\n        }\n        return\
+    \ out;\n    }\n    std::vector<EqualityWord> current(words(len),~EqualityWord(0)),previous;\n\
+    \    if(len&63)current.back()&=equality_mask(len&63);\n    for(int level=Levels;level-->0;){\n\
+    \        const int width=right[level]-left[level];\n        if(width==len)continue;\
+    \ // All candidates survive; local order is unchanged.\n        previous.assign(words(width),0);\n\
+    \        int source=0,dest=0;\n        visit(level,left[level],right[level],[&](EqualityWord\
+    \ selected,int chunk){\n            const EqualityWord active=equality_mask(chunk);\n\
+    \            selected&=active;\n            if(selected){\n                const\
+    \ int count=selected==active?chunk:pc(selected);\n                const EqualityWord\
+    \ pick=equality_read(current,source,count);\n                source+=count;\n\
+    \                if(pick){\n                    const EqualityWord spread=selected==active?pick:\n\
+    \                        (pick==equality_mask(count)?selected:equality_deposit(pick,selected));\n\
+    \                    const int shift=dest&63;\n                    previous[dest>>6]|=spread<<shift;\n\
+    \                    if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
+    \                }\n            }\n            dest+=chunk;\n        });\n   \
+    \     assert(source==len&&dest==width);\n        len=width;current.swap(previous);\n\
+    \    }\n    return current;\n}\n\n// Undo a stable partition in original-position\
+    \ order. Each bucket is a\n// consecutive segment of the next layer; consume that\
+    \ segment front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
+    \    int n;\n    U constant=0;\n    std::vector<T> current,previous;\npublic:\n\
+    \    explicit WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int\
+    \ shift){constant|=U(digit)<<shift;}\n    template<std::size_t R,class Visit>\n\
+    \    void scatter(std::array<int,R> start,int shift,const Visit& visit){\n   \
+    \     previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
     \ d){previous[at++]=T(U(d)<<shift);});\n        else visit([&](unsigned d){previous[at++]=T(U(current[start[d]++])|(U(d)<<shift));});\n\
     \        assert(at==n);current.swap(previous);\n    }\n    std::vector<T> finish(){\n\
     \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
@@ -768,20 +834,39 @@ data:
     \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
-    \        }\n    }\n    // Only the original prepared partition order may be used\
-    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
-    \ slice or\n    // searches the digit's prefix counts within that slice's source\
-    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
-    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
-    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
-    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
-    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
-    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
-    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
-    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
-    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
-    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
-    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \        }\n    }\n    int select_digit_in_blocks(int level,int c,int lo,int hi,int\
+    \ p)const{\n        const int z=p-start[level][c];\n        const auto& blocks=data[level];\n\
+    \        while(lo<hi){\n            const int mid=lo+(hi-lo+1)/2;\n          \
+    \  if(blocks[mid].prefix[c]<=z)lo=mid;else hi=mid-1;\n        }\n        const\
+    \ auto& w=blocks[lo];\n        U bits=matches(w,c);\n        if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);\n\
+    \        return (lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);\n \
+    \   }\n    std::vector<U> equal_positions_packed(int first,int last,U value)const{\n\
+    \        const auto digit=[&](int level){return int((value>>(2*(LEVELS-1-level)))&3);};\n\
+    \        return detail::equal_mask_reverse<LEVELS>(first,last,\n            [&](int\
+    \ level,int l,int r){\n                const int c=digit(level),base=start[level][c];\n\
+    \                return std::pair<int,int>{base+rank(level,c,l),base+rank(level,c,r)};\n\
+    \            },\n            [&](int level,int l,int r,const auto& emit){\n  \
+    \              assert(uniform[level]<0); // Entirely uniform levels are skipped.\n\
+    \                const int c=digit(level);\n                for(int i=l;i<r;){\n\
+    \                    const int len=std::min(64-(i&63),r-i);\n                \
+    \    emit(matches(data[level][i>>6],c)>>(i&63),len);\n                    i+=len;\n\
+    \                }\n            },\n            [&](int level,int l,int r,int\
+    \ p){\n                return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);\n\
+    \            },[](U x){return pc(x);});\n    }\n    // Only the original prepared\
+    \ partition order may be used for inverse\n    // selection. Each nonuniform step\
+    \ either shifts an entire slice or\n    // searches the digit's prefix counts\
+    \ within that slice's source blocks.\n    // Keep the tracing buffer and its register\
+    \ pressure off other paths.\n#if defined(__GNUC__) || defined(__clang__)\n   \
+    \ __attribute__((noinline))\n#elif defined(_MSC_VER)\n    __declspec(noinline)\n\
+    #endif\n    int select_value(T value,int l,int r,int k)const{\n        struct\
+    \ Step {int level,lo,hi;};\n        std::array<Step,LEVELS> path;\n        const\
+    \ int original=l, initial=r-l;\n        int depth=0,level=0;\n        const auto\
+    \ digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n        for(;level<LEVELS&&r-l>1;++level){\n\
+    \            const int c=digit(level),fixed=uniform[level];\n            if(fixed>=0){if(fixed!=c)return\
+    \ -1;continue;}\n            const int start_c=start[level][c],block=l>>6;\n \
+    \           int a,b;\n            if(r<n&&block==(r>>6)){\n                const\
+    \ auto& w=data[level][block];\n                const U bits=matches(w,c);\n  \
+    \              const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
     \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
     \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
     \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
@@ -1362,7 +1447,27 @@ data:
     \ Stable digit partitions preserve occurrence order within the value.\n      \
     \  int p=l+k;\n        while(level-->0)\n            p=bit(v,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
     \        return p;\n    }\n    int select(T x,int k)const{return range_select(0,n,x,k);}\n\
-    \    int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
+    \    // Bit j denotes whether position l+j contains x. Padding bits are zero.\n\
+    \    std::vector<std::uint64_t> equal_positions_packed(int l,int r,T x)const{\n\
+    \        range_check(l,r);\n        const int len=r-l;\n        if(!len||!valid_value(x))return\
+    \ std::vector<u64>((std::size_t(len)+63)/64);\n        if(len<=4){\n         \
+    \   u64 word=0;\n            if(quad_valid){\n                std::array<int,4>\
+    \ ids{};\n                std::array<T,4> values{};\n                for(int j=0;j<len;++j)ids[j]=l+j;\n\
+    \                quad->access_many(ids.data(),std::size_t(len),values.data());\n\
+    \                for(int j=0;j<len;++j)word|=u64(values[j]==x)<<j;\n         \
+    \   }else for(int j=0;j<len;++j)word|=u64(access(l+j)==x)<<j;\n            return\
+    \ {word};\n        }\n        const u64 value=as_u64(x);\n        if(quad_valid)return\
+    \ quad->equal_positions_packed(l,r,value);\n        return detail::equal_mask_reverse<LOG>(l,r,\n\
+    \            [&](int level,int a,int b){\n                const auto [u,v]=bv[level].rank1_pair(a,b);\n\
+    \                if(bit(value,level))return std::pair<int,int>{mid[level]+u,mid[level]+v};\n\
+    \                return std::pair<int,int>{a-u,b-v};\n            },\n       \
+    \     [&](int level,int a,int b,const auto& emit){\n                const bool\
+    \ want=bit(value,level);\n                bv[level].visit_packed_slice(a,b,[&](u64\
+    \ bits,int width){emit(want?bits:~bits,width);});\n            },\n          \
+    \  [&](int level,int,int,int p){\n                return bit(value,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
+    \            },[](u64 x){return DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t>\
+    \ equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}\n  \
+    \  int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
     \ l,int r,int k)const{\n        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\
     \n        if(quad_valid){auto q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n\
     \        u64 x=0;int original_k=k;\n        for(int level=0;level<LOG && l<r;++level){\n\
@@ -1511,12 +1616,30 @@ data:
     \           int offset=0;collect_packed(self,self.root,out.data(),offset);assert(offset==n);\n\
     \        }\n        if((n&63)&&!out.empty())out.back()&=mask(n&63);\n        return\
     \ out;\n    }\n    std::vector<u64> packed_snapshot()const{return packed_copy(*this);}\n\
-    \    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n\
-    \    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__)) &&\
-    \ \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) &&\
-    \ !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n    \
-    \    // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n  \
-    \      x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \n    // Scan only [l,r), with at most word-sized chunks in physical order.\n\
+    \    template<class Emit>\n    static void visit_packed_leaf(const Leaf& leaf,int\
+    \ l,int r,Emit& emit){\n        for(int p=l;p<r;){\n            const int width=std::min(64-(p&63),r-p);\n\
+    \            emit(leaf.words[p>>6]>>(p&63),width);\n            p+=width;\n  \
+    \      }\n    }\n    template<class Emit>\n    void visit_packed_subtree(int node,int\
+    \ l,int r,Emit& emit)const{\n        if(node<0){\n            const auto& leaf=leaves[~node];\n\
+    #if EEZ_BV_BUFFER > 0\n            if(leaf.edit_count){\n                auto\
+    \ flushed=leaf;\n                flush_leaf(flushed);\n                visit_packed_leaf(flushed,l,r,emit);\n\
+    \                return;\n            }\n#endif\n            visit_packed_leaf(leaf,l,r,emit);\n\
+    \            return;\n        }\n        const auto& row=pool[node];\n       \
+    \ int from=0;\n        for(int i=0;i<row.count&&from<r;++i){\n            const\
+    \ int to=row.sizes[i];\n            if(to>l)visit_packed_subtree(row.child[i],std::max(l,from)-from,std::min(r,to)-from,emit);\n\
+    \            from=to;\n        }\n    }\n    template<class Emit>\n    void visit_packed_slice(int\
+    \ l,int r,Emit&& emit)const{\n        assert(0<=l&&l<=r&&r<=length);\n       \
+    \ if(l==r)return;\n#if EEZ_BV_STATIC_INDEX\n        if(read_index){\n        \
+    \    for(int p=l;p<r;){\n                const int width=std::min(64-(p&63),r-p);\n\
+    \                emit(read_index[p>>6].bits>>(p&63),width);\n                p+=width;\n\
+    \            }\n            return;\n        }\n#endif\n        visit_packed_subtree(root,l,r,emit);\n\
+    \    }\n    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k)\
+    \ - 1; }\n    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__))\
+    \ && \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
+    \ && !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n \
+    \       // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n\
+    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
     \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
     \        return int((x * 0x0101010101010101ull) >> 56);\n#endif\n    }\n    void\
     \ prefetch(int p) const noexcept {\n#if EEZ_BV_PREFETCH && (defined(__GNUC__)\
@@ -2090,13 +2213,55 @@ data:
     \ auto& r=row[std::uint8_t(mask)];\n            out|=std::uint64_t(bytes[r.offset+(std::uint8_t(value)&r.keep)])<<i;\n\
     \            value>>=r.count;mask>>=8;\n        }\n        return out;\n    }\n\
     };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\nnamespace\
-    \ detail {\n// Undo a stable partition in original-position order. Each bucket\
-    \ is a\n// consecutive segment of the next layer; consume that segment front-to-back.\n\
-    template<class T>class WaveletInverse {\n    using U=std::uint64_t;\n    int n;\n\
-    \    U constant=0;\n    std::vector<T> current,previous;\npublic:\n    explicit\
-    \ WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int shift){constant|=U(digit)<<shift;}\n\
-    \    template<std::size_t R,class Visit>\n    void scatter(std::array<int,R> start,int\
-    \ shift,const Visit& visit){\n        previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
+    \ detail {\nusing EqualityWord=std::uint64_t;\ninline constexpr EqualityWord equality_mask(int\
+    \ n){\n    return n==64?~EqualityWord(0):(EqualityWord(1)<<n)-1;\n}\ninline EqualityWord\
+    \ equality_deposit(EqualityWord x,EqualityWord m){\n#if defined(__BMI2__) && defined(__x86_64__)\
+    \ && !defined(EEZ_NO_SIMD)\n    return _pdep_u64(x,m);\n#else\n    return quad_byte_deposit.deposit(x,m);\n\
+    #endif\n}\ninline EqualityWord equality_read(const std::vector<EqualityWord>&\
+    \ words,int p,int width){\n    assert(width>0);\n    const int shift=p&63;\n \
+    \   EqualityWord x=words[p>>6]>>shift;\n    if(shift&&width>64-shift)x|=words[(p>>6)+1]<<(64-shift);\n\
+    \    return x&equality_mask(width);\n}\ntemplate<int Levels,class Project,class\
+    \ Visit,class Inverse,class Popcount>\nstd::vector<EqualityWord> equal_mask_reverse(int\
+    \ first,int last,Project&& project,Visit&& visit,\n                          \
+    \                   Inverse&& inverse,Popcount&& pc){\n    const int n=last-first;\n\
+    \    const auto words=[](int len){return (std::size_t(len)+63)/64;};\n    std::array<int,Levels+1>\
+    \ left{},right{};\n    left[0]=first;right[0]=last;\n    for(int l=0;l<Levels;++l){\n\
+    \        if(left[l]==right[l])return std::vector<EqualityWord>(words(n));\n  \
+    \      const auto range=project(l,left[l],right[l]);\n        left[l+1]=range.first;right[l+1]=range.second;\n\
+    \    }\n    int len=right.back()-left.back();\n    if(!len)return std::vector<EqualityWord>(words(n));\n\
+    \    if(len==n){\n        std::vector<EqualityWord> out(words(n),~EqualityWord(0));\n\
+    \        if(n&63)out.back()&=equality_mask(n&63);\n        return out;\n    }\n\
+    \    // A few isolated matches are faster to invert individually in a\n    //\
+    \ long interval. Reuse the forward path; do not repeat any ranks.\n    if(len<=16&&len<=n/512){\n\
+    \        std::vector<EqualityWord> out(words(n));\n        for(int k=0;k<len;++k){\n\
+    \            int pos=left.back()+k;\n            for(int level=Levels;level-->0;){\n\
+    \                if(right[level]-left[level]==right[level+1]-left[level+1])\n\
+    \                    pos+=left[level]-left[level+1];\n                else pos=inverse(level,left[level],right[level],pos);\n\
+    \            }\n            pos-=first;\n            assert(0<=pos&&pos<n);\n\
+    \            out[pos>>6]|=EqualityWord(1)<<(pos&63);\n        }\n        return\
+    \ out;\n    }\n    std::vector<EqualityWord> current(words(len),~EqualityWord(0)),previous;\n\
+    \    if(len&63)current.back()&=equality_mask(len&63);\n    for(int level=Levels;level-->0;){\n\
+    \        const int width=right[level]-left[level];\n        if(width==len)continue;\
+    \ // All candidates survive; local order is unchanged.\n        previous.assign(words(width),0);\n\
+    \        int source=0,dest=0;\n        visit(level,left[level],right[level],[&](EqualityWord\
+    \ selected,int chunk){\n            const EqualityWord active=equality_mask(chunk);\n\
+    \            selected&=active;\n            if(selected){\n                const\
+    \ int count=selected==active?chunk:pc(selected);\n                const EqualityWord\
+    \ pick=equality_read(current,source,count);\n                source+=count;\n\
+    \                if(pick){\n                    const EqualityWord spread=selected==active?pick:\n\
+    \                        (pick==equality_mask(count)?selected:equality_deposit(pick,selected));\n\
+    \                    const int shift=dest&63;\n                    previous[dest>>6]|=spread<<shift;\n\
+    \                    if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
+    \                }\n            }\n            dest+=chunk;\n        });\n   \
+    \     assert(source==len&&dest==width);\n        len=width;current.swap(previous);\n\
+    \    }\n    return current;\n}\n\n// Undo a stable partition in original-position\
+    \ order. Each bucket is a\n// consecutive segment of the next layer; consume that\
+    \ segment front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
+    \    int n;\n    U constant=0;\n    std::vector<T> current,previous;\npublic:\n\
+    \    explicit WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int\
+    \ shift){constant|=U(digit)<<shift;}\n    template<std::size_t R,class Visit>\n\
+    \    void scatter(std::array<int,R> start,int shift,const Visit& visit){\n   \
+    \     previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
     \ d){previous[at++]=T(U(d)<<shift);});\n        else visit([&](unsigned d){previous[at++]=T(U(current[start[d]++])|(U(d)<<shift));});\n\
     \        assert(at==n);current.swap(previous);\n    }\n    std::vector<T> finish(){\n\
     \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
@@ -2125,20 +2290,39 @@ data:
     \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
-    \        }\n    }\n    // Only the original prepared partition order may be used\
-    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
-    \ slice or\n    // searches the digit's prefix counts within that slice's source\
-    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
-    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
-    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
-    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
-    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
-    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
-    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
-    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
-    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
-    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
-    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \        }\n    }\n    int select_digit_in_blocks(int level,int c,int lo,int hi,int\
+    \ p)const{\n        const int z=p-start[level][c];\n        const auto& blocks=data[level];\n\
+    \        while(lo<hi){\n            const int mid=lo+(hi-lo+1)/2;\n          \
+    \  if(blocks[mid].prefix[c]<=z)lo=mid;else hi=mid-1;\n        }\n        const\
+    \ auto& w=blocks[lo];\n        U bits=matches(w,c);\n        if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);\n\
+    \        return (lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);\n \
+    \   }\n    std::vector<U> equal_positions_packed(int first,int last,U value)const{\n\
+    \        const auto digit=[&](int level){return int((value>>(2*(LEVELS-1-level)))&3);};\n\
+    \        return detail::equal_mask_reverse<LEVELS>(first,last,\n            [&](int\
+    \ level,int l,int r){\n                const int c=digit(level),base=start[level][c];\n\
+    \                return std::pair<int,int>{base+rank(level,c,l),base+rank(level,c,r)};\n\
+    \            },\n            [&](int level,int l,int r,const auto& emit){\n  \
+    \              assert(uniform[level]<0); // Entirely uniform levels are skipped.\n\
+    \                const int c=digit(level);\n                for(int i=l;i<r;){\n\
+    \                    const int len=std::min(64-(i&63),r-i);\n                \
+    \    emit(matches(data[level][i>>6],c)>>(i&63),len);\n                    i+=len;\n\
+    \                }\n            },\n            [&](int level,int l,int r,int\
+    \ p){\n                return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);\n\
+    \            },[](U x){return pc(x);});\n    }\n    // Only the original prepared\
+    \ partition order may be used for inverse\n    // selection. Each nonuniform step\
+    \ either shifts an entire slice or\n    // searches the digit's prefix counts\
+    \ within that slice's source blocks.\n    // Keep the tracing buffer and its register\
+    \ pressure off other paths.\n#if defined(__GNUC__) || defined(__clang__)\n   \
+    \ __attribute__((noinline))\n#elif defined(_MSC_VER)\n    __declspec(noinline)\n\
+    #endif\n    int select_value(T value,int l,int r,int k)const{\n        struct\
+    \ Step {int level,lo,hi;};\n        std::array<Step,LEVELS> path;\n        const\
+    \ int original=l, initial=r-l;\n        int depth=0,level=0;\n        const auto\
+    \ digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n        for(;level<LEVELS&&r-l>1;++level){\n\
+    \            const int c=digit(level),fixed=uniform[level];\n            if(fixed>=0){if(fixed!=c)return\
+    \ -1;continue;}\n            const int start_c=start[level][c],block=l>>6;\n \
+    \           int a,b;\n            if(r<n&&block==(r>>6)){\n                const\
+    \ auto& w=data[level][block];\n                const U bits=matches(w,c);\n  \
+    \              const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
     \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
     \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
     \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
@@ -2719,7 +2903,27 @@ data:
     \ Stable digit partitions preserve occurrence order within the value.\n      \
     \  int p=l+k;\n        while(level-->0)\n            p=bit(v,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
     \        return p;\n    }\n    int select(T x,int k)const{return range_select(0,n,x,k);}\n\
-    \    int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
+    \    // Bit j denotes whether position l+j contains x. Padding bits are zero.\n\
+    \    std::vector<std::uint64_t> equal_positions_packed(int l,int r,T x)const{\n\
+    \        range_check(l,r);\n        const int len=r-l;\n        if(!len||!valid_value(x))return\
+    \ std::vector<u64>((std::size_t(len)+63)/64);\n        if(len<=4){\n         \
+    \   u64 word=0;\n            if(quad_valid){\n                std::array<int,4>\
+    \ ids{};\n                std::array<T,4> values{};\n                for(int j=0;j<len;++j)ids[j]=l+j;\n\
+    \                quad->access_many(ids.data(),std::size_t(len),values.data());\n\
+    \                for(int j=0;j<len;++j)word|=u64(values[j]==x)<<j;\n         \
+    \   }else for(int j=0;j<len;++j)word|=u64(access(l+j)==x)<<j;\n            return\
+    \ {word};\n        }\n        const u64 value=as_u64(x);\n        if(quad_valid)return\
+    \ quad->equal_positions_packed(l,r,value);\n        return detail::equal_mask_reverse<LOG>(l,r,\n\
+    \            [&](int level,int a,int b){\n                const auto [u,v]=bv[level].rank1_pair(a,b);\n\
+    \                if(bit(value,level))return std::pair<int,int>{mid[level]+u,mid[level]+v};\n\
+    \                return std::pair<int,int>{a-u,b-v};\n            },\n       \
+    \     [&](int level,int a,int b,const auto& emit){\n                const bool\
+    \ want=bit(value,level);\n                bv[level].visit_packed_slice(a,b,[&](u64\
+    \ bits,int width){emit(want?bits:~bits,width);});\n            },\n          \
+    \  [&](int level,int,int,int p){\n                return bit(value,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
+    \            },[](u64 x){return DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t>\
+    \ equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}\n  \
+    \  int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
     \ l,int r,int k)const{\n        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\
     \n        if(quad_valid){auto q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n\
     \        u64 x=0;int original_k=k;\n        for(int level=0;level<LOG && l<r;++level){\n\
@@ -2778,13 +2982,15 @@ data:
   - benchmarks/dynamic_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_small_alphabet.cpp
   - benchmarks/dynamic_wavelet_select_prepared.cpp
+  - benchmarks/dynamic_wavelet_equal_positions.cpp
   - benchmarks/dynamic_wavelet_range_freq.cpp
   - data-structure/DynamicWaveletMatrix.hpp
   - tests/fast_dynamic_wavelet_export.cpp
   - tests/fast_dynamic_wavelet_select.cpp
   - tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_equal_positions.cpp
   - tests/fast_dynamic_wavelet_matrix.cpp
-  timestamp: '2026-12-22 22:08:03+09:00'
+  timestamp: '2026-12-22 22:26:19+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/DynamicWaveletMatrix.hpp
@@ -2798,7 +3004,7 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 
 非負整数列に対し、位置を指定した挿入・削除・上書きを処理する。
 各照会で、区間 $[l,r)$ の $k$ 番目に小さい値、値が $[a,b)$ に入る要素数、
-または値 $x$ が $k$ 番目に現れる添字を求める。
+値 $x$ が $k$ 番目に現れる添字、または $x$ に等しい位置のビット列を求める。
 
 ## 制約（適用条件）
 
@@ -2822,6 +3028,10 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 - `select(x,k)`、`range_select(l,r,x,k)`：値 $x$ が全体、または $[l,r)$ に
   $k$ 番目に現れる添字。$k$ は 0 始まりで、添字は元の列での位置を返す。
   $k<0$、$k$ 番目の出現がない、または $x$ が格納可能範囲外なら `-1`。
+- `equal_positions_packed(l,r,x)`：値 $x$ に等しい位置を、区間の先頭を基準にした
+  `std::vector<std::uint64_t>` で返す。$a_{l+j}=x$ のとき、ワード $\lfloor j/64\rfloor$ の下から
+  $j\bmod 64$ ビット目が 1。区間が空なら空配列、受け取った値が格納可能範囲外なら全ビットが 0。
+  最後のワードの余りは 0。`equal_positions_packed(x)` は全体を対象にする。
 - `neighbors(l,r,x)`：$x$ 未満の最大値と $x$ 以上の最小値。存在しなければ `std::nullopt`。
 - `access(i)`、`access_many(indices)`：指定位置の値。後者は元の問い合わせ順に返す。
 - `to_vector()`：現在の列を元の順序で `std::vector<T>` に戻す。照会用の索引は変更しない。
@@ -2858,6 +3068,21 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 $V$ は読み出したビット列の木で訪問した節点の総数（削除後に残っている内部節点も含む）。
 返す配列のほかに $O(N)$ の作業領域を使う。木を直接読むときは、その高さ分の呼び出しスタックも使う。
 一部の位置だけ必要なら `access_many` を使う。
+
+### 一致する位置をまとめて取り出す
+
+値が $x$ の候補だけを各段へ送り、安定分割でできた区間を記録する。最後の段で残る位置を 1 とし、
+各段の元の区間へ順に戻す。同じ桁の候補がすべて残った段は、順序が変わらないので読み直さない。
+長い区間で一致位置が数個しかない場合は、記録した区間を使って位置を一つずつ逆にたどる。
+短い区間は直接参照する。どの経路も列や準備済みの索引を変更しない。
+
+区間長を $M$、出力のワード数を $B=\lceil M/64\rceil$ とする。
+二進の木を使う場合は $O(W(H+B)+V)$ 時間。$H$ は木の高さ、$V$ は区間内のビット列を
+木から読み出す際に訪問した節点の総数。2 ビットの索引がある場合、ビット列としてまとめて
+戻す経路は $O(WB)$ 時間（空区間は定数時間）で、少数の位置を個別に戻す経路も含めると
+最悪 $O(W(\log(N+1)+B))$ 時間。返り値とは別に $O(B+W)$ の作業領域を使い、
+木から読む場合は高さ分のスタックも使う。1 件の出現位置だけが必要なら
+`range_select` を使うほうが、ビット列を確保せずに済む。
 
 ## 高速化が効く入力
 
@@ -2973,6 +3198,27 @@ GCC 14.2・同じコアで、通常の構築と同じ入力を交互に 7 回処
 種類が多い場合、値が 1〜2 種類だけの場合や、上位ビットで種類を区別できない場合は
 専用経路の試行で遅くなることがある。こうした入力では通常の構築を選ぶ。
 
+### 一致する位置のビット列を求める計測例
+
+64 ビット値を含む 18 万要素の列で、同じビット列を返す各方式を同じ入力で交互に 5 回計測した。
+GCC 14.2・Xeon Platinum 8573C の同一コア。通常の照会は `f45d338d` 相当。
+構築と索引の準備を除いたスレッド CPU 時間の中央値（ミリ秒）を示す。
+
+| 条件 | 比較方式 | AVX・BMI2・POPCNT なし | AVX2・BMI2・POPCNT |
+| --- | --- | ---: | ---: |
+| 更新後、全体の 95% が一致 | 全列を取り出して変換 | 41.11 → 0.527 | 46.91 → 0.455 |
+| 二進の索引あり、全体の 15% が一致 | 全列を取り出して変換 | 27.89 → 0.235 | 26.93 → 0.202 |
+| 2 ビットの索引あり、幅 127,014 の部分区間に 27,000 個 | 全列を取り出して変換 | 11.61 → 0.105 | 10.84 → 0.0542 |
+| 2 ビットの索引あり、全体に 256 個 | 出現位置を列挙して変換 | 0.226 → 0.0545 | 0.143 → 0.0342 |
+| 2 ビットの索引あり、全体に 16 個 | 出現位置を列挙して変換 | 0.0228 → 0.0123 | 0.0183 → 0.0138 |
+| 2 ビットの索引あり、全体に 32 個 | 出現位置を列挙して変換 | 0.0373 → 0.0392 | 0.0285 → 0.0285 |
+
+部分区間の `access_many` からも同じマスクを作って比較した。幅 4 の照会では 2 ビットの索引が
+あれば一括取得とほぼ同じ。更新後に準備していない幅 4 では、条件によって既存の照会の組み合わせが
+速かった（AVX2・BMI2・POPCNT ありの例は 10.4 → 12.7 マイクロ秒）。
+元の配列を呼び出し側が保持しているなら、配列から直接作るほうが速い場合もある。その保持費用は別。
+再現コードは `benchmarks/dynamic_wavelet_equal_positions.cpp`。各方式ですべてのビット列が一致した。
+
 ## 使用例
 
 ~~~cpp
@@ -2993,6 +3239,8 @@ int main() {
     auto count=w.count_less_pair(0,4,5,9);
     assert(count.first==1 && count.second==3);
     assert(w.to_vector()==std::vector<int>({5,7,2,9}));
+    const auto matches=w.equal_positions_packed(1,4,2);  // [7, 2, 9]
+    assert(matches.size()==1 && matches[0]==0b010);
 
     const std::uint64_t labels[] = {
         0x8415668882006551ULL, 0x2bad4f0fffed7d17ULL, 0xe21f43411a736020ULL

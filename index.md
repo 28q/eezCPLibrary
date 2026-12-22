@@ -54,6 +54,9 @@ data:
       path: benchmarks/dynamic_regular_substrings.cpp
       title: benchmarks/dynamic_regular_substrings.cpp
     - icon: ':warning:'
+      path: benchmarks/dynamic_wavelet_equal_positions.cpp
+      title: benchmarks/dynamic_wavelet_equal_positions.cpp
+    - icon: ':warning:'
       path: benchmarks/dynamic_wavelet_export.cpp
       title: benchmarks/dynamic_wavelet_export.cpp
     - icon: ':warning:'
@@ -5523,6 +5526,9 @@ data:
     - icon: ':warning:'
       path: tests/fast_dynamic_regular_substring_index.cpp
       title: tests/fast_dynamic_regular_substring_index.cpp
+    - icon: ':warning:'
+      path: tests/fast_dynamic_wavelet_equal_positions.cpp
+      title: tests/fast_dynamic_wavelet_equal_positions.cpp
     - icon: ':warning:'
       path: tests/fast_dynamic_wavelet_export.cpp
       title: tests/fast_dynamic_wavelet_export.cpp
