@@ -54,8 +54,11 @@ jobs:
         run: |
           flags=(-std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 -mno-popcnt)
           printf '#include "fast/data-structure/DynamicWaveletMatrix.hpp"\n#include <cassert>\nint main() { eez::DynamicWaveletMatrix<unsigned,1> w; w.insert(0,1); w.insert(0,0); w.prepare_quad_queries(); assert(w.kth_smallest(0,2,0)==0); w.set(0,1); w.prepare_quad_queries(); assert(w.count(0,2,1)==2); }\n' >/tmp/eez-dynamic-wm-one-bit.cpp
-          "$CXX" "${flags[@]}" -DEEZ_NO_SIMD -DEEZ_BV_WORDS=2 -DEEZ_BV_FANOUT=8 -DEEZ_BV_GROUP=1 -DEEZ_BV_BUFFER=2 -DEEZ_BV_FILL=50 -DEEZ_QUAD_RETAIN=0 -fsanitize=undefined -fno-sanitize-recover=all -I. /tmp/eez-dynamic-wm-one-bit.cpp -o /tmp/eez-dynamic-wm-one-bit
+          tiny=(-DEEZ_NO_SIMD -DEEZ_BV_WORDS=2 -DEEZ_BV_FANOUT=8 -DEEZ_BV_GROUP=1 -DEEZ_BV_BUFFER=2 -DEEZ_BV_FILL=50 -DEEZ_QUAD_RETAIN=0)
+          "$CXX" "${flags[@]}" "${tiny[@]}" -fsanitize=undefined -fno-sanitize-recover=all -I. /tmp/eez-dynamic-wm-one-bit.cpp -o /tmp/eez-dynamic-wm-one-bit
           /tmp/eez-dynamic-wm-one-bit
+          "$CXX" "${flags[@]}" "${tiny[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select-scalar
+          /tmp/eez-dynamic-wm-select-scalar
       - name: Verify AVX2 and BMI2 paths when supported by the runner
         run: |
           if grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then

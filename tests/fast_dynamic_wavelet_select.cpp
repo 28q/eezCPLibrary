@@ -91,7 +91,7 @@ static void bit_tests(std::mt19937_64& rng){
     for(int i=0;i<int(a.size());++i)a[i]=Byte(i%3==2);
     b.build(a,false);
     for(int i=0;i<1150;++i){
-        const int p=i%2?i:int(a.size());
+        const int p=i%2?std::min(i,int(a.size())):int(a.size());
         if(i%7==0){b.erase_rank(p-1);a.erase(a.begin()+p-1);}
         else{b.insert_rank(p,i%3!=0);a.insert(a.begin()+p,Byte(i%3!=0));}
         ++edits;
