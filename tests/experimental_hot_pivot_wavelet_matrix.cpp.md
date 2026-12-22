@@ -1287,12 +1287,30 @@ data:
     \ a,T pivot){build(a,pivot);}\n    void build(const std::vector<T>& a){\n    \
     \    if(a.size()>std::size_t(max_length))throw std::length_error(\"hot pivot wavelet\
     \ length\");\n        build_impl(a,choose(a));\n    }\n    void build(const std::vector<T>&\
-    \ a,T pivot){build_impl(a,pivot);}\n    void clear(){pivot_.reset();route_.clear();for(auto&\
-    \ a:cold_)a.clear();}\n    int size()const{return pivot_?route_.size():cold_[0].size();}\n\
-    \    bool empty()const{return size()==0;}\n    std::optional<T> pivot()const{return\
-    \ pivot_;}\n    int cold_size()const{return cold_[0].size()+cold_[1].size();}\n\
-    \    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else cold_[0].reserve(n);}\n\
-    \    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
+    \ a,T pivot){build_impl(a,pivot);}\n\n    // Explicitly pick a most frequent value\
+    \ if its frequency exceeds n/4.\n    // Edits never call this method automatically.\n\
+    \    bool retune_pivot(){\n        const int n=size();\n        if(pivot_&&n-cold_size()>n/2)return\
+    \ false;\n        std::optional<T> next;\n        int best=n/4;\n        if(n){\n\
+    \            // Every unmarked contiguous rank interval has at most floor(n/4)\n\
+    \            // entries, so these three ranks see every qualifying value.\n  \
+    \          const std::array<int,3> probes{n/2,n/4,int(std::uint64_t(3)*n/4)};\n\
+    \            for(int k:probes){\n                const auto q=kth_smallest_with_count(0,n,k);\n\
+    \                if(q.equal>best||(q.equal==best&&next&&q.value<*next)){\n   \
+    \                 next=q.value;\n                    best=q.equal;\n         \
+    \       }\n                if(best>n/2)break;\n            }\n        }\n    \
+    \    if(next==pivot_)return false;\n        if(!n){clear();return true;}\n   \
+    \     if(best==n){\n            clear();\n            pivot_=next;\n         \
+    \   route_.build_uniform(n,1);\n            return true;\n        }\n        std::vector<T>\
+    \ values(static_cast<std::size_t>(n));\n        prepare_quad_queries();\n    \
+    \    constexpr int batch=256;\n        std::array<int,batch> positions;\n    \
+    \    for(int p=0;p<n;){\n            const int len=std::min(batch,n-p);\n    \
+    \        for(int j=0;j<len;++j)positions[j]=p+j;\n            access_many(positions.data(),len,values.data()+p);\n\
+    \            p+=len;\n        }\n        build_impl(values,next);\n        return\
+    \ true;\n    }\n\n    void clear(){pivot_.reset();route_.clear();for(auto& a:cold_)a.clear();}\n\
+    \    int size()const{return pivot_?route_.size():cold_[0].size();}\n    bool empty()const{return\
+    \ size()==0;}\n    std::optional<T> pivot()const{return pivot_;}\n    int cold_size()const{return\
+    \ cold_[0].size()+cold_[1].size();}\n    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else\
+    \ cold_[0].reserve(n);}\n    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
     \        cold_[0].prepare_queries();\n    }\n    void prepare_quad_queries(){\n\
     \        if(pivot_){route_.prepare();cold_[1].prepare_quad_queries();}\n     \
     \   cold_[0].prepare_quad_queries();\n    }\n    T access(int i)const{\n     \
@@ -1363,8 +1381,8 @@ data:
     } // namespace hot_pivot_detail\n\ntemplate<class T=int,int LOG=std::numeric_limits<T>::digits>\n\
     using HotPivotWaveletMatrix=hot_pivot_detail::Matrix<\n    T,LOG,DynamicWaveletMatrix<T,LOG>,hot_pivot_detail::Route<DynamicBitVector>>;\n\
     } // namespace eez\n#line 7 \"tests/experimental_hot_pivot_wavelet_matrix.cpp\"\
-    \n#include <iostream>\n#line 9 \"tests/experimental_hot_pivot_wavelet_matrix.cpp\"\
-    \n#include <random>\n#line 12 \"tests/experimental_hot_pivot_wavelet_matrix.cpp\"\
+    \n#include <iostream>\n#line 10 \"tests/experimental_hot_pivot_wavelet_matrix.cpp\"\
+    \n#include <random>\n#line 13 \"tests/experimental_hot_pivot_wavelet_matrix.cpp\"\
     \n\ntemplate<class T,int L>\nvoid compare(std::size_t repetitions){\n    using\
     \ Alt=eez::HotPivotWaveletMatrix<T,L>;\n    std::mt19937_64 rng(1957138+L);\n\
     \    const auto full=[&]()->T{\n        if constexpr(L==64)return T(rng());\n\
@@ -1444,7 +1462,37 @@ data:
     \                for(int j=n;j-->0;)assert(h.pop_back()==b[j]);\n            \
     \    assert(h.empty()&&h.pivot()==4&&!h.rank(4,0));\n                h.push_back(7);h.push_back(0);assert(h.kth_smallest(0,2,0)==0);\n\
     \                h.build(std::vector<int>{2,6});assert(!h.pivot()&&h.get(1)==6);\n\
-    \            }\n        }\n    }\n}\n\nint main(){\n    using H=eez::HotPivotWaveletMatrix<std::uint64_t,64>;\n\
+    \            }\n        }\n    }\n}\n\nvoid retune_contract(){\n    using H=eez::HotPivotWaveletMatrix<int,3>;\n\
+    \    for(int n=0,patterns=1;n<=7;++n,patterns*=3){\n        for(int mask=0;mask<patterns;++mask){\n\
+    \            int z=mask;\n            std::vector<int> a(n),positions(n);\n  \
+    \          std::array<int,3> count{};\n            for(int i=0;i<n;++i){a[i]=z%3;z/=3;positions[i]=i;++count[a[i]];}\n\
+    \            std::optional<int> expect;\n            int freq=n/4;\n         \
+    \   for(int x=0;x<3;++x)if(count[x]>freq){expect=x;freq=count[x];}\n         \
+    \   for(int forced:{-1,0,2,7}){\n                H h;\n                if(forced<0)h.build(a);else\
+    \ h.build(a,forced);\n                if(mask%3==0)h.prepare_quad_queries();\n\
+    \                const auto before=h.pivot();\n                assert(h.retune_pivot()==(before!=expect));\n\
+    \                assert(h.pivot()==expect&&h.access_many(positions)==a);\n   \
+    \             assert(!h.retune_pivot()&&h.access_many(positions)==a);\n      \
+    \          const int before_cold=n-(expect?freq:0);\n                assert(h.cold_size()==before_cold);\n\
+    \                h.push_back(7);assert(h.pop_back()==7);\n            }\n    \
+    \    }\n    }\n    using U=std::uint64_t;\n    eez::HotPivotWaveletMatrix<U,64>\
+    \ wide(std::vector<U>{UINT64_MAX,0,UINT64_MAX,0},UINT64_MAX);\n    assert(wide.retune_pivot()&&wide.pivot()==0&&wide.rank(UINT64_MAX,4)==2);\n\
+    \    assert(!wide.retune_pivot());\n    while(!wide.empty())wide.pop_back();\n\
+    \    assert(wide.retune_pivot()&&!wide.pivot()&&!wide.retune_pivot());\n    wide.push_back(UINT64_MAX);assert(wide.retune_pivot()&&wide.pivot()==UINT64_MAX);\n\
+    \    eez::HotPivotWaveletMatrix<U,64> drift(std::vector<U>(16384,0),0);\n    for(int\
+    \ i=0;i<drift.size();++i)assert(drift.set(i,UINT64_MAX)==0);\n    assert(drift.retune_pivot()&&drift.pivot()==UINT64_MAX&&!drift.cold_size());\n\
+    \    for(int i=0;i<drift.size();++i)assert(drift.set(i,U(i))==UINT64_MAX);\n \
+    \   assert(drift.retune_pivot()&&!drift.pivot()&&drift.cold_size()==drift.size());\n\
+    \    for(int i=0;i<drift.size();++i)assert(drift[i]==U(i));\n\n    // Hide a majority\
+    \ at every position the sampled constructor inspects.\n    std::vector<U> hidden(2112,17);\n\
+    \    for(int i=0;i<128;++i)hidden[std::size_t(i)*(hidden.size()-1)/127]=U(500+i);\n\
+    \    eez::HotPivotWaveletMatrix<U,64> missed(hidden);\n    assert(!missed.pivot()&&missed.retune_pivot()&&missed.pivot()==17);\n\
+    \    assert(!missed.retune_pivot()&&missed.rank(17,missed.size())==1984);\n  \
+    \  for(int i=0;i<missed.size();++i)assert(missed[i]==hidden[i]);\n\n    // Exactly\
+    \ 1/4 does not qualify, including an explicitly supplied value.\n    std::vector<int>\
+    \ equal(4096);\n    for(int i=0;i<int(equal.size());++i)equal[i]=i%4;\n    H quarter(equal,3);quarter.prepare_quad_queries();\n\
+    \    assert(quarter.retune_pivot()&&!quarter.pivot());\n    assert(!quarter.retune_pivot()&&quarter.rank(3,4096)==1024);\n\
+    }\n\nint main(){\n    using H=eez::HotPivotWaveletMatrix<std::uint64_t,64>;\n\
     \    using U=std::uint64_t;\n    H g;\n    g.build({},UINT64_MAX);assert(g.empty()&&g.pivot()==UINT64_MAX);\n\
     \    g.push_back(UINT64_MAX);g.push_back(0);g.push_back(UINT64_MAX);\n    assert(g.cold_size()==1\
     \ && g.kth_smallest(0,3,1)==UINT64_MAX);\n    assert(g.set(1,UINT64_MAX)==0&&g.cold_size()==0);\n\
@@ -1456,18 +1504,19 @@ data:
     \    g.build(dispersed);assert(!g.pivot()&&g.cold_size()==g.size());\n    const\
     \ auto q=g.kth_smallest_with_count(1,100,31);assert(q.value==32*17&&q.less==31&&q.equal==1);\n\
     \    try{eez::HotPivotWaveletMatrix<int,3> a({},8);(void)a;assert(false);}\n \
-    \   catch(const std::invalid_argument&){}\n    edge_contract();\n    large_transitions();\n\
-    \    compare<int,7>(27);\n    compare<std::uint64_t,64>(34);\n    compare<std::uint16_t,16>(7);\n\
-    \    compare<std::uint8_t,64>(5);\n}\n"
+    \   catch(const std::invalid_argument&){}\n    retune_contract();\n    edge_contract();\n\
+    \    large_transitions();\n    compare<int,7>(27);\n    compare<std::uint64_t,64>(34);\n\
+    \    compare<std::uint16_t,16>(7);\n    compare<std::uint8_t,64>(5);\n}\n"
   code: "#include \"../data-structure/DynamicWaveletMatrix.hpp\"\n#include \"../fast/data-structure/HotPivotWaveletMatrix.hpp\"\
     \n#include <algorithm>\n#include <array>\n#include <cassert>\n#include <cstdint>\n\
-    #include <iostream>\n#include <limits>\n#include <random>\n#include <stdexcept>\n\
-    #include <vector>\n\ntemplate<class T,int L>\nvoid compare(std::size_t repetitions){\n\
-    \    using Alt=eez::HotPivotWaveletMatrix<T,L>;\n    std::mt19937_64 rng(1957138+L);\n\
-    \    const auto full=[&]()->T{\n        if constexpr(L==64)return T(rng());\n\
-    \        else return T(rng()&((std::uint64_t(1)<<L)-1));\n    };\n    std::size_t\
-    \ queries=0,edits=0;\n    for(std::size_t t=0;t<repetitions;++t){\n        constexpr\
-    \ int bits=std::min(L,std::numeric_limits<T>::digits);\n        const T largest=T(std::numeric_limits<T>::max()>>(std::numeric_limits<T>::digits-bits));\n\
+    #include <iostream>\n#include <limits>\n#include <optional>\n#include <random>\n\
+    #include <stdexcept>\n#include <vector>\n\ntemplate<class T,int L>\nvoid compare(std::size_t\
+    \ repetitions){\n    using Alt=eez::HotPivotWaveletMatrix<T,L>;\n    std::mt19937_64\
+    \ rng(1957138+L);\n    const auto full=[&]()->T{\n        if constexpr(L==64)return\
+    \ T(rng());\n        else return T(rng()&((std::uint64_t(1)<<L)-1));\n    };\n\
+    \    std::size_t queries=0,edits=0;\n    for(std::size_t t=0;t<repetitions;++t){\n\
+    \        constexpr int bits=std::min(L,std::numeric_limits<T>::digits);\n    \
+    \    const T largest=T(std::numeric_limits<T>::max()>>(std::numeric_limits<T>::digits-bits));\n\
     \        const T p=t%3==0?T(0):t%3==1?full():largest;\n        std::vector<T>\
     \ a(t==0?13000:std::size_t(5+rng()%600));\n        for(auto& x:a)x=t%5&&rng()%9<7?p:full();\n\
     \        Alt h;\n        if(t%2)h.build(a,p);\n        else h.build(a);\n    \
@@ -1541,7 +1590,37 @@ data:
     \                for(int j=n;j-->0;)assert(h.pop_back()==b[j]);\n            \
     \    assert(h.empty()&&h.pivot()==4&&!h.rank(4,0));\n                h.push_back(7);h.push_back(0);assert(h.kth_smallest(0,2,0)==0);\n\
     \                h.build(std::vector<int>{2,6});assert(!h.pivot()&&h.get(1)==6);\n\
-    \            }\n        }\n    }\n}\n\nint main(){\n    using H=eez::HotPivotWaveletMatrix<std::uint64_t,64>;\n\
+    \            }\n        }\n    }\n}\n\nvoid retune_contract(){\n    using H=eez::HotPivotWaveletMatrix<int,3>;\n\
+    \    for(int n=0,patterns=1;n<=7;++n,patterns*=3){\n        for(int mask=0;mask<patterns;++mask){\n\
+    \            int z=mask;\n            std::vector<int> a(n),positions(n);\n  \
+    \          std::array<int,3> count{};\n            for(int i=0;i<n;++i){a[i]=z%3;z/=3;positions[i]=i;++count[a[i]];}\n\
+    \            std::optional<int> expect;\n            int freq=n/4;\n         \
+    \   for(int x=0;x<3;++x)if(count[x]>freq){expect=x;freq=count[x];}\n         \
+    \   for(int forced:{-1,0,2,7}){\n                H h;\n                if(forced<0)h.build(a);else\
+    \ h.build(a,forced);\n                if(mask%3==0)h.prepare_quad_queries();\n\
+    \                const auto before=h.pivot();\n                assert(h.retune_pivot()==(before!=expect));\n\
+    \                assert(h.pivot()==expect&&h.access_many(positions)==a);\n   \
+    \             assert(!h.retune_pivot()&&h.access_many(positions)==a);\n      \
+    \          const int before_cold=n-(expect?freq:0);\n                assert(h.cold_size()==before_cold);\n\
+    \                h.push_back(7);assert(h.pop_back()==7);\n            }\n    \
+    \    }\n    }\n    using U=std::uint64_t;\n    eez::HotPivotWaveletMatrix<U,64>\
+    \ wide(std::vector<U>{UINT64_MAX,0,UINT64_MAX,0},UINT64_MAX);\n    assert(wide.retune_pivot()&&wide.pivot()==0&&wide.rank(UINT64_MAX,4)==2);\n\
+    \    assert(!wide.retune_pivot());\n    while(!wide.empty())wide.pop_back();\n\
+    \    assert(wide.retune_pivot()&&!wide.pivot()&&!wide.retune_pivot());\n    wide.push_back(UINT64_MAX);assert(wide.retune_pivot()&&wide.pivot()==UINT64_MAX);\n\
+    \    eez::HotPivotWaveletMatrix<U,64> drift(std::vector<U>(16384,0),0);\n    for(int\
+    \ i=0;i<drift.size();++i)assert(drift.set(i,UINT64_MAX)==0);\n    assert(drift.retune_pivot()&&drift.pivot()==UINT64_MAX&&!drift.cold_size());\n\
+    \    for(int i=0;i<drift.size();++i)assert(drift.set(i,U(i))==UINT64_MAX);\n \
+    \   assert(drift.retune_pivot()&&!drift.pivot()&&drift.cold_size()==drift.size());\n\
+    \    for(int i=0;i<drift.size();++i)assert(drift[i]==U(i));\n\n    // Hide a majority\
+    \ at every position the sampled constructor inspects.\n    std::vector<U> hidden(2112,17);\n\
+    \    for(int i=0;i<128;++i)hidden[std::size_t(i)*(hidden.size()-1)/127]=U(500+i);\n\
+    \    eez::HotPivotWaveletMatrix<U,64> missed(hidden);\n    assert(!missed.pivot()&&missed.retune_pivot()&&missed.pivot()==17);\n\
+    \    assert(!missed.retune_pivot()&&missed.rank(17,missed.size())==1984);\n  \
+    \  for(int i=0;i<missed.size();++i)assert(missed[i]==hidden[i]);\n\n    // Exactly\
+    \ 1/4 does not qualify, including an explicitly supplied value.\n    std::vector<int>\
+    \ equal(4096);\n    for(int i=0;i<int(equal.size());++i)equal[i]=i%4;\n    H quarter(equal,3);quarter.prepare_quad_queries();\n\
+    \    assert(quarter.retune_pivot()&&!quarter.pivot());\n    assert(!quarter.retune_pivot()&&quarter.rank(3,4096)==1024);\n\
+    }\n\nint main(){\n    using H=eez::HotPivotWaveletMatrix<std::uint64_t,64>;\n\
     \    using U=std::uint64_t;\n    H g;\n    g.build({},UINT64_MAX);assert(g.empty()&&g.pivot()==UINT64_MAX);\n\
     \    g.push_back(UINT64_MAX);g.push_back(0);g.push_back(UINT64_MAX);\n    assert(g.cold_size()==1\
     \ && g.kth_smallest(0,3,1)==UINT64_MAX);\n    assert(g.set(1,UINT64_MAX)==0&&g.cold_size()==0);\n\
@@ -1553,9 +1632,9 @@ data:
     \    g.build(dispersed);assert(!g.pivot()&&g.cold_size()==g.size());\n    const\
     \ auto q=g.kth_smallest_with_count(1,100,31);assert(q.value==32*17&&q.less==31&&q.equal==1);\n\
     \    try{eez::HotPivotWaveletMatrix<int,3> a({},8);(void)a;assert(false);}\n \
-    \   catch(const std::invalid_argument&){}\n    edge_contract();\n    large_transitions();\n\
-    \    compare<int,7>(27);\n    compare<std::uint64_t,64>(34);\n    compare<std::uint16_t,16>(7);\n\
-    \    compare<std::uint8_t,64>(5);\n}\n"
+    \   catch(const std::invalid_argument&){}\n    retune_contract();\n    edge_contract();\n\
+    \    large_transitions();\n    compare<int,7>(27);\n    compare<std::uint64_t,64>(34);\n\
+    \    compare<std::uint16_t,16>(7);\n    compare<std::uint8_t,64>(5);\n}\n"
   dependsOn:
   - data-structure/DynamicWaveletMatrix.hpp
   - fast/data-structure/DynamicWaveletMatrix.hpp
@@ -1563,7 +1642,7 @@ data:
   isVerificationFile: false
   path: tests/experimental_hot_pivot_wavelet_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-22 21:09:21+09:00'
+  timestamp: '2026-12-22 21:22:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/experimental_hot_pivot_wavelet_matrix.cpp

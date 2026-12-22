@@ -1284,12 +1284,30 @@ data:
     \ a,T pivot){build(a,pivot);}\n    void build(const std::vector<T>& a){\n    \
     \    if(a.size()>std::size_t(max_length))throw std::length_error(\"hot pivot wavelet\
     \ length\");\n        build_impl(a,choose(a));\n    }\n    void build(const std::vector<T>&\
-    \ a,T pivot){build_impl(a,pivot);}\n    void clear(){pivot_.reset();route_.clear();for(auto&\
-    \ a:cold_)a.clear();}\n    int size()const{return pivot_?route_.size():cold_[0].size();}\n\
-    \    bool empty()const{return size()==0;}\n    std::optional<T> pivot()const{return\
-    \ pivot_;}\n    int cold_size()const{return cold_[0].size()+cold_[1].size();}\n\
-    \    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else cold_[0].reserve(n);}\n\
-    \    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
+    \ a,T pivot){build_impl(a,pivot);}\n\n    // Explicitly pick a most frequent value\
+    \ if its frequency exceeds n/4.\n    // Edits never call this method automatically.\n\
+    \    bool retune_pivot(){\n        const int n=size();\n        if(pivot_&&n-cold_size()>n/2)return\
+    \ false;\n        std::optional<T> next;\n        int best=n/4;\n        if(n){\n\
+    \            // Every unmarked contiguous rank interval has at most floor(n/4)\n\
+    \            // entries, so these three ranks see every qualifying value.\n  \
+    \          const std::array<int,3> probes{n/2,n/4,int(std::uint64_t(3)*n/4)};\n\
+    \            for(int k:probes){\n                const auto q=kth_smallest_with_count(0,n,k);\n\
+    \                if(q.equal>best||(q.equal==best&&next&&q.value<*next)){\n   \
+    \                 next=q.value;\n                    best=q.equal;\n         \
+    \       }\n                if(best>n/2)break;\n            }\n        }\n    \
+    \    if(next==pivot_)return false;\n        if(!n){clear();return true;}\n   \
+    \     if(best==n){\n            clear();\n            pivot_=next;\n         \
+    \   route_.build_uniform(n,1);\n            return true;\n        }\n        std::vector<T>\
+    \ values(static_cast<std::size_t>(n));\n        prepare_quad_queries();\n    \
+    \    constexpr int batch=256;\n        std::array<int,batch> positions;\n    \
+    \    for(int p=0;p<n;){\n            const int len=std::min(batch,n-p);\n    \
+    \        for(int j=0;j<len;++j)positions[j]=p+j;\n            access_many(positions.data(),len,values.data()+p);\n\
+    \            p+=len;\n        }\n        build_impl(values,next);\n        return\
+    \ true;\n    }\n\n    void clear(){pivot_.reset();route_.clear();for(auto& a:cold_)a.clear();}\n\
+    \    int size()const{return pivot_?route_.size():cold_[0].size();}\n    bool empty()const{return\
+    \ size()==0;}\n    std::optional<T> pivot()const{return pivot_;}\n    int cold_size()const{return\
+    \ cold_[0].size()+cold_[1].size();}\n    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else\
+    \ cold_[0].reserve(n);}\n    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
     \        cold_[0].prepare_queries();\n    }\n    void prepare_quad_queries(){\n\
     \        if(pivot_){route_.prepare();cold_[1].prepare_quad_queries();}\n     \
     \   cold_[0].prepare_quad_queries();\n    }\n    T access(int i)const{\n     \
@@ -1489,7 +1507,7 @@ data:
   isVerificationFile: false
   path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-22 21:09:21+09:00'
+  timestamp: '2026-12-22 21:22:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp

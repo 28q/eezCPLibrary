@@ -69,6 +69,9 @@ data:
       path: benchmarks/euclidean_color_separation.cpp
       title: benchmarks/euclidean_color_separation.cpp
     - icon: ':warning:'
+      path: benchmarks/experimental_hot_pivot_retune.cpp
+      title: benchmarks/experimental_hot_pivot_retune.cpp
+    - icon: ':warning:'
       path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
       title: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
     - icon: ':warning:'

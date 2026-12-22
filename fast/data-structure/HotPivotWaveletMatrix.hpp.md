@@ -6,6 +6,9 @@ data:
     title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/experimental_hot_pivot_retune.cpp
+    title: benchmarks/experimental_hot_pivot_retune.cpp
+  - icon: ':warning:'
     path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
     title: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - icon: ':warning:'
@@ -1285,12 +1288,30 @@ data:
     \ a,T pivot){build(a,pivot);}\n    void build(const std::vector<T>& a){\n    \
     \    if(a.size()>std::size_t(max_length))throw std::length_error(\"hot pivot wavelet\
     \ length\");\n        build_impl(a,choose(a));\n    }\n    void build(const std::vector<T>&\
-    \ a,T pivot){build_impl(a,pivot);}\n    void clear(){pivot_.reset();route_.clear();for(auto&\
-    \ a:cold_)a.clear();}\n    int size()const{return pivot_?route_.size():cold_[0].size();}\n\
-    \    bool empty()const{return size()==0;}\n    std::optional<T> pivot()const{return\
-    \ pivot_;}\n    int cold_size()const{return cold_[0].size()+cold_[1].size();}\n\
-    \    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else cold_[0].reserve(n);}\n\
-    \    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
+    \ a,T pivot){build_impl(a,pivot);}\n\n    // Explicitly pick a most frequent value\
+    \ if its frequency exceeds n/4.\n    // Edits never call this method automatically.\n\
+    \    bool retune_pivot(){\n        const int n=size();\n        if(pivot_&&n-cold_size()>n/2)return\
+    \ false;\n        std::optional<T> next;\n        int best=n/4;\n        if(n){\n\
+    \            // Every unmarked contiguous rank interval has at most floor(n/4)\n\
+    \            // entries, so these three ranks see every qualifying value.\n  \
+    \          const std::array<int,3> probes{n/2,n/4,int(std::uint64_t(3)*n/4)};\n\
+    \            for(int k:probes){\n                const auto q=kth_smallest_with_count(0,n,k);\n\
+    \                if(q.equal>best||(q.equal==best&&next&&q.value<*next)){\n   \
+    \                 next=q.value;\n                    best=q.equal;\n         \
+    \       }\n                if(best>n/2)break;\n            }\n        }\n    \
+    \    if(next==pivot_)return false;\n        if(!n){clear();return true;}\n   \
+    \     if(best==n){\n            clear();\n            pivot_=next;\n         \
+    \   route_.build_uniform(n,1);\n            return true;\n        }\n        std::vector<T>\
+    \ values(static_cast<std::size_t>(n));\n        prepare_quad_queries();\n    \
+    \    constexpr int batch=256;\n        std::array<int,batch> positions;\n    \
+    \    for(int p=0;p<n;){\n            const int len=std::min(batch,n-p);\n    \
+    \        for(int j=0;j<len;++j)positions[j]=p+j;\n            access_many(positions.data(),len,values.data()+p);\n\
+    \            p+=len;\n        }\n        build_impl(values,next);\n        return\
+    \ true;\n    }\n\n    void clear(){pivot_.reset();route_.clear();for(auto& a:cold_)a.clear();}\n\
+    \    int size()const{return pivot_?route_.size():cold_[0].size();}\n    bool empty()const{return\
+    \ size()==0;}\n    std::optional<T> pivot()const{return pivot_;}\n    int cold_size()const{return\
+    \ cold_[0].size()+cold_[1].size();}\n    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else\
+    \ cold_[0].reserve(n);}\n    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
     \        cold_[0].prepare_queries();\n    }\n    void prepare_quad_queries(){\n\
     \        if(pivot_){route_.prepare();cold_[1].prepare_quad_queries();}\n     \
     \   cold_[0].prepare_quad_queries();\n    }\n    T access(int i)const{\n     \
@@ -1469,12 +1490,30 @@ data:
     \ a,T pivot){build(a,pivot);}\n    void build(const std::vector<T>& a){\n    \
     \    if(a.size()>std::size_t(max_length))throw std::length_error(\"hot pivot wavelet\
     \ length\");\n        build_impl(a,choose(a));\n    }\n    void build(const std::vector<T>&\
-    \ a,T pivot){build_impl(a,pivot);}\n    void clear(){pivot_.reset();route_.clear();for(auto&\
-    \ a:cold_)a.clear();}\n    int size()const{return pivot_?route_.size():cold_[0].size();}\n\
-    \    bool empty()const{return size()==0;}\n    std::optional<T> pivot()const{return\
-    \ pivot_;}\n    int cold_size()const{return cold_[0].size()+cold_[1].size();}\n\
-    \    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else cold_[0].reserve(n);}\n\
-    \    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
+    \ a,T pivot){build_impl(a,pivot);}\n\n    // Explicitly pick a most frequent value\
+    \ if its frequency exceeds n/4.\n    // Edits never call this method automatically.\n\
+    \    bool retune_pivot(){\n        const int n=size();\n        if(pivot_&&n-cold_size()>n/2)return\
+    \ false;\n        std::optional<T> next;\n        int best=n/4;\n        if(n){\n\
+    \            // Every unmarked contiguous rank interval has at most floor(n/4)\n\
+    \            // entries, so these three ranks see every qualifying value.\n  \
+    \          const std::array<int,3> probes{n/2,n/4,int(std::uint64_t(3)*n/4)};\n\
+    \            for(int k:probes){\n                const auto q=kth_smallest_with_count(0,n,k);\n\
+    \                if(q.equal>best||(q.equal==best&&next&&q.value<*next)){\n   \
+    \                 next=q.value;\n                    best=q.equal;\n         \
+    \       }\n                if(best>n/2)break;\n            }\n        }\n    \
+    \    if(next==pivot_)return false;\n        if(!n){clear();return true;}\n   \
+    \     if(best==n){\n            clear();\n            pivot_=next;\n         \
+    \   route_.build_uniform(n,1);\n            return true;\n        }\n        std::vector<T>\
+    \ values(static_cast<std::size_t>(n));\n        prepare_quad_queries();\n    \
+    \    constexpr int batch=256;\n        std::array<int,batch> positions;\n    \
+    \    for(int p=0;p<n;){\n            const int len=std::min(batch,n-p);\n    \
+    \        for(int j=0;j<len;++j)positions[j]=p+j;\n            access_many(positions.data(),len,values.data()+p);\n\
+    \            p+=len;\n        }\n        build_impl(values,next);\n        return\
+    \ true;\n    }\n\n    void clear(){pivot_.reset();route_.clear();for(auto& a:cold_)a.clear();}\n\
+    \    int size()const{return pivot_?route_.size():cold_[0].size();}\n    bool empty()const{return\
+    \ size()==0;}\n    std::optional<T> pivot()const{return pivot_;}\n    int cold_size()const{return\
+    \ cold_[0].size()+cold_[1].size();}\n    void reserve(int n){assert(n>=0);if(pivot_)route_.reserve(n);else\
+    \ cold_[0].reserve(n);}\n    void prepare_queries(){\n        if(pivot_){route_.prepare();cold_[1].prepare_queries();}\n\
     \        cold_[0].prepare_queries();\n    }\n    void prepare_quad_queries(){\n\
     \        if(pivot_){route_.prepare();cold_[1].prepare_quad_queries();}\n     \
     \   cold_[0].prepare_quad_queries();\n    }\n    T access(int i)const{\n     \
@@ -1550,9 +1589,10 @@ data:
   isVerificationFile: false
   path: fast/data-structure/HotPivotWaveletMatrix.hpp
   requiredBy:
+  - benchmarks/experimental_hot_pivot_retune.cpp
   - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/experimental_hot_pivot_wavelet_matrix.cpp
-  timestamp: '2026-12-22 21:09:21+09:00'
+  timestamp: '2026-12-22 21:22:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/HotPivotWaveletMatrix.hpp
@@ -1581,7 +1621,10 @@ title: "\u983B\u51FA\u3059\u308B\u5024\u304C\u4E00\u3064\u3042\u308B\u52D5\u7684
 - `HotPivotWaveletMatrix(a)`：初期列の一部を調べ、候補が初期列全体の $1/4$ より多いことを確かめた場合にだけ使う。
   候補を見つけられなければ通常版で処理する。
 - `HotPivotWaveletMatrix(a,h)`：頻出値として $h$ を明示する。
-  `build(a)`、`build(a,h)` も同様。再構築しない限り選んだ値は変更しない。
+  `build(a)`、`build(a,h)` も同様。通常の編集では選んだ値を変更しない。
+- `retune_pivot()`：列長 $n$ のとき、$n/4$ より多く出る値があれば最多の値に切り替える。
+  同数なら最小の値を選び、該当がなければ通常版に戻す。初期値を明示指定した場合も再選択できる。
+  選択が変わったときだけ `true` を返す。空列では選択を解除する。
 - `pivot()` は選んだ値を返し、通常版を使っている場合は `nullopt`。
   `cold_size()` は頻出値以外の要素数（通常版なら全要素数）。
 - 挿入・削除・上書き、個数、順位、前後の値、複数点参照、読み取り用の準備は通常版と同様。
@@ -1603,6 +1646,8 @@ int main() {
     a.insert(3, 19);
     assert(a.kth_smallest(0, 5, 3) == 7);
     assert(a.prev_value(0, 5, 7) == 3);
+    for (int i = 0; i < a.size(); ++i) a.set(i, 9);
+    assert(a.retune_pivot() && a.pivot() == 9);
 }
 ~~~
 
@@ -1641,8 +1686,21 @@ $H$ と $H_c$ は、構築後に到達した最大の列長と最大の頻出値
 
 初期列の標本から探す方式なので、存在する頻出値を必ず見つけるわけではない。
 多くを占める値でも、配置によっては標本に現れない。既定値が分かっている場合は明示指定できる。
-選んだ値がほとんど出なくなった場合や、頻出値を入れ替えたい場合は、列を渡して構築し直せる。
-そのまま使い続けても結果は同じだが、分類の分だけ通常版より遅くなることがある。
+選んだ値がほとんど出なくなった場合に、必要な区切りで `retune_pivot()` を呼ぶ。
+普段の更新では再選択しない。明示的に切り替えなくても答えは変わらない。
+
+### 再選択の仕組み
+
+整列順の $\lfloor n/4\rfloor$、$\lfloor n/2\rfloor$、$\lfloor 3n/4\rfloor$ 番目を調べる。
+調べない位置は高々 $\lfloor n/4\rfloor$ 個ずつしか続かないため、条件を満たす値は必ずいずれかの照会に現れる。
+現在の頻出値が過半数を占めるなら、照会せず定数時間で終わる。照会は最大 3 回で、選択が変わらなければ再構築しない。
+
+別の値を選んだ場合は、変更前の列を順番どおり取り出し、新しい選択で構築し直す。
+準備も含めた保守的な時間上限は $O(nW \log H)$。空列の選択を解除する場合は $O(W)$。
+すべての値が同じと分かれば、配列に取り出さず分類用の木だけを作る。
+それ以外の取り出しでは、$n$ 個の値の配列と、位置を指定する最大 256 個の `int` を一時的に使う。
+例えば `uint64_t` の 10 万要素なら値の配列は 800,000 バイト。
+読み取り用の表と通常の構築作業領域は別に必要。選択が変わらないとき、これらの追加確保は行わない。
 
 `benchmarks/experimental_hot_pivot_wavelet_matrix.cpp` は、通常版の実装を同じ入力で動かし、すべての回答を比較する。
 
@@ -1660,4 +1718,24 @@ $H$ と $H_c$ は、構築後に到達した最大の列長と最大の頻出値
 | AVX・BMI2・POPCNT なし、64 ビット、頻出値 95% | 160,000 | 628.89 | 77.80 |
 | 同、31 ビット、更新で別の値に集中 | 220,000 | 329.54 | 392.70 |
 
-この比較では、同じ値への偏りが続く場合に有効で、偏りの中心が変わる場合は通常版が速かった。
+この比較では再選択を行っていない。
+同じ値への偏りが続く場合に有効で、偏りの中心が変わり放置した場合は通常版が速かった。
+
+### 再選択の計測例
+
+初期列 10 万要素に上書き 10 万件を行い、頻出値が別の値に移った時点で一度だけ再選択した。
+GCC 14.2 を使用。通常版は統合済みの `a6cdd326`。
+初期構築、切り替え前の上書き、再構築、切り替え後の操作を含む CPU 時間の中央値（5 回、ミリ秒）。
+
+| 構成 | 切り替え後の操作数 | 通常版 | 頻出値を固定 | 再選択 | 値を指定・列を取り出す | 値を指定・列は手元にある |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| AVX・BMI2・POPCNT なし | 170,000 | 1437.23 | 1441.73 | 446.61 | 484.99 | 421.28 |
+| 同 | 120 | 620.91 | 316.18 | 333.59 | 337.69 | 330.14 |
+| AVX2・BMI2・POPCNT | 170,000 | 1465.85 | 1185.01 | 431.88 | 431.16 | 448.28 |
+
+右の 2 列では、新しい頻出値を呼び出し側が知っていると仮定した。最後の列は、更新後の列も
+すでに持っている場合の比較であり、その列を別途維持する費用は含まない。
+頻出値が移った後も操作が続く場合に再選択が有効で、残り操作が短い場合は固定したほうが速かった。
+現在の頻出値が過半数・過半数未満・候補なしの各対照では、選択が同じときに再構築は発生しなかった。
+
+`benchmarks/experimental_hot_pivot_retune.cpp` は、上の 5 通りで同じ入力と出力を比較する。

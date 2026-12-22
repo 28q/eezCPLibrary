@@ -9,6 +9,9 @@ data:
     path: benchmarks/dynamic_wavelet_select.cpp
     title: benchmarks/dynamic_wavelet_select.cpp
   - icon: ':warning:'
+    path: benchmarks/experimental_hot_pivot_retune.cpp
+    title: benchmarks/experimental_hot_pivot_retune.cpp
+  - icon: ':warning:'
     path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
     title: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - icon: ':warning:'
@@ -2362,6 +2365,7 @@ data:
   requiredBy:
   - fast/data-structure/HotPivotWaveletMatrix.hpp
   - benchmarks/dynamic_wavelet_select.cpp
+  - benchmarks/experimental_hot_pivot_retune.cpp
   - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_matrix.cpp
   - data-structure/DynamicWaveletMatrix.hpp
