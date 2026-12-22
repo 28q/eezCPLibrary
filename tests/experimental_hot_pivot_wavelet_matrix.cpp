@@ -60,7 +60,8 @@ void compare(std::size_t repetitions){
                 assert(h.rank(x,r)==std::count(a.begin(),a.begin()+r,x));
                 assert(h.count_less_pair(l,r,lower,upper)==old.count_less_pair(l,r,lower,upper));
                 assert(h.range_freq(l,r,lower,upper)==old.range_freq(l,r,lower,upper));
-                const auto e=h.neighbors(l,r,x),want=old.neighbors(l,r,x);
+                const auto e=h.neighbors(l,r,x);
+                const auto want=old.neighbors(l,r,x);
                 assert(e.previous==want.previous&&e.next==want.next);
                 assert(h.prev_value(l,r,x)==want.previous&&h.next_value(l,r,x)==want.next);
                 assert(h.access(i)==a[i]&&h.get(i)==a[i]&&h[i]==a[i]);
