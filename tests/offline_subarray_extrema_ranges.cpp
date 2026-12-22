@@ -85,7 +85,8 @@ int main(){
     if(got.sum_minimum!=I(mn)*70000*70001/2 || got.sum_maximum!=got.sum_minimum ||
        got.sum_spread()!=0)std::abort();
     const std::vector<W> a{2,-1,3};
-    for(const auto& bad:std::array<std::array<S::Query,1>,3>{{{{-1,0}},{{2,1}},{{0,4}}}}){
+    for(const auto& invalid:std::array<S::Query,3>{S::Query{-1,0},S::Query{2,1},S::Query{0,4}}){
+        const std::array<S::Query,1> bad{invalid};
         try{(void)S::solve(a,bad,{99,100});std::abort();}
         catch(const std::out_of_range&){}
     }
