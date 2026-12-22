@@ -1,0 +1,41 @@
+name: Fast weighted southwest dominance downset
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/DominanceDownset.hpp"
+      - "daily/data-structure/LazySegmentTree.hpp"
+      - "docs/optimization/DominanceDownset.md"
+      - "tests/dominance_downset.cpp"
+      - "benchmarks/dominance_downset.cpp"
+      - ".github/workflows/dominance-downset.yml"
+  push:
+    paths:
+      - "fast/optimization/DominanceDownset.hpp"
+      - "daily/data-structure/LazySegmentTree.hpp"
+      - "docs/optimization/DominanceDownset.md"
+      - "tests/dominance_downset.cpp"
+      - "benchmarks/dominance_downset.cpp"
+      - ".github/workflows/dominance-downset.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact downset optimization, constraints and deterministic witnesses without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/dominance_downset.cpp -o /tmp/dominance-downset-oracle
+          /tmp/dominance-downset-oracle
+          printf '#include "fast/optimization/DominanceDownset.hpp"\nint main(){}\n' >/tmp/dominance-downset-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/dominance-downset-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/optimization/DominanceDownset.md >/tmp/dominance-downset-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/dominance-downset-example.cpp -o /tmp/dominance-downset-example
+          /tmp/dominance-downset-example
+          "$CXX" "${flags[@]}" -fsyntax-only benchmarks/dominance_downset.cpp

@@ -1,0 +1,43 @@
+name: Fast signed active forest best pair
+on:
+  pull_request:
+    paths:
+      - "fast/tree/ActiveForestBestPair.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "daily/tree/CentroidDecomposition.hpp"
+      - "docs/tree/ActiveForestBestPair.md"
+      - "tests/active_forest_best_pair.cpp"
+      - "benchmarks/active_forest_best_pair.cpp"
+      - ".github/workflows/active-forest-best-pair.yml"
+  push:
+    paths:
+      - "fast/tree/ActiveForestBestPair.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "daily/tree/CentroidDecomposition.hpp"
+      - "docs/tree/ActiveForestBestPair.md"
+      - "tests/active_forest_best_pair.cpp"
+      - "benchmarks/active_forest_best_pair.cpp"
+      - ".github/workflows/active-forest-best-pair.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact signed active forest pairs and witnesses without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/active_forest_best_pair.cpp -o /tmp/active-forest-best-pair-oracle
+          /tmp/active-forest-best-pair-oracle
+          printf '#include "fast/tree/ActiveForestBestPair.hpp"\nint main(){}\n' >/tmp/active-forest-best-pair-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/active-forest-best-pair-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/tree/ActiveForestBestPair.md >/tmp/active-forest-best-pair-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/active-forest-best-pair-example.cpp -o /tmp/active-forest-best-pair-example
+          /tmp/active-forest-best-pair-example
+          "$CXX" "${flags[@]}" -fsyntax-only benchmarks/active_forest_best_pair.cpp
