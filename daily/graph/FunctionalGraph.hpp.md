@@ -155,14 +155,14 @@ data:
   isVerificationFile: false
   path: daily/graph/FunctionalGraph.hpp
   requiredBy:
-  - benchmarks/dynamic_functional_graph_fold.cpp
-  - daily/graph/FunctionalGraphFold.hpp
-  - daily/graph/FunctionalRendezvous.hpp
-  - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
   - tests/fast_dynamic_functional_graph_fold.cpp
   - tests/daily_rendezvous_and_routing.cpp
   - tests/daily_directed_core.cpp
+  - verify/custom/functional_graph_fold.cpp
+  - benchmarks/dynamic_functional_graph_fold.cpp
+  - daily/graph/FunctionalRendezvous.hpp
+  - daily/graph/FunctionalGraphFold.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

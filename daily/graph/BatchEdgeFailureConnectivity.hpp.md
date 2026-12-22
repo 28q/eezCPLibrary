@@ -6,6 +6,9 @@ data:
     title: "\u5DFB\u304D\u623B\u3057\u4ED8\u304D Union-Find"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/cactus_vertex_failures.cpp
+    title: benchmarks/cactus_vertex_failures.cpp
+  - icon: ':warning:'
     path: tests/daily_graph_resilience_and_cover.cpp
     title: tests/daily_graph_resilience_and_cover.cpp
   _extendedVerifiedWith: []
@@ -112,6 +115,7 @@ data:
   path: daily/graph/BatchEdgeFailureConnectivity.hpp
   requiredBy:
   - tests/daily_graph_resilience_and_cover.cpp
+  - benchmarks/cactus_vertex_failures.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

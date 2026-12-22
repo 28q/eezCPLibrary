@@ -7,8 +7,14 @@ data:
       \u5143 Fenwick \u6728 (RegisteredFenwick2D)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/sparse_inversion_edits.cpp
+    title: benchmarks/sparse_inversion_edits.cpp
+  - icon: ':warning:'
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
+  - icon: ':warning:'
+    path: tests/fast_sparse_inversion_edit_index.cpp
+    title: tests/fast_sparse_inversion_edit_index.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -142,7 +148,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicInversionCount.hpp
   requiredBy:
+  - tests/fast_sparse_inversion_edit_index.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - benchmarks/sparse_inversion_edits.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

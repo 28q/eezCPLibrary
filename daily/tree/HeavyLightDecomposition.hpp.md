@@ -6,6 +6,9 @@ data:
     path: benchmarks/balanced_bracket_range_index.cpp
     title: benchmarks/balanced_bracket_range_index.cpp
   - icon: ':warning:'
+    path: benchmarks/cactus_vertex_failures.cpp
+    title: benchmarks/cactus_vertex_failures.cpp
+  - icon: ':warning:'
     path: benchmarks/forest_portal_distances.cpp
     title: benchmarks/forest_portal_distances.cpp
   - icon: ':warning:'
@@ -73,6 +76,10 @@ data:
     path: daily/tree/VirtualForest.hpp
     title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
   - icon: ':warning:'
+    path: fast/graph/CactusVertexFailureIndex.hpp
+    title: "\u30AB\u30AF\u30BF\u30B9\u3067 2 \u9802\u70B9\u307E\u3067\u524A\u9664\u3057\
+      \u305F\u3068\u304D\u306E\u9023\u7D50\u6027"
+  - icon: ':warning:'
     path: fast/graph/ForestPortalDistanceIndex.hpp
     title: "\u5C11\u6570\u306E\u7279\u5225\u9802\u70B9\u3092\u9664\u304F\u3068\u68EE\
       \u306B\u306A\u308B\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2"
@@ -125,6 +132,9 @@ data:
   - icon: ':warning:'
     path: tests/fast_balanced_bracket_range_index.cpp
     title: tests/fast_balanced_bracket_range_index.cpp
+  - icon: ':warning:'
+    path: tests/fast_cactus_vertex_failure_index.cpp
+    title: tests/fast_cactus_vertex_failure_index.cpp
   - icon: ':warning:'
     path: tests/fast_forest_portal_distance_index.cpp
     title: tests/fast_forest_portal_distance_index.cpp
@@ -303,51 +313,54 @@ data:
   isVerificationFile: false
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
+  - tests/daily_dynamic_tree_median.cpp
+  - tests/spanning_forest_sensitivity.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/daily_offline_dynamic_tree_path_kth.cpp
+  - tests/virtual_forest.cpp
+  - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/directed_vertex_failure_scc.cpp
+  - tests/heavy_light_decomposition.cpp
+  - tests/fast_balanced_bracket_range_index.cpp
+  - tests/cactus_path_fold.cpp
+  - tests/daily_dynamic_tree_independent_set.cpp
+  - tests/fast_cactus_vertex_failure_index.cpp
+  - tests/daily_active_tree_diameter.cpp
+  - tests/daily_increasing_tree_labelings.cpp
+  - tests/tree_path_coverage_index.cpp
+  - tests/daily_all_root_tree_inversions.cpp
+  - tests/daily_dynamic_tree_transport.cpp
+  - tests/daily_dynamic_tree_matching.cpp
+  - tests/fast_forest_portal_distance_index.cpp
+  - tests/daily_structured_graph.cpp
+  - tests/daily_static_tree_path_xor_basis.cpp
+  - verify/custom/virtual_forest.cpp
+  - verify/custom/directed_vertex_failure_scc.cpp
+  - verify/custom/cactus_path_fold.cpp
+  - verify/custom/tree_path_coverage_index.cpp
+  - fast/graph/CactusVertexFailureIndex.hpp
   - fast/graph/ForestPortalDistanceIndex.hpp
   - fast/string/BalancedBracketRangeIndex.hpp
   - benchmarks/forest_portal_distances.cpp
+  - benchmarks/cactus_vertex_failures.cpp
   - benchmarks/balanced_bracket_range_index.cpp
-  - daily/tree/DynamicTreeMatching.hpp
-  - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/VirtualForest.hpp
-  - daily/tree/TreePathDifference.hpp
-  - daily/tree/TreePathSubpathExtrema.hpp
-  - daily/tree/AllRootTreeInversions.hpp
-  - daily/tree/StaticTreePathXorBasis.hpp
-  - daily/tree/DynamicTreeIndependentSet.hpp
-  - daily/tree/IncreasingTreeLabelings.hpp
-  - daily/tree/TreePathCoverageIndex.hpp
+  - daily/tree/DynamicTreeMatching.hpp
   - daily/tree/DynamicTreeTransport.hpp
-  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/tree/DynamicTreeIndependentSet.hpp
+  - daily/tree/TreePathSubpathExtrema.hpp
   - daily/tree/ActiveTreeDiameter.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/tree/AllRootTreeInversions.hpp
+  - daily/tree/TreePathCoverageIndex.hpp
+  - daily/tree/IncreasingTreeLabelings.hpp
+  - daily/tree/TreePathDifference.hpp
+  - daily/tree/StaticTreePathXorBasis.hpp
+  - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/OfflineDynamicTreePathKth.hpp
+  - daily/graph/CactusPathFold.hpp
   - daily/graph/DirectedVertexFailureSCC.hpp
   - daily/graph/SpanningForestSensitivity.hpp
-  - daily/graph/CactusPathFold.hpp
-  - verify/custom/directed_vertex_failure_scc.cpp
-  - verify/custom/tree_path_coverage_index.cpp
-  - verify/custom/cactus_path_fold.cpp
-  - verify/custom/virtual_forest.cpp
-  - tests/heavy_light_decomposition.cpp
-  - tests/daily_dynamic_tree_median.cpp
-  - tests/directed_vertex_failure_scc.cpp
-  - tests/daily_offline_dynamic_tree_path_kth.cpp
-  - tests/daily_dynamic_tree_matching.cpp
-  - tests/tree_path_coverage_index.cpp
-  - tests/cactus_path_fold.cpp
-  - tests/daily_equal_distance_tree_vertices.cpp
-  - tests/daily_dynamic_tree_transport.cpp
-  - tests/daily_increasing_tree_labelings.cpp
-  - tests/virtual_forest.cpp
-  - tests/fast_forest_portal_distance_index.cpp
-  - tests/daily_dynamic_tree_independent_set.cpp
-  - tests/daily_static_tree_path_xor_basis.cpp
-  - tests/spanning_forest_sensitivity.cpp
-  - tests/fast_balanced_bracket_range_index.cpp
-  - tests/daily_all_root_tree_inversions.cpp
-  - tests/daily_tree_path_subpath_extrema.cpp
-  - tests/daily_active_tree_diameter.cpp
-  - tests/daily_structured_graph.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

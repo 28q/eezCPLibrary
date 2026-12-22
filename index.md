@@ -33,6 +33,9 @@ data:
       path: benchmarks/cactus_distance_extrema.cpp
       title: benchmarks/cactus_distance_extrema.cpp
     - icon: ':warning:'
+      path: benchmarks/cactus_vertex_failures.cpp
+      title: benchmarks/cactus_vertex_failures.cpp
+    - icon: ':warning:'
       path: benchmarks/cograph_cotree.cpp
       title: benchmarks/cograph_cotree.cpp
     - icon: ':warning:'
@@ -137,6 +140,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/sparse_affine_chain.cpp
       title: benchmarks/sparse_affine_chain.cpp
+    - icon: ':warning:'
+      path: benchmarks/sparse_inversion_edits.cpp
+      title: benchmarks/sparse_inversion_edits.cpp
     - icon: ':warning:'
       path: benchmarks/subarray_coverage_spectrum.cpp
       title: benchmarks/subarray_coverage_spectrum.cpp
@@ -3555,6 +3561,10 @@ data:
       title: "\u9577\u65B9\u5F62\u5185\u306E\u4E0A\u4F4D K \u70B9\u3092\u91CD\u307F\
         \u9806\u306B\u5217\u6319"
     - icon: ':warning:'
+      path: fast/data-structure/SparseInversionEditIndex.hpp
+      title: "\u5C11\u6570\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u91CD\u307F\u4ED8\
+        \u304D\u8EE2\u5012\u30B9\u30B3\u30A2\u306E\u5909\u5316"
+    - icon: ':warning:'
       path: fast/data-structure/SubarrayCoverageSpectrum.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB\
         \u5168 MEX \u306E\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
@@ -3789,6 +3799,10 @@ data:
       path: fast/graph/CactusDistanceExtrema.hpp
       title: "\u30AB\u30AF\u30BF\u30B9\u68EE\u306E\u5404\u9802\u70B9\u304B\u3089\u6700\
         \u826F\u30FB\u6700\u60AA\u306E\u884C\u304D\u5148"
+    - icon: ':warning:'
+      path: fast/graph/CactusVertexFailureIndex.hpp
+      title: "\u30AB\u30AF\u30BF\u30B9\u3067 2 \u9802\u70B9\u307E\u3067\u524A\u9664\
+        \u3057\u305F\u3068\u304D\u306E\u9023\u7D50\u6027"
     - icon: ':heavy_check_mark:'
       path: fast/graph/CertifiedArborescence.hpp
       title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
@@ -5464,6 +5478,9 @@ data:
       path: tests/fast_balanced_bracket_range_index.cpp
       title: tests/fast_balanced_bracket_range_index.cpp
     - icon: ':warning:'
+      path: tests/fast_cactus_vertex_failure_index.cpp
+      title: tests/fast_cactus_vertex_failure_index.cpp
+    - icon: ':warning:'
       path: tests/fast_dynamic_functional_graph_fold.cpp
       title: tests/fast_dynamic_functional_graph_fold.cpp
     - icon: ':warning:'
@@ -5481,6 +5498,9 @@ data:
     - icon: ':warning:'
       path: tests/fast_ranked_interval_schedule_index.cpp
       title: tests/fast_ranked_interval_schedule_index.cpp
+    - icon: ':warning:'
+      path: tests/fast_sparse_inversion_edit_index.cpp
+      title: tests/fast_sparse_inversion_edit_index.cpp
     - icon: ':warning:'
       path: tests/field_extensions_interop.cpp
       title: tests/field_extensions_interop.cpp

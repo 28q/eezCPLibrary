@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/sparse_inversion_edits.cpp
+    title: benchmarks/sparse_inversion_edits.cpp
+  - icon: ':warning:'
+    path: fast/data-structure/SparseInversionEditIndex.hpp
+    title: "\u5C11\u6570\u306E\u4EEE\u7F6E\u63DB\u306B\u3088\u308B\u91CD\u307F\u4ED8\
+      \u304D\u8EE2\u5012\u30B9\u30B3\u30A2\u306E\u5909\u5316"
+  - icon: ':warning:'
     path: tests/daily_ordered_query_structures.cpp
     title: tests/daily_ordered_query_structures.cpp
+  - icon: ':warning:'
+    path: tests/fast_sparse_inversion_edit_index.cpp
+    title: tests/fast_sparse_inversion_edit_index.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-rectangle_sum.test.cpp
@@ -136,6 +146,9 @@ data:
   path: daily/data-structure/WaveletRangeSum.hpp
   requiredBy:
   - tests/daily_ordered_query_structures.cpp
+  - tests/fast_sparse_inversion_edit_index.cpp
+  - fast/data-structure/SparseInversionEditIndex.hpp
+  - benchmarks/sparse_inversion_edits.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -27203,5 +27203,17 @@
     "how": "ActiveForestBestPair の set_active と best を使う。重心分解ごとに異なる枝の候補を組にする。",
     "cost": "前処理 O(N log²(N+1))、領域 O(N log(N+1))、切り替え O(log²(N+1))、最良対 O(1)。",
     "tags": "森 木 重心分解 符号付き距離 負辺 有効頂点 最近対 最遠対 頂点費用 二色 頂点切替 dynamic colored closest pair weighted forest centroid diameter"
+  },
+  "fast/graph/CactusVertexFailureIndex.hpp": {
+    "problem": "無向カクタスグラフから指定の高々2頂点を削除したとき、残る連結成分数、指定頂点の成分の大きさ、頂点対の連結性を求める。削除は照会ごとに独立。",
+    "how": "CactusVertexFailureIndex の query・components_after・component_size_after を使う。ブロックカット木と、共有閉路では削除点で分かれた弧の累積和で答える。",
+    "cost": "頂点数 N、辺数 M として構築 O((N+M) α(N))、領域 O(N+M)、1照会 O(log(N+1))。",
+    "tags": "カクタス グラフ 頂点削除 連結性 成分数 成分サイズ 二重連結 閉路 ブロックカット木 HLD cactus two vertex failure connectivity component size"
+  },
+  "fast/data-structure/SparseInversionEditIndex.hpp": {
+    "problem": "値と重みの列に対し、指定位置を仮に置換したときの区間内の重み付き転倒スコアの増減を求める。置換は照会ごとに元の列へ適用し、同じ位置では最後の指定を使う。",
+    "how": "SparseInversionEditIndex の delta・score_after・swap_after を使う。元の列との差を波レット行列で求め、置換位置同士の寄与を Fenwick 木で補正する。",
+    "cost": "列長 N、置換指定数 K として構築・領域 O(N log(N+1))、差分 O(K(log(N+1)+log(K+1)))、追加領域 O(K)、1交換 O(log(N+1))。",
+    "tags": "転倒数 重み付き 負の重み 仮置換 交換 スワップ 区間 不変 波レット行列 Fenwick sparse inversion replacement weighted inversion edits swap"
   }
 }

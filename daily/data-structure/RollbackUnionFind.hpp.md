@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/cactus_vertex_failures.cpp
+    title: benchmarks/cactus_vertex_failures.cpp
+  - icon: ':warning:'
     path: daily/graph/BatchEdgeFailureConnectivity.hpp
     title: "\u8907\u6570\u8FBA\u3092\u540C\u6642\u306B\u9664\u3044\u305F\u9023\u7D50\
       \u6027"
@@ -69,9 +72,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RollbackUnionFind.hpp
   requiredBy:
-  - daily/graph/BatchEdgeFailureConnectivity.hpp
   - tests/daily_standard_structures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - benchmarks/cactus_vertex_failures.cpp
+  - daily/graph/BatchEdgeFailureConnectivity.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

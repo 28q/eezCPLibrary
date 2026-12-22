@@ -92,9 +92,9 @@ data:
   isVerificationFile: false
   path: daily/optimization/RectangularAssignment.hpp
   requiredBy:
-  - daily/optimization/KBestAssignments.hpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_assignment_and_schedules.cpp
+  - daily/optimization/KBestAssignments.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
