@@ -169,8 +169,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/OrthogonalWindingIndex.hpp
   requiredBy:
-  - benchmarks/orthogonal_winding_index.cpp
   - tests/orthogonal_winding_index.cpp
+  - benchmarks/orthogonal_winding_index.cpp
   timestamp: '2026-12-22 12:05:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

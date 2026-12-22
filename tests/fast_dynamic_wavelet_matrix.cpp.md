@@ -123,17 +123,40 @@ data:
     \            const auto got=b.move_rank(from,to,next);\n            eq(got.previous==old&&got.old_rank==pr&&got.new_rank==rr,\"\
     exact boundary move\",count,j);\n        }else{\n            const int at0=std::min(b.size()-1,block*fan-1);\n\
     \            b.erase(at0);v.erase(v.begin()+at0);\n            b.insert(at0,true);v.insert(v.begin()+at0,1);\n\
-    \        }\n    }\n}\n\n\nvoid quad_odd_compatibility(){\n    constexpr int n=65;\n\
-    \    const std::vector<std::uint64_t> blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};\n\
-    \    eez::QuadIndex<std::uint32_t,1> index;\n    int ones=1;\n    for(int i=0;i<64;++i)ones+=int((blocks[0]>>i)&1);\n\
+    \        }\n    }\n}\n\n\ntemplate<class T,int W> void bounded_frequency(std::vector<T>\
+    \ a,const std::vector<T>& bounds){\n    const int n=int(a.size());\n    const\
+    \ std::pair<int,int> windows[]{{0,0},{0,n},{0,64},{63,64},{63,65},{64,128},{127,128},{128,n}};\n\
+    \    eez::DynamicWaveletMatrix<T,W> w(a);\n    const auto check=[&](int stage){\n\
+    \        for(auto [l,r]:windows)for(T lo:bounds)for(T hi:bounds){\n          \
+    \  int expected=0;\n            if(lo<hi)for(int i=l;i<r;++i)expected+=lo<=a[i]&&a[i]<hi;\n\
+    \            eq(w.range_freq(l,r,lo,hi)==expected,\"prepared bounded frequency\"\
+    ,n,stage);\n        }\n    };\n    check(0);\n    const T next=a[64]==a[0]?a[1]:a[0];\n\
+    \    eq(w.set(64,next)==a[64],\"bounded frequency overwrite\",n);\n    a[64]=next;\n\
+    \    check(1);\n    w.prepare_queries();check(2);\n    w.prepare_quad_queries();check(3);\n\
+    }\nvoid bounded_frequency_cases(){\n    std::vector<int> small(129),close(1025);\n\
+    \    for(int i=0;i<int(small.size());++i)small[i]=i%4;\n    for(int i=0;i<int(close.size());++i)close[i]=(1<<26)+(i%71);\n\
+    \    bounded_frequency<int,2>(small,{-1,0,1,2,3,4});\n    bounded_frequency<int,31>(close,{-1,0,(1<<26)-1,1<<26,(1<<26)+1,(1<<26)+37,(1<<26)+71});\n\
+    \    using U=std::uint64_t;\n    constexpr U top=U(1)<<63, last=std::numeric_limits<U>::max();\n\
+    \    std::vector<U> wide(129);\n    const U values[]{0,1,top-1,top,top+1,last-1,last};\n\
+    \    for(int i=0;i<int(wide.size());++i)wide[i]=values[i%7];\n    bounded_frequency<U,64>(wide,{0,1,2,top-1,top,top+1,last-1,last});\n\
+    \    constexpr int e31=4<<27,f31=5<<27;\n    constexpr U e64=U(2)<<60,f64=U(3)<<60;\n\
+    \    // 0100/0101 and 0010/0011 share 3 top bits, not 4. A lower\n    // boundary\
+    \ inside either nibble exercises the relative-count route.\n    const int odd_split[]{e31,e31+1,f31-1,f31,f31+1};\n\
+    \    const U even_split[]{e64,e64+1,f64-1,f64,f64+1};\n    std::vector<int> odd(129);\n\
+    \    for(int i=0;i<int(odd.size());++i)odd[i]=odd_split[i%5];\n    for(int i=0;i<int(wide.size());++i)wide[i]=even_split[i%5];\n\
+    \    bounded_frequency<int,31>(odd,{-1,e31,e31+1,f31-1,f31,f31+1,f31+2});\n  \
+    \  bounded_frequency<U,64>(wide,{0,e64,e64+1,f64-1,f64,f64+1,f64+2});\n}\n\nvoid\
+    \ quad_odd_compatibility(){\n    constexpr int n=65;\n    const std::vector<std::uint64_t>\
+    \ blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};\n    eez::QuadIndex<std::uint32_t,1>\
+    \ index;\n    int ones=1;\n    for(int i=0;i<64;++i)ones+=int((blocks[0]>>i)&1);\n\
     \    index.append_binary(blocks,{},n,0,n-ones);\n    for(int i=0;i<n;++i)eq(index.access(i)==((blocks[unsigned(i)/64]>>(i%64))&1),\"\
     odd quad helper\",n,i);\n    eq(index.equal(1,0,n)==ones&&index.less(1,0,n)==n-ones,\"\
     odd quad helper totals\",n);\n}\n\n}\nint main(){\n    quad_odd_compatibility();\n\
-    \    bit_boundaries();\n    // Exercise native pairing at and just above its build\
-    \ threshold, even\n    // when this is the last pair and no stable scatter is\
-    \ required.\n    wm<std::uint32_t,2>(1024,0,75);\n    wm<std::uint64_t,2>(1025,0,75);\n\
-    \    wm<std::uint32_t,3>(1026,0,75);\n    wm<std::uint64_t,3>(1027,0,75);\n  \
-    \  const int n[]={0,1,2,7,63,64,65,127,128,129,255,256,257,1023,1024,1025,2048,3263,3264,3265,4095,4096,4097,53248};\n\
+    \    bounded_frequency_cases();\n    bit_boundaries();\n    // Exercise native\
+    \ pairing at and just above its build threshold, even\n    // when this is the\
+    \ last pair and no stable scatter is required.\n    wm<std::uint32_t,2>(1024,0,75);\n\
+    \    wm<std::uint64_t,2>(1025,0,75);\n    wm<std::uint32_t,3>(1026,0,75);\n  \
+    \  wm<std::uint64_t,3>(1027,0,75);\n    const int n[]={0,1,2,7,63,64,65,127,128,129,255,256,257,1023,1024,1025,2048,3263,3264,3265,4095,4096,4097,53248};\n\
     \    for(int k:n)for(int d=0;d<3;++d)bits(k,d,k>20000?141:650);\n    for(std::size_t\
     \ i=0;i<sizeof(n)/sizeof(*n);++i){\n        const int k=n[i],pro=int(i%5);\n \
     \       wm<std::uint32_t,1>(k,pro,190);\n        wm<std::uint32_t,9>(k,pro,300);\n\
@@ -252,17 +275,40 @@ data:
     \            const auto got=b.move_rank(from,to,next);\n            eq(got.previous==old&&got.old_rank==pr&&got.new_rank==rr,\"\
     exact boundary move\",count,j);\n        }else{\n            const int at0=std::min(b.size()-1,block*fan-1);\n\
     \            b.erase(at0);v.erase(v.begin()+at0);\n            b.insert(at0,true);v.insert(v.begin()+at0,1);\n\
-    \        }\n    }\n}\n\n\nvoid quad_odd_compatibility(){\n    constexpr int n=65;\n\
-    \    const std::vector<std::uint64_t> blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};\n\
-    \    eez::QuadIndex<std::uint32_t,1> index;\n    int ones=1;\n    for(int i=0;i<64;++i)ones+=int((blocks[0]>>i)&1);\n\
+    \        }\n    }\n}\n\n\ntemplate<class T,int W> void bounded_frequency(std::vector<T>\
+    \ a,const std::vector<T>& bounds){\n    const int n=int(a.size());\n    const\
+    \ std::pair<int,int> windows[]{{0,0},{0,n},{0,64},{63,64},{63,65},{64,128},{127,128},{128,n}};\n\
+    \    eez::DynamicWaveletMatrix<T,W> w(a);\n    const auto check=[&](int stage){\n\
+    \        for(auto [l,r]:windows)for(T lo:bounds)for(T hi:bounds){\n          \
+    \  int expected=0;\n            if(lo<hi)for(int i=l;i<r;++i)expected+=lo<=a[i]&&a[i]<hi;\n\
+    \            eq(w.range_freq(l,r,lo,hi)==expected,\"prepared bounded frequency\"\
+    ,n,stage);\n        }\n    };\n    check(0);\n    const T next=a[64]==a[0]?a[1]:a[0];\n\
+    \    eq(w.set(64,next)==a[64],\"bounded frequency overwrite\",n);\n    a[64]=next;\n\
+    \    check(1);\n    w.prepare_queries();check(2);\n    w.prepare_quad_queries();check(3);\n\
+    }\nvoid bounded_frequency_cases(){\n    std::vector<int> small(129),close(1025);\n\
+    \    for(int i=0;i<int(small.size());++i)small[i]=i%4;\n    for(int i=0;i<int(close.size());++i)close[i]=(1<<26)+(i%71);\n\
+    \    bounded_frequency<int,2>(small,{-1,0,1,2,3,4});\n    bounded_frequency<int,31>(close,{-1,0,(1<<26)-1,1<<26,(1<<26)+1,(1<<26)+37,(1<<26)+71});\n\
+    \    using U=std::uint64_t;\n    constexpr U top=U(1)<<63, last=std::numeric_limits<U>::max();\n\
+    \    std::vector<U> wide(129);\n    const U values[]{0,1,top-1,top,top+1,last-1,last};\n\
+    \    for(int i=0;i<int(wide.size());++i)wide[i]=values[i%7];\n    bounded_frequency<U,64>(wide,{0,1,2,top-1,top,top+1,last-1,last});\n\
+    \    constexpr int e31=4<<27,f31=5<<27;\n    constexpr U e64=U(2)<<60,f64=U(3)<<60;\n\
+    \    // 0100/0101 and 0010/0011 share 3 top bits, not 4. A lower\n    // boundary\
+    \ inside either nibble exercises the relative-count route.\n    const int odd_split[]{e31,e31+1,f31-1,f31,f31+1};\n\
+    \    const U even_split[]{e64,e64+1,f64-1,f64,f64+1};\n    std::vector<int> odd(129);\n\
+    \    for(int i=0;i<int(odd.size());++i)odd[i]=odd_split[i%5];\n    for(int i=0;i<int(wide.size());++i)wide[i]=even_split[i%5];\n\
+    \    bounded_frequency<int,31>(odd,{-1,e31,e31+1,f31-1,f31,f31+1,f31+2});\n  \
+    \  bounded_frequency<U,64>(wide,{0,e64,e64+1,f64-1,f64,f64+1,f64+2});\n}\n\nvoid\
+    \ quad_odd_compatibility(){\n    constexpr int n=65;\n    const std::vector<std::uint64_t>\
+    \ blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};\n    eez::QuadIndex<std::uint32_t,1>\
+    \ index;\n    int ones=1;\n    for(int i=0;i<64;++i)ones+=int((blocks[0]>>i)&1);\n\
     \    index.append_binary(blocks,{},n,0,n-ones);\n    for(int i=0;i<n;++i)eq(index.access(i)==((blocks[unsigned(i)/64]>>(i%64))&1),\"\
     odd quad helper\",n,i);\n    eq(index.equal(1,0,n)==ones&&index.less(1,0,n)==n-ones,\"\
     odd quad helper totals\",n);\n}\n\n}\nint main(){\n    quad_odd_compatibility();\n\
-    \    bit_boundaries();\n    // Exercise native pairing at and just above its build\
-    \ threshold, even\n    // when this is the last pair and no stable scatter is\
-    \ required.\n    wm<std::uint32_t,2>(1024,0,75);\n    wm<std::uint64_t,2>(1025,0,75);\n\
-    \    wm<std::uint32_t,3>(1026,0,75);\n    wm<std::uint64_t,3>(1027,0,75);\n  \
-    \  const int n[]={0,1,2,7,63,64,65,127,128,129,255,256,257,1023,1024,1025,2048,3263,3264,3265,4095,4096,4097,53248};\n\
+    \    bounded_frequency_cases();\n    bit_boundaries();\n    // Exercise native\
+    \ pairing at and just above its build threshold, even\n    // when this is the\
+    \ last pair and no stable scatter is required.\n    wm<std::uint32_t,2>(1024,0,75);\n\
+    \    wm<std::uint64_t,2>(1025,0,75);\n    wm<std::uint32_t,3>(1026,0,75);\n  \
+    \  wm<std::uint64_t,3>(1027,0,75);\n    const int n[]={0,1,2,7,63,64,65,127,128,129,255,256,257,1023,1024,1025,2048,3263,3264,3265,4095,4096,4097,53248};\n\
     \    for(int k:n)for(int d=0;d<3;++d)bits(k,d,k>20000?141:650);\n    for(std::size_t\
     \ i=0;i<sizeof(n)/sizeof(*n);++i){\n        const int k=n[i],pro=int(i%5);\n \
     \       wm<std::uint32_t,1>(k,pro,190);\n        wm<std::uint32_t,9>(k,pro,300);\n\
@@ -274,7 +320,7 @@ data:
   isVerificationFile: false
   path: tests/fast_dynamic_wavelet_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-22 21:09:21+09:00'
+  timestamp: '2026-12-22 21:43:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/fast_dynamic_wavelet_matrix.cpp

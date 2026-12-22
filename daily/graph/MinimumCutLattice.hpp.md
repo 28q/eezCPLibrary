@@ -169,8 +169,8 @@ data:
   isVerificationFile: false
   path: daily/graph/MinimumCutLattice.hpp
   requiredBy:
-  - verify/custom/minimum_cut_lattice.cpp
   - tests/minimum_cut_lattice.cpp
+  - verify/custom/minimum_cut_lattice.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

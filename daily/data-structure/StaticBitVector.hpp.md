@@ -110,18 +110,18 @@ data:
   isVerificationFile: false
   path: daily/data-structure/StaticBitVector.hpp
   requiredBy:
+  - tests/daily_static_range_distinct_value_index.cpp
+  - tests/daily_text_indices.cpp
+  - tests/daily_rollback_queues_and_rank.cpp
+  - tests/daily_subarray_xor_ending_index.cpp
+  - tests/fast_edge_range_connectivity.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
   - fast/graph/EdgeRangeConnectivity.hpp
   - benchmarks/edge_range_connectivity.cpp
-  - daily/algorithm/SubarrayXorEndingIndex.hpp
-  - daily/data-structure/StaticRangeDistinctValueIndex.hpp
   - daily/data-structure/EliasFano.hpp
+  - daily/data-structure/StaticRangeDistinctValueIndex.hpp
   - daily/string/FMIndex.hpp
-  - tests/daily_subarray_xor_ending_index.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
-  - tests/fast_edge_range_connectivity.cpp
-  - tests/daily_static_range_distinct_value_index.cpp
-  - tests/daily_rollback_queues_and_rank.cpp
-  - tests/daily_text_indices.cpp
+  - daily/algorithm/SubarrayXorEndingIndex.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

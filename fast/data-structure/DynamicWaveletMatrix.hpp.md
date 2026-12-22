@@ -3,8 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_export.cpp
+    title: benchmarks/dynamic_wavelet_export.cpp
+  - icon: ':warning:'
     path: benchmarks/dynamic_wavelet_matrix.cpp
     title: benchmarks/dynamic_wavelet_matrix.cpp
+  - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_range_freq.cpp
+    title: benchmarks/dynamic_wavelet_range_freq.cpp
   - icon: ':warning:'
     path: benchmarks/dynamic_wavelet_select.cpp
     title: benchmarks/dynamic_wavelet_select.cpp
@@ -24,6 +30,9 @@ data:
   - icon: ':warning:'
     path: tests/experimental_hot_pivot_wavelet_matrix.cpp
     title: tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_wavelet_export.cpp
+    title: tests/fast_dynamic_wavelet_export.cpp
   - icon: ':warning:'
     path: tests/fast_dynamic_wavelet_matrix.cpp
     title: tests/fast_dynamic_wavelet_matrix.cpp
@@ -80,32 +89,32 @@ data:
     \        ++used_; // The caller initializes the live fields, not padding/capacity.\n\
     \    }\n};\n}\n\n// B+ tree with independently tuned leaf blocks and SIMD-searchable\
     \ inner nodes.\n// A negative handle encodes a leaf index (~index); other handles\
-    \ are inner nodes.\nclass DynamicBitVector {\n    using u64 = std::uint64_t;\n\
-    \    static constexpr int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP\
-    \ = EEZ_BV_GROUP;\n    static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS\
-    \ = (WORDS+GROUP-1)/GROUP;\n    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100\
-    \ > 0 ? WORDS*EEZ_BV_FILL/100 : 1;\n    static constexpr int BUILD_BITS = BUILD_WORDS*64;\n\
-    \    static_assert(WORDS >= 2 && WORDS <= 128);\n    static_assert(FANOUT >= 8\
-    \ && FANOUT <= 64 && (FANOUT&(FANOUT-1)) == 0);\n    static_assert(GROUP == 1\
-    \ || GROUP == 2 || GROUP == 4 || GROUP == 8);\n    static_assert(EEZ_BV_FILL >=\
-    \ 50 && EEZ_BV_FILL <= 100);\n    struct alignas(64) Leaf {\n        u64 words[WORDS];\n\
-    \        std::uint16_t ones[GROUPS];\n        int count;\n#if EEZ_BV_BUFFER >\
-    \ 0\n        std::uint32_t edits[EEZ_BV_BUFFER];\n        int edit_count;\n  \
-    \      static_assert(EEZ_BV_BUFFER <= 16);\n#endif\n    };\n    struct alignas(64)\
-    \ Node {\n        int sizes[FANOUT], ones[FANOUT], child[FANOUT];\n        int\
-    \ count;\n    };\n#ifdef EEZ_BV_STD_VECTOR\n    std::vector<Leaf> leaves;\n  \
-    \  std::vector<Node> pool;\n#else\n    detail::NodeArena<Leaf> leaves;\n    detail::NodeArena<Node>\
-    \ pool;\n#endif\n    int root = -1, free_leaf = -1, free_node = -1;\n    int length\
-    \ = 0, total_ones = 0;\n#if EEZ_BV_STATIC_INDEX\n    struct StaticWord { u64 bits;\
-    \ int prefix; };\n    std::unique_ptr<StaticWord[]> read_index;\n    std::pair<bool,int>\
-    \ indexed_access_rank(int k) const noexcept {\n        const auto& w = read_index[k\
-    \ >> 6];\n        return {bool((w.bits >> (k & 63)) & 1),w.prefix+pc(w.bits &\
-    \ mask(k & 63))};\n    }\n    int indexed_rank(int k) const noexcept {\n     \
-    \   if (k == length) return total_ones;\n        const auto& w = read_index[k\
-    \ >> 6]; return w.prefix+pc(w.bits & mask(k & 63));\n    }\n    void collect_words(int\
-    \ p,StaticWord* output,int& offset) {\n        if (p >= 0) { const auto& a = pool[p];\
-    \ for (int i = 0; i < a.count; ++i) collect_words(a.child[i],output,offset); return;\
-    \ }\n        auto& a = leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
+    \ are inner nodes.\nclass DynamicBitVector {\n    template<class,int> friend class\
+    \ DynamicWaveletMatrix;\n    using u64 = std::uint64_t;\n    static constexpr\
+    \ int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;\n  \
+    \  static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;\n\
+    \    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100 > 0 ? WORDS*EEZ_BV_FILL/100\
+    \ : 1;\n    static constexpr int BUILD_BITS = BUILD_WORDS*64;\n    static_assert(WORDS\
+    \ >= 2 && WORDS <= 128);\n    static_assert(FANOUT >= 8 && FANOUT <= 64 && (FANOUT&(FANOUT-1))\
+    \ == 0);\n    static_assert(GROUP == 1 || GROUP == 2 || GROUP == 4 || GROUP ==\
+    \ 8);\n    static_assert(EEZ_BV_FILL >= 50 && EEZ_BV_FILL <= 100);\n    struct\
+    \ alignas(64) Leaf {\n        u64 words[WORDS];\n        std::uint16_t ones[GROUPS];\n\
+    \        int count;\n#if EEZ_BV_BUFFER > 0\n        std::uint32_t edits[EEZ_BV_BUFFER];\n\
+    \        int edit_count;\n        static_assert(EEZ_BV_BUFFER <= 16);\n#endif\n\
+    \    };\n    struct alignas(64) Node {\n        int sizes[FANOUT], ones[FANOUT],\
+    \ child[FANOUT];\n        int count;\n    };\n#ifdef EEZ_BV_STD_VECTOR\n    std::vector<Leaf>\
+    \ leaves;\n    std::vector<Node> pool;\n#else\n    detail::NodeArena<Leaf> leaves;\n\
+    \    detail::NodeArena<Node> pool;\n#endif\n    int root = -1, free_leaf = -1,\
+    \ free_node = -1;\n    int length = 0, total_ones = 0;\n#if EEZ_BV_STATIC_INDEX\n\
+    \    struct StaticWord { u64 bits; int prefix; };\n    std::unique_ptr<StaticWord[]>\
+    \ read_index;\n    std::pair<bool,int> indexed_access_rank(int k) const noexcept\
+    \ {\n        const auto& w = read_index[k >> 6];\n        return {bool((w.bits\
+    \ >> (k & 63)) & 1),w.prefix+pc(w.bits & mask(k & 63))};\n    }\n    int indexed_rank(int\
+    \ k) const noexcept {\n        if (k == length) return total_ones;\n        const\
+    \ auto& w = read_index[k >> 6]; return w.prefix+pc(w.bits & mask(k & 63));\n \
+    \   }\n    void collect_words(int p,StaticWord* output,int& offset) {\n      \
+    \  if (p >= 0) { const auto& a = pool[p]; for (int i = 0; i < a.count; ++i) collect_words(a.child[i],output,offset);\
+    \ return; }\n        auto& a = leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
     #endif\n        for (int j = 0; j*64 < a.count; ++j) {\n            int count\
     \ = std::min(64,a.count-j*64), shift = offset & 63;\n            u64 w = a.words[j]\
     \ & mask(count); int dst = offset >> 6;\n            output[dst].bits |= w <<\
@@ -117,18 +126,32 @@ data:
     \ i < count; ++i) {\n            u64 w = words[i]; if (i+1 == count && (length\
     \ & 63)) w &= mask(length & 63);\n            next[i].bits = w; next[i].prefix\
     \ = rank; rank += pc(w);\n        }\n        read_index = std::move(next);\n \
-    \   }\n#endif\n    void collect_packed(int p,u64* out,int& offset){\n        if(p>=0){const\
-    \ auto& a=pool[p];for(int i=0;i<a.count;++i)collect_packed(a.child[i],out,offset);return;}\n\
-    \        auto& a=leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
-    #endif\n        for(int j=0;j*64<a.count;++j){\n            int count=std::min(64,a.count-j*64),shift=offset&63;u64\
+    \   }\n#endif\n    static void append_packed_leaf(const Leaf& a,u64* out,int&\
+    \ offset){\n        for(int j=0;j*64<a.count;++j){\n            int count=std::min(64,a.count-j*64),shift=offset&63;u64\
     \ word=a.words[j]&mask(count);\n            out[offset>>6]|=word<<shift;\n   \
     \         if(shift&&count>64-shift)out[(offset>>6)+1]|=word>>(64-shift);\n   \
-    \         offset+=count;\n        }\n    }\n    static u64 mask(int k) { return\
-    \ k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n    static int pc(u64 x) {\n#if (defined(__GNUC__)\
-    \ || defined(__clang__)) && \\\n    !(defined(__GNUC__) && !defined(__clang__)\
-    \ && defined(__x86_64__) && !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n\
-    #else\n        // Generic GCC x86 otherwise calls __popcountdi2 for each leaf\
-    \ word.\n        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \         offset+=count;\n        }\n    }\n    template<class Self>static void\
+    \ collect_packed(Self& self,int p,u64* out,int& offset){\n        if(p>=0){\n\
+    \            const auto& a=self.pool[p];\n            for(int i=0;i<a.count;++i)collect_packed(self,a.child[i],out,offset);\n\
+    \            return;\n        }\n        auto& a=self.leaves[~p];\n#if EEZ_BV_BUFFER\
+    \ > 0\n        if(a.edit_count){\n            if constexpr(std::is_const_v<Self>){\n\
+    \                auto copy=a;flush_leaf(copy);append_packed_leaf(copy,out,offset);return;\n\
+    \            }else flush_leaf(a);\n        }\n#endif\n        append_packed_leaf(a,out,offset);\n\
+    \    }\n    template<class Self>static std::vector<u64> packed_copy(Self& self){\n\
+    \        const int n=self.length;\n        std::vector<u64> out((std::size_t(n)+63)/64,self.total_ones==n?~u64(0):0);\n\
+    \        if(self.total_ones&&self.total_ones!=n){\n#if EEZ_BV_STATIC_INDEX\n \
+    \           if constexpr(std::is_const_v<Self>){\n                if(self.read_index){\n\
+    \                    for(std::size_t i=0;i<out.size();++i)out[i]=self.read_index[i].bits;\n\
+    \                    return out;\n                }\n            }\n#endif\n \
+    \           int offset=0;collect_packed(self,self.root,out.data(),offset);assert(offset==n);\n\
+    \        }\n        if((n&63)&&!out.empty())out.back()&=mask(n&63);\n        return\
+    \ out;\n    }\n    std::vector<u64> packed_snapshot()const{return packed_copy(*this);}\n\
+    \    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n\
+    \    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__)) &&\
+    \ \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) &&\
+    \ !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n    \
+    \    // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n  \
+    \      x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
     \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
     \        return int((x * 0x0101010101010101ull) >> 56);\n#endif\n    }\n    void\
     \ prefetch(int p) const noexcept {\n#if EEZ_BV_PREFETCH && (defined(__GNUC__)\
@@ -479,24 +502,21 @@ data:
     \        read_index.reset();\n#endif\n        leaves.clear(); pool.clear(); root\
     \ = -1; free_leaf = free_node = -1; length = total_ones = 0; }\n    void reserve(int\
     \ n) { assert(n >= 0); leaves.reserve(std::size_t(n)/(HALF*64)+2); pool.reserve(std::size_t(n)/(HALF*64)/(FANOUT/2)+16);\
-    \ }\n    std::vector<u64> export_packed(){\n        std::vector<u64> out((std::size_t(length)+63)/64,total_ones==length?~u64(0):0);\n\
-    \        if(total_ones && total_ones!=length){int offset=0;collect_packed(root,out.data(),offset);assert(offset==length);}\n\
-    \        if((length&63)&&!out.empty())out.back()&=mask(length&63);\n        return\
-    \ out;\n    }\n    void discard_query_index(){\n#if EEZ_BV_STATIC_INDEX\n    \
-    \    read_index.reset();\n#endif\n    }\n    // Packed input is little-endian\
-    \ within each word; padding bits are ignored.\n    void build_packed(const std::vector<u64>&\
-    \ words,int n){build_packed(words,n,true);}\n    void build_packed(const std::vector<u64>&\
-    \ words,int n,bool use_index) {\n        assert(n >= 0 && words.size() >= (std::size_t(n)+63)/64);\n\
-    \        clear(); reserve(n); if (!n) return;\n        std::vector<int> layer;\
-    \ layer.reserve((std::size_t(n)+BUILD_BITS-1)/BUILD_BITS);\n        for (int pos\
-    \ = 0; pos < n;) {\n            int p = alloc_leaf(), len = std::min(BUILD_BITS,n-pos);\
-    \ auto& leaf = leaves[~p];\n            leaf.count = len; int count = (len+63)/64;\n\
-    \            for (int j = 0; j < count; ++j) leaf.words[j] = words[std::size_t(pos)/64+j];\n\
-    \            if (len & 63) leaf.words[count-1] &= mask(len & 63);\n          \
-    \  leaf_counts(leaf); layer.push_back(p); pos += len;\n        }\n        while\
-    \ (layer.size() > 1) {\n            std::vector<int> next; next.reserve((layer.size()+FANOUT-1)/FANOUT);\n\
-    \            for (std::size_t i = 0; i < layer.size();) {\n                int\
-    \ p = alloc_node(), count = int(std::min<std::size_t>(FANOUT,layer.size()-i));\
+    \ }\n    std::vector<u64> export_packed(){return packed_copy(*this);}\n    void\
+    \ discard_query_index(){\n#if EEZ_BV_STATIC_INDEX\n        read_index.reset();\n\
+    #endif\n    }\n    // Packed input is little-endian within each word; padding\
+    \ bits are ignored.\n    void build_packed(const std::vector<u64>& words,int n){build_packed(words,n,true);}\n\
+    \    void build_packed(const std::vector<u64>& words,int n,bool use_index) {\n\
+    \        assert(n >= 0 && words.size() >= (std::size_t(n)+63)/64);\n        clear();\
+    \ reserve(n); if (!n) return;\n        std::vector<int> layer; layer.reserve((std::size_t(n)+BUILD_BITS-1)/BUILD_BITS);\n\
+    \        for (int pos = 0; pos < n;) {\n            int p = alloc_leaf(), len\
+    \ = std::min(BUILD_BITS,n-pos); auto& leaf = leaves[~p];\n            leaf.count\
+    \ = len; int count = (len+63)/64;\n            for (int j = 0; j < count; ++j)\
+    \ leaf.words[j] = words[std::size_t(pos)/64+j];\n            if (len & 63) leaf.words[count-1]\
+    \ &= mask(len & 63);\n            leaf_counts(leaf); layer.push_back(p); pos +=\
+    \ len;\n        }\n        while (layer.size() > 1) {\n            std::vector<int>\
+    \ next; next.reserve((layer.size()+FANOUT-1)/FANOUT);\n            for (std::size_t\
+    \ i = 0; i < layer.size();) {\n                int p = alloc_node(), count = int(std::min<std::size_t>(FANOUT,layer.size()-i));\
     \ pool[p].count = count;\n                for (int j = 0; j < count; ++j) pool[p].child[j]\
     \ = layer[i+j];\n                inner_counts(p); next.push_back(p); i += count;\n\
     \            }\n            layer.swap(next);\n        }\n        root = layer[0];\
@@ -704,28 +724,39 @@ data:
     \        std::uint64_t out=0;\n        for(int i=0;i<64;i+=8){\n            const\
     \ auto& r=row[std::uint8_t(mask)];\n            out|=std::uint64_t(bytes[r.offset+(std::uint8_t(value)&r.keep)])<<i;\n\
     \            value>>=r.count;mask>>=8;\n        }\n        return out;\n    }\n\
-    };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\ntemplate<class\
-    \ T,int LOG> class QuadIndex {\n    using U=std::uint64_t;\n    static constexpr\
-    \ int LEVELS=(LOG+1)/2;\n    struct Block { U low,high; int prefix[4]; };\n  \
-    \  std::array<std::vector<Block>,LEVELS> data;\n    std::array<std::array<int,4>,LEVELS>\
-    \ start,total;\n    int n=0;\n    std::array<int,LEVELS> uniform;\n    static\
-    \ U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n    static int pc(U x){\n#if\
-    \ defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)\n\
-    \        // Stay inline on generic GCC x86-64, as in the mutable bitvector.\n\
-    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
-    \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
-    \        return int((x * 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__)\
-    \ || defined(__clang__)\n        return __builtin_popcountll(x);\n#else\n    \
-    \    int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static U matches(const\
-    \ Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n    int rank(int\
-    \ level,int c,int k)const{\n        if(uniform[level]>=0)return uniform[level]==c?k:0;\n\
-    \        if(k==n)return total[level][c];\n        const auto& b=data[level][k>>6];return\
-    \ b.prefix[c]+pc(matches(b,c)&mask(k&63));\n    }\n    static void accumulate(std::array<int,4>&\
-    \ count,U low,U high,int valid){\n        int lo=pc(low),hi=pc(high),both=pc(low&high);\n\
-    \        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n        count[2]+=hi-both;count[3]+=both;\n\
-    \    }\n    void finish(int level,bool single,const std::array<int,4>& count){\n\
-    \        total[level]=count;uniform[level]=-1;\n        for(int c=0;c<4;++c)if(count[c]==n){\n\
-    \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
+    };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\nnamespace\
+    \ detail {\n// Undo a stable partition in original-position order. Each bucket\
+    \ is a\n// consecutive segment of the next layer; consume that segment front-to-back.\n\
+    template<class T>class WaveletInverse {\n    using U=std::uint64_t;\n    int n;\n\
+    \    U constant=0;\n    std::vector<T> current,previous;\npublic:\n    explicit\
+    \ WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int shift){constant|=U(digit)<<shift;}\n\
+    \    template<std::size_t R,class Visit>\n    void scatter(std::array<int,R> start,int\
+    \ shift,const Visit& visit){\n        previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
+    \ d){previous[at++]=T(U(d)<<shift);});\n        else visit([&](unsigned d){previous[at++]=T(U(current[start[d]++])|(U(d)<<shift));});\n\
+    \        assert(at==n);current.swap(previous);\n    }\n    std::vector<T> finish(){\n\
+    \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
+    \        if(constant)for(T& x:current)x=T(U(x)|constant);\n        return std::move(current);\n\
+    \    }\n};\n} // namespace detail\n\ntemplate<class T,int LOG> class QuadIndex\
+    \ {\n    using U=std::uint64_t;\n    static constexpr int LEVELS=(LOG+1)/2;\n\
+    \    struct Block { U low,high; int prefix[4]; };\n    std::array<std::vector<Block>,LEVELS>\
+    \ data;\n    std::array<std::array<int,4>,LEVELS> start,total;\n    int n=0;\n\
+    \    std::array<int,LEVELS> uniform;\n    static U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n\
+    \    static int pc(U x){\n#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
+    \ && !defined(__POPCNT__)\n        // Stay inline on generic GCC x86-64, as in\
+    \ the mutable bitvector.\n        x -= (x >> 1) & 0x5555555555555555ull;\n   \
+    \     x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);\n\
+    \        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n        return int((x *\
+    \ 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__) || defined(__clang__)\n\
+    \        return __builtin_popcountll(x);\n#else\n        int n=0;while(x){x&=x-1;++n;}return\
+    \ n;\n#endif\n    }\n    static U matches(const Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n\
+    \    int rank(int level,int c,int k)const{\n        if(uniform[level]>=0)return\
+    \ uniform[level]==c?k:0;\n        if(k==n)return total[level][c];\n        const\
+    \ auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));\n\
+    \    }\n    static void accumulate(std::array<int,4>& count,U low,U high,int valid){\n\
+    \        int lo=pc(low),hi=pc(high),both=pc(low&high);\n        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n\
+    \        count[2]+=hi-both;count[3]+=both;\n    }\n    void finish(int level,bool\
+    \ single,const std::array<int,4>& count){\n        total[level]=count;uniform[level]=-1;\n\
+    \        for(int c=0;c<4;++c)if(count[c]==n){\n            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
     \        }\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n    void append_uniform(int\
@@ -861,12 +892,35 @@ data:
     \            int before_b=common+(br.second-bl.second);\n            int b_start=start[level][b];\n\
     \            return {less_from(lo,a_start+al.first,a_start+ar.first,level+1,before_a),\n\
     \                    less_from(hi,b_start+bl.first,b_start+br.first,level+1,before_b)};\n\
-    \        }\n        return {common,common};\n    }\n    std::pair<int,int> less_equal(T\
-    \ value,int l,int r)const{\n        int answer=0;\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
+    \        }\n        return {common,common};\n    }\n    // Shared-prefix contributions\
+    \ cancel in a two-bound frequency. At\n    // divergence take the upper piece\
+    \ of digit a, all intervening digits,\n    // and the lower piece of digit b (numeric,\
+    \ not packed, digit order).\n    int between(T lower,T upper,int l,int r)const{\n\
+    \        U lo=U(lower),hi=U(upper);\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
+    \            int shift=2*(LEVELS-level-1);\n            int a=int((lo>>shift)&3),b=int((hi>>shift)&3);\n\
+    \            if(int d=uniform[level];d>=0){\n                if(d<a||d>b)return\
+    \ 0;\n                if(a==b)continue;\n                if(d==a)return (r-l)-less_from(lo,l,r,level+1,0);\n\
+    \                if(d==b)return less_from(hi,l,r,level+1,0);\n               \
+    \ return r-l;\n            }\n            int al=rank(level,a,l),ar=rank(level,a,r),sa=start[level][a];\n\
+    \            if(a==b){l=sa+al;r=sa+ar;continue;}\n            int bl=rank(level,b,l),br=rank(level,b,r),sb=start[level][b];\n\
+    \            int inside=ar-al;\n            if(b-a==2)inside+=rank(level,a+1,r)-rank(level,a+1,l);\n\
+    \            if(b-a==3)inside=(r-l)-(br-bl);\n            return inside-less_from(lo,sa+al,sa+ar,level+1,0)\n\
+    \                         +less_from(hi,sb+bl,sb+br,level+1,0);\n        }\n \
+    \       return 0;\n    }\n    std::pair<int,int> less_equal(T value,int l,int\
+    \ r)const{\n        int answer=0;\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
     \            int c=int((U(value)>>(2*(LEVELS-level-1)))&3);\n            auto\
     \ a=rank_less(level,c,l),b=rank_less(level,c,r);answer+=b.second-a.second;\n \
     \           l=start[level][c]+a.first;r=start[level][c]+b.first;\n        }\n\
-    \        return {answer,r-l};\n    }\n    struct Result {T value;int less,equal;};\n\
+    \        return {answer,r-l};\n    }\n    std::vector<T> to_vector()const{\n \
+    \       if(!n)return {};\n        detail::WaveletInverse<T> result(n);\n     \
+    \   for(int level=LEVELS-1;level>=0;--level){\n            const int shift=2*(LEVELS-1-level);\n\
+    \            if(uniform[level]>=0){result.fixed(unsigned(uniform[level]),shift);continue;}\n\
+    \            result.scatter(start[level],shift,[&](const auto& put){\n       \
+    \         for(int pos=0;pos<n;){\n                    const auto& block=data[level][pos>>6];\n\
+    \                    U lo=block.low,hi=block.high;\n                    const\
+    \ int width=std::min(64,n-pos);\n                    for(int j=0;j<width;++j){put(unsigned((lo&1)|((hi&1)<<1)));lo>>=1;hi>>=1;}\n\
+    \                    pos+=width;\n                }\n            });\n       \
+    \ }\n        return result.finish();\n    }\n    struct Result {T value;int less,equal;};\n\
     \    Result kth(int l,int r,int k)const{\n        U value=0;int less=0;\n    \
     \    for(int level=0;level<LEVELS;++level){\n            if(uniform[level]>=0){value=(value<<2)|U(uniform[level]);continue;}\n\
     \            int hl=less_rank(level,2,l),hr=less_rank(level,2,r),zeros=hr-hl,c;\n\
@@ -1102,7 +1156,18 @@ data:
     \            }\n            for(int j=0;j<8;++j)output[i+j]=T(values[j]);\n  \
     \      }\n        for(;i<count;++i)output[i]=access(indices[i]);\n    }\n    std::vector<T>\
     \ access_many(const std::vector<int>& indices)const{\n        std::vector<T> result(indices.size());access_many(indices.data(),indices.size(),result.data());return\
-    \ result;\n    }\n\n    void insert(int k,T x){\n        invalidate_quad();\n\
+    \ result;\n    }\n    // Return the current sequence in position order without\
+    \ a rank tree\n    // traversal per element, leaving any prepared indexes available.\n\
+    \    std::vector<T> to_vector()const{\n        if(!n)return {};\n        if(quad_valid)return\
+    \ quad->to_vector();\n        detail::WaveletInverse<T> result(n);\n        for(int\
+    \ level=LOG-1;level>=0;--level){\n            const int shift=LOG-1-level,zeros=mid[level];\n\
+    \            if(zeros==0||zeros==n){result.fixed(unsigned(zeros==0),shift);continue;}\n\
+    \            const auto packed=bv[level].packed_snapshot();\n            result.scatter(std::array<int,2>{0,zeros},shift,[&](const\
+    \ auto& put){\n                for(int pos=0;pos<n;){\n                    u64\
+    \ word=packed[pos>>6];const int width=std::min(64,n-pos);\n                  \
+    \  for(int j=0;j<width;++j){put(unsigned(word&1));word>>=1;}\n               \
+    \     pos+=width;\n                }\n            });\n        }\n        return\
+    \ result.finish();\n    }\n\n    void insert(int k,T x){\n        invalidate_quad();\n\
     \        assert(0<=k&&k<=n);\n        assert(valid_value(x));\n        u64 v=as_u64(x);\n\
     \        int p=k;\n        for(int level=0;level<LOG;++level){\n            bool\
     \ b=bit(v,level);\n            int o=bv[level].insert_rank(p,b);\n           \
@@ -1177,12 +1242,16 @@ data:
     \            }else{\n                l=zl;\n                r=zr;\n          \
     \  }\n        }\n        return ans;\n    }\n    int range_freq(int l,int r,T\
     \ lower,T upper)const{\n        range_check(l,r);\n        if(!(lower<upper))return\
-    \ 0;\n        auto result=count_less_pair(l,r,lower,upper);return result.second-result.first;\n\
-    \    }\n\n    Counts rank_all(int l,int r,T x)const{\n        range_check(l,r);int\
-    \ total=r-l;\n        if(negative(x))return {0,0,total};\n        if(!valid_value(x))return\
-    \ {total,0,0};\n        if(quad_valid){auto q=quad->less_equal(x,l,r);return {q.first,q.second,total-q.first-q.second};}\n\
-    \        int less=0;u64 v=as_u64(x);\n        for(int level=0;level<LOG&&l<r;++level){\n\
-    \            auto [ol,orr]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){less+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
+    \ 0;\n        if constexpr(LOG>4){\n            // Keep the ordinary pair counters\
+    \ for widely separated bounds.\n            if(quad_valid&&((as_u64(lower)^as_u64(upper))>>(LOG-4))==0\n\
+    \               &&valid_value(lower)&&valid_value(upper))\n                return\
+    \ quad->between(lower,upper,l,r);\n        }\n        auto result=count_less_pair(l,r,lower,upper);return\
+    \ result.second-result.first;\n    }\n\n    Counts rank_all(int l,int r,T x)const{\n\
+    \        range_check(l,r);int total=r-l;\n        if(negative(x))return {0,0,total};\n\
+    \        if(!valid_value(x))return {total,0,0};\n        if(quad_valid){auto q=quad->less_equal(x,l,r);return\
+    \ {q.first,q.second,total-q.first-q.second};}\n        int less=0;u64 v=as_u64(x);\n\
+    \        for(int level=0;level<LOG&&l<r;++level){\n            auto [ol,orr]=bv[level].rank1_pair(l,r);\n\
+    \            if(bit(v,level)){less+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
     \            else{l-=ol;r-=orr;}\n        }\n        return {less,r-l,total-less-(r-l)};\n\
     \    }\n    // Counts values <lower and <upper, sharing their common bit prefix.\n\
     \    std::pair<int,int> count_less_pair(int l,int r,T lower,T upper)const{\n \
@@ -1241,32 +1310,32 @@ data:
     \        ++used_; // The caller initializes the live fields, not padding/capacity.\n\
     \    }\n};\n}\n\n// B+ tree with independently tuned leaf blocks and SIMD-searchable\
     \ inner nodes.\n// A negative handle encodes a leaf index (~index); other handles\
-    \ are inner nodes.\nclass DynamicBitVector {\n    using u64 = std::uint64_t;\n\
-    \    static constexpr int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP\
-    \ = EEZ_BV_GROUP;\n    static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS\
-    \ = (WORDS+GROUP-1)/GROUP;\n    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100\
-    \ > 0 ? WORDS*EEZ_BV_FILL/100 : 1;\n    static constexpr int BUILD_BITS = BUILD_WORDS*64;\n\
-    \    static_assert(WORDS >= 2 && WORDS <= 128);\n    static_assert(FANOUT >= 8\
-    \ && FANOUT <= 64 && (FANOUT&(FANOUT-1)) == 0);\n    static_assert(GROUP == 1\
-    \ || GROUP == 2 || GROUP == 4 || GROUP == 8);\n    static_assert(EEZ_BV_FILL >=\
-    \ 50 && EEZ_BV_FILL <= 100);\n    struct alignas(64) Leaf {\n        u64 words[WORDS];\n\
-    \        std::uint16_t ones[GROUPS];\n        int count;\n#if EEZ_BV_BUFFER >\
-    \ 0\n        std::uint32_t edits[EEZ_BV_BUFFER];\n        int edit_count;\n  \
-    \      static_assert(EEZ_BV_BUFFER <= 16);\n#endif\n    };\n    struct alignas(64)\
-    \ Node {\n        int sizes[FANOUT], ones[FANOUT], child[FANOUT];\n        int\
-    \ count;\n    };\n#ifdef EEZ_BV_STD_VECTOR\n    std::vector<Leaf> leaves;\n  \
-    \  std::vector<Node> pool;\n#else\n    detail::NodeArena<Leaf> leaves;\n    detail::NodeArena<Node>\
-    \ pool;\n#endif\n    int root = -1, free_leaf = -1, free_node = -1;\n    int length\
-    \ = 0, total_ones = 0;\n#if EEZ_BV_STATIC_INDEX\n    struct StaticWord { u64 bits;\
-    \ int prefix; };\n    std::unique_ptr<StaticWord[]> read_index;\n    std::pair<bool,int>\
-    \ indexed_access_rank(int k) const noexcept {\n        const auto& w = read_index[k\
-    \ >> 6];\n        return {bool((w.bits >> (k & 63)) & 1),w.prefix+pc(w.bits &\
-    \ mask(k & 63))};\n    }\n    int indexed_rank(int k) const noexcept {\n     \
-    \   if (k == length) return total_ones;\n        const auto& w = read_index[k\
-    \ >> 6]; return w.prefix+pc(w.bits & mask(k & 63));\n    }\n    void collect_words(int\
-    \ p,StaticWord* output,int& offset) {\n        if (p >= 0) { const auto& a = pool[p];\
-    \ for (int i = 0; i < a.count; ++i) collect_words(a.child[i],output,offset); return;\
-    \ }\n        auto& a = leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
+    \ are inner nodes.\nclass DynamicBitVector {\n    template<class,int> friend class\
+    \ DynamicWaveletMatrix;\n    using u64 = std::uint64_t;\n    static constexpr\
+    \ int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;\n  \
+    \  static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;\n\
+    \    static constexpr int BUILD_WORDS = WORDS*EEZ_BV_FILL/100 > 0 ? WORDS*EEZ_BV_FILL/100\
+    \ : 1;\n    static constexpr int BUILD_BITS = BUILD_WORDS*64;\n    static_assert(WORDS\
+    \ >= 2 && WORDS <= 128);\n    static_assert(FANOUT >= 8 && FANOUT <= 64 && (FANOUT&(FANOUT-1))\
+    \ == 0);\n    static_assert(GROUP == 1 || GROUP == 2 || GROUP == 4 || GROUP ==\
+    \ 8);\n    static_assert(EEZ_BV_FILL >= 50 && EEZ_BV_FILL <= 100);\n    struct\
+    \ alignas(64) Leaf {\n        u64 words[WORDS];\n        std::uint16_t ones[GROUPS];\n\
+    \        int count;\n#if EEZ_BV_BUFFER > 0\n        std::uint32_t edits[EEZ_BV_BUFFER];\n\
+    \        int edit_count;\n        static_assert(EEZ_BV_BUFFER <= 16);\n#endif\n\
+    \    };\n    struct alignas(64) Node {\n        int sizes[FANOUT], ones[FANOUT],\
+    \ child[FANOUT];\n        int count;\n    };\n#ifdef EEZ_BV_STD_VECTOR\n    std::vector<Leaf>\
+    \ leaves;\n    std::vector<Node> pool;\n#else\n    detail::NodeArena<Leaf> leaves;\n\
+    \    detail::NodeArena<Node> pool;\n#endif\n    int root = -1, free_leaf = -1,\
+    \ free_node = -1;\n    int length = 0, total_ones = 0;\n#if EEZ_BV_STATIC_INDEX\n\
+    \    struct StaticWord { u64 bits; int prefix; };\n    std::unique_ptr<StaticWord[]>\
+    \ read_index;\n    std::pair<bool,int> indexed_access_rank(int k) const noexcept\
+    \ {\n        const auto& w = read_index[k >> 6];\n        return {bool((w.bits\
+    \ >> (k & 63)) & 1),w.prefix+pc(w.bits & mask(k & 63))};\n    }\n    int indexed_rank(int\
+    \ k) const noexcept {\n        if (k == length) return total_ones;\n        const\
+    \ auto& w = read_index[k >> 6]; return w.prefix+pc(w.bits & mask(k & 63));\n \
+    \   }\n    void collect_words(int p,StaticWord* output,int& offset) {\n      \
+    \  if (p >= 0) { const auto& a = pool[p]; for (int i = 0; i < a.count; ++i) collect_words(a.child[i],output,offset);\
+    \ return; }\n        auto& a = leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
     #endif\n        for (int j = 0; j*64 < a.count; ++j) {\n            int count\
     \ = std::min(64,a.count-j*64), shift = offset & 63;\n            u64 w = a.words[j]\
     \ & mask(count); int dst = offset >> 6;\n            output[dst].bits |= w <<\
@@ -1278,18 +1347,32 @@ data:
     \ i < count; ++i) {\n            u64 w = words[i]; if (i+1 == count && (length\
     \ & 63)) w &= mask(length & 63);\n            next[i].bits = w; next[i].prefix\
     \ = rank; rank += pc(w);\n        }\n        read_index = std::move(next);\n \
-    \   }\n#endif\n    void collect_packed(int p,u64* out,int& offset){\n        if(p>=0){const\
-    \ auto& a=pool[p];for(int i=0;i<a.count;++i)collect_packed(a.child[i],out,offset);return;}\n\
-    \        auto& a=leaves[~p];\n#if EEZ_BV_BUFFER > 0\n        flush_leaf(a);\n\
-    #endif\n        for(int j=0;j*64<a.count;++j){\n            int count=std::min(64,a.count-j*64),shift=offset&63;u64\
+    \   }\n#endif\n    static void append_packed_leaf(const Leaf& a,u64* out,int&\
+    \ offset){\n        for(int j=0;j*64<a.count;++j){\n            int count=std::min(64,a.count-j*64),shift=offset&63;u64\
     \ word=a.words[j]&mask(count);\n            out[offset>>6]|=word<<shift;\n   \
     \         if(shift&&count>64-shift)out[(offset>>6)+1]|=word>>(64-shift);\n   \
-    \         offset+=count;\n        }\n    }\n    static u64 mask(int k) { return\
-    \ k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n    static int pc(u64 x) {\n#if (defined(__GNUC__)\
-    \ || defined(__clang__)) && \\\n    !(defined(__GNUC__) && !defined(__clang__)\
-    \ && defined(__x86_64__) && !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n\
-    #else\n        // Generic GCC x86 otherwise calls __popcountdi2 for each leaf\
-    \ word.\n        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
+    \         offset+=count;\n        }\n    }\n    template<class Self>static void\
+    \ collect_packed(Self& self,int p,u64* out,int& offset){\n        if(p>=0){\n\
+    \            const auto& a=self.pool[p];\n            for(int i=0;i<a.count;++i)collect_packed(self,a.child[i],out,offset);\n\
+    \            return;\n        }\n        auto& a=self.leaves[~p];\n#if EEZ_BV_BUFFER\
+    \ > 0\n        if(a.edit_count){\n            if constexpr(std::is_const_v<Self>){\n\
+    \                auto copy=a;flush_leaf(copy);append_packed_leaf(copy,out,offset);return;\n\
+    \            }else flush_leaf(a);\n        }\n#endif\n        append_packed_leaf(a,out,offset);\n\
+    \    }\n    template<class Self>static std::vector<u64> packed_copy(Self& self){\n\
+    \        const int n=self.length;\n        std::vector<u64> out((std::size_t(n)+63)/64,self.total_ones==n?~u64(0):0);\n\
+    \        if(self.total_ones&&self.total_ones!=n){\n#if EEZ_BV_STATIC_INDEX\n \
+    \           if constexpr(std::is_const_v<Self>){\n                if(self.read_index){\n\
+    \                    for(std::size_t i=0;i<out.size();++i)out[i]=self.read_index[i].bits;\n\
+    \                    return out;\n                }\n            }\n#endif\n \
+    \           int offset=0;collect_packed(self,self.root,out.data(),offset);assert(offset==n);\n\
+    \        }\n        if((n&63)&&!out.empty())out.back()&=mask(n&63);\n        return\
+    \ out;\n    }\n    std::vector<u64> packed_snapshot()const{return packed_copy(*this);}\n\
+    \    static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }\n\
+    \    static int pc(u64 x) {\n#if (defined(__GNUC__) || defined(__clang__)) &&\
+    \ \\\n    !(defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) &&\
+    \ !defined(__POPCNT__))\n        return __builtin_popcountll(x);\n#else\n    \
+    \    // Generic GCC x86 otherwise calls __popcountdi2 for each leaf word.\n  \
+    \      x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
     \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
     \        return int((x * 0x0101010101010101ull) >> 56);\n#endif\n    }\n    void\
     \ prefetch(int p) const noexcept {\n#if EEZ_BV_PREFETCH && (defined(__GNUC__)\
@@ -1640,24 +1723,21 @@ data:
     \        read_index.reset();\n#endif\n        leaves.clear(); pool.clear(); root\
     \ = -1; free_leaf = free_node = -1; length = total_ones = 0; }\n    void reserve(int\
     \ n) { assert(n >= 0); leaves.reserve(std::size_t(n)/(HALF*64)+2); pool.reserve(std::size_t(n)/(HALF*64)/(FANOUT/2)+16);\
-    \ }\n    std::vector<u64> export_packed(){\n        std::vector<u64> out((std::size_t(length)+63)/64,total_ones==length?~u64(0):0);\n\
-    \        if(total_ones && total_ones!=length){int offset=0;collect_packed(root,out.data(),offset);assert(offset==length);}\n\
-    \        if((length&63)&&!out.empty())out.back()&=mask(length&63);\n        return\
-    \ out;\n    }\n    void discard_query_index(){\n#if EEZ_BV_STATIC_INDEX\n    \
-    \    read_index.reset();\n#endif\n    }\n    // Packed input is little-endian\
-    \ within each word; padding bits are ignored.\n    void build_packed(const std::vector<u64>&\
-    \ words,int n){build_packed(words,n,true);}\n    void build_packed(const std::vector<u64>&\
-    \ words,int n,bool use_index) {\n        assert(n >= 0 && words.size() >= (std::size_t(n)+63)/64);\n\
-    \        clear(); reserve(n); if (!n) return;\n        std::vector<int> layer;\
-    \ layer.reserve((std::size_t(n)+BUILD_BITS-1)/BUILD_BITS);\n        for (int pos\
-    \ = 0; pos < n;) {\n            int p = alloc_leaf(), len = std::min(BUILD_BITS,n-pos);\
-    \ auto& leaf = leaves[~p];\n            leaf.count = len; int count = (len+63)/64;\n\
-    \            for (int j = 0; j < count; ++j) leaf.words[j] = words[std::size_t(pos)/64+j];\n\
-    \            if (len & 63) leaf.words[count-1] &= mask(len & 63);\n          \
-    \  leaf_counts(leaf); layer.push_back(p); pos += len;\n        }\n        while\
-    \ (layer.size() > 1) {\n            std::vector<int> next; next.reserve((layer.size()+FANOUT-1)/FANOUT);\n\
-    \            for (std::size_t i = 0; i < layer.size();) {\n                int\
-    \ p = alloc_node(), count = int(std::min<std::size_t>(FANOUT,layer.size()-i));\
+    \ }\n    std::vector<u64> export_packed(){return packed_copy(*this);}\n    void\
+    \ discard_query_index(){\n#if EEZ_BV_STATIC_INDEX\n        read_index.reset();\n\
+    #endif\n    }\n    // Packed input is little-endian within each word; padding\
+    \ bits are ignored.\n    void build_packed(const std::vector<u64>& words,int n){build_packed(words,n,true);}\n\
+    \    void build_packed(const std::vector<u64>& words,int n,bool use_index) {\n\
+    \        assert(n >= 0 && words.size() >= (std::size_t(n)+63)/64);\n        clear();\
+    \ reserve(n); if (!n) return;\n        std::vector<int> layer; layer.reserve((std::size_t(n)+BUILD_BITS-1)/BUILD_BITS);\n\
+    \        for (int pos = 0; pos < n;) {\n            int p = alloc_leaf(), len\
+    \ = std::min(BUILD_BITS,n-pos); auto& leaf = leaves[~p];\n            leaf.count\
+    \ = len; int count = (len+63)/64;\n            for (int j = 0; j < count; ++j)\
+    \ leaf.words[j] = words[std::size_t(pos)/64+j];\n            if (len & 63) leaf.words[count-1]\
+    \ &= mask(len & 63);\n            leaf_counts(leaf); layer.push_back(p); pos +=\
+    \ len;\n        }\n        while (layer.size() > 1) {\n            std::vector<int>\
+    \ next; next.reserve((layer.size()+FANOUT-1)/FANOUT);\n            for (std::size_t\
+    \ i = 0; i < layer.size();) {\n                int p = alloc_node(), count = int(std::min<std::size_t>(FANOUT,layer.size()-i));\
     \ pool[p].count = count;\n                for (int j = 0; j < count; ++j) pool[p].child[j]\
     \ = layer[i+j];\n                inner_counts(p); next.push_back(p); i += count;\n\
     \            }\n            layer.swap(next);\n        }\n        root = layer[0];\
@@ -1865,28 +1945,39 @@ data:
     \        std::uint64_t out=0;\n        for(int i=0;i<64;i+=8){\n            const\
     \ auto& r=row[std::uint8_t(mask)];\n            out|=std::uint64_t(bytes[r.offset+(std::uint8_t(value)&r.keep)])<<i;\n\
     \            value>>=r.count;mask>>=8;\n        }\n        return out;\n    }\n\
-    };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\ntemplate<class\
-    \ T,int LOG> class QuadIndex {\n    using U=std::uint64_t;\n    static constexpr\
-    \ int LEVELS=(LOG+1)/2;\n    struct Block { U low,high; int prefix[4]; };\n  \
-    \  std::array<std::vector<Block>,LEVELS> data;\n    std::array<std::array<int,4>,LEVELS>\
-    \ start,total;\n    int n=0;\n    std::array<int,LEVELS> uniform;\n    static\
-    \ U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n    static int pc(U x){\n#if\
-    \ defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)\n\
-    \        // Stay inline on generic GCC x86-64, as in the mutable bitvector.\n\
-    \        x -= (x >> 1) & 0x5555555555555555ull;\n        x = (x & 0x3333333333333333ull)\
-    \ + ((x >> 2) & 0x3333333333333333ull);\n        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n\
-    \        return int((x * 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__)\
-    \ || defined(__clang__)\n        return __builtin_popcountll(x);\n#else\n    \
-    \    int n=0;while(x){x&=x-1;++n;}return n;\n#endif\n    }\n    static U matches(const\
-    \ Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n    int rank(int\
-    \ level,int c,int k)const{\n        if(uniform[level]>=0)return uniform[level]==c?k:0;\n\
-    \        if(k==n)return total[level][c];\n        const auto& b=data[level][k>>6];return\
-    \ b.prefix[c]+pc(matches(b,c)&mask(k&63));\n    }\n    static void accumulate(std::array<int,4>&\
-    \ count,U low,U high,int valid){\n        int lo=pc(low),hi=pc(high),both=pc(low&high);\n\
-    \        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n        count[2]+=hi-both;count[3]+=both;\n\
-    \    }\n    void finish(int level,bool single,const std::array<int,4>& count){\n\
-    \        total[level]=count;uniform[level]=-1;\n        for(int c=0;c<4;++c)if(count[c]==n){\n\
-    \            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
+    };\ninline constexpr QuadByteDeposit quad_byte_deposit;\n}\n#endif\n\nnamespace\
+    \ detail {\n// Undo a stable partition in original-position order. Each bucket\
+    \ is a\n// consecutive segment of the next layer; consume that segment front-to-back.\n\
+    template<class T>class WaveletInverse {\n    using U=std::uint64_t;\n    int n;\n\
+    \    U constant=0;\n    std::vector<T> current,previous;\npublic:\n    explicit\
+    \ WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int shift){constant|=U(digit)<<shift;}\n\
+    \    template<std::size_t R,class Visit>\n    void scatter(std::array<int,R> start,int\
+    \ shift,const Visit& visit){\n        previous.resize(n);int at=0;\n        if(current.empty())visit([&](unsigned\
+    \ d){previous[at++]=T(U(d)<<shift);});\n        else visit([&](unsigned d){previous[at++]=T(U(current[start[d]++])|(U(d)<<shift));});\n\
+    \        assert(at==n);current.swap(previous);\n    }\n    std::vector<T> finish(){\n\
+    \        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));\n\
+    \        if(constant)for(T& x:current)x=T(U(x)|constant);\n        return std::move(current);\n\
+    \    }\n};\n} // namespace detail\n\ntemplate<class T,int LOG> class QuadIndex\
+    \ {\n    using U=std::uint64_t;\n    static constexpr int LEVELS=(LOG+1)/2;\n\
+    \    struct Block { U low,high; int prefix[4]; };\n    std::array<std::vector<Block>,LEVELS>\
+    \ data;\n    std::array<std::array<int,4>,LEVELS> start,total;\n    int n=0;\n\
+    \    std::array<int,LEVELS> uniform;\n    static U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}\n\
+    \    static int pc(U x){\n#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__)\
+    \ && !defined(__POPCNT__)\n        // Stay inline on generic GCC x86-64, as in\
+    \ the mutable bitvector.\n        x -= (x >> 1) & 0x5555555555555555ull;\n   \
+    \     x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);\n\
+    \        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;\n        return int((x *\
+    \ 0x0101010101010101ull) >> 56);\n#elif defined(__GNUC__) || defined(__clang__)\n\
+    \        return __builtin_popcountll(x);\n#else\n        int n=0;while(x){x&=x-1;++n;}return\
+    \ n;\n#endif\n    }\n    static U matches(const Block& b,int c){return (c&1?b.low:~b.low)&(c&2?b.high:~b.high);}\n\
+    \    int rank(int level,int c,int k)const{\n        if(uniform[level]>=0)return\
+    \ uniform[level]==c?k:0;\n        if(k==n)return total[level][c];\n        const\
+    \ auto& b=data[level][k>>6];return b.prefix[c]+pc(matches(b,c)&mask(k&63));\n\
+    \    }\n    static void accumulate(std::array<int,4>& count,U low,U high,int valid){\n\
+    \        int lo=pc(low),hi=pc(high),both=pc(low&high);\n        count[0]+=valid-lo-hi+both;count[1]+=lo-both;\n\
+    \        count[2]+=hi-both;count[3]+=both;\n    }\n    void finish(int level,bool\
+    \ single,const std::array<int,4>& count){\n        total[level]=count;uniform[level]=-1;\n\
+    \        for(int c=0;c<4;++c)if(count[c]==n){\n            uniform[level]=c;std::vector<Block>().swap(data[level]);break;\n\
     \        }\n        int sum=0;\n        for(int j=0;j<4;++j){\n            int\
     \ c=single?j:((j&1)<<1)|(j>>1);\n            start[level][c]=sum;sum+=count[c];\n\
     \        }\n    }\npublic:\n    QuadIndex(){uniform.fill(-1);}\n    void append_uniform(int\
@@ -2022,12 +2113,35 @@ data:
     \            int before_b=common+(br.second-bl.second);\n            int b_start=start[level][b];\n\
     \            return {less_from(lo,a_start+al.first,a_start+ar.first,level+1,before_a),\n\
     \                    less_from(hi,b_start+bl.first,b_start+br.first,level+1,before_b)};\n\
-    \        }\n        return {common,common};\n    }\n    std::pair<int,int> less_equal(T\
-    \ value,int l,int r)const{\n        int answer=0;\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
+    \        }\n        return {common,common};\n    }\n    // Shared-prefix contributions\
+    \ cancel in a two-bound frequency. At\n    // divergence take the upper piece\
+    \ of digit a, all intervening digits,\n    // and the lower piece of digit b (numeric,\
+    \ not packed, digit order).\n    int between(T lower,T upper,int l,int r)const{\n\
+    \        U lo=U(lower),hi=U(upper);\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
+    \            int shift=2*(LEVELS-level-1);\n            int a=int((lo>>shift)&3),b=int((hi>>shift)&3);\n\
+    \            if(int d=uniform[level];d>=0){\n                if(d<a||d>b)return\
+    \ 0;\n                if(a==b)continue;\n                if(d==a)return (r-l)-less_from(lo,l,r,level+1,0);\n\
+    \                if(d==b)return less_from(hi,l,r,level+1,0);\n               \
+    \ return r-l;\n            }\n            int al=rank(level,a,l),ar=rank(level,a,r),sa=start[level][a];\n\
+    \            if(a==b){l=sa+al;r=sa+ar;continue;}\n            int bl=rank(level,b,l),br=rank(level,b,r),sb=start[level][b];\n\
+    \            int inside=ar-al;\n            if(b-a==2)inside+=rank(level,a+1,r)-rank(level,a+1,l);\n\
+    \            if(b-a==3)inside=(r-l)-(br-bl);\n            return inside-less_from(lo,sa+al,sa+ar,level+1,0)\n\
+    \                         +less_from(hi,sb+bl,sb+br,level+1,0);\n        }\n \
+    \       return 0;\n    }\n    std::pair<int,int> less_equal(T value,int l,int\
+    \ r)const{\n        int answer=0;\n        for(int level=0;level<LEVELS&&l<r;++level){\n\
     \            int c=int((U(value)>>(2*(LEVELS-level-1)))&3);\n            auto\
     \ a=rank_less(level,c,l),b=rank_less(level,c,r);answer+=b.second-a.second;\n \
     \           l=start[level][c]+a.first;r=start[level][c]+b.first;\n        }\n\
-    \        return {answer,r-l};\n    }\n    struct Result {T value;int less,equal;};\n\
+    \        return {answer,r-l};\n    }\n    std::vector<T> to_vector()const{\n \
+    \       if(!n)return {};\n        detail::WaveletInverse<T> result(n);\n     \
+    \   for(int level=LEVELS-1;level>=0;--level){\n            const int shift=2*(LEVELS-1-level);\n\
+    \            if(uniform[level]>=0){result.fixed(unsigned(uniform[level]),shift);continue;}\n\
+    \            result.scatter(start[level],shift,[&](const auto& put){\n       \
+    \         for(int pos=0;pos<n;){\n                    const auto& block=data[level][pos>>6];\n\
+    \                    U lo=block.low,hi=block.high;\n                    const\
+    \ int width=std::min(64,n-pos);\n                    for(int j=0;j<width;++j){put(unsigned((lo&1)|((hi&1)<<1)));lo>>=1;hi>>=1;}\n\
+    \                    pos+=width;\n                }\n            });\n       \
+    \ }\n        return result.finish();\n    }\n    struct Result {T value;int less,equal;};\n\
     \    Result kth(int l,int r,int k)const{\n        U value=0;int less=0;\n    \
     \    for(int level=0;level<LEVELS;++level){\n            if(uniform[level]>=0){value=(value<<2)|U(uniform[level]);continue;}\n\
     \            int hl=less_rank(level,2,l),hr=less_rank(level,2,r),zeros=hr-hl,c;\n\
@@ -2263,7 +2377,18 @@ data:
     \            }\n            for(int j=0;j<8;++j)output[i+j]=T(values[j]);\n  \
     \      }\n        for(;i<count;++i)output[i]=access(indices[i]);\n    }\n    std::vector<T>\
     \ access_many(const std::vector<int>& indices)const{\n        std::vector<T> result(indices.size());access_many(indices.data(),indices.size(),result.data());return\
-    \ result;\n    }\n\n    void insert(int k,T x){\n        invalidate_quad();\n\
+    \ result;\n    }\n    // Return the current sequence in position order without\
+    \ a rank tree\n    // traversal per element, leaving any prepared indexes available.\n\
+    \    std::vector<T> to_vector()const{\n        if(!n)return {};\n        if(quad_valid)return\
+    \ quad->to_vector();\n        detail::WaveletInverse<T> result(n);\n        for(int\
+    \ level=LOG-1;level>=0;--level){\n            const int shift=LOG-1-level,zeros=mid[level];\n\
+    \            if(zeros==0||zeros==n){result.fixed(unsigned(zeros==0),shift);continue;}\n\
+    \            const auto packed=bv[level].packed_snapshot();\n            result.scatter(std::array<int,2>{0,zeros},shift,[&](const\
+    \ auto& put){\n                for(int pos=0;pos<n;){\n                    u64\
+    \ word=packed[pos>>6];const int width=std::min(64,n-pos);\n                  \
+    \  for(int j=0;j<width;++j){put(unsigned(word&1));word>>=1;}\n               \
+    \     pos+=width;\n                }\n            });\n        }\n        return\
+    \ result.finish();\n    }\n\n    void insert(int k,T x){\n        invalidate_quad();\n\
     \        assert(0<=k&&k<=n);\n        assert(valid_value(x));\n        u64 v=as_u64(x);\n\
     \        int p=k;\n        for(int level=0;level<LOG;++level){\n            bool\
     \ b=bit(v,level);\n            int o=bv[level].insert_rank(p,b);\n           \
@@ -2338,12 +2463,16 @@ data:
     \            }else{\n                l=zl;\n                r=zr;\n          \
     \  }\n        }\n        return ans;\n    }\n    int range_freq(int l,int r,T\
     \ lower,T upper)const{\n        range_check(l,r);\n        if(!(lower<upper))return\
-    \ 0;\n        auto result=count_less_pair(l,r,lower,upper);return result.second-result.first;\n\
-    \    }\n\n    Counts rank_all(int l,int r,T x)const{\n        range_check(l,r);int\
-    \ total=r-l;\n        if(negative(x))return {0,0,total};\n        if(!valid_value(x))return\
-    \ {total,0,0};\n        if(quad_valid){auto q=quad->less_equal(x,l,r);return {q.first,q.second,total-q.first-q.second};}\n\
-    \        int less=0;u64 v=as_u64(x);\n        for(int level=0;level<LOG&&l<r;++level){\n\
-    \            auto [ol,orr]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){less+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
+    \ 0;\n        if constexpr(LOG>4){\n            // Keep the ordinary pair counters\
+    \ for widely separated bounds.\n            if(quad_valid&&((as_u64(lower)^as_u64(upper))>>(LOG-4))==0\n\
+    \               &&valid_value(lower)&&valid_value(upper))\n                return\
+    \ quad->between(lower,upper,l,r);\n        }\n        auto result=count_less_pair(l,r,lower,upper);return\
+    \ result.second-result.first;\n    }\n\n    Counts rank_all(int l,int r,T x)const{\n\
+    \        range_check(l,r);int total=r-l;\n        if(negative(x))return {0,0,total};\n\
+    \        if(!valid_value(x))return {total,0,0};\n        if(quad_valid){auto q=quad->less_equal(x,l,r);return\
+    \ {q.first,q.second,total-q.first-q.second};}\n        int less=0;u64 v=as_u64(x);\n\
+    \        for(int level=0;level<LOG&&l<r;++level){\n            auto [ol,orr]=bv[level].rank1_pair(l,r);\n\
+    \            if(bit(v,level)){less+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
     \            else{l-=ol;r-=orr;}\n        }\n        return {less,r-l,total-less-(r-l)};\n\
     \    }\n    // Counts values <lower and <upper, sharing their common bit prefix.\n\
     \    std::pair<int,int> count_less_pair(int l,int r,T lower,T upper)const{\n \
@@ -2363,16 +2492,19 @@ data:
   isVerificationFile: false
   path: fast/data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
+  - tests/fast_dynamic_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_export.cpp
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_select.cpp
+  - data-structure/DynamicWaveletMatrix.hpp
   - fast/data-structure/HotPivotWaveletMatrix.hpp
   - benchmarks/dynamic_wavelet_select.cpp
-  - benchmarks/experimental_hot_pivot_retune.cpp
+  - benchmarks/dynamic_wavelet_export.cpp
   - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_matrix.cpp
-  - data-structure/DynamicWaveletMatrix.hpp
-  - tests/fast_dynamic_wavelet_select.cpp
-  - tests/experimental_hot_pivot_wavelet_matrix.cpp
-  - tests/fast_dynamic_wavelet_matrix.cpp
-  timestamp: '2026-12-22 21:09:21+09:00'
+  - benchmarks/dynamic_wavelet_range_freq.cpp
+  - benchmarks/experimental_hot_pivot_retune.cpp
+  timestamp: '2026-12-22 21:43:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/DynamicWaveletMatrix.hpp
@@ -2410,6 +2542,7 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
   $k<0$、$k$ 番目の出現がない、または $x$ が格納可能範囲外なら `-1`。
 - `neighbors(l,r,x)`：$x$ 未満の最大値と $x$ 以上の最小値。存在しなければ `std::nullopt`。
 - `access(i)`、`access_many(indices)`：指定位置の値。後者は元の問い合わせ順に返す。
+- `to_vector()`：現在の列を元の順序で `std::vector<T>` に戻す。照会用の索引は変更しない。
 
 ### 更新後に照会が続く場合
 
@@ -2435,12 +2568,20 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 `select1(k)` で、0 または 1 の $k$ 番目の添字を求められる。ここでも $k$ は 0 始まりで、
 見つからなければ `-1`。別の索引は不要で、ビット列の木の根から葉までの節点数に比例する。
 
+全要素を取り出すときは、`to_vector()` が各段の安定分割を後ろから逆にたどる。
+各桁について、次の段で連続して並ぶ値を先頭から戻す。全要素で同じ桁の段では並べ替えない。
+時間は照会用の索引があれば $O(NW)$、なければ $O(NW+V)$。
+$V$ は読み出したビット列の木で訪問した節点の総数（削除後に残っている内部節点も含む）。
+返す配列のほかに $O(N)$ の作業領域を使う。木を直接読むときは、その高さ分の呼び出しスタックも使う。
+一部の位置だけ必要なら `access_many` を使う。
+
 ## 高速化が効く入力
 
 - 全要素で同じビットでは、安定分割を省く。値が 2 種類だけなら、最初に分かれてできた 2 つの並びを使い回す。
 - AVX2・BMI2 の両方が使える x86-64 では、構築時に隣り合う 2 ビットをまとめて処理する。
   これらを使わないビルドも、同じ API で動く。
 - 2 つの値を境界とする照会では、同じ先頭桁を持つ間、読み取り用の索引を一度だけたどる。
+  準備済みの索引で 2 つの境界の上位 4 ビットが一致するときは、差で消える共通桁の個数を数えず次の区間だけを求める。
   境界が早く分かれる場合や更新が多い場合は、この効果は小さい。
 
 GCC 14 `-O3`、Xeon Platinum 8573C の同一コア。旧版 `e5bd49e4` と同じ入力・操作を
@@ -2459,6 +2600,22 @@ GCC 14 `-O3`、Xeon Platinum 8573C の同一コア。旧版 `e5bd49e4` と同じ
 幅の広い値での更新と照会の混合や、境界同士が離れた照会では差が小さい場合もある。
 比較コードは `benchmarks/dynamic_wavelet_matrix.cpp`。たとえば共通の上位ビットを持つ境界は
 `rf_common 140000 120000 31 0 7` で再現できる。
+
+### 上位桁が共通する値範囲の個数
+
+実際に区間に含まれる要素を基準に上位ビットが共通する境界を作り、
+GCC 14.2・同じコアで照会部分を 9 回ずつ交互に測った。
+各回のスレッド CPU 時間から旧方式に対する倍率を求め、その中央値を示す。
+比較元のヘッダは blob `1e8355a5`。
+
+| 条件 | AVX・BMI2・POPCNT なし | AVX2・BMI2・POPCNT |
+| --- | ---: | ---: |
+| 31 ビット、13.1 万要素、共通の上位ビットがある 8.4 万照会 | 1.11 倍 | 1.23 倍 |
+| 64 ビット、8.2 万要素、共通の上位ビットがある 6.8 万照会 | 1.17 倍 | 1.23 倍 |
+| 31 ビット、同じ規模で離れた境界 | 1.11 倍 | 0.97 倍 |
+
+幅広い境界やほかの API と混ぜた照会では同程度か、測定によっては数％遅い場合もあった。
+比較コードは `benchmarks/dynamic_wavelet_range_freq.cpp`。
 
 ### 出現位置の計測
 
@@ -2485,6 +2642,21 @@ GCC 14.2・Xeon Platinum 8573C の同一コアで、従来の `rank` を使っ�
 AVX・POPCNT なしでは順に 40.38、35.07、8.33 ms。AVX2・BMI2・POPCNT ありでは
 34.02、35.69、6.25 ms だった。ここでも構築時間は含まない。
 
+### 列全体の取り出し
+
+GCC 14.2・Xeon Platinum 8573C の同じコアで、更新・索引の準備を済ませてから
+`access_many` に全添字を渡す旧方式と `to_vector()` を比較した。
+添字配列は計測前に用意し、交互に 5 回実行したスレッド CPU 時間の中央値を示す。
+旧版のヘッダは blob `a6cdd326`。全 24 条件で結果が一致した。
+比較コードは `benchmarks/dynamic_wavelet_export.cpp`。
+
+| 条件 | AVX・POPCNT なし：旧方式 → 抽出 | AVX2・BMI2・POPCNT：旧方式 → 抽出 |
+| --- | ---: | ---: |
+| 13 万要素・64 ビット一様・更新後に索引を作り直さない | 391.97 → 17.66 ms | 343.34 → 14.38 ms |
+| 13 万要素・31 ビット一様・更新後に二進索引を準備 | 51.10 → 7.50 ms | 33.44 → 8.10 ms |
+| 13 万要素・31 ビット一様・更新後に 2 ビットの索引を準備 | 15.86 → 3.23 ms | 9.18 → 2.58 ms |
+| 9 要素・更新後に索引を作り直さない・200 回 | 0.131 → 0.128 ms | 0.115 → 0.100 ms |
+
 ## 使用例
 
 ~~~cpp
@@ -2503,5 +2675,6 @@ int main() {
     assert(w.range_freq(0,4,5,9)==2);
     auto count=w.count_less_pair(0,4,5,9);
     assert(count.first==1 && count.second==3);
+    assert(w.to_vector()==std::vector<int>({5,7,2,9}));
 }
 ~~~

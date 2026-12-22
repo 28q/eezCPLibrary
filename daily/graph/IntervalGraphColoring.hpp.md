@@ -88,10 +88,10 @@ data:
   isVerificationFile: false
   path: daily/graph/IntervalGraphColoring.hpp
   requiredBy:
+  - tests/daily_interval_graph_coloring.cpp
+  - tests/interval_graph_distance_index.cpp
   - fast/graph/IntervalGraphDistanceIndex.hpp
   - benchmarks/interval_graph_distance_index.cpp
-  - tests/interval_graph_distance_index.cpp
-  - tests/daily_interval_graph_coloring.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

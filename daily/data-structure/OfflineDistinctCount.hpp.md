@@ -121,10 +121,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/OfflineDistinctCount.hpp
   requiredBy:
+  - tests/offline_distinct_substring_ranges.cpp
+  - tests/daily_range_queries_and_sets.cpp
   - fast/string/OfflineDistinctSubstringRanges.hpp
   - benchmarks/offline_distinct_substring_ranges.cpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/offline_distinct_substring_ranges.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
