@@ -36,6 +36,9 @@ data:
       path: benchmarks/bounded_monotone_periods.cpp
       title: benchmarks/bounded_monotone_periods.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_value_dual.cpp
+      title: benchmarks/bounded_monotone_value_dual.cpp
+    - icon: ':warning:'
       path: benchmarks/cactus_distance_extrema.cpp
       title: benchmarks/cactus_distance_extrema.cpp
     - icon: ':warning:'
@@ -3567,6 +3570,9 @@ data:
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
       title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+      title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
   - name: fast/data-structure
     pages:
     - icon: ':heavy_check_mark:'
@@ -4275,6 +4281,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_min_plus.cpp
       title: tests/bounded_monotone_min_plus.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_value_dual.cpp
+      title: tests/bounded_monotone_value_dual.cpp
     - icon: ':warning:'
       path: tests/bounded_rational_neighbors.cpp
       title: tests/bounded_rational_neighbors.cpp

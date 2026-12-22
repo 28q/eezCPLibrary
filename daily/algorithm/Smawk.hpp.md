@@ -8,6 +8,9 @@ data:
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_periods.cpp
     title: benchmarks/bounded_monotone_periods.cpp
+  - icon: ':warning:'
+    path: benchmarks/bounded_monotone_value_dual.cpp
+    title: benchmarks/bounded_monotone_value_dual.cpp
   - icon: ':heavy_check_mark:'
     path: daily/convolution/ConvexKernelMin.hpp
     title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
@@ -31,6 +34,9 @@ data:
   - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
+  - icon: ':warning:'
+    path: tests/bounded_monotone_value_dual.cpp
+    title: tests/bounded_monotone_value_dual.cpp
   - icon: ':warning:'
     path: tests/causal_monge_dp.cpp
     title: tests/causal_monge_dp.cpp
@@ -118,6 +124,7 @@ data:
   path: daily/algorithm/Smawk.hpp
   requiredBy:
   - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_periods.cpp
   - daily/dp/CausalMongeDP.hpp
@@ -127,6 +134,7 @@ data:
   - tests/bounded_monotone_affine_periods.cpp
   - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
+  - tests/bounded_monotone_value_dual.cpp
   - tests/smawk_convex_farthest.cpp
   - tests/bounded_monotone_min_plus.cpp
   - tests/causal_monge_dp.cpp

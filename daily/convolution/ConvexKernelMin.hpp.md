@@ -13,6 +13,9 @@ data:
     path: benchmarks/bounded_monotone_periods.cpp
     title: benchmarks/bounded_monotone_periods.cpp
   - icon: ':warning:'
+    path: benchmarks/bounded_monotone_value_dual.cpp
+    title: benchmarks/bounded_monotone_value_dual.cpp
+  - icon: ':warning:'
     path: fast/convolution/BoundedMonotoneMinPlus.hpp
     title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
@@ -24,6 +27,9 @@ data:
   - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
+  - icon: ':warning:'
+    path: tests/bounded_monotone_value_dual.cpp
+    title: tests/bounded_monotone_value_dual.cpp
   - icon: ':warning:'
     path: tests/convex_kernel_min.cpp
     title: tests/convex_kernel_min.cpp
@@ -169,11 +175,13 @@ data:
   path: daily/convolution/ConvexKernelMin.hpp
   requiredBy:
   - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_periods.cpp
   - tests/bounded_monotone_affine_periods.cpp
   - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
+  - tests/bounded_monotone_value_dual.cpp
   - tests/bounded_monotone_min_plus.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
