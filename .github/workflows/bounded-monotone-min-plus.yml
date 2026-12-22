@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - "fast/convolution/BoundedMonotoneMinPlus.hpp"
+      - "fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp"
       - "fast/convolution/detail/BoundedMonotoneLowBand.hpp"
       - "fast/convolution/detail/BoundedMonotoneLowRuns.hpp"
       - "daily/convolution/ConvexKernelMin.hpp"
@@ -11,7 +12,9 @@ on:
       - "docs/convolution/BoundedMonotoneMinPlus.md"
       - "tests/bounded_monotone_min_plus.cpp"
       - "tests/bounded_monotone_low_runs.cpp"
+      - "tests/bounded_monotone_affine_periods.cpp"
       - "benchmarks/bounded_monotone_min_plus.cpp"
+      - "benchmarks/bounded_monotone_periods.cpp"
       - ".github/workflows/bounded-monotone-min-plus.yml"
 
 permissions:
@@ -33,8 +36,12 @@ jobs:
           /tmp/check
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_low_runs.cpp -o /tmp/periodic
           /tmp/periodic full
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_affine_periods.cpp -o /tmp/affine-periodic
+          /tmp/affine-periodic
           sed -n '/^\x60\x60\x60cpp$/,/^\x60\x60\x60$/p' docs/convolution/BoundedMonotoneMinPlus.md | sed '1d;$d' > /tmp/example.cpp
           "$CXX" $flags /tmp/example.cpp -o /tmp/example
           /tmp/example
           "$CXX" $flags benchmarks/bounded_monotone_min_plus.cpp -o /tmp/bench
           /tmp/bench 4096 12 249393
+          "$CXX" $flags benchmarks/bounded_monotone_periods.cpp -o /tmp/bench-periods
+          /tmp/bench-periods 1403 1731 2 96231

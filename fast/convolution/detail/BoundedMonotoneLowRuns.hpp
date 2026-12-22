@@ -21,6 +21,7 @@ struct Statistics {
     int holes_a=0,holes_b=0;
     u64 single_pairs=0,single_visits=0;
     bool isolated=false;
+    u64 sparse_one_side_pairs=0;
 };
 
 template<class T> struct Run { int first,count; T value; };
@@ -65,8 +66,12 @@ inline int exact_period(const std::vector<unsigned char>& a) {
 }
 
 // Sampling is solely a dispatch hint. Any proposed positive period works.
+template<bool Secondary=false>
 inline std::vector<int> proposed_periods(const std::vector<unsigned char>& a,const std::vector<int>& low,int max_d) {
     if(const int d=exact_period(a);d<=max_d)return {d};
+    // A second probe keeps exact periods at any accepted density, but
+    // does not scan for approximate recurrence in broad flat noise.
+    if constexpr(Secondary)if(low.size()>a.size()/8)return {};
     max_d=std::min(max_d,8192);
     if(max_d<2)return {};
     constexpr int cap=144;
@@ -160,7 +165,7 @@ void fold_holes(const std::vector<T>& a,Plan<T>& p,int other){
     }),p.runs.end());
 }
 
-template<class T>
+template<bool Secondary=false,class T>
 std::optional<Plan<T>> make_plan(const std::vector<T>& a,int other,u64 max_work){
     const int n=int(a.size()),max_d=std::min(65536,std::min(n,other)/8);
     if(max_d<2)return {};
@@ -172,13 +177,12 @@ std::optional<Plan<T>> make_plan(const std::vector<T>& a,int other,u64 max_work)
         if((mask[i]=a[i]<=cut)!=0)low.push_back(i);
         else high=std::min(high,a[i]);
     }
-    // A dense or localized low valley is better served by the existing tree.
-    // The spread requirement is only a dispatch rule, not a correctness assumption.
+    // Do not spend time looking for periodicity in broadly mixed residuals.
     if(low.size()<16||low.size()>a.size()/3)return {};
     std::array<int,8> spread{};
     for(const int i:low)++spread[u64(8)*i/n];
     if(*std::min_element(spread.begin(),spread.end())<int(std::max<std::size_t>(1,low.size()/128)))return {};
-    const auto periods=proposed_periods(mask,low,max_d);
+    const auto periods=proposed_periods<Secondary>(mask,low,max_d);
     std::optional<Plan<T>> best;
     for(const int candidate:periods){
         const u64 cost=window_work(a,low,candidate,other);
@@ -372,6 +376,70 @@ void finish_isolated(const Plan<T>& pa,const Plan<T>& pb,const std::vector<T>& a
 }
 
 template<class T>
+std::vector<T> certified_tail(const std::vector<T>& a,const std::vector<T>& b,std::vector<T> c,
+                              T threshold,u64 tail_cap,Statistics* stats){
+    const int n=int(a.size()),m=int(b.size()),len=int(c.size());
+    u64 tail=0;
+    for(int k=0;k<len;++k)if(c[k]>threshold){
+        tail+=std::min(n,k+1)-std::max(0,k+1-m);
+        if(stats)++stats->unresolved;
+        if(tail>tail_cap){if(stats)stats->remaining_work=tail;return {};}
+    }
+    if(stats)stats->remaining_work=tail;
+    if(!tail)return c;
+    std::vector<T> reversed(b.rbegin(),b.rend());
+    for(int k=0;k<len;++k)if(c[k]>threshold){
+        const int from=std::max(0,k+1-m),to=std::min(n,k+1),shift=m-1-k;
+        T score=c[k];
+        for(int i=from;i<to;++i)score=std::min(score,T(a[i]+reversed[i+shift]));
+        c[k]=score;
+    }
+    return c;
+}
+
+// With only one low cover, all candidates at/below threshold must use a
+// covered index AND an other-side value <=threshold-minimumCovered.
+// Exhaust this rectangle first when small. An engaged empty vector means
+// the exact uncovered workload exceeded its cap (do not try the deques);
+// nullopt just means sparse enumeration itself was not suitable.
+template<class T>
+std::optional<std::vector<T>> sparse_one_side(
+        const std::vector<T>& a,const std::vector<T>& b,const Plan<T>& p,T other_floor,
+        u64 tail_cap,Statistics* stats){
+    const int len=int(a.size())+(int(b.size())-1);
+    u64 low_count=0;
+    T low_min=~T(0);
+    for(const auto& run:p.runs){low_count+=u64(run.count);low_min=std::min(low_min,run.value);}
+    for(const auto& run:p.holes){
+        low_count+=u64(std::count(run.allowed.begin(),run.allowed.end(),1));
+        low_min=std::min(low_min,run.stem.value);
+    }
+    assert(low_count>0);
+    const u64 eligible_cap=std::min<u64>(16'000'000,4*u64(len))/low_count;
+    if(!eligible_cap)return {};
+    const T threshold=T(p.high+other_floor),max_other=threshold-low_min;
+    std::vector<int> eligible;
+    eligible.reserve(std::min<u64>(64,eligible_cap));
+    for(int j=0;j<int(b.size());++j)if(b[j]<=max_other){
+        if(eligible.size()==eligible_cap)return {};
+        eligible.push_back(j);
+    }
+    if(stats)stats->sparse_one_side_pairs=low_count*eligible.size();
+    std::vector<T> c(len,~T(0));
+    const auto cross=[&](int i,T weight){
+        for(int j:eligible){
+            const T score=T(weight+b[j]);
+            if(score<=threshold)c[i+j]=std::min(c[i+j],score);
+        }
+    };
+    for(const auto& run:p.runs)for(int t=0;t<run.count;++t)
+        cross(run.first+t*p.period,run.value);
+    for(const auto& run:p.holes)for(int t=0;t<run.stem.count;++t)if(run.allowed[t])
+        cross(run.stem.first+t*p.period,run.stem.value);
+    return certified_tail(a,b,std::move(c),threshold,tail_cap,stats);
+}
+
+template<class T>
 std::vector<T> solve_with_plans(const std::vector<T>& a,const std::vector<T>& b,
                                 const Plan<T>& pa,const Plan<T>& pb,u64 tail_cap,
                                 Statistics* stats=nullptr){
@@ -412,15 +480,66 @@ std::vector<T> solve_with_plans(const std::vector<T>& a,const std::vector<T>& b,
     return c;
 }
 
+// With no periodic plan on this side, optionally keep a very short
+// minimum-value support. Otherwise no values are covered here, so the
+// true global minimum is the correct omitted-side floor.
+template<class T>
+Plan<T> sparse_or_empty(const std::vector<T>& a,int other,u64 work){
+    const T min=*std::min_element(a.begin(),a.end());
+    Plan<T> empty;
+    empty.high=min;
+    const u64 cap=std::min<u64>(48,work/u64(other));
+    if(!cap)return empty;
+    Plan<T> p;
+    p.period=1;
+    p.high=~T(0);
+    for(int i=0;i<int(a.size());++i){
+        if(a[i]!=min)p.high=std::min(p.high,a[i]);
+        else{
+            if(p.runs.size()==cap)return empty;
+            p.runs.push_back({i,1,min});
+        }
+    }
+    p.work=u64(other)*p.runs.size();
+    return p;
+}
+
+// Cold exact one-sided continuation. Keep the original two-sided plan
+// construction and its tight solve separate from these fallback choices.
+template<bool Mirrored,class T>
+std::vector<T> solve_one_side(const std::vector<T>& patterned,const std::vector<T>& arbitrary,
+                              const Plan<T>& p,u64 work,Statistics* stats){
+    const int n=int(patterned.size()),m=int(arbitrary.size());
+    const u64 tail_cap=std::min<u64>(16'000'000,14*(u64(n)+m-1));
+    const auto other=sparse_or_empty(arbitrary,n,work-p.work);
+    if(stats){
+        stats->pa=Mirrored?other.period:p.period;
+        stats->pb=Mirrored?p.period:other.period;
+        stats->groups_a=int((Mirrored?other.runs:p.runs).size());
+        stats->groups_b=int((Mirrored?p.runs:other.runs).size());
+        stats->window_work=p.work+other.work;
+        stats->holes_a=int((Mirrored?other.holes:p.holes).size());
+        stats->holes_b=int((Mirrored?p.holes:other.holes).size());
+    }
+    if(!other.period)
+        if(auto result=sparse_one_side(patterned,arbitrary,p,other.high,tail_cap,stats))
+            return std::move(*result);
+    return solve_with_plans(patterned,arbitrary,p,other,tail_cap,stats);
+}
+
 template<class T>
 std::vector<T> product(const std::vector<T>& a,const std::vector<T>& b,Statistics* stats=nullptr){
     const int n=int(a.size()),m=int(b.size()),len=n+(m-1);
     if(std::min(n,m)<8192)return {};
     const u64 max_work=std::min<u64>(260'000'000,512*u64(len));
     const auto pa=make_plan(a,m,max_work);
-    if(!pa)return {};
+    if(!pa){
+        if(const auto secondary=make_plan<true>(b,n,max_work))
+            return solve_one_side<true>(b,a,*secondary,max_work,stats);
+        return {};
+    }
     const auto pb=make_plan(b,n,max_work-pa->work);
-    if(!pb)return {};
+    if(!pb)return solve_one_side<false>(a,b,*pa,max_work,stats);
     if(stats){
         stats->pa=pa->period;stats->pb=pb->period;
         stats->groups_a=int(pa->runs.size());stats->groups_b=int(pb->runs.size());
