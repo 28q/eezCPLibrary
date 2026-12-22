@@ -60,6 +60,9 @@ data:
       path: benchmarks/offline_rectangle_order_statistics.cpp
       title: benchmarks/offline_rectangle_order_statistics.cpp
     - icon: ':warning:'
+      path: benchmarks/offline_subarray_extrema_ranges.cpp
+      title: benchmarks/offline_subarray_extrema_ranges.cpp
+    - icon: ':warning:'
       path: benchmarks/offline_subarray_fold_counts.cpp
       title: benchmarks/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
@@ -98,6 +101,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/triangulated_polygon_path.cpp
       title: benchmarks/triangulated_polygon_path.cpp
+    - icon: ':warning:'
+      path: benchmarks/weighted_box_maximum_depth.cpp
+      title: benchmarks/weighted_box_maximum_depth.cpp
     - icon: ':warning:'
       path: benchmarks/weighted_common_blocks.cpp
       title: benchmarks/weighted_common_blocks.cpp
@@ -3453,6 +3459,10 @@ data:
         \u3055\u3044\u65B9\u304B\u3089 k \u500B\u306E\u548C\uFF08\u30AA\u30D5\u30E9\
         \u30A4\u30F3\uFF09"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineSubarrayExtremaRanges.hpp
+      title: "\u533A\u9593\u5185\u306E\u90E8\u5206\u914D\u5217\u306E\u6700\u5C0F\u5024\
+        \u548C\u30FB\u6700\u5927\u5024\u548C"
+    - icon: ':warning:'
       path: fast/data-structure/OfflineSubarrayFoldCounts.hpp
       title: "\u4F4D\u7F6E\u533A\u9593\u3054\u3068\u306E\u90E8\u5206\u914D\u5217 fold\
         \ \u306E\u4EF6\u6570\uFF08\u5024\u6307\u5B9A\u30FB\u5024\u57DF\u6307\u5B9A\
@@ -3680,6 +3690,10 @@ data:
       path: fast/geometry/TriangulatedPolygonPath.hpp
       title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
         \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
+    - icon: ':warning:'
+      path: fast/geometry/WeightedBoxMaximumDepth.hpp
+      title: "3\u6B21\u5143\u306E\u91CD\u307F\u4ED8\u304D\u7BB1\u306E\u6700\u5927\u91CD\
+        \u306A\u308A"
     - icon: ':warning:'
       path: fast/geometry/lattice.hpp
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
@@ -5461,6 +5475,9 @@ data:
       path: tests/offline_rectangle_order_statistics.cpp
       title: tests/offline_rectangle_order_statistics.cpp
     - icon: ':warning:'
+      path: tests/offline_subarray_extrema_ranges.cpp
+      title: tests/offline_subarray_extrema_ranges.cpp
+    - icon: ':warning:'
       path: tests/offline_subarray_fold_counts.cpp
       title: tests/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
@@ -5742,6 +5759,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_blossom.cpp
       title: tests/weighted_blossom.cpp
+    - icon: ':warning:'
+      path: tests/weighted_box_maximum_depth.cpp
+      title: tests/weighted_box_maximum_depth.cpp
     - icon: ':warning:'
       path: tests/weighted_common_blocks.cpp
       title: tests/weighted_common_blocks.cpp
