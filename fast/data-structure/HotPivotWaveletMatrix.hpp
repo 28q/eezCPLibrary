@@ -235,6 +235,49 @@ public:
         build_impl(a,choose(a));
     }
     void build(const std::vector<T>& a,T pivot){build_impl(a,pivot);}
+
+    // Explicitly pick a most frequent value if its frequency exceeds n/4.
+    // Edits never call this method automatically.
+    bool retune_pivot(){
+        const int n=size();
+        if(pivot_&&n-cold_size()>n/2)return false;
+        std::optional<T> next;
+        int best=n/4;
+        if(n){
+            // Every unmarked contiguous rank interval has at most floor(n/4)
+            // entries, so these three ranks see every qualifying value.
+            const std::array<int,3> probes{n/2,n/4,int(std::uint64_t(3)*n/4)};
+            for(int k:probes){
+                const auto q=kth_smallest_with_count(0,n,k);
+                if(q.equal>best||(q.equal==best&&next&&q.value<*next)){
+                    next=q.value;
+                    best=q.equal;
+                }
+                if(best>n/2)break;
+            }
+        }
+        if(next==pivot_)return false;
+        if(!n){clear();return true;}
+        if(best==n){
+            clear();
+            pivot_=next;
+            route_.build_uniform(n,1);
+            return true;
+        }
+        std::vector<T> values(static_cast<std::size_t>(n));
+        prepare_quad_queries();
+        constexpr int batch=256;
+        std::array<int,batch> positions;
+        for(int p=0;p<n;){
+            const int len=std::min(batch,n-p);
+            for(int j=0;j<len;++j)positions[j]=p+j;
+            access_many(positions.data(),len,values.data()+p);
+            p+=len;
+        }
+        build_impl(values,next);
+        return true;
+    }
+
     void clear(){pivot_.reset();route_.clear();for(auto& a:cold_)a.clear();}
     int size()const{return pivot_?route_.size():cold_[0].size();}
     bool empty()const{return size()==0;}

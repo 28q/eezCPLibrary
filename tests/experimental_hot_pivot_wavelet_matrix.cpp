@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <iostream>
 #include <limits>
+#include <optional>
 #include <random>
 #include <stdexcept>
 #include <vector>
@@ -147,6 +148,61 @@ void edge_contract(){
     }
 }
 
+void retune_contract(){
+    using H=eez::HotPivotWaveletMatrix<int,3>;
+    for(int n=0,patterns=1;n<=7;++n,patterns*=3){
+        for(int mask=0;mask<patterns;++mask){
+            int z=mask;
+            std::vector<int> a(n),positions(n);
+            std::array<int,3> count{};
+            for(int i=0;i<n;++i){a[i]=z%3;z/=3;positions[i]=i;++count[a[i]];}
+            std::optional<int> expect;
+            int freq=n/4;
+            for(int x=0;x<3;++x)if(count[x]>freq){expect=x;freq=count[x];}
+            for(int forced:{-1,0,2,7}){
+                H h;
+                if(forced<0)h.build(a);else h.build(a,forced);
+                if(mask%3==0)h.prepare_quad_queries();
+                const auto before=h.pivot();
+                assert(h.retune_pivot()==(before!=expect));
+                assert(h.pivot()==expect&&h.access_many(positions)==a);
+                assert(!h.retune_pivot()&&h.access_many(positions)==a);
+                const int before_cold=n-(expect?freq:0);
+                assert(h.cold_size()==before_cold);
+                h.push_back(7);assert(h.pop_back()==7);
+            }
+        }
+    }
+    using U=std::uint64_t;
+    eez::HotPivotWaveletMatrix<U,64> wide(std::vector<U>{UINT64_MAX,0,UINT64_MAX,0},UINT64_MAX);
+    assert(wide.retune_pivot()&&wide.pivot()==0&&wide.rank(UINT64_MAX,4)==2);
+    assert(!wide.retune_pivot());
+    while(!wide.empty())wide.pop_back();
+    assert(wide.retune_pivot()&&!wide.pivot()&&!wide.retune_pivot());
+    wide.push_back(UINT64_MAX);assert(wide.retune_pivot()&&wide.pivot()==UINT64_MAX);
+    eez::HotPivotWaveletMatrix<U,64> drift(std::vector<U>(16384,0),0);
+    for(int i=0;i<drift.size();++i)assert(drift.set(i,UINT64_MAX)==0);
+    assert(drift.retune_pivot()&&drift.pivot()==UINT64_MAX&&!drift.cold_size());
+    for(int i=0;i<drift.size();++i)assert(drift.set(i,U(i))==UINT64_MAX);
+    assert(drift.retune_pivot()&&!drift.pivot()&&drift.cold_size()==drift.size());
+    for(int i=0;i<drift.size();++i)assert(drift[i]==U(i));
+
+    // Hide a majority at every position the sampled constructor inspects.
+    std::vector<U> hidden(2112,17);
+    for(int i=0;i<128;++i)hidden[std::size_t(i)*(hidden.size()-1)/127]=U(500+i);
+    eez::HotPivotWaveletMatrix<U,64> missed(hidden);
+    assert(!missed.pivot()&&missed.retune_pivot()&&missed.pivot()==17);
+    assert(!missed.retune_pivot()&&missed.rank(17,missed.size())==1984);
+    for(int i=0;i<missed.size();++i)assert(missed[i]==hidden[i]);
+
+    // Exactly 1/4 does not qualify, including an explicitly supplied value.
+    std::vector<int> equal(4096);
+    for(int i=0;i<int(equal.size());++i)equal[i]=i%4;
+    H quarter(equal,3);quarter.prepare_quad_queries();
+    assert(quarter.retune_pivot()&&!quarter.pivot());
+    assert(!quarter.retune_pivot()&&quarter.rank(3,4096)==1024);
+}
+
 int main(){
     using H=eez::HotPivotWaveletMatrix<std::uint64_t,64>;
     using U=std::uint64_t;
@@ -169,6 +225,7 @@ int main(){
     const auto q=g.kth_smallest_with_count(1,100,31);assert(q.value==32*17&&q.less==31&&q.equal==1);
     try{eez::HotPivotWaveletMatrix<int,3> a({},8);(void)a;assert(false);}
     catch(const std::invalid_argument&){}
+    retune_contract();
     edge_contract();
     large_transitions();
     compare<int,7>(27);
