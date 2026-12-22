@@ -192,6 +192,47 @@ static Fixture triangular_fixture(std::string_view name){
     f.want=merge_terms(std::move(raw));
     return f;
 }
+static Fixture exception_fixture(std::string_view name){
+    const bool beyond=name=="exception-cap"||name=="exception-cap-mass",
+               mass=name=="exception-alt-mass"||name=="exception-cap-mass";
+    const bool varied=name=="exception-varied",distinct=varied||name=="exception-distinct";
+    const std::size_t n=beyond?1421:(distinct?448:1001),m=distinct?447:n,run=beyond?142:200;
+    const U step=beyond?U(1)<<58:U(1)<<59;
+    std::mt19937_64 rng(712091306044ULL);
+    Fixture f;
+    for(std::size_t i=0;i<n;++i){
+        const U e=distinct?rng()%(U(1)<<61):(i+1==n?(U(1)<<62)+7919:
+                  (i<run?rng()%(step/4):f.a[i%run].exponent+U(i/run)*step));
+        f.a.push_back({e,1});
+    }
+    if(distinct)for(std::size_t i=0;i<m;++i)f.b.push_back({rng()%(U(1)<<61),1});
+    else f.b=f.a;
+    f.a[17].coefficient=1'000'003;
+    f.b[m-11].coefficient=1'000'033;
+    if(!distinct){
+        f.b.back().exponent+=9191;
+        for(auto& t:f.a)if(t.coefficient==1)t.coefficient=7;
+        for(auto& t:f.b)if(t.coefficient==1)t.coefficient=43;
+        f.a[77].coefficient=17321;
+    }else f.options.max_pair_products=20'000;
+    if(mass){
+        U right=0,other=0;
+        for(auto t:f.b)right+=t.coefficient;
+        for(std::size_t i=0;i<n;++i)if(i!=17)other+=f.a[i].coefficient;
+        f.a[17].coefficient=std::numeric_limits<U>::max()/right-other;
+    }
+    if(varied){
+        for(auto& t:f.a)t.coefficient=1+rng()%50;
+        for(auto& t:f.b)t.coefficient=1+rng()%60;
+    }
+    V raw;
+    raw.reserve(n*m);
+    for(auto x:f.a)for(auto y:f.b)raw.push_back({x.exponent+y.exponent,x.coefficient*y.coefficient});
+    f.want=merge_terms(std::move(raw));
+    if(beyond&&(f.want.size()>f.options.max_output||W(n)*(W(n)+1)/2<=f.options.max_pair_products))
+        std::abort();
+    return f;
+}
 int main(int argc,char**argv){
     if(argc!=2&&argc!=3)return 2;
     const std::string_view flag=argc==3?argv[2]:"";
@@ -200,15 +241,18 @@ int main(int argc,char**argv){
     const auto name=std::string_view(argv[1]);
     const bool above=name=="triangle-above-cap";
     const bool triangle=name=="triangle-sq"||name=="triangle-shared"||above;
-    const bool automatic=triangle||name=="auto-square"||name=="auto-square-fresh";
-    if(relax_direct&&(!automatic||above))return 2;
+    const bool exc_above=name=="exception-cap"||name=="exception-cap-mass";
+    const bool exception=exc_above||name=="exception-alt"||name=="exception-alt-mass"||
+                         name=="exception-varied"||name=="exception-distinct";
+    const bool automatic=triangle||exception||name=="auto-square"||name=="auto-square-fresh";
+    if(relax_direct&&(!automatic||above||exception))return 2;
     const bool randomized=name=="random"||name=="random-mass"||name=="random-fresh"||
                           name=="random-prime"||name=="random-tiny"||name=="aligned"||
                           name=="random-unit"||name=="random-unit-fresh"||name=="random-unit-square"||
                           name=="random-unit-square-fresh"||name=="random-weighted-square";
     if(name!="general"&&name!="four"&&name!="four-mass"&&name!="moved"&&name!="forced"&&!randomized&&!automatic)return 2;
-    auto fixture=triangle?triangular_fixture(name):
-                 (automatic?automatic_square(name):(randomized?random_case(name):grid(name)));
+    auto fixture=exception?exception_fixture(name):(triangle?triangular_fixture(name):
+                 (automatic?automatic_square(name):(randomized?random_case(name):grid(name))));
     if(relax_direct){
         fixture.options.method=M::direct;
         fixture.options.max_pair_products=fixture.a.size()*fixture.b.size();
@@ -217,7 +261,7 @@ int main(int argc,char**argv){
     const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);
     const double time=now_cpu()-cpu;
     const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
-    if(above&&got.method!=M::folded)std::abort();
+    if((above||exc_above)&&got.method!=M::folded)std::abort();
     if(automatic&&(got.status!=S::exact||
        (got.method!=M::folded&&(force_fold||got.method!=M::direct))||
        (relax_direct&&got.method!=M::direct)))std::abort();
