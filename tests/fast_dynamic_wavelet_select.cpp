@@ -205,6 +205,55 @@ static void prepared_cutoffs(std::mt19937_64& rng){
     }
 }
 
+template<class T,int W>
+static void quad_history(std::mt19937_64& rng){
+    using M=eez::DynamicWaveletMatrix<T,W>;
+    constexpr int bits=std::min(W,std::numeric_limits<T>::digits);
+    constexpr U mask=~U(0)>>(64-bits);
+    for(int n:{17,18,63,64,65,80,127,128,129,193,255,256,257,1023,1024,1025})for(int shape=0;shape<4;++shape){
+        auto make=[&](int i)->T {
+            const U fixed=U(1)<<(bits-1);
+            if(shape==0)return T((U(i%4)^U((i/64)&1))&mask);
+            if(shape==1)return T(i%61==0?mask:(i%64==7?fixed:0));
+            if(shape==2)return T(i%65==0?0:(i/33)%2?fixed:mask);
+            return T(rng()&mask);
+        };
+        std::vector<T> a(n);
+        for(int i=0;i<n;++i)a[i]=make(i);
+        M w(a);
+        w.prepare_quad_queries();
+        const M saved=w;
+        const auto original=a;
+        const auto check=[&](const M& m,const std::vector<T>& b,int step){
+            const int len=int(b.size());
+            int l=int(rng()%U(len+1)),r=int(rng()%U(len+1));
+            if(l>r)std::swap(l,r);
+            if(step%4==0){l=0;r=len;}
+            if(step%4==1&&len>=18){
+                const int at=std::min(len-1,((step/4)+1)*64);
+                l=std::max(0,at-13-step%3);
+                r=std::min(len,l+17+(step%71));
+            }
+            T x=l<r?b[l+int(rng()%U(r-l))]:T(0);
+            if(step%5==0)x=T((U(x)^1)&mask);
+            if(step%5==1)x=T(mask);
+            if(step%5==2)x=T(0);
+            check_range(m,b,l,r,x,rng,step%11==0);
+        };
+        for(int z=0;z<115;++z)check(w,a,z);
+        for(int e=0;e<18;++e){
+            const int i=int(rng()%a.size());
+            if(e%6==0){const T x=make(i+e);w.insert(i,x);a.insert(a.begin()+i,x);}
+            else if(e%6==1){assert(w.erase(i)==a[i]);a.erase(a.begin()+i);}
+            else{const T x=make(i+e);assert(w.set(i,x)==a[i]);a[i]=x;}
+            ++edits;
+            for(int z=0;z<6;++z)check(w,a,6*e+z);
+            w.prepare_quad_queries();
+            for(int z=0;z<13;++z){check(w,a,13*e+z);check(saved,original,13*e+z);}
+        }
+    }
+}
+
 int main(){
     std::mt19937_64 rng(14204400189ull);
     bit_tests(rng);
@@ -214,5 +263,7 @@ int main(){
     edited<std::uint8_t,64>(rng);
     edited<std::uint32_t,31>(rng);
     edited<U,64>(rng);
+    quad_history<int,1>(rng);quad_history<int,2>(rng);quad_history<int,3>(rng);
+    quad_history<std::uint8_t,64>(rng);quad_history<U,64>(rng);
     std::cout<<"select bit="<<bit_checks<<" value="<<value_checks<<" edits="<<edits<<'\n';
 }
