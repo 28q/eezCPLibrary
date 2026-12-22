@@ -1,0 +1,26 @@
+name: Disjoint subarray cardinality profile
+on:
+  pull_request:
+    paths:
+      - "fast/dp/DisjointSubarrayCardinalityProfile.hpp"
+      - "tests/disjoint_subarray_cardinality_profile.cpp"
+      - "docs/dp/DisjointSubarrayCardinalityProfile.md"
+      - ".github/workflows/disjoint-subarray-cardinality-profile.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exhaustive and quadratic oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/disjoint_subarray_cardinality_profile.cpp -o /tmp/disjoint-profile && /tmp/disjoint-profile
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/dp/DisjointSubarrayCardinalityProfile.md | sed '1d;$d' > /tmp/disjoint-profile-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/disjoint-profile-example.cpp -o /tmp/profile-example && /tmp/profile-example
