@@ -26640,13 +26640,13 @@
     ]
   },
   "fast/optimization/VectorShortestPath.hpp": {
-    "problem": "整数ベクトルを何回でも足して始点から終点へ移動する最小コストを求める。",
-    "how": "solve に始点・終点・移動と費用を渡す。整数消去、列挙、格子 DP、剰余グラフ、ダブリングから選択する。",
-    "cost": "圧縮後の次元 k、種類 m。格子 G 点で O(kmG)、剰余 d 個で O(md log d)、箱 S 点・H 層で O(kHS²+km)。",
-    "tags": "ベクトル 最短距離 最短路 最小費用 多次元 格子点 負の成分 整数計画 個数無制限 ナップサック コイン問題 ベクトル和 剰余グラフ Steinitz ILP vector shortest path unbounded knapsack min-plus convolution",
-    "summary": "各移動を何度でも使える整数格子上の最短路を求める。",
+    "problem": "整数格子上で、種類ごとの使用回数と合計手数の上限を満たす始点から終点への最小費用を求める。上限は省略できる。",
+    "how": "solve は回数無制限。solve_bounded に UsageLimits を渡すと、各種類・全体の上限付きで解く。",
+    "cost": "圧縮後の次元 k、種類 m。格子 G 点で O(kmG)、剰余 d 個で O(md log d)、箱 S 点・H 層で O(kHS²+km)。 制限付き格子 DP は入力 K 次元、G 点、L 回走査で O(Km+KGL)。",
+    "tags": "ベクトル 最短距離 最短路 最小費用 多次元 格子点 負の成分 整数計画 個数無制限 ナップサック コイン問題 ベクトル和 剰余グラフ Steinitz ILP vector shortest path unbounded knapsack min-plus convolution 回数制限 個数制限 在庫 使用上限 手数制限 有界ナップサック bounded knapsack move limit",
+    "summary": "整数ベクトル移動の最小費用を、種類別・合計の回数上限あり／なしで求める。",
     "given": [
-      "始点と終点、整数ベクトルと非負の使用コストが与えられる。"
+      "始点・終点、各ベクトルと非負の使用コスト。任意で各種類の使用上限と全体の手数上限。"
     ],
     "find": [
       "終点に到達する最小費用を求める。到達不能と計算予算超過を区別する。"
@@ -26654,10 +26654,20 @@
     "constraints": [
       "負成分と 0 コストを許す。途中の座標に制限はない。一般の場合は NP 困難。"
     ],
-    "statement": "整数ベクトルを何回でも足して始点から終点へ移動する最小コストを求める。",
+    "statement": "整数格子上で、種類ごとの使用回数と合計手数の上限を満たす始点から終点への最小費用を求める。上限は省略できる。",
     "cost_parts": [
       {
         "text": "圧縮後の次元 k、種類 m。格子 G 点で O(kmG)、剰余 d 個で O(md log d)、箱 S 点・H 層で O(kHS²+km)。"
+      },
+      {
+        "text": " 制限付き格子 DP は入力 K 次元、G 点、L 回走査で "
+      },
+      {
+        "text": "O(Km+KGL)",
+        "tex": "O(Km+KGL)"
+      },
+      {
+        "text": "。"
       }
     ]
   },

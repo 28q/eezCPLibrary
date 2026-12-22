@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <limits>
+#include <optional>
 #include <set>
 #include <stdexcept>
 #include <utility>
@@ -14,7 +15,11 @@ namespace eez::fast::vector_shortest_path {
 using Point = std::vector<long long>;
 using Wide = __int128_t;
 struct Move { Point delta; long long cost; };
-enum class Method { trivial, independent_axes, elimination, enumeration, grid, residue, doubling, none };
+enum class Method { trivial, independent_axes, elimination, enumeration, grid, residue, doubling, none, bounded_grid };
+struct UsageLimits {
+    std::vector<std::optional<long long>> per_move = {}; // empty, or one entry per input move
+    std::optional<long long> total = std::nullopt;        // all limits are inclusive
+};
 enum class Status { optimal, unreachable, outside_budget, overflow };
 struct Result {
     Status status;
@@ -192,16 +197,17 @@ inline Result residue(Wide b, const std::vector<Step>& a, Wide d, Wide p) {
 
 // Enumerate bounded multiplicities, leaving the most expensive loop
 // (possibly the only unbounded one) to a single exact division.
-inline U enumerate(Vec rem, const std::vector<Step>& a, const Vec& cap, Size last) {
+inline U enumerate(Vec rem, const std::vector<Step>& a, const Vec& cap, Size last,
+                   Wide total = -1) {
     Size pivot = 0;
     while (!a[last].v[pivot]) ++pivot;
     U best = inf;
-    auto dfs = [&](auto&& self, Size i, U cost) -> void {
+    auto dfs = [&](auto&& self, Size i, U cost, Wide remaining) -> void {
         if (cost >= best) return;
         if (i == last) ++i;
         if (i == a.size()) {
             Wide x = rem[pivot] / a[last].v[pivot];
-            if (x < 0) return;
+            if (x < 0 || x > cap[last] || (remaining >= 0 && x > remaining)) return;
             for (Size j = 0; j < rem.size(); ++j)
                 if (combine(1, rem[j], -x, a[last].v[j])) return;
             U c = U(a[last].c);
@@ -209,17 +215,18 @@ inline U enumerate(Vec rem, const std::vector<Step>& a, const Vec& cap, Size las
             best = std::min(best, plus_cost(cost, extra));
             return;
         }
+        const Wide hi = remaining < 0 ? cap[i] : std::min(cap[i], remaining);
         for (Wide n = 0; ; ++n) {
-            self(self, i+1, cost);
-            if (n == cap[i]) break;
+            self(self, i+1, cost, remaining < 0 ? remaining : remaining-n);
+            if (n == hi) break;
             cost = plus_cost(cost, U(a[i].c));
             for (Size j = 0; j < rem.size(); ++j)
                 rem[j] = combine(1, rem[j], -1, a[i].v[j]);
         }
         for (Size j = 0; j < rem.size(); ++j)
-            rem[j] = combine(1, rem[j], cap[i], a[i].v[j]);
+            rem[j] = combine(1, rem[j], hi, a[i].v[j]);
     };
-    dfs(dfs, 0, 0);
+    dfs(dfs, 0, 0, total);
     return best;
 }
 
@@ -469,6 +476,156 @@ inline Result solve(const Point& from, const Point& to, const std::vector<Move>&
         return answer(sum, Method::independent_axes);
     }
     return dispatch(b, a, opt);
+}
+
+namespace detail {
+
+// Coordinatewise monotone moves. Keep the number of real moves as another
+// grid axis only when its upper bound is tighter than the target's 1-norm.
+inline Result bounded_grid(const Vec& b, const std::vector<Step>& a, const Vec& caps,
+                           Wide total, Options opt, long double cheaper_than) {
+    const Size k = b.size();
+    Wide sum = 0;
+    for (Wide t : b) sum += t;
+    const bool track = total >= 0 && total < sum;
+    const Size dim = k + Size(track);
+    const Size cell_limit = opt.memory_bytes / sizeof(U);
+    std::vector<Size> width(dim), stride(dim);
+    Size cells = 1;
+    for (Size j = 0; j < dim; ++j) {
+        const Wide w = (j == k ? total : b[j]) + 1;
+        if (U(w) > cell_limit / cells) return skip;
+        width[j] = Size(w); stride[j] = cells; cells *= width[j];
+    }
+    // fit[i] is the natural upper bound in this grid, independent of its supply.
+    Vec fit(a.size(), std::numeric_limits<Wide>::max());
+    long double passes = 0;
+    for (Size i = 0; i < a.size(); ++i) {
+        if (track) fit[i] = total;
+        for (Size j = 0; j < k; ++j) if (a[i].v[j])
+            fit[i] = std::min(fit[i], b[j] / a[i].v[j]);
+        if (fit[i]) passes += caps[i] < fit[i] ? bits(caps[i]) : 1;
+    }
+    if (!passes) return answer(inf, Method::trivial);
+    const long double work = passes*dim*cells;
+    if (work > opt.work_limit || work >= cheaper_than) return skip;
+    std::vector<U> dp(cells, inf);
+    dp[0] = 0;
+    std::vector<Size> step(dim);
+    for (Size i = 0; i < a.size(); ++i) if (fit[i]) {
+        auto pass = [&](Wide n, bool reusable) {
+            Size shift = 0;
+            for (Size j = 0; j < dim; ++j) {
+                step[j] = Size(n*(j == k ? Wide(1) : a[i].v[j]));
+                shift += step[j]*stride[j];
+            }
+            const U c = U(n)*U(a[i].c); // n <= natural reach on a nonzero axis
+            auto relax = [&](Size t) {
+                if (dp[t-shift] == inf) return;
+                for (Size j = 0; j < dim; ++j)
+                    if (t/stride[j]%width[j] < step[j]) return; // no digit wrap
+                dp[t] = std::min(dp[t], plus_cost(dp[t-shift], c));
+            };
+            if (reusable) for (Size t = shift; t < cells; ++t) relax(t);
+            else for (Size t = cells; t-- > shift;) relax(t);
+        };
+        if (caps[i] >= fit[i]) { pass(1, true); continue; }
+        Wide left = caps[i];
+        for (Wide block = 1; left; block *= 2) {
+            const Wide n = std::min(block, left);
+            pass(n, false);
+            left -= n;
+        }
+    }
+    U best = dp.back();
+    if (track) for (Size t = stride[k]-1; t < cells; t += stride[k])
+        best = std::min(best, dp[t]);
+    return answer(best, Method::bounded_grid);
+}
+} // namespace detail
+
+// A separate name keeps existing solve(..., {}) and Move aggregates unchanged.
+inline Result solve_bounded(const Point& from, const Point& to, const std::vector<Move>& moves,
+                            const UsageLimits& limits, Options opt = {}) {
+    using namespace detail;
+    const Size k = from.size(), m = moves.size();
+    if (to.size() != k || (!limits.per_move.empty() && limits.per_move.size() != m))
+        throw std::invalid_argument("usage limit or point dimension");
+    if (limits.total && *limits.total < 0) throw std::invalid_argument("negative total limit");
+    bool limited = limits.total.has_value();
+    for (Size i = 0; i < m; ++i) {
+        if (moves[i].delta.size() != k || moves[i].cost < 0) throw std::invalid_argument("invalid move");
+        if (!limits.per_move.empty() && limits.per_move[i]) {
+            if (*limits.per_move[i] < 0) throw std::invalid_argument("negative move limit");
+            limited = true;
+        }
+    }
+    if (!limited) return solve(from, to, moves, opt);
+    if (from == to) return answer(0, Method::trivial);
+    if (limits.total && !*limits.total) return answer(inf, Method::trivial);
+    const Wide unbounded = std::numeric_limits<Wide>::max();
+    Wide total = limits.total ? Wide(*limits.total) : -1;
+    Vec b(k), caps;
+    for (Size j = 0; j < k; ++j) b[j] = mag(Wide(to[j])-from[j]);
+    std::vector<Step> a;
+    std::vector<Size> ids;
+    bool monotone = true;
+    U max_uses = 0;
+    for (Size i = 0; i < m; ++i) {
+        Wide cap = !limits.per_move.empty() && limits.per_move[i] ? Wide(*limits.per_move[i]) : unbounded;
+        if (!cap || std::all_of(moves[i].delta.begin(), moves[i].delta.end(), [](auto x){ return x == 0; })) continue;
+        Vec v(k);
+        for (Size j = 0; j < k; ++j) {
+            v[j] = from[j] <= to[j] ? Wide(moves[i].delta[j]) : -Wide(moves[i].delta[j]);
+            monotone &= v[j] >= 0;
+        }
+        max_uses = std::min(U(unbounded), max_uses + U(cap));
+        a.push_back({std::move(v), moves[i].cost}); ids.push_back(i); caps.push_back(cap);
+    }
+    if (a.empty()) return answer(inf, Method::trivial);
+    if (total >= 0 && max_uses <= U(total)) total = -1;
+
+    Vec enum_cap = caps;
+    for (Wide& t : enum_cap) if (total >= 0) t = std::min(t, total);
+    if (monotone) for (Size i = 0; i < a.size(); ++i)
+        for (Size j = 0; j < k; ++j) if (a[i].v[j]) enum_cap[i] = std::min(enum_cap[i], b[j]/a[i].v[j]);
+    const Size last = Size(std::max_element(enum_cap.begin(), enum_cap.end())-enum_cap.begin());
+    long double work = static_cast<long double>(a.size())*k;
+    for (Size i = 0; i < a.size(); ++i) if (i != last) work *= static_cast<long double>(enum_cap[i])+1;
+    bool enumerate_ok = a.size() <= 64 && work <= opt.work_limit && 16.L*k+128.L*a.size() <= opt.memory_bytes;
+    if (monotone) {
+        auto r = bounded_grid(b, a, caps, total, opt, enumerate_ok ? work : std::numeric_limits<long double>::infinity());
+        if (r.status != Status::outside_budget) return r;
+    }
+    if (enumerate_ok) try {
+        return answer(enumerate(b, a, enum_cap, last, total), Method::enumeration);
+    } catch (TooWide&) { /* The lifted model can still certify a result. */ }
+
+    // x_i <= c_i is exactly x_i + s_i = c_i (s_i >= 0), likewise for the
+    // total. Slack moves have cost zero and do not use any other counter.
+    auto needs_row = [&](Size i) { return caps[i] < unbounded && (total < 0 || caps[i] < total); };
+    Size rows = Size(total >= 0);
+    for (Size i = 0; i < a.size(); ++i) rows += needs_row(i);
+    if (rows > std::numeric_limits<Size>::max()-std::max(k, a.size())) return skip;
+    if (rows && (static_cast<long double>(k+rows)*(a.size()+rows)*64 > opt.memory_bytes ||
+                 static_cast<long double>(k+rows)*(a.size()+rows) > opt.work_limit)) return skip;
+    Point x = from, y = to;
+    x.resize(k+rows); y.resize(k+rows);
+    std::vector<Move> lifted;
+    Size r = k;
+    for (Size i = 0; i < a.size(); ++i) {
+        Move move = moves[ids[i]];
+        move.delta.resize(k+rows);
+        if (needs_row(i)) { y[r] = static_cast<long long>(caps[i]); move.delta[r++] = 1; }
+        if (total >= 0) move.delta.back() = 1;
+        lifted.push_back(std::move(move));
+    }
+    if (total >= 0) y.back() = static_cast<long long>(total);
+    for (Size j = k; j < k+rows; ++j) {
+        Move slack{Point(k+rows), 0}; slack.delta[j] = 1;
+        lifted.push_back(std::move(slack));
+    }
+    return solve(x, y, lifted, opt);
 }
 
 } // namespace eez::fast::vector_shortest_path

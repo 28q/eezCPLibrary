@@ -3,6 +3,7 @@
 #include <climits>
 #include <functional>
 #include <queue>
+#include <map>
 #include <random>
 #include <tuple>
 
@@ -41,7 +42,129 @@ static void check(Result r, Wide expected) {
     else assert(r.status == Status::optimal && r.cost == expected);
 }
 
+// Independent small-inventory oracle: introduce each available copy separately.
+// It keeps signed intermediate positions (also beyond the destination).
+static I coupon_oracle(const Point& from, const Point& to, const std::vector<Move>& moves,
+                       const UsageLimits& limits) {
+    using State = std::pair<Point,int>;
+    std::map<State, I> dp{{{from, 0}, 0}};
+    for (std::size_t i = 0; i < moves.size(); ++i) {
+        const auto count = limits.per_move.empty() ? std::nullopt : limits.per_move[i];
+        assert(count || limits.total);
+        I n = count ? *count : *limits.total;
+        if (limits.total) n = std::min(n, *limits.total);
+        for (I rep = 0; rep < n; ++rep) {
+            auto next = dp;
+            for (const auto& [key, cost] : dp) {
+                if (limits.total && key.second >= *limits.total) continue;
+                auto pos = key.first;
+                for (std::size_t j = 0; j < pos.size(); ++j) pos[j] += moves[i].delta[j];
+                State dest{std::move(pos), key.second+1};
+                auto [it, fresh] = next.emplace(dest, cost+moves[i].cost);
+                if (!fresh) it->second = std::min(it->second, cost+moves[i].cost);
+            }
+            dp.swap(next);
+        }
+    }
+    I best = LLONG_MAX;
+    for (const auto& [key, cost] : dp) if (key.first == to) best = std::min(best, cost);
+    return best == LLONG_MAX ? -1 : best;
+}
+
+static void bounded_tests() {
+    const auto none = std::nullopt;
+    const std::vector<Move> equal{{{1},1},{{1},10}};
+    check(solve_bounded({0},{3},equal,{{1,none},none}), 21);
+    check(solve_bounded({0},{3},equal,{{1,1},none}), -1);
+    check(solve_bounded({0},{3},equal,{{0,3},3}), 30);
+    check(solve_bounded({0},{0},equal,{{0,0},0}), 0);
+    check(solve_bounded({0},{1},equal,{{none,none},0}), -1);
+    check(solve_bounded({0},{3},equal,{}), 3);
+    const std::vector<Move> axes{{{1,0},1},{{0,1},2},{{1,1},7}};
+    check(solve_bounded({0,0},{1,1},axes,{{},1}),7);
+    check(solve_bounded({0,0},{1,1},axes,{{},2}),3);
+    // Only the signed detour (+3, -1) hits 2 within the two uses available.
+    check(solve_bounded({0},{2},{{{3},0},{{-1},4},{{0},0}},{{1,1,none},2}),4);
+    check(solve_bounded({0},{2},{{{3},0},{{-1},4}},{{1,1},1}),-1);
+    // Two unbounded signed moves force the lifted model (no finite count box).
+    auto lift = solve_bounded({0},{4},{{{3},8},{{-1},1},{{1},0}},{{none,none,1},none});
+    check(lift,8);
+    // Large multiplicities: the answer must neither expand copies nor overflow in 64 bits.
+    check(solve_bounded({0},{LLONG_MAX},equal,{{LLONG_MAX-1,LLONG_MAX},none}),Wide(LLONG_MAX)+9);
+    check(solve_bounded({0},{LLONG_MIN},{{{-1},1}},{{LLONG_MAX},none}),-1);
+    check(solve_bounded({0},{LLONG_MIN},{{{LLONG_MIN},7}},{{1},1}),7);
+    auto over = solve_bounded({0,0,0},{LLONG_MAX,LLONG_MAX,LLONG_MAX},
+                              {{{1,0,0},LLONG_MAX},{{0,1,0},LLONG_MAX},{{0,0,1},LLONG_MAX}},
+                              {{LLONG_MAX,LLONG_MAX,LLONG_MAX},none});
+    assert(over.status == Status::overflow);
+    const auto wide = solve_bounded({1},{2},equal,{{1,2},2},Options{0,0});
+    assert(wide.status == Status::outside_budget);
+    for (int t = 0; t < 4; ++t) {
+        bool caught = false;
+        try {
+            if (t == 0) solve_bounded({0},{0},equal,{{1},0});
+            if (t == 1) solve_bounded({0},{0},equal,{{0,-1},0});
+            if (t == 2) solve_bounded({0},{0},equal,{{},-1});
+            if (t == 3) solve_bounded({0},{0},{{{0},-1}},{{0},0});
+        } catch (const std::invalid_argument&) { caught = true; }
+        assert(caught);
+    }
+    std::vector<Move> supplies(80, {{1}, 1});
+    UsageLimits stock; stock.per_move.assign(80,1);
+    supplies.push_back({{5},8}); stock.per_move.emplace_back(none);
+    auto grid = solve_bounded({0},{100},supplies,stock);
+    assert(grid.method == Method::bounded_grid); check(grid,112);
+    // Global cap is binding: 12 bundles and 40 singles exactly use 52 moves.
+    stock.total = 52;
+    grid = solve_bounded({0},{100},supplies,stock);
+    assert(grid.method == Method::bounded_grid); check(grid,136);
+    std::mt19937 rng(971223);
+    for (int test = 0; test < 480; ++test) {
+        const unsigned k = 1+rng()%3, m = 1+rng()%5;
+        Point f(k), g(k);
+        for (auto& x : f) x = int(rng()%5)-2;
+        for (auto& x : g) x = int(rng()%9)-4;
+        std::vector<Move> mv(m);
+        UsageLimits l;
+        if (test%3) l.total = rng()%6;
+        for (auto& x : mv) {
+            x.delta.resize(k); x.cost = rng()%5;
+            for (auto& v : x.delta) v = int(rng()%7)-3;
+            if (l.total && rng()%3 == 0) l.per_move.push_back(none);
+            else l.per_move.emplace_back(rng()%4);
+        }
+        check(solve_bounded(f,g,mv,l),coupon_oracle(f,g,mv,l));
+    }
+    // More than 64 usable types forces the bounded-grid path. Compare each
+    // whole inventory with explicit coupon insertion, including a global cap.
+    for (int t = 0; t < 18; ++t) {
+        UsageLimits l; l.total = 2+rng()%4;
+        std::vector<Move> mv;
+        for (int i = 0; i < 68; ++i) {
+            const I x = rng()%3, y = rng()%3;
+            mv.push_back({{x, x || y ? y : 1}, I(rng()%7)});
+            l.per_move.emplace_back(1+rng()%2);
+        }
+        Point g{1+I(rng()%7),1+I(rng()%7)};
+        auto result = solve_bounded({0,0},g,mv,l);
+        assert(result.method == Method::bounded_grid);
+        check(result,coupon_oracle({0,0},g,mv,l));
+    }
+    // With both +1 and -1 unlimited, close the remaining displacement
+    // analytically. This checks the signed lifted model without guessing a box.
+    for (I goal = -4; goal <= 4; ++goal) for (I supply = 0; supply <= 3; ++supply) {
+        const std::vector<Move> mv{{{1},5},{{-1},2},{{3},1},{{-2},1}};
+        I best = LLONG_MAX;
+        for (I a = 0; a <= supply; ++a) for (I b = 0; b <= 2; ++b) {
+            I rem = goal - 3*a + 2*b;
+            best = std::min(best,a+b+(rem >= 0 ? 5*rem : -2*rem));
+        }
+        check(solve_bounded({0},{goal},mv,{{none,none,supply,2},none}),best);
+    }
+}
+
 int main() {
+    bounded_tests();
     check(solve({}, {}, {}), 0);
     check(solve({5}, {7}, {}), -1);
     check(solve({0}, {7}, {{{4},1}, {{6},2}}), -1);
