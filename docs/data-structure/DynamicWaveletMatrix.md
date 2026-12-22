@@ -23,6 +23,8 @@ documentation_of: ../../fast/data-structure/DynamicWaveletMatrix.hpp
 
 名前空間は `eez`。型は `DynamicWaveletMatrix<T, LOG>`。
 
+- `build_small_alphabet(a)`：値の種類が少ないと分かっている幅広い整数列を構築する。条件から外れる入力は通常どおり構築する。
+
 - `insert(i,x)`、`erase(i)`、`set(i,x)`：位置 $i$ に挿入、削除、上書きする。`erase` と `set` は変更前の値を返す。
 - `kth_smallest(l,r,k)`：区間の $k$ 番目に小さい値。`kth_smallest_with_count` は、その値より小さい要素数と等しい要素数も返す。
 - `range_freq(l,r,a,b)`：$a\le x<b$ となる要素数。`range_freq(l,r,b)` は $x<b$ となる要素数。
@@ -156,11 +158,38 @@ AVX・POPCNT なしでは順に 40.38、35.07、8.33 ms。AVX2・BMI2・POPCNT �
 短い区間で該当なしの 1.6 万照会では 0.79 → 1.38 ms だった。AVX2・BMI2・POPCNT ありで
 索引なしの該当なし 1.6 万照会は 0.78 → 0.95 ms と、遅くなる条件もあった。
 
+### 少数の値が現れる幅広い列の構築
+
+`build_small_alphabet(a)` は、実際に現れる値が 3〜8 種類で、上位ビットで早めに区別できる列向け。
+長さが 4,096 未満の列やビット幅が 24 未満の場合など、条件に合わなければ通常版に戻る。
+種類数は実際に列全体を確認する。通常のコンストラクターと `build(a)` は変更していない。
+
+値を区別できる深さまでは安定分割する。その後は、各値の位置が連続するので、
+値ごとの並び順と長さから残りのビット列をまとめて書く。
+種類数を $D$、値を区別するまでの深さを $p$ とすると、条件を満たす場合は
+$O(Np + (W-p)(D+\lceil N/64\rceil))$ のワード操作と $O(N)$ の作業領域で構築する。
+座標圧縮で値を保存するわけではなく、あとから初期列になかった値も通常どおり挿入できる。
+
+GCC 14.2・同じコアで、通常の構築と同じ入力を交互に 7 回処理した。
+構築にかかったスレッド CPU 時間の中央値（ミリ秒）。比較元は blob `845b8d1d`、
+比較コードは `benchmarks/dynamic_wavelet_small_alphabet.cpp`。
+
+| 条件 | AVX・BMI2・POPCNT なし：通常 → 専用 | AVX2・BMI2・POPCNT：通常 → 専用 |
+| --- | ---: | ---: |
+| 18 万要素、64 ビットの値が 3 種類 | 31.55 → 7.16 | 22.91 → 5.96 |
+| 18 万要素、64 ビットの値が 8 種類 | 33.02 → 11.35 | 23.53 → 11.28 |
+| 22 万要素、31 ビットの値が 6 種類 | 20.20 → 10.05 | 12.43 → 8.68 |
+| 18 万要素、標本にない 9 種類目が末尾付近にある | 68.96 → 69.64 | 27.34 → 27.60 |
+
+種類が多い場合、値が 1〜2 種類だけの場合や、上位ビットで種類を区別できない場合は
+専用経路の試行で遅くなることがある。こうした入力では通常の構築を選ぶ。
+
 ## 使用例
 
 ~~~cpp
 #include "fast/data-structure/DynamicWaveletMatrix.hpp"
 #include <cassert>
+#include <cstdint>
 #include <vector>
 
 int main() {
@@ -175,5 +204,15 @@ int main() {
     auto count=w.count_less_pair(0,4,5,9);
     assert(count.first==1 && count.second==3);
     assert(w.to_vector()==std::vector<int>({5,7,2,9}));
+
+    const std::uint64_t labels[] = {
+        0x8415668882006551ULL, 0x2bad4f0fffed7d17ULL, 0xe21f43411a736020ULL
+    };
+    std::vector<std::uint64_t> a(4096);
+    for (std::size_t i=0; i<a.size(); ++i) a[i]=labels[i%3];
+    eez::DynamicWaveletMatrix<std::uint64_t,64> wide;
+    wide.build_small_alphabet(a);
+    wide.insert(3,1);
+    assert(wide[3]==1);
 }
 ~~~

@@ -12,6 +12,7 @@ on:
       - 'benchmarks/dynamic_wavelet_export.cpp'
       - 'benchmarks/dynamic_wavelet_matrix.cpp'
       - 'benchmarks/dynamic_wavelet_range_freq.cpp'
+      - 'benchmarks/dynamic_wavelet_small_alphabet.cpp'
       - 'benchmarks/dynamic_wavelet_select.cpp'
       - 'benchmarks/dynamic_wavelet_select_prepared.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
@@ -52,6 +53,7 @@ jobs:
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_export.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_range_freq.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_select_prepared.cpp
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_small_alphabet.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -I. -fsyntax-only benchmarks/dynamic_wavelet_matrix.cpp
           printf '#include "data-structure/DynamicWaveletMatrix.hpp"\nint main(){eez::DynamicWaveletMatrix<int,9> w;w.push_back(3);return w.kth_smallest(0,1,0)!=3;}\n' >/tmp/eez-dynamic-wm-wrapper.cpp
           "$CXX" "${flags[@]}" -I. /tmp/eez-dynamic-wm-wrapper.cpp -o /tmp/eez-dynamic-wm-wrapper
