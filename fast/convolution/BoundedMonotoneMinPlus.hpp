@@ -5,6 +5,7 @@
 #include "detail/BoundedMonotoneAffinePeriods.hpp"
 #include "detail/BoundedMonotoneLowBand.hpp"
 #include "detail/BoundedMonotoneLowRuns.hpp"
+#include "detail/BoundedMonotoneOneWidth.hpp"
 #include "detail/BoundedMonotoneValueDual.hpp"
 #include <algorithm>
 #include <array>
@@ -700,6 +701,59 @@ Values branch(Span a, Span b, const Line& s) {
     split = periodic_product(x, y);
     if (split.empty()) split = periodic_low_runs::product(x, y);
     if (!split.empty()) return restore(split, s);
+    const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;
+    if(std::min(x.size(),y.size())>=512&&std::max(w1,w2)>384){
+        // If the wider operand spends most of its time already near its
+        // global floor, long dense strips (and isolated upward outliers)
+        // favor the incumbent tree. Use this only as a dispatch hint.
+        const auto allow_stripes=[&](const Line& line,I aw,I bw){
+            const bool first_is_wider=aw>bw;
+            const Span wide=first_is_wider?a:b;
+            const I base=first_is_wider?line.alo:line.blo;
+            const I w=std::min(aw,bw);
+            int nearby=0;
+            for(int h=0;h<64;++h){
+                const auto i=std::size_t(I(h)*(wide.size()-1)/63);
+                nearby+=I(wide[i])*line.q-line.p*i-base<=w;
+            }
+            return nearby<=48;
+        };
+        if(std::min(w1,w2)>0&&std::min(w1,w2)<=96&&allow_stripes(s,w1,w2)){
+            if(auto stripe=one_width::product(x,y);!stripe.empty())return restore(stripe,s);
+        }else if(std::min(w1,w2)>96){
+            // The best shared fit can hide a narrow individual operand.
+            // Probe each integer endpoint slope cheaply, then verify the
+            // actual widths before selecting any exact stripe computation.
+            const auto probe=[&](Span z)->Values {
+                const I den=I(z.size()-1);
+                const I p=((I(z.back())-z.front())+den/2)/den;
+                if(p*s.q==s.p)return {};
+                I lo=z.front(),hi=lo;
+                for(int h=1;h<=48;++h){
+                    const auto i=std::size_t(I(h)*den/48);
+                    const I u=I(z[i])-p*i;
+                    lo=std::min(lo,u);hi=std::max(hi,u);
+                    if(hi-lo>96)return {};
+                }
+                const auto v=profile(a,b,p,1);
+                const I u1=v.ahi-v.alo,u2=v.bhi-v.blo;
+                if(std::min(u1,u2)==0||std::min(u1,u2)>96||std::max(u1,u2)<=384||
+                   !allow_stripes(v,u1,u2))return {};
+                const auto run=[&]<class Z>()->Values{
+                    const auto left=residual<Z>(a,v.p,v.q,v.alo),right=residual<Z>(b,v.p,v.q,v.blo);
+                    auto stripe=one_width::product(left,right);
+                    return stripe.empty()?Values{}:restore(stripe,v);
+                };
+                if(v.range()<=std::numeric_limits<std::uint32_t>::max())
+                    return run.template operator()<std::uint32_t>();
+                if(v.range()<=std::numeric_limits<std::uint64_t>::max())
+                    return run.template operator()<std::uint64_t>();
+                return run.template operator()<U>();
+            };
+            if(auto stripe=probe(a);!stripe.empty())return stripe;
+            if(auto stripe=probe(b);!stripe.empty())return stripe;
+        }
+    }
     std::reverse(y.begin(), y.end());
     return restore(pruned(x, y, true), s);
 }
