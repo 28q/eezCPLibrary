@@ -6,6 +6,7 @@
 #include <bit>
 #include <cstddef>
 #include <cstdint>
+#include <deque>
 #include <limits>
 #include <numeric>
 #include <span>
@@ -922,35 +923,308 @@ inline Round fold_round(const std::vector<Term>& a, const std::vector<Term>& b, 
     return result;
 }
 
+// Reuse two earlier bucketings. Every live record is an exact residual
+// zeroth/first moment and a collection of modular second moments; removing
+// a proved term is exact in every table, even after the original fold.
+struct RetainedFold {
+    struct Guess{Term term{};bool incomplete=false;};
+    S m=0,occupied=0,field_count=0;
+    U upper=0,tail=0;
+    unsigned verified_bits=0;
+    static constexpr F absent=std::numeric_limits<F>::max();
+    std::vector<F> row_ids; // allocated only for sparse retained tables
+    std::vector<U> mass, first64;
+    std::vector<W> first128;
+    std::array<std::vector<F>,fields.size()> second;
+    std::vector<unsigned char> queued;
+
+    [[nodiscard]] S row(S h)const{return row_ids.empty()?h:row_ids[h];}
+    [[nodiscard]] W first(S i)const{return first128.empty()?W(first64[i]):first128[i];}
+
+    // All live flags are clear at the end of a completed pass. Never
+    // compact a table while propagation is in progress.
+    void compact(){
+        if(occupied*2>=mass.size())return;
+        if(row_ids.empty()){
+            row_ids.resize(m);
+            for(S i=0;i<m;++i)row_ids[i]=static_cast<F>(i);
+        }
+        std::vector<U> next_mass;next_mass.reserve(occupied);
+        std::vector<U> next_first64;
+        std::vector<W> next_first128;
+        const bool narrow=first128.empty();
+        if(narrow)next_first64.reserve(occupied);
+        else next_first128.reserve(occupied);
+        std::array<std::vector<F>,fields.size()> next_second;
+        for(S j=0;j<field_count;++j)next_second[j].reserve(occupied);
+        for(F& id:row_ids){
+            if(id==absent)continue;
+            const S i=id;
+            if(!mass[i]){id=absent;continue;}
+            id=static_cast<F>(next_mass.size());
+            next_mass.push_back(mass[i]);
+            if(narrow)next_first64.push_back(first64[i]);
+            else next_first128.push_back(first128[i]);
+            for(S j=0;j<field_count;++j)next_second[j].push_back(second[j][i]);
+        }
+        mass.swap(next_mass);first64.swap(next_first64);first128.swap(next_first128);
+        second.swap(next_second);
+        std::vector<unsigned char>(occupied).swap(queued);
+    }
+
+    [[nodiscard]] Guess guess(S h)const{
+        const S i=row(h);
+        if(i==absent)return {};
+        const U c=mass[i];
+        if(!c)return {};
+        const W moment=first(i);
+        const W mean=moment<=std::numeric_limits<U>::max()?W(static_cast<U>(moment)/c):moment/c;
+        const U hi=upper-(h>tail);
+        if(mean>hi||mean*c!=moment)return {};
+        const U q=static_cast<U>(mean),e=q*static_cast<U>(m)+h;
+        if(!q||q==hi)return {{e,c},false};
+        // q_j^2 <= hi*q_j and sum c_j*q_j == c*q give
+        // sum c_j*(q_j-q)^2 <= c*q*(hi-q), in quotient units.
+        const unsigned needed=std::bit_width(c)+std::bit_width(q)+std::bit_width(hi-q);
+        for(S j=0;j<field_count;++j){
+            const auto& f=fields[j];
+            const U z=f.reduce(e);
+            if(second[j][i]!=f.reduce(f.reduce(f.reduce(c)*z)*z))return {};
+        }
+        if(verified_bits<needed)return {{},true};
+        return {{e,c},false};
+    }
+
+    [[nodiscard]] S remove(Term t){
+        const U q=t.exponent/m;
+        const S h=t.exponent%m,i=row(h);
+        const W value=W(t.coefficient)*q;
+        if(i==absent||t.coefficient>mass[i]||value>first(i))
+            throw std::logic_error("sparse convolution retained subtraction");
+        if(first128.empty())first64[i]-=static_cast<U>(value);
+        else first128[i]-=value;
+        if(!(mass[i]-=t.coefficient)){
+            if(first(i))throw std::logic_error("sparse convolution retained first moment");
+            --occupied;return m;
+        }
+        for(S j=0;j<field_count;++j){
+            const auto& f=fields[j];
+            const U z=f.reduce(t.exponent),x=f.reduce(f.reduce(f.reduce(t.coefficient)*z)*z),y=second[j][i];
+            second[j][i]=static_cast<F>(y>=x?y-x:y+f.p-x);
+        }
+        return h;
+    }
+};
+
+// Each partial CRT representative is at most the actual moment. With a
+// uint64 bound, the preceding CRT range fits until this row is recovered.
+inline void lift_crt64(U& x,U range,U residue,const Field& f,U inv){
+    const U old=f.reduce(x);
+    x+=range*f.reduce((residue+f.p-old)*inv);
+}
+
+inline RetainedFold build_retained_fold(const std::vector<Term>& a,const std::vector<Term>& b,
+                                        U sa,U sb,S m,S n,U high,U rem,
+                                        const std::vector<Term>& xs,bool square,
+                                        std::vector<Term>* direct=nullptr){
+    RetainedFold out;
+    out.m=m;out.upper=high/m;out.tail=high%m;
+    out.mass.resize(m);out.queued.resize(m);
+    const FoldBuckets bucket(m);
+    const FoldLayout layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),
+                            bucket_ids(xs,bucket),m,n};
+    const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);
+    const U cap=static_cast<U>(std::min({W(rem),W(am)*sb,W(bm)*sa}));
+    W range=1,qcap=W(cap)*out.upper;
+    const bool narrow=qcap<=std::numeric_limits<U>::max();
+    if(narrow)out.first64.resize(m);
+    else out.first128.resize(m);
+    bool have_mass=cap==0,have_qu=qcap==0;
+    for(S fi=0;fi<fields.size();++fi){
+        const auto f=fields[fi];
+        const U p=f.p;
+        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);
+        out.second[fi]=std::move(v[2]);out.field_count=fi+1;
+        out.verified_bits+=static_cast<unsigned>(std::bit_width(p)-1);
+        if(!have_mass||!have_qu){
+            const U inv=modpow(f.reduce_w(range),p-2,p);
+            const bool saturated=range>wmax/p;
+            if(!have_mass)for(S i=0;i<m;++i)lift_crt64(out.mass[i],static_cast<U>(range),v[0][i],f,inv);
+            if(!have_qu){
+                const U im=modpow(m,p-2,p);
+                const auto quotient=[&](S i){return f.reduce((v[1][i]+p-f.reduce(U(v[0][i])*i))*im);};
+                if(narrow)for(S i=0;i<m;++i)lift_crt64(out.first64[i],static_cast<U>(range),quotient(i),f,inv);
+                else for(S i=0;i<m;++i)lift_crt(out.first128[i],range,quotient(i),f,inv,saturated);
+            }
+            if(!saturated)range*=p;
+            if(!have_mass&&(saturated||range>cap)){
+                U largest=0;
+                for(const U c:out.mass)if(c){
+                    if(c>cap)throw std::logic_error("sparse convolution retained mass");
+                    ++out.occupied;largest=std::max(largest,c);
+                }
+                qcap=W(largest)*out.upper;
+                have_mass=true;
+            }
+            if(saturated||range>qcap)have_qu=true;
+        }
+        if(have_mass&&have_qu){
+            bool more=false;
+            if(direct)direct->clear();
+            for(S i=0;i<m&&!more;++i)if(out.mass[i]){
+                const auto g=out.guess(i);
+                more=g.incomplete;
+                if(direct&&g.term.coefficient)direct->push_back(g.term);
+            }
+            if(!more)break;
+            if(direct&&fi+1==fields.size())
+                throw std::logic_error("sparse convolution shadow certificate exhausted");
+        }
+    }
+    if(!have_mass||!have_qu)throw std::logic_error("sparse convolution retained CRT exhausted");
+    return out;
+}
+
+using PeelQueue=std::vector<std::pair<unsigned,F>>;
+
+inline void enqueue_residual(RetainedFold& f,unsigned slot,S h,PeelQueue& queue){
+    if(h==f.m)return;
+    auto& flag=f.queued[f.row(h)];
+    if(!flag){flag=1;queue.emplace_back(slot,static_cast<F>(h));}
+}
+
+inline bool peel_retained(std::deque<RetainedFold>& tables,U& rem,S limit,std::vector<Term>& out,
+                          const std::vector<Term>* initial=nullptr,PeelQueue queue={}){
+    const auto accept=[&](Term t){
+        if(out.size()==limit)return true;
+        if(t.coefficient>rem)throw std::logic_error("sparse convolution retained total");
+        rem-=t.coefficient;
+        out.push_back(t);
+        for(unsigned j=0;j<tables.size();++j){
+            auto& f=tables[j];
+            enqueue_residual(f,j,f.remove(t),queue);
+        }
+        return false;
+    };
+    const auto recover=[&](unsigned slot,S i){
+        const auto t=tables[slot].guess(i).term;
+        return t.coefficient&&accept(t);
+    };
+    const auto slot=static_cast<unsigned>(tables.size()-1);
+    if(initial){
+        const auto& f=tables.back();
+        for(const auto t:*initial){
+            // This row was a singleton before subtracting the additional
+            // known terms. Its only term is either unchanged or now absent.
+            if(f.mass[f.row(t.exponent%f.m)]&&accept(t))return true;
+        }
+    }else{
+        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return true;
+    }
+    while(!queue.empty()&&rem){
+        const auto [j,h]=queue.back();queue.pop_back();
+        auto& f=tables[j];
+        f.queued[f.row(h)]=0;
+        if(recover(j,h))return true;
+    }
+    return false;
+}
+
+inline void sort_fold_tail(std::vector<Term>& xs,S before){
+    if(xs.size()==before)return;
+    const auto it=xs.begin()+static_cast<std::ptrdiff_t>(before);
+    std::sort(it,xs.end(),by_exponent);
+    if(before)std::inplace_merge(xs.begin(),it,xs.end(),by_exponent);
+}
+
 inline Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,
                      const Options& cfg,Result& result) {
     const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));
     if (cap < 64) return Status::work_limit;
     const S lower=a.size()+b.size()-1;
     S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));
-    U seed=cfg.seed, rem=sa*sb;
+    U seed=cfg.seed, rem=sa*sb, shadow_rem=0;
     const U high=a.back().exponent+b.back().exponent;
     auto& xs=result.terms;
     xs.reserve(std::min(cfg.max_output,lower));
     const bool square=a==b;
     unsigned stalled=0;
+    std::deque<RetainedFold> tables;
+    std::vector<Term> shadow, direct;
+    bool have_shadow=false;
+    S cells=0;
     for (unsigned r = 0; r < cfg.max_folds; ++r) {
         const S m=prime_bucket(len,seed);
         if (!m) break;
         ++result.folds;
         result.largest_transform=std::max(result.largest_transform,len);
-        const auto x=fold_round(a,b,sa,sb,m,len,high,rem,cfg.max_output,xs,square);
-        if (x.limit || x.occupied-x.added > cfg.max_output-xs.size()) return Status::output_limit;
-        if (!rem) { std::sort(xs.begin(),xs.end(),by_exponent); return Status::exact; }
-        const S residual_buckets=x.occupied-x.added;
-        stalled=x.added ? 0 : stalled+1;
-        if ((residual_buckets > m/2 || stalled >= 3) && len < cap) {
-            len*=2; stalled=0;
-        } else if (x.added>=residual_buckets && residual_buckets < m/8 && len > 64)
-            len/=2;
+        S legacy_added,legacy_buckets;
+        if(m>=128&&m<=(S(1)<<18)&&cfg.max_folds>1){
+            if(!have_shadow){
+                std::sort(xs.begin(),xs.end(),by_exponent);
+                shadow=xs;shadow_rem=rem;have_shadow=true;
+            }
+            constexpr S cell_limit=640*1024;
+            while(!tables.empty()&&(tables.size()>=3||cells+m>cell_limit)){
+                cells-=tables.front().m;tables.pop_front();
+            }
+            // Keep width and RNG progress identical to the original
+            // fresh-isolation algorithm, including tight work budgets.
+            // One transform sketch first classifies its virtual residual,
+            // then becomes our true residual by subtracting extra terms.
+            tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,square,&direct));
+            cells+=m;
+            auto& f=tables.back();
+            if(f.occupied>cfg.max_output-shadow.size())return Status::output_limit;
+            legacy_added=direct.size();legacy_buckets=f.occupied-legacy_added;
+            PeelQueue todo;
+            const auto slot=static_cast<unsigned>(tables.size()-1);
+            S j=0;
+            for(const auto t:xs){
+                if(j<shadow.size()&&shadow[j].exponent==t.exponent){
+                    if(shadow[j].coefficient!=t.coefficient)
+                        throw std::logic_error("sparse convolution shadow mass mismatch");
+                    ++j;
+                }else enqueue_residual(f,slot,f.remove(t),todo);
+            }
+            if(j!=shadow.size())throw std::logic_error("sparse convolution shadow membership");
+            const S before=xs.size();
+            if(f.occupied>cfg.max_output-before||
+               peel_retained(tables,rem,cfg.max_output,xs,&direct,std::move(todo)))
+                return Status::output_limit;
+            sort_fold_tail(xs,before);
+            if(!rem)return Status::exact;
+            for(auto& t:tables){
+                if(t.occupied>cfg.max_output-xs.size())return Status::output_limit;
+                t.compact();
+            }
+            const S shadow_before=shadow.size();
+            for(const auto t:direct)shadow_rem-=t.coefficient;
+            shadow.insert(shadow.end(),direct.begin(),direct.end());
+            sort_fold_tail(shadow,shadow_before);
+            if(!shadow_rem)throw std::logic_error("sparse convolution shadow incomplete");
+        }else{
+            tables.clear();cells=0;
+            if(have_shadow){
+                // Wide rounds use the original lower-memory workspace. Do
+                // not advance their schedule using a different residual.
+                xs.swap(shadow);std::vector<Term>().swap(shadow);
+                std::vector<Term>().swap(direct);
+                rem=shadow_rem;have_shadow=false;
+            }
+            const auto x=fold_round(a,b,sa,sb,m,len,high,rem,cfg.max_output,xs,square);
+            if(x.limit||x.occupied-x.added>cfg.max_output-xs.size())return Status::output_limit;
+            if(!rem){std::sort(xs.begin(),xs.end(),by_exponent);return Status::exact;}
+            legacy_added=x.added;legacy_buckets=x.occupied-x.added;
+        }
+        stalled=legacy_added?0:stalled+1;
+        if((legacy_buckets>m/2||stalled>=3)&&len<cap){
+            len*=2;stalled=0;
+        }else if(legacy_added>=legacy_buckets&&legacy_buckets<m/8&&len>64)len/=2;
     }
     return Status::work_limit;
 }
+
 } // namespace sparse_nonnegative_detail
 
 // The sum of all products of positive coefficients, and the largest possible
