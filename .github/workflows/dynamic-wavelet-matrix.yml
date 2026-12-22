@@ -7,8 +7,11 @@ on:
       - 'daily/data-structure/DynamicBitVector.hpp'
       - 'docs/data-structure/DynamicWaveletMatrix.md'
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - 'tests/fast_dynamic_wavelet_export.cpp'
       - 'tests/fast_dynamic_wavelet_select.cpp'
+      - 'benchmarks/dynamic_wavelet_export.cpp'
       - 'benchmarks/dynamic_wavelet_matrix.cpp'
+      - 'benchmarks/dynamic_wavelet_range_freq.cpp'
       - 'benchmarks/dynamic_wavelet_select.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
   push:
@@ -17,6 +20,7 @@ on:
       - 'data-structure/DynamicWaveletMatrix.hpp'
       - 'daily/data-structure/DynamicBitVector.hpp'
       - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - 'tests/fast_dynamic_wavelet_export.cpp'
       - 'tests/fast_dynamic_wavelet_select.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
 
@@ -42,6 +46,10 @@ jobs:
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select
           /tmp/eez-dynamic-wm-select
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_select.cpp
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export
+          /tmp/eez-dynamic-wm-export
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_export.cpp
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_range_freq.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -I. -fsyntax-only benchmarks/dynamic_wavelet_matrix.cpp
           printf '#include "data-structure/DynamicWaveletMatrix.hpp"\nint main(){eez::DynamicWaveletMatrix<int,9> w;w.push_back(3);return w.kth_smallest(0,1,0)!=3;}\n' >/tmp/eez-dynamic-wm-wrapper.cpp
           "$CXX" "${flags[@]}" -I. /tmp/eez-dynamic-wm-wrapper.cpp -o /tmp/eez-dynamic-wm-wrapper
@@ -66,6 +74,8 @@ jobs:
             /tmp/eez-dynamic-wm-avx
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_select.cpp -o /tmp/eez-dynamic-wm-select-avx
             /tmp/eez-dynamic-wm-select-avx
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export-avx
+            /tmp/eez-dynamic-wm-export-avx
           else
             echo 'AVX2/BMI2/POPCNT not available on the test runner; portable suite was run.'
           fi
