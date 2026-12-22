@@ -19,7 +19,7 @@ documentation_of: ../../daily/math/FieldExtension.hpp
 | 次数だけ指定して既約多項式を自動生成 | `auto K = finite_field_of_degree<F>(n);` | `vector<F>` |
 | $\mathbb F_{2^n}$ のビット演算 | `auto K = binary_field(8,0x1b);` | `uint64_t`。最高次の 1 は省略 |
 
-上の 3 行は有理数体や既存の拡大体など、正確な四則演算・等値判定・0 と 1 の構築ができる体を係数に取る。`Rational64` は別途ヘッダを読む。有限体のファクトリで使う `F` は `ModInt<P>` などの静的な素体型。多項式の係数はすべて定数項から昇順。
+上の 3 行は有理数体や既存の拡大体など、正確な四則演算・等値判定・0 と 1 の構築ができる体を係数に取る。有限体のファクトリで使う `F` は `ModInt<P>` などの静的な素体型。多項式の係数はすべて定数項から昇順。
 
 ## 使用例
 
@@ -50,6 +50,7 @@ int main() {
     assert(B.expand(B.coordinates(x)) == x);
 
     using R = Rational64;
+    assert(rational_kth_root(R(-8,27), 3) == R(-2,3));
     using C = RadicalExtension<R, 3, 2>;
     auto t = C::generator();
     assert((1+t) * (1-t+t*t) == 3);
@@ -67,8 +68,9 @@ int main() {
 | API | 戻り値と条件 |
 |---|---|
 | `sqrt_ext<D>(x)` | 奇素数の素体の元 `x` を受け取り、`QuadraticExtension<F,D>` の平方根を必ず 1 個返す。`D` は非平方元に限る |
+| `rational_kth_root(x,k)` | `Rational64` の分子・分母を整数演算で判定。負数の奇数乗根にも対応し、有理数で表せなければ `nullopt` |
 | `prime_scalar_sqrt(x)` | 素体内の平方根 1 個、なければ `nullopt` |
-| `sqrt(z)` / `quadratic_sqrt(z)` | `z=a+b√D` 自身の平方根を `optional<Q>` で返す |
+| `sqrt(z)` / `quadratic_sqrt(z)` | `z=a+b√D` 自身の平方根を `optional<Q>` で返す。素体・有理数体・それらの二次拡大を重ねた塔に対応 |
 | `try_sqrt_extension<F,D>(x,fn)` | `fn(F) -> optional<F>` を指定して係数を持ち上げる。標数は 2 以外、`D != 0` |
 | `quadratic_sqrt(z,fn)` | 同じ条件で任意の係数体上の二次拡大に対応 |
 | `K.is_square(x)` / `K.quadratic_character(x)` | 平方判定と指標。0 は指標 0、標数 2 の非零元はすべて 1 |

@@ -3,6 +3,9 @@
 #include "QuadraticExtension.hpp"
 #include "ModularSquareRoots.hpp"
 #include "PrimeFieldIrreducibility.hpp"
+#include "IntegerKthRoot.hpp"
+#include "Rational64.hpp"
+#include <type_traits>
 #include <utility>
 
 namespace eez::daily {
@@ -43,9 +46,37 @@ std::optional<F> prime_scalar_sqrt(F x) {
     return std::nullopt;
 }
 
+// A reduced fraction has a rational k-th root iff both magnitudes are
+// perfect k-th powers and a negative sign is compatible with k.
+inline std::optional<Rational64> rational_kth_root(Rational64 x, std::uint64_t k) {
+    using U = std::uint64_t;
+    if (!k) throw std::invalid_argument("zero root exponent");
+    if (k == 1) return x;
+    const bool negative = x.numerator() < 0;
+    if (negative && !(k & 1)) return std::nullopt;
+    const U n = negative ? U(0) - U(x.numerator()) : U(x.numerator());
+    auto exact = [k](U a) -> std::optional<U> {
+        if (a <= 1) return a;
+        if (k >= 64) return std::nullopt;
+        U t = integer_kth_root(a, static_cast<unsigned>(k));
+        U v = 1;
+        for (U i = 0; i < k; ++i) v *= t; // t^k <= a
+        if (v == a) return t;
+        return std::nullopt;
+    };
+    const auto a = exact(n), b = exact(x.denominator());
+    if (!a || !b) return std::nullopt;
+    Rational64 y(*a, *b);
+    return negative ? -y : y;
+}
+
 template<class F, std::int64_t D>
 std::optional<QuadraticExtension<F,D>> quadratic_sqrt(QuadraticExtension<F,D> x) {
-    return quadratic_sqrt(x, prime_scalar_sqrt<F>);
+    return quadratic_sqrt(x, [](F y) -> std::optional<F> {
+        if constexpr (std::is_same_v<F,Rational64>) return rational_kth_root(y, 2);
+        else if constexpr (requires { F::modulus(); y.value(); }) return prime_scalar_sqrt(y);
+        else return quadratic_sqrt(y);
+    });
 }
 
 // Over F_p, a single nonsquare D works for every input, with no tables.

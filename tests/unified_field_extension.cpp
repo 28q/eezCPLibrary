@@ -79,6 +79,17 @@ void algebra() {
     auto w = Q(3,2).square();
     assert(quadratic_sqrt(w,exact)->square() == w);
     assert(!quadratic_sqrt(Q(0,1),exact));
+    assert(sqrt(w)->square() == w);
+    using Tower = QuadraticExtension<Q,3>;
+    auto z2 = Tower(Q(1,2), Q(3,1)).square();
+    assert(sqrt(z2)->square() == z2);
+    assert(rational_kth_root(R(-8,27),3) == R(-2,3));
+    assert(!rational_kth_root(R(-4),2) && !rational_kth_root(R(4,5),2));
+    assert(rational_kth_root(R(std::numeric_limits<std::int64_t>::min()),63) == R(-2));
+    assert(rational_kth_root(R(-1),~U(0)) == R(-1));
+    assert(!rational_kth_root(R(2),~U(0)));
+    assert(rational_kth_root(R(0),64) == R(0));
+    rejects<std::invalid_argument>([]{ rational_kth_root(R(1),0); });
     auto k = AlgebraicExtension<R>::radical(2, R(1));
     auto z = k.sub(k.generator(),k.one());
     assert(!k.try_inverse(z) && !k.solve_mul(z,k.one()));
