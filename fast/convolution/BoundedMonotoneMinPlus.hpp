@@ -9,6 +9,7 @@
 #include "detail/BoundedMonotoneMarginal.hpp"
 #include "detail/BoundedMonotoneOneWidth.hpp"
 #include "detail/BoundedMonotoneParity.hpp"
+#include "detail/BoundedMonotoneSparseCurvature.hpp"
 #include "detail/BoundedMonotoneValueDual.hpp"
 #include <algorithm>
 #include <array>
@@ -794,6 +795,7 @@ inline std::vector<__int128_t> bounded_monotone_min_plus(
     if (auto z = marginal_band::product(a, b); !z.empty()) return z;
     if (auto z = parity_band::product(a, b); !z.empty()) return z;
     if (auto z = affine_pieces::product(a, b); !z.empty()) return z;
+    if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;
 
     Line best = natural, packed = natural;
     const I slope = natural.range(); // sum of rises
