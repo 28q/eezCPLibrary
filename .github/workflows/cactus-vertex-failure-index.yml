@@ -1,0 +1,38 @@
+name: Cactus vertex failure index
+on:
+  pull_request:
+    paths:
+      - "fast/graph/CactusVertexFailureIndex.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "daily/graph/BlockCutForest.hpp"
+      - "daily/graph/BatchEdgeFailureConnectivity.hpp"
+      - "daily/tree/HeavyLightDecomposition.hpp"
+      - "docs/graph/CactusVertexFailureIndex.md"
+      - "tests/fast_cactus_vertex_failure_index.cpp"
+      - "benchmarks/cactus_vertex_failures.cpp"
+      - ".github/workflows/cactus-vertex-failure-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  cactus-vertex-failure-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test cactus two-failure queries and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_cactus_vertex_failure_index.cpp -o /tmp/cactus-failure-test
+          /tmp/cactus-failure-test
+          printf '#include "fast/graph/CactusVertexFailureIndex.hpp"\nint main() {}\n' > /tmp/cactus-failure-header.cpp
+          "$CXX" $flags -I. /tmp/cactus-failure-header.cpp -o /tmp/cactus-failure-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/CactusVertexFailureIndex.md | sed '1d;$d' > /tmp/cactus-failure-guide.cpp
+          "$CXX" $flags -I. /tmp/cactus-failure-guide.cpp -o /tmp/cactus-failure-guide
+          /tmp/cactus-failure-guide

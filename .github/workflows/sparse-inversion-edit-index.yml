@@ -1,0 +1,38 @@
+name: Sparse inversion edit index
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/SparseInversionEditIndex.hpp"
+      - "daily/data-structure/WaveletRangeSum.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "daily/data-structure/DynamicInversionCount.hpp"
+      - "daily/data-structure/RegisteredFenwick2D.hpp"
+      - "docs/data-structure/SparseInversionEditIndex.md"
+      - "tests/fast_sparse_inversion_edit_index.cpp"
+      - "benchmarks/sparse_inversion_edits.cpp"
+      - ".github/workflows/sparse-inversion-edit-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  sparse-inversion-edit-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test sparse inversion changes and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_sparse_inversion_edit_index.cpp -o /tmp/sparse-inversion-test
+          /tmp/sparse-inversion-test
+          printf '#include "fast/data-structure/SparseInversionEditIndex.hpp"\nint main() {}\n' > /tmp/sparse-inversion-header.cpp
+          "$CXX" $flags -I. /tmp/sparse-inversion-header.cpp -o /tmp/sparse-inversion-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/SparseInversionEditIndex.md | sed '1d;$d' > /tmp/sparse-inversion-guide.cpp
+          "$CXX" $flags -I. /tmp/sparse-inversion-guide.cpp -o /tmp/sparse-inversion-guide
+          /tmp/sparse-inversion-guide
