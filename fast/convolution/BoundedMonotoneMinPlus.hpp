@@ -8,6 +8,7 @@
 #include "detail/BoundedMonotoneLowRuns.hpp"
 #include "detail/BoundedMonotoneMarginal.hpp"
 #include "detail/BoundedMonotoneOneWidth.hpp"
+#include "detail/BoundedMonotonePackedSearch.hpp"
 #include "detail/BoundedMonotoneParity.hpp"
 #include "detail/BoundedMonotoneSparseCurvature.hpp"
 #include "detail/BoundedMonotoneValueDual.hpp"
@@ -20,6 +21,7 @@
 #include <numeric>
 #include <span>
 #include <stdexcept>
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -449,7 +451,7 @@ std::pair<std::vector<T>, T> small_band_seed(const std::vector<T>& a,
 
 template<class T>
 std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
-                      bool allow_tiled = false) {
+                      bool allow_tiled = false, bool allow_packet = false) {
     const int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);
     if (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))
         return constant_product(reversed_b, a.size(), true);
@@ -464,6 +466,21 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
     const auto tiled = allow_tiled ? tiled_band(a, reversed_b, !zero.empty()) : TiledBand<T>{};
     const auto [seed, cutoff] = tiled.best.empty()
         ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>, T>{};
+#if defined(__SSE2__)
+    if constexpr (std::is_same_v<T, std::uint32_t>) {
+        if (allow_packet) {
+            const auto init = [&](int k) -> std::pair<bool,T> {
+                if (!zero.empty() && zero[k]) return {true, 0};
+                if (!tiled.best.empty() && tiled.has(k)) return {true, tiled.best[k]};
+                if (!seed.empty()) return {seed[k] <= cutoff, seed[k]};
+                return {false, ~T(0)};
+            };
+            if (auto packet = packed_search::product(a, reversed_b, init); !packet.empty()) return packet;
+        }
+    }
+#else
+    (void)allow_packet;
+#endif
     constexpr int log_block = 4;
     constexpr int block = 1 << log_block;
     const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;
@@ -759,7 +776,7 @@ Values branch(Span a, Span b, const Line& s) {
         }
     }
     std::reverse(y.begin(), y.end());
-    return restore(pruned(x, y, true), s);
+    return restore(pruned(x, y, true, s.range() < 32767), s);
 }
 } // namespace bounded_monotone_min_plus_detail
 

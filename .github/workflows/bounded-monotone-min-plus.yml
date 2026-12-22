@@ -4,9 +4,11 @@ on:
     paths:
       - "fast/convolution/BoundedMonotoneMinPlus.hpp"
       - "fast/convolution/detail/BoundedMonotoneParity.hpp"
+      - "fast/convolution/detail/BoundedMonotonePackedSearch.hpp"
       - "fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp"
       - "fast/convolution/detail/BoundedMonotoneAffinePieces.hpp"
       - "tests/bounded_monotone_parity.cpp"
+      - "tests/bounded_monotone_packed_search.cpp"
       - "tests/bounded_monotone_affine_pieces.cpp"
       - "tests/bounded_monotone_sparse_curvature.cpp"
       - "tests/bounded_monotone_sparse_curvature_fixtures.hpp"
@@ -80,6 +82,8 @@ jobs:
           /tmp/check-parity
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_affine_pieces.cpp -o /tmp/check-affine-pieces
           /tmp/check-affine-pieces
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_packed_search.cpp -o /tmp/check-packed-search
+          /tmp/check-packed-search
           "$CXX" $flags benchmarks/bounded_monotone_structures.cpp -o /tmp/bench-structures
           /tmp/bench-structures 8771 9961 0 20261222
           /tmp/bench-structures 8771 9961 3 82409
