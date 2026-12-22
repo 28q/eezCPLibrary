@@ -40,7 +40,7 @@ $$(R,G)=(\max(r_a,r_b-g_a),\;g_a+g_b)$$。
 - 二つとも減少し $$r_a+g_a\ge r_b+g_b$$ なら、$$r_b-g_a\le r_a-g_b$$ かつ $$r_a\le r_a-g_b$$。したがって $$a,b$$ の必要額は、逆順の下界 $$r_a-g_b$$ 以下。
 - 増減非負の $$a$$ を減少する $$b$$ の前に置くと、必要額は高々 $$\max(r_a,r_b)$$。逆順では少なくともこの額。
 
-どの順でも増減の合計は同じ。したがって必要額を下げる交換は、同じ前後の仕事を付けても悪化せず ASI を満たす。実装例 `CapitalRule` と小規模全実行順列挙による照合は [テスト](../../tests/series_parallel_order.cpp) に含まれる。
+どの順でも増減の合計は同じ。したがって必要額を下げる交換は、同じ前後の仕事を付けても悪化せず ASI を満たす。実装例 `CapitalRule` と小規模全実行順列挙による照合は [テスト](https://github.com/28q/eezCPLibrary/blob/main/tests/series_parallel_order.cpp) に含まれる。
 
 ## 仕組みと計算量
 

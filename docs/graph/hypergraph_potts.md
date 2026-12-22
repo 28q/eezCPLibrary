@@ -13,7 +13,7 @@ documentation_of: ../../fast/graph/HypergraphPotts.hpp
 
 `#include "fast/graph/HypergraphPotts.hpp"`、
 型は `eez::fast::HypergraphPotts<T>`。
-[SetPartitions](../convolution/set_partitions.md) を利用する。
+[SetPartitions](https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html) を利用する。
 
 - `HypergraphPotts(int n, const std::vector<std::pair<std::size_t,T>>& interactions)`:
   `(mask,w)` で各ハイパー辺を指定する。`0 < mask < 2^n`。

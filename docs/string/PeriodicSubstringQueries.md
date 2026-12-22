@@ -37,5 +37,5 @@ documentation_of: ../../daily/string/PeriodicSubstringQueries.hpp
 参考: [Bannai et al., The Runs Theorem §5](https://arxiv.org/abs/1406.0263)。
 
 run 数 R、問い合わせ数 Q に対し、事前列挙版は
-時間 $O((R+Q)\log(R+Q+2))$、追加領域 $O(R+Q)$。$R=Q=0$ なら定数時間・領域。
+$R+Q\ge2$ で時間 $O((R+Q)\log(R+Q))$、追加領域 $O(R+Q)$。$R+Q\le1$ なら定数時間・領域。
 文字列を直接渡す版には run の列挙時間と領域が別にかかります。

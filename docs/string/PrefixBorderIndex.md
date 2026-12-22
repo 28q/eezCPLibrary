@@ -15,7 +15,7 @@ documentation_of: ../../daily/string/PrefixBorderIndex.hpp
 - `PrefixBorderIndex(s)`：`size()`、添字アクセス、等値比較ができる列を前処理する。元の列への参照は保持しない。
 - `border_count(n)`、`kth_border(n,k)`：長さ $n$ の接頭辞のボーダーの個数と、長さ降順の $k$ 番目（0始まり）。全長と空を含む。長さ0の接頭辞では両者が同じなので、空のボーダー1つだけ。順位または接頭辞長が範囲外なら `std::out_of_range`。
 - `common_border(n,m)`：2接頭辞に共通する最大ボーダーの長さ。片方の接頭辞そのものでもよい。
-- `proper_border(n)`：全長を除いた最大ボーダー。 $n=0$ なら $0$。 `occurrences(n)`：元の列全体のどの位置にその接頭辞が現れるかを数える。各開始位置を別々に数え、出現同士が重なってもよい。 $n=0$ なら $|S|+1$。
+- `proper_border(n)`：全長を除いた最大ボーダー。 $n=0$ なら $0$。 `occurrences(n)`：元の列全体のどの位置にその接頭辞が現れるかを数える。各開始位置を別々に数え、出現同士が重なってもよい。 $n=0$ なら $$\lvert S\rvert+1$$。
 
 ~~~cpp
 #include "daily/string/PrefixBorderIndex.hpp"

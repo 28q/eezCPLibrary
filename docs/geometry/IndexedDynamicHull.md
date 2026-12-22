@@ -10,9 +10,9 @@ documentation_of: ../../fast/geometry/IndexedDynamicHull.hpp
 | クラス | 更新 | 支持点・接線など | 特徴 |
 | --- | --- | --- | --- |
 | IndexedDynamicHull | 償却 O(log^(3/2) N) | 最悪 O(log N) | 完全オンライン。再構築あり |
-| [DynamicConvexHull](DynamicConvexHull.md) | 最悪 O(log² N) | 最悪 O(log N) | 面積・頂点数・k 番目にも対応 |
-| [AmortizedDynamicHull](AmortizedDynamicHull.md)（既定値） | 償却 O(log N) | 最悪 O(N^(1/8) log N) | 問い合わせが少ない場合 |
-| [ScheduledDynamicHull](ScheduledDynamicHull.md) | 償却 O(log N) | 最悪 O(log N) | 挿入時に失効時刻が必要 |
+| [DynamicConvexHull](https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html) | 最悪 O(log² N) | 最悪 O(log N) | 面積・頂点数・k 番目にも対応 |
+| [AmortizedDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/AmortizedDynamicHull.hpp.html)（既定値） | 償却 O(log N) | 最悪 O(N^(1/8) log N) | 問い合わせが少ない場合 |
+| [ScheduledDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/ScheduledDynamicHull.hpp.html) | 償却 O(log N) | 最悪 O(log N) | 挿入時に失効時刻が必要 |
 
 空間は O(N) です。本クラスは索引のために複数の凸包を持ち、1 回の更新で全点を作り直す場合があります。
 計算量の上界を改善したもので、実行時間やメモリ使用量は入力に依存します。
@@ -76,7 +76,7 @@ L を S のビット数、b = ⌈√L / 2⌉、B = 2^b、K = ⌈L/b⌉ としま
 追加点を B 進カウンタで管理し、同じ桁に B ブロック集まると、生存点を次の桁にまとめます。
 削除でカウンタは戻しません。B^K > S なので、同時に存在するブロック数は C = 1 + K(B−1) 以下です。
 
-[AmortizedDynamicHull の削除専用木](AmortizedDynamicHull.md) では、m 点の構築と廃棄までの全削除に
+[AmortizedDynamicHull の削除専用木](https://28q.github.io/eezCPLibrary/fast/geometry/AmortizedDynamicHull.hpp.html) では、m 点の構築と廃棄までの全削除に
 合計 O(m log m) 時間かかります。削除により一度凸鎖に現れた点は自身の削除まで残ります。
 削除点が鎖上なら、両隣と新たに現れた点の区間だけを更新します。従って、各ブロックで
 構築・廃棄も含めた区間の登録・解除は合計 O(m) 回です。
@@ -90,7 +90,7 @@ L を S のビット数、b = ⌈√L / 2⌉、B = 2^b、K = ⌈L/b⌉ としま
 
 区間 [l,r] は、l < u ≤ r を満たす分割値 u を持つ最初の節点に置きます。
 該当しなければ両端が属する同じ子に降り、最後は葉に置きます。分割値と等しいときは右に降ります。
-各節点は自身の登録点の [DynamicConvexHull](DynamicConvexHull.md) を持ちます。
+各節点は自身の登録点の [DynamicConvexHull](https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html) を持ちます。
 t を含む区間はすべて探索路上にあります。他の区間の点も生存点なので、経路上の凸包で
 最大値を取れば正解です。同点の両端を得るには、同値のときに進む側を変えて 2 回探索します。
 

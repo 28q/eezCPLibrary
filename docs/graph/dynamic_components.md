@@ -8,9 +8,9 @@ documentation_of: ../../fast/graph/DynamicComponents.hpp
 成分内の全頂点をまとめて更新できる。辺は重みを持たず、
 保持する全域森は最小全域森ではない。
 
-グラフが常に森なら、階層探索のない [TourForest](../tree/tour_forest.md) が軽い。
+グラフが常に森なら、階層探索のない [TourForest](https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html) が軽い。
 入力全体が既知で、一括作用が不要なら
-[OfflineLifetimes](../algorithm/OfflineLifetimes.md) とロールバック Union-Find
+[OfflineLifetimes](https://28q.github.io/eezCPLibrary/daily/algorithm/OfflineLifetimes.hpp.html) とロールバック Union-Find
 を組み合わせる単純なオフライン解も使える。こちらは辺の将来の追加・削除を知らなくてよい。
 
 ## API
@@ -41,7 +41,7 @@ documentation_of: ../../fast/graph/DynamicComponents.hpp
 `INT_MAX-1`。超過は `std::length_error`。
 辺IDは削除後も再利用しない。照会の一部も補助木を組み替えるため非 `const`。
 
-`Algebra` は [TourForest の作用規約](../tree/tour_forest.md#algebra) と同じ。
+`Algebra` は [TourForest の作用規約](https://28q.github.io/eezCPLibrary/fast/tree/TourForest.hpp.html#algebra) と同じ。
 `identity()` と可換な `combine`、頂点数を受け取る `apply`、
 古い作用を先に実行する `compose(newer,older)` を用意する。
 空集合への作用は単位元を保つ。整数の中間値もオーバーフローさせないこと。

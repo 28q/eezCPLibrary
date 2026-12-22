@@ -16,6 +16,6 @@ documentation_of: ../../daily/optimization/WeightedLineKMedian.hpp
 
 - 非空かつ $K>0$ で $N>10^6$ なら `std::length_error`。座標の絶対値が $10^9$ を超える場合、負の重み、または重みの総和が $10^9$ を超える場合は `std::out_of_range`。
 - 座標順の連続クラスタへ分ける。重み付き中央値を区間費用とし、Monge 性から分割統治DPを用いる。
-- $K'=\min(K,N)$ として、$N\ge2$、$1\le K'<N$ では時間 $O(K'N\log^2 N)$、領域 $O(K'N)$。$K'=N$ のときは整列だけで時間 $O(N\log N)$、領域 $O(N)$。$N\le1$ または $K=0$ は定数。
+- $$K'=\min(K,N)$$ として、$N\ge2$、$$1\le K'<N$$ では時間 $$O(K'N\log^2 N)$$、領域 $$O(K'N)$$。$$K'=N$$ のときは整列だけで時間 $O(N\log N)$、領域 $O(N)$。$N\le1$ または $K=0$ は定数。
 
 検索例：一次元の最寄り施設配置、重み付きクラスタリング、weighted line k-median Monge DP.

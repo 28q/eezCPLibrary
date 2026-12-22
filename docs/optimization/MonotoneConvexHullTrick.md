@@ -14,7 +14,7 @@ documentation_of: ../../daily/optimization/MonotoneConvexHullTrick.hpp
 
 ## 制約（適用条件）
 
-- $|a|,|b|,|x|\le10^9$。範囲や単調性に違反すると `invalid_argument`。有効な入力では符号付き64ビット整数による厳密判定。
+- $$\lvert a\rvert,\lvert b\rvert,\lvert x\rvert\le10^9$$。範囲や単調性に違反すると `invalid_argument`。有効な入力では符号付き64ビット整数による厳密判定。
 - 各操作は償却 $O(1)$ 時間、現時点までの追加数を $N$ として $O(N)$ 空間。
 
 ## 使用例

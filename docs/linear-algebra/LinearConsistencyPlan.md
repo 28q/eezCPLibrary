@@ -17,7 +17,7 @@ documentation_of: ../../daily/linear-algebra/LinearConsistencyPlan.hpp
 
 ## 計算量
 
-構築 $$O((r+1)m(m+n)+n)$$、照会 $$O(m^2+n)$$、領域 $$O(m(m+n)$$。基底出力の領域は別。
+構築 $$O((r+1)m(m+n)+n)$$、照会 $$O(m^2+n)$$、領域 $$O(m(m+n))$$。基底出力の領域は別。
 
 ## 使用例
 

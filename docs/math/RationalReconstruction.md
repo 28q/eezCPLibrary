@@ -16,7 +16,7 @@ documentation_of: ../../daily/math/RationalReconstruction.hpp
 
 ## 計算量
 
-ユークリッド互除法で余りが $A$ 以下になる位置を探し、既約性と分母上限を調べる。$O(\log(m+1))$ 回の整数演算、$O(1)$ 領域。
+ユークリッド互除法で余りが $A$ 以下になる位置を探し、既約性と分母上限を調べる。$m\ge2$ なら $O(\log m)$ 回の整数演算（$m=1$ なら定数回）、領域 $O(1)$。
 
 ~~~cpp
 #include "daily/math/RationalReconstruction.hpp"

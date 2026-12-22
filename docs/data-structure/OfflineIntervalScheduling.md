@@ -5,8 +5,8 @@ documentation_of: ../../fast/data-structure/OfflineIntervalScheduling.hpp
 
 予約を追加・削除するたびに、1 台で処理できる最大件数を求めます。
 更新列を先に読めるとき、全時刻の答えを合計 **O(Q log² Q) 時間・O(Q) 空間** で返します。
-答えに応じて次の入力が変わる場合は [オンライン版](OnlineIntervalScheduling.md)、
-時間帯を指定したり選んだ ID を復元したりする場合は [daily 版](DynamicIntervalScheduling.md) が使えます。
+答えに応じて次の入力が変わる場合は [オンライン版](https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineIntervalScheduling.hpp.html)、
+時間帯を指定したり選んだ ID を復元したりする場合は [daily 版](https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicIntervalScheduling.hpp.html) が使えます。
 
 ```cpp
 #include "fast/data-structure/OfflineIntervalScheduling.hpp"

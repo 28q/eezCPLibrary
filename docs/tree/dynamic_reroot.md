@@ -3,7 +3,7 @@ title: 値更新付き全方位木 DP
 documentation_of: ../../fast/tree/DynamicReroot.hpp
 ---
 
-辺集合が固定された森で、頂点や有向辺の値を変更しながら、任意の根や辺の片側での DP 値を求める。link/cut は不可。[静的な全方位木 DP](RerootMessages.md) と違って値更新に対応するが、ポリシーには合成可能な写像表現が必要。
+辺集合が固定された森で、頂点や有向辺の値を変更しながら、任意の根や辺の片側での DP 値を求める。link/cut は不可。[静的な全方位木 DP](https://28q.github.io/eezCPLibrary/daily/tree/RerootMessages.hpp.html) と違って値更新に対応するが、ポリシーには合成可能な写像表現が必要。
 
 ## API
 

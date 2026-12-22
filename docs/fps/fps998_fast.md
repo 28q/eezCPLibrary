@@ -9,7 +9,7 @@ documentation_of: ../../fast/fps/fps998.hpp
 
 名前空間は `eez::fps998`。係数は `mint`。
 
-- `inv(f,n)`：低次から $n$ 個の係数を `std::vector<mint>` で返す。`inv(f)` では $n=|f|$。入力にない高次係数は0とする。
+- `inv(f,n)`：低次から $n$ 個の係数を `std::vector<mint>` で返す。`inv(f)` では $$n=\lvert f\rvert$$。入力にない高次係数は0とする。
 - `inv_to(f,out,ws)`：借りた作業領域 `workspace` を使い、長さ `out.size()` の結果を書き込む。入力と出力は重ねない。
   `inv(f,n,ws)` でも作業領域を再利用できる。`ws.reserve(n)` は作業領域を必要に応じて2冪まで予約する。
 - 結果長0なら何もしない。結果長が正なら空の入力や定数項0に `invalid_argument`。結果長の上限は $2^{25}$ で、超過には `length_error`。

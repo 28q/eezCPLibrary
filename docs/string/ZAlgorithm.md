@@ -11,7 +11,7 @@ documentation_of: ../../daily/string/ZAlgorithm.hpp
 
 名前空間は `eez::daily`。
 
-- `z_algorithm(s)`：長さ $|S|$ の `std::vector<std::size_t>` を返す。`z[i]` に $S$ と $S[i:]$ の最長共通接頭辞長を返す。空でなければ `z[0]` は $|S|$（0を入れる実装とは異なる）。空列の結果は空。
+- `z_algorithm(s)`：長さ $$\lvert S\rvert$$ の `std::vector<std::size_t>` を返す。`z[i]` に $$S$$ と $$S[i:]$$ の最長共通接頭辞長を返す。空でなければ `z[0]` は $$\lvert S\rvert$$（0を入れる実装とは異なる）。空列の結果は空。
 - 入力は `size()` と添字アクセスを備え、比較には `==` を用いる（例：`std::string_view`、`std::vector<int>`）。
 
 ~~~cpp

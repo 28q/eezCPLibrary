@@ -136,6 +136,6 @@ max-plus の同一入力を集約型・列挙型・全接頭辞再計算に与�
 8万頂点の局所例は224,997辺で、構築は集約型62.7 ms、列挙型30.9 ms。
 プロセス全体のピークRSSは
 入力を含め約31.5 MiB。同値の再設定は伝播なしの人工例。
-鎖では幅1の [BoundedJumpDAGDP](bounded_jump_dag_dp.md) が約0.0118 msで、
+鎖では幅1の [BoundedJumpDAGDP](https://28q.github.io/eezCPLibrary/fast/dp/BoundedJumpDAGDP.hpp.html) が約0.0118 msで、
 構造に特化できる場合はそちらが速い。
 一般の編集・順序付き集約・列挙は独立の再計算で検証した。

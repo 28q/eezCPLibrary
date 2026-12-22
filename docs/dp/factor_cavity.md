@@ -22,7 +22,7 @@ documentation_of: ../../fast/dp/FactorCavity.hpp
   各 `arity[v]` は正。値の番号は `[0,arity[v])`、変数の番号は
   `[0,arity.size())`。 `order` は最初に消去する変数からの順列。
   自動で最適な順序を探さない。例えばスコープ内の全頂点同士を結んだ
-  主グラフに [WidthOrder](../graph/width_order.md) を使って順序を探せる。
+  主グラフに [WidthOrder](https://28q.github.io/eezCPLibrary/fast/graph/WidthOrder.hpp.html) を使って順序を探せる。
 - 戻り値 `Evaluation<T>`: `total` は全体値、`marginal[v][x]` は
   変数 `v=x` を固定したときの全体値、`context[f][i]` は
   因子 `f` を積から除き、同因子のスコープをセル `i` の値に固定したときの全体値。
