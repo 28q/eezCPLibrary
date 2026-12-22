@@ -3,6 +3,8 @@ title: 実行時に指定した多項式による代数拡大
 documentation_of: ../../daily/math/AlgebraicExtension.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 体 $$F$$ 上のモニック多項式 $$f$$ が与えられる。$$f(T)=0$$ として式を計算し、

@@ -3,6 +3,8 @@ title: 多数の短い列の min-plus 畳み込み（全係数・多肢選択ナ
 documentation_of: ../../fast/convolution/MultiMinPlus.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 各グループから 1 つずつ選び、合計がちょうど $k$ になる最小費用を、すべての $k$ について求めます。

@@ -3,6 +3,8 @@ title: 体拡大の統一 API・平方根・k 乗根・代数拡大と有限体
 documentation_of: ../../daily/math/FieldExtension.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 基礎体と追加する根・多項式が与えられる。対応する拡大や商環で四則演算を行い、指定した有限体では平方根・$k$ 乗根を求める。例えば有理数に $\sqrt[3]{2}$ を加えた体で正確に計算できる。C++20 の `#include "daily/math/FieldExtension.hpp"` と `eez::daily` で利用できる。有限体部分には GCC・Clang の 128 ビット整数が必要。

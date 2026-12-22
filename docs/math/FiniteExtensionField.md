@@ -3,6 +3,8 @@ title: 有限体ファクトリが返す演算オブジェクト
 documentation_of: ../../daily/math/FiniteExtensionField.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 有限体の演算モデルが与えられる。元の加減乗除、有限体の大きさ、モデル内の番号に対応する元を取得する。

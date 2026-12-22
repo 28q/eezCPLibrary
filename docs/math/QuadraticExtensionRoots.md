@@ -3,6 +3,8 @@ title: 有理数の k 乗根と二次拡大の平方根
 documentation_of: ../../daily/math/QuadraticExtensionRoots.hpp
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 有理数と正の指数 $$k$$ が与えられる。その $$k$$ 乗根を有理数で表せるか判定し、表せる場合に一つ求める。
