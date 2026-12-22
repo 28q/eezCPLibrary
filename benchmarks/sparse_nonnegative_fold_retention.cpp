@@ -168,22 +168,59 @@ static Fixture automatic_square(std::string_view name){
     f.want=merge_terms(std::move(raw));
     return f;
 }
+static Fixture triangular_fixture(std::string_view name){
+    std::mt19937_64 rng(name=="triangle-shared"?227001913424ULL:712091306044ULL);
+    const bool above=name=="triangle-above-cap";
+    const std::size_t n=above?1415:1001;
+    Fixture f;
+    for(std::size_t i=0;i<n;++i){
+        const U e=above?(i<1335?rng()%(U(1)<<60):f.a[i-1335].exponent+(U(1)<<61)):
+                        rng()%(U(1)<<61);
+        f.a.push_back({e,1});
+    }
+    f.b=f.a;
+    f.a[17].coefficient=1'000'003;
+    if(name=="triangle-shared"){
+        f.b[n-11].coefficient=1'000'033;
+        for(auto& x:f.a)if(x.coefficient==1)x.coefficient=7;
+        for(auto& x:f.b)if(x.coefficient==1)x.coefficient=43;
+        f.a[77].coefficient=17321;
+    }else f.b=f.a;
+    V raw;
+    raw.reserve(n*n);
+    for(auto x:f.a)for(auto y:f.b)raw.push_back({x.exponent+y.exponent,x.coefficient*y.coefficient});
+    f.want=merge_terms(std::move(raw));
+    return f;
+}
 int main(int argc,char**argv){
-    if(argc!=2)return 2;
+    if(argc!=2&&argc!=3)return 2;
+    const std::string_view flag=argc==3?argv[2]:"";
+    const bool force_fold=flag=="--folded",relax_direct=flag=="--direct-relaxed";
+    if(!flag.empty()&&!force_fold&&!relax_direct)return 2;
     const auto name=std::string_view(argv[1]);
-    const bool automatic=name=="auto-square"||name=="auto-square-fresh";
+    const bool above=name=="triangle-above-cap";
+    const bool triangle=name=="triangle-sq"||name=="triangle-shared"||above;
+    const bool automatic=triangle||name=="auto-square"||name=="auto-square-fresh";
+    if(relax_direct&&(!automatic||above))return 2;
     const bool randomized=name=="random"||name=="random-mass"||name=="random-fresh"||
                           name=="random-prime"||name=="random-tiny"||name=="aligned"||
                           name=="random-unit"||name=="random-unit-fresh"||name=="random-unit-square"||
                           name=="random-unit-square-fresh"||name=="random-weighted-square";
     if(name!="general"&&name!="four"&&name!="four-mass"&&name!="moved"&&name!="forced"&&!randomized&&!automatic)return 2;
-    auto fixture=automatic?automatic_square(name):(randomized?random_case(name):grid(name));
-    if(!automatic)fixture.options.method=M::folded;
+    auto fixture=triangle?triangular_fixture(name):
+                 (automatic?automatic_square(name):(randomized?random_case(name):grid(name)));
+    if(relax_direct){
+        fixture.options.method=M::direct;
+        fixture.options.max_pair_products=fixture.a.size()*fixture.b.size();
+    }else if(!automatic||force_fold)fixture.options.method=M::folded;
     const auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();
     const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);
     const double time=now_cpu()-cpu;
     const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
-    if(automatic&&got.method!=M::folded)std::abort();
+    if(above&&got.method!=M::folded)std::abort();
+    if(automatic&&(got.status!=S::exact||
+       (got.method!=M::folded&&(force_fold||got.method!=M::direct))||
+       (relax_direct&&got.method!=M::direct)))std::abort();
     if(got.status==S::exact&&got.terms!=fixture.want)std::abort();
     if(got.status!=S::exact&&!got.terms.empty())std::abort();
     U ch=0;

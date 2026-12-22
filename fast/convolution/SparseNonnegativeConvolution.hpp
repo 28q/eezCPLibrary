@@ -102,6 +102,73 @@ inline Status direct(const std::vector<Term>& a, const std::vector<Term>& b,
     return n <= cfg.max_output ? Status::exact : Status::output_limit;
 }
 
+enum class DirectShape { ordered, square, shared_support };
+
+inline W triangular_work(S n) { return W(n)*(W(n)+1)/2; }
+
+inline DirectShape direct_shape(const std::vector<Term>& a,const std::vector<Term>& b) {
+    if(a.size()!=b.size())return DirectShape::ordered;
+    auto shape=DirectShape::square;
+    for(S i=0;i<a.size();++i){
+        if(a[i].exponent!=b[i].exponent)return DirectShape::ordered;
+        if(a[i].coefficient!=b[i].coefficient)shape=DirectShape::shared_support;
+    }
+    return shape;
+}
+
+inline Status direct_triangle(const std::vector<Term>& a,const std::vector<Term>& b,
+                              const Options& cfg,std::vector<Term>& ans,DirectShape shape) {
+    ans.reserve(static_cast<S>(triangular_work(a.size())));
+    if(shape==DirectShape::square){
+        // Both oriented off-diagonal products coincide. Their combined
+        // coefficient is bounded by the already checked total product mass.
+        for(S i=0;i<a.size();++i){
+            const auto x=a[i];
+            ans.push_back({x.exponent+x.exponent,x.coefficient*x.coefficient});
+            for(S j=i+1;j<a.size();++j){
+                const auto y=a[j];
+                const U c=x.coefficient*y.coefficient;
+                ans.push_back({x.exponent+y.exponent,c+c});
+            }
+        }
+    }else if(shape==DirectShape::shared_support){
+        // a_i b_j + a_j b_i uses one multiplication after diagonals.
+        // The intermediate product is at most (sum a)(sum b), and it
+        // is at least diag[i]+diag[j] because all weights are positive.
+        std::vector<U> diag(a.size());
+        for(S i=0;i<a.size();++i)diag[i]=a[i].coefficient*b[i].coefficient;
+        for(S i=0;i<a.size();++i){
+            const auto x=a[i];
+            const U bi=b[i].coefficient;
+            ans.push_back({x.exponent+x.exponent,diag[i]});
+            for(S j=i+1;j<a.size();++j){
+                const auto y=a[j];
+                const U c=(x.coefficient+y.coefficient)*(bi+b[j].coefficient)-diag[i]-diag[j];
+                ans.push_back({x.exponent+y.exponent,c});
+            }
+        }
+    }
+    if (!std::is_sorted(ans.begin(), ans.end(), by_exponent))
+        std::sort(ans.begin(), ans.end(), by_exponent);
+    S n = 0;
+    for (const auto x : ans) {
+        if (n && ans[n - 1].exponent == x.exponent) ans[n - 1].coefficient += x.coefficient;
+        else ans[n++] = x;
+    }
+    ans.resize(n);
+    return n <= cfg.max_output ? Status::exact : Status::output_limit;
+}
+
+inline bool try_direct_triangle(const std::vector<Term>& a,const std::vector<Term>& b,
+                                const Options& cfg,Result& result) {
+    if(a.size()!=b.size()||a.size()<2||triangular_work(a.size())>cfg.max_pair_products)return false;
+    const auto shape=direct_shape(a,b);
+    if(shape==DirectShape::ordered)return false;
+    result.method=Method::direct;
+    result.status=direct_triangle(a,b,cfg,result.terms,shape);
+    return true;
+}
+
 struct Plan {
     U radix = 0;
     U packed_stride = 1, low_step = 1;
@@ -1807,7 +1874,8 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         // A single shift/scale always takes linear time, no pair-work throttle.
         if(std::min(x.size(),y.size())==1)
             cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));
-        res.status=direct(x,y,cfg,res.terms);
+        if(!try_direct_triangle(x,y,cfg,res))
+            res.status=direct(x,y,cfg,res.terms);
     } else if(method==Method::dense){
         const W bound=std::min(W(ma)*sb,W(mb)*sa);
         if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);
@@ -1816,7 +1884,8 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);
         else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);
         else res.status=Status::work_limit;
-    } else if (cfg.method!=Method::automatic || !factored_origin_product(x,y,cfg,dense_limit,res))
+    } else if (cfg.method!=Method::automatic ||
+               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))
         res.status=folded(x,y,sa,sb,cfg,res);
     if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);
     else for(auto& t:res.terms) {
