@@ -6016,6 +6016,9 @@ data:
       path: tests/sparse_nonnegative_tile_profiles.cpp
       title: tests/sparse_nonnegative_tile_profiles.cpp
     - icon: ':warning:'
+      path: tests/sparse_nonnegative_unit_pairs.cpp
+      title: tests/sparse_nonnegative_unit_pairs.cpp
+    - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
     - icon: ':warning:'

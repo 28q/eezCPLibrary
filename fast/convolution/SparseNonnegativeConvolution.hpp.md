@@ -41,6 +41,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_tile_profiles.cpp
     title: tests/sparse_nonnegative_tile_profiles.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_unit_pairs.cpp
+    title: tests/sparse_nonnegative_unit_pairs.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -594,48 +597,81 @@ data:
     \ earlier bucketings. Every live record is an exact residual\n// zeroth/first\
     \ moment and a collection of modular second moments; removing\n// a proved term\
     \ is exact in every table, even after the original fold.\nstruct RetainedFold\
-    \ {\n    struct Guess{Term term{};bool incomplete=false;};\n    S m=0,occupied=0,field_count=0;\n\
-    \    U upper=0,tail=0;\n    unsigned verified_bits=0;\n    static constexpr F\
-    \ absent=std::numeric_limits<F>::max();\n    std::vector<F> row_ids; // allocated\
-    \ only for sparse retained tables\n    std::vector<U> mass, first64;\n    std::vector<W>\
-    \ first128;\n    std::array<std::vector<F>,fields.size()> second;\n    std::vector<unsigned\
-    \ char> queued;\n\n    [[nodiscard]] S row(S h)const{return row_ids.empty()?h:row_ids[h];}\n\
-    \    [[nodiscard]] W first(S i)const{return first128.empty()?W(first64[i]):first128[i];}\n\
-    \n    // All live flags are clear at the end of a completed pass. Never\n    //\
-    \ compact a table while propagation is in progress.\n    void compact(){\n   \
-    \     if(occupied*2>=mass.size())return;\n        if(row_ids.empty()){\n     \
-    \       row_ids.resize(m);\n            for(S i=0;i<m;++i)row_ids[i]=static_cast<F>(i);\n\
-    \        }\n        std::vector<U> next_mass;next_mass.reserve(occupied);\n  \
-    \      std::vector<U> next_first64;\n        std::vector<W> next_first128;\n \
-    \       const bool narrow=first128.empty();\n        if(narrow)next_first64.reserve(occupied);\n\
-    \        else next_first128.reserve(occupied);\n        std::array<std::vector<F>,fields.size()>\
-    \ next_second;\n        for(S j=0;j<field_count;++j)next_second[j].reserve(occupied);\n\
-    \        for(F& id:row_ids){\n            if(id==absent)continue;\n          \
-    \  const S i=id;\n            if(!mass[i]){id=absent;continue;}\n            id=static_cast<F>(next_mass.size());\n\
-    \            next_mass.push_back(mass[i]);\n            if(narrow)next_first64.push_back(first64[i]);\n\
-    \            else next_first128.push_back(first128[i]);\n            for(S j=0;j<field_count;++j)next_second[j].push_back(second[j][i]);\n\
+    \ {\n    struct Guess{Term term{};bool incomplete=false;};\n    struct PairGuess{Term\
+    \ term{};bool incomplete=false;Term other{};};\n    S m=0,occupied=0,field_count=0,pair_fields=0;\n\
+    \    U upper=0,tail=0;\n    unsigned verified_bits=0;\n    bool unit=false;\n\
+    \    std::array<U,fields.size()> im2{},pair_inverse{};\n    W pair_range=1;\n\
+    \    static constexpr F absent=std::numeric_limits<F>::max();\n    std::vector<F>\
+    \ row_ids; // allocated only for sparse retained tables\n    std::vector<U> mass,\
+    \ first64;\n    std::vector<W> first128;\n    std::array<std::vector<F>,fields.size()>\
+    \ second;\n    std::vector<unsigned char> queued;\n\n    [[nodiscard]] S row(S\
+    \ h)const{return row_ids.empty()?h:row_ids[h];}\n    [[nodiscard]] W first(S i)const{return\
+    \ first128.empty()?W(first64[i]):first128[i];}\n\n    // All live flags are clear\
+    \ at the end of a completed pass. Never\n    // compact a table while propagation\
+    \ is in progress.\n    void compact(){\n        if(occupied*2>=mass.size())return;\n\
+    \        if(row_ids.empty()){\n            row_ids.resize(m);\n            for(S\
+    \ i=0;i<m;++i)row_ids[i]=static_cast<F>(i);\n        }\n        std::vector<U>\
+    \ next_mass;next_mass.reserve(occupied);\n        std::vector<U> next_first64;\n\
+    \        std::vector<W> next_first128;\n        const bool narrow=first128.empty();\n\
+    \        if(narrow)next_first64.reserve(occupied);\n        else next_first128.reserve(occupied);\n\
+    \        std::array<std::vector<F>,fields.size()> next_second;\n        for(S\
+    \ j=0;j<field_count;++j)next_second[j].reserve(occupied);\n        for(F& id:row_ids){\n\
+    \            if(id==absent)continue;\n            const S i=id;\n            if(!mass[i]){id=absent;continue;}\n\
+    \            id=static_cast<F>(next_mass.size());\n            next_mass.push_back(mass[i]);\n\
+    \            if(narrow)next_first64.push_back(first64[i]);\n            else next_first128.push_back(first128[i]);\n\
+    \            for(S j=0;j<field_count;++j)next_second[j].push_back(second[j][i]);\n\
     \        }\n        mass.swap(next_mass);first64.swap(next_first64);first128.swap(next_first128);\n\
     \        second.swap(next_second);\n        std::vector<unsigned char>(occupied).swap(queued);\n\
+    \    }\n\n    // For unit inputs, a mass-two row is either one coefficient two\n\
+    \    // or two coefficients one. Write S=q1+q2, q0=floor(S/2), r=S%2.\n    //\
+    \ The centered sum D=(q1-q0)^2+(q2-q0)^2 determines the two\n    // quotients\
+    \ by (q1-q2)^2=2D-r^2. Since each q lies in [0,hi],\n    // |q1-q2| <= min(S,2hi-S),\
+    \ giving an exact CRT upper bound.\n    [[nodiscard]] static W unit_pair_bound(U\
+    \ sum,U hi){\n        const U gap=std::min(sum,2*hi-sum);\n        return (W(gap)*gap+(sum&1))/2;\n\
+    \    }\n\n    [[nodiscard]] PairGuess unit_pair(S i,S h,U sum,U hi)const{\n  \
+    \      const U gap=std::min(sum,2*hi-sum),r=sum&1;\n        const W bound=unit_pair_bound(sum,hi);\n\
+    \        if(pair_range<=bound)return {{},true};\n        const U mean=sum/2,e=mean*static_cast<U>(m)+h;\n\
+    \        if(!bound && !r)return {{e,2},false};\n        W d=0,range=1;\n     \
+    \   for(S j=0;j<pair_fields&&range<=bound;++j){\n            const auto& f=fields[j];\n\
+    \            const U z=f.reduce(e),base=f.reduce(z*f.reduce(2*z+2*m*r));\n   \
+    \         const U residue=f.reduce(f.reduce(second[j][i]+f.p-base)*im2[j]);\n\
+    \            lift_crt(d,range,residue,f,pair_inverse[j],false);range*=f.p;\n \
+    \       }\n        if(d>bound||2*d<r)throw std::logic_error(\"invalid sparse convolution\
+    \ pair moment\");\n        const W delta=2*d-r;\n        U diff=0;\n        if(delta){\n\
+    \            const U high=static_cast<U>(delta>>64);\n            const unsigned\
+    \ bits=high?64+std::bit_width(high):std::bit_width(static_cast<U>(delta));\n \
+    \           diff=U(1)<<((bits+1)/2);\n            for(;;){\n                const\
+    \ U next=(diff+static_cast<U>(delta/diff))/2;\n                if(next>=diff)break;\n\
+    \                diff=next;\n            }\n        }\n        if(W(diff)*diff!=delta||diff>gap||((sum-diff)&1))\n\
+    \            throw std::logic_error(\"invalid sparse convolution unit pair\");\n\
+    \        if(!diff)return {{e,2},false};\n        const U q0=(sum-diff)/2,q1=(sum+diff)/2;\n\
+    \        return {{q0*static_cast<U>(m)+h,1},false,{q1*static_cast<U>(m)+h,1}};\n\
     \    }\n\n    [[nodiscard]] Guess guess(S h)const{\n        const S i=row(h);\n\
     \        if(i==absent)return {};\n        const U c=mass[i];\n        if(!c)return\
-    \ {};\n        const W moment=first(i);\n        const W mean=moment<=std::numeric_limits<U>::max()?W(static_cast<U>(moment)/c):moment/c;\n\
-    \        const U hi=upper-(h>tail);\n        if(mean>hi||mean*c!=moment)return\
-    \ {};\n        const U q=static_cast<U>(mean),e=q*static_cast<U>(m)+h;\n     \
-    \   if(!q||q==hi)return {{e,c},false};\n        // q_j^2 <= hi*q_j and sum c_j*q_j\
-    \ == c*q give\n        // sum c_j*(q_j-q)^2 <= c*q*(hi-q), in quotient units.\n\
-    \        const unsigned needed=std::bit_width(c)+std::bit_width(q)+std::bit_width(hi-q);\n\
+    \ {};\n        const W moment=first(i);\n        const U hi=upper-(h>tail);\n\
+    \        if(unit&&c==1){\n            if(moment>hi)throw std::logic_error(\"invalid\
+    \ sparse convolution unit first moment\");\n            return {{static_cast<U>(moment)*static_cast<U>(m)+h,1},false};\n\
+    \        }\n        const W mean=moment<=std::numeric_limits<U>::max()?W(static_cast<U>(moment)/c):moment/c;\n\
+    \        if(mean>hi||mean*c!=moment)return {};\n        const U q=static_cast<U>(mean),e=q*static_cast<U>(m)+h;\n\
+    \        if(!q||q==hi)return {{e,c},false};\n        // q_j^2 <= hi*q_j and sum\
+    \ c_j*q_j == c*q give\n        // sum c_j*(q_j-q)^2 <= c*q*(hi-q), in quotient\
+    \ units.\n        const unsigned needed=std::bit_width(c)+std::bit_width(q)+std::bit_width(hi-q);\n\
     \        for(S j=0;j<field_count;++j){\n            const auto& f=fields[j];\n\
     \            const U z=f.reduce(e);\n            if(second[j][i]!=f.reduce(f.reduce(f.reduce(c)*z)*z))return\
     \ {};\n        }\n        if(verified_bits<needed)return {{},true};\n        return\
-    \ {{e,c},false};\n    }\n\n    [[nodiscard]] S remove(Term t){\n        const\
-    \ U q=t.exponent/m;\n        const S h=t.exponent%m,i=row(h);\n        const W\
-    \ value=W(t.coefficient)*q;\n        if(i==absent||t.coefficient>mass[i]||value>first(i))\n\
-    \            throw std::logic_error(\"sparse convolution retained subtraction\"\
-    );\n        if(first128.empty())first64[i]-=static_cast<U>(value);\n        else\
-    \ first128[i]-=value;\n        if(!(mass[i]-=t.coefficient)){\n            if(first(i))throw\
-    \ std::logic_error(\"sparse convolution retained first moment\");\n          \
-    \  --occupied;return m;\n        }\n        for(S j=0;j<field_count;++j){\n  \
-    \          const auto& f=fields[j];\n            const U z=f.reduce(t.exponent),x=f.reduce(f.reduce(f.reduce(t.coefficient)*z)*z),y=second[j][i];\n\
+    \ {{e,c},false};\n    }\n\n    [[nodiscard]] PairGuess guess_unit(S h,S i)const{\n\
+    \        if(mass[i]!=2){\n            const auto g=guess(h);\n            return\
+    \ {g.term,g.incomplete};\n        }\n        const U hi=upper-(h>tail);\n    \
+    \    const W moment=first(i);\n        if(moment>W(2)*hi)throw std::logic_error(\"\
+    invalid sparse convolution unit pair first moment\");\n        return unit_pair(i,h,static_cast<U>(moment),hi);\n\
+    \    }\n\n    [[nodiscard]] S remove(Term t){\n        const U q=t.exponent/m;\n\
+    \        const S h=t.exponent%m,i=row(h);\n        const W value=W(t.coefficient)*q;\n\
+    \        if(i==absent||t.coefficient>mass[i]||value>first(i))\n            throw\
+    \ std::logic_error(\"sparse convolution retained subtraction\");\n        if(first128.empty())first64[i]-=static_cast<U>(value);\n\
+    \        else first128[i]-=value;\n        if(!(mass[i]-=t.coefficient)){\n  \
+    \          if(first(i))throw std::logic_error(\"sparse convolution retained first\
+    \ moment\");\n            --occupied;return m;\n        }\n        for(S j=0;j<field_count;++j){\n\
+    \            const auto& f=fields[j];\n            const U z=f.reduce(t.exponent),x=f.reduce(f.reduce(f.reduce(t.coefficient)*z)*z),y=second[j][i];\n\
     \            second[j][i]=static_cast<F>(y>=x?y-x:y+f.p-x);\n        }\n     \
     \   return h;\n    }\n};\n\n// Each partial CRT representative is at most the\
     \ actual moment. With a\n// uint64 bound, the preceding CRT range fits until this\
@@ -645,7 +681,7 @@ data:
     \ std::vector<Term>& b,\n                                        U sa,U sb,S m,S\
     \ n,U high,U rem,\n                                        const std::vector<Term>&\
     \ xs,bool square,\n                                        std::vector<Term>*\
-    \ direct=nullptr){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;\n\
+    \ direct=nullptr,bool unit=false){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n\
     \    out.mass.resize(m);out.queued.resize(m);\n    const FoldBuckets bucket(m);\n\
     \    const FoldLayout layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),\n\
     \                            bucket_ids(xs,bucket),m,n};\n    const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);\n\
@@ -655,11 +691,13 @@ data:
     \ have_mass=cap==0,have_qu=qcap==0;\n    for(S fi=0;fi<fields.size();++fi){\n\
     \        const auto f=fields[fi];\n        const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
     \        out.second[fi]=std::move(v[2]);out.field_count=fi+1;\n        out.verified_bits+=static_cast<unsigned>(std::bit_width(p)-1);\n\
-    \        if(!have_mass||!have_qu){\n            const U inv=modpow(f.reduce_w(range),p-2,p);\n\
-    \            const bool saturated=range>wmax/p;\n            if(!have_mass)for(S\
-    \ i=0;i<m;++i)lift_crt64(out.mass[i],static_cast<U>(range),v[0][i],f,inv);\n \
-    \           if(!have_qu){\n                const U im=modpow(m,p-2,p);\n     \
-    \           const auto quotient=[&](S i){return f.reduce((v[1][i]+p-f.reduce(U(v[0][i])*i))*im);};\n\
+    \        if(unit&&out.pair_range<=wmax/p){\n            const U im=modpow(m,p-2,p);\n\
+    \            out.im2[fi]=f.reduce(im*im);\n            out.pair_inverse[fi]=modpow(f.reduce_w(out.pair_range),p-2,p);\n\
+    \            out.pair_range*=p;++out.pair_fields;\n        }\n        if(!have_mass||!have_qu){\n\
+    \            const U inv=modpow(f.reduce_w(range),p-2,p);\n            const bool\
+    \ saturated=range>wmax/p;\n            if(!have_mass)for(S i=0;i<m;++i)lift_crt64(out.mass[i],static_cast<U>(range),v[0][i],f,inv);\n\
+    \            if(!have_qu){\n                const U im=modpow(m,p-2,p);\n    \
+    \            const auto quotient=[&](S i){return f.reduce((v[1][i]+p-f.reduce(U(v[0][i])*i))*im);};\n\
     \                if(narrow)for(S i=0;i<m;++i)lift_crt64(out.first64[i],static_cast<U>(range),quotient(i),f,inv);\n\
     \                else for(S i=0;i<m;++i)lift_crt(out.first128[i],range,quotient(i),f,inv,saturated);\n\
     \            }\n            if(!saturated)range*=p;\n            if(!have_mass&&(saturated||range>cap)){\n\
@@ -670,9 +708,13 @@ data:
     \   have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
     \        }\n        if(have_mass&&have_qu){\n            bool more=false;\n  \
     \          if(direct)direct->clear();\n            for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n\
-    \                const auto g=out.guess(i);\n                more=g.incomplete;\n\
+    \                // Only singletons count for the virtual legacy schedule.\n \
+    \               const auto g=out.guess(i);\n                more=g.incomplete;\n\
     \                if(direct&&g.term.coefficient)direct->push_back(g.term);\n  \
-    \          }\n            if(!more)break;\n            if(direct&&fi+1==fields.size())\n\
+    \              if(unit&&out.mass[i]==2&&!g.term.coefficient)\n               \
+    \     more|=out.pair_range<=RetainedFold::unit_pair_bound(static_cast<U>(out.first(i)),\n\
+    \                                                                      out.upper-(i>out.tail));\n\
+    \            }\n            if(!more)break;\n            if(direct&&fi+1==fields.size())\n\
     \                throw std::logic_error(\"sparse convolution shadow certificate\
     \ exhausted\");\n        }\n    }\n    if(!have_mass||!have_qu)throw std::logic_error(\"\
     sparse convolution retained CRT exhausted\");\n    return out;\n}\n\nusing PeelQueue=std::vector<std::pair<unsigned,F>>;\n\
@@ -685,32 +727,41 @@ data:
     \ retained total\");\n        rem-=t.coefficient;\n        out.push_back(t);\n\
     \        for(unsigned j=0;j<tables.size();++j){\n            auto& f=tables[j];\n\
     \            enqueue_residual(f,j,f.remove(t),queue);\n        }\n        return\
-    \ false;\n    };\n    const auto recover=[&](unsigned slot,S i){\n        const\
-    \ auto t=tables[slot].guess(i).term;\n        return t.coefficient&&accept(t);\n\
-    \    };\n    const auto slot=static_cast<unsigned>(tables.size()-1);\n    if(initial){\n\
-    \        const auto& f=tables.back();\n        for(const auto t:*initial){\n \
-    \           // This row was a singleton before subtracting the additional\n  \
-    \          // known terms. Its only term is either unchanged or now absent.\n\
-    \            if(f.mass[f.row(t.exponent%f.m)]&&accept(t))return true;\n      \
-    \  }\n    }else{\n        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return\
+    \ false;\n    };\n    const auto recover=[&](unsigned slot,S h){\n        const\
+    \ auto& f=tables[slot];\n        if(f.unit){\n            const S i=f.row(h);\n\
+    \            if(i!=RetainedFold::absent&&f.mass[i]==2){\n                const\
+    \ auto g=f.guess_unit(h,i);\n                if(!g.term.coefficient)return false;\n\
+    \                if(limit-out.size()<S(1)+(g.other.coefficient!=0))return true;\n\
+    \                return accept(g.term)||(g.other.coefficient&&accept(g.other));\n\
+    \            }\n        }\n        const auto t=f.guess(h).term;\n        return\
+    \ t.coefficient&&accept(t);\n    };\n    const auto slot=static_cast<unsigned>(tables.size()-1);\n\
+    \    if(initial){\n        const auto& f=tables.back();\n        for(const auto\
+    \ t:*initial){\n            // This row was a singleton before subtracting the\
+    \ additional\n            // known terms. Its only term is either unchanged or\
+    \ now absent.\n            if(f.mass[f.row(t.exponent%f.m)]&&accept(t))return\
+    \ true;\n        }\n    }else{\n        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return\
     \ true;\n    }\n    while(!queue.empty()&&rem){\n        const auto [j,h]=queue.back();queue.pop_back();\n\
     \        auto& f=tables[j];\n        f.queued[f.row(h)]=0;\n        if(recover(j,h))return\
     \ true;\n    }\n    return false;\n}\n\ninline void sort_fold_tail(std::vector<Term>&\
     \ xs,S before){\n    if(xs.size()==before)return;\n    const auto it=xs.begin()+static_cast<std::ptrdiff_t>(before);\n\
     \    std::sort(it,xs.end(),by_exponent);\n    if(before)std::inplace_merge(xs.begin(),it,xs.end(),by_exponent);\n\
-    }\n\ninline Status folded(const std::vector<Term>& a,const std::vector<Term>&\
-    \ b,U sa,U sb,\n                     const Options& cfg,Result& result) {\n  \
-    \  const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
+    }\n\ninline bool use_unit_pair_recovery(S na,S nb,U sa,U sb,S output_limit,bool\
+    \ square=false) {\n    // A very redundant raw product rarely offers useful two-atom\
+    \ bins.\n    // In a square, almost all distinct off-diagonal output weights start\n\
+    \    // at two, rather than one. This is just a route selection heuristic.\n \
+    \   return !square&&sa==na&&sb==nb&&W(na)*nb<=W(4)*output_limit;\n}\n\ninline\
+    \ Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,\n\
+    \                     const Options& cfg,Result& result) {\n    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
     \    if (cap < 64) return Status::work_limit;\n    const S lower=a.size()+b.size()-1;\n\
     \    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));\n    U seed=cfg.seed,\
     \ rem=sa*sb, shadow_rem=0;\n    const U high=a.back().exponent+b.back().exponent;\n\
     \    auto& xs=result.terms;\n    xs.reserve(std::min(cfg.max_output,lower));\n\
-    \    const bool square=a==b;\n    unsigned stalled=0;\n    std::deque<RetainedFold>\
-    \ tables;\n    std::vector<Term> shadow, direct;\n    bool have_shadow=false;\n\
-    \    S cells=0;\n    for (unsigned r = 0; r < cfg.max_folds; ++r) {\n        const\
-    \ S m=prime_bucket(len,seed);\n        if (!m) break;\n        ++result.folds;\n\
-    \        result.largest_transform=std::max(result.largest_transform,len);\n  \
-    \      S legacy_added,legacy_buckets;\n        if(m>=128&&m<=(S(1)<<18)&&cfg.max_folds>1){\n\
+    \    const bool square=a==b,unit=use_unit_pair_recovery(a.size(),b.size(),sa,sb,cfg.max_output,square);\n\
+    \    unsigned stalled=0;\n    std::deque<RetainedFold> tables;\n    std::vector<Term>\
+    \ shadow, direct;\n    bool have_shadow=false;\n    S cells=0;\n    for (unsigned\
+    \ r = 0; r < cfg.max_folds; ++r) {\n        const S m=prime_bucket(len,seed);\n\
+    \        if (!m) break;\n        ++result.folds;\n        result.largest_transform=std::max(result.largest_transform,len);\n\
+    \        S legacy_added,legacy_buckets;\n        if(m>=128&&m<=(S(1)<<18)&&cfg.max_folds>1){\n\
     \            if(!have_shadow){\n                std::sort(xs.begin(),xs.end(),by_exponent);\n\
     \                shadow=xs;shadow_rem=rem;have_shadow=true;\n            }\n \
     \           constexpr S cell_limit=640*1024;\n            while(!tables.empty()&&(tables.size()>=3||cells+m>cell_limit)){\n\
@@ -719,7 +770,7 @@ data:
     \      // fresh-isolation algorithm, including tight work budgets.\n         \
     \   // One transform sketch first classifies its virtual residual,\n         \
     \   // then becomes our true residual by subtracting extra terms.\n          \
-    \  tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,square,&direct));\n\
+    \  tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,square,&direct,unit));\n\
     \            cells+=m;\n            auto& f=tables.back();\n            if(f.occupied>cfg.max_output-shadow.size())return\
     \ Status::output_limit;\n            legacy_added=direct.size();legacy_buckets=f.occupied-legacy_added;\n\
     \            PeelQueue todo;\n            const auto slot=static_cast<unsigned>(tables.size()-1);\n\
@@ -728,8 +779,9 @@ data:
     \          throw std::logic_error(\"sparse convolution shadow mass mismatch\"\
     );\n                    ++j;\n                }else enqueue_residual(f,slot,f.remove(t),todo);\n\
     \            }\n            if(j!=shadow.size())throw std::logic_error(\"sparse\
-    \ convolution shadow membership\");\n            const S before=xs.size();\n \
-    \           if(f.occupied>cfg.max_output-before||\n               peel_retained(tables,rem,cfg.max_output,xs,&direct,std::move(todo)))\n\
+    \ convolution shadow membership\");\n            if(unit)for(S h=0;h<m;++h)if(f.mass[h]==2)enqueue_residual(f,slot,h,todo);\n\
+    \            const S before=xs.size();\n            if(f.occupied>cfg.max_output-before||\n\
+    \               peel_retained(tables,rem,cfg.max_output,xs,&direct,std::move(todo)))\n\
     \                return Status::output_limit;\n            sort_fold_tail(xs,before);\n\
     \            if(!rem)return Status::exact;\n            for(auto& t:tables){\n\
     \                if(t.occupied>cfg.max_output-xs.size())return Status::output_limit;\n\
@@ -1276,48 +1328,81 @@ data:
     \ earlier bucketings. Every live record is an exact residual\n// zeroth/first\
     \ moment and a collection of modular second moments; removing\n// a proved term\
     \ is exact in every table, even after the original fold.\nstruct RetainedFold\
-    \ {\n    struct Guess{Term term{};bool incomplete=false;};\n    S m=0,occupied=0,field_count=0;\n\
-    \    U upper=0,tail=0;\n    unsigned verified_bits=0;\n    static constexpr F\
-    \ absent=std::numeric_limits<F>::max();\n    std::vector<F> row_ids; // allocated\
-    \ only for sparse retained tables\n    std::vector<U> mass, first64;\n    std::vector<W>\
-    \ first128;\n    std::array<std::vector<F>,fields.size()> second;\n    std::vector<unsigned\
-    \ char> queued;\n\n    [[nodiscard]] S row(S h)const{return row_ids.empty()?h:row_ids[h];}\n\
-    \    [[nodiscard]] W first(S i)const{return first128.empty()?W(first64[i]):first128[i];}\n\
-    \n    // All live flags are clear at the end of a completed pass. Never\n    //\
-    \ compact a table while propagation is in progress.\n    void compact(){\n   \
-    \     if(occupied*2>=mass.size())return;\n        if(row_ids.empty()){\n     \
-    \       row_ids.resize(m);\n            for(S i=0;i<m;++i)row_ids[i]=static_cast<F>(i);\n\
-    \        }\n        std::vector<U> next_mass;next_mass.reserve(occupied);\n  \
-    \      std::vector<U> next_first64;\n        std::vector<W> next_first128;\n \
-    \       const bool narrow=first128.empty();\n        if(narrow)next_first64.reserve(occupied);\n\
-    \        else next_first128.reserve(occupied);\n        std::array<std::vector<F>,fields.size()>\
-    \ next_second;\n        for(S j=0;j<field_count;++j)next_second[j].reserve(occupied);\n\
-    \        for(F& id:row_ids){\n            if(id==absent)continue;\n          \
-    \  const S i=id;\n            if(!mass[i]){id=absent;continue;}\n            id=static_cast<F>(next_mass.size());\n\
-    \            next_mass.push_back(mass[i]);\n            if(narrow)next_first64.push_back(first64[i]);\n\
-    \            else next_first128.push_back(first128[i]);\n            for(S j=0;j<field_count;++j)next_second[j].push_back(second[j][i]);\n\
+    \ {\n    struct Guess{Term term{};bool incomplete=false;};\n    struct PairGuess{Term\
+    \ term{};bool incomplete=false;Term other{};};\n    S m=0,occupied=0,field_count=0,pair_fields=0;\n\
+    \    U upper=0,tail=0;\n    unsigned verified_bits=0;\n    bool unit=false;\n\
+    \    std::array<U,fields.size()> im2{},pair_inverse{};\n    W pair_range=1;\n\
+    \    static constexpr F absent=std::numeric_limits<F>::max();\n    std::vector<F>\
+    \ row_ids; // allocated only for sparse retained tables\n    std::vector<U> mass,\
+    \ first64;\n    std::vector<W> first128;\n    std::array<std::vector<F>,fields.size()>\
+    \ second;\n    std::vector<unsigned char> queued;\n\n    [[nodiscard]] S row(S\
+    \ h)const{return row_ids.empty()?h:row_ids[h];}\n    [[nodiscard]] W first(S i)const{return\
+    \ first128.empty()?W(first64[i]):first128[i];}\n\n    // All live flags are clear\
+    \ at the end of a completed pass. Never\n    // compact a table while propagation\
+    \ is in progress.\n    void compact(){\n        if(occupied*2>=mass.size())return;\n\
+    \        if(row_ids.empty()){\n            row_ids.resize(m);\n            for(S\
+    \ i=0;i<m;++i)row_ids[i]=static_cast<F>(i);\n        }\n        std::vector<U>\
+    \ next_mass;next_mass.reserve(occupied);\n        std::vector<U> next_first64;\n\
+    \        std::vector<W> next_first128;\n        const bool narrow=first128.empty();\n\
+    \        if(narrow)next_first64.reserve(occupied);\n        else next_first128.reserve(occupied);\n\
+    \        std::array<std::vector<F>,fields.size()> next_second;\n        for(S\
+    \ j=0;j<field_count;++j)next_second[j].reserve(occupied);\n        for(F& id:row_ids){\n\
+    \            if(id==absent)continue;\n            const S i=id;\n            if(!mass[i]){id=absent;continue;}\n\
+    \            id=static_cast<F>(next_mass.size());\n            next_mass.push_back(mass[i]);\n\
+    \            if(narrow)next_first64.push_back(first64[i]);\n            else next_first128.push_back(first128[i]);\n\
+    \            for(S j=0;j<field_count;++j)next_second[j].push_back(second[j][i]);\n\
     \        }\n        mass.swap(next_mass);first64.swap(next_first64);first128.swap(next_first128);\n\
     \        second.swap(next_second);\n        std::vector<unsigned char>(occupied).swap(queued);\n\
+    \    }\n\n    // For unit inputs, a mass-two row is either one coefficient two\n\
+    \    // or two coefficients one. Write S=q1+q2, q0=floor(S/2), r=S%2.\n    //\
+    \ The centered sum D=(q1-q0)^2+(q2-q0)^2 determines the two\n    // quotients\
+    \ by (q1-q2)^2=2D-r^2. Since each q lies in [0,hi],\n    // |q1-q2| <= min(S,2hi-S),\
+    \ giving an exact CRT upper bound.\n    [[nodiscard]] static W unit_pair_bound(U\
+    \ sum,U hi){\n        const U gap=std::min(sum,2*hi-sum);\n        return (W(gap)*gap+(sum&1))/2;\n\
+    \    }\n\n    [[nodiscard]] PairGuess unit_pair(S i,S h,U sum,U hi)const{\n  \
+    \      const U gap=std::min(sum,2*hi-sum),r=sum&1;\n        const W bound=unit_pair_bound(sum,hi);\n\
+    \        if(pair_range<=bound)return {{},true};\n        const U mean=sum/2,e=mean*static_cast<U>(m)+h;\n\
+    \        if(!bound && !r)return {{e,2},false};\n        W d=0,range=1;\n     \
+    \   for(S j=0;j<pair_fields&&range<=bound;++j){\n            const auto& f=fields[j];\n\
+    \            const U z=f.reduce(e),base=f.reduce(z*f.reduce(2*z+2*m*r));\n   \
+    \         const U residue=f.reduce(f.reduce(second[j][i]+f.p-base)*im2[j]);\n\
+    \            lift_crt(d,range,residue,f,pair_inverse[j],false);range*=f.p;\n \
+    \       }\n        if(d>bound||2*d<r)throw std::logic_error(\"invalid sparse convolution\
+    \ pair moment\");\n        const W delta=2*d-r;\n        U diff=0;\n        if(delta){\n\
+    \            const U high=static_cast<U>(delta>>64);\n            const unsigned\
+    \ bits=high?64+std::bit_width(high):std::bit_width(static_cast<U>(delta));\n \
+    \           diff=U(1)<<((bits+1)/2);\n            for(;;){\n                const\
+    \ U next=(diff+static_cast<U>(delta/diff))/2;\n                if(next>=diff)break;\n\
+    \                diff=next;\n            }\n        }\n        if(W(diff)*diff!=delta||diff>gap||((sum-diff)&1))\n\
+    \            throw std::logic_error(\"invalid sparse convolution unit pair\");\n\
+    \        if(!diff)return {{e,2},false};\n        const U q0=(sum-diff)/2,q1=(sum+diff)/2;\n\
+    \        return {{q0*static_cast<U>(m)+h,1},false,{q1*static_cast<U>(m)+h,1}};\n\
     \    }\n\n    [[nodiscard]] Guess guess(S h)const{\n        const S i=row(h);\n\
     \        if(i==absent)return {};\n        const U c=mass[i];\n        if(!c)return\
-    \ {};\n        const W moment=first(i);\n        const W mean=moment<=std::numeric_limits<U>::max()?W(static_cast<U>(moment)/c):moment/c;\n\
-    \        const U hi=upper-(h>tail);\n        if(mean>hi||mean*c!=moment)return\
-    \ {};\n        const U q=static_cast<U>(mean),e=q*static_cast<U>(m)+h;\n     \
-    \   if(!q||q==hi)return {{e,c},false};\n        // q_j^2 <= hi*q_j and sum c_j*q_j\
-    \ == c*q give\n        // sum c_j*(q_j-q)^2 <= c*q*(hi-q), in quotient units.\n\
-    \        const unsigned needed=std::bit_width(c)+std::bit_width(q)+std::bit_width(hi-q);\n\
+    \ {};\n        const W moment=first(i);\n        const U hi=upper-(h>tail);\n\
+    \        if(unit&&c==1){\n            if(moment>hi)throw std::logic_error(\"invalid\
+    \ sparse convolution unit first moment\");\n            return {{static_cast<U>(moment)*static_cast<U>(m)+h,1},false};\n\
+    \        }\n        const W mean=moment<=std::numeric_limits<U>::max()?W(static_cast<U>(moment)/c):moment/c;\n\
+    \        if(mean>hi||mean*c!=moment)return {};\n        const U q=static_cast<U>(mean),e=q*static_cast<U>(m)+h;\n\
+    \        if(!q||q==hi)return {{e,c},false};\n        // q_j^2 <= hi*q_j and sum\
+    \ c_j*q_j == c*q give\n        // sum c_j*(q_j-q)^2 <= c*q*(hi-q), in quotient\
+    \ units.\n        const unsigned needed=std::bit_width(c)+std::bit_width(q)+std::bit_width(hi-q);\n\
     \        for(S j=0;j<field_count;++j){\n            const auto& f=fields[j];\n\
     \            const U z=f.reduce(e);\n            if(second[j][i]!=f.reduce(f.reduce(f.reduce(c)*z)*z))return\
     \ {};\n        }\n        if(verified_bits<needed)return {{},true};\n        return\
-    \ {{e,c},false};\n    }\n\n    [[nodiscard]] S remove(Term t){\n        const\
-    \ U q=t.exponent/m;\n        const S h=t.exponent%m,i=row(h);\n        const W\
-    \ value=W(t.coefficient)*q;\n        if(i==absent||t.coefficient>mass[i]||value>first(i))\n\
-    \            throw std::logic_error(\"sparse convolution retained subtraction\"\
-    );\n        if(first128.empty())first64[i]-=static_cast<U>(value);\n        else\
-    \ first128[i]-=value;\n        if(!(mass[i]-=t.coefficient)){\n            if(first(i))throw\
-    \ std::logic_error(\"sparse convolution retained first moment\");\n          \
-    \  --occupied;return m;\n        }\n        for(S j=0;j<field_count;++j){\n  \
-    \          const auto& f=fields[j];\n            const U z=f.reduce(t.exponent),x=f.reduce(f.reduce(f.reduce(t.coefficient)*z)*z),y=second[j][i];\n\
+    \ {{e,c},false};\n    }\n\n    [[nodiscard]] PairGuess guess_unit(S h,S i)const{\n\
+    \        if(mass[i]!=2){\n            const auto g=guess(h);\n            return\
+    \ {g.term,g.incomplete};\n        }\n        const U hi=upper-(h>tail);\n    \
+    \    const W moment=first(i);\n        if(moment>W(2)*hi)throw std::logic_error(\"\
+    invalid sparse convolution unit pair first moment\");\n        return unit_pair(i,h,static_cast<U>(moment),hi);\n\
+    \    }\n\n    [[nodiscard]] S remove(Term t){\n        const U q=t.exponent/m;\n\
+    \        const S h=t.exponent%m,i=row(h);\n        const W value=W(t.coefficient)*q;\n\
+    \        if(i==absent||t.coefficient>mass[i]||value>first(i))\n            throw\
+    \ std::logic_error(\"sparse convolution retained subtraction\");\n        if(first128.empty())first64[i]-=static_cast<U>(value);\n\
+    \        else first128[i]-=value;\n        if(!(mass[i]-=t.coefficient)){\n  \
+    \          if(first(i))throw std::logic_error(\"sparse convolution retained first\
+    \ moment\");\n            --occupied;return m;\n        }\n        for(S j=0;j<field_count;++j){\n\
+    \            const auto& f=fields[j];\n            const U z=f.reduce(t.exponent),x=f.reduce(f.reduce(f.reduce(t.coefficient)*z)*z),y=second[j][i];\n\
     \            second[j][i]=static_cast<F>(y>=x?y-x:y+f.p-x);\n        }\n     \
     \   return h;\n    }\n};\n\n// Each partial CRT representative is at most the\
     \ actual moment. With a\n// uint64 bound, the preceding CRT range fits until this\
@@ -1327,7 +1412,7 @@ data:
     \ std::vector<Term>& b,\n                                        U sa,U sb,S m,S\
     \ n,U high,U rem,\n                                        const std::vector<Term>&\
     \ xs,bool square,\n                                        std::vector<Term>*\
-    \ direct=nullptr){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;\n\
+    \ direct=nullptr,bool unit=false){\n    RetainedFold out;\n    out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;\n\
     \    out.mass.resize(m);out.queued.resize(m);\n    const FoldBuckets bucket(m);\n\
     \    const FoldLayout layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),\n\
     \                            bucket_ids(xs,bucket),m,n};\n    const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);\n\
@@ -1337,11 +1422,13 @@ data:
     \ have_mass=cap==0,have_qu=qcap==0;\n    for(S fi=0;fi<fields.size();++fi){\n\
     \        const auto f=fields[fi];\n        const U p=f.p;\n        auto v=f.run(a,b,xs,layout,square,have_mass&&have_qu);\n\
     \        out.second[fi]=std::move(v[2]);out.field_count=fi+1;\n        out.verified_bits+=static_cast<unsigned>(std::bit_width(p)-1);\n\
-    \        if(!have_mass||!have_qu){\n            const U inv=modpow(f.reduce_w(range),p-2,p);\n\
-    \            const bool saturated=range>wmax/p;\n            if(!have_mass)for(S\
-    \ i=0;i<m;++i)lift_crt64(out.mass[i],static_cast<U>(range),v[0][i],f,inv);\n \
-    \           if(!have_qu){\n                const U im=modpow(m,p-2,p);\n     \
-    \           const auto quotient=[&](S i){return f.reduce((v[1][i]+p-f.reduce(U(v[0][i])*i))*im);};\n\
+    \        if(unit&&out.pair_range<=wmax/p){\n            const U im=modpow(m,p-2,p);\n\
+    \            out.im2[fi]=f.reduce(im*im);\n            out.pair_inverse[fi]=modpow(f.reduce_w(out.pair_range),p-2,p);\n\
+    \            out.pair_range*=p;++out.pair_fields;\n        }\n        if(!have_mass||!have_qu){\n\
+    \            const U inv=modpow(f.reduce_w(range),p-2,p);\n            const bool\
+    \ saturated=range>wmax/p;\n            if(!have_mass)for(S i=0;i<m;++i)lift_crt64(out.mass[i],static_cast<U>(range),v[0][i],f,inv);\n\
+    \            if(!have_qu){\n                const U im=modpow(m,p-2,p);\n    \
+    \            const auto quotient=[&](S i){return f.reduce((v[1][i]+p-f.reduce(U(v[0][i])*i))*im);};\n\
     \                if(narrow)for(S i=0;i<m;++i)lift_crt64(out.first64[i],static_cast<U>(range),quotient(i),f,inv);\n\
     \                else for(S i=0;i<m;++i)lift_crt(out.first128[i],range,quotient(i),f,inv,saturated);\n\
     \            }\n            if(!saturated)range*=p;\n            if(!have_mass&&(saturated||range>cap)){\n\
@@ -1352,9 +1439,13 @@ data:
     \   have_mass=true;\n            }\n            if(saturated||range>qcap)have_qu=true;\n\
     \        }\n        if(have_mass&&have_qu){\n            bool more=false;\n  \
     \          if(direct)direct->clear();\n            for(S i=0;i<m&&!more;++i)if(out.mass[i]){\n\
-    \                const auto g=out.guess(i);\n                more=g.incomplete;\n\
+    \                // Only singletons count for the virtual legacy schedule.\n \
+    \               const auto g=out.guess(i);\n                more=g.incomplete;\n\
     \                if(direct&&g.term.coefficient)direct->push_back(g.term);\n  \
-    \          }\n            if(!more)break;\n            if(direct&&fi+1==fields.size())\n\
+    \              if(unit&&out.mass[i]==2&&!g.term.coefficient)\n               \
+    \     more|=out.pair_range<=RetainedFold::unit_pair_bound(static_cast<U>(out.first(i)),\n\
+    \                                                                      out.upper-(i>out.tail));\n\
+    \            }\n            if(!more)break;\n            if(direct&&fi+1==fields.size())\n\
     \                throw std::logic_error(\"sparse convolution shadow certificate\
     \ exhausted\");\n        }\n    }\n    if(!have_mass||!have_qu)throw std::logic_error(\"\
     sparse convolution retained CRT exhausted\");\n    return out;\n}\n\nusing PeelQueue=std::vector<std::pair<unsigned,F>>;\n\
@@ -1367,32 +1458,41 @@ data:
     \ retained total\");\n        rem-=t.coefficient;\n        out.push_back(t);\n\
     \        for(unsigned j=0;j<tables.size();++j){\n            auto& f=tables[j];\n\
     \            enqueue_residual(f,j,f.remove(t),queue);\n        }\n        return\
-    \ false;\n    };\n    const auto recover=[&](unsigned slot,S i){\n        const\
-    \ auto t=tables[slot].guess(i).term;\n        return t.coefficient&&accept(t);\n\
-    \    };\n    const auto slot=static_cast<unsigned>(tables.size()-1);\n    if(initial){\n\
-    \        const auto& f=tables.back();\n        for(const auto t:*initial){\n \
-    \           // This row was a singleton before subtracting the additional\n  \
-    \          // known terms. Its only term is either unchanged or now absent.\n\
-    \            if(f.mass[f.row(t.exponent%f.m)]&&accept(t))return true;\n      \
-    \  }\n    }else{\n        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return\
+    \ false;\n    };\n    const auto recover=[&](unsigned slot,S h){\n        const\
+    \ auto& f=tables[slot];\n        if(f.unit){\n            const S i=f.row(h);\n\
+    \            if(i!=RetainedFold::absent&&f.mass[i]==2){\n                const\
+    \ auto g=f.guess_unit(h,i);\n                if(!g.term.coefficient)return false;\n\
+    \                if(limit-out.size()<S(1)+(g.other.coefficient!=0))return true;\n\
+    \                return accept(g.term)||(g.other.coefficient&&accept(g.other));\n\
+    \            }\n        }\n        const auto t=f.guess(h).term;\n        return\
+    \ t.coefficient&&accept(t);\n    };\n    const auto slot=static_cast<unsigned>(tables.size()-1);\n\
+    \    if(initial){\n        const auto& f=tables.back();\n        for(const auto\
+    \ t:*initial){\n            // This row was a singleton before subtracting the\
+    \ additional\n            // known terms. Its only term is either unchanged or\
+    \ now absent.\n            if(f.mass[f.row(t.exponent%f.m)]&&accept(t))return\
+    \ true;\n        }\n    }else{\n        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return\
     \ true;\n    }\n    while(!queue.empty()&&rem){\n        const auto [j,h]=queue.back();queue.pop_back();\n\
     \        auto& f=tables[j];\n        f.queued[f.row(h)]=0;\n        if(recover(j,h))return\
     \ true;\n    }\n    return false;\n}\n\ninline void sort_fold_tail(std::vector<Term>&\
     \ xs,S before){\n    if(xs.size()==before)return;\n    const auto it=xs.begin()+static_cast<std::ptrdiff_t>(before);\n\
     \    std::sort(it,xs.end(),by_exponent);\n    if(before)std::inplace_merge(xs.begin(),it,xs.end(),by_exponent);\n\
-    }\n\ninline Status folded(const std::vector<Term>& a,const std::vector<Term>&\
-    \ b,U sa,U sb,\n                     const Options& cfg,Result& result) {\n  \
-    \  const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
+    }\n\ninline bool use_unit_pair_recovery(S na,S nb,U sa,U sb,S output_limit,bool\
+    \ square=false) {\n    // A very redundant raw product rarely offers useful two-atom\
+    \ bins.\n    // In a square, almost all distinct off-diagonal output weights start\n\
+    \    // at two, rather than one. This is just a route selection heuristic.\n \
+    \   return !square&&sa==na&&sb==nb&&W(na)*nb<=W(4)*output_limit;\n}\n\ninline\
+    \ Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,\n\
+    \                     const Options& cfg,Result& result) {\n    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
     \    if (cap < 64) return Status::work_limit;\n    const S lower=a.size()+b.size()-1;\n\
     \    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));\n    U seed=cfg.seed,\
     \ rem=sa*sb, shadow_rem=0;\n    const U high=a.back().exponent+b.back().exponent;\n\
     \    auto& xs=result.terms;\n    xs.reserve(std::min(cfg.max_output,lower));\n\
-    \    const bool square=a==b;\n    unsigned stalled=0;\n    std::deque<RetainedFold>\
-    \ tables;\n    std::vector<Term> shadow, direct;\n    bool have_shadow=false;\n\
-    \    S cells=0;\n    for (unsigned r = 0; r < cfg.max_folds; ++r) {\n        const\
-    \ S m=prime_bucket(len,seed);\n        if (!m) break;\n        ++result.folds;\n\
-    \        result.largest_transform=std::max(result.largest_transform,len);\n  \
-    \      S legacy_added,legacy_buckets;\n        if(m>=128&&m<=(S(1)<<18)&&cfg.max_folds>1){\n\
+    \    const bool square=a==b,unit=use_unit_pair_recovery(a.size(),b.size(),sa,sb,cfg.max_output,square);\n\
+    \    unsigned stalled=0;\n    std::deque<RetainedFold> tables;\n    std::vector<Term>\
+    \ shadow, direct;\n    bool have_shadow=false;\n    S cells=0;\n    for (unsigned\
+    \ r = 0; r < cfg.max_folds; ++r) {\n        const S m=prime_bucket(len,seed);\n\
+    \        if (!m) break;\n        ++result.folds;\n        result.largest_transform=std::max(result.largest_transform,len);\n\
+    \        S legacy_added,legacy_buckets;\n        if(m>=128&&m<=(S(1)<<18)&&cfg.max_folds>1){\n\
     \            if(!have_shadow){\n                std::sort(xs.begin(),xs.end(),by_exponent);\n\
     \                shadow=xs;shadow_rem=rem;have_shadow=true;\n            }\n \
     \           constexpr S cell_limit=640*1024;\n            while(!tables.empty()&&(tables.size()>=3||cells+m>cell_limit)){\n\
@@ -1401,7 +1501,7 @@ data:
     \      // fresh-isolation algorithm, including tight work budgets.\n         \
     \   // One transform sketch first classifies its virtual residual,\n         \
     \   // then becomes our true residual by subtracting extra terms.\n          \
-    \  tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,square,&direct));\n\
+    \  tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,square,&direct,unit));\n\
     \            cells+=m;\n            auto& f=tables.back();\n            if(f.occupied>cfg.max_output-shadow.size())return\
     \ Status::output_limit;\n            legacy_added=direct.size();legacy_buckets=f.occupied-legacy_added;\n\
     \            PeelQueue todo;\n            const auto slot=static_cast<unsigned>(tables.size()-1);\n\
@@ -1410,8 +1510,9 @@ data:
     \          throw std::logic_error(\"sparse convolution shadow mass mismatch\"\
     );\n                    ++j;\n                }else enqueue_residual(f,slot,f.remove(t),todo);\n\
     \            }\n            if(j!=shadow.size())throw std::logic_error(\"sparse\
-    \ convolution shadow membership\");\n            const S before=xs.size();\n \
-    \           if(f.occupied>cfg.max_output-before||\n               peel_retained(tables,rem,cfg.max_output,xs,&direct,std::move(todo)))\n\
+    \ convolution shadow membership\");\n            if(unit)for(S h=0;h<m;++h)if(f.mass[h]==2)enqueue_residual(f,slot,h,todo);\n\
+    \            const S before=xs.size();\n            if(f.occupied>cfg.max_output-before||\n\
+    \               peel_retained(tables,rem,cfg.max_output,xs,&direct,std::move(todo)))\n\
     \                return Status::output_limit;\n            sort_fold_tail(xs,before);\n\
     \            if(!rem)return Status::exact;\n            for(auto& t:tables){\n\
     \                if(t.occupied>cfg.max_output-xs.size())return Status::output_limit;\n\
@@ -1486,13 +1587,14 @@ data:
   - benchmarks/sparse_nonnegative_fold_retention.cpp
   - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_unit_pairs.cpp
   - tests/sparse_nonnegative_mixed_radix.cpp
   - tests/sparse_nonnegative_local_tiles.cpp
   - tests/sparse_nonnegative_retained_folds.cpp
   - tests/sparse_nonnegative_fold_kernel.cpp
   - tests/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 03:19:17+09:00'
+  timestamp: '2026-12-23 03:39:34+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -1604,6 +1706,16 @@ $N=n_a+n_b$ とすると、この追加探索は $O(N\log N)$ 時間・$O(N)$ �
 最大三回分のバケットを保持し、新たに確定した項をすべての保持表から差し引く。前の回では衝突していたバケットも、残り一項になれば追加の NTT なしで復元できる。
 
 次の変換長と法は、各回を独立に復元する従来の手順に合わせる。その手順が復元済みの項を別に記録し、従来のバケット数から次の長さを選んだ後、実際には追加で復元済みの項も同じ表から差し引く。このため、同じ上限と seed で従来が完了できた入力が、この変更だけで `work_limit` になることはない。保持表のバケット総数は最大 $$640\times 1024$$。この上限とは別に、復元済みの列や変換用の作業領域を使う。大きな変換では従来の低メモリ経路に戻る。
+
+### 係数がすべて 1 のときの二項復元
+
+入力ごとの共通因子を除いたあと、両入力の係数がすべて 1 なら、係数の総和が 2 のバケットは「係数 2 の一項」か「係数 1 の二項」。二つの商を $$q_1,q_2$$ とし、同じ商を二度数える場合も含める。
+
+一次モーメントから $$S=q_1+q_2$$ を得る。$$q_0=\lfloor S/2\rfloor$$、$$D=(q_1-q_0)^2+(q_2-q_0)^2$$ とすると、
+$$(q_1-q_2)^2=2D-(S\bmod 2)^2.$$
+取り得る商の上限から $$D$$ の範囲を決め、保持表の複数の法から整数として復元する。整数平方根と偶奇を確認して二項を求める。商が同じなら係数 2 の一項にする。
+
+この経路は二入力が異なり、入力項数の積が `max_output` の 4 倍以下のときに試す。この判定は速度のための選択で、正しさの条件ではない。従来の折り畳み長の選択には一項として直接確認できたバケットだけを使い、二項復元は保持表を使う実際の復元にだけ加える。
 
 $$T$$ は $$n_a n_b$$ になることがあり、全項を出すだけで $$\Omega(T)$$ 時間が必要。圧縮できる入力では約 20 万項を短時間で処理できるが、広い指数域に散って折り畳みを要する場合には同じ保証はない。本実装は試行上限付きで、研究上の期待 $$O(T\log T)$$ を主張しない。
 
@@ -1719,6 +1831,20 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 | 広く散った入力、直接法なし（`scatter 178119071246`） | 197,800 | 0.324 → 0.362 → 0.327 |
 
 最初の3行は入力1,100項と1,045項。倍率を除くだけでも単一法の短区間経路へ切り替わり、プロセス最大 RSS は約42〜43 MiB から10.8 MiBに減った。形状が異なる場合や散乱入力はほぼ変わらない。散乱入力では3版とも折り畳み8回。再現コードは `benchmarks/sparse_nonnegative_tile_profiles.cpp`。全項を独立な区間内の積と併合、または直接積により照合した。
+
+### 係数 1 の二項復元の再計測
+
+同じ Xeon コアで GCC 14.2、`-O3 -march=native`。保持表と同じ CPU 時間・RSS の測り方で、#405 と同じ折り畳み経路と交互に3回ずつ比較した。全行 `method=folded`。`benchmarks/sparse_nonnegative_fold_retention.cpp` に同じ引数を渡せる。
+
+| 再現ケース | 非零出力 | 旧版 → 今回（CPU秒） | 折り畳み回数 | 最大 RSS (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| 広い乱数指数・係数 1（`random-unit`） | 196,980 | 0.353 → 0.180 | 8 → 7 | 37.2 → 21.7 |
+| 別シード（`random-unit-fresh`） | 196,980 | 0.312 → 0.193 | 8 → 7 | 37.2 → 21.7 |
+| 同じ多項式の積（`random-unit-square`） | 196,878 | 0.259 → 0.261 | 7 → 7 | 34.8 → 34.8 |
+| 積の組数が多い二桁格子（`forced`） | 198,801 | 0.336 → 0.336 | 3 → 3 | 38.3 → 38.3 |
+| 一般の係数（`random`） | 196,980 | 0.352 → 0.352 | 8 → 8 | 38.0 → 38.1 |
+
+最初の2行が二項復元の対象。残りは従来の復元手順を使う。一般の係数や自己畳み込みに同じ短縮はない。すべての出力項を独立の積と照合した。
 
 ## 参考
 
