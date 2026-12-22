@@ -35,6 +35,12 @@ jobs:
         run: |
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-test
           /tmp/sparse-nonnegative-test
+      - name: Test the AVX2 folding kernel on supported CPUs
+        run: |
+          if grep -qw avx2 /proc/cpuinfo; then
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-avx2
+            /tmp/sparse-nonnegative-avx2
+          fi
       - name: Build the benchmark driver
         run: |
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-bench

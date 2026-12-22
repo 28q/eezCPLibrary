@@ -12,6 +12,9 @@
 #include <stdexcept>
 #include <utility>
 #include <vector>
+#if defined(__AVX2__)
+#include <immintrin.h>
+#endif
 
 namespace eez::fast {
 
@@ -216,11 +219,94 @@ inline S prime_bucket(S len, U& seed) {
     return 0;
 }
 
+
+#if defined(__AVX2__)
+// These butterflies keep time-domain values in their ordinary representation:
+// a Montgomery-encoded twiddle times an ordinary value stays ordinary.
+// Spectral products carry R^-1, compensated once in inverse normalization.
+template<U P> struct FoldAvx2 {
+    static_assert(P < (U(1)<<31));
+    static constexpr U rmod = (U(1)<<32)%P;
+    static constexpr U r2 = rmod*rmod % P;
+    static constexpr F inv = [] {
+        F x=1;
+        for(int i=0;i<5;++i) x*=F(2)-F(P)*x;
+        return F(0)-x;
+    }();
+    using V=__m256i;
+    static V pvec() { return _mm256_set1_epi32(static_cast<int>(P)); }
+    static V load(const F* p) { return _mm256_loadu_si256(reinterpret_cast<const __m256i_u*>(p)); }
+    static void put(F* p,V a) { _mm256_storeu_si256(reinterpret_cast<__m256i_u*>(p),a); }
+    static V red(V a) { return _mm256_min_epu32(a,_mm256_sub_epi32(a,pvec())); }
+    static V add(V a,V b) { return red(_mm256_add_epi32(a,b)); }
+    static V sub(V a,V b) {
+        const V d=_mm256_sub_epi32(a,b);
+        return _mm256_min_epu32(d,_mm256_add_epi32(d,pvec()));
+    }
+    static V low_reduce(V z) {
+        const V mu=_mm256_set1_epi32(std::bit_cast<std::int32_t>(inv));
+        const V n=_mm256_mullo_epi32(z,mu);
+        return _mm256_srli_epi64(_mm256_add_epi64(z,_mm256_mul_epu32(n,pvec())),32);
+    }
+    static V mul(V a,V b) {
+        const V x=low_reduce(_mm256_mul_epu32(a,b));
+        const V y=low_reduce(_mm256_mul_epu32(_mm256_srli_epi64(a,32),_mm256_srli_epi64(b,32)));
+        return red(_mm256_or_si256(x,_mm256_slli_epi64(y,32)));
+    }
+    static F mul1(F a,F b) {
+        const U z=U(a)*b;
+        const F t=F(z)*inv;
+        const U q=(z+U(t)*P)>>32;
+        return static_cast<F>(q>=P?q-P:q);
+    }
+    static F add1(F a,F b) { const U x=U(a)+b;return static_cast<F>(x>=P?x-P:x); }
+    static F sub1(F a,F b) { return static_cast<F>(a>=b?a-b:a+P-b); }
+    static void forward(std::vector<F>& a,const std::vector<F>& tw) {
+        const S n=a.size();
+        for(S k=n/2;k;k/=2) for(S i=0;i<n;i+=2*k) {
+            if(k>=8) for(S j=0;j<k;j+=8) {
+                const V u=load(a.data()+i+j),v=load(a.data()+i+j+k);
+                put(a.data()+i+j,add(u,v));
+                put(a.data()+i+j+k,mul(sub(u,v),load(tw.data()+k+j)));
+            } else for(S j=0;j<k;++j) {
+                const F u=a[i+j],v=a[i+j+k];
+                a[i+j]=add1(u,v);a[i+j+k]=j?mul1(sub1(u,v),tw[k+j]):sub1(u,v);
+            }
+        }
+    }
+    static void inverse_scaled(std::vector<F>& a,const std::vector<F>& tw) {
+        const S n=a.size();
+        for(S k=1;k<n;k*=2) for(S i=0;i<n;i+=2*k) {
+            if(k>=8) for(S j=0;j<k;j+=8) {
+                const V u=load(a.data()+i+j),v=mul(load(a.data()+i+j+k),load(tw.data()+k+j));
+                put(a.data()+i+j,add(u,v));
+                put(a.data()+i+j+k,sub(u,v));
+            } else for(S j=0;j<k;++j) {
+                const F u=a[i+j],v=j?mul1(a[i+j+k],tw[k+j]):a[i+j+k];
+                a[i+j]=add1(u,v);a[i+j+k]=sub1(u,v);
+            }
+        }
+        const U k=U(convolution64_detail::power<P>(n,P-2))*r2%P;
+        const V scale=_mm256_set1_epi32(static_cast<int>(k));
+        for(S i=0;i<n;i+=8) put(a.data()+i,mul(load(a.data()+i),scale));
+    }
+};
+#endif
+
 using Moments = std::array<std::vector<F>,3>;
 template<U P,U G>
 Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
                    const std::vector<Term>& recovered, S m, S n, bool square, bool second_only) {
-    const auto r = convolution64_detail::roots<P,G>(n);
+    auto r = convolution64_detail::roots<P,G>(n);
+#if defined(__AVX2__)
+    using Vec=FoldAvx2<P>;
+    std::vector<F> rt(n);
+    for(S k=1;k<n;k*=2) {
+        rt[k]=static_cast<F>(Vec::rmod);
+        for(S j=1;j<k;++j) rt[k+j]=static_cast<F>((P-r[2*k-j])*Vec::rmod % P);
+    }
+    for(F& x:r) x=static_cast<F>(U(x)*Vec::rmod % P);
+#endif
     Moments out;
     std::array<std::vector<F>,6> w;
     const auto plus = [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };
@@ -232,18 +318,42 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
             const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;
             plus(w[i][h],c); plus(w[i+1][h],q); plus(w[i+2][h],q*z % P);
         }
-        for (S d = 0; d < 3; ++d) convolution64_detail::forward<P>(w[i+d],r);
+        for (S d = 0; d < 3; ++d) {
+#if defined(__AVX2__)
+            Vec::forward(w[i+d],r);
+#else
+            convolution64_detail::forward<P>(w[i+d],r);
+#endif
+        }
     };
     load(a,0);
     if (!square) load(b,3);
     const S j=square ? 0 : 3;
     std::vector<F> v(n);
     for (int d = second_only ? 2 : 0; d < 3; ++d) {
+#if defined(__AVX2__)
+        for(S i=0;i<n;i+=8) {
+            const auto x0=Vec::load(w[0].data()+i),y0=Vec::load(w[j].data()+i);
+            if(d==0) Vec::put(v.data()+i,Vec::mul(x0,y0));
+            if(d==1) {
+                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);
+                Vec::put(v.data()+i,Vec::add(Vec::mul(x0,y1),Vec::mul(x1,y0)));
+            }
+            if(d==2) {
+                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);
+                const auto x2=Vec::load(w[2].data()+i),y2=Vec::load(w[j+2].data()+i);
+                const auto t=Vec::mul(x1,y1);
+                Vec::put(v.data()+i,Vec::add(Vec::add(t,t),Vec::add(Vec::mul(x0,y2),Vec::mul(x2,y0))));
+            }
+        }
+        Vec::inverse_scaled(v,rt);
+#else
         if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i] % P);
         if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i] + U(w[1][i])*w[j][i]) % P);
         if (d == 2) for (S i = 0; i < n; ++i)
             v[i] = static_cast<F>((U(w[0][i])*w[j+2][i] + 2*U(w[1][i])*w[j+1][i] + U(w[2][i])*w[j][i]) % P);
         convolution64_detail::inverse<P>(v,r);
+#endif
         auto& res = out[d];
         res.resize(m);
         for (S k = 0; k < m; ++k) {
