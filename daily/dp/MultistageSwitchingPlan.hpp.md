@@ -114,7 +114,7 @@ title: "\u4E00\u6B21\u5143\u306E\u5207\u66FF\u8CBB\u7528\u4ED8\u304D\u591A\u6BB5
 
 ## API
 
-- `multistage_switching_plan(positions,fees,rates)`： `fees[t][s]` は段階 $t$ の状態 $s$ の費用。 `nullopt` は使用不能。`rates[t]` は段階 $t$ から $t+1$ への係数で、切替費用は $rate_t|x_i-x_j|$。
+- `multistage_switching_plan(positions,fees,rates)`： `fees[t][s]` は段階 $t$ の状態 $s$ の費用。 `nullopt` は使用不能。`rates[t]` は段階 $t$ から $t+1$ への係数で、切替費用は $$rate_t\lvert x_i-x_j\rvert$$。
 - `cost` が最小値、`states` が段階順の状態番号。実現不能なら `nullopt`、段階なしなら空の計画。
 
 ## 制約（適用条件）

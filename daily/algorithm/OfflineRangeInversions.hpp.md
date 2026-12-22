@@ -176,7 +176,7 @@ title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
 
 ## 制約（適用条件）
 
-列長を $N$、照会数を $Q$ とすると、$N,Q\leq\mathrm{INT\_MAX}$、$0\leq L\leq R\leq N$。空区間の反転数は $0$。列長・照会数が上限を超えると `std::length_error`、逆順・範囲外の端点は `std::out_of_range`。
+列長を $N$、照会数を $Q$ とすると、$$N,Q\leq\mathrm{INT\_MAX}$$、$0\leq L\leq R\leq N$。空区間の反転数は $0$。列長・照会数が上限を超えると `std::length_error`、逆順・範囲外の端点は `std::out_of_range`。
 
 ## 計算量
 

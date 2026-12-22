@@ -144,7 +144,7 @@ title: "\u540C\u3058\u5186\u5468\u4E0A\u306B\u4E57\u308B\u70B9\u306E\u6700\u5927
 
 - `eez::daily::maximum_cocircular_points(points)`：`IntPoint` の列を渡す。`indices` は円周上にある0-indexed 入力番号の昇順。空入力なら `indices` も空。
 - `circle` は円を表す `CocircularWitness{first,second,offset_numerator,offset_denominator}`。空入力のときだけ `nullopt`。
-- 点番号 `first,second` の座標を $a,b$、$v=b-a$、有理数 $t=\texttt{offset\_numerator}/\texttt{offset\_denominator}$ とすると（分母は正、既約）、円の中心は $a+(v+t\operatorname{rot90}(v))/2$。半径は中心から $a$ までの距離。$\operatorname{rot90}$ は反時計回り90度回転。
+- 点番号 `first,second` の座標を $a,b$、$v=b-a$、有理数 $$t=\texttt{offset\_numerator}/\texttt{offset\_denominator}$$ とすると（分母は正、既約）、円の中心は $a+(v+t\operatorname{rot90}(v))/2$。半径は中心から $a$ までの距離。$\operatorname{rot90}$ は反時計回り90度回転。
 - 座標が1種類だけなら番号はともに0で、中心 $a+(1,0)$、半径 $1$。異なる座標がちょうど2種類なら、その2点を直径の両端にした円を返す。解が複数ある場合の選択は未規定。各座標は $[-10^9,10^9]$、範囲外なら `invalid_argument`。
 
 ~~~cpp

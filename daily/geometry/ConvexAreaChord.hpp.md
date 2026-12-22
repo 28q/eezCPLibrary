@@ -130,7 +130,7 @@ title: "\u51F8\u591A\u89D2\u5F62\u306E\u6307\u5B9A\u9762\u7A4D\u6BD4\u306B\u6700
 
 - `eez::daily::closest_convex_area_chord(polygon,p,q)`：周回順の `IntPoint` 列、$0\le p\le q$、$q>0$ の `uint32_t` を渡す。
 - 返値の `first,last` は0始まりの番号。入力順に `first` から `last` まで進む側を選ぶ。必要なら末尾から先頭へ回る。入力を逆向きに並べると「進む側」も反転するため、返値は渡した順序で解釈する。
-- `area_twice` と `polygon_area_twice` は選んだ側と全体の面積の2倍。目標との差の2倍は `error_whole + error_numerator / error_denominator` の有理数として返す。`error_denominator=q`、$0\le\mathrm{error\_numerator}<q$ で、分数部分は既約とは限らない。
+- `area_twice` と `polygon_area_twice` は選んだ側と全体の面積の2倍。目標との差の2倍は `error_whole + error_numerator / error_denominator` の有理数として返す。`error_denominator=q`、$$0\le\mathrm{error\_numerator}<q$$ で、分数部分は既約とは限らない。
   目標が0または全面積でも、面積0の側は候補に含まれない。同値の選び方は未規定。
 - 時計回りと反時計回りに対応し、一直線上の連続頂点を許す。凸・周回順・頂点重複なしは前提で、検査しない。両側が正の面積になる対角線がなければ `nullopt`。
 - 各座標は $[-10^9,10^9]$。比率または座標が範囲外なら `invalid_argument`。

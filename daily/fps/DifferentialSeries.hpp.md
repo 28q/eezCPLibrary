@@ -632,9 +632,9 @@ title: "\u4E00\u968E\u5FAE\u5206\u65B9\u7A0B\u5F0F\u3068\u4E09\u89D2\u95A2\u6570
 
 名前空間は `eez::daily::fps998`。係数は低次順。n は結果の長さ。
 
-- `linear_ode(a,b,y0,n)` は $y'=ay+b$、$y(0)=y_0$ を積分因子で解く。
-- `riccati(a,b,c,y0,n)` は $y'=a+by+cy^2$ を解く。
-- `solve_ode(eval,y0,n)` は $y'=F(x,y)$ を Newton 法で解く。`eval(y,m)` は現在の近似解を長さ m で受け取り、F と y による偏微分をそれぞれ次数 m 未満で評価し、`std::pair<Series,Series>` として返す。F は初期値の周りで形式展開できること。微分項や未来の係数には依存できない。
+- `linear_ode(a,b,y0,n)` は $$y'=ay+b$$、$y(0)=y_0$ を積分因子で解く。
+- `riccati(a,b,c,y0,n)` は $$y'=a+by+cy^2$$ を解く。
+- `solve_ode(eval,y0,n)` は $$y'=F(x,y)$$ を Newton 法で解く。`eval(y,m)` は現在の近似解を長さ m で受け取り、F と y による偏微分をそれぞれ次数 m 未満で評価し、`std::pair<Series,Series>` として返す。F は初期値の周りで形式展開できること。微分項や未来の係数には依存できない。
 - `sincos(f,n)` は正弦と余弦の組。`tangent(f,n), arcsine(f,n), arctangent(f,n)` は正接、逆正弦、逆正接を返す。いずれも f の定数項は 0。
 
 ## 計算量
