@@ -33,6 +33,9 @@ data:
       path: benchmarks/bounded_monotone_min_plus.cpp
       title: benchmarks/bounded_monotone_min_plus.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_periods.cpp
+      title: benchmarks/bounded_monotone_periods.cpp
+    - icon: ':warning:'
       path: benchmarks/cactus_distance_extrema.cpp
       title: benchmarks/cactus_distance_extrema.cpp
     - icon: ':warning:'
@@ -3553,6 +3556,9 @@ data:
   - name: fast/convolution/detail
     pages:
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+      title: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneLowBand.hpp
       title: fast/convolution/detail/BoundedMonotoneLowBand.hpp
     - icon: ':warning:'
@@ -4257,6 +4263,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_linear_program_2.py
       title: tests/bounded_linear_program_2.py
+    - icon: ':warning:'
+      path: tests/bounded_monotone_affine_periods.cpp
+      title: tests/bounded_monotone_affine_periods.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_low_runs.cpp
       title: tests/bounded_monotone_low_runs.cpp

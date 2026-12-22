@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_min_plus.cpp
     title: benchmarks/bounded_monotone_min_plus.cpp
+  - icon: ':warning:'
+    path: benchmarks/bounded_monotone_periods.cpp
+    title: benchmarks/bounded_monotone_periods.cpp
   - icon: ':heavy_check_mark:'
     path: daily/convolution/ConvexKernelMin.hpp
     title: "\u975E\u7B49\u9593\u9694\u5EA7\u6A19\u3067\u306E\u51F8\u30AB\u30FC\u30CD\
@@ -19,6 +22,9 @@ data:
   - icon: ':warning:'
     path: fast/convolution/BoundedMonotoneMinPlus.hpp
     title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: tests/bounded_monotone_affine_periods.cpp
+    title: tests/bounded_monotone_affine_periods.cpp
   - icon: ':warning:'
     path: tests/bounded_monotone_low_runs.cpp
     title: tests/bounded_monotone_low_runs.cpp
@@ -113,10 +119,12 @@ data:
   requiredBy:
   - fast/convolution/BoundedMonotoneMinPlus.hpp
   - benchmarks/bounded_monotone_min_plus.cpp
+  - benchmarks/bounded_monotone_periods.cpp
   - daily/dp/CausalMongeDP.hpp
   - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
   - verify/custom/causal_monge_dp.cpp
+  - tests/bounded_monotone_affine_periods.cpp
   - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
   - tests/smawk_convex_farthest.cpp
