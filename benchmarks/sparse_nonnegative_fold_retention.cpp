@@ -115,10 +115,12 @@ static Fixture random_case(std::string_view name){
     const bool heavy=name=="random-mass";
     const bool aligned=name=="aligned";
     const bool fresh=name=="random-fresh",prime=name=="random-prime",tiny=name=="random-tiny";
-    const bool square=name=="random-unit-square";
-    if(fresh||name=="random-unit-fresh")rng.seed(19393290017ULL);
+    const bool square_fresh=name=="random-unit-square-fresh";
+    const bool square=name=="random-unit-square"||square_fresh;
+    const bool weighted_square=name=="random-weighted-square";
+    if(fresh||name=="random-unit-fresh"||square_fresh)rng.seed(19393290017ULL);
     if(prime)rng.seed(1610612737005ULL);
-    const U n=square?627:tiny?15:fresh?437:420,m=tiny?17:fresh?449:469;
+    const U n=square_fresh?628:(square||weighted_square)?627:tiny?15:fresh?437:420,m=tiny?17:fresh?449:469;
     auto state=f.options.seed;
     const U first_prime=eez::fast::sparse_nonnegative_detail::prime_bucket(4096,state);
     const auto exponent=[&](U i,bool side){
@@ -133,6 +135,7 @@ static Fixture random_case(std::string_view name){
         for(auto& x:f.b)x.coefficient=1;
         if(square)f.b=f.a;
     }
+    if(weighted_square)f.b=f.a;
     if(heavy){
         U sum=0,other=0;
         for(auto z:f.b)sum+=z.coefficient;
@@ -149,19 +152,38 @@ static Fixture random_case(std::string_view name){
     f.want=merge_terms(std::move(raw));
     return f;
 }
+
+static Fixture automatic_square(std::string_view name){
+    std::mt19937_64 rng(name=="auto-square"?202612230223ULL:760000013923ULL);
+    constexpr std::size_t n=1001;
+    Fixture f;
+    for(std::size_t i=0;i<n;++i)f.a.push_back({rng()%((U(1)<<61)-1),1});
+    std::sort(f.a.begin(),f.a.end(),[](T x,T y){return x.exponent<y.exponent;});
+    if(std::adjacent_find(f.a.begin(),f.a.end())!=f.a.end())std::abort();
+    f.b=f.a;
+    V raw;
+    raw.reserve(n*(n+1)/2);
+    for(std::size_t i=0;i<n;++i)
+        for(std::size_t j=i;j<n;++j)raw.push_back({f.a[i].exponent+f.a[j].exponent,i==j?U(1):U(2)});
+    f.want=merge_terms(std::move(raw));
+    return f;
+}
 int main(int argc,char**argv){
     if(argc!=2)return 2;
     const auto name=std::string_view(argv[1]);
+    const bool automatic=name=="auto-square"||name=="auto-square-fresh";
     const bool randomized=name=="random"||name=="random-mass"||name=="random-fresh"||
                           name=="random-prime"||name=="random-tiny"||name=="aligned"||
-                          name=="random-unit"||name=="random-unit-fresh"||name=="random-unit-square";
-    if(name!="general"&&name!="four"&&name!="four-mass"&&name!="moved"&&name!="forced"&&!randomized)return 2;
-    auto fixture=randomized?random_case(name):grid(name);
-    fixture.options.method=M::folded;
+                          name=="random-unit"||name=="random-unit-fresh"||name=="random-unit-square"||
+                          name=="random-unit-square-fresh"||name=="random-weighted-square";
+    if(name!="general"&&name!="four"&&name!="four-mass"&&name!="moved"&&name!="forced"&&!randomized&&!automatic)return 2;
+    auto fixture=automatic?automatic_square(name):(randomized?random_case(name):grid(name));
+    if(!automatic)fixture.options.method=M::folded;
     const auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();
     const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);
     const double time=now_cpu()-cpu;
     const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+    if(automatic&&got.method!=M::folded)std::abort();
     if(got.status==S::exact&&got.terms!=fixture.want)std::abort();
     if(got.status!=S::exact&&!got.terms.empty())std::abort();
     U ch=0;
