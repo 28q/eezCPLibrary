@@ -3547,6 +3547,14 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/convolution/ntt998.hpp
       title: ntt998
+  - name: fast/convolution/detail
+    pages:
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneLowBand.hpp
+      title: fast/convolution/detail/BoundedMonotoneLowBand.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+      title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
   - name: fast/data-structure
     pages:
     - icon: ':heavy_check_mark:'
@@ -4246,6 +4254,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_linear_program_2.py
       title: tests/bounded_linear_program_2.py
+    - icon: ':warning:'
+      path: tests/bounded_monotone_low_runs.cpp
+      title: tests/bounded_monotone_low_runs.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_min_plus.cpp
       title: tests/bounded_monotone_min_plus.cpp

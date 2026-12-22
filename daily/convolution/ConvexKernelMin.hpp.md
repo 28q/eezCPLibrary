@@ -13,6 +13,9 @@ data:
     path: fast/convolution/BoundedMonotoneMinPlus.hpp
     title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
+    path: tests/bounded_monotone_low_runs.cpp
+    title: tests/bounded_monotone_low_runs.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
@@ -161,6 +164,7 @@ data:
   requiredBy:
   - fast/convolution/BoundedMonotoneMinPlus.hpp
   - benchmarks/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
   - tests/bounded_monotone_min_plus.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

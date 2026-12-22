@@ -20,6 +20,9 @@ data:
     path: fast/convolution/BoundedMonotoneMinPlus.hpp
     title: "\u6709\u754C\u5358\u8ABF min-plus \u7573\u307F\u8FBC\u307F"
   - icon: ':warning:'
+    path: tests/bounded_monotone_low_runs.cpp
+    title: tests/bounded_monotone_low_runs.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
@@ -114,6 +117,7 @@ data:
   - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
   - verify/custom/causal_monge_dp.cpp
+  - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
   - tests/smawk_convex_farthest.cpp
   - tests/bounded_monotone_min_plus.cpp
