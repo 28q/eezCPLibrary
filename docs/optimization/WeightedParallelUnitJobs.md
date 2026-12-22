@@ -11,6 +11,23 @@ documentation_of: ../../daily/optimization/WeightedParallelUnitJobs.hpp
 - 結果の `weight` が最大値、`jobs` が元の仕事番号・機械番号・開始時刻の組 `{id,machine,start}`。仕事番号と機械番号は 0-indexed。配列は開始時刻の非減少順で、同時刻の並びは元の入力順とは限らない。重み $0$ 以下は選ばない。
 - 空の実施可能区間は選ばない。機械が0台なら空の割当を返す。ただし逆転区間はその場合も `std::invalid_argument`。
 
+## 使用例
+
+1台なので、時刻0の候補からは重い仕事1を選ぶ。時刻1に仕事2を置くと総重み15。
+
+~~~cpp
+#include "daily/optimization/WeightedParallelUnitJobs.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const WeightedParallelUnitJob jobs[]{ {0,1,2}, {0,1,8}, {1,2,7}, {1,2,0}};
+    const auto r = weighted_parallel_unit_jobs(jobs, 1);
+    assert(r.weight == 15 && r.jobs.size() == 2);
+    assert(r.jobs[0].id == 1 && r.jobs[1].id == 2);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 時刻・重みは符号付き64ビットで、負も可。仕事数は $2^{31}-1$ 以下。最適な総重みが符号なし64ビットを超える場合は `std::overflow_error`。

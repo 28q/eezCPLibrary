@@ -13,6 +13,31 @@ documentation_of: ../../daily/optimization/WeightedMatroidGreedy.hpp
   指定ランクが0ならオラクルを一度も呼ばない。指定なしでは `attained_requested_rank=true`。
 - `trace=true` なら、調べた各要素での採否と、その時点までに調べた**重み順の接頭辞**のランクを返す。早期終了後の要素は `trace` に含まれない。重み同値の要素は入力順に調べる。
 
+## 使用例
+
+各グループから高々1個選ぶ。判定関数は、採用したときだけグループを使用済みに変える。
+
+~~~cpp
+#include "daily/optimization/WeightedMatroidGreedy.hpp"
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    const std::int64_t weights[]{8,7,4};
+    const int group[]{0,0,1};
+    bool used[2]{};
+    const auto r = weighted_matroid_greedy(weights, [&](std::size_t i) {
+        if (used[group[i]]) return false;
+        used[group[i]] = true;
+        return true;
+    });
+    assert(r.selected == (std::vector<std::size_t>{0,2}));
+}
+~~~
+
 ## 制約（適用条件）
 
 - 独立集合族にはマトロイドの交換公理が必要。任意の独立制約で最適とは限らない。重みの総和はこの API では計算しない。

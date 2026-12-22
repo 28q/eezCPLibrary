@@ -12,6 +12,26 @@ documentation_of: ../../daily/optimization/ConvexResourceAllocation.hpp
 - 結果の `amount` が最適配分。`last_marginal` は下限を超えて割り当てた単位のうち最大の費用で、追加不要なら `nullopt`。条件を満たす配分がなければ結果自体が `std::nullopt`。下限が上限を超える箱があれば、実現可能性の判定より先に `std::invalid_argument`。
 - 最大費用で同点なら入力順に追加する。下限状態での費用は全候補に共通なので不要。総費用は返さない。必要なら呼出側で下限費用と選んだ増分費用を合計する。
 
+## 使用例
+
+下限から3個増やす。選ぶ増分費用は1、2、3で、箱2つの最終個数は2個ずつ。
+
+~~~cpp
+#include "daily/optimization/ConvexResourceAllocation.hpp"
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+
+int main() {
+    using namespace eez::daily;
+    const ResourceBounds bounds[]{ {1,3}, {0,3}};
+    const auto r = convex_resource_allocation(bounds, 4, [](std::size_t i, std::uint64_t j) {
+        return 2 * static_cast<std::int64_t>(j) + (i == 1 ? 1 : 0);
+    });
+    assert(r && r->amount[0] == 2 && r->amount[1] == 2 && r->last_marginal == 3);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 個数と上下限は符号なし64ビット、増分費用は符号付き64ビット。各箱の増分費用は単調非減少。

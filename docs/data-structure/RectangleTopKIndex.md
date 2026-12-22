@@ -30,10 +30,10 @@ documentation_of: ../../fast/data-structure/RectangleTopKIndex.hpp
 
 ## 計算量と仕組み
 
-点数 $N$、異なる $y$ 座標数 $U$、$H=1+\lceil\log_2\max(U,1)\rceil$ とする。
+点数 $N$、異なる $y$ 座標数 $U$、$H=1+\lceil\log_2\max(U,1)\rceil$ とする。以下は $N\ge2$ のときで、点が高々1個なら構築・各問い合わせは定数時間。
 
-- 前処理 $O(N\log(N+1)+NH(1+\log(1+N/64)/64))$、領域 $O(NH(1+\log(1+N/64)/64))$。後半の項は既存の [RangeExtremumIndex](https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html) が64個ごとのブロックに疎表を持つ分。
-- `count` と `best` は $O(\log(N+1))$。実際に $$K'$$ 点を列挙すると、時間 $$O(\log(N+1)+K'\log(K'+H+1))$$、作業領域 $$O(H+K')$$。
+- [RangeExtremumIndex](https://28q.github.io/eezCPLibrary/daily/data-structure/RangeExtremumIndex.hpp.html) 1段の時間・領域上界を $S(N)=N+(N/64)\log(1+N/64)$ と置く。前処理 $O(N\log N+HS(N))$、領域 $O(HS(N))$。64要素ごとの疎表の費用を含む。
+- `count` と `best` は $O(\log N)$。実際に $$K'$$ 点を列挙すると、時間 $$O(\log N+K'\log(K'+H))$$、作業領域 $$O(H+K')$$。
 
 点を $x$ 順に並べ、 $y$ の波レット行列の各段に、元の点の優先順位に対する静的な区間最小値索引を持つ。問い合わせを互いに重ならない $O(H)$ 個の区間に分ける。各区間の最上位点をヒープに入れ、1点取り出すたびに残りをその点の前後に分ける。各区間の最上位点の中で一番よい点が、まだ出していない全点の中でも一番よい点になる。どちらかの軸で候補が32点以下なら、その軸から直接調べる。
 

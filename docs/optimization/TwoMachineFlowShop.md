@@ -10,6 +10,23 @@ documentation_of: ../../daily/optimization/TwoMachineFlowShop.hpp
 - `two_machine_flow_shop(jobs)`：各仕事を `FlowShopJob{first, second}` で指定する。
 - `makespan` は全仕事の完了時刻、`order` は元の0始まりの仕事番号の実施順（両機械で同じ順）。`first_finish[i]`、`second_finish[i]` は元の仕事 $i$ の各機械での完了時刻。
 
+## 使用例
+
+第1工程が短い仕事1を先に置くと、両工程が時刻6で完了する。完了時刻配列は元の入力順。
+
+~~~cpp
+#include "daily/optimization/TwoMachineFlowShop.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const FlowShopJob jobs[]{ {4,1}, {1,4}};
+    const auto r = two_machine_flow_shop(jobs);
+    assert(r.makespan == 6 && r.order[0] == 1);
+    assert(r.second_finish[0] == 6 && r.second_finish[1] == 5);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 各機械は同時に一つだけ処理できる。同じ仕事の二つの工程は重ねない。開始時刻の制約と工程の中断はない。
