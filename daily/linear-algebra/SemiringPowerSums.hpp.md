@@ -70,14 +70,14 @@ title: "\u534A\u74B0\u4E0A\u306E\u51AA\u548C\u3068\u9577\u3055\u3067\u91CD\u307F
 
 ## 問題
 
-半環の要素 \(A\) と非負整数 \(n\) が与えられる。\(A^n\)、\(\sum_{i<n}A^i\)、\(\sum_{i<n}iA^i\) を求める。
+半環の要素 $$A$$ と非負整数 $$n$$ が与えられる。$$A^n$$、$$\sum_{i<n}A^i$$、$$\sum_{i<n}iA^i$$ を求める。
 
 ## API
 
 `semiring_power_sums(base,n,one,zero,add,multiply[,scale])`
 
 指数 `n` は `uint64_t`。`one` は乗法単位元、`zero` は加法単位元。
-`power` は $n$ 乗、`sum` と `index_sum` は指数 \(0,\ldots,n-1\) についての和と重み付き和。
+`power` は $n$ 乗、`sum` と `index_sum` は指数 $$0,\ldots,n-1$$ についての和と重み付き和。
 `scale(x,k)` は半環の加法で $x$ を $k$ 回足す操作で、$k=0$ なら `zero`。半環の要素へ `k` を変換して掛ける操作とは限らない。省略時は二進加算で求める。
 乗算の可換性や除算は不要。0項ではコールバックを呼ばず、乗法単位元・加法単位元・加法単位元を返す。
 

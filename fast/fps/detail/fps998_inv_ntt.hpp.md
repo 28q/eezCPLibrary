@@ -14,7 +14,7 @@ data:
       \u30FB\u51AA\u30FB\u5E73\u65B9\u6839\uFF08fast\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv.hpp
-    title: fast/fps/detail/fps998_inv.hpp
+    title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5B9F\u88C5"
   - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
     title: "FPS \u9006\u5143\uFF08fast\uFF09"
@@ -1173,8 +1173,19 @@ data:
   - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
 documentation_of: fast/fps/detail/fps998_inv_ntt.hpp
 layout: document
-redirect_from:
-- /library/fast/fps/detail/fps998_inv_ntt.hpp
-- /library/fast/fps/detail/fps998_inv_ntt.hpp.html
-title: fast/fps/detail/fps998_inv_ntt.hpp
+title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5909\u63DB\u30AB\u30FC\u30CD\u30EB"
 ---
+
+## API
+
+`eez::fps998::detail::inv_ntt` は [fast FPS の逆元](https://28q.github.io/eezCPLibrary/fast/fps/fps998.hpp.html)
+が使う内部の変換カーネル。作業領域、変換長、係数の内部表現に前提があり、
+任意の係数列を渡せる公開 API ではない。
+
+逆元は `eez::fps998::inv` または `inv_to`、独立した畳み込みは
+[fast NTT](https://28q.github.io/eezCPLibrary/fast/convolution/ntt998.hpp.html) の公開 API を使う。
+
+## 計算量
+
+この内部ヘッダに独立した照会の計算量は定義しない。逆元全体では結果長 $$n\ge2$$ に対して
+時間 $$O(n\log n)$$、領域 $$O(n)$$。CPU 条件も逆元の公開ページと同じ。

@@ -39,10 +39,10 @@ data:
       \u30FB\u51AA\u30FB\u5E73\u65B9\u6839\uFF08fast\uFF09"
   - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv.hpp
-    title: fast/fps/detail/fps998_inv.hpp
+    title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5B9F\u88C5"
   - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv_ntt.hpp
-    title: fast/fps/detail/fps998_inv_ntt.hpp
+    title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5909\u63DB\u30AB\u30FC\u30CD\u30EB"
   - icon: ':heavy_check_mark:'
     path: fast/fps/fps998.hpp
     title: "FPS \u9006\u5143\uFF08fast\uFF09"

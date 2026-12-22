@@ -303,7 +303,7 @@ int main(){
 
 シンク成分を除いた単位列 $e_v$（$e_n=0$）を使い、$b_i=e_u-e_v$、有向では $a_i=e_u$、無向では $a_i=b_i$ と置く。 $M=\sum_i w_i a_i b_i^T$。Cauchy–Binet で異なる $n$ 辺を選ぶ項に展開すると、閉路や根に達しない選択は退化する。有向では各実頂点の出辺選択が一つずつでシンクに到達する場合にだけ非零で、積の符号は 1。無向では全域木の場合に接続行列の行列式の二乗が 1。従って $\det M$ が求める積和。
 
-必須辺の列を $U=(a_i)$、$V=(b_i)$ として $\det(M+U\operatorname{diag}(z_i)V^T)$ の全 $z_i$ を含む係数は、境界行列 $\left[\begin{smallmatrix}M&U\\-V^T&0\end{smallmatrix}\right]$ の行列式。形式変数の分数体上では右下を $\operatorname{diag}(z_i)^{-1}$ にした Schur 補行列式から得られ、列を $z_i$ 倍すれば対角は 1 になり、全 $z_i$ を選ぶ係数だけが右下 0 の境界行列を残す。多項式恒等式なので $M$ が特異でも成り立つ。必須辺の元の重みは同じ rank-one 方向にあり、係数はその値に依存しない。置換 $c$ 本による rank 増加は高々 $c$、 $k$ 本の境界を足した結果の rank は高々 $\mathrm{rank}(M)+c+2k$。よって欠損 $n-\mathrm{rank}(M)>c+k$ なら答えは 0。
+必須辺の列を $U=(a_i)$、$V=(b_i)$ として $\det(M+U\operatorname{diag}(z_i)V^T)$ の全 $z_i$ を含む係数は、境界行列 $$\left[\begin{smallmatrix}M&U\\-V^T&0\end{smallmatrix}\right]$$ の行列式。形式変数の分数体上では右下を $\operatorname{diag}(z_i)^{-1}$ にした Schur 補行列式から得られ、列を $z_i$ 倍すれば対角は 1 になり、全 $z_i$ を選ぶ係数だけが右下 0 の境界行列を残す。多項式恒等式なので $M$ が特異でも成り立つ。必須辺の元の重みは同じ rank-one 方向にあり、係数はその値に依存しない。置換 $c$ 本による rank 増加は高々 $c$、 $k$ 本の境界を足した結果の rank は高々 $\mathrm{rank}(M)+c+2k$。よって欠損 $n-\mathrm{rank}(M)>c+k$ なら答えは 0。
 
 $s=n+\mathrm{capacity}$。構築 $O(s^3+m)$ 時間・ $O(s^2+m)$ 領域、総和と辺 1 本の感度は $O(1)$。高々 $5k+4c$ 個の成分編集を既存の小行列式索引へ渡すので、問い合わせは $O((k+c+1)^3)$ に、重複を含む入力リスト長 $L$ の ID 整列 $O(L\log(L+1))$ が加わる。編集個数の上界 $5k+4c$ が INT_MAX/4 を超える入力は length_error、追加領域 $O((k+c+1)^2)$。必須辺が少なければ予約を小さくすると前処理が軽い。
 

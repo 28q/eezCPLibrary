@@ -11,7 +11,8 @@ data:
       \u7D2F\u4E57"
   - icon: ':warning:'
     path: daily/math/AlgebraicExtension.hpp
-    title: daily/math/AlgebraicExtension.hpp
+    title: "\u5B9F\u884C\u6642\u306B\u6307\u5B9A\u3057\u305F\u591A\u9805\u5F0F\u306B\
+      \u3088\u308B\u4EE3\u6570\u62E1\u5927"
   - icon: ':warning:'
     path: daily/math/BinaryExtensionField.hpp
     title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u6F14\u7B97\u3068\u4E8C\u6B21\u65B9\
@@ -30,7 +31,8 @@ data:
       k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
   - icon: ':warning:'
     path: daily/math/FiniteExtensionField.hpp
-    title: daily/math/FiniteExtensionField.hpp
+    title: "\u6709\u9650\u4F53\u30D5\u30A1\u30AF\u30C8\u30EA\u304C\u8FD4\u3059\u6F14\
+      \u7B97\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8"
   - icon: ':warning:'
     path: daily/math/FiniteExtensionTransforms.hpp
     title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
@@ -62,7 +64,8 @@ data:
       \u30FB\u30CE\u30EB\u30E0"
   - icon: ':warning:'
     path: daily/math/QuadraticExtensionRoots.hpp
-    title: daily/math/QuadraticExtensionRoots.hpp
+    title: "\u6709\u7406\u6570\u306E k \u4E57\u6839\u3068\u4E8C\u6B21\u62E1\u5927\u306E\
+      \u5E73\u65B9\u6839"
   - icon: ':warning:'
     path: daily/math/Rational64.hpp
     title: "64 \u30D3\u30C3\u30C8\u6574\u6570\u3067\u4FDD\u6301\u3059\u308B\u53B3\u5BC6\

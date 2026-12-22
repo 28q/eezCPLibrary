@@ -6,7 +6,7 @@ data:
     title: ntt998
   - icon: ':heavy_check_mark:'
     path: fast/fps/detail/fps998_inv_ntt.hpp
-    title: fast/fps/detail/fps998_inv_ntt.hpp
+    title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5909\u63DB\u30AB\u30FC\u30CD\u30EB"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: benchmarks/fps_analytic998.cpp
@@ -1123,8 +1123,17 @@ data:
   - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
 documentation_of: fast/fps/detail/fps998_inv.hpp
 layout: document
-redirect_from:
-- /library/fast/fps/detail/fps998_inv.hpp
-- /library/fast/fps/detail/fps998_inv.hpp.html
-title: fast/fps/detail/fps998_inv.hpp
+title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5B9F\u88C5"
 ---
+
+## API
+
+このヘッダは [fast FPS の逆元](https://28q.github.io/eezCPLibrary/fast/fps/fps998.hpp.html) の内部実装。
+利用側は `fast/fps/fps998.hpp` を include し、`eez::fps998::inv(f,n)` または
+`inv_to(f,out,workspace)` を呼ぶ。内部の `detail::inv_to_impl` は公開 API の入力検査を前提とするため、
+直接呼ばない。`detail::inv_workspace` ではなく公開の `workspace` を再利用する。
+
+## 計算量
+
+公開 API では結果長 $$n\ge2$$ に対し時間 $$O(n\log n)$$、領域 $$O(n)$$。
+結果長の上限や CPU 条件、入力と出力が重ならないことは公開ページを参照。

@@ -174,7 +174,7 @@ title: "\u4F4D\u7F6E\u533A\u9593\u3054\u3068\u306E\u90E8\u5206\u914D\u5217 fold 
 | `S::bands(a, queries, op)` | `BandQuery{l,r,low,high}`。位置 $[l,r)$ 内で、畳み込み値が閉区間 $[low,high]$ に入る個数。 |
 | `Options{min_length,max_length,max_run_visits,max_events}` | 共通の長さ範囲（両端を含む）と2つの作業量上限。最後の引数で渡す。既定の長さは1以上。 |
 
-`op(x,y)` は左から適用される。交換法則や単位元は不要。空の位置区間・逆順の値域は0件。不正な位置 $l<0,r<l,r>N$ は `std::out_of_range`、不正な長さ範囲は `std::invalid_argument`。
+`op(x,y)` は左から適用される。交換法則や単位元は不要。空の位置区間・逆順の値域は0件。不正な位置 $$l<0,r<l,r>N$$ は `std::out_of_range`、不正な長さ範囲は `std::invalid_argument`。
 
 既定では調べた接尾辞グループの合計が1,200万、保存するイベントが400万を超えると `std::length_error`。両方とも個数であり、バイト数ではない。イベントの添字には別途 `INT_MAX` 未満の制限がある。列長とクエリ数も `INT_MAX` 未満。C++20 と128ビット整数に対応した GCC/Clang 向け。
 

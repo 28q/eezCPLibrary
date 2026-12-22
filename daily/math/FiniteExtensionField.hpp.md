@@ -3,7 +3,8 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/math/AlgebraicExtension.hpp
-    title: daily/math/AlgebraicExtension.hpp
+    title: "\u5B9F\u884C\u6642\u306B\u6307\u5B9A\u3057\u305F\u591A\u9805\u5F0F\u306B\
+      \u3088\u308B\u4EE3\u6570\u62E1\u5927"
   - icon: ':heavy_check_mark:'
     path: daily/math/Factor64.hpp
     title: "64\u30D3\u30C3\u30C8\u7D20\u6570\u5224\u5B9A\u30FB\u7D20\u56E0\u6570\u5206\
@@ -648,8 +649,43 @@ data:
   verifiedWith: []
 documentation_of: daily/math/FiniteExtensionField.hpp
 layout: document
-redirect_from:
-- /library/daily/math/FiniteExtensionField.hpp
-- /library/daily/math/FiniteExtensionField.hpp.html
-title: daily/math/FiniteExtensionField.hpp
+title: "\u6709\u9650\u4F53\u30D5\u30A1\u30AF\u30C8\u30EA\u304C\u8FD4\u3059\u6F14\u7B97\
+  \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8"
 ---
+
+## 問題
+
+有限体の演算モデルが与えられる。元の加減乗除、有限体の大きさ、モデル内の番号に対応する元を取得する。
+同じ API を、素体・多項式基底・二次拡大などの表現で使う。
+
+## API
+
+通常は [FieldExtension](https://28q.github.io/eezCPLibrary/daily/math/FieldExtension.hpp.html) の
+`prime_field<F>()`、`finite_field<F>(f)` など、表現に合ったファクトリを使う。
+`FiniteExtensionField<Model>` を直接作る場合は、正しい有限体の演算と
+`characteristic()`、`degree()`、`index(x)`、`from_index(i)` をモデルで与える。
+
+- `K.cardinality()` は元の総数。$$2^{64}$$ も返せるように 128 ビット型を取る。
+- `K.at(i)`：モデルの番号 $$i$$ の元。範囲外は `out_of_range`。
+- `K.add(x,y)`、`K.mul(x,y)` などの基本演算はモデルが定める。
+
+構築時に素数標数と正の次数を検査するが、任意のモデルが体の公理を満たすことを検証するものではない。
+元の個数が $$2^{64}$$ を超えると `overflow_error`。
+
+## 計算量
+
+`cardinality()` は $$O(1)$$。`at(i)` は範囲判定に加えて、モデルの `from_index(i)` の時間を使う。
+四則演算の計算量は表現ごとの説明を参照。
+
+~~~cpp
+#include "daily/math/FieldExtension.hpp"
+#include "daily/math/ModInt.hpp"
+#include <cassert>
+
+int main() {
+    using F = eez::daily::ModInt<7>;
+    const auto k = eez::daily::prime_field<F>();
+    assert(k.cardinality() == 7 && k.at(6) == F(6));
+    assert(k.add(k.at(6), k.one()) == k.zero());
+}
+~~~

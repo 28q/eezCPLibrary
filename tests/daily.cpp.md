@@ -23,7 +23,7 @@ data:
     title: "\u30D0\u30C3\u30D5\u30A1\u4ED8\u304D\u5165\u51FA\u529B\uFF08daily\uFF09"
   - icon: ':warning:'
     path: daily/ntt998.hpp
-    title: daily/ntt998.hpp
+    title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08\u65E7 include \u540D\uFF09"
   - icon: ':warning:'
     path: data-structure/UnionFind.hpp
     title: data-structure/UnionFind.hpp

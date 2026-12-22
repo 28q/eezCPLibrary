@@ -15,7 +15,8 @@ data:
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
   - icon: ':warning:'
     path: daily/math/QuadraticExtensionRoots.hpp
-    title: daily/math/QuadraticExtensionRoots.hpp
+    title: "\u6709\u7406\u6570\u306E k \u4E57\u6839\u3068\u4E8C\u6B21\u62E1\u5927\u306E\
+      \u5E73\u65B9\u6839"
   - icon: ':warning:'
     path: daily/math/SegmentedMultiplicativeValues.hpp
     title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\

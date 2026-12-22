@@ -1025,7 +1025,7 @@ data:
         \u30D8\u30C3\u30C0\u30FC"
     - icon: ':warning:'
       path: daily/ntt998.hpp
-      title: daily/ntt998.hpp
+      title: "998244353 \u306E\u7573\u307F\u8FBC\u307F\uFF08\u65E7 include \u540D\uFF09"
   - name: daily/fps
     pages:
     - icon: ':warning:'
@@ -2276,7 +2276,8 @@ data:
       title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
     - icon: ':warning:'
       path: daily/math/AlgebraicExtension.hpp
-      title: daily/math/AlgebraicExtension.hpp
+      title: "\u5B9F\u884C\u6642\u306B\u6307\u5B9A\u3057\u305F\u591A\u9805\u5F0F\u306B\
+        \u3088\u308B\u4EE3\u6570\u62E1\u5927"
     - icon: ':warning:'
       path: daily/math/BatchInverse.hpp
       title: "\u9006\u5143\u306E\u4E00\u62EC\u8A08\u7B97"
@@ -2378,7 +2379,8 @@ data:
         \u9593\u548C"
     - icon: ':warning:'
       path: daily/math/FiniteExtensionField.hpp
-      title: daily/math/FiniteExtensionField.hpp
+      title: "\u6709\u9650\u4F53\u30D5\u30A1\u30AF\u30C8\u30EA\u304C\u8FD4\u3059\u6F14\
+        \u7B97\u30AA\u30D6\u30B8\u30A7\u30AF\u30C8"
     - icon: ':warning:'
       path: daily/math/FiniteExtensionTransforms.hpp
       title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
@@ -2545,7 +2547,8 @@ data:
         \u30FB\u30CE\u30EB\u30E0"
     - icon: ':warning:'
       path: daily/math/QuadraticExtensionRoots.hpp
-      title: daily/math/QuadraticExtensionRoots.hpp
+      title: "\u6709\u7406\u6570\u306E k \u4E57\u6839\u3068\u4E8C\u6B21\u62E1\u5927\
+        \u306E\u5E73\u65B9\u6839"
     - icon: ':warning:'
       path: daily/math/QuadraticSurdFloorMoments.hpp
       title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u5E8A\u95A2\u6570\u30E2\u30FC\u30E1\
@@ -3692,10 +3695,11 @@ data:
     pages:
     - icon: ':heavy_check_mark:'
       path: fast/fps/detail/fps998_inv.hpp
-      title: fast/fps/detail/fps998_inv.hpp
+      title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5B9F\u88C5"
     - icon: ':heavy_check_mark:'
       path: fast/fps/detail/fps998_inv_ntt.hpp
-      title: fast/fps/detail/fps998_inv_ntt.hpp
+      title: "fast FPS \u9006\u5143\u306E\u5185\u90E8\u5909\u63DB\u30AB\u30FC\u30CD\
+        \u30EB"
   - name: fast/geometry
     pages:
     - icon: ':heavy_check_mark:'

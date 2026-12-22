@@ -226,7 +226,7 @@ title: "\u8FBA\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u91CD\u307F\u5909\u66F4
 
 ## 計算量と仕組み
 
-頂点数を $N$、登録辺数を $M$、変更数を $Q$、同じ重みが続く有効区間の総数を $V$ とする。$V$ は初期有効辺数と、実際に重みか有効性が変わる変更数の和以下。変換と出力の走査は $O(N+M+Q+V)$。最小全域森の計算は既存の [IntervalMSF](https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html) と同じ。変更数と生成される有効区間数には `INT_MAX` を基準とした上限がある（$Q<\mathrm{INT\_MAX}$、$V\le\mathrm{INT\_MAX}$）。
+頂点数を $N$、登録辺数を $M$、変更数を $Q$、同じ重みが続く有効区間の総数を $V$ とする。$V$ は初期有効辺数と、実際に重みか有効性が変わる変更数の和以下。変換と出力の走査は $O(N+M+Q+V)$。最小全域森の計算は既存の [IntervalMSF](https://28q.github.io/eezCPLibrary/fast/graph/IntervalMSF.hpp.html) と同じ。変更数と生成される有効区間数には `INT_MAX` を基準とした上限がある（$$Q<\mathrm{INT\_MAX}$$、$$V\le\mathrm{INT\_MAX}$$）。
 
 このAPIは、変更列から辺ごとに固定重みの有効区間を作る薄い変換層。元の辺番号順に区間を登録することで、区間に付く番号で同点を比較しても元の辺番号順と一致する。同じ元の辺に属する有効区間同士は重複しない。
 
