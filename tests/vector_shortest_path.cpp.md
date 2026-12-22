@@ -14,11 +14,14 @@ data:
     links: []
   bundledCode: "#line 2 \"fast/optimization/VectorShortestPath.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/optimization/VectorShortestPath.hpp.html\n\
     #include <algorithm>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <set>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::fast::vector_shortest_path {\n\nusing Point = std::vector<long\
-    \ long>;\nusing Wide = __int128_t;\nstruct Move { Point delta; long long cost;\
-    \ };\nenum class Method { trivial, independent_axes, elimination, enumeration,\
-    \ grid, residue, doubling, none };\nenum class Status { optimal, unreachable,\
+    #include <optional>\n#include <set>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast::vector_shortest_path {\n\nusing Point\
+    \ = std::vector<long long>;\nusing Wide = __int128_t;\nstruct Move { Point delta;\
+    \ long long cost; };\nenum class Method { trivial, independent_axes, elimination,\
+    \ enumeration, grid, residue, doubling, none, bounded_grid };\nstruct UsageLimits\
+    \ {\n    std::vector<std::optional<long long>> per_move = {}; // empty, or one\
+    \ entry per input move\n    std::optional<long long> total = std::nullopt;   \
+    \     // all limits are inclusive\n};\nenum class Status { optimal, unreachable,\
     \ outside_budget, overflow };\nstruct Result {\n    Status status;\n    Wide cost;\
     \ // valid only for optimal\n    Method method;\n};\nstruct Options {\n    std::uint64_t\
     \ work_limit = 500000000;\n    std::size_t memory_bytes = 128u << 20; // estimated\
@@ -105,24 +108,27 @@ data:
     \    }\n    return answer(inf, Method::residue);\n}\n\n// Enumerate bounded multiplicities,\
     \ leaving the most expensive loop\n// (possibly the only unbounded one) to a single\
     \ exact division.\ninline U enumerate(Vec rem, const std::vector<Step>& a, const\
-    \ Vec& cap, Size last) {\n    Size pivot = 0;\n    while (!a[last].v[pivot]) ++pivot;\n\
-    \    U best = inf;\n    auto dfs = [&](auto&& self, Size i, U cost) -> void {\n\
-    \        if (cost >= best) return;\n        if (i == last) ++i;\n        if (i\
-    \ == a.size()) {\n            Wide x = rem[pivot] / a[last].v[pivot];\n      \
-    \      if (x < 0) return;\n            for (Size j = 0; j < rem.size(); ++j)\n\
-    \                if (combine(1, rem[j], -x, a[last].v[j])) return;\n         \
-    \   U c = U(a[last].c);\n            U extra = c && U(x) > (large-1)/c ? large\
-    \ : U(x)*c;\n            best = std::min(best, plus_cost(cost, extra));\n    \
-    \        return;\n        }\n        for (Wide n = 0; ; ++n) {\n            self(self,\
-    \ i+1, cost);\n            if (n == cap[i]) break;\n            cost = plus_cost(cost,\
+    \ Vec& cap, Size last,\n                   Wide total = -1) {\n    Size pivot\
+    \ = 0;\n    while (!a[last].v[pivot]) ++pivot;\n    U best = inf;\n    auto dfs\
+    \ = [&](auto&& self, Size i, U cost, Wide remaining) -> void {\n        if (cost\
+    \ >= best) return;\n        if (i == last) ++i;\n        if (i == a.size()) {\n\
+    \            Wide x = rem[pivot] / a[last].v[pivot];\n            if (x < 0 ||\
+    \ x > cap[last] || (remaining >= 0 && x > remaining)) return;\n            for\
+    \ (Size j = 0; j < rem.size(); ++j)\n                if (combine(1, rem[j], -x,\
+    \ a[last].v[j])) return;\n            U c = U(a[last].c);\n            U extra\
+    \ = c && U(x) > (large-1)/c ? large : U(x)*c;\n            best = std::min(best,\
+    \ plus_cost(cost, extra));\n            return;\n        }\n        const Wide\
+    \ hi = remaining < 0 ? cap[i] : std::min(cap[i], remaining);\n        for (Wide\
+    \ n = 0; ; ++n) {\n            self(self, i+1, cost, remaining < 0 ? remaining\
+    \ : remaining-n);\n            if (n == hi) break;\n            cost = plus_cost(cost,\
     \ U(a[i].c));\n            for (Size j = 0; j < rem.size(); ++j)\n           \
     \     rem[j] = combine(1, rem[j], -1, a[i].v[j]);\n        }\n        for (Size\
-    \ j = 0; j < rem.size(); ++j)\n            rem[j] = combine(1, rem[j], cap[i],\
-    \ a[i].v[j]);\n    };\n    dfs(dfs, 0, 0);\n    return best;\n}\n\n// At depth\
-    \ h keep a box around b/2^h. A balanced split of a padded\n// multiset deviates\
-    \ from half its sum by <= (k+1)*(max-min)/4 per row.\ninline U doubling(const\
-    \ Vec& b, const std::vector<Step>& a, const Vec& radius,\n                  const\
-    \ Vec& width, Size cells, int height) {\n    const Size k = b.size();\n    std::vector<Size>\
+    \ j = 0; j < rem.size(); ++j)\n            rem[j] = combine(1, rem[j], hi, a[i].v[j]);\n\
+    \    };\n    dfs(dfs, 0, 0, total);\n    return best;\n}\n\n// At depth h keep\
+    \ a box around b/2^h. A balanced split of a padded\n// multiset deviates from\
+    \ half its sum by <= (k+1)*(max-min)/4 per row.\ninline U doubling(const Vec&\
+    \ b, const std::vector<Step>& a, const Vec& radius,\n                  const Vec&\
+    \ width, Size cells, int height) {\n    const Size k = b.size();\n    std::vector<Size>\
     \ stride(k, 1);\n    for (Size j = 1; j < k; ++j) stride[j] = stride[j-1]*Size(width[j-1]);\n\
     \    auto origin = [&](int h) {\n        Vec low(k);\n        for (Size j = 0;\
     \ j < k; ++j) {\n            if (width[j] == 2*radius[j]+1)\n                low[j]\
@@ -246,13 +252,104 @@ data:
     \ return answer(inf, Method::independent_axes);\n            sum = plus_cost(sum,\
     \ r.status == Status::overflow ? large : U(r.cost));\n        }\n        return\
     \ answer(sum, Method::independent_axes);\n    }\n    return dispatch(b, a, opt);\n\
-    }\n\n} // namespace eez::fast::vector_shortest_path\n#line 2 \"tests/vector_shortest_path.cpp\"\
-    \n#include <cassert>\n#include <climits>\n#include <functional>\n#include <queue>\n\
-    #include <random>\n#include <tuple>\n\nusing namespace eez::fast::vector_shortest_path;\n\
-    using I = long long;\n\n// Independent shortest paths on a box. For steps in [-2,2]^2\
-    \ the\n// Steinitz ordering stays within 8 of the straight line to the target.\n\
-    static I brute(int x, int y, const std::vector<Move>& moves) {\n    constexpr\
-    \ int l = 8;\n    int w = x+2*l+1, h = y+2*l+1;\n    std::vector<I> d(w*h, LLONG_MAX);\n\
+    }\n\nnamespace detail {\n\n// Coordinatewise monotone moves. Keep the number of\
+    \ real moves as another\n// grid axis only when its upper bound is tighter than\
+    \ the target's 1-norm.\ninline Result bounded_grid(const Vec& b, const std::vector<Step>&\
+    \ a, const Vec& caps,\n                           Wide total, Options opt, long\
+    \ double cheaper_than) {\n    const Size k = b.size();\n    Wide sum = 0;\n  \
+    \  for (Wide t : b) sum += t;\n    const bool track = total >= 0 && total < sum;\n\
+    \    const Size dim = k + Size(track);\n    const Size cell_limit = opt.memory_bytes\
+    \ / sizeof(U);\n    std::vector<Size> width(dim), stride(dim);\n    Size cells\
+    \ = 1;\n    for (Size j = 0; j < dim; ++j) {\n        const Wide w = (j == k ?\
+    \ total : b[j]) + 1;\n        if (U(w) > cell_limit / cells) return skip;\n  \
+    \      width[j] = Size(w); stride[j] = cells; cells *= width[j];\n    }\n    //\
+    \ fit[i] is the natural upper bound in this grid, independent of its supply.\n\
+    \    Vec fit(a.size(), std::numeric_limits<Wide>::max());\n    long double passes\
+    \ = 0;\n    for (Size i = 0; i < a.size(); ++i) {\n        if (track) fit[i] =\
+    \ total;\n        for (Size j = 0; j < k; ++j) if (a[i].v[j])\n            fit[i]\
+    \ = std::min(fit[i], b[j] / a[i].v[j]);\n        if (fit[i]) passes += caps[i]\
+    \ < fit[i] ? bits(caps[i]) : 1;\n    }\n    if (!passes) return answer(inf, Method::trivial);\n\
+    \    const long double work = passes*dim*cells;\n    if (work > opt.work_limit\
+    \ || work >= cheaper_than) return skip;\n    std::vector<U> dp(cells, inf);\n\
+    \    dp[0] = 0;\n    std::vector<Size> step(dim);\n    for (Size i = 0; i < a.size();\
+    \ ++i) if (fit[i]) {\n        auto pass = [&](Wide n, bool reusable) {\n     \
+    \       Size shift = 0;\n            for (Size j = 0; j < dim; ++j) {\n      \
+    \          step[j] = Size(n*(j == k ? Wide(1) : a[i].v[j]));\n               \
+    \ shift += step[j]*stride[j];\n            }\n            const U c = U(n)*U(a[i].c);\
+    \ // n <= natural reach on a nonzero axis\n            auto relax = [&](Size t)\
+    \ {\n                if (dp[t-shift] == inf) return;\n                for (Size\
+    \ j = 0; j < dim; ++j)\n                    if (t/stride[j]%width[j] < step[j])\
+    \ return; // no digit wrap\n                dp[t] = std::min(dp[t], plus_cost(dp[t-shift],\
+    \ c));\n            };\n            if (reusable) for (Size t = shift; t < cells;\
+    \ ++t) relax(t);\n            else for (Size t = cells; t-- > shift;) relax(t);\n\
+    \        };\n        if (caps[i] >= fit[i]) { pass(1, true); continue; }\n   \
+    \     Wide left = caps[i];\n        for (Wide block = 1; left; block *= 2) {\n\
+    \            const Wide n = std::min(block, left);\n            pass(n, false);\n\
+    \            left -= n;\n        }\n    }\n    U best = dp.back();\n    if (track)\
+    \ for (Size t = stride[k]-1; t < cells; t += stride[k])\n        best = std::min(best,\
+    \ dp[t]);\n    return answer(best, Method::bounded_grid);\n}\n} // namespace detail\n\
+    \n// A separate name keeps existing solve(..., {}) and Move aggregates unchanged.\n\
+    inline Result solve_bounded(const Point& from, const Point& to, const std::vector<Move>&\
+    \ moves,\n                            const UsageLimits& limits, Options opt =\
+    \ {}) {\n    using namespace detail;\n    const Size k = from.size(), m = moves.size();\n\
+    \    if (to.size() != k || (!limits.per_move.empty() && limits.per_move.size()\
+    \ != m))\n        throw std::invalid_argument(\"usage limit or point dimension\"\
+    );\n    if (limits.total && *limits.total < 0) throw std::invalid_argument(\"\
+    negative total limit\");\n    bool limited = limits.total.has_value();\n    for\
+    \ (Size i = 0; i < m; ++i) {\n        if (moves[i].delta.size() != k || moves[i].cost\
+    \ < 0) throw std::invalid_argument(\"invalid move\");\n        if (!limits.per_move.empty()\
+    \ && limits.per_move[i]) {\n            if (*limits.per_move[i] < 0) throw std::invalid_argument(\"\
+    negative move limit\");\n            limited = true;\n        }\n    }\n    if\
+    \ (!limited) return solve(from, to, moves, opt);\n    if (from == to) return answer(0,\
+    \ Method::trivial);\n    if (limits.total && !*limits.total) return answer(inf,\
+    \ Method::trivial);\n    const Wide unbounded = std::numeric_limits<Wide>::max();\n\
+    \    Wide total = limits.total ? Wide(*limits.total) : -1;\n    Vec b(k), caps;\n\
+    \    for (Size j = 0; j < k; ++j) b[j] = mag(Wide(to[j])-from[j]);\n    std::vector<Step>\
+    \ a;\n    std::vector<Size> ids;\n    bool monotone = true;\n    U max_uses =\
+    \ 0;\n    for (Size i = 0; i < m; ++i) {\n        Wide cap = !limits.per_move.empty()\
+    \ && limits.per_move[i] ? Wide(*limits.per_move[i]) : unbounded;\n        if (!cap\
+    \ || std::all_of(moves[i].delta.begin(), moves[i].delta.end(), [](auto x){ return\
+    \ x == 0; })) continue;\n        Vec v(k);\n        for (Size j = 0; j < k; ++j)\
+    \ {\n            v[j] = from[j] <= to[j] ? Wide(moves[i].delta[j]) : -Wide(moves[i].delta[j]);\n\
+    \            monotone &= v[j] >= 0;\n        }\n        max_uses = std::min(U(unbounded),\
+    \ max_uses + U(cap));\n        a.push_back({std::move(v), moves[i].cost}); ids.push_back(i);\
+    \ caps.push_back(cap);\n    }\n    if (a.empty()) return answer(inf, Method::trivial);\n\
+    \    if (total >= 0 && max_uses <= U(total)) total = -1;\n\n    Vec enum_cap =\
+    \ caps;\n    for (Wide& t : enum_cap) if (total >= 0) t = std::min(t, total);\n\
+    \    if (monotone) for (Size i = 0; i < a.size(); ++i)\n        for (Size j =\
+    \ 0; j < k; ++j) if (a[i].v[j]) enum_cap[i] = std::min(enum_cap[i], b[j]/a[i].v[j]);\n\
+    \    const Size last = Size(std::max_element(enum_cap.begin(), enum_cap.end())-enum_cap.begin());\n\
+    \    long double work = static_cast<long double>(a.size())*k;\n    for (Size i\
+    \ = 0; i < a.size(); ++i) if (i != last) work *= static_cast<long double>(enum_cap[i])+1;\n\
+    \    bool enumerate_ok = a.size() <= 64 && work <= opt.work_limit && 16.L*k+128.L*a.size()\
+    \ <= opt.memory_bytes;\n    if (monotone) {\n        auto r = bounded_grid(b,\
+    \ a, caps, total, opt, enumerate_ok ? work : std::numeric_limits<long double>::infinity());\n\
+    \        if (r.status != Status::outside_budget) return r;\n    }\n    if (enumerate_ok)\
+    \ try {\n        return answer(enumerate(b, a, enum_cap, last, total), Method::enumeration);\n\
+    \    } catch (TooWide&) { /* The lifted model can still certify a result. */ }\n\
+    \n    // x_i <= c_i is exactly x_i + s_i = c_i (s_i >= 0), likewise for the\n\
+    \    // total. Slack moves have cost zero and do not use any other counter.\n\
+    \    auto needs_row = [&](Size i) { return caps[i] < unbounded && (total < 0 ||\
+    \ caps[i] < total); };\n    Size rows = Size(total >= 0);\n    for (Size i = 0;\
+    \ i < a.size(); ++i) rows += needs_row(i);\n    if (rows > std::numeric_limits<Size>::max()-std::max(k,\
+    \ a.size())) return skip;\n    if (rows && (static_cast<long double>(k+rows)*(a.size()+rows)*64\
+    \ > opt.memory_bytes ||\n                 static_cast<long double>(k+rows)*(a.size()+rows)\
+    \ > opt.work_limit)) return skip;\n    Point x = from, y = to;\n    x.resize(k+rows);\
+    \ y.resize(k+rows);\n    std::vector<Move> lifted;\n    Size r = k;\n    for (Size\
+    \ i = 0; i < a.size(); ++i) {\n        Move move = moves[ids[i]];\n        move.delta.resize(k+rows);\n\
+    \        if (needs_row(i)) { y[r] = static_cast<long long>(caps[i]); move.delta[r++]\
+    \ = 1; }\n        if (total >= 0) move.delta.back() = 1;\n        lifted.push_back(std::move(move));\n\
+    \    }\n    if (total >= 0) y.back() = static_cast<long long>(total);\n    for\
+    \ (Size j = k; j < k+rows; ++j) {\n        Move slack{Point(k+rows), 0}; slack.delta[j]\
+    \ = 1;\n        lifted.push_back(std::move(slack));\n    }\n    return solve(x,\
+    \ y, lifted, opt);\n}\n\n} // namespace eez::fast::vector_shortest_path\n#line\
+    \ 2 \"tests/vector_shortest_path.cpp\"\n#include <cassert>\n#include <climits>\n\
+    #include <functional>\n#include <queue>\n#include <map>\n#include <random>\n#include\
+    \ <tuple>\n\nusing namespace eez::fast::vector_shortest_path;\nusing I = long\
+    \ long;\n\n// Independent shortest paths on a box. For steps in [-2,2]^2 the\n\
+    // Steinitz ordering stays within 8 of the straight line to the target.\nstatic\
+    \ I brute(int x, int y, const std::vector<Move>& moves) {\n    constexpr int l\
+    \ = 8;\n    int w = x+2*l+1, h = y+2*l+1;\n    std::vector<I> d(w*h, LLONG_MAX);\n\
     \    using Entry = std::tuple<I,int,int>;\n    std::priority_queue<Entry, std::vector<Entry>,\
     \ std::greater<Entry>> q;\n    d[l*w+l] = 0;\n    q.emplace(0,l,l);\n    while\
     \ (!q.empty()) {\n        auto [c,i,j] = q.top();\n        q.pop();\n        if\
@@ -263,19 +360,91 @@ data:
     \ = c+e.cost;\n                q.emplace(c+e.cost,a,b);\n            }\n     \
     \   }\n    }\n    return -1;\n}\n\nstatic void check(Result r, Wide expected)\
     \ {\n    if (expected < 0) assert(r.status == Status::unreachable);\n    else\
-    \ assert(r.status == Status::optimal && r.cost == expected);\n}\n\nint main()\
-    \ {\n    check(solve({}, {}, {}), 0);\n    check(solve({5}, {7}, {}), -1);\n \
-    \   check(solve({0}, {7}, {{{4},1}, {{6},2}}), -1);\n    check(solve({0}, {1},\
-    \ {{{0},0}, {{1},7}, {{1},2}}), 2);\n    check(solve({0}, {1}, {{{4},0}, {{-3},0}}),\
-    \ 0);\n    check(solve({LLONG_MIN}, {LLONG_MAX}, {{{1},LLONG_MAX}}),\n       \
-    \   ((Wide(1)<<64)-1)*LLONG_MAX);\n    check(solve({0}, {LLONG_MIN}, {{{LLONG_MIN},7}}),\
-    \ 7);\n    auto over = solve({LLONG_MIN,LLONG_MIN}, {LLONG_MAX,LLONG_MAX},\n \
-    \                     {{{1,0},LLONG_MAX}, {{0,1},LLONG_MAX}});\n    assert(over.status\
-    \ == Status::overflow);\n    for (int i = 0; i < 3; ++i) {\n        bool caught\
-    \ = false;\n        try {\n            if (i == 0) solve({1}, {1}, {{{1},-1}});\n\
-    \            if (i == 1) solve({1}, {1,2}, {});\n            if (i == 2) solve({1},\
-    \ {1}, {{{1,2},1}});\n        } catch (const std::invalid_argument&) { caught\
-    \ = true; }\n        assert(caught);\n    }\n    constexpr I n = 1000000000000000000LL;\n\
+    \ assert(r.status == Status::optimal && r.cost == expected);\n}\n\n// Independent\
+    \ small-inventory oracle: introduce each available copy separately.\n// It keeps\
+    \ signed intermediate positions (also beyond the destination).\nstatic I coupon_oracle(const\
+    \ Point& from, const Point& to, const std::vector<Move>& moves,\n            \
+    \           const UsageLimits& limits) {\n    using State = std::pair<Point,int>;\n\
+    \    std::map<State, I> dp{{{from, 0}, 0}};\n    for (std::size_t i = 0; i < moves.size();\
+    \ ++i) {\n        const auto count = limits.per_move.empty() ? std::nullopt :\
+    \ limits.per_move[i];\n        assert(count || limits.total);\n        I n = count\
+    \ ? *count : *limits.total;\n        if (limits.total) n = std::min(n, *limits.total);\n\
+    \        for (I rep = 0; rep < n; ++rep) {\n            auto next = dp;\n    \
+    \        for (const auto& [key, cost] : dp) {\n                if (limits.total\
+    \ && key.second >= *limits.total) continue;\n                auto pos = key.first;\n\
+    \                for (std::size_t j = 0; j < pos.size(); ++j) pos[j] += moves[i].delta[j];\n\
+    \                State dest{std::move(pos), key.second+1};\n                auto\
+    \ [it, fresh] = next.emplace(dest, cost+moves[i].cost);\n                if (!fresh)\
+    \ it->second = std::min(it->second, cost+moves[i].cost);\n            }\n    \
+    \        dp.swap(next);\n        }\n    }\n    I best = LLONG_MAX;\n    for (const\
+    \ auto& [key, cost] : dp) if (key.first == to) best = std::min(best, cost);\n\
+    \    return best == LLONG_MAX ? -1 : best;\n}\n\nstatic void bounded_tests() {\n\
+    \    const auto none = std::nullopt;\n    const std::vector<Move> equal{{{1},1},{{1},10}};\n\
+    \    check(solve_bounded({0},{3},equal,{{1,none},none}), 21);\n    check(solve_bounded({0},{3},equal,{{1,1},none}),\
+    \ -1);\n    check(solve_bounded({0},{3},equal,{{0,3},3}), 30);\n    check(solve_bounded({0},{0},equal,{{0,0},0}),\
+    \ 0);\n    check(solve_bounded({0},{1},equal,{{none,none},0}), -1);\n    check(solve_bounded({0},{3},equal,{}),\
+    \ 3);\n    const std::vector<Move> axes{{{1,0},1},{{0,1},2},{{1,1},7}};\n    check(solve_bounded({0,0},{1,1},axes,{{},1}),7);\n\
+    \    check(solve_bounded({0,0},{1,1},axes,{{},2}),3);\n    // Only the signed\
+    \ detour (+3, -1) hits 2 within the two uses available.\n    check(solve_bounded({0},{2},{{{3},0},{{-1},4},{{0},0}},{{1,1,none},2}),4);\n\
+    \    check(solve_bounded({0},{2},{{{3},0},{{-1},4}},{{1,1},1}),-1);\n    // Two\
+    \ unbounded signed moves force the lifted model (no finite count box).\n    auto\
+    \ lift = solve_bounded({0},{4},{{{3},8},{{-1},1},{{1},0}},{{none,none,1},none});\n\
+    \    check(lift,8);\n    // Large multiplicities: the answer must neither expand\
+    \ copies nor overflow in 64 bits.\n    check(solve_bounded({0},{LLONG_MAX},equal,{{LLONG_MAX-1,LLONG_MAX},none}),Wide(LLONG_MAX)+9);\n\
+    \    check(solve_bounded({0},{LLONG_MIN},{{{-1},1}},{{LLONG_MAX},none}),-1);\n\
+    \    check(solve_bounded({0},{LLONG_MIN},{{{LLONG_MIN},7}},{{1},1}),7);\n    auto\
+    \ over = solve_bounded({0,0,0},{LLONG_MAX,LLONG_MAX,LLONG_MAX},\n            \
+    \                  {{{1,0,0},LLONG_MAX},{{0,1,0},LLONG_MAX},{{0,0,1},LLONG_MAX}},\n\
+    \                              {{LLONG_MAX,LLONG_MAX,LLONG_MAX},none});\n    assert(over.status\
+    \ == Status::overflow);\n    const auto wide = solve_bounded({1},{2},equal,{{1,2},2},Options{0,0});\n\
+    \    assert(wide.status == Status::outside_budget);\n    for (int t = 0; t < 4;\
+    \ ++t) {\n        bool caught = false;\n        try {\n            if (t == 0)\
+    \ solve_bounded({0},{0},equal,{{1},0});\n            if (t == 1) solve_bounded({0},{0},equal,{{0,-1},0});\n\
+    \            if (t == 2) solve_bounded({0},{0},equal,{{},-1});\n            if\
+    \ (t == 3) solve_bounded({0},{0},{{{0},-1}},{{0},0});\n        } catch (const\
+    \ std::invalid_argument&) { caught = true; }\n        assert(caught);\n    }\n\
+    \    std::vector<Move> supplies(80, {{1}, 1});\n    UsageLimits stock; stock.per_move.assign(80,1);\n\
+    \    supplies.push_back({{5},8}); stock.per_move.emplace_back(none);\n    auto\
+    \ grid = solve_bounded({0},{100},supplies,stock);\n    assert(grid.method == Method::bounded_grid);\
+    \ check(grid,112);\n    // Global cap is binding: 12 bundles and 40 singles exactly\
+    \ use 52 moves.\n    stock.total = 52;\n    grid = solve_bounded({0},{100},supplies,stock);\n\
+    \    assert(grid.method == Method::bounded_grid); check(grid,136);\n    std::mt19937\
+    \ rng(971223);\n    for (int test = 0; test < 480; ++test) {\n        const unsigned\
+    \ k = 1+rng()%3, m = 1+rng()%5;\n        Point f(k), g(k);\n        for (auto&\
+    \ x : f) x = int(rng()%5)-2;\n        for (auto& x : g) x = int(rng()%9)-4;\n\
+    \        std::vector<Move> mv(m);\n        UsageLimits l;\n        if (test%3)\
+    \ l.total = rng()%6;\n        for (auto& x : mv) {\n            x.delta.resize(k);\
+    \ x.cost = rng()%5;\n            for (auto& v : x.delta) v = int(rng()%7)-3;\n\
+    \            if (l.total && rng()%3 == 0) l.per_move.push_back(none);\n      \
+    \      else l.per_move.emplace_back(rng()%4);\n        }\n        check(solve_bounded(f,g,mv,l),coupon_oracle(f,g,mv,l));\n\
+    \    }\n    // More than 64 usable types forces the bounded-grid path. Compare\
+    \ each\n    // whole inventory with explicit coupon insertion, including a global\
+    \ cap.\n    for (int t = 0; t < 18; ++t) {\n        UsageLimits l; l.total = 2+rng()%4;\n\
+    \        std::vector<Move> mv;\n        for (int i = 0; i < 68; ++i) {\n     \
+    \       const I x = rng()%3, y = rng()%3;\n            mv.push_back({{x, x ||\
+    \ y ? y : 1}, I(rng()%7)});\n            l.per_move.emplace_back(1+rng()%2);\n\
+    \        }\n        Point g{1+I(rng()%7),1+I(rng()%7)};\n        auto result =\
+    \ solve_bounded({0,0},g,mv,l);\n        assert(result.method == Method::bounded_grid);\n\
+    \        check(result,coupon_oracle({0,0},g,mv,l));\n    }\n    // With both +1\
+    \ and -1 unlimited, close the remaining displacement\n    // analytically. This\
+    \ checks the signed lifted model without guessing a box.\n    for (I goal = -4;\
+    \ goal <= 4; ++goal) for (I supply = 0; supply <= 3; ++supply) {\n        const\
+    \ std::vector<Move> mv{{{1},5},{{-1},2},{{3},1},{{-2},1}};\n        I best = LLONG_MAX;\n\
+    \        for (I a = 0; a <= supply; ++a) for (I b = 0; b <= 2; ++b) {\n      \
+    \      I rem = goal - 3*a + 2*b;\n            best = std::min(best,a+b+(rem >=\
+    \ 0 ? 5*rem : -2*rem));\n        }\n        check(solve_bounded({0},{goal},mv,{{none,none,supply,2},none}),best);\n\
+    \    }\n}\n\nint main() {\n    bounded_tests();\n    check(solve({}, {}, {}),\
+    \ 0);\n    check(solve({5}, {7}, {}), -1);\n    check(solve({0}, {7}, {{{4},1},\
+    \ {{6},2}}), -1);\n    check(solve({0}, {1}, {{{0},0}, {{1},7}, {{1},2}}), 2);\n\
+    \    check(solve({0}, {1}, {{{4},0}, {{-3},0}}), 0);\n    check(solve({LLONG_MIN},\
+    \ {LLONG_MAX}, {{{1},LLONG_MAX}}),\n          ((Wide(1)<<64)-1)*LLONG_MAX);\n\
+    \    check(solve({0}, {LLONG_MIN}, {{{LLONG_MIN},7}}), 7);\n    auto over = solve({LLONG_MIN,LLONG_MIN},\
+    \ {LLONG_MAX,LLONG_MAX},\n                      {{{1,0},LLONG_MAX}, {{0,1},LLONG_MAX}});\n\
+    \    assert(over.status == Status::overflow);\n    for (int i = 0; i < 3; ++i)\
+    \ {\n        bool caught = false;\n        try {\n            if (i == 0) solve({1},\
+    \ {1}, {{{1},-1}});\n            if (i == 1) solve({1}, {1,2}, {});\n        \
+    \    if (i == 2) solve({1}, {1}, {{{1,2},1}});\n        } catch (const std::invalid_argument&)\
+    \ { caught = true; }\n        assert(caught);\n    }\n    constexpr I n = 1000000000000000000LL;\n\
     \    auto r = solve({0}, {n+1}, {{{3},2}, {{-1},1}, {{1},4}});\n    check(r, 2*((n+2)/3)+1);\n\
     \    assert(r.method == Method::residue);\n\n    // A cheapest residue representative\
     \ can overshoot, even with positive steps.\n    check(solve({0}, {11}, {{{3},0},\
@@ -310,9 +479,9 @@ data:
     \ e.delta[1] *= 11; }\n        check(solve({12,-1}, {12-7*x,11*y-1}, moves), expected);\n\
     \    }\n}\n"
   code: "#include \"../fast/optimization/VectorShortestPath.hpp\"\n#include <cassert>\n\
-    #include <climits>\n#include <functional>\n#include <queue>\n#include <random>\n\
-    #include <tuple>\n\nusing namespace eez::fast::vector_shortest_path;\nusing I\
-    \ = long long;\n\n// Independent shortest paths on a box. For steps in [-2,2]^2\
+    #include <climits>\n#include <functional>\n#include <queue>\n#include <map>\n\
+    #include <random>\n#include <tuple>\n\nusing namespace eez::fast::vector_shortest_path;\n\
+    using I = long long;\n\n// Independent shortest paths on a box. For steps in [-2,2]^2\
     \ the\n// Steinitz ordering stays within 8 of the straight line to the target.\n\
     static I brute(int x, int y, const std::vector<Move>& moves) {\n    constexpr\
     \ int l = 8;\n    int w = x+2*l+1, h = y+2*l+1;\n    std::vector<I> d(w*h, LLONG_MAX);\n\
@@ -326,19 +495,91 @@ data:
     \ = c+e.cost;\n                q.emplace(c+e.cost,a,b);\n            }\n     \
     \   }\n    }\n    return -1;\n}\n\nstatic void check(Result r, Wide expected)\
     \ {\n    if (expected < 0) assert(r.status == Status::unreachable);\n    else\
-    \ assert(r.status == Status::optimal && r.cost == expected);\n}\n\nint main()\
-    \ {\n    check(solve({}, {}, {}), 0);\n    check(solve({5}, {7}, {}), -1);\n \
-    \   check(solve({0}, {7}, {{{4},1}, {{6},2}}), -1);\n    check(solve({0}, {1},\
-    \ {{{0},0}, {{1},7}, {{1},2}}), 2);\n    check(solve({0}, {1}, {{{4},0}, {{-3},0}}),\
-    \ 0);\n    check(solve({LLONG_MIN}, {LLONG_MAX}, {{{1},LLONG_MAX}}),\n       \
-    \   ((Wide(1)<<64)-1)*LLONG_MAX);\n    check(solve({0}, {LLONG_MIN}, {{{LLONG_MIN},7}}),\
-    \ 7);\n    auto over = solve({LLONG_MIN,LLONG_MIN}, {LLONG_MAX,LLONG_MAX},\n \
-    \                     {{{1,0},LLONG_MAX}, {{0,1},LLONG_MAX}});\n    assert(over.status\
-    \ == Status::overflow);\n    for (int i = 0; i < 3; ++i) {\n        bool caught\
-    \ = false;\n        try {\n            if (i == 0) solve({1}, {1}, {{{1},-1}});\n\
-    \            if (i == 1) solve({1}, {1,2}, {});\n            if (i == 2) solve({1},\
-    \ {1}, {{{1,2},1}});\n        } catch (const std::invalid_argument&) { caught\
-    \ = true; }\n        assert(caught);\n    }\n    constexpr I n = 1000000000000000000LL;\n\
+    \ assert(r.status == Status::optimal && r.cost == expected);\n}\n\n// Independent\
+    \ small-inventory oracle: introduce each available copy separately.\n// It keeps\
+    \ signed intermediate positions (also beyond the destination).\nstatic I coupon_oracle(const\
+    \ Point& from, const Point& to, const std::vector<Move>& moves,\n            \
+    \           const UsageLimits& limits) {\n    using State = std::pair<Point,int>;\n\
+    \    std::map<State, I> dp{{{from, 0}, 0}};\n    for (std::size_t i = 0; i < moves.size();\
+    \ ++i) {\n        const auto count = limits.per_move.empty() ? std::nullopt :\
+    \ limits.per_move[i];\n        assert(count || limits.total);\n        I n = count\
+    \ ? *count : *limits.total;\n        if (limits.total) n = std::min(n, *limits.total);\n\
+    \        for (I rep = 0; rep < n; ++rep) {\n            auto next = dp;\n    \
+    \        for (const auto& [key, cost] : dp) {\n                if (limits.total\
+    \ && key.second >= *limits.total) continue;\n                auto pos = key.first;\n\
+    \                for (std::size_t j = 0; j < pos.size(); ++j) pos[j] += moves[i].delta[j];\n\
+    \                State dest{std::move(pos), key.second+1};\n                auto\
+    \ [it, fresh] = next.emplace(dest, cost+moves[i].cost);\n                if (!fresh)\
+    \ it->second = std::min(it->second, cost+moves[i].cost);\n            }\n    \
+    \        dp.swap(next);\n        }\n    }\n    I best = LLONG_MAX;\n    for (const\
+    \ auto& [key, cost] : dp) if (key.first == to) best = std::min(best, cost);\n\
+    \    return best == LLONG_MAX ? -1 : best;\n}\n\nstatic void bounded_tests() {\n\
+    \    const auto none = std::nullopt;\n    const std::vector<Move> equal{{{1},1},{{1},10}};\n\
+    \    check(solve_bounded({0},{3},equal,{{1,none},none}), 21);\n    check(solve_bounded({0},{3},equal,{{1,1},none}),\
+    \ -1);\n    check(solve_bounded({0},{3},equal,{{0,3},3}), 30);\n    check(solve_bounded({0},{0},equal,{{0,0},0}),\
+    \ 0);\n    check(solve_bounded({0},{1},equal,{{none,none},0}), -1);\n    check(solve_bounded({0},{3},equal,{}),\
+    \ 3);\n    const std::vector<Move> axes{{{1,0},1},{{0,1},2},{{1,1},7}};\n    check(solve_bounded({0,0},{1,1},axes,{{},1}),7);\n\
+    \    check(solve_bounded({0,0},{1,1},axes,{{},2}),3);\n    // Only the signed\
+    \ detour (+3, -1) hits 2 within the two uses available.\n    check(solve_bounded({0},{2},{{{3},0},{{-1},4},{{0},0}},{{1,1,none},2}),4);\n\
+    \    check(solve_bounded({0},{2},{{{3},0},{{-1},4}},{{1,1},1}),-1);\n    // Two\
+    \ unbounded signed moves force the lifted model (no finite count box).\n    auto\
+    \ lift = solve_bounded({0},{4},{{{3},8},{{-1},1},{{1},0}},{{none,none,1},none});\n\
+    \    check(lift,8);\n    // Large multiplicities: the answer must neither expand\
+    \ copies nor overflow in 64 bits.\n    check(solve_bounded({0},{LLONG_MAX},equal,{{LLONG_MAX-1,LLONG_MAX},none}),Wide(LLONG_MAX)+9);\n\
+    \    check(solve_bounded({0},{LLONG_MIN},{{{-1},1}},{{LLONG_MAX},none}),-1);\n\
+    \    check(solve_bounded({0},{LLONG_MIN},{{{LLONG_MIN},7}},{{1},1}),7);\n    auto\
+    \ over = solve_bounded({0,0,0},{LLONG_MAX,LLONG_MAX,LLONG_MAX},\n            \
+    \                  {{{1,0,0},LLONG_MAX},{{0,1,0},LLONG_MAX},{{0,0,1},LLONG_MAX}},\n\
+    \                              {{LLONG_MAX,LLONG_MAX,LLONG_MAX},none});\n    assert(over.status\
+    \ == Status::overflow);\n    const auto wide = solve_bounded({1},{2},equal,{{1,2},2},Options{0,0});\n\
+    \    assert(wide.status == Status::outside_budget);\n    for (int t = 0; t < 4;\
+    \ ++t) {\n        bool caught = false;\n        try {\n            if (t == 0)\
+    \ solve_bounded({0},{0},equal,{{1},0});\n            if (t == 1) solve_bounded({0},{0},equal,{{0,-1},0});\n\
+    \            if (t == 2) solve_bounded({0},{0},equal,{{},-1});\n            if\
+    \ (t == 3) solve_bounded({0},{0},{{{0},-1}},{{0},0});\n        } catch (const\
+    \ std::invalid_argument&) { caught = true; }\n        assert(caught);\n    }\n\
+    \    std::vector<Move> supplies(80, {{1}, 1});\n    UsageLimits stock; stock.per_move.assign(80,1);\n\
+    \    supplies.push_back({{5},8}); stock.per_move.emplace_back(none);\n    auto\
+    \ grid = solve_bounded({0},{100},supplies,stock);\n    assert(grid.method == Method::bounded_grid);\
+    \ check(grid,112);\n    // Global cap is binding: 12 bundles and 40 singles exactly\
+    \ use 52 moves.\n    stock.total = 52;\n    grid = solve_bounded({0},{100},supplies,stock);\n\
+    \    assert(grid.method == Method::bounded_grid); check(grid,136);\n    std::mt19937\
+    \ rng(971223);\n    for (int test = 0; test < 480; ++test) {\n        const unsigned\
+    \ k = 1+rng()%3, m = 1+rng()%5;\n        Point f(k), g(k);\n        for (auto&\
+    \ x : f) x = int(rng()%5)-2;\n        for (auto& x : g) x = int(rng()%9)-4;\n\
+    \        std::vector<Move> mv(m);\n        UsageLimits l;\n        if (test%3)\
+    \ l.total = rng()%6;\n        for (auto& x : mv) {\n            x.delta.resize(k);\
+    \ x.cost = rng()%5;\n            for (auto& v : x.delta) v = int(rng()%7)-3;\n\
+    \            if (l.total && rng()%3 == 0) l.per_move.push_back(none);\n      \
+    \      else l.per_move.emplace_back(rng()%4);\n        }\n        check(solve_bounded(f,g,mv,l),coupon_oracle(f,g,mv,l));\n\
+    \    }\n    // More than 64 usable types forces the bounded-grid path. Compare\
+    \ each\n    // whole inventory with explicit coupon insertion, including a global\
+    \ cap.\n    for (int t = 0; t < 18; ++t) {\n        UsageLimits l; l.total = 2+rng()%4;\n\
+    \        std::vector<Move> mv;\n        for (int i = 0; i < 68; ++i) {\n     \
+    \       const I x = rng()%3, y = rng()%3;\n            mv.push_back({{x, x ||\
+    \ y ? y : 1}, I(rng()%7)});\n            l.per_move.emplace_back(1+rng()%2);\n\
+    \        }\n        Point g{1+I(rng()%7),1+I(rng()%7)};\n        auto result =\
+    \ solve_bounded({0,0},g,mv,l);\n        assert(result.method == Method::bounded_grid);\n\
+    \        check(result,coupon_oracle({0,0},g,mv,l));\n    }\n    // With both +1\
+    \ and -1 unlimited, close the remaining displacement\n    // analytically. This\
+    \ checks the signed lifted model without guessing a box.\n    for (I goal = -4;\
+    \ goal <= 4; ++goal) for (I supply = 0; supply <= 3; ++supply) {\n        const\
+    \ std::vector<Move> mv{{{1},5},{{-1},2},{{3},1},{{-2},1}};\n        I best = LLONG_MAX;\n\
+    \        for (I a = 0; a <= supply; ++a) for (I b = 0; b <= 2; ++b) {\n      \
+    \      I rem = goal - 3*a + 2*b;\n            best = std::min(best,a+b+(rem >=\
+    \ 0 ? 5*rem : -2*rem));\n        }\n        check(solve_bounded({0},{goal},mv,{{none,none,supply,2},none}),best);\n\
+    \    }\n}\n\nint main() {\n    bounded_tests();\n    check(solve({}, {}, {}),\
+    \ 0);\n    check(solve({5}, {7}, {}), -1);\n    check(solve({0}, {7}, {{{4},1},\
+    \ {{6},2}}), -1);\n    check(solve({0}, {1}, {{{0},0}, {{1},7}, {{1},2}}), 2);\n\
+    \    check(solve({0}, {1}, {{{4},0}, {{-3},0}}), 0);\n    check(solve({LLONG_MIN},\
+    \ {LLONG_MAX}, {{{1},LLONG_MAX}}),\n          ((Wide(1)<<64)-1)*LLONG_MAX);\n\
+    \    check(solve({0}, {LLONG_MIN}, {{{LLONG_MIN},7}}), 7);\n    auto over = solve({LLONG_MIN,LLONG_MIN},\
+    \ {LLONG_MAX,LLONG_MAX},\n                      {{{1,0},LLONG_MAX}, {{0,1},LLONG_MAX}});\n\
+    \    assert(over.status == Status::overflow);\n    for (int i = 0; i < 3; ++i)\
+    \ {\n        bool caught = false;\n        try {\n            if (i == 0) solve({1},\
+    \ {1}, {{{1},-1}});\n            if (i == 1) solve({1}, {1,2}, {});\n        \
+    \    if (i == 2) solve({1}, {1}, {{{1,2},1}});\n        } catch (const std::invalid_argument&)\
+    \ { caught = true; }\n        assert(caught);\n    }\n    constexpr I n = 1000000000000000000LL;\n\
     \    auto r = solve({0}, {n+1}, {{{3},2}, {{-1},1}, {{1},4}});\n    check(r, 2*((n+2)/3)+1);\n\
     \    assert(r.method == Method::residue);\n\n    // A cheapest residue representative\
     \ can overshoot, even with positive steps.\n    check(solve({0}, {11}, {{{3},0},\
@@ -377,7 +618,7 @@ data:
   isVerificationFile: false
   path: tests/vector_shortest_path.cpp
   requiredBy: []
-  timestamp: '2026-12-21 16:47:17+09:00'
+  timestamp: '2026-12-22 12:08:32+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/vector_shortest_path.cpp
