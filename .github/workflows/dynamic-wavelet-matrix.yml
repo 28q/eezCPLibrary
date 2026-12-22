@@ -1,0 +1,58 @@
+name: Dynamic wavelet matrix
+on:
+  pull_request:
+    paths:
+      - 'fast/data-structure/DynamicWaveletMatrix.hpp'
+      - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'docs/data-structure/DynamicWaveletMatrix.md'
+      - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - 'benchmarks/dynamic_wavelet_matrix.cpp'
+      - '.github/workflows/dynamic-wavelet-matrix.yml'
+  push:
+    paths:
+      - 'fast/data-structure/DynamicWaveletMatrix.hpp'
+      - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'tests/fast_dynamic_wavelet_matrix.cpp'
+      - '.github/workflows/dynamic-wavelet-matrix.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cpp17:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify dynamic and prepared operations without AVX or POPCNT
+        run: |
+          flags=(-std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 -mno-popcnt)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all -I. tests/fast_dynamic_wavelet_matrix.cpp -o /tmp/eez-dynamic-wm-portable
+          /tmp/eez-dynamic-wm-portable
+          "$CXX" "${flags[@]}" -DNDEBUG -I. -fsyntax-only benchmarks/dynamic_wavelet_matrix.cpp
+          printf '#include "data-structure/DynamicWaveletMatrix.hpp"\nint main(){eez::DynamicWaveletMatrix<int,9> w;w.push_back(3);return w.kth_smallest(0,1,0)!=3;}\n' >/tmp/eez-dynamic-wm-wrapper.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/eez-dynamic-wm-wrapper.cpp -o /tmp/eez-dynamic-wm-wrapper
+          /tmp/eez-dynamic-wm-wrapper
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/DynamicWaveletMatrix.md | sed '1d;$d' >/tmp/eez-dynamic-wm-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/eez-dynamic-wm-example.cpp -o /tmp/eez-dynamic-wm-example
+          /tmp/eez-dynamic-wm-example
+      - name: Exercise the scalar one-bit edge and tiny tree configuration
+        if: matrix.cxx == 'g++'
+        run: |
+          flags=(-std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 -mno-popcnt)
+          printf '#include "fast/data-structure/DynamicWaveletMatrix.hpp"\n#include <cassert>\nint main() { eez::DynamicWaveletMatrix<unsigned,1> w; w.insert(0,1); w.insert(0,0); w.prepare_quad_queries(); assert(w.kth_smallest(0,2,0)==0); w.set(0,1); w.prepare_quad_queries(); assert(w.count(0,2,1)==2); }\n' >/tmp/eez-dynamic-wm-one-bit.cpp
+          "$CXX" "${flags[@]}" -DEEZ_NO_SIMD -DEEZ_BV_WORDS=2 -DEEZ_BV_FANOUT=8 -DEEZ_BV_GROUP=1 -DEEZ_BV_BUFFER=2 -DEEZ_BV_FILL=50 -DEEZ_QUAD_RETAIN=0 -fsanitize=undefined -fno-sanitize-recover=all -I. /tmp/eez-dynamic-wm-one-bit.cpp -o /tmp/eez-dynamic-wm-one-bit
+          /tmp/eez-dynamic-wm-one-bit
+      - name: Verify AVX2 and BMI2 paths when supported by the runner
+        run: |
+          if grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all -I. tests/fast_dynamic_wavelet_matrix.cpp -o /tmp/eez-dynamic-wm-avx
+            /tmp/eez-dynamic-wm-avx
+          else
+            echo 'AVX2/BMI2/POPCNT not available on the test runner; portable suite was run.'
+          fi
