@@ -27028,5 +27028,17 @@
     "how": "DisjointSubarrayCardinalityProfile(a) で前処理し、exact_score(k)、at_most(cap)、with_fee(fee,cap) で問い合わせる。plan_exact(k) は区間を復元する。",
     "cost": "前処理 O(N log N) 時間、O(N) 領域。個数指定・上限指定 O(1)、区間当たり料金付き O(log N)、区間復元 O(k log N)。",
     "tags": "部分配列 互いに素 複数区間 最大和 全個数 区間数固定 手数料 復元 maximum sum k disjoint subarrays cardinality profile"
+  },
+  "fast/dp/TightHeightAlphabeticTree.hpp": {
+    "problem": "順序の決まった葉と高さ上限が与えられたとき、各葉の深さ別費用の和が最小になる、内部節点がすべて2子の二分木を求める。",
+    "how": "TightHeightAlphabeticTree::solve に葉数・高さ上限・費用関数を渡す。葉ごとの禁止深さを指定でき、最適な深さ列を復元する。weighted は重み×深さの和を最小化する。",
+    "cost": "有効高さ h、余り枠 D=2^h−N として O(N(D+1)) 時間。費用のみ O(D+1)、復元あり O(N+D) 領域。余り枠の小さい場合向け。",
+    "tags": "高さ制限 順序付き 葉 二分木 アルファベット符号 深さ費用 禁止深さ alphabetic ordered full binary tree length limited"
+  },
+  "fast/data-structure/OfflineRectangleOrderStatistics.hpp": {
+    "problem": "得点と多重度を持つ点群に対し、各半開長方形内の得点のうち、小さい方から k 番目の値と先頭 k 個の総和を求める。",
+    "how": "OfflineRectangleOrderStatistics::solve(points,queries) に点と長方形をまとめて渡す。多重度を数え、k 個なければ nullopt。総和は符号付き128ビット。",
+    "cost": "点数 N、クエリ数 Q、異なる得点 U。主経路は整列 O((N+Q) log(N+Q+2)) と分割 O((N+Q) log(N+1) log(U+1))、領域 O(N+Q)。狭い範囲や少数の問い合わせは直接選択。",
+    "tags": "長方形 矩形 順位 k番目 小さい方からの和 点群 多重集合 重み 直交範囲 オフライン rectangle quantile kth k-smallest sum multiplicity"
   }
 }

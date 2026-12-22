@@ -48,6 +48,9 @@ data:
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
     - icon: ':warning:'
+      path: benchmarks/offline_rectangle_order_statistics.cpp
+      title: benchmarks/offline_rectangle_order_statistics.cpp
+    - icon: ':warning:'
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
     - icon: ':warning:'
@@ -68,6 +71,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/subarray_integer_gap_histogram.cpp
       title: benchmarks/subarray_integer_gap_histogram.cpp
+    - icon: ':warning:'
+      path: benchmarks/tight_height_alphabetic_tree.cpp
+      title: benchmarks/tight_height_alphabetic_tree.cpp
     - icon: ':warning:'
       path: benchmarks/triangulated_polygon_path.cpp
       title: benchmarks/triangulated_polygon_path.cpp
@@ -3421,6 +3427,11 @@ data:
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \u3092\u30AA\u30D5\u30E9\u30A4\u30F3\u3067\u89E3\u304F (OfflineIntervalScheduling)"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineRectangleOrderStatistics.hpp
+      title: "\u9577\u65B9\u5F62\u5185\u306E k \u756A\u76EE\u306E\u5024\u3068\u5C0F\
+        \u3055\u3044\u65B9\u304B\u3089 k \u500B\u306E\u548C\uFF08\u30AA\u30D5\u30E9\
+        \u30A4\u30F3\uFF09"
+    - icon: ':warning:'
       path: fast/data-structure/OnlineIntervalScheduling.hpp
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \u306E\u6700\u5927\u4EF6\u6570\u3092\u30AA\u30F3\u30E9\u30A4\u30F3\u3067\u7DAD\
@@ -3514,6 +3525,10 @@ data:
       path: fast/dp/SubunitMongeProduct.hpp
       title: "\u90E8\u5206\u7F6E\u63DB\u3067\u8868\u3059 Monge \u884C\u5217\u306E\
         \ min-plus \u7A4D"
+    - icon: ':warning:'
+      path: fast/dp/TightHeightAlphabeticTree.hpp
+      title: "\u9806\u5E8F\u3064\u304D\u8449\u306E\u9AD8\u3055\u5236\u9650\u4E8C\u5206\
+        \u6728\uFF08\u6DF1\u3055\u5225\u306E\u8CBB\u7528\uFF09"
     - icon: ':warning:'
       path: fast/dp/WidthDAG.hpp
       title: "\u6D88\u53BB\u5E45\u4ED8\u304D\u52D5\u7684 DAG \u306E\u7D4C\u8DEF\u96C6\
@@ -5388,6 +5403,9 @@ data:
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
     - icon: ':warning:'
+      path: tests/offline_rectangle_order_statistics.cpp
+      title: tests/offline_rectangle_order_statistics.cpp
+    - icon: ':warning:'
       path: tests/online_rectangle.cpp
       title: tests/online_rectangle.cpp
     - icon: ':warning:'
@@ -5609,6 +5627,9 @@ data:
     - icon: ':warning:'
       path: tests/summatory_deconvolution.cpp
       title: tests/summatory_deconvolution.cpp
+    - icon: ':warning:'
+      path: tests/tight_height_alphabetic_tree.cpp
+      title: tests/tight_height_alphabetic_tree.cpp
     - icon: ':warning:'
       path: tests/torus.cpp
       title: tests/torus.cpp
