@@ -11,6 +11,8 @@ on:
       - 'tests/fast_dynamic_wavelet_select.cpp'
       - 'tests/fast_dynamic_wavelet_equal_positions.cpp'
       - 'benchmarks/dynamic_wavelet_equal_positions.cpp'
+      - 'tests/fast_dynamic_wavelet_iota.cpp'
+      - 'benchmarks/dynamic_wavelet_iota.cpp'
       - 'benchmarks/dynamic_wavelet_export.cpp'
       - 'benchmarks/dynamic_wavelet_matrix.cpp'
       - 'benchmarks/dynamic_wavelet_range_freq.cpp'
@@ -28,6 +30,8 @@ on:
       - 'tests/fast_dynamic_wavelet_select.cpp'
       - 'tests/fast_dynamic_wavelet_equal_positions.cpp'
       - 'benchmarks/dynamic_wavelet_equal_positions.cpp'
+      - 'tests/fast_dynamic_wavelet_iota.cpp'
+      - 'benchmarks/dynamic_wavelet_iota.cpp'
       - '.github/workflows/dynamic-wavelet-matrix.yml'
 
 permissions:
@@ -54,6 +58,9 @@ jobs:
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_equal_positions.cpp -o /tmp/eez-dynamic-wm-equal
           /tmp/eez-dynamic-wm-equal
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_equal_positions.cpp
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_iota.cpp -o /tmp/eez-dynamic-wm-iota
+          /tmp/eez-dynamic-wm-iota
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_iota.cpp
           "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/dynamic_wavelet_select.cpp
           "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export
           /tmp/eez-dynamic-wm-export
@@ -89,6 +96,8 @@ jobs:
             /tmp/eez-dynamic-wm-select-avx
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_equal_positions.cpp -o /tmp/eez-dynamic-wm-equal-avx
             /tmp/eez-dynamic-wm-equal-avx
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_WORDS=2 -DEEZ_BV_FANOUT=8 -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_iota.cpp -o /tmp/eez-dynamic-wm-iota-avx
+            /tmp/eez-dynamic-wm-iota-avx
             "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -DEEZ_BV_BUFFER=5 -fsanitize=undefined -fno-sanitize-recover=all tests/fast_dynamic_wavelet_export.cpp -o /tmp/eez-dynamic-wm-export-avx
             /tmp/eez-dynamic-wm-export-avx
           else

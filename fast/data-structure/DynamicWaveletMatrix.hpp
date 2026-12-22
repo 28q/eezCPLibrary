@@ -1842,6 +1842,64 @@ public:
     }
 };
 
+namespace detail {
+// The order at a binary stage is full prefix groups in bit-reversed
+// prefix order, with at most one shorter prefix group. Cut out its missing
+// suffix by delaying the periodic stream after its last real position.
+struct WaveletIotaPlane {
+    using Word=std::uint64_t;
+    int boundary, removed;
+
+    static WaveletIotaPlane make(int n,int shift,Word preceding){
+        if(shift>=31)return {n,0}; // Higher prefixes are all zero with int-sized n.
+        const Word group=Word(1)<<(shift+1), tail=Word(n)&(group-1);
+        return tail?WaveletIotaPlane{int(preceding*group+tail),int(tail)}
+                   :WaveletIotaPlane{n,0};
+    }
+
+    static int zeros(int n,int shift){
+        if(shift>=31)return n;
+        const Word half=Word(1)<<shift;
+        return int((Word(n)>>(shift+1))*half+std::min(Word(n)&(2*half-1),half));
+    }
+
+    static constexpr Word mask(int len){
+        return len==64?~Word(0):(Word(1)<<len)-1;
+    }
+    static Word bits(Word start,int len,int shift){
+        if(shift<6){
+            constexpr Word pattern[]={
+                0xaaaaaaaaaaaaaaaaULL,0xccccccccccccccccULL,0xf0f0f0f0f0f0f0f0ULL,
+                0xff00ff00ff00ff00ULL,0xffff0000ffff0000ULL,0xffffffff00000000ULL
+            };
+            const int offset=int(start&63);
+            const Word p=pattern[shift];
+            return (offset?((p>>offset)|(p<<(64-offset))):p)&mask(len);
+        }
+        const Word half=Word(1)<<shift;
+        const Word before=mask(int(std::min(Word(len),half-(start&(half-1)))));
+        return start&half?before:mask(len)^before;
+    }
+    void emit(std::vector<Word>& out,int n,int shift)const{
+        const int prefix_words=boundary>>6;
+        for(int i=0;i<prefix_words;++i)out[i]=bits(Word(i)*64,64,shift);
+        int p=prefix_words*64;
+        if(p<boundary){
+            const int a=boundary-p,len=std::min(64,n-p);
+            Word w=bits(Word(p),a,shift);
+            if(a<len)w|=bits(Word(boundary-removed),len-a,shift)<<a;
+            out[p>>6]=w;
+            p+=len;
+        }
+        for(;p<n;){
+            const int len=std::min(64,n-p);
+            out[p>>6]=bits(Word(p-removed),len,shift);
+            p+=len;
+        }
+    }
+};
+}
+
 template<class T=int,int LOG=std::numeric_limits<T>::digits>
 class DynamicWaveletMatrix{
     std::optional<QuadIndex<T,LOG>> quad;
@@ -2419,6 +2477,56 @@ public:
             }
         }
         build(a);
+    }
+
+    // Construct [0,count) without materializing the values. All subsequent
+    // operations and query preparation use the ordinary mutable data structure.
+    void build_iota(int count){
+        using Plane=detail::WaveletIotaPlane;
+        assert(count>=0);
+        if(count){
+            assert(u64(count-1)<=u64(std::numeric_limits<T>::max()));
+            if constexpr(LOG<64)assert((u64(count-1)>>LOG)==0);
+        }
+        invalidate_quad();
+        n=count;
+        if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();
+        std::vector<u64> words((std::size_t(n)+63)/64),low;
+        u64 preceding=0;
+        for(int level=0;level<LOG;++level){
+            const int shift=LOG-level-1;
+            const auto order=Plane::make(n,shift,preceding);
+            const int zero=mid[level]=Plane::zeros(n,shift);
+            // Only leading planes can be all zero; words starts zeroed.
+            if(zero<n)order.emit(words,n,shift);
+            if(quad){
+                const bool single=(LOG&1)&&level==0;
+                if(single){
+                    if(zero==n)quad->append_uniform(n,level,0);
+                    else quad->template append_one_plane<false>(words,n,level,0);
+                }else if constexpr(LOG>1){
+                    if(((LOG-level)&1)==0){
+                        const int low_zero=Plane::zeros(n,shift-1);
+                        if(low_zero==n)quad->append_uniform(n,level,0);
+                        else{
+                            if(low.empty())low.resize(words.size());
+                            // Both Quad planes are in the high bit's input order,
+                            // not the order after its binary stable partition.
+                            order.emit(low,n,shift-1);
+                            if(zero==n)quad->template append_one_plane<false>(low,n,level,0);
+                            else quad->append_planes(words,low,n,level);
+                        }
+                    }
+                }
+            }
+            bv[level].build_packed(words,n,!quad);
+            // On appending b to the truncated prefix, reversed order first
+            // separates parity. The earlier same-parity count is preserved;
+            // when b=1, all p+1 smaller even prefixes come before it.
+            if(0<shift&&shift<31&&((u64(n)>>shift)&1))
+                preceding+=(u64(n)>>(shift+1))+1;
+        }
+        quad_valid=bool(quad);
     }
 
     T access(int k)const{

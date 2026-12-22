@@ -25,6 +25,8 @@ documentation_of: ../../fast/data-structure/DynamicWaveletMatrix.hpp
 
 - `build_small_alphabet(a)`：値の種類が少ないと分かっている幅広い整数列を構築する。条件から外れる入力は通常どおり構築する。
 
+- `build_iota(n)`：列を $0,1,\dots,n-1$ で置き換える。$n=0$ なら空列。
+  $n>0$ なら $n-1$ が型とビット幅の両方に収まること。構築後は任意の格納可能な値を挿入・上書きできる。
 - `insert(i,x)`、`erase(i)`、`set(i,x)`：位置 $i$ に挿入、削除、上書きする。`erase` と `set` は変更前の値を返す。
 - `kth_smallest(l,r,k)`：区間の $k$ 番目に小さい値。`kth_smallest_with_count` は、その値より小さい要素数と等しい要素数も返す。
 - `range_freq(l,r,a,b)`：$a\le x<b$ となる要素数。`range_freq(l,r,b)` は $x<b$ となる要素数。
@@ -224,6 +226,34 @@ GCC 14.2・Xeon Platinum 8573C の同一コア。通常の照会は `f45d338d` �
 元の配列を呼び出し側が保持しているなら、配列から直接作るほうが速い場合もある。その保持費用は別。
 再現コードは `benchmarks/dynamic_wavelet_equal_positions.cpp`。各方式ですべてのビット列が一致した。
 
+### 連番で初期化する場合
+
+初期列が $0,1,\dots,N-1$ なら `build_iota(N)` を使う。たとえば、頂点番号を昇順に並べた列を
+後から挿入・削除しながら区間の順位を求める場合に使える。値の配列を作る必要はない。
+各段では、接頭辞のグループがビット反転順に並ぶ（Fischer・Kurpicz・Löbel,
+[ALENEX 2018 §5.1](https://doi.org/10.1137/1.9781611975055.2)）。
+連番の場合、各グループに同じビットの周期が現れ、最後まで埋まらないグループは高々一つ。
+その場所だけ周期の位相をずらし、64 ビットずつ直接作る。2 ビットの索引も通常どおり構築する。
+
+$N>0$ のとき、$W$ 段の構築に $O(W\lceil N/64\rceil)$ ワード操作を使う。
+データ構造自身を除く作業領域は $O(\lceil N/64\rceil)$ ワード。空列の初期化は $O(W)$ 時間。
+
+GCC 14.2 `-O3`、Xeon Platinum 8573C の同一コアで、同じ初期列を作る方式を交互に 7 回計測した。
+左辺は連番の配列を作って通常構築、右辺は `build_iota`。スレッド CPU 時間の中央値（ミリ秒）。
+SIMD を使わない計測では `-DEEZ_NO_SIMD` も指定した。
+列の破棄と照会は計測に含めない。通常構築の比較元はヘッダ blob `db94c505`。
+
+| 条件 | AVX・BMI2・POPCNT なし | AVX2・BMI2・POPCNT |
+| --- | ---: | ---: |
+| 31 ビット、180,013 要素 | 12.96 → 0.98 | 5.29 → 0.83 |
+| 31 ビット、262,145 要素 | 18.83 → 1.57 | 8.71 → 0.87 |
+| 64 ビット、1,000,003 要素 | 91.19 → 11.77 | 49.21 → 9.62 |
+| 31 ビット、63 要素 | 0.0576 → 0.0598 | 0.0481 → 0.0518 |
+
+64 ビットの 1,000,003 要素では、配列をすでに持つ場合の通常構築も 89.80 / 46.30 ミリ秒だった。
+小さな列では差が小さく、通常構築が速い場合もある。実測は 1,000,003 要素までで、
+長さの上限まで構築できるかはメモリ容量による。再現コードは `benchmarks/dynamic_wavelet_iota.cpp`。
+
 ## 使用例
 
 ~~~cpp
@@ -246,6 +276,12 @@ int main() {
     assert(w.to_vector()==std::vector<int>({5,7,2,9}));
     const auto matches=w.equal_positions_packed(1,4,2);  // [7, 2, 9]
     assert(matches.size()==1 && matches[0]==0b010);
+
+    eez::DynamicWaveletMatrix<int,8> order;
+    order.build_iota(5);  // [0, 1, 2, 3, 4]
+    assert(order.erase(2)==2);
+    order.insert(1,7);
+    assert(order.range_select(0,5,7,0)==1);
 
     const std::uint64_t labels[] = {
         0x8415668882006551ULL, 0x2bad4f0fffed7d17ULL, 0xe21f43411a736020ULL
