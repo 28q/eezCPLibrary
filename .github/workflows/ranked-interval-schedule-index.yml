@@ -1,0 +1,35 @@
+name: Ranked interval schedule index
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/RankedIntervalScheduleIndex.hpp"
+      - "daily/optimization/KBestIntervalSchedules.hpp"
+      - "docs/optimization/RankedIntervalScheduleIndex.md"
+      - "tests/fast_ranked_interval_schedule_index.cpp"
+      - "benchmarks/ranked_interval_schedule_index.cpp"
+      - ".github/workflows/ranked-interval-schedule-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ranked-schedule-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test implementation and documentation example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_ranked_interval_schedule_index.cpp -o /tmp/ranked-interval-schedule-index
+          /tmp/ranked-interval-schedule-index
+          printf '#include "fast/optimization/RankedIntervalScheduleIndex.hpp"\nint main() {}\n' > /tmp/ranked-schedule-header.cpp
+          "$CXX" $flags -I. /tmp/ranked-schedule-header.cpp -o /tmp/ranked-schedule-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/optimization/RankedIntervalScheduleIndex.md | sed '1d;$d' > /tmp/ranked-schedule-example.cpp
+          "$CXX" $flags -I. /tmp/ranked-schedule-example.cpp -o /tmp/ranked-schedule-example
+          /tmp/ranked-schedule-example

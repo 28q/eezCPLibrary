@@ -1,0 +1,29 @@
+name: Rectangle intersection components
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/RectangleIntersectionComponents.hpp"
+      - "daily/geometry/RectangleIntersectionPairs.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "daily/data-structure/SegmentTree.hpp"
+      - "tests/rectangle_intersection_components.cpp"
+      - "docs/geometry/RectangleIntersectionComponents.md"
+      - ".github/workflows/rectangle-intersection-components.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent components and forest witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/rectangle_intersection_components.cpp -o /tmp/rect-components && /tmp/rect-components
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/geometry/RectangleIntersectionComponents.md | sed '1d;$d' > /tmp/rect-components-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/rect-components-example.cpp -o /tmp/rect-components-example && /tmp/rect-components-example

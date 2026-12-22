@@ -27095,5 +27095,17 @@
     "how": "WeightedBoxMaximumDepth::solve(boxes) に各軸の下限と上限、重みを渡す。負の重みを許し、領域外が最適なら重み和が0になる点を返す。",
     "cost": "非空の有効箱数 N。既定の自動法は O(N^(3/2) log(N+1)) 時間、O(N) 領域（入力検査を除く）。",
     "tags": "3次元 箱 直方体 重み付き 重なり 最大深度 符号付き 半開 最大点 sweep weighted box maximum depth 3d"
+  },
+  "fast/geometry/RectangleIntersectionComponents.hpp": {
+    "problem": "軸に平行な長方形の列に対し、交差するペアを辺としたグラフの連結成分と全域森を求める。端点の接触を含む場合と、正の面積で重なる場合に対応。",
+    "how": "rectangle_intersection_components(rect,mode) が成分の代表番号・個数・実際に交差する森の辺を返す。密な場合は交差ペアの全列挙を避ける。",
+    "cost": "N 個の長方形に対し、区間木方式は O(N log(N+1) α(N)) 時間・O(N) 領域。交差が少ない場合は逐次列挙を利用。",
+    "tags": "長方形 矩形 交差 グラフ 連結成分 全域森 重なり 端点 接触 幾何 Union-Find 掃引 rectangle intersection connectivity connected components spanning forest orthogonal geometry"
+  },
+  "fast/optimization/RankedIntervalScheduleIndex.hpp": {
+    "problem": "重み付き半開区間から、互いに重ならない選び方を総重みの降順に列挙する。空の選択も含む。",
+    "how": "RankedIntervalScheduleIndex で区間を前処理する。enumerate() で作った列挙器に next() を呼び、得点を順に取得する。必要なときだけ同じ列挙器の indices(handle) で区間番号を得る。",
+    "cost": "区間数 N、列挙数 K。前処理は時間・領域 O(N log N)。列挙 O(K(log N+log K)) 時間と O(K) 領域。復元 O(D+L)（既定遷移から外れる回数 D、採用数 L）。",
+    "tags": "重み付き 区間スケジューリング 上位 k 通り k-best 遅延 列挙 復元 signed weighted interval schedule ranking sidetrack"
   }
 }
