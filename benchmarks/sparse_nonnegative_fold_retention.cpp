@@ -115,9 +115,10 @@ static Fixture random_case(std::string_view name){
     const bool heavy=name=="random-mass";
     const bool aligned=name=="aligned";
     const bool fresh=name=="random-fresh",prime=name=="random-prime",tiny=name=="random-tiny";
-    if(fresh)rng.seed(19393290017ULL);
+    const bool square=name=="random-unit-square";
+    if(fresh||name=="random-unit-fresh")rng.seed(19393290017ULL);
     if(prime)rng.seed(1610612737005ULL);
-    const U n=tiny?15:fresh?437:420,m=tiny?17:fresh?449:469;
+    const U n=square?627:tiny?15:fresh?437:420,m=tiny?17:fresh?449:469;
     auto state=f.options.seed;
     const U first_prime=eez::fast::sparse_nonnegative_detail::prime_bucket(4096,state);
     const auto exponent=[&](U i,bool side){
@@ -127,6 +128,11 @@ static Fixture random_case(std::string_view name){
     };
     for(U i=0;i<n;++i)f.a.push_back({exponent(i,false),1+rng()%19});
     for(U i=0;i<m;++i)f.b.push_back({exponent(i,true),1+rng()%23});
+    if(name=="random-unit"||name=="random-unit-fresh"||square){
+        for(auto& x:f.a)x.coefficient=1;
+        for(auto& x:f.b)x.coefficient=1;
+        if(square)f.b=f.a;
+    }
     if(heavy){
         U sum=0,other=0;
         for(auto z:f.b)sum+=z.coefficient;
@@ -147,7 +153,8 @@ int main(int argc,char**argv){
     if(argc!=2)return 2;
     const auto name=std::string_view(argv[1]);
     const bool randomized=name=="random"||name=="random-mass"||name=="random-fresh"||
-                          name=="random-prime"||name=="random-tiny"||name=="aligned";
+                          name=="random-prime"||name=="random-tiny"||name=="aligned"||
+                          name=="random-unit"||name=="random-unit-fresh"||name=="random-unit-square";
     if(name!="general"&&name!="four"&&name!="four-mass"&&name!="moved"&&name!="forced"&&!randomized)return 2;
     auto fixture=randomized?random_case(name):grid(name);
     fixture.options.method=M::folded;
