@@ -17,7 +17,7 @@ documentation_of: ../../daily/math/BracketedRoot.hpp
 結果の `left,right` は符号の異なる閉区間、または計算上0に達した一点。`best` は残った端点のうち絶対残差が小さい方（同値なら左）、`f_best` は符号付きの評価値、`evaluations` は評価回数。`converged` は次を満たすとき真。
 
 - 計算上ゼロの標本を得た。
-- 区間幅が $\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|a|,|b|)$ 以下になった。
+- 区間幅が $$\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(\lvert a\rvert,\lvert b\rvert)$$ 以下になった。
 - 浮動小数点の中点が端点と同じになった。
 
 上限で打ち切った場合も最終区間を返すが converged は偽になりうる。

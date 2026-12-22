@@ -5,8 +5,8 @@ documentation_of: ../../daily/optimization/NelderMead.hpp
 
 ## 問題
 
-実数空間の目的関数 \(f:\mathbb R^N\to\mathbb R\) と、
-初期単体をなす \(N+1\) 個の点が与えられる。
+実数空間の目的関数 $$f:\mathbb R^N\to\mathbb R$$ と、
+初期単体をなす $$N+1$$ 個の点が与えられる。
 微分を使わず、目的値が小さい点を近似的に求める。
 
 反射・拡大・収縮・縮小で単体を動かす局所探索であり、
@@ -15,16 +15,16 @@ documentation_of: ../../daily/optimization/NelderMead.hpp
 ## API
 
 - `nelder_mead(simplex,f,x_tol,f_tol,iterations)`:
-  `simplex` は \((N+1)\times N\) の `vector<vector<Real>>`、
-  \(N\ge1\)。初期点はアフィン独立になるように選ぶ（検査しない）。
+  `simplex` は $$(N+1)\times N$$ の `vector<vector<Real>>`、
+  $$N\ge1$$。初期点はアフィン独立になるように選ぶ（検査しない）。
   `f(span<const Real>)` は同じ点に同じ値を返す関数とする。
 - 戻り値の `point, value` は最終単体の最良点と目的値。
   `iterations, evaluations` は実行した単体更新数と関数呼び出し数。
-- 最良点から単体の全頂点までの \(L^\infty\) 距離が `x_tol` 以下、
+- 最良点から単体の全頂点までの $$L^\infty$$ 距離が `x_tol` 以下、
   かつ最悪点と最良点の目的値の差が `f_tol` 以下なら `converged=true`。
   それ以外では更新予算を使い切って止まる。許容誤差は有限・非負。
 - 初期点とその目的値はすべて有限とする。不正な入力は `std::invalid_argument`。
-  探索中の非有限な点は目的関数を呼ばず、非有限な目的値と同様に \(+\infty\) 扱い。
+  探索中の非有限な点は目的関数を呼ばず、非有限な目的値と同様に $$+\infty$$ 扱い。
 
 ## 計算量
 

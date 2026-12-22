@@ -5,7 +5,7 @@ documentation_of: ../../daily/optimization/IsotonicL2.hpp
 
 ## 問題
 
-観測列 \(y_i\) と正の重み \(w_i\) が与えられる。単調な列 \(x_i\) のうち \(\sum_i w_i(x_i-y_i)^2\) を最小にするものを求める。
+観測列 $$y_i$$ と正の重み $$w_i$$ が与えられる。単調な列 $$x_i$$ のうち $$\sum_i w_i(x_i-y_i)^2$$ を最小にするものを求める。
 
 ## API
 
@@ -17,7 +17,7 @@ documentation_of: ../../daily/optimization/IsotonicL2.hpp
 
 ## 計算量
 
-時間・領域 \(O(N)\)
+時間・領域 $$O(N)$$
 
 ## 使用例
 

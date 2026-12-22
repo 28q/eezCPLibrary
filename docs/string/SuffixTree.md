@@ -29,6 +29,6 @@ int main() {
 
 ## 計算量
 
-$N>\lfloor\mathrm{INT\_MAX}/2\rfloor-1$ の入力には `length_error`。
+$$N>\lfloor\mathrm{INT\_MAX}/2\rfloor-1$$ の入力には `length_error`。
 $N\ge2$ で構築時間 $O(N\log N)$、構築後の保持領域 $O(N)$。構築中は一時的な `SuffixIndex` の領域が別途必要で、LCPの64要素ブロック数を $B$ としてピークは $O(N+B\log(B+1))$。$N\le1$ は定数。
 辺・節点・順位範囲の取得は各 $O(1)$。配列の参照は木が保持するデータを指す。

@@ -12,12 +12,12 @@ documentation_of: ../../daily/optimization/LengthLimitedPrefixCode.hpp
 `length_limited_prefix_code<T>(weights,max_length)`
 
 入力は `span<const T>`。負の重み、および浮動小数点の非有限値は `std::invalid_argument`。
-記号数 $N\ge2$ で $\mathrm{max\_length}<\lceil\log_2 N\rceil$ なら `nullopt`。
+記号数 $N\ge2$ で $$\mathrm{max\_length}<\lceil\log_2 N\rceil$$ なら `nullopt`。
 記号数0なら長さ配列は空、記号数1なら長さ0を返し、どちらも重み付き合計は0。
 `lengths` は元の記号順の長さ、`weighted_length` は重み付き合計。符号語自体は生成しない。
 組み合わせた中間の重みや最終費用が固定幅整数に収まらない場合は `std::overflow_error`。
 浮動小数点で計算途中が非有限になる場合も同じ例外。最適性を厳密に扱う用途では丸めのない係数型を使う。
-$L=\min(\mathrm{max\_length},N-1)$ とする（$N\ge2$）。
+$$L=\min(\mathrm{max\_length},N-1)$$ とする（$N\ge2$）。
 
 参考: [Larmore and Hirschberg, A Fast Algorithm for Optimal Length-Limited Huffman Codes](https://ics.uci.edu/~dhirschb/pubs/LenLimHuff.pdf)。
 

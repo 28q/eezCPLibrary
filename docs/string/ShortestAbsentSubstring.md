@@ -25,4 +25,4 @@ int main() {
 
 テキスト長 $N$、記号集合の入力長 $A$ に対して時間 $O(N\log N+A)$。$N\le1$ では時間 $O(A)$、空の記号集合ならテキストを走査せず定数時間。
 1種類なら時間 $O(N+A)$ で、そのバイトの最長連続長に1を足す。
-2種類以上では接尾辞木上を辞書順の幅優先で探索し、テキスト長が $\lfloor\mathrm{INT\_MAX}/2\rfloor-1$ を超えると `std::length_error`。
+2種類以上では接尾辞木上を辞書順の幅優先で探索し、テキスト長が $$\lfloor\mathrm{INT\_MAX}/2\rfloor-1$$ を超えると `std::length_error`。

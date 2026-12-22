@@ -23,7 +23,7 @@ documentation_of: ../../fast/dp/TightHeightAlphabeticTree.hpp
 
 `cost(i,d)` は符号付き64ビット整数、または許さない深さを `std::nullopt` で表した `std::optional<int64_t>`。費用は負でもよい。同じ組を繰り返し評価する場合があるため、同じ引数には同じ値を返す。解が存在しなければ `std::nullopt`、`restore=false` で解がある場合は得点だけを返す。
 
-$H$ は0〜62、$N<\texttt{INT\_MAX}$。葉が0枚なら空木で費用0、1枚なら深さ0に固定。$H>N-1$ の場合、解に影響しないので高さ上限を $N-1$ に丸める。範囲外の高さは `std::invalid_argument`。
+$H$ は0〜62、$$N<\texttt{INT\_MAX}$$。葉が0枚なら空木で費用0、1枚なら深さ0に固定。$H>N-1$ の場合、解に影響しないので高さ上限を $N-1$ に丸める。範囲外の高さは `std::invalid_argument`。
 
 ## 計算量と制限
 
