@@ -11,11 +11,18 @@ data:
       \u5270\u4F59\u74B0\u306E\u56DB\u5247\u6F14\u7B97"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
     path: tests/field_extensions_interop.cpp
     title: tests/field_extensions_interop.cpp
   - icon: ':warning:'
     path: tests/polynomial_extension_map.cpp
     title: tests/polynomial_extension_map.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -227,8 +234,10 @@ data:
   isVerificationFile: false
   path: daily/math/PolynomialExtensionMap.hpp
   requiredBy:
+  - daily/math/FieldExtension.hpp
   - tests/field_extensions_interop.cpp
   - tests/polynomial_extension_map.cpp
+  - tests/unified_field_extension.cpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

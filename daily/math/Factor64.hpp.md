@@ -141,6 +141,13 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/CompositeBinomial.hpp
     title: "\u5408\u6210\u6570\u6CD5\u3092\u542B\u3080\u4E8C\u9805\u4FC2\u6570"
+  - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
+    path: daily/math/FiniteExtensionField.hpp
+    title: daily/math/FiniteExtensionField.hpp
   - icon: ':heavy_check_mark:'
     path: daily/math/ModularPowerOrbit.hpp
     title: "\u51AA\u5270\u4F59\u306E\u51FA\u73FE\u6307\u6570\u30FB\u5468\u671F"
@@ -160,6 +167,9 @@ data:
   - icon: ':heavy_check_mark:'
     path: daily/math/PrimeKthRootCosets.hpp
     title: "\u7D20\u6570\u6CD5\u306E k \u4E57\u6839\u96C6\u5408"
+  - icon: ':warning:'
+    path: daily/math/QuadraticExtensionRoots.hpp
+    title: daily/math/QuadraticExtensionRoots.hpp
   - icon: ':heavy_check_mark:'
     path: daily/math/SumTwoSquares.hpp
     title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
@@ -250,6 +260,9 @@ data:
   - icon: ':warning:'
     path: tests/sum_two_squares.cpp
     title: tests/sum_two_squares.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/divisor_gcd_convolution.test.cpp
@@ -452,6 +465,9 @@ data:
   - daily/math/BinomialValuationHistogram.hpp
   - daily/math/ModularPowerOrbit.hpp
   - daily/math/PowerTower.hpp
+  - daily/math/QuadraticExtensionRoots.hpp
+  - daily/math/FieldExtension.hpp
+  - daily/math/FiniteExtensionField.hpp
   - daily/math/ModularSquareRoots.hpp
   - daily/math/SumTwoSquares.hpp
   - daily/math/PrimeFactorialIndex.hpp
@@ -483,6 +499,7 @@ data:
   - tests/daily_factored_partial_fractions.cpp
   - tests/daily_rank_carry_and_convex.cpp
   - tests/daily_fps_points.cpp
+  - tests/unified_field_extension.cpp
   - tests/daily_rational_queries.cpp
   - tests/factor64.cpp
   - tests/modular_power_orbit.cpp

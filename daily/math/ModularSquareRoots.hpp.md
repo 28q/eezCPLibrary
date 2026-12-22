@@ -136,6 +136,13 @@ data:
     path: daily/fps/WeightedCycleOrbits.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u30CD\u30C3\u30AF\u30EC\u30B9\u30FB\u30D6\u30EC\
       \u30B9\u30EC\u30C3\u30C8\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
+    path: daily/math/QuadraticExtensionRoots.hpp
+    title: daily/math/QuadraticExtensionRoots.hpp
   - icon: ':heavy_check_mark:'
     path: daily/math/SumTwoSquares.hpp
     title: "\u4E8C\u5E73\u65B9\u548C\u306E\u500B\u6570\u3068\u5168\u5217\u6319"
@@ -196,6 +203,9 @@ data:
   - icon: ':warning:'
     path: tests/sum_two_squares.cpp
     title: tests/sum_two_squares.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
@@ -455,6 +465,8 @@ data:
   - daily/fps/FPS.hpp
   - daily/fps/ContinuedFraction.hpp
   - daily/fps/WeightedCycleOrbits.hpp
+  - daily/math/QuadraticExtensionRoots.hpp
+  - daily/math/FieldExtension.hpp
   - daily/math/SumTwoSquares.hpp
   - tests/daily_fps_steps.cpp
   - tests/daily_sparse_bivariate_series.cpp
@@ -472,6 +484,7 @@ data:
   - tests/daily_fps_toolkit.cpp
   - tests/daily_factored_partial_fractions.cpp
   - tests/daily_fps_points.cpp
+  - tests/unified_field_extension.cpp
   - tests/daily_rational_queries.cpp
   - tests/daily_fps_rational_algebra.cpp
   - tests/daily_online_functions.cpp

@@ -7,11 +7,18 @@ data:
     title: "\u4E8C\u5143\u62E1\u5927\u4F53\u306E\u7DDA\u5F62\u5316\u591A\u9805\u5F0F\
       \u3068\u9006\u50CF"
   - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
     path: tests/binary_field_affine_plan.cpp
     title: tests/binary_field_affine_plan.cpp
   - icon: ':warning:'
     path: tests/daily_dyadic_field_and_cover.cpp
     title: tests/daily_dyadic_field_and_cover.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -121,9 +128,11 @@ data:
   isVerificationFile: false
   path: daily/math/BinaryExtensionField.hpp
   requiredBy:
+  - daily/math/FieldExtension.hpp
   - daily/math/BinaryFieldAffinePlan.hpp
   - tests/daily_dyadic_field_and_cover.cpp
   - tests/binary_field_affine_plan.cpp
+  - tests/unified_field_extension.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

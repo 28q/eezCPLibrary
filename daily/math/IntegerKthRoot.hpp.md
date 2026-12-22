@@ -6,9 +6,16 @@ data:
     path: daily/linear-algebra/PatersonStockmeyer.hpp
     title: "Paterson\u2013Stockmeyer \u6CD5\u306B\u3088\u308B\u591A\u9805\u5F0F\u8A55\
       \u4FA1"
+  - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
   - icon: ':heavy_check_mark:'
     path: daily/math/PrimeFactorialIndex.hpp
     title: "\u5927\u304D\u306A\u968E\u4E57\u306E\u7D20\u6570\u6CD5\u8A08\u7B97"
+  - icon: ':warning:'
+    path: daily/math/QuadraticExtensionRoots.hpp
+    title: daily/math/QuadraticExtensionRoots.hpp
   - icon: ':warning:'
     path: daily/math/SegmentedMultiplicativeValues.hpp
     title: "\u6574\u6570\u533A\u9593\u306E\u7D20\u56E0\u6570\u5206\u89E3\u3068\u4E57\
@@ -32,6 +39,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_polynomial_and_count_indices.cpp
     title: tests/daily_polynomial_and_count_indices.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-counting-squarefrees.test.cpp
@@ -79,12 +89,15 @@ data:
   requiredBy:
   - daily/math/SquarefreeCount.hpp
   - daily/math/SegmentedMultiplicativeValues.hpp
+  - daily/math/QuadraticExtensionRoots.hpp
+  - daily/math/FieldExtension.hpp
   - daily/math/PrimeFactorialIndex.hpp
   - daily/linear-algebra/PatersonStockmeyer.hpp
   - tests/daily_paterson_stockmeyer.cpp
   - tests/daily_factorial_coprime_and_chain.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/daily_interval_counts_and_lattice.cpp
+  - tests/unified_field_extension.cpp
   - tests/daily_number_algebra.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

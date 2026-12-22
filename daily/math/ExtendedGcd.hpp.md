@@ -17,6 +17,10 @@ data:
     path: daily/math/ChineseRemainder.hpp
     title: "\u4E2D\u56FD\u5270\u4F59\u5B9A\u7406\u30FB\u4E00\u6B21\u5408\u540C\u5F0F"
   - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
     path: daily/math/LinearDiophantineBox.hpp
     title: "\u9577\u65B9\u5F62\u5185\u306E\u4E00\u6B21\u4E0D\u5B9A\u65B9\u7A0B\u5F0F"
   - icon: ':heavy_check_mark:'
@@ -155,6 +159,9 @@ data:
     path: tests/quadratic_extension.cpp
     title: tests/quadratic_extension.cpp
   - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
+  - icon: ':warning:'
     path: verify/custom/atcoder-abc362-e.cpp
     title: verify/custom/atcoder-abc362-e.cpp
   - icon: ':warning:'
@@ -242,6 +249,7 @@ data:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - daily/fps/ModFPS.hpp
   - daily/math/ChineseRemainder.hpp
+  - daily/math/FieldExtension.hpp
   - daily/math/LinearDiophantineBox.hpp
   - daily/math/ModInt.hpp
   - daily/convolution/ArbitraryModConvolution.hpp
@@ -286,6 +294,7 @@ data:
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
+  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp

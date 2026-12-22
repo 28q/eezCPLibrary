@@ -18,6 +18,10 @@ data:
     path: daily/fps/PrimeFieldPolynomialRoots.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u6839"
   - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
     path: tests/daily_alias_bernstein.cpp
     title: tests/daily_alias_bernstein.cpp
   - icon: ':warning:'
@@ -149,6 +153,9 @@ data:
   - icon: ':warning:'
     path: tests/quadratic_extension.cpp
     title: tests/quadratic_extension.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   - icon: ':warning:'
     path: verify/custom/atcoder-abc362-e.cpp
     title: verify/custom/atcoder-abc362-e.cpp
@@ -282,6 +289,7 @@ data:
   requiredBy:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - daily/fps/ModFPS.hpp
+  - daily/math/FieldExtension.hpp
   - daily/convolution/ArbitraryModConvolution.hpp
   - verify/custom/atcoder-dp-m.cpp
   - verify/custom/atcoder-dp-y.cpp
@@ -324,6 +332,7 @@ data:
   - tests/daily_lp_and_euclid.cpp
   - tests/daily_poset_codes_and_cholesky.cpp
   - tests/daily_sparse_and_spectrum.cpp
+  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
   - tests/daily_series_and_factorization.cpp
   - tests/daily_temporal_rank_ranges.cpp

@@ -2123,6 +2123,9 @@ data:
       path: daily/math/AffineResidueIndex.hpp
       title: "\u4E00\u6B21\u5270\u4F59\u5217\u306E\u9806\u4F4D\u30FB\u6700\u5C0F\u5024"
     - icon: ':warning:'
+      path: daily/math/AlgebraicExtension.hpp
+      title: daily/math/AlgebraicExtension.hpp
+    - icon: ':warning:'
       path: daily/math/BatchInverse.hpp
       title: "\u9006\u5143\u306E\u4E00\u62EC\u8A08\u7B97"
     - icon: ':heavy_check_mark:'
@@ -2214,9 +2217,16 @@ data:
       title: "Farey \u6570\u5217\u306E\u9806\u4F4D\u30FB\u9078\u629E\u3068\u539F\u59CB\
         \u683C\u5B50\u70B9\u306E\u500B\u6570"
     - icon: ':warning:'
+      path: daily/math/FieldExtension.hpp
+      title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+        k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+    - icon: ':warning:'
       path: daily/math/FiniteDifferenceSum.hpp
       title: "\u6709\u9650\u5DEE\u5206\u306B\u3088\u308B\u591A\u9805\u5F0F\u306E\u533A\
         \u9593\u548C"
+    - icon: ':warning:'
+      path: daily/math/FiniteExtensionField.hpp
+      title: daily/math/FiniteExtensionField.hpp
     - icon: ':warning:'
       path: daily/math/FiniteExtensionTransforms.hpp
       title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
@@ -2381,6 +2391,9 @@ data:
       path: daily/math/QuadraticExtension.hpp
       title: "\u4E8C\u6B21\u62E1\u5927\u306E\u56DB\u5247\u6F14\u7B97\u30FB\u7D2F\u4E57\
         \u30FB\u30CE\u30EB\u30E0"
+    - icon: ':warning:'
+      path: daily/math/QuadraticExtensionRoots.hpp
+      title: daily/math/QuadraticExtensionRoots.hpp
     - icon: ':warning:'
       path: daily/math/QuadraticSurdFloorMoments.hpp
       title: "\u4E8C\u6B21\u7121\u7406\u6570\u306E\u5E8A\u95A2\u6570\u30E2\u30FC\u30E1\
@@ -5443,6 +5456,9 @@ data:
     - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
+    - icon: ':warning:'
+      path: tests/unified_field_extension.cpp
+      title: tests/unified_field_extension.cpp
     - icon: ':warning:'
       path: tests/union_history.cpp
       title: tests/union_history.cpp

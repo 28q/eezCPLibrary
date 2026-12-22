@@ -3,6 +3,16 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/AlgebraicExtension.hpp
+    title: daily/math/AlgebraicExtension.hpp
+  - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
+    path: daily/math/FiniteExtensionField.hpp
+    title: daily/math/FiniteExtensionField.hpp
+  - icon: ':warning:'
     path: daily/math/FiniteExtensionTransforms.hpp
     title: "\u6709\u9650\u4F53\u62E1\u5927\u306E\u5171\u5F79\u30FB\u30C8\u30EC\u30FC\
       \u30B9\u30FB\u30CE\u30EB\u30E0\u30FB\u6700\u5C0F\u591A\u9805\u5F0F"
@@ -14,6 +24,9 @@ data:
     path: daily/math/PrimeFieldIrreducibility.hpp
     title: "\u7D20\u4F53\u4E0A\u306E\u591A\u9805\u5F0F\u306E\u65E2\u7D04\u5224\u5B9A\
       \u3068\u62E1\u5927\u4F53\u306E\u69CB\u7BC9"
+  - icon: ':warning:'
+    path: daily/math/QuadraticExtensionRoots.hpp
+    title: daily/math/QuadraticExtensionRoots.hpp
   - icon: ':warning:'
     path: tests/field_extensions_interop.cpp
     title: tests/field_extensions_interop.cpp
@@ -29,6 +42,9 @@ data:
   - icon: ':warning:'
     path: tests/prime_field_irreducibility.cpp
     title: tests/prime_field_irreducibility.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -176,11 +192,16 @@ data:
   requiredBy:
   - daily/math/PolynomialExtensionMap.hpp
   - daily/math/PrimeFieldIrreducibility.hpp
+  - daily/math/QuadraticExtensionRoots.hpp
+  - daily/math/FieldExtension.hpp
+  - daily/math/FiniteExtensionField.hpp
   - daily/math/FiniteExtensionTransforms.hpp
+  - daily/math/AlgebraicExtension.hpp
   - tests/polynomial_extension_field.cpp
   - tests/field_extensions_interop.cpp
   - tests/polynomial_extension_map.cpp
   - tests/prime_field_irreducibility.cpp
+  - tests/unified_field_extension.cpp
   - tests/finite_extension_transforms.cpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS

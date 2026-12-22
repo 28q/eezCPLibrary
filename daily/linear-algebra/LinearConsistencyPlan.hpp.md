@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/math/FieldExtension.hpp
+    title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
+      k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
+  - icon: ':warning:'
     path: daily/math/PolynomialExtensionMap.hpp
     title: "\u751F\u6210\u5143\u306E\u50CF\u3092\u6307\u5B9A\u3059\u308B\u62E1\u5927\
       \u4F53\u306E\u5199\u50CF\u30FB\u57FA\u5E95\u5909\u63DB"
@@ -15,6 +19,9 @@ data:
   - icon: ':warning:'
     path: tests/polynomial_extension_map.cpp
     title: tests/polynomial_extension_map.cpp
+  - icon: ':warning:'
+    path: tests/unified_field_extension.cpp
+    title: tests/unified_field_extension.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-linear-consistency.test.cpp
@@ -110,9 +117,11 @@ data:
   path: daily/linear-algebra/LinearConsistencyPlan.hpp
   requiredBy:
   - daily/math/PolynomialExtensionMap.hpp
+  - daily/math/FieldExtension.hpp
   - tests/field_extensions_interop.cpp
   - tests/polynomial_extension_map.cpp
   - tests/daily_certificates_and_digits.cpp
+  - tests/unified_field_extension.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
