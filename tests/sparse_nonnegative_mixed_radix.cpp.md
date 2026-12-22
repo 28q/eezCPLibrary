@@ -233,8 +233,76 @@ data:
     \ = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);\n\
     \    for (S i = 0; i < conv.size(); ++i) if (conv[i]) {\n        if (ans.size()\
     \ == limit) return Status::output_limit;\n        ans.push_back({p.unpack(i),\
-    \ conv[i]});\n    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state)\
-    \ {\n    U x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \ conv[i]});\n    }\n    return Status::exact;\n}\n\n// A dense local span does\
+    \ not require the offsets of different clusters to\n// share any radix or cadence.\
+    \ Translate, multiply, and merge each tile pair.\nstruct Tile {\n    S first,last,span;\n\
+    \    U origin,mass,peak;\n};\nstruct TiledPlan {\n    std::vector<Tile> a,b;\n\
+    \    S n=0,slots=0;\n    unsigned moduli=0;\n};\n\ninline std::vector<Tile> make_tiles(const\
+    \ std::vector<Term>& a,S width) {\n    std::vector<Tile> out;\n    for(S i=0;i<a.size();)\
+    \ {\n        const U origin=a[i].exponent;\n        S j=i+1;\n        U mass=a[i].coefficient,peak=mass;\n\
+    \        while(j<a.size()&&a[j].exponent-origin<width) {\n            mass+=a[j].coefficient;\n\
+    \            peak=std::max(peak,a[j++].coefficient);\n        }\n        out.push_back({i,j,static_cast<S>(a[j-1].exponent-origin+1),origin,mass,peak});\n\
+    \        i=j;\n    }\n    return out;\n}\n\ninline TiledPlan tiled_plan(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \   const Options& opts,S dense_limit) {\n    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;\n\
+    \    const W pairs=W(a.size())*b.size();\n    const S cap=std::min({S(2048),dense_limit,opts.max_transform});\n\
+    \    const S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));\n\
+    \    TiledPlan best;\n    const W lower=W(a.size())+b.size()-1;\n    if(cap<32\
+    \ || pairs<=opts.max_pair_products || slots_cap<64 || lower>slots_cap) return\
+    \ best;\n    // The maximal width minimizes the number of tiles (greedy interval\n\
+    \    // coverage). Reject uniformly sparse data without building trial vectors.\n\
+    \    const auto fewest=[&](const std::vector<Term>& x) {\n        S count=0;\n\
+    \        for(S i=0;i<x.size();) {\n            ++count;\n            const U origin=x[i++].exponent;\n\
+    \            while(i<x.size() && x[i].exponent-origin<cap) ++i;\n        }\n \
+    \       return count;\n    };\n    const W least_pairs=W(fewest(a))*fewest(b);\n\
+    \    if(least_pairs>slots_cap || pairs/least_pairs<32) return best;\n    const\
+    \ S nl=static_cast<S>(lower);\n    W best_cost=std::min(W(25'000'000),W(128)*nl*std::bit_width(nl))+1;\n\
+    \    const auto stats=[](const std::vector<Tile>& ts) {\n        std::array<U,3>\
+    \ r{};\n        for(const auto& t:ts) {\n            r[0]=std::max(r[0],U(t.span));r[1]=std::max(r[1],t.mass);r[2]=std::max(r[2],t.peak);\n\
+    \        }\n        return r;\n    };\n    for(S width=16;width<=cap;width*=2)\
+    \ {\n        auto x=make_tiles(a,width), y=make_tiles(b,width);\n        const\
+    \ W m=W(x.size())*y.size();\n        if(m>slots_cap || pairs/m<32) continue;\n\
+    \        const auto t=stats(x),u=stats(y);\n        const S span=static_cast<S>(t[0]+u[0]-1),n=std::bit_ceil(span);\n\
+    \        if(n<8 || n>cap || m>slots_cap/span) continue;\n        const W bound=std::min(W(t[1])*u[2],W(t[2])*u[1]);\n\
+    \        const unsigned fields=bound<p0 ? 1 : bound<W(p0)*p1 ? 2 : 3;\n      \
+    \  const W cost=(m+W(x.size())+y.size())*n*(std::bit_width(n)-1)*fields;\n   \
+    \     if(cost>=best_cost) continue;\n        best_cost=cost; best={std::move(x),std::move(y),n,static_cast<S>(m*span),fields};\n\
+    \    }\n    return best;\n}\n\ntemplate<U P,U G> struct TileField {\n    std::vector<F>\
+    \ roots;\n    std::vector<std::vector<F>> sa,sb;\n    void build(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,const TiledPlan& p) {\n        roots=convolution64_detail::roots<P,G>(p.n);\n\
+    \        const auto take=[&](const std::vector<Term>& x,const std::vector<Tile>&\
+    \ ts) {\n            std::vector<std::vector<F>> out;\n            out.reserve(ts.size());\n\
+    \            for(const auto& t:ts) {\n                auto& v=out.emplace_back(p.n);\n\
+    \                for(S i=t.first;i<t.last;++i) v[x[i].exponent-t.origin]=static_cast<F>(x[i].coefficient%P);\n\
+    \                convolution64_detail::forward<P>(v,roots);\n            }\n \
+    \           return out;\n        };\n        sa=take(a,p.a);\n        sb=take(b,p.b);\n\
+    \    }\n    void product(S i,S j,std::vector<F>& out)const {\n        const auto&\
+    \ x=sa[i];const auto& y=sb[j];\n        for(S k=0;k<out.size();++k)out[k]=static_cast<F>(U(x[k])*y[k]%P);\n\
+    \        convolution64_detail::inverse<P>(out,roots);\n    }\n};\n\ninline Status\
+    \ tiled(const std::vector<Term>& a,const std::vector<Term>& b,\n             \
+    \       const TiledPlan& p,S limit,std::vector<Term>& ans) {\n    using namespace\
+    \ convolution64_detail;\n    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n\
+    \    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;\n    a0.build(a,b,p);\n\
+    \    if(p.moduli>=2)a1.build(a,b,p);\n    if(p.moduli>=3)a2.build(a,b,p);\n  \
+    \  std::vector<F> r0(p.n), r1(p.n), r2(p.n);\n    struct Pair {U origin; S i,j;};\n\
+    \    std::vector<Pair> ps;\n    ps.reserve(p.a.size()*p.b.size());\n    for(S\
+    \ i=0;i<p.a.size();++i)for(S j=0;j<p.b.size();++j)\n        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});\n\
+    \    std::sort(ps.begin(),ps.end(),[](const Pair& x,const Pair& y){return x.origin<y.origin;});\n\
+    \    const auto span=[&](const Pair& x){return p.a[x.i].span+p.b[x.j].span-1;};\n\
+    \    bool disjoint=true;\n    for(S i=1;i<ps.size();++i)\n        if(ps[i].origin-ps[i-1].origin<span(ps[i-1])){disjoint=false;break;}\n\
+    \    ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);\n    for(const\
+    \ auto [origin,i,j]:ps) {\n        a0.product(i,j,r0);\n        if(p.moduli>=2)a1.product(i,j,r1);\n\
+    \        if(p.moduli>=3)a2.product(i,j,r2);\n        const S end=p.a[i].span+p.b[j].span-1;\n\
+    \        for(S k=0;k<end;++k) {\n            U val=r0[k];\n            if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);\n\
+    \            if(p.moduli>=3) {\n                const U d=(r2[k]+p2-val%p2)*inv01%p2;\n\
+    \                val=static_cast<U>(W(val)+W(p01)*d);\n            }\n       \
+    \     if(val) {\n                if(disjoint && ans.size()==limit)return Status::output_limit;\n\
+    \                ans.push_back({origin+k,val});\n            }\n        }\n  \
+    \  }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
+    \    S n=0;\n    for(const auto t:ans) {\n        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;\n\
+    \        else ans[n++]=t;\n    }\n    ans.resize(n);\n    return n<=limit ? Status::exact\
+    \ : Status::output_limit;\n}\n\ninline U next_seed(U& state) {\n    U x = (state\
+    \ += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -423,22 +491,25 @@ data:
     \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
     \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
     \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
-    \    Plan p;MixedPlan mixed;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    Plan p;MixedPlan mixed;TiledPlan tiles;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
     \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
     \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
     \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
     \ && (cfg.method==Method::dense || (cfg.method==Method::automatic\n          \
     \                                    && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))\n\
-    \        mixed=mixed_dense_plan(x,y,dense_limit);\n    auto method=cfg.method;\n\
+    \        mixed=mixed_dense_plan(x,y,dense_limit);\n    if(!p.a && !mixed.a &&\
+    \ cfg.method==Method::automatic && pairs>cfg.max_pair_products\n       && std::min(x.size(),y.size())>1)\n\
+    \        tiles=tiled_plan(x,y,cfg,dense_limit);\n    auto method=cfg.method;\n\
     \    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
     \ || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))\n\
-    \            method=Method::direct;\n        else if(p.a||mixed.a) method=Method::dense;\n\
+    \            method=Method::direct;\n        else if(p.a||mixed.a||tiles.n) method=Method::dense;\n\
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
     \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
     \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
     \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
@@ -590,7 +661,7 @@ data:
   isVerificationFile: false
   path: tests/sparse_nonnegative_mixed_radix.cpp
   requiredBy: []
-  timestamp: '2026-12-23 02:05:47+09:00'
+  timestamp: '2026-12-23 02:18:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sparse_nonnegative_mixed_radix.cpp
