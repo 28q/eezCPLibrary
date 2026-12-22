@@ -25,6 +25,9 @@ data:
     path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
     title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneMarginal.hpp
+    title: fast/convolution/detail/BoundedMonotoneMarginal.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - icon: ':warning:'
@@ -566,6 +569,73 @@ data:
     \        stats->window_work=pa->work+pb->work;\n        stats->holes_a=int(pa->holes.size());stats->holes_b=int(pb->holes.size());\n\
     \    }\n    return solve_with_plans(a,b,*pa,*pb,std::min<u64>(16'000'000,14*u64(len)),stats);\n\
     }\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::periodic_low_runs\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneMarginal.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneMarginal.hpp.html\n\
+    \n#line 11 \"fast/convolution/detail/BoundedMonotoneMarginal.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::marginal_band {\n\nusing I=__int128_t;\n\
+    using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\nstruct Work\
+    \ {\n    U rows=0,columns=0,cells=0;\n    bool reversed=false;\n    int stride=1;\n\
+    };\n\n// Input is a nondecreasing signed sequence. The true difference is in\n\
+    // [0,2^64-1], including the pair {INT64_MIN,INT64_MAX}.\ninline U delta(Span\
+    \ a,int i,int stride){\n    return U(a[i+stride])-U(a[i]);\n}\n\nstruct Extremes\
+    \ { U low,high; };\ninline Extremes sampled(Span a,int stride){\n    constexpr\
+    \ int size=24;\n    const int d=int(a.size())-stride, count=std::min(d,size);\n\
+    \    std::array<U,size> values{};\n    for(int k=0;k<count;++k){\n        const\
+    \ U center=U(2*k+1)*unsigned(d)/unsigned(2*count);\n        // A small stagger\
+    \ prevents short alternating phases from always\n        // projecting to the\
+    \ same sampled residue. Dispatch hint only.\n        const int i=int(std::min(U(d-1),center+unsigned(stride==1?0:k%5)));\n\
+    \        values[k]=delta(a,i,stride);\n    }\n    std::sort(values.begin(),values.begin()+count);\n\
+    \    const int inset=count>=12?1:0;\n    return {values[inset],values[count-1-inset]};\n\
+    }\n\n// Given a candidate threshold, all possible decreases when i increases\n\
+    // on a diagonal must land on a marked row or column. Sampled thresholds\n// have\
+    \ no role in this certificate; every step is verified here.\ninline std::vector<I>\
+    \ oriented_hop(Span a,Span b,U split,int stride,U cap,Work* work=nullptr){\n \
+    \   if(stride<1||a.size()<unsigned(stride)||b.size()<unsigned(stride))return {};\n\
+    \    const int n=int(a.size()),m=int(b.size()),length=n+(m-1);\n    std::vector<int>\
+    \ rows,columns;\n    U visited=U(stride-1)*(U(n)+m);\n    if(visited>cap)return\
+    \ {};\n    // The first admissible point of each stride residue is in the first\n\
+    \    // stride rows or last stride columns. The endpoint loop supplies row\n \
+    \   // zero and the last column; ordinary relaxations supply the rest.\n    for(int\
+    \ i=1;i<stride;++i)rows.push_back(i);\n    for(int j=m-stride;j<m-1;++j)columns.push_back(j);\n\
+    \    for(int i=0;i<n-stride;++i)if(delta(a,i,stride)<split){\n        if(U(m)>cap-visited)return\
+    \ {};\n        visited+=m;rows.push_back(i+stride);\n    }\n    for(int j=0;j<m-stride;++j)if(delta(b,j,stride)>split){\n\
+    \        if(U(n)>cap-visited)return {};\n        visited+=n;columns.push_back(j);\n\
+    \    }\n    if(work){\n        work->rows=rows.size()-unsigned(stride-1);\n  \
+    \      work->columns=columns.size()-unsigned(stride-1);\n        work->cells=visited;work->stride=stride;\n\
+    \    }\n    std::vector<I> result(length);\n    if(rows.empty()&&columns.empty()){\n\
+    \        std::transform(b.begin(),b.end(),result.begin(),[&](auto y){return I(a.front())+y;});\n\
+    \        std::transform(a.begin()+1,a.end(),result.begin()+m,[&](auto x){return\
+    \ I(x)+b.back();});\n        return result;\n    }\n    const I wa=I(a.back())-a.front(),wb=I(b.back())-b.front();\n\
+    \    if(wa+wb<=std::numeric_limits<std::uint32_t>::max()){\n        using Z=std::uint32_t;\n\
+    \        std::vector<Z> x(n),y(m),z(length);\n        for(int i=0;i<n;++i)x[i]=Z(I(a[i])-a.front());\n\
+    \        for(int j=0;j<m;++j)y[j]=Z(I(b[j])-b.front());\n        std::copy(y.begin(),y.end(),z.begin());\n\
+    \        for(int i=1;i<n;++i)z[(m-1)+i]=x[i]+y.back();\n        for(int i:rows){\n\
+    \            Z* const dst=z.data()+i;\n            const Z v=x[i];\n         \
+    \   for(int j=0;j<m;++j)dst[j]=std::min(dst[j],Z(v+y[j]));\n        }\n      \
+    \  for(int j:columns){\n            Z* const dst=z.data()+j;\n            const\
+    \ Z v=y[j];\n            for(int i=0;i<n;++i)dst[i]=std::min(dst[i],Z(x[i]+v));\n\
+    \        }\n        const I base=I(a.front())+b.front();\n        for(int k=0;k<length;++k)result[k]=base+z[k];\n\
+    \    } else {\n        std::transform(b.begin(),b.end(),result.begin(),[&](auto\
+    \ y){return I(a.front())+y;});\n        std::transform(a.begin()+1,a.end(),result.begin()+m,[&](auto\
+    \ x){return I(x)+b.back();});\n        for(int i:rows){\n            I* const\
+    \ dst=result.data()+i;\n            const I v=a[i];\n            for(int j=0;j<m;++j)dst[j]=std::min(dst[j],v+b[j]);\n\
+    \        }\n        for(int j:columns){\n            I* const dst=result.data()+j;\n\
+    \            const I v=b[j];\n            for(int i=0;i<n;++i)dst[i]=std::min(dst[i],I(a[i])+v);\n\
+    \        }\n    }\n    return result;\n}\n\ninline std::vector<I> oriented(Span\
+    \ a,Span b,U split,U cap,Work* work=nullptr){\n    return oriented_hop(a,b,split,1,cap,work);\n\
+    }\n\ninline std::vector<I> product(Span a,Span b,Work* work=nullptr,U max_work=24'000'000,int\
+    \ max_stride=4){\n    if(a.size()<512||b.size()<512)return {};\n    // Skip the\
+    \ sampler on nearly equal mean slopes. This is only a\n    // dispatch hint; oriented_hop\
+    \ still checks every marginal it uses.\n    const I pa=(I(a.back())-a.front())*I(b.size()-1);\n\
+    \    const I pb=(I(b.back())-b.front())*I(a.size()-1);\n    const I gap=pa>=pb?pa-pb:pb-pa;\n\
+    \    if(64*gap<std::max(pa,pb))return {};\n    if(work)*work={};\n    const U\
+    \ cap=std::min(max_work,32*U(a.size()+b.size()));\n    for(int stride:{1,2,4}){\n\
+    \        if(stride>max_stride)break;\n        const auto x=sampled(a,stride),y=sampled(b,stride);\n\
+    \        if(x.low>=y.high){\n            const U t=y.high+(x.low-y.high)/2;\n\
+    \            if(auto ans=oriented_hop(a,b,t,stride,cap,work);!ans.empty())return\
+    \ ans;\n        }\n        if(y.low>=x.high){\n            const U t=x.high+(y.low-x.high)/2;\n\
+    \            if(auto ans=oriented_hop(b,a,t,stride,cap,work);!ans.empty()){\n\
+    \                if(work)work->reversed=true;\n                return ans;\n \
+    \           }\n        }\n    }\n    return {};\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::marginal_band\n\
     #line 2 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneOneWidth.hpp.html\n\
     \n#line 10 \"fast/convolution/detail/BoundedMonotoneOneWidth.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::one_width {\n\nusing U64=std::uint64_t;\n\
@@ -659,7 +729,7 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 21 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 22 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -1059,18 +1129,19 @@ data:
     \        if (natural.range() <= std::numeric_limits<std::uint64_t>::max())\n \
     \           return restore(plateau_product<std::uint64_t>(a, b), natural);\n \
     \       return restore(plateau_product<U>(a, b), natural);\n    }\n\n    if (auto\
-    \ z = value_dual(a, b); !z.empty()) return z;\n\n    Line best = natural, packed\
-    \ = natural;\n    const I slope = natural.range(); // sum of rises\n    for (const\
-    \ std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n        const I den = std::int64_t(n)\
-    \ + m - 2;\n        const I p = (slope * q + den / 2) / den;\n        if (p %\
-    \ 2 == 0 && q != 1) continue; // already tried this exact line\n        const\
-    \ Line v = profile(a, b, p, q);\n        if (v.range() * best.q < best.range()\
-    \ * v.q) best = v;\n        if (v.range() < packed.range()) packed = v;\n    }\n\
-    \    namespace ntt = eez::daily::ntt998;\n    const auto fits = [&](I width) {\n\
-    \        return std::size_t(std::min(n, m)) < ntt::mod &&\n               width\
-    \ < I(ntt::max_size / std::size_t(len)) && width <= 16;\n    };\n    if (fits(packed.range()))\
-    \ {\n        if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;\n\
-    \        return narrow_band(a, b, packed, 1);\n    }\n    const I d = lattice(a,\
+    \ z = value_dual(a, b); !z.empty()) return z;\n    if (auto z = marginal_band::product(a,\
+    \ b); !z.empty()) return z;\n\n    Line best = natural, packed = natural;\n  \
+    \  const I slope = natural.range(); // sum of rises\n    for (const std::int64_t\
+    \ q : {1, 2, 4, 8, 16, 64}) {\n        const I den = std::int64_t(n) + m - 2;\n\
+    \        const I p = (slope * q + den / 2) / den;\n        if (p % 2 == 0 && q\
+    \ != 1) continue; // already tried this exact line\n        const Line v = profile(a,\
+    \ b, p, q);\n        if (v.range() * best.q < best.range() * v.q) best = v;\n\
+    \        if (v.range() < packed.range()) packed = v;\n    }\n    namespace ntt\
+    \ = eez::daily::ntt998;\n    const auto fits = [&](I width) {\n        return\
+    \ std::size_t(std::min(n, m)) < ntt::mod &&\n               width < I(ntt::max_size\
+    \ / std::size_t(len)) && width <= 16;\n    };\n    if (fits(packed.range())) {\n\
+    \        if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;\n \
+    \       return narrow_band(a, b, packed, 1);\n    }\n    const I d = lattice(a,\
     \ b, best);\n    if (d > 1 && fits(best.range() / d)) {\n        if (auto c =\
     \ dense_zero_band(a, b, best); !c.empty()) return c;\n        return narrow_band(a,\
     \ b, best, d);\n    }\n    if (auto c = few_values(a, b, best); !c.empty()) return\
@@ -1193,12 +1264,13 @@ data:
   - fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
   - fast/convolution/detail/BoundedMonotoneLowBand.hpp
   - fast/convolution/detail/BoundedMonotoneLowRuns.hpp
+  - fast/convolution/detail/BoundedMonotoneMarginal.hpp
   - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - fast/convolution/detail/BoundedMonotoneValueDual.hpp
   isVerificationFile: false
   path: tests/bounded_monotone_affine_periods.cpp
   requiredBy: []
-  timestamp: '2026-12-23 03:44:35+09:00'
+  timestamp: '2026-12-23 04:00:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bounded_monotone_affine_periods.cpp

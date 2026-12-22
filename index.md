@@ -30,6 +30,9 @@ data:
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_marginal.cpp
+      title: benchmarks/bounded_monotone_marginal.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_min_plus.cpp
       title: benchmarks/bounded_monotone_min_plus.cpp
     - icon: ':warning:'
@@ -3574,6 +3577,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
       title: fast/convolution/detail/BoundedMonotoneLowRuns.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneMarginal.hpp
+      title: fast/convolution/detail/BoundedMonotoneMarginal.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
       title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     - icon: ':warning:'
@@ -4284,6 +4290,12 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_low_runs.cpp
       title: tests/bounded_monotone_low_runs.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_marginal.cpp
+      title: tests/bounded_monotone_marginal.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_marginal_fixtures.hpp
+      title: tests/bounded_monotone_marginal_fixtures.hpp
     - icon: ':warning:'
       path: tests/bounded_monotone_min_plus.cpp
       title: tests/bounded_monotone_min_plus.cpp

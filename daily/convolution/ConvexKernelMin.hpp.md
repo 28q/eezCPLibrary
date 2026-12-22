@@ -7,6 +7,9 @@ data:
       \u9069\u5316"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/bounded_monotone_marginal.cpp
+    title: benchmarks/bounded_monotone_marginal.cpp
+  - icon: ':warning:'
     path: benchmarks/bounded_monotone_min_plus.cpp
     title: benchmarks/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
@@ -27,6 +30,9 @@ data:
   - icon: ':warning:'
     path: tests/bounded_monotone_low_runs.cpp
     title: tests/bounded_monotone_low_runs.cpp
+  - icon: ':warning:'
+    path: tests/bounded_monotone_marginal.cpp
+    title: tests/bounded_monotone_marginal.cpp
   - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
@@ -181,12 +187,14 @@ data:
   - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_one_width.cpp
   - benchmarks/bounded_monotone_min_plus.cpp
+  - benchmarks/bounded_monotone_marginal.cpp
   - benchmarks/bounded_monotone_periods.cpp
   - tests/bounded_monotone_affine_periods.cpp
   - tests/bounded_monotone_low_runs.cpp
   - tests/convex_kernel_min.cpp
   - tests/bounded_monotone_value_dual.cpp
   - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_marginal.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
