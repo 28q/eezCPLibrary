@@ -12,7 +12,7 @@ documentation_of: ../../daily/fps/DifferenceProduct.hpp
 | --- | --- |
 | `difference_product(a)` | `ntt998::mint` の列を受け取り、$998244353$ を法とした値を返す |
 | `difference_product(a, zero, one, convolve)` | 指定した可換環での値を返す。素数法である必要はない |
-| `tree.difference_product()` | 構築済みの [PolynomialPointTree](PolynomialPointTree.md) の登録順のまま求める |
+| `tree.difference_product()` | 構築済みの [PolynomialPointTree](https://28q.github.io/eezCPLibrary/daily/fps/PolynomialPointTree.hpp.html) の登録順のまま求める |
 
 - `a` は読み取り専用。入力の並べ替えは行わない。$N<2$ なら空積 $1$、同じ値が2個以上あれば $0$。
   合成数法では、値がすべて異なっていても積が $0$ になることがある。

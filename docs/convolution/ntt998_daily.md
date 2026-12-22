@@ -14,7 +14,7 @@ documentation_of: ../../daily/convolution/ntt998.hpp
 - `convolution_mod(a,b)`：各要素が64ビット以下の整数である `std::vector` を2つ受け取り、係数を `std::vector<int>` で返す。
   負の入力も法で還元する。
 - `square(a)`：同じ `mint` 列どうしの積。畳み込みも二乗も、片方が空なら空列を返す。
-- 両方が非空なら結果長は $L=|a|+|b|-1$。$L>2^{23}$ には `length_error`。
+- 両方が非空なら結果長は $$L=\lvert a\rvert+\lvert b\rvert-1$$。$$L>2^{23}$$ には `length_error`。
 
 ## 計算量
 

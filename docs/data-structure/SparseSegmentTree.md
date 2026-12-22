@@ -13,7 +13,7 @@ documentation_of: ../../daily/data-structure/SparseSegmentTree.hpp
 - `all_fold()`：全体の集約。`live_nodes()`：再利用待ちを除いたノード数。
 
 演算順は座標の昇順。演算が可換でなくてもよい。
-$\mathrm{INT64\_MAX}$ の座標も扱えます。最大座標まで含める場合は閉区間 API を使います。
+$$\mathrm{INT64\_MAX}$$ の座標も扱えます。最大座標まで含める場合は閉区間 API を使います。
   半開区間の空区間は単位元。閉区間の同じ端点は一点です。逆順はどちらも `std::out_of_range`。照会では演算を `const` から呼べる必要があります。
 
 ## 計算量

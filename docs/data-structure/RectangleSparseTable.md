@@ -17,5 +17,5 @@ documentation_of: ../../daily/data-structure/RectangleSparseTable.hpp
 
 ## 計算量
 
-$H,W>0$ なら前計算・領域 $O(HW\log(H+1)\log(W+1))$、照会 $O(1)$。
+$H,W>0$ なら前計算・領域 $O(HW\log H\log W)$、照会 $O(1)$。長さ1の軸ではその対数因子を1とする。
 $W=0$ なら表は作らず、入力行の幅確認に $O(H)$ 時間・追加領域は定数。

@@ -23,5 +23,5 @@ documentation_of: ../../daily/data-structure/OfflineRangeMinGap.hpp
 ## 計算量
 
 区間の端の追加・削除回数を $M$ とすると
-時間 $O(Q\log Q+M\log(N+1))$、領域 $O(N+Q)$。
+時間 $O(Q\log Q+M\log N)$、領域 $O(N+Q)$。$N\le1$ なら窓の端の操作は1回あたり定数時間。
 $Q\ge1$ なら、窓の端を動かす回数は $M=O(N\sqrt Q)$。照会が $1$ 件のとき整列は定数時間で、照会なしなら定数時間で終了する。

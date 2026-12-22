@@ -25,7 +25,7 @@ documentation_of: ../../daily/data-structure/OnlineClosestEqualPair.hpp
 ## 計算量
 
 $N$ 要素、幅 $B$ のブロックについて構築 $O(N\log N)$、領域 $O(N)$。$N\le1$ の場合は定数時間。
-点代入 $O(B+\log(N+1))$、長さ $L$ の区間照会 $O(B+(1+L/B)\log(B+1))$。
+点代入 $O(B+\log N)$、長さ $L$ の区間照会 $O(B+(1+L/B)\log(B+1))$。
 前後の同値位置の照会は $O(1)$。ラベルの比較・コピー・代入を $O(1)$ とした計算量です。
 
 最短距離の候補は、同じラベルの連続する出現だけでよい。
