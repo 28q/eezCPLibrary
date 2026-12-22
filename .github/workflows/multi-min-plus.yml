@@ -1,0 +1,31 @@
+name: Multi Min Plus
+on:
+  pull_request:
+    paths:
+      - "fast/convolution/MultiMinPlus.hpp"
+      - "docs/convolution/MultiMinPlus.md"
+      - "tests/multi_min_plus.cpp"
+      - "benchmarks/multi_min_plus.cpp"
+      - ".github/workflows/multi-min-plus.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  multi-min-plus:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differential tests and example
+        run: |
+          CXX="${{ matrix.cxx }}"
+          flags="-std=c++17 -O2 -Wall -Wextra -Werror -D_GLIBCXX_ASSERTIONS -I."
+          "$CXX" $flags tests/multi_min_plus.cpp -o /tmp/check
+          /tmp/check
+          sed -n '/^```cpp$/,/^```$/p' docs/convolution/MultiMinPlus.md | sed '1d;$d' > /tmp/example.cpp
+          "$CXX" $flags /tmp/example.cpp -o /tmp/example
+          /tmp/example
+          "$CXX" $flags benchmarks/multi_min_plus.cpp -o /tmp/bench
