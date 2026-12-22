@@ -82,16 +82,16 @@ data:
     \ eez::fast\n#line 9 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\n#include\
     \ <limits>\n#include <numeric>\n#line 13 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
     \n#include <utility>\n#line 15 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
-    \n\nnamespace eez::fast {\n\nstruct SparseNonnegativeTerm {\n    std::uint64_t\
-    \ exponent, coefficient;\n    bool operator==(const SparseNonnegativeTerm&) const\
-    \ = default;\n};\n\nenum class SparseNonnegativeMethod { automatic, direct, dense,\
-    \ folded };\nenum class SparseNonnegativeStatus { exact, output_limit, work_limit\
-    \ };\n\nstruct SparseNonnegativeOptions {\n    std::size_t max_output = 1'000'000;\n\
-    \    std::size_t max_pair_products = 1'000'000;\n    std::size_t max_dense_span\
-    \ = std::size_t(1) << 21;\n    std::size_t max_transform = std::size_t(1) << 21;\n\
-    \    unsigned max_folds = 16;\n    std::uint64_t seed = 0xe7a12d6b9514f983ULL;\n\
-    \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n};\n\
-    \nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
+    \n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast\
+    \ {\n\nstruct SparseNonnegativeTerm {\n    std::uint64_t exponent, coefficient;\n\
+    \    bool operator==(const SparseNonnegativeTerm&) const = default;\n};\n\nenum\
+    \ class SparseNonnegativeMethod { automatic, direct, dense, folded };\nenum class\
+    \ SparseNonnegativeStatus { exact, output_limit, work_limit };\n\nstruct SparseNonnegativeOptions\
+    \ {\n    std::size_t max_output = 1'000'000;\n    std::size_t max_pair_products\
+    \ = 1'000'000;\n    std::size_t max_dense_span = std::size_t(1) << 21;\n    std::size_t\
+    \ max_transform = std::size_t(1) << 21;\n    unsigned max_folds = 16;\n    std::uint64_t\
+    \ seed = 0xe7a12d6b9514f983ULL;\n    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n\
+    };\n\nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
     \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n  \
     \  std::vector<SparseNonnegativeTerm> terms;\n    unsigned folds = 0;\n    std::size_t\
     \ largest_transform = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U\
@@ -181,10 +181,51 @@ data:
     \ 3, upper = len / 2;\n    for (int i = 0; i < 64; ++i) {\n        const S m =\
     \ (lower + next_seed(seed) % (upper - lower)) | 1;\n        if (m <= upper &&\
     \ small_prime(m)) return m;\n    }\n    for (S m = upper; m > lower; --m) if (small_prime(m))\
-    \ return m;\n    return 0;\n}\n\nusing Moments = std::array<std::vector<F>,3>;\n\
-    template<U P,U G>\nMoments fold_field(const std::vector<Term>& a, const std::vector<Term>&\
-    \ b,\n                   const std::vector<Term>& recovered, S m, S n, bool square,\
-    \ bool second_only) {\n    const auto r = convolution64_detail::roots<P,G>(n);\n\
+    \ return m;\n    return 0;\n}\n\n\n#if defined(__AVX2__)\n// These butterflies\
+    \ keep time-domain values in their ordinary representation:\n// a Montgomery-encoded\
+    \ twiddle times an ordinary value stays ordinary.\n// Spectral products carry\
+    \ R^-1, compensated once in inverse normalization.\ntemplate<U P> struct FoldAvx2\
+    \ {\n    static_assert(P < (U(1)<<31));\n    static constexpr U rmod = (U(1)<<32)%P;\n\
+    \    static constexpr U r2 = rmod*rmod % P;\n    static constexpr F inv = [] {\n\
+    \        F x=1;\n        for(int i=0;i<5;++i) x*=F(2)-F(P)*x;\n        return\
+    \ F(0)-x;\n    }();\n    using V=__m256i;\n    static V pvec() { return _mm256_set1_epi32(static_cast<int>(P));\
+    \ }\n    static V load(const F* p) { return _mm256_loadu_si256(reinterpret_cast<const\
+    \ __m256i_u*>(p)); }\n    static void put(F* p,V a) { _mm256_storeu_si256(reinterpret_cast<__m256i_u*>(p),a);\
+    \ }\n    static V red(V a) { return _mm256_min_epu32(a,_mm256_sub_epi32(a,pvec()));\
+    \ }\n    static V add(V a,V b) { return red(_mm256_add_epi32(a,b)); }\n    static\
+    \ V sub(V a,V b) {\n        const V d=_mm256_sub_epi32(a,b);\n        return _mm256_min_epu32(d,_mm256_add_epi32(d,pvec()));\n\
+    \    }\n    static V low_reduce(V z) {\n        const V mu=_mm256_set1_epi32(std::bit_cast<std::int32_t>(inv));\n\
+    \        const V n=_mm256_mullo_epi32(z,mu);\n        return _mm256_srli_epi64(_mm256_add_epi64(z,_mm256_mul_epu32(n,pvec())),32);\n\
+    \    }\n    static V mul(V a,V b) {\n        const V x=low_reduce(_mm256_mul_epu32(a,b));\n\
+    \        const V y=low_reduce(_mm256_mul_epu32(_mm256_srli_epi64(a,32),_mm256_srli_epi64(b,32)));\n\
+    \        return red(_mm256_or_si256(x,_mm256_slli_epi64(y,32)));\n    }\n    static\
+    \ F mul1(F a,F b) {\n        const U z=U(a)*b;\n        const F t=F(z)*inv;\n\
+    \        const U q=(z+U(t)*P)>>32;\n        return static_cast<F>(q>=P?q-P:q);\n\
+    \    }\n    static F add1(F a,F b) { const U x=U(a)+b;return static_cast<F>(x>=P?x-P:x);\
+    \ }\n    static F sub1(F a,F b) { return static_cast<F>(a>=b?a-b:a+P-b); }\n \
+    \   static void forward(std::vector<F>& a,const std::vector<F>& tw) {\n      \
+    \  const S n=a.size();\n        for(S k=n/2;k;k/=2) for(S i=0;i<n;i+=2*k) {\n\
+    \            if(k>=8) for(S j=0;j<k;j+=8) {\n                const V u=load(a.data()+i+j),v=load(a.data()+i+j+k);\n\
+    \                put(a.data()+i+j,add(u,v));\n                put(a.data()+i+j+k,mul(sub(u,v),load(tw.data()+k+j)));\n\
+    \            } else for(S j=0;j<k;++j) {\n                const F u=a[i+j],v=a[i+j+k];\n\
+    \                a[i+j]=add1(u,v);a[i+j+k]=j?mul1(sub1(u,v),tw[k+j]):sub1(u,v);\n\
+    \            }\n        }\n    }\n    static void inverse_scaled(std::vector<F>&\
+    \ a,const std::vector<F>& tw) {\n        const S n=a.size();\n        for(S k=1;k<n;k*=2)\
+    \ for(S i=0;i<n;i+=2*k) {\n            if(k>=8) for(S j=0;j<k;j+=8) {\n      \
+    \          const V u=load(a.data()+i+j),v=mul(load(a.data()+i+j+k),load(tw.data()+k+j));\n\
+    \                put(a.data()+i+j,add(u,v));\n                put(a.data()+i+j+k,sub(u,v));\n\
+    \            } else for(S j=0;j<k;++j) {\n                const F u=a[i+j],v=j?mul1(a[i+j+k],tw[k+j]):a[i+j+k];\n\
+    \                a[i+j]=add1(u,v);a[i+j+k]=sub1(u,v);\n            }\n       \
+    \ }\n        const U k=U(convolution64_detail::power<P>(n,P-2))*r2%P;\n      \
+    \  const V scale=_mm256_set1_epi32(static_cast<int>(k));\n        for(S i=0;i<n;i+=8)\
+    \ put(a.data()+i,mul(load(a.data()+i),scale));\n    }\n};\n#endif\n\nusing Moments\
+    \ = std::array<std::vector<F>,3>;\ntemplate<U P,U G>\nMoments fold_field(const\
+    \ std::vector<Term>& a, const std::vector<Term>& b,\n                   const\
+    \ std::vector<Term>& recovered, S m, S n, bool square, bool second_only) {\n \
+    \   auto r = convolution64_detail::roots<P,G>(n);\n#if defined(__AVX2__)\n   \
+    \ using Vec=FoldAvx2<P>;\n    std::vector<F> rt(n);\n    for(S k=1;k<n;k*=2) {\n\
+    \        rt[k]=static_cast<F>(Vec::rmod);\n        for(S j=1;j<k;++j) rt[k+j]=static_cast<F>((P-r[2*k-j])*Vec::rmod\
+    \ % P);\n    }\n    for(F& x:r) x=static_cast<F>(U(x)*Vec::rmod % P);\n#endif\n\
     \    Moments out;\n    std::array<std::vector<F>,6> w;\n    const auto plus =\
     \ [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };\n\
     \    const auto minus = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y : x + P-y);\
@@ -192,38 +233,48 @@ data:
     \ (S d = 0; d < 3; ++d) w[i+d].resize(n);\n        for (const auto x : xs) {\n\
     \            const S h = x.exponent % m;\n            const U z = x.exponent %\
     \ P, c = x.coefficient % P, q = c*z % P;\n            plus(w[i][h],c); plus(w[i+1][h],q);\
-    \ plus(w[i+2][h],q*z % P);\n        }\n        for (S d = 0; d < 3; ++d) convolution64_detail::forward<P>(w[i+d],r);\n\
-    \    };\n    load(a,0);\n    if (!square) load(b,3);\n    const S j=square ? 0\
-    \ : 3;\n    std::vector<F> v(n);\n    for (int d = second_only ? 2 : 0; d < 3;\
-    \ ++d) {\n        if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i]\
+    \ plus(w[i+2][h],q*z % P);\n        }\n        for (S d = 0; d < 3; ++d) {\n#if\
+    \ defined(__AVX2__)\n            Vec::forward(w[i+d],r);\n#else\n            convolution64_detail::forward<P>(w[i+d],r);\n\
+    #endif\n        }\n    };\n    load(a,0);\n    if (!square) load(b,3);\n    const\
+    \ S j=square ? 0 : 3;\n    std::vector<F> v(n);\n    for (int d = second_only\
+    \ ? 2 : 0; d < 3; ++d) {\n#if defined(__AVX2__)\n        for(S i=0;i<n;i+=8) {\n\
+    \            const auto x0=Vec::load(w[0].data()+i),y0=Vec::load(w[j].data()+i);\n\
+    \            if(d==0) Vec::put(v.data()+i,Vec::mul(x0,y0));\n            if(d==1)\
+    \ {\n                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);\n\
+    \                Vec::put(v.data()+i,Vec::add(Vec::mul(x0,y1),Vec::mul(x1,y0)));\n\
+    \            }\n            if(d==2) {\n                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);\n\
+    \                const auto x2=Vec::load(w[2].data()+i),y2=Vec::load(w[j+2].data()+i);\n\
+    \                const auto t=Vec::mul(x1,y1);\n                Vec::put(v.data()+i,Vec::add(Vec::add(t,t),Vec::add(Vec::mul(x0,y2),Vec::mul(x2,y0))));\n\
+    \            }\n        }\n        Vec::inverse_scaled(v,rt);\n#else\n       \
+    \ if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i]\
     \ % P);\n        if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i]\
     \ + U(w[1][i])*w[j][i]) % P);\n        if (d == 2) for (S i = 0; i < n; ++i)\n\
     \            v[i] = static_cast<F>((U(w[0][i])*w[j+2][i] + 2*U(w[1][i])*w[j+1][i]\
     \ + U(w[2][i])*w[j][i]) % P);\n        convolution64_detail::inverse<P>(v,r);\n\
-    \        auto& res = out[d];\n        res.resize(m);\n        for (S k = 0; k\
-    \ < m; ++k) {\n            res[k] = v[k];\n            if (m+k < 2*m-1) plus(res[k],v[m+k]);\n\
-    \        }\n    }\n    for (const auto x : recovered) {\n        const S h = x.exponent\
-    \ % m;\n        const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;\n\
-    \        if (!second_only) { minus(out[0][h],c); minus(out[1][h],q); }\n     \
-    \   minus(out[2][h],q*z % P);\n    }\n    return out;\n}\n\nusing FoldRun = Moments(*)(const\
-    \ std::vector<Term>&, const std::vector<Term>&,\n                            const\
-    \ std::vector<Term>&, S, S, bool, bool);\nstruct Field { U p; FoldRun run; };\n\
-    constexpr std::array<Field,9> fields{{\n    {998244353, fold_field<998244353,3>},\
-    \ {2013265921, fold_field<2013265921,31>},\n    {2113929217, fold_field<2113929217,5>},\
-    \ {1811939329, fold_field<1811939329,13>},\n    {1711276033, fold_field<1711276033,29>},\
-    \ {1224736769, fold_field<1224736769,3>},\n    {754974721, fold_field<754974721,11>},\
-    \ {469762049, fold_field<469762049,3>},\n    {167772161, fold_field<167772161,3>}\n\
-    }};\n\ninline U modpow(U x,U e,U p) {\n    U r = 1;\n    for (;e;e >>= 1) { if(e&1)\
-    \ r = r*x%p; x=x*x%p; }\n    return r;\n}\ninline void lift_crt(W& x,W range,U\
-    \ residue,U p,U inv) {\n    const U old = static_cast<U>(x % p);\n    const U\
-    \ digit = (residue + p - old) * inv % p;\n    if (W(digit) > (wmax - x) / range)\
-    \ throw std::logic_error(\"sparse convolution moment overflow\");\n    x += range*digit;\n\
-    }\n\ninline U maximum_folded(const std::vector<Term>& a, S m) {\n    std::vector<U>\
-    \ v(m);\n    U out = 0;\n    for (const auto x : a) {\n        U& y = v[x.exponent\
-    \ % m];\n        y += x.coefficient; out = std::max(out,y);\n    }\n    return\
-    \ out;\n}\nstruct Round { S occupied=0, added=0; bool limit=false; };\ninline\
-    \ Round fold_round(const std::vector<Term>& a, const std::vector<Term>& b, U sa,U\
-    \ sb,\n                        S m,S n,U high,U& rem,S limit,std::vector<Term>&\
+    #endif\n        auto& res = out[d];\n        res.resize(m);\n        for (S k\
+    \ = 0; k < m; ++k) {\n            res[k] = v[k];\n            if (m+k < 2*m-1)\
+    \ plus(res[k],v[m+k]);\n        }\n    }\n    for (const auto x : recovered) {\n\
+    \        const S h = x.exponent % m;\n        const U z = x.exponent % P, c =\
+    \ x.coefficient % P, q = c*z % P;\n        if (!second_only) { minus(out[0][h],c);\
+    \ minus(out[1][h],q); }\n        minus(out[2][h],q*z % P);\n    }\n    return\
+    \ out;\n}\n\nusing FoldRun = Moments(*)(const std::vector<Term>&, const std::vector<Term>&,\n\
+    \                            const std::vector<Term>&, S, S, bool, bool);\nstruct\
+    \ Field { U p; FoldRun run; };\nconstexpr std::array<Field,9> fields{{\n    {998244353,\
+    \ fold_field<998244353,3>}, {2013265921, fold_field<2013265921,31>},\n    {2113929217,\
+    \ fold_field<2113929217,5>}, {1811939329, fold_field<1811939329,13>},\n    {1711276033,\
+    \ fold_field<1711276033,29>}, {1224736769, fold_field<1224736769,3>},\n    {754974721,\
+    \ fold_field<754974721,11>}, {469762049, fold_field<469762049,3>},\n    {167772161,\
+    \ fold_field<167772161,3>}\n}};\n\ninline U modpow(U x,U e,U p) {\n    U r = 1;\n\
+    \    for (;e;e >>= 1) { if(e&1) r = r*x%p; x=x*x%p; }\n    return r;\n}\ninline\
+    \ void lift_crt(W& x,W range,U residue,U p,U inv) {\n    const U old = static_cast<U>(x\
+    \ % p);\n    const U digit = (residue + p - old) * inv % p;\n    if (W(digit)\
+    \ > (wmax - x) / range) throw std::logic_error(\"sparse convolution moment overflow\"\
+    );\n    x += range*digit;\n}\n\ninline U maximum_folded(const std::vector<Term>&\
+    \ a, S m) {\n    std::vector<U> v(m);\n    U out = 0;\n    for (const auto x :\
+    \ a) {\n        U& y = v[x.exponent % m];\n        y += x.coefficient; out = std::max(out,y);\n\
+    \    }\n    return out;\n}\nstruct Round { S occupied=0, added=0; bool limit=false;\
+    \ };\ninline Round fold_round(const std::vector<Term>& a, const std::vector<Term>&\
+    \ b, U sa,U sb,\n                        S m,S n,U high,U& rem,S limit,std::vector<Term>&\
     \ xs,bool square) {\n    const U qmax = high / m;\n    const U am=maximum_folded(a,m),\
     \ bm=square ? am : maximum_folded(b,m);\n    const U cap = static_cast<U>(std::min({W(rem),\
     \ W(am)*sb, W(bm)*sa}));\n    W qcap = W(cap)*qmax;\n    std::vector<W> mass(m),\
@@ -479,7 +530,7 @@ data:
   isVerificationFile: false
   path: benchmarks/sparse_nonnegative_convolution.cpp
   requiredBy: []
-  timestamp: '2026-12-23 00:49:44+09:00'
+  timestamp: '2026-12-23 01:00:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/sparse_nonnegative_convolution.cpp
