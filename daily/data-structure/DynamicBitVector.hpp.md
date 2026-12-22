@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_select.cpp
+    title: benchmarks/dynamic_wavelet_select.cpp
+  - icon: ':warning:'
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
   _extendedVerifiedWith: []
@@ -116,6 +119,7 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicBitVector.hpp
   requiredBy:
+  - benchmarks/dynamic_wavelet_select.cpp
   - tests/daily_version_bits_and_intervals.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

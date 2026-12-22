@@ -155,7 +155,28 @@ data:
     #if defined(__GNUC__) || defined(__clang__)\n        int i=bl?__builtin_ctzll(bl):FANOUT,j=br?__builtin_ctzll(br):FANOUT;\n\
     #else\n        int i=bl?pc((bl&-bl)-1):FANOUT,j=br?pc((br&-br)-1):FANOUT;\n#endif\n\
     \        return {std::min(i,a.count-1),std::min(j,a.count-1)};\n#else\n      \
-    \  return {locate(a,l),locate(a,r)};\n#endif\n    }\n    static void add_leaf_ones(Leaf&\
+    \  return {locate(a,l),locate(a,r)};\n#endif\n    }\n    template<bool One>\n\
+    \    static int select_count(int size,int ones) {\n        return One ? ones :\
+    \ size-ones;\n    }\n    static int trailing_one(u64 word) {\n        assert(word);\n\
+    #if defined(__GNUC__) || defined(__clang__)\n        return __builtin_ctzll(word);\n\
+    #else\n        return pc((word & (u64(0)-word))-1);\n#endif\n    }\n    static\
+    \ int select_word(u64 word,int k) {\n        // At least k+1 bits are set. Therefore\
+    \ k<64 and the selected mask is nonzero.\n#if defined(__BMI2__) && defined(__x86_64__)\
+    \ && !defined(EEZ_NO_SIMD)\n        return trailing_one(_pdep_u64(u64(1)<<k,word));\n\
+    #else\n        // Count each byte, then form bytewise inclusive prefix sums.\n\
+    \        u64 counts = word-((word>>1)&0x5555555555555555ull);\n        counts\
+    \ = (counts&0x3333333333333333ull)+((counts>>2)&0x3333333333333333ull);\n    \
+    \    counts = (counts+(counts>>4))&0x0f0f0f0f0f0f0f0full;\n        const u64 prefix\
+    \ = counts*0x0101010101010101ull;\n        const u64 target = u64(k+1)*0x0101010101010101ull;\n\
+    \        // 128+prefix-target stays in [64,192] per byte: no inter-byte borrow.\n\
+    \        const int shift = trailing_one(((prefix|0x8080808080808080ull)-target)&0x8080808080808080ull)&~7;\n\
+    \        k -= int(((prefix<<8)>>shift)&255);\n        word >>= shift;\n      \
+    \  while(k-- > 0)word &= word-1;\n        return shift+trailing_one(word);\n#endif\n\
+    \    }\n    template<bool One>\n    static int select_child(const Node& a,int\
+    \ k){\n        int l=0,r=a.count-1;\n        // Use only live counts: inactive\
+    \ one prefixes can be stale after an edit.\n        while(l<r){\n            const\
+    \ int m=l+(r-l)/2;\n            if(select_count<One>(a.sizes[m],a.ones[m])<=k)l=m+1;\n\
+    \            else r=m;\n        }\n        return l;\n    }\n    static void add_leaf_ones(Leaf&\
     \ a,int first,int delta){\n        int i=first;\n#if defined(__AVX2__) && !defined(EEZ_NO_SIMD)\
     \ && EEZ_BV_LEAF_SIMD\n        i=first&~15;\n        for(;i+16<=GROUPS;i+=16){\n\
     \            auto ix=_mm256_setr_epi16(i,i+1,i+2,i+3,i+4,i+5,i+6,i+7,i+8,i+9,i+10,i+11,i+12,i+13,i+14,i+15);\n\
@@ -193,14 +214,35 @@ data:
     \ }\n        }\n#endif\n        int first = leaf_rank_flat(a,l), last;\n     \
     \   if (l == r) last = first;\n        else if ((l >> 6) == ((r-1) >> 6)) last\
     \ = first+pc((a.words[l >> 6] >> (l & 63)) & mask(r-l));\n        else last =\
-    \ leaf_rank_flat(a,r);\n        return {first+dl,last+dr};\n    }\n    static\
-    \ std::pair<bool,int> leaf_access_rank(const Leaf& a,int k) {\n#if EEZ_BV_BUFFER\
-    \ > 0\n        auto q = leaf_pair(a,k,k+1); return {q.first != q.second,q.first};\n\
-    #else\n        return {leaf_access(a,k),leaf_rank_flat(a,k)};\n#endif\n    }\n\
-    #if EEZ_BV_BUFFER > 0\n    // Materialize the journal by copying unchanged bit\
-    \ ranges once, rather\n    // than shifting the whole leaf separately for every\
-    \ buffered operation.\n    static void flush_leaf(Leaf& a) {\n        if (!a.edit_count)\
-    \ return;\n        struct Run { int start, length; } runs[2*EEZ_BV_BUFFER+3];\n\
+    \ leaf_rank_flat(a,r);\n        return {first+dl,last+dr};\n    }\n    template<bool\
+    \ One>\n    static int leaf_select(const Leaf& a,int k) {\n#if EEZ_BV_BUFFER >\
+    \ 0\n        if(a.edit_count){\n            // Search logical ranks without materializing\
+    \ the edit journal.\n            int l=0,r=a.count-1;\n            while(l<r){\n\
+    \                const int m=l+(r-l)/2, end=m+1;\n                if(select_count<One>(end,leaf_rank(a,end))<=k)l=m+1;\n\
+    \                else r=m;\n            }\n            return l;\n        }\n\
+    #endif\n        const int words=(a.count+63)/64;\n        int l=0,r=(words-1)/GROUP;\n\
+    \        // A tested midpoint is never the final group, so its bits are all live.\n\
+    \        while(l<r){\n            const int m=l+(r-l)/2;\n            if(select_count<One>((m+1)*GROUP*64,a.ones[m])<=k)l=m+1;\n\
+    \            else r=m;\n        }\n        int j=l*GROUP;\n        if(l)k-=select_count<One>(j*64,a.ones[l-1]);\n\
+    \        const int end=std::min(words,j+GROUP);\n        for(;j<end;++j){\n  \
+    \          u64 word=One?a.words[j]:~a.words[j];\n            if(j+1==words&&(a.count&63))word&=mask(a.count&63);\n\
+    \            const int count=pc(word);\n            if(k<count)return j*64+select_word(word,k);\n\
+    \            k-=count;\n        }\n        assert(false); // The chosen group\
+    \ contains the requested occurrence.\n        return -1;\n    }\n    template<bool\
+    \ One>\n    int select_impl(int k) const {\n        const int count=select_count<One>(length,total_ones);\n\
+    \        if(k<0||k>=count)return -1;\n        if(count==length)return k;\n   \
+    \     int p=root,offset=0;\n        while(p>=0){\n            const auto& a=pool[p];\n\
+    \            const int i=select_child<One>(a,k);\n            if(i){\n       \
+    \         const int preceding=a.sizes[i-1];\n                offset+=preceding;k-=select_count<One>(preceding,a.ones[i-1]);\n\
+    \            }\n            p=a.child[i];prefetch(p);\n        }\n        const\
+    \ int local=leaf_select<One>(leaves[~p],k);\n        assert(local>=0);\n     \
+    \   return offset+local;\n    }\n    static std::pair<bool,int> leaf_access_rank(const\
+    \ Leaf& a,int k) {\n#if EEZ_BV_BUFFER > 0\n        auto q = leaf_pair(a,k,k+1);\
+    \ return {q.first != q.second,q.first};\n#else\n        return {leaf_access(a,k),leaf_rank_flat(a,k)};\n\
+    #endif\n    }\n#if EEZ_BV_BUFFER > 0\n    // Materialize the journal by copying\
+    \ unchanged bit ranges once, rather\n    // than shifting the whole leaf separately\
+    \ for every buffered operation.\n    static void flush_leaf(Leaf& a) {\n     \
+    \   if (!a.edit_count) return;\n        struct Run { int start, length; } runs[2*EEZ_BV_BUFFER+3];\n\
     \        int base_count = a.count;\n        for (int i = 0; i < a.edit_count;\
     \ ++i) { int op = (a.edits[i] >> 18) & 3; base_count += int(op == 1)-int(op ==\
     \ 0); }\n        int nr = 1; runs[0] = {0,base_count};\n        auto erase_at\
@@ -517,19 +559,22 @@ data:
     \            }\n            if (i) { l -= a.sizes[i-1]; r -= a.sizes[i-1]; base\
     \ += a.ones[i-1]; }\n            p = a.child[i]; prefetch(p);\n        }\n   \
     \     auto q = leaf_pair(leaves[~p],l,r); q.first += base; q.second += base; return\
-    \ q;\n    }\n    int count1(int l,int r) const { auto q = rank1_pair(l,r); return\
-    \ q.second-q.first; }\n    std::pair<bool,int> set_rank(int k,bool bit) {\n  \
-    \      assert(0 <= k && k < size());\n        if (!total_ones && !bit) return\
-    \ {false,0};\n        if (total_ones == length && bit) return {true,k};\n#if EEZ_BV_STATIC_INDEX\n\
-    \        if (read_index) { auto q = indexed_access_rank(k); if (q.first == bit)\
-    \ return q; read_index.reset(); }\n#endif\n        PathStep path[16]; int depth\
-    \ = 0, p = root, local = k, rank = 0;\n        while (p >= 0 && depth < 16) {\n\
-    \            const auto& a = pool[p]; int i = locate(a,local);\n            path[depth++]\
-    \ = {p,i};\n            if (i) { local -= a.sizes[i-1]; rank += a.ones[i-1]; }\n\
-    \            p = a.child[i]; prefetch(p);\n        }\n        std::pair<bool,int>\
-    \ result;\n        if (p >= 0) result = replace(root,k,bit);\n        else {\n\
-    \            result = replace(p,local,bit); result.second += rank;\n         \
-    \   if (result.first != bit) for (int d = depth-1; d >= 0; --d) adjust(pool[path[d].node],path[d].child,0,int(bit)-int(result.first));\n\
+    \ q;\n    }\n    // Original position of the zero-based kth occurrence, or -1\
+    \ if absent.\n    int select0(int k) const { return select_impl<false>(k); }\n\
+    \    int select1(int k) const { return select_impl<true>(k); }\n    int count1(int\
+    \ l,int r) const { auto q = rank1_pair(l,r); return q.second-q.first; }\n    std::pair<bool,int>\
+    \ set_rank(int k,bool bit) {\n        assert(0 <= k && k < size());\n        if\
+    \ (!total_ones && !bit) return {false,0};\n        if (total_ones == length &&\
+    \ bit) return {true,k};\n#if EEZ_BV_STATIC_INDEX\n        if (read_index) { auto\
+    \ q = indexed_access_rank(k); if (q.first == bit) return q; read_index.reset();\
+    \ }\n#endif\n        PathStep path[16]; int depth = 0, p = root, local = k, rank\
+    \ = 0;\n        while (p >= 0 && depth < 16) {\n            const auto& a = pool[p];\
+    \ int i = locate(a,local);\n            path[depth++] = {p,i};\n            if\
+    \ (i) { local -= a.sizes[i-1]; rank += a.ones[i-1]; }\n            p = a.child[i];\
+    \ prefetch(p);\n        }\n        std::pair<bool,int> result;\n        if (p\
+    \ >= 0) result = replace(root,k,bit);\n        else {\n            result = replace(p,local,bit);\
+    \ result.second += rank;\n            if (result.first != bit) for (int d = depth-1;\
+    \ d >= 0; --d) adjust(pool[path[d].node],path[d].child,0,int(bit)-int(result.first));\n\
     \        }\n        total_ones += int(bit)-int(result.first); return result;\n\
     \    }\n    bool set(int k,bool bit) { return set_rank(k,bit).first; }\n    struct\
     \ MoveRanks { bool previous; int old_rank, new_rank; };\n    // Equivalent to\
@@ -1062,16 +1107,41 @@ data:
     \            if(bit(v,level)){\n                l=mid[level]+ol;\n           \
     \     r=mid[level]+orr;\n            }else{\n                l-=ol;\n        \
     \        r-=orr;\n            }\n        }\n        return r-l;\n    }\n    int\
-    \ rank(T x,int r)const{return rank(x,0,r);}\n    int count(int l,int r,T x)const{return\
-    \ rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int l,int r,int k)const{\n\
-    \        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\n        if(quad_valid){auto\
-    \ q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n        u64 x=0;int original_k=k;\n\
-    \        for(int level=0;level<LOG && l<r;++level){\n            auto [ol,orr]=bv[level].rank1_pair(l,r);\n\
-    \            int zl=l-ol,zr=r-orr;\n            int z=zr-zl;\n\n            if(k<z){\n\
-    \                l=zl;\n                r=zr;\n            }else{\n          \
-    \      x|=u64(1)<<(LOG-1-level);\n                k-=z;\n                l=mid[level]+ol;\n\
-    \                r=mid[level]+orr;\n            }\n        }\n        return {T(x),original_k-k,r-l};\n\
-    \    }\n    T kth_smallest(int l,int r,int k)const{return kth_smallest_with_count(l,r,k).value;}\n\
+    \ rank(T x,int r)const{return rank(x,0,r);}\n\n    // Original position of the\
+    \ zero-based kth occurrence of x in [l,r), or -1.\n    int range_select(int l,int\
+    \ r,T x,int k)const{\n        range_check(l,r);\n        if(k<0||k>=r-l||!valid_value(x))return\
+    \ -1;\n        if(r-l==1)return access(l)==x?l:-1;\n        // A prepared quad\
+    \ index makes prefix ranks cheaper than reversing\n        // many separate binary-tree\
+    \ paths. Do not build a second index.\n        if(quad_valid){\n            if(r-l<=16){\n\
+    \                if(r-l>4&&quad->equal(x,l,r)<=k)return -1;\n                for(int\
+    \ p=l;p<r;++p)if(quad->access(p)==x&&k--==0)return p;\n                return\
+    \ -1;\n            }\n            const int right=quad->equal(x,0,r);\n      \
+    \      if(right<=k)return -1;\n            const int left=l?quad->equal(x,0,l):0,\
+    \ count=right-left;\n            if(k>=count)return -1;\n            if(count==r-l)return\
+    \ l+k;\n            const int goal=left+k;\n            for(--r;l<r;){\n     \
+    \           const int m=l+(r-l)/2;\n                if(quad->equal(x,0,m+1)>goal)r=m;else\
+    \ l=m+1;\n            }\n            return l;\n        }\n        const u64 v=as_u64(x);\n\
+    \        int level=0;\n        for(;level<LOG&&r-l>1;++level){\n            const\
+    \ auto [a,b]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){l=mid[level]+a;r=mid[level]+b;}\n\
+    \            else{l-=a;r-=b;}\n            if(k>=r-l)return -1;\n        }\n \
+    \       // A singleton needs only a suffix equality check; undoing its\n     \
+    \   // remaining partitions would take us back to this same position.\n      \
+    \  if(level<LOG){\n            int p=l;\n            for(int j=level;j<LOG;++j){\n\
+    \                const auto [b,o]=bv[j].access_rank(p);\n                if(b!=bit(v,j))return\
+    \ -1;\n                p=b?mid[j]+o:p-o;\n            }\n        }\n        //\
+    \ Stable digit partitions preserve occurrence order within the value.\n      \
+    \  int p=l+k;\n        while(level-->0)\n            p=bit(v,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
+    \        return p;\n    }\n    int select(T x,int k)const{return range_select(0,n,x,k);}\n\
+    \    int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
+    \ l,int r,int k)const{\n        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\
+    \n        if(quad_valid){auto q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n\
+    \        u64 x=0;int original_k=k;\n        for(int level=0;level<LOG && l<r;++level){\n\
+    \            auto [ol,orr]=bv[level].rank1_pair(l,r);\n            int zl=l-ol,zr=r-orr;\n\
+    \            int z=zr-zl;\n\n            if(k<z){\n                l=zl;\n   \
+    \             r=zr;\n            }else{\n                x|=u64(1)<<(LOG-1-level);\n\
+    \                k-=z;\n                l=mid[level]+ol;\n                r=mid[level]+orr;\n\
+    \            }\n        }\n        return {T(x),original_k-k,r-l};\n    }\n  \
+    \  T kth_smallest(int l,int r,int k)const{return kth_smallest_with_count(l,r,k).value;}\n\
     \    T kth_largest(int l,int r,int k)const{\n        range_check(l,r);\n     \
     \   assert(0<=k&&k<r-l);\n        return kth_smallest(l,r,r-l-1-k);\n    }\n\n\
     \    int range_freq(int l,int r,T upper)const{\n        range_check(l,r);\n  \
@@ -1325,7 +1395,7 @@ data:
   isVerificationFile: false
   path: benchmarks/dynamic_wavelet_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-22 20:25:05+09:00'
+  timestamp: '2026-12-22 21:09:21+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/dynamic_wavelet_matrix.cpp
