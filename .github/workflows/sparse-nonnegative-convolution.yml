@@ -16,6 +16,7 @@ on:
       - 'tests/sparse_nonnegative_dense_outliers.cpp'
       - 'tests/sparse_nonnegative_residue_ladders.cpp'
       - 'tests/sparse_nonnegative_factored_origins.cpp'
+      - 'tests/sparse_nonnegative_portable_fold.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -41,6 +42,7 @@ on:
       - 'tests/sparse_nonnegative_dense_outliers.cpp'
       - 'tests/sparse_nonnegative_residue_ladders.cpp'
       - 'tests/sparse_nonnegative_factored_origins.cpp'
+      - 'tests/sparse_nonnegative_portable_fold.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -89,6 +91,8 @@ jobs:
           /tmp/sparse-nonnegative-residue_ladders-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-test
           /tmp/sparse-nonnegative-factored-origins-test
+          "$CXX" -std=c++20 -O2 -mno-avx2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_portable_fold.cpp -o /tmp/sparse-nonnegative-portable-fold
+          /tmp/sparse-nonnegative-portable-fold
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then

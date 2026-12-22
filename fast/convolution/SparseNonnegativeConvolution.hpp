@@ -1018,6 +1018,136 @@ inline S prime_bucket(S len, U& seed) {
 }
 
 
+#if !defined(__AVX2__)
+// Initially only input buckets can be nonzero. In a forward DIF stage, the
+// active eight-lane groups are closed under toggling the partner bit. Record
+// just the active butterfly anchors for a short sparse prefix; the lists are
+// independent of moments, field, and any modular cancellations.
+struct FoldSparseStages {
+    std::array<std::vector<F>,8> anchors;
+    S count=0;
+};
+inline FoldSparseStages fold_sparse_stages(const std::vector<F>& ids,S n) {
+    FoldSparseStages plan;
+    if(n<32768||ids.empty()||ids.size()>n/32)return plan;
+    std::vector<F> active;
+    active.reserve(ids.size());
+    for(F h:ids)active.push_back(h&~F(7));
+    std::sort(active.begin(),active.end());
+    active.erase(std::unique(active.begin(),active.end()),active.end());
+    S used=0;
+    for(S k=n/2;k>=8 && plan.count<plan.anchors.size();k/=2){
+        if(active.size()>n/32||active.size()>n/8-used)break;
+        auto& out=plan.anchors[plan.count];
+        out.reserve(active.size());
+        std::vector<F> next;
+        next.reserve(2*active.size());
+        for(S l=0;l<active.size();){
+            const F block=active[l]&~F(2*k-1),mid=block+static_cast<F>(k);
+            S c=l;
+            while(c<active.size()&&active[c]<mid)++c;
+            S r=c;
+            while(r<active.size()&&active[r]<block+2*k)++r;
+            const S before=out.size();
+            for(S i=l,j=c;i<c||j<r;){
+                const F x=i<c?active[i]:std::numeric_limits<F>::max();
+                const F y=j<r?active[j]-static_cast<F>(k):std::numeric_limits<F>::max();
+                const F v=std::min(x,y);
+                out.push_back(v);
+                i+=x==v;j+=y==v;
+            }
+            for(S i=before;i<out.size();++i)next.push_back(out[i]);
+            for(S i=before;i<out.size();++i)next.push_back(out[i]+static_cast<F>(k));
+            l=r;
+        }
+        used+=out.size();
+        ++plan.count;
+        active.swap(next);
+    }
+    return plan;
+}
+
+// The upper quotient underestimates floor(x*w/P) by at most one.
+// Since P<2^31, the nonnegative difference fits in the low 32 bits.
+inline F fold_scalar_mul_const(F x,F w,F q,F p) {
+    const F div=static_cast<F>(U(x)*q>>32);
+    const F r=static_cast<F>(U(x)*w-U(div)*p);
+    return r>=p?r-p:r;
+}
+template<U P>
+struct FoldScalar {
+    static_assert(P<(U(1)<<31));
+    static F quote(F w){return static_cast<F>((U(w)<<32)/P);}
+    static F mul_const(F x,F w,F q){return fold_scalar_mul_const(x,w,q,P);}
+};
+
+#if defined(__GNUC__) || defined(__clang__)
+[[gnu::noinline]]
+#endif
+inline void fold_scalar_forward_kernel(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq,
+                                       const FoldSparseStages& sparse,F p) {
+    S k=a.size()/2;
+    const auto butterfly=[&](S i,S j){
+        const F x=a[i],y=a[i+k],sum=x+y,diff=x>=y?x-y:static_cast<F>(x+p-y);
+        a[i]=static_cast<F>(sum>=p?sum-p:sum);
+        a[i+k]=j?fold_scalar_mul_const(diff,tw[k+j],tq[k+j],p):diff;
+    };
+    for(S d=0;d<sparse.count;++d,k/=2)for(S i:sparse.anchors[d]){
+        const S j=i&(k-1);
+        for(S lane=0;lane<8;++lane)butterfly(i+lane,j+lane);
+    }
+    for(;k;k/=2)for(S i=0;i<a.size();i+=2*k) {
+        butterfly(i,0);
+        for(S j=1;j<k;++j)butterfly(i+j,j);
+    }
+}
+
+template<U P>
+void fold_scalar_forward(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq,
+                         const FoldSparseStages& sparse) {
+    fold_scalar_forward_kernel(a,tw,tq,sparse,P);
+}
+
+#if defined(__GNUC__) || defined(__clang__)
+[[gnu::noinline]]
+#endif
+inline void fold_scalar_inverse_kernel(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq,
+                                       F p,F inv,F q) {
+    for(S k=1;k<a.size();k*=2)for(S i=0;i<a.size();i+=2*k) {
+        const auto butterfly=[&](S j,F y){
+            const F x=a[i+j],sum=x+y;
+            a[i+j]=static_cast<F>(sum>=p?sum-p:sum);
+            a[i+j+k]=x>=y?x-y:static_cast<F>(x+p-y);
+        };
+        butterfly(0,a[i+k]);
+        for(S j=1;j<k;++j)butterfly(j,fold_scalar_mul_const(a[i+k+j],tw[k+j],tq[k+j],p));
+    }
+    for(auto& x:a)x=fold_scalar_mul_const(x,inv,q,p);
+}
+
+template<U P>
+void fold_scalar_inverse(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq) {
+    const F inv=convolution64_detail::power<P>(a.size(),P-2);
+    fold_scalar_inverse_kernel(a,tw,tq,P,inv,FoldScalar<P>::quote(inv));
+}
+
+
+template<U P>
+void fold_scalar_inverse_roots(std::vector<F>& r,std::vector<F>& rq) {
+    // Each odd-prime root w is nonzero, so q(P-w) = 2^32-1-q(w).
+    for(S k=2;k<r.size();k*=2){
+        for(S j=1;j<k/2;++j){
+            const F x=r[k+j],y=r[2*k-j],qx=rq[k+j],qy=rq[2*k-j];
+            r[k+j]=static_cast<F>(P-y);r[2*k-j]=static_cast<F>(P-x);
+            rq[k+j]=~qy;rq[2*k-j]=~qx;
+        }
+        r[k+k/2]=static_cast<F>(P-r[k+k/2]);
+        rq[k+k/2]=~rq[k+k/2];
+    }
+}
+
+#endif
+
 #if defined(__AVX2__)
 // Twiddles use Shoup's fixed-multiplier reduction with ordinary residues.
 // Only the arbitrary spectral products use Montgomery multiplication. Inverse
@@ -1131,6 +1261,9 @@ struct FoldBuckets {
 struct FoldLayout {
     std::vector<F> a,b,old;
     S m,n;
+#if !defined(__AVX2__)
+    FoldSparseStages sa=fold_sparse_stages(a,n),sb=fold_sparse_stages(b,n);
+#endif
 };
 inline std::vector<F> bucket_ids(const std::vector<Term>& a,const FoldBuckets& h) {
     std::vector<F> r;
@@ -1149,6 +1282,13 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
     using Vec=FoldAvx2<P>;
     std::vector<F> rq(n);
     for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);
+#else
+    const bool portable_sparse=layout.sa.count||layout.sb.count;
+    std::vector<F> rq;
+    if(portable_sparse){
+        rq.resize(n);
+        for(S i=0;i<n;++i)rq[i]=FoldScalar<P>::quote(r[i]);
+    }
 #endif
     Moments out;
     std::array<std::vector<F>,6> w;
@@ -1166,7 +1306,8 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
 #if defined(__AVX2__)
             Vec::forward(w[i+d],r,rq);
 #else
-            convolution64_detail::forward<P>(w[i+d],r);
+            if(portable_sparse)fold_scalar_forward<P>(w[i+d],r,rq,i==0?layout.sa:layout.sb);
+            else convolution64_detail::forward<P>(w[i+d],r);
 #endif
         }
     };
@@ -1184,6 +1325,8 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
         r[k+k/2]=static_cast<F>(P-r[k+k/2]);
     }
     for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);
+#else
+    if(portable_sparse)fold_scalar_inverse_roots<P>(r,rq);
 #endif
     const S j=square ? 0 : 3;
     std::vector<F> v(n);
@@ -1209,7 +1352,8 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
         if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i] + U(w[1][i])*w[j][i]) % P);
         if (d == 2) for (S i = 0; i < n; ++i)
             v[i] = static_cast<F>((U(w[0][i])*w[j+2][i] + 2*U(w[1][i])*w[j+1][i] + U(w[2][i])*w[j][i]) % P);
-        convolution64_detail::inverse<P>(v,r);
+        if(portable_sparse)fold_scalar_inverse<P>(v,r,rq);
+        else convolution64_detail::inverse<P>(v,r);
 #endif
         auto& res = out[d];
         res.resize(m);
@@ -1230,6 +1374,7 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
 
 using FoldRun = Moments(*)(const std::vector<Term>&, const std::vector<Term>&,
                             const std::vector<Term>&, const FoldLayout&, bool, bool);
+
 struct Field {
     U p;
     FoldRun run;
