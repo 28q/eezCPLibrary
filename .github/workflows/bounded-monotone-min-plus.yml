@@ -1,0 +1,35 @@
+name: Bounded Monotone Min Plus
+on:
+  pull_request:
+    paths:
+      - "fast/convolution/BoundedMonotoneMinPlus.hpp"
+      - "daily/convolution/ConvexKernelMin.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "daily/algorithm/Smawk.hpp"
+      - "docs/convolution/BoundedMonotoneMinPlus.md"
+      - "tests/bounded_monotone_min_plus.cpp"
+      - "benchmarks/bounded_monotone_min_plus.cpp"
+      - ".github/workflows/bounded-monotone-min-plus.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  exact-convolution:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Differential tests and example
+        run: |
+          CXX="${{ matrix.cxx }}"
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -D_GLIBCXX_ASSERTIONS -I."
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_min_plus.cpp -o /tmp/check
+          /tmp/check
+          sed -n '/^\x60\x60\x60cpp$/,/^\x60\x60\x60$/p' docs/convolution/BoundedMonotoneMinPlus.md | sed '1d;$d' > /tmp/example.cpp
+          "$CXX" $flags /tmp/example.cpp -o /tmp/example
+          /tmp/example
+          "$CXX" $flags benchmarks/bounded_monotone_min_plus.cpp -o /tmp/bench
+          /tmp/bench 4096 12 249393
