@@ -1,0 +1,31 @@
+name: Alignment Hamming profile
+on:
+  pull_request:
+    paths:
+      - "fast/string/AlignmentHammingProfile.hpp"
+      - "fast/convolution/ntt998.hpp"
+      - "daily/convolution/ntt998.hpp"
+      - "tests/alignment_hamming_profile.cpp"
+      - "docs/string/AlignmentHammingProfile.md"
+      - ".github/workflows/alignment-hamming-profile.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exact profiles and compile usage
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" -mno-avx -mno-avx2 tests/alignment_hamming_profile.cpp -o /tmp/hamming-profile && /tmp/hamming-profile
+          if [[ "$CXX" = g++ ]] && grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw abm /proc/cpuinfo && grep -qw bmi1 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then
+            "$CXX" "${flags[@]}" -mavx2 -mbmi -mbmi2 -mlzcnt -mpopcnt tests/alignment_hamming_profile.cpp -o /tmp/hamming-avx && /tmp/hamming-avx
+          fi
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/AlignmentHammingProfile.md | sed '1d;$d' > /tmp/hamming-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/hamming-example.cpp -o /tmp/hamming-example && /tmp/hamming-example

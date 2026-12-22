@@ -1,0 +1,30 @@
+name: Edge trussness
+on:
+  pull_request:
+    paths:
+      - "daily/graph/KCoreDecomposition.hpp"
+      - "fast/graph/EdgeTrussness.hpp"
+      - "docs/graph/EdgeTrussness.md"
+      - "tests/edge_trussness.cpp"
+      - "benchmarks/edge_trussness.cpp"
+      - ".github/workflows/edge-trussness.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent support peeling, cascades, and guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/edge_trussness.cpp -o /tmp/truss-test
+          /tmp/truss-test
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/EdgeTrussness.md | sed '1d;$d' > /tmp/truss-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/truss-example.cpp -o /tmp/truss-example
+          /tmp/truss-example
