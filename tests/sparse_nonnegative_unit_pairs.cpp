@@ -27,20 +27,28 @@ static void check(const V& a,const V& b,U m){
     auto want=brute(a,b);
     std::vector<V> bucket(m);
     for(auto t:want)bucket[t.exponent%m].push_back(t);
-    auto f=d::build_retained_fold(a,b,a.size(),b.size(),m,512,a.back().exponent+b.back().exponent,
-                                  a.size()*b.size(),{},a==b,nullptr,true);
+    const bool square=a==b;
+    std::vector<bool> diagonal(m);
+    if(square)for(const auto t:a)diagonal[(2*t.exponent)%m]=true;
+    const auto f=square?d::build_retained_fold<true>(a,b,a.size(),b.size(),m,512,
+                                      a.back().exponent+b.back().exponent,a.size()*b.size(),{},true,nullptr,true)
+                       :d::build_retained_fold(a,b,a.size(),b.size(),m,512,
+                                      a.back().exponent+b.back().exponent,a.size()*b.size(),{},false,nullptr,true);
     for(U h=0;h<m;++h){
-        const auto x=f.guess_unit(h,f.row(h));
+        const auto x=square?f.guess_unit<true>(h,f.row(h)):f.guess_unit(h,f.row(h));
         V got;
         if(x.term.coefficient)got.push_back(x.term);
         if(x.other.coefficient)got.push_back(x.other);
         const auto& ref=bucket[h];
         if(!got.empty())assert(got==ref);
         U wt=0;
-        for(auto t:ref)wt+=t.coefficient;
-        if(wt&&wt<=2)assert(got==ref);
+        const U atom=square&&!diagonal[h]?2:1;
+        assert(f.atom_step(h)==atom);
+        for(auto t:ref){assert(t.coefficient%atom==0);wt+=t.coefficient;}
+        if(wt&&wt<=2*atom)assert(got==ref);
         if(got.size()==2){
-            assert(!f.guess(h).term.coefficient); // never count a pair in the legacy schedule
+            const auto legacy=square?f.guess<true>(h):f.guess(h);
+            assert(!legacy.term.coefficient); // never count a pair in the legacy schedule
             ++splits;
             halves+=((got[0].exponent/m+got[1].exponent/m)&1)!=0;
         }
@@ -76,6 +84,9 @@ int main(){
         check({{0,1}},{{max%m+1,1},{e-m+max%m+1,1}},m);
         check({{0,1},{1,1}},{{0,1},{1,1}},m);
         check({{0,1},{m,1}},{{0,1},{m,1}},m);
+        const U right=max/2;
+        const V wide_square{{0,1},{3,1},{right-m,1},{right,1}};
+        check(wide_square,wide_square,m);
         check({{0,1},{1,1}},{{0,1},{m+1,1},{m*2+2,1}},m);
     }
     std::mt19937_64 rng(202612239911);
@@ -91,6 +102,13 @@ int main(){
         std::sort(b.begin(),b.end(),d::by_exponent);
         b.erase(std::unique(b.begin(),b.end()),b.end());
         check(a,b,m);
+    }
+    for(int t=0;t<200;++t){
+        V a;
+        for(std::size_t i=0,n=20+rng()%40;i<n;++i)a.push_back({rng()%((U(1)<<62)-1),1});
+        std::sort(a.begin(),a.end(),d::by_exponent);
+        a.erase(std::unique(a.begin(),a.end()),a.end());
+        check(a,a,179+t%2*14);
     }
     SparseNonnegativeOptions o;
     o.method=SparseNonnegativeMethod::folded;o.max_pair_products=0;o.max_transform=1u<<15;o.max_folds=20;
