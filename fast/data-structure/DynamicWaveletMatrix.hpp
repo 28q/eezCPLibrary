@@ -100,10 +100,14 @@ public:
 };
 }
 
+template<class T,int LOG> class QuadIndex;
+template<class T,int LOG> class DynamicWaveletMatrix;
+
 // B+ tree with independently tuned leaf blocks and SIMD-searchable inner nodes.
 // A negative handle encodes a leaf index (~index); other handles are inner nodes.
 class DynamicBitVector {
     template<class,int> friend class DynamicWaveletMatrix;
+    template<class,int> friend class QuadIndex;
     using u64 = std::uint64_t;
     static constexpr int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;
     static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;
@@ -1247,6 +1251,7 @@ public:
 } // namespace detail
 
 template<class T,int LOG> class QuadIndex {
+    template<class,int> friend class DynamicWaveletMatrix;
     using U=std::uint64_t;
     static constexpr int LEVELS=(LOG+1)/2;
     struct Block { U low,high; int prefix[4]; };
@@ -1289,6 +1294,71 @@ template<class T,int LOG> class QuadIndex {
             int c=single?j:((j&1)<<1)|(j>>1);
             start[level][c]=sum;sum+=count[c];
         }
+    }
+    // Only the original prepared partition order may be used for inverse
+    // selection. Each nonuniform step either shifts an entire slice or
+    // searches the digit's prefix counts within that slice's source blocks.
+    // Keep the tracing buffer and its register pressure off other paths.
+#if defined(__GNUC__) || defined(__clang__)
+    __attribute__((noinline))
+#elif defined(_MSC_VER)
+    __declspec(noinline)
+#endif
+    int select_value(T value,int l,int r,int k)const{
+        struct Step {int level,lo,hi;};
+        std::array<Step,LEVELS> path;
+        const int original=l, initial=r-l;
+        int depth=0,level=0;
+        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};
+        for(;level<LEVELS&&r-l>1;++level){
+            const int c=digit(level),fixed=uniform[level];
+            if(fixed>=0){if(fixed!=c)return -1;continue;}
+            const int start_c=start[level][c],block=l>>6;
+            int a,b;
+            if(r<n&&block==(r>>6)){
+                const auto& w=data[level][block];
+                const U bits=matches(w,c);
+                const int base=start_c+w.prefix[c];
+                a=base+pc(bits&mask(l&63)); b=base+pc(bits&mask(r&63));
+            }else{
+                a=start_c+rank(level,c,l); b=start_c+rank(level,c,r);
+            }
+            if(k>=b-a)return -1;
+            if(b-a==r-l)path[depth++]={level,l-a,-1};
+            else path[depth++]={level,block,(r-1)>>6};
+            l=a;r=b;
+        }
+        if(level<LEVELS){
+            // When one candidate remains, confirm its suffix without then
+            // unwinding any of the partitions visited for that check.
+            int p=l;
+            for(int j=level;j<LEVELS;++j){
+                const int c=digit(j),fixed=uniform[j];
+                if(fixed>=0){if(fixed!=c)return -1;continue;}
+                const auto& w=data[j][p>>6];const int shift=p&63;
+                const U bits=matches(w,c);
+                if(((bits>>shift)&1)==0)return -1;
+                if(j+1<LEVELS)p=start[j][c]+w.prefix[c]+pc(bits&mask(shift));
+            }
+        }
+        if(r-l==initial)return original+k;
+        int p=l+k;
+        while(depth){
+            const auto t=path[--depth];
+            if(t.hi<0){p+=t.lo;continue;}
+            const int c=digit(t.level), z=p-start[t.level][c];
+            const auto& blocks=data[t.level];
+            int lo=t.lo,hi=t.hi;
+            while(lo<hi){
+                const int mid=lo+(hi-lo+1)/2;
+                if(blocks[mid].prefix[c]<=z)lo=mid;else hi=mid-1;
+            }
+            const auto& w=blocks[lo];
+            U bits=matches(w,c);
+            if(std::size_t(lo)+1==blocks.size()&&(n&63))bits&=mask(n&63);
+            p=(lo<<6)+DynamicBitVector::select_word(bits,z-w.prefix[c]);
+        }
+        return p;
     }
 public:
     QuadIndex(){uniform.fill(-1);}
@@ -2141,14 +2211,15 @@ public:
         range_check(l,r);
         if(k<0||k>=r-l||!valid_value(x))return -1;
         if(r-l==1)return access(l)==x?l:-1;
-        // A prepared quad index makes prefix ranks cheaper than reversing
-        // many separate binary-tree paths. Do not build a second index.
+        // The prepared digit layout differs from two binary levels;
+        // invert within that same prepared layout without a second index.
         if(quad_valid){
             if(r-l<=16){
                 if(r-l>4&&quad->equal(x,l,r)<=k)return -1;
                 for(int p=l;p<r;++p)if(quad->access(p)==x&&k--==0)return p;
                 return -1;
             }
+            if(n>=1024)return quad->select_value(x,l,r,k);
             const int right=quad->equal(x,0,r);
             if(right<=k)return -1;
             const int left=l?quad->equal(x,0,l):0, count=right-left;
