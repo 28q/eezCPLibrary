@@ -254,10 +254,10 @@ data:
   isVerificationFile: false
   path: daily/math/FiniteExtensionTransforms.hpp
   requiredBy:
-  - tests/field_extensions_interop.cpp
-  - tests/finite_extension_transforms.cpp
-  - tests/unified_field_extension.cpp
   - daily/math/FieldExtension.hpp
+  - tests/field_extensions_interop.cpp
+  - tests/unified_field_extension.cpp
+  - tests/finite_extension_transforms.cpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

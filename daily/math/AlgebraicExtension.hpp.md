@@ -407,9 +407,9 @@ data:
   isVerificationFile: false
   path: daily/math/AlgebraicExtension.hpp
   requiredBy:
-  - tests/unified_field_extension.cpp
-  - daily/math/FiniteExtensionField.hpp
   - daily/math/FieldExtension.hpp
+  - daily/math/FiniteExtensionField.hpp
+  - tests/unified_field_extension.cpp
   timestamp: '2026-12-22 11:10:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

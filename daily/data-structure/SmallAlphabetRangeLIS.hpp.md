@@ -195,8 +195,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SmallAlphabetRangeLIS.hpp
   requiredBy:
-  - tests/daily_small_alphabet_range_lis.cpp
   - benchmarks/small_alphabet_range_lis.cpp
+  - tests/daily_small_alphabet_range_lis.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -444,8 +444,8 @@ data:
   isVerificationFile: false
   path: fast/graph/EdgeRangeConnectivity.hpp
   requiredBy:
-  - tests/fast_edge_range_connectivity.cpp
   - benchmarks/edge_range_connectivity.cpp
+  - tests/fast_edge_range_connectivity.cpp
   timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

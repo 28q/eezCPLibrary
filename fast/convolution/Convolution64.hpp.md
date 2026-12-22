@@ -6,6 +6,9 @@ data:
     path: benchmarks/sparse_nonnegative_convolution.cpp
     title: benchmarks/sparse_nonnegative_convolution.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_fold_retention.cpp
+    title: benchmarks/sparse_nonnegative_fold_retention.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_local_tiles.cpp
     title: benchmarks/sparse_nonnegative_local_tiles.cpp
   - icon: ':warning:'
@@ -30,6 +33,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_mixed_radix.cpp
     title: tests/sparse_nonnegative_mixed_radix.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_retained_folds.cpp
+    title: tests/sparse_nonnegative_retained_folds.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_strided_tiles.cpp
     title: tests/sparse_nonnegative_strided_tiles.cpp
@@ -178,16 +184,18 @@ data:
   isVerificationFile: false
   path: fast/convolution/Convolution64.hpp
   requiredBy:
-  - tests/sparse_nonnegative_fold_kernel.cpp
-  - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_mixed_radix.cpp
-  - tests/sparse_nonnegative_strided_tiles.cpp
-  - tests/sparse_nonnegative_local_tiles.cpp
-  - tests/convolution64.cpp
   - fast/convolution/SparseNonnegativeConvolution.hpp
   - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
+  - benchmarks/sparse_nonnegative_fold_retention.cpp
+  - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_local_tiles.cpp
+  - tests/convolution64.cpp
+  - tests/sparse_nonnegative_retained_folds.cpp
+  - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

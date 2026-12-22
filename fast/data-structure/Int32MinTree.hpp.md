@@ -138,8 +138,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/Int32MinTree.hpp
   requiredBy:
-  - tests/int32_min_tree.cpp
   - benchmarks/point_segment_trees.cpp
+  - tests/int32_min_tree.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
