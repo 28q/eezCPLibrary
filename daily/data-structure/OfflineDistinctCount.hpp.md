@@ -7,8 +7,18 @@ data:
       \u9593\u548C\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/offline_distinct_substring_ranges.cpp
+    title: benchmarks/offline_distinct_substring_ranges.cpp
+  - icon: ':warning:'
+    path: fast/string/OfflineDistinctSubstringRanges.hpp
+    title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\
+      \u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u3068\u9577\u3055\u306E\u548C"
+  - icon: ':warning:'
     path: tests/daily_range_queries_and_sets.cpp
     title: tests/daily_range_queries_and_sets.cpp
+  - icon: ':warning:'
+    path: tests/offline_distinct_substring_ranges.cpp
+    title: tests/offline_distinct_substring_ranges.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
@@ -111,7 +121,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/OfflineDistinctCount.hpp
   requiredBy:
+  - tests/offline_distinct_substring_ranges.cpp
   - tests/daily_range_queries_and_sets.cpp
+  - fast/string/OfflineDistinctSubstringRanges.hpp
+  - benchmarks/offline_distinct_substring_ranges.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

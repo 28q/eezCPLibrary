@@ -1309,15 +1309,15 @@ data:
   isVerificationFile: false
   path: fast/fps/Analytic998.hpp
   requiredBy:
-  - benchmarks/fps_analytic998.cpp
   - tests/fast_analytic998.cpp
+  - benchmarks/fps_analytic998.cpp
   timestamp: '2026-12-21 21:15:33+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-log.test.cpp
   - verify/verify-yosupo-fps/yosupo-fast-analytic-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-fast-analytic-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-fast-analytic-sqrt.test.cpp
 documentation_of: fast/fps/Analytic998.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u6307\u6570\u30FB\u5BFE\u6570\u30FB\

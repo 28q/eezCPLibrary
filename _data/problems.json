@@ -27059,5 +27059,17 @@
     "how": "CactusDistanceExtrema で森を前処理し solve(prizes,objective,exclude_self) で集計する。行き先の除外と符号付き費用に対応し、同点なら小さい頂点番号。",
     "cost": "頂点数 N、辺数 M として前処理・1回の集計はそれぞれ O(N+M) 時間、O(N+M) 領域。",
     "tags": "カクタス 森 最短距離 最近点 最遠点 頂点重み 離心率 全方位 木DP cactus nearest farthest signed prize distance extrema"
+  },
+  "fast/geometry/OrthogonalSegmentMatching.hpp": {
+    "problem": "水平線分と垂直線分を、端点も含め交わるもの同士で組にする。各線分を高々1回使う最大の組数と、すべての交差を覆う最小頂点被覆を求める。",
+    "how": "OrthogonalSegmentMatching::solve(h,v) に閉線分を渡す。最大マッチングの相手番号と最小頂点被覆を返す。点に退化した線分や重複も扱う。",
+    "cost": "線分数 N、交差数 X。疎な場合は O(N log(N+1)+(N+X)√N) 時間。列挙上限を超えると O(N^(3/2) log²(N+1)) 時間・O(N log(N+1)) 領域の交差探索へ切り替える（列挙試行は別途）。",
+    "tags": "水平線分 垂直線分 交差 二部マッチング 最小頂点被覆 直交 orthogonal segment intersection matching minimum vertex cover"
+  },
+  "fast/string/OfflineDistinctSubstringRanges.hpp": {
+    "problem": "文字列または整数列に対し、各半開位置区間に現れる異なる空でない連続部分列の個数と、その長さの総和を求める。",
+    "how": "OfflineDistinctSubstringRanges::solve(a,queries) に列と区間をまとめて渡す。長さの範囲を指定でき、個数だけにも切り替えられる。",
+    "cost": "広い区間が多数なら O((N log(N+1)+Q) log(N+1)) 時間、O(N+Q) 領域。共通端点・固定長には別経路。",
+    "tags": "位置区間 異なる部分文字列 種類数 長さの和 接尾辞オートマトン SAM 重軽分解 distinct substring ranges count length sum"
   }
 }

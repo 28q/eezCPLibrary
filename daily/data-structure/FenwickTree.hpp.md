@@ -2,6 +2,9 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: benchmarks/offline_distinct_substring_ranges.cpp
+    title: benchmarks/offline_distinct_substring_ranges.cpp
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
@@ -77,6 +80,10 @@ data:
     title: "\u9802\u70B9\u5024\u306E\u66F4\u65B0\u3092\u542B\u3080\u6728\u30D1\u30B9\
       \u306E\u7B2C K \u8981\u7D20 (OfflineDynamicTreePathKth)"
   - icon: ':warning:'
+    path: fast/string/OfflineDistinctSubstringRanges.hpp
+    title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\
+      \u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u3068\u9577\u3055\u306E\u548C"
+  - icon: ':warning:'
     path: tests/daily_all_root_tree_inversions.cpp
     title: tests/daily_all_root_tree_inversions.cpp
   - icon: ':warning:'
@@ -133,6 +140,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_temporal_rank_ranges.cpp
     title: tests/daily_temporal_rank_ranges.cpp
+  - icon: ':warning:'
+    path: tests/offline_distinct_substring_ranges.cpp
+    title: tests/offline_distinct_substring_ranges.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
@@ -256,51 +266,54 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
+  - tests/daily_interval_majority_mo.cpp
+  - tests/daily_dynamic_tree_median.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_manhattan_distance_pairs.cpp
+  - tests/daily_offline_dynamic_tree_path_kth.cpp
+  - tests/offline_distinct_substring_ranges.cpp
+  - tests/daily_offline_subarray_aggregate_bands.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_all_root_tree_inversions.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - fast/string/OfflineDistinctSubstringRanges.hpp
+  - benchmarks/offline_distinct_substring_ranges.cpp
+  - daily/geometry/RectangleOverlapCount.hpp
+  - daily/geometry/OrthogonalCrossings.hpp
+  - daily/geometry/ManhattanDistancePairs.hpp
+  - daily/data-structure/RankedMultiset.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - daily/data-structure/OfflinePointRectangleSum.hpp
+  - daily/data-structure/OfflineDynamicRangeKth.hpp
+  - daily/data-structure/ProgressionFenwick.hpp
+  - daily/optimization/IntervalPointQuotaCover.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/tree/AllRootTreeInversions.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
+  - daily/tree/DynamicTreeMedian.hpp
+  - daily/tree/OfflineDynamicTreePathKth.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - daily/string/PalindromeRangeCounts.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
-  - daily/tree/DynamicTreeMedian.hpp
-  - daily/tree/AllRootTreeInversions.hpp
-  - daily/tree/DynamicTreeRadiusCount.hpp
-  - daily/tree/EqualDistanceTreeVertices.hpp
-  - daily/tree/OfflineDynamicTreePathKth.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/OfflinePointRectangleSum.hpp
-  - daily/data-structure/OfflineDynamicRangeKth.hpp
-  - daily/data-structure/OfflineDistinctCount.hpp
-  - daily/data-structure/ProgressionFenwick.hpp
-  - daily/data-structure/RankedMultiset.hpp
-  - daily/optimization/IntervalPointQuotaCover.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/geometry/OrthogonalCrossings.hpp
-  - daily/geometry/ManhattanDistancePairs.hpp
-  - daily/geometry/RectangleOverlapCount.hpp
-  - daily/string/PalindromeRangeCounts.hpp
-  - tests/daily_dynamic_tree_median.cpp
-  - tests/daily_offline_dynamic_tree_path_kth.cpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_interval_majority_mo.cpp
-  - tests/daily_offline_subarray_aggregate_bands.cpp
-  - tests/daily_equal_distance_tree_vertices.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_dynamic_tree_radius_count.cpp
-  - tests/daily_coverage_and_multisets.cpp
-  - tests/daily_manhattan_distance_pairs.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - tests/daily_all_root_tree_inversions.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document

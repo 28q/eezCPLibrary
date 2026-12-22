@@ -54,11 +54,17 @@ data:
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
     - icon: ':warning:'
+      path: benchmarks/offline_distinct_substring_ranges.cpp
+      title: benchmarks/offline_distinct_substring_ranges.cpp
+    - icon: ':warning:'
       path: benchmarks/offline_rectangle_order_statistics.cpp
       title: benchmarks/offline_rectangle_order_statistics.cpp
     - icon: ':warning:'
       path: benchmarks/offline_subarray_fold_counts.cpp
       title: benchmarks/offline_subarray_fold_counts.cpp
+    - icon: ':warning:'
+      path: benchmarks/orthogonal_segment_matching.cpp
+      title: benchmarks/orthogonal_segment_matching.cpp
     - icon: ':warning:'
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
@@ -3628,6 +3634,10 @@ data:
         \u7DDA\u304C\u5207\u308A\u66FF\u308F\u308B\u4F4D\u7F6E\u3092\u5217\u6319\u3059\
         \u308B"
     - icon: ':warning:'
+      path: fast/geometry/OrthogonalSegmentMatching.hpp
+      title: "\u6C34\u5E73\u30FB\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\u30B0\u30E9\
+        \u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
+    - icon: ':warning:'
       path: fast/geometry/OrthogonalWindingIndex.hpp
       title: "\u76F4\u4EA4\u9589\u8DEF\u306E\u70B9\u5305\u542B\u30FB\u7B26\u53F7\u4ED8\
         \u304D\u5DFB\u304D\u6570"
@@ -3842,6 +3852,10 @@ data:
       path: fast/string/MinCostBackcopyParse.hpp
       title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\
         \u8CBB\u7528\u5F8C\u65B9\u30B3\u30D4\u30FC\u5206\u5272"
+    - icon: ':warning:'
+      path: fast/string/OfflineDistinctSubstringRanges.hpp
+      title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\
+        \u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u3068\u9577\u3055\u306E\u548C"
     - icon: ':heavy_check_mark:'
       path: fast/string/OnlineSubstrings.hpp
       title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
@@ -5424,6 +5438,9 @@ data:
       path: tests/nimber64.cpp
       title: tests/nimber64.cpp
     - icon: ':warning:'
+      path: tests/offline_distinct_substring_ranges.cpp
+      title: tests/offline_distinct_substring_ranges.cpp
+    - icon: ':warning:'
       path: tests/offline_lifetimes.cpp
       title: tests/offline_lifetimes.cpp
     - icon: ':warning:'
@@ -5438,6 +5455,9 @@ data:
     - icon: ':warning:'
       path: tests/online_substrings.cpp
       title: tests/online_substrings.cpp
+    - icon: ':warning:'
+      path: tests/orthogonal_segment_matching.cpp
+      title: tests/orthogonal_segment_matching.cpp
     - icon: ':warning:'
       path: tests/orthogonal_winding_index.cpp
       title: tests/orthogonal_winding_index.cpp
