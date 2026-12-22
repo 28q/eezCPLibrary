@@ -123,9 +123,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonTriangulation.hpp
   requiredBy:
-  - tests/triangulated_polygon_path.cpp
-  - tests/daily_polygon_algorithms.cpp
   - benchmarks/triangulated_polygon_path.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/triangulated_polygon_path.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

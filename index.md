@@ -63,6 +63,12 @@ data:
       path: benchmarks/offline_subarray_fold_counts.cpp
       title: benchmarks/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
+      path: benchmarks/offline_triple_order_patterns.cpp
+      title: benchmarks/offline_triple_order_patterns.cpp
+    - icon: ':warning:'
+      path: benchmarks/orthogonal_rectangle_partition.cpp
+      title: benchmarks/orthogonal_rectangle_partition.cpp
+    - icon: ':warning:'
       path: benchmarks/orthogonal_segment_matching.cpp
       title: benchmarks/orthogonal_segment_matching.cpp
     - icon: ':warning:'
@@ -3452,6 +3458,10 @@ data:
         \ \u306E\u4EF6\u6570\uFF08\u5024\u6307\u5B9A\u30FB\u5024\u57DF\u6307\u5B9A\
         \uFF09"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineTripleOrderPatterns.hpp
+      title: "\u533A\u9593\u5185\u306E3\u6DFB\u5B57\u306E\u5927\u5C0F\u95A2\u4FC2\u3092\
+        6\u901A\u308A\u306B\u6570\u3048\u308B"
+    - icon: ':warning:'
       path: fast/data-structure/OnlineIntervalScheduling.hpp
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \u306E\u6700\u5927\u4EF6\u6570\u3092\u30AA\u30F3\u30E9\u30A4\u30F3\u3067\u7DAD\
@@ -3633,6 +3643,10 @@ data:
       title: "\u6574\u6570\u533A\u9593\u3067\u6700\u5C0F\u30FB\u6700\u5927\u306E\u76F4\
         \u7DDA\u304C\u5207\u308A\u66FF\u308F\u308B\u4F4D\u7F6E\u3092\u5217\u6319\u3059\
         \u308B"
+    - icon: ':warning:'
+      path: fast/geometry/OrthogonalRectanglePartition.hpp
+      title: "\u7A74\u306E\u306A\u3044\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u6700\u5C0F\
+        \u9577\u65B9\u5F62\u5206\u5272"
     - icon: ':warning:'
       path: fast/geometry/OrthogonalSegmentMatching.hpp
       title: "\u6C34\u5E73\u30FB\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\u30B0\u30E9\
@@ -5450,11 +5464,17 @@ data:
       path: tests/offline_subarray_fold_counts.cpp
       title: tests/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
+      path: tests/offline_triple_order_patterns.cpp
+      title: tests/offline_triple_order_patterns.cpp
+    - icon: ':warning:'
       path: tests/online_rectangle.cpp
       title: tests/online_rectangle.cpp
     - icon: ':warning:'
       path: tests/online_substrings.cpp
       title: tests/online_substrings.cpp
+    - icon: ':warning:'
+      path: tests/orthogonal_rectangle_partition.cpp
+      title: tests/orthogonal_rectangle_partition.cpp
     - icon: ':warning:'
       path: tests/orthogonal_segment_matching.cpp
       title: tests/orthogonal_segment_matching.cpp

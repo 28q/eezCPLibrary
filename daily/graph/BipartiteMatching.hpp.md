@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/orthogonal_rectangle_partition.cpp
+    title: benchmarks/orthogonal_rectangle_partition.cpp
+  - icon: ':warning:'
     path: benchmarks/orthogonal_segment_matching.cpp
     title: benchmarks/orthogonal_segment_matching.cpp
   - icon: ':heavy_check_mark:'
@@ -35,6 +38,10 @@ data:
     title: "\u6839\u4ED8\u304D\u6728\u30D1\u30BF\u30FC\u30F3\u306E\u57CB\u3081\u8FBC\
       \u307F (RootedTreePatternEmbedding)"
   - icon: ':warning:'
+    path: fast/geometry/OrthogonalRectanglePartition.hpp
+    title: "\u7A74\u306E\u306A\u3044\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u6700\u5C0F\
+      \u9577\u65B9\u5F62\u5206\u5272"
+  - icon: ':warning:'
     path: fast/geometry/OrthogonalSegmentMatching.hpp
     title: "\u6C34\u5E73\u30FB\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\u30B0\u30E9\
       \u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
@@ -65,6 +72,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rooted_tree_pattern_embedding.cpp
     title: tests/daily_rooted_tree_pattern_embedding.cpp
+  - icon: ':warning:'
+    path: tests/orthogonal_rectangle_partition.cpp
+    title: tests/orthogonal_rectangle_partition.cpp
   - icon: ':warning:'
     path: tests/orthogonal_segment_matching.cpp
     title: tests/orthogonal_segment_matching.cpp
@@ -192,32 +202,35 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatching.hpp
   requiredBy:
-  - tests/daily_graph_toolbox.cpp
-  - tests/orthogonal_segment_matching.cpp
-  - tests/daily_graph_optimal_certificates.cpp
+  - fast/geometry/OrthogonalSegmentMatching.hpp
+  - fast/geometry/OrthogonalRectanglePartition.hpp
+  - benchmarks/orthogonal_rectangle_partition.cpp
+  - benchmarks/orthogonal_segment_matching.cpp
+  - daily/tree/ForestListEdgeColoring.hpp
+  - daily/tree/RootedTreePatternEmbedding.hpp
+  - daily/optimization/BottleneckAssignment.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/BipartiteMatchingAnalysis.hpp
+  - daily/graph/BipartiteEdgeColoring.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - tests/daily_constructive_graph.cpp
   - tests/daily_forest_list_edge_coloring.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/orthogonal_rectangle_partition.cpp
   - tests/bipartite_edge_coloring.cpp
-  - tests/daily_bipartite_tools.cpp
+  - tests/daily_graph_toolbox.cpp
   - tests/bipartite_matching_analysis.cpp
   - tests/daily_density_and_scheduling.cpp
   - tests/daily_rooted_tree_pattern_embedding.cpp
-  - tests/daily_constructive_graph.cpp
-  - fast/geometry/OrthogonalSegmentMatching.hpp
-  - benchmarks/orthogonal_segment_matching.cpp
-  - daily/optimization/BottleneckAssignment.hpp
-  - daily/tree/ForestListEdgeColoring.hpp
-  - daily/tree/RootedTreePatternEmbedding.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/BipartiteEdgeColoring.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - daily/graph/BipartiteMatchingAnalysis.hpp
+  - tests/daily_bipartite_tools.cpp
+  - tests/orthogonal_segment_matching.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
 documentation_of: daily/graph/BipartiteMatching.hpp
 layout: document
 title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\u9802\

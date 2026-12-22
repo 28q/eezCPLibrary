@@ -152,9 +152,9 @@ data:
   isVerificationFile: false
   path: fast/dp/SubunitMongeProduct.hpp
   requiredBy:
+  - fast/dp/RangeLIS.hpp
   - tests/range_lis.cpp
   - tests/subunit_monge_product.cpp
-  - fast/dp/RangeLIS.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

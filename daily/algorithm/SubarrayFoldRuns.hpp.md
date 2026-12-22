@@ -77,12 +77,12 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubarrayFoldRuns.hpp
   requiredBy:
-  - tests/daily_temporal_and_subarray_order.cpp
-  - tests/daily_offline_subarray_aggregate_bands.cpp
-  - tests/offline_subarray_fold_counts.cpp
   - fast/data-structure/OfflineSubarrayFoldCounts.hpp
   - benchmarks/offline_subarray_fold_counts.cpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
+  - tests/offline_subarray_fold_counts.cpp
+  - tests/daily_offline_subarray_aggregate_bands.cpp
+  - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

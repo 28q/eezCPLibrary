@@ -7,8 +7,18 @@ data:
       \u9802\u70B9\u88AB\u8986"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/orthogonal_rectangle_partition.cpp
+    title: benchmarks/orthogonal_rectangle_partition.cpp
+  - icon: ':warning:'
     path: benchmarks/orthogonal_segment_matching.cpp
     title: benchmarks/orthogonal_segment_matching.cpp
+  - icon: ':warning:'
+    path: fast/geometry/OrthogonalRectanglePartition.hpp
+    title: "\u7A74\u306E\u306A\u3044\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u6700\u5C0F\
+      \u9577\u65B9\u5F62\u5206\u5272"
+  - icon: ':warning:'
+    path: tests/orthogonal_rectangle_partition.cpp
+    title: tests/orthogonal_rectangle_partition.cpp
   - icon: ':warning:'
     path: tests/orthogonal_segment_matching.cpp
     title: tests/orthogonal_segment_matching.cpp
@@ -156,8 +166,11 @@ data:
   isVerificationFile: false
   path: fast/geometry/OrthogonalSegmentMatching.hpp
   requiredBy:
-  - tests/orthogonal_segment_matching.cpp
+  - fast/geometry/OrthogonalRectanglePartition.hpp
+  - benchmarks/orthogonal_rectangle_partition.cpp
   - benchmarks/orthogonal_segment_matching.cpp
+  - tests/orthogonal_rectangle_partition.cpp
+  - tests/orthogonal_segment_matching.cpp
   timestamp: '2026-12-22 13:29:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
