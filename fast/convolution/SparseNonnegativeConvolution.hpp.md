@@ -9,6 +9,9 @@ data:
     path: benchmarks/sparse_nonnegative_convolution.cpp
     title: benchmarks/sparse_nonnegative_convolution.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_dense_outliers.cpp
+    title: benchmarks/sparse_nonnegative_dense_outliers.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_fold_retention.cpp
     title: benchmarks/sparse_nonnegative_fold_retention.cpp
   - icon: ':warning:'
@@ -18,11 +21,17 @@ data:
     path: benchmarks/sparse_nonnegative_mixed_radix.cpp
     title: benchmarks/sparse_nonnegative_mixed_radix.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_residue_ladders.cpp
+    title: benchmarks/sparse_nonnegative_residue_ladders.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_tile_profiles.cpp
     title: benchmarks/sparse_nonnegative_tile_profiles.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_convolution.cpp
     title: tests/sparse_nonnegative_convolution.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_dense_outliers.cpp
+    title: tests/sparse_nonnegative_dense_outliers.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_fold_kernel.cpp
     title: tests/sparse_nonnegative_fold_kernel.cpp
@@ -32,6 +41,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_mixed_radix.cpp
     title: tests/sparse_nonnegative_mixed_radix.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_residue_ladders.cpp
+    title: tests/sparse_nonnegative_residue_ladders.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_retained_folds.cpp
     title: tests/sparse_nonnegative_retained_folds.cpp
@@ -399,8 +411,127 @@ data:
     \        }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
     \    S n=0;\n    for(const auto t:ans) {\n        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;\n\
     \        else ans[n++]=t;\n    }\n    ans.resize(n);\n    return n<=limit ? Status::exact\
-    \ : Status::output_limit;\n}\n\ninline U next_seed(U& state) {\n    U x = (state\
-    \ += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \ : Status::output_limit;\n}\n\n// Interleaved arithmetic ladders can have different\
+    \ residues and create\n// carries. Split by verified residues, not by adjacent\
+    \ runs; each pair\n// is still a linear convolution translated by its original\
+    \ two origins.\nstruct LadderPlan {\n    std::vector<Term> a,b;\n    TiledPlan\
+    \ tiles;\n};\ninline std::array<U,7> ladder_periods(const std::vector<Term>& x)\
+    \ {\n    std::array<U,7> out{};\n    if(x.size()<128)return out;\n    for(S lag=2;lag<=8;++lag){\n\
+    \        const S stride=(x.size()-lag)/64;\n        U candidate=0;unsigned votes=0,same=0;\n\
+    \        for(S i=0;i<64;++i){\n            const S j=i*stride;\n            const\
+    \ U d=x[j+lag].exponent-x[j].exponent;\n            if(!votes){candidate=d;votes=1;}\n\
+    \            else if(d==candidate)++votes;\n            else --votes;\n      \
+    \  }\n        for(S i=0;i<64;++i){\n            const S j=i*stride;\n        \
+    \    same+=x[j+lag].exponent-x[j].exponent==candidate;\n        }\n        if(same>32&&candidate>1)out[lag-2]=candidate;\n\
+    \    }\n    return out;\n}\ninline LadderPlan ladder_plan(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,const Options& opts,S limit) {\n    constexpr S\
+    \ groups_cap=8;\n    if(std::min(a.size(),b.size())<2048)return {};\n    const\
+    \ S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));\n \
+    \   const S length_cap=std::min(limit,opts.max_transform);\n    if(W(a.size())+b.size()-1>slots_cap\
+    \ || length_cap<std::min(a.size(),b.size())/groups_cap)return {};\n    const auto\
+    \ pa=ladder_periods(a),pb=ladder_periods(b);\n    std::array<U,14> steps{};\n\
+    \    S nsteps=0;\n    const auto add=[&](U d){\n        if(!d)return;\n      \
+    \  for(S i=0;i<nsteps;++i)if(steps[i]==d)return;\n        if(nsteps==steps.size())return;\n\
+    \        S j=nsteps++;\n        while(j&&steps[j-1]>d){steps[j]=steps[j-1];--j;}\n\
+    \        steps[j]=d;\n    };\n    for(U d:pa)add(d);\n    for(U d:pb)add(d);\n\
+    \    // Prefer smaller verified periods: larger multiples need more groups.\n\
+    \    for(S i=0;i<std::min(S(4),nsteps);++i){\n        const U d=steps[i];\n  \
+    \      struct Lane {\n            U residue=0, origin=0, high=0, mass=0, peak=0,\
+    \ factor=0;\n            S size=0;\n        };\n        struct Side { std::array<Lane,groups_cap>\
+    \ lanes{}; S count=0,span=0; U mass=0,peak=0; };\n        const auto inspect=[&](const\
+    \ std::vector<Term>& xs){\n            Side z;\n            for(auto t:xs){\n\
+    \                const U r=t.exponent%d;\n                S j=0;while(j<z.count&&z.lanes[j].residue!=r)++j;\n\
+    \                if(j==z.count){\n                    if(j==z.lanes.size())return\
+    \ Side{};\n                    ++z.count;z.lanes[j].residue=r;z.lanes[j].origin=t.exponent;\n\
+    \                }\n                auto& lane=z.lanes[j];\n                ++lane.size;\n\
+    \                lane.high=t.exponent;\n                lane.mass+=t.coefficient;lane.peak=std::max(lane.peak,t.coefficient);\n\
+    \                if(lane.factor!=1)lane.factor=std::gcd(lane.factor,t.coefficient);\n\
+    \            }\n            for(S j=0;j<z.count;++j){\n                const auto&\
+    \ lane=z.lanes[j];\n                const U width=(lane.high-lane.origin)/d;\n\
+    \                if(width>=length_cap)return Side{};\n                z.span=std::max(z.span,static_cast<S>(width+1));\n\
+    \                z.mass=std::max(z.mass,lane.mass/lane.factor);\n            \
+    \    z.peak=std::max(z.peak,lane.peak/lane.factor);\n            }\n         \
+    \   return z;\n        };\n        const auto x=inspect(a),y=inspect(b);\n   \
+    \     const S ca=x.count,cb=y.count;\n        if(!ca||!cb||(ca==1&&cb==1))continue;\n\
+    \        const S span=x.span+y.span-1,n=std::bit_ceil(span);\n        if(n>length_cap||ca*cb>slots_cap/span)continue;\n\
+    \        const W input=W(a.size())+b.size();\n        const W bound=std::min(W(x.mass)*y.peak,W(y.mass)*x.peak);\n\
+    \        using namespace convolution64_detail;\n        const unsigned fields=bound<p0?1:bound<W(p0)*p1?2:3;\n\
+    \        const W work=(ca+cb+ca*cb)*W(n)*std::bit_width(n)*fields;\n        if(work>std::min(W(36'000'000),128*input*std::bit_width(static_cast<S>(input))))continue;\n\
+    \        LadderPlan p;p.tiles.step=d;\n        const auto build=[&](const std::vector<Term>&\
+    \ xs,const Side& z,\n                             std::vector<Term>& packed,std::vector<Tile>&\
+    \ tiles){\n            std::array<S,groups_cap> position{};\n            packed.resize(xs.size());\n\
+    \            S start=0;\n            for(S j=0;j<z.count;++j){\n             \
+    \   const auto& u=z.lanes[j];\n                const auto width=static_cast<S>((u.high-u.origin)/d+1);\n\
+    \                position[j]=start;\n                tiles.push_back({start,start+u.size,width,u.origin,u.mass/u.factor,u.peak/u.factor,u.factor});\n\
+    \                start+=u.size;\n            }\n            for(auto t:xs){\n\
+    \                const U r=t.exponent%d;\n                S j=0;while(z.lanes[j].residue!=r)++j;\n\
+    \                packed[position[j]++]=t;\n            }\n        };\n       \
+    \ build(a,x,p.a,p.tiles.a);build(b,y,p.b,p.tiles.b);\n        p.tiles.n=n;p.tiles.slots=ca*cb*span;p.tiles.moduli=fields;\n\
+    \        return p;\n    }\n    return {};\n}\n\n// A bounded number of wide outliers\
+    \ can spoil every whole-input packing.\n// Find one dense progression on each\
+    \ side, then handle their complement by\n// positive direct products. A failed\
+    \ probe does not change the fold schedule.\nconstexpr S core_outliers=8;\nstruct\
+    \ CoreWindow { U lo=0, hi=0; S kept=0; };\nusing CoreWindows=std::array<CoreWindow,core_outliers+1>;\n\
+    inline CoreWindows core_windows(const std::vector<Term>& a,U step) {\n    CoreWindows\
+    \ result{};\n    U residue=0;\n    const auto mod=[step](U e){return step==1?0:e%step;};\n\
+    \    if(step!=1){\n        S votes=0;\n        for(auto t:a){\n            const\
+    \ U r=mod(t.exponent);\n            if(!votes){residue=r;votes=1;}\n         \
+    \   else if(r==residue)++votes;\n            else --votes;\n        }\n    }\n\
+    \    std::array<U,core_outliers+1> first{},last{};\n    S matching=0;\n    for(auto\
+    \ t:a) if(mod(t.exponent)==residue){\n        if(matching<first.size())first[matching]=t.exponent;\n\
+    \        ++matching;\n    }\n    const S missed=a.size()-matching;\n    if(missed>core_outliers\
+    \ || matching<=core_outliers) return result;\n    S count=0;\n    for(auto it=a.rbegin();it!=a.rend()&&count<last.size();++it)\n\
+    \        if(mod(it->exponent)==residue)last[count++]=it->exponent;\n    for(S\
+    \ k=0;k<=core_outliers-missed;++k){\n        for(S l=0;l<=k;++l){\n          \
+    \  auto& z=result[missed+k];\n            const U lo=first[l],hi=last[k-l];\n\
+    \            if(!z.kept || hi-lo<z.hi-z.lo) z={lo,hi,matching-k};\n        }\n\
+    \    }\n    return result;\n}\nstruct CorePlan { CoreWindow a,b; U step=1; S cross=0;\
+    \ W cost=0; };\ninline CorePlan outlier_plan(const std::vector<Term>& a,const\
+    \ std::vector<Term>& b,const Options& opts,S span_limit) {\n    if(std::min(a.size(),b.size())<2048||opts.max_pair_products<std::min(a.size(),b.size()))return\
+    \ {};\n    const W input=W(a.size())+b.size(),pairs=W(a.size())*b.size();\n  \
+    \  const W budget=std::min(W(opts.max_pair_products),input*4);\n    const S width_cap=std::min(span_limit,opts.max_transform);\n\
+    \    // A core always contains at least this many distinct quotient positions.\n\
+    \    if(!width_cap || W(a.size()-core_outliers)+b.size()-core_outliers-1>width_cap)return\
+    \ {};\n    CorePlan best;\n    const auto probe=[&](U step){\n        const auto\
+    \ x=core_windows(a,step),y=core_windows(b,step);\n        for(const auto u:x)if(u.kept)for(const\
+    \ auto v:y)if(v.kept){\n            const W cross=pairs-W(u.kept)*v.kept;\n  \
+    \          const W width=W((u.hi-u.lo)/step)+(v.hi-v.lo)/step+1;\n           \
+    \ if(!cross || cross>budget || width>width_cap || width>input*8)continue;\n  \
+    \          const S n=std::bit_ceil(static_cast<S>(width));\n            if(n>opts.max_transform)continue;\n\
+    \            const W score=W(n)*std::bit_width(n)+cross*std::bit_width(static_cast<S>(cross));\n\
+    \            if(!best.a.kept||score<best.cost)best={u,v,step,static_cast<S>(cross),score};\n\
+    \        }\n    };\n    probe(1);\n    if(best.a.kept)return best;\n    const\
+    \ auto x=common_local_gaps(a),y=common_local_gaps(b);\n    std::array<U,24> candidates{};\n\
+    \    S count=0;\n    const auto take=[&](U d){\n        if(d<=1)return;\n    \
+    \    for(S i=0;i<count;++i)if(candidates[i]==d)return;\n        candidates[count++]=d;\n\
+    \    };\n    for(U d:x)take(d);\n    for(U d:y)take(d);\n    for(U d:x)if(d)for(U\
+    \ e:y)if(e)take(std::gcd(d,e));\n    for(S i=0;i<count && i<4;++i)probe(candidates[i]);\n\
+    \    return best;\n}\ninline Status outlier_dense(const std::vector<Term>& a,const\
+    \ std::vector<Term>& b,\n                            const CorePlan& p,S limit,std::vector<Term>&\
+    \ out) {\n    std::vector<Term> x,y,a_out,b_out;\n    x.reserve(p.a.kept);y.reserve(p.b.kept);\n\
+    \    U sx=0,sy=0,mx=0,my=0,gx=0,gy=0;\n    const auto split=[&](const std::vector<Term>&\
+    \ src,CoreWindow w,std::vector<Term>& in,\n                         std::vector<Term>&\
+    \ rest,U& sum,U& peak,U& factor){\n        for(auto t:src){\n            if(t.exponent>=w.lo&&t.exponent<=w.hi&&(t.exponent-w.lo)%p.step==0){\n\
+    \                in.push_back({(t.exponent-w.lo)/p.step,t.coefficient});\n   \
+    \             sum+=t.coefficient;peak=std::max(peak,t.coefficient);\n        \
+    \        if(factor!=1)factor=std::gcd(factor,t.coefficient);\n            }else\
+    \ rest.push_back(t);\n        }\n        if(factor!=1){\n            for(auto&\
+    \ t:in)t.coefficient/=factor;\n            sum/=factor;peak/=factor;\n       \
+    \ }\n    };\n    split(a,p.a,x,a_out,sx,mx,gx);split(b,p.b,y,b_out,sy,my,gy);\n\
+    \    const Plan dense_p{0,1,1,static_cast<S>(x.back().exponent+1),static_cast<S>(y.back().exponent+1)};\n\
+    \    std::vector<Term> main;\n    if(dense(x,y,dense_p,std::min(W(mx)*sy,W(my)*sx),limit,main)==Status::output_limit)\n\
+    \        return Status::output_limit;\n    const U ab=p.a.lo+p.b.lo;\n    for(auto&\
+    \ t:main){t.exponent=ab+t.exponent*p.step;t.coefficient*=gx*gy;}\n    std::vector<Term>\
+    \ extra;\n    extra.reserve(p.cross);\n    for(auto t:a_out)for(auto u:b)extra.push_back({t.exponent+u.exponent,t.coefficient*u.coefficient});\n\
+    \    for(auto t:b_out)for(auto u:x)\n        extra.push_back({t.exponent+p.a.lo+u.exponent*p.step,t.coefficient*(u.coefficient*gx)});\n\
+    \    std::sort(extra.begin(),extra.end(),by_exponent);\n    out.reserve(main.size()+std::min(extra.size(),limit-main.size()));\n\
+    \    S j=0,k=0;\n    const auto emit=[&](Term t){\n        if(!out.empty()&&out.back().exponent==t.exponent){out.back().coefficient+=t.coefficient;return\
+    \ true;}\n        if(out.size()==limit)return false;\n        out.push_back(t);\n\
+    \        return true;\n    };\n    while(j<main.size()||k<extra.size()){\n   \
+    \     const Term t=k==extra.size()||(j<main.size()&&main[j].exponent<extra[k].exponent)\n\
+    \           ? main[j++] : extra[k++];\n        if(!emit(t))return Status::output_limit;\n\
+    \    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state) {\n    U\
+    \ x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -849,7 +980,8 @@ data:
     \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
     \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
     \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
-    \    Plan p;MixedPlan mixed;TiledPlan tiles;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    Plan p;MixedPlan mixed;TiledPlan tiles;LadderPlan ladder;CorePlan core;\n\
+    \    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
     \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
     \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
     \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
@@ -857,10 +989,12 @@ data:
     \                                    && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))\n\
     \        mixed=mixed_dense_plan(x,y,dense_limit);\n    if(!p.a && !mixed.a &&\
     \ cfg.method==Method::automatic && pairs>cfg.max_pair_products\n       && std::min(x.size(),y.size())>1)\n\
-    \        tiles=tiled_plan(x,y,cfg,dense_limit);\n    auto method=cfg.method;\n\
-    \    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
-    \ || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))\n\
-    \            method=Method::direct;\n        else if(p.a||mixed.a||tiles.n) method=Method::dense;\n\
+    \        tiles=tiled_plan(x,y,cfg,dense_limit);\n    if(!p.a&&!mixed.a&&!tiles.n&&cfg.method==Method::automatic&&pairs>cfg.max_pair_products)\
+    \ {\n        ladder=ladder_plan(x,y,cfg,dense_limit);\n        if(!ladder.tiles.n)core=outlier_plan(x,y,cfg,dense_limit);\n\
+    \    }\n    auto method=cfg.method;\n    if(method==Method::automatic) {\n   \
+    \     if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096\
+    \ || !p.a || pairs<=2*W(p.size()))))\n            method=Method::direct;\n   \
+    \     else if(p.a||mixed.a||tiles.n||ladder.tiles.n||core.a.kept) method=Method::dense;\n\
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
@@ -868,6 +1002,8 @@ data:
     \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
     \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
+    \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
+    \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
@@ -1158,8 +1294,127 @@ data:
     \        }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
     \    S n=0;\n    for(const auto t:ans) {\n        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;\n\
     \        else ans[n++]=t;\n    }\n    ans.resize(n);\n    return n<=limit ? Status::exact\
-    \ : Status::output_limit;\n}\n\ninline U next_seed(U& state) {\n    U x = (state\
-    \ += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \ : Status::output_limit;\n}\n\n// Interleaved arithmetic ladders can have different\
+    \ residues and create\n// carries. Split by verified residues, not by adjacent\
+    \ runs; each pair\n// is still a linear convolution translated by its original\
+    \ two origins.\nstruct LadderPlan {\n    std::vector<Term> a,b;\n    TiledPlan\
+    \ tiles;\n};\ninline std::array<U,7> ladder_periods(const std::vector<Term>& x)\
+    \ {\n    std::array<U,7> out{};\n    if(x.size()<128)return out;\n    for(S lag=2;lag<=8;++lag){\n\
+    \        const S stride=(x.size()-lag)/64;\n        U candidate=0;unsigned votes=0,same=0;\n\
+    \        for(S i=0;i<64;++i){\n            const S j=i*stride;\n            const\
+    \ U d=x[j+lag].exponent-x[j].exponent;\n            if(!votes){candidate=d;votes=1;}\n\
+    \            else if(d==candidate)++votes;\n            else --votes;\n      \
+    \  }\n        for(S i=0;i<64;++i){\n            const S j=i*stride;\n        \
+    \    same+=x[j+lag].exponent-x[j].exponent==candidate;\n        }\n        if(same>32&&candidate>1)out[lag-2]=candidate;\n\
+    \    }\n    return out;\n}\ninline LadderPlan ladder_plan(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,const Options& opts,S limit) {\n    constexpr S\
+    \ groups_cap=8;\n    if(std::min(a.size(),b.size())<2048)return {};\n    const\
+    \ S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));\n \
+    \   const S length_cap=std::min(limit,opts.max_transform);\n    if(W(a.size())+b.size()-1>slots_cap\
+    \ || length_cap<std::min(a.size(),b.size())/groups_cap)return {};\n    const auto\
+    \ pa=ladder_periods(a),pb=ladder_periods(b);\n    std::array<U,14> steps{};\n\
+    \    S nsteps=0;\n    const auto add=[&](U d){\n        if(!d)return;\n      \
+    \  for(S i=0;i<nsteps;++i)if(steps[i]==d)return;\n        if(nsteps==steps.size())return;\n\
+    \        S j=nsteps++;\n        while(j&&steps[j-1]>d){steps[j]=steps[j-1];--j;}\n\
+    \        steps[j]=d;\n    };\n    for(U d:pa)add(d);\n    for(U d:pb)add(d);\n\
+    \    // Prefer smaller verified periods: larger multiples need more groups.\n\
+    \    for(S i=0;i<std::min(S(4),nsteps);++i){\n        const U d=steps[i];\n  \
+    \      struct Lane {\n            U residue=0, origin=0, high=0, mass=0, peak=0,\
+    \ factor=0;\n            S size=0;\n        };\n        struct Side { std::array<Lane,groups_cap>\
+    \ lanes{}; S count=0,span=0; U mass=0,peak=0; };\n        const auto inspect=[&](const\
+    \ std::vector<Term>& xs){\n            Side z;\n            for(auto t:xs){\n\
+    \                const U r=t.exponent%d;\n                S j=0;while(j<z.count&&z.lanes[j].residue!=r)++j;\n\
+    \                if(j==z.count){\n                    if(j==z.lanes.size())return\
+    \ Side{};\n                    ++z.count;z.lanes[j].residue=r;z.lanes[j].origin=t.exponent;\n\
+    \                }\n                auto& lane=z.lanes[j];\n                ++lane.size;\n\
+    \                lane.high=t.exponent;\n                lane.mass+=t.coefficient;lane.peak=std::max(lane.peak,t.coefficient);\n\
+    \                if(lane.factor!=1)lane.factor=std::gcd(lane.factor,t.coefficient);\n\
+    \            }\n            for(S j=0;j<z.count;++j){\n                const auto&\
+    \ lane=z.lanes[j];\n                const U width=(lane.high-lane.origin)/d;\n\
+    \                if(width>=length_cap)return Side{};\n                z.span=std::max(z.span,static_cast<S>(width+1));\n\
+    \                z.mass=std::max(z.mass,lane.mass/lane.factor);\n            \
+    \    z.peak=std::max(z.peak,lane.peak/lane.factor);\n            }\n         \
+    \   return z;\n        };\n        const auto x=inspect(a),y=inspect(b);\n   \
+    \     const S ca=x.count,cb=y.count;\n        if(!ca||!cb||(ca==1&&cb==1))continue;\n\
+    \        const S span=x.span+y.span-1,n=std::bit_ceil(span);\n        if(n>length_cap||ca*cb>slots_cap/span)continue;\n\
+    \        const W input=W(a.size())+b.size();\n        const W bound=std::min(W(x.mass)*y.peak,W(y.mass)*x.peak);\n\
+    \        using namespace convolution64_detail;\n        const unsigned fields=bound<p0?1:bound<W(p0)*p1?2:3;\n\
+    \        const W work=(ca+cb+ca*cb)*W(n)*std::bit_width(n)*fields;\n        if(work>std::min(W(36'000'000),128*input*std::bit_width(static_cast<S>(input))))continue;\n\
+    \        LadderPlan p;p.tiles.step=d;\n        const auto build=[&](const std::vector<Term>&\
+    \ xs,const Side& z,\n                             std::vector<Term>& packed,std::vector<Tile>&\
+    \ tiles){\n            std::array<S,groups_cap> position{};\n            packed.resize(xs.size());\n\
+    \            S start=0;\n            for(S j=0;j<z.count;++j){\n             \
+    \   const auto& u=z.lanes[j];\n                const auto width=static_cast<S>((u.high-u.origin)/d+1);\n\
+    \                position[j]=start;\n                tiles.push_back({start,start+u.size,width,u.origin,u.mass/u.factor,u.peak/u.factor,u.factor});\n\
+    \                start+=u.size;\n            }\n            for(auto t:xs){\n\
+    \                const U r=t.exponent%d;\n                S j=0;while(z.lanes[j].residue!=r)++j;\n\
+    \                packed[position[j]++]=t;\n            }\n        };\n       \
+    \ build(a,x,p.a,p.tiles.a);build(b,y,p.b,p.tiles.b);\n        p.tiles.n=n;p.tiles.slots=ca*cb*span;p.tiles.moduli=fields;\n\
+    \        return p;\n    }\n    return {};\n}\n\n// A bounded number of wide outliers\
+    \ can spoil every whole-input packing.\n// Find one dense progression on each\
+    \ side, then handle their complement by\n// positive direct products. A failed\
+    \ probe does not change the fold schedule.\nconstexpr S core_outliers=8;\nstruct\
+    \ CoreWindow { U lo=0, hi=0; S kept=0; };\nusing CoreWindows=std::array<CoreWindow,core_outliers+1>;\n\
+    inline CoreWindows core_windows(const std::vector<Term>& a,U step) {\n    CoreWindows\
+    \ result{};\n    U residue=0;\n    const auto mod=[step](U e){return step==1?0:e%step;};\n\
+    \    if(step!=1){\n        S votes=0;\n        for(auto t:a){\n            const\
+    \ U r=mod(t.exponent);\n            if(!votes){residue=r;votes=1;}\n         \
+    \   else if(r==residue)++votes;\n            else --votes;\n        }\n    }\n\
+    \    std::array<U,core_outliers+1> first{},last{};\n    S matching=0;\n    for(auto\
+    \ t:a) if(mod(t.exponent)==residue){\n        if(matching<first.size())first[matching]=t.exponent;\n\
+    \        ++matching;\n    }\n    const S missed=a.size()-matching;\n    if(missed>core_outliers\
+    \ || matching<=core_outliers) return result;\n    S count=0;\n    for(auto it=a.rbegin();it!=a.rend()&&count<last.size();++it)\n\
+    \        if(mod(it->exponent)==residue)last[count++]=it->exponent;\n    for(S\
+    \ k=0;k<=core_outliers-missed;++k){\n        for(S l=0;l<=k;++l){\n          \
+    \  auto& z=result[missed+k];\n            const U lo=first[l],hi=last[k-l];\n\
+    \            if(!z.kept || hi-lo<z.hi-z.lo) z={lo,hi,matching-k};\n        }\n\
+    \    }\n    return result;\n}\nstruct CorePlan { CoreWindow a,b; U step=1; S cross=0;\
+    \ W cost=0; };\ninline CorePlan outlier_plan(const std::vector<Term>& a,const\
+    \ std::vector<Term>& b,const Options& opts,S span_limit) {\n    if(std::min(a.size(),b.size())<2048||opts.max_pair_products<std::min(a.size(),b.size()))return\
+    \ {};\n    const W input=W(a.size())+b.size(),pairs=W(a.size())*b.size();\n  \
+    \  const W budget=std::min(W(opts.max_pair_products),input*4);\n    const S width_cap=std::min(span_limit,opts.max_transform);\n\
+    \    // A core always contains at least this many distinct quotient positions.\n\
+    \    if(!width_cap || W(a.size()-core_outliers)+b.size()-core_outliers-1>width_cap)return\
+    \ {};\n    CorePlan best;\n    const auto probe=[&](U step){\n        const auto\
+    \ x=core_windows(a,step),y=core_windows(b,step);\n        for(const auto u:x)if(u.kept)for(const\
+    \ auto v:y)if(v.kept){\n            const W cross=pairs-W(u.kept)*v.kept;\n  \
+    \          const W width=W((u.hi-u.lo)/step)+(v.hi-v.lo)/step+1;\n           \
+    \ if(!cross || cross>budget || width>width_cap || width>input*8)continue;\n  \
+    \          const S n=std::bit_ceil(static_cast<S>(width));\n            if(n>opts.max_transform)continue;\n\
+    \            const W score=W(n)*std::bit_width(n)+cross*std::bit_width(static_cast<S>(cross));\n\
+    \            if(!best.a.kept||score<best.cost)best={u,v,step,static_cast<S>(cross),score};\n\
+    \        }\n    };\n    probe(1);\n    if(best.a.kept)return best;\n    const\
+    \ auto x=common_local_gaps(a),y=common_local_gaps(b);\n    std::array<U,24> candidates{};\n\
+    \    S count=0;\n    const auto take=[&](U d){\n        if(d<=1)return;\n    \
+    \    for(S i=0;i<count;++i)if(candidates[i]==d)return;\n        candidates[count++]=d;\n\
+    \    };\n    for(U d:x)take(d);\n    for(U d:y)take(d);\n    for(U d:x)if(d)for(U\
+    \ e:y)if(e)take(std::gcd(d,e));\n    for(S i=0;i<count && i<4;++i)probe(candidates[i]);\n\
+    \    return best;\n}\ninline Status outlier_dense(const std::vector<Term>& a,const\
+    \ std::vector<Term>& b,\n                            const CorePlan& p,S limit,std::vector<Term>&\
+    \ out) {\n    std::vector<Term> x,y,a_out,b_out;\n    x.reserve(p.a.kept);y.reserve(p.b.kept);\n\
+    \    U sx=0,sy=0,mx=0,my=0,gx=0,gy=0;\n    const auto split=[&](const std::vector<Term>&\
+    \ src,CoreWindow w,std::vector<Term>& in,\n                         std::vector<Term>&\
+    \ rest,U& sum,U& peak,U& factor){\n        for(auto t:src){\n            if(t.exponent>=w.lo&&t.exponent<=w.hi&&(t.exponent-w.lo)%p.step==0){\n\
+    \                in.push_back({(t.exponent-w.lo)/p.step,t.coefficient});\n   \
+    \             sum+=t.coefficient;peak=std::max(peak,t.coefficient);\n        \
+    \        if(factor!=1)factor=std::gcd(factor,t.coefficient);\n            }else\
+    \ rest.push_back(t);\n        }\n        if(factor!=1){\n            for(auto&\
+    \ t:in)t.coefficient/=factor;\n            sum/=factor;peak/=factor;\n       \
+    \ }\n    };\n    split(a,p.a,x,a_out,sx,mx,gx);split(b,p.b,y,b_out,sy,my,gy);\n\
+    \    const Plan dense_p{0,1,1,static_cast<S>(x.back().exponent+1),static_cast<S>(y.back().exponent+1)};\n\
+    \    std::vector<Term> main;\n    if(dense(x,y,dense_p,std::min(W(mx)*sy,W(my)*sx),limit,main)==Status::output_limit)\n\
+    \        return Status::output_limit;\n    const U ab=p.a.lo+p.b.lo;\n    for(auto&\
+    \ t:main){t.exponent=ab+t.exponent*p.step;t.coefficient*=gx*gy;}\n    std::vector<Term>\
+    \ extra;\n    extra.reserve(p.cross);\n    for(auto t:a_out)for(auto u:b)extra.push_back({t.exponent+u.exponent,t.coefficient*u.coefficient});\n\
+    \    for(auto t:b_out)for(auto u:x)\n        extra.push_back({t.exponent+p.a.lo+u.exponent*p.step,t.coefficient*(u.coefficient*gx)});\n\
+    \    std::sort(extra.begin(),extra.end(),by_exponent);\n    out.reserve(main.size()+std::min(extra.size(),limit-main.size()));\n\
+    \    S j=0,k=0;\n    const auto emit=[&](Term t){\n        if(!out.empty()&&out.back().exponent==t.exponent){out.back().coefficient+=t.coefficient;return\
+    \ true;}\n        if(out.size()==limit)return false;\n        out.push_back(t);\n\
+    \        return true;\n    };\n    while(j<main.size()||k<extra.size()){\n   \
+    \     const Term t=k==extra.size()||(j<main.size()&&main[j].exponent<extra[k].exponent)\n\
+    \           ? main[j++] : extra[k++];\n        if(!emit(t))return Status::output_limit;\n\
+    \    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state) {\n    U\
+    \ x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -1608,7 +1863,8 @@ data:
     \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
     \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
     \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
-    \    Plan p;MixedPlan mixed;TiledPlan tiles;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    Plan p;MixedPlan mixed;TiledPlan tiles;LadderPlan ladder;CorePlan core;\n\
+    \    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
     \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
     \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
     \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
@@ -1616,10 +1872,12 @@ data:
     \                                    && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))\n\
     \        mixed=mixed_dense_plan(x,y,dense_limit);\n    if(!p.a && !mixed.a &&\
     \ cfg.method==Method::automatic && pairs>cfg.max_pair_products\n       && std::min(x.size(),y.size())>1)\n\
-    \        tiles=tiled_plan(x,y,cfg,dense_limit);\n    auto method=cfg.method;\n\
-    \    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
-    \ || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))\n\
-    \            method=Method::direct;\n        else if(p.a||mixed.a||tiles.n) method=Method::dense;\n\
+    \        tiles=tiled_plan(x,y,cfg,dense_limit);\n    if(!p.a&&!mixed.a&&!tiles.n&&cfg.method==Method::automatic&&pairs>cfg.max_pair_products)\
+    \ {\n        ladder=ladder_plan(x,y,cfg,dense_limit);\n        if(!ladder.tiles.n)core=outlier_plan(x,y,cfg,dense_limit);\n\
+    \    }\n    auto method=cfg.method;\n    if(method==Method::automatic) {\n   \
+    \     if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096\
+    \ || !p.a || pairs<=2*W(p.size()))))\n            method=Method::direct;\n   \
+    \     else if(p.a||mixed.a||tiles.n||ladder.tiles.n||core.a.kept) method=Method::dense;\n\
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
@@ -1627,6 +1885,8 @@ data:
     \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
     \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
+    \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
+    \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
@@ -1637,20 +1897,24 @@ data:
   isVerificationFile: false
   path: fast/convolution/SparseNonnegativeConvolution.hpp
   requiredBy:
+  - tests/sparse_nonnegative_residue_ladders.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
+  - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
+  - tests/sparse_nonnegative_local_tiles.cpp
+  - tests/sparse_nonnegative_unit_pairs.cpp
+  - tests/sparse_nonnegative_retained_folds.cpp
+  - benchmarks/sparse_nonnegative_residue_ladders.cpp
+  - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - benchmarks/sparse_nonnegative_convolution.cpp
+  - benchmarks/sparse_nonnegative_dense_outliers.cpp
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
   - benchmarks/sparse_nonnegative_fold_retention.cpp
-  - benchmarks/sparse_nonnegative_tile_profiles.cpp
-  - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_unit_pairs.cpp
-  - tests/sparse_nonnegative_mixed_radix.cpp
-  - tests/sparse_nonnegative_local_tiles.cpp
-  - tests/sparse_nonnegative_retained_folds.cpp
-  - tests/sparse_nonnegative_fold_kernel.cpp
-  - tests/sparse_nonnegative_tile_profiles.cpp
-  - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 03:53:39+09:00'
+  timestamp: '2026-12-23 04:06:36+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -1752,6 +2016,22 @@ $N=n_a+n_b$ とすると、この追加探索は $O(N\log N)$ 時間・$O(N)$ �
 始点を引いた各指数と、因子を除いた各係数を厳密に比較する。両方が一致する区間では、前向き変換を共有する。同じ区間形状の対が十分に多く、保存する係数が合計 $$2^{18}$$ 個以内に収まる場合は、その部分積も再利用する。始点・因子の異なるすべての区間対は個別に出力へ反映する。
 
 実際に異なる形状数を $$U_a,U_b$$、区間対数を $$P=B_aB_b$$ とする。共有できた場合、NTT 部分は $$O((U_a+U_b+U_aU_b)L\log L)$$ 時間。保存を選ばない場合は $$U_aU_b$$ の代わりに $$P$$ とする。部分積の列挙・併合は別途 $$O(PL+P\log P+R\log R)$$ 時間。形状の比較に最悪 $$O((B_a+B_b)L\log(B_a+B_b))$$ 時間を加えるが、形状の整列を試すのは各入力について区間が4,096個以下の場合に限る。倍率や形状に繰り返しがなければ短縮は保証しない。
+
+### 等間隔の列が交互に現れる場合
+
+各入力の指数を、共通の刻み $$d$$ による余りで分ける。余りが異なる列は、元の昇順列では互いに混ざっていてよい。各入力で余りが8種類以下で、余りごとの指数を刻みで詰めると短い区間に収まる場合に使う。
+
+例えば、刻み $$d$$ の二列が $$0$$ と $$r$$ に始まるとき、同じ余りの列ごとに畳み込む。部分積には両列の始点の和を戻す。余り同士の和が $$d$$ 以上でもよく、異なる部分積が同じ指数を作った場合は加算する。各列の係数の共通因子もその列だけから除ける。
+
+よく現れる数項先との指数差を刻みの候補とし、すべての項について余り・列の幅・係数上界を確かめる。各側の列数を $$B_a,B_b$$、変換長を $$L$$、部分積を併合する前の項数を $$R$$ とすると、試した候補の数は定数で、入力整列後は $$O(N+(B_a+B_b+B_aB_b)L\log L+R\log R)$$ 時間。短い区間の経路と同じ NTT を使う。
+
+### ほとんどの指数が一つの等間隔区間に入る場合
+
+各入力から高々8項を除くと、残りの指数が一つの短い区間に同じ刻みで収まる場合も扱う。二つの区間内の項同士は、始点と刻み、係数の共通因子を除いて密な畳み込みをする。それ以外は、少数の例外項から直接積を求めて、同じ指数への寄与を加算する。
+
+これらは `automatic` で既存の直接・全体密・短区間経路を選ばなかった場合にのみ試す。例外項を含む積の総数が `max_pair_products` と入力項数の和の4倍の両方を超えない場合に、二番目の経路を使う。`method=folded` はどちらも試さず、`max_pair_products=0` では例外項の直接積を使わない。新経路の戻り値の `method` は `dense`。
+
+例外を除いた変換長を $$L$$、例外項を含む積の総数を $$P$$ とすると、入力整列後は $$O(N+L\log L+P\log P+T)$$ 時間、$$O(N+L+P+T)$$ 領域。適切な刻みや区間が見つからない場合は従来の折り畳みに戻る。
 
 折り畳みでは指数を小さな素数で割った余りに集め、係数の総和・指数の一次および二次モーメントを計算する。非負係数では加重分散が零のときだけ、零でない項が一つの指数に集まる。バケットの整数平均が分かった後は、その平均からの加重二乗偏差を確認する。整数上界を覆うだけの異なる NTT の法で零と確認し、復元済みの項は次の回から差し引く。非零項をすべて回収するまで、正確な全結果としては返さない。
 
@@ -1924,6 +2204,26 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 | 一般の係数（`random`） | 196,980 | 0.318 → 0.309 | 8 → 8 | 38.1 → 38.1 |
 
 再現コードは `benchmarks/sparse_nonnegative_fold_retention.cpp`。最初の2行では最大の変換長も1,048,576から524,288に縮んだ。すべての出力項を独立の積と照合した。その他の対照では回数や RSS はほぼ変わらず、同じ短縮は保証しない。
+
+### 交互の等間隔列・少数の例外項の再計測
+
+比較元は自己畳み込みの偶数復元版（ヘッダ blob `ce3ca225`）。同じ Xeon コアで GCC 14.2 `-O3 -march=native` を使い、版を交互に実行した。上から7行は3回ずつ、対照の2行は7回ずつの実時間中央値。入力生成と独立照合は計測外。
+
+| 再現ケース | 非零出力 | 旧版 → 今回（秒） |
+| --- | ---: | ---: |
+| 等間隔区間に例外3項（`raw 202612230131`） | 200,008 | 0.369 → 0.0338 |
+| 刻みあり・係数が大きい例外付き（`heavy-stride 178119071246`） | 200,008 | 0.519 → 0.0508 |
+| 別シードの例外付き（`raw 1107417826001`） | 200,008 | 0.457 → 0.0382 |
+| 二列が交互に現れ、繰り上がりあり（`carry 202612230321`） | 199,996 | 0.379 → 0.0589 |
+| 別シード、広い刻み（`wide 178119071246`） | 199,996 | 0.542 → 0.0601 |
+| 二列、係数が大きい（`mass 1107417826001`） | 199,996 | 0.504 → 0.0596 |
+| 三列（`triple 178119071246`） | 199,989 | 0.286 → 0.0558 |
+| 各入力に例外1項、従来も密経路（`one 202612230131`） | 200,000 | 0.123 → 0.128 |
+| 広く散った指数、引き続き折り畳み（`scatter 202612230131`） | 196,249 | 0.168 → 0.168 |
+
+上から7行は折り畳みから密経路へ切り替わった。例えば広い刻みの二列で、プロセス最大 RSS の中央値は約42.5 MiBから15.0 MiBに減った。他の形に同じ短縮は保証しない。全項を独立な区間内の積と併合、または直接積と照合した。
+
+再現コードは `benchmarks/sparse_nonnegative_dense_outliers.cpp` と `benchmarks/sparse_nonnegative_residue_ladders.cpp`。
 
 ## 参考
 

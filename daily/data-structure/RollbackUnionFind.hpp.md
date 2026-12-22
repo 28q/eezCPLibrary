@@ -72,10 +72,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RollbackUnionFind.hpp
   requiredBy:
-  - benchmarks/cactus_vertex_failures.cpp
-  - daily/graph/BatchEdgeFailureConnectivity.hpp
   - tests/daily_standard_structures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - benchmarks/cactus_vertex_failures.cpp
+  - daily/graph/BatchEdgeFailureConnectivity.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

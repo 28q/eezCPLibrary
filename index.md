@@ -195,6 +195,9 @@ data:
       path: benchmarks/sparse_nonnegative_convolution.cpp
       title: benchmarks/sparse_nonnegative_convolution.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_dense_outliers.cpp
+      title: benchmarks/sparse_nonnegative_dense_outliers.cpp
+    - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_fold_retention.cpp
       title: benchmarks/sparse_nonnegative_fold_retention.cpp
     - icon: ':warning:'
@@ -203,6 +206,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_mixed_radix.cpp
       title: benchmarks/sparse_nonnegative_mixed_radix.cpp
+    - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_residue_ladders.cpp
+      title: benchmarks/sparse_nonnegative_residue_ladders.cpp
     - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_tile_profiles.cpp
       title: benchmarks/sparse_nonnegative_tile_profiles.cpp
@@ -6019,6 +6025,9 @@ data:
       path: tests/sparse_nonnegative_convolution.cpp
       title: tests/sparse_nonnegative_convolution.cpp
     - icon: ':warning:'
+      path: tests/sparse_nonnegative_dense_outliers.cpp
+      title: tests/sparse_nonnegative_dense_outliers.cpp
+    - icon: ':warning:'
       path: tests/sparse_nonnegative_fold_kernel.cpp
       title: tests/sparse_nonnegative_fold_kernel.cpp
     - icon: ':warning:'
@@ -6027,6 +6036,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_mixed_radix.cpp
       title: tests/sparse_nonnegative_mixed_radix.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_residue_ladders.cpp
+      title: tests/sparse_nonnegative_residue_ladders.cpp
     - icon: ':warning:'
       path: tests/sparse_nonnegative_retained_folds.cpp
       title: tests/sparse_nonnegative_retained_folds.cpp
