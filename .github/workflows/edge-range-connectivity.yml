@@ -1,0 +1,37 @@
+name: Edge range connectivity
+on:
+  pull_request:
+    paths:
+      - "fast/graph/EdgeRangeConnectivity.hpp"
+      - "daily/data-structure/PotentialUnionFind.hpp"
+      - "daily/data-structure/StaticBitVector.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "docs/graph/EdgeRangeConnectivity.md"
+      - "tests/fast_edge_range_connectivity.cpp"
+      - "benchmarks/edge_range_connectivity.cpp"
+      - ".github/workflows/edge-range-connectivity.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  edge-range-connectivity:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test edge ranges and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_edge_range_connectivity.cpp -o /tmp/edge-range-test
+          /tmp/edge-range-test
+          printf '#include "fast/graph/EdgeRangeConnectivity.hpp"\nint main() {}\n' > /tmp/edge-range-header.cpp
+          "$CXX" $flags -I. /tmp/edge-range-header.cpp -o /tmp/edge-range-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/EdgeRangeConnectivity.md | sed '1d;$d' > /tmp/edge-range-guide.cpp
+          "$CXX" $flags -I. /tmp/edge-range-guide.cpp -o /tmp/edge-range-guide
+          /tmp/edge-range-guide

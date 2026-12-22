@@ -5,13 +5,24 @@
 #include <limits>
 #include <span>
 #include <stdexcept>
+#include <type_traits>
+#include <utility>
 #include <vector>
 
 namespace eez::daily {
 
 struct DynamicFunctionalOrbit { int entry,tail_length,cycle_length; };
 
-class DynamicFunctionalGraph {
+namespace detail {
+
+struct EmptyFunctionalGraphFold {};
+
+// A rooted forest with one omitted outgoing edge per functional cycle.
+// Augmentation sees only the two auxiliary children, never virtual children.
+template<class Augmentation>
+class DynamicFunctionalGraphCore {
+protected:
+    [[no_unique_address]] Augmentation augmentation_;
     struct Node { int child[2]{},parent = 0,size = 1; };
     std::vector<Node> node;
     std::vector<int> extra, successor; // internal IDs start at 1; zero is absent.
@@ -32,6 +43,8 @@ class DynamicFunctionalGraph {
     }
     void pull(int x) {
         node[x].size = 1+node[node[x].child[0]].size+node[node[x].child[1]].size;
+        if constexpr (!std::is_same_v<Augmentation,EmptyFunctionalGraphFold>)
+            augmentation_.pull(x,node[x].child[0],node[x].child[1]);
     }
     void rotate(int x) {
         const int p = node[x].parent,g = node[p].parent,d = node[p].child[1] == x;
@@ -87,8 +100,9 @@ class DynamicFunctionalGraph {
     }
 
 public:
-    explicit DynamicFunctionalGraph(std::span<const int> next)
-        : node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end()) {
+    explicit DynamicFunctionalGraphCore(std::span<const int> next,Augmentation augmentation)
+        : augmentation_(std::move(augmentation)),
+          node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end()) {
         node[0].size = 0;
         for (int v : next) index(v);
         for (std::size_t u = 0; u < next.size(); ++u) attach(static_cast<int>(u)+1,index(next[u]));
@@ -132,6 +146,20 @@ public:
         access(entry);
         return {entry-1,d-depth(entry),cycle};
     }
+};
+
+} // namespace detail
+
+class DynamicFunctionalGraph : private detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold> {
+    using Core=detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold>;
+public:
+    explicit DynamicFunctionalGraph(std::span<const int> next) : Core(next,{}) {}
+
+    int size() const { return Core::size(); }
+    int next(int u) const { return Core::next(u); }
+    void set_next(int u,int v) { Core::set_next(u,v); }
+    int jump(int v,std::uint64_t steps) { return Core::jump(v,steps); }
+    DynamicFunctionalOrbit orbit(int v) { return Core::orbit(v); }
 };
 
 } // namespace eez::daily

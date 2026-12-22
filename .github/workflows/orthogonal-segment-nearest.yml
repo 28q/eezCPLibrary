@@ -1,0 +1,40 @@
+name: Fast weighted orthogonal segment nearest
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/OrthogonalSegmentNearest.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "docs/geometry/OrthogonalSegmentNearest.md"
+      - "tests/orthogonal_segment_nearest.cpp"
+      - "benchmarks/orthogonal_segment_nearest.cpp"
+      - ".github/workflows/orthogonal-segment-nearest.yml"
+  push:
+    paths:
+      - "fast/geometry/OrthogonalSegmentNearest.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "docs/geometry/OrthogonalSegmentNearest.md"
+      - "tests/orthogonal_segment_nearest.cpp"
+      - "benchmarks/orthogonal_segment_nearest.cpp"
+      - ".github/workflows/orthogonal-segment-nearest.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact metrics, switches and signed limits without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/orthogonal_segment_nearest.cpp -o /tmp/orthogonal-segment-oracle
+          /tmp/orthogonal-segment-oracle
+          printf '#include "fast/geometry/OrthogonalSegmentNearest.hpp"\nint main(){}\n' >/tmp/orthogonal-segment-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/orthogonal-segment-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/geometry/OrthogonalSegmentNearest.md >/tmp/orthogonal-segment-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/orthogonal-segment-example.cpp -o /tmp/orthogonal-segment-example
+          /tmp/orthogonal-segment-example

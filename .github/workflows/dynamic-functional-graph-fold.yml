@@ -1,0 +1,41 @@
+name: Dynamic functional graph ordered fold
+on:
+  pull_request:
+    paths:
+      - "daily/graph/DynamicFunctionalGraph.hpp"
+      - "daily/graph/FunctionalGraphFold.hpp"
+      - "fast/graph/DynamicFunctionalGraphFold.hpp"
+      - "docs/graph/DynamicFunctionalGraphFold.md"
+      - "tests/daily_dynamic_functional_graph.cpp"
+      - "tests/dynamic_functional_graph_reference.hpp"
+      - "tests/fast_dynamic_functional_graph_fold.cpp"
+      - "tests/functional_graph_fold.cpp"
+      - "benchmarks/dynamic_functional_graph_fold.cpp"
+      - ".github/workflows/dynamic-functional-graph-fold.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  dynamic-functional-graph-fold:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test dynamic fold, old topology compatibility and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          for test in daily_dynamic_functional_graph functional_graph_fold fast_dynamic_functional_graph_fold; do
+            "$CXX" $flags "tests/$test.cpp" -o "/tmp/$test"
+            "/tmp/$test"
+          done
+          printf '#include "fast/graph/DynamicFunctionalGraphFold.hpp"\nint main() {}\n' > /tmp/dynamic-functional-fold-header.cpp
+          "$CXX" $flags -I. /tmp/dynamic-functional-fold-header.cpp -o /tmp/dynamic-functional-fold-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/DynamicFunctionalGraphFold.md | sed '1d;$d' > /tmp/dynamic-functional-fold-example.cpp
+          "$CXX" $flags -I. /tmp/dynamic-functional-fold-example.cpp -o /tmp/dynamic-functional-fold-example
+          /tmp/dynamic-functional-fold-example
