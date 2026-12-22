@@ -1,0 +1,27 @@
+name: Geometry weighted-box-maximum-depth
+on:
+  pull_request:
+    paths:
+      - 'fast/geometry/WeightedBoxMaximumDepth.hpp'
+      - 'tests/weighted_box_maximum_depth.cpp'
+      - '.github/workflows/weighted-box-maximum-depth.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fast/geometry/WeightedBoxMaximumDepth.hpp'
+      - 'tests/weighted_box_maximum_depth.cpp'
+      - '.github/workflows/weighted-box-maximum-depth.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test with UBSan
+        run: |
+          ${{ matrix.compiler }} -std=c++20 -O2 -Wall -Wextra -Werror -I . -fsanitize=undefined -fno-sanitize-recover=all tests/weighted_box_maximum_depth.cpp -o /tmp/weighted_box_maximum_depth
+          /tmp/weighted_box_maximum_depth

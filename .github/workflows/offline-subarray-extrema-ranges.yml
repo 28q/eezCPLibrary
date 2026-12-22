@@ -1,0 +1,27 @@
+name: Data structure offline-subarray-extrema-ranges
+on:
+  pull_request:
+    paths:
+      - 'fast/data-structure/OfflineSubarrayExtremaRanges.hpp'
+      - 'tests/offline_subarray_extrema_ranges.cpp'
+      - '.github/workflows/offline-subarray-extrema-ranges.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'fast/data-structure/OfflineSubarrayExtremaRanges.hpp'
+      - 'tests/offline_subarray_extrema_ranges.cpp'
+      - '.github/workflows/offline-subarray-extrema-ranges.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test with UBSan
+        run: |
+          ${{ matrix.compiler }} -std=c++20 -O2 -Wall -Wextra -Werror -I . -fsanitize=undefined -fno-sanitize-recover=all tests/offline_subarray_extrema_ranges.cpp -o /tmp/offline_subarray_extrema_ranges
+          /tmp/offline_subarray_extrema_ranges
