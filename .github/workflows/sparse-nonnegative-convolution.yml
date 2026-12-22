@@ -15,6 +15,7 @@ on:
       - 'tests/sparse_nonnegative_tile_profiles.cpp'
       - 'tests/sparse_nonnegative_dense_outliers.cpp'
       - 'tests/sparse_nonnegative_residue_ladders.cpp'
+      - 'tests/sparse_nonnegative_factored_origins.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -22,6 +23,7 @@ on:
       - 'benchmarks/sparse_nonnegative_tile_profiles.cpp'
       - 'benchmarks/sparse_nonnegative_dense_outliers.cpp'
       - 'benchmarks/sparse_nonnegative_residue_ladders.cpp'
+      - 'benchmarks/sparse_nonnegative_factored_origins.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
   pull_request:
@@ -38,6 +40,7 @@ on:
       - 'tests/sparse_nonnegative_tile_profiles.cpp'
       - 'tests/sparse_nonnegative_dense_outliers.cpp'
       - 'tests/sparse_nonnegative_residue_ladders.cpp'
+      - 'tests/sparse_nonnegative_factored_origins.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -45,6 +48,7 @@ on:
       - 'benchmarks/sparse_nonnegative_tile_profiles.cpp'
       - 'benchmarks/sparse_nonnegative_dense_outliers.cpp'
       - 'benchmarks/sparse_nonnegative_residue_ladders.cpp'
+      - 'benchmarks/sparse_nonnegative_factored_origins.cpp'
       - 'docs/convolution/SparseNonnegativeConvolution.md'
       - '.github/workflows/sparse-nonnegative-convolution.yml'
 
@@ -83,6 +87,8 @@ jobs:
           /tmp/sparse-nonnegative-dense_outliers-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_residue_ladders.cpp -o /tmp/sparse-nonnegative-residue_ladders-test
           /tmp/sparse-nonnegative-residue_ladders-test
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-test
+          /tmp/sparse-nonnegative-factored-origins-test
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
@@ -106,6 +112,8 @@ jobs:
             /tmp/sparse-nonnegative-dense_outliers-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_residue_ladders.cpp -o /tmp/sparse-nonnegative-residue_ladders-avx2
             /tmp/sparse-nonnegative-residue_ladders-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-avx2
+            /tmp/sparse-nonnegative-factored-origins-avx2
           fi
       - name: Build the benchmark driver
         run: |
@@ -116,6 +124,7 @@ jobs:
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_tile_profiles.cpp -o /tmp/sparse-nonnegative-profile-bench
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_dense_outliers.cpp -o /tmp/sparse-nonnegative-dense_outliers-bench
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_residue_ladders.cpp -o /tmp/sparse-nonnegative-residue_ladders-bench
+          "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-bench
       - name: Compile and run the documented example
         run: |
           sed -n '/^~~~cpp$/,/^~~~$/{ /^~~~/d; p; }' docs/convolution/SparseNonnegativeConvolution.md > /tmp/sparse-nonnegative-doc.cpp
