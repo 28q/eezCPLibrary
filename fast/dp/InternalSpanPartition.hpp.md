@@ -213,8 +213,8 @@ data:
   isVerificationFile: false
   path: fast/dp/InternalSpanPartition.hpp
   requiredBy:
-  - benchmarks/internal_span_partition.cpp
   - tests/internal_span_partition.cpp
+  - benchmarks/internal_span_partition.cpp
   timestamp: '2026-12-22 12:05:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

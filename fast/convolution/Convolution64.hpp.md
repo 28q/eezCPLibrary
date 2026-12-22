@@ -9,6 +9,9 @@ data:
     path: benchmarks/sparse_nonnegative_dense_outliers.cpp
     title: benchmarks/sparse_nonnegative_dense_outliers.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_factored_origins.cpp
+    title: benchmarks/sparse_nonnegative_factored_origins.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_fold_retention.cpp
     title: benchmarks/sparse_nonnegative_fold_retention.cpp
   - icon: ':warning:'
@@ -36,6 +39,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_dense_outliers.cpp
     title: tests/sparse_nonnegative_dense_outliers.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_factored_origins.cpp
+    title: tests/sparse_nonnegative_factored_origins.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_fold_kernel.cpp
     title: tests/sparse_nonnegative_fold_kernel.cpp
@@ -205,25 +211,27 @@ data:
   isVerificationFile: false
   path: fast/convolution/Convolution64.hpp
   requiredBy:
-  - fast/convolution/SparseNonnegativeConvolution.hpp
-  - benchmarks/sparse_nonnegative_convolution.cpp
-  - benchmarks/sparse_nonnegative_mixed_radix.cpp
-  - benchmarks/sparse_nonnegative_local_tiles.cpp
-  - benchmarks/sparse_nonnegative_fold_retention.cpp
-  - benchmarks/sparse_nonnegative_residue_ladders.cpp
-  - benchmarks/sparse_nonnegative_tile_profiles.cpp
-  - benchmarks/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_residue_ladders.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
+  - tests/sparse_nonnegative_fold_kernel.cpp
   - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_unit_pairs.cpp
+  - tests/sparse_nonnegative_dense_outliers.cpp
   - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_factored_origins.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
   - tests/sparse_nonnegative_local_tiles.cpp
   - tests/convolution64.cpp
+  - tests/sparse_nonnegative_unit_pairs.cpp
   - tests/sparse_nonnegative_retained_folds.cpp
-  - tests/sparse_nonnegative_residue_ladders.cpp
-  - tests/sparse_nonnegative_fold_kernel.cpp
-  - tests/sparse_nonnegative_tile_profiles.cpp
-  - tests/sparse_nonnegative_dense_outliers.cpp
-  - tests/sparse_nonnegative_strided_tiles.cpp
+  - fast/convolution/SparseNonnegativeConvolution.hpp
+  - benchmarks/sparse_nonnegative_residue_ladders.cpp
+  - benchmarks/sparse_nonnegative_tile_profiles.cpp
+  - benchmarks/sparse_nonnegative_convolution.cpp
+  - benchmarks/sparse_nonnegative_dense_outliers.cpp
+  - benchmarks/sparse_nonnegative_mixed_radix.cpp
+  - benchmarks/sparse_nonnegative_factored_origins.cpp
+  - benchmarks/sparse_nonnegative_local_tiles.cpp
+  - benchmarks/sparse_nonnegative_fold_retention.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

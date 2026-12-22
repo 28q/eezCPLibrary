@@ -201,6 +201,9 @@ data:
       path: benchmarks/sparse_nonnegative_dense_outliers.cpp
       title: benchmarks/sparse_nonnegative_dense_outliers.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_factored_origins.cpp
+      title: benchmarks/sparse_nonnegative_factored_origins.cpp
+    - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_fold_retention.cpp
       title: benchmarks/sparse_nonnegative_fold_retention.cpp
     - icon: ':warning:'
@@ -6042,6 +6045,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_dense_outliers.cpp
       title: tests/sparse_nonnegative_dense_outliers.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_factored_origins.cpp
+      title: tests/sparse_nonnegative_factored_origins.cpp
     - icon: ':warning:'
       path: tests/sparse_nonnegative_fold_kernel.cpp
       title: tests/sparse_nonnegative_fold_kernel.cpp

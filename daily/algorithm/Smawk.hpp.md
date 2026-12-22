@@ -141,33 +141,33 @@ data:
   isVerificationFile: false
   path: daily/algorithm/Smawk.hpp
   requiredBy:
+  - tests/convex_kernel_min.cpp
+  - tests/bounded_monotone_low_runs.cpp
+  - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_affine_pieces.cpp
+  - tests/bounded_monotone_value_dual.cpp
+  - tests/causal_monge_dp.cpp
+  - tests/bounded_monotone_parity.cpp
+  - tests/smawk_convex_farthest.cpp
+  - tests/bounded_monotone_marginal.cpp
+  - tests/bounded_monotone_affine_periods.cpp
+  - verify/custom/causal_monge_dp.cpp
   - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - benchmarks/bounded_monotone_periods.cpp
+  - benchmarks/bounded_monotone_min_plus.cpp
+  - benchmarks/bounded_monotone_structures.cpp
   - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_one_width.cpp
-  - benchmarks/bounded_monotone_structures.cpp
-  - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_marginal.cpp
-  - benchmarks/bounded_monotone_periods.cpp
-  - daily/dp/CausalMongeDP.hpp
   - daily/geometry/ConvexFarthest.hpp
   - daily/convolution/ConvexKernelMin.hpp
-  - verify/custom/causal_monge_dp.cpp
-  - tests/bounded_monotone_affine_periods.cpp
-  - tests/bounded_monotone_low_runs.cpp
-  - tests/convex_kernel_min.cpp
-  - tests/bounded_monotone_value_dual.cpp
-  - tests/bounded_monotone_affine_pieces.cpp
-  - tests/smawk_convex_farthest.cpp
-  - tests/bounded_monotone_min_plus.cpp
-  - tests/bounded_monotone_parity.cpp
-  - tests/bounded_monotone_marginal.cpp
-  - tests/causal_monge_dp.cpp
+  - daily/dp/CausalMongeDP.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-convex.test.cpp
   - verify/verify-yosupo-convolution/yosupo-min-plus-convolution-convex-arbitrary.test.cpp
-  - verify/verify-yosupo-geometry/yosupo-all-furthest-neighbors.test.cpp
 documentation_of: daily/algorithm/Smawk.hpp
 layout: document
 title: "SMAWK \u306B\u3088\u308B\u5168\u5358\u8ABF\u884C\u5217\u306E\u884C\u6700\u9069\

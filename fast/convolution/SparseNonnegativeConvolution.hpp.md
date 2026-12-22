@@ -12,6 +12,9 @@ data:
     path: benchmarks/sparse_nonnegative_dense_outliers.cpp
     title: benchmarks/sparse_nonnegative_dense_outliers.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_factored_origins.cpp
+    title: benchmarks/sparse_nonnegative_factored_origins.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_fold_retention.cpp
     title: benchmarks/sparse_nonnegative_fold_retention.cpp
   - icon: ':warning:'
@@ -32,6 +35,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_dense_outliers.cpp
     title: tests/sparse_nonnegative_dense_outliers.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_factored_origins.cpp
+    title: tests/sparse_nonnegative_factored_origins.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_fold_kernel.cpp
     title: tests/sparse_nonnegative_fold_kernel.cpp
@@ -530,8 +536,49 @@ data:
     \        return true;\n    };\n    while(j<main.size()||k<extra.size()){\n   \
     \     const Term t=k==extra.size()||(j<main.size()&&main[j].exponent<extra[k].exponent)\n\
     \           ? main[j++] : extra[k++];\n        if(!emit(t))return Status::output_limit;\n\
-    \    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state) {\n    U\
-    \ x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    }\n    return Status::exact;\n}\n\n// Identical weighted short blocks can\
+    \ be factored into a shared local\n// polynomial and a polynomial of their origins.\
+    \ Combine repeated sums of\n// origins before expanding the shared local product.\n\
+    struct FactoredTiles {\n    std::vector<Term> origins, shape;\n    U mass=0,peak=0;\n\
+    };\ninline FactoredTiles factor_tiles(const std::vector<Term>& xs,S width) {\n\
+    \    const auto tiles=make_tiles(xs,width,1);\n    if(tiles.size()<4 || tiles.size()>4096)return\
+    \ {};\n    const auto& first=tiles.front();\n    if(first.last-first.first<8)return\
+    \ {};\n    FactoredTiles result;\n    result.shape.reserve(first.last-first.first);\n\
+    \    result.origins.reserve(tiles.size());\n    result.mass=first.mass;result.peak=first.peak;\n\
+    \    for(S i=first.first;i<first.last;++i)\n        result.shape.push_back({xs[i].exponent-first.origin,xs[i].coefficient/first.factor});\n\
+    \    for(const auto& t:tiles) {\n        if(t.last-t.first!=result.shape.size()||t.span!=first.span)return\
+    \ {};\n        for(S i=0;i<result.shape.size();++i) {\n            const auto\
+    \ x=xs[t.first+i];\n            if(x.exponent-t.origin!=result.shape[i].exponent\
+    \ ||\n               x.coefficient/t.factor!=result.shape[i].coefficient)return\
+    \ {};\n        }\n        result.origins.push_back({t.origin,t.factor});\n   \
+    \ }\n    return result;\n}\ninline bool factored_origin_product(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                                    const Options&\
+    \ opts,S dense_limit,Result& result) {\n    const S cap=std::min(dense_limit,opts.max_transform);\n\
+    \    if(std::min(a.size(),b.size())<2048 || cap<64 || !opts.max_pair_products)return\
+    \ false;\n    const S width=std::min(S(1024),std::bit_floor(cap)/2);\n    const\
+    \ auto x=factor_tiles(a,width);\n    if(x.origins.empty())return false;\n    const\
+    \ auto y=factor_tiles(b,width);\n    if(y.origins.empty())return false;\n    const\
+    \ W origin_pairs=W(x.origins.size())*y.origins.size();\n    if(origin_pairs>std::min(opts.max_pair_products,S(500'000)))return\
+    \ false;\n    if(origin_pairs>16384) {\n        const auto xp=ladder_periods(x.origins),yp=ladder_periods(y.origins);\n\
+    \        bool repeat=false;\n        for(U d:xp)if(d&&std::find(yp.begin(),yp.end(),d)!=yp.end())repeat=true;\n\
+    \        if(!repeat)return false;\n    }\n    std::vector<Term> high,low;\n  \
+    \  const auto commit=[&](Status status) {\n        result.method=Method::dense;\n\
+    \        result.status=status;\n        return true;\n    };\n    const auto hs=direct(x.origins,y.origins,opts,high);\n\
+    \    if(hs==Status::output_limit)return commit(hs);\n    if(hs!=Status::exact)return\
+    \ false;\n    const Plan p{0,1,1,static_cast<S>(x.shape.back().exponent+1),static_cast<S>(y.shape.back().exponent+1)};\n\
+    \    if(dense(x.shape,y.shape,p,std::min(W(x.mass)*y.peak,W(y.mass)*x.peak),opts.max_output,low)==Status::output_limit)\n\
+    \        return commit(Status::output_limit);\n    const W raw=W(high.size())*low.size();\n\
+    \    const U wide=low.back().exponent;\n    bool separated=true;\n    for(S i=1;i<high.size();++i)\n\
+    \        if(high[i].exponent-high[i-1].exponent<=wide){separated=false;break;}\n\
+    \    if(separated&&raw>opts.max_output)return commit(Status::output_limit);\n\
+    \    if(raw>std::min(W(1'250'000),W(opts.max_output)*3))return false;\n    std::vector<Term>\
+    \ out;\n    out.reserve(static_cast<S>(raw));\n    for(auto h:high)for(auto l:low)out.push_back({h.exponent+l.exponent,h.coefficient*l.coefficient});\n\
+    \    if(!separated){\n        std::sort(out.begin(),out.end(),by_exponent);\n\
+    \        S k=0;\n        for(auto t:out) {\n            if(k&&out[k-1].exponent==t.exponent)out[k-1].coefficient+=t.coefficient;\n\
+    \            else out[k++]=t;\n        }\n        out.resize(k);\n        if(k>opts.max_output)return\
+    \ commit(Status::output_limit);\n    }\n    result.terms=std::move(out);\n   \
+    \ return commit(Status::exact);\n}\n\ninline U next_seed(U& state) {\n    U x\
+    \ = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -1004,7 +1051,8 @@ data:
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
-    \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
+    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
     \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
@@ -1413,8 +1461,49 @@ data:
     \        return true;\n    };\n    while(j<main.size()||k<extra.size()){\n   \
     \     const Term t=k==extra.size()||(j<main.size()&&main[j].exponent<extra[k].exponent)\n\
     \           ? main[j++] : extra[k++];\n        if(!emit(t))return Status::output_limit;\n\
-    \    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state) {\n    U\
-    \ x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    }\n    return Status::exact;\n}\n\n// Identical weighted short blocks can\
+    \ be factored into a shared local\n// polynomial and a polynomial of their origins.\
+    \ Combine repeated sums of\n// origins before expanding the shared local product.\n\
+    struct FactoredTiles {\n    std::vector<Term> origins, shape;\n    U mass=0,peak=0;\n\
+    };\ninline FactoredTiles factor_tiles(const std::vector<Term>& xs,S width) {\n\
+    \    const auto tiles=make_tiles(xs,width,1);\n    if(tiles.size()<4 || tiles.size()>4096)return\
+    \ {};\n    const auto& first=tiles.front();\n    if(first.last-first.first<8)return\
+    \ {};\n    FactoredTiles result;\n    result.shape.reserve(first.last-first.first);\n\
+    \    result.origins.reserve(tiles.size());\n    result.mass=first.mass;result.peak=first.peak;\n\
+    \    for(S i=first.first;i<first.last;++i)\n        result.shape.push_back({xs[i].exponent-first.origin,xs[i].coefficient/first.factor});\n\
+    \    for(const auto& t:tiles) {\n        if(t.last-t.first!=result.shape.size()||t.span!=first.span)return\
+    \ {};\n        for(S i=0;i<result.shape.size();++i) {\n            const auto\
+    \ x=xs[t.first+i];\n            if(x.exponent-t.origin!=result.shape[i].exponent\
+    \ ||\n               x.coefficient/t.factor!=result.shape[i].coefficient)return\
+    \ {};\n        }\n        result.origins.push_back({t.origin,t.factor});\n   \
+    \ }\n    return result;\n}\ninline bool factored_origin_product(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                                    const Options&\
+    \ opts,S dense_limit,Result& result) {\n    const S cap=std::min(dense_limit,opts.max_transform);\n\
+    \    if(std::min(a.size(),b.size())<2048 || cap<64 || !opts.max_pair_products)return\
+    \ false;\n    const S width=std::min(S(1024),std::bit_floor(cap)/2);\n    const\
+    \ auto x=factor_tiles(a,width);\n    if(x.origins.empty())return false;\n    const\
+    \ auto y=factor_tiles(b,width);\n    if(y.origins.empty())return false;\n    const\
+    \ W origin_pairs=W(x.origins.size())*y.origins.size();\n    if(origin_pairs>std::min(opts.max_pair_products,S(500'000)))return\
+    \ false;\n    if(origin_pairs>16384) {\n        const auto xp=ladder_periods(x.origins),yp=ladder_periods(y.origins);\n\
+    \        bool repeat=false;\n        for(U d:xp)if(d&&std::find(yp.begin(),yp.end(),d)!=yp.end())repeat=true;\n\
+    \        if(!repeat)return false;\n    }\n    std::vector<Term> high,low;\n  \
+    \  const auto commit=[&](Status status) {\n        result.method=Method::dense;\n\
+    \        result.status=status;\n        return true;\n    };\n    const auto hs=direct(x.origins,y.origins,opts,high);\n\
+    \    if(hs==Status::output_limit)return commit(hs);\n    if(hs!=Status::exact)return\
+    \ false;\n    const Plan p{0,1,1,static_cast<S>(x.shape.back().exponent+1),static_cast<S>(y.shape.back().exponent+1)};\n\
+    \    if(dense(x.shape,y.shape,p,std::min(W(x.mass)*y.peak,W(y.mass)*x.peak),opts.max_output,low)==Status::output_limit)\n\
+    \        return commit(Status::output_limit);\n    const W raw=W(high.size())*low.size();\n\
+    \    const U wide=low.back().exponent;\n    bool separated=true;\n    for(S i=1;i<high.size();++i)\n\
+    \        if(high[i].exponent-high[i-1].exponent<=wide){separated=false;break;}\n\
+    \    if(separated&&raw>opts.max_output)return commit(Status::output_limit);\n\
+    \    if(raw>std::min(W(1'250'000),W(opts.max_output)*3))return false;\n    std::vector<Term>\
+    \ out;\n    out.reserve(static_cast<S>(raw));\n    for(auto h:high)for(auto l:low)out.push_back({h.exponent+l.exponent,h.coefficient*l.coefficient});\n\
+    \    if(!separated){\n        std::sort(out.begin(),out.end(),by_exponent);\n\
+    \        S k=0;\n        for(auto t:out) {\n            if(k&&out[k-1].exponent==t.exponent)out[k-1].coefficient+=t.coefficient;\n\
+    \            else out[k++]=t;\n        }\n        out.resize(k);\n        if(k>opts.max_output)return\
+    \ commit(Status::output_limit);\n    }\n    result.terms=std::move(out);\n   \
+    \ return commit(Status::exact);\n}\n\ninline U next_seed(U& state) {\n    U x\
+    \ = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -1887,7 +1976,8 @@ data:
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
-    \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
+    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
     \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
@@ -1897,24 +1987,26 @@ data:
   isVerificationFile: false
   path: fast/convolution/SparseNonnegativeConvolution.hpp
   requiredBy:
-  - benchmarks/sparse_nonnegative_convolution.cpp
-  - benchmarks/sparse_nonnegative_mixed_radix.cpp
-  - benchmarks/sparse_nonnegative_local_tiles.cpp
-  - benchmarks/sparse_nonnegative_fold_retention.cpp
+  - tests/sparse_nonnegative_residue_ladders.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
+  - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_factored_origins.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
+  - tests/sparse_nonnegative_local_tiles.cpp
+  - tests/sparse_nonnegative_unit_pairs.cpp
+  - tests/sparse_nonnegative_retained_folds.cpp
   - benchmarks/sparse_nonnegative_residue_ladders.cpp
   - benchmarks/sparse_nonnegative_tile_profiles.cpp
+  - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_dense_outliers.cpp
-  - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_unit_pairs.cpp
-  - tests/sparse_nonnegative_mixed_radix.cpp
-  - tests/sparse_nonnegative_local_tiles.cpp
-  - tests/sparse_nonnegative_retained_folds.cpp
-  - tests/sparse_nonnegative_residue_ladders.cpp
-  - tests/sparse_nonnegative_fold_kernel.cpp
-  - tests/sparse_nonnegative_tile_profiles.cpp
-  - tests/sparse_nonnegative_dense_outliers.cpp
-  - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 04:06:36+09:00'
+  - benchmarks/sparse_nonnegative_mixed_radix.cpp
+  - benchmarks/sparse_nonnegative_factored_origins.cpp
+  - benchmarks/sparse_nonnegative_local_tiles.cpp
+  - benchmarks/sparse_nonnegative_fold_retention.cpp
+  timestamp: '2026-12-23 04:25:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -2032,6 +2124,16 @@ $N=n_a+n_b$ とすると、この追加探索は $O(N\log N)$ 時間・$O(N)$ �
 これらは `automatic` で既存の直接・全体密・短区間経路を選ばなかった場合にのみ試す。例外項を含む積の総数が `max_pair_products` と入力項数の和の4倍の両方を超えない場合に、二番目の経路を使う。`method=folded` はどちらも試さず、`max_pair_products=0` では例外項の直接積を使わない。新経路の戻り値の `method` は `dense`。
 
 例外を除いた変換長を $$L$$、例外項を含む積の総数を $$P$$ とすると、入力整列後は $$O(N+L\log L+P\log P+T)$$ 時間、$$O(N+L+P+T)$$ 領域。適切な刻みや区間が見つからない場合は従来の折り畳みに戻る。
+
+### 同じ短区間が繰り返され、始点の和も重複する場合
+
+各入力で、始点と係数の共通因子を除くと、すべての短区間が同じ形になるとする。入力を「始点を指数、共通因子を係数にした多項式」と「共通の短区間の多項式」の積に分ける。
+
+短区間対ごとに展開する代わりに、まず始点同士を畳み込んで、同じ始点の和をまとめる。その結果に、共通の短区間同士の積を掛ける。始点の和が重複する入力では、短区間の展開回数を減らせる。違う始点の和から同じ指数ができる場合も、最後に正確に加算する。
+
+`automatic` がこれまでの経路では折り畳みを選ぶ場合に限り、全区間の相対指数・正規化係数の一致を確かめる。始点の直接積は `max_pair_products` と50万の両方を上限とし、展開する項数にも上限を設ける。採用時の `method` は `dense`。条件が合わなければ、元の折り畳みを使う。
+
+始点の積の組数を $$H$$、短区間の変換長を $$L$$、展開した項数を $$R$$ とする。入力整列後は $$O(N+H\log H+L\log L+R\log R)$$ 時間、$$O(N+H+L+R)$$ 領域。展開区間が互いに離れていれば、展開後の再整列は不要で、この部分は $$O(R)$$ 時間。
 
 折り畳みでは指数を小さな素数で割った余りに集め、係数の総和・指数の一次および二次モーメントを計算する。非負係数では加重分散が零のときだけ、零でない項が一つの指数に集まる。バケットの整数平均が分かった後は、その平均からの加重二乗偏差を確認する。整数上界を覆うだけの異なる NTT の法で零と確認し、復元済みの項は次の回から差し引く。非零項をすべて回収するまで、正確な全結果としては返さない。
 
@@ -2224,6 +2326,19 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 上から7行は折り畳みから密経路へ切り替わった。例えば広い刻みの二列で、プロセス最大 RSS の中央値は約42.5 MiBから15.0 MiBに減った。他の形に同じ短縮は保証しない。全項を独立な区間内の積と併合、または直接積と照合した。
 
 再現コードは `benchmarks/sparse_nonnegative_dense_outliers.cpp` と `benchmarks/sparse_nonnegative_residue_ladders.cpp`。
+
+### 繰り返しの始点を先にまとめた再計測
+
+比較元は等間隔列・例外項対応版（ヘッダ blob `360b65c5`）。同じ Xeon コア、GCC 14.2 `-O3 -march=native` で版を交互に3回ずつ実行した関数全体の実時間中央値。独立な始点の積・短区間の積を使って全項を照合した。
+
+| 再現ケース | 非零出力 | 旧版 → 今回（秒） | 最大 RSS (MiB) |
+| --- | ---: | ---: | ---: |
+| 同じ形の短区間を510個前後並べる（`repeat 202612230506`） | 188,046 | 0.362 → 0.0242 | 45.4 → 16.6 |
+| 別シード、さらに広い間隔（`far 178119071246`） | 174,654 | 0.292 → 0.0184 | 46.6 → 15.1 |
+| 係数の大きい区間を含む（`mass 1107417826001`） | 188,046 | 0.363 → 0.0203 | 48.8 → 16.7 |
+| 1項の係数を変更し形を崩した場合（`different 202612230506`） | 188,046 | 0.286 → 0.298 | 45.6 → 45.6 |
+
+最初の3行だけが新経路を使う。最後の行は両版とも3回の折り畳みで、交互に実行した比の中央値は約0.98倍。再現コードは `benchmarks/sparse_nonnegative_factored_origins.cpp`。始点の和が広く散る入力や、形の異なる入力に同じ短縮はない。
 
 ## 参考
 

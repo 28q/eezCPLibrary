@@ -481,8 +481,49 @@ data:
     \        return true;\n    };\n    while(j<main.size()||k<extra.size()){\n   \
     \     const Term t=k==extra.size()||(j<main.size()&&main[j].exponent<extra[k].exponent)\n\
     \           ? main[j++] : extra[k++];\n        if(!emit(t))return Status::output_limit;\n\
-    \    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state) {\n    U\
-    \ x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    }\n    return Status::exact;\n}\n\n// Identical weighted short blocks can\
+    \ be factored into a shared local\n// polynomial and a polynomial of their origins.\
+    \ Combine repeated sums of\n// origins before expanding the shared local product.\n\
+    struct FactoredTiles {\n    std::vector<Term> origins, shape;\n    U mass=0,peak=0;\n\
+    };\ninline FactoredTiles factor_tiles(const std::vector<Term>& xs,S width) {\n\
+    \    const auto tiles=make_tiles(xs,width,1);\n    if(tiles.size()<4 || tiles.size()>4096)return\
+    \ {};\n    const auto& first=tiles.front();\n    if(first.last-first.first<8)return\
+    \ {};\n    FactoredTiles result;\n    result.shape.reserve(first.last-first.first);\n\
+    \    result.origins.reserve(tiles.size());\n    result.mass=first.mass;result.peak=first.peak;\n\
+    \    for(S i=first.first;i<first.last;++i)\n        result.shape.push_back({xs[i].exponent-first.origin,xs[i].coefficient/first.factor});\n\
+    \    for(const auto& t:tiles) {\n        if(t.last-t.first!=result.shape.size()||t.span!=first.span)return\
+    \ {};\n        for(S i=0;i<result.shape.size();++i) {\n            const auto\
+    \ x=xs[t.first+i];\n            if(x.exponent-t.origin!=result.shape[i].exponent\
+    \ ||\n               x.coefficient/t.factor!=result.shape[i].coefficient)return\
+    \ {};\n        }\n        result.origins.push_back({t.origin,t.factor});\n   \
+    \ }\n    return result;\n}\ninline bool factored_origin_product(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                                    const Options&\
+    \ opts,S dense_limit,Result& result) {\n    const S cap=std::min(dense_limit,opts.max_transform);\n\
+    \    if(std::min(a.size(),b.size())<2048 || cap<64 || !opts.max_pair_products)return\
+    \ false;\n    const S width=std::min(S(1024),std::bit_floor(cap)/2);\n    const\
+    \ auto x=factor_tiles(a,width);\n    if(x.origins.empty())return false;\n    const\
+    \ auto y=factor_tiles(b,width);\n    if(y.origins.empty())return false;\n    const\
+    \ W origin_pairs=W(x.origins.size())*y.origins.size();\n    if(origin_pairs>std::min(opts.max_pair_products,S(500'000)))return\
+    \ false;\n    if(origin_pairs>16384) {\n        const auto xp=ladder_periods(x.origins),yp=ladder_periods(y.origins);\n\
+    \        bool repeat=false;\n        for(U d:xp)if(d&&std::find(yp.begin(),yp.end(),d)!=yp.end())repeat=true;\n\
+    \        if(!repeat)return false;\n    }\n    std::vector<Term> high,low;\n  \
+    \  const auto commit=[&](Status status) {\n        result.method=Method::dense;\n\
+    \        result.status=status;\n        return true;\n    };\n    const auto hs=direct(x.origins,y.origins,opts,high);\n\
+    \    if(hs==Status::output_limit)return commit(hs);\n    if(hs!=Status::exact)return\
+    \ false;\n    const Plan p{0,1,1,static_cast<S>(x.shape.back().exponent+1),static_cast<S>(y.shape.back().exponent+1)};\n\
+    \    if(dense(x.shape,y.shape,p,std::min(W(x.mass)*y.peak,W(y.mass)*x.peak),opts.max_output,low)==Status::output_limit)\n\
+    \        return commit(Status::output_limit);\n    const W raw=W(high.size())*low.size();\n\
+    \    const U wide=low.back().exponent;\n    bool separated=true;\n    for(S i=1;i<high.size();++i)\n\
+    \        if(high[i].exponent-high[i-1].exponent<=wide){separated=false;break;}\n\
+    \    if(separated&&raw>opts.max_output)return commit(Status::output_limit);\n\
+    \    if(raw>std::min(W(1'250'000),W(opts.max_output)*3))return false;\n    std::vector<Term>\
+    \ out;\n    out.reserve(static_cast<S>(raw));\n    for(auto h:high)for(auto l:low)out.push_back({h.exponent+l.exponent,h.coefficient*l.coefficient});\n\
+    \    if(!separated){\n        std::sort(out.begin(),out.end(),by_exponent);\n\
+    \        S k=0;\n        for(auto t:out) {\n            if(k&&out[k-1].exponent==t.exponent)out[k-1].coefficient+=t.coefficient;\n\
+    \            else out[k++]=t;\n        }\n        out.resize(k);\n        if(k>opts.max_output)return\
+    \ commit(Status::output_limit);\n    }\n    result.terms=std::move(out);\n   \
+    \ return commit(Status::exact);\n}\n\ninline U next_seed(U& state) {\n    U x\
+    \ = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
     }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
     \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
@@ -955,7 +996,8 @@ data:
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
-    \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
+    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
     \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
@@ -1073,7 +1115,7 @@ data:
   isVerificationFile: false
   path: tests/sparse_nonnegative_residue_ladders.cpp
   requiredBy: []
-  timestamp: '2026-12-23 04:06:36+09:00'
+  timestamp: '2026-12-23 04:25:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sparse_nonnegative_residue_ladders.cpp
