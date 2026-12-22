@@ -25,7 +25,7 @@ int main() {
     assert(r.method == V::Method::doubling);
 
     // 同じ +1 でも、安い方の在庫は1回だけ。3歩の最小費用は 1+10+10。
-    std::vector<V::Move> stock{{{1},1}, {{1},10}};
+    std::vector<V::Move> stock{ { {1},1}, { {1},10}};
     V::UsageLimits cap{ {1, std::nullopt}, 3 };
     auto a = V::solve_bounded({0}, {3}, stock, cap);
     assert(a.status == V::Status::optimal && a.cost == 21);
