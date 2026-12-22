@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/active_forest_best_pair.cpp
+    title: benchmarks/active_forest_best_pair.cpp
+  - icon: ':warning:'
     path: benchmarks/offline_distinct_substring_ranges.cpp
     title: benchmarks/offline_distinct_substring_ranges.cpp
   - icon: ':heavy_check_mark:'
@@ -83,6 +86,13 @@ data:
     path: fast/string/OfflineDistinctSubstringRanges.hpp
     title: "\u5404\u4F4D\u7F6E\u533A\u9593\u306B\u73FE\u308C\u308B\u7570\u306A\u308B\
       \u90E8\u5206\u6587\u5B57\u5217\u306E\u500B\u6570\u3068\u9577\u3055\u306E\u548C"
+  - icon: ':warning:'
+    path: fast/tree/ActiveForestBestPair.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u6700\
+      \u826F\u30DA\u30A2"
+  - icon: ':warning:'
+    path: tests/active_forest_best_pair.cpp
+    title: tests/active_forest_best_pair.cpp
   - icon: ':warning:'
     path: tests/daily_all_root_tree_inversions.cpp
     title: tests/daily_all_root_tree_inversions.cpp
@@ -266,8 +276,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
+  - fast/tree/ActiveForestBestPair.hpp
   - fast/string/OfflineDistinctSubstringRanges.hpp
   - benchmarks/offline_distinct_substring_ranges.cpp
+  - benchmarks/active_forest_best_pair.cpp
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
@@ -302,6 +314,7 @@ data:
   - tests/daily_coverage_and_multisets.cpp
   - tests/daily_manhattan_distance_pairs.cpp
   - tests/daily_standard_structures.cpp
+  - tests/active_forest_best_pair.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_signed_sequence_dp.cpp
   - tests/daily_all_root_tree_inversions.cpp

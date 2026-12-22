@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/euclidean_color_separation.cpp
+    title: benchmarks/euclidean_color_separation.cpp
+  - icon: ':warning:'
+    path: fast/geometry/EuclideanColorSeparation.hpp
+    title: "\u8272\u304C\u7570\u306A\u308B\u70B9\u306E\u6700\u8FD1\u5BFE\u3068\u3001\
+      \u6307\u5B9A\u96C6\u5408\u3092\u307E\u305F\u3050\u6700\u8FD1\u5BFE"
+  - icon: ':warning:'
     path: tests/delaunay2.cpp
     title: tests/delaunay2.cpp
+  - icon: ':warning:'
+    path: tests/euclidean_color_separation.cpp
+    title: tests/euclidean_color_separation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-geometry/yosupo-euclidean-mst.test.cpp
@@ -217,7 +227,10 @@ data:
   isVerificationFile: false
   path: fast/geometry/Delaunay2.hpp
   requiredBy:
+  - fast/geometry/EuclideanColorSeparation.hpp
+  - benchmarks/euclidean_color_separation.cpp
   - tests/delaunay2.cpp
+  - tests/euclidean_color_separation.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

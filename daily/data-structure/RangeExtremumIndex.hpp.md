@@ -3,6 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/balanced_bracket_range_index.cpp
+    title: benchmarks/balanced_bracket_range_index.cpp
+  - icon: ':warning:'
+    path: benchmarks/rectangle_top_k_index.cpp
+    title: benchmarks/rectangle_top_k_index.cpp
+  - icon: ':warning:'
     path: daily/algorithm/TopKSubarraySums.hpp
     title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\u914D\
       \u5217\u3068\u7AEF\u70B9"
@@ -25,6 +31,14 @@ data:
     title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
       \u6587\u5B57\u5217"
   - icon: ':warning:'
+    path: fast/data-structure/RectangleTopKIndex.hpp
+    title: "\u9577\u65B9\u5F62\u5185\u306E\u4E0A\u4F4D K \u70B9\u3092\u91CD\u307F\u9806\
+      \u306B\u5217\u6319"
+  - icon: ':warning:'
+    path: fast/string/BalancedBracketRangeIndex.hpp
+    title: "\u533A\u9593\u5185\u306E\u6B63\u3057\u3044\u62EC\u5F27\u90E8\u5206\u6587\
+      \u5B57\u5217\u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
+  - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
   - icon: ':warning:'
@@ -34,8 +48,14 @@ data:
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
   - icon: ':warning:'
+    path: tests/fast_balanced_bracket_range_index.cpp
+    title: tests/fast_balanced_bracket_range_index.cpp
+  - icon: ':warning:'
     path: tests/range_extremum_index.cpp
     title: tests/range_extremum_index.cpp
+  - icon: ':warning:'
+    path: tests/rectangle_top_k_index.cpp
+    title: tests/rectangle_top_k_index.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/static_rmq.test.cpp
@@ -156,6 +176,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RangeExtremumIndex.hpp
   requiredBy:
+  - fast/data-structure/RectangleTopKIndex.hpp
+  - fast/string/BalancedBracketRangeIndex.hpp
+  - benchmarks/balanced_bracket_range_index.cpp
+  - benchmarks/rectangle_top_k_index.cpp
   - daily/algorithm/TopKSubarraySums.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/LexicographicSubsequence.hpp
@@ -166,6 +190,8 @@ data:
   - tests/daily_string_matching.cpp
   - tests/range_extremum_index.cpp
   - tests/daily_temporal_and_subarray_order.cpp
+  - tests/rectangle_top_k_index.cpp
+  - tests/fast_balanced_bracket_range_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

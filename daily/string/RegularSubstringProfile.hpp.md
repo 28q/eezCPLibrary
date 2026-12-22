@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_regular_substring_profile.cpp
     title: tests/daily_regular_substring_profile.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_regular_substring_index.cpp
+    title: tests/fast_dynamic_regular_substring_index.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -88,6 +91,7 @@ data:
   isVerificationFile: false
   path: daily/string/RegularSubstringProfile.hpp
   requiredBy:
+  - tests/fast_dynamic_regular_substring_index.cpp
   - tests/daily_regular_substring_profile.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

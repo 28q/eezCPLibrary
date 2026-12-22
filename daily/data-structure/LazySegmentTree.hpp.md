@@ -7,6 +7,9 @@ data:
       \u9593\u7A4D\u30FB\u5883\u754C\u63A2\u7D22\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dominance_downset.cpp
+    title: benchmarks/dominance_downset.cpp
+  - icon: ':warning:'
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
       \u90E8\u5206\u5217\u548C"
@@ -27,6 +30,10 @@ data:
     title: "\u30D1\u30B9\u66F4\u65B0\u306B\u5BFE\u5FDC\u3059\u308B\u6728\u306E\u6700\
       \u5927\u30FB\u6700\u5C0F\u90E8\u5206\u30D1\u30B9\u548C (TreePathSubpathExtrema)"
   - icon: ':warning:'
+    path: fast/optimization/DominanceDownset.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u70B9\u306E\u5357\u897F\u9589\u5305\u3092\u6700\
+      \u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
     path: tests/daily_axis_aligned_square_coverage.cpp
     title: tests/daily_axis_aligned_square_coverage.cpp
   - icon: ':warning:'
@@ -44,6 +51,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
+  - icon: ':warning:'
+    path: tests/dominance_downset.cpp
+    title: tests/dominance_downset.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -241,6 +251,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
+  - fast/optimization/DominanceDownset.hpp
+  - benchmarks/dominance_downset.cpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
@@ -248,6 +260,7 @@ data:
   - daily/geometry/AxisAlignedSquareCoverage.hpp
   - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp
+  - tests/dominance_downset.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp

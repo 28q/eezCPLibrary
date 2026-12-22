@@ -12,6 +12,9 @@ data:
   - name: benchmarks
     pages:
     - icon: ':warning:'
+      path: benchmarks/active_forest_best_pair.cpp
+      title: benchmarks/active_forest_best_pair.cpp
+    - icon: ':warning:'
       path: benchmarks/alignment_hamming_binary.cpp
       title: benchmarks/alignment_hamming_binary.cpp
     - icon: ':warning:'
@@ -20,6 +23,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/alphabetic_prefix_tree.cpp
       title: benchmarks/alphabetic_prefix_tree.cpp
+    - icon: ':warning:'
+      path: benchmarks/balanced_bracket_range_index.cpp
+      title: benchmarks/balanced_bracket_range_index.cpp
     - icon: ':warning:'
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
@@ -33,11 +39,17 @@ data:
       path: benchmarks/disjoint_subarray_cardinality_profile.cpp
       title: benchmarks/disjoint_subarray_cardinality_profile.cpp
     - icon: ':warning:'
+      path: benchmarks/dominance_downset.cpp
+      title: benchmarks/dominance_downset.cpp
+    - icon: ':warning:'
       path: benchmarks/dynamic_functional_graph_fold.cpp
       title: benchmarks/dynamic_functional_graph_fold.cpp
     - icon: ':warning:'
       path: benchmarks/dynamic_manhattan_closest_pair.cpp
       title: benchmarks/dynamic_manhattan_closest_pair.cpp
+    - icon: ':warning:'
+      path: benchmarks/dynamic_regular_substrings.cpp
+      title: benchmarks/dynamic_regular_substrings.cpp
     - icon: ':warning:'
       path: benchmarks/edge_range_connectivity.cpp
       title: benchmarks/edge_range_connectivity.cpp
@@ -45,8 +57,14 @@ data:
       path: benchmarks/edge_trussness.cpp
       title: benchmarks/edge_trussness.cpp
     - icon: ':warning:'
+      path: benchmarks/euclidean_color_separation.cpp
+      title: benchmarks/euclidean_color_separation.cpp
+    - icon: ':warning:'
       path: benchmarks/forest_isotonic_regression.cpp
       title: benchmarks/forest_isotonic_regression.cpp
+    - icon: ':warning:'
+      path: benchmarks/forest_portal_distances.cpp
+      title: benchmarks/forest_portal_distances.cpp
     - icon: ':warning:'
       path: benchmarks/fps_analytic998.cpp
       title: benchmarks/fps_analytic998.cpp
@@ -111,6 +129,9 @@ data:
       path: benchmarks/rectangle_intersection_components.cpp
       title: benchmarks/rectangle_intersection_components.cpp
     - icon: ':warning:'
+      path: benchmarks/rectangle_top_k_index.cpp
+      title: benchmarks/rectangle_top_k_index.cpp
+    - icon: ':warning:'
       path: benchmarks/small_alphabet_range_lis.cpp
       title: benchmarks/small_alphabet_range_lis.cpp
     - icon: ':warning:'
@@ -131,6 +152,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/triangulated_polygon_path.cpp
       title: benchmarks/triangulated_polygon_path.cpp
+    - icon: ':warning:'
+      path: benchmarks/two_resource_order.cpp
+      title: benchmarks/two_resource_order.cpp
     - icon: ':warning:'
       path: benchmarks/weighted_box_maximum_depth.cpp
       title: benchmarks/weighted_box_maximum_depth.cpp
@@ -3527,6 +3551,10 @@ data:
       title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
         \u304D\u96C6\u7D04"
     - icon: ':warning:'
+      path: fast/data-structure/RectangleTopKIndex.hpp
+      title: "\u9577\u65B9\u5F62\u5185\u306E\u4E0A\u4F4D K \u70B9\u3092\u91CD\u307F\
+        \u9806\u306B\u5217\u6319"
+    - icon: ':warning:'
       path: fast/data-structure/SubarrayCoverageSpectrum.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB\
         \u5168 MEX \u306E\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
@@ -3679,6 +3707,10 @@ data:
       title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3092\u542B\u3080\u30DE\u30F3\
         \u30CF\u30C3\u30BF\u30F3\u6700\u8FD1\u70B9\u5BFE"
     - icon: ':warning:'
+      path: fast/geometry/EuclideanColorSeparation.hpp
+      title: "\u8272\u304C\u7570\u306A\u308B\u70B9\u306E\u6700\u8FD1\u5BFE\u3068\u3001\
+        \u6307\u5B9A\u96C6\u5408\u3092\u307E\u305F\u3050\u6700\u8FD1\u5BFE"
+    - icon: ':warning:'
       path: fast/geometry/IndexedDynamicHull.hpp
       title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
         \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
@@ -3804,6 +3836,10 @@ data:
       path: fast/graph/ForestPartition.hpp
       title: "\u91CD\u307F\u4ED8\u304D\u6839\u4ED8\u304D\u68EE\u306E\u5236\u7D04\u4ED8\
         \u304D\u7DCF\u548C"
+    - icon: ':warning:'
+      path: fast/graph/ForestPortalDistanceIndex.hpp
+      title: "\u5C11\u6570\u306E\u7279\u5225\u9802\u70B9\u3092\u9664\u304F\u3068\u68EE\
+        \u306B\u306A\u308B\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2"
     - icon: ':heavy_check_mark:'
       path: fast/graph/GallaiEdmonds.hpp
       title: "\u4E00\u822C\u30DE\u30C3\u30C1\u30F3\u30B0\u306E 1 \u9802\u70B9\u5909\
@@ -3905,6 +3941,10 @@ data:
       title: "\u786C\u5236\u7D04\u3068\u30DA\u30CA\u30EB\u30C6\u30A3\u4ED8\u304D\u5DEE\
         \u5206\u5236\u7D04\u6700\u9069\u5316"
     - icon: ':warning:'
+      path: fast/optimization/DominanceDownset.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u70B9\u306E\u5357\u897F\u9589\u5305\u3092\u6700\
+        \u5927\u5316\u3059\u308B"
+    - icon: ':warning:'
       path: fast/optimization/ForestIsotonicRegression.hpp
       title: "\u6839\u4ED8\u304D\u68EE\u306E\u91CD\u307F\u4ED8\u304D L1 \u5358\u8ABF\
         \u56DE\u5E30"
@@ -3929,6 +3969,10 @@ data:
       title: "\u76F4\u4E26\u5217\u306E\u5148\u884C\u5236\u7D04\u4ED8\u304D\u9806\u5E8F\
         \u6700\u9069\u5316"
     - icon: ':warning:'
+      path: fast/optimization/TwoResourceOrder.hpp
+      title: "2\u3064\u306E\u6642\u9593\u8EF8\u3092\u540C\u6642\u306B\u5B88\u308B\u9396\
+        \u3068\u6700\u5C0F\u9396\u88AB\u8986"
+    - icon: ':warning:'
       path: fast/optimization/VectorShortestPath.hpp
       title: "\u591A\u6B21\u5143\u306E\u6574\u6570\u30D9\u30AF\u30C8\u30EB\u79FB\u52D5\
         \u306E\u6700\u5C0F\u30B3\u30B9\u30C8"
@@ -3947,6 +3991,14 @@ data:
       path: fast/string/AlignmentHammingProfile.hpp
       title: "\u5168\u4F4D\u7F6E\u306E\u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2\uFF08\u51FA\
         \u73FE\u5BFE\u5217\u6319\uFF0B\u7573\u307F\u8FBC\u307F\uFF09"
+    - icon: ':warning:'
+      path: fast/string/BalancedBracketRangeIndex.hpp
+      title: "\u533A\u9593\u5185\u306E\u6B63\u3057\u3044\u62EC\u5F27\u90E8\u5206\u6587\
+        \u5B57\u5217\u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
+    - icon: ':warning:'
+      path: fast/string/DynamicRegularSubstringIndex.hpp
+      title: "\u66F4\u65B0\u3067\u304D\u308B\u5217\u306E DFA \u53D7\u7406\u90E8\u5206\
+        \u6587\u5B57\u5217"
     - icon: ':warning:'
       path: fast/string/MinCostBackcopyParse.hpp
       title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\
@@ -3976,6 +4028,10 @@ data:
         \u8F9E\u66F8\u9806\u7D22\u5F15"
   - name: fast/tree
     pages:
+    - icon: ':warning:'
+      path: fast/tree/ActiveForestBestPair.hpp
+      title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u6700\
+        \u826F\u30DA\u30A2"
     - icon: ':heavy_check_mark:'
       path: fast/tree/CommonIntervalIndex.hpp
       title: "\u8907\u6570\u9806\u5217\u306E\u5171\u901A\u533A\u9593\u7D22\u5F15"
@@ -4027,6 +4083,9 @@ data:
     - icon: ':warning:'
       path: tests/absolute_graph_center.cpp
       title: tests/absolute_graph_center.cpp
+    - icon: ':warning:'
+      path: tests/active_forest_best_pair.cpp
+      title: tests/active_forest_best_pair.cpp
     - icon: ':warning:'
       path: tests/active_hull.cpp
       title: tests/active_hull.cpp
@@ -5330,6 +5389,9 @@ data:
       path: tests/divisor_convolution.cpp
       title: tests/divisor_convolution.cpp
     - icon: ':warning:'
+      path: tests/dominance_downset.cpp
+      title: tests/dominance_downset.cpp
+    - icon: ':warning:'
       path: tests/dominator_tree.cpp
       title: tests/dominator_tree.cpp
     - icon: ':warning:'
@@ -5369,6 +5431,9 @@ data:
       path: tests/eertree.cpp
       title: tests/eertree.cpp
     - icon: ':warning:'
+      path: tests/euclidean_color_separation.cpp
+      title: tests/euclidean_color_separation.cpp
+    - icon: ':warning:'
       path: tests/euler_completion.cpp
       title: tests/euler_completion.cpp
     - icon: ':warning:'
@@ -5396,11 +5461,20 @@ data:
       path: tests/fast_analytic998.cpp
       title: tests/fast_analytic998.cpp
     - icon: ':warning:'
+      path: tests/fast_balanced_bracket_range_index.cpp
+      title: tests/fast_balanced_bracket_range_index.cpp
+    - icon: ':warning:'
       path: tests/fast_dynamic_functional_graph_fold.cpp
       title: tests/fast_dynamic_functional_graph_fold.cpp
     - icon: ':warning:'
+      path: tests/fast_dynamic_regular_substring_index.cpp
+      title: tests/fast_dynamic_regular_substring_index.cpp
+    - icon: ':warning:'
       path: tests/fast_edge_range_connectivity.cpp
       title: tests/fast_edge_range_connectivity.cpp
+    - icon: ':warning:'
+      path: tests/fast_forest_portal_distance_index.cpp
+      title: tests/fast_forest_portal_distance_index.cpp
     - icon: ':warning:'
       path: tests/fast_offline_distinct_subarray_folds.cpp
       title: tests/fast_offline_distinct_subarray_folds.cpp
@@ -5717,6 +5791,9 @@ data:
       path: tests/rectangle_intersection_components.cpp
       title: tests/rectangle_intersection_components.cpp
     - icon: ':warning:'
+      path: tests/rectangle_top_k_index.cpp
+      title: tests/rectangle_top_k_index.cpp
+    - icon: ':warning:'
       path: tests/rectangular_permanent.cpp
       title: tests/rectangular_permanent.cpp
     - icon: ':warning:'
@@ -5842,6 +5919,9 @@ data:
     - icon: ':warning:'
       path: tests/triangulated_polygon_path.cpp
       title: tests/triangulated_polygon_path.cpp
+    - icon: ':warning:'
+      path: tests/two_resource_order.cpp
+      title: tests/two_resource_order.cpp
     - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp

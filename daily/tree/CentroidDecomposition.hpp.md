@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/active_forest_best_pair.cpp
+    title: benchmarks/active_forest_best_pair.cpp
+  - icon: ':warning:'
     path: daily/tree/DynamicTreeDistanceMoments.hpp
     title: "\u9802\u70B9\u91CD\u307F\u306E\u66F4\u65B0\u3068\u68EE\u306E\u8DDD\u96E2\
       \u30E2\u30FC\u30E1\u30F3\u30C8 (DynamicTreeDistanceMoments)"
@@ -24,6 +27,13 @@ data:
     path: daily/tree/TreeRadiusCover.hpp
     title: "\u68EE\u306E\u6307\u5B9A\u9802\u70B9\u3092\u8986\u3046\u6700\u5C11\u306E\
       \u4E2D\u5FC3"
+  - icon: ':warning:'
+    path: fast/tree/ActiveForestBestPair.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6709\u52B9\u9802\u70B9\u306E\u6700\
+      \u826F\u30DA\u30A2"
+  - icon: ':warning:'
+    path: tests/active_forest_best_pair.cpp
+    title: tests/active_forest_best_pair.cpp
   - icon: ':warning:'
     path: tests/daily_dynamic_tree_distance_moments.cpp
     title: tests/daily_dynamic_tree_distance_moments.cpp
@@ -138,6 +148,8 @@ data:
   isVerificationFile: false
   path: daily/tree/CentroidDecomposition.hpp
   requiredBy:
+  - fast/tree/ActiveForestBestPair.hpp
+  - benchmarks/active_forest_best_pair.cpp
   - daily/tree/NearestActiveTreeVertex.hpp
   - daily/tree/DynamicTreeDistanceMoments.hpp
   - daily/tree/TreeRadiusCover.hpp
@@ -148,6 +160,7 @@ data:
   - tests/daily_dynamic_tree_distance_moments.cpp
   - tests/daily_signed_active_tree_extrema.cpp
   - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/active_forest_best_pair.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/standard_trees_undirected.cpp

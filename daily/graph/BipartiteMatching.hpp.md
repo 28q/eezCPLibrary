@@ -8,6 +8,9 @@ data:
   - icon: ':warning:'
     path: benchmarks/orthogonal_segment_matching.cpp
     title: benchmarks/orthogonal_segment_matching.cpp
+  - icon: ':warning:'
+    path: benchmarks/two_resource_order.cpp
+    title: benchmarks/two_resource_order.cpp
   - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteEdgeColoring.hpp
     title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
@@ -78,6 +81,9 @@ data:
   - icon: ':warning:'
     path: tests/orthogonal_segment_matching.cpp
     title: tests/orthogonal_segment_matching.cpp
+  - icon: ':warning:'
+    path: tests/two_resource_order.cpp
+    title: tests/two_resource_order.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
@@ -206,6 +212,7 @@ data:
   - fast/geometry/OrthogonalRectanglePartition.hpp
   - benchmarks/orthogonal_rectangle_partition.cpp
   - benchmarks/orthogonal_segment_matching.cpp
+  - benchmarks/two_resource_order.cpp
   - daily/tree/ForestListEdgeColoring.hpp
   - daily/tree/RootedTreePatternEmbedding.hpp
   - daily/optimization/BottleneckAssignment.hpp
@@ -225,6 +232,7 @@ data:
   - tests/daily_rooted_tree_pattern_embedding.cpp
   - tests/daily_bipartite_tools.cpp
   - tests/orthogonal_segment_matching.cpp
+  - tests/two_resource_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

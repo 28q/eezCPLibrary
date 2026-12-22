@@ -6,6 +6,9 @@ data:
     path: benchmarks/offline_rectangle_order_statistics.cpp
     title: benchmarks/offline_rectangle_order_statistics.cpp
   - icon: ':warning:'
+    path: benchmarks/rectangle_top_k_index.cpp
+    title: benchmarks/rectangle_top_k_index.cpp
+  - icon: ':warning:'
     path: tests/offline_rectangle_order_statistics.cpp
     title: tests/offline_rectangle_order_statistics.cpp
   _extendedVerifiedWith: []
@@ -152,6 +155,7 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineRectangleOrderStatistics.hpp
   requiredBy:
+  - benchmarks/rectangle_top_k_index.cpp
   - benchmarks/offline_rectangle_order_statistics.cpp
   - tests/offline_rectangle_order_statistics.cpp
   timestamp: '2026-12-22 13:08:57+09:00'

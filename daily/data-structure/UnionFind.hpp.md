@@ -6,6 +6,9 @@ data:
     path: benchmarks/edge_range_connectivity.cpp
     title: benchmarks/edge_range_connectivity.cpp
   - icon: ':warning:'
+    path: benchmarks/forest_portal_distances.cpp
+    title: benchmarks/forest_portal_distances.cpp
+  - icon: ':warning:'
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
   - icon: ':warning:'
@@ -65,6 +68,10 @@ data:
     title: "\u8FBA\u5217\u306E\u533A\u9593\u306B\u304A\u3051\u308B\u9023\u7D50\u6210\
       \u5206\u6570\u30FB\u4E8C\u90E8\u6027"
   - icon: ':warning:'
+    path: fast/graph/ForestPortalDistanceIndex.hpp
+    title: "\u5C11\u6570\u306E\u7279\u5225\u9802\u70B9\u3092\u9664\u304F\u3068\u68EE\
+      \u306B\u306A\u308B\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2"
+  - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
   - icon: ':warning:'
@@ -106,6 +113,9 @@ data:
   - icon: ':warning:'
     path: tests/fast_edge_range_connectivity.cpp
     title: tests/fast_edge_range_connectivity.cpp
+  - icon: ':warning:'
+    path: tests/fast_forest_portal_distance_index.cpp
+    title: tests/fast_forest_portal_distance_index.cpp
   - icon: ':warning:'
     path: tests/rectangle_intersection_components.cpp
     title: tests/rectangle_intersection_components.cpp
@@ -192,6 +202,8 @@ data:
   requiredBy:
   - fast/geometry/RectangleIntersectionComponents.hpp
   - fast/graph/EdgeRangeConnectivity.hpp
+  - fast/graph/ForestPortalDistanceIndex.hpp
+  - benchmarks/forest_portal_distances.cpp
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/edge_range_connectivity.cpp
   - data-structure/UnionFind.hpp
@@ -214,6 +226,7 @@ data:
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_minimum_cycle_basis.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/fast_forest_portal_distance_index.cpp
   - tests/daily_small_terminal_steiner_forest.cpp
   - tests/daily_solid_and_visibility.cpp
   - tests/daily_standard_structures.cpp

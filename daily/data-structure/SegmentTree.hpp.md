@@ -3,8 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dominance_downset.cpp
+    title: benchmarks/dominance_downset.cpp
+  - icon: ':warning:'
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
+  - icon: ':warning:'
+    path: benchmarks/two_resource_order.cpp
+    title: benchmarks/two_resource_order.cpp
   - icon: ':warning:'
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
@@ -79,6 +85,14 @@ data:
     title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
       \u6210\u5206\u3068\u5168\u57DF\u68EE"
   - icon: ':warning:'
+    path: fast/optimization/DominanceDownset.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u70B9\u306E\u5357\u897F\u9589\u5305\u3092\u6700\
+      \u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
+    path: fast/optimization/TwoResourceOrder.hpp
+    title: "2\u3064\u306E\u6642\u9593\u8EF8\u3092\u540C\u6642\u306B\u5B88\u308B\u9396\
+      \u3068\u6700\u5C0F\u9396\u88AB\u8986"
+  - icon: ':warning:'
     path: tests/daily_advanced_range_maps.cpp
     title: tests/daily_advanced_range_maps.cpp
   - icon: ':warning:'
@@ -127,8 +141,14 @@ data:
     path: tests/daily_version_bits_and_intervals.cpp
     title: tests/daily_version_bits_and_intervals.cpp
   - icon: ':warning:'
+    path: tests/dominance_downset.cpp
+    title: tests/dominance_downset.cpp
+  - icon: ':warning:'
     path: tests/rectangle_intersection_components.cpp
     title: tests/rectangle_intersection_components.cpp
+  - icon: ':warning:'
+    path: tests/two_resource_order.cpp
+    title: tests/two_resource_order.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
@@ -243,8 +263,12 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
+  - fast/optimization/DominanceDownset.hpp
+  - fast/optimization/TwoResourceOrder.hpp
   - fast/geometry/RectangleIntersectionComponents.hpp
   - benchmarks/rectangle_intersection_components.cpp
+  - benchmarks/dominance_downset.cpp
+  - benchmarks/two_resource_order.cpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/data-structure/RollbackLazySegmentTree.hpp
@@ -274,9 +298,11 @@ data:
   - tests/daily_standard_structures.cpp
   - tests/daily_text_selection.cpp
   - tests/daily_dynamic_arithmetic_subarrays.cpp
+  - tests/dominance_downset.cpp
   - tests/daily_rectangle_intersection_pairs.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_temporal_rank_ranges.cpp
+  - tests/two_resource_order.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/daily_cyclic_and_interval_dp.cpp

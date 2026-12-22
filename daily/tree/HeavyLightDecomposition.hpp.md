@@ -3,6 +3,12 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/balanced_bracket_range_index.cpp
+    title: benchmarks/balanced_bracket_range_index.cpp
+  - icon: ':warning:'
+    path: benchmarks/forest_portal_distances.cpp
+    title: benchmarks/forest_portal_distances.cpp
+  - icon: ':warning:'
     path: daily/graph/CactusPathFold.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
   - icon: ':warning:'
@@ -67,6 +73,14 @@ data:
     path: daily/tree/VirtualForest.hpp
     title: "\u4EEE\u60F3\u68EE\u3068\u5411\u304D\u4ED8\u304D\u7D4C\u8DEF"
   - icon: ':warning:'
+    path: fast/graph/ForestPortalDistanceIndex.hpp
+    title: "\u5C11\u6570\u306E\u7279\u5225\u9802\u70B9\u3092\u9664\u304F\u3068\u68EE\
+      \u306B\u306A\u308B\u30B0\u30E9\u30D5\u306E\u6700\u77ED\u8DDD\u96E2"
+  - icon: ':warning:'
+    path: fast/string/BalancedBracketRangeIndex.hpp
+    title: "\u533A\u9593\u5185\u306E\u6B63\u3057\u3044\u62EC\u5F27\u90E8\u5206\u6587\
+      \u5B57\u5217\u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
+  - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
   - icon: ':warning:'
@@ -108,6 +122,12 @@ data:
   - icon: ':warning:'
     path: tests/directed_vertex_failure_scc.cpp
     title: tests/directed_vertex_failure_scc.cpp
+  - icon: ':warning:'
+    path: tests/fast_balanced_bracket_range_index.cpp
+    title: tests/fast_balanced_bracket_range_index.cpp
+  - icon: ':warning:'
+    path: tests/fast_forest_portal_distance_index.cpp
+    title: tests/fast_forest_portal_distance_index.cpp
   - icon: ':warning:'
     path: tests/heavy_light_decomposition.cpp
     title: tests/heavy_light_decomposition.cpp
@@ -283,6 +303,10 @@ data:
   isVerificationFile: false
   path: daily/tree/HeavyLightDecomposition.hpp
   requiredBy:
+  - fast/graph/ForestPortalDistanceIndex.hpp
+  - fast/string/BalancedBracketRangeIndex.hpp
+  - benchmarks/forest_portal_distances.cpp
+  - benchmarks/balanced_bracket_range_index.cpp
   - daily/tree/DynamicTreeMatching.hpp
   - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/VirtualForest.hpp
@@ -315,9 +339,11 @@ data:
   - tests/daily_dynamic_tree_transport.cpp
   - tests/daily_increasing_tree_labelings.cpp
   - tests/virtual_forest.cpp
+  - tests/fast_forest_portal_distance_index.cpp
   - tests/daily_dynamic_tree_independent_set.cpp
   - tests/daily_static_tree_path_xor_basis.cpp
   - tests/spanning_forest_sensitivity.cpp
+  - tests/fast_balanced_bracket_range_index.cpp
   - tests/daily_all_root_tree_inversions.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/daily_active_tree_diameter.cpp
