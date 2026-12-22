@@ -16,7 +16,9 @@ using namespace eez::fast;
 
 int main() {
     const auto X = multi_min_plus_inf;
-    std::vector<std::vector<long long>> f{{0, 5, 6}, {0, X, 3}, {0, -1}};
+    std::vector<std::vector<long long>> f = {
+        {0, 5, 6}, {0, X, 3}, {0, -1}
+    };
     auto cost = multi_min_plus(f);
     assert((cost == std::vector<long long>{0, -1, 3, 2, 7, 8}));
     auto other = multi_min_plus(f, MultiMinPlusMode::Randomized, 42);
