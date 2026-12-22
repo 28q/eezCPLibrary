@@ -15,8 +15,14 @@ data:
       path: benchmarks/fps_analytic998.cpp
       title: benchmarks/fps_analytic998.cpp
     - icon: ':warning:'
+      path: benchmarks/internal_span_partition.cpp
+      title: benchmarks/internal_span_partition.cpp
+    - icon: ':warning:'
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
+    - icon: ':warning:'
+      path: benchmarks/orthogonal_winding_index.cpp
+      title: benchmarks/orthogonal_winding_index.cpp
     - icon: ':warning:'
       path: benchmarks/point_segment_trees.cpp
       title: benchmarks/point_segment_trees.cpp
@@ -3425,6 +3431,10 @@ data:
       path: fast/dp/IncrementalDAG.hpp
       title: "\u5909\u66F4\u4F1D\u64AD\u578B\u306E\u52D5\u7684 DAG DP"
     - icon: ':warning:'
+      path: fast/dp/InternalSpanPartition.hpp
+      title: "\u533A\u9593\u5185\u306B\u6B8B\u308B\u91CD\u307F\u4ED8\u304D\u30DA\u30A2\
+        \u306E\u5206\u5272\u6700\u5C0F\u8CBB\u7528"
+    - icon: ':warning:'
       path: fast/dp/IntervalBundleDAG.hpp
       title: "\u533A\u9593\u675F\u8FBA\u306E DAG \u7D4C\u8DEF\u96C6\u7D04"
     - icon: ':warning:'
@@ -3519,6 +3529,10 @@ data:
       title: "\u6574\u6570\u533A\u9593\u3067\u6700\u5C0F\u30FB\u6700\u5927\u306E\u76F4\
         \u7DDA\u304C\u5207\u308A\u66FF\u308F\u308B\u4F4D\u7F6E\u3092\u5217\u6319\u3059\
         \u308B"
+    - icon: ':warning:'
+      path: fast/geometry/OrthogonalWindingIndex.hpp
+      title: "\u76F4\u4EA4\u9589\u8DEF\u306E\u70B9\u5305\u542B\u30FB\u7B26\u53F7\u4ED8\
+        \u304D\u5DFB\u304D\u6570"
     - icon: ':heavy_check_mark:'
       path: fast/geometry/PolygonWeights.hpp
       title: "\u767B\u9332\u591A\u89D2\u5F62\u306E\u5185\u5074\u30FB\u5883\u754C\u30FB\
@@ -5171,6 +5185,9 @@ data:
       path: tests/integer_line_envelope.cpp
       title: tests/integer_line_envelope.cpp
     - icon: ':warning:'
+      path: tests/internal_span_partition.cpp
+      title: tests/internal_span_partition.cpp
+    - icon: ':warning:'
       path: tests/interval_bundle_dag.cpp
       title: tests/interval_bundle_dag.cpp
     - icon: ':warning:'
@@ -5242,6 +5259,9 @@ data:
     - icon: ':warning:'
       path: tests/online_substrings.cpp
       title: tests/online_substrings.cpp
+    - icon: ':warning:'
+      path: tests/orthogonal_winding_index.cpp
+      title: tests/orthogonal_winding_index.cpp
     - icon: ':warning:'
       path: tests/palindrome_deque.cpp
       title: tests/palindrome_deque.cpp
