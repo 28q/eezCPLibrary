@@ -2,6 +2,8 @@
 // https://28q.github.io/eezCPLibrary/fast/convolution/BoundedMonotoneMinPlus.hpp.html
 #include "../../daily/convolution/ConvexKernelMin.hpp"
 #include "../../daily/convolution/ntt998.hpp"
+#include "detail/BoundedMonotoneLowBand.hpp"
+#include "detail/BoundedMonotoneLowRuns.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -418,7 +420,8 @@ std::pair<std::vector<T>, T> small_band_seed(const std::vector<T>& a,
 }
 
 template<class T>
-std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b) {
+std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
+                      bool allow_tiled = false) {
     const int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);
     if (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))
         return constant_product(reversed_b, a.size(), true);
@@ -430,7 +433,9 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b)
         return a.size() <= b.size() ? direct(a, b) : direct(b, a);
     }
     const auto zero = zero_hits(a, reversed_b);
-    const auto [seed, cutoff] = small_band_seed(a, reversed_b, !zero.empty());
+    const auto tiled = allow_tiled ? tiled_band(a, reversed_b, !zero.empty()) : TiledBand<T>{};
+    const auto [seed, cutoff] = tiled.best.empty()
+        ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>, T>{};
     constexpr int log_block = 4;
     constexpr int block = 1 << log_block;
     const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;
@@ -466,6 +471,7 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b)
     int prev = 0;
     for (int k = 0; k < len; ++k) {
         if (!zero.empty() && zero[k]) continue;
+        if (!tiled.best.empty() && tiled.has(k)) { c[k] = tiled.best[k]; continue; }
         if (!seed.empty() && seed[k] <= cutoff) { c[k] = seed[k]; continue; }
         const int offset = m - 1 - k;
         const int lo = std::max(0, -offset), hi = std::min(n, k + 1);
@@ -663,9 +669,10 @@ Values branch(Span a, Span b, const Line& s) {
     auto x = residual<T>(a, s.p, s.q, s.alo), y = residual<T>(b, s.p, s.q, s.blo);
     auto split = affine_periodic_product(x, y);
     if (split.empty()) split = periodic_product(x, y);
+    if (split.empty()) split = periodic_low_runs::product(x, y);
     if (!split.empty()) return restore(split, s);
     std::reverse(y.begin(), y.end());
-    return restore(pruned(x, y), s);
+    return restore(pruned(x, y, true), s);
 }
 } // namespace bounded_monotone_min_plus_detail
 
