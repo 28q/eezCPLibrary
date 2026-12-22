@@ -5,6 +5,7 @@
 #include "detail/BoundedMonotoneAffinePeriods.hpp"
 #include "detail/BoundedMonotoneLowBand.hpp"
 #include "detail/BoundedMonotoneLowRuns.hpp"
+#include "detail/BoundedMonotoneValueDual.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -127,6 +128,27 @@ inline Values convex_pieces(Span a, Span b) {
         }
     consume(l, a.size());
     return out;
+}
+
+inline Values value_dual(Span a,Span b,int maximum=1'200'000) {
+    if(a.empty()||b.empty())return {};
+    const I va=I(a.back())-a.front(),vb=I(b.back())-b.front();
+    if(va+vb>std::min<std::int64_t>(maximum,2*std::int64_t(a.size()+b.size())))return {};
+    int da=value_dual_detail::inverse_drops(a),db=value_dual_detail::inverse_drops(b);
+    if(da>4&&db>4)return {};
+    const int sum=int(va+vb),out=int(a.size()+(b.size()-1));
+    const I shift=I(a.front())+b.front();
+    auto x=value_dual_detail::inverse_curve(a,int(va)),y=value_dual_detail::inverse_curve(b,int(vb));
+    if(db<da){x.swap(y);std::swap(da,db);}
+    const auto dual=da==0 && db==0?convex_both(x,y):
+        da==0?eez::daily::minplus_convex_arbitrary(x,y):convex_pieces(x,y);
+    Values result(out);
+    for(int k=0,t=0;k<out;++k) {
+        // Reachable index sums are downward closed, by monotonicity.
+        while(dual[sum-t]>out-1-k)++t;
+        result[k]=shift+t;
+    }
+    return result;
 }
 
 template<class T>
@@ -710,6 +732,8 @@ inline std::vector<__int128_t> bounded_monotone_min_plus(
             return restore(plateau_product<std::uint64_t>(a, b), natural);
         return restore(plateau_product<U>(a, b), natural);
     }
+
+    if (auto z = value_dual(a, b); !z.empty()) return z;
 
     Line best = natural, packed = natural;
     const I slope = natural.range(); // sum of rises

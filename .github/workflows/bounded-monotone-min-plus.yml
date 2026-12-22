@@ -6,6 +6,7 @@ on:
       - "fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp"
       - "fast/convolution/detail/BoundedMonotoneLowBand.hpp"
       - "fast/convolution/detail/BoundedMonotoneLowRuns.hpp"
+      - "fast/convolution/detail/BoundedMonotoneValueDual.hpp"
       - "daily/convolution/ConvexKernelMin.hpp"
       - "daily/convolution/ntt998.hpp"
       - "daily/algorithm/Smawk.hpp"
@@ -13,8 +14,10 @@ on:
       - "tests/bounded_monotone_min_plus.cpp"
       - "tests/bounded_monotone_low_runs.cpp"
       - "tests/bounded_monotone_affine_periods.cpp"
+      - "tests/bounded_monotone_value_dual.cpp"
       - "benchmarks/bounded_monotone_min_plus.cpp"
       - "benchmarks/bounded_monotone_periods.cpp"
+      - "benchmarks/bounded_monotone_value_dual.cpp"
       - ".github/workflows/bounded-monotone-min-plus.yml"
 
 permissions:
@@ -38,6 +41,8 @@ jobs:
           /tmp/periodic full
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_affine_periods.cpp -o /tmp/affine-periodic
           /tmp/affine-periodic
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_value_dual.cpp -o /tmp/value-dual
+          /tmp/value-dual
           sed -n '/^\x60\x60\x60cpp$/,/^\x60\x60\x60$/p' docs/convolution/BoundedMonotoneMinPlus.md | sed '1d;$d' > /tmp/example.cpp
           "$CXX" $flags /tmp/example.cpp -o /tmp/example
           /tmp/example
@@ -45,3 +50,5 @@ jobs:
           /tmp/bench 4096 12 249393
           "$CXX" $flags benchmarks/bounded_monotone_periods.cpp -o /tmp/bench-periods
           /tmp/bench-periods 1403 1731 2 96231
+          "$CXX" $flags benchmarks/bounded_monotone_value_dual.cpp -o /tmp/bench-value-dual
+          /tmp/bench-value-dual 14003 15001 4 20261222
