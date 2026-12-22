@@ -2,6 +2,7 @@
 // https://28q.github.io/eezCPLibrary/fast/convolution/BoundedMonotoneMinPlus.hpp.html
 #include "../../daily/convolution/ConvexKernelMin.hpp"
 #include "../../daily/convolution/ntt998.hpp"
+#include "detail/BoundedMonotoneAffinePeriods.hpp"
 #include "detail/BoundedMonotoneLowBand.hpp"
 #include "detail/BoundedMonotoneLowRuns.hpp"
 #include <algorithm>
@@ -668,7 +669,13 @@ Values branch(Span a, Span b, const Line& s) {
     }
     auto x = residual<T>(a, s.p, s.q, s.alo), y = residual<T>(b, s.p, s.q, s.blo);
     auto split = affine_periodic_product(x, y);
-    if (split.empty()) split = periodic_product(x, y);
+    if (!split.empty()) return restore(split, s);
+    if (a.size() >= 1024) {
+        const auto width = std::uint64_t(a.size() + b.size());
+        auto independent = affine_periods::product(a, b, std::min<std::uint64_t>(24'000'000, 16 * width));
+        if (!independent.empty()) return independent;
+    }
+    split = periodic_product(x, y);
     if (split.empty()) split = periodic_low_runs::product(x, y);
     if (!split.empty()) return restore(split, s);
     std::reverse(y.begin(), y.end());

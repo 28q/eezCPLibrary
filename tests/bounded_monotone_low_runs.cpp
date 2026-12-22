@@ -217,10 +217,69 @@ void full(){
                  <<" tail="<<stats.unresolved<<'/'<<stats.remaining_work<<std::endl;
     }
 }
+void one_side(){
+    constexpr int n=8297,m=8229;
+    std::mt19937_64 rng(614);
+    for(int which=0;which<8;++which){
+        auto a=large_input(n,193,5,which%2?17:0,1983);
+        std::vector<U> b(m);
+        const bool sparse=which>=4;
+        if(sparse){
+            for(U& x:b)x=U(90+rng()%63);
+            b[m/2]=0;
+        }else{
+            for(U& x:b)x=U(rng()%153);
+            for(int i=0;i<100;++i)b[rng()%b.size()]=0;
+        }
+        const auto z=brute(a,b);
+        if(which%4>=2)std::swap(a,b);
+        d::Statistics stats;
+        const auto real=d::product(a,b,&stats);
+        assert(real==z);
+        if(which%4==0){
+            const auto lo=std::numeric_limits<std::int64_t>::min();
+            const auto hi=std::numeric_limits<std::int64_t>::max()-std::int64_t(b.size())*163-256;
+            std::vector<std::int64_t> x(a.size()),y(b.size());
+            for(int i=0;i<int(a.size());++i)x[i]=lo+163LL*i+a[i];
+            for(int i=0;i<int(b.size());++i)y[i]=hi+163LL*i+b[i];
+            const auto full_result=eez::fast::bounded_monotone_min_plus(x,y);
+            for(int k=0;k<int(z.size());++k)assert(full_result[k]==I(lo)+hi+163LL*k+z[k]);
+        }
+        const auto smallSide=sparse?1:0;
+        assert((stats.pa>1&&stats.pb==smallSide)||(stats.pa==smallSide&&stats.pb>1));
+    }
+    std::cout<<"8 asymmetric full independent quadratic arrays incl rare minima and mirror\n";
+}
+
+
+void sparse_asymmetric(){
+    const int n=8500,m=8229;
+    std::vector<U> a(n,83),b(m,110);
+    for(int i=0;i<n;i+=17)a[i]=0;
+    const auto pa=forced(a,m,17,U(0));
+    const auto ref=[&]{return brute(a,b);};
+    for(int j=0;j<17;++j)b[j]=b[m/2+j]=b[m-17+j]=0;
+    {
+        d::Statistics stats;
+        const auto z=d::sparse_one_side(a,b,pa,U(0),10000,&stats);
+        assert(z&&*z==ref()&&stats.sparse_one_side_pairs==500*51);
+        const auto fail=d::sparse_one_side(a,b,pa,U(0),0,nullptr);
+        assert(fail&&fail->empty());
+    }
+    std::fill(b.begin(),b.end(),110);
+    b[m/2]=0;
+    const auto too_many_missing=d::sparse_one_side(a,b,pa,U(0),10000,nullptr);
+    assert(too_many_missing&&too_many_missing->empty());
+
+    for(int j=0;j<m;j+=2)b[j]=0;
+    const auto too_many_eligible=d::sparse_one_side(a,b,pa,U(0),10000,nullptr);
+    assert(!too_many_eligible);
+}
+
 int main(int argc,char**){
     small();
     hole_repairs();
     isolated_singles();
-    if(argc>1)full();
+    if(argc>1){full();one_side();sparse_asymmetric();}
     std::cout<<"16,001 exact small coefficient/witness-coverage sets and requested full residue/production integration passed.\n";
 }
