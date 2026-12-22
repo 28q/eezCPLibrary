@@ -26907,5 +26907,17 @@
     "how": "BinaryFieldAffinePlan は F₂ 上のアフィン写像に変換し、反復と XOR 核の利用を可能にする。",
     "cost": "拡大次数 B≤64。単発の像・特定の逆像の取得は O(B) ワード演算。",
     "tags": "標数2 二元拡大体 線形化多項式 逆像 核 反復 GF(2^n) Frobenius linearized polynomial affine preimage"
+  },
+  "fast/geometry/OrthogonalWindingIndex.hpp": {
+    "problem": "複数の軸平行な閉路と照会点が順に与えられる。境界判定と符号付き巻き数を求める。",
+    "how": "OrthogonalWindingIndex で一度前処理し、query で巻き数、locate で非零規則または偶奇規則の内外を求める。",
+    "cost": "辺数 E・閉路数 R に対し構築 O(R+E log E)、各点 O(log E)、保持領域 O(E log E)。",
+    "tags": "直交多角形 点包含 内外判定 点位置決定 穴 自己交差 巻き数 偶奇規則 永続セグメント木 orthogonal polygon point location winding number even odd ray crossing"
+  },
+  "fast/dp/InternalSpanPartition.hpp": {
+    "problem": "開始費用と重み付きペアが与えられる。各区間の開始費用と同じ区間に残るペアの重みの総和が最小になる列の分割を求める。",
+    "how": "InternalSpanPartition に費用と端点を渡し、any_groups または exact_groups で最小費用と切れ目を得る。区間長の上下限を設定できる。",
+    "cost": "区間数自由は1層、K 個固定は K 層。列長 N、ペア数 M、最大長 U。1層 O(min((N+M)log N, M+N min(N,U)))。",
+    "tags": "区間分割 分割DP 内部辺 区間重み 開始費用 区間数固定 列 分割最適化 signed weighted interval partition segmentation pair cost"
   }
 }
