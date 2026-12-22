@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/cactus_distance_extrema.cpp
+    title: benchmarks/cactus_distance_extrema.cpp
+  - icon: ':warning:'
     path: daily/graph/UnicyclicGraphDiameter.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u5358\u9589\u8DEF\u30B0\u30E9\u30D5\u306E\u76F4\
       \u5F84 (UnicyclicGraphDiameter)"
@@ -135,6 +138,7 @@ data:
   isVerificationFile: false
   path: daily/tree/TreeDiameter.hpp
   requiredBy:
+  - benchmarks/cactus_distance_extrema.cpp
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/tree/TreeDiameterPartition.hpp
   - daily/tree/DynamicTreeTransport.hpp

@@ -3,15 +3,25 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/offline_subarray_fold_counts.cpp
+    title: benchmarks/offline_subarray_fold_counts.cpp
+  - icon: ':warning:'
     path: daily/algorithm/OfflineSubarrayAggregateBands.hpp
     title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
       \u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: fast/data-structure/OfflineSubarrayFoldCounts.hpp
+    title: "\u4F4D\u7F6E\u533A\u9593\u3054\u3068\u306E\u90E8\u5206\u914D\u5217 fold\
+      \ \u306E\u4EF6\u6570\uFF08\u5024\u6307\u5B9A\u30FB\u5024\u57DF\u6307\u5B9A\uFF09"
   - icon: ':warning:'
     path: tests/daily_offline_subarray_aggregate_bands.cpp
     title: tests/daily_offline_subarray_aggregate_bands.cpp
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
+  - icon: ':warning:'
+    path: tests/offline_subarray_fold_counts.cpp
+    title: tests/offline_subarray_fold_counts.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -67,7 +77,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SubarrayFoldRuns.hpp
   requiredBy:
+  - fast/data-structure/OfflineSubarrayFoldCounts.hpp
+  - benchmarks/offline_subarray_fold_counts.cpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
+  - tests/offline_subarray_fold_counts.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

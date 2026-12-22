@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/cactus_distance_extrema.cpp
+    title: benchmarks/cactus_distance_extrema.cpp
+  - icon: ':warning:'
     path: daily/graph/CactusConvexFlow.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u51F8\u8CBB\u7528\u30D5\u30ED\u30FC"
   - icon: ':warning:'
@@ -13,11 +16,18 @@ data:
     path: daily/graph/CactusPathFold.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
   - icon: ':warning:'
+    path: fast/graph/CactusDistanceExtrema.hpp
+    title: "\u30AB\u30AF\u30BF\u30B9\u68EE\u306E\u5404\u9802\u70B9\u304B\u3089\u6700\
+      \u826F\u30FB\u6700\u60AA\u306E\u884C\u304D\u5148"
+  - icon: ':warning:'
     path: tests/block_cut_forest.cpp
     title: tests/block_cut_forest.cpp
   - icon: ':warning:'
     path: tests/cactus_convex_flow.cpp
     title: tests/cactus_convex_flow.cpp
+  - icon: ':warning:'
+    path: tests/cactus_distance_extrema.cpp
+    title: tests/cactus_distance_extrema.cpp
   - icon: ':warning:'
     path: tests/cactus_path_fold.cpp
     title: tests/cactus_path_fold.cpp
@@ -186,6 +196,8 @@ data:
   isVerificationFile: false
   path: daily/graph/BlockCutForest.hpp
   requiredBy:
+  - fast/graph/CactusDistanceExtrema.hpp
+  - benchmarks/cactus_distance_extrema.cpp
   - daily/graph/CactusIndependentSet.hpp
   - daily/graph/CactusPathFold.hpp
   - daily/graph/CactusConvexFlow.hpp
@@ -194,6 +206,7 @@ data:
   - tests/daily_cactus_independent_set.cpp
   - tests/cactus_path_fold.cpp
   - tests/block_cut_forest.cpp
+  - tests/cactus_distance_extrema.cpp
   - tests/cactus_convex_flow.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

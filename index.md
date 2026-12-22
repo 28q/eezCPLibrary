@@ -18,8 +18,14 @@ data:
       path: benchmarks/alignment_hamming_profile.cpp
       title: benchmarks/alignment_hamming_profile.cpp
     - icon: ':warning:'
+      path: benchmarks/alphabetic_prefix_tree.cpp
+      title: benchmarks/alphabetic_prefix_tree.cpp
+    - icon: ':warning:'
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
+    - icon: ':warning:'
+      path: benchmarks/cactus_distance_extrema.cpp
+      title: benchmarks/cactus_distance_extrema.cpp
     - icon: ':warning:'
       path: benchmarks/cograph_cotree.cpp
       title: benchmarks/cograph_cotree.cpp
@@ -50,6 +56,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/offline_rectangle_order_statistics.cpp
       title: benchmarks/offline_rectangle_order_statistics.cpp
+    - icon: ':warning:'
+      path: benchmarks/offline_subarray_fold_counts.cpp
+      title: benchmarks/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
@@ -3432,6 +3441,11 @@ data:
         \u3055\u3044\u65B9\u304B\u3089 k \u500B\u306E\u548C\uFF08\u30AA\u30D5\u30E9\
         \u30A4\u30F3\uFF09"
     - icon: ':warning:'
+      path: fast/data-structure/OfflineSubarrayFoldCounts.hpp
+      title: "\u4F4D\u7F6E\u533A\u9593\u3054\u3068\u306E\u90E8\u5206\u914D\u5217 fold\
+        \ \u306E\u4EF6\u6570\uFF08\u5024\u6307\u5B9A\u30FB\u5024\u57DF\u6307\u5B9A\
+        \uFF09"
+    - icon: ':warning:'
       path: fast/data-structure/OnlineIntervalScheduling.hpp
       title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0\
         \u306E\u6700\u5927\u4EF6\u6570\u3092\u30AA\u30F3\u30E9\u30A4\u30F3\u3067\u7DAD\
@@ -3651,6 +3665,10 @@ data:
       path: fast/graph/BandedDistanceIndex.hpp
       title: "\u5E2F\u5E45\u306E\u5C0F\u3055\u3044\u6709\u5411\u30B0\u30E9\u30D5\u306E\
         \u591A\u70B9\u9593\u6700\u77ED\u8DDD\u96E2"
+    - icon: ':warning:'
+      path: fast/graph/CactusDistanceExtrema.hpp
+      title: "\u30AB\u30AF\u30BF\u30B9\u68EE\u306E\u5404\u9802\u70B9\u304B\u3089\u6700\
+        \u826F\u30FB\u6700\u60AA\u306E\u884C\u304D\u5148"
     - icon: ':heavy_check_mark:'
       path: fast/graph/CertifiedArborescence.hpp
       title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
@@ -3918,6 +3936,9 @@ data:
       path: tests/alignment_hamming_profile.cpp
       title: tests/alignment_hamming_profile.cpp
     - icon: ':warning:'
+      path: tests/alphabetic_prefix_tree_vector_reference.hpp
+      title: tests/alphabetic_prefix_tree_vector_reference.hpp
+    - icon: ':warning:'
       path: tests/alternating_form.cpp
       title: tests/alternating_form.cpp
     - icon: ':warning:'
@@ -3986,6 +4007,9 @@ data:
     - icon: ':warning:'
       path: tests/cactus_convex_flow.cpp
       title: tests/cactus_convex_flow.cpp
+    - icon: ':warning:'
+      path: tests/cactus_distance_extrema.cpp
+      title: tests/cactus_distance_extrema.cpp
     - icon: ':warning:'
       path: tests/cactus_path_fold.cpp
       title: tests/cactus_path_fold.cpp
@@ -5405,6 +5429,9 @@ data:
     - icon: ':warning:'
       path: tests/offline_rectangle_order_statistics.cpp
       title: tests/offline_rectangle_order_statistics.cpp
+    - icon: ':warning:'
+      path: tests/offline_subarray_fold_counts.cpp
+      title: tests/offline_subarray_fold_counts.cpp
     - icon: ':warning:'
       path: tests/online_rectangle.cpp
       title: tests/online_rectangle.cpp
