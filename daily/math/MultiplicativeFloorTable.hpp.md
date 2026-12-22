@@ -161,5 +161,5 @@ int main() {
 ```
 
 素数上で同じ値をとる完全乗法的な重みが用意できる場合は、同じ $N$ の
-[`PrimeFloorTable`](PrimeFloorTable.md) を作り、`prime_prefix(v)` に `table.at(v)` を渡せます。
+[`PrimeFloorTable`](https://28q.github.io/eezCPLibrary/daily/math/PrimeFloorTable.hpp.html) を作り、`prime_prefix(v)` に `table.at(v)` を渡せます。
 このとき完全乗法性を課すのは `PrimeFloorTable` 側の補助重みだけで、`prime_power` 側には課しません。

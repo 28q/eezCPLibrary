@@ -389,8 +389,8 @@ title: "\u52D5\u7684\u533A\u9593\u30B9\u30B1\u30B8\u30E5\u30FC\u30EA\u30F3\u30B0
 
 1 台で処理できる重ならない予約の最大件数を、追加・取消しの直後に取得します。
 次の予約を直前の答えから作っても構いません。端点の事前登録は不要です。
-全更新を先に読める場合は [オフライン版](OfflineIntervalScheduling.md) が軽く、
-時間帯の指定や選択した ID の復元には [daily 版](DynamicIntervalScheduling.md) が使えます。
+全更新を先に読める場合は [オフライン版](https://28q.github.io/eezCPLibrary/fast/data-structure/OfflineIntervalScheduling.hpp.html) が軽く、
+時間帯の指定や選択した ID の復元には [daily 版](https://28q.github.io/eezCPLibrary/daily/data-structure/DynamicIntervalScheduling.hpp.html) が使えます。
 
 ```cpp
 #include "fast/data-structure/OnlineIntervalScheduling.hpp"

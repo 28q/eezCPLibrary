@@ -119,7 +119,7 @@ int main() {
 - `minimum_line_runs(h,L,R)` / `maximum_line_runs(h,L,R)`：両端を含む極大区間の列。空集合または $L>R$ なら空。
 - 各 `IntegerLineRun{first,last,line}` の `line=(a,b)` は係数の組。同値なら $(a,b)$ の辞書順最小を選ぶ。
   係数は符号付き 32 bit、$x,L,R$ は符号付き 64 bit の全域。`value_at(x)` はその直線の値を符号付き 128 bit で返す。
-- `h` には係数 $(a,b)$ を点として登録する。[DynamicConvexHull](DynamicConvexHull.md) または [IndexedDynamicHull](IndexedDynamicHull.md) をそのまま渡せる。更新は元のクラスに対して行い、列挙は集合を変更しない。
+- `h` には係数 $(a,b)$ を点として登録する。[DynamicConvexHull](https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html) または [IndexedDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/IndexedDynamicHull.hpp.html) をそのまま渡せる。更新は元のクラスに対して行い、列挙は集合を変更しない。
 
 ## 計算量
 
@@ -130,4 +130,4 @@ int main() {
 両端で同じ直線が最適なら、他の直線との値の差が一次式なので途中でも同じ直線が勝つ。
 異なる場合、右端の直線が左端の直線に初めて勝つ整数 $t$ を厳密な整数除算で求め、$t-1$ と $t$ の勝者を調べて左右に分ける。
 切れ目が本当の切替なら、未発見の切替が 1 個減る。切替でないなら、そこで勝つのは両端と異なる直線なので、左右に少なくとも 1 個ずつ未発見の切替が残る。
-したがって分割回数は $O(K)$。実数でしか勝たない直線は列挙しない。有理数上の切替も必要なら [ParametricOptimumEnvelope](../optimization/ParametricOptimumEnvelope.md) を使う。
+したがって分割回数は $O(K)$。実数でしか勝たない直線は列挙しない。有理数上の切替も必要なら [ParametricOptimumEnvelope](https://28q.github.io/eezCPLibrary/daily/optimization/ParametricOptimumEnvelope.hpp.html) を使う。

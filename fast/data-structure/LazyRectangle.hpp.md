@@ -221,7 +221,7 @@ title: "\u9577\u65B9\u5F62\u4E00\u62EC\u66F4\u65B0\u3064\u304D\u70B9\u96C6\u5408
 集約をオンラインで行う。将来の座標の事前登録は不要。
 座標が同じ点も別IDで保持し、一括作用や集約ではそれぞれ1点として数える。
 
-[OnlineRectangle](online_rectangle.md) は座標をキーにした上書きと長方形集約を扱う。
+[OnlineRectangle](https://28q.github.io/eezCPLibrary/fast/data-structure/OnlineRectangle.hpp.html) は座標をキーにした上書きと長方形集約を扱う。
 こちらは重複座標を独立した点として扱い、長方形を指定した一括作用にも対応する。
 点の更新と長方形集約だけなら、必要な計算量と座標の扱いを比べて選ぶ。
 

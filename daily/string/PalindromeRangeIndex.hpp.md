@@ -179,7 +179,7 @@ title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
 
 - `PalindromeRangeIndex(s)`：固定列の各回文半径を前処理する。`size()` は `int` 型の列長を返す。構築後に元の列は参照しない。`size()` と添字アクセスを備え、要素は `==` で比較する。
 - `longest(l,r)`：最長回文の0始まり半開区間を `std::pair<int,int>` で返す。`longest_odd(l,r)` / `longest_even(l,r)`：長さの偶奇を指定する。
-- 空区間、または指定した偶奇の非空回文がなければ `{l,l}`。引数は符号付き `int`、$0\le l\le r\le |S|$ が必要で、違反は `std::out_of_range`。列長が `INT_MAX` を超えると `std::length_error`。
+- 空区間、または指定した偶奇の非空回文がなければ `{l,l}`。引数は符号付き `int`、$$0\le l\le r\le \lvert S\rvert$$ が必要で、違反は `std::out_of_range`。列長が `INT_MAX` を超えると `std::length_error`。
 
 ~~~cpp
 #include "daily/string/PalindromeRangeIndex.hpp"

@@ -371,9 +371,9 @@ title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762
 例えば、各操作後に面積を出力する問題では `area2()` だけで済みます。
 外部の点から見える辺の両端は `tangents(q)`、直線の集合からある x で最小の直線を探すには
 係数 (a,b) を点として登録して `minimum(x,1)` を使えます。
-整数区間でどの直線が最適になるかまとめて列挙するには [IntegerLineEnvelope](IntegerLineEnvelope.md) を使えます。
+整数区間でどの直線が最適になるかまとめて列挙するには [IntegerLineEnvelope](https://28q.github.io/eezCPLibrary/fast/geometry/IntegerLineEnvelope.hpp.html) を使えます。
 
-更新が多い場合は、[AmortizedDynamicHull](AmortizedDynamicHull.md) で挿入・削除を償却 O(log N) にできます。既定の支持点・接線は O(N^(1/8) log N) です。
+更新が多い場合は、[AmortizedDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/AmortizedDynamicHull.hpp.html) で挿入・削除を償却 O(log N) にできます。既定の支持点・接線は O(N^(1/8) log N) です。
 
 ```cpp
 #include "fast/geometry/DynamicConvexHull.hpp"
@@ -428,8 +428,8 @@ H は辺の途中の点を除く頂点数。空間は O(N) です。
   接線が辺に重なる場合は q に近い端を選びます。
 - 1 点や線分の内部判定は境界までです。全点が共線なら両端だけを残し、各端の前後はともに他方の端です。
   外部点も同じ直線上なら接点対は同じ端を 2 回返します。空集合の面積は 0 です。
-- あらかじめ座標が分かり、境界上の全 ID や凸層が必要なら [ActiveHull](active_hull.md)、
-  更新がなければ [ConvexPolygonIndex](ConvexPolygonIndex.md) も使えます。
+- あらかじめ座標が分かり、境界上の全 ID や凸層が必要なら [ActiveHull](https://28q.github.io/eezCPLibrary/fast/geometry/ActiveHull.hpp.html)、
+  更新がなければ [ConvexPolygonIndex](https://28q.github.io/eezCPLibrary/daily/geometry/ConvexPolygonIndex.hpp.html) も使えます。
 
 ## 仕組みと計算量
 

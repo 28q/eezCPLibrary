@@ -170,7 +170,7 @@ initial を省略するとゼロベクトルから始める。右辺と初期値
 - GMRESResult: x、直接計算した残差ノルム residual_norm、
   Krylov 反復数 iterations、残差再計算も含めた行列積回数 applications。
 - status: converged、iteration_limit、breakdown。収束は再計算した残差が
-  \\(\max(\mathrm{absolute\_tolerance},\mathrm{relative\_tolerance}\|b\|_2)\\) 以下の場合にのみ返す。
+  $$\max(\mathrm{absolute\_tolerance},\mathrm{relative\_tolerance}\lVert b\rVert_2)$$ 以下の場合にのみ返す。
   breakdown は Krylov 基底が閉じた後の未収束、停滞、または非有限な中間値など。
   最初の残差を計算できない場合は `residual_norm` が正の無限大になる。
   途中の新しい試行で失敗した場合、`x` と `residual_norm` は最後に残差を計算できた解候補を表す。
@@ -180,7 +180,7 @@ initial を省略するとゼロベクトルから始める。右辺と初期値
 
 ## 計算量
 
-\\(M=\min(N,\mathrm{restart},\mathrm{max\_iterations})\\)、実際の反復数を \\(I\\) とする。
+$$M=\min(N,\mathrm{restart},\mathrm{max\_iterations})$$、実際の反復数を \\(I\\) とする。
 行列ベクトル積を除く算術演算は $I>0$ で $O(INM)$、反復しない場合も残差の初期化に $O(N)$ 時間。作業領域は $O(NM)$（$M=0$ なら $O(N)$）。
 行列積は初期残差・各 Arnoldi 段・各試行解の検査にそれぞれ必要。
 空でない系で行列積を始めた場合、反復が0回でも行列積は1回あり、その後を含めて高々 $1+2I$ 回。

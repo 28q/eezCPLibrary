@@ -226,7 +226,7 @@ title: "\u30CF\u30A4\u30D1\u30FC\u30B0\u30E9\u30D5 Potts \u5206\u914D\u95A2\u657
 
 `#include "fast/graph/HypergraphPotts.hpp"`、
 型は `eez::fast::HypergraphPotts<T>`。
-[SetPartitions](../convolution/set_partitions.md) を利用する。
+[SetPartitions](https://28q.github.io/eezCPLibrary/fast/convolution/SetPartitions.hpp.html) を利用する。
 
 - `HypergraphPotts(int n, const std::vector<std::pair<std::size_t,T>>& interactions)`:
   `(mask,w)` で各ハイパー辺を指定する。`0 < mask < 2^n`。

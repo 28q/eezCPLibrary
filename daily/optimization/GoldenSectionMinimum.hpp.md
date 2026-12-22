@@ -114,7 +114,7 @@ title: "\u9EC4\u91D1\u5206\u5272\u63A2\u7D22\u306B\u3088\u308B\u9023\u7D9A\u6700
 
 - left, right: 結果の探索区間。best, f_best: 区間内で評価済みの最良点とその値。
 - evaluations: 関数評価数。
-- status: tolerance は区間幅が \\(\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(|a|,|b|)\\) 以下、
+- status: tolerance は区間幅が $$\mathrm{abs\_tol}+\mathrm{rel\_tol}\max(\lvert a\rvert,\lvert b\rvert)$$ 以下、
   resolution は丸めにより必要な内点を分離できない、budget は反復上限で終了。
 - 不正な端点・許容誤差は std::invalid_argument、非有限な関数値は std::domain_error。
 

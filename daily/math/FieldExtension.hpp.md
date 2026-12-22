@@ -1283,9 +1283,9 @@ title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FBk 
 
 ## 問題
 
-「有理数に 2 の立方根を追加して正確に計算したい」「素数で割った余りの世界で存在しない平方根を扱いたい」「有限体で x の k 乗が a になる解をすべて扱いたい」ときに使う。C++20 の `#include "daily/math/FieldExtension.hpp"` と `eez::daily` で利用できる。有限体部分には GCC・Clang の 128 ビット整数が必要。
+基礎体と追加する根・多項式が与えられる。対応する拡大や商環で四則演算を行い、指定した有限体では平方根・$k$ 乗根を求める。例えば有理数に $\sqrt[3]{2}$ を加えた体で正確に計算できる。C++20 の `#include "daily/math/FieldExtension.hpp"` と `eez::daily` で利用できる。有限体部分には GCC・Clang の 128 ビット整数が必要。
 
-| やりたいこと | 最初に書くコード | 元の型 |
+| 指定する入力・演算 | 最初に書くコード | 元の型 |
 |---|---|---|
 | 既約性を仮定せず $T^k=a$ を追加 | `auto A = AlgebraicExtension<F>::radical(k,a);` | `vector<F>` |
 | 実行時のモニック多項式 $f$ で割る | `AlgebraicExtension<F> A(f);` | `vector<F>` |
@@ -1440,4 +1440,4 @@ int main() {
 - $d=\gcd(k,q-1)$、$m=(q-1)/d$ とする。非零解の存在条件は $x^m=1$。存在すれば $y^d=x^{(k/d)^{-1}\bmod m}$ に帰着し、d の素因数を順に外す。各段階で $b^m=1$ なら任意の $\ell$ 乗根 z は $z^{m\ell}=1$ を満たす。よって途中で選ぶ根に依存せず、次は m を $m\ell$ に更新できる。
 - 平方根には Tonelli–Shanks、奇素数乗根には必要な場合に Adleman–Manders–Miller 法を使う。素因数分解と乱択による 1 の根の探索を除き、素因数 $\ell$ 1 個あたり $O((\log q+\ell)\log q)$ 回以内の体演算。大きな $\ell$ が群位数と重複する場合の線形探索は重い。`factorize_64` による整数の素因数分解時間は別途必要。
 - 次数 h の非零多項式は $\gcd(f,X^q-X)$ で重複を除き、Cantor–Zassenhaus 法で分割する。標数 2 では絶対トレースを使う。素朴な多項式積による期待 $O(h^2\log q)$ 回の体演算。乱択を使う関数には再現用の seed を指定できる（既定 42）。
-- $q>2^{64}$ の場合も `AlgebraicExtension` の算術や [FiniteExtensionTransforms](FiniteExtensionTransforms.md) の Frobenius・トレースなどは使える。`FiniteExtensionField<Model>` に独自の体を渡す場合は `Element`、`degree`、`characteristic`、四則用の `zero/one/add/sub/neg/mul/pow/try_inverse`、元と整数の全単射 `index/from_index` を実装する。体の公理と位数の整合性は利用側の前提。
+- $q>2^{64}$ の場合も `AlgebraicExtension` の算術や [FiniteExtensionTransforms](https://28q.github.io/eezCPLibrary/daily/math/FiniteExtensionTransforms.hpp.html) の Frobenius・トレースなどは使える。`FiniteExtensionField<Model>` に独自の体を渡す場合は `Element`、`degree`、`characteristic`、四則用の `zero/one/add/sub/neg/mul/pow/try_inverse`、元と整数の全単射 `index/from_index` を実装する。体の公理と位数の整合性は利用側の前提。

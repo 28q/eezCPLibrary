@@ -256,7 +256,7 @@ int main() {
 したがって不足数は左右の不足数行列の min-plus 積です。
 `x < i` または `x > j` の分割は、行列の単調性から `[i,j]` に寄せても悪化しません。
 
-不足数の密度ベクトルを [部分置換の Monge 積](subunit_monge_product.md) で合成し、
+不足数の密度ベクトルを [部分置換の Monge 積](https://28q.github.io/eezCPLibrary/fast/dp/SubunitMongeProduct.hpp.html) で合成し、
 最後にビット詰めした wavelet matrix に格納します。
 点のない行は、どの問い合わせにも数えられない列 n として扱います。
 各問い合わせでは行 `>= l`、列 `< r` の密度点を数えて `r-l` から引きます。

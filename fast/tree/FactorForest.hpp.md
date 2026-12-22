@@ -294,10 +294,10 @@ title: "\u52D5\u7684\u306A\u68EE\u306E\u56E0\u5B50 DP"
 辺の接続・切断や因子の変更を累積でき、指定頂点の状態を固定した値もオンラインで求められる。
 重み付き独立集合数や、min-plus での木上の状態割り当てが例となる。
 
-[FactorCavity](../dp/factor_cavity.md) は静的な一般次数の因子を扱い、
+[FactorCavity](https://28q.github.io/eezCPLibrary/fast/dp/FactorCavity.hpp.html) は静的な一般次数の因子を扱い、
 元のモデルから独立した一因子差し替えを計算する。
 こちらは森上の単項・二項因子に限る代わりに、構造・因子とも累積変更できる。
-[WidthDAG](../dp/width_dag.md) が固定有向グラフ上の経路を集計するのに対し、
+[WidthDAG](https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html) が固定有向グラフ上の経路を集計するのに対し、
 こちらが集計する対象は成分全体の状態割り当てである（枝上の因子も含む）。
 
 ## API

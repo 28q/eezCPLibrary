@@ -202,9 +202,9 @@ title: "\u68EE\u306E\u90E8\u5206\u6728\u4E00\u62EC\u4F5C\u7528\u3068\u96C6\u7D04
 片側を指定するときは、根を固定する代わりに親方向を引数で渡す。
 部分木の頂点に対する可換な集約であり、パス上の順序付き集約ではない。
 
-固定された木で足りるなら、[Heavy–Light 分解](HeavyLightDecomposition.md) や
+固定された木で足りるなら、[Heavy–Light 分解](https://28q.github.io/eezCPLibrary/daily/tree/HeavyLightDecomposition.hpp.html) や
 DFS順の遅延セグメント木がより単純な場合がある。
-[FactorForest](factor_forest.md) は単項・二項因子を持つ状態割り当ての総和のための構造。
+[FactorForest](https://28q.github.io/eezCPLibrary/fast/tree/FactorForest.hpp.html) は単項・二項因子を持つ状態割り当ての総和のための構造。
 こちらは頂点ごとに1値を持ち、辺に因子を置かない代わりに頂点への一括作用を扱う。
 
 ## API

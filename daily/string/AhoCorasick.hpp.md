@@ -224,7 +224,7 @@ $P$ をパターン長の総和、$V$ を状態数、$\Sigma$ を文字集合サ
 
 - 構築は時間 $O(P+Q+\Sigma V)$、空間 $O(\Sigma V+Q)$。
 - 出現回数は時間 $O(N+V+Q)$。全列挙は時間 $O(N+Z)$（$Z$ は空語・重複IDを含む全出現数）。空の本文に出現がない場合は定数時間。
-- 遷移は $O(1)$。頻繁な重み更新と合計値取得には [重み付き版](weighted_aho_corasick.md) を使う。
+- 遷移は $O(1)$。頻繁な重み更新と合計値取得には [重み付き版](https://28q.github.io/eezCPLibrary/daily/string/weighted_aho_corasick.hpp.html) を使う。
 
 ## 検証
 

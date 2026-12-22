@@ -110,7 +110,7 @@ title: "\u90E8\u5206\u5217\u306E\u524D\u5F8C\u63A2\u7D22\u3068\u57CB\u3081\u8FBC
 - `SubsequenceIndex(s, less={})`：値ごとの出現位置を前処理する。元の列は保持しない。`less` は狭義弱順序で、両方向で偽となる値を同一視する。`size()` は元の列長。
 - `next(from, x)` / `prev(before, x)`：最小の $i\ge\mathrm{from}$ / 最大の $i<\mathrm{before}$ で、値が `x` の位置。なければ `nullopt`。
 - `earliest(pattern, l, r)` / `latest(pattern, l, r)`：$[l,r)$ 内で辞書順最小・最大の位置列を返す。埋め込めなければ `nullopt`、空パターンなら空の位置列。
-- 位置・境界は0始まり。`from` と `before` は両方とも $[0,|S|]$、埋め込みは $0\le l\le r\le |S|$ が前提（例外で返す API ではなく、デバッグ時に assert）。`next(|S|,x)` も `prev(0,x)` も該当なし。
+- 位置・境界は0始まり。`from` と `before` は両方とも $$[0,\lvert S\rvert]$$、埋め込みは $$0\le l\le r\le \lvert S\rvert$$ が前提（例外で返す API ではなく、デバッグ時に assert）。`next(|S|,x)` も `prev(0,x)` も該当なし。
 
 ~~~cpp
 #include "daily/string/SubsequenceIndex.hpp"

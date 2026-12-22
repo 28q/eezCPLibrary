@@ -198,7 +198,7 @@ title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB
 
 `Requirement{symbol,min_count}` の `symbol` は重複不可、`min_count` は正。重みつきの場合、区間 $[l,r)$ の重みを $left[l]\cdot right[r-1]$ とする。両重み列は長さ $N$ の `int64_t` 列で、負可。どの方式でも空区間は数えず、負数は通常の MEX には影響しない。
 
-$N,M$ は `INT_MAX` 未満。重みは $\sum_i|left[i]|\cdot\sum_i|right[i]|\le 2^{127}-1$ を要求する。この十分条件を満たさない場合は、答えが実際には小さくても `std::overflow_error`。違反した要求・重み列の長さは `std::invalid_argument`。
+$N,M$ は `INT_MAX` 未満。重みは $$\sum_i\lvert left[i]\rvert\cdot\sum_i\lvert right[i]\rvert\le 2^{127}-1$$ を要求する。この十分条件を満たさない場合は、答えが実際には小さくても `std::overflow_error`。違反した要求・重み列の長さは `std::invalid_argument`。
 
 ## 計算量
 

@@ -449,5 +449,5 @@ max-plus で辺更新・頂点切替と任意端点の経路問い合わせを�
 更新＋問い合わせは約 0.063 秒でした。
 一方、最大ジャンプ幅 4 の局所的な 10 万頂点・各 5 万回の辺更新と問い合わせでは、
 この実装が約 0.812 秒・約 97 MiB、同じ操作列を束ねた
-[最大ジャンプ幅付き動的 DAG DP](bounded_jump_dag_dp.md) が
+[最大ジャンプ幅付き動的 DAG DP](https://28q.github.io/eezCPLibrary/fast/dp/BoundedJumpDAGDP.hpp.html) が
 約 0.147 秒・約 16 MiB でした。局所性がある場合は後者を優先してください。

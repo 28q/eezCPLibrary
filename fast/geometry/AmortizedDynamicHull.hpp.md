@@ -405,12 +405,12 @@ title: "\u66F4\u65B0\u304C\u591A\u3044\u52D5\u7684\u51F8\u5305\u3092\u511F\u5374
 | 使い分け | 更新 | 支持点・接線・内外判定・隣接頂点 |
 | --- | --- | --- |
 | `AmortizedDynamicHull<>` | 償却 O(log N) | 最悪 O(N^(1/8) log N) |
-| [DynamicConvexHull](DynamicConvexHull.md) | 最悪 O(log² N) | 最悪 O(log N) |
+| [DynamicConvexHull](https://28q.github.io/eezCPLibrary/fast/geometry/DynamicConvexHull.hpp.html) | 最悪 O(log² N) | 最悪 O(log N) |
 
 両方とも空間は O(N) です。面積・頂点数・k 番目の頂点が必要な場合は後者を使ってください。
 この実装では 1 回の更新で全点を再構築することがあります。
 
-挿入時に点の失効時刻が分かる場合は、[ScheduledDynamicHull](ScheduledDynamicHull.md) で更新を償却 O(log N)、支持点・接線を最悪 O(log N) にできます。
+挿入時に点の失効時刻が分かる場合は、[ScheduledDynamicHull](https://28q.github.io/eezCPLibrary/fast/geometry/ScheduledDynamicHull.hpp.html) で更新を償却 O(log N)、支持点・接線を最悪 O(log N) にできます。
 
 ```cpp
 #include "fast/geometry/AmortizedDynamicHull.hpp"

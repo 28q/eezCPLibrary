@@ -344,7 +344,7 @@ int main() {
 柔らかい辺を少なくとも一つ使うサイクルに分解すると、
 各辺の流量を `H=sum(max(cost[v],0)) + sum(soft penalty)` 以下にできる。
 
-双対流が可能なら [ConvexCostFlow](convex_cost_flow.md) で最小費用を求める。
+双対流が可能なら [ConvexCostFlow](https://28q.github.io/eezCPLibrary/fast/optimization/ConvexCostFlow.hpp.html) で最小費用を求める。
 残余辺の距離から元の整数点を復元する。正流量の逆向き残余辺は
 硬い制約で等号を、柔らかい制約では違反方向に対応する流量条件を課す。
 硬い辺は人工上限に達しても順方向残余辺を残す。

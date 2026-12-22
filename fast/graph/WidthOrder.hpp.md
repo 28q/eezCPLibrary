@@ -245,7 +245,7 @@ title: "\u5E45\u5236\u9650\u4ED8\u304D\u6728\u5206\u89E3\u3068\u6D88\u53BB\u9806
   安全な削減だけで判定できない場合や、全成分で共有する展開予算に達した場合が該当する。
 - `Result::order`: 最初に消去する頂点から並べた順列。
   入力が固定 DAG なら、その無向化から得た順列を
-  [WidthDAG](../dp/width_dag.md) に渡せる（消去幅の定義は同じ）。
+  [WidthDAG](https://28q.github.io/eezCPLibrary/fast/dp/WidthDAG.hpp.html) に渡せる（消去幅の定義は同じ）。
 - `Result::bags[v]`: 頂点 `v` 自身と、消去時点で残っているその隣接頂点。
   `Result::parent[v]` はバッグ木での親の頂点番号。根のみ `-1`。
   独立した成分のバッグ木は最後に消去した頂点へ接続する。

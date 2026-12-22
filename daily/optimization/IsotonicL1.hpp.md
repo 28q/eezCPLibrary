@@ -56,7 +56,7 @@ title: "\u7D76\u5BFE\u8AA4\u5DEE\u3092\u6700\u5C0F\u306B\u3059\u308B\u5358\u8ABF
   \u5E30"
 ---
 
-整数列 $a$ に対し、広義増加列 $b$ のうち $\sum_i |a_i-b_i|$ が最小のものを求める。
+整数列 $a$ に対し、広義増加列 $b$ のうち $$\sum_i \lvert a_i-b_i\rvert$$ が最小のものを求める。
 
 ## API
 

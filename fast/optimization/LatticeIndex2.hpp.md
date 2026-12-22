@@ -352,7 +352,7 @@ title: "2 \u5909\u6570\u6574\u6570\u8A08\u753B\u306E\u9806\u4F4D\u3068\u7D2F\u7A
 箱が空または実行可能な点がなければ `size()=0`、`count_less(z)=0`、
 `select` と `rank` は `nullopt`、`prefix_sum(0)=0` です。
 
-`Integer` は既存の [有界 2 変数整数線形計画](BoundedILP2.md) と同じ
+`Integer` は既存の [有界 2 変数整数線形計画](https://28q.github.io/eezCPLibrary/fast/optimization/BoundedILP2.hpp.html) と同じ
 Boost.Multiprecision の任意精度整数型です。点の座標自体は `long long` ですが、
 順位、個数、目的値、累積値は 64 bit や 128 bit に収まるとは限りません。
 内部比較にも浮動小数点は使いません。既存の `BoundedILP2.hpp` の API は変更しません。
