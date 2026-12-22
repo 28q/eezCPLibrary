@@ -1,0 +1,40 @@
+name: Fast Euclidean color separation
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/EuclideanColorSeparation.hpp"
+      - "fast/geometry/Delaunay2.hpp"
+      - "docs/geometry/EuclideanColorSeparation.md"
+      - "tests/euclidean_color_separation.cpp"
+      - "benchmarks/euclidean_color_separation.cpp"
+      - ".github/workflows/euclidean-color-separation.yml"
+  push:
+    paths:
+      - "fast/geometry/EuclideanColorSeparation.hpp"
+      - "fast/geometry/Delaunay2.hpp"
+      - "docs/geometry/EuclideanColorSeparation.md"
+      - "tests/euclidean_color_separation.cpp"
+      - "benchmarks/euclidean_color_separation.cpp"
+      - ".github/workflows/euclidean-color-separation.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact recoloring and arbitrary cut witnesses without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/euclidean_color_separation.cpp -o /tmp/euclidean-color-oracle
+          /tmp/euclidean-color-oracle
+          printf '#include "fast/geometry/EuclideanColorSeparation.hpp"\nint main(){}\n' >/tmp/euclidean-color-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/euclidean-color-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/geometry/EuclideanColorSeparation.md >/tmp/euclidean-color-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/euclidean-color-example.cpp -o /tmp/euclidean-color-example
+          /tmp/euclidean-color-example

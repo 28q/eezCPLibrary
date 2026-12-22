@@ -1,0 +1,43 @@
+name: Fast two-resource interval orders
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/TwoResourceOrder.hpp"
+      - "daily/data-structure/SegmentTree.hpp"
+      - "daily/graph/BipartiteMatching.hpp"
+      - "docs/optimization/TwoResourceOrder.md"
+      - "tests/two_resource_order.cpp"
+      - "benchmarks/two_resource_order.cpp"
+      - ".github/workflows/two-resource-order.yml"
+  push:
+    paths:
+      - "fast/optimization/TwoResourceOrder.hpp"
+      - "daily/data-structure/SegmentTree.hpp"
+      - "daily/graph/BipartiteMatching.hpp"
+      - "docs/optimization/TwoResourceOrder.md"
+      - "tests/two_resource_order.cpp"
+      - "benchmarks/two_resource_order.cpp"
+      - ".github/workflows/two-resource-order.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact chains, levels and compressed covers without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/two_resource_order.cpp -o /tmp/two-resource-order-oracle
+          /tmp/two-resource-order-oracle
+          printf '#include "fast/optimization/TwoResourceOrder.hpp"\nint main(){}\n' >/tmp/two-resource-order-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/two-resource-order-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/optimization/TwoResourceOrder.md >/tmp/two-resource-order-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/two-resource-order-example.cpp -o /tmp/two-resource-order-example
+          /tmp/two-resource-order-example
+          "$CXX" "${flags[@]}" -fsyntax-only benchmarks/two_resource_order.cpp

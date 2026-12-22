@@ -1,0 +1,36 @@
+name: Forest portal distance index
+on:
+  pull_request:
+    paths:
+      - "fast/graph/ForestPortalDistanceIndex.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "daily/tree/HeavyLightDecomposition.hpp"
+      - "docs/graph/ForestPortalDistanceIndex.md"
+      - "tests/fast_forest_portal_distance_index.cpp"
+      - "benchmarks/forest_portal_distances.cpp"
+      - ".github/workflows/forest-portal-distance-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  forest-portal-distance-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test portal distances and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_forest_portal_distance_index.cpp -o /tmp/forest-portal-test
+          /tmp/forest-portal-test
+          printf '#include "fast/graph/ForestPortalDistanceIndex.hpp"\nint main() {}\n' > /tmp/forest-portal-header.cpp
+          "$CXX" $flags -I. /tmp/forest-portal-header.cpp -o /tmp/forest-portal-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/ForestPortalDistanceIndex.md | sed '1d;$d' > /tmp/forest-portal-guide.cpp
+          "$CXX" $flags -I. /tmp/forest-portal-guide.cpp -o /tmp/forest-portal-guide
+          /tmp/forest-portal-guide

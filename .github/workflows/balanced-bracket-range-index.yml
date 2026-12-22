@@ -1,0 +1,36 @@
+name: Balanced bracket range index
+on:
+  pull_request:
+    paths:
+      - "fast/string/BalancedBracketRangeIndex.hpp"
+      - "daily/data-structure/RangeExtremumIndex.hpp"
+      - "daily/tree/HeavyLightDecomposition.hpp"
+      - "docs/string/BalancedBracketRangeIndex.md"
+      - "tests/fast_balanced_bracket_range_index.cpp"
+      - "benchmarks/balanced_bracket_range_index.cpp"
+      - ".github/workflows/balanced-bracket-range-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  balanced-bracket-range-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test bracket ranges and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_balanced_bracket_range_index.cpp -o /tmp/balanced-bracket-range-test
+          /tmp/balanced-bracket-range-test
+          printf '#include "fast/string/BalancedBracketRangeIndex.hpp"\nint main() {}\n' > /tmp/balanced-bracket-range-header.cpp
+          "$CXX" $flags -I. /tmp/balanced-bracket-range-header.cpp -o /tmp/balanced-bracket-range-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/BalancedBracketRangeIndex.md | sed '1d;$d' > /tmp/balanced-bracket-range-guide.cpp
+          "$CXX" $flags -I. /tmp/balanced-bracket-range-guide.cpp -o /tmp/balanced-bracket-range-guide
+          /tmp/balanced-bracket-range-guide

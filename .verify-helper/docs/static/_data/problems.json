@@ -27155,5 +27155,53 @@
     "how": "offline_distinct_subarray_folds が左から順に畳み込む。等価な値の最大始点を走査して種類数を数え、順位が必要な場合は値域を二分する。",
     "cost": "走査する長さ N、suffix run 総数 S、始点更新数 U、値の種類数 D、問い合わせ Q 件として O(N+S log D+(U+Q)log N+Q log Q)。有効な順位照会 K 件は追加 O((U+K)log D log N)。一般の演算では S が二次になりうる。",
     "tags": "区間 部分配列 fold 種類数 異なる値 順位 k番目 証拠 GCD 最大公約数 ビットOR ビットAND 長さ制限 distinct subarray fold count rank witness"
+  },
+  "fast/geometry/EuclideanColorSeparation.hpp": {
+    "problem": "平面の固定点列に対し、点の色を変えながら、異なる色の最近対を求める。点番号で指定した集合をまたぐ最近対も求められる。",
+    "how": "EuclideanColorSeparation の recolor、closest_different、closest_cut を使う。Euclidean MST を使い、同じ座標の点も個別に管理する。",
+    "cost": "O(N log(N+1)) 前処理、O(N) 領域。O(log(N+1)) 色変更、O(1) 色違いの最近対、指定点番号 K 個の集合との最近対は O(K)。",
+    "tags": "色付き最近対 二色 最近点 最近対 色変更 カット ユークリッド MST Delaunay 重複座標 Euclidean bichromatic closest pair dynamic recolor cut nearest separation"
+  },
+  "fast/data-structure/RectangleTopKIndex.hpp": {
+    "problem": "重み付き点を固定し、問い合わせごとに閉長方形の内側の上位 K 点を重み順・元の点番号で列挙する。最大と最小を選び、座標や重みが同じ点も区別する。",
+    "how": "RectangleTopKIndex の top_k・top_each・best・count を使う。波レット行列の各区間の最上位をRMQで取得し、ヒープで点を順に列挙する。",
+    "cost": "点数 N、異なる y 座標数 U、実際に列挙する点数 K として O(log N+K log(K+log(U+1)+1)) 時間。count/best は O(log N)。",
+    "tags": "二次元 範囲 直交 長方形 矩形 上位 K 列挙 点番号 波レット RMQ ヒープ top-k online orthogonal range reporting ranked rectangle point weights"
+  },
+  "fast/string/DynamicRegularSubstringIndex.hpp": {
+    "problem": "決定性有限オートマトンと記号列に対し、1文字ずつ更新しながら、指定区間内で受理される空でない部分文字列の個数と最短・最長区間を求める。",
+    "how": "DynamicRegularSubstringIndex の set・query・all を使う。区間の状態遷移と、接頭辞・接尾辞の個数および長さの両極値を合成する。",
+    "cost": "列長 N、状態数 K、アルファベット数 Σ、受理状態リスト長 A、ブロック長 B、ブロック数 H。構築 O(NK+KΣ+A)、更新・区間照会 O(K(B+log H))、全体照会 O(1)、領域 O(N+K(Σ+H))。",
+    "tags": "DFA オートマトン 正規言語 受理 部分文字列 項更新 区間 最短 最長 状態遷移 dynamic regular substring index point edit range automaton shortest longest"
+  },
+  "fast/string/BalancedBracketRangeIndex.hpp": {
+    "problem": "複数種類の括弧と区切り記号の列に対し、指定区間内の空でない正しい括弧部分文字列の個数と、最長の区間を求める。同じ長さなら最も左の区間を返す。",
+    "how": "BalancedBracketRangeIndex::query が、対応する括弧の森と連続する兄弟を使って集計する。整数の括弧型と ASCII 文字列を受け付ける。",
+    "cost": "列長 N、静的 RMQ の64要素ブロック数 B として構築・領域 O(N+B log B)、1区間 O(log(N+1))。",
+    "tags": "括弧列 複数種類 部分文字列 正しい括弧 個数 最長 区間 クエリ 区切り HLD RMQ Dyck balanced bracket substring count longest"
+  },
+  "fast/optimization/DominanceDownset.hpp": {
+    "problem": "符号付き重みが付いた平面点を、選んだ点の南西の点がすべて選ばれるように選び、重みの和を最大にする。必須点・禁止点に対応。",
+    "how": "DominanceDownset::solve が最大重み、選んだ点の最小集合、階段状の境界を返す。遅延セグメント木で高さのDPを更新する。",
+    "cost": "点数 N として O(N log(N+1)) 時間・O(N) 領域。座標の広さや空の格子には依存しない。",
+    "tags": "南西閉包 ダウンセット 支配関係 2次元 半順序 イデアル 最大重み 階段 DP 遅延セグメント木 dominance maximum weight downset order ideal staircase"
+  },
+  "fast/optimization/TwoResourceOrder.hpp": {
+    "problem": "2軸の区間を占める仕事に対し、両軸で順序を守る重み最大の鎖、最小反鎖分割、指定コピー数を満たす最小鎖被覆を求める。",
+    "how": "TwoResourceOrder の analyze と minimum_chain_cover を使う。複製は展開せず、仕事間リンクの流量で被覆を返す。",
+    "cost": "仕事数 N として両APIとも O(N log(N+1)) 時間・O(N) 領域。",
+    "tags": "台形順序 区間 2次元 二資源 スケジュール 鎖 反鎖 鎖被覆 複製 二部マッチング 重み付き trapezoid order chain cover antichain two resource intervals"
+  },
+  "fast/graph/ForestPortalDistanceIndex.hpp": {
+    "problem": "非負重み付きの無向グラフと、取り除くと残りが森になる特別頂点集合に対し、頂点対の最短距離を求める。特別頂点の一部を通行禁止にした一括照会にも対応する。",
+    "how": "ForestPortalDistanceIndex の distance と distances_avoiding を使う。森の距離は二方向の走査で作り、特別頂点だけの距離表を Floyd–Warshall 法で閉じる。",
+    "cost": "頂点数 N、辺数 M、特別頂点数 K、森との接続辺数 A として構築 O(M+N α(N)+K(N+A)+K³)、通常照会 O(K+log N)、禁止指定の一括照会は再計算 O(D+K³) と1件 O(K²+log N)。",
+    "tags": "近木グラフ 森 特別頂点 フィードバック頂点集合 最短距離 頂点除外 通行禁止 非負重み Floyd Warshall feedback vertex set near-tree portal shortest distance exclusion"
+  },
+  "fast/tree/ActiveForestBestPair.hpp": {
+    "problem": "符号付き辺重みの森で頂点の有効状態を変えながら、パス和と両端頂点の費用の和が最小・最大の頂点対を求める。異なる2グループに限定もできる。",
+    "how": "ActiveForestBestPair の set_active と best を使う。重心分解ごとに異なる枝の候補を組にする。",
+    "cost": "前処理 O(N log²(N+1))、領域 O(N log(N+1))、切り替え O(log²(N+1))、最良対 O(1)。",
+    "tags": "森 木 重心分解 符号付き距離 負辺 有効頂点 最近対 最遠対 頂点費用 二色 頂点切替 dynamic colored closest pair weighted forest centroid diameter"
   }
 }

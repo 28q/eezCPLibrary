@@ -1,0 +1,35 @@
+name: Dynamic regular substring index
+on:
+  pull_request:
+    paths:
+      - "fast/string/DynamicRegularSubstringIndex.hpp"
+      - "daily/string/RegularSubstringProfile.hpp"
+      - "docs/string/DynamicRegularSubstringIndex.md"
+      - "tests/fast_dynamic_regular_substring_index.cpp"
+      - "benchmarks/dynamic_regular_substrings.cpp"
+      - ".github/workflows/dynamic-regular-substring-index.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  dynamic-regular-substring-index:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test dynamic DFA and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_dynamic_regular_substring_index.cpp -o /tmp/dynamic-regular-substring-test
+          /tmp/dynamic-regular-substring-test
+          printf '#include "fast/string/DynamicRegularSubstringIndex.hpp"\nint main() {}\n' > /tmp/dynamic-regular-substring-header.cpp
+          "$CXX" $flags -I. /tmp/dynamic-regular-substring-header.cpp -o /tmp/dynamic-regular-substring-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/DynamicRegularSubstringIndex.md | sed '1d;$d' > /tmp/dynamic-regular-substring-guide.cpp
+          "$CXX" $flags -I. /tmp/dynamic-regular-substring-guide.cpp -o /tmp/dynamic-regular-substring-guide
+          /tmp/dynamic-regular-substring-guide

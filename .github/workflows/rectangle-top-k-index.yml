@@ -1,0 +1,43 @@
+name: Fast online rectangle top-k
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/RectangleTopKIndex.hpp"
+      - "daily/data-structure/RangeExtremumIndex.hpp"
+      - "fast/data-structure/OfflineRectangleOrderStatistics.hpp"
+      - "docs/data-structure/RectangleTopKIndex.md"
+      - "tests/rectangle_top_k_index.cpp"
+      - "benchmarks/rectangle_top_k_index.cpp"
+      - ".github/workflows/rectangle-top-k-index.yml"
+  push:
+    paths:
+      - "fast/data-structure/RectangleTopKIndex.hpp"
+      - "daily/data-structure/RangeExtremumIndex.hpp"
+      - "fast/data-structure/OfflineRectangleOrderStatistics.hpp"
+      - "docs/data-structure/RectangleTopKIndex.md"
+      - "tests/rectangle_top_k_index.cpp"
+      - "benchmarks/rectangle_top_k_index.cpp"
+      - ".github/workflows/rectangle-top-k-index.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact online rectangle reporting and callback termination without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/rectangle_top_k_index.cpp -o /tmp/rectangle-top-k-oracle
+          /tmp/rectangle-top-k-oracle
+          printf '#include "fast/data-structure/RectangleTopKIndex.hpp"\nint main(){}\n' >/tmp/rectangle-top-k-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/rectangle-top-k-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/data-structure/RectangleTopKIndex.md >/tmp/rectangle-top-k-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/rectangle-top-k-example.cpp -o /tmp/rectangle-top-k-example
+          /tmp/rectangle-top-k-example
+          "$CXX" "${flags[@]}" -fsyntax-only benchmarks/rectangle_top_k_index.cpp
