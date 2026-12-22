@@ -1,0 +1,29 @@
+name: Banded directed distance index
+on:
+  pull_request:
+    paths:
+      - "fast/graph/BandedDistanceIndex.hpp"
+      - "docs/graph/BandedDistanceIndex.md"
+      - "tests/banded_distance_index.cpp"
+      - "benchmarks/banded_distance_index.cpp"
+      - ".github/workflows/banded-distance-index.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent shortest distances, overflow and no-path cases, and guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/banded_distance_index.cpp -o /tmp/banded-test
+          /tmp/banded-test
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/BandedDistanceIndex.md | sed '1d;$d' > /tmp/banded-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/banded-example.cpp -o /tmp/banded-example
+          /tmp/banded-example
