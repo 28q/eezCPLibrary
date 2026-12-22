@@ -1021,10 +1021,100 @@ data:
     \           packed[pos>>6]=b1?y:valid^y;\n                }\n                pos+=len;\n\
     \            }\n            bv[level].build_packed(packed,n,!quad);\n        \
     \    mid[level]=(b0?0:first_count)+(b1?0:second_count);\n            if(b0!=b1){grouped=true;second_first=!b1;}\n\
-    \        }\n        quad_valid=bool(quad);\n    }\n\n    template<bool HAS_CONSTANT>void\
-    \ build_levels(const std::vector<T>& a,u64 first,u64 varying){\n        // For\
-    \ all-varying data, compile out the constant-layer checks in the\n        // original\
-    \ packing and stable partition loops.\n        std::array<std::vector<u64>,HAS_CONSTANT?2:0>\
+    \        }\n        quad_valid=bool(quad);\n    }\n\n    bool try_build_few_values(const\
+    \ std::vector<T>& a){\n        if(n<4096)return false;\n        constexpr int\
+    \ D=8;\n        int groups=0;\n        std::array<u64,D> symbol{};\n        std::array<int,D>\
+    \ freq{};\n        auto observe=[&](u64 x){\n            for(int d=0;d<groups;++d){\n\
+    \                const u64 diff=symbol[d]^x;\n                if(!diff)return\
+    \ d;\n                // Coinciding after removing eight low bits leaves fewer\n\
+    \                // than eight eligible tail levels even if no more symbols occur.\n\
+    \                if(diff<256)return -1;\n            }\n            if(groups==D)return\
+    \ -1;\n            symbol[groups]=x;return groups++;\n        };\n        // Reject\
+    \ a large alphabet without examining or allocating the full input.\n        for(std::size_t\
+    \ j=0;j<24;++j)\n            if(observe(as_u64(a[std::uint64_t(j)*(a.size()-1)/23]))<0)return\
+    \ false;\n        if(groups<3)return false;\n#if defined(__AVX2__) && !defined(EEZ_NO_SIMD)\n\
+    \        if constexpr(sizeof(T)==4||sizeof(T)==8){\n            // Validate long\
+    \ nearly-small alphabets before allocating a code\n            // array. Handle\
+    \ previously unseen symbols only in unmatched blocks.\n            if(n>=16384){\n\
+    \                constexpr int lanes=32/sizeof(T);\n                __m256i broadcast[D];\n\
+    \                auto refresh=[&]{\n                    for(int d=0;d<groups;++d){\n\
+    \                        if constexpr(sizeof(T)==8){\n                       \
+    \     std::int64_t x;std::memcpy(&x,&symbol[d],sizeof(x));\n                 \
+    \           broadcast[d]=_mm256_set1_epi64x(x);\n                        }else{\n\
+    \                            const std::uint32_t value=std::uint32_t(symbol[d]);\n\
+    \                            std::int32_t x;std::memcpy(&x,&value,sizeof(x));\n\
+    \                            broadcast[d]=_mm256_set1_epi32(x);\n            \
+    \            }\n                    }\n                };\n                refresh();\n\
+    \                int i=0;\n                for(;n-i>=lanes;i+=lanes){\n      \
+    \              const auto x=_mm256_loadu_si256(reinterpret_cast<const __m256i*>(a.data()+i));\n\
+    \                    __m256i matching=_mm256_setzero_si256();\n              \
+    \      for(int d=0;d<groups;++d){\n                        if constexpr(sizeof(T)==8)matching=_mm256_or_si256(matching,_mm256_cmpeq_epi64(x,broadcast[d]));\n\
+    \                        else matching=_mm256_or_si256(matching,_mm256_cmpeq_epi32(x,broadcast[d]));\n\
+    \                    }\n                    if(_mm256_movemask_epi8(matching)!=-1){\n\
+    \                        for(int j=0;j<lanes;++j)if(observe(as_u64(a[i+j]))<0)return\
+    \ false;\n                        refresh();\n                    }\n        \
+    \        }\n                for(;i<n;++i)if(observe(as_u64(a[i]))<0)return false;\n\
+    \            }\n        }\n#endif\n        std::vector<std::uint8_t> codes(a.size());\n\
+    \        for(int i=0;i<n;++i){\n            int d=observe(as_u64(a[i]));\n   \
+    \         if(d<0)return false;\n            codes[i]=std::uint8_t(d);++freq[d];\n\
+    \        }\n        if(groups<3)return false;\n        int tail=LOG;\n       \
+    \ u64 varying=0;\n        for(int d=0;d<groups;++d){\n            varying|=symbol[0]^symbol[d];\n\
+    \            for(int e=0;e<d;++e){\n                u64 diff=symbol[d]^symbol[e];\n\
+    \                int shift=0;\n                for(;diff>>1;diff>>=1)++shift;\n\
+    \                tail=std::min(tail,shift);\n            }\n        }\n      \
+    \  auto mask=[](int bits){return bits==64?~u64(0):(u64(1)<<bits)-1;};\n      \
+    \  u64 suffix=varying&mask(tail);\n        int varying_tail=0;\n        for(;suffix;suffix&=suffix-1)++varying_tail;\n\
+    \        if(varying_tail<8)return false;\n        const int split_level=LOG-tail;\n\
+    \        const auto blocks=(std::size_t(n)+63)/64;\n        std::vector<std::uint8_t>\
+    \ next(a.size());\n        std::vector<u64> words(blocks),low(quad?blocks:0);\n\
+    \        std::array<std::array<int,2>,LOG> counts{};\n        for(int level=0;level<LOG;++level)\n\
+    \            for(int d=0;d<groups;++d)counts[level][bit(symbol[d],level)]+=freq[d];\n\
+    \n        std::array<std::uint8_t,D> order{};\n        auto emit=[&](int level,std::vector<u64>&\
+    \ dst,bool runs){\n            if(!counts[level][0]||!counts[level][1]){\n   \
+    \             std::fill(dst.begin(),dst.end(),counts[level][0]?0:~u64(0));return;\n\
+    \            }\n            if(!runs){\n                for(int i=0;i<n;){\n \
+    \                   int length=std::min(64,n-i);u64 word=0;\n                \
+    \    for(int j=0;j<length;++j)word|=u64(bit(symbol[codes[i+j]],level))<<j;\n \
+    \                   dst[i>>6]=word;i+=length;\n                }\n           \
+    \ }else{\n                std::fill(dst.begin(),dst.end(),0);\n              \
+    \  int l=0;\n                for(int j=0;j<groups;++j){\n                    int\
+    \ d=order[j],r=l+freq[d];\n                    if(bit(symbol[d],level)){\n   \
+    \                     int first=l>>6,last=(r-1)>>6;\n                        u64\
+    \ lo=~mask(l&63),hi=mask(((r-1)&63)+1);\n                        if(first==last)dst[first]|=lo&hi;\n\
+    \                        else{\n                            dst[first]|=lo;\n\
+    \                            std::fill(dst.begin()+first+1,dst.begin()+last,~u64(0));\n\
+    \                            dst[last]|=hi;\n                        }\n     \
+    \               }\n                    l=r;\n                }\n            }\n\
+    \        };\n\n        for(int level=0;level<LOG;++level){\n            const\
+    \ bool runs=level>=split_level;\n            emit(level,words,runs);\n       \
+    \     if(quad){\n                const bool single=(LOG&1)&&level==0;\n      \
+    \          if(single){\n                    if(!counts[level][0]||!counts[level][1])quad->append_uniform(n,level,!counts[level][0]);\n\
+    \                    else quad->template append_one_plane<false>(words,n,level,0);\n\
+    \                }else if constexpr(LOG>1){\n                    if(((LOG-level)&1)==0&&level+1<LOG){\n\
+    \                        const bool hi_fixed=!counts[level][0]||!counts[level][1];\n\
+    \                        const bool lo_fixed=!counts[level+1][0]||!counts[level+1][1];\n\
+    \                        const int hi=!counts[level][0],lo=!counts[level+1][0];\n\
+    \                        if(hi_fixed&&lo_fixed)quad->append_uniform(n,level,hi*2+lo);\n\
+    \                        else if(lo_fixed)quad->template append_one_plane<true>(words,n,level,lo);\n\
+    \                        else{\n                            emit(level+1,low,runs);\n\
+    \                            if(hi_fixed)quad->template append_one_plane<false>(low,n,level,hi);\n\
+    \                            else quad->append_planes(words,low,n,level);\n  \
+    \                      }\n                    }\n                }\n         \
+    \   }\n            bv[level].build_packed(words,n,!quad);\n            int zero=mid[level]=counts[level][0];\n\
+    \            if(zero&&zero!=n){\n                if(runs){\n                 \
+    \   auto old=order;int k=0;\n                    for(int bit_value=0;bit_value<2;++bit_value)\n\
+    \                        for(int j=0;j<groups;++j)\n                         \
+    \   if(bit(symbol[old[j]],level)==bool(bit_value))order[k++]=old[j];\n       \
+    \         }else{\n                    int l=0,r=zero;\n                    for(auto\
+    \ d:codes)if(bit(symbol[d],level))next[r++]=d;else next[l++]=d;\n            \
+    \        codes.swap(next);\n                }\n            }\n            if(level+1==split_level){\n\
+    \                int i=0;\n                for(int j=0;j<groups;++j){\n      \
+    \              const auto d=codes[i];order[j]=d;i+=freq[d];\n                }\n\
+    \                assert(i==n);\n            }\n        }\n        quad_valid=bool(quad);\n\
+    \        return true;\n    }\n\n    template<bool HAS_CONSTANT>void build_levels(const\
+    \ std::vector<T>& a,u64 first,u64 varying){\n        // For all-varying data,\
+    \ compile out the constant-layer checks in the\n        // original packing and\
+    \ stable partition loops.\n        std::array<std::vector<u64>,HAS_CONSTANT?2:0>\
     \ constant_words;\n        auto build_uniform=[&](int level){\n            if(bit(varying,level))return\
     \ false;\n            bool b=bit(first,level);\n            auto& words=constant_words[b];\n\
     \            if(words.empty()&&n)words.assign((std::size_t(n)+63)/64,b?~u64(0):u64(0));\n\
@@ -1143,16 +1233,24 @@ data:
     \        }\n        while(i<a.size()&&u64(changed)!=full_mask){\n            std::size_t\
     \ end=i+std::min<std::size_t>(1024,a.size()-i);\n            for(;i<end;++i)changed|=U(a[i])^first;\n\
     \        }\n        if constexpr(LOG==effective_bits){\n            if(u64(changed)==full_mask){build_levels<false>(a,first,changed);return;}\n\
-    \        }\n        build_levels<true>(a,first,changed);\n    }\n\n    T access(int\
-    \ k)const{\n        assert(0<=k&&k<n);\n        if(quad_valid)return quad->access(k);\n\
-    \        u64 x=0;\n        int p=k;\n        for(int level=0;level<LOG;++level){\n\
-    \            auto [b,o]=bv[level].access_rank(p);\n            x=(x<<1)|u64(b);\n\
-    \            p=b?mid[level]+o:p-o;\n        }\n        return (T)x;\n    }\n \
-    \   T get(int k)const{return access(k);}\n    T operator[](int k)const{return\
-    \ access(k);}\n    // Output must not overlap indices. Repeated and unsorted positions\
-    \ are allowed.\n    void access_many(const int* indices,std::size_t count,T* output)const{\n\
-    \        assert(count==0||(indices&&output));\n        if(quad_valid){quad->access_many(indices,count,output);return;}\n\
-    \        std::size_t i=0;\n        for(;count-i>=8;i+=8){\n            int pos[8],ranks[8];bool\
+    \        }\n        build_levels<true>(a,first,changed);\n    }\n\n    // Opt-in\
+    \ for small sets of distinct wide values. The result is an\n    // ordinary fully\
+    \ mutable matrix; a rejected input is built normally.\n    void build_small_alphabet(const\
+    \ std::vector<T>& a){\n        if constexpr(LOG>=24&&std::numeric_limits<T>::digits>=24){\n\
+    \            if(a.size()>=4096){\n                assert(a.size()<=std::size_t(INT_MAX));\n\
+    \                invalidate_quad();n=int(a.size());\n                if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();\n\
+    \                for([[maybe_unused]] T x:a)assert(valid_value(x));\n        \
+    \        if(try_build_few_values(a))return;\n            }\n        }\n      \
+    \  build(a);\n    }\n\n    T access(int k)const{\n        assert(0<=k&&k<n);\n\
+    \        if(quad_valid)return quad->access(k);\n        u64 x=0;\n        int\
+    \ p=k;\n        for(int level=0;level<LOG;++level){\n            auto [b,o]=bv[level].access_rank(p);\n\
+    \            x=(x<<1)|u64(b);\n            p=b?mid[level]+o:p-o;\n        }\n\
+    \        return (T)x;\n    }\n    T get(int k)const{return access(k);}\n    T\
+    \ operator[](int k)const{return access(k);}\n    // Output must not overlap indices.\
+    \ Repeated and unsorted positions are allowed.\n    void access_many(const int*\
+    \ indices,std::size_t count,T* output)const{\n        assert(count==0||(indices&&output));\n\
+    \        if(quad_valid){quad->access_many(indices,count,output);return;}\n   \
+    \     std::size_t i=0;\n        for(;count-i>=8;i+=8){\n            int pos[8],ranks[8];bool\
     \ bits[8];u64 values[8]{};\n            for(int j=0;j<8;++j)pos[j]=indices[i+j];\n\
     \            for(int level=0;level<LOG;++level){\n                bv[level].template\
     \ access_rank_batch<8>(pos,bits,ranks);\n                for(int j=0;j<8;++j){\n\
@@ -1493,7 +1591,7 @@ data:
   isVerificationFile: false
   path: benchmarks/dynamic_wavelet_matrix.cpp
   requiredBy: []
-  timestamp: '2026-12-22 21:55:20+09:00'
+  timestamp: '2026-12-22 22:08:03+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/dynamic_wavelet_matrix.cpp

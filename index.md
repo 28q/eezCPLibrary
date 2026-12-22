@@ -69,6 +69,9 @@ data:
       path: benchmarks/dynamic_wavelet_select_prepared.cpp
       title: benchmarks/dynamic_wavelet_select_prepared.cpp
     - icon: ':warning:'
+      path: benchmarks/dynamic_wavelet_small_alphabet.cpp
+      title: benchmarks/dynamic_wavelet_small_alphabet.cpp
+    - icon: ':warning:'
       path: benchmarks/edge_range_connectivity.cpp
       title: benchmarks/edge_range_connectivity.cpp
     - icon: ':warning:'
