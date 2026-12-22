@@ -337,7 +337,7 @@ inline Status dense(const std::vector<Term>& a, const std::vector<Term>& b,
 // share any radix or cadence. Translate, multiply, and merge each tile pair.
 struct Tile {
     S first,last,span;
-    U origin,mass,peak;
+    U origin,mass,peak,factor;
 };
 struct TiledPlan {
     std::vector<Tile> a,b;
@@ -351,7 +351,7 @@ inline std::vector<Tile> make_tiles(const std::vector<Term>& a,S width,U step) {
     for(S i=0;i<a.size();) {
         const U origin=a[i].exponent;
         S j=i+1;
-        U mass=a[i].coefficient,peak=mass;
+        U mass=a[i].coefficient,peak=mass,factor=mass;
         S span=1;
         while(j<a.size()) {
             const U delta=a[j].exponent-origin;
@@ -359,9 +359,10 @@ inline std::vector<Tile> make_tiles(const std::vector<Term>& a,S width,U step) {
             if(k>=width || (step!=1 && k*step!=delta))break;
             span=static_cast<S>(k+1);
             mass+=a[j].coefficient;
+            if(factor!=1)factor=std::gcd(factor,a[j].coefficient);
             peak=std::max(peak,a[j++].coefficient);
         }
-        out.push_back({i,j,span,origin,mass,peak});
+        out.push_back({i,j,span,origin,mass/factor,peak/factor,factor});
         i=j;
     }
     return out;
@@ -484,7 +485,8 @@ template<U P,U G> struct TileField {
                 auto& v=out.emplace_back(p.n);
                 for(S i=t.first;i<t.last;++i) {
                     const U delta=x[i].exponent-t.origin;
-                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(x[i].coefficient%P);
+                    const U c=t.factor==1 ? x[i].coefficient : x[i].coefficient/t.factor;
+                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(c%P);
                 }
                 convolution64_detail::forward<P>(v,roots);
             }
@@ -500,15 +502,58 @@ template<U P,U G> struct TileField {
     }
 };
 
+struct TileProfiles {
+    std::vector<Tile> reps;
+    std::vector<S> id;
+};
+inline TileProfiles tile_profiles(const std::vector<Term>& a,const std::vector<Tile>& ts) {
+    TileProfiles r;
+    r.id.resize(ts.size());
+    std::iota(r.id.begin(),r.id.end(),S(0));
+    const auto cmp=[&](const Tile& x,const Tile& y){
+        if(x.last-x.first!=y.last-y.first)return x.last-x.first<y.last-y.first?-1:1;
+        if(x.span!=y.span)return x.span<y.span?-1:1;
+        for(S i=0;i<x.last-x.first;++i){
+            const U u=a[x.first+i].exponent-x.origin,v=a[y.first+i].exponent-y.origin;
+            if(u!=v)return u<v?-1:1;
+            const U c=x.factor==1?a[x.first+i].coefficient:a[x.first+i].coefficient/x.factor;
+            const U d=y.factor==1?a[y.first+i].coefficient:a[y.first+i].coefficient/y.factor;
+            if(c!=d)return c<d?-1:1;
+        }
+        return 0;
+    };
+    // Look for repetitions before doing any complete lexicographic sort.
+    bool promising=false;
+    if(ts.size()>=4&&ts.size()<=4096){
+        const S step=std::max(S(1),ts.size()/16);
+        for(S i=0;i<ts.size()&&!promising;i+=step)
+            for(S j=0;j<i;j+=step)if(cmp(ts[i],ts[j])==0){promising=true;break;}
+    }
+    if(!promising){r.reps=ts;return r;}
+    std::vector<S> order=r.id;
+    std::sort(order.begin(),order.end(),[&](S x,S y){return cmp(ts[x],ts[y])<0;});
+    for(S i:order){
+        if(r.reps.empty()||cmp(r.reps.back(),ts[i]))r.reps.push_back(ts[i]);
+        r.id[i]=r.reps.size()-1;
+    }
+    return r;
+}
+
 inline Status tiled(const std::vector<Term>& a,const std::vector<Term>& b,
                     const TiledPlan& p,S limit,std::vector<Term>& ans) {
     using namespace convolution64_detail;
     constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);
+    auto pa=tile_profiles(a,p.a),pb=tile_profiles(b,p.b);
+    TiledPlan spectral{std::move(pa.reps),std::move(pb.reps),p.n,0,p.moduli,p.step};
     TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;
-    a0.build(a,b,p);
-    if(p.moduli>=2)a1.build(a,b,p);
-    if(p.moduli>=3)a2.build(a,b,p);
-    std::vector<F> r0(p.n), r1(p.n), r2(p.n);
+    a0.build(a,b,spectral);
+    if(p.moduli>=2)a1.build(a,b,spectral);
+    if(p.moduli>=3)a2.build(a,b,spectral);
+    std::vector<F> r0(p.n),r1(p.n),r2(p.n);
+    const S signatures=spectral.a.size()*spectral.b.size();
+    const bool cache=signatures<=p.a.size()*p.b.size()/4 && signatures<=(S(1)<<18)/p.n;
+    std::vector<std::vector<U>> products(cache?signatures:0);
+    std::vector<U> scratch(p.n);
     struct Pair {U origin; S i,j;};
     std::vector<Pair> ps;
     ps.reserve(p.a.size()*p.b.size());
@@ -521,21 +566,32 @@ inline Status tiled(const std::vector<Term>& a,const std::vector<Term>& b,
         if(W(ps[i].origin-ps[i-1].origin)<=W(span(ps[i-1])-1)*p.step){disjoint=false;break;}
     ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);
     for(const auto [origin,i,j]:ps) {
-        a0.product(i,j,r0);
-        if(p.moduli>=2)a1.product(i,j,r1);
-        if(p.moduli>=3)a2.product(i,j,r2);
+        const S ai=pa.id[i],bj=pb.id[j],key=ai*spectral.b.size()+bj;
         const S end=p.a[i].span+p.b[j].span-1;
-        for(S k=0;k<end;++k) {
-            U val=r0[k];
-            if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);
-            if(p.moduli>=3) {
-                const U d=(r2[k]+p2-val%p2)*inv01%p2;
-                val=static_cast<U>(W(val)+W(p01)*d);
+        const auto eval=[&](std::vector<U>& out){
+            a0.product(ai,bj,r0);
+            if(p.moduli>=2)a1.product(ai,bj,r1);
+            if(p.moduli>=3)a2.product(ai,bj,r2);
+            for(S k=0;k<end;++k){
+                U val=r0[k];
+                if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);
+                if(p.moduli>=3){
+                    const U d=(r2[k]+p2-val%p2)*inv01%p2;
+                    val=static_cast<U>(W(val)+W(p01)*d);
+                }
+                out[k]=val;
             }
-            if(val) {
-                if(disjoint && ans.size()==limit)return Status::output_limit;
-                ans.push_back({origin+U(k)*p.step,val});
-            }
+        };
+        const U* out=nullptr;
+        if(cache){
+            auto& entry=products[key];
+            if(entry.empty()){entry.resize(end);eval(entry);}
+            out=entry.data();
+        }else{eval(scratch);out=scratch.data();}
+        const U scale=p.a[i].factor*p.b[j].factor;
+        for(S k=0;k<end;++k) if(const U val=out[k]) {
+            if(disjoint && ans.size()==limit)return Status::output_limit;
+            ans.push_back({origin+U(k)*p.step,val*scale});
         }
     }
     if(disjoint)return Status::exact;
