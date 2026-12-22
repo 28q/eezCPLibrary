@@ -164,8 +164,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineTripleOrderPatterns.hpp
   requiredBy:
-  - benchmarks/offline_triple_order_patterns.cpp
   - tests/offline_triple_order_patterns.cpp
+  - benchmarks/offline_triple_order_patterns.cpp
   timestamp: '2026-12-22 13:43:00+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

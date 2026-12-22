@@ -144,8 +144,8 @@ data:
   isVerificationFile: false
   path: tests/dynamic_functional_graph_reference.hpp
   requiredBy:
-  - benchmarks/dynamic_functional_graph_fold.cpp
   - tests/fast_dynamic_functional_graph_fold.cpp
+  - benchmarks/dynamic_functional_graph_fold.cpp
   timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

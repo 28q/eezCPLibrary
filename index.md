@@ -5974,11 +5974,17 @@ data:
       path: tests/sparse_nonnegative_convolution.cpp
       title: tests/sparse_nonnegative_convolution.cpp
     - icon: ':warning:'
+      path: tests/sparse_nonnegative_fold_kernel.cpp
+      title: tests/sparse_nonnegative_fold_kernel.cpp
+    - icon: ':warning:'
       path: tests/sparse_nonnegative_local_tiles.cpp
       title: tests/sparse_nonnegative_local_tiles.cpp
     - icon: ':warning:'
       path: tests/sparse_nonnegative_mixed_radix.cpp
       title: tests/sparse_nonnegative_mixed_radix.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_strided_tiles.cpp
+      title: tests/sparse_nonnegative_strided_tiles.cpp
     - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp

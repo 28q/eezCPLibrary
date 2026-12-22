@@ -234,10 +234,10 @@ data:
   isVerificationFile: false
   path: daily/math/PolynomialExtensionMap.hpp
   requiredBy:
-  - daily/math/FieldExtension.hpp
   - tests/field_extensions_interop.cpp
   - tests/polynomial_extension_map.cpp
   - tests/unified_field_extension.cpp
+  - daily/math/FieldExtension.hpp
   timestamp: '2026-12-22 03:23:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -22,11 +22,17 @@ data:
     path: tests/sparse_nonnegative_convolution.cpp
     title: tests/sparse_nonnegative_convolution.cpp
   - icon: ':warning:'
+    path: tests/sparse_nonnegative_fold_kernel.cpp
+    title: tests/sparse_nonnegative_fold_kernel.cpp
+  - icon: ':warning:'
     path: tests/sparse_nonnegative_local_tiles.cpp
     title: tests/sparse_nonnegative_local_tiles.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_mixed_radix.cpp
     title: tests/sparse_nonnegative_mixed_radix.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_strided_tiles.cpp
+    title: tests/sparse_nonnegative_strided_tiles.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
@@ -172,14 +178,16 @@ data:
   isVerificationFile: false
   path: fast/convolution/Convolution64.hpp
   requiredBy:
+  - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
+  - tests/sparse_nonnegative_strided_tiles.cpp
+  - tests/sparse_nonnegative_local_tiles.cpp
+  - tests/convolution64.cpp
   - fast/convolution/SparseNonnegativeConvolution.hpp
   - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
-  - tests/sparse_nonnegative_convolution.cpp
-  - tests/sparse_nonnegative_mixed_radix.cpp
-  - tests/sparse_nonnegative_local_tiles.cpp
-  - tests/convolution64.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

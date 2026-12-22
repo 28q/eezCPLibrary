@@ -143,32 +143,32 @@ data:
   isVerificationFile: false
   path: daily/geometry/PlanarProjection.hpp
   requiredBy:
-  - daily/geometry/GeometricMedian.hpp
-  - daily/geometry/MovingPointProximity.hpp
-  - daily/geometry/CircleTangents.hpp
-  - daily/geometry/PolygonMassProperties.hpp
-  - daily/geometry/PolygonBoundaryIndex.hpp
-  - daily/geometry/PlanarRigidAlignment.hpp
-  - daily/geometry/PolygonClosestPair.hpp
+  - tests/daily_convex_and_boundary.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_geometry_checks.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_polygon_mass_properties.cpp
+  - tests/daily_regions_and_alignment.cpp
+  - tests/daily_sweep_and_contours.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/daily_convex_translation_contact.cpp
+  - tests/daily_disk_polygon_moments.cpp
+  - tests/daily_curve_and_box.cpp
+  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
   - daily/geometry/CirclePolygonArea.hpp
-  - daily/geometry/PolygonLineSection.hpp
+  - daily/geometry/PolygonMassProperties.hpp
   - daily/geometry/ConvexPolygonClip.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/PlanarRigidAlignment.hpp
+  - daily/geometry/DiskPolygonMoments.hpp
+  - daily/geometry/CircleTangents.hpp
+  - daily/geometry/MovingPointProximity.hpp
+  - daily/geometry/GeometricMedian.hpp
+  - daily/geometry/PolygonBoundaryIndex.hpp
   - daily/geometry/PolylineSimplification.hpp
   - daily/geometry/LargestInscribedDisk.hpp
   - daily/geometry/ConvexTranslationContact.hpp
-  - daily/geometry/MinimumAreaEnclosingRectangle.hpp
-  - daily/geometry/DiskPolygonMoments.hpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_curve_and_box.cpp
-  - tests/daily_convex_translation_contact.cpp
-  - tests/daily_convex_and_boundary.cpp
-  - tests/daily_sweep_and_contours.cpp
-  - tests/daily_regions_and_alignment.cpp
-  - tests/daily_disk_polygon_moments.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_polygon_mass_properties.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/daily_geometry_checks.cpp
+  - daily/geometry/PolygonLineSection.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -154,11 +154,11 @@ data:
   isVerificationFile: false
   path: daily/math/Rational64.hpp
   requiredBy:
+  - tests/daily_rational64.cpp
+  - tests/polynomial_extension_field.cpp
+  - tests/unified_field_extension.cpp
   - daily/math/QuadraticExtensionRoots.hpp
   - daily/math/FieldExtension.hpp
-  - tests/polynomial_extension_field.cpp
-  - tests/daily_rational64.cpp
-  - tests/unified_field_extension.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
