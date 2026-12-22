@@ -1106,7 +1106,13 @@ template<class T,int LOG> class QuadIndex {
     std::array<int,LEVELS> uniform;
     static U mask(int k){return k==64?~U(0):(U(1)<<k)-1;}
     static int pc(U x){
-#if defined(__GNUC__) || defined(__clang__)
+#if defined(__GNUC__) && !defined(__clang__) && defined(__x86_64__) && !defined(__POPCNT__)
+        // Stay inline on generic GCC x86-64, as in the mutable bitvector.
+        x -= (x >> 1) & 0x5555555555555555ull;
+        x = (x & 0x3333333333333333ull) + ((x >> 2) & 0x3333333333333333ull);
+        x = (x + (x >> 4)) & 0x0f0f0f0f0f0f0f0full;
+        return int((x * 0x0101010101010101ull) >> 56);
+#elif defined(__GNUC__) || defined(__clang__)
         return __builtin_popcountll(x);
 #else
         int n=0;while(x){x&=x-1;++n;}return n;
