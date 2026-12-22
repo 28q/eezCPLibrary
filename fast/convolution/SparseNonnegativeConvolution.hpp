@@ -1,0 +1,475 @@
+#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SparseNonnegativeConvolution.hpp
+// https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html
+#include "Convolution64.hpp"
+#include <algorithm>
+#include <array>
+#include <bit>
+#include <cstddef>
+#include <cstdint>
+#include <limits>
+#include <numeric>
+#include <span>
+#include <stdexcept>
+#include <utility>
+#include <vector>
+
+namespace eez::fast {
+
+struct SparseNonnegativeTerm {
+    std::uint64_t exponent, coefficient;
+    bool operator==(const SparseNonnegativeTerm&) const = default;
+};
+
+enum class SparseNonnegativeMethod { automatic, direct, dense, folded };
+enum class SparseNonnegativeStatus { exact, output_limit, work_limit };
+
+struct SparseNonnegativeOptions {
+    std::size_t max_output = 1'000'000;
+    std::size_t max_pair_products = 1'000'000;
+    std::size_t max_dense_span = std::size_t(1) << 21;
+    std::size_t max_transform = std::size_t(1) << 21;
+    unsigned max_folds = 16;
+    std::uint64_t seed = 0xe7a12d6b9514f983ULL;
+    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;
+};
+
+struct SparseNonnegativeResult {
+    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;
+    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;
+    std::vector<SparseNonnegativeTerm> terms;
+    unsigned folds = 0;
+    std::size_t largest_transform = 0;
+};
+
+namespace sparse_nonnegative_detail {
+using U = std::uint64_t;
+using W = __uint128_t;
+using F = std::uint32_t;
+using S = std::size_t;
+using Term = SparseNonnegativeTerm;
+using Method = SparseNonnegativeMethod;
+using Status = SparseNonnegativeStatus;
+using Options = SparseNonnegativeOptions;
+using Result = SparseNonnegativeResult;
+constexpr U umax = std::numeric_limits<U>::max();
+constexpr W wmax = W(-1);
+
+inline bool by_exponent(const Term& a, const Term& b) {
+    return a.exponent < b.exponent;
+}
+
+inline std::vector<Term> normalized(std::span<const Term> xs, U& sum, U& peak) {
+    std::vector<Term> a;
+    a.reserve(xs.size());
+    sum = peak = 0;
+    for (const auto x : xs) if (x.coefficient) {
+        if (x.coefficient > umax - sum) throw std::overflow_error("sparse convolution input mass");
+        sum += x.coefficient;
+        a.push_back(x);
+    }
+    if (!std::is_sorted(a.begin(), a.end(), by_exponent))
+        std::sort(a.begin(), a.end(), by_exponent);
+    S n = 0;
+    for (const auto x : a) {
+        if (n && a[n - 1].exponent == x.exponent) a[n - 1].coefficient += x.coefficient;
+        else a[n++] = x;
+    }
+    a.resize(n);
+    for (const auto x : a) peak = std::max(peak, x.coefficient);
+    return a;
+}
+
+inline Status direct(const std::vector<Term>& a, const std::vector<Term>& b,
+                     const Options& cfg, std::vector<Term>& ans) {
+    const W work = W(a.size()) * b.size();
+    if (work > cfg.max_pair_products) return Status::work_limit;
+    ans.reserve(static_cast<S>(work));
+    for (const auto x : a) for (const auto y : b)
+        ans.push_back({x.exponent + y.exponent, x.coefficient * y.coefficient});
+    if (std::min(a.size(), b.size()) == 1) return Status::exact;
+    if (!std::is_sorted(ans.begin(), ans.end(), by_exponent))
+        std::sort(ans.begin(), ans.end(), by_exponent);
+    S n = 0;
+    for (const auto x : ans) {
+        if (n && ans[n - 1].exponent == x.exponent) ans[n - 1].coefficient += x.coefficient;
+        else ans[n++] = x;
+    }
+    ans.resize(n);
+    return n <= cfg.max_output ? Status::exact : Status::output_limit;
+}
+
+struct Plan {
+    U radix = 0;
+    U packed_stride = 1, low_step = 1;
+    S a = 0, b = 0;
+    [[nodiscard]] S size() const { return a ? a + b - 1 : 0; }
+    [[nodiscard]] S pack(U x) const {
+        return radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)
+                     : static_cast<S>(x);
+    }
+    [[nodiscard]] U unpack(S x) const {
+        return radix ? static_cast<U>(x / packed_stride) * radix + (x % packed_stride) * low_step
+                     : static_cast<U>(x);
+    }
+};
+
+inline Plan dense_plan(const std::vector<Term>& a, const std::vector<Term>& b, S limit) {
+    Plan best;
+    const U ar = a.back().exponent, br = b.back().exponent;
+    if (W(ar) + br + 1 <= limit)
+        return {0, 1, 1, static_cast<S>(ar + 1), static_cast<S>(br + 1)};
+    // A few long-gap distances/suffix starts as candidate radices. Decoding
+    // is injective only when the combined low digit stays below the radix.
+    if (!limit) return best;
+    std::array<U,16> candidates{};
+    S count = 0;
+    for (const auto* xs : {&a, &b}) {
+        std::array<std::pair<U,U>,4> gaps{};
+        for (S i = 1; i < xs->size(); ++i) {
+            const U x = (*xs)[i].exponent, gap = x - (*xs)[i - 1].exponent;
+            if (gap <= gaps.back().first) continue;
+            gaps.back() = {gap, x};
+            for (S j = gaps.size() - 1; j && gaps[j] > gaps[j - 1]; --j)
+                std::swap(gaps[j], gaps[j - 1]);
+        }
+        for (const auto& [gap,x] : gaps) {
+            candidates[count++] = gap;
+            candidates[count++] = x;
+        }
+    }
+    std::sort(candidates.begin(), candidates.end());
+    for (S c = 0; c < candidates.size(); ++c) {
+        const U radix = candidates[c];
+        if (radix < 2 || (c && radix == candidates[c - 1])) continue;
+        const W rows = W(ar / radix) + br / radix + 1;
+        if (rows > limit) continue;
+        U lo_a = 0, lo_b = 0, low_step = 0;
+        const auto inspect = [&](const std::vector<Term>& xs, U& hi) {
+            for (const auto x : xs) {
+                const U lo = x.exponent % radix;
+                hi = std::max(hi,lo);
+                if (low_step != 1) low_step = std::gcd(low_step,lo);
+            }
+        };
+        inspect(a,lo_a); inspect(b,lo_b);
+        if (!low_step) low_step=1;
+        const W lo_sum = W(lo_a) + lo_b;
+        if (lo_sum >= radix) continue;
+        const W stride = lo_sum/low_step+1;
+        if (stride > limit / rows) continue;
+        Plan p{radix, static_cast<U>(stride), low_step, 0, 0};
+        for (const auto x : a) p.a = std::max(p.a, p.pack(x.exponent) + 1);
+        for (const auto x : b) p.b = std::max(p.b, p.pack(x.exponent) + 1);
+        if (!best.a || p.size() < best.size()) best = p;
+    }
+    return best;
+}
+
+template<U P, U G>
+std::vector<U> dense_one(std::span<const U> a, std::span<const U> b) {
+    const S out = a.size() + b.size() - 1, n = std::bit_ceil(out);
+    const auto r = convolution64_detail::roots<P,G>(n);
+    std::vector<F> x(n), y(n);
+    for (S i = 0; i < a.size(); ++i) x[i] = static_cast<F>(a[i]);
+    for (S i = 0; i < b.size(); ++i) y[i] = static_cast<F>(b[i]);
+    convolution64_detail::forward<P>(x,r);
+    convolution64_detail::forward<P>(y,r);
+    for (S i = 0; i < n; ++i) x[i] = static_cast<F>(U(x[i]) * y[i] % P);
+    convolution64_detail::inverse<P>(x,r);
+    return std::vector<U>(x.begin(), x.begin() + static_cast<std::ptrdiff_t>(out));
+}
+
+inline Status dense(const std::vector<Term>& a, const std::vector<Term>& b,
+                    const Plan& p, W coefficient_bound, S limit, std::vector<Term>& ans) {
+    std::vector<U> x(p.a), y(p.b);
+    for (const auto u : a) x[p.pack(u.exponent)] = u.coefficient;
+    for (const auto u : b) y[p.pack(u.exponent)] = u.coefficient;
+    constexpr U mod = 998244353;
+    // Bound on each coefficient, not on the total mass.
+    const auto conv = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);
+    for (S i = 0; i < conv.size(); ++i) if (conv[i]) {
+        if (ans.size() == limit) return Status::output_limit;
+        ans.push_back({p.unpack(i), conv[i]});
+    }
+    return Status::exact;
+}
+
+inline U next_seed(U& state) {
+    U x = (state += 0x9e3779b97f4a7c15ULL);
+    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+    return x ^ (x >> 31);
+}
+
+inline bool small_prime(S x) {
+    if (x < 2 || !(x & 1)) return x == 2;
+    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;
+    return true;
+}
+inline S prime_bucket(S len, U& seed) {
+    const S lower = len / 3, upper = len / 2;
+    for (int i = 0; i < 64; ++i) {
+        const S m = (lower + next_seed(seed) % (upper - lower)) | 1;
+        if (m <= upper && small_prime(m)) return m;
+    }
+    for (S m = upper; m > lower; --m) if (small_prime(m)) return m;
+    return 0;
+}
+
+using Moments = std::array<std::vector<F>,3>;
+template<U P,U G>
+Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
+                   const std::vector<Term>& recovered, S m, S n, bool square, bool second_only) {
+    const auto r = convolution64_detail::roots<P,G>(n);
+    Moments out;
+    std::array<std::vector<F>,6> w;
+    const auto plus = [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };
+    const auto minus = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y : x + P-y); };
+    const auto load = [&](const std::vector<Term>& xs, S i) {
+        for (S d = 0; d < 3; ++d) w[i+d].resize(n);
+        for (const auto x : xs) {
+            const S h = x.exponent % m;
+            const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;
+            plus(w[i][h],c); plus(w[i+1][h],q); plus(w[i+2][h],q*z % P);
+        }
+        for (S d = 0; d < 3; ++d) convolution64_detail::forward<P>(w[i+d],r);
+    };
+    load(a,0);
+    if (!square) load(b,3);
+    const S j=square ? 0 : 3;
+    std::vector<F> v(n);
+    for (int d = second_only ? 2 : 0; d < 3; ++d) {
+        if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i] % P);
+        if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i] + U(w[1][i])*w[j][i]) % P);
+        if (d == 2) for (S i = 0; i < n; ++i)
+            v[i] = static_cast<F>((U(w[0][i])*w[j+2][i] + 2*U(w[1][i])*w[j+1][i] + U(w[2][i])*w[j][i]) % P);
+        convolution64_detail::inverse<P>(v,r);
+        auto& res = out[d];
+        res.resize(m);
+        for (S k = 0; k < m; ++k) {
+            res[k] = v[k];
+            if (m+k < 2*m-1) plus(res[k],v[m+k]);
+        }
+    }
+    for (const auto x : recovered) {
+        const S h = x.exponent % m;
+        const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;
+        if (!second_only) { minus(out[0][h],c); minus(out[1][h],q); }
+        minus(out[2][h],q*z % P);
+    }
+    return out;
+}
+
+using FoldRun = Moments(*)(const std::vector<Term>&, const std::vector<Term>&,
+                            const std::vector<Term>&, S, S, bool, bool);
+struct Field { U p; FoldRun run; };
+constexpr std::array<Field,9> fields{{
+    {998244353, fold_field<998244353,3>}, {2013265921, fold_field<2013265921,31>},
+    {2113929217, fold_field<2113929217,5>}, {1811939329, fold_field<1811939329,13>},
+    {1711276033, fold_field<1711276033,29>}, {1224736769, fold_field<1224736769,3>},
+    {754974721, fold_field<754974721,11>}, {469762049, fold_field<469762049,3>},
+    {167772161, fold_field<167772161,3>}
+}};
+
+inline U modpow(U x,U e,U p) {
+    U r = 1;
+    for (;e;e >>= 1) { if(e&1) r = r*x%p; x=x*x%p; }
+    return r;
+}
+inline void lift_crt(W& x,W range,U residue,U p,U inv) {
+    const U old = static_cast<U>(x % p);
+    const U digit = (residue + p - old) * inv % p;
+    if (W(digit) > (wmax - x) / range) throw std::logic_error("sparse convolution moment overflow");
+    x += range*digit;
+}
+
+inline U maximum_folded(const std::vector<Term>& a, S m) {
+    std::vector<U> v(m);
+    U out = 0;
+    for (const auto x : a) {
+        U& y = v[x.exponent % m];
+        y += x.coefficient; out = std::max(out,y);
+    }
+    return out;
+}
+struct Round { S occupied=0, added=0; bool limit=false; };
+inline Round fold_round(const std::vector<Term>& a, const std::vector<Term>& b, U sa,U sb,
+                        S m,S n,U high,U& rem,S limit,std::vector<Term>& xs,bool square) {
+    const U qmax = high / m;
+    const U am=maximum_folded(a,m), bm=square ? am : maximum_folded(b,m);
+    const U cap = static_cast<U>(std::min({W(rem), W(am)*sb, W(bm)*sa}));
+    W qcap = W(cap)*qmax;
+    std::vector<W> mass(m), qu(m);
+    std::vector<U> mean(m);
+    std::vector<unsigned char> possible(m,1);
+    std::vector<unsigned short> verified(m), needed(m);
+    W range = 1;
+    bool have_mass = cap == 0, have_qu = qcap == 0, centered=false;
+    for (S fi=0; fi<fields.size(); ++fi) {
+        const auto f=fields[fi];
+        const auto v=f.run(a,b,xs,m,n,square,centered);
+        const U p=f.p;
+        const auto bits=static_cast<unsigned short>(std::bit_width(p)-1);
+        if (centered) {
+            for (S i=0;i<m;++i) if (possible[i] && mass[i] && verified[i]<needed[i]) {
+                const U z=(U(i)%p+(mean[i]%p)*(U(m)%p)%p)%p, c=static_cast<U>(mass[i]%p);
+                // Exact first moment is W*z. The centered second moment is
+                // M2-W*z^2, whether or not W is invertible in this field.
+                if (v[2][i]!=c*z%p*z%p) possible[i]=0;
+                else verified[i]+=bits;
+            }
+        } else {
+            const U im=modpow(m,p-2,p);
+            const U ir=have_mass && have_qu ? 0 : modpow(static_cast<U>(range%p),p-2,p);
+            for (S i=0;i<m;++i) {
+                if (!have_mass) lift_crt(mass[i],range,v[0][i],p,ir);
+                if (!possible[i]) continue;
+                const U c=v[0][i], s=v[1][i], z=v[2][i];
+                if (c*z%p!=s*s%p) { possible[i]=0; continue; }
+                if (!have_qu) {
+                    const U q=(s+p-c*(i%p)%p)*im%p;
+                    lift_crt(qu[i],range,q,p,ir);
+                }
+            }
+            if (range>wmax/p) have_mass=have_qu=true;
+            else {
+                range*=p;
+                if (range>cap) have_mass=true;
+                if (have_mass && !have_qu) {
+                    qcap=0;
+                    for (S i=0;i<m;++i) if (possible[i]) qcap=std::max(qcap,mass[i]*qmax);
+                }
+                if (range>qcap) have_qu=true;
+            }
+            if (have_mass && have_qu) {
+                centered=true;
+                for (S i=0;i<m;++i) if (mass[i] && possible[i]) {
+                    const W q=qu[i]/mass[i];
+                    if (qu[i]%mass[i] || q>qmax) { possible[i]=0; continue; }
+                    mean[i]=static_cast<U>(q);
+                    const U radius=std::max(mean[i],qmax-mean[i]);
+                    // Sum of weighted squared deviations in quotient indices
+                    // is strictly below 2^needed (and zero if the radius is 0).
+                    needed[i]=radius ? static_cast<unsigned short>(
+                        std::bit_width(static_cast<U>(mass[i]))+2*std::bit_width(radius)) : 0;
+                    // Earlier variance test equals W times the centered test
+                    // after dividing out m^2, so it suffices if W is a unit.
+                    for (S k=0;k<=fi;++k) if (mass[i]%fields[k].p)
+                        verified[i]+=static_cast<unsigned short>(std::bit_width(fields[k].p)-1);
+                }
+            }
+        }
+        if (centered) {
+            bool more=false;
+            for (S i=0;i<m&&!more;++i) if (possible[i] && mass[i] && verified[i]<needed[i]) more=true;
+            if (!more) break;
+        }
+    }
+    if (!have_mass) throw std::logic_error("sparse convolution mass recovery");
+    Round result;
+    for (S i=0;i<m;++i) if (mass[i]) {
+        ++result.occupied;
+        if (!centered || !possible[i] || verified[i]<needed[i]) continue;
+        const W e=W(mean[i])*m+i;
+        if (e>high || mass[i]>rem) throw std::logic_error("sparse convolution invalid exact bucket");
+        if (xs.size()==limit) { result.limit=true; return result; }
+        const U c=static_cast<U>(mass[i]);
+        xs.push_back({static_cast<U>(e),c});
+        rem-=c; ++result.added;
+    }
+    return result;
+}
+
+inline Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,
+                     const Options& cfg,Result& result) {
+    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));
+    if (cap < 64) return Status::work_limit;
+    const S lower=a.size()+b.size()-1;
+    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));
+    U seed=cfg.seed, rem=sa*sb;
+    const U high=a.back().exponent+b.back().exponent;
+    auto& xs=result.terms;
+    xs.reserve(std::min(cfg.max_output,lower));
+    const bool square=a==b;
+    unsigned stalled=0;
+    for (unsigned r = 0; r < cfg.max_folds; ++r) {
+        const S m=prime_bucket(len,seed);
+        if (!m) break;
+        ++result.folds;
+        result.largest_transform=std::max(result.largest_transform,len);
+        const auto x=fold_round(a,b,sa,sb,m,len,high,rem,cfg.max_output,xs,square);
+        if (x.limit || x.occupied-x.added > cfg.max_output-xs.size()) return Status::output_limit;
+        if (!rem) { std::sort(xs.begin(),xs.end(),by_exponent); return Status::exact; }
+        const S residual_buckets=x.occupied-x.added;
+        stalled=x.added ? 0 : stalled+1;
+        if ((residual_buckets > m/2 || stalled >= 3) && len < cap) {
+            len*=2; stalled=0;
+        } else if (x.added>=residual_buckets && residual_buckets < m/8 && len > 64)
+            len/=2;
+    }
+    return Status::work_limit;
+}
+} // namespace sparse_nonnegative_detail
+
+// The sum of all products of positive coefficients, and the largest possible
+// exponent, must each fit in uint64_t. Errors carry no partial answer.
+inline SparseNonnegativeResult sparse_nonnegative_convolution(
+        std::span<const SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm> b,
+        SparseNonnegativeOptions cfg={}) {
+    using namespace sparse_nonnegative_detail;
+    const auto zero=[](Term x){return x.coefficient==0;};
+    if (std::all_of(a.begin(),a.end(),zero) || std::all_of(b.begin(),b.end(),zero)) return {};
+    U sa=0,sb=0,ma=0,mb=0;
+    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);
+    if(W(sa)*sb>umax) throw std::overflow_error("sparse convolution total output mass");
+    if(W(x.back().exponent)+y.back().exponent>umax) throw std::overflow_error("sparse convolution exponent");
+    Result res;
+    if(W(x.size())+y.size()-1>cfg.max_output) { res.status=Status::output_limit; return res; }
+    const U s0=x.front().exponent,s1=y.front().exponent;
+    U stride=0;
+    for(auto& t:x){t.exponent-=s0;stride=std::gcd(stride,t.exponent);}
+    for(auto& t:y){t.exponent-=s1;stride=std::gcd(stride,t.exponent);}
+    if(!stride) stride=1;
+    if(stride>1) {
+        for(auto& t:x)t.exponent/=stride;
+        for(auto& t:y)t.exponent/=stride;
+    }
+    const auto factor=[](std::vector<Term>& xs,U& sum,U& peak) {
+        U h=0;
+        for (const auto t:xs) { h=std::gcd(h,t.coefficient); if(h==1) break; }
+        if(h>1) {
+            for(auto& t:xs) t.coefficient/=h;
+            sum/=h; peak/=h;
+        }
+        return h;
+    };
+    const U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);
+    const W pairs=W(x.size())*y.size();
+    Plan p;
+    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096 || pairs>cfg.max_pair_products)))
+        p=dense_plan(x,y,std::min(cfg.max_dense_span,convolution64_detail::max_length));
+    auto method=cfg.method;
+    if(method==Method::automatic) {
+        if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))
+            method=Method::direct;
+        else if(p.a) method=Method::dense;
+        else method=Method::folded;
+    }
+    res.method=method;
+    if(method==Method::direct) {
+        // A single shift/scale always takes linear time, no pair-work throttle.
+        if(std::min(x.size(),y.size())==1)
+            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));
+        res.status=direct(x,y,cfg,res.terms);
+    } else if(method==Method::dense)
+        res.status=p.a ? dense(x,y,p,std::min(W(ma)*sb,W(mb)*sa),cfg.max_output,res.terms)
+                       : Status::work_limit;
+    else res.status=folded(x,y,sa,sb,cfg,res);
+    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);
+    else for(auto& t:res.terms) {
+        t.exponent=t.exponent*stride+s0+s1;
+        t.coefficient*=coefficient_step;
+    }
+    return res;
+}
+} // namespace eez::fast
