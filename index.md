@@ -177,6 +177,9 @@ data:
       path: benchmarks/sparse_inversion_edits.cpp
       title: benchmarks/sparse_inversion_edits.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_convolution.cpp
+      title: benchmarks/sparse_nonnegative_convolution.cpp
+    - icon: ':warning:'
       path: benchmarks/subarray_coverage_spectrum.cpp
       title: benchmarks/subarray_coverage_spectrum.cpp
     - icon: ':warning:'
@@ -3521,6 +3524,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/convolution/SetPartitions.hpp
       title: "\u96C6\u5408\u3079\u304D\u7D1A\u6570\u3068\u96C6\u5408\u5206\u5272"
+    - icon: ':warning:'
+      path: fast/convolution/SparseNonnegativeConvolution.hpp
+      title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\
+        \u307F"
     - icon: ':heavy_check_mark:'
       path: fast/convolution/Torus.hpp
       title: "\u76F4\u7A4D\u5DE1\u56DE\u7FA4\u306E\u7573\u307F\u8FBC\u307F\u3068\u7DDA\
@@ -5937,6 +5944,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_affine_chain.cpp
       title: tests/sparse_affine_chain.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_convolution.cpp
+      title: tests/sparse_nonnegative_convolution.cpp
     - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
