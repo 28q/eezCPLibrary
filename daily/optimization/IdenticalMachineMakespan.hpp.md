@@ -95,6 +95,23 @@ title: "\u540C\u4E00\u6A5F\u68B0\u3078\u306E\u4ED5\u4E8B\u5272\u5F53\u306E\u6700
 - `identical_machine_makespan(duration,machines)`：最適な `makespan` と、機械ごとの元の0始まりの仕事番号グループ `jobs` を返す。
 - 空の機械は返さない。空の仕事列なら費用 $0$。仕事があるのに機械が $0$ 台なら `nullopt`。
 
+## 使用例
+
+処理時間3・2・2の仕事を2台で処理する。時間3の仕事を単独に置けば、最大負荷は4。
+
+~~~cpp
+#include "daily/optimization/IdenticalMachineMakespan.hpp"
+#include <cassert>
+#include <cstdint>
+
+int main() {
+    using namespace eez::daily;
+    const std::uint64_t duration[]{3,2,2};
+    const auto r = identical_machine_makespan(duration, 2);
+    assert(r && r->makespan == 4 && r->jobs.size() == 2);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 仕事は途中の分割・別機械への移動なし。非空グループを作れる限り分けた方が悪化しないため、使用台数は機械数と仕事数の小さい方。

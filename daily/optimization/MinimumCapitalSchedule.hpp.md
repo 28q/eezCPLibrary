@@ -70,6 +70,22 @@ title: "\u53D6\u5F15\u3092\u5B8C\u9042\u3059\u308B\u305F\u3081\u306E\u6700\u5C0F
 
 - `minimum_capital_schedule(transactions)`：各取引は `CapitalTransaction{payment,cashback}`。最小初期資金 `capital` と元の取引の0始まり番号を並べた実行順 `order` を返す。空なら `capital=0`、`order` は空。
 
+## 使用例
+
+初期資金6で取引1から始めると、還元後に残高が8になり、取引0の支払いができる。
+
+~~~cpp
+#include "daily/optimization/MinimumCapitalSchedule.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const CapitalTransaction trades[]{ {8,1}, {3,5}};
+    const auto r = minimum_capital_schedule(trades);
+    assert(r.capital == 6 && r.order[0] == 1 && r.order[1] == 0);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 先払い額・還元額はそれぞれ符号なし64ビット。全先払い額の合計がその型に収まらなければ、最適値の大小に関係なく `std::overflow_error`。還元額の合計には上限を置かず、残高の累積も計算しない。

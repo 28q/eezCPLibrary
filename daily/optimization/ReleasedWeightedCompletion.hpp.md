@@ -102,6 +102,23 @@ title: "\u958B\u59CB\u53EF\u80FD\u6642\u523B\u4ED8\u304D\u306E\u91CD\u307F\u4ED8
 - `released_weighted_completion(jobs)`：各仕事は `ReleasedCompletionJob{release,duration,weight}` で指定する。
 - `cost` は最小値、`order` は実施順の元の0始まりの仕事番号、`completion[i]` は元の仕事 $i$ の完了時刻。決まった順序の仕事は開始可能になり次第行うが、最適解では後から解禁される仕事を待つ場合もある。
 
+## 使用例
+
+時刻0に開始できる仕事があっても待つのが最適な例。仕事1を時刻1から処理して、総費用を27にする。
+
+~~~cpp
+#include "daily/optimization/ReleasedWeightedCompletion.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const ReleasedCompletionJob jobs[]{ {0,5,1}, {1,1,10}};
+    const auto r = released_weighted_completion(jobs);
+    assert(r.cost == 27 && r.order[0] == 1);
+    assert(r.completion[1] == 2 && r.completion[0] == 7);
+}
+~~~
+
 ## 制約（適用条件）
 
 - $N>14$ は `std::length_error`。全時刻と重みは `uint64_t`。

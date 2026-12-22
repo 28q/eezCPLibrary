@@ -113,6 +113,26 @@ title: "K\u533A\u9593\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5927\u88AB\u8986"
 - 重なる位置の重みは一度だけ足す。空区間は無視するが、各候補について $0\le l\le r\le N$ を検査し、違反すると `std::out_of_range`。
   高々 $K$ 個なので、最大被覆重みが0なら空選択を返す。
 
+## 使用例
+
+区間 $[0,2)$ と $[1,3)$ の和集合を選ぶ。重なる位置の重み5は一度だけ数える。
+
+~~~cpp
+#include "daily/optimization/MaxCoverageByIntervals.hpp"
+#include <cassert>
+#include <cstddef>
+#include <cstdint>
+#include <utility>
+
+int main() {
+    using namespace eez::daily;
+    const std::uint64_t weights[]{2,5,3};
+    const std::pair<std::size_t,std::size_t> intervals[]{ {0,2}, {1,3}};
+    const auto r = max_coverage_by_intervals(weights, intervals, 2);
+    assert(r.weight == 10 && r.indices.size() == 2);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 重みは `uint64_t`。候補が残っていて $K>0$ の場合は、全位置の重みの合計が `uint64_t` を超えると `std::overflow_error`。

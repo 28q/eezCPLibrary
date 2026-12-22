@@ -82,6 +82,24 @@ title: "\u5C0F\u3055\u306A\u5168\u4F53\u96C6\u5408\u306E\u6700\u5C0F\u8CBB\u7528
 - 結果は最小費用 `cost` と、昇順の 0-indexed 集合番号列 `indices`。全体を被覆できなければ `std::nullopt`。
 - 負の費用にも対応する。既に被覆済みの要素のみを含む集合でも、採用した方が費用が下がる場合がある。$N=0$ でも負費用の空集合を採用する。
 
+## 使用例
+
+全要素を覆う集合に、すでに覆った要素だけを含む負費用の集合を足すと、費用が下がる。
+
+~~~cpp
+#include "daily/optimization/MaskSetCover.hpp"
+#include <cassert>
+#include <cstddef>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    const auto r = mask_set_cover(2, { {0b11,6}, {0b01,-2}, {0b10,8}});
+    assert(r && r->cost == 4);
+    assert(r->indices == (std::vector<std::size_t>{0,1}));
+}
+~~~
+
 ## 制約（適用条件）
 
 - $0\leq N\leq22$。各マスクの立っているビットは添字 $[0,N)$ に限る。要素数またはマスクが範囲外なら `std::invalid_argument`。任意の集合選択の費用和が `long long` に収まることが前提。加算のオーバーフローを検出する実装ではない。

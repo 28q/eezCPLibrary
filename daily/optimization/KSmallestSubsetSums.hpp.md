@@ -84,6 +84,23 @@ title: "\u90E8\u5206\u96C6\u5408\u548C\u306E\u5C0F\u3055\u3044\u65B9\u304B\u3089
 - `k_smallest_subset_sums(a,k)`：入力は `vector<int64_t>`。空集合を含む添字の部分集合を数える。和が同じでも異なる部分集合なら重複して出力する。
 - 結果は昇順。部分集合の総数が $K$ 未満なら、存在するすべての和を返す。空入力では $K>0$ なら `[0]`。
 
+## 使用例
+
+2つの値2は別の添字なので、それぞれを −1 と組み合わせた和1が2回現れる。
+
+~~~cpp
+#include "daily/optimization/KSmallestSubsetSums.hpp"
+#include <cassert>
+#include <cstdint>
+#include <vector>
+
+int main() {
+    using namespace eez::daily;
+    const auto r = k_smallest_subset_sums({-1,2,2}, 4);
+    assert(r == (std::vector<std::int64_t>{-1,0,1,1}));
+}
+~~~
+
 ## 制約（適用条件）
 
 - すべての部分集合和が符号付き64ビットに収まる必要がある。$K>0$ で収まらないときは `std::overflow_error`。

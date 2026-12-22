@@ -90,6 +90,22 @@ title: "\u6700\u5C0F\u8CBB\u7528\u306E\u4E8C\u5206\u30DE\u30FC\u30B8\u6728"
 - `root` は根の番号、`length[i]` は葉 $i$ の深さ、`cost` は各葉の重みと深さの積の総和。
 - 空入力では `root=HuffmanTree::none`、節点・深さの配列は空。葉1個では `root=0`、深さと費用は0。重みが同じ候補では節点番号が小さい方を優先する。
 
+## 使用例
+
+重み1の葉を先にまとめる。入力順の深さは2、2、1で、重み付きの深さの和は8。
+
+~~~cpp
+#include "daily/optimization/HuffmanTree.hpp"
+#include <cassert>
+
+int main() {
+    using namespace eez::daily;
+    const auto r = huffman_tree({1,1,4});
+    assert(r.length[0] == 2 && r.length[1] == 2 && r.length[2] == 1);
+    assert(r.cost == 8 && r.nodes[r.root].weight == 6);
+}
+~~~
+
 ## 制約（適用条件）
 
 - 内部節点の重みまたは累積費用が `uint64_t` に収まらなければ `std::overflow_error`。
