@@ -3,6 +3,7 @@ title: 有界単調 min-plus 畳み込み
 documentation_of: ../../fast/convolution/BoundedMonotoneMinPlus.hpp
 ---
 
+<!-- eez:problem-statement -->
 ## 問題
 
 非減少な整数列 $$a=(a_0,\ldots,a_{N-1})$$, $$b=(b_0,\ldots,b_{M-1})$$ が与えられる。

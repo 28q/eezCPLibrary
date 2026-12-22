@@ -28487,5 +28487,80 @@
       "値は固定した W ビットの非負整数。位置・順位は 0 始まり。区間は半開区間。",
       "選択した頻出値は、build で再構築するまで固定される。長さは INT_MAX - 63 以下。"
     ]
+  },
+  "fast/convolution/BoundedMonotoneMinPlus.hpp": {
+    "problem": "有界単調 min-plus 畳み込み",
+    "statement": "2本の非減少整数列に対し、添字の和ごとに値の和の最小値を求める。",
+    "statement_parts": [
+      {
+        "text": "2本の非減少整数列に対し、添字の和ごとに値の和の最小値を求める。"
+      }
+    ],
+    "given": [
+      "非減少な符号付き64ビット整数列 a, b。負値・同値の繰り返しも可。"
+    ],
+    "find": [
+      "各添字和 k での min(a[i]+b[j]) (i+j=k)。"
+    ],
+    "how": "bounded_monotone_min_plus(a,b) に2列を渡す。傾き、凸性、連続区間、残差に応じて厳密な計算経路を選ぶ。",
+    "constraints": [
+      "一方が空なら空を返す。非空なら出力長は符号付き32ビット最大値以下。",
+      "結果は符号付き128ビット、AVX2不要。一般の単調入力を凸とはみなさない。"
+    ],
+    "cost": "一方が凸なら O(N+M)。共通傾きの残差・連続区間が小さい場合も高速化。一般の最悪は二次時間。",
+    "cost_parts": [
+      {
+        "text": "一方が凸なら "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "。共通傾きの残差・連続区間が小さい場合も高速化。一般の最悪は二次時間。"
+      }
+    ],
+    "tags": "単調 有界 min-plus minplus 最小和畳み込み 畳み込み ナップサック bounded monotone convolution convex SMAWK 128 bit"
+  },
+  "fast/convolution/SparseNonnegativeConvolution.hpp": {
+    "problem": "非負整数係数の疎な畳み込み",
+    "how": "指数の刻みと大きな桁を圧縮して NTT に渡し、幅を縮めにくい場合は素数で折り畳んでモーメントから正確に復元する。",
+    "cost": "圧縮後の幅 D で O(D log D)。折り畳みは1回 O(L log L+n_a+n_b+T)、L は変換長。",
+    "cost_parts": [
+      {
+        "text": "圧縮後の幅 D で "
+      },
+      {
+        "text": "O(D log D)",
+        "tex": "O(D\\log D)"
+      },
+      {
+        "text": "。折り畳みは1回 "
+      },
+      {
+        "text": "O(L log L+n_a+n_b+T)",
+        "tex": "O(L\\log L+n_a+n_b+T)"
+      },
+      {
+        "text": "、L は変換長。"
+      }
+    ],
+    "constraints": [
+      "指数・非負係数は uint64_t。最大指数の和と出力係数の総和も uint64_t に収める。",
+      "出力数の上限を超えたことを確認した場合や、計算上限内で未完了の場合は、部分結果を返さず状態を返す。"
+    ],
+    "tags": "疎な畳み込み 非負整数 多項式積 和の個数 疎多項式 度数 分布 NTT sparse nonnegative convolution sumset",
+    "statement": "非負整数係数の疎な多項式二つに対し、積の非零項を指数の昇順で求める。",
+    "statement_parts": [
+      {
+        "text": "非負整数係数の疎な多項式二つに対し、積の非零項を指数の昇順で求める。"
+      }
+    ],
+    "given": [
+      "二つの非負整数係数の疎な多項式。各項は指数と係数の組で与えられる。"
+    ],
+    "find": [
+      "積の零でない項を、指数の昇順に並べる。"
+    ]
   }
 }
