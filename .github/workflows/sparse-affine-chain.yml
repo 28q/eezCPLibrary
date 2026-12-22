@@ -1,0 +1,26 @@
+name: Sparse affine chain
+on:
+  pull_request:
+    paths:
+      - "fast/dp/SparseAffineChain.hpp"
+      - "tests/sparse_affine_chain.cpp"
+      - "docs/dp/SparseAffineChain.md"
+      - ".github/workflows/sparse-affine-chain.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exhaustive and quadratic oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/sparse_affine_chain.cpp -o /tmp/sparse-affine && /tmp/sparse-affine
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/dp/SparseAffineChain.md | sed '1d;$d' > /tmp/sparse-affine-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/sparse-affine-example.cpp -o /tmp/affine-example && /tmp/affine-example

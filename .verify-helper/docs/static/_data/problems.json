@@ -26929,5 +26929,50 @@
     "how": "InternalSpanPartition に費用と端点を渡し、any_groups または exact_groups で最小費用と切れ目を得る。区間長の上下限を設定できる。",
     "cost": "区間数自由は1層、K 個固定は K 層。列長 N、ペア数 M、最大長 U。1層 O(min((N+M)log N, M+N min(N,U)))。",
     "tags": "区間分割 分割DP 内部辺 区間重み 開始費用 区間数固定 列 分割最適化 signed weighted interval partition segmentation pair cost"
+  },
+  "fast/graph/EdgeTrussness.hpp": {
+    "problem": "単純無向グラフに対し、各辺を含む k-truss の最大の k を求める。",
+    "how": "edge_trussness(n, edges) は辺と同じ順序で値を返す。閾値以上の辺を選べば対応する k-truss の全辺を得る。",
+    "cost": "頂点数 N、辺数 M、退化度 d、三角形数 T に対して時間 O(N+Md)、領域 O(N+M+T)。",
+    "tags": "k-truss トラス分解 トラス数 三角形 支持数 サポート 退化順序 疎グラフ 辺剥離 trussness triangle support truss decomposition"
+  },
+  "fast/optimization/WeightedIntervalOverlap.hpp": {
+    "problem": "重み付き区間集合とクエリ区間から、重みと重なり長の積の最大値を求める。ヒストグラムの任意部分区間の最大長方形にも対応。",
+    "how": "weighted_overlap::maximum に区間とクエリ、histogram に高さとクエリを渡す。最適な重なり区間も返す。",
+    "cost": "区間数 N、クエリ数 Q として O((N+Q) log(N+Q)+N log²Q) 時間、O(N+Q) 領域。",
+    "tags": "重み付き 重なり 区間 ヒストグラム 最大長方形 部分区間 オフライン Li Chao Fenwick weighted interval overlap histogram subrange largest rectangle",
+    "given": [
+      "重み付き半開区間の集合またはヒストグラム、高さ、問い合わせ区間。"
+    ],
+    "find": [
+      "各問い合わせで重み付き共通部分の最大値と達成区間。"
+    ],
+    "constraints": [
+      "端点は符号付き64ビット整数、重みは非負。問い合わせは事前にすべて与える。"
+    ]
+  },
+  "fast/string/AlignmentHammingProfile.hpp": {
+    "problem": "列とパターンが与えられたとき、すべての開始位置におけるハミング距離（異なる要素の個数）を求める。",
+    "how": "alignment_hamming_profile(text, pattern) に文字列または整数列を渡す。返る距離は開始位置順。",
+    "cost": "テキスト長 N、パターン長 M、Q は N 以上の最小の 2 冪。記号集約後 O(N+M+Σ min(Ec, Q log Q)) 時間、O(N+M) 領域。Ec はその記号で有効な出現対の数。",
+    "tags": "ハミング距離 全シフト パターン照合 不一致数 出現対 文字列畳み込み Hamming profile alignment mismatch distance"
+  },
+  "fast/graph/PathCoverReachability.hpp": {
+    "problem": "有向パスに分けた DAG に対して、各始点から到達できる頂点と各パスの到達可能な末尾を求める。",
+    "how": "PathCoverReachability(n,edges,paths) を構築し、reachable(u,v)、reachable_count(u)、reachable_suffix(u,c) を使う。推移簡約の辺も取得できる。",
+    "cost": "頂点数 N、辺数 M、パス数 K、推移簡約辺数 R として構築 O(N+M+K(N+R))、空間 O(N+M+NK)、各問い合わせ O(1)。被覆は入力する。",
+    "tags": "DAG reachability chain decomposition path cover 推移閉包 推移簡約 到達可能性 パス被覆 幅の小さい DAG パス末尾"
+  },
+  "fast/graph/IntervalGraphDistanceIndex.hpp": {
+    "problem": "区間の列に対し、重なる区間の間を 1 回で移動するとき、指定の 2 区間間の最少移動回数を求める。",
+    "how": "半開区間または閉区間から索引を構築し、distance(i,j) は距離、shortest_path(i,j) は元の入力番号による最短経路を返す。包含・重複を許す。",
+    "cost": "N 区間の構築 O(N log N)・空間 O(N)、距離 O(1)、経路復元は出力長に比例（到達不能なら O(1)）。",
+    "tags": "区間グラフ 交差グラフ 閉区間 半開区間 最短距離 区間間の乗り換え 経路復元 interval graph shortest distance hop distance overlap graph"
+  },
+  "fast/dp/SparseAffineChain.hpp": {
+    "problem": "2列の対応候補を表す得点付きの点集合から、行と列の両方で狭義に増加し、得点の和から飛ばした区間の罰則を引いた値が最大の点列を求める。",
+    "how": "SparseAffineChain::solve に候補点と各軸の開始・延長罰則を渡す。点列の前後は罰則なし。任意で選んだ入力番号を復元する。",
+    "cost": "候補点数 R に対して O(R log R) 時間、O(R) 領域。同じ行または同じ列だけの場合は O(R) 時間。",
+    "tags": "疎な対応点 アフィンギャップ 重み付き増加列 二次元DP 位置合わせ sparse weighted anchor chaining affine gap"
   }
 }

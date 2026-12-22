@@ -1,0 +1,30 @@
+name: Interval graph distance index
+on:
+  pull_request:
+    paths:
+      - "daily/graph/IntervalGraphColoring.hpp"
+      - "fast/graph/IntervalGraphDistanceIndex.hpp"
+      - "docs/graph/IntervalGraphDistanceIndex.md"
+      - "tests/interval_graph_distance_index.cpp"
+      - "benchmarks/interval_graph_distance_index.cpp"
+      - ".github/workflows/interval-graph-distance-index.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent BFS, witnesses, and guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/interval_graph_distance_index.cpp -o /tmp/interval-test
+          /tmp/interval-test
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/IntervalGraphDistanceIndex.md | sed '1d;$d' > /tmp/interval-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/interval-example.cpp -o /tmp/interval-example
+          /tmp/interval-example

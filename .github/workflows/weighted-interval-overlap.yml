@@ -1,0 +1,27 @@
+name: Weighted interval overlap
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/WeightedIntervalOverlap.hpp"
+      - "docs/optimization/weighted_interval_overlap.md"
+      - "tests/weighted_interval_overlap.cpp"
+      - "benchmarks/weighted_interval_overlap.cpp"
+      - ".github/workflows/weighted-interval-overlap.yml"
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2)
+          "${{ matrix.cxx }}" "${flags[@]}" tests/weighted_interval_overlap.cpp -o /tmp/weighted-interval-overlap
+          /tmp/weighted-interval-overlap
+          sed -n '/^```cpp$/,/^```$/p' docs/optimization/weighted_interval_overlap.md | sed '1d;$d' > /tmp/weighted-interval-overlap-example.cpp
+          "${{ matrix.cxx }}" "${flags[@]}" -I. /tmp/weighted-interval-overlap-example.cpp -o /tmp/weighted-interval-overlap-example
+          /tmp/weighted-interval-overlap-example
+          "${{ matrix.cxx }}" -std=c++20 -O3 -DNDEBUG -Wall -Wextra -Werror -mno-avx -mno-avx2 benchmarks/weighted_interval_overlap.cpp -o /tmp/weighted-interval-overlap-bench
