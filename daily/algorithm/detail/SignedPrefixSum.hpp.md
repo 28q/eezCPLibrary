@@ -83,23 +83,32 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/SignedPrefixSum.hpp
   requiredBy:
-  - tests/daily_spliced_runs_and_thresholds.cpp
-  - tests/daily_temporal_and_subarray_order.cpp
-  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - daily/optimization/BoundedLengthMaxSubarray.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/TopKSubarraySums.hpp
   - daily/algorithm/SortedPairSumIndex.hpp
   - daily/algorithm/SubarraySumThreshold.hpp
+  - daily/algorithm/SubarraySumIndex.hpp
+  - daily/optimization/BoundedLengthMaxSubarray.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - tests/daily_temporal_and_subarray_order.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
+  - tests/daily_spliced_runs_and_thresholds.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/algorithm/detail/SignedPrefixSum.hpp
 layout: document
-redirect_from:
-- /library/daily/algorithm/detail/SignedPrefixSum.hpp
-- /library/daily/algorithm/detail/SignedPrefixSum.hpp.html
-title: daily/algorithm/detail/SignedPrefixSum.hpp
+title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
 ---
+
+## 内部 API
+
+`eez::daily::signed_prefix_detail` は区間和ライブラリの内部実装。単体の公開 API ではない。
+
+- `prefix(a)` は、初項が0で長さが $$N+1$$ の符号付き64ビット累積和を作る。途中の累積和が64ビットの範囲外なら `std::overflow_error`。
+- `checked_add(x,y)`、`checked_difference(x,y)` は、和・差を計算する前にあふれを検査する。
+- `difference_less(x,y,k)`、`difference_greater(x,y,k)` は、差 $$x-y$$ が64ビットに収まらない場合でも正しく比較する。
+
+## 計算量
+
+累積和は $$O(N)$$ 時間・領域（空入力でも初項0を一つ返す）。補助の加減算・比較は $$O(1)$$。

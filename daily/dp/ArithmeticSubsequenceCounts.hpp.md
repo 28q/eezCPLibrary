@@ -71,8 +71,8 @@ data:
   isVerificationFile: false
   path: daily/dp/ArithmeticSubsequenceCounts.hpp
   requiredBy:
-  - tests/daily_interval_counts_and_lattice.cpp
   - verify/custom/atcoder-abc362-e.cpp
+  - tests/daily_interval_counts_and_lattice.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -97,7 +97,7 @@ title: "\u9577\u3055\u3054\u3068\u306E\u7B49\u5DEE\u90E8\u5206\u5217\u6570"
 
 ## 計算量
 
-時間 \(O(n^3)\)、領域 \(O(n^2)\)
+時間 $$O(n^3)$$、領域 $$O(n^2)$$
 
 ## 使用例
 

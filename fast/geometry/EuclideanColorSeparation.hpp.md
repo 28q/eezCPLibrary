@@ -300,8 +300,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/EuclideanColorSeparation.hpp
   requiredBy:
-  - tests/euclidean_color_separation.cpp
   - benchmarks/euclidean_color_separation.cpp
+  - tests/euclidean_color_separation.cpp
   timestamp: '2026-12-22 14:47:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

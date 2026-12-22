@@ -93,8 +93,8 @@ data:
   isVerificationFile: false
   path: daily/dp/DigitSumIndex.hpp
   requiredBy:
-  - tests/daily_quadratic_rank_and_symmetric.cpp
   - verify/custom/codeforces-919b.cpp
+  - tests/daily_quadratic_rank_and_symmetric.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -106,21 +106,21 @@ title: "\u6841\u306E\u548C\u306B\u3088\u308B\u6574\u6570\u306E\u9806\u4F4D\u30FB
 
 ## 問題
 
-整数の上限 \(U\)、基数 \(b\)、桁和 \(S\) が与えられる。\([0,U]\) の該当する整数の個数、順位、指定順位の値を求める。
+整数の上限 $$U$$、基数 $$b$$、桁和 $$S$$ が与えられる。$$[0,U]$$ の該当する整数の個数、順位、指定順位の値を求める。
 
 ## API
 
 `DigitSumIndex(upper,base,digit_sum), count(), kth(k), rank(x)`
 
-\(2\le b\le36\)、上限は符号なし 64 ビット。桁数をそろえるための先頭 0 は桁和を変えない。
+$$2\le b\le36$$、上限は符号なし 64 ビット。桁数をそろえるための先頭 0 は桁和を変えない。
 順位は 0 始まり、数値順。不正な値や順位には `nullopt`。数字 0 は桁和 0 のときだけ含む。
-前処理の内部で大きい桁 DP 個数は飽和させるが、指定範囲での結果は 64 ビットに正確に収まる。\(D\) は桁数。
+前処理の内部で大きい桁 DP 個数は飽和させるが、指定範囲での結果は 64 ビットに正確に収まる。$$D$$ は桁数。
 
 [Codeforces 919B: Perfect Number](https://codeforces.com/problemset/problem/919/B) は十進桁和 10 の例。
 
 ## 計算量
 
-前処理 \(O(Db(S+1))\)、領域 \(O(D(S+1))\)、照会 \(O(Db)\)。
+前処理 $$O(Db(S+1))$$、領域 $$O(D(S+1))$$、照会 $$O(Db)$$。
 
 ## 使用例
 

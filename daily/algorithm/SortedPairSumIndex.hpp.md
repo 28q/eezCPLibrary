@@ -3,7 +3,7 @@ data:
   _extendedDependsOn:
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
-    title: daily/algorithm/detail/SignedPrefixSum.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
   _extendedRequiredBy:
   - icon: ':warning:'
     path: tests/daily_pair_ranks_and_dynamic_gcd.cpp

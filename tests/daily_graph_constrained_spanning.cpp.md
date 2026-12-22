@@ -24,7 +24,8 @@ data:
     title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
   - icon: ':heavy_check_mark:'
     path: daily/graph/detail/WideGraphSum.hpp
-    title: daily/graph/detail/WideGraphSum.hpp
+    title: "\u30B0\u30E9\u30D5\u91CD\u307F\u306E\u62E1\u5F35\u548C\u306E\u5185\u90E8\
+      \u88DC\u52A9"
   - icon: ':warning:'
     path: daily/tree/SignedMaximumTreePath.hpp
     title: "\u7B26\u53F7\u4ED8\u304D\u68EE\u306E\u6700\u5927\u91CD\u307F\u30D1\u30B9\

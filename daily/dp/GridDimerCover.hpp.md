@@ -85,8 +85,8 @@ data:
   isVerificationFile: false
   path: daily/dp/GridDimerCover.hpp
   requiredBy:
-  - tests/daily_dimer_svd_and_annealing.cpp
   - verify/custom/cses-counting-tilings.cpp
+  - tests/daily_dimer_svd_and_annealing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -106,13 +106,13 @@ title: "\u969C\u5BB3\u7269\u4ED8\u304D\u683C\u5B50\u306E\u91CD\u307F\u4ED8\u304D
 
 `.` は空きマス、`#` は障害物。`weight(i,j,placement)` は、左端または上端がそのマスである駒の重みを返す。
 一マス駒を禁止する場合、その重みを 0 にする。通常のドミノ個数版では横置き・縦置きの重みを 1 にする。
-\(H,W\) は行・列。状態数が予算を越えると例外。幅が大きいときは、そのままの向きで処理できるか確認する。
+$$H,W$$ は行・列。状態数が予算を越えると例外。幅が大きいときは、そのままの向きで処理できるか確認する。
 
 [CSES Counting Tilings](https://cses.fi/problemset/task/2181/) は障害物なし・ドミノだけの例。
 
 ## 計算量
 
-時間 \(O(HW2^W)\)、追加領域 \(O(2^W)\)。
+時間 $$O(HW2^W)$$、追加領域 $$O(2^W)$$。
 
 ## 使用例
 

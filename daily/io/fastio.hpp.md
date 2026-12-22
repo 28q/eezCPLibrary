@@ -4,7 +4,7 @@ data:
   _extendedRequiredBy:
   - icon: ':warning:'
     path: daily/fastio.hpp
-    title: daily/fastio.hpp
+    title: "\u9AD8\u901F\u5165\u51FA\u529B\u306E\u4E92\u63DB\u30D8\u30C3\u30C0\u30FC"
   - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
@@ -107,8 +107,8 @@ data:
   isVerificationFile: false
   path: daily/io/fastio.hpp
   requiredBy:
-  - tests/daily.cpp
   - daily/fastio.hpp
+  - tests/daily.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

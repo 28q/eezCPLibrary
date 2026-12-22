@@ -155,9 +155,9 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineRectangleOrderStatistics.hpp
   requiredBy:
-  - tests/offline_rectangle_order_statistics.cpp
-  - benchmarks/offline_rectangle_order_statistics.cpp
   - benchmarks/rectangle_top_k_index.cpp
+  - benchmarks/offline_rectangle_order_statistics.cpp
+  - tests/offline_rectangle_order_statistics.cpp
   timestamp: '2026-12-22 13:08:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

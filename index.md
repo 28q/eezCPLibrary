@@ -343,7 +343,7 @@ data:
     pages:
     - icon: ':warning:'
       path: daily/algorithm/detail/SignedPrefixSum.hpp
-      title: daily/algorithm/detail/SignedPrefixSum.hpp
+      title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
   - name: daily/convolution
     pages:
     - icon: ':warning:'
@@ -1018,10 +1018,11 @@ data:
     pages:
     - icon: ':warning:'
       path: daily/fastio.hpp
-      title: daily/fastio.hpp
+      title: "\u9AD8\u901F\u5165\u51FA\u529B\u306E\u4E92\u63DB\u30D8\u30C3\u30C0\u30FC"
     - icon: ':warning:'
       path: daily/fps998.hpp
-      title: daily/fps998.hpp
+      title: "998244353 \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u4E92\u63DB\
+        \u30D8\u30C3\u30C0\u30FC"
     - icon: ':warning:'
       path: daily/ntt998.hpp
       title: daily/ntt998.hpp
@@ -2100,7 +2101,8 @@ data:
     pages:
     - icon: ':heavy_check_mark:'
       path: daily/graph/detail/WideGraphSum.hpp
-      title: daily/graph/detail/WideGraphSum.hpp
+      title: "\u30B0\u30E9\u30D5\u91CD\u307F\u306E\u62E1\u5F35\u548C\u306E\u5185\u90E8\
+        \u88DC\u52A9"
   - name: daily/io
     pages:
     - icon: ':warning:'

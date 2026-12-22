@@ -14,7 +14,8 @@ data:
       \u68EE"
   - icon: ':heavy_check_mark:'
     path: daily/graph/detail/WideGraphSum.hpp
-    title: daily/graph/detail/WideGraphSum.hpp
+    title: "\u30B0\u30E9\u30D5\u91CD\u307F\u306E\u62E1\u5F35\u548C\u306E\u5185\u90E8\
+      \u88DC\u52A9"
   _extendedRequiredBy: []
   _extendedVerifiedWith: []
   _isVerificationFailed: false

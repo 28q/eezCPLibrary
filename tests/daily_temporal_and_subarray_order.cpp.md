@@ -23,7 +23,7 @@ data:
       \u5217\u3068\u7AEF\u70B9"
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
-    title: daily/algorithm/detail/SignedPrefixSum.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
   - icon: ':heavy_check_mark:'
     path: daily/data-structure/RangeExtremumIndex.hpp
     title: "\u9759\u7684\u306A\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\u5927\u4F4D\

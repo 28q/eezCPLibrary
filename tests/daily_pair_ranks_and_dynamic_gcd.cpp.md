@@ -7,7 +7,7 @@ data:
       \u9806\u4F4D\u3068\u500B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
-    title: daily/algorithm/detail/SignedPrefixSum.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
   - icon: ':warning:'
     path: daily/data-structure/DynamicGcdSubarrays.hpp
     title: "\u70B9\u4EE3\u5165\u3042\u308A\u306E\u90E8\u5206\u914D\u5217 GCD \u306E\

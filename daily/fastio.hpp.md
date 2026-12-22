@@ -82,8 +82,13 @@ data:
   verifiedWith: []
 documentation_of: daily/fastio.hpp
 layout: document
-redirect_from:
-- /library/daily/fastio.hpp
-- /library/daily/fastio.hpp.html
-title: daily/fastio.hpp
+title: "\u9AD8\u901F\u5165\u51FA\u529B\u306E\u4E92\u63DB\u30D8\u30C3\u30C0\u30FC"
 ---
+
+## API
+
+以前の `#include "daily/fastio.hpp"` を維持するための転送ヘッダー。公開 API と使用例は [高速入出力](https://28q.github.io/eezCPLibrary/daily/io/fastio.hpp.html) を参照。新しいコードでは `#include "daily/io/fastio.hpp"` を使う。
+
+## 計算量
+
+転送ヘッダー自身に実行時の処理はない。入出力の計算量は転送先と同じ。

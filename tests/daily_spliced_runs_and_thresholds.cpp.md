@@ -7,7 +7,7 @@ data:
       \u6700\u77ED\u533A\u9593\u3068\u6700\u9577\u533A\u9593"
   - icon: ':warning:'
     path: daily/algorithm/detail/SignedPrefixSum.hpp
-    title: daily/algorithm/detail/SignedPrefixSum.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
   - icon: ':warning:'
     path: daily/data-structure/SpliceableRunSequence.hpp
     title: "\u540C\u5024\u306E\u9023\u7D9A\u533A\u9593\u3092\u5727\u7E2E\u3059\u308B\

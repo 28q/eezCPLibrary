@@ -10,13 +10,14 @@ data:
       \u6210\u5206\u4E00\u89A7\uFF09"
   - icon: ':warning:'
     path: daily/fastio.hpp
-    title: daily/fastio.hpp
+    title: "\u9AD8\u901F\u5165\u51FA\u529B\u306E\u4E92\u63DB\u30D8\u30C3\u30C0\u30FC"
   - icon: ':heavy_check_mark:'
     path: daily/fps/fps998.hpp
     title: "FPS \u9006\u5143\u3068\u7DDA\u5F62\u6F38\u5316\u5F0F\uFF08daily\uFF09"
   - icon: ':warning:'
     path: daily/fps998.hpp
-    title: daily/fps998.hpp
+    title: "998244353 \u306E\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u4E92\u63DB\
+      \u30D8\u30C3\u30C0\u30FC"
   - icon: ':warning:'
     path: daily/io/fastio.hpp
     title: "\u30D0\u30C3\u30D5\u30A1\u4ED8\u304D\u5165\u51FA\u529B\uFF08daily\uFF09"

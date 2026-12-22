@@ -401,70 +401,70 @@ data:
   isVerificationFile: false
   path: daily/fps/FormalPowerSeries.hpp
   requiredBy:
-  - tests/daily_sparse_bivariate_series.cpp
-  - tests/daily_factored_partial_fractions.cpp
-  - tests/daily_fps_toolkit.cpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_fps_system.cpp
-  - tests/daily_fps_advanced.cpp
-  - tests/daily_weighted_cycle_orbits.cpp
-  - tests/daily_mod_fps.cpp
-  - tests/daily_counts_and_cg.cpp
-  - tests/daily_fps_shortcuts.cpp
-  - tests/daily_rational_queries.cpp
-  - tests/daily_formal_and_tensor.cpp
-  - tests/daily_fps_points.cpp
-  - tests/daily_online_functions.cpp
-  - tests/daily_bivariate_series_inverse.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_fps_matrix.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_transforms.cpp
-  - tests/daily_fps_rational_algebra.cpp
   - benchmarks/fps_analytic998.cpp
-  - daily/math/PartialBellPolynomials.hpp
-  - daily/fps/WeightedCycleOrbits.hpp
-  - daily/fps/PolynomialSamples.hpp
-  - daily/fps/BivariateSeriesInverse.hpp
-  - daily/fps/RationalQueries.hpp
-  - daily/fps/MatrixSeries.hpp
-  - daily/fps/SeriesComposition.hpp
-  - daily/fps/CyclicSeries.hpp
-  - daily/fps/LabeledStructures.hpp
-  - daily/fps/CountingSeries.hpp
-  - daily/fps/RiordanArray.hpp
   - daily/fps/QPolynomial.hpp
-  - daily/fps/ImplicitSystem.hpp
-  - daily/fps/MultivariateSeries.hpp
-  - daily/fps/FPS.hpp
-  - daily/fps/HomogeneousTransform.hpp
   - daily/fps/ImplicitAlgebraicSeries.hpp
-  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/SetSeries.hpp
+  - daily/fps/SeriesJet.hpp
+  - daily/fps/PointPlan.hpp
   - daily/fps/GeometricMoments.hpp
   - daily/fps/RationalHadamard.hpp
-  - daily/fps/PartialFractions.hpp
-  - daily/fps/SeriesJet.hpp
-  - daily/fps/PolynomialTools.hpp
-  - daily/fps/ProductTree.hpp
-  - daily/fps/ContinuedFraction.hpp
-  - daily/fps/ModFPS.hpp
-  - daily/fps/PointPlan.hpp
-  - daily/fps/BivariateRational.hpp
   - daily/fps/DifferentialSeries.hpp
-  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/PolynomialTools.hpp
   - daily/fps/PolynomialMatrixProduct.hpp
-  - daily/fps/SetSeries.hpp
+  - daily/fps/TridiagonalWalk.hpp
+  - daily/fps/MatrixSeries.hpp
+  - daily/fps/ModFPS.hpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/MultivariateSeries.hpp
+  - daily/fps/SeriesComposition.hpp
+  - daily/fps/BivariateRational.hpp
+  - daily/fps/ImplicitSystem.hpp
+  - daily/fps/FactoredPartialFractions.hpp
+  - daily/fps/BivariateSeriesInverse.hpp
+  - daily/fps/HomogeneousTransform.hpp
+  - daily/fps/ProductTree.hpp
+  - daily/fps/PolynomialSamples.hpp
+  - daily/fps/CyclicSeries.hpp
+  - daily/fps/RationalQueries.hpp
+  - daily/fps/PartialFractions.hpp
+  - daily/fps/CountingSeries.hpp
+  - daily/fps/LabeledStructures.hpp
+  - daily/fps/FPS.hpp
+  - daily/fps/ContinuedFraction.hpp
+  - daily/fps/WeightedCycleOrbits.hpp
+  - daily/math/PartialBellPolynomials.hpp
+  - tests/daily_fps_steps.cpp
+  - tests/daily_sparse_bivariate_series.cpp
+  - tests/daily_formal_and_tensor.cpp
+  - tests/daily_fps_system.cpp
+  - tests/daily_fps_advanced.cpp
+  - tests/daily_fps_transforms.cpp
+  - tests/daily_fps_shortcuts.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_matrix.cpp
+  - tests/daily_mod_fps.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_bivariate_series_inverse.cpp
+  - tests/daily_factored_partial_fractions.cpp
+  - tests/daily_counts_and_cg.cpp
+  - tests/daily_fps_points.cpp
+  - tests/daily_rational_queries.cpp
+  - tests/daily_fps_rational_algebra.cpp
+  - tests/daily_online_functions.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
-  - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
-  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
   - verify/verify-yosupo-math/yosupo-daily-bell-column-fixed-k.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-log.test.cpp
+  - verify/verify-yosupo-fps/yosupo-inv-bivariate-fps.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-exp.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-revert.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-sqrt.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-fps-pow.test.cpp
+  - verify/verify-yosupo-fps/yosupo-daily-compose.test.cpp
 documentation_of: daily/fps/FormalPowerSeries.hpp
 layout: document
 title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570\u30FB\
@@ -473,7 +473,7 @@ title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570
 
 ## 問題
 
-係数列と必要な長さ \(N\) が与えられる。指定した形式的冪級数の演算結果を \(x^N\) 未満の係数で求める。
+係数列と必要な長さ $$N$$ が与えられる。指定した形式的冪級数の演算結果を $$x^N$$ 未満の係数で求める。
 
 ## API
 
@@ -481,13 +481,13 @@ title: "\u5F62\u5F0F\u7684\u51AA\u7D1A\u6570\u306E\u9006\u5143\u30FB\u5BFE\u6570
 
 入力は低次から並べた `std::span<const F>`。省略係数は0で、結果は指定長の `std::vector<F>`。精度0なら各演算は空列を返す。畳み込みは係数の span 2個から通常の積を返し、末尾の零は省略できる。
 `inverse` は単元の定数項、`logarithm` は定数項 1、`exponential` は定数項 0 が必要。
-対数・指数では精度未満の各正整数が単元であること。冪は `power(a,k,n)` で、指数は `std::uint64_t`。0乗は1、1乗は切り詰め・零詰めだけ。先頭次数 \(v\) の移動後に計算が残る場合は先頭非零係数と、正規化後の精度 \(n-kv\) 未満の正整数が単元であること。
+対数・指数では精度未満の各正整数が単元であること。冪は `power(a,k,n)` で、指数は `std::uint64_t`。0乗は1、1乗は切り詰め・零詰めだけ。先頭次数 $$v$$ の移動後に計算が残る場合は先頭非零係数と、正規化後の精度 $$n-kv$$ 未満の正整数が単元であること。
 `square_root(a,n,choose)` の `choose` は先頭非零係数の平方根1個を `std::optional<F>` で返す。最初の非零次数が奇数、根なし、またはコールバックが誤った根を返せば `std::nullopt`。非零の入力には2が単元であること、Newton 更新を要する場合には選んだ根も単元であることが必要。零に切り詰まる入力には零列を返す。単元不足と `nullopt` は別扱い。
-\(M(N)\) は長さ \(N\) の畳み込み時間。\(M(N)/N\) が非減少のときの計算量で、冪の先頭定数の累乗には別途 \(O(\log k)\) 環演算。
+$$M(N)$$ は長さ $$N$$ の畳み込み時間。$$M(N)/N$$ が非減少のときの計算量で、冪の先頭定数の累乗には別途 $$O(\log k)$$ 環演算。
 
 ## 計算量
 
-時間 \(O(M(N))\)、補助領域 \(O(N)\) と畳み込み領域。係数型の逆元やスカラー平方根選択の費用は別。
+時間 $$O(M(N))$$、補助領域 $$O(N)$$ と畳み込み領域。係数型の逆元やスカラー平方根選択の費用は別。
 
 ## 使用例
 

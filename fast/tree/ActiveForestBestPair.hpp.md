@@ -293,8 +293,8 @@ data:
   isVerificationFile: false
   path: fast/tree/ActiveForestBestPair.hpp
   requiredBy:
-  - tests/active_forest_best_pair.cpp
   - benchmarks/active_forest_best_pair.cpp
+  - tests/active_forest_best_pair.cpp
   timestamp: '2026-12-22 14:47:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

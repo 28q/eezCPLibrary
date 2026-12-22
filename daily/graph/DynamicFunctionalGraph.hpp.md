@@ -176,10 +176,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DynamicFunctionalGraph.hpp
   requiredBy:
-  - tests/fast_dynamic_functional_graph_fold.cpp
-  - tests/daily_dynamic_functional_graph.cpp
   - fast/graph/DynamicFunctionalGraphFold.hpp
   - benchmarks/dynamic_functional_graph_fold.cpp
+  - tests/daily_dynamic_functional_graph.cpp
+  - tests/fast_dynamic_functional_graph_fold.cpp
   timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -52,17 +52,25 @@ data:
   isVerificationFile: false
   path: daily/graph/detail/WideGraphSum.hpp
   requiredBy:
-  - tests/daily_graph_constrained_spanning.cpp
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/graph/KBestSpanningTrees.hpp
+  - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
 documentation_of: daily/graph/detail/WideGraphSum.hpp
 layout: document
-redirect_from:
-- /library/daily/graph/detail/WideGraphSum.hpp
-- /library/daily/graph/detail/WideGraphSum.hpp.html
-title: daily/graph/detail/WideGraphSum.hpp
+title: "\u30B0\u30E9\u30D5\u91CD\u307F\u306E\u62E1\u5F35\u548C\u306E\u5185\u90E8\u88DC\
+  \u52A9"
 ---
+
+## 内部 API
+
+`eez::daily::wide_graph_detail::WideSum` は、符号付き64ビットの重みを `int` の範囲に収まる個数だけ加算するための内部型。単体の公開 API や任意精度整数ではない。
+
+64ビット整数からの構築、`operator+`、比較を使える。`narrow()` は値を符号付き64ビットへ戻し、範囲外なら `std::overflow_error`。
+
+## 計算量
+
+構築・加算・比較・`narrow()` はいずれも $$O(1)$$ 時間・領域。
