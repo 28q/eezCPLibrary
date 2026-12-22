@@ -27,7 +27,7 @@ void normalize(std::vector<T>& xs) {
     }
     xs.resize(k);
 }
-Test independent_clusters(bool heavy,U seed) {
+Test independent_clusters(bool heavy,U seed,U stride) {
     constexpr U block=1ULL<<54;
     constexpr int na=28,nb=24,L=149;
     std::mt19937_64 rng(seed);
@@ -46,7 +46,7 @@ Test independent_clusters(bool heavy,U seed) {
                 if(!(j&1))z=1+rng()%(heavy?1'950'000:13);
                 const U c=(j&1)?(heavy?1'950'001:14)-z:z;
                 row.push_back(c);
-                x.push_back({bases.back()+static_cast<U>(j),c});
+                x.push_back({bases.back()+static_cast<U>(j)*stride,c});
             }
         }
         std::shuffle(x.begin(),x.end(),rng);
@@ -56,7 +56,7 @@ Test independent_clusters(bool heavy,U seed) {
     for(int i=0;i<na;++i)for(int j=0;j<nb;++j){
         std::vector<U> z(2*L-1);
         for(int p=0;p<L;++p)for(int q=0;q<L;++q)z[p+q]+=A[i][p]*B[j][q];
-        for(int p=0;p<2*L-1;++p)t.expected.push_back({basesA[i]+basesB[j]+static_cast<U>(p),z[p]});
+        for(int p=0;p<2*L-1;++p)t.expected.push_back({basesA[i]+basesB[j]+static_cast<U>(p)*stride,z[p]});
     }
     normalize(t.expected);
     assert(t.expected.size()==na*nb*(2*L-1));
@@ -95,14 +95,16 @@ Test scatter(U seed) {
 int main(int argc,char** argv) {
     const std::string_view name=argc>=2?argv[1]:"jitter";
     const U seed=argc>=3?std::strtoull(argv[2],nullptr,10):202612230017ULL;
-    if(name!="jitter"&&name!="mass"&&name!="scatter"&&name!="dyadbad"&&name!="primebad"){
-        std::cerr<<"usage: sparse_nonnegative_local_tiles [jitter|mass|scatter|dyadbad|primebad] [seed]\n";
+    if(name!="jitter"&&name!="mass"&&name!="stride"&&name!="stride-mass"
+        &&name!="scatter"&&name!="dyadbad"&&name!="primebad"){
+        std::cerr<<"usage: sparse_nonnegative_local_tiles [jitter|mass|stride|stride-mass|scatter|dyadbad|primebad] [seed] [--folded]\n";
         return 1;
     }
     SparseNonnegativeOptions o;
     o.method=name=="dyadbad"||name=="primebad"?M::folded:M::automatic;
     if(name=="scatter")o.max_pair_products=0;
-    auto t=name=="dyadbad"||name=="primebad"?aligned_holes(name=="primebad"):name=="scatter"?scatter(seed):independent_clusters(name=="mass",seed);
+    if(argc>=4&&std::string_view(argv[3])=="--folded")o.method=M::folded;
+    auto t=name=="dyadbad"||name=="primebad"?aligned_holes(name=="primebad"):name=="scatter"?scatter(seed):independent_clusters(name=="mass"||name=="stride-mass",seed,name=="stride"||name=="stride-mass"?1000000007ULL:1);
     auto start=std::chrono::steady_clock::now();
     auto r=sparse_nonnegative_convolution(t.a,t.b,o);
     const double sec=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();

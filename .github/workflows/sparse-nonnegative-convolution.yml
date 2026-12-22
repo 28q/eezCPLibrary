@@ -8,6 +8,8 @@ on:
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
       - 'tests/sparse_nonnegative_local_tiles.cpp'
+      - 'tests/sparse_nonnegative_strided_tiles.cpp'
+      - 'tests/sparse_nonnegative_fold_kernel.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -20,6 +22,8 @@ on:
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
       - 'tests/sparse_nonnegative_local_tiles.cpp'
+      - 'tests/sparse_nonnegative_strided_tiles.cpp'
+      - 'tests/sparse_nonnegative_fold_kernel.cpp'
       - 'benchmarks/sparse_nonnegative_convolution.cpp'
       - 'benchmarks/sparse_nonnegative_mixed_radix.cpp'
       - 'benchmarks/sparse_nonnegative_local_tiles.cpp'
@@ -47,6 +51,10 @@ jobs:
           /tmp/sparse-nonnegative-mixed-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-test
           /tmp/sparse-nonnegative-tile-test
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_strided_tiles.cpp -o /tmp/sparse-nonnegative-strided-test
+          /tmp/sparse-nonnegative-strided-test
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_fold_kernel.cpp -o /tmp/sparse-nonnegative-kernel-test
+          /tmp/sparse-nonnegative-kernel-test
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
@@ -56,6 +64,10 @@ jobs:
             /tmp/sparse-nonnegative-mixed-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_local_tiles.cpp -o /tmp/sparse-nonnegative-tile-avx2
             /tmp/sparse-nonnegative-tile-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_strided_tiles.cpp -o /tmp/sparse-nonnegative-strided-avx2
+            /tmp/sparse-nonnegative-strided-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_fold_kernel.cpp -o /tmp/sparse-nonnegative-kernel-avx2
+            /tmp/sparse-nonnegative-kernel-avx2
           fi
       - name: Build the benchmark driver
         run: |
