@@ -212,6 +212,50 @@ void bit_boundaries(){
 }
 
 
+template<class T,int W> void bounded_frequency(std::vector<T> a,const std::vector<T>& bounds){
+    const int n=int(a.size());
+    const std::pair<int,int> windows[]{{0,0},{0,n},{0,64},{63,64},{63,65},{64,128},{127,128},{128,n}};
+    eez::DynamicWaveletMatrix<T,W> w(a);
+    const auto check=[&](int stage){
+        for(auto [l,r]:windows)for(T lo:bounds)for(T hi:bounds){
+            int expected=0;
+            if(lo<hi)for(int i=l;i<r;++i)expected+=lo<=a[i]&&a[i]<hi;
+            eq(w.range_freq(l,r,lo,hi)==expected,"prepared bounded frequency",n,stage);
+        }
+    };
+    check(0);
+    const T next=a[64]==a[0]?a[1]:a[0];
+    eq(w.set(64,next)==a[64],"bounded frequency overwrite",n);
+    a[64]=next;
+    check(1);
+    w.prepare_queries();check(2);
+    w.prepare_quad_queries();check(3);
+}
+void bounded_frequency_cases(){
+    std::vector<int> small(129),close(1025);
+    for(int i=0;i<int(small.size());++i)small[i]=i%4;
+    for(int i=0;i<int(close.size());++i)close[i]=(1<<26)+(i%71);
+    bounded_frequency<int,2>(small,{-1,0,1,2,3,4});
+    bounded_frequency<int,31>(close,{-1,0,(1<<26)-1,1<<26,(1<<26)+1,(1<<26)+37,(1<<26)+71});
+    using U=std::uint64_t;
+    constexpr U top=U(1)<<63, last=std::numeric_limits<U>::max();
+    std::vector<U> wide(129);
+    const U values[]{0,1,top-1,top,top+1,last-1,last};
+    for(int i=0;i<int(wide.size());++i)wide[i]=values[i%7];
+    bounded_frequency<U,64>(wide,{0,1,2,top-1,top,top+1,last-1,last});
+    constexpr int e31=4<<27,f31=5<<27;
+    constexpr U e64=U(2)<<60,f64=U(3)<<60;
+    // 0100/0101 and 0010/0011 share 3 top bits, not 4. A lower
+    // boundary inside either nibble exercises the relative-count route.
+    const int odd_split[]{e31,e31+1,f31-1,f31,f31+1};
+    const U even_split[]{e64,e64+1,f64-1,f64,f64+1};
+    std::vector<int> odd(129);
+    for(int i=0;i<int(odd.size());++i)odd[i]=odd_split[i%5];
+    for(int i=0;i<int(wide.size());++i)wide[i]=even_split[i%5];
+    bounded_frequency<int,31>(odd,{-1,e31,e31+1,f31-1,f31,f31+1,f31+2});
+    bounded_frequency<U,64>(wide,{0,e64,e64+1,f64-1,f64,f64+1,f64+2});
+}
+
 void quad_odd_compatibility(){
     constexpr int n=65;
     const std::vector<std::uint64_t> blocks{0x87fdacc993787008ULL,~std::uint64_t(0)};
@@ -226,6 +270,7 @@ void quad_odd_compatibility(){
 }
 int main(){
     quad_odd_compatibility();
+    bounded_frequency_cases();
     bit_boundaries();
     // Exercise native pairing at and just above its build threshold, even
     // when this is the last pair and no stable scatter is required.

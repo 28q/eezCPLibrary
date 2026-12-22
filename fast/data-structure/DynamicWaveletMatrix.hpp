@@ -103,6 +103,7 @@ public:
 // B+ tree with independently tuned leaf blocks and SIMD-searchable inner nodes.
 // A negative handle encodes a leaf index (~index); other handles are inner nodes.
 class DynamicBitVector {
+    template<class,int> friend class DynamicWaveletMatrix;
     using u64 = std::uint64_t;
     static constexpr int WORDS = EEZ_BV_WORDS, FANOUT = EEZ_BV_FANOUT, GROUP = EEZ_BV_GROUP;
     static constexpr int CAP = WORDS*64, HALF = WORDS/2, GROUPS = (WORDS+GROUP-1)/GROUP;
@@ -171,12 +172,7 @@ class DynamicBitVector {
         read_index = std::move(next);
     }
 #endif
-    void collect_packed(int p,u64* out,int& offset){
-        if(p>=0){const auto& a=pool[p];for(int i=0;i<a.count;++i)collect_packed(a.child[i],out,offset);return;}
-        auto& a=leaves[~p];
-#if EEZ_BV_BUFFER > 0
-        flush_leaf(a);
-#endif
+    static void append_packed_leaf(const Leaf& a,u64* out,int& offset){
         for(int j=0;j*64<a.count;++j){
             int count=std::min(64,a.count-j*64),shift=offset&63;u64 word=a.words[j]&mask(count);
             out[offset>>6]|=word<<shift;
@@ -184,6 +180,40 @@ class DynamicBitVector {
             offset+=count;
         }
     }
+    template<class Self>static void collect_packed(Self& self,int p,u64* out,int& offset){
+        if(p>=0){
+            const auto& a=self.pool[p];
+            for(int i=0;i<a.count;++i)collect_packed(self,a.child[i],out,offset);
+            return;
+        }
+        auto& a=self.leaves[~p];
+#if EEZ_BV_BUFFER > 0
+        if(a.edit_count){
+            if constexpr(std::is_const_v<Self>){
+                auto copy=a;flush_leaf(copy);append_packed_leaf(copy,out,offset);return;
+            }else flush_leaf(a);
+        }
+#endif
+        append_packed_leaf(a,out,offset);
+    }
+    template<class Self>static std::vector<u64> packed_copy(Self& self){
+        const int n=self.length;
+        std::vector<u64> out((std::size_t(n)+63)/64,self.total_ones==n?~u64(0):0);
+        if(self.total_ones&&self.total_ones!=n){
+#if EEZ_BV_STATIC_INDEX
+            if constexpr(std::is_const_v<Self>){
+                if(self.read_index){
+                    for(std::size_t i=0;i<out.size();++i)out[i]=self.read_index[i].bits;
+                    return out;
+                }
+            }
+#endif
+            int offset=0;collect_packed(self,self.root,out.data(),offset);assert(offset==n);
+        }
+        if((n&63)&&!out.empty())out.back()&=mask(n&63);
+        return out;
+    }
+    std::vector<u64> packed_snapshot()const{return packed_copy(*this);}
     static u64 mask(int k) { return k == 64 ? ~u64(0) : (u64(1) << k) - 1; }
     static int pc(u64 x) {
 #if (defined(__GNUC__) || defined(__clang__)) && \
@@ -809,12 +839,7 @@ public:
 #endif
         leaves.clear(); pool.clear(); root = -1; free_leaf = free_node = -1; length = total_ones = 0; }
     void reserve(int n) { assert(n >= 0); leaves.reserve(std::size_t(n)/(HALF*64)+2); pool.reserve(std::size_t(n)/(HALF*64)/(FANOUT/2)+16); }
-    std::vector<u64> export_packed(){
-        std::vector<u64> out((std::size_t(length)+63)/64,total_ones==length?~u64(0):0);
-        if(total_ones && total_ones!=length){int offset=0;collect_packed(root,out.data(),offset);assert(offset==length);}
-        if((length&63)&&!out.empty())out.back()&=mask(length&63);
-        return out;
-    }
+    std::vector<u64> export_packed(){return packed_copy(*this);}
     void discard_query_index(){
 #if EEZ_BV_STATIC_INDEX
         read_index.reset();
@@ -1195,6 +1220,32 @@ inline constexpr QuadByteDeposit quad_byte_deposit;
 }
 #endif
 
+namespace detail {
+// Undo a stable partition in original-position order. Each bucket is a
+// consecutive segment of the next layer; consume that segment front-to-back.
+template<class T>class WaveletInverse {
+    using U=std::uint64_t;
+    int n;
+    U constant=0;
+    std::vector<T> current,previous;
+public:
+    explicit WaveletInverse(int size):n(size){}
+    void fixed(unsigned digit,int shift){constant|=U(digit)<<shift;}
+    template<std::size_t R,class Visit>
+    void scatter(std::array<int,R> start,int shift,const Visit& visit){
+        previous.resize(n);int at=0;
+        if(current.empty())visit([&](unsigned d){previous[at++]=T(U(d)<<shift);});
+        else visit([&](unsigned d){previous[at++]=T(U(current[start[d]++])|(U(d)<<shift));});
+        assert(at==n);current.swap(previous);
+    }
+    std::vector<T> finish(){
+        if(current.empty())return std::vector<T>(std::size_t(n),T(constant));
+        if(constant)for(T& x:current)x=T(U(x)|constant);
+        return std::move(current);
+    }
+};
+} // namespace detail
+
 template<class T,int LOG> class QuadIndex {
     using U=std::uint64_t;
     static constexpr int LEVELS=(LOG+1)/2;
@@ -1483,6 +1534,32 @@ public:
         }
         return {common,common};
     }
+    // Shared-prefix contributions cancel in a two-bound frequency. At
+    // divergence take the upper piece of digit a, all intervening digits,
+    // and the lower piece of digit b (numeric, not packed, digit order).
+    int between(T lower,T upper,int l,int r)const{
+        U lo=U(lower),hi=U(upper);
+        for(int level=0;level<LEVELS&&l<r;++level){
+            int shift=2*(LEVELS-level-1);
+            int a=int((lo>>shift)&3),b=int((hi>>shift)&3);
+            if(int d=uniform[level];d>=0){
+                if(d<a||d>b)return 0;
+                if(a==b)continue;
+                if(d==a)return (r-l)-less_from(lo,l,r,level+1,0);
+                if(d==b)return less_from(hi,l,r,level+1,0);
+                return r-l;
+            }
+            int al=rank(level,a,l),ar=rank(level,a,r),sa=start[level][a];
+            if(a==b){l=sa+al;r=sa+ar;continue;}
+            int bl=rank(level,b,l),br=rank(level,b,r),sb=start[level][b];
+            int inside=ar-al;
+            if(b-a==2)inside+=rank(level,a+1,r)-rank(level,a+1,l);
+            if(b-a==3)inside=(r-l)-(br-bl);
+            return inside-less_from(lo,sa+al,sa+ar,level+1,0)
+                         +less_from(hi,sb+bl,sb+br,level+1,0);
+        }
+        return 0;
+    }
     std::pair<int,int> less_equal(T value,int l,int r)const{
         int answer=0;
         for(int level=0;level<LEVELS&&l<r;++level){
@@ -1491,6 +1568,24 @@ public:
             l=start[level][c]+a.first;r=start[level][c]+b.first;
         }
         return {answer,r-l};
+    }
+    std::vector<T> to_vector()const{
+        if(!n)return {};
+        detail::WaveletInverse<T> result(n);
+        for(int level=LEVELS-1;level>=0;--level){
+            const int shift=2*(LEVELS-1-level);
+            if(uniform[level]>=0){result.fixed(unsigned(uniform[level]),shift);continue;}
+            result.scatter(start[level],shift,[&](const auto& put){
+                for(int pos=0;pos<n;){
+                    const auto& block=data[level][pos>>6];
+                    U lo=block.low,hi=block.high;
+                    const int width=std::min(64,n-pos);
+                    for(int j=0;j<width;++j){put(unsigned((lo&1)|((hi&1)<<1)));lo>>=1;hi>>=1;}
+                    pos+=width;
+                }
+            });
+        }
+        return result.finish();
     }
     struct Result {T value;int less,equal;};
     Result kth(int l,int r,int k)const{
@@ -1943,6 +2038,26 @@ public:
     std::vector<T> access_many(const std::vector<int>& indices)const{
         std::vector<T> result(indices.size());access_many(indices.data(),indices.size(),result.data());return result;
     }
+    // Return the current sequence in position order without a rank tree
+    // traversal per element, leaving any prepared indexes available.
+    std::vector<T> to_vector()const{
+        if(!n)return {};
+        if(quad_valid)return quad->to_vector();
+        detail::WaveletInverse<T> result(n);
+        for(int level=LOG-1;level>=0;--level){
+            const int shift=LOG-1-level,zeros=mid[level];
+            if(zeros==0||zeros==n){result.fixed(unsigned(zeros==0),shift);continue;}
+            const auto packed=bv[level].packed_snapshot();
+            result.scatter(std::array<int,2>{0,zeros},shift,[&](const auto& put){
+                for(int pos=0;pos<n;){
+                    u64 word=packed[pos>>6];const int width=std::min(64,n-pos);
+                    for(int j=0;j<width;++j){put(unsigned(word&1));word>>=1;}
+                    pos+=width;
+                }
+            });
+        }
+        return result.finish();
+    }
 
     void insert(int k,T x){
         invalidate_quad();
@@ -2132,6 +2247,12 @@ public:
     int range_freq(int l,int r,T lower,T upper)const{
         range_check(l,r);
         if(!(lower<upper))return 0;
+        if constexpr(LOG>4){
+            // Keep the ordinary pair counters for widely separated bounds.
+            if(quad_valid&&((as_u64(lower)^as_u64(upper))>>(LOG-4))==0
+               &&valid_value(lower)&&valid_value(upper))
+                return quad->between(lower,upper,l,r);
+        }
         auto result=count_less_pair(l,r,lower,upper);return result.second-result.first;
     }
 
