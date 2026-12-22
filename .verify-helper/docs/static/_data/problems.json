@@ -27083,5 +27083,17 @@
     "how": "OfflineTripleOrderPatterns::solve(a,queries) に整数列と半開区間を渡す。6種類を指定順の128ビット整数で返し、単調列・直接法・Mo法を自動で選ぶ。",
     "cost": "列長 N、クエリ数 Q、値種類数 σ。Mo法は O((N√Q+Q) log(σ+1)+Q log(Q+1)) 時間、単調列は圧縮後 O(N+Q)、領域 O(N+Q)。",
     "tags": "3添字 三つ組 順列パターン 大小関係 重複除外 区間クエリ Mo法 strict triple order patterns permutation pattern counts"
+  },
+  "fast/data-structure/OfflineSubarrayExtremaRanges.hpp": {
+    "problem": "整数列の各位置区間について、内部にある非空部分配列の最小値と最大値の総和を求める。全クエリ共通の長さ範囲を指定できる。",
+    "how": "OfflineSubarrayExtremaRanges::solve(a,queries,{K,U}) に列・半開区間・部分配列の長さ範囲を渡す。128ビット整数の最小値和、最大値和、差の和を返す。",
+    "cost": "対象となる位置の幅 N、クエリ数 Q。一般経路 O((N+Q) log(N+1)) 時間、O(N+Q) 領域。短区間、固定長、共通端点を別経路で処理。",
+    "tags": "区間クエリ 部分配列 最小値和 最大値和 最大最小の差 スプレッド 単調スタック mono stack offline subarray extrema min max sum length bound"
+  },
+  "fast/geometry/WeightedBoxMaximumDepth.hpp": {
+    "problem": "重み付き3次元半開箱に対し、点を覆う箱の重みの和を最大化し、達成点を一つ求める。",
+    "how": "WeightedBoxMaximumDepth::solve(boxes) に各軸の下限と上限、重みを渡す。負の重みを許し、領域外が最適なら重み和が0になる点を返す。",
+    "cost": "非空の有効箱数 N。既定の自動法は O(N^(3/2) log(N+1)) 時間、O(N) 領域（入力検査を除く）。",
+    "tags": "3次元 箱 直方体 重み付き 重なり 最大深度 符号付き 半開 最大点 sweep weighted box maximum depth 3d"
   }
 }
