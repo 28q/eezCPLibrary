@@ -66,6 +66,9 @@ data:
       path: benchmarks/euclidean_color_separation.cpp
       title: benchmarks/euclidean_color_separation.cpp
     - icon: ':warning:'
+      path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+      title: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+    - icon: ':warning:'
       path: benchmarks/forest_isotonic_regression.cpp
       title: benchmarks/forest_isotonic_regression.cpp
     - icon: ':warning:'
@@ -3507,6 +3510,10 @@ data:
     - icon: ':warning:'
       path: fast/data-structure/DynamicWaveletMatrix.hpp
       title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
+    - icon: ':warning:'
+      path: fast/data-structure/HotPivotWaveletMatrix.hpp
+      title: "\u983B\u51FA\u3059\u308B\u5024\u304C\u4E00\u3064\u3042\u308B\u52D5\u7684\
+        \ Wavelet Matrix"
     - icon: ':heavy_check_mark:'
       path: fast/data-structure/Int32MinTree.hpp
       title: "\u70B9\u4EE3\u5165\u3068\u7B26\u53F7\u4ED8\u304D32\u30D3\u30C3\u30C8\
@@ -5468,6 +5475,9 @@ data:
     - icon: ':warning:'
       path: tests/euler_trail_cover.cpp
       title: tests/euler_trail_cover.cpp
+    - icon: ':warning:'
+      path: tests/experimental_hot_pivot_wavelet_matrix.cpp
+      title: tests/experimental_hot_pivot_wavelet_matrix.cpp
     - icon: ':warning:'
       path: tests/factor64.cpp
       title: tests/factor64.cpp

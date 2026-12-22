@@ -6,8 +6,18 @@ data:
     path: benchmarks/dynamic_wavelet_matrix.cpp
     title: benchmarks/dynamic_wavelet_matrix.cpp
   - icon: ':warning:'
+    path: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+    title: benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+  - icon: ':warning:'
     path: data-structure/DynamicWaveletMatrix.hpp
     title: data-structure/DynamicWaveletMatrix.hpp
+  - icon: ':warning:'
+    path: fast/data-structure/HotPivotWaveletMatrix.hpp
+    title: "\u983B\u51FA\u3059\u308B\u5024\u304C\u4E00\u3064\u3042\u308B\u52D5\u7684\
+      \ Wavelet Matrix"
+  - icon: ':warning:'
+    path: tests/experimental_hot_pivot_wavelet_matrix.cpp
+    title: tests/experimental_hot_pivot_wavelet_matrix.cpp
   - icon: ':warning:'
     path: tests/fast_dynamic_wavelet_matrix.cpp
     title: tests/fast_dynamic_wavelet_matrix.cpp
@@ -2204,8 +2214,11 @@ data:
   isVerificationFile: false
   path: fast/data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
+  - fast/data-structure/HotPivotWaveletMatrix.hpp
+  - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_matrix.cpp
   - data-structure/DynamicWaveletMatrix.hpp
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/fast_dynamic_wavelet_matrix.cpp
   timestamp: '2026-12-22 20:25:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS

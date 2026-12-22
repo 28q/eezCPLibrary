@@ -4,7 +4,10 @@ data:
   - icon: ':warning:'
     path: fast/data-structure/DynamicWaveletMatrix.hpp
     title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
-  _extendedRequiredBy: []
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: tests/experimental_hot_pivot_wavelet_matrix.cpp
+    title: tests/experimental_hot_pivot_wavelet_matrix.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -1120,7 +1123,8 @@ data:
   - fast/data-structure/DynamicWaveletMatrix.hpp
   isVerificationFile: false
   path: data-structure/DynamicWaveletMatrix.hpp
-  requiredBy: []
+  requiredBy:
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
   timestamp: '2026-12-22 20:25:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
