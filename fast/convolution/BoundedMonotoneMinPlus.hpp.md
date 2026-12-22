@@ -31,6 +31,9 @@ data:
     path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+    title: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneParity.hpp
     title: fast/convolution/detail/BoundedMonotoneParity.hpp
   - icon: ':warning:'
@@ -76,6 +79,9 @@ data:
   - icon: ':warning:'
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
+  - icon: ':warning:'
+    path: tests/bounded_monotone_packed_search.cpp
+    title: tests/bounded_monotone_packed_search.cpp
   - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
@@ -813,7 +819,104 @@ data:
     \            if(stat)*stat=measured;\n            return {};\n        }\n    \
     \    start+=blen;\n    }\n    if(stat)*stat=measured;\n    return out;\n}\n\n\
     } // namespace eez::fast::bounded_monotone_min_plus_detail::one_width\n#line 2\
-    \ \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
+    \ \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePackedSearch.hpp.html\n\
+    #if defined(__SSE2__)\n#line 9 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
+    \n#include <immintrin.h>\n#line 12 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
+    \n\nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search {\n\n\
+    using Z = std::uint16_t;\ninline constexpr Z inf = std::numeric_limits<std::int16_t>::max();\n\
+    \n#if defined(__AVX512BW__)\ninline constexpr int lane_count=32;\nusing Vec=__m512i;\n\
+    using Mask=__mmask32;\ninline Vec fill(Z x){return _mm512_set1_epi16(short(x));}\n\
+    inline Vec load(const Z* x){return _mm512_loadu_si512(x);}\ninline void store(Z*\
+    \ x,Vec v){_mm512_storeu_si512(x,v);}\ninline Vec add(Vec x,Vec y){return _mm512_add_epi16(x,y);}\n\
+    inline Vec minimum(Vec x,Vec y){return _mm512_min_epi16(x,y);}\ninline Mask less(Vec\
+    \ x,Vec y){return _mm512_cmplt_epi16_mask(x,y);}\ninline bool any(Mask c){return\
+    \ c!=0;}\ninline Mask allowed(Vec x){return _mm512_cmpneq_epi16_mask(x,fill(0));}\n\
+    inline Mask both(Mask x,Mask y){return x&y;}\ninline Vec blend(Vec x,Vec y,Mask\
+    \ m){return _mm512_mask_blend_epi16(m,x,y);}\ninline Z mid(Vec x){return Z(_mm_cvtsi128_si32(_mm512_extracti32x4_epi32(x,2)));}\n\
+    #elif defined(__AVX2__)\ninline constexpr int lane_count=16;\nusing Vec=__m256i;\n\
+    inline Vec fill(Z x) {return _mm256_set1_epi16(short(x));}\ninline Vec load(const\
+    \ Z* x){return _mm256_loadu_si256(reinterpret_cast<const Vec*>(x));}\ninline void\
+    \ store(Z* x,Vec v){_mm256_storeu_si256(reinterpret_cast<Vec*>(x),v);}\ninline\
+    \ Vec add(Vec x,Vec y){return _mm256_add_epi16(x,y);}\ninline Vec minimum(Vec\
+    \ x,Vec y){return _mm256_min_epi16(x,y);}\ninline Vec less(Vec x, Vec y) {\n \
+    \   return _mm256_cmpgt_epi16(y,x);\n}\ninline bool any(Vec c){return _mm256_movemask_epi8(c)!=0;}\n\
+    inline Vec allowed(Vec x){return x;}\ninline Vec both(Vec x,Vec y){return _mm256_and_si256(x,y);}\n\
+    inline Vec blend(Vec x, Vec y, Vec mask){return _mm256_blendv_epi8(x,y,mask);}\n\
+    inline Z mid(Vec x){return Z(_mm256_extract_epi16(x,7));}\n#elif defined(__SSE2__)\n\
+    inline constexpr int lane_count=8;\nusing Vec=__m128i;\ninline Vec fill(Z x){return\
+    \ _mm_set1_epi16(short(x));}\ninline Vec load(const Z* x){return _mm_loadu_si128(reinterpret_cast<const\
+    \ Vec*>(x));}\ninline void store(Z* x,Vec v){_mm_storeu_si128(reinterpret_cast<Vec*>(x),v);}\n\
+    inline Vec add(Vec x,Vec y){return _mm_add_epi16(x,y);}\ninline Vec less(Vec x,Vec\
+    \ y){\n    return _mm_cmpgt_epi16(y,x);\n}\ninline bool any(Vec c){return _mm_movemask_epi8(c)!=0;}\n\
+    inline Vec allowed(Vec x){return x;}\ninline Vec both(Vec x,Vec y){return _mm_and_si128(x,y);}\n\
+    inline Vec blend(Vec x,Vec y,Vec mask){return _mm_or_si128(_mm_and_si128(mask,y),_mm_andnot_si128(mask,x));}\n\
+    inline Vec minimum(Vec x,Vec y){return _mm_min_epi16(x,y);}\ninline Z mid(Vec\
+    \ x){return Z(_mm_cvtsi128_si32(_mm_srli_si128(x,4)));}\n#endif\n\n// The input\
+    \ scores are residuals (already nonnegative), and b is reversed.\n// init(k) returns\
+    \ {certified, feasible upper score}; an unknown upper bound\n// may be UINT32_MAX.\
+    \ A hint within a preceding winner's block need not win.\n// It only chooses a\
+    \ real pair to test; all pruning depends on exact bounds.\ntemplate<class Init>\n\
+    std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,\n    \
+    \                               const std::vector<std::uint32_t>& rb, Init init,\n\
+    \                                   std::size_t minimum_side=8192) {\n    const\
+    \ auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
+    \    if(shorter<std::max<std::size_t>(16,minimum_side)||longer>1'000'000||longer>8*shorter)return\
+    \ {};\n    constexpr int W=lane_count, B=16, base=4;\n    const int n=int(a.size()),m=int(rb.size()),len=n+(m-1);\n\
+    \    const auto am=*std::max_element(a.begin(),a.end()),bm=*std::max_element(rb.begin(),rb.end());\n\
+    \    if(std::uint64_t(am)+bm>=inf) return {};\n    // Keep the low-band shortcuts\
+    \ dominant when they already cover most\n    // outputs; an inexact sampling estimate\
+    \ may only decline the fast path.\n    int certified=0;\n    for(int i=0;i<64;++i)\
+    \ certified+=init(int(std::int64_t(i)*(len-1)/63)).first;\n    if(certified>=48)\
+    \ return {};\n    const std::vector<Z> a0(a.begin(),a.end()), b0(rb.begin(),rb.end());\n\
+    \    const int lv=int(std::bit_width(unsigned(std::min(n,m))))-base;\n    std::vector<std::vector<Z>>\
+    \ amin(lv),bmin(lv);\n    amin[0].resize(n/B); bmin[0].resize(m-B+1);\n    std::vector<Z>\
+    \ prefix(m);\n    for(int i=0;i<n/B;++i)amin[0][i]=*std::min_element(a0.begin()+i*B,a0.begin()+(i+1)*B);\n\
+    \    Z u=inf;\n    for(int j=0;j<m;++j) {\n        if(j%B==0)u=inf;\n        prefix[j]=u=std::min(u,b0[j]);\n\
+    \    }\n    for(int j=m-1;j>=0;--j) {\n        if(j==m-1||(j+1)%B==0)u=inf;\n\
+    \        u=std::min(u,b0[j]);\n        if(j<=m-B)bmin[0][j]=std::min(u,prefix[j+B-1]);\n\
+    \    }\n    for(int d=1;d<lv;++d) {\n        const int h=B<<(d-1),D=2*h;\n   \
+    \     amin[d].resize(n/D);bmin[d].resize(m-D+1);\n        for(int i=0;i<n/D;++i)amin[d][i]=std::min(amin[d-1][i*2],amin[d-1][i*2+1]);\n\
+    \        for(int j=0;j<=m-D;++j)bmin[d][j]=std::min(bmin[d-1][j],bmin[d-1][j+h]);\n\
+    \    }\n\n    std::vector<std::uint32_t> out(len);\n    std::array<Z,W> best{},where{},need{};\n\
+    \    for(int k=0;k<len;k+=W){\n        const int K=std::min(W,len-k);\n      \
+    \  // Lane q is output k+K-1-q. Thus b0[rr+i+q] is contiguous by lane.\n     \
+    \   const int rr=m-K-k;\n        const int L=std::max(0,-rr),R=std::min(n,k+1);\n\
+    \        int unresolved=0;\n        for(int q=0;q<K;++q){\n            const auto\
+    \ [known,upper]=init(k+K-1-q);\n            need[q]=known?Z(0):std::numeric_limits<Z>::max();\n\
+    \            best[q]=Z(std::min(upper,std::uint32_t(inf)));\n            if(known)\
+    \ continue;\n            ++unresolved;\n            const int d=rr+q,l=std::max(0,-d),r=std::min(n,m-d);\n\
+    \            const auto direct=[&](int i){\n                const Z v=Z(a0[i]+b0[d+i]);\n\
+    \                if(v<best[q]){best[q]=v;where[q]=Z(i/B);}\n            };\n \
+    \           const int hint=std::clamp(int(where[q])*B+B/2,l,r-1);\n          \
+    \  direct(hint);direct(std::min(r-1,hint+W));direct(l);direct(r-1);\n        \
+    \    // Only these O(W) pairs lie outside the common feasible interval.\n    \
+    \        for(int i=l;i<std::min(L,r);++i)direct(i);\n            for(int i=std::max(R,L);i<r;++i)direct(i);\n\
+    \            if(K!=W)\n                for(int i=std::max(L,l);i<std::min(R,r);++i)direct(i);\n\
+    \        }\n        if(K==W && unresolved && L<R){\n            Vec vv=load(best.data()),pp=load(where.data());\n\
+    \            const auto live=allowed(load(need.data()));\n            const auto\
+    \ lower=[&](int d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
+    \            };\n            const auto search=[&](auto&& self,int d,int i,Vec\
+    \ lb)->void{\n                if(!any(both(less(lb,vv),live)))return;\n      \
+    \          if(!d){\n                    Vec now=vv;\n                    for(int\
+    \ j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
+    \                    pp=blend(pp,fill(Z(i/B)),less(now,vv));\n               \
+    \     vv=now;\n                }else{\n                    const int h=i+(B<<(d-1));\n\
+    \                    const Vec x=lower(d-1,i),y=lower(d-1,h);\n              \
+    \      if(mid(x)<=mid(y)){self(self,d-1,i,x);self(self,d-1,h,y);}\n          \
+    \          else {self(self,d-1,h,y);self(self,d-1,i,x);}\n                }\n\
+    \            };\n            const auto thin=[&](int i){\n                const\
+    \ auto t=add(fill(a0[i]),load(b0.data()+(rr+i)));\n                const auto\
+    \ c=less(t,vv);\n                vv=blend(vv,t,c);pp=blend(pp,fill(Z(i/B)),c);\n\
+    \            };\n            int i=L;\n            for(;i<R&&(i%B);++i)thin(i);\n\
+    \            while(R-i>=B){\n                const int lg=int(std::bit_width(unsigned(R-i)))-1;\n\
+    \                const int align=i?int(std::countr_zero(unsigned(i))):lg;\n  \
+    \              const int d=std::min(align,lg)-base;\n                search(search,d,i,lower(d,i));\n\
+    \                i+=B<<d;\n            }\n            for(;i<R;++i)thin(i);\n\
+    \            store(best.data(),vv);store(where.data(),pp);\n        }\n      \
+    \  for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return out;\n}\n\n} //\
+    \ namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n#endif\
+    \ // defined(__SSE2__)\n#line 2 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
     \n#line 12 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::parity_band {\nusing I=__int128_t;\n\
     using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\nstruct Shape\
@@ -953,7 +1056,8 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 25 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 24 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n#include <type_traits>\n\
+    #line 27 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -1159,18 +1263,26 @@ data:
     \ : u) for (const auto& [j, q] : v)\n        out[i + j] = std::min(out[i + j],\
     \ T(p + q));\n    return {std::move(out), T(cut)};\n}\n\ntemplate<class T>\nstd::vector<T>\
     \ pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,\n        \
-    \              bool allow_tiled = false) {\n    const int n = int(a.size()), m\
-    \ = int(reversed_b.size()), len = n + (m - 1);\n    if (std::all_of(a.begin(),\
-    \ a.end(), [](T x) { return x == 0; }))\n        return constant_product(reversed_b,\
-    \ a.size(), true);\n    if (std::all_of(reversed_b.begin(), reversed_b.end(),\
-    \ [](T x) { return x == 0; }))\n        return constant_product(a, reversed_b.size(),\
-    \ false);\n    if (std::min(n, m) <= 48) {\n        auto b = reversed_b;\n   \
-    \     std::reverse(b.begin(), b.end());\n        return a.size() <= b.size() ?\
-    \ direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a, reversed_b);\n\
-    \    const auto tiled = allow_tiled ? tiled_band(a, reversed_b, !zero.empty())\
-    \ : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n    \
-    \    ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
-    \ T>{};\n    constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
+    \              bool allow_tiled = false, bool allow_packet = false) {\n    const\
+    \ int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);\n    if\
+    \ (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))\n        return\
+    \ constant_product(reversed_b, a.size(), true);\n    if (std::all_of(reversed_b.begin(),\
+    \ reversed_b.end(), [](T x) { return x == 0; }))\n        return constant_product(a,\
+    \ reversed_b.size(), false);\n    if (std::min(n, m) <= 48) {\n        auto b\
+    \ = reversed_b;\n        std::reverse(b.begin(), b.end());\n        return a.size()\
+    \ <= b.size() ? direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a,\
+    \ reversed_b);\n    const auto tiled = allow_tiled ? tiled_band(a, reversed_b,\
+    \ !zero.empty()) : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n\
+    \        ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
+    \ T>{};\n#if defined(__SSE2__)\n    if constexpr (std::is_same_v<T, std::uint32_t>)\
+    \ {\n        if (allow_packet) {\n            const auto init = [&](int k) ->\
+    \ std::pair<bool,T> {\n                if (!zero.empty() && zero[k]) return {true,\
+    \ 0};\n                if (!tiled.best.empty() && tiled.has(k)) return {true,\
+    \ tiled.best[k]};\n                if (!seed.empty()) return {seed[k] <= cutoff,\
+    \ seed[k]};\n                return {false, ~T(0)};\n            };\n        \
+    \    if (auto packet = packed_search::product(a, reversed_b, init); !packet.empty())\
+    \ return packet;\n        }\n    }\n#else\n    (void)allow_packet;\n#endif\n \
+    \   constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
     \    const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;\n\
     \    using Row = std::vector<T>;\n    std::vector<Row> amin(std::size_t(levels),\
     \ Row{}), bmin(std::size_t(levels), Row{});\n\n    amin[0].resize(n / block);\n\
@@ -1332,10 +1444,10 @@ data:
     \ run.template operator()<U>();\n            };\n            if(auto stripe=probe(a);!stripe.empty())return\
     \ stripe;\n            if(auto stripe=probe(b);!stripe.empty())return stripe;\n\
     \        }\n    }\n    std::reverse(y.begin(), y.end());\n    return restore(pruned(x,\
-    \ y, true), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\n// Exact\
-    \ min-plus for integer nondecreasing operands. No infinity sentinel.\ninline std::vector<__int128_t>\
-    \ bounded_monotone_min_plus(\n        std::span<const std::int64_t> a, std::span<const\
-    \ std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
+    \ y, true, s.range() < 32767), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\
+    \n// Exact min-plus for integer nondecreasing operands. No infinity sentinel.\n\
+    inline std::vector<__int128_t> bounded_monotone_min_plus(\n        std::span<const\
+    \ std::int64_t> a, std::span<const std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
     \    if (a.empty() || b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
     \    if (a.size() > limit || b.size() > limit - a.size() + 1)\n        throw std::length_error(\"\
     min-plus result too long\");\n    const int n = int(a.size()), m = int(b.size()),\
@@ -1381,17 +1493,18 @@ data:
     \n#include \"detail/BoundedMonotoneAffinePeriods.hpp\"\n#include \"detail/BoundedMonotoneAffinePieces.hpp\"\
     \n#include \"detail/BoundedMonotoneLowBand.hpp\"\n#include \"detail/BoundedMonotoneLowRuns.hpp\"\
     \n#include \"detail/BoundedMonotoneMarginal.hpp\"\n#include \"detail/BoundedMonotoneOneWidth.hpp\"\
-    \n#include \"detail/BoundedMonotoneParity.hpp\"\n#include \"detail/BoundedMonotoneSparseCurvature.hpp\"\
-    \n#include \"detail/BoundedMonotoneValueDual.hpp\"\n#include <algorithm>\n#include\
-    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n\nnamespace eez::fast {\nnamespace bounded_monotone_min_plus_detail\
-    \ {\n\nusing I = __int128_t;\nusing U = __uint128_t;\nusing Span = std::span<const\
-    \ std::int64_t>;\nusing Values = std::vector<I>;\n\nstruct Shape {\n    bool convex\
-    \ = true;\n    bool concave = true;\n    int runs = 1;\n    int drops = 0;\n};\n\
-    \ninline Shape shape(Span a) {\n    Shape out;\n    I prev = 0;\n    for (std::size_t\
-    \ i = 1; i < a.size(); ++i) {\n        const I d = I(a[i]) - a[i - 1];\n     \
-    \   if (d < 0) throw std::invalid_argument(\"min-plus operands must be nondecreasing\"\
+    \n#include \"detail/BoundedMonotonePackedSearch.hpp\"\n#include \"detail/BoundedMonotoneParity.hpp\"\
+    \n#include \"detail/BoundedMonotoneSparseCurvature.hpp\"\n#include \"detail/BoundedMonotoneValueDual.hpp\"\
+    \n#include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n\
+    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
+    \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::fast {\nnamespace bounded_monotone_min_plus_detail {\n\nusing\
+    \ I = __int128_t;\nusing U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\n\
+    using Values = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n  \
+    \  bool concave = true;\n    int runs = 1;\n    int drops = 0;\n};\n\ninline Shape\
+    \ shape(Span a) {\n    Shape out;\n    I prev = 0;\n    for (std::size_t i = 1;\
+    \ i < a.size(); ++i) {\n        const I d = I(a[i]) - a[i - 1];\n        if (d\
+    \ < 0) throw std::invalid_argument(\"min-plus operands must be nondecreasing\"\
     );\n        out.runs += d != 0;\n        if (i != 1) {\n            out.convex\
     \ &= prev <= d;\n            out.drops += prev > d;\n            out.concave &=\
     \ prev >= d;\n        }\n        prev = d;\n    }\n    return out;\n}\n\ninline\
@@ -1591,18 +1704,26 @@ data:
     \ : u) for (const auto& [j, q] : v)\n        out[i + j] = std::min(out[i + j],\
     \ T(p + q));\n    return {std::move(out), T(cut)};\n}\n\ntemplate<class T>\nstd::vector<T>\
     \ pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,\n        \
-    \              bool allow_tiled = false) {\n    const int n = int(a.size()), m\
-    \ = int(reversed_b.size()), len = n + (m - 1);\n    if (std::all_of(a.begin(),\
-    \ a.end(), [](T x) { return x == 0; }))\n        return constant_product(reversed_b,\
-    \ a.size(), true);\n    if (std::all_of(reversed_b.begin(), reversed_b.end(),\
-    \ [](T x) { return x == 0; }))\n        return constant_product(a, reversed_b.size(),\
-    \ false);\n    if (std::min(n, m) <= 48) {\n        auto b = reversed_b;\n   \
-    \     std::reverse(b.begin(), b.end());\n        return a.size() <= b.size() ?\
-    \ direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a, reversed_b);\n\
-    \    const auto tiled = allow_tiled ? tiled_band(a, reversed_b, !zero.empty())\
-    \ : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n    \
-    \    ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
-    \ T>{};\n    constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
+    \              bool allow_tiled = false, bool allow_packet = false) {\n    const\
+    \ int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);\n    if\
+    \ (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))\n        return\
+    \ constant_product(reversed_b, a.size(), true);\n    if (std::all_of(reversed_b.begin(),\
+    \ reversed_b.end(), [](T x) { return x == 0; }))\n        return constant_product(a,\
+    \ reversed_b.size(), false);\n    if (std::min(n, m) <= 48) {\n        auto b\
+    \ = reversed_b;\n        std::reverse(b.begin(), b.end());\n        return a.size()\
+    \ <= b.size() ? direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a,\
+    \ reversed_b);\n    const auto tiled = allow_tiled ? tiled_band(a, reversed_b,\
+    \ !zero.empty()) : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n\
+    \        ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
+    \ T>{};\n#if defined(__SSE2__)\n    if constexpr (std::is_same_v<T, std::uint32_t>)\
+    \ {\n        if (allow_packet) {\n            const auto init = [&](int k) ->\
+    \ std::pair<bool,T> {\n                if (!zero.empty() && zero[k]) return {true,\
+    \ 0};\n                if (!tiled.best.empty() && tiled.has(k)) return {true,\
+    \ tiled.best[k]};\n                if (!seed.empty()) return {seed[k] <= cutoff,\
+    \ seed[k]};\n                return {false, ~T(0)};\n            };\n        \
+    \    if (auto packet = packed_search::product(a, reversed_b, init); !packet.empty())\
+    \ return packet;\n        }\n    }\n#else\n    (void)allow_packet;\n#endif\n \
+    \   constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
     \    const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;\n\
     \    using Row = std::vector<T>;\n    std::vector<Row> amin(std::size_t(levels),\
     \ Row{}), bmin(std::size_t(levels), Row{});\n\n    amin[0].resize(n / block);\n\
@@ -1764,10 +1885,10 @@ data:
     \ run.template operator()<U>();\n            };\n            if(auto stripe=probe(a);!stripe.empty())return\
     \ stripe;\n            if(auto stripe=probe(b);!stripe.empty())return stripe;\n\
     \        }\n    }\n    std::reverse(y.begin(), y.end());\n    return restore(pruned(x,\
-    \ y, true), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\n// Exact\
-    \ min-plus for integer nondecreasing operands. No infinity sentinel.\ninline std::vector<__int128_t>\
-    \ bounded_monotone_min_plus(\n        std::span<const std::int64_t> a, std::span<const\
-    \ std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
+    \ y, true, s.range() < 32767), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\
+    \n// Exact min-plus for integer nondecreasing operands. No infinity sentinel.\n\
+    inline std::vector<__int128_t> bounded_monotone_min_plus(\n        std::span<const\
+    \ std::int64_t> a, std::span<const std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
     \    if (a.empty() || b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
     \    if (a.size() > limit || b.size() > limit - a.size() + 1)\n        throw std::length_error(\"\
     min-plus result too long\");\n    const int n = int(a.size()), m = int(b.size()),\
@@ -1817,28 +1938,30 @@ data:
   - fast/convolution/detail/BoundedMonotoneLowRuns.hpp
   - fast/convolution/detail/BoundedMonotoneMarginal.hpp
   - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - fast/convolution/detail/BoundedMonotonePackedSearch.hpp
   - fast/convolution/detail/BoundedMonotoneParity.hpp
   - fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
   - fast/convolution/detail/BoundedMonotoneValueDual.hpp
   isVerificationFile: false
   path: fast/convolution/BoundedMonotoneMinPlus.hpp
   requiredBy:
-  - tests/bounded_monotone_low_runs.cpp
-  - tests/bounded_monotone_min_plus.cpp
-  - tests/bounded_monotone_affine_pieces.cpp
-  - tests/bounded_monotone_sparse_curvature.cpp
-  - tests/bounded_monotone_value_dual.cpp
-  - tests/bounded_monotone_parity.cpp
-  - tests/bounded_monotone_marginal.cpp
-  - tests/bounded_monotone_affine_periods.cpp
-  - benchmarks/bounded_monotone_periods.cpp
-  - benchmarks/bounded_monotone_min_plus.cpp
-  - benchmarks/bounded_monotone_structures.cpp
-  - benchmarks/bounded_monotone_sparse_curvature.cpp
   - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_one_width.cpp
+  - benchmarks/bounded_monotone_sparse_curvature.cpp
+  - benchmarks/bounded_monotone_structures.cpp
+  - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_marginal.cpp
-  timestamp: '2026-12-23 04:47:31+09:00'
+  - benchmarks/bounded_monotone_periods.cpp
+  - tests/bounded_monotone_affine_periods.cpp
+  - tests/bounded_monotone_low_runs.cpp
+  - tests/bounded_monotone_value_dual.cpp
+  - tests/bounded_monotone_affine_pieces.cpp
+  - tests/bounded_monotone_sparse_curvature.cpp
+  - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_parity.cpp
+  - tests/bounded_monotone_marginal.cpp
+  - tests/bounded_monotone_packed_search.cpp
+  timestamp: '2026-12-23 05:12:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/BoundedMonotoneMinPlus.hpp
@@ -1951,6 +2074,12 @@ $$u_a,u_b$$ を逆順にして引き算で補うと、最大化を min-plus に�
 添字和 $$i+j=k$$ を固定する。両端以外で最小値を与える最も左の組では、一つ前の値が真に大きく、一つ後の値も小さくない。したがって、その点での2階差分 $$\Delta^2 a_i+\Delta^2 b_j$$ は正になる。
 
 境界値 $$t$$ を選び、$$\Delta^2 a_i>t$$ となる左の添字と、$$\Delta^2 b_j>-t$$ となる右の添字を集める。両端と、集めた添字を片方に持つ組だけで厳密な最小値が求まる。該当箇所がそれぞれ $$E_a,E_b$$ 個なら、採用時は $$O(L+E_aM+E_bN)$$ 時間・$$O(L)$$ 領域。例外が多い場合は、列挙を始めず従来の厳密経路に戻る。
+
+### 残差の和が狭い入力
+
+2本に共通の一次式を引くと、添字和が同じ組の大小関係は変わらない。残差をそれぞれ非負にしたあと、2本の残差の上端の和が $$2^{15}-1$$ 未満なら、両列の長さが8192以上100万以下で、長い方が短い方の8倍以下なら、SSE2 を有効にした場合に、残差と探索表を16ビットで保持する探索を選べる。AVX2 や AVX-512BW が有効なら、さらに多くの出力を同時に処理する。
+
+近接する添字和について、全出力で有効な添字区間を一緒に探索する。区間の下界が、その出力の現在の候補を改善できない場合だけ省く。区間の端、先に確定した答え、16ビットに収まらない場合も従来と同じ厳密解を返す。定数倍と領域使用量を減らす経路で、一般の最悪計算量は変わらない。
 
 ### 一般の有界単調入力との違い
 

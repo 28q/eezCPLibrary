@@ -3601,6 +3601,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
       title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+      title: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneParity.hpp
       title: fast/convolution/detail/BoundedMonotoneParity.hpp
     - icon: ':warning:'
@@ -4329,6 +4332,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_one_width.cpp
       title: tests/bounded_monotone_one_width.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_packed_search.cpp
+      title: tests/bounded_monotone_packed_search.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_parity.cpp
       title: tests/bounded_monotone_parity.cpp

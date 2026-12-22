@@ -42,6 +42,9 @@ data:
     path: tests/bounded_monotone_min_plus.cpp
     title: tests/bounded_monotone_min_plus.cpp
   - icon: ':warning:'
+    path: tests/bounded_monotone_packed_search.cpp
+    title: tests/bounded_monotone_packed_search.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
   - icon: ':warning:'
@@ -152,22 +155,23 @@ data:
   isVerificationFile: false
   path: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
   requiredBy:
-  - tests/bounded_monotone_low_runs.cpp
-  - tests/bounded_monotone_min_plus.cpp
-  - tests/bounded_monotone_affine_pieces.cpp
-  - tests/bounded_monotone_sparse_curvature.cpp
-  - tests/bounded_monotone_value_dual.cpp
-  - tests/bounded_monotone_parity.cpp
-  - tests/bounded_monotone_marginal.cpp
-  - tests/bounded_monotone_affine_periods.cpp
   - fast/convolution/BoundedMonotoneMinPlus.hpp
-  - benchmarks/bounded_monotone_periods.cpp
-  - benchmarks/bounded_monotone_min_plus.cpp
-  - benchmarks/bounded_monotone_structures.cpp
-  - benchmarks/bounded_monotone_sparse_curvature.cpp
   - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_one_width.cpp
+  - benchmarks/bounded_monotone_sparse_curvature.cpp
+  - benchmarks/bounded_monotone_structures.cpp
+  - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_marginal.cpp
+  - benchmarks/bounded_monotone_periods.cpp
+  - tests/bounded_monotone_affine_periods.cpp
+  - tests/bounded_monotone_low_runs.cpp
+  - tests/bounded_monotone_value_dual.cpp
+  - tests/bounded_monotone_affine_pieces.cpp
+  - tests/bounded_monotone_sparse_curvature.cpp
+  - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_parity.cpp
+  - tests/bounded_monotone_marginal.cpp
+  - tests/bounded_monotone_packed_search.cpp
   timestamp: '2026-12-23 04:47:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
