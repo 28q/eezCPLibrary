@@ -131,8 +131,8 @@ data:
   isVerificationFile: false
   path: fast/dp/DisjointSubarrayCardinalityProfile.hpp
   requiredBy:
-  - tests/disjoint_subarray_cardinality_profile.cpp
   - benchmarks/disjoint_subarray_cardinality_profile.cpp
+  - tests/disjoint_subarray_cardinality_profile.cpp
   timestamp: '2026-12-22 12:56:27+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

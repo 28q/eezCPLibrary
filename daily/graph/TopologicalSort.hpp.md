@@ -143,29 +143,29 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - tests/path_cover_reachability.cpp
-  - tests/daily_incremental_topological_order.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_dag_grundy_game.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_online_incremental_scc.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
   - fast/graph/PathCoverReachability.hpp
   - benchmarks/path_cover_reachability.cpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGReachability.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/OnlineIncrementalSCC.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
   - daily/graph/WeightedDAGPathCover.hpp
+  - daily/graph/OnlineIncrementalSCC.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/DAGReachability.hpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/path_cover_reachability.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_incremental_topological_order.cpp
+  - tests/daily_dag_grundy_game.cpp
+  - tests/daily_online_incremental_scc.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

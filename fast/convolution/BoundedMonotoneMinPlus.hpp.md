@@ -34,6 +34,9 @@ data:
     path: fast/convolution/detail/BoundedMonotoneParity.hpp
     title: fast/convolution/detail/BoundedMonotoneParity.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
+    title: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
     title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
   _extendedRequiredBy:
@@ -49,6 +52,9 @@ data:
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_periods.cpp
     title: benchmarks/bounded_monotone_periods.cpp
+  - icon: ':warning:'
+    path: benchmarks/bounded_monotone_sparse_curvature.cpp
+    title: benchmarks/bounded_monotone_sparse_curvature.cpp
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_structures.cpp
     title: benchmarks/bounded_monotone_structures.cpp
@@ -73,6 +79,9 @@ data:
   - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
+  - icon: ':warning:'
+    path: tests/bounded_monotone_sparse_curvature.cpp
+    title: tests/bounded_monotone_sparse_curvature.cpp
   - icon: ':warning:'
     path: tests/bounded_monotone_value_dual.cpp
     title: tests/bounded_monotone_value_dual.cpp
@@ -885,6 +894,50 @@ data:
     \            i+=W<<t;\n        }\n        for(;i<r;++i)visit(i);\n        prev_even=ei;prev_odd=oi;\n\
     \        out[2*k]=base+ev;\n        if(odd)out[2*k+1]=base+I(low)+od;\n    }\n\
     \    return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::parity_band\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp.html\n\
+    \n#line 9 \"fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::sparse_curvature {\nusing I=__int128_t;\n\
+    using U64=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\nstruct\
+    \ Work { U64 rows=0,cols=0,cells=0; bool capped=false; };\n\ninline I second(Span\
+    \ a,int i){return I(a[i-1])+a[i+1]-2*I(a[i]);}\n\ninline I sampled_upper(Span\
+    \ a){\n    constexpr int samples=24;\n    const int range=int(a.size())-2;\n \
+    \   constexpr I none=-(I(1)<<100);\n    I high=none,next=none;\n    for(int i=0;i<samples;++i){\n\
+    \        const I v=second(a,1+int(U64(2*i+1)*unsigned(range)/(2*samples)));\n\
+    \        if(v>=high){next=high;high=v;}\n        else if(v>next)next=v;\n    }\n\
+    \    return next;\n}\n\ntemplate<class Out,class Data>\nstd::vector<Out> relax(std::span<const\
+    \ Data> a,std::span<const Data> b,\n                       const std::vector<int>&\
+    \ rows,const std::vector<int>& cols){\n    const int n=int(a.size()),m=int(b.size());\n\
+    \    std::vector<Out> z(n+(m-1));\n    for(int j=0;j<m;++j)z[j]=Out(a[0])+Out(b[j]);\n\
+    \    for(int i=1;i<n;++i)z[m-1+i]=Out(a[i])+Out(b[m-1]);\n    for(int i=0;i<n;++i)z[i]=std::min(z[i],Out(a[i])+Out(b[0]));\n\
+    \    for(int j=1;j<m;++j)z[n-1+j]=std::min(z[n-1+j],Out(a[n-1])+Out(b[j]));\n\
+    \    for(int i:rows){\n        Out* const q=z.data()+i;\n        const Out x=a[i];\n\
+    \        for(int j=0;j<m;++j)q[j]=std::min(q[j],Out(x+Out(b[j])));\n    }\n  \
+    \  for(int j:cols){\n        Out* const q=z.data()+j;\n        const Out y=b[j];\n\
+    \        for(int i=0;i<n;++i)q[i]=std::min(q[i],Out(Out(a[i])+y));\n    }\n  \
+    \  return z;\n}\n\n// An interior leftmost minimum on a diagonal has strictly\
+    \ positive\n// second difference: its predecessor is larger, its successor no\n\
+    // smaller. If both marked tests fail, the sum of second differences\n// is nonpositive.\
+    \ Endpoints and all marked rows/columns therefore\n// contain a true minimizer;\
+    \ the choice of tau cannot affect validity.\ninline std::vector<I> with_threshold(Span\
+    \ a,Span b,I tau,U64 cap,Work* work=nullptr){\n    if(a.empty()||b.empty())return\
+    \ {};\n    const int n=int(a.size()),m=int(b.size());\n    std::vector<int> rows,cols;\n\
+    \    U64 cells=0;\n    const auto refuse=[&](){\n        if(work)*work={rows.size(),cols.size(),cells,true};\n\
+    \        return std::vector<I>{};\n    };\n    for(int i=1;i+1<n;++i)if(second(a,i)>tau){\n\
+    \        if(U64(m)>cap-cells)return refuse();\n        cells+=m;rows.push_back(i);\n\
+    \    }\n    for(int j=1;j+1<m;++j)if(-second(b,j)<tau){\n        if(U64(n)>cap-cells)return\
+    \ refuse();\n        cells+=n;cols.push_back(j);\n    }\n    if(work)*work={rows.size(),cols.size(),cells,false};\n\
+    \    if(cells==0)return relax<I>(a,b,rows,cols);\n    // The actual inputs are\
+    \ nondecreasing; a full-width score is\n    // reduced to uint32 only after checking\
+    \ the combined value range.\n    const I wa=I(a.back())-a[0],wb=I(b.back())-b[0],total=wa+wb;\n\
+    \    if(total>std::numeric_limits<std::uint32_t>::max())return relax<I>(a,b,rows,cols);\n\
+    \    using Z=std::uint32_t;\n    std::vector<Z> x(n),y(m);\n    for(int i=0;i<n;++i)x[i]=Z(I(a[i])-a[0]);\n\
+    \    for(int j=0;j<m;++j)y[j]=Z(I(b[j])-b[0]);\n    const auto z=relax<Z,Z>(x,y,rows,cols);\n\
+    \    const I base=I(a[0])+b[0];\n    std::vector<I> out(z.size());\n    for(std::size_t\
+    \ k=0;k<z.size();++k)out[k]=base+z[k];\n    return out;\n}\n\ninline std::vector<I>\
+    \ product(Span a,Span b,Work* work=nullptr,U64 max_work=24'000'000){\n    if(work)*work={};\n\
+    \    if(a.size()<512||b.size()<512)return {};\n    const I x=sampled_upper(a),y=sampled_upper(b);\n\
+    \    if(x+y>0)return {};\n    const I tau=x+(-y-x)/2;\n    return with_threshold(a,b,tau,std::min(max_work,32*U64(a.size()+b.size())),work);\n\
+    }\n} // namespace eez::fast::bounded_monotone_min_plus_detail::sparse_curvature\n\
     #line 2 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
     \n#line 8 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::value_dual_detail {\nusing I =\
@@ -900,7 +953,7 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 24 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 25 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -1303,7 +1356,8 @@ data:
     \ z = value_dual(a, b); !z.empty()) return z;\n    if (auto z = marginal_band::product(a,\
     \ b); !z.empty()) return z;\n    if (auto z = parity_band::product(a, b); !z.empty())\
     \ return z;\n    if (auto z = affine_pieces::product(a, b); !z.empty()) return\
-    \ z;\n\n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
+    \ z;\n    if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;\n\
+    \n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
     \ // sum of rises\n    for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n \
     \       const I den = std::int64_t(n) + m - 2;\n        const I p = (slope * q\
     \ + den / 2) / den;\n        if (p % 2 == 0 && q != 1) continue; // already tried\
@@ -1327,62 +1381,63 @@ data:
     \n#include \"detail/BoundedMonotoneAffinePeriods.hpp\"\n#include \"detail/BoundedMonotoneAffinePieces.hpp\"\
     \n#include \"detail/BoundedMonotoneLowBand.hpp\"\n#include \"detail/BoundedMonotoneLowRuns.hpp\"\
     \n#include \"detail/BoundedMonotoneMarginal.hpp\"\n#include \"detail/BoundedMonotoneOneWidth.hpp\"\
-    \n#include \"detail/BoundedMonotoneParity.hpp\"\n#include \"detail/BoundedMonotoneValueDual.hpp\"\
-    \n#include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n\
-    #include <cstdint>\n#include <limits>\n#include <numeric>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <utility>\n#include <vector>\n\nnamespace eez::fast {\n\
-    namespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing U\
-    \ = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values =\
-    \ std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
-    \ = true;\n    int runs = 1;\n    int drops = 0;\n};\n\ninline Shape shape(Span\
-    \ a) {\n    Shape out;\n    I prev = 0;\n    for (std::size_t i = 1; i < a.size();\
-    \ ++i) {\n        const I d = I(a[i]) - a[i - 1];\n        if (d < 0) throw std::invalid_argument(\"\
-    min-plus operands must be nondecreasing\");\n        out.runs += d != 0;\n   \
-    \     if (i != 1) {\n            out.convex &= prev <= d;\n            out.drops\
-    \ += prev > d;\n            out.concave &= prev >= d;\n        }\n        prev\
-    \ = d;\n    }\n    return out;\n}\n\ninline Values convex_both(Span a, Span b)\
-    \ {\n    Values c(a.size() + b.size() - 1);\n    std::size_t i = 1, j = 1;\n \
-    \   c[0] = I(a[0]) + b[0];\n    for (std::size_t k = 1; k < c.size(); ++k) {\n\
-    \        if (j == b.size() || (i != a.size() && I(a[i]) - a[i - 1] <= I(b[j])\
-    \ - b[j - 1])) {\n            c[k] = c[k - 1] + (I(a[i]) - a[i - 1]);\n      \
-    \      ++i;\n        } else {\n            c[k] = c[k - 1] + (I(b[j]) - b[j -\
-    \ 1]);\n            ++j;\n        }\n    }\n    return c;\n}\n\ninline Values\
-    \ concave_both(Span a, Span b) {\n    Values c(a.size() + b.size() - 1);\n   \
-    \ const int n = int(a.size()), m = int(b.size());\n    for (int k = 0; k < int(c.size());\
-    \ ++k) {\n        const int l = std::max(0, k - m + 1), h = std::min(n - 1, k);\n\
-    \        c[k] = std::min(I(a[l]) + b[k - l], I(a[h]) + b[k - h]);\n    }\n   \
-    \ return c;\n}\n\n// A valid band splits into maximal dyadic row rectangles. Reversing\
-    \ columns\n// makes every wholly valid rectangle Monge for a concave kernel.\n\
-    inline Values concave_arbitrary(Span kernel, Span other) {\n    const std::size_t\
-    \ L = kernel.size() + (other.size() - 1);\n    Values out(L, I(1) << 100);\n \
-    \   const auto rows = [&](auto&& self, std::size_t l, std::size_t r,\n       \
-    \                   std::size_t bl, std::size_t br) -> void {\n        const std::size_t\
-    \ lo = r > kernel.size() ? r - kernel.size() : 0;\n        const std::size_t hi\
-    \ = std::min(other.size(), l + 1);\n        const std::size_t a = std::max(lo,\
-    \ bl), b = std::min(hi, br);\n        if (a < b) {\n            const auto cost\
-    \ = [&](std::size_t i, std::size_t col) {\n                const std::size_t j\
-    \ = b - 1 - col;\n                return I(other[j]) + kernel[l + i - j];\n  \
-    \          };\n            if (r - l <= 12 || b - a <= 4) {\n                for\
-    \ (std::size_t i = 0; i < r - l; ++i)\n                    for (std::size_t j\
-    \ = 0; j < b - a; ++j)\n                        out[l + i] = std::min(out[l +\
-    \ i], cost(i, j));\n            } else {\n                const auto best = eez::daily::smawk(r\
-    \ - l, b - a,\n                    [&](std::size_t i, std::size_t x, std::size_t\
-    \ y) {\n                        return cost(i, x) < cost(i, y);\n            \
-    \        });\n                for (std::size_t i = 0; i < r - l; ++i)\n      \
-    \              out[l + i] = std::min(out[l + i], cost(i, best[i]));\n        \
-    \    }\n        }\n        if (r - l > 1) {\n            const std::size_t mid\
-    \ = l + (r - l) / 2;\n            self(self, l, mid, 0, lo);\n            self(self,\
-    \ mid, r, hi, other.size());\n        }\n    };\n    rows(rows, 0, L, 0, other.size());\n\
-    \    return out;\n}\n\ninline Values convex_pieces(Span a, Span b) {\n    Values\
-    \ out(a.size() + (b.size() - 1), I(1) << 100);\n    const auto consume = [&](std::size_t\
-    \ l, std::size_t r) {\n        const auto part = eez::daily::minplus_convex_arbitrary(a.subspan(l,\
-    \ r - l), b);\n        for (std::size_t j = 0; j < part.size(); ++j) out[l + j]\
-    \ = std::min(out[l + j], part[j]);\n    };\n    std::size_t l = 0;\n    for (std::size_t\
-    \ i = 2; i < a.size(); ++i)\n        if (i >= l + 2 && I(a[i]) - a[i - 1] < I(a[i\
-    \ - 1]) - a[i - 2]) {\n            consume(l, i);\n            l = i;\n      \
-    \  }\n    consume(l, a.size());\n    return out;\n}\n\ninline Values value_dual(Span\
-    \ a,Span b,int maximum=1'200'000) {\n    if(a.empty()||b.empty())return {};\n\
-    \    const I va=I(a.back())-a.front(),vb=I(b.back())-b.front();\n    if(va+vb>std::min<std::int64_t>(maximum,2*std::int64_t(a.size()+b.size())))return\
+    \n#include \"detail/BoundedMonotoneParity.hpp\"\n#include \"detail/BoundedMonotoneSparseCurvature.hpp\"\
+    \n#include \"detail/BoundedMonotoneValueDual.hpp\"\n#include <algorithm>\n#include\
+    \ <array>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::fast {\nnamespace bounded_monotone_min_plus_detail\
+    \ {\n\nusing I = __int128_t;\nusing U = __uint128_t;\nusing Span = std::span<const\
+    \ std::int64_t>;\nusing Values = std::vector<I>;\n\nstruct Shape {\n    bool convex\
+    \ = true;\n    bool concave = true;\n    int runs = 1;\n    int drops = 0;\n};\n\
+    \ninline Shape shape(Span a) {\n    Shape out;\n    I prev = 0;\n    for (std::size_t\
+    \ i = 1; i < a.size(); ++i) {\n        const I d = I(a[i]) - a[i - 1];\n     \
+    \   if (d < 0) throw std::invalid_argument(\"min-plus operands must be nondecreasing\"\
+    );\n        out.runs += d != 0;\n        if (i != 1) {\n            out.convex\
+    \ &= prev <= d;\n            out.drops += prev > d;\n            out.concave &=\
+    \ prev >= d;\n        }\n        prev = d;\n    }\n    return out;\n}\n\ninline\
+    \ Values convex_both(Span a, Span b) {\n    Values c(a.size() + b.size() - 1);\n\
+    \    std::size_t i = 1, j = 1;\n    c[0] = I(a[0]) + b[0];\n    for (std::size_t\
+    \ k = 1; k < c.size(); ++k) {\n        if (j == b.size() || (i != a.size() &&\
+    \ I(a[i]) - a[i - 1] <= I(b[j]) - b[j - 1])) {\n            c[k] = c[k - 1] +\
+    \ (I(a[i]) - a[i - 1]);\n            ++i;\n        } else {\n            c[k]\
+    \ = c[k - 1] + (I(b[j]) - b[j - 1]);\n            ++j;\n        }\n    }\n   \
+    \ return c;\n}\n\ninline Values concave_both(Span a, Span b) {\n    Values c(a.size()\
+    \ + b.size() - 1);\n    const int n = int(a.size()), m = int(b.size());\n    for\
+    \ (int k = 0; k < int(c.size()); ++k) {\n        const int l = std::max(0, k -\
+    \ m + 1), h = std::min(n - 1, k);\n        c[k] = std::min(I(a[l]) + b[k - l],\
+    \ I(a[h]) + b[k - h]);\n    }\n    return c;\n}\n\n// A valid band splits into\
+    \ maximal dyadic row rectangles. Reversing columns\n// makes every wholly valid\
+    \ rectangle Monge for a concave kernel.\ninline Values concave_arbitrary(Span\
+    \ kernel, Span other) {\n    const std::size_t L = kernel.size() + (other.size()\
+    \ - 1);\n    Values out(L, I(1) << 100);\n    const auto rows = [&](auto&& self,\
+    \ std::size_t l, std::size_t r,\n                          std::size_t bl, std::size_t\
+    \ br) -> void {\n        const std::size_t lo = r > kernel.size() ? r - kernel.size()\
+    \ : 0;\n        const std::size_t hi = std::min(other.size(), l + 1);\n      \
+    \  const std::size_t a = std::max(lo, bl), b = std::min(hi, br);\n        if (a\
+    \ < b) {\n            const auto cost = [&](std::size_t i, std::size_t col) {\n\
+    \                const std::size_t j = b - 1 - col;\n                return I(other[j])\
+    \ + kernel[l + i - j];\n            };\n            if (r - l <= 12 || b - a <=\
+    \ 4) {\n                for (std::size_t i = 0; i < r - l; ++i)\n            \
+    \        for (std::size_t j = 0; j < b - a; ++j)\n                        out[l\
+    \ + i] = std::min(out[l + i], cost(i, j));\n            } else {\n           \
+    \     const auto best = eez::daily::smawk(r - l, b - a,\n                    [&](std::size_t\
+    \ i, std::size_t x, std::size_t y) {\n                        return cost(i, x)\
+    \ < cost(i, y);\n                    });\n                for (std::size_t i =\
+    \ 0; i < r - l; ++i)\n                    out[l + i] = std::min(out[l + i], cost(i,\
+    \ best[i]));\n            }\n        }\n        if (r - l > 1) {\n           \
+    \ const std::size_t mid = l + (r - l) / 2;\n            self(self, l, mid, 0,\
+    \ lo);\n            self(self, mid, r, hi, other.size());\n        }\n    };\n\
+    \    rows(rows, 0, L, 0, other.size());\n    return out;\n}\n\ninline Values convex_pieces(Span\
+    \ a, Span b) {\n    Values out(a.size() + (b.size() - 1), I(1) << 100);\n    const\
+    \ auto consume = [&](std::size_t l, std::size_t r) {\n        const auto part\
+    \ = eez::daily::minplus_convex_arbitrary(a.subspan(l, r - l), b);\n        for\
+    \ (std::size_t j = 0; j < part.size(); ++j) out[l + j] = std::min(out[l + j],\
+    \ part[j]);\n    };\n    std::size_t l = 0;\n    for (std::size_t i = 2; i < a.size();\
+    \ ++i)\n        if (i >= l + 2 && I(a[i]) - a[i - 1] < I(a[i - 1]) - a[i - 2])\
+    \ {\n            consume(l, i);\n            l = i;\n        }\n    consume(l,\
+    \ a.size());\n    return out;\n}\n\ninline Values value_dual(Span a,Span b,int\
+    \ maximum=1'200'000) {\n    if(a.empty()||b.empty())return {};\n    const I va=I(a.back())-a.front(),vb=I(b.back())-b.front();\n\
+    \    if(va+vb>std::min<std::int64_t>(maximum,2*std::int64_t(a.size()+b.size())))return\
     \ {};\n    int da=value_dual_detail::inverse_drops(a),db=value_dual_detail::inverse_drops(b);\n\
     \    if(da>4&&db>4)return {};\n    const int sum=int(va+vb),out=int(a.size()+(b.size()-1));\n\
     \    const I shift=I(a.front())+b.front();\n    auto x=value_dual_detail::inverse_curve(a,int(va)),y=value_dual_detail::inverse_curve(b,int(vb));\n\
@@ -1733,7 +1788,8 @@ data:
     \ z = value_dual(a, b); !z.empty()) return z;\n    if (auto z = marginal_band::product(a,\
     \ b); !z.empty()) return z;\n    if (auto z = parity_band::product(a, b); !z.empty())\
     \ return z;\n    if (auto z = affine_pieces::product(a, b); !z.empty()) return\
-    \ z;\n\n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
+    \ z;\n    if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;\n\
+    \n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
     \ // sum of rises\n    for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n \
     \       const I den = std::int64_t(n) + m - 2;\n        const I p = (slope * q\
     \ + den / 2) / den;\n        if (p % 2 == 0 && q != 1) continue; // already tried\
@@ -1762,24 +1818,27 @@ data:
   - fast/convolution/detail/BoundedMonotoneMarginal.hpp
   - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - fast/convolution/detail/BoundedMonotoneParity.hpp
+  - fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
   - fast/convolution/detail/BoundedMonotoneValueDual.hpp
   isVerificationFile: false
   path: fast/convolution/BoundedMonotoneMinPlus.hpp
   requiredBy:
-  - tests/bounded_monotone_low_runs.cpp
-  - tests/bounded_monotone_min_plus.cpp
-  - tests/bounded_monotone_affine_pieces.cpp
-  - tests/bounded_monotone_value_dual.cpp
-  - tests/bounded_monotone_parity.cpp
-  - tests/bounded_monotone_marginal.cpp
-  - tests/bounded_monotone_affine_periods.cpp
-  - benchmarks/bounded_monotone_periods.cpp
-  - benchmarks/bounded_monotone_min_plus.cpp
-  - benchmarks/bounded_monotone_structures.cpp
   - benchmarks/bounded_monotone_value_dual.cpp
   - benchmarks/bounded_monotone_one_width.cpp
+  - benchmarks/bounded_monotone_sparse_curvature.cpp
+  - benchmarks/bounded_monotone_structures.cpp
+  - benchmarks/bounded_monotone_min_plus.cpp
   - benchmarks/bounded_monotone_marginal.cpp
-  timestamp: '2026-12-23 04:17:32+09:00'
+  - benchmarks/bounded_monotone_periods.cpp
+  - tests/bounded_monotone_affine_periods.cpp
+  - tests/bounded_monotone_low_runs.cpp
+  - tests/bounded_monotone_value_dual.cpp
+  - tests/bounded_monotone_affine_pieces.cpp
+  - tests/bounded_monotone_sparse_curvature.cpp
+  - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_parity.cpp
+  - tests/bounded_monotone_marginal.cpp
+  timestamp: '2026-12-23 04:47:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/BoundedMonotoneMinPlus.hpp
@@ -1886,6 +1945,12 @@ $$u_a,u_b$$ を逆順にして引き算で補うと、最大化を min-plus に�
 ### 等差な区間が少ない入力
 
 各列を、隣接差分が一定の区間に分ける。二区間を固定すると、添字和が増える際は、傾きの小さい方の添字を先に進めるのが最適。各区間対から得られる高々2本の直線を、使える添字和の範囲にだけ登録する。全区間対の最小値を区間 Li Chao 木で求める。採用時の領域は $$O(L+P_aP_b)$$。区間対が多い場合は従来の方法に戻す。
+
+### 2階差分の例外が少ない入力
+
+添字和 $$i+j=k$$ を固定する。両端以外で最小値を与える最も左の組では、一つ前の値が真に大きく、一つ後の値も小さくない。したがって、その点での2階差分 $$\Delta^2 a_i+\Delta^2 b_j$$ は正になる。
+
+境界値 $$t$$ を選び、$$\Delta^2 a_i>t$$ となる左の添字と、$$\Delta^2 b_j>-t$$ となる右の添字を集める。両端と、集めた添字を片方に持つ組だけで厳密な最小値が求まる。該当箇所がそれぞれ $$E_a,E_b$$ 個なら、採用時は $$O(L+E_aM+E_bN)$$ 時間・$$O(L)$$ 領域。例外が多い場合は、列挙を始めず従来の厳密経路に戻る。
 
 ### 一般の有界単調入力との違い
 

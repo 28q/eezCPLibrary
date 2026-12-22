@@ -188,8 +188,8 @@ data:
   isVerificationFile: false
   path: daily/graph/KShortestWalk.hpp
   requiredBy:
-  - tests/k_shortest_walk.cpp
   - benchmarks/ranked_interval_schedule_index.cpp
+  - tests/k_shortest_walk.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

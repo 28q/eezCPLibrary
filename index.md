@@ -42,6 +42,9 @@ data:
       path: benchmarks/bounded_monotone_periods.cpp
       title: benchmarks/bounded_monotone_periods.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_sparse_curvature.cpp
+      title: benchmarks/bounded_monotone_sparse_curvature.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_structures.cpp
       title: benchmarks/bounded_monotone_structures.cpp
     - icon: ':warning:'
@@ -3601,6 +3604,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneParity.hpp
       title: fast/convolution/detail/BoundedMonotoneParity.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
+      title: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
       title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
   - name: fast/data-structure
@@ -4326,6 +4332,12 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_parity.cpp
       title: tests/bounded_monotone_parity.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_sparse_curvature.cpp
+      title: tests/bounded_monotone_sparse_curvature.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_sparse_curvature_fixtures.hpp
+      title: tests/bounded_monotone_sparse_curvature_fixtures.hpp
     - icon: ':warning:'
       path: tests/bounded_monotone_value_dual.cpp
       title: tests/bounded_monotone_value_dual.cpp
