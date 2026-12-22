@@ -63,6 +63,9 @@ data:
       path: benchmarks/dynamic_wavelet_iota.cpp
       title: benchmarks/dynamic_wavelet_iota.cpp
     - icon: ':warning:'
+      path: benchmarks/dynamic_wavelet_less_positions.cpp
+      title: benchmarks/dynamic_wavelet_less_positions.cpp
+    - icon: ':warning:'
       path: benchmarks/dynamic_wavelet_matrix.cpp
       title: benchmarks/dynamic_wavelet_matrix.cpp
     - icon: ':warning:'
@@ -5538,6 +5541,9 @@ data:
     - icon: ':warning:'
       path: tests/fast_dynamic_wavelet_iota.cpp
       title: tests/fast_dynamic_wavelet_iota.cpp
+    - icon: ':warning:'
+      path: tests/fast_dynamic_wavelet_less_positions.cpp
+      title: tests/fast_dynamic_wavelet_less_positions.cpp
     - icon: ':warning:'
       path: tests/fast_dynamic_wavelet_matrix.cpp
       title: tests/fast_dynamic_wavelet_matrix.cpp

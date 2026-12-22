@@ -12,6 +12,9 @@ data:
     path: benchmarks/dynamic_wavelet_iota.cpp
     title: benchmarks/dynamic_wavelet_iota.cpp
   - icon: ':warning:'
+    path: benchmarks/dynamic_wavelet_less_positions.cpp
+    title: benchmarks/dynamic_wavelet_less_positions.cpp
+  - icon: ':warning:'
     path: benchmarks/dynamic_wavelet_matrix.cpp
     title: benchmarks/dynamic_wavelet_matrix.cpp
   - icon: ':warning:'
@@ -51,6 +54,9 @@ data:
   - icon: ':warning:'
     path: tests/fast_dynamic_wavelet_iota.cpp
     title: tests/fast_dynamic_wavelet_iota.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_wavelet_less_positions.cpp
+    title: tests/fast_dynamic_wavelet_less_positions.cpp
   - icon: ':warning:'
     path: tests/fast_dynamic_wavelet_matrix.cpp
     title: tests/fast_dynamic_wavelet_matrix.cpp
@@ -804,9 +810,41 @@ data:
     \                    if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
     \                }\n            }\n            dest+=chunk;\n        });\n   \
     \     assert(source==len&&dest==width);\n        len=width;current.swap(previous);\n\
-    \    }\n    return current;\n}\n\n// Undo a stable partition in original-position\
-    \ order. Each bucket is a\n// consecutive segment of the next layer; consume that\
-    \ segment front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
+    \    }\n    return current;\n}\n\nstruct PackedThresholdStep{int left,right,less;};\n\
+    inline std::vector<EqualityWord> constant_position_mask(int len,bool value){\n\
+    \    std::vector<EqualityWord> result((std::size_t(len)+63)/64,value?~EqualityWord(0):0);\n\
+    \    if(value&&(len&63))result.back()&=equality_mask(len&63);\n    return result;\n\
+    }\ntemplate<int Levels,class Project,class Visit,class Popcount>\nstd::vector<EqualityWord>\
+    \ less_mask_reverse(int first,int last,Project&& project,Visit&& visit,\n    \
+    \                                        Popcount&& pc){\n    const auto words=[](int\
+    \ len){return (std::size_t(len)+63)/64;};\n    std::array<int,Levels+1> left{},right{};\n\
+    \    std::array<int,Levels> lower{};\n    left[0]=first;right[0]=last;\n    int\
+    \ depth=0,total=0;\n    for(;depth<Levels&&left[depth]<right[depth];++depth){\n\
+    \        const auto step=project(depth,left[depth],right[depth]);\n        left[depth+1]=step.left;right[depth+1]=step.right;\n\
+    \        lower[depth]=step.less;total+=step.less;\n    }\n    const int size=last-first;\n\
+    \    if(total==0||total==size)return constant_position_mask(size,total!=0);\n\
+    \    int len=right[depth]-left[depth],ones=0;\n    std::vector<EqualityWord> current,previous;\n\
+    \    // Exact equality at the terminal depth is not a strict predecessor.\n  \
+    \  // An empty equal cohort still needs its prior layers lifted.\n    while(depth-->0){\n\
+    \        const int width=right[depth]-left[depth];\n        if(width==len)continue;\
+    \ // Every digit matches this step of the bound.\n        const int next_ones=ones+lower[depth];\n\
+    \        if(next_ones==0||next_ones==width){\n            current.clear();len=width;ones=next_ones;\n\
+    \            continue; // Keep a uniform child mask implicit until it mixes.\n\
+    \        }\n        previous.assign(words(width),0);\n        int source=0,dest=0;\n\
+    \        const bool read=0<ones&&ones<len;\n        visit(depth,left[depth],right[depth],[&](EqualityWord\
+    \ eq,EqualityWord small,int chunk){\n            const EqualityWord active=equality_mask(chunk);\n\
+    \            eq&=active;\n            EqualityWord spread=small&active;\n    \
+    \        if(read&&eq){\n                const int count=eq==active?chunk:pc(eq);\n\
+    \                const EqualityWord pick=equality_read(current,source,count);\n\
+    \                source+=count;\n                if(pick)spread|=eq==active?pick:\n\
+    \                    (pick==equality_mask(count)?eq:equality_deposit(pick,eq));\n\
+    \            }else if(ones)spread|=eq;\n            const int shift=dest&63;\n\
+    \            previous[dest>>6]|=spread<<shift;\n            if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
+    \            dest+=chunk;\n        });\n        assert((!read||source==len)&&dest==width);\n\
+    \        len=width;ones=next_ones;current.swap(previous);\n    }\n    assert(ones==total&&len==size);\n\
+    \    return current;\n}\n\n// Undo a stable partition in original-position order.\
+    \ Each bucket is a\n// consecutive segment of the next layer; consume that segment\
+    \ front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
     \    int n;\n    U constant=0;\n    std::vector<T> current,previous;\npublic:\n\
     \    explicit WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int\
     \ shift){constant|=U(digit)<<shift;}\n    template<std::size_t R,class Visit>\n\
@@ -858,21 +896,33 @@ data:
     \    emit(matches(data[level][i>>6],c)>>(i&63),len);\n                    i+=len;\n\
     \                }\n            },\n            [&](int level,int l,int r,int\
     \ p){\n                return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);\n\
-    \            },[](U x){return pc(x);});\n    }\n    // Only the original prepared\
-    \ partition order may be used for inverse\n    // selection. Each nonuniform step\
-    \ either shifts an entire slice or\n    // searches the digit's prefix counts\
-    \ within that slice's source blocks.\n    // Keep the tracing buffer and its register\
-    \ pressure off other paths.\n#if defined(__GNUC__) || defined(__clang__)\n   \
-    \ __attribute__((noinline))\n#elif defined(_MSC_VER)\n    __declspec(noinline)\n\
-    #endif\n    int select_value(T value,int l,int r,int k)const{\n        struct\
-    \ Step {int level,lo,hi;};\n        std::array<Step,LEVELS> path;\n        const\
-    \ int original=l, initial=r-l;\n        int depth=0,level=0;\n        const auto\
-    \ digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n        for(;level<LEVELS&&r-l>1;++level){\n\
-    \            const int c=digit(level),fixed=uniform[level];\n            if(fixed>=0){if(fixed!=c)return\
-    \ -1;continue;}\n            const int start_c=start[level][c],block=l>>6;\n \
-    \           int a,b;\n            if(r<n&&block==(r>>6)){\n                const\
-    \ auto& w=data[level][block];\n                const U bits=matches(w,c);\n  \
-    \              const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \            },[](U x){return pc(x);});\n    }\n    std::vector<U> less_positions_packed(int\
+    \ first,int last,U bound)const{\n        const auto digit=[&](int level){return\
+    \ int((bound>>(2*(LEVELS-1-level)))&3);};\n        return detail::less_mask_reverse<LEVELS>(first,last,\n\
+    \            [&](int level,int l,int r){\n                const int c=digit(level),base=start[level][c];\n\
+    \                const auto [a,al]=rank_less(level,c,l);\n                const\
+    \ auto [b,bl]=rank_less(level,c,r);\n                return detail::PackedThresholdStep{base+a,base+b,bl-al};\n\
+    \            },\n            [&](int level,int l,int r,const auto& emit){\n  \
+    \              assert(uniform[level]<0);\n                const int c=digit(level);\n\
+    \                for(int i=l;i<r;){\n                    const int shift=i&63,len=std::min(64-shift,r-i);\n\
+    \                    const auto& block=data[level][i>>6];\n                  \
+    \  const U smaller=c==0?0:c==1?~(block.low|block.high):\n                    \
+    \    c==2?~block.high:~(block.low&block.high);\n                    emit(matches(block,c)>>shift,smaller>>shift,len);\n\
+    \                    i+=len;\n                }\n            },[](U x){return\
+    \ pc(x);});\n    }\n    // Only the original prepared partition order may be used\
+    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
+    \ slice or\n    // searches the digit's prefix counts within that slice's source\
+    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
+    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
+    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
+    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
+    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
+    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
+    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
+    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
+    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
+    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
+    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
     \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
     \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
     \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
@@ -1526,7 +1576,28 @@ data:
     \  [&](int level,int,int,int p){\n                return bit(value,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
     \            },[](u64 x){return DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t>\
     \ equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}\n  \
-    \  int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
+    \  // Bit j denotes whether the value at l+j is strictly below bound.\n    //\
+    \ No live slot or prepared index changes; high tail bits are zero.\n    std::vector<std::uint64_t>\
+    \ less_positions_packed(int l,int r,T bound)const{\n        range_check(l,r);\n\
+    \        const int len=r-l;\n        if(!len||bound<=T(0))return detail::constant_position_mask(len,false);\n\
+    \        if(!valid_value(bound))return detail::constant_position_mask(len,true);\n\
+    \        if(len<=4){\n            u64 word=0;\n            if(quad_valid){\n \
+    \               std::array<int,4> ids{};\n                std::array<T,4> values{};\n\
+    \                for(int j=0;j<len;++j)ids[j]=l+j;\n                quad->access_many(ids.data(),std::size_t(len),values.data());\n\
+    \                for(int j=0;j<len;++j)word|=u64(values[j]<bound)<<j;\n      \
+    \      }else for(int j=0;j<len;++j)word|=u64(access(l+j)<bound)<<j;\n        \
+    \    return {word};\n        }\n        const u64 value=as_u64(bound);\n     \
+    \   if(quad_valid)return quad->less_positions_packed(l,r,value);\n        return\
+    \ detail::less_mask_reverse<LOG>(l,r,\n            [&](int level,int a,int b){\n\
+    \                const auto [u,v]=bv[level].rank1_pair(a,b);\n               \
+    \ if(bit(value,level))return detail::PackedThresholdStep{mid[level]+u,mid[level]+v,(b-v)-(a-u)};\n\
+    \                return detail::PackedThresholdStep{a-u,b-v,0};\n            },\n\
+    \            [&](int level,int a,int b,const auto& emit){\n                const\
+    \ bool one=bit(value,level);\n                bv[level].visit_packed_slice(a,b,[&](u64\
+    \ x,int width){emit(one?x:~x,one?~x:0,width);});\n            },[](u64 x){return\
+    \ DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t> less_positions_packed(T\
+    \ bound)const{return less_positions_packed(0,n,bound);}\n    int count(int l,int\
+    \ r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
     \ l,int r,int k)const{\n        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\
     \n        if(quad_valid){auto q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n\
     \        u64 x=0;int original_k=k;\n        for(int level=0;level<LOG && l<r;++level){\n\
@@ -2313,9 +2384,41 @@ data:
     \                    if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
     \                }\n            }\n            dest+=chunk;\n        });\n   \
     \     assert(source==len&&dest==width);\n        len=width;current.swap(previous);\n\
-    \    }\n    return current;\n}\n\n// Undo a stable partition in original-position\
-    \ order. Each bucket is a\n// consecutive segment of the next layer; consume that\
-    \ segment front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
+    \    }\n    return current;\n}\n\nstruct PackedThresholdStep{int left,right,less;};\n\
+    inline std::vector<EqualityWord> constant_position_mask(int len,bool value){\n\
+    \    std::vector<EqualityWord> result((std::size_t(len)+63)/64,value?~EqualityWord(0):0);\n\
+    \    if(value&&(len&63))result.back()&=equality_mask(len&63);\n    return result;\n\
+    }\ntemplate<int Levels,class Project,class Visit,class Popcount>\nstd::vector<EqualityWord>\
+    \ less_mask_reverse(int first,int last,Project&& project,Visit&& visit,\n    \
+    \                                        Popcount&& pc){\n    const auto words=[](int\
+    \ len){return (std::size_t(len)+63)/64;};\n    std::array<int,Levels+1> left{},right{};\n\
+    \    std::array<int,Levels> lower{};\n    left[0]=first;right[0]=last;\n    int\
+    \ depth=0,total=0;\n    for(;depth<Levels&&left[depth]<right[depth];++depth){\n\
+    \        const auto step=project(depth,left[depth],right[depth]);\n        left[depth+1]=step.left;right[depth+1]=step.right;\n\
+    \        lower[depth]=step.less;total+=step.less;\n    }\n    const int size=last-first;\n\
+    \    if(total==0||total==size)return constant_position_mask(size,total!=0);\n\
+    \    int len=right[depth]-left[depth],ones=0;\n    std::vector<EqualityWord> current,previous;\n\
+    \    // Exact equality at the terminal depth is not a strict predecessor.\n  \
+    \  // An empty equal cohort still needs its prior layers lifted.\n    while(depth-->0){\n\
+    \        const int width=right[depth]-left[depth];\n        if(width==len)continue;\
+    \ // Every digit matches this step of the bound.\n        const int next_ones=ones+lower[depth];\n\
+    \        if(next_ones==0||next_ones==width){\n            current.clear();len=width;ones=next_ones;\n\
+    \            continue; // Keep a uniform child mask implicit until it mixes.\n\
+    \        }\n        previous.assign(words(width),0);\n        int source=0,dest=0;\n\
+    \        const bool read=0<ones&&ones<len;\n        visit(depth,left[depth],right[depth],[&](EqualityWord\
+    \ eq,EqualityWord small,int chunk){\n            const EqualityWord active=equality_mask(chunk);\n\
+    \            eq&=active;\n            EqualityWord spread=small&active;\n    \
+    \        if(read&&eq){\n                const int count=eq==active?chunk:pc(eq);\n\
+    \                const EqualityWord pick=equality_read(current,source,count);\n\
+    \                source+=count;\n                if(pick)spread|=eq==active?pick:\n\
+    \                    (pick==equality_mask(count)?eq:equality_deposit(pick,eq));\n\
+    \            }else if(ones)spread|=eq;\n            const int shift=dest&63;\n\
+    \            previous[dest>>6]|=spread<<shift;\n            if(shift&&chunk>64-shift)previous[(dest>>6)+1]|=spread>>(64-shift);\n\
+    \            dest+=chunk;\n        });\n        assert((!read||source==len)&&dest==width);\n\
+    \        len=width;ones=next_ones;current.swap(previous);\n    }\n    assert(ones==total&&len==size);\n\
+    \    return current;\n}\n\n// Undo a stable partition in original-position order.\
+    \ Each bucket is a\n// consecutive segment of the next layer; consume that segment\
+    \ front-to-back.\ntemplate<class T>class WaveletInverse {\n    using U=std::uint64_t;\n\
     \    int n;\n    U constant=0;\n    std::vector<T> current,previous;\npublic:\n\
     \    explicit WaveletInverse(int size):n(size){}\n    void fixed(unsigned digit,int\
     \ shift){constant|=U(digit)<<shift;}\n    template<std::size_t R,class Visit>\n\
@@ -2367,21 +2470,33 @@ data:
     \    emit(matches(data[level][i>>6],c)>>(i&63),len);\n                    i+=len;\n\
     \                }\n            },\n            [&](int level,int l,int r,int\
     \ p){\n                return select_digit_in_blocks(level,digit(level),l>>6,(r-1)>>6,p);\n\
-    \            },[](U x){return pc(x);});\n    }\n    // Only the original prepared\
-    \ partition order may be used for inverse\n    // selection. Each nonuniform step\
-    \ either shifts an entire slice or\n    // searches the digit's prefix counts\
-    \ within that slice's source blocks.\n    // Keep the tracing buffer and its register\
-    \ pressure off other paths.\n#if defined(__GNUC__) || defined(__clang__)\n   \
-    \ __attribute__((noinline))\n#elif defined(_MSC_VER)\n    __declspec(noinline)\n\
-    #endif\n    int select_value(T value,int l,int r,int k)const{\n        struct\
-    \ Step {int level,lo,hi;};\n        std::array<Step,LEVELS> path;\n        const\
-    \ int original=l, initial=r-l;\n        int depth=0,level=0;\n        const auto\
-    \ digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n        for(;level<LEVELS&&r-l>1;++level){\n\
-    \            const int c=digit(level),fixed=uniform[level];\n            if(fixed>=0){if(fixed!=c)return\
-    \ -1;continue;}\n            const int start_c=start[level][c],block=l>>6;\n \
-    \           int a,b;\n            if(r<n&&block==(r>>6)){\n                const\
-    \ auto& w=data[level][block];\n                const U bits=matches(w,c);\n  \
-    \              const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
+    \            },[](U x){return pc(x);});\n    }\n    std::vector<U> less_positions_packed(int\
+    \ first,int last,U bound)const{\n        const auto digit=[&](int level){return\
+    \ int((bound>>(2*(LEVELS-1-level)))&3);};\n        return detail::less_mask_reverse<LEVELS>(first,last,\n\
+    \            [&](int level,int l,int r){\n                const int c=digit(level),base=start[level][c];\n\
+    \                const auto [a,al]=rank_less(level,c,l);\n                const\
+    \ auto [b,bl]=rank_less(level,c,r);\n                return detail::PackedThresholdStep{base+a,base+b,bl-al};\n\
+    \            },\n            [&](int level,int l,int r,const auto& emit){\n  \
+    \              assert(uniform[level]<0);\n                const int c=digit(level);\n\
+    \                for(int i=l;i<r;){\n                    const int shift=i&63,len=std::min(64-shift,r-i);\n\
+    \                    const auto& block=data[level][i>>6];\n                  \
+    \  const U smaller=c==0?0:c==1?~(block.low|block.high):\n                    \
+    \    c==2?~block.high:~(block.low&block.high);\n                    emit(matches(block,c)>>shift,smaller>>shift,len);\n\
+    \                    i+=len;\n                }\n            },[](U x){return\
+    \ pc(x);});\n    }\n    // Only the original prepared partition order may be used\
+    \ for inverse\n    // selection. Each nonuniform step either shifts an entire\
+    \ slice or\n    // searches the digit's prefix counts within that slice's source\
+    \ blocks.\n    // Keep the tracing buffer and its register pressure off other\
+    \ paths.\n#if defined(__GNUC__) || defined(__clang__)\n    __attribute__((noinline))\n\
+    #elif defined(_MSC_VER)\n    __declspec(noinline)\n#endif\n    int select_value(T\
+    \ value,int l,int r,int k)const{\n        struct Step {int level,lo,hi;};\n  \
+    \      std::array<Step,LEVELS> path;\n        const int original=l, initial=r-l;\n\
+    \        int depth=0,level=0;\n        const auto digit=[&](int j){return int((U(value)>>(2*(LEVELS-j-1)))&3);};\n\
+    \        for(;level<LEVELS&&r-l>1;++level){\n            const int c=digit(level),fixed=uniform[level];\n\
+    \            if(fixed>=0){if(fixed!=c)return -1;continue;}\n            const\
+    \ int start_c=start[level][c],block=l>>6;\n            int a,b;\n            if(r<n&&block==(r>>6)){\n\
+    \                const auto& w=data[level][block];\n                const U bits=matches(w,c);\n\
+    \                const int base=start_c+w.prefix[c];\n                a=base+pc(bits&mask(l&63));\
     \ b=base+pc(bits&mask(r&63));\n            }else{\n                a=start_c+rank(level,c,l);\
     \ b=start_c+rank(level,c,r);\n            }\n            if(k>=b-a)return -1;\n\
     \            if(b-a==r-l)path[depth++]={level,l-a,-1};\n            else path[depth++]={level,block,(r-1)>>6};\n\
@@ -3035,7 +3150,28 @@ data:
     \  [&](int level,int,int,int p){\n                return bit(value,level)?bv[level].select1(p-mid[level]):bv[level].select0(p);\n\
     \            },[](u64 x){return DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t>\
     \ equal_positions_packed(T x)const{return equal_positions_packed(0,n,x);}\n  \
-    \  int count(int l,int r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
+    \  // Bit j denotes whether the value at l+j is strictly below bound.\n    //\
+    \ No live slot or prepared index changes; high tail bits are zero.\n    std::vector<std::uint64_t>\
+    \ less_positions_packed(int l,int r,T bound)const{\n        range_check(l,r);\n\
+    \        const int len=r-l;\n        if(!len||bound<=T(0))return detail::constant_position_mask(len,false);\n\
+    \        if(!valid_value(bound))return detail::constant_position_mask(len,true);\n\
+    \        if(len<=4){\n            u64 word=0;\n            if(quad_valid){\n \
+    \               std::array<int,4> ids{};\n                std::array<T,4> values{};\n\
+    \                for(int j=0;j<len;++j)ids[j]=l+j;\n                quad->access_many(ids.data(),std::size_t(len),values.data());\n\
+    \                for(int j=0;j<len;++j)word|=u64(values[j]<bound)<<j;\n      \
+    \      }else for(int j=0;j<len;++j)word|=u64(access(l+j)<bound)<<j;\n        \
+    \    return {word};\n        }\n        const u64 value=as_u64(bound);\n     \
+    \   if(quad_valid)return quad->less_positions_packed(l,r,value);\n        return\
+    \ detail::less_mask_reverse<LOG>(l,r,\n            [&](int level,int a,int b){\n\
+    \                const auto [u,v]=bv[level].rank1_pair(a,b);\n               \
+    \ if(bit(value,level))return detail::PackedThresholdStep{mid[level]+u,mid[level]+v,(b-v)-(a-u)};\n\
+    \                return detail::PackedThresholdStep{a-u,b-v,0};\n            },\n\
+    \            [&](int level,int a,int b,const auto& emit){\n                const\
+    \ bool one=bit(value,level);\n                bv[level].visit_packed_slice(a,b,[&](u64\
+    \ x,int width){emit(one?x:~x,one?~x:0,width);});\n            },[](u64 x){return\
+    \ DynamicBitVector::pc(x);});\n    }\n    std::vector<std::uint64_t> less_positions_packed(T\
+    \ bound)const{return less_positions_packed(0,n,bound);}\n    int count(int l,int\
+    \ r,T x)const{return rank(x,l,r);}\n\n    Quantile kth_smallest_with_count(int\
     \ l,int r,int k)const{\n        range_check(l,r);\n        assert(0<=k&&k<r-l);\n\
     \n        if(quad_valid){auto q=quad->kth(l,r,k);return {q.value,q.less,q.equal};}\n\
     \        u64 x=0;int original_k=k;\n        for(int level=0;level<LOG && l<r;++level){\n\
@@ -3091,6 +3227,7 @@ data:
   - benchmarks/dynamic_wavelet_select.cpp
   - benchmarks/experimental_hot_pivot_retune.cpp
   - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+  - benchmarks/dynamic_wavelet_less_positions.cpp
   - benchmarks/dynamic_wavelet_matrix.cpp
   - benchmarks/dynamic_wavelet_small_alphabet.cpp
   - benchmarks/dynamic_wavelet_select_prepared.cpp
@@ -3103,8 +3240,9 @@ data:
   - tests/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/fast_dynamic_wavelet_equal_positions.cpp
   - tests/fast_dynamic_wavelet_matrix.cpp
+  - tests/fast_dynamic_wavelet_less_positions.cpp
   - tests/fast_dynamic_wavelet_iota.cpp
-  timestamp: '2026-12-22 22:38:58+09:00'
+  timestamp: '2026-12-22 22:48:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/data-structure/DynamicWaveletMatrix.hpp
@@ -3118,7 +3256,7 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
 
 非負整数列に対し、位置を指定した挿入・削除・上書きを処理する。
 各照会で、区間 $[l,r)$ の $k$ 番目に小さい値、値が $[a,b)$ に入る要素数、
-値 $x$ が $k$ 番目に現れる添字、または $x$ に等しい位置のビット列を求める。
+値 $x$ が $k$ 番目に現れる添字、または $x$ に等しい・$b$ 未満の位置のビット列を求める。
 
 ## 制約（適用条件）
 
@@ -3148,6 +3286,10 @@ title: "\u633F\u5165\u30FB\u524A\u9664\u3067\u304D\u308B Wavelet Matrix"
   `std::vector<std::uint64_t>` で返す。$a_{l+j}=x$ のとき、ワード $\lfloor j/64\rfloor$ の下から
   $j\bmod 64$ ビット目が 1。区間が空なら空配列、受け取った値が格納可能範囲外なら全ビットが 0。
   最後のワードの余りは 0。`equal_positions_packed(x)` は全体を対象にする。
+- `less_positions_packed(l,r,b)`：値が $b$ 未満の位置を、上と同じ区間相対の形式で返す。
+  `less_positions_packed(b)` は全体を対象にする。$b\le 0$ なら全ビットが 0。
+  受け取った境界が格納可能な最大値を超えるなら、区間内のビットはすべて 1。
+  境界に等しい要素は含めず、最後のワードの余りは 0。
 - `neighbors(l,r,x)`：$x$ 未満の最大値と $x$ 以上の最小値。存在しなければ `std::nullopt`。
 - `access(i)`、`access_many(indices)`：指定位置の値。後者は元の問い合わせ順に返す。
 - `to_vector()`：現在の列を元の順序で `std::vector<T>` に戻す。照会用の索引は変更しない。
@@ -3199,6 +3341,17 @@ $V$ は読み出したビット列の木で訪問した節点の総数（削除�
 最悪 $O(W(\log(N+1)+B))$ 時間。返り値とは別に $O(B+W)$ の作業領域を使い、
 木から読む場合は高さ分のスタックも使う。1 件の出現位置だけが必要なら
 `range_select` を使うほうが、ビット列を確保せずに済む。
+
+### 境界未満の位置をまとめて取り出す
+
+ある段で境界より小さい桁は、その時点で答えに入る。境界と同じ桁だけを次の段へ送る。
+最後から安定分割を逆にたどり、次の段で得たビット列を同じ桁の位置に戻し、小さい桁の位置を加える。
+途中で次の段の候補がなくなっても、それまでに見つけた小さい桁は戻す。照会で列や索引は変わらない。
+同じ位置区間で得た「$b$ 未満」のワードと「$a$ 未満」のワードを `hi & ~lo` で組み合わせると、
+$a\le b$ のとき値が $[a,b)$ に入る位置を取り出せる。末尾の余りは 0 のまま。
+
+時間は二進の木を使う場合 $O(W(H+B)+V)$、2 ビットの索引がある場合 $O(WB)$。
+$H,B,V$ の意味は上と同じ。空区間は定数時間。追加領域は $O(B+W)$ で、木を読むスタックは別。
 
 ## 高速化が効く入力
 
@@ -3363,6 +3516,26 @@ SIMD を使わない計測では `-DEEZ_NO_SIMD` も指定した。
 小さな列では差が小さく、通常構築が速い場合もある。実測は 1,000,003 要素までで、
 長さの上限まで構築できるかはメモリ容量による。再現コードは `benchmarks/dynamic_wavelet_iota.cpp`。
 
+### 境界未満の位置の計測例
+
+GCC 14.2・Xeon Platinum 8573C の同一コアで、64 ビット値の 16 万要素に対して
+同じマスクを作る方式を交互に 5 回計測した。通常の照会はヘッダ blob `1682aeae` 相当。
+スレッド CPU 時間の中央値（ミリ秒）で、Wavelet Matrix の構築と索引の準備を除く。
+複数の境界を使う比較では、元の列を取り出すのは最初の一回だけ。
+
+| 条件 | 比較方式 | AVX・BMI2・POPCNT なし | AVX2・BMI2・POPCNT |
+| --- | --- | ---: | ---: |
+| 更新後、幅 72,330 の部分区間 | 全列を取り出して変換 | 22.25 → 0.0553 | 20.72 → 0.0331 |
+| 2 ビットの索引あり、幅 129,675 の部分区間 | 全列を取り出して変換 | 13.02 → 0.0644 | 11.68 → 0.0364 |
+| 2 ビットの索引あり、全体に異なる 64 境界 | 一度だけ列を取り出して使い回す | 22.14 → 4.73 | 19.54 → 2.19 |
+| 2 ビットの索引あり、全体に 9 個だけ該当 | 順位照会と出現位置の列挙 | 0.0148 → 0.0173 | 0.0123 → 0.00996 |
+| 2 ビットの索引あり、幅 17 の部分区間 | 一括取得して変換 | 0.00457 → 0.000192 | 0.00415 → 0.000122 |
+
+幅 4 の部分区間では一括取得と同程度か少し遅く、全要素が同じ場合は個数照会から
+マスクを埋めても速い。昇順と分かっている列も、個数を数えて先頭だけを 1 にできる。
+元配列を持っていれば直接の比較が速い条件もある。元配列を保持する費用は含めていない。
+再現コードは `benchmarks/dynamic_wavelet_less_positions.cpp`。全方式でマスクが一致した。
+
 ## 使用例
 
 ~~~cpp
@@ -3385,6 +3558,8 @@ int main() {
     assert(w.to_vector()==std::vector<int>({5,7,2,9}));
     const auto matches=w.equal_positions_packed(1,4,2);  // [7, 2, 9]
     assert(matches.size()==1 && matches[0]==0b010);
+    assert(w.less_positions_packed(1,4,7)[0]==0b010);  // 7 は含めない
+    assert(w.less_positions_packed(8)[0]==0b0111);
 
     eez::DynamicWaveletMatrix<int,8> order;
     order.build_iota(5);  // [0, 1, 2, 3, 4]
