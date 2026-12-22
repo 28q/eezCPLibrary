@@ -54,6 +54,9 @@ data:
       path: benchmarks/dynamic_regular_substrings.cpp
       title: benchmarks/dynamic_regular_substrings.cpp
     - icon: ':warning:'
+      path: benchmarks/dynamic_wavelet_matrix.cpp
+      title: benchmarks/dynamic_wavelet_matrix.cpp
+    - icon: ':warning:'
       path: benchmarks/edge_range_connectivity.cpp
       title: benchmarks/edge_range_connectivity.cpp
     - icon: ':warning:'
@@ -5492,6 +5495,9 @@ data:
     - icon: ':warning:'
       path: tests/fast_dynamic_regular_substring_index.cpp
       title: tests/fast_dynamic_regular_substring_index.cpp
+    - icon: ':warning:'
+      path: tests/fast_dynamic_wavelet_matrix.cpp
+      title: tests/fast_dynamic_wavelet_matrix.cpp
     - icon: ':warning:'
       path: tests/fast_edge_range_connectivity.cpp
       title: tests/fast_edge_range_connectivity.cpp
