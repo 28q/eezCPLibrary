@@ -6,6 +6,9 @@ data:
     title: "\u6574\u6570\u70B9\u30FB\u7DDA\u5206\u306E\u4F4D\u7F6E\u95A2\u4FC2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/triangulated_polygon_path.cpp
+    title: benchmarks/triangulated_polygon_path.cpp
+  - icon: ':warning:'
     path: daily/geometry/LatticePolygon.hpp
     title: "\u683C\u5B50\u591A\u89D2\u5F62\u306E\u5185\u90E8\u70B9\u30FB\u5883\u754C\
       \u70B9\u306E\u500B\u6570"
@@ -33,6 +36,10 @@ data:
     title: "\u5358\u7D14\u591A\u89D2\u5F62\u306E\u5185\u90E8\u304B\u3089\u898B\u3048\
       \u308B\u9818\u57DF\u306E\u5883\u754C"
   - icon: ':warning:'
+    path: fast/geometry/TriangulatedPolygonPath.hpp
+    title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
+      \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
+  - icon: ':warning:'
     path: tests/daily_geometry_basics.cpp
     title: tests/daily_geometry_basics.cpp
   - icon: ':warning:'
@@ -59,6 +66,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_solid_and_visibility.cpp
     title: tests/daily_solid_and_visibility.cpp
+  - icon: ':warning:'
+    path: tests/triangulated_polygon_path.cpp
+    title: tests/triangulated_polygon_path.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -130,22 +140,25 @@ data:
   isVerificationFile: false
   path: daily/geometry/SimplePolygon.hpp
   requiredBy:
-  - tests/daily_geometry_basics.cpp
+  - fast/geometry/TriangulatedPolygonPath.hpp
+  - benchmarks/triangulated_polygon_path.cpp
+  - daily/geometry/LatticePolygon.hpp
+  - daily/geometry/MonotonePolygonIndex.hpp
+  - daily/geometry/PolygonVisibilityPath.hpp
+  - daily/geometry/PolygonClosestPair.hpp
+  - daily/geometry/MinimumCostPolygonTriangulation.hpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - daily/geometry/PolygonTriangulation.hpp
   - tests/daily_minimum_cost_polygon_triangulation.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/daily_orthogonal_polygon_nesting.cpp
   - tests/daily_regions_and_alignment.cpp
+  - tests/daily_polygon_algorithms.cpp
+  - tests/triangulated_polygon_path.cpp
   - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_grid_and_lattice.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - tests/daily_polygon_algorithms.cpp
-  - tests/daily_orthogonal_polygon_nesting.cpp
-  - daily/geometry/MinimumCostPolygonTriangulation.hpp
-  - daily/geometry/PolygonClosestPair.hpp
-  - daily/geometry/SimplePolygonVisibility.hpp
-  - daily/geometry/LatticePolygon.hpp
-  - daily/geometry/PolygonVisibilityPath.hpp
-  - daily/geometry/MonotonePolygonIndex.hpp
-  - daily/geometry/PolygonTriangulation.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

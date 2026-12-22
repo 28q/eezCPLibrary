@@ -10,8 +10,14 @@ data:
       \u5B9A"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/triangulated_polygon_path.cpp
+    title: benchmarks/triangulated_polygon_path.cpp
+  - icon: ':warning:'
     path: tests/daily_polygon_algorithms.cpp
     title: tests/daily_polygon_algorithms.cpp
+  - icon: ':warning:'
+    path: tests/triangulated_polygon_path.cpp
+    title: tests/triangulated_polygon_path.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -117,7 +123,9 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonTriangulation.hpp
   requiredBy:
+  - benchmarks/triangulated_polygon_path.cpp
   - tests/daily_polygon_algorithms.cpp
+  - tests/triangulated_polygon_path.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

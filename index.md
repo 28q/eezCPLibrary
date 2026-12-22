@@ -18,6 +18,9 @@ data:
       path: benchmarks/alignment_hamming_profile.cpp
       title: benchmarks/alignment_hamming_profile.cpp
     - icon: ':warning:'
+      path: benchmarks/banded_distance_index.cpp
+      title: benchmarks/banded_distance_index.cpp
+    - icon: ':warning:'
       path: benchmarks/edge_trussness.cpp
       title: benchmarks/edge_trussness.cpp
     - icon: ':warning:'
@@ -29,6 +32,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/interval_graph_distance_index.cpp
       title: benchmarks/interval_graph_distance_index.cpp
+    - icon: ':warning:'
+      path: benchmarks/min_cost_backcopy_parse.cpp
+      title: benchmarks/min_cost_backcopy_parse.cpp
     - icon: ':warning:'
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
@@ -47,6 +53,12 @@ data:
     - icon: ':warning:'
       path: benchmarks/sparse_affine_chain.cpp
       title: benchmarks/sparse_affine_chain.cpp
+    - icon: ':warning:'
+      path: benchmarks/triangulated_polygon_path.cpp
+      title: benchmarks/triangulated_polygon_path.cpp
+    - icon: ':warning:'
+      path: benchmarks/weighted_common_blocks.cpp
+      title: benchmarks/weighted_common_blocks.cpp
     - icon: ':warning:'
       path: benchmarks/weighted_interval_overlap.cpp
       title: benchmarks/weighted_interval_overlap.cpp
@@ -3581,10 +3593,18 @@ data:
         \u5305\u306E\u66F4\u65B0\u3068\u554F\u3044\u5408\u308F\u305B\u3092 O(log N)\
         \ \u3067\u884C\u3046 (ScheduledDynamicHull)"
     - icon: ':warning:'
+      path: fast/geometry/TriangulatedPolygonPath.hpp
+      title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
+        \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
+    - icon: ':warning:'
       path: fast/geometry/lattice.hpp
       title: "\u683C\u5B50\u70B9\u306E\u6570\u3048\u4E0A\u3052"
   - name: fast/graph
     pages:
+    - icon: ':warning:'
+      path: fast/graph/BandedDistanceIndex.hpp
+      title: "\u5E2F\u5E45\u306E\u5C0F\u3055\u3044\u6709\u5411\u30B0\u30E9\u30D5\u306E\
+        \u591A\u70B9\u9593\u6700\u77ED\u8DDD\u96E2"
     - icon: ':heavy_check_mark:'
       path: fast/graph/CertifiedArborescence.hpp
       title: "\u6700\u9069\u6027\u8A3C\u660E\u4ED8\u304D\u6709\u5411\u6700\u5C0F\u5168\
@@ -3750,6 +3770,10 @@ data:
       path: fast/string/AlignmentHammingProfile.hpp
       title: "\u5168\u4F4D\u7F6E\u306E\u30CF\u30DF\u30F3\u30B0\u8DDD\u96E2\uFF08\u51FA\
         \u73FE\u5BFE\u5217\u6319\uFF0B\u7573\u307F\u8FBC\u307F\uFF09"
+    - icon: ':warning:'
+      path: fast/string/MinCostBackcopyParse.hpp
+      title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\
+        \u8CBB\u7528\u5F8C\u65B9\u30B3\u30D4\u30FC\u5206\u5272"
     - icon: ':heavy_check_mark:'
       path: fast/string/OnlineSubstrings.hpp
       title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\
@@ -3761,6 +3785,10 @@ data:
       path: fast/string/PrefixLCS.hpp
       title: "\u63A5\u982D\u8F9E\xD7\u90E8\u5206\u533A\u9593LCS\u3068\u672B\u5C3E\u30ED\
         \u30FC\u30EB\u30D0\u30C3\u30AF"
+    - icon: ':warning:'
+      path: fast/string/WeightedCommonBlocks.hpp
+      title: "\u9577\u3055\u5236\u9650\u3064\u304D\u5171\u901A\u30D6\u30ED\u30C3\u30AF\
+        \u90E8\u5206\u5217\uFF08\u4F4D\u7F6E\u91CD\u307F\u30FB\u5FA9\u5143\uFF09"
     - icon: ':heavy_check_mark:'
       path: fast/string/WordSubsequences.hpp
       title: "\u30AA\u30FC\u30C8\u30DE\u30C8\u30F3\u4ED8\u304D\u90E8\u5206\u5217\u306E\
@@ -3854,6 +3882,9 @@ data:
     - icon: ':warning:'
       path: tests/band_transfer.cpp
       title: tests/band_transfer.cpp
+    - icon: ':warning:'
+      path: tests/banded_distance_index.cpp
+      title: tests/banded_distance_index.cpp
     - icon: ':warning:'
       path: tests/binary_field_affine_plan.cpp
       title: tests/binary_field_affine_plan.cpp
@@ -5274,6 +5305,9 @@ data:
       path: tests/manhattan_mst.cpp
       title: tests/manhattan_mst.cpp
     - icon: ':warning:'
+      path: tests/min_cost_backcopy_parse.cpp
+      title: tests/min_cost_backcopy_parse.cpp
+    - icon: ':warning:'
       path: tests/minimum_cut_lattice.cpp
       title: tests/minimum_cut_lattice.cpp
     - icon: ':warning:'
@@ -5547,6 +5581,9 @@ data:
       path: tests/tree_path_coverage_index.cpp
       title: tests/tree_path_coverage_index.cpp
     - icon: ':warning:'
+      path: tests/triangulated_polygon_path.cpp
+      title: tests/triangulated_polygon_path.cpp
+    - icon: ':warning:'
       path: tests/twosat_assumptions.cpp
       title: tests/twosat_assumptions.cpp
     - icon: ':warning:'
@@ -5567,6 +5604,9 @@ data:
     - icon: ':warning:'
       path: tests/weighted_blossom.cpp
       title: tests/weighted_blossom.cpp
+    - icon: ':warning:'
+      path: tests/weighted_common_blocks.cpp
+      title: tests/weighted_common_blocks.cpp
     - icon: ':warning:'
       path: tests/weighted_interval_overlap.cpp
       title: tests/weighted_interval_overlap.cpp

@@ -10,8 +10,18 @@ data:
       \u5B9A"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/triangulated_polygon_path.cpp
+    title: benchmarks/triangulated_polygon_path.cpp
+  - icon: ':warning:'
+    path: fast/geometry/TriangulatedPolygonPath.hpp
+    title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
+      \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
+  - icon: ':warning:'
     path: tests/daily_solid_and_visibility.cpp
     title: tests/daily_solid_and_visibility.cpp
+  - icon: ':warning:'
+    path: tests/triangulated_polygon_path.cpp
+    title: tests/triangulated_polygon_path.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -142,7 +152,10 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonVisibilityPath.hpp
   requiredBy:
+  - fast/geometry/TriangulatedPolygonPath.hpp
+  - benchmarks/triangulated_polygon_path.cpp
   - tests/daily_solid_and_visibility.cpp
+  - tests/triangulated_polygon_path.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
