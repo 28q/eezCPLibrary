@@ -1556,7 +1556,7 @@ inline void lift_crt64(U& x,U range,U residue,const Field& f,U inv){
 template<bool Even=false> inline RetainedFold build_retained_fold(const std::vector<Term>& a,const std::vector<Term>& b,
                                         U sa,U sb,S m,S n,U high,U rem,
                                         const std::vector<Term>& xs,bool square,
-                                        std::vector<Term>* direct=nullptr,bool unit=false){
+                                        std::vector<Term>* direct=nullptr,bool unit=false,bool complete=false){
     RetainedFold out;
     out.m=m;out.upper=high/m;out.tail=high%m;out.unit=unit;
     out.mass.resize(m);out.queued.resize(m);
@@ -1573,6 +1573,7 @@ template<bool Even=false> inline RetainedFold build_retained_fold(const std::vec
     const U am=maximum_folded(a,layout.a,m),bm=square?am:maximum_folded(b,layout.b,m);
     const U cap=static_cast<U>(std::min({W(rem),W(am)*sb,W(bm)*sa}));
     W range=1,qcap=W(cap)*out.upper;
+    unsigned completion_bits=0;
     const bool narrow=qcap<=std::numeric_limits<U>::max();
     if(narrow)out.first64.resize(m);
     else out.first128.resize(m);
@@ -1607,11 +1608,16 @@ template<bool Even=false> inline RetainedFold build_retained_fold(const std::vec
                     ++out.occupied;largest=std::max(largest,c);
                 }
                 qcap=W(largest)*out.upper;
+                if(complete)completion_bits=std::bit_width(largest)+2*std::bit_width(out.upper);
                 have_mass=true;
             }
             if(saturated||range>qcap)have_qu=true;
         }
         if(have_mass&&have_qu){
+            // The unit-support replacement must dominate every singleton
+            // peel of the original weighted sketch, not merely decisions at
+            // build time. Residual bucket mass can only decrease.
+            if(out.verified_bits<completion_bits)continue;
             bool more=false;
             if(direct)direct->clear();
             for(S i=0;i<m&&!more;++i)if(out.mass[i]){
@@ -1711,7 +1717,7 @@ inline bool use_unit_pair_recovery(S na,S nb,U sa,U sb,S output_limit,bool squar
 }
 
 inline Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,
-                     const Options& cfg,Result& result) {
+                     const Options& cfg,Result& result,bool complete=false) {
     const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));
     if (cap < 64) return Status::work_limit;
     const S lower=a.size()+b.size()-1;
@@ -1749,10 +1755,10 @@ inline Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,
             // then becomes our true residual by subtracting extra terms.
             if(even_square)
                 tables.push_back(build_retained_fold<true>(a,b,sa,sb,m,len,high,shadow_rem,shadow,
-                                                           square,&direct,true));
+                                                           square,&direct,true,complete));
             else
                 tables.push_back(build_retained_fold(a,b,sa,sb,m,len,high,shadow_rem,shadow,
-                                                     square,&direct,eligible));
+                                                     square,&direct,eligible,complete));
             cells+=m;
             auto& f=tables.back();
             if(f.occupied>cfg.max_output-shadow.size())return Status::output_limit;
@@ -1809,6 +1815,64 @@ inline Status folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,
         }else if(legacy_added>=legacy_buckets&&legacy_buckets<m/8&&len>64)len/=2;
     }
     return Status::work_limit;
+}
+
+struct WeightExceptions {
+    U minimum=1;
+    S count=0;
+};
+
+inline WeightExceptions weight_exceptions(const std::vector<Term>& x,U mass) {
+    if(mass==x.size())return {};
+    U minimum=x.front().coefficient;
+    for(const auto t:x){
+        minimum=std::min(minimum,t.coefficient);
+        if(minimum==1)break;
+    }
+    return {minimum,static_cast<S>(std::count_if(x.begin(),x.end(),[&](Term t){
+        return t.coefficient>minimum;
+    }))};
+}
+
+inline bool folded_weight_exceptions(const std::vector<Term>& a,const std::vector<Term>& b,
+                                     U sa,U sb,const Options& cfg,Result& result) {
+    if(cfg.method!=Method::automatic||cfg.max_folds<=1||!cfg.max_pair_products||
+       (sa==a.size()&&sb==b.size()))return false;
+    const W pairs=W(a.size())*b.size();
+    if(pairs>4*W(cfg.max_output))return false;
+    const auto x=weight_exceptions(a,sa),y=weight_exceptions(b,sb);
+    const W work=W(x.count)*b.size()+W(y.count)*a.size();
+    if(!work||work>std::min({W(cfg.max_pair_products),W(65536),8*(W(a.size())+b.size()),pairs/32}))
+        return false;
+    const auto make_unit=[](const std::vector<Term>& v){
+        std::vector<Term> u;
+        u.reserve(v.size());
+        for(const Term t:v)u.push_back({t.exponent,1});
+        return u;
+    };
+    {
+        const auto u=make_unit(a),v=make_unit(b);
+        result.status=folded(u,v,static_cast<U>(u.size()),static_cast<U>(v.size()),cfg,result,true);
+    }
+    if(result.status!=Status::exact)return true;
+
+    // All weights are positive: the unit product and the original have the
+    // exact same support. Add nonnegative disjoint algebraic corrections.
+    // Each addition is bounded by the caller-validated total output mass.
+    for(auto& t:result.terms)t.coefficient*=x.minimum*y.minimum;
+    const auto add=[&](U e,U c){
+        const auto it=std::lower_bound(result.terms.begin(),result.terms.end(),Term{e,0},by_exponent);
+        if(it==result.terms.end()||it->exponent!=e)
+            throw std::logic_error("sparse convolution weighted exception absent");
+        it->coefficient+=c;
+    };
+    for(const Term t:a)if(t.coefficient>x.minimum)
+        for(const Term q:b)add(t.exponent+q.exponent,(t.coefficient-x.minimum)*q.coefficient);
+    for(const Term t:b)if(t.coefficient>y.minimum){
+        const U surplus=(t.coefficient-y.minimum)*x.minimum;
+        for(const Term q:a)add(t.exponent+q.exponent,surplus);
+    }
+    return true;
 }
 
 } // namespace sparse_nonnegative_detail
@@ -1885,7 +1949,8 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);
         else res.status=Status::work_limit;
     } else if (cfg.method!=Method::automatic ||
-               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))
+               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)&&
+                !folded_weight_exceptions(x,y,sa,sb,cfg,res)))
         res.status=folded(x,y,sa,sb,cfg,res);
     if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);
     else for(auto& t:res.terms) {

@@ -74,8 +74,45 @@ static void guard_boundary(){
         assert(got.status==SparseNonnegativeStatus::exact&&got.terms==want);
     }
 }
+static void weighted_exception_cases(){
+    using Status=SparseNonnegativeStatus;
+    using Method=SparseNonnegativeMethod;
+    std::mt19937_64 rng(202612230875ULL);
+    for(bool square:{false,true}){
+        constexpr U n=83;
+        V a{{0,1}},b;
+        for(U i=1;i<n;++i)a.push_back({(i<<47)+(rng()%(U(1)<<47)),1});
+        a.front().coefficient=(U(1)<<32)-n;
+        b=a;
+        if(!square){
+            b.front().coefficient=1;
+            b.back().coefficient=(U(1)<<32)-n;
+            ++b.back().exponent;
+        }
+        const U sum=(U(1)<<32)-1;
+        const auto want=brute(a,b);
+        SparseNonnegativeOptions o;
+        o.max_dense_span=0;o.max_folds=24;
+        o.max_pair_products=2*n-1;
+        SparseNonnegativeResult untouched;
+        assert(!d::folded_weight_exceptions(a,b,sum,sum,o,untouched));
+        assert(untouched.terms.empty()&&!untouched.folds);
+        o.max_pair_products=2*n;
+        SparseNonnegativeResult selected;
+        assert(d::folded_weight_exceptions(a,b,sum,sum,o,selected));
+        assert(selected.status==Status::exact&&selected.terms==want);
+        const auto p=sparse_nonnegative_convolution(a,b,o);
+        assert(p.status==Status::exact&&p.terms==want&&p.method==Method::folded);
+        o.max_output=want.size()-1;
+        const auto limit=sparse_nonnegative_convolution(a,b,o);
+        assert(limit.status==Status::output_limit&&limit.terms.empty());
+        o.method=Method::folded;
+        assert(!d::folded_weight_exceptions(a,b,sum,sum,o,untouched));
+    }
+}
 int main(){
     guard_boundary();
+    weighted_exception_cases();
     constexpr U max=std::numeric_limits<U>::max();
     for(U m:{179,193,199,211}){
         const U e=max-max%m;
