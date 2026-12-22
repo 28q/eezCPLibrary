@@ -342,26 +342,32 @@ struct TiledPlan {
     std::vector<Tile> a,b;
     S n=0,slots=0;
     unsigned moduli=0;
+    U step=1;
 };
 
-inline std::vector<Tile> make_tiles(const std::vector<Term>& a,S width) {
+inline std::vector<Tile> make_tiles(const std::vector<Term>& a,S width,U step) {
     std::vector<Tile> out;
     for(S i=0;i<a.size();) {
         const U origin=a[i].exponent;
         S j=i+1;
         U mass=a[i].coefficient,peak=mass;
-        while(j<a.size()&&a[j].exponent-origin<width) {
+        S span=1;
+        while(j<a.size()) {
+            const U delta=a[j].exponent-origin;
+            const U k=step==1 ? delta : delta/step;
+            if(k>=width || (step!=1 && k*step!=delta))break;
+            span=static_cast<S>(k+1);
             mass+=a[j].coefficient;
             peak=std::max(peak,a[j++].coefficient);
         }
-        out.push_back({i,j,static_cast<S>(a[j-1].exponent-origin+1),origin,mass,peak});
+        out.push_back({i,j,span,origin,mass,peak});
         i=j;
     }
     return out;
 }
 
-inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& b,
-                            const Options& opts,S dense_limit) {
+inline TiledPlan tiled_plan_with_step(const std::vector<Term>& a,const std::vector<Term>& b,
+                                      const Options& opts,S dense_limit,U step) {
     constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;
     const W pairs=W(a.size())*b.size();
     const S cap=std::min({S(2048),dense_limit,opts.max_transform});
@@ -376,7 +382,12 @@ inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& 
         for(S i=0;i<x.size();) {
             ++count;
             const U origin=x[i++].exponent;
-            while(i<x.size() && x[i].exponent-origin<cap) ++i;
+            while(i<x.size()) {
+                const U delta=x[i].exponent-origin;
+                const U k=step==1 ? delta : delta/step;
+                if(k>=cap || (step!=1 && k*step!=delta))break;
+                ++i;
+            }
         }
         return count;
     };
@@ -392,7 +403,7 @@ inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& 
         return r;
     };
     for(S width=16;width<=cap;width*=2) {
-        auto x=make_tiles(a,width), y=make_tiles(b,width);
+        auto x=make_tiles(a,width,step), y=make_tiles(b,width,step);
         const W m=W(x.size())*y.size();
         if(m>slots_cap || pairs/m<32) continue;
         const auto t=stats(x),u=stats(y);
@@ -402,9 +413,62 @@ inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& 
         const unsigned fields=bound<p0 ? 1 : bound<W(p0)*p1 ? 2 : 3;
         const W cost=(m+W(x.size())+y.size())*n*(std::bit_width(n)-1)*fields;
         if(cost>=best_cost) continue;
-        best_cost=cost; best={std::move(x),std::move(y),n,static_cast<S>(m*span),fields};
+        best_cost=cost; best={std::move(x),std::move(y),n,static_cast<S>(m*span),fields,step};
     }
     return best;
+}
+
+inline std::array<U,4> common_local_gaps(const std::vector<Term>& x) {
+    struct Item { U gap=0; S votes=0; };
+    std::array<Item,4> cand{};
+    for(S i=1;i<x.size();++i) {
+        const U d=x[i].exponent-x[i-1].exponent;
+        if(d<=1)continue;
+        auto j=std::find_if(cand.begin(),cand.end(),[&](Item t){return t.votes&&t.gap==d;});
+        if(j!=cand.end()){++j->votes;continue;}
+        j=std::find_if(cand.begin(),cand.end(),[](Item t){return !t.votes;});
+        if(j!=cand.end())*j={d,1};
+        else for(auto& t:cand)--t.votes;
+    }
+    for(auto& t:cand) if(!t.votes)t.gap=0;
+    for(auto& t:cand)t.votes=0;
+    for(S i=1;i<x.size();++i){
+        const U d=x[i].exponent-x[i-1].exponent;
+        for(auto& t:cand)if(t.gap==d)++t.votes;
+    }
+    std::sort(cand.begin(),cand.end(),[](Item x,Item y){return x.votes>y.votes;});
+    std::array<U,4> ans{};
+    for(S i=0;i<cand.size();++i)if(cand[i].votes>=std::max(S(4),x.size()/16))ans[i]=cand[i].gap;
+    return ans;
+}
+inline TiledPlan tiled_plan(const std::vector<Term>& a,const std::vector<Term>& b,
+                            const Options& opts,S dense_limit) {
+    if(auto p=tiled_plan_with_step(a,b,opts,dense_limit,1);p.n)return p;
+    if(std::min(a.size(),b.size())<32 || std::min(dense_limit,opts.max_transform)<32
+       || W(a.size())+b.size()-1>W(opts.max_output)*3)return {};
+    const auto xa=common_local_gaps(a),xb=common_local_gaps(b);
+    std::array<U,24> ds{};
+    S cnt=0;
+    const auto take=[&](U d){
+        if(d>1&&std::find(ds.begin(),ds.begin()+static_cast<std::ptrdiff_t>(cnt),d)
+           ==ds.begin()+static_cast<std::ptrdiff_t>(cnt))ds[cnt++]=d;
+    };
+    for(U u:xa)take(u);
+    for(U v:xb)take(v);
+    for(U u:xa)if(u)for(U v:xb)if(v)take(std::gcd(u,v));
+    const auto fits=[](const std::vector<Term>& x,U d) {
+        S count=0;
+        for(S i=1;i<x.size();++i)count+=(x[i].exponent-x[i-1].exponent)%d==0;
+        return count>=x.size()/2;
+    };
+    unsigned tried=0;
+    for(S i=0;i<cnt&&tried<4;++i) {
+        const U d=ds[i];
+        if(!fits(a,d)||!fits(b,d))continue;
+        ++tried;
+        if(auto p=tiled_plan_with_step(a,b,opts,dense_limit,d);p.n)return p;
+    }
+    return {};
 }
 
 template<U P,U G> struct TileField {
@@ -417,7 +481,10 @@ template<U P,U G> struct TileField {
             out.reserve(ts.size());
             for(const auto& t:ts) {
                 auto& v=out.emplace_back(p.n);
-                for(S i=t.first;i<t.last;++i) v[x[i].exponent-t.origin]=static_cast<F>(x[i].coefficient%P);
+                for(S i=t.first;i<t.last;++i) {
+                    const U delta=x[i].exponent-t.origin;
+                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(x[i].coefficient%P);
+                }
                 convolution64_detail::forward<P>(v,roots);
             }
             return out;
@@ -450,7 +517,7 @@ inline Status tiled(const std::vector<Term>& a,const std::vector<Term>& b,
     const auto span=[&](const Pair& x){return p.a[x.i].span+p.b[x.j].span-1;};
     bool disjoint=true;
     for(S i=1;i<ps.size();++i)
-        if(ps[i].origin-ps[i-1].origin<span(ps[i-1])){disjoint=false;break;}
+        if(W(ps[i].origin-ps[i-1].origin)<=W(span(ps[i-1])-1)*p.step){disjoint=false;break;}
     ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);
     for(const auto [origin,i,j]:ps) {
         a0.product(i,j,r0);
@@ -466,7 +533,7 @@ inline Status tiled(const std::vector<Term>& a,const std::vector<Term>& b,
             }
             if(val) {
                 if(disjoint && ans.size()==limit)return Status::output_limit;
-                ans.push_back({origin+k,val});
+                ans.push_back({origin+U(k)*p.step,val});
             }
         }
     }
@@ -505,13 +572,12 @@ inline S prime_bucket(S len, U& seed) {
 
 
 #if defined(__AVX2__)
-// These butterflies keep time-domain values in their ordinary representation:
-// a Montgomery-encoded twiddle times an ordinary value stays ordinary.
-// Spectral products carry R^-1, compensated once in inverse normalization.
+// Twiddles use Shoup's fixed-multiplier reduction with ordinary residues.
+// Only the arbitrary spectral products use Montgomery multiplication. Inverse
+// scaling multiplies by R/n once, compensating their R^-1.
 template<U P> struct FoldAvx2 {
     static_assert(P < (U(1)<<31));
     static constexpr U rmod = (U(1)<<32)%P;
-    static constexpr U r2 = rmod*rmod % P;
     static constexpr F inv = [] {
         F x=1;
         for(int i=0;i<5;++i) x*=F(2)-F(P)*x;
@@ -537,81 +603,141 @@ template<U P> struct FoldAvx2 {
         const V y=low_reduce(_mm256_mul_epu32(_mm256_srli_epi64(a,32),_mm256_srli_epi64(b,32)));
         return red(_mm256_or_si256(x,_mm256_slli_epi64(y,32)));
     }
-    static F mul1(F a,F b) {
-        const U z=U(a)*b;
-        const F t=F(z)*inv;
-        const U q=(z+U(t)*P)>>32;
-        return static_cast<F>(q>=P?q-P:q);
+    static constexpr F quote(F w) { return static_cast<F>((U(w)<<32)/P); }
+    static V mul_const(V a,V w,V ws) {
+        const V xe=_mm256_srli_epi64(_mm256_mul_epu32(a,ws),32);
+        const V xo=_mm256_mul_epu32(_mm256_srli_epi64(a,32),_mm256_srli_epi64(ws,32));
+        const V q=_mm256_blend_epi32(xe,xo,0xaa);
+        return red(_mm256_sub_epi32(_mm256_mullo_epi32(a,w),_mm256_mullo_epi32(q,pvec())));
     }
-    static F add1(F a,F b) { const U x=U(a)+b;return static_cast<F>(x>=P?x-P:x); }
-    static F sub1(F a,F b) { return static_cast<F>(a>=b?a-b:a+P-b); }
-    static void forward(std::vector<F>& a,const std::vector<F>& tw) {
+    static int si(F a) { return std::bit_cast<std::int32_t>(a); }
+    static V tiny_roots2(const std::vector<F>& tw,F one) {
+        const int k=si(one), w=si(tw[3]);
+        return _mm256_setr_epi32(k,k,k,w,k,k,k,w);
+    }
+    static V tiny_roots4(const std::vector<F>& tw,F one) {
+        const int k=si(one);
+        return _mm256_setr_epi32(k,k,k,k,k,si(tw[5]),si(tw[6]),si(tw[7]));
+    }
+    static V stage1(V v) {
+        const V w=_mm256_shuffle_epi32(v,_MM_SHUFFLE(2,3,0,1));
+        return _mm256_blend_epi32(add(v,w),sub(w,v),0xaa);
+    }
+    static void forward(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq) {
         const S n=a.size();
-        for(S k=n/2;k;k/=2) for(S i=0;i<n;i+=2*k) {
-            if(k>=8) for(S j=0;j<k;j+=8) {
-                const V u=load(a.data()+i+j),v=load(a.data()+i+j+k);
-                put(a.data()+i+j,add(u,v));
-                put(a.data()+i+j+k,mul(sub(u,v),load(tw.data()+k+j)));
-            } else for(S j=0;j<k;++j) {
-                const F u=a[i+j],v=a[i+j+k];
-                a[i+j]=add1(u,v);a[i+j+k]=j?mul1(sub1(u,v),tw[k+j]):sub1(u,v);
-            }
+        for(S k=n/2;k>=8;k/=2) for(S i=0;i<n;i+=2*k) for(S j=0;j<k;j+=8) {
+            const V u=load(a.data()+i+j),v=load(a.data()+i+j+k);
+            put(a.data()+i+j,add(u,v));
+            put(a.data()+i+j+k,mul_const(sub(u,v),load(tw.data()+k+j),load(tq.data()+k+j)));
+        }
+        const V w4=tiny_roots4(tw,1),q4=tiny_roots4(tq,quote(1));
+        const V w2=tiny_roots2(tw,1),q2=tiny_roots2(tq,quote(1));
+        for(S i=0;i<n;i+=8) {
+            V v=load(a.data()+i),w=_mm256_permute2x128_si256(v,v,1);
+            v=_mm256_blend_epi32(add(v,w),mul_const(sub(w,v),w4,q4),0xf0);
+            w=_mm256_shuffle_epi32(v,_MM_SHUFFLE(1,0,3,2));
+            v=_mm256_blend_epi32(add(v,w),mul_const(sub(w,v),w2,q2),0xcc);
+            put(a.data()+i,stage1(v));
         }
     }
-    static void inverse_scaled(std::vector<F>& a,const std::vector<F>& tw) {
+    static void inverse_scaled(std::vector<F>& a,const std::vector<F>& tw,const std::vector<F>& tq) {
         const S n=a.size();
-        for(S k=1;k<n;k*=2) for(S i=0;i<n;i+=2*k) {
-            if(k>=8) for(S j=0;j<k;j+=8) {
-                const V u=load(a.data()+i+j),v=mul(load(a.data()+i+j+k),load(tw.data()+k+j));
-                put(a.data()+i+j,add(u,v));
-                put(a.data()+i+j+k,sub(u,v));
-            } else for(S j=0;j<k;++j) {
-                const F u=a[i+j],v=j?mul1(a[i+j+k],tw[k+j]):a[i+j+k];
-                a[i+j]=add1(u,v);a[i+j+k]=sub1(u,v);
-            }
+        const V w4=tiny_roots4(tw,1),q4=tiny_roots4(tq,quote(1));
+        const V w2=tiny_roots2(tw,1),q2=tiny_roots2(tq,quote(1));
+        for(S i=0;i<n;i+=8) {
+            V v=mul_const(stage1(load(a.data()+i)),w2,q2);
+            V w=_mm256_shuffle_epi32(v,_MM_SHUFFLE(1,0,3,2));
+            v=mul_const(_mm256_blend_epi32(add(v,w),sub(w,v),0xcc),w4,q4);
+            w=_mm256_permute2x128_si256(v,v,1);
+            put(a.data()+i,_mm256_blend_epi32(add(v,w),sub(w,v),0xf0));
         }
-        const U k=U(convolution64_detail::power<P>(n,P-2))*r2%P;
-        const V scale=_mm256_set1_epi32(static_cast<int>(k));
-        for(S i=0;i<n;i+=8) put(a.data()+i,mul(load(a.data()+i),scale));
+        for(S k=8;k<n/2;k*=2) for(S i=0;i<n;i+=2*k) for(S j=0;j<k;j+=8) {
+            const V u=load(a.data()+i+j),v=mul_const(load(a.data()+i+j+k),load(tw.data()+k+j),load(tq.data()+k+j));
+            put(a.data()+i+j,add(u,v));
+            put(a.data()+i+j+k,sub(u,v));
+        }
+        const F k=static_cast<F>(U(convolution64_detail::power<P>(n,P-2))*rmod%P);
+        const V scale=_mm256_set1_epi32(si(k)), scaling_q=_mm256_set1_epi32(si(quote(k)));
+        for(S j=0;j<n/2;j+=8) {
+            const V u=load(a.data()+j),v=mul_const(load(a.data()+j+n/2),load(tw.data()+n/2+j),load(tq.data()+n/2+j));
+            put(a.data()+j,mul_const(add(u,v),scale,scaling_q));
+            put(a.data()+j+n/2,mul_const(sub(u,v),scale,scaling_q));
+        }
     }
 };
 #endif
 
+struct FoldBuckets {
+    // For nonpowers of two, ceil(2^64/m) gives the true quotient or
+    // one too large. An unsigned underflow exposes the second case.
+    S m;
+    U multiplier;
+    explicit FoldBuckets(S m_) : m(m_), multiplier(std::has_single_bit(m) ? 0 :
+        static_cast<U>(((W(1)<<64)+m-1)/m)) {}
+    [[nodiscard]] F operator()(U x) const {
+        if (!multiplier) return static_cast<F>(x&(m-1));
+        const U q=static_cast<U>(W(x)*multiplier>>64);
+        const U r=x-q*m;
+        return static_cast<F>(r<m ? r : r+m);
+    }
+};
+struct FoldLayout {
+    std::vector<F> a,b,old;
+    S m,n;
+};
+inline std::vector<F> bucket_ids(const std::vector<Term>& a,const FoldBuckets& h) {
+    std::vector<F> r;
+    r.reserve(a.size());
+    for (const auto t:a) r.push_back(h(t.exponent));
+    return r;
+}
+
 using Moments = std::array<std::vector<F>,3>;
 template<U P,U G>
 Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
-                   const std::vector<Term>& recovered, S m, S n, bool square, bool second_only) {
+                   const std::vector<Term>& recovered, const FoldLayout& layout, bool square, bool second_only) {
+    const S m=layout.m,n=layout.n;
     auto r = convolution64_detail::roots<P,G>(n);
 #if defined(__AVX2__)
     using Vec=FoldAvx2<P>;
-    std::vector<F> rt(n);
-    for(S k=1;k<n;k*=2) {
-        rt[k]=static_cast<F>(Vec::rmod);
-        for(S j=1;j<k;++j) rt[k+j]=static_cast<F>((P-r[2*k-j])*Vec::rmod % P);
-    }
-    for(F& x:r) x=static_cast<F>(U(x)*Vec::rmod % P);
+    std::vector<F> rq(n);
+    for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);
 #endif
     Moments out;
     std::array<std::vector<F>,6> w;
     const auto plus = [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };
     const auto minus = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y : x + P-y); };
-    const auto load = [&](const std::vector<Term>& xs, S i) {
+    const auto load = [&](const std::vector<Term>& xs,const std::vector<F>& ids,S i) {
         for (S d = 0; d < 3; ++d) w[i+d].resize(n);
-        for (const auto x : xs) {
-            const S h = x.exponent % m;
+        for (S k=0;k<xs.size();++k) {
+            const auto x=xs[k];
+            const S h=ids[k];
             const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;
             plus(w[i][h],c); plus(w[i+1][h],q); plus(w[i+2][h],q*z % P);
         }
         for (S d = 0; d < 3; ++d) {
 #if defined(__AVX2__)
-            Vec::forward(w[i+d],r);
+            Vec::forward(w[i+d],r,rq);
 #else
             convolution64_detail::forward<P>(w[i+d],r);
 #endif
         }
     };
-    load(a,0);
-    if (!square) load(b,3);
+    load(a,layout.a,0);
+    if (!square) load(b,layout.b,3);
+#if defined(__AVX2__)
+    // All forward transforms are now complete. At each stage the inverse
+    // twiddle at j>0 is -root[k-j]; complement the swapped pair in place.
+    for(S k=2;k<n;k*=2) {
+        for(S j=1;j<k/2;++j) {
+            const F x=r[k+j],y=r[2*k-j];
+            r[k+j]=static_cast<F>(P-y);
+            r[2*k-j]=static_cast<F>(P-x);
+        }
+        r[k+k/2]=static_cast<F>(P-r[k+k/2]);
+    }
+    for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);
+#endif
     const S j=square ? 0 : 3;
     std::vector<F> v(n);
     for (int d = second_only ? 2 : 0; d < 3; ++d) {
@@ -630,7 +756,7 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
                 Vec::put(v.data()+i,Vec::add(Vec::add(t,t),Vec::add(Vec::mul(x0,y2),Vec::mul(x2,y0))));
             }
         }
-        Vec::inverse_scaled(v,rt);
+        Vec::inverse_scaled(v,r,rq);
 #else
         if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i] % P);
         if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i] + U(w[1][i])*w[j][i]) % P);
@@ -642,11 +768,12 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
         res.resize(m);
         for (S k = 0; k < m; ++k) {
             res[k] = v[k];
-            if (m+k < 2*m-1) plus(res[k],v[m+k]);
+            if (m<n && k+1<m) plus(res[k],v[m+k]);
         }
     }
-    for (const auto x : recovered) {
-        const S h = x.exponent % m;
+    for (S k=0;k<recovered.size();++k) {
+        const auto x=recovered[k];
+        const S h=layout.old[k];
         const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;
         if (!second_only) { minus(out[0][h],c); minus(out[1][h],q); }
         minus(out[2][h],q*z % P);
@@ -655,8 +782,22 @@ Moments fold_field(const std::vector<Term>& a, const std::vector<Term>& b,
 }
 
 using FoldRun = Moments(*)(const std::vector<Term>&, const std::vector<Term>&,
-                            const std::vector<Term>&, S, S, bool, bool);
-struct Field { U p; FoldRun run; };
+                            const std::vector<Term>&, const FoldLayout&, bool, bool);
+struct Field {
+    U p;
+    FoldRun run;
+    U reciprocal=static_cast<U>(((W(1)<<64)+p-1)/p);
+    U r64=static_cast<U>((W(1)<<64)%p);
+    [[nodiscard]] U reduce(U x)const{
+        const U q=static_cast<U>(W(x)*reciprocal>>64);
+        const U r=x-q*p;
+        return r<p?r:r+p;
+    }
+    [[nodiscard]] U reduce_w(W x)const{
+        const U low=reduce(static_cast<U>(x)),high=static_cast<U>(x>>64);
+        return high ? reduce(reduce(high)*r64+low) : low;
+    }
+};
 constexpr std::array<Field,9> fields{{
     {998244353, fold_field<998244353,3>}, {2013265921, fold_field<2013265921,31>},
     {2113929217, fold_field<2113929217,5>}, {1811939329, fold_field<1811939329,13>},
@@ -670,27 +811,33 @@ inline U modpow(U x,U e,U p) {
     for (;e;e >>= 1) { if(e&1) r = r*x%p; x=x*x%p; }
     return r;
 }
-inline void lift_crt(W& x,W range,U residue,U p,U inv) {
-    const U old = static_cast<U>(x % p);
-    const U digit = (residue + p - old) * inv % p;
-    if (W(digit) > (wmax - x) / range) throw std::logic_error("sparse convolution moment overflow");
-    x += range*digit;
+inline void lift_crt(W& x,W range,U residue,const Field& f,U inv,bool saturated) {
+    const U old=f.reduce_w(x);
+    const U digit=f.reduce((residue+f.p-old)*inv);
+    // x<range and digit<p, so only the last, saturating field needs
+    // the wide overflow division.
+    if(saturated && W(digit)>(wmax-x)/range)
+        throw std::logic_error("sparse convolution moment overflow");
+    x+=range*digit;
 }
 
-inline U maximum_folded(const std::vector<Term>& a, S m) {
+inline U maximum_folded(const std::vector<Term>& a,const std::vector<F>& h,S m) {
     std::vector<U> v(m);
     U out = 0;
-    for (const auto x : a) {
-        U& y = v[x.exponent % m];
-        y += x.coefficient; out = std::max(out,y);
+    for (S k=0;k<a.size();++k) {
+        U& y=v[h[k]];
+        y+=a[k].coefficient; out=std::max(out,y);
     }
     return out;
 }
 struct Round { S occupied=0, added=0; bool limit=false; };
 inline Round fold_round(const std::vector<Term>& a, const std::vector<Term>& b, U sa,U sb,
                         S m,S n,U high,U& rem,S limit,std::vector<Term>& xs,bool square) {
-    const U qmax = high / m;
-    const U am=maximum_folded(a,m), bm=square ? am : maximum_folded(b,m);
+    const U qmax=high/m;
+    const FoldBuckets bucket(m);
+    const FoldLayout layout{bucket_ids(a,bucket),square?std::vector<F>{}:bucket_ids(b,bucket),
+                            bucket_ids(xs,bucket),m,n};
+    const U am=maximum_folded(a,layout.a,m), bm=square ? am : maximum_folded(b,layout.b,m);
     const U cap = static_cast<U>(std::min({W(rem), W(am)*sb, W(bm)*sa}));
     W qcap = W(cap)*qmax;
     std::vector<W> mass(m), qu(m);
@@ -701,31 +848,32 @@ inline Round fold_round(const std::vector<Term>& a, const std::vector<Term>& b, 
     bool have_mass = cap == 0, have_qu = qcap == 0, centered=false;
     for (S fi=0; fi<fields.size(); ++fi) {
         const auto f=fields[fi];
-        const auto v=f.run(a,b,xs,m,n,square,centered);
+        const auto v=f.run(a,b,xs,layout,square,centered);
         const U p=f.p;
         const auto bits=static_cast<unsigned short>(std::bit_width(p)-1);
         if (centered) {
             for (S i=0;i<m;++i) if (possible[i] && mass[i] && verified[i]<needed[i]) {
-                const U z=(U(i)%p+(mean[i]%p)*(U(m)%p)%p)%p, c=static_cast<U>(mass[i]%p);
+                const U z=f.reduce(i+f.reduce(f.reduce(mean[i])*m)),c=f.reduce(static_cast<U>(mass[i]));
                 // Exact first moment is W*z. The centered second moment is
                 // M2-W*z^2, whether or not W is invertible in this field.
-                if (v[2][i]!=c*z%p*z%p) possible[i]=0;
+                if(v[2][i]!=f.reduce(f.reduce(c*z)*z)) possible[i]=0;
                 else verified[i]+=bits;
             }
         } else {
             const U im=modpow(m,p-2,p);
-            const U ir=have_mass && have_qu ? 0 : modpow(static_cast<U>(range%p),p-2,p);
+            const U ir=have_mass && have_qu ? 0 : modpow(f.reduce_w(range),p-2,p);
+            const bool saturated=range>wmax/p;
             for (S i=0;i<m;++i) {
-                if (!have_mass) lift_crt(mass[i],range,v[0][i],p,ir);
-                if (!possible[i]) continue;
+                if (!have_mass) lift_crt(mass[i],range,v[0][i],f,ir,saturated);
+                if (!possible[i] || (have_mass && !mass[i])) continue;
                 const U c=v[0][i], s=v[1][i], z=v[2][i];
-                if (c*z%p!=s*s%p) { possible[i]=0; continue; }
+                if(f.reduce(c*z)!=f.reduce(s*s)) { possible[i]=0; continue; }
                 if (!have_qu) {
-                    const U q=(s+p-c*(i%p)%p)*im%p;
-                    lift_crt(qu[i],range,q,p,ir);
+                    const U q=f.reduce((s+p-f.reduce(c*i))*im);
+                    lift_crt(qu[i],range,q,f,ir,saturated);
                 }
             }
-            if (range>wmax/p) have_mass=have_qu=true;
+            if(saturated) have_mass=have_qu=true;
             else {
                 range*=p;
                 if (range>cap) have_mass=true;

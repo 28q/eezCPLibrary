@@ -36,7 +36,7 @@ void run(std::string_view label,const std::vector<T>& a,const std::vector<T>& b,
 }
 int main(int argc,char** argv) {
     const std::string_view only=argc>1?argv[1]:"all";
-    const bool general=only=="general";
+    const bool general=only=="general" || only=="general-forced";
     if(general) {
         constexpr U a1=123456789000000003ULL,a2=123456789011ULL,a3=10000019ULL;
         constexpr U n1=24,n2=31,n3=35;
@@ -44,7 +44,8 @@ int main(int argc,char** argv) {
         for(U i=0;i<n1;++i)for(U j=0;j<n2;++j)for(U k=0;k<n3;++k) {
             u.push_back({i*a1+j*a2+k*a3,1});v.push_back({i*a1+j*a2+k*a3+7,1+k%5});
         }
-        run("wide uncompressed three-digit product",u,v,{},[](const auto& r) {
+        SparseNonnegativeOptions gen;if(only=="general-forced")gen.method=M::folded;
+        run("wide uncompressed three-digit product",u,v,gen,[](const auto& r) {
             if(r.status==S::work_limit)return;
             assert(r.status==S::exact && r.terms.size()==(2*n1-1)*(2*n2-1)*(2*n3-1));
             std::size_t at=0;
