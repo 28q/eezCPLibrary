@@ -27107,5 +27107,29 @@
     "how": "RankedIntervalScheduleIndex で区間を前処理する。enumerate() で作った列挙器に next() を呼び、得点を順に取得する。必要なときだけ同じ列挙器の indices(handle) で区間番号を得る。",
     "cost": "区間数 N、列挙数 K。前処理は時間・領域 O(N log N)。列挙 O(K(log N+log K)) 時間と O(K) 領域。復元 O(D+L)（既定遷移から外れる回数 D、採用数 L）。",
     "tags": "重み付き 区間スケジューリング 上位 k 通り k-best 遅延 列挙 復元 signed weighted interval schedule ranking sidetrack"
+  },
+  "fast/geometry/MinimumWeightedEnclosingRectangle.hpp": {
+    "problem": "非負重み付きの点を合計 K 以上含む閉じた軸平行長方形のうち、面積または周長が最小になるものを求める。",
+    "how": "minimum_weighted_enclosing_rectangle(points,K,objective) は最適な4端点、128ビットの目的値、実際の被覆重みを返す。幅・高さ0も許す。",
+    "cost": "点数 N、外せる重み H、四辺の候補点数 F≤min(N,4H)。O(N log(N+1)+F³) 時間、O(N) 領域。候補帯に探索上限を設定できる。",
+    "tags": "点群 指定重み K点 最小包囲長方形 面積 周長 四辺 軸平行 重み weighted k-enclosing rectangle area perimeter"
+  },
+  "fast/graph/DynamicFunctionalGraphFold.hpp": {
+    "problem": "各頂点に出辺が1本あるグラフで、行き先や辺値を更新しながら、指定頂点から k 辺進んだ先と通った値の順序付き集約を求める。",
+    "how": "DynamicFunctionalGraphFold(next,labels,identity,combine) を構築し、set_next / set_label で更新、fold_and_jump(v,k) で到着先と集約を得る。非可換な結合にも対応。",
+    "cost": "頂点数 N。構築 O(N log N) 時間、領域 O(N)。更新・ジャンプは償却 O(log N)、k 歩の集約は償却 O(log N+log(k+1))。",
+    "tags": "動的関数グラフ 辺ラベル 順序付き集約 非可換 関数合成 閉路 周回 リンクカット木 dynamic functional graph monoid fold"
+  },
+  "fast/geometry/OrthogonalSegmentNearest.hpp": {
+    "problem": "符号付き重み付きの水平・垂直線分と問い合わせ点の列に対し、各点から線分までの距離と線分の重みの和の最小値・線分番号・最近点を求める。マンハッタン距離とチェビシェフ距離に対応。",
+    "how": "OrthogonalSegmentNearest::solve が全問をまとめて処理する。端点は4象限の走査、垂線の足は区間最大値更新で処理する。入力に合わせて全探索・空間木・走査を切り替える。",
+    "cost": "線分数と問い合わせ数の和を K として、既定で O(K log(K+1)) 時間・O(K) 領域。短い線分・小さいバッチでは全探索や空間木が速いことがある。",
+    "tags": "最近傍 最近線分 軸平行 水平 垂直 重み付き マンハッタン チェビシェフ Fenwick 木 平面走査 距離 最近点 バッチ nearest neighbor line segment Manhattan Chebyshev BVH plane sweep"
+  },
+  "fast/graph/EdgeRangeConnectivity.hpp": {
+    "problem": "無向辺の列について、指定区間の連結成分数・閉路階数を求める。各辺に XOR 制約が付く場合は、矛盾する成分数や頂点の組の関係も調べる。",
+    "how": "EdgeRangeConnectivityIndex・EdgeRangeParityIndex は区間集計を任意順で処理する。頂点対は edge_range_connected・edge_range_parity_relations で一括処理できる。",
+    "cost": "頂点数 N、辺数 M として表の構築 O(N+M log N+M log M)、区間集計 O(log M)。端点照会 Q 件は一括 O(N+(M+Q)log N+Q log Q)。",
+    "tags": "辺列 区間連結性 全域森 閉路階数 二部性 矛盾 パリティ XOR 制約 自己ループ 多重辺 wavelet matrix edge range connectivity signed parity bipartite cycle rank"
   }
 }

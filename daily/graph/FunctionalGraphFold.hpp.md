@@ -7,6 +7,12 @@ data:
       \u30E3\u30F3\u30D7\u30FB\u8DDD\u96E2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_functional_graph_fold.cpp
+    title: benchmarks/dynamic_functional_graph_fold.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_functional_graph_fold.cpp
+    title: tests/fast_dynamic_functional_graph_fold.cpp
+  - icon: ':warning:'
     path: tests/functional_graph_fold.cpp
     title: tests/functional_graph_fold.cpp
   - icon: ':warning:'
@@ -179,8 +185,10 @@ data:
   isVerificationFile: false
   path: daily/graph/FunctionalGraphFold.hpp
   requiredBy:
+  - benchmarks/dynamic_functional_graph_fold.cpp
   - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
+  - tests/fast_dynamic_functional_graph_fold.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

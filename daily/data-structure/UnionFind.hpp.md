@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/edge_range_connectivity.cpp
+    title: benchmarks/edge_range_connectivity.cpp
+  - icon: ':warning:'
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
   - icon: ':warning:'
@@ -58,6 +61,10 @@ data:
     title: "\u9577\u65B9\u5F62\u306E\u4EA4\u5DEE\u30B0\u30E9\u30D5\u306E\u9023\u7D50\
       \u6210\u5206\u3068\u5168\u57DF\u68EE"
   - icon: ':warning:'
+    path: fast/graph/EdgeRangeConnectivity.hpp
+    title: "\u8FBA\u5217\u306E\u533A\u9593\u306B\u304A\u3051\u308B\u9023\u7D50\u6210\
+      \u5206\u6570\u30FB\u4E8C\u90E8\u6027"
+  - icon: ':warning:'
     path: tests/daily.cpp
     title: tests/daily.cpp
   - icon: ':warning:'
@@ -96,6 +103,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
+  - icon: ':warning:'
+    path: tests/fast_edge_range_connectivity.cpp
+    title: tests/fast_edge_range_connectivity.cpp
   - icon: ':warning:'
     path: tests/rectangle_intersection_components.cpp
     title: tests/rectangle_intersection_components.cpp
@@ -181,7 +191,9 @@ data:
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
   - fast/geometry/RectangleIntersectionComponents.hpp
+  - fast/graph/EdgeRangeConnectivity.hpp
   - benchmarks/rectangle_intersection_components.cpp
+  - benchmarks/edge_range_connectivity.cpp
   - data-structure/UnionFind.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
@@ -207,6 +219,7 @@ data:
   - tests/daily_standard_structures.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_suffix_prefix_overlap_index.cpp
+  - tests/fast_edge_range_connectivity.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp

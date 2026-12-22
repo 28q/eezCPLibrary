@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/edge_range_connectivity.cpp
+    title: benchmarks/edge_range_connectivity.cpp
+  - icon: ':warning:'
     path: daily/algorithm/SubarrayXorEndingIndex.hpp
     title: "\u9577\u3055\u5236\u7D04\u4ED8\u304D\u9023\u7D9A\u533A\u9593\u306E XOR\
       \ \u9806\u4F4D"
@@ -19,6 +22,10 @@ data:
     title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\u3068\
       \u51FA\u73FE\u4F4D\u7F6E"
   - icon: ':warning:'
+    path: fast/graph/EdgeRangeConnectivity.hpp
+    title: "\u8FBA\u5217\u306E\u533A\u9593\u306B\u304A\u3051\u308B\u9023\u7D50\u6210\
+      \u5206\u6570\u30FB\u4E8C\u90E8\u6027"
+  - icon: ':warning:'
     path: tests/daily_rank_inversion_rectangle.cpp
     title: tests/daily_rank_inversion_rectangle.cpp
   - icon: ':warning:'
@@ -33,6 +40,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_indices.cpp
     title: tests/daily_text_indices.cpp
+  - icon: ':warning:'
+    path: tests/fast_edge_range_connectivity.cpp
+    title: tests/fast_edge_range_connectivity.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -100,12 +110,15 @@ data:
   isVerificationFile: false
   path: daily/data-structure/StaticBitVector.hpp
   requiredBy:
+  - fast/graph/EdgeRangeConnectivity.hpp
+  - benchmarks/edge_range_connectivity.cpp
   - daily/algorithm/SubarrayXorEndingIndex.hpp
   - daily/data-structure/StaticRangeDistinctValueIndex.hpp
   - daily/data-structure/EliasFano.hpp
   - daily/string/FMIndex.hpp
   - tests/daily_subarray_xor_ending_index.cpp
   - tests/daily_rank_inversion_rectangle.cpp
+  - tests/fast_edge_range_connectivity.cpp
   - tests/daily_static_range_distinct_value_index.cpp
   - tests/daily_rollback_queues_and_rank.cpp
   - tests/daily_text_indices.cpp

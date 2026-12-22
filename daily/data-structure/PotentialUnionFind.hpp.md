@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/edge_range_connectivity.cpp
+    title: benchmarks/edge_range_connectivity.cpp
+  - icon: ':warning:'
+    path: fast/graph/EdgeRangeConnectivity.hpp
+    title: "\u8FBA\u5217\u306E\u533A\u9593\u306B\u304A\u3051\u308B\u9023\u7D50\u6210\
+      \u5206\u6570\u30FB\u4E8C\u90E8\u6027"
+  - icon: ':warning:'
     path: tests/daily_standard_structures.cpp
     title: tests/daily_standard_structures.cpp
+  - icon: ':warning:'
+    path: tests/fast_edge_range_connectivity.cpp
+    title: tests/fast_edge_range_connectivity.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-unionfind-with-potential.test.cpp
@@ -75,7 +85,10 @@ data:
   isVerificationFile: false
   path: daily/data-structure/PotentialUnionFind.hpp
   requiredBy:
+  - fast/graph/EdgeRangeConnectivity.hpp
+  - benchmarks/edge_range_connectivity.cpp
   - tests/daily_standard_structures.cpp
+  - tests/fast_edge_range_connectivity.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

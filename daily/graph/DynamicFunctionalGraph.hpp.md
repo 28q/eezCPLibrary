@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_functional_graph_fold.cpp
+    title: benchmarks/dynamic_functional_graph_fold.cpp
+  - icon: ':warning:'
+    path: fast/graph/DynamicFunctionalGraphFold.hpp
+    title: "\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9806\
+      \u5E8F\u4ED8\u304D\u96C6\u7D04"
+  - icon: ':warning:'
     path: tests/daily_dynamic_functional_graph.cpp
     title: tests/daily_dynamic_functional_graph.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_functional_graph_fold.cpp
+    title: tests/fast_dynamic_functional_graph_fold.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -15,22 +25,27 @@ data:
     - https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DynamicFunctionalGraph.hpp
   bundledCode: "#line 2 \"daily/graph/DynamicFunctionalGraph.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit\
-    \ { int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n\
-    \    struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
-    \ node;\n    std::vector<int> extra, successor; // internal IDs start at 1; zero\
-    \ is absent.\n\n    static std::size_t checked(std::size_t n) {\n        if (n\
-    \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n            throw\
-    \ std::length_error(\"functional graph too large\");\n        return n+1;\n  \
-    \  }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+    \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit { int entry,tail_length,cycle_length;\
+    \ };\n\nnamespace detail {\n\nstruct EmptyFunctionalGraphFold {};\n\n// A rooted\
+    \ forest with one omitted outgoing edge per functional cycle.\n// Augmentation\
+    \ sees only the two auxiliary children, never virtual children.\ntemplate<class\
+    \ Augmentation>\nclass DynamicFunctionalGraphCore {\nprotected:\n    [[no_unique_address]]\
+    \ Augmentation augmentation_;\n    struct Node { int child[2]{},parent = 0,size\
+    \ = 1; };\n    std::vector<Node> node;\n    std::vector<int> extra, successor;\
+    \ // internal IDs start at 1; zero is absent.\n\n    static std::size_t checked(std::size_t\
+    \ n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    \            throw std::length_error(\"functional graph too large\");\n      \
+    \  return n+1;\n    }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
     \ >= successor.size())\n            throw std::out_of_range(\"dynamic functional\
     \ graph vertex\");\n        return v+1;\n    }\n    bool aux_root(int x) const\
     \ {\n        const int p = node[x].parent;\n        return !p || (node[p].child[0]\
     \ != x && node[p].child[1] != x);\n    }\n    void pull(int x) {\n        node[x].size\
-    \ = 1+node[node[x].child[0]].size+node[node[x].child[1]].size;\n    }\n    void\
-    \ rotate(int x) {\n        const int p = node[x].parent,g = node[p].parent,d =\
-    \ node[p].child[1] == x;\n        const int b = node[x].child[1-d];\n        if\
-    \ (!aux_root(p)) node[g].child[node[g].child[1] == p] = x;\n        node[x].parent\
+    \ = 1+node[node[x].child[0]].size+node[node[x].child[1]].size;\n        if constexpr\
+    \ (!std::is_same_v<Augmentation,EmptyFunctionalGraphFold>)\n            augmentation_.pull(x,node[x].child[0],node[x].child[1]);\n\
+    \    }\n    void rotate(int x) {\n        const int p = node[x].parent,g = node[p].parent,d\
+    \ = node[p].child[1] == x;\n        const int b = node[x].child[1-d];\n      \
+    \  if (!aux_root(p)) node[g].child[node[g].child[1] == p] = x;\n        node[x].parent\
     \ = g;\n        node[x].child[1-d] = p; node[p].parent = x;\n        node[p].child[d]\
     \ = b;\n        if (b) node[b].parent = p;\n        pull(p); pull(x);\n    }\n\
     \    void splay(int x) {\n        while (!aux_root(x)) {\n            const int\
@@ -50,8 +65,9 @@ data:
     \ = y; }\n    void cut_parent(int x) {\n        access(x);\n        node[node[x].child[0]].parent\
     \ = 0;\n        node[x].child[0] = 0;\n        pull(x);\n    }\n    void attach(int\
     \ x,int y) {\n        if (root(y) == x) extra[x] = y;\n        else link_root(x,y);\n\
-    \    }\n\npublic:\n    explicit DynamicFunctionalGraph(std::span<const int> next)\n\
-    \        : node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end())\
+    \    }\n\npublic:\n    explicit DynamicFunctionalGraphCore(std::span<const int>\
+    \ next,Augmentation augmentation)\n        : augmentation_(std::move(augmentation)),\n\
+    \          node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end())\
     \ {\n        node[0].size = 0;\n        for (int v : next) index(v);\n       \
     \ for (std::size_t u = 0; u < next.size(); ++u) attach(static_cast<int>(u)+1,index(next[u]));\n\
     \    }\n    int size() const { return static_cast<int>(successor.size()); }\n\
@@ -72,26 +88,39 @@ data:
     \ orbit(int v) {\n        const int x = index(v), h = extra[root(x)];\n      \
     \  access(x);\n        const int d = depth(x);\n        const int entry = access(h);\n\
     \        const int cycle = depth(h)+1;\n        access(entry);\n        return\
-    \ {entry-1,d-depth(entry),cycle};\n    }\n};\n\n} // namespace eez::daily\n"
+    \ {entry-1,d-depth(entry),cycle};\n    }\n};\n\n} // namespace detail\n\nclass\
+    \ DynamicFunctionalGraph : private detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold>\
+    \ {\n    using Core=detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold>;\n\
+    public:\n    explicit DynamicFunctionalGraph(std::span<const int> next) : Core(next,{})\
+    \ {}\n\n    int size() const { return Core::size(); }\n    int next(int u) const\
+    \ { return Core::next(u); }\n    void set_next(int u,int v) { Core::set_next(u,v);\
+    \ }\n    int jump(int v,std::uint64_t steps) { return Core::jump(v,steps); }\n\
+    \    DynamicFunctionalOrbit orbit(int v) { return Core::orbit(v); }\n};\n\n} //\
+    \ namespace eez::daily\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/daily/graph/DynamicFunctionalGraph.hpp\n\
     // https://28q.github.io/eezCPLibrary/daily/graph/DynamicFunctionalGraph.hpp.html\n\
     #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
-    \ <stdexcept>\n#include <vector>\n\nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit\
-    \ { int entry,tail_length,cycle_length; };\n\nclass DynamicFunctionalGraph {\n\
-    \    struct Node { int child[2]{},parent = 0,size = 1; };\n    std::vector<Node>\
-    \ node;\n    std::vector<int> extra, successor; // internal IDs start at 1; zero\
-    \ is absent.\n\n    static std::size_t checked(std::size_t n) {\n        if (n\
-    \ > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n            throw\
-    \ std::length_error(\"functional graph too large\");\n        return n+1;\n  \
-    \  }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
+    \ <stdexcept>\n#include <type_traits>\n#include <utility>\n#include <vector>\n\
+    \nnamespace eez::daily {\n\nstruct DynamicFunctionalOrbit { int entry,tail_length,cycle_length;\
+    \ };\n\nnamespace detail {\n\nstruct EmptyFunctionalGraphFold {};\n\n// A rooted\
+    \ forest with one omitted outgoing edge per functional cycle.\n// Augmentation\
+    \ sees only the two auxiliary children, never virtual children.\ntemplate<class\
+    \ Augmentation>\nclass DynamicFunctionalGraphCore {\nprotected:\n    [[no_unique_address]]\
+    \ Augmentation augmentation_;\n    struct Node { int child[2]{},parent = 0,size\
+    \ = 1; };\n    std::vector<Node> node;\n    std::vector<int> extra, successor;\
+    \ // internal IDs start at 1; zero is absent.\n\n    static std::size_t checked(std::size_t\
+    \ n) {\n        if (n > static_cast<std::size_t>(std::numeric_limits<int>::max()))\n\
+    \            throw std::length_error(\"functional graph too large\");\n      \
+    \  return n+1;\n    }\n    int index(int v) const {\n        if (v < 0 || static_cast<std::size_t>(v)\
     \ >= successor.size())\n            throw std::out_of_range(\"dynamic functional\
     \ graph vertex\");\n        return v+1;\n    }\n    bool aux_root(int x) const\
     \ {\n        const int p = node[x].parent;\n        return !p || (node[p].child[0]\
     \ != x && node[p].child[1] != x);\n    }\n    void pull(int x) {\n        node[x].size\
-    \ = 1+node[node[x].child[0]].size+node[node[x].child[1]].size;\n    }\n    void\
-    \ rotate(int x) {\n        const int p = node[x].parent,g = node[p].parent,d =\
-    \ node[p].child[1] == x;\n        const int b = node[x].child[1-d];\n        if\
-    \ (!aux_root(p)) node[g].child[node[g].child[1] == p] = x;\n        node[x].parent\
+    \ = 1+node[node[x].child[0]].size+node[node[x].child[1]].size;\n        if constexpr\
+    \ (!std::is_same_v<Augmentation,EmptyFunctionalGraphFold>)\n            augmentation_.pull(x,node[x].child[0],node[x].child[1]);\n\
+    \    }\n    void rotate(int x) {\n        const int p = node[x].parent,g = node[p].parent,d\
+    \ = node[p].child[1] == x;\n        const int b = node[x].child[1-d];\n      \
+    \  if (!aux_root(p)) node[g].child[node[g].child[1] == p] = x;\n        node[x].parent\
     \ = g;\n        node[x].child[1-d] = p; node[p].parent = x;\n        node[p].child[d]\
     \ = b;\n        if (b) node[b].parent = p;\n        pull(p); pull(x);\n    }\n\
     \    void splay(int x) {\n        while (!aux_root(x)) {\n            const int\
@@ -111,8 +140,9 @@ data:
     \ = y; }\n    void cut_parent(int x) {\n        access(x);\n        node[node[x].child[0]].parent\
     \ = 0;\n        node[x].child[0] = 0;\n        pull(x);\n    }\n    void attach(int\
     \ x,int y) {\n        if (root(y) == x) extra[x] = y;\n        else link_root(x,y);\n\
-    \    }\n\npublic:\n    explicit DynamicFunctionalGraph(std::span<const int> next)\n\
-    \        : node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end())\
+    \    }\n\npublic:\n    explicit DynamicFunctionalGraphCore(std::span<const int>\
+    \ next,Augmentation augmentation)\n        : augmentation_(std::move(augmentation)),\n\
+    \          node(checked(next.size())),extra(node.size()),successor(next.begin(),next.end())\
     \ {\n        node[0].size = 0;\n        for (int v : next) index(v);\n       \
     \ for (std::size_t u = 0; u < next.size(); ++u) attach(static_cast<int>(u)+1,index(next[u]));\n\
     \    }\n    int size() const { return static_cast<int>(successor.size()); }\n\
@@ -133,13 +163,24 @@ data:
     \ orbit(int v) {\n        const int x = index(v), h = extra[root(x)];\n      \
     \  access(x);\n        const int d = depth(x);\n        const int entry = access(h);\n\
     \        const int cycle = depth(h)+1;\n        access(entry);\n        return\
-    \ {entry-1,d-depth(entry),cycle};\n    }\n};\n\n} // namespace eez::daily\n"
+    \ {entry-1,d-depth(entry),cycle};\n    }\n};\n\n} // namespace detail\n\nclass\
+    \ DynamicFunctionalGraph : private detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold>\
+    \ {\n    using Core=detail::DynamicFunctionalGraphCore<detail::EmptyFunctionalGraphFold>;\n\
+    public:\n    explicit DynamicFunctionalGraph(std::span<const int> next) : Core(next,{})\
+    \ {}\n\n    int size() const { return Core::size(); }\n    int next(int u) const\
+    \ { return Core::next(u); }\n    void set_next(int u,int v) { Core::set_next(u,v);\
+    \ }\n    int jump(int v,std::uint64_t steps) { return Core::jump(v,steps); }\n\
+    \    DynamicFunctionalOrbit orbit(int v) { return Core::orbit(v); }\n};\n\n} //\
+    \ namespace eez::daily\n"
   dependsOn: []
   isVerificationFile: false
   path: daily/graph/DynamicFunctionalGraph.hpp
   requiredBy:
+  - fast/graph/DynamicFunctionalGraphFold.hpp
+  - benchmarks/dynamic_functional_graph_fold.cpp
   - tests/daily_dynamic_functional_graph.cpp
-  timestamp: '2026-12-21 16:47:17+09:00'
+  - tests/fast_dynamic_functional_graph_fold.cpp
+  timestamp: '2026-12-22 14:21:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: daily/graph/DynamicFunctionalGraph.hpp

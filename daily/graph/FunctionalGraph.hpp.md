@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/dynamic_functional_graph_fold.cpp
+    title: benchmarks/dynamic_functional_graph_fold.cpp
+  - icon: ':warning:'
     path: daily/graph/FunctionalGraphFold.hpp
     title: "\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u30B8\u30E3\u30F3\u30D7\u30FB\u9806\
       \u5E8F\u4ED8\u304D\u96C6\u7D04\u30FB\u5230\u9054\u5468\u671F"
@@ -16,6 +19,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_rendezvous_and_routing.cpp
     title: tests/daily_rendezvous_and_routing.cpp
+  - icon: ':warning:'
+    path: tests/fast_dynamic_functional_graph_fold.cpp
+    title: tests/fast_dynamic_functional_graph_fold.cpp
   - icon: ':warning:'
     path: tests/functional_graph_fold.cpp
     title: tests/functional_graph_fold.cpp
@@ -149,10 +155,12 @@ data:
   isVerificationFile: false
   path: daily/graph/FunctionalGraph.hpp
   requiredBy:
+  - benchmarks/dynamic_functional_graph_fold.cpp
   - daily/graph/FunctionalGraphFold.hpp
   - daily/graph/FunctionalRendezvous.hpp
   - verify/custom/functional_graph_fold.cpp
   - tests/functional_graph_fold.cpp
+  - tests/fast_dynamic_functional_graph_fold.cpp
   - tests/daily_rendezvous_and_routing.cpp
   - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

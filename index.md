@@ -33,8 +33,14 @@ data:
       path: benchmarks/disjoint_subarray_cardinality_profile.cpp
       title: benchmarks/disjoint_subarray_cardinality_profile.cpp
     - icon: ':warning:'
+      path: benchmarks/dynamic_functional_graph_fold.cpp
+      title: benchmarks/dynamic_functional_graph_fold.cpp
+    - icon: ':warning:'
       path: benchmarks/dynamic_manhattan_closest_pair.cpp
       title: benchmarks/dynamic_manhattan_closest_pair.cpp
+    - icon: ':warning:'
+      path: benchmarks/edge_range_connectivity.cpp
+      title: benchmarks/edge_range_connectivity.cpp
     - icon: ':warning:'
       path: benchmarks/edge_trussness.cpp
       title: benchmarks/edge_trussness.cpp
@@ -50,6 +56,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/min_cost_backcopy_parse.cpp
       title: benchmarks/min_cost_backcopy_parse.cpp
+    - icon: ':warning:'
+      path: benchmarks/minimum_weighted_enclosing_rectangle.cpp
+      title: benchmarks/minimum_weighted_enclosing_rectangle.cpp
     - icon: ':warning:'
       path: benchmarks/multi_min_plus.cpp
       title: benchmarks/multi_min_plus.cpp
@@ -74,6 +83,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/orthogonal_segment_matching.cpp
       title: benchmarks/orthogonal_segment_matching.cpp
+    - icon: ':warning:'
+      path: benchmarks/orthogonal_segment_nearest.cpp
+      title: benchmarks/orthogonal_segment_nearest.cpp
     - icon: ':warning:'
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
@@ -3660,6 +3672,10 @@ data:
         \u7DDA\u304C\u5207\u308A\u66FF\u308F\u308B\u4F4D\u7F6E\u3092\u5217\u6319\u3059\
         \u308B"
     - icon: ':warning:'
+      path: fast/geometry/MinimumWeightedEnclosingRectangle.hpp
+      title: "\u6307\u5B9A\u91CD\u307F\u3092\u542B\u3080\u6700\u5C0F\u306E\u8EF8\u5E73\
+        \u884C\u9577\u65B9\u5F62"
+    - icon: ':warning:'
       path: fast/geometry/OrthogonalRectanglePartition.hpp
       title: "\u7A74\u306E\u306A\u3044\u76F4\u4EA4\u591A\u89D2\u5F62\u306E\u6700\u5C0F\
         \u9577\u65B9\u5F62\u5206\u5272"
@@ -3667,6 +3683,10 @@ data:
       path: fast/geometry/OrthogonalSegmentMatching.hpp
       title: "\u6C34\u5E73\u30FB\u5782\u76F4\u7DDA\u5206\u306E\u4EA4\u5DEE\u30B0\u30E9\
         \u30D5\u306E\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0"
+    - icon: ':warning:'
+      path: fast/geometry/OrthogonalSegmentNearest.hpp
+      title: "\u91CD\u307F\u4ED8\u304D\u8EF8\u5E73\u884C\u7DDA\u5206\u3078\u306E\u6700\
+        \u8FD1\u8DDD\u96E2"
     - icon: ':warning:'
       path: fast/geometry/OrthogonalWindingIndex.hpp
       title: "\u76F4\u4EA4\u9589\u8DEF\u306E\u70B9\u5305\u542B\u30FB\u7B26\u53F7\u4ED8\
@@ -3736,6 +3756,10 @@ data:
     - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicComponents.hpp
       title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
+    - icon: ':warning:'
+      path: fast/graph/DynamicFunctionalGraphFold.hpp
+      title: "\u66F4\u65B0\u3067\u304D\u308B\u95A2\u6570\u30B0\u30E9\u30D5\u306E\u9806\
+        \u5E8F\u4ED8\u304D\u96C6\u7D04"
     - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicStarCut.hpp
       title: "\u661F\u72B6\u8FFD\u52A0\u8FBA\u3092\u52D5\u7684\u306B\u5909\u66F4\u3059\
@@ -3744,6 +3768,10 @@ data:
       path: fast/graph/EdgeCutIndex.hpp
       title: "\u4E8C\u8FBA\u6545\u969C\u7D22\u5F15\u3068\u4E09\u8FBA\u9023\u7D50\u6210\
         \u5206"
+    - icon: ':warning:'
+      path: fast/graph/EdgeRangeConnectivity.hpp
+      title: "\u8FBA\u5217\u306E\u533A\u9593\u306B\u304A\u3051\u308B\u9023\u7D50\u6210\
+        \u5206\u6570\u30FB\u4E8C\u90E8\u6027"
     - icon: ':warning:'
       path: fast/graph/EdgeTrussness.hpp
       title: "k-truss \u5206\u89E3\uFF1A\u5404\u8FBA\u3092\u652F\u3048\u308B\u4E09\
@@ -5285,6 +5313,9 @@ data:
       path: tests/dynamic_convex_hull.cpp
       title: tests/dynamic_convex_hull.cpp
     - icon: ':warning:'
+      path: tests/dynamic_functional_graph_reference.hpp
+      title: tests/dynamic_functional_graph_reference.hpp
+    - icon: ':warning:'
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
@@ -5335,6 +5366,12 @@ data:
     - icon: ':warning:'
       path: tests/fast_analytic998.cpp
       title: tests/fast_analytic998.cpp
+    - icon: ':warning:'
+      path: tests/fast_dynamic_functional_graph_fold.cpp
+      title: tests/fast_dynamic_functional_graph_fold.cpp
+    - icon: ':warning:'
+      path: tests/fast_edge_range_connectivity.cpp
+      title: tests/fast_edge_range_connectivity.cpp
     - icon: ':warning:'
       path: tests/fast_ranked_interval_schedule_index.cpp
       title: tests/fast_ranked_interval_schedule_index.cpp
@@ -5456,6 +5493,9 @@ data:
       path: tests/minimum_enclosing_circle.py
       title: tests/minimum_enclosing_circle.py
     - icon: ':warning:'
+      path: tests/minimum_weighted_enclosing_rectangle.cpp
+      title: tests/minimum_weighted_enclosing_rectangle.cpp
+    - icon: ':warning:'
       path: tests/minor_index.cpp
       title: tests/minor_index.cpp
     - icon: ':warning:'
@@ -5512,6 +5552,9 @@ data:
     - icon: ':warning:'
       path: tests/orthogonal_segment_matching.cpp
       title: tests/orthogonal_segment_matching.cpp
+    - icon: ':warning:'
+      path: tests/orthogonal_segment_nearest.cpp
+      title: tests/orthogonal_segment_nearest.cpp
     - icon: ':warning:'
       path: tests/orthogonal_winding_index.cpp
       title: tests/orthogonal_winding_index.cpp

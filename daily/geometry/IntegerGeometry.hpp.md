@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/orthogonal_segment_nearest.cpp
+    title: benchmarks/orthogonal_segment_nearest.cpp
+  - icon: ':warning:'
     path: benchmarks/triangulated_polygon_path.cpp
     title: benchmarks/triangulated_polygon_path.cpp
   - icon: ':warning:'
@@ -203,6 +206,10 @@ data:
     title: "\u6307\u5B9A\u70B9\u3092\u542B\u3080\u4E09\u89D2\u5F62\u306E\u5185\u5916\
       \u30FB\u5883\u754C\u5225\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
+    path: fast/geometry/OrthogonalSegmentNearest.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8EF8\u5E73\u884C\u7DDA\u5206\u3078\u306E\u6700\
+      \u8FD1\u8DDD\u96E2"
+  - icon: ':warning:'
     path: fast/geometry/TriangulatedPolygonPath.hpp
     title: "\u4E09\u89D2\u5F62\u5206\u5272\u3092\u4F7F\u3046\u5358\u7D14\u591A\u89D2\
       \u5F62\u5185\u306E\u6700\u77ED\u7D4C\u8DEF"
@@ -327,6 +334,9 @@ data:
     path: tests/daily_triangle_point_containment_counts.cpp
     title: tests/daily_triangle_point_containment_counts.cpp
   - icon: ':warning:'
+    path: tests/orthogonal_segment_nearest.cpp
+    title: tests/orthogonal_segment_nearest.cpp
+  - icon: ':warning:'
     path: tests/triangulated_polygon_path.cpp
     title: tests/triangulated_polygon_path.cpp
   _extendedVerifiedWith:
@@ -390,8 +400,10 @@ data:
   isVerificationFile: false
   path: daily/geometry/IntegerGeometry.hpp
   requiredBy:
+  - fast/geometry/OrthogonalSegmentNearest.hpp
   - fast/geometry/TriangulatedPolygonPath.hpp
   - benchmarks/triangulated_polygon_path.cpp
+  - benchmarks/orthogonal_segment_nearest.cpp
   - daily/geometry/OrthogonalPolygonNesting.hpp
   - daily/geometry/MaximumCollinearPoints.hpp
   - daily/geometry/PointMultisetCongruence.hpp
@@ -482,6 +494,7 @@ data:
   - tests/daily_minimum_positive_triangle.cpp
   - tests/daily_maximum_weight_half_plane.cpp
   - tests/daily_grid_and_lattice.cpp
+  - tests/orthogonal_segment_nearest.cpp
   - tests/daily_geometry_checks.cpp
   - tests/daily_point_line_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
