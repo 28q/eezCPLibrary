@@ -42,6 +42,9 @@ data:
       path: benchmarks/bounded_monotone_periods.cpp
       title: benchmarks/bounded_monotone_periods.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_structures.cpp
+      title: benchmarks/bounded_monotone_structures.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_value_dual.cpp
       title: benchmarks/bounded_monotone_value_dual.cpp
     - icon: ':warning:'
@@ -3577,6 +3580,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
       title: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
+      title: fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneLowBand.hpp
       title: fast/convolution/detail/BoundedMonotoneLowBand.hpp
     - icon: ':warning:'
@@ -3588,6 +3594,9 @@ data:
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
       title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneParity.hpp
+      title: fast/convolution/detail/BoundedMonotoneParity.hpp
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
       title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
@@ -4294,6 +4303,9 @@ data:
       path: tests/bounded_monotone_affine_periods.cpp
       title: tests/bounded_monotone_affine_periods.cpp
     - icon: ':warning:'
+      path: tests/bounded_monotone_affine_pieces.cpp
+      title: tests/bounded_monotone_affine_pieces.cpp
+    - icon: ':warning:'
       path: tests/bounded_monotone_low_runs.cpp
       title: tests/bounded_monotone_low_runs.cpp
     - icon: ':warning:'
@@ -4308,6 +4320,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_one_width.cpp
       title: tests/bounded_monotone_one_width.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_parity.cpp
+      title: tests/bounded_monotone_parity.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_value_dual.cpp
       title: tests/bounded_monotone_value_dual.cpp

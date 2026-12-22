@@ -74,8 +74,8 @@ data:
   isVerificationFile: false
   path: tests/bounded_monotone_marginal_fixtures.hpp
   requiredBy:
-  - tests/bounded_monotone_marginal.cpp
   - benchmarks/bounded_monotone_marginal.cpp
+  - tests/bounded_monotone_marginal.cpp
   timestamp: '2026-12-23 04:00:41+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

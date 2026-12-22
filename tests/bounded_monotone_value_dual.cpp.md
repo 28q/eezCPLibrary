@@ -19,6 +19,9 @@ data:
     path: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
     title: fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
+    title: fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneLowBand.hpp
     title: fast/convolution/detail/BoundedMonotoneLowBand.hpp
   - icon: ':warning:'
@@ -30,6 +33,9 @@ data:
   - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneParity.hpp
+    title: fast/convolution/detail/BoundedMonotoneParity.hpp
   - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
     title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
@@ -253,8 +259,54 @@ data:
     \  for(int k=n;k<m-1;++k) {\n            I v=inf;\n            for(int i=0;i<extra;++i)v=std::min(v,aphase[i]+high[k-i]);\n\
     \            for(int i=extra;i<p;++i)v=std::min(v,aphase[i]+low[k-i]);\n     \
     \       z[k]=(v+I(k)*rise)/p;\n        }\n    }\n    return z;\n}\n} // namespace\
-    \ eez::fast::bounded_monotone_min_plus_detail::affine_periods\n#line 2 \"fast/convolution/detail/BoundedMonotoneLowBand.hpp\"\
-    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneLowBand.hpp.html\n\
+    \ eez::fast::bounded_monotone_min_plus_detail::affine_periods\n#line 2 \"fast/convolution/detail/BoundedMonotoneAffinePieces.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneAffinePieces.hpp.html\n\
+    \n#line 10 \"fast/convolution/detail/BoundedMonotoneAffinePieces.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::affine_pieces {\nusing I=__int128_t;\n\
+    using Span=std::span<const std::int64_t>;\ninline constexpr I inf=I(1)<<115;\n\
+    struct Piece {int l,r; I slope;};\nstruct Line {I slope,intercept;};\n\ninline\
+    \ std::vector<Piece> pieces(Span a,int cap){\n    const int n=int(a.size());\n\
+    \    std::vector<Piece> out;\n    for(int at=0;at<n;){\n        const int l=at;\n\
+    \        if(at+1==n){\n            out.push_back({at,at,0});\n            break;\n\
+    \        }\n        const I d=I(a[at+1])-a[at];\n        at+=2;\n        while(at<n\
+    \ && I(a[at])-a[at-1]==d)++at;\n        out.push_back({l,at-1,d});\n        if(int(out.size())>cap)return\
+    \ {};\n    }\n    if(int(out.size())>cap)return {};\n    return out;\n}\n\ninline\
+    \ bool plausible(Span a){\n    if(a.size()<3)return true;\n    int ok=0;\n   \
+    \ for(int t=1;t<=64;++t){\n        const int i=1+int(std::int64_t(t)*(a.size()-3)/64);\n\
+    \        ok+=I(a[i])-a[i-1]==I(a[i+1])-a[i];\n    }\n    return ok>=48;\n}\n\n\
+    // Minimum affine segments on the implicit integer output coordinates.\nstruct\
+    \ Envelope {\n    std::vector<int> slots;\n    std::vector<Line> lines{{0,0}};\n\
+    \    explicit Envelope(int n):slots(4*std::size_t(n)){}\n    I at(int id,int x)const{return\
+    \ lines[id].slope*x+lines[id].intercept;}\n    void insert(int u,int l,int r,int\
+    \ id){\n        if(!slots[u]){slots[u]=id;return;}\n        const int m=l+(r-l)/2;\n\
+    \        if(at(id,m)<at(slots[u],m))std::swap(id,slots[u]);\n        if(r-l<=1)return;\n\
+    \        if(at(id,l)<at(slots[u],l))insert(2*u,l,m,id);\n        else if(at(id,r-1)<at(slots[u],r-1))insert(2*u+1,m,r,id);\n\
+    \    }\n    void segment(int u,int l,int r,int ql,int qr,int id){\n        if(ql<=l\
+    \ && r<=qr){insert(u,l,r,id);return;}\n        const int m=l+(r-l)/2;\n      \
+    \  if(ql<m)segment(2*u,l,m,ql,qr,id);\n        if(m<qr)segment(2*u+1,m,r,ql,qr,id);\n\
+    \    }\n    void add(int len,int l,int r,I slope,int anchor,I exact){\n      \
+    \  if(l>=r)return;\n        const int id=int(lines.size());\n        lines.push_back({slope,exact-slope*anchor});\n\
+    \        segment(1,0,len,l,r,id);\n    }\n    void emit(int u,int l,int r,std::vector<I>&\
+    \ out)const{\n        if(slots[u]){\n            const I d=lines[slots[u]].slope;\n\
+    \            I v=at(slots[u],l);\n            for(int i=l;i<r;++i,v+=d)out[i]=std::min(out[i],v);\n\
+    \        }\n        if(r-l>1){\n            const int m=l+(r-l)/2;\n         \
+    \   emit(2*u,l,m,out);emit(2*u+1,m,r,out);\n        }\n    }\n};\n\nstruct Statistics\
+    \ {int a=0,b=0,segments=0;};\n\ninline std::vector<I> product(Span a,Span b,int\
+    \ cap=60000,int floor=1024,bool sample=true,Statistics* stat=nullptr){\n    if(a.empty()||b.empty()||std::min(a.size(),b.size())<std::size_t(floor))return\
+    \ {};\n    const int len=int(a.size()+b.size()-1);\n    if(len>2'000'000 || (sample\
+    \ && (!plausible(a)||!plausible(b))))return {};\n    const int budget=std::min(cap,std::max(64,len/3));\n\
+    \    auto p=pieces(a,budget);\n    if(p.empty())return {};\n    auto q=pieces(b,budget/int(p.size()));\n\
+    \    if(q.empty())return {};\n    Envelope env(len);\n    env.lines.reserve(1+2*p.size()*q.size());\n\
+    \    for(const auto& x:p)for(const auto& y:q){\n        const int l=x.l+y.l,r=x.r+y.r+1;\n\
+    \        const I v=I(a[x.l])+b[y.l];\n        const bool a_first=x.slope<=y.slope;\n\
+    \        const I lo=a_first?x.slope:y.slope,hi=a_first?y.slope:x.slope;\n    \
+    \    // Allocate index increments to the cheaper slope first.\n        const int\
+    \ t=l+(a_first?x.r-x.l:y.r-y.l);\n        if(lo==hi)env.add(len,l,r,lo,l,v);\n\
+    \        else{\n            env.add(len,l,t+1,lo,l,v);\n            env.add(len,t+1,r,hi,t,v+lo*(t-l));\n\
+    \        }\n    }\n    std::vector<I> out(len,inf);\n    env.emit(1,0,len,out);\n\
+    \    if(stat)*stat={int(p.size()),int(q.size()),int(env.lines.size())-1};\n  \
+    \  return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::affine_pieces\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneLowBand.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneLowBand.hpp.html\n\
     #line 9 \"fast/convolution/detail/BoundedMonotoneLowBand.hpp\"\n\nnamespace eez::fast::bounded_monotone_min_plus_detail\
     \ {\n\ntemplate<class T>\nstruct TiledBand {\n    static constexpr int log_width\
     \ = 11;\n    static constexpr int width = 1 << log_width;\n    std::vector<T>\
@@ -714,7 +766,88 @@ data:
     \            if(stat)*stat=measured;\n            return {};\n        }\n    \
     \    start+=blen;\n    }\n    if(stat)*stat=measured;\n    return out;\n}\n\n\
     } // namespace eez::fast::bounded_monotone_min_plus_detail::one_width\n#line 2\
-    \ \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
+    \ \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
+    \n#line 12 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::parity_band {\nusing I=__int128_t;\n\
+    using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\nstruct Shape\
+    \ { U lower_high=std::numeric_limits<U>::max(),upper_low=0; };\ninline Shape phase(Span\
+    \ x) {\n    Shape out;\n    for(std::size_t i=1;i<x.size();++i){\n        const\
+    \ U delta=U(x[i])-U(x[i-1]);\n        if(i&1)out.lower_high=std::min(out.lower_high,delta);\n\
+    \        else out.upper_low=std::max(out.upper_low,delta);\n    }\n    return\
+    \ out;\n}\n\ninline Shape phase_sample(Span a){\n    const int hi=int(a.size()/2),lo=int((a.size()-1)/2);\n\
+    \    Shape w;\n    constexpr int probes=12;\n    for(int i=0;i<probes;++i){\n\
+    \        const int x=2*int(std::int64_t(i)*(hi-1)/(probes-1))+1;\n        w.lower_high=std::min(w.lower_high,U(a[x])-U(a[x-1]));\n\
+    \        if(lo){\n            const int y=2*int(std::int64_t(i)*(lo-1)/(probes-1))+2;\n\
+    \            w.upper_low=std::max(w.upper_low,U(a[y])-U(a[y-1]));\n        }\n\
+    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192){\n\
+    \    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return {};\n\
+    \    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
+    \ || bp.lower_high<ap.upper_low)return {};\n    // An odd/odd pair can move the\
+    \ coordinate with a successor\n    // forward to its next even index and the other\
+    \ one backward.\n    // Only the double odd terminal pair has neither move available.\n\
+    \    const auto sa=phase(a),sb=phase(b);\n    if(sa.lower_high<sb.upper_low ||\
+    \ sb.lower_high<sa.upper_low)return {};\n    const int n=int((a.size()+1)/2),m=int((b.size()+1)/2);\n\
+    \    if(std::min(n,m)<16)return {};\n    const int original=int(a.size()+b.size()-1),odd_n=original/2;\n\
+    \    const I den=n+(m-2);\n    const I p=(I(a[2*(n-1)])-a[0]+I(b[2*(m-1)])-b[0]+den/2)/den;\n\
+    \    const auto bounds=[&](Span x,int len){\n        I lo=x[0],hi=lo;\n      \
+    \  for(int i=1;i<len;++i) {\n            const I value=I(x[2*i])-p*i;\n      \
+    \      lo=std::min(lo,value);hi=std::max(hi,value);\n        }\n        return\
+    \ std::pair{lo,hi};\n    };\n    const auto [alo,ahi]=bounds(a,n);\n    const\
+    \ auto [blo,bhi]=bounds(b,m);\n    const U low=std::min(sa.lower_high,sb.lower_high);\n\
+    \    U high=low;\n    for(std::size_t i=1;i<a.size();i+=2)high=std::max(high,U(a[i])-U(a[i-1]));\n\
+    \    for(std::size_t j=1;j<b.size();j+=2)high=std::max(high,U(b[j])-U(b[j-1]));\n\
+    \    using T=std::uint32_t;\n    constexpr T missing=std::numeric_limits<T>::max();\n\
+    \    if(ahi-alo+bhi-blo+I(high-low)>=missing)return {};\n    std::vector<T> a0(n),b0(m),ea(n,missing),eb(m,missing);\n\
+    \    for(int i=0;i<n;++i){\n        a0[i]=T(I(a[2*i])-p*i-alo);\n        if(2*std::size_t(i)+1<a.size())ea[i]=T(U(a[2*i+1])-U(a[2*i])-low);\n\
+    \    }\n    for(int j=0;j<m;++j){\n        b0[m-1-j]=T(I(b[2*j])-p*j-blo);\n \
+    \       if(2*std::size_t(j)+1<b.size())eb[m-1-j]=T(U(b[2*j+1])-U(b[2*j])-low);\n\
+    \    }\n    constexpr int lg=4,W=1<<lg;\n    const int levels=int(std::bit_width(unsigned(std::min(n,m))))-lg;\n\
+    \    std::vector<std::vector<T>> am(levels),bm(levels);\n    am[0].resize(n/W);bm[0].resize(m-W+1);\n\
+    \    for(int i=0;i<n/W;++i)am[0][i]=*std::min_element(a0.begin()+i*W,a0.begin()+(i+1)*W);\n\
+    \    std::vector<T> tmp(m);\n    T v=missing;\n    for(int j=0;j<m;++j){\n   \
+    \     if(j%W==0)v=missing;\n        tmp[j]=v=std::min(v,b0[j]);\n    }\n    for(int\
+    \ j=m-1;j>=0;--j){\n        if(j==m-1 || j%W==W-1)v=missing;\n        v=std::min(v,b0[j]);\n\
+    \        if(j<=m-W)bm[0][j]=std::min(v,tmp[j+W-1]);\n    }\n    for(int t=1;t<levels;++t){\n\
+    \        const int width=W<<t,half=width/2;\n        am[t].resize(n/width);bm[t].resize(m-width+1);\n\
+    \        for(int i=0;i<n/width;++i)am[t][i]=std::min(am[t-1][2*i],am[t-1][2*i+1]);\n\
+    \        for(int j=0;j<=m-width;++j)bm[t][j]=std::min(bm[t-1][j],bm[t-1][j+half]);\n\
+    \    }\n    std::vector<I> out(original);\n    if(a.size()%2==0 && b.size()%2==0)out.back()=I(a.back())+b.back();\n\
+    \    int prev_even=0,prev_odd=0;\n    for(int k=0;k<n+(m-1);++k){\n        const\
+    \ int offset=m-1-k,l=std::max(0,-offset),r=std::min(n,k+1);\n        const bool\
+    \ odd=k<odd_n;\n        const I base=alo+blo+p*k;\n        T ev=missing,od=missing;\n\
+    \        int ei=std::clamp(prev_even,l,r-1),oi=std::clamp(prev_odd,l,r-1);\n \
+    \       const auto even_term=[&](int i){return T(a0[i]+b0[i+offset]);};\n    \
+    \    // On any real odd diagonal, at least one odd variant exists\n        //\
+    \ for every pair; the only double-missing pair is the final\n        // even diagonal\
+    \ in the both-odd case, which is not visited here.\n        const auto odd_term=[&](int\
+    \ i){return T(even_term(i)+std::min(ea[i],eb[i+offset]));};\n        const auto\
+    \ visit=[&](int i) {\n            const T x=even_term(i);\n            if(x<ev){ev=x;ei=i;}\n\
+    \            if(odd){\n                const T y=T(x+std::min(ea[i],eb[i+offset]));\n\
+    \                if(y<od){od=y;oi=i;}\n            }\n        };\n        visit(ei);visit(oi);visit(l);visit(r-1);\n\
+    \        if(ei+1<r)visit(ei+1);\n        const auto lower=[&](int t,int i){return\
+    \ T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n        const auto search=[&](auto&&\
+    \ self,int t,int i,T bound)->void {\n            if(bound>=ev && (!odd || bound>=od))return;\n\
+    \            if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
+    \ || bound>=od) {\n                    for(int x=i;x<i+W;++x)ne=std::min(ne,even_term(x));\n\
+    \                }else if(bound>=ev){\n                    for(int x=i;x<i+W;++x)no=std::min(no,odd_term(x));\n\
+    \                }else{\n                    for(int x=i;x<i+W;++x){\n       \
+    \                 const T v=even_term(x);\n                        ne=std::min(ne,v);\n\
+    \                        no=std::min(no,T(v+std::min(ea[x],eb[x+offset])));\n\
+    \                    }\n                }\n                if(ne<ev){\n      \
+    \              ev=ne;int j=i;while(even_term(j)!=ne)++j;ei=j;\n              \
+    \  }\n                if(no<od){\n                    od=no;int j=i;while(odd_term(j)!=no)++j;oi=j;\n\
+    \                }\n                return;\n            }\n            const\
+    \ int j=i+(W<<(t-1));\n            const T a_bound=lower(t-1,i),b_bound=lower(t-1,j);\n\
+    \            if(a_bound<=b_bound){self(self,t-1,i,a_bound);self(self,t-1,j,b_bound);}\n\
+    \            else{self(self,t-1,j,b_bound);self(self,t-1,i,a_bound);}\n      \
+    \  };\n        int i=l;\n        for(;i<r && i%W!=0;++i)visit(i);\n        while(r-i>=W){\n\
+    \            const int lg_width=int(std::bit_width(unsigned(r-i)))-1;\n      \
+    \      const int align=i?int(std::countr_zero(unsigned(i))):lg_width;\n      \
+    \      const int t=std::min(align,lg_width)-lg;\n            search(search,t,i,lower(t,i));\n\
+    \            i+=W<<t;\n        }\n        for(;i<r;++i)visit(i);\n        prev_even=ei;prev_odd=oi;\n\
+    \        out[2*k]=base+ev;\n        if(odd)out[2*k+1]=base+I(low)+od;\n    }\n\
+    \    return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::parity_band\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneValueDual.hpp.html\n\
     \n#line 8 \"fast/convolution/detail/BoundedMonotoneValueDual.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::value_dual_detail {\nusing I =\
     \ __int128_t;\nusing Span = std::span<const std::int64_t>;\n\n// The differences\
@@ -729,7 +862,7 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 22 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 24 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -1130,23 +1263,24 @@ data:
     \           return restore(plateau_product<std::uint64_t>(a, b), natural);\n \
     \       return restore(plateau_product<U>(a, b), natural);\n    }\n\n    if (auto\
     \ z = value_dual(a, b); !z.empty()) return z;\n    if (auto z = marginal_band::product(a,\
-    \ b); !z.empty()) return z;\n\n    Line best = natural, packed = natural;\n  \
-    \  const I slope = natural.range(); // sum of rises\n    for (const std::int64_t\
-    \ q : {1, 2, 4, 8, 16, 64}) {\n        const I den = std::int64_t(n) + m - 2;\n\
-    \        const I p = (slope * q + den / 2) / den;\n        if (p % 2 == 0 && q\
-    \ != 1) continue; // already tried this exact line\n        const Line v = profile(a,\
-    \ b, p, q);\n        if (v.range() * best.q < best.range() * v.q) best = v;\n\
-    \        if (v.range() < packed.range()) packed = v;\n    }\n    namespace ntt\
-    \ = eez::daily::ntt998;\n    const auto fits = [&](I width) {\n        return\
-    \ std::size_t(std::min(n, m)) < ntt::mod &&\n               width < I(ntt::max_size\
-    \ / std::size_t(len)) && width <= 16;\n    };\n    if (fits(packed.range())) {\n\
-    \        if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;\n \
-    \       return narrow_band(a, b, packed, 1);\n    }\n    const I d = lattice(a,\
-    \ b, best);\n    if (d > 1 && fits(best.range() / d)) {\n        if (auto c =\
-    \ dense_zero_band(a, b, best); !c.empty()) return c;\n        return narrow_band(a,\
-    \ b, best, d);\n    }\n    if (auto c = few_values(a, b, best); !c.empty()) return\
-    \ c;\n    if (best.range() <= std::numeric_limits<std::uint32_t>::max()) return\
-    \ branch<std::uint32_t>(a, b, best);\n    if (best.range() <= std::numeric_limits<std::uint64_t>::max())\
+    \ b); !z.empty()) return z;\n    if (auto z = parity_band::product(a, b); !z.empty())\
+    \ return z;\n    if (auto z = affine_pieces::product(a, b); !z.empty()) return\
+    \ z;\n\n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
+    \ // sum of rises\n    for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n \
+    \       const I den = std::int64_t(n) + m - 2;\n        const I p = (slope * q\
+    \ + den / 2) / den;\n        if (p % 2 == 0 && q != 1) continue; // already tried\
+    \ this exact line\n        const Line v = profile(a, b, p, q);\n        if (v.range()\
+    \ * best.q < best.range() * v.q) best = v;\n        if (v.range() < packed.range())\
+    \ packed = v;\n    }\n    namespace ntt = eez::daily::ntt998;\n    const auto\
+    \ fits = [&](I width) {\n        return std::size_t(std::min(n, m)) < ntt::mod\
+    \ &&\n               width < I(ntt::max_size / std::size_t(len)) && width <= 16;\n\
+    \    };\n    if (fits(packed.range())) {\n        if (auto c = dense_zero_band(a,\
+    \ b, packed); !c.empty()) return c;\n        return narrow_band(a, b, packed,\
+    \ 1);\n    }\n    const I d = lattice(a, b, best);\n    if (d > 1 && fits(best.range()\
+    \ / d)) {\n        if (auto c = dense_zero_band(a, b, best); !c.empty()) return\
+    \ c;\n        return narrow_band(a, b, best, d);\n    }\n    if (auto c = few_values(a,\
+    \ b, best); !c.empty()) return c;\n    if (best.range() <= std::numeric_limits<std::uint32_t>::max())\
+    \ return branch<std::uint32_t>(a, b, best);\n    if (best.range() <= std::numeric_limits<std::uint64_t>::max())\
     \ return branch<std::uint64_t>(a, b, best);\n    return branch<U>(a, b, best);\n\
     }\n\n} // namespace eez::fast\n#line 3 \"tests/bounded_monotone_value_dual.cpp\"\
     \n#include <climits>\n#include <iostream>\n#include <random>\nusing namespace\
@@ -1211,15 +1345,17 @@ data:
   - daily/algorithm/Smawk.hpp
   - daily/convolution/ntt998.hpp
   - fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
+  - fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
   - fast/convolution/detail/BoundedMonotoneLowBand.hpp
   - fast/convolution/detail/BoundedMonotoneLowRuns.hpp
   - fast/convolution/detail/BoundedMonotoneMarginal.hpp
   - fast/convolution/detail/BoundedMonotoneOneWidth.hpp
+  - fast/convolution/detail/BoundedMonotoneParity.hpp
   - fast/convolution/detail/BoundedMonotoneValueDual.hpp
   isVerificationFile: false
   path: tests/bounded_monotone_value_dual.cpp
   requiredBy: []
-  timestamp: '2026-12-23 04:00:41+09:00'
+  timestamp: '2026-12-23 04:17:32+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bounded_monotone_value_dual.cpp

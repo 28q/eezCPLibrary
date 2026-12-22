@@ -116,11 +116,11 @@ data:
   isVerificationFile: false
   path: daily/geometry/CircleIntersection.hpp
   requiredBy:
-  - tests/daily_geometry_basics.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_geometric_search.cpp
   - daily/geometry/DiskUnionMeasure.hpp
   - daily/geometry/FixedRadiusDisk.hpp
+  - tests/daily_geometric_search.cpp
+  - tests/daily_geometry_basics.cpp
+  - tests/daily_solid_and_visibility.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
