@@ -1,0 +1,26 @@
+name: Subarray coverage spectrum
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/SubarrayCoverageSpectrum.hpp"
+      - "tests/subarray_coverage_spectrum.cpp"
+      - "docs/data-structure/SubarrayCoverageSpectrum.md"
+      - ".github/workflows/subarray-coverage-spectrum.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exhaustive and quadratic oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/subarray_coverage_spectrum.cpp -o /tmp/subarray-coverage && /tmp/subarray-coverage
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/SubarrayCoverageSpectrum.md | sed '1d;$d' > /tmp/subarray-coverage-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/subarray-coverage-example.cpp -o /tmp/coverage-example && /tmp/coverage-example

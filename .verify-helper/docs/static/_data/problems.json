@@ -26998,5 +26998,23 @@
     "how": "MinCostBackcopyParse::solve に列・位置別のリテラル料金と距離及び長さの範囲を指定した Tier の列を渡す。自己重なりの可否は各 Tier で指定し、元のコピー開始番号も復元できる。",
     "cost": "距離の狭い Tier は距離を直接走査。距離の広い Tier は共有する接尾辞索引を使う。料金候補は単調キューで集約し、Tier と始点の組の個数に上限を設定できる。",
     "tags": "後方コピー LZ分割 LZ77 距離制限 長さ制限 最小費用 コスト付き圧縮 backcopy minimum-cost parsing suffix array backreference"
+  },
+  "fast/graph/CographCotree.hpp": {
+    "problem": "単純無向グラフが誘導 P4 を持たないかを判定し、非交和と結合の分解木を得る。",
+    "how": "cograph_cotree(n,edges) で頂点を葉とする二分木を求める。重み付き最大クリーク・独立集合と最小色数の彩色を復元できる。",
+    "cost": "頂点数 N、辺数 M として構築 O((N+M) log N) 時間・O(N+M) 空間。各最適化 API は O(N)。",
+    "tags": "カグラフ コグラフ 誘導パス P4 cotree LexBFS モジュラー分解 クリーク 独立集合 彩色 cograph modular decomposition weighted clique independent set"
+  },
+  "fast/data-structure/SubarrayCoverageSpectrum.hpp": {
+    "problem": "整数列と順序付きの出現回数の要求に対し、先頭から指定個数の要求をすべて満たす部分配列の数・長さ統計・端点重みの和を求める。全 MEX の分布にも対応。",
+    "how": "SubarrayCoverageSpectrum::count / moments / weighted に列と Requirement{symbol,min_count} の列を渡す。MEX 専用には mex_histogram または mex_weighted_histogram。空区間は除く。",
+    "cost": "列長 N、要求数 M、階層ビット集合の高さ B。照合 O((N+M) log(M+2))、集計 O((N+M)B) 時間。MEX 専用は O(NB) 時間、O(N) 領域。",
+    "tags": "部分配列 MEX ヒストグラム 頻度 分布 多重集合 回数制限 出現回数 位置重み 長さモーメント subarray coverage spectrum mex histogram quota length moments"
+  },
+  "fast/geometry/DynamicManhattanClosestPair.hpp": {
+    "problem": "座標・有効期間・補正値のある点が与えられる。各時刻で、マンハッタン距離と補正値の和が最小の点対を求める。",
+    "how": "dynamic_manhattan_closest_pair に全期間を渡す。異色制約を指定でき、最小値と点の入力番号を返す。",
+    "cost": "時刻数 T、点数 N、時間木への格納数 P。ロールバックは O(T+(N+P)log²(N+1)) 時間。",
+    "tags": "動的最近点対 マンハッタン距離 有効期間 点追加削除 異色 ロールバック オフライン dynamic closest pair Manhattan interval lifetime"
   }
 }
