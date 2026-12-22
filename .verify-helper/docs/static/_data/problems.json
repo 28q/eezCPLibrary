@@ -28457,5 +28457,35 @@
       }
     ],
     "tags": "多肢選択ナップサック min-plus 最小和畳み込み 全係数 凸列 短い列 knapsack min-plus convolution Zhou"
+  },
+  "fast/data-structure/HotPivotWaveletMatrix.hpp": {
+    "problem": "同じ値が頻出する非負整数列と、位置を指定した挿入・削除・上書きが与えられる。各区間で k 番目に小さい値や、指定した値域の要素数を求める。",
+    "statement": "頻出値を含む非負整数列について、要素を編集しながら区間の順位・値域頻度を求める。",
+    "how": "頻出値をビット列で分離し、ほかの値だけを通常版の動的 Wavelet Matrix に格納する。頻出値は指定してもよい。候補がなければ通常版を使う。",
+    "cost": "構築後の最大列長 H、最大の頻出値以外の個数 Hc（ともに最低 2）、ビット幅 W。頻出値の挿入・削除・個数 O(log H)、ほかの操作 O(log H + W log Hc)。",
+    "cost_parts": [
+      {
+        "text": "構築後の最大列長 H、最大の頻出値以外の個数 Hc（ともに最低 2）、ビット幅 W。頻出値の挿入・削除・個数 "
+      },
+      {
+        "text": "O(log H)",
+        "tex": "O(\\log H)"
+      },
+      {
+        "text": "、ほかの操作 "
+      },
+      {
+        "text": "O(log H + W log Hc)",
+        "tex": "O(\\log H + W\\log H_c)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "動的ウェーブレット行列 頻出値 初期値 既定値 疎な変更 区間k番目 中央値 順位 区間頻度 dynamic wavelet matrix hot pivot skew repeated value",
+    "constraints": [
+      "値は固定した W ビットの非負整数。位置・順位は 0 始まり。区間は半開区間。",
+      "選択した頻出値は、build で再構築するまで固定される。長さは INT_MAX - 63 以下。"
+    ]
   }
 }
