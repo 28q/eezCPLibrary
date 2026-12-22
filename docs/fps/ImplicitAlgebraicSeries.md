@@ -5,15 +5,15 @@ documentation_of: ../../daily/fps/ImplicitAlgebraicSeries.hpp
 
 ## 問題
 
-係数が形式的冪級数の方程式 \(P(x,y)=0\) と定数項 \(y(0)\) が与えられる。条件を満たす \(y(x)\) の先頭 \(N\) 項を求める。
+係数が形式的冪級数の方程式 $$P(x,y)=0$$ と定数項 $$y(0)$$ が与えられる。条件を満たす $$y(x)$$ の先頭 $$N$$ 項を求める。
 
 ## API
 
 `eez::daily::implicit_algebraic_series(fps,coeff,constant,n)`
 
-`fps` は `FormalPowerSeries` の演算オブジェクト。`coeff[j]` は \(y^j\) の係数となる \(x\) の級数を低次順に並べたもの（省略係数は0）。精度0なら検査せず空列を返す。精度が正なら \(P(0,\mathrm{constant})=0\) を要求し、違反は `std::invalid_argument`。\(\partial P/\partial y(0,\mathrm{constant})\) が単元であることも必要で、非単元は逆元計算のエラーとなる。
+`fps` は `FormalPowerSeries` の演算オブジェクト。`coeff[j]` は $$y^j$$ の係数となる $$x$$ の級数を低次順に並べたもの（省略係数は0）。精度0なら検査せず空列を返す。精度が正なら $$P(0,\mathrm{constant})=0$$ を要求し、違反は `std::invalid_argument`。$$\partial P/\partial y(0,\mathrm{constant})$$ が単元であることも必要で、非単元は逆元計算のエラーとなる。
 小標数や合成数法でも、この単元条件と畳み込みの契約を満たせば使える。階乗や次数による除算はしない。指定定数でこの条件を満たす解は一意。単元でない場合に解が存在しないと述べるものではなく、その設定は対象外。
-$D$ は $y$ の係数として渡した級数の個数。畳み込み時間 \(M(N)\) は \(M(N)/N\) が非減少とする。
+$D$ は $y$ の係数として渡した級数の個数。畳み込み時間 $$M(N)$$ は $$M(N)/N$$ が非減少とする。
 
 ## 計算量
 

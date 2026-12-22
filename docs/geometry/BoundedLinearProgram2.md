@@ -1,6 +1,6 @@
 ---
 title: 閉区間の箱と半平面上の2変数線形計画
-documentation_of: //daily/geometry/BoundedLinearProgram2.hpp
+documentation_of: ../../daily/geometry/BoundedLinearProgram2.hpp
 ---
 
 整数係数の半平面と軸平行な箱で定まる連続領域で、線形目的関数を最大化します。
