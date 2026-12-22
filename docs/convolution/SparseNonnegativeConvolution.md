@@ -3,6 +3,7 @@ title: 非負整数係数の疎な畳み込み
 documentation_of: ../../fast/convolution/SparseNonnegativeConvolution.hpp
 ---
 
+<!-- eez:problem-statement -->
 ## 問題
 
 非負整数係数の多項式 $$A(x),B(x)$$ が、零でない項の「指数・係数」の組として与えられる。積 $$A(x)B(x)$$ の零でない項を、指数の昇順で求める。
