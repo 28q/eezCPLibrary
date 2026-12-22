@@ -27131,5 +27131,29 @@
     "how": "EdgeRangeConnectivityIndex・EdgeRangeParityIndex は区間集計を任意順で処理する。頂点対は edge_range_connected・edge_range_parity_relations で一括処理できる。",
     "cost": "頂点数 N、辺数 M として表の構築 O(N+M log N+M log M)、区間集計 O(log M)。端点照会 Q 件は一括 O(N+(M+Q)log N+Q log Q)。",
     "tags": "辺列 区間連結性 全域森 閉路階数 二部性 矛盾 パリティ XOR 制約 自己ループ 多重辺 wavelet matrix edge range connectivity signed parity bipartite cycle rank"
+  },
+  "fast/geometry/SubarrayLinearSupport.hpp": {
+    "problem": "2次元の点列と区間・方向ベクトルに対し、その方向との内積が最大・最小になる点、その番号、方向幅を求める。点列は任意順。",
+    "how": "SubarrayLinearSupport の maximum・minimum・width を使う。区間木上の凸包に方向を伝播し、角度の二分探索を共有する。",
+    "cost": "O(N log(N+1)) 前処理・領域、既定で O(log(N+1)) 問い合わせ。前処理の軽い個別二分探索も選べる。",
+    "tags": "点列 部分列 区間 幾何 凸包 幅 内積 線形形式 方向 半平面 最大値 最小値 極点 分数カスケード fractional cascading range support function dot product convex hull"
+  },
+  "fast/optimization/ForestIsotonicRegression.hpp": {
+    "problem": "根付き森・頂点のラベル上下限・親から子への最小増分・非対称重み付き観測値に対し、絶対誤差の重み付き合計が最小のラベル列を求める。",
+    "how": "ForestIsotonicRegression::solve が頂点ごとに最小の最適ラベルと費用を返す。凸区分線形DPの傾きを、併合できるヒープで管理する。",
+    "cost": "頂点数 N、観測数 K として O((N+K) log(N+K+1)) 時間、O(N+K) 領域。",
+    "tags": "単調回帰 L1 重み付き 非対称 分位点 根付き森 木DP slope trick 左偏ヒープ 条件付き isotonic regression quantile forest bounded labels weighted absolute loss"
+  },
+  "fast/graph/OfflineDynamicSpanningForest.hpp": {
+    "problem": "無向グラフの辺の追加・削除・重み変更の列に対し、各時刻の最小全域森の重みと連結成分数、必要なら森に出入りする辺番号を求める。",
+    "how": "OfflineDynamicSpanningForest::solve が元の辺番号順に固定重みの有効区間を作り、既存の IntervalMSF で解く。任意で初期森と各変更の元の辺番号による差分を返す。",
+    "cost": "V 個の固定重み有効区間を作って IntervalMSF に渡す線形変換。最小全域森の計算量は IntervalMSF と同じ。",
+    "tags": "最小全域木 最小全域森 動的 辺追加 辺削除 重み変更 Kruskal クラスカル 有効区間 オフライン MST MSF offline dynamic minimum spanning forest edge update interval"
+  },
+  "fast/data-structure/OfflineDistinctSubarrayFolds.hpp": {
+    "problem": "列と結合的な二項演算に対し、指定区間内の部分配列を畳み込んで得られる値の種類数を求める。長さ制限を指定でき、k 番目に小さい値とそれを取る部分配列も返せる。",
+    "how": "offline_distinct_subarray_folds が左から順に畳み込む。等価な値の最大始点を走査して種類数を数え、順位が必要な場合は値域を二分する。",
+    "cost": "走査する長さ N、suffix run 総数 S、始点更新数 U、値の種類数 D、問い合わせ Q 件として O(N+S log D+(U+Q)log N+Q log Q)。有効な順位照会 K 件は追加 O((U+K)log D log N)。一般の演算では S が二次になりうる。",
+    "tags": "区間 部分配列 fold 種類数 異なる値 順位 k番目 証拠 GCD 最大公約数 ビットOR ビットAND 長さ制限 distinct subarray fold count rank witness"
   }
 }

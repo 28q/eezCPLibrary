@@ -1,0 +1,38 @@
+name: Fast bounded forest isotonic regression
+on:
+  pull_request:
+    paths:
+      - "fast/optimization/ForestIsotonicRegression.hpp"
+      - "docs/optimization/ForestIsotonicRegression.md"
+      - "tests/forest_isotonic_regression.cpp"
+      - "benchmarks/forest_isotonic_regression.cpp"
+      - ".github/workflows/forest-isotonic-regression.yml"
+  push:
+    paths:
+      - "fast/optimization/ForestIsotonicRegression.hpp"
+      - "docs/optimization/ForestIsotonicRegression.md"
+      - "tests/forest_isotonic_regression.cpp"
+      - "benchmarks/forest_isotonic_regression.cpp"
+      - ".github/workflows/forest-isotonic-regression.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact forest labels, costs, bounds and signed limits without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/forest_isotonic_regression.cpp -o /tmp/forest-isotonic-oracle
+          /tmp/forest-isotonic-oracle
+          printf '#include "fast/optimization/ForestIsotonicRegression.hpp"\nint main(){}\n' >/tmp/forest-isotonic-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/forest-isotonic-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/optimization/ForestIsotonicRegression.md >/tmp/forest-isotonic-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/forest-isotonic-example.cpp -o /tmp/forest-isotonic-example
+          /tmp/forest-isotonic-example

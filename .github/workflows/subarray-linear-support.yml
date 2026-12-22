@@ -1,0 +1,40 @@
+name: Fast indexed subarray support
+on:
+  pull_request:
+    paths:
+      - "fast/geometry/SubarrayLinearSupport.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "docs/geometry/SubarrayLinearSupport.md"
+      - "tests/subarray_linear_support.cpp"
+      - "benchmarks/subarray_linear_support.cpp"
+      - ".github/workflows/subarray-linear-support.yml"
+  push:
+    paths:
+      - "fast/geometry/SubarrayLinearSupport.hpp"
+      - "daily/geometry/IntegerGeometry.hpp"
+      - "docs/geometry/SubarrayLinearSupport.md"
+      - "tests/subarray_linear_support.cpp"
+      - "benchmarks/subarray_linear_support.cpp"
+      - ".github/workflows/subarray-linear-support.yml"
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exact range extrema, width and stable witnesses without AVX
+        run: |
+          flags=(-std=c++20 -O2 -pedantic-errors -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=undefined tests/subarray_linear_support.cpp -o /tmp/subarray-support-oracle
+          /tmp/subarray-support-oracle
+          printf '#include "fast/geometry/SubarrayLinearSupport.hpp"\nint main(){}\n' >/tmp/subarray-support-header.cpp
+          "$CXX" "${flags[@]}" -I. -fsyntax-only /tmp/subarray-support-header.cpp
+          sed -n '/^~~~cpp$/,/^~~~$/ { /^~~~/d; p; }' docs/geometry/SubarrayLinearSupport.md >/tmp/subarray-support-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/subarray-support-example.cpp -o /tmp/subarray-support-example
+          /tmp/subarray-support-example

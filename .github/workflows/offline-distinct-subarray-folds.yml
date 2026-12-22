@@ -1,0 +1,35 @@
+name: Offline distinct subarray folds
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/OfflineDistinctSubarrayFolds.hpp"
+      - "docs/data-structure/OfflineDistinctSubarrayFolds.md"
+      - "tests/fast_offline_distinct_subarray_folds.cpp"
+      - "benchmarks/offline_distinct_subarray_folds.cpp"
+      - "daily/algorithm/SubarrayFoldRuns.hpp"
+      - ".github/workflows/offline-distinct-subarray-folds.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  offline-distinct-subarray-folds:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test distinct folds and example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fast_offline_distinct_subarray_folds.cpp -o /tmp/offline-distinct-folds-test
+          /tmp/offline-distinct-folds-test
+          printf '#include "fast/data-structure/OfflineDistinctSubarrayFolds.hpp"\nint main() {}\n' > /tmp/offline-distinct-folds-header.cpp
+          "$CXX" $flags -I. /tmp/offline-distinct-folds-header.cpp -o /tmp/offline-distinct-folds-header
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/OfflineDistinctSubarrayFolds.md | sed '1d;$d' > /tmp/offline-distinct-folds-example.cpp
+          "$CXX" $flags -I. /tmp/offline-distinct-folds-example.cpp -o /tmp/offline-distinct-folds-example
+          /tmp/offline-distinct-folds-example
