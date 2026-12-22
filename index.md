@@ -21,6 +21,12 @@ data:
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
     - icon: ':warning:'
+      path: benchmarks/cograph_cotree.cpp
+      title: benchmarks/cograph_cotree.cpp
+    - icon: ':warning:'
+      path: benchmarks/dynamic_manhattan_closest_pair.cpp
+      title: benchmarks/dynamic_manhattan_closest_pair.cpp
+    - icon: ':warning:'
       path: benchmarks/edge_trussness.cpp
       title: benchmarks/edge_trussness.cpp
     - icon: ':warning:'
@@ -53,6 +59,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/sparse_affine_chain.cpp
       title: benchmarks/sparse_affine_chain.cpp
+    - icon: ':warning:'
+      path: benchmarks/subarray_coverage_spectrum.cpp
+      title: benchmarks/subarray_coverage_spectrum.cpp
     - icon: ':warning:'
       path: benchmarks/triangulated_polygon_path.cpp
       title: benchmarks/triangulated_polygon_path.cpp
@@ -3426,6 +3435,10 @@ data:
       path: fast/data-structure/RangeStableSort.hpp
       title: "\u533A\u9593\u306E\u5B89\u5B9A\u30BD\u30FC\u30C8\u3068\u9806\u5E8F\u4ED8\
         \u304D\u96C6\u7D04"
+    - icon: ':warning:'
+      path: fast/data-structure/SubarrayCoverageSpectrum.hpp
+      title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB\
+        \u5168 MEX \u306E\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
     - icon: ':heavy_check_mark:'
       path: fast/data-structure/TravelBeats.hpp
       title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\
@@ -3559,6 +3572,10 @@ data:
       title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3068\u51F8\u5305\u306E\u9762\
         \u7A4D\u30FB\u63A5\u7DDA\u30FB\u652F\u6301\u70B9 (DynamicConvexHull)"
     - icon: ':warning:'
+      path: fast/geometry/DynamicManhattanClosestPair.hpp
+      title: "\u70B9\u306E\u8FFD\u52A0\u30FB\u524A\u9664\u3092\u542B\u3080\u30DE\u30F3\
+        \u30CF\u30C3\u30BF\u30F3\u6700\u8FD1\u70B9\u5BFE"
+    - icon: ':warning:'
       path: fast/geometry/IndexedDynamicHull.hpp
       title: "\u524A\u9664\u6642\u523B\u304C\u672A\u77E5\u306E\u52D5\u7684\u51F8\u5305\
         \u3092\u511F\u5374 O(log^(3/2) N) \u3067\u66F4\u65B0\u3059\u308B (IndexedDynamicHull)"
@@ -3617,6 +3634,10 @@ data:
       path: fast/graph/CliqueCircuit.hpp
       title: "\u5168\u30AF\u30EA\u30FC\u30AF\u306E\u91CD\u307F\u30FB\u611F\u5EA6\u30FB\
         \u9806\u4F4D\u30A2\u30AF\u30BB\u30B9"
+    - icon: ':warning:'
+      path: fast/graph/CographCotree.hpp
+      title: "\u30AB\u30B0\u30E9\u30D5\u306E\u5224\u5B9A\u3068\u548C\u30FB\u7D50\u5408\
+        \u306E\u5206\u89E3\u6728"
     - icon: ':heavy_check_mark:'
       path: fast/graph/DynamicComponents.hpp
       title: "\u52D5\u7684\u9023\u7D50\u6027\u3068\u6210\u5206\u4E00\u62EC\u4F5C\u7528"
@@ -3960,6 +3981,9 @@ data:
     - icon: ':warning:'
       path: tests/closest_pair_2d.py
       title: tests/closest_pair_2d.py
+    - icon: ':warning:'
+      path: tests/cograph_cotree.cpp
+      title: tests/cograph_cotree.cpp
     - icon: ':warning:'
       path: tests/common_interval_index.cpp
       title: tests/common_interval_index.cpp
@@ -5152,6 +5176,9 @@ data:
       path: tests/dynamic_interval_scheduling.cpp
       title: tests/dynamic_interval_scheduling.cpp
     - icon: ':warning:'
+      path: tests/dynamic_manhattan_closest_pair.cpp
+      title: tests/dynamic_manhattan_closest_pair.cpp
+    - icon: ':warning:'
       path: tests/dynamic_reroot.cpp
       title: tests/dynamic_reroot.cpp
     - icon: ':warning:'
@@ -5538,6 +5565,9 @@ data:
     - icon: ':warning:'
       path: tests/steiner_index.cpp
       title: tests/steiner_index.cpp
+    - icon: ':warning:'
+      path: tests/subarray_coverage_spectrum.cpp
+      title: tests/subarray_coverage_spectrum.cpp
     - icon: ':warning:'
       path: tests/subset_convolution.cpp
       title: tests/subset_convolution.cpp
