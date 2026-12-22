@@ -24,6 +24,9 @@ data:
       path: benchmarks/cograph_cotree.cpp
       title: benchmarks/cograph_cotree.cpp
     - icon: ':warning:'
+      path: benchmarks/disjoint_subarray_cardinality_profile.cpp
+      title: benchmarks/disjoint_subarray_cardinality_profile.cpp
+    - icon: ':warning:'
       path: benchmarks/dynamic_manhattan_closest_pair.cpp
       title: benchmarks/dynamic_manhattan_closest_pair.cpp
     - icon: ':warning:'
@@ -62,6 +65,9 @@ data:
     - icon: ':warning:'
       path: benchmarks/subarray_coverage_spectrum.cpp
       title: benchmarks/subarray_coverage_spectrum.cpp
+    - icon: ':warning:'
+      path: benchmarks/subarray_integer_gap_histogram.cpp
+      title: benchmarks/subarray_integer_gap_histogram.cpp
     - icon: ':warning:'
       path: benchmarks/triangulated_polygon_path.cpp
       title: benchmarks/triangulated_polygon_path.cpp
@@ -3439,6 +3445,10 @@ data:
       path: fast/data-structure/SubarrayCoverageSpectrum.hpp
       title: "\u90E8\u5206\u914D\u5217\u306E\u8981\u6C42\u5145\u8DB3\u5206\u5E03\u30FB\
         \u5168 MEX \u306E\u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
+    - icon: ':warning:'
+      path: fast/data-structure/SubarrayIntegerGapHistogram.hpp
+      title: "\u90E8\u5206\u914D\u5217\u306E\u6574\u6570\u306E\u6B20\u3051\u6570\u306E\
+        \u30D2\u30B9\u30C8\u30B0\u30E9\u30E0"
     - icon: ':heavy_check_mark:'
       path: fast/data-structure/TravelBeats.hpp
       title: "\u533A\u9593\u5236\u9650\u30FB\u52A0\u7B97\u3068\u7D2F\u7A4D\u79FB\u52D5\
@@ -3461,6 +3471,10 @@ data:
       path: fast/dp/CutwidthDAG.hpp
       title: "\u56FA\u5B9A\u9806\u5E8F\u30FB\u30AB\u30C3\u30C8\u5E45\u4ED8\u304D\u52D5\
         \u7684 DAG"
+    - icon: ':warning:'
+      path: fast/dp/DisjointSubarrayCardinalityProfile.hpp
+      title: "\u4E92\u3044\u306B\u7D20\u306A\u90E8\u5206\u914D\u5217\u306E\u6700\u5927\
+        \u548C\uFF08\u500B\u6570\u3054\u3068\u306E\u5168\u89E3\uFF09"
     - icon: ':warning:'
       path: fast/dp/FactorCavity.hpp
       title: "\u96E2\u6563\u56E0\u5B50\u306E\u6D88\u53BB\u3068\u4E00\u56E0\u5B50\u5DEE\
@@ -5158,6 +5172,9 @@ data:
       path: tests/directed_vertex_failure_scc.cpp
       title: tests/directed_vertex_failure_scc.cpp
     - icon: ':warning:'
+      path: tests/disjoint_subarray_cardinality_profile.cpp
+      title: tests/disjoint_subarray_cardinality_profile.cpp
+    - icon: ':warning:'
       path: tests/divisor_convolution.cpp
       title: tests/divisor_convolution.cpp
     - icon: ':warning:'
@@ -5568,6 +5585,9 @@ data:
     - icon: ':warning:'
       path: tests/subarray_coverage_spectrum.cpp
       title: tests/subarray_coverage_spectrum.cpp
+    - icon: ':warning:'
+      path: tests/subarray_integer_gap_histogram.cpp
+      title: tests/subarray_integer_gap_histogram.cpp
     - icon: ':warning:'
       path: tests/subset_convolution.cpp
       title: tests/subset_convolution.cpp
