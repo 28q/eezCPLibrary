@@ -1,0 +1,26 @@
+name: Tight-height alphabetic tree
+on:
+  pull_request:
+    paths:
+      - "fast/dp/TightHeightAlphabeticTree.hpp"
+      - "tests/tight_height_alphabetic_tree.cpp"
+      - "docs/dp/TightHeightAlphabeticTree.md"
+      - ".github/workflows/tight-height-alphabetic-tree.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare enumerated shapes and interval oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/tight_height_alphabetic_tree.cpp -o /tmp/tight-height-alphabetic && /tmp/tight-height-alphabetic
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/dp/TightHeightAlphabeticTree.md | sed '1d;$d' > /tmp/tight-height-alphabetic-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/tight-height-alphabetic-example.cpp -o /tmp/alphabetic-example && /tmp/alphabetic-example
