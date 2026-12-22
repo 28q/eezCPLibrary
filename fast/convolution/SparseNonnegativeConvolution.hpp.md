@@ -175,10 +175,45 @@ data:
     \ S n = 0;\n    for (const auto x : ans) {\n        if (n && ans[n - 1].exponent\
     \ == x.exponent) ans[n - 1].coefficient += x.coefficient;\n        else ans[n++]\
     \ = x;\n    }\n    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact\
-    \ : Status::output_limit;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride\
-    \ = 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const {\
-    \ return a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n       \
-    \ return radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
+    \ : Status::output_limit;\n}\n\nenum class DirectShape { ordered, square, shared_support\
+    \ };\n\ninline W triangular_work(S n) { return W(n)*(W(n)+1)/2; }\n\ninline DirectShape\
+    \ direct_shape(const std::vector<Term>& a,const std::vector<Term>& b) {\n    if(a.size()!=b.size())return\
+    \ DirectShape::ordered;\n    auto shape=DirectShape::square;\n    for(S i=0;i<a.size();++i){\n\
+    \        if(a[i].exponent!=b[i].exponent)return DirectShape::ordered;\n      \
+    \  if(a[i].coefficient!=b[i].coefficient)shape=DirectShape::shared_support;\n\
+    \    }\n    return shape;\n}\n\ninline Status direct_triangle(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                              const Options&\
+    \ cfg,std::vector<Term>& ans,DirectShape shape) {\n    ans.reserve(static_cast<S>(triangular_work(a.size())));\n\
+    \    if(shape==DirectShape::square){\n        // Both oriented off-diagonal products\
+    \ coincide. Their combined\n        // coefficient is bounded by the already checked\
+    \ total product mass.\n        for(S i=0;i<a.size();++i){\n            const auto\
+    \ x=a[i];\n            ans.push_back({x.exponent+x.exponent,x.coefficient*x.coefficient});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=x.coefficient*y.coefficient;\n                ans.push_back({x.exponent+y.exponent,c+c});\n\
+    \            }\n        }\n    }else if(shape==DirectShape::shared_support){\n\
+    \        // a_i b_j + a_j b_i uses one multiplication after diagonals.\n     \
+    \   // The intermediate product is at most (sum a)(sum b), and it\n        //\
+    \ is at least diag[i]+diag[j] because all weights are positive.\n        std::vector<U>\
+    \ diag(a.size());\n        for(S i=0;i<a.size();++i)diag[i]=a[i].coefficient*b[i].coefficient;\n\
+    \        for(S i=0;i<a.size();++i){\n            const auto x=a[i];\n        \
+    \    const U bi=b[i].coefficient;\n            ans.push_back({x.exponent+x.exponent,diag[i]});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=(x.coefficient+y.coefficient)*(bi+b[j].coefficient)-diag[i]-diag[j];\n\
+    \                ans.push_back({x.exponent+y.exponent,c});\n            }\n  \
+    \      }\n    }\n    if (!std::is_sorted(ans.begin(), ans.end(), by_exponent))\n\
+    \        std::sort(ans.begin(), ans.end(), by_exponent);\n    S n = 0;\n    for\
+    \ (const auto x : ans) {\n        if (n && ans[n - 1].exponent == x.exponent)\
+    \ ans[n - 1].coefficient += x.coefficient;\n        else ans[n++] = x;\n    }\n\
+    \    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact : Status::output_limit;\n\
+    }\n\ninline bool try_direct_triangle(const std::vector<Term>& a,const std::vector<Term>&\
+    \ b,\n                                const Options& cfg,Result& result) {\n \
+    \   if(a.size()!=b.size()||a.size()<2||triangular_work(a.size())>cfg.max_pair_products)return\
+    \ false;\n    const auto shape=direct_shape(a,b);\n    if(shape==DirectShape::ordered)return\
+    \ false;\n    result.method=Method::direct;\n    result.status=direct_triangle(a,b,cfg,result.terms,shape);\n\
+    \    return true;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride =\
+    \ 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const { return\
+    \ a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n        return\
+    \ radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
     \                     : static_cast<S>(x);\n    }\n    [[nodiscard]] U unpack(S\
     \ x) const {\n        return radix ? static_cast<U>(x / packed_stride) * radix\
     \ + (x % packed_stride) * low_step\n                     : static_cast<U>(x);\n\
@@ -1045,18 +1080,19 @@ data:
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
-    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
-    \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
-    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
+    \    } else if(method==Method::dense){\n        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n\
+    \        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n    \
+    \    else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
-    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
-    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
-    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
-    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
-    \ eez::fast\n"
+    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))\n\
+    \        res.status=folded(x,y,sa,sb,cfg,res);\n    if(res.status!=Status::exact)\
+    \ std::vector<Term>().swap(res.terms);\n    else for(auto& t:res.terms) {\n  \
+    \      t.exponent=t.exponent*stride+s0+s1;\n        t.coefficient*=coefficient_step;\n\
+    \    }\n    return res;\n}\n} // namespace eez::fast\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SparseNonnegativeConvolution.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html\n\
     #include \"Convolution64.hpp\"\n#include <algorithm>\n#include <array>\n#include\
@@ -1100,10 +1136,45 @@ data:
     \ S n = 0;\n    for (const auto x : ans) {\n        if (n && ans[n - 1].exponent\
     \ == x.exponent) ans[n - 1].coefficient += x.coefficient;\n        else ans[n++]\
     \ = x;\n    }\n    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact\
-    \ : Status::output_limit;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride\
-    \ = 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const {\
-    \ return a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n       \
-    \ return radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
+    \ : Status::output_limit;\n}\n\nenum class DirectShape { ordered, square, shared_support\
+    \ };\n\ninline W triangular_work(S n) { return W(n)*(W(n)+1)/2; }\n\ninline DirectShape\
+    \ direct_shape(const std::vector<Term>& a,const std::vector<Term>& b) {\n    if(a.size()!=b.size())return\
+    \ DirectShape::ordered;\n    auto shape=DirectShape::square;\n    for(S i=0;i<a.size();++i){\n\
+    \        if(a[i].exponent!=b[i].exponent)return DirectShape::ordered;\n      \
+    \  if(a[i].coefficient!=b[i].coefficient)shape=DirectShape::shared_support;\n\
+    \    }\n    return shape;\n}\n\ninline Status direct_triangle(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                              const Options&\
+    \ cfg,std::vector<Term>& ans,DirectShape shape) {\n    ans.reserve(static_cast<S>(triangular_work(a.size())));\n\
+    \    if(shape==DirectShape::square){\n        // Both oriented off-diagonal products\
+    \ coincide. Their combined\n        // coefficient is bounded by the already checked\
+    \ total product mass.\n        for(S i=0;i<a.size();++i){\n            const auto\
+    \ x=a[i];\n            ans.push_back({x.exponent+x.exponent,x.coefficient*x.coefficient});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=x.coefficient*y.coefficient;\n                ans.push_back({x.exponent+y.exponent,c+c});\n\
+    \            }\n        }\n    }else if(shape==DirectShape::shared_support){\n\
+    \        // a_i b_j + a_j b_i uses one multiplication after diagonals.\n     \
+    \   // The intermediate product is at most (sum a)(sum b), and it\n        //\
+    \ is at least diag[i]+diag[j] because all weights are positive.\n        std::vector<U>\
+    \ diag(a.size());\n        for(S i=0;i<a.size();++i)diag[i]=a[i].coefficient*b[i].coefficient;\n\
+    \        for(S i=0;i<a.size();++i){\n            const auto x=a[i];\n        \
+    \    const U bi=b[i].coefficient;\n            ans.push_back({x.exponent+x.exponent,diag[i]});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=(x.coefficient+y.coefficient)*(bi+b[j].coefficient)-diag[i]-diag[j];\n\
+    \                ans.push_back({x.exponent+y.exponent,c});\n            }\n  \
+    \      }\n    }\n    if (!std::is_sorted(ans.begin(), ans.end(), by_exponent))\n\
+    \        std::sort(ans.begin(), ans.end(), by_exponent);\n    S n = 0;\n    for\
+    \ (const auto x : ans) {\n        if (n && ans[n - 1].exponent == x.exponent)\
+    \ ans[n - 1].coefficient += x.coefficient;\n        else ans[n++] = x;\n    }\n\
+    \    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact : Status::output_limit;\n\
+    }\n\ninline bool try_direct_triangle(const std::vector<Term>& a,const std::vector<Term>&\
+    \ b,\n                                const Options& cfg,Result& result) {\n \
+    \   if(a.size()!=b.size()||a.size()<2||triangular_work(a.size())>cfg.max_pair_products)return\
+    \ false;\n    const auto shape=direct_shape(a,b);\n    if(shape==DirectShape::ordered)return\
+    \ false;\n    result.method=Method::direct;\n    result.status=direct_triangle(a,b,cfg,result.terms,shape);\n\
+    \    return true;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride =\
+    \ 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const { return\
+    \ a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n        return\
+    \ radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
     \                     : static_cast<S>(x);\n    }\n    [[nodiscard]] U unpack(S\
     \ x) const {\n        return radix ? static_cast<U>(x / packed_stride) * radix\
     \ + (x % packed_stride) * low_step\n                     : static_cast<U>(x);\n\
@@ -1970,18 +2041,19 @@ data:
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
-    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
-    \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
-    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
+    \    } else if(method==Method::dense){\n        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n\
+    \        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n    \
+    \    else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
-    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
-    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
-    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
-    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
-    \ eez::fast\n"
+    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))\n\
+    \        res.status=folded(x,y,sa,sb,cfg,res);\n    if(res.status!=Status::exact)\
+    \ std::vector<Term>().swap(res.terms);\n    else for(auto& t:res.terms) {\n  \
+    \      t.exponent=t.exponent*stride+s0+s1;\n        t.coefficient*=coefficient_step;\n\
+    \    }\n    return res;\n}\n} // namespace eez::fast\n"
   dependsOn:
   - fast/convolution/Convolution64.hpp
   isVerificationFile: false
@@ -2006,7 +2078,7 @@ data:
   - benchmarks/sparse_nonnegative_factored_origins.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
   - benchmarks/sparse_nonnegative_fold_retention.cpp
-  timestamp: '2026-12-23 04:25:54+09:00'
+  timestamp: '2026-12-23 04:41:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -2040,7 +2112,7 @@ title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC
 どちらの上限エラーも部分結果を返さない。実際に選んだ `method` と、折り畳み使用時の `folds`・`largest_transform` を診断に使える。
 
 - `method` は既定で `automatic`。比較・検証用に `direct`、`dense`、`folded` を指定できる。
-- `max_output`・`max_pair_products` はそれぞれ既定 100 万。片側 1 項の単純な平行移動は直接法の積演算上限を適用しない。
+- `max_output`・`max_pair_products` はそれぞれ既定 100 万。片側 1 項の単純な平行移動は直接法の積演算上限を適用しない。正規化後の指数集合が一致する場合、直接法で数える積の個数は $$n(n+1)/2$$。
 - `max_dense_span`・`max_transform` は既定 $$2^{21}$$、実装上限は $$2^{23}$$。`max_folds` の既定は 16。折り畳みは `seed` で再現できる。seed は成功までの時間・試行数に影響し、成功した結果の正しさには影響しない。
 
 ~~~cpp
@@ -2065,12 +2137,22 @@ int main() {
 | 経路 | 時間・追加領域 |
 |---|---|
 | 片側 1 項 | $$O(n_a+n_b)$$ |
-| 直接 | 積が二つ以上なら $O(n_a n_b\log(n_a n_b))$ 時間・$$O(n_a n_b)$$ 領域。積の個数を制限する |
+| 直接 | 積の個数を $$P$$ とすると $$O(P\log P)$$ 時間・$$O(P)$$ 領域。通常は $$P=n_a n_b$$、同じ指数集合なら $$P=n(n+1)/2$$ |
 | 密 | 圧縮後の指数幅 $$D$$ で $$O(D\log D)$$ 時間・$$O(D)$$ 領域 |
 | 局所的に密 | 下記の短区間ごとの畳み込みと併合 |
 | 折り畳み | 各回の変換長 $$L$$ につき $$O(L\log L+n_a+n_b+T)$$ 時間・$$O(L+n_a+n_b+T)$$ 領域。NTT の法の個数は定数。復元済みの項の整列に合計 $$O(T\log T)$$ 時間を加える |
 
 係数に共通因子があれば先に除き、最後に戻す。密経路は、二入力に共通な指数の刻みを取り除く。さらに、共通の大きな桁で区切れ、下位桁の和が桁上がりしない場合は、下位桁の共通の刻みも取り除いて詰める。出力係数の上界が 998244353 未満なら単一 NTT、それ以外は既存の [Convolution64](https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html) のラップ演算を使う。総和の制約により、後者も整数として正確。
+
+### 指数集合が同じときの直接法
+
+正規化後の指数の昇順列がどちらも $$e_0,\ldots,e_{n-1}$$ のとき、対 $$(i,j)$$ と $$(j,i)$$ は同じ指数 $$e_i+e_j$$ に寄与する。
+
+係数まで同じなら非対角の積を 2 倍する。係数が異なる場合も、対角積 $$d_i=a_i b_i$$ を先に求めれば、$$i<j$$ の係数は一回の積で求められる。
+
+$$a_i b_j+a_j b_i=(a_i+a_j)(b_i+b_j)-d_i-d_j.$$
+
+括弧の積は入力係数の総和の積以下なので、途中でも 64 ビットに収まる。配列に両方向の組を置く代わりに、対角と非対角の片側だけを生成する。自動選択で既に選んだ密経路は変えず、従来折り畳みに進んでいた入力でもこの直接法が積演算上限に収まれば使う。
 
 ### 三桁・四桁への圧縮
 
@@ -2292,7 +2374,7 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 
 ### 自己畳み込みの偶数係数を利用した再計測
 
-同じ Xeon コア、GCC 14.2 の `-O3 -march=native`。二項復元版と比較し、版を交互に実行した。上から5行は3回ずつ、残りは7回ずつ。`auto-square` と `auto-square-fresh` は既定の `automatic` のまま。入力は各1,001項で、積の組数1,002,001が直接法の上限を超え、どちらの版でも折り畳みを選んだ。残りの行では `folded` を指定した。
+同じ Xeon コア、GCC 14.2 の `-O3 -march=native`。二項復元版と比較し、版を交互に実行した。上から5行は3回ずつ、残りは7回ずつ。`auto-square` と `auto-square-fresh` は既定の `automatic` のまま。入力は各1,001項。当時の両版では順序付きの積1,002,001個が上限を超えて折り畳みを選んだ。現版では三角の直接法が501,501個で収まるため既定ではそちらを選ぶ。同じデータを折り畳むときはベンチマークに `--folded` を加える。残りの行では `folded` を指定した。
 
 | 再現ケース | 非零出力 | 旧版 → 今回（CPU秒） | 折り畳み回数 | 最大 RSS (MiB) |
 | --- | ---: | ---: | ---: | ---: |
@@ -2339,6 +2421,20 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 | 1項の係数を変更し形を崩した場合（`different 202612230506`） | 188,046 | 0.286 → 0.298 | 45.6 → 45.6 |
 
 最初の3行だけが新経路を使う。最後の行は両版とも3回の折り畳みで、交互に実行した比の中央値は約0.98倍。再現コードは `benchmarks/sparse_nonnegative_factored_origins.cpp`。始点の和が広く散る入力や、形の異なる入力に同じ短縮はない。
+
+### 指数集合が同じ直接法の再計測
+
+Xeon Platinum 8573C の同一コア、GCC 14.2 の `-O3 -mavx2 -DNDEBUG`。比較元は #415 のヘッダ `dbd9e0fa`。版を交互に実行し、関数全体の CPU 時間の中央値を取った。入力生成・独立照合は計測外。
+
+| ケース | 出力項数 | 旧版 → 三角の直接法（CPU秒） |
+| --- | ---: | ---: |
+| 同じ多項式、既定上限（3回ずつ） | 501,501 | 1.476 → 0.0407 |
+| 同じ多項式、上限を緩めた旧直接法と比較（3回ずつ） | 501,501 | 0.0812 → 0.0392 |
+| 指数集合は同じで係数が異なる、上限を緩めた旧直接法と比較（3回ずつ） | 501,501 | 0.0780 → 0.0384 |
+
+再現コードは `benchmarks/sparse_nonnegative_fold_retention.cpp` の `triangle-sq` と `triangle-shared`。既定上限と区別して順序付きの直接法を比べるときは旧版にも `--direct-relaxed` を加える。既定の自己畳み込みで大きく短縮したのは、折り畳み12回から直接に切り替わったため。指数集合が異なる散乱入力は 0.350 → 0.358 秒（5回ずつ）で、同じ折り畳みだった。
+
+`triangle-above-cap` は1,415項、積1,001,820個で上限を超えるため、この版でも折り畳み13回で998,660項を復元する。その他の小さい入力や密に詰められる入力に、同じ短縮は保証しない。すべての出力項を独立の順序付きの積と照合した。
 
 ## 参考
 

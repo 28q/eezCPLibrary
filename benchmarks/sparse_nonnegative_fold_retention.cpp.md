@@ -120,10 +120,45 @@ data:
     \ S n = 0;\n    for (const auto x : ans) {\n        if (n && ans[n - 1].exponent\
     \ == x.exponent) ans[n - 1].coefficient += x.coefficient;\n        else ans[n++]\
     \ = x;\n    }\n    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact\
-    \ : Status::output_limit;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride\
-    \ = 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const {\
-    \ return a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n       \
-    \ return radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
+    \ : Status::output_limit;\n}\n\nenum class DirectShape { ordered, square, shared_support\
+    \ };\n\ninline W triangular_work(S n) { return W(n)*(W(n)+1)/2; }\n\ninline DirectShape\
+    \ direct_shape(const std::vector<Term>& a,const std::vector<Term>& b) {\n    if(a.size()!=b.size())return\
+    \ DirectShape::ordered;\n    auto shape=DirectShape::square;\n    for(S i=0;i<a.size();++i){\n\
+    \        if(a[i].exponent!=b[i].exponent)return DirectShape::ordered;\n      \
+    \  if(a[i].coefficient!=b[i].coefficient)shape=DirectShape::shared_support;\n\
+    \    }\n    return shape;\n}\n\ninline Status direct_triangle(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                              const Options&\
+    \ cfg,std::vector<Term>& ans,DirectShape shape) {\n    ans.reserve(static_cast<S>(triangular_work(a.size())));\n\
+    \    if(shape==DirectShape::square){\n        // Both oriented off-diagonal products\
+    \ coincide. Their combined\n        // coefficient is bounded by the already checked\
+    \ total product mass.\n        for(S i=0;i<a.size();++i){\n            const auto\
+    \ x=a[i];\n            ans.push_back({x.exponent+x.exponent,x.coefficient*x.coefficient});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=x.coefficient*y.coefficient;\n                ans.push_back({x.exponent+y.exponent,c+c});\n\
+    \            }\n        }\n    }else if(shape==DirectShape::shared_support){\n\
+    \        // a_i b_j + a_j b_i uses one multiplication after diagonals.\n     \
+    \   // The intermediate product is at most (sum a)(sum b), and it\n        //\
+    \ is at least diag[i]+diag[j] because all weights are positive.\n        std::vector<U>\
+    \ diag(a.size());\n        for(S i=0;i<a.size();++i)diag[i]=a[i].coefficient*b[i].coefficient;\n\
+    \        for(S i=0;i<a.size();++i){\n            const auto x=a[i];\n        \
+    \    const U bi=b[i].coefficient;\n            ans.push_back({x.exponent+x.exponent,diag[i]});\n\
+    \            for(S j=i+1;j<a.size();++j){\n                const auto y=a[j];\n\
+    \                const U c=(x.coefficient+y.coefficient)*(bi+b[j].coefficient)-diag[i]-diag[j];\n\
+    \                ans.push_back({x.exponent+y.exponent,c});\n            }\n  \
+    \      }\n    }\n    if (!std::is_sorted(ans.begin(), ans.end(), by_exponent))\n\
+    \        std::sort(ans.begin(), ans.end(), by_exponent);\n    S n = 0;\n    for\
+    \ (const auto x : ans) {\n        if (n && ans[n - 1].exponent == x.exponent)\
+    \ ans[n - 1].coefficient += x.coefficient;\n        else ans[n++] = x;\n    }\n\
+    \    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact : Status::output_limit;\n\
+    }\n\ninline bool try_direct_triangle(const std::vector<Term>& a,const std::vector<Term>&\
+    \ b,\n                                const Options& cfg,Result& result) {\n \
+    \   if(a.size()!=b.size()||a.size()<2||triangular_work(a.size())>cfg.max_pair_products)return\
+    \ false;\n    const auto shape=direct_shape(a,b);\n    if(shape==DirectShape::ordered)return\
+    \ false;\n    result.method=Method::direct;\n    result.status=direct_triangle(a,b,cfg,result.terms,shape);\n\
+    \    return true;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride =\
+    \ 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const { return\
+    \ a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n        return\
+    \ radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
     \                     : static_cast<S>(x);\n    }\n    [[nodiscard]] U unpack(S\
     \ x) const {\n        return radix ? static_cast<U>(x / packed_stride) * radix\
     \ + (x % packed_stride) * low_step\n                     : static_cast<U>(x);\n\
@@ -990,21 +1025,22 @@ data:
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
-    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
-    \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
-    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
+    \    } else if(method==Method::dense){\n        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n\
+    \        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n    \
+    \    else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
     \        else if(tiles.n)res.status=tiled(x,y,tiles,cfg.max_output,res.terms);\n\
     \        else if(ladder.tiles.n)res.status=tiled(ladder.a,ladder.b,ladder.tiles,cfg.max_output,res.terms);\n\
     \        else if(core.a.kept)res.status=outlier_dense(x,y,core,cfg.max_output,res.terms);\n\
     \        else res.status=Status::work_limit;\n    } else if (cfg.method!=Method::automatic\
-    \ || !factored_origin_product(x,y,cfg,dense_limit,res))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
-    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
-    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
-    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
-    \ eez::fast\n#line 4 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\n#include\
-    \ <chrono>\n#line 6 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\n#include\
-    \ <cstdlib>\n#include <ctime>\n#include <iomanip>\n#include <iostream>\n#line\
-    \ 12 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\n#include <random>\n\
+    \ ||\n               (!factored_origin_product(x,y,cfg,dense_limit,res)&&!try_direct_triangle(x,y,cfg,res)))\n\
+    \        res.status=folded(x,y,sa,sb,cfg,res);\n    if(res.status!=Status::exact)\
+    \ std::vector<Term>().swap(res.terms);\n    else for(auto& t:res.terms) {\n  \
+    \      t.exponent=t.exponent*stride+s0+s1;\n        t.coefficient*=coefficient_step;\n\
+    \    }\n    return res;\n}\n} // namespace eez::fast\n#line 4 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\
+    \n#include <chrono>\n#line 6 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\
+    \n#include <cstdlib>\n#include <ctime>\n#include <iomanip>\n#include <iostream>\n\
+    #line 12 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\n#include <random>\n\
     #include <string_view>\n#line 15 \"benchmarks/sparse_nonnegative_fold_retention.cpp\"\
     \nusing namespace eez::fast;\nusing U=std::uint64_t;\nusing W=__uint128_t;\nusing\
     \ I=__int128_t;\nusing T=SparseNonnegativeTerm;\nusing S=SparseNonnegativeStatus;\n\
@@ -1079,20 +1115,39 @@ data:
     \    if(std::adjacent_find(f.a.begin(),f.a.end())!=f.a.end())std::abort();\n \
     \   f.b=f.a;\n    V raw;\n    raw.reserve(n*(n+1)/2);\n    for(std::size_t i=0;i<n;++i)\n\
     \        for(std::size_t j=i;j<n;++j)raw.push_back({f.a[i].exponent+f.a[j].exponent,i==j?U(1):U(2)});\n\
+    \    f.want=merge_terms(std::move(raw));\n    return f;\n}\nstatic Fixture triangular_fixture(std::string_view\
+    \ name){\n    std::mt19937_64 rng(name==\"triangle-shared\"?227001913424ULL:712091306044ULL);\n\
+    \    const bool above=name==\"triangle-above-cap\";\n    const std::size_t n=above?1415:1001;\n\
+    \    Fixture f;\n    for(std::size_t i=0;i<n;++i){\n        const U e=above?(i<1335?rng()%(U(1)<<60):f.a[i-1335].exponent+(U(1)<<61)):\n\
+    \                        rng()%(U(1)<<61);\n        f.a.push_back({e,1});\n  \
+    \  }\n    f.b=f.a;\n    f.a[17].coefficient=1'000'003;\n    if(name==\"triangle-shared\"\
+    ){\n        f.b[n-11].coefficient=1'000'033;\n        for(auto& x:f.a)if(x.coefficient==1)x.coefficient=7;\n\
+    \        for(auto& x:f.b)if(x.coefficient==1)x.coefficient=43;\n        f.a[77].coefficient=17321;\n\
+    \    }else f.b=f.a;\n    V raw;\n    raw.reserve(n*n);\n    for(auto x:f.a)for(auto\
+    \ y:f.b)raw.push_back({x.exponent+y.exponent,x.coefficient*y.coefficient});\n\
     \    f.want=merge_terms(std::move(raw));\n    return f;\n}\nint main(int argc,char**argv){\n\
-    \    if(argc!=2)return 2;\n    const auto name=std::string_view(argv[1]);\n  \
-    \  const bool automatic=name==\"auto-square\"||name==\"auto-square-fresh\";\n\
-    \    const bool randomized=name==\"random\"||name==\"random-mass\"||name==\"random-fresh\"\
-    ||\n                          name==\"random-prime\"||name==\"random-tiny\"||name==\"\
-    aligned\"||\n                          name==\"random-unit\"||name==\"random-unit-fresh\"\
+    \    if(argc!=2&&argc!=3)return 2;\n    const std::string_view flag=argc==3?argv[2]:\"\
+    \";\n    const bool force_fold=flag==\"--folded\",relax_direct=flag==\"--direct-relaxed\"\
+    ;\n    if(!flag.empty()&&!force_fold&&!relax_direct)return 2;\n    const auto\
+    \ name=std::string_view(argv[1]);\n    const bool above=name==\"triangle-above-cap\"\
+    ;\n    const bool triangle=name==\"triangle-sq\"||name==\"triangle-shared\"||above;\n\
+    \    const bool automatic=triangle||name==\"auto-square\"||name==\"auto-square-fresh\"\
+    ;\n    if(relax_direct&&(!automatic||above))return 2;\n    const bool randomized=name==\"\
+    random\"||name==\"random-mass\"||name==\"random-fresh\"||\n                  \
+    \        name==\"random-prime\"||name==\"random-tiny\"||name==\"aligned\"||\n\
+    \                          name==\"random-unit\"||name==\"random-unit-fresh\"\
     ||name==\"random-unit-square\"||\n                          name==\"random-unit-square-fresh\"\
     ||name==\"random-weighted-square\";\n    if(name!=\"general\"&&name!=\"four\"\
     &&name!=\"four-mass\"&&name!=\"moved\"&&name!=\"forced\"&&!randomized&&!automatic)return\
-    \ 2;\n    auto fixture=automatic?automatic_square(name):(randomized?random_case(name):grid(name));\n\
-    \    if(!automatic)fixture.options.method=M::folded;\n    const auto start=std::chrono::steady_clock::now();const\
-    \ double cpu=now_cpu();\n    const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
+    \ 2;\n    auto fixture=triangle?triangular_fixture(name):\n                 (automatic?automatic_square(name):(randomized?random_case(name):grid(name)));\n\
+    \    if(relax_direct){\n        fixture.options.method=M::direct;\n        fixture.options.max_pair_products=fixture.a.size()*fixture.b.size();\n\
+    \    }else if(!automatic||force_fold)fixture.options.method=M::folded;\n    const\
+    \ auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();\n  \
+    \  const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
     \    const double time=now_cpu()-cpu;\n    const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();\n\
-    \    if(automatic&&got.method!=M::folded)std::abort();\n    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n\
+    \    if(above&&got.method!=M::folded)std::abort();\n    if(automatic&&(got.status!=S::exact||\n\
+    \       (got.method!=M::folded&&(force_fold||got.method!=M::direct))||\n     \
+    \  (relax_direct&&got.method!=M::direct)))std::abort();\n    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n\
     \    if(got.status!=S::exact&&!got.terms.empty())std::abort();\n    U ch=0;\n\
     \    for(auto x:got.terms)ch=(ch^x.exponent^x.coefficient)*0x9e3779b97f4a7c15ULL;\n\
     \    std::cout<<std::setprecision(8)<<name<<\" nA=\"<<fixture.a.size()<<\" nB=\"\
@@ -1177,20 +1232,39 @@ data:
     \    if(std::adjacent_find(f.a.begin(),f.a.end())!=f.a.end())std::abort();\n \
     \   f.b=f.a;\n    V raw;\n    raw.reserve(n*(n+1)/2);\n    for(std::size_t i=0;i<n;++i)\n\
     \        for(std::size_t j=i;j<n;++j)raw.push_back({f.a[i].exponent+f.a[j].exponent,i==j?U(1):U(2)});\n\
+    \    f.want=merge_terms(std::move(raw));\n    return f;\n}\nstatic Fixture triangular_fixture(std::string_view\
+    \ name){\n    std::mt19937_64 rng(name==\"triangle-shared\"?227001913424ULL:712091306044ULL);\n\
+    \    const bool above=name==\"triangle-above-cap\";\n    const std::size_t n=above?1415:1001;\n\
+    \    Fixture f;\n    for(std::size_t i=0;i<n;++i){\n        const U e=above?(i<1335?rng()%(U(1)<<60):f.a[i-1335].exponent+(U(1)<<61)):\n\
+    \                        rng()%(U(1)<<61);\n        f.a.push_back({e,1});\n  \
+    \  }\n    f.b=f.a;\n    f.a[17].coefficient=1'000'003;\n    if(name==\"triangle-shared\"\
+    ){\n        f.b[n-11].coefficient=1'000'033;\n        for(auto& x:f.a)if(x.coefficient==1)x.coefficient=7;\n\
+    \        for(auto& x:f.b)if(x.coefficient==1)x.coefficient=43;\n        f.a[77].coefficient=17321;\n\
+    \    }else f.b=f.a;\n    V raw;\n    raw.reserve(n*n);\n    for(auto x:f.a)for(auto\
+    \ y:f.b)raw.push_back({x.exponent+y.exponent,x.coefficient*y.coefficient});\n\
     \    f.want=merge_terms(std::move(raw));\n    return f;\n}\nint main(int argc,char**argv){\n\
-    \    if(argc!=2)return 2;\n    const auto name=std::string_view(argv[1]);\n  \
-    \  const bool automatic=name==\"auto-square\"||name==\"auto-square-fresh\";\n\
-    \    const bool randomized=name==\"random\"||name==\"random-mass\"||name==\"random-fresh\"\
-    ||\n                          name==\"random-prime\"||name==\"random-tiny\"||name==\"\
-    aligned\"||\n                          name==\"random-unit\"||name==\"random-unit-fresh\"\
+    \    if(argc!=2&&argc!=3)return 2;\n    const std::string_view flag=argc==3?argv[2]:\"\
+    \";\n    const bool force_fold=flag==\"--folded\",relax_direct=flag==\"--direct-relaxed\"\
+    ;\n    if(!flag.empty()&&!force_fold&&!relax_direct)return 2;\n    const auto\
+    \ name=std::string_view(argv[1]);\n    const bool above=name==\"triangle-above-cap\"\
+    ;\n    const bool triangle=name==\"triangle-sq\"||name==\"triangle-shared\"||above;\n\
+    \    const bool automatic=triangle||name==\"auto-square\"||name==\"auto-square-fresh\"\
+    ;\n    if(relax_direct&&(!automatic||above))return 2;\n    const bool randomized=name==\"\
+    random\"||name==\"random-mass\"||name==\"random-fresh\"||\n                  \
+    \        name==\"random-prime\"||name==\"random-tiny\"||name==\"aligned\"||\n\
+    \                          name==\"random-unit\"||name==\"random-unit-fresh\"\
     ||name==\"random-unit-square\"||\n                          name==\"random-unit-square-fresh\"\
     ||name==\"random-weighted-square\";\n    if(name!=\"general\"&&name!=\"four\"\
     &&name!=\"four-mass\"&&name!=\"moved\"&&name!=\"forced\"&&!randomized&&!automatic)return\
-    \ 2;\n    auto fixture=automatic?automatic_square(name):(randomized?random_case(name):grid(name));\n\
-    \    if(!automatic)fixture.options.method=M::folded;\n    const auto start=std::chrono::steady_clock::now();const\
-    \ double cpu=now_cpu();\n    const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
+    \ 2;\n    auto fixture=triangle?triangular_fixture(name):\n                 (automatic?automatic_square(name):(randomized?random_case(name):grid(name)));\n\
+    \    if(relax_direct){\n        fixture.options.method=M::direct;\n        fixture.options.max_pair_products=fixture.a.size()*fixture.b.size();\n\
+    \    }else if(!automatic||force_fold)fixture.options.method=M::folded;\n    const\
+    \ auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();\n  \
+    \  const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
     \    const double time=now_cpu()-cpu;\n    const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();\n\
-    \    if(automatic&&got.method!=M::folded)std::abort();\n    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n\
+    \    if(above&&got.method!=M::folded)std::abort();\n    if(automatic&&(got.status!=S::exact||\n\
+    \       (got.method!=M::folded&&(force_fold||got.method!=M::direct))||\n     \
+    \  (relax_direct&&got.method!=M::direct)))std::abort();\n    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n\
     \    if(got.status!=S::exact&&!got.terms.empty())std::abort();\n    U ch=0;\n\
     \    for(auto x:got.terms)ch=(ch^x.exponent^x.coefficient)*0x9e3779b97f4a7c15ULL;\n\
     \    std::cout<<std::setprecision(8)<<name<<\" nA=\"<<fixture.a.size()<<\" nB=\"\
@@ -1204,7 +1278,7 @@ data:
   isVerificationFile: false
   path: benchmarks/sparse_nonnegative_fold_retention.cpp
   requiredBy: []
-  timestamp: '2026-12-23 04:25:54+09:00'
+  timestamp: '2026-12-23 04:41:31+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/sparse_nonnegative_fold_retention.cpp
