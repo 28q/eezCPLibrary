@@ -642,8 +642,8 @@ data:
   isVerificationFile: false
   path: daily/math/FiniteExtensionField.hpp
   requiredBy:
-  - daily/math/FieldExtension.hpp
   - tests/unified_field_extension.cpp
+  - daily/math/FieldExtension.hpp
   timestamp: '2026-12-22 11:10:06+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -653,10 +653,16 @@ title: "\u6709\u9650\u4F53\u30D5\u30A1\u30AF\u30C8\u30EA\u304C\u8FD4\u3059\u6F14
   \u30AA\u30D6\u30B8\u30A7\u30AF\u30C8"
 ---
 
+<!-- eez:problem-statement -->
+
 ## 問題
 
 有限体の演算モデルが与えられる。元の加減乗除、有限体の大きさ、モデル内の番号に対応する元を取得する。
 同じ API を、素体・多項式基底・二次拡大などの表現で使う。
+
+## 制約（適用条件）
+
+モデルが体の公理を満たし、元の番号付けが正しいことは呼び出し側の前提。構築時には素数標数と正の次数を検査する。元の個数が $$2^{64}$$ を超えると `overflow_error`。
 
 ## API
 
@@ -668,9 +674,6 @@ title: "\u6709\u9650\u4F53\u30D5\u30A1\u30AF\u30C8\u30EA\u304C\u8FD4\u3059\u6F14
 - `K.cardinality()` は元の総数。$$2^{64}$$ も返せるように 128 ビット型を取る。
 - `K.at(i)`：モデルの番号 $$i$$ の元。範囲外は `out_of_range`。
 - `K.add(x,y)`、`K.mul(x,y)` などの基本演算はモデルが定める。
-
-構築時に素数標数と正の次数を検査するが、任意のモデルが体の公理を満たすことを検証するものではない。
-元の個数が $$2^{64}$$ を超えると `overflow_error`。
 
 ## 計算量
 

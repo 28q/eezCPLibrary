@@ -285,8 +285,8 @@ data:
   isVerificationFile: false
   path: fast/graph/CographCotree.hpp
   requiredBy:
-  - benchmarks/cograph_cotree.cpp
   - tests/cograph_cotree.cpp
+  - benchmarks/cograph_cotree.cpp
   timestamp: '2026-12-22 12:44:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

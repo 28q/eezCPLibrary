@@ -323,8 +323,8 @@ data:
   isVerificationFile: false
   path: fast/convolution/MultiMinPlus.hpp
   requiredBy:
-  - benchmarks/multi_min_plus.cpp
   - tests/multi_min_plus.cpp
+  - benchmarks/multi_min_plus.cpp
   timestamp: '2026-12-22 11:34:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -334,6 +334,8 @@ title: "\u591A\u6570\u306E\u77ED\u3044\u5217\u306E min-plus \u7573\u307F\u8FBC\u
   \uFF08\u5168\u4FC2\u6570\u30FB\u591A\u80A2\u9078\u629E\u30CA\u30C3\u30D7\u30B5\u30C3\
   \u30AF\uFF09"
 ---
+
+<!-- eez:problem-statement -->
 
 ## 問題
 
@@ -356,6 +358,10 @@ int main() {
 }
 ```
 
+## 制約（適用条件）
+
+各列の有限値の絶対値最大の総和は `LLONG_MAX` 未満。この条件を満たさない場合は `std::overflow_error`。列数・出力長が `INT_MAX-1` を超える場合は `std::length_error`。
+
 ## API
 
 名前空間は `eez::fast`。C++17 以降、GCC / Clang の 128 bit 整数を使用します。
@@ -365,9 +371,6 @@ int main() {
 - `multi_min_plus_inf` は選択禁止・到達不能を表す `LLONG_MAX` です。負のコストも使えます。
 - 0 列なら `{0}`、長さ 0 の列を含めば空列です。それ以外の出力長は $1+\sum_i (|f_i|-1)$。
   有限な選択肢のない列を含むと全項が到達不能です。
-- 各列の有限値の絶対値最大の総和を `LLONG_MAX` 未満にしてください。
-  この保守的な上限を超える場合は `std::overflow_error`、列数・出力長が
-  `INT_MAX-1` を超える場合は `std::length_error` です。
 
 ## 使い分け
 

@@ -2194,9 +2194,9 @@ data:
   isVerificationFile: false
   path: fast/data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
-  - benchmarks/dynamic_wavelet_matrix.cpp
-  - data-structure/DynamicWaveletMatrix.hpp
   - tests/fast_dynamic_wavelet_matrix.cpp
+  - data-structure/DynamicWaveletMatrix.hpp
+  - benchmarks/dynamic_wavelet_matrix.cpp
   timestamp: '2026-12-22 20:16:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
