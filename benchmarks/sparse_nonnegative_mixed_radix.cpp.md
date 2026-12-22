@@ -1,0 +1,612 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: fast/convolution/Convolution64.hpp
+    title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: fast/convolution/SparseNonnegativeConvolution.hpp
+    title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\
+      \u307F"
+  _extendedRequiredBy: []
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: cpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links: []
+  bundledCode: "#line 2 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html\n\
+    #line 2 \"fast/convolution/Convolution64.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <span>\n#include <stdexcept>\n#include <vector>\n\nnamespace\
+    \ eez::fast {\nnamespace convolution64_detail {\nusing U=std::uint64_t;\nusing\
+    \ W=__uint128_t;\nusing F=std::uint32_t;\nusing S=std::size_t;\nconstexpr U p0=998244353,p1=754974721,p2=469762049,p01=p0*p1;\n\
+    constexpr W product=W(p01)*p2;\nconstexpr S max_length=S(1)<<23;\nstatic_assert(W(max_length)*(W(0xffffffff)*0xffffffff)<product);\n\
+    \ntemplate<U P>\nconstexpr F power(U x,U n){\n    U out=1;\n    while(n){if(n&1)out=out*x%P;x=x*x%P;n>>=1;}\n\
+    \    return F(out);\n}\ntemplate<U P,U G>\nstd::vector<F> roots(S n){\n    std::vector<F>\
+    \ r(n);\n    for(S k=1;k<n;k*=2){\n        const U w=power<P>(G,(P-1)/(2*k));\n\
+    \        r[k]=1;\n        for(S j=1;j<k;++j)r[k+j]=F(r[k+j-1]*w%P);\n    }\n \
+    \   return r;\n}\ntemplate<U P>\nvoid forward(std::vector<F>& a,const std::vector<F>&\
+    \ r){\n    const S n=a.size();\n    for(S k=n/2;k;k/=2) for(S i=0;i<n;i+=2*k){\n\
+    \        const F u0=a[i],v0=a[i+k];\n        const F sum0=u0+v0;\n        a[i]=sum0>=P?sum0-P:sum0;a[i+k]=u0>=v0?u0-v0:u0+P-v0;\n\
+    \        for(S j=1;j<k;++j){\n            const F u=a[i+j],v=a[i+k+j],sum=u+v;\n\
+    \            a[i+j]=sum>=P?sum-P:sum;\n            a[i+k+j]=F(U(u>=v?u-v:u+P-v)*r[k+j]%P);\n\
+    \        }\n    }\n}\ntemplate<U P>\nvoid inverse(std::vector<F>& a,const std::vector<F>&\
+    \ r){\n    const S n=a.size();\n    for(S k=1;k<n;k*=2) for(S i=0;i<n;i+=2*k){\n\
+    \        const F u0=a[i],v0=a[i+k];\n        const F sum0=u0+v0;\n        a[i]=sum0>=P?sum0-P:sum0;a[i+k]=u0>=v0?u0-v0:u0+P-v0;\n\
+    \        for(S j=1;j<k;++j){\n            const F u=a[i+j],v=F(U(a[i+k+j])*(P-r[2*k-j])%P),sum=u+v;\n\
+    \            a[i+j]=sum>=P?sum-P:sum;\n            a[i+k+j]=u>=v?u-v:u+P-v;\n\
+    \        }\n    }\n    const U inv=power<P>(n,P-2);\n    for(auto& x:a)x=F(x*inv%P);\n\
+    }\ntemplate<U P,U G,class Consume>\nvoid diagonals(std::span<const U> a,std::span<const\
+    \ U> b,S n,S out,U mod,\n               bool direct,int count,Consume consume){\n\
+    \    const auto r=roots<P,G>(n);\n    std::array<std::vector<F>,4> data;\n   \
+    \ const auto load=[&](std::span<const U> src,int lo,int hi){\n        data[lo].resize(n);\n\
+    \        if(!direct)data[hi].resize(n);\n        for(S i=0;i<src.size();++i){\n\
+    \            const U x=mod?src[i]%mod:src[i];\n            data[lo][i]=F((direct?x:U(F(x)))%P);\n\
+    \            if(!direct)data[hi][i]=F((x>>32)%P);\n        }\n        forward<P>(data[lo],r);\n\
+    \        if(!direct)forward<P>(data[hi],r);\n    };\n    load(a,0,1);load(b,2,3);\n\
+    \    std::vector<F> w(n);\n    for(int d=0;d<count;++d){\n        if(d==0)for(S\
+    \ i=0;i<n;++i)w[i]=F(U(data[0][i])*data[2][i]%P);\n        else if(d==1)for(S\
+    \ i=0;i<n;++i)\n            w[i]=F((U(data[0][i])*data[3][i]+U(data[1][i])*data[2][i])%P);\n\
+    \        else for(S i=0;i<n;++i)w[i]=F(U(data[1][i])*data[3][i]%P);\n        inverse<P>(w,r);\n\
+    \        for(S i=0;i<out;++i)consume(d,i,w[i]);\n    }\n}\n\ninline std::vector<U>\
+    \ run(std::span<const U> a,std::span<const U> b,U mod,S budget){\n    if(a.empty()||b.empty())return\
+    \ {};\n    if(a.size()>max_length || b.size()>max_length-(a.size()-1))\n     \
+    \   throw std::length_error(\"convolution64 transform length exceeded\");\n  \
+    \  const S out=a.size()+b.size()-1,small=std::min(a.size(),b.size());\n    if(out>budget/sizeof(U))throw\
+    \ std::length_error(\"convolution64 memory budget exceeded\");\n    if(mod==1)return\
+    \ std::vector<U>(out);\n    if(small<=16){\n        std::vector<U> c(out);\n \
+    \       for(S i=0;i<a.size();++i)for(S j=0;j<b.size();++j){\n            if(mod)c[i+j]=U((W(c[i+j])+W(a[i])*b[j]%mod)%mod);\n\
+    \            else c[i+j]+=a[i]*b[j];\n        }\n        return c;\n    }\n\n\
+    \    U ma=0,mb=0;\n    for(U x:a)ma=std::max(ma,mod?x%mod:x);\n    for(U x:b)mb=std::max(mb,mod?x%mod:x);\n\
+    \    if(!ma||!mb)return std::vector<U>(out);\n    const bool direct=W(ma)*mb<=(product-1)/small;\n\
+    \    const int count=direct?1:mod?3:2;\n    const S n=std::bit_ceil(out);\n  \
+    \  const W memory=W(out)*(count+1)*sizeof(U)+W(n)*(direct?4:6)*sizeof(F);\n  \
+    \  if(memory>budget)throw std::length_error(\"convolution64 memory budget exceeded\"\
+    );\n    std::vector<U> c(out),acc(S(count)*out);\n    diagonals<p0,3>(a,b,n,out,mod,direct,count,[&](int\
+    \ d,S i,F r){acc[S(d)*out+i]=r;});\n    constexpr U inv0=power<p1>(p0%p1,p1-2),inv01=power<p2>(p01%p2,p2-2);\n\
+    \    diagonals<p1,11>(a,b,n,out,mod,direct,count,[&](int d,S i,F r){\n       \
+    \ U& x=acc[S(d)*out+i];\n        x+=p0*((r+p1-x%p1)*inv0%p1);\n    });\n    const\
+    \ U weights[]={1,mod?U((W(1)<<32)%mod):0,mod?U((W(1)<<64)%mod):0};\n    diagonals<p2,3>(a,b,n,out,mod,direct,count,[&](int\
+    \ d,S i,F r){\n        const U x=acc[S(d)*out+i];\n        const W exact=x+W(p01)*((r+p2-x%p2)*inv01%p2);\n\
+    \        if(mod)c[i]=U((W(c[i])+(exact%mod)*weights[d]%mod)%mod);\n        else\
+    \ c[i]+=U(exact)<<(32*d);\n    });\n    return c;\n}\n} // namespace convolution64_detail\n\
+    \ninline std::vector<std::uint64_t> convolution_mod_u64(\n        std::span<const\
+    \ std::uint64_t> a,std::span<const std::uint64_t> b,std::uint64_t modulus,\n \
+    \       std::size_t memory_budget=std::size_t(512)<<20){\n    if(!modulus)throw\
+    \ std::invalid_argument(\"zero convolution64 modulus\");\n    return convolution64_detail::run(a,b,modulus,memory_budget);\n\
+    }\ninline std::vector<std::uint64_t> convolution_wrap_u64(\n        std::span<const\
+    \ std::uint64_t> a,std::span<const std::uint64_t> b,\n        std::size_t memory_budget=std::size_t(512)<<20){\n\
+    \    return convolution64_detail::run(a,b,0,memory_budget);\n}\n} // namespace\
+    \ eez::fast\n#line 9 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\n#include\
+    \ <limits>\n#include <numeric>\n#line 13 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
+    \n#include <utility>\n#line 15 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
+    \n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast\
+    \ {\n\nstruct SparseNonnegativeTerm {\n    std::uint64_t exponent, coefficient;\n\
+    \    bool operator==(const SparseNonnegativeTerm&) const = default;\n};\n\nenum\
+    \ class SparseNonnegativeMethod { automatic, direct, dense, folded };\nenum class\
+    \ SparseNonnegativeStatus { exact, output_limit, work_limit };\n\nstruct SparseNonnegativeOptions\
+    \ {\n    std::size_t max_output = 1'000'000;\n    std::size_t max_pair_products\
+    \ = 1'000'000;\n    std::size_t max_dense_span = std::size_t(1) << 21;\n    std::size_t\
+    \ max_transform = std::size_t(1) << 21;\n    unsigned max_folds = 16;\n    std::uint64_t\
+    \ seed = 0xe7a12d6b9514f983ULL;\n    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n\
+    };\n\nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
+    \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n  \
+    \  std::vector<SparseNonnegativeTerm> terms;\n    unsigned folds = 0;\n    std::size_t\
+    \ largest_transform = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U\
+    \ = std::uint64_t;\nusing W = __uint128_t;\nusing F = std::uint32_t;\nusing S\
+    \ = std::size_t;\nusing Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\n\
+    using Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
+    using Result = SparseNonnegativeResult;\nconstexpr U umax = std::numeric_limits<U>::max();\n\
+    constexpr W wmax = W(-1);\n\ninline bool by_exponent(const Term& a, const Term&\
+    \ b) {\n    return a.exponent < b.exponent;\n}\n\ninline std::vector<Term> normalized(std::span<const\
+    \ Term> xs, U& sum, U& peak) {\n    std::vector<Term> a;\n    a.reserve(xs.size());\n\
+    \    sum = peak = 0;\n    for (const auto x : xs) if (x.coefficient) {\n     \
+    \   if (x.coefficient > umax - sum) throw std::overflow_error(\"sparse convolution\
+    \ input mass\");\n        sum += x.coefficient;\n        a.push_back(x);\n   \
+    \ }\n    if (!std::is_sorted(a.begin(), a.end(), by_exponent))\n        std::sort(a.begin(),\
+    \ a.end(), by_exponent);\n    S n = 0;\n    for (const auto x : a) {\n       \
+    \ if (n && a[n - 1].exponent == x.exponent) a[n - 1].coefficient += x.coefficient;\n\
+    \        else a[n++] = x;\n    }\n    a.resize(n);\n    for (const auto x : a)\
+    \ peak = std::max(peak, x.coefficient);\n    return a;\n}\n\ninline Status direct(const\
+    \ std::vector<Term>& a, const std::vector<Term>& b,\n                     const\
+    \ Options& cfg, std::vector<Term>& ans) {\n    const W work = W(a.size()) * b.size();\n\
+    \    if (work > cfg.max_pair_products) return Status::work_limit;\n    ans.reserve(static_cast<S>(work));\n\
+    \    for (const auto x : a) for (const auto y : b)\n        ans.push_back({x.exponent\
+    \ + y.exponent, x.coefficient * y.coefficient});\n    if (std::min(a.size(), b.size())\
+    \ == 1) return Status::exact;\n    if (!std::is_sorted(ans.begin(), ans.end(),\
+    \ by_exponent))\n        std::sort(ans.begin(), ans.end(), by_exponent);\n   \
+    \ S n = 0;\n    for (const auto x : ans) {\n        if (n && ans[n - 1].exponent\
+    \ == x.exponent) ans[n - 1].coefficient += x.coefficient;\n        else ans[n++]\
+    \ = x;\n    }\n    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact\
+    \ : Status::output_limit;\n}\n\nstruct Plan {\n    U radix = 0;\n    U packed_stride\
+    \ = 1, low_step = 1;\n    S a = 0, b = 0;\n    [[nodiscard]] S size() const {\
+    \ return a ? a + b - 1 : 0; }\n    [[nodiscard]] S pack(U x) const {\n       \
+    \ return radix ? static_cast<S>((x / radix) * packed_stride + (x % radix) / low_step)\n\
+    \                     : static_cast<S>(x);\n    }\n    [[nodiscard]] U unpack(S\
+    \ x) const {\n        return radix ? static_cast<U>(x / packed_stride) * radix\
+    \ + (x % packed_stride) * low_step\n                     : static_cast<U>(x);\n\
+    \    }\n};\n\ninline Plan dense_plan(const std::vector<Term>& a, const std::vector<Term>&\
+    \ b, S limit) {\n    Plan best;\n    const U ar = a.back().exponent, br = b.back().exponent;\n\
+    \    if (W(ar) + br + 1 <= limit)\n        return {0, 1, 1, static_cast<S>(ar\
+    \ + 1), static_cast<S>(br + 1)};\n    // A few long-gap distances/suffix starts\
+    \ as candidate radices. Decoding\n    // is injective only when the combined low\
+    \ digit stays below the radix.\n    if (!limit) return best;\n    std::array<U,16>\
+    \ candidates{};\n    S count = 0;\n    for (const auto* xs : {&a, &b}) {\n   \
+    \     std::array<std::pair<U,U>,4> gaps{};\n        for (S i = 1; i < xs->size();\
+    \ ++i) {\n            const U x = (*xs)[i].exponent, gap = x - (*xs)[i - 1].exponent;\n\
+    \            if (gap <= gaps.back().first) continue;\n            gaps.back()\
+    \ = {gap, x};\n            for (S j = gaps.size() - 1; j && gaps[j] > gaps[j -\
+    \ 1]; --j)\n                std::swap(gaps[j], gaps[j - 1]);\n        }\n    \
+    \    for (const auto& [gap,x] : gaps) {\n            candidates[count++] = gap;\n\
+    \            candidates[count++] = x;\n        }\n    }\n    std::sort(candidates.begin(),\
+    \ candidates.end());\n    for (S c = 0; c < candidates.size(); ++c) {\n      \
+    \  const U radix = candidates[c];\n        if (radix < 2 || (c && radix == candidates[c\
+    \ - 1])) continue;\n        const W rows = W(ar / radix) + br / radix + 1;\n \
+    \       if (rows > limit) continue;\n        U lo_a = 0, lo_b = 0, low_step =\
+    \ 0;\n        const auto inspect = [&](const std::vector<Term>& xs, U& hi) {\n\
+    \            for (const auto x : xs) {\n                const U lo = x.exponent\
+    \ % radix;\n                hi = std::max(hi,lo);\n                if (low_step\
+    \ != 1) low_step = std::gcd(low_step,lo);\n            }\n        };\n       \
+    \ inspect(a,lo_a); inspect(b,lo_b);\n        if (!low_step) low_step=1;\n    \
+    \    const W lo_sum = W(lo_a) + lo_b;\n        if (lo_sum >= radix) continue;\n\
+    \        const W stride = lo_sum/low_step+1;\n        if (stride > limit / rows)\
+    \ continue;\n        Plan p{radix, static_cast<U>(stride), low_step, 0, 0};\n\
+    \        for (const auto x : a) p.a = std::max(p.a, p.pack(x.exponent) + 1);\n\
+    \        for (const auto x : b) p.b = std::max(p.b, p.pack(x.exponent) + 1);\n\
+    \        if (!best.a || p.size() < best.size()) best = p;\n    }\n    return best;\n\
+    }\n\n\n// Every digit is validated on both input supports. The high digit is\n\
+    // multiplied by the entire packed *output* span of the remaining digits.\n//\
+    \ This preserves integer sums exactly, not just residues of these sums.\nstruct\
+    \ MixedPlan {\n    struct Digit { U radix=0; S stride=0; };\n    static constexpr\
+    \ unsigned max_splits=3;\n    std::array<Digit,max_splits> digits{};\n    unsigned\
+    \ depth=0;\n    U low_step=1;\n    S a=0,b=0;\n    [[nodiscard]] S size()const{return\
+    \ a?a+b-1:0;}\n    [[nodiscard]] S pack(U x)const{\n        S packed=0;\n    \
+    \    for(unsigned i=0;i<depth;++i){\n            const auto [radix,stride]=digits[i];\n\
+    \            packed+=static_cast<S>(x/radix)*stride;\n            x%=radix;\n\
+    \        }\n        return packed+static_cast<S>(x/low_step);\n    }\n    [[nodiscard]]\
+    \ U unpack(S x)const{\n        std::array<S,max_splits> quotient{};\n        for(unsigned\
+    \ i=0;i<depth;++i){\n            quotient[i]=x/digits[i].stride;\n           \
+    \ x%=digits[i].stride;\n        }\n        U exponent=static_cast<U>(x)*low_step;\n\
+    \        for(unsigned i=depth;i-->0;)exponent+=static_cast<U>(quotient[i])*digits[i].radix;\n\
+    \        // Only nonzero packed output indices are decoded; each is a sum\n  \
+    \      // of two input exponents, whose maximum was checked on entry.\n      \
+    \  return exponent;\n    }\n};\n\nstruct GapPattern {\n    U gap=0,first=0,last=0,positions=0,period=0;\n\
+    };\n\ninline void mixed_gap_patterns(std::span<const U> x,std::span<GapPattern,4>\
+    \ rows){\n    for(S i=1;i<x.size();++i){\n        const U y=x[i],d=y-x[i-1];\n\
+    \        auto it=rows.begin();\n        while(it!=rows.end()&&it->gap>d)++it;\n\
+    \        if(it==rows.end())continue;\n        if(it->gap==d){\n            if(it->period!=1)it->period=std::gcd(it->period,y-it->last);\n\
+    \            if(it->positions!=1)it->positions=std::gcd(it->positions,y);\n  \
+    \          it->last=y;\n        }else{\n            for(auto j=rows.end()-1;j!=it;--j)*j=*(j-1);\n\
+    \            *it={d,y,y,y,0};\n        }\n    }\n}\n\ninline MixedPlan mixed_plan_search(std::span<const\
+    \ U> a,std::span<const U> b,S limit,\n                                   unsigned\
+    \ splits,S& budget){\n    const W units=W(a.size())+b.size();\n    if(units-1>limit||units>budget)return\
+    \ {};\n    budget-=static_cast<S>(units);\n    const U ar=a.back(),br=b.back();\n\
+    \    U step=0;\n    for(U x:a){step=std::gcd(step,x);if(step==1)break;}\n    if(step!=1)for(U\
+    \ x:b){step=std::gcd(step,x);if(step==1)break;}\n    if(!step)step=1;\n    if(W(ar/step)+br/step+1<=limit){\n\
+    \        MixedPlan p;\n        p.low_step=step;p.a=static_cast<S>(ar/step+1);p.b=static_cast<S>(br/step+1);\n\
+    \        return p;\n    }\n    if(!splits)return {};\n\n    std::array<GapPattern,8>\
+    \ patterns{};\n    mixed_gap_patterns(a,std::span<GapPattern,4>(patterns.data(),4));\n\
+    \    mixed_gap_patterns(b,std::span<GapPattern,4>(patterns.data()+4,4));\n   \
+    \ std::sort(patterns.begin(),patterns.end(),[](const auto& x,const auto& y){return\
+    \ x.gap>y.gap;});\n    std::array<U,32> tries{};\n    S count=0;\n    for(const\
+    \ auto& p:patterns) for(U q:{p.period,p.first,p.positions,p.gap}){\n        if(q<2||q>std::max(ar,br))continue;\n\
+    \        if(std::find(tries.begin(),tries.begin()+static_cast<std::ptrdiff_t>(count),q)\n\
+    \           ==tries.begin()+static_cast<std::ptrdiff_t>(count))tries[count++]=q;\n\
+    \    }\n    std::vector<U> lo_a,lo_b;\n    for(S at=0;at<count;++at){\n      \
+    \  const U radix=tries[at],ah=ar/radix,bh=br/radix;\n        const W rows=W(ah)+bh+1;\n\
+    \        if(rows>limit||units>budget)continue;\n        budget-=static_cast<S>(units);\n\
+    \        const S lowlimit=limit/static_cast<S>(rows);\n        if(lo_a.capacity()<a.size())lo_a.reserve(a.size());\n\
+    \        if(lo_b.capacity()<b.size())lo_b.reserve(b.size());\n        lo_a.clear();lo_b.clear();\n\
+    \        U max_a=0,max_b=0;\n        bool carry=false;\n        for(S i=0;i<a.size()||i<b.size();++i){\n\
+    \            if(i<a.size()){\n                const U q=a[i]%radix;\n        \
+    \        lo_a.push_back(q);max_a=std::max(max_a,q);\n            }\n         \
+    \   if(i<b.size()){\n                const U q=b[i]%radix;\n                lo_b.push_back(q);max_b=std::max(max_b,q);\n\
+    \            }\n            if(max_a>=radix-max_b){carry=true;break;}\n      \
+    \  }\n        if(carry)continue;\n        const auto unique=[](std::vector<U>&\
+    \ x){\n            std::sort(x.begin(),x.end());x.erase(std::unique(x.begin(),x.end()),x.end());\n\
+    \        };\n        unique(lo_a);unique(lo_b);\n        auto p=mixed_plan_search(lo_a,lo_b,lowlimit,splits-1,budget);\n\
+    \        if(!p.a)continue;\n        const S stride=p.size();\n        for(unsigned\
+    \ i=p.depth;i>0;--i)p.digits[i]=p.digits[i-1];\n        p.digits[0]={radix,stride};++p.depth;\n\
+    \        p.a+=static_cast<S>(ah)*stride;p.b+=static_cast<S>(bh)*stride;\n    \
+    \    return p;\n    }\n    return {};\n}\n\ninline MixedPlan mixed_dense_plan(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,S limit){\n    if(W(a.size())+b.size()-1>limit)return\
+    \ {};\n    const W units=W(a.size())+b.size();\n    S budget=static_cast<S>(std::min<W>(std::numeric_limits<S>::max(),32*units));\n\
+    \    std::vector<U> x,y;\n    x.reserve(a.size());y.reserve(b.size());\n    for(const\
+    \ auto t:a)x.push_back(t.exponent);\n    for(const auto t:b)y.push_back(t.exponent);\n\
+    \    return mixed_plan_search(x,y,limit,MixedPlan::max_splits,budget);\n}\n\n\
+    template<U P, U G>\nstd::vector<U> dense_one(std::span<const U> a, std::span<const\
+    \ U> b) {\n    const S out = a.size() + b.size() - 1, n = std::bit_ceil(out);\n\
+    \    const auto r = convolution64_detail::roots<P,G>(n);\n    std::vector<F> x(n),\
+    \ y(n);\n    for (S i = 0; i < a.size(); ++i) x[i] = static_cast<F>(a[i]);\n \
+    \   for (S i = 0; i < b.size(); ++i) y[i] = static_cast<F>(b[i]);\n    convolution64_detail::forward<P>(x,r);\n\
+    \    convolution64_detail::forward<P>(y,r);\n    for (S i = 0; i < n; ++i) x[i]\
+    \ = static_cast<F>(U(x[i]) * y[i] % P);\n    convolution64_detail::inverse<P>(x,r);\n\
+    \    return std::vector<U>(x.begin(), x.begin() + static_cast<std::ptrdiff_t>(out));\n\
+    }\n\ntemplate<class Packing>\ninline Status dense(const std::vector<Term>& a,\
+    \ const std::vector<Term>& b,\n                    const Packing& p, W coefficient_bound,\
+    \ S limit, std::vector<Term>& ans) {\n    std::vector<U> x(p.a), y(p.b);\n   \
+    \ for (const auto u : a) x[p.pack(u.exponent)] = u.coefficient;\n    for (const\
+    \ auto u : b) y[p.pack(u.exponent)] = u.coefficient;\n    constexpr U mod = 998244353;\n\
+    \    // Bound on each coefficient, not on the total mass.\n    const auto conv\
+    \ = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);\n\
+    \    for (S i = 0; i < conv.size(); ++i) if (conv[i]) {\n        if (ans.size()\
+    \ == limit) return Status::output_limit;\n        ans.push_back({p.unpack(i),\
+    \ conv[i]});\n    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state)\
+    \ {\n    U x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
+    \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
+    }\n\ninline bool small_prime(S x) {\n    if (x < 2 || !(x & 1)) return x == 2;\n\
+    \    for (S p = 3; p*p <= x; p += 2) if (x % p == 0) return false;\n    return\
+    \ true;\n}\ninline S prime_bucket(S len, U& seed) {\n    const S lower = len /\
+    \ 3, upper = len / 2;\n    for (int i = 0; i < 64; ++i) {\n        const S m =\
+    \ (lower + next_seed(seed) % (upper - lower)) | 1;\n        if (m <= upper &&\
+    \ small_prime(m)) return m;\n    }\n    for (S m = upper; m > lower; --m) if (small_prime(m))\
+    \ return m;\n    return 0;\n}\n\n\n#if defined(__AVX2__)\n// These butterflies\
+    \ keep time-domain values in their ordinary representation:\n// a Montgomery-encoded\
+    \ twiddle times an ordinary value stays ordinary.\n// Spectral products carry\
+    \ R^-1, compensated once in inverse normalization.\ntemplate<U P> struct FoldAvx2\
+    \ {\n    static_assert(P < (U(1)<<31));\n    static constexpr U rmod = (U(1)<<32)%P;\n\
+    \    static constexpr U r2 = rmod*rmod % P;\n    static constexpr F inv = [] {\n\
+    \        F x=1;\n        for(int i=0;i<5;++i) x*=F(2)-F(P)*x;\n        return\
+    \ F(0)-x;\n    }();\n    using V=__m256i;\n    static V pvec() { return _mm256_set1_epi32(static_cast<int>(P));\
+    \ }\n    static V load(const F* p) { return _mm256_loadu_si256(reinterpret_cast<const\
+    \ __m256i_u*>(p)); }\n    static void put(F* p,V a) { _mm256_storeu_si256(reinterpret_cast<__m256i_u*>(p),a);\
+    \ }\n    static V red(V a) { return _mm256_min_epu32(a,_mm256_sub_epi32(a,pvec()));\
+    \ }\n    static V add(V a,V b) { return red(_mm256_add_epi32(a,b)); }\n    static\
+    \ V sub(V a,V b) {\n        const V d=_mm256_sub_epi32(a,b);\n        return _mm256_min_epu32(d,_mm256_add_epi32(d,pvec()));\n\
+    \    }\n    static V low_reduce(V z) {\n        const V mu=_mm256_set1_epi32(std::bit_cast<std::int32_t>(inv));\n\
+    \        const V n=_mm256_mullo_epi32(z,mu);\n        return _mm256_srli_epi64(_mm256_add_epi64(z,_mm256_mul_epu32(n,pvec())),32);\n\
+    \    }\n    static V mul(V a,V b) {\n        const V x=low_reduce(_mm256_mul_epu32(a,b));\n\
+    \        const V y=low_reduce(_mm256_mul_epu32(_mm256_srli_epi64(a,32),_mm256_srli_epi64(b,32)));\n\
+    \        return red(_mm256_or_si256(x,_mm256_slli_epi64(y,32)));\n    }\n    static\
+    \ F mul1(F a,F b) {\n        const U z=U(a)*b;\n        const F t=F(z)*inv;\n\
+    \        const U q=(z+U(t)*P)>>32;\n        return static_cast<F>(q>=P?q-P:q);\n\
+    \    }\n    static F add1(F a,F b) { const U x=U(a)+b;return static_cast<F>(x>=P?x-P:x);\
+    \ }\n    static F sub1(F a,F b) { return static_cast<F>(a>=b?a-b:a+P-b); }\n \
+    \   static void forward(std::vector<F>& a,const std::vector<F>& tw) {\n      \
+    \  const S n=a.size();\n        for(S k=n/2;k;k/=2) for(S i=0;i<n;i+=2*k) {\n\
+    \            if(k>=8) for(S j=0;j<k;j+=8) {\n                const V u=load(a.data()+i+j),v=load(a.data()+i+j+k);\n\
+    \                put(a.data()+i+j,add(u,v));\n                put(a.data()+i+j+k,mul(sub(u,v),load(tw.data()+k+j)));\n\
+    \            } else for(S j=0;j<k;++j) {\n                const F u=a[i+j],v=a[i+j+k];\n\
+    \                a[i+j]=add1(u,v);a[i+j+k]=j?mul1(sub1(u,v),tw[k+j]):sub1(u,v);\n\
+    \            }\n        }\n    }\n    static void inverse_scaled(std::vector<F>&\
+    \ a,const std::vector<F>& tw) {\n        const S n=a.size();\n        for(S k=1;k<n;k*=2)\
+    \ for(S i=0;i<n;i+=2*k) {\n            if(k>=8) for(S j=0;j<k;j+=8) {\n      \
+    \          const V u=load(a.data()+i+j),v=mul(load(a.data()+i+j+k),load(tw.data()+k+j));\n\
+    \                put(a.data()+i+j,add(u,v));\n                put(a.data()+i+j+k,sub(u,v));\n\
+    \            } else for(S j=0;j<k;++j) {\n                const F u=a[i+j],v=j?mul1(a[i+j+k],tw[k+j]):a[i+j+k];\n\
+    \                a[i+j]=add1(u,v);a[i+j+k]=sub1(u,v);\n            }\n       \
+    \ }\n        const U k=U(convolution64_detail::power<P>(n,P-2))*r2%P;\n      \
+    \  const V scale=_mm256_set1_epi32(static_cast<int>(k));\n        for(S i=0;i<n;i+=8)\
+    \ put(a.data()+i,mul(load(a.data()+i),scale));\n    }\n};\n#endif\n\nusing Moments\
+    \ = std::array<std::vector<F>,3>;\ntemplate<U P,U G>\nMoments fold_field(const\
+    \ std::vector<Term>& a, const std::vector<Term>& b,\n                   const\
+    \ std::vector<Term>& recovered, S m, S n, bool square, bool second_only) {\n \
+    \   auto r = convolution64_detail::roots<P,G>(n);\n#if defined(__AVX2__)\n   \
+    \ using Vec=FoldAvx2<P>;\n    std::vector<F> rt(n);\n    for(S k=1;k<n;k*=2) {\n\
+    \        rt[k]=static_cast<F>(Vec::rmod);\n        for(S j=1;j<k;++j) rt[k+j]=static_cast<F>((P-r[2*k-j])*Vec::rmod\
+    \ % P);\n    }\n    for(F& x:r) x=static_cast<F>(U(x)*Vec::rmod % P);\n#endif\n\
+    \    Moments out;\n    std::array<std::vector<F>,6> w;\n    const auto plus =\
+    \ [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };\n\
+    \    const auto minus = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y : x + P-y);\
+    \ };\n    const auto load = [&](const std::vector<Term>& xs, S i) {\n        for\
+    \ (S d = 0; d < 3; ++d) w[i+d].resize(n);\n        for (const auto x : xs) {\n\
+    \            const S h = x.exponent % m;\n            const U z = x.exponent %\
+    \ P, c = x.coefficient % P, q = c*z % P;\n            plus(w[i][h],c); plus(w[i+1][h],q);\
+    \ plus(w[i+2][h],q*z % P);\n        }\n        for (S d = 0; d < 3; ++d) {\n#if\
+    \ defined(__AVX2__)\n            Vec::forward(w[i+d],r);\n#else\n            convolution64_detail::forward<P>(w[i+d],r);\n\
+    #endif\n        }\n    };\n    load(a,0);\n    if (!square) load(b,3);\n    const\
+    \ S j=square ? 0 : 3;\n    std::vector<F> v(n);\n    for (int d = second_only\
+    \ ? 2 : 0; d < 3; ++d) {\n#if defined(__AVX2__)\n        for(S i=0;i<n;i+=8) {\n\
+    \            const auto x0=Vec::load(w[0].data()+i),y0=Vec::load(w[j].data()+i);\n\
+    \            if(d==0) Vec::put(v.data()+i,Vec::mul(x0,y0));\n            if(d==1)\
+    \ {\n                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);\n\
+    \                Vec::put(v.data()+i,Vec::add(Vec::mul(x0,y1),Vec::mul(x1,y0)));\n\
+    \            }\n            if(d==2) {\n                const auto x1=Vec::load(w[1].data()+i),y1=Vec::load(w[j+1].data()+i);\n\
+    \                const auto x2=Vec::load(w[2].data()+i),y2=Vec::load(w[j+2].data()+i);\n\
+    \                const auto t=Vec::mul(x1,y1);\n                Vec::put(v.data()+i,Vec::add(Vec::add(t,t),Vec::add(Vec::mul(x0,y2),Vec::mul(x2,y0))));\n\
+    \            }\n        }\n        Vec::inverse_scaled(v,rt);\n#else\n       \
+    \ if (d == 0) for (S i = 0; i < n; ++i) v[i] = static_cast<F>(U(w[0][i])*w[j][i]\
+    \ % P);\n        if (d == 1) for (S i = 0; i < n; ++i) v[i] = static_cast<F>((U(w[0][i])*w[j+1][i]\
+    \ + U(w[1][i])*w[j][i]) % P);\n        if (d == 2) for (S i = 0; i < n; ++i)\n\
+    \            v[i] = static_cast<F>((U(w[0][i])*w[j+2][i] + 2*U(w[1][i])*w[j+1][i]\
+    \ + U(w[2][i])*w[j][i]) % P);\n        convolution64_detail::inverse<P>(v,r);\n\
+    #endif\n        auto& res = out[d];\n        res.resize(m);\n        for (S k\
+    \ = 0; k < m; ++k) {\n            res[k] = v[k];\n            if (m+k < 2*m-1)\
+    \ plus(res[k],v[m+k]);\n        }\n    }\n    for (const auto x : recovered) {\n\
+    \        const S h = x.exponent % m;\n        const U z = x.exponent % P, c =\
+    \ x.coefficient % P, q = c*z % P;\n        if (!second_only) { minus(out[0][h],c);\
+    \ minus(out[1][h],q); }\n        minus(out[2][h],q*z % P);\n    }\n    return\
+    \ out;\n}\n\nusing FoldRun = Moments(*)(const std::vector<Term>&, const std::vector<Term>&,\n\
+    \                            const std::vector<Term>&, S, S, bool, bool);\nstruct\
+    \ Field { U p; FoldRun run; };\nconstexpr std::array<Field,9> fields{{\n    {998244353,\
+    \ fold_field<998244353,3>}, {2013265921, fold_field<2013265921,31>},\n    {2113929217,\
+    \ fold_field<2113929217,5>}, {1811939329, fold_field<1811939329,13>},\n    {1711276033,\
+    \ fold_field<1711276033,29>}, {1224736769, fold_field<1224736769,3>},\n    {754974721,\
+    \ fold_field<754974721,11>}, {469762049, fold_field<469762049,3>},\n    {167772161,\
+    \ fold_field<167772161,3>}\n}};\n\ninline U modpow(U x,U e,U p) {\n    U r = 1;\n\
+    \    for (;e;e >>= 1) { if(e&1) r = r*x%p; x=x*x%p; }\n    return r;\n}\ninline\
+    \ void lift_crt(W& x,W range,U residue,U p,U inv) {\n    const U old = static_cast<U>(x\
+    \ % p);\n    const U digit = (residue + p - old) * inv % p;\n    if (W(digit)\
+    \ > (wmax - x) / range) throw std::logic_error(\"sparse convolution moment overflow\"\
+    );\n    x += range*digit;\n}\n\ninline U maximum_folded(const std::vector<Term>&\
+    \ a, S m) {\n    std::vector<U> v(m);\n    U out = 0;\n    for (const auto x :\
+    \ a) {\n        U& y = v[x.exponent % m];\n        y += x.coefficient; out = std::max(out,y);\n\
+    \    }\n    return out;\n}\nstruct Round { S occupied=0, added=0; bool limit=false;\
+    \ };\ninline Round fold_round(const std::vector<Term>& a, const std::vector<Term>&\
+    \ b, U sa,U sb,\n                        S m,S n,U high,U& rem,S limit,std::vector<Term>&\
+    \ xs,bool square) {\n    const U qmax = high / m;\n    const U am=maximum_folded(a,m),\
+    \ bm=square ? am : maximum_folded(b,m);\n    const U cap = static_cast<U>(std::min({W(rem),\
+    \ W(am)*sb, W(bm)*sa}));\n    W qcap = W(cap)*qmax;\n    std::vector<W> mass(m),\
+    \ qu(m);\n    std::vector<U> mean(m);\n    std::vector<unsigned char> possible(m,1);\n\
+    \    std::vector<unsigned short> verified(m), needed(m);\n    W range = 1;\n \
+    \   bool have_mass = cap == 0, have_qu = qcap == 0, centered=false;\n    for (S\
+    \ fi=0; fi<fields.size(); ++fi) {\n        const auto f=fields[fi];\n        const\
+    \ auto v=f.run(a,b,xs,m,n,square,centered);\n        const U p=f.p;\n        const\
+    \ auto bits=static_cast<unsigned short>(std::bit_width(p)-1);\n        if (centered)\
+    \ {\n            for (S i=0;i<m;++i) if (possible[i] && mass[i] && verified[i]<needed[i])\
+    \ {\n                const U z=(U(i)%p+(mean[i]%p)*(U(m)%p)%p)%p, c=static_cast<U>(mass[i]%p);\n\
+    \                // Exact first moment is W*z. The centered second moment is\n\
+    \                // M2-W*z^2, whether or not W is invertible in this field.\n\
+    \                if (v[2][i]!=c*z%p*z%p) possible[i]=0;\n                else\
+    \ verified[i]+=bits;\n            }\n        } else {\n            const U im=modpow(m,p-2,p);\n\
+    \            const U ir=have_mass && have_qu ? 0 : modpow(static_cast<U>(range%p),p-2,p);\n\
+    \            for (S i=0;i<m;++i) {\n                if (!have_mass) lift_crt(mass[i],range,v[0][i],p,ir);\n\
+    \                if (!possible[i]) continue;\n                const U c=v[0][i],\
+    \ s=v[1][i], z=v[2][i];\n                if (c*z%p!=s*s%p) { possible[i]=0; continue;\
+    \ }\n                if (!have_qu) {\n                    const U q=(s+p-c*(i%p)%p)*im%p;\n\
+    \                    lift_crt(qu[i],range,q,p,ir);\n                }\n      \
+    \      }\n            if (range>wmax/p) have_mass=have_qu=true;\n            else\
+    \ {\n                range*=p;\n                if (range>cap) have_mass=true;\n\
+    \                if (have_mass && !have_qu) {\n                    qcap=0;\n \
+    \                   for (S i=0;i<m;++i) if (possible[i]) qcap=std::max(qcap,mass[i]*qmax);\n\
+    \                }\n                if (range>qcap) have_qu=true;\n          \
+    \  }\n            if (have_mass && have_qu) {\n                centered=true;\n\
+    \                for (S i=0;i<m;++i) if (mass[i] && possible[i]) {\n         \
+    \           const W q=qu[i]/mass[i];\n                    if (qu[i]%mass[i] ||\
+    \ q>qmax) { possible[i]=0; continue; }\n                    mean[i]=static_cast<U>(q);\n\
+    \                    const U radius=std::max(mean[i],qmax-mean[i]);\n        \
+    \            // Sum of weighted squared deviations in quotient indices\n     \
+    \               // is strictly below 2^needed (and zero if the radius is 0).\n\
+    \                    needed[i]=radius ? static_cast<unsigned short>(\n       \
+    \                 std::bit_width(static_cast<U>(mass[i]))+2*std::bit_width(radius))\
+    \ : 0;\n                    // Earlier variance test equals W times the centered\
+    \ test\n                    // after dividing out m^2, so it suffices if W is\
+    \ a unit.\n                    for (S k=0;k<=fi;++k) if (mass[i]%fields[k].p)\n\
+    \                        verified[i]+=static_cast<unsigned short>(std::bit_width(fields[k].p)-1);\n\
+    \                }\n            }\n        }\n        if (centered) {\n      \
+    \      bool more=false;\n            for (S i=0;i<m&&!more;++i) if (possible[i]\
+    \ && mass[i] && verified[i]<needed[i]) more=true;\n            if (!more) break;\n\
+    \        }\n    }\n    if (!have_mass) throw std::logic_error(\"sparse convolution\
+    \ mass recovery\");\n    Round result;\n    for (S i=0;i<m;++i) if (mass[i]) {\n\
+    \        ++result.occupied;\n        if (!centered || !possible[i] || verified[i]<needed[i])\
+    \ continue;\n        const W e=W(mean[i])*m+i;\n        if (e>high || mass[i]>rem)\
+    \ throw std::logic_error(\"sparse convolution invalid exact bucket\");\n     \
+    \   if (xs.size()==limit) { result.limit=true; return result; }\n        const\
+    \ U c=static_cast<U>(mass[i]);\n        xs.push_back({static_cast<U>(e),c});\n\
+    \        rem-=c; ++result.added;\n    }\n    return result;\n}\n\ninline Status\
+    \ folded(const std::vector<Term>& a,const std::vector<Term>& b,U sa,U sb,\n  \
+    \                   const Options& cfg,Result& result) {\n    const S cap=std::bit_floor(std::min(cfg.max_transform,convolution64_detail::max_length));\n\
+    \    if (cap < 64) return Status::work_limit;\n    const S lower=a.size()+b.size()-1;\n\
+    \    S len=std::max(S(64),std::bit_ceil(std::min(lower,cap/4)*4));\n    U seed=cfg.seed,\
+    \ rem=sa*sb;\n    const U high=a.back().exponent+b.back().exponent;\n    auto&\
+    \ xs=result.terms;\n    xs.reserve(std::min(cfg.max_output,lower));\n    const\
+    \ bool square=a==b;\n    unsigned stalled=0;\n    for (unsigned r = 0; r < cfg.max_folds;\
+    \ ++r) {\n        const S m=prime_bucket(len,seed);\n        if (!m) break;\n\
+    \        ++result.folds;\n        result.largest_transform=std::max(result.largest_transform,len);\n\
+    \        const auto x=fold_round(a,b,sa,sb,m,len,high,rem,cfg.max_output,xs,square);\n\
+    \        if (x.limit || x.occupied-x.added > cfg.max_output-xs.size()) return\
+    \ Status::output_limit;\n        if (!rem) { std::sort(xs.begin(),xs.end(),by_exponent);\
+    \ return Status::exact; }\n        const S residual_buckets=x.occupied-x.added;\n\
+    \        stalled=x.added ? 0 : stalled+1;\n        if ((residual_buckets > m/2\
+    \ || stalled >= 3) && len < cap) {\n            len*=2; stalled=0;\n        }\
+    \ else if (x.added>=residual_buckets && residual_buckets < m/8 && len > 64)\n\
+    \            len/=2;\n    }\n    return Status::work_limit;\n}\n} // namespace\
+    \ sparse_nonnegative_detail\n\n// The sum of all products of positive coefficients,\
+    \ and the largest possible\n// exponent, must each fit in uint64_t. Errors carry\
+    \ no partial answer.\ninline SparseNonnegativeResult sparse_nonnegative_convolution(\n\
+    \        std::span<const SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm>\
+    \ b,\n        SparseNonnegativeOptions cfg={}) {\n    using namespace sparse_nonnegative_detail;\n\
+    \    const auto zero=[](Term x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero)\
+    \ || std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
+    \    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);\n    if(W(sa)*sb>umax)\
+    \ throw std::overflow_error(\"sparse convolution total output mass\");\n    if(W(x.back().exponent)+y.back().exponent>umax)\
+    \ throw std::overflow_error(\"sparse convolution exponent\");\n    Result res;\n\
+    \    if(W(x.size())+y.size()-1>cfg.max_output) { res.status=Status::output_limit;\
+    \ return res; }\n    const U s0=x.front().exponent,s1=y.front().exponent;\n  \
+    \  U stride=0;\n    for(auto& t:x){t.exponent-=s0;stride=std::gcd(stride,t.exponent);}\n\
+    \    for(auto& t:y){t.exponent-=s1;stride=std::gcd(stride,t.exponent);}\n    if(!stride)\
+    \ stride=1;\n    if(stride>1) {\n        for(auto& t:x)t.exponent/=stride;\n \
+    \       for(auto& t:y)t.exponent/=stride;\n    }\n    const auto factor=[](std::vector<Term>&\
+    \ xs,U& sum,U& peak) {\n        U h=0;\n        for (const auto t:xs) { h=std::gcd(h,t.coefficient);\
+    \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
+    \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
+    \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
+    \    Plan p;MixedPlan mixed;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
+    \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
+    \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
+    \ && (cfg.method==Method::dense || (cfg.method==Method::automatic\n          \
+    \                                    && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))\n\
+    \        mixed=mixed_dense_plan(x,y,dense_limit);\n    auto method=cfg.method;\n\
+    \    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
+    \ || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))\n\
+    \            method=Method::direct;\n        else if(p.a||mixed.a) method=Method::dense;\n\
+    \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
+    \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
+    \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
+    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
+    \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
+    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
+    \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
+    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
+    \ eez::fast\n#line 4 \"benchmarks/sparse_nonnegative_mixed_radix.cpp\"\n#include\
+    \ <chrono>\n#line 6 \"benchmarks/sparse_nonnegative_mixed_radix.cpp\"\n#include\
+    \ <cstdlib>\n#include <ctime>\n#include <iomanip>\n#include <iostream>\n#line\
+    \ 12 \"benchmarks/sparse_nonnegative_mixed_radix.cpp\"\n#include <random>\n#include\
+    \ <string_view>\n#line 15 \"benchmarks/sparse_nonnegative_mixed_radix.cpp\"\n\
+    using namespace eez::fast;\nusing U=std::uint64_t;\nusing W=__uint128_t;\nusing\
+    \ I=__int128_t;\nusing T=SparseNonnegativeTerm;\nusing S=SparseNonnegativeStatus;\n\
+    using M=SparseNonnegativeMethod;\nusing V=std::vector<T>;\nstruct Fixture{V a,b,want;SparseNonnegativeOptions\
+    \ options;};\nusing A=std::array<std::vector<U>,4>;\n\nstatic double now_cpu(){\n\
+    \    timespec ts{};\n    if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&ts)!=0)std::abort();\n\
+    \    return double(ts.tv_sec)+double(ts.tv_nsec)*1e-9;\n}\nstatic const char*\
+    \ method(M m){\n    if(m==M::direct)return \"direct\";\n    if(m==M::dense)return\
+    \ \"dense\";\n    if(m==M::folded)return \"folded\";\n    return \"automatic\"\
+    ;\n}\nstatic V multiply_axes(const std::array<U,4>& radix,const A& weight,U shift){\n\
+    \    V out;\n    const auto& [a,b,c,d]=weight;\n    out.reserve(a.size()*b.size()*c.size()*d.size());\n\
+    \    for(std::size_t i=0;i<a.size();++i)for(std::size_t j=0;j<b.size();++j)\n\
+    \        for(std::size_t k=0;k<c.size();++k)for(std::size_t l=0;l<d.size();++l){\n\
+    \            const W exponent=W(i)*radix[0]+W(j)*radix[1]+W(k)*radix[2]+W(l)*radix[3]+shift;\n\
+    \            const W count=W(a[i])*b[j]*c[k]*d[l];\n            if(exponent>std::numeric_limits<U>::max()||count>std::numeric_limits<U>::max())std::abort();\n\
+    \            if(count)out.push_back({U(exponent),U(count)});\n        }\n    return\
+    \ out;\n}\nstatic V merge_terms(V raw){\n    std::sort(raw.begin(),raw.end(),[](T\
+    \ x,T y){return x.exponent<y.exponent;});\n    std::size_t n=0;\n    for(auto\
+    \ t:raw){if(n&&raw[n-1].exponent==t.exponent)raw[n-1].coefficient+=t.coefficient;else\
+    \ raw[n++]=t;}\n    raw.resize(n);return raw;\n}\nstatic Fixture grid(std::string_view\
+    \ name){\n    Fixture f;\n    std::array<U,4> step{};\n    std::array<std::size_t,4>\
+    \ n{},m{};\n    U shift=0;\n    const bool four=name==\"four\"||name==\"four-mass\"\
+    ;\n    const bool forced=name==\"forced\";\n    if(four){\n        step={322122547200000001ULL,100000001800013ULL,500000083ULL,1409};\n\
+    \        n={7,9,13,21};m={8,11,11,19};shift=19;\n    }else if(forced){\n     \
+    \   step={12'345'678'900'019ULL,10'000'019ULL,1,1};\n        n=m={100,500,1,1};shift=11;f.options.method=M::folded;\n\
+    \    }else{\n        step={123456789000000003ULL,123456789011ULL,10000019ULL,1};\n\
+    \        n=m={24,31,35,1};shift=7;\n    }\n    A aw,bw,answer;\n    for(std::size_t\
+    \ d=0;d<4;++d){\n        aw[d].resize(n[d],1);bw[d].resize(m[d],1);\n        if(four){\n\
+    \            const U ca=name==\"four-mass\"&&d==0?3000:1;\n            const U\
+    \ cb=name==\"four-mass\"&&d==0?5000:1;\n            for(std::size_t i=0;i<n[d];++i)aw[d][i]=ca+(i*5+d)%4;\n\
+    \            for(std::size_t i=0;i<m[d];++i)bw[d][i]=cb+(i*7+d)%5;\n        }else\
+    \ if(!forced&&d==2)for(std::size_t i=0;i<m[d];++i)bw[d][i]=1+i%5;\n        answer[d].resize(n[d]+m[d]-1);\n\
+    \        for(std::size_t a=0;a<n[d];++a)for(std::size_t b=0;b<m[d];++b)\n    \
+    \        answer[d][a+b]+=aw[d][a]*bw[d][b];\n    }\n    f.a=multiply_axes(step,aw,0);f.b=multiply_axes(step,bw,shift);f.want=multiply_axes(step,answer,shift);\n\
+    \    if(name==\"moved\"){\n        const std::size_t at=f.a.size()/2+177;\n  \
+    \      const auto old=f.a[at];\n        f.a[at].exponent+=step[1]/3+37;\n    \
+    \    std::vector<std::pair<U,I>> log;\n        log.reserve(f.want.size()+2*f.b.size());\n\
+    \        for(auto z:f.want)log.emplace_back(z.exponent,I(z.coefficient));\n  \
+    \      for(auto b:f.b){\n            const I c=I(old.coefficient)*b.coefficient;\n\
+    \            log.emplace_back(old.exponent+b.exponent,-c);\n            log.emplace_back(f.a[at].exponent+b.exponent,c);\n\
+    \        }\n        std::sort(log.begin(),log.end());\n        f.want.clear();\n\
+    \        for(std::size_t i=0;i<log.size();){\n            const U e=log[i].first;\n\
+    \            I c=0;\n            do{c+=log[i++].second;}while(i<log.size()&&log[i].first==e);\n\
+    \            if(c<0||W(c)>std::numeric_limits<U>::max())std::abort();\n      \
+    \      if(c)f.want.push_back({e,U(c)});\n        }\n    }\n    return f;\n}\n\
+    static Fixture random_case(std::string_view name){\n    Fixture f;\n    f.options.max_pair_products=0;\n\
+    \    std::mt19937_64 rng(20261223010203ULL);\n    const bool heavy=name==\"random-mass\"\
+    ;\n    const bool aligned=name==\"aligned\";\n    constexpr U n=420,m=469;\n \
+    \   for(U i=0;i<n;++i)\n        f.a.push_back({aligned?i*(U(1)<<36)+(i%161?0:7+i):rng()%((U(1)<<60)-1),1+rng()%19});\n\
+    \    for(U i=0;i<m;++i)\n        f.b.push_back({aligned?i*(U(1)<<36)+(i%151?0:29+i):rng()%((U(1)<<60)-1),1+rng()%23});\n\
+    \    if(heavy){\n        U sum=0,other=0;\n        for(auto z:f.b)sum+=z.coefficient;\n\
+    \        for(std::size_t i=1;i<f.a.size();++i)other+=f.a[i].coefficient;\n   \
+    \     f.a[0].coefficient=std::numeric_limits<U>::max()/sum-other;\n    }\n   \
+    \ V raw;\n    raw.reserve(f.a.size()*f.b.size());\n    for(auto a:f.a)for(auto\
+    \ b:f.b){\n        const W e=W(a.exponent)+b.exponent,c=W(a.coefficient)*b.coefficient;\n\
+    \        if(e>std::numeric_limits<U>::max()||c>std::numeric_limits<U>::max())std::abort();\n\
+    \        raw.push_back({U(e),U(c)});\n    }\n    f.want=merge_terms(std::move(raw));\n\
+    \    return f;\n}\nint main(int argc,char**argv){\n    if(argc!=2)return 2;\n\
+    \    const auto name=std::string_view(argv[1]);\n    if(name!=\"general\"&&name!=\"\
+    four\"&&name!=\"four-mass\"&&name!=\"moved\"&&name!=\"forced\"&&\n       name!=\"\
+    random\"&&name!=\"random-mass\"&&name!=\"aligned\")return 2;\n    const auto fixture=(name==\"\
+    random\"||name==\"random-mass\"||name==\"aligned\")?random_case(name):grid(name);\n\
+    \    const auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();\n\
+    \    const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
+    \    const double time=now_cpu()-cpu;\n    const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();\n\
+    \    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n    if(got.status!=S::exact&&!got.terms.empty())std::abort();\n\
+    \    U ch=0;\n    for(auto x:got.terms)ch=(ch^x.exponent^x.coefficient)*0x9e3779b97f4a7c15ULL;\n\
+    \    std::cout<<std::setprecision(8)<<name<<\" nA=\"<<fixture.a.size()<<\" nB=\"\
+    <<fixture.b.size()\n             <<\" expected=\"<<fixture.want.size()<<\" terms=\"\
+    <<got.terms.size()<<\" \"<<method(got.method)\n             <<\" status=\"<<int(got.status)<<\"\
+    \ folds=\"<<got.folds<<\" NTT=\"<<got.largest_transform\n             <<\" cpu=\"\
+    <<time<<\" wall=\"<<wall<<\" checksum=\"<<ch<<'\\n';\n}\n"
+  code: "#include \"fast/convolution/SparseNonnegativeConvolution.hpp\"\n#include\
+    \ <algorithm>\n#include <array>\n#include <chrono>\n#include <cstdint>\n#include\
+    \ <cstdlib>\n#include <ctime>\n#include <iomanip>\n#include <iostream>\n#include\
+    \ <limits>\n#include <numeric>\n#include <random>\n#include <string_view>\n#include\
+    \ <vector>\nusing namespace eez::fast;\nusing U=std::uint64_t;\nusing W=__uint128_t;\n\
+    using I=__int128_t;\nusing T=SparseNonnegativeTerm;\nusing S=SparseNonnegativeStatus;\n\
+    using M=SparseNonnegativeMethod;\nusing V=std::vector<T>;\nstruct Fixture{V a,b,want;SparseNonnegativeOptions\
+    \ options;};\nusing A=std::array<std::vector<U>,4>;\n\nstatic double now_cpu(){\n\
+    \    timespec ts{};\n    if(clock_gettime(CLOCK_THREAD_CPUTIME_ID,&ts)!=0)std::abort();\n\
+    \    return double(ts.tv_sec)+double(ts.tv_nsec)*1e-9;\n}\nstatic const char*\
+    \ method(M m){\n    if(m==M::direct)return \"direct\";\n    if(m==M::dense)return\
+    \ \"dense\";\n    if(m==M::folded)return \"folded\";\n    return \"automatic\"\
+    ;\n}\nstatic V multiply_axes(const std::array<U,4>& radix,const A& weight,U shift){\n\
+    \    V out;\n    const auto& [a,b,c,d]=weight;\n    out.reserve(a.size()*b.size()*c.size()*d.size());\n\
+    \    for(std::size_t i=0;i<a.size();++i)for(std::size_t j=0;j<b.size();++j)\n\
+    \        for(std::size_t k=0;k<c.size();++k)for(std::size_t l=0;l<d.size();++l){\n\
+    \            const W exponent=W(i)*radix[0]+W(j)*radix[1]+W(k)*radix[2]+W(l)*radix[3]+shift;\n\
+    \            const W count=W(a[i])*b[j]*c[k]*d[l];\n            if(exponent>std::numeric_limits<U>::max()||count>std::numeric_limits<U>::max())std::abort();\n\
+    \            if(count)out.push_back({U(exponent),U(count)});\n        }\n    return\
+    \ out;\n}\nstatic V merge_terms(V raw){\n    std::sort(raw.begin(),raw.end(),[](T\
+    \ x,T y){return x.exponent<y.exponent;});\n    std::size_t n=0;\n    for(auto\
+    \ t:raw){if(n&&raw[n-1].exponent==t.exponent)raw[n-1].coefficient+=t.coefficient;else\
+    \ raw[n++]=t;}\n    raw.resize(n);return raw;\n}\nstatic Fixture grid(std::string_view\
+    \ name){\n    Fixture f;\n    std::array<U,4> step{};\n    std::array<std::size_t,4>\
+    \ n{},m{};\n    U shift=0;\n    const bool four=name==\"four\"||name==\"four-mass\"\
+    ;\n    const bool forced=name==\"forced\";\n    if(four){\n        step={322122547200000001ULL,100000001800013ULL,500000083ULL,1409};\n\
+    \        n={7,9,13,21};m={8,11,11,19};shift=19;\n    }else if(forced){\n     \
+    \   step={12'345'678'900'019ULL,10'000'019ULL,1,1};\n        n=m={100,500,1,1};shift=11;f.options.method=M::folded;\n\
+    \    }else{\n        step={123456789000000003ULL,123456789011ULL,10000019ULL,1};\n\
+    \        n=m={24,31,35,1};shift=7;\n    }\n    A aw,bw,answer;\n    for(std::size_t\
+    \ d=0;d<4;++d){\n        aw[d].resize(n[d],1);bw[d].resize(m[d],1);\n        if(four){\n\
+    \            const U ca=name==\"four-mass\"&&d==0?3000:1;\n            const U\
+    \ cb=name==\"four-mass\"&&d==0?5000:1;\n            for(std::size_t i=0;i<n[d];++i)aw[d][i]=ca+(i*5+d)%4;\n\
+    \            for(std::size_t i=0;i<m[d];++i)bw[d][i]=cb+(i*7+d)%5;\n        }else\
+    \ if(!forced&&d==2)for(std::size_t i=0;i<m[d];++i)bw[d][i]=1+i%5;\n        answer[d].resize(n[d]+m[d]-1);\n\
+    \        for(std::size_t a=0;a<n[d];++a)for(std::size_t b=0;b<m[d];++b)\n    \
+    \        answer[d][a+b]+=aw[d][a]*bw[d][b];\n    }\n    f.a=multiply_axes(step,aw,0);f.b=multiply_axes(step,bw,shift);f.want=multiply_axes(step,answer,shift);\n\
+    \    if(name==\"moved\"){\n        const std::size_t at=f.a.size()/2+177;\n  \
+    \      const auto old=f.a[at];\n        f.a[at].exponent+=step[1]/3+37;\n    \
+    \    std::vector<std::pair<U,I>> log;\n        log.reserve(f.want.size()+2*f.b.size());\n\
+    \        for(auto z:f.want)log.emplace_back(z.exponent,I(z.coefficient));\n  \
+    \      for(auto b:f.b){\n            const I c=I(old.coefficient)*b.coefficient;\n\
+    \            log.emplace_back(old.exponent+b.exponent,-c);\n            log.emplace_back(f.a[at].exponent+b.exponent,c);\n\
+    \        }\n        std::sort(log.begin(),log.end());\n        f.want.clear();\n\
+    \        for(std::size_t i=0;i<log.size();){\n            const U e=log[i].first;\n\
+    \            I c=0;\n            do{c+=log[i++].second;}while(i<log.size()&&log[i].first==e);\n\
+    \            if(c<0||W(c)>std::numeric_limits<U>::max())std::abort();\n      \
+    \      if(c)f.want.push_back({e,U(c)});\n        }\n    }\n    return f;\n}\n\
+    static Fixture random_case(std::string_view name){\n    Fixture f;\n    f.options.max_pair_products=0;\n\
+    \    std::mt19937_64 rng(20261223010203ULL);\n    const bool heavy=name==\"random-mass\"\
+    ;\n    const bool aligned=name==\"aligned\";\n    constexpr U n=420,m=469;\n \
+    \   for(U i=0;i<n;++i)\n        f.a.push_back({aligned?i*(U(1)<<36)+(i%161?0:7+i):rng()%((U(1)<<60)-1),1+rng()%19});\n\
+    \    for(U i=0;i<m;++i)\n        f.b.push_back({aligned?i*(U(1)<<36)+(i%151?0:29+i):rng()%((U(1)<<60)-1),1+rng()%23});\n\
+    \    if(heavy){\n        U sum=0,other=0;\n        for(auto z:f.b)sum+=z.coefficient;\n\
+    \        for(std::size_t i=1;i<f.a.size();++i)other+=f.a[i].coefficient;\n   \
+    \     f.a[0].coefficient=std::numeric_limits<U>::max()/sum-other;\n    }\n   \
+    \ V raw;\n    raw.reserve(f.a.size()*f.b.size());\n    for(auto a:f.a)for(auto\
+    \ b:f.b){\n        const W e=W(a.exponent)+b.exponent,c=W(a.coefficient)*b.coefficient;\n\
+    \        if(e>std::numeric_limits<U>::max()||c>std::numeric_limits<U>::max())std::abort();\n\
+    \        raw.push_back({U(e),U(c)});\n    }\n    f.want=merge_terms(std::move(raw));\n\
+    \    return f;\n}\nint main(int argc,char**argv){\n    if(argc!=2)return 2;\n\
+    \    const auto name=std::string_view(argv[1]);\n    if(name!=\"general\"&&name!=\"\
+    four\"&&name!=\"four-mass\"&&name!=\"moved\"&&name!=\"forced\"&&\n       name!=\"\
+    random\"&&name!=\"random-mass\"&&name!=\"aligned\")return 2;\n    const auto fixture=(name==\"\
+    random\"||name==\"random-mass\"||name==\"aligned\")?random_case(name):grid(name);\n\
+    \    const auto start=std::chrono::steady_clock::now();const double cpu=now_cpu();\n\
+    \    const auto got=sparse_nonnegative_convolution(fixture.a,fixture.b,fixture.options);\n\
+    \    const double time=now_cpu()-cpu;\n    const double wall=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();\n\
+    \    if(got.status==S::exact&&got.terms!=fixture.want)std::abort();\n    if(got.status!=S::exact&&!got.terms.empty())std::abort();\n\
+    \    U ch=0;\n    for(auto x:got.terms)ch=(ch^x.exponent^x.coefficient)*0x9e3779b97f4a7c15ULL;\n\
+    \    std::cout<<std::setprecision(8)<<name<<\" nA=\"<<fixture.a.size()<<\" nB=\"\
+    <<fixture.b.size()\n             <<\" expected=\"<<fixture.want.size()<<\" terms=\"\
+    <<got.terms.size()<<\" \"<<method(got.method)\n             <<\" status=\"<<int(got.status)<<\"\
+    \ folds=\"<<got.folds<<\" NTT=\"<<got.largest_transform\n             <<\" cpu=\"\
+    <<time<<\" wall=\"<<wall<<\" checksum=\"<<ch<<'\\n';\n}\n"
+  dependsOn:
+  - fast/convolution/SparseNonnegativeConvolution.hpp
+  - fast/convolution/Convolution64.hpp
+  isVerificationFile: false
+  path: benchmarks/sparse_nonnegative_mixed_radix.cpp
+  requiredBy: []
+  timestamp: '2026-12-23 02:05:47+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: benchmarks/sparse_nonnegative_mixed_radix.cpp
+layout: document
+redirect_from:
+- /library/benchmarks/sparse_nonnegative_mixed_radix.cpp
+- /library/benchmarks/sparse_nonnegative_mixed_radix.cpp.html
+title: benchmarks/sparse_nonnegative_mixed_radix.cpp
+---

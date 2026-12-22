@@ -156,7 +156,67 @@ data:
     \        for (const auto x : a) p.a = std::max(p.a, p.pack(x.exponent) + 1);\n\
     \        for (const auto x : b) p.b = std::max(p.b, p.pack(x.exponent) + 1);\n\
     \        if (!best.a || p.size() < best.size()) best = p;\n    }\n    return best;\n\
-    }\n\ntemplate<U P, U G>\nstd::vector<U> dense_one(std::span<const U> a, std::span<const\
+    }\n\n\n// Every digit is validated on both input supports. The high digit is\n\
+    // multiplied by the entire packed *output* span of the remaining digits.\n//\
+    \ This preserves integer sums exactly, not just residues of these sums.\nstruct\
+    \ MixedPlan {\n    struct Digit { U radix=0; S stride=0; };\n    static constexpr\
+    \ unsigned max_splits=3;\n    std::array<Digit,max_splits> digits{};\n    unsigned\
+    \ depth=0;\n    U low_step=1;\n    S a=0,b=0;\n    [[nodiscard]] S size()const{return\
+    \ a?a+b-1:0;}\n    [[nodiscard]] S pack(U x)const{\n        S packed=0;\n    \
+    \    for(unsigned i=0;i<depth;++i){\n            const auto [radix,stride]=digits[i];\n\
+    \            packed+=static_cast<S>(x/radix)*stride;\n            x%=radix;\n\
+    \        }\n        return packed+static_cast<S>(x/low_step);\n    }\n    [[nodiscard]]\
+    \ U unpack(S x)const{\n        std::array<S,max_splits> quotient{};\n        for(unsigned\
+    \ i=0;i<depth;++i){\n            quotient[i]=x/digits[i].stride;\n           \
+    \ x%=digits[i].stride;\n        }\n        U exponent=static_cast<U>(x)*low_step;\n\
+    \        for(unsigned i=depth;i-->0;)exponent+=static_cast<U>(quotient[i])*digits[i].radix;\n\
+    \        // Only nonzero packed output indices are decoded; each is a sum\n  \
+    \      // of two input exponents, whose maximum was checked on entry.\n      \
+    \  return exponent;\n    }\n};\n\nstruct GapPattern {\n    U gap=0,first=0,last=0,positions=0,period=0;\n\
+    };\n\ninline void mixed_gap_patterns(std::span<const U> x,std::span<GapPattern,4>\
+    \ rows){\n    for(S i=1;i<x.size();++i){\n        const U y=x[i],d=y-x[i-1];\n\
+    \        auto it=rows.begin();\n        while(it!=rows.end()&&it->gap>d)++it;\n\
+    \        if(it==rows.end())continue;\n        if(it->gap==d){\n            if(it->period!=1)it->period=std::gcd(it->period,y-it->last);\n\
+    \            if(it->positions!=1)it->positions=std::gcd(it->positions,y);\n  \
+    \          it->last=y;\n        }else{\n            for(auto j=rows.end()-1;j!=it;--j)*j=*(j-1);\n\
+    \            *it={d,y,y,y,0};\n        }\n    }\n}\n\ninline MixedPlan mixed_plan_search(std::span<const\
+    \ U> a,std::span<const U> b,S limit,\n                                   unsigned\
+    \ splits,S& budget){\n    const W units=W(a.size())+b.size();\n    if(units-1>limit||units>budget)return\
+    \ {};\n    budget-=static_cast<S>(units);\n    const U ar=a.back(),br=b.back();\n\
+    \    U step=0;\n    for(U x:a){step=std::gcd(step,x);if(step==1)break;}\n    if(step!=1)for(U\
+    \ x:b){step=std::gcd(step,x);if(step==1)break;}\n    if(!step)step=1;\n    if(W(ar/step)+br/step+1<=limit){\n\
+    \        MixedPlan p;\n        p.low_step=step;p.a=static_cast<S>(ar/step+1);p.b=static_cast<S>(br/step+1);\n\
+    \        return p;\n    }\n    if(!splits)return {};\n\n    std::array<GapPattern,8>\
+    \ patterns{};\n    mixed_gap_patterns(a,std::span<GapPattern,4>(patterns.data(),4));\n\
+    \    mixed_gap_patterns(b,std::span<GapPattern,4>(patterns.data()+4,4));\n   \
+    \ std::sort(patterns.begin(),patterns.end(),[](const auto& x,const auto& y){return\
+    \ x.gap>y.gap;});\n    std::array<U,32> tries{};\n    S count=0;\n    for(const\
+    \ auto& p:patterns) for(U q:{p.period,p.first,p.positions,p.gap}){\n        if(q<2||q>std::max(ar,br))continue;\n\
+    \        if(std::find(tries.begin(),tries.begin()+static_cast<std::ptrdiff_t>(count),q)\n\
+    \           ==tries.begin()+static_cast<std::ptrdiff_t>(count))tries[count++]=q;\n\
+    \    }\n    std::vector<U> lo_a,lo_b;\n    for(S at=0;at<count;++at){\n      \
+    \  const U radix=tries[at],ah=ar/radix,bh=br/radix;\n        const W rows=W(ah)+bh+1;\n\
+    \        if(rows>limit||units>budget)continue;\n        budget-=static_cast<S>(units);\n\
+    \        const S lowlimit=limit/static_cast<S>(rows);\n        if(lo_a.capacity()<a.size())lo_a.reserve(a.size());\n\
+    \        if(lo_b.capacity()<b.size())lo_b.reserve(b.size());\n        lo_a.clear();lo_b.clear();\n\
+    \        U max_a=0,max_b=0;\n        bool carry=false;\n        for(S i=0;i<a.size()||i<b.size();++i){\n\
+    \            if(i<a.size()){\n                const U q=a[i]%radix;\n        \
+    \        lo_a.push_back(q);max_a=std::max(max_a,q);\n            }\n         \
+    \   if(i<b.size()){\n                const U q=b[i]%radix;\n                lo_b.push_back(q);max_b=std::max(max_b,q);\n\
+    \            }\n            if(max_a>=radix-max_b){carry=true;break;}\n      \
+    \  }\n        if(carry)continue;\n        const auto unique=[](std::vector<U>&\
+    \ x){\n            std::sort(x.begin(),x.end());x.erase(std::unique(x.begin(),x.end()),x.end());\n\
+    \        };\n        unique(lo_a);unique(lo_b);\n        auto p=mixed_plan_search(lo_a,lo_b,lowlimit,splits-1,budget);\n\
+    \        if(!p.a)continue;\n        const S stride=p.size();\n        for(unsigned\
+    \ i=p.depth;i>0;--i)p.digits[i]=p.digits[i-1];\n        p.digits[0]={radix,stride};++p.depth;\n\
+    \        p.a+=static_cast<S>(ah)*stride;p.b+=static_cast<S>(bh)*stride;\n    \
+    \    return p;\n    }\n    return {};\n}\n\ninline MixedPlan mixed_dense_plan(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,S limit){\n    if(W(a.size())+b.size()-1>limit)return\
+    \ {};\n    const W units=W(a.size())+b.size();\n    S budget=static_cast<S>(std::min<W>(std::numeric_limits<S>::max(),32*units));\n\
+    \    std::vector<U> x,y;\n    x.reserve(a.size());y.reserve(b.size());\n    for(const\
+    \ auto t:a)x.push_back(t.exponent);\n    for(const auto t:b)y.push_back(t.exponent);\n\
+    \    return mixed_plan_search(x,y,limit,MixedPlan::max_splits,budget);\n}\n\n\
+    template<U P, U G>\nstd::vector<U> dense_one(std::span<const U> a, std::span<const\
     \ U> b) {\n    const S out = a.size() + b.size() - 1, n = std::bit_ceil(out);\n\
     \    const auto r = convolution64_detail::roots<P,G>(n);\n    std::vector<F> x(n),\
     \ y(n);\n    for (S i = 0; i < a.size(); ++i) x[i] = static_cast<F>(a[i]);\n \
@@ -164,14 +224,15 @@ data:
     \    convolution64_detail::forward<P>(y,r);\n    for (S i = 0; i < n; ++i) x[i]\
     \ = static_cast<F>(U(x[i]) * y[i] % P);\n    convolution64_detail::inverse<P>(x,r);\n\
     \    return std::vector<U>(x.begin(), x.begin() + static_cast<std::ptrdiff_t>(out));\n\
-    }\n\ninline Status dense(const std::vector<Term>& a, const std::vector<Term>&\
-    \ b,\n                    const Plan& p, W coefficient_bound, S limit, std::vector<Term>&\
-    \ ans) {\n    std::vector<U> x(p.a), y(p.b);\n    for (const auto u : a) x[p.pack(u.exponent)]\
-    \ = u.coefficient;\n    for (const auto u : b) y[p.pack(u.exponent)] = u.coefficient;\n\
-    \    constexpr U mod = 998244353;\n    // Bound on each coefficient, not on the\
-    \ total mass.\n    const auto conv = coefficient_bound < mod ? dense_one<mod,3>(x,y)\
-    \ : convolution_wrap_u64(x,y);\n    for (S i = 0; i < conv.size(); ++i) if (conv[i])\
-    \ {\n        if (ans.size() == limit) return Status::output_limit;\n        ans.push_back({p.unpack(i),\
+    }\n\ntemplate<class Packing>\ninline Status dense(const std::vector<Term>& a,\
+    \ const std::vector<Term>& b,\n                    const Packing& p, W coefficient_bound,\
+    \ S limit, std::vector<Term>& ans) {\n    std::vector<U> x(p.a), y(p.b);\n   \
+    \ for (const auto u : a) x[p.pack(u.exponent)] = u.coefficient;\n    for (const\
+    \ auto u : b) y[p.pack(u.exponent)] = u.coefficient;\n    constexpr U mod = 998244353;\n\
+    \    // Bound on each coefficient, not on the total mass.\n    const auto conv\
+    \ = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);\n\
+    \    for (S i = 0; i < conv.size(); ++i) if (conv[i]) {\n        if (ans.size()\
+    \ == limit) return Status::output_limit;\n        ans.push_back({p.unpack(i),\
     \ conv[i]});\n    }\n    return Status::exact;\n}\n\ninline U next_seed(U& state)\
     \ {\n    U x = (state += 0x9e3779b97f4a7c15ULL);\n    x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;\n\
     \    x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;\n    return x ^ (x >> 31);\n\
@@ -362,17 +423,23 @@ data:
     \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
     \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
     \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
-    \    Plan p;\n    if (cfg.method==Method::dense || (cfg.method==Method::automatic\
-    \ && (pairs>4096 || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,std::min(cfg.max_dense_span,convolution64_detail::max_length));\n\
-    \    auto method=cfg.method;\n    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
+    \    Plan p;MixedPlan mixed;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
+    \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
+    \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
+    \ && (cfg.method==Method::dense || (cfg.method==Method::automatic\n          \
+    \                                    && pairs>cfg.max_pair_products && std::min(x.size(),y.size())>1)))\n\
+    \        mixed=mixed_dense_plan(x,y,dense_limit);\n    auto method=cfg.method;\n\
+    \    if(method==Method::automatic) {\n        if(std::min(x.size(),y.size())==1\
     \ || (pairs<=cfg.max_pair_products && (pairs<=4096 || !p.a || pairs<=2*W(p.size()))))\n\
-    \            method=Method::direct;\n        else if(p.a) method=Method::dense;\n\
+    \            method=Method::direct;\n        else if(p.a||mixed.a) method=Method::dense;\n\
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
-    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense)\n\
-    \        res.status=p.a ? dense(x,y,p,std::min(W(ma)*sb,W(mb)*sa),cfg.max_output,res.terms)\n\
-    \                       : Status::work_limit;\n    else res.status=folded(x,y,sa,sb,cfg,res);\n\
+    \        res.status=direct(x,y,cfg,res.terms);\n    } else if(method==Method::dense){\n\
+    \        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
+    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        else res.status=Status::work_limit;\n    } else res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
     \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
@@ -489,7 +556,7 @@ data:
   isVerificationFile: false
   path: tests/sparse_nonnegative_convolution.cpp
   requiredBy: []
-  timestamp: '2026-12-23 01:00:46+09:00'
+  timestamp: '2026-12-23 02:05:47+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sparse_nonnegative_convolution.cpp

@@ -183,6 +183,9 @@ data:
       path: benchmarks/sparse_nonnegative_convolution.cpp
       title: benchmarks/sparse_nonnegative_convolution.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_mixed_radix.cpp
+      title: benchmarks/sparse_nonnegative_mixed_radix.cpp
+    - icon: ':warning:'
       path: benchmarks/subarray_coverage_spectrum.cpp
       title: benchmarks/subarray_coverage_spectrum.cpp
     - icon: ':warning:'
@@ -5956,6 +5959,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_convolution.cpp
       title: tests/sparse_nonnegative_convolution.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_mixed_radix.cpp
+      title: tests/sparse_nonnegative_mixed_radix.cpp
     - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp

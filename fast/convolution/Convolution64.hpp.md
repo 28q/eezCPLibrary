@@ -6,6 +6,9 @@ data:
     path: benchmarks/sparse_nonnegative_convolution.cpp
     title: benchmarks/sparse_nonnegative_convolution.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_mixed_radix.cpp
+    title: benchmarks/sparse_nonnegative_mixed_radix.cpp
+  - icon: ':warning:'
     path: fast/convolution/SparseNonnegativeConvolution.hpp
     title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\
       \u307F"
@@ -15,6 +18,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_convolution.cpp
     title: tests/sparse_nonnegative_convolution.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_mixed_radix.cpp
+    title: tests/sparse_nonnegative_mixed_radix.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
@@ -162,7 +168,9 @@ data:
   requiredBy:
   - fast/convolution/SparseNonnegativeConvolution.hpp
   - benchmarks/sparse_nonnegative_convolution.cpp
+  - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - tests/sparse_nonnegative_convolution.cpp
+  - tests/sparse_nonnegative_mixed_radix.cpp
   - tests/convolution64.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
