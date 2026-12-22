@@ -1,0 +1,27 @@
+name: Offline subarray fold counts
+on:
+  pull_request:
+    paths:
+      - "fast/data-structure/OfflineSubarrayFoldCounts.hpp"
+      - "daily/algorithm/SubarrayFoldRuns.hpp"
+      - "tests/offline_subarray_fold_counts.cpp"
+      - "docs/data-structure/OfflineSubarrayFoldCounts.md"
+      - ".github/workflows/offline-subarray-fold-counts.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare exhaustive and positional oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/offline_subarray_fold_counts.cpp -o /tmp/fold-counts && /tmp/fold-counts
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/data-structure/OfflineSubarrayFoldCounts.md | sed '1d;$d' > /tmp/fold-counts-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/fold-counts-example.cpp -o /tmp/fold-counts-example && /tmp/fold-counts-example

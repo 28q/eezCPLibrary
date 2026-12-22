@@ -1,0 +1,27 @@
+name: Cactus distance extrema
+on:
+  pull_request:
+    paths:
+      - "fast/graph/CactusDistanceExtrema.hpp"
+      - "daily/graph/BlockCutForest.hpp"
+      - "tests/cactus_distance_extrema.cpp"
+      - "docs/graph/CactusDistanceExtrema.md"
+      - ".github/workflows/cactus-distance-extrema.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare Floyd-Warshall oracles and compile guide
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -fsanitize=undefined -fno-sanitize-recover=all)
+          "$CXX" "${flags[@]}" tests/cactus_distance_extrema.cpp -o /tmp/cactus-extrema && /tmp/cactus-extrema
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/graph/CactusDistanceExtrema.md | sed '1d;$d' > /tmp/cactus-extrema-example.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/cactus-extrema-example.cpp -o /tmp/cactus-extrema-example && /tmp/cactus-extrema-example

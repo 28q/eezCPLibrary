@@ -25420,17 +25420,24 @@
     "how": "Garsia–Wachs 法で元の記号順を保つ最小費用の木を作る。1記号では空ビット列がその記号の符号語になる。",
     "search_how": "記号の順序を変えずに最適な接頭辞符号を作る。隣接区間の最小合体費用にも使える。",
     "tags": "接頭辞符号 符号木 順序保存 最適合体 ガルシアワックス alphabetic prefix code binary tree Garsia Wachs Slimes",
-    "cost": "構築 O(N²)、領域 O(N)。",
+    "cost": "構築は N<4096 で O(N²)、N≥4096 で O(N log N)。領域 O(N)。",
     "cost_parts": [
       {
-        "text": "構築 "
+        "text": "構築は N<4096 で "
       },
       {
         "text": "O(N²)",
         "tex": "O(N^2)"
       },
       {
-        "text": "、領域 "
+        "text": "、N≥4096 で "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "。領域 "
       },
       {
         "text": "O(N)",
@@ -27040,5 +27047,17 @@
     "how": "OfflineRectangleOrderStatistics::solve(points,queries) に点と長方形をまとめて渡す。多重度を数え、k 個なければ nullopt。総和は符号付き128ビット。",
     "cost": "点数 N、クエリ数 Q、異なる得点 U。主経路は整列 O((N+Q) log(N+Q+2)) と分割 O((N+Q) log(N+1) log(U+1))、領域 O(N+Q)。狭い範囲や少数の問い合わせは直接選択。",
     "tags": "長方形 矩形 順位 k番目 小さい方からの和 点群 多重集合 重み 直交範囲 オフライン rectangle quantile kth k-smallest sum multiplicity"
+  },
+  "fast/data-structure/OfflineSubarrayFoldCounts.hpp": {
+    "problem": "整数列と結合的な演算に対し、各位置区間に含まれる部分配列で、左からの畳み込み値が指定値または指定値域に入る個数を求める。",
+    "how": "OfflineSubarrayFoldCounts<T>::exact / bands に列・位置区間つきクエリ・演算をまとめて渡す。全クエリ共通の長さの範囲を指定できる。",
+    "cost": "生成した接尾辞グループ数 F とクエリ数 Q に対し、主経路は完全一致 O((F+Q) log(F+Q+2))、値域 O((F+Q) log²(F+Q+2))。短い位置区間は直接走査。",
+    "tags": "部分配列 畳み込み GCD 最大公約数 ビットAND ビットOR 長さ制限 値域 位置区間 オフライン subarray fold gcd query bands"
+  },
+  "fast/graph/CactusDistanceExtrema.hpp": {
+    "problem": "非負辺長の無向カクタス森で、各頂点から到達できる行き先について、最短距離と行き先の追加費用の和を最小化・最大化し、行き先も求める。",
+    "how": "CactusDistanceExtrema で森を前処理し solve(prizes,objective,exclude_self) で集計する。行き先の除外と符号付き費用に対応し、同点なら小さい頂点番号。",
+    "cost": "頂点数 N、辺数 M として前処理・1回の集計はそれぞれ O(N+M) 時間、O(N+M) 領域。",
+    "tags": "カクタス 森 最短距離 最近点 最遠点 頂点重み 離心率 全方位 木DP cactus nearest farthest signed prize distance extrema"
   }
 }
