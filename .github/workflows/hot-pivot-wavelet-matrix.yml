@@ -1,0 +1,52 @@
+name: Hot-pivot wavelet matrix
+on:
+  push:
+    paths:
+      - 'fast/data-structure/HotPivotWaveletMatrix.hpp'
+      - 'fast/data-structure/DynamicWaveletMatrix.hpp'
+      - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'tests/experimental_hot_pivot_wavelet_matrix.cpp'
+      - 'docs/data-structure/HotPivotWaveletMatrix.md'
+      - 'benchmarks/experimental_hot_pivot_wavelet_matrix.cpp'
+      - '.github/workflows/hot-pivot-wavelet-matrix.yml'
+  pull_request:
+    paths:
+      - 'fast/data-structure/HotPivotWaveletMatrix.hpp'
+      - 'fast/data-structure/DynamicWaveletMatrix.hpp'
+      - 'data-structure/DynamicWaveletMatrix.hpp'
+      - 'tests/experimental_hot_pivot_wavelet_matrix.cpp'
+      - 'docs/data-structure/HotPivotWaveletMatrix.md'
+      - 'benchmarks/experimental_hot_pivot_wavelet_matrix.cpp'
+      - '.github/workflows/hot-pivot-wavelet-matrix.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  cpp17:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify portable C++17 and the guide
+        run: |
+          flags=(-std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 -mno-popcnt)
+          "$CXX" "${flags[@]}" -fsanitize=undefined -fno-sanitize-recover=all tests/experimental_hot_pivot_wavelet_matrix.cpp -o /tmp/eez-hot-pivot-test
+          /tmp/eez-hot-pivot-test
+          "$CXX" "${flags[@]}" -DNDEBUG -fsyntax-only benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+          awk '/^~~~cpp/{p=1;next} /^~~~/{if(p)exit} p{print}' docs/data-structure/HotPivotWaveletMatrix.md > /tmp/eez-hot-pivot-guide.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/eez-hot-pivot-guide.cpp -o /tmp/eez-hot-pivot-guide
+          /tmp/eez-hot-pivot-guide
+      - name: Verify AVX2 and BMI2 paths when supported by the runner
+        run: |
+          if grep -qw avx2 /proc/cpuinfo && grep -qw bmi2 /proc/cpuinfo && grep -qw popcnt /proc/cpuinfo; then
+            "$CXX" -std=c++17 -O2 -Wall -Wextra -Werror -pedantic-errors -mavx2 -mbmi2 -mpopcnt -fsanitize=undefined -fno-sanitize-recover=all tests/experimental_hot_pivot_wavelet_matrix.cpp -o /tmp/eez-hot-pivot-test-avx
+            /tmp/eez-hot-pivot-test-avx
+          else
+            echo 'AVX2/BMI2/POPCNT unavailable; the portable suite ran.'
+          fi
