@@ -17,7 +17,7 @@ documentation_of: ../../fast/convolution/SparseNonnegativeConvolution.hpp
 
 ## API
 
-`eez::fast::sparse_nonnegative_convolution(a,b,options={})` に `SparseNonnegativeTerm{exponent,coefficient}` の列を渡す。C++20、GCC または Clang の 128 ビット整数を使う。
+`eez::fast::sparse_nonnegative_convolution(a,b,options={})` に `SparseNonnegativeTerm{exponent,coefficient}` の列を渡す。C++20、GCC または Clang の 128 ビット整数を使う。AVX2 を有効にしてコンパイルできる場合は、折り畳みの NTT に SIMD 経路を使う。無効でも同じ正確な結果を返す。
 
 | 結果 | 意味 |
 |---|---|
@@ -73,7 +73,10 @@ Xeon Platinum 8573C の 1 コア、GCC 14、`-O3 -march=native` の一例。整�
 | 大きく離れた二桁の格子 | 198,801 | 0.089 秒 |
 | 一方が 1 項・他方が広い指数域 | 200,000 | 0.042 秒 |
 | 広い指数域の独立した乱数揺らぎ、400 項 × 500 項 | 200,000 | 0.00093 秒（直接法） |
-| 二桁では圧縮できない三桁の格子 | 197,823 | 6.24 秒（折り畳み。計測プロセスの最大 RSS 約 33 MiB） |
+| 二桁では圧縮できない三桁の格子 | 197,823 | 2.25 秒（AVX2）、同じ入力でスカラー版は 6.38 秒 |
+| 二桁の格子で折り畳みを強制 | 198,801 | 1.04 秒（AVX2）、同じ入力でスカラー版は 3.80 秒 |
+
+三桁の格子の AVX2 計測プロセスの最大 RSS は約 35 MiB。折り畳みの結果を返すまで一般に 1 秒以内とは限らない。
 
 専用の疎畳み込みの Library Checker 問題ではなく、独立な愚直解との比較を主検証とする。公開されている通常畳み込みの入力のうち、総和制約を満たす 19 ケースも、3 経路すべてで公式出力のハッシュと一致した。法での折り返しを要し、総和制約を超えるケースは対象外。
 
