@@ -3,11 +3,14 @@ on:
   pull_request:
     paths:
       - "fast/convolution/BoundedMonotoneMinPlus.hpp"
+      - "fast/convolution/detail/BoundedMonotoneLowBand.hpp"
+      - "fast/convolution/detail/BoundedMonotoneLowRuns.hpp"
       - "daily/convolution/ConvexKernelMin.hpp"
       - "daily/convolution/ntt998.hpp"
       - "daily/algorithm/Smawk.hpp"
       - "docs/convolution/BoundedMonotoneMinPlus.md"
       - "tests/bounded_monotone_min_plus.cpp"
+      - "tests/bounded_monotone_low_runs.cpp"
       - "benchmarks/bounded_monotone_min_plus.cpp"
       - ".github/workflows/bounded-monotone-min-plus.yml"
 
@@ -28,6 +31,8 @@ jobs:
           flags="-std=c++20 -O2 -Wall -Wextra -Werror -D_GLIBCXX_ASSERTIONS -I."
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_min_plus.cpp -o /tmp/check
           /tmp/check
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_low_runs.cpp -o /tmp/periodic
+          /tmp/periodic full
           sed -n '/^\x60\x60\x60cpp$/,/^\x60\x60\x60$/p' docs/convolution/BoundedMonotoneMinPlus.md | sed '1d;$d' > /tmp/example.cpp
           "$CXX" $flags /tmp/example.cpp -o /tmp/example
           /tmp/example

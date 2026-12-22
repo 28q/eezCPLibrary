@@ -142,10 +142,41 @@ int main() {
         assert(!z.empty() && z == ans && bounded_monotone_min_plus(a, b) == ans);
         ++cases;
     }
+    // Verify the tile boundaries and partial certificates independently of the dispatcher.
+    for (int trial = 0; trial < 3; ++trial) {
+        const int n = 8337 + 31*trial, m = 8402 - 19*trial;
+        V a(n), b(m);
+        constexpr int step = 331;
+        for (int i = 0; i < n; ++i) {
+            const auto noise = std::int64_t((rng() + (i/2048)*trial) % 151);
+            a[i] = min + std::int64_t(i)*step + noise;
+        }
+        for (int j = 0; j < m; ++j) {
+            const auto noise = std::int64_t(rng() % 139);
+            b[j] = max - std::int64_t(m-1-j)*step - 139 + noise;
+        }
+        const auto l = d::profile(a, b, step, 1);
+        const auto x = d::residual<std::uint32_t>(a, l.p, l.q, l.alo);
+        auto y = d::residual<std::uint32_t>(b, l.p, l.q, l.blo);
+        std::reverse(y.begin(), y.end());
+        const auto z = d::tiled_band(x, y, false);
+        const auto v = naive(a, b);
+        assert(!z.best.empty() && z.cap.size() > 2);
+        int known = 0;
+        for (int k = 0; k < int(v.size()); ++k) {
+            if (z.has(k)) {
+                assert(I(z.best[k]) + l.alo + l.blo + l.p*k == v[k]);
+                ++known;
+            }
+        }
+        assert(known > 100);
+        assert(bounded_monotone_min_plus(a, b) == v);
+        ++cases;
+    }
     // A value equal to the unsigned temporary sentinel is still feasible.
     const V a{min, min + 1, max - 2, max};
     const V b{max - 2, max - 2, max - 1, max};
     check(a, b);
     std::cout << cases << " public differential cases, 1650 forced tree checks, "
-                 "63 structured route checks\n";
+                 "66 structured route checks\n";
 }
