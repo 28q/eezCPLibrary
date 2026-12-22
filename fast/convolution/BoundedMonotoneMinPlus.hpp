@@ -5,6 +5,7 @@
 #include "detail/BoundedMonotoneAffinePeriods.hpp"
 #include "detail/BoundedMonotoneLowBand.hpp"
 #include "detail/BoundedMonotoneLowRuns.hpp"
+#include "detail/BoundedMonotoneMarginal.hpp"
 #include "detail/BoundedMonotoneOneWidth.hpp"
 #include "detail/BoundedMonotoneValueDual.hpp"
 #include <algorithm>
@@ -788,6 +789,7 @@ inline std::vector<__int128_t> bounded_monotone_min_plus(
     }
 
     if (auto z = value_dual(a, b); !z.empty()) return z;
+    if (auto z = marginal_band::product(a, b); !z.empty()) return z;
 
     Line best = natural, packed = natural;
     const I slope = natural.range(); // sum of rises
