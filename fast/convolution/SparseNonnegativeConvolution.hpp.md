@@ -18,6 +18,9 @@ data:
     path: benchmarks/sparse_nonnegative_mixed_radix.cpp
     title: benchmarks/sparse_nonnegative_mixed_radix.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_tile_profiles.cpp
+    title: benchmarks/sparse_nonnegative_tile_profiles.cpp
+  - icon: ':warning:'
     path: tests/sparse_nonnegative_convolution.cpp
     title: tests/sparse_nonnegative_convolution.cpp
   - icon: ':warning:'
@@ -35,6 +38,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_strided_tiles.cpp
     title: tests/sparse_nonnegative_strided_tiles.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_tile_profiles.cpp
+    title: tests/sparse_nonnegative_tile_profiles.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -264,19 +270,19 @@ data:
     \ conv[i]});\n    }\n    return Status::exact;\n}\n\n// A dense local span does\
     \ not require the offsets of different clusters to\n// share any radix or cadence.\
     \ Translate, multiply, and merge each tile pair.\nstruct Tile {\n    S first,last,span;\n\
-    \    U origin,mass,peak;\n};\nstruct TiledPlan {\n    std::vector<Tile> a,b;\n\
-    \    S n=0,slots=0;\n    unsigned moduli=0;\n    U step=1;\n};\n\ninline std::vector<Tile>\
-    \ make_tiles(const std::vector<Term>& a,S width,U step) {\n    std::vector<Tile>\
-    \ out;\n    for(S i=0;i<a.size();) {\n        const U origin=a[i].exponent;\n\
-    \        S j=i+1;\n        U mass=a[i].coefficient,peak=mass;\n        S span=1;\n\
-    \        while(j<a.size()) {\n            const U delta=a[j].exponent-origin;\n\
+    \    U origin,mass,peak,factor;\n};\nstruct TiledPlan {\n    std::vector<Tile>\
+    \ a,b;\n    S n=0,slots=0;\n    unsigned moduli=0;\n    U step=1;\n};\n\ninline\
+    \ std::vector<Tile> make_tiles(const std::vector<Term>& a,S width,U step) {\n\
+    \    std::vector<Tile> out;\n    for(S i=0;i<a.size();) {\n        const U origin=a[i].exponent;\n\
+    \        S j=i+1;\n        U mass=a[i].coefficient,peak=mass,factor=mass;\n  \
+    \      S span=1;\n        while(j<a.size()) {\n            const U delta=a[j].exponent-origin;\n\
     \            const U k=step==1 ? delta : delta/step;\n            if(k>=width\
     \ || (step!=1 && k*step!=delta))break;\n            span=static_cast<S>(k+1);\n\
-    \            mass+=a[j].coefficient;\n            peak=std::max(peak,a[j++].coefficient);\n\
-    \        }\n        out.push_back({i,j,span,origin,mass,peak});\n        i=j;\n\
-    \    }\n    return out;\n}\n\ninline TiledPlan tiled_plan_with_step(const std::vector<Term>&\
-    \ a,const std::vector<Term>& b,\n                                      const Options&\
-    \ opts,S dense_limit,U step) {\n    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;\n\
+    \            mass+=a[j].coefficient;\n            if(factor!=1)factor=std::gcd(factor,a[j].coefficient);\n\
+    \            peak=std::max(peak,a[j++].coefficient);\n        }\n        out.push_back({i,j,span,origin,mass/factor,peak/factor,factor});\n\
+    \        i=j;\n    }\n    return out;\n}\n\ninline TiledPlan tiled_plan_with_step(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \             const Options& opts,S dense_limit,U step) {\n    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;\n\
     \    const W pairs=W(a.size())*b.size();\n    const S cap=std::min({S(2048),dense_limit,opts.max_transform});\n\
     \    const S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));\n\
     \    TiledPlan best;\n    const W lower=W(a.size())+b.size()-1;\n    if(cap<32\
@@ -334,32 +340,60 @@ data:
     \ ts) {\n            std::vector<std::vector<F>> out;\n            out.reserve(ts.size());\n\
     \            for(const auto& t:ts) {\n                auto& v=out.emplace_back(p.n);\n\
     \                for(S i=t.first;i<t.last;++i) {\n                    const U\
-    \ delta=x[i].exponent-t.origin;\n                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(x[i].coefficient%P);\n\
+    \ delta=x[i].exponent-t.origin;\n                    const U c=t.factor==1 ? x[i].coefficient\
+    \ : x[i].coefficient/t.factor;\n                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(c%P);\n\
     \                }\n                convolution64_detail::forward<P>(v,roots);\n\
     \            }\n            return out;\n        };\n        sa=take(a,p.a);\n\
     \        sb=take(b,p.b);\n    }\n    void product(S i,S j,std::vector<F>& out)const\
     \ {\n        const auto& x=sa[i];const auto& y=sb[j];\n        for(S k=0;k<out.size();++k)out[k]=static_cast<F>(U(x[k])*y[k]%P);\n\
-    \        convolution64_detail::inverse<P>(out,roots);\n    }\n};\n\ninline Status\
-    \ tiled(const std::vector<Term>& a,const std::vector<Term>& b,\n             \
-    \       const TiledPlan& p,S limit,std::vector<Term>& ans) {\n    using namespace\
-    \ convolution64_detail;\n    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n\
-    \    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;\n    a0.build(a,b,p);\n\
-    \    if(p.moduli>=2)a1.build(a,b,p);\n    if(p.moduli>=3)a2.build(a,b,p);\n  \
-    \  std::vector<F> r0(p.n), r1(p.n), r2(p.n);\n    struct Pair {U origin; S i,j;};\n\
-    \    std::vector<Pair> ps;\n    ps.reserve(p.a.size()*p.b.size());\n    for(S\
-    \ i=0;i<p.a.size();++i)for(S j=0;j<p.b.size();++j)\n        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});\n\
+    \        convolution64_detail::inverse<P>(out,roots);\n    }\n};\n\nstruct TileProfiles\
+    \ {\n    std::vector<Tile> reps;\n    std::vector<S> id;\n};\ninline TileProfiles\
+    \ tile_profiles(const std::vector<Term>& a,const std::vector<Tile>& ts) {\n  \
+    \  TileProfiles r;\n    r.id.resize(ts.size());\n    std::iota(r.id.begin(),r.id.end(),S(0));\n\
+    \    const auto cmp=[&](const Tile& x,const Tile& y){\n        if(x.last-x.first!=y.last-y.first)return\
+    \ x.last-x.first<y.last-y.first?-1:1;\n        if(x.span!=y.span)return x.span<y.span?-1:1;\n\
+    \        for(S i=0;i<x.last-x.first;++i){\n            const U u=a[x.first+i].exponent-x.origin,v=a[y.first+i].exponent-y.origin;\n\
+    \            if(u!=v)return u<v?-1:1;\n            const U c=x.factor==1?a[x.first+i].coefficient:a[x.first+i].coefficient/x.factor;\n\
+    \            const U d=y.factor==1?a[y.first+i].coefficient:a[y.first+i].coefficient/y.factor;\n\
+    \            if(c!=d)return c<d?-1:1;\n        }\n        return 0;\n    };\n\
+    \    // Look for repetitions before doing any complete lexicographic sort.\n \
+    \   bool promising=false;\n    if(ts.size()>=4&&ts.size()<=4096){\n        const\
+    \ S step=std::max(S(1),ts.size()/16);\n        for(S i=0;i<ts.size()&&!promising;i+=step)\n\
+    \            for(S j=0;j<i;j+=step)if(cmp(ts[i],ts[j])==0){promising=true;break;}\n\
+    \    }\n    if(!promising){r.reps=ts;return r;}\n    std::vector<S> order=r.id;\n\
+    \    std::sort(order.begin(),order.end(),[&](S x,S y){return cmp(ts[x],ts[y])<0;});\n\
+    \    for(S i:order){\n        if(r.reps.empty()||cmp(r.reps.back(),ts[i]))r.reps.push_back(ts[i]);\n\
+    \        r.id[i]=r.reps.size()-1;\n    }\n    return r;\n}\n\ninline Status tiled(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                    const\
+    \ TiledPlan& p,S limit,std::vector<Term>& ans) {\n    using namespace convolution64_detail;\n\
+    \    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n    auto\
+    \ pa=tile_profiles(a,p.a),pb=tile_profiles(b,p.b);\n    TiledPlan spectral{std::move(pa.reps),std::move(pb.reps),p.n,0,p.moduli,p.step};\n\
+    \    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;\n    a0.build(a,b,spectral);\n\
+    \    if(p.moduli>=2)a1.build(a,b,spectral);\n    if(p.moduli>=3)a2.build(a,b,spectral);\n\
+    \    std::vector<F> r0(p.n),r1(p.n),r2(p.n);\n    const S signatures=spectral.a.size()*spectral.b.size();\n\
+    \    const bool cache=signatures<=p.a.size()*p.b.size()/4 && signatures<=(S(1)<<18)/p.n;\n\
+    \    std::vector<std::vector<U>> products(cache?signatures:0);\n    std::vector<U>\
+    \ scratch(p.n);\n    struct Pair {U origin; S i,j;};\n    std::vector<Pair> ps;\n\
+    \    ps.reserve(p.a.size()*p.b.size());\n    for(S i=0;i<p.a.size();++i)for(S\
+    \ j=0;j<p.b.size();++j)\n        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});\n\
     \    std::sort(ps.begin(),ps.end(),[](const Pair& x,const Pair& y){return x.origin<y.origin;});\n\
     \    const auto span=[&](const Pair& x){return p.a[x.i].span+p.b[x.j].span-1;};\n\
     \    bool disjoint=true;\n    for(S i=1;i<ps.size();++i)\n        if(W(ps[i].origin-ps[i-1].origin)<=W(span(ps[i-1])-1)*p.step){disjoint=false;break;}\n\
     \    ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);\n    for(const\
-    \ auto [origin,i,j]:ps) {\n        a0.product(i,j,r0);\n        if(p.moduli>=2)a1.product(i,j,r1);\n\
-    \        if(p.moduli>=3)a2.product(i,j,r2);\n        const S end=p.a[i].span+p.b[j].span-1;\n\
-    \        for(S k=0;k<end;++k) {\n            U val=r0[k];\n            if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);\n\
-    \            if(p.moduli>=3) {\n                const U d=(r2[k]+p2-val%p2)*inv01%p2;\n\
-    \                val=static_cast<U>(W(val)+W(p01)*d);\n            }\n       \
-    \     if(val) {\n                if(disjoint && ans.size()==limit)return Status::output_limit;\n\
-    \                ans.push_back({origin+U(k)*p.step,val});\n            }\n   \
-    \     }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
+    \ auto [origin,i,j]:ps) {\n        const S ai=pa.id[i],bj=pb.id[j],key=ai*spectral.b.size()+bj;\n\
+    \        const S end=p.a[i].span+p.b[j].span-1;\n        const auto eval=[&](std::vector<U>&\
+    \ out){\n            a0.product(ai,bj,r0);\n            if(p.moduli>=2)a1.product(ai,bj,r1);\n\
+    \            if(p.moduli>=3)a2.product(ai,bj,r2);\n            for(S k=0;k<end;++k){\n\
+    \                U val=r0[k];\n                if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);\n\
+    \                if(p.moduli>=3){\n                    const U d=(r2[k]+p2-val%p2)*inv01%p2;\n\
+    \                    val=static_cast<U>(W(val)+W(p01)*d);\n                }\n\
+    \                out[k]=val;\n            }\n        };\n        const U* out=nullptr;\n\
+    \        if(cache){\n            auto& entry=products[key];\n            if(entry.empty()){entry.resize(end);eval(entry);}\n\
+    \            out=entry.data();\n        }else{eval(scratch);out=scratch.data();}\n\
+    \        const U scale=p.a[i].factor*p.b[j].factor;\n        for(S k=0;k<end;++k)\
+    \ if(const U val=out[k]) {\n            if(disjoint && ans.size()==limit)return\
+    \ Status::output_limit;\n            ans.push_back({origin+U(k)*p.step,val*scale});\n\
+    \        }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
     \    S n=0;\n    for(const auto t:ans) {\n        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;\n\
     \        else ans[n++]=t;\n    }\n    ans.resize(n);\n    return n<=limit ? Status::exact\
     \ : Status::output_limit;\n}\n\ninline U next_seed(U& state) {\n    U x = (state\
@@ -918,19 +952,19 @@ data:
     \ conv[i]});\n    }\n    return Status::exact;\n}\n\n// A dense local span does\
     \ not require the offsets of different clusters to\n// share any radix or cadence.\
     \ Translate, multiply, and merge each tile pair.\nstruct Tile {\n    S first,last,span;\n\
-    \    U origin,mass,peak;\n};\nstruct TiledPlan {\n    std::vector<Tile> a,b;\n\
-    \    S n=0,slots=0;\n    unsigned moduli=0;\n    U step=1;\n};\n\ninline std::vector<Tile>\
-    \ make_tiles(const std::vector<Term>& a,S width,U step) {\n    std::vector<Tile>\
-    \ out;\n    for(S i=0;i<a.size();) {\n        const U origin=a[i].exponent;\n\
-    \        S j=i+1;\n        U mass=a[i].coefficient,peak=mass;\n        S span=1;\n\
-    \        while(j<a.size()) {\n            const U delta=a[j].exponent-origin;\n\
+    \    U origin,mass,peak,factor;\n};\nstruct TiledPlan {\n    std::vector<Tile>\
+    \ a,b;\n    S n=0,slots=0;\n    unsigned moduli=0;\n    U step=1;\n};\n\ninline\
+    \ std::vector<Tile> make_tiles(const std::vector<Term>& a,S width,U step) {\n\
+    \    std::vector<Tile> out;\n    for(S i=0;i<a.size();) {\n        const U origin=a[i].exponent;\n\
+    \        S j=i+1;\n        U mass=a[i].coefficient,peak=mass,factor=mass;\n  \
+    \      S span=1;\n        while(j<a.size()) {\n            const U delta=a[j].exponent-origin;\n\
     \            const U k=step==1 ? delta : delta/step;\n            if(k>=width\
     \ || (step!=1 && k*step!=delta))break;\n            span=static_cast<S>(k+1);\n\
-    \            mass+=a[j].coefficient;\n            peak=std::max(peak,a[j++].coefficient);\n\
-    \        }\n        out.push_back({i,j,span,origin,mass,peak});\n        i=j;\n\
-    \    }\n    return out;\n}\n\ninline TiledPlan tiled_plan_with_step(const std::vector<Term>&\
-    \ a,const std::vector<Term>& b,\n                                      const Options&\
-    \ opts,S dense_limit,U step) {\n    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;\n\
+    \            mass+=a[j].coefficient;\n            if(factor!=1)factor=std::gcd(factor,a[j].coefficient);\n\
+    \            peak=std::max(peak,a[j++].coefficient);\n        }\n        out.push_back({i,j,span,origin,mass/factor,peak/factor,factor});\n\
+    \        i=j;\n    }\n    return out;\n}\n\ninline TiledPlan tiled_plan_with_step(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \             const Options& opts,S dense_limit,U step) {\n    constexpr U p0=convolution64_detail::p0,p1=convolution64_detail::p1;\n\
     \    const W pairs=W(a.size())*b.size();\n    const S cap=std::min({S(2048),dense_limit,opts.max_transform});\n\
     \    const S slots_cap=static_cast<S>(std::min(W(1'250'000),W(opts.max_output)*3));\n\
     \    TiledPlan best;\n    const W lower=W(a.size())+b.size()-1;\n    if(cap<32\
@@ -988,32 +1022,60 @@ data:
     \ ts) {\n            std::vector<std::vector<F>> out;\n            out.reserve(ts.size());\n\
     \            for(const auto& t:ts) {\n                auto& v=out.emplace_back(p.n);\n\
     \                for(S i=t.first;i<t.last;++i) {\n                    const U\
-    \ delta=x[i].exponent-t.origin;\n                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(x[i].coefficient%P);\n\
+    \ delta=x[i].exponent-t.origin;\n                    const U c=t.factor==1 ? x[i].coefficient\
+    \ : x[i].coefficient/t.factor;\n                    v[p.step==1 ? delta : delta/p.step]=static_cast<F>(c%P);\n\
     \                }\n                convolution64_detail::forward<P>(v,roots);\n\
     \            }\n            return out;\n        };\n        sa=take(a,p.a);\n\
     \        sb=take(b,p.b);\n    }\n    void product(S i,S j,std::vector<F>& out)const\
     \ {\n        const auto& x=sa[i];const auto& y=sb[j];\n        for(S k=0;k<out.size();++k)out[k]=static_cast<F>(U(x[k])*y[k]%P);\n\
-    \        convolution64_detail::inverse<P>(out,roots);\n    }\n};\n\ninline Status\
-    \ tiled(const std::vector<Term>& a,const std::vector<Term>& b,\n             \
-    \       const TiledPlan& p,S limit,std::vector<Term>& ans) {\n    using namespace\
-    \ convolution64_detail;\n    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n\
-    \    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;\n    a0.build(a,b,p);\n\
-    \    if(p.moduli>=2)a1.build(a,b,p);\n    if(p.moduli>=3)a2.build(a,b,p);\n  \
-    \  std::vector<F> r0(p.n), r1(p.n), r2(p.n);\n    struct Pair {U origin; S i,j;};\n\
-    \    std::vector<Pair> ps;\n    ps.reserve(p.a.size()*p.b.size());\n    for(S\
-    \ i=0;i<p.a.size();++i)for(S j=0;j<p.b.size();++j)\n        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});\n\
+    \        convolution64_detail::inverse<P>(out,roots);\n    }\n};\n\nstruct TileProfiles\
+    \ {\n    std::vector<Tile> reps;\n    std::vector<S> id;\n};\ninline TileProfiles\
+    \ tile_profiles(const std::vector<Term>& a,const std::vector<Tile>& ts) {\n  \
+    \  TileProfiles r;\n    r.id.resize(ts.size());\n    std::iota(r.id.begin(),r.id.end(),S(0));\n\
+    \    const auto cmp=[&](const Tile& x,const Tile& y){\n        if(x.last-x.first!=y.last-y.first)return\
+    \ x.last-x.first<y.last-y.first?-1:1;\n        if(x.span!=y.span)return x.span<y.span?-1:1;\n\
+    \        for(S i=0;i<x.last-x.first;++i){\n            const U u=a[x.first+i].exponent-x.origin,v=a[y.first+i].exponent-y.origin;\n\
+    \            if(u!=v)return u<v?-1:1;\n            const U c=x.factor==1?a[x.first+i].coefficient:a[x.first+i].coefficient/x.factor;\n\
+    \            const U d=y.factor==1?a[y.first+i].coefficient:a[y.first+i].coefficient/y.factor;\n\
+    \            if(c!=d)return c<d?-1:1;\n        }\n        return 0;\n    };\n\
+    \    // Look for repetitions before doing any complete lexicographic sort.\n \
+    \   bool promising=false;\n    if(ts.size()>=4&&ts.size()<=4096){\n        const\
+    \ S step=std::max(S(1),ts.size()/16);\n        for(S i=0;i<ts.size()&&!promising;i+=step)\n\
+    \            for(S j=0;j<i;j+=step)if(cmp(ts[i],ts[j])==0){promising=true;break;}\n\
+    \    }\n    if(!promising){r.reps=ts;return r;}\n    std::vector<S> order=r.id;\n\
+    \    std::sort(order.begin(),order.end(),[&](S x,S y){return cmp(ts[x],ts[y])<0;});\n\
+    \    for(S i:order){\n        if(r.reps.empty()||cmp(r.reps.back(),ts[i]))r.reps.push_back(ts[i]);\n\
+    \        r.id[i]=r.reps.size()-1;\n    }\n    return r;\n}\n\ninline Status tiled(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                    const\
+    \ TiledPlan& p,S limit,std::vector<Term>& ans) {\n    using namespace convolution64_detail;\n\
+    \    constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n    auto\
+    \ pa=tile_profiles(a,p.a),pb=tile_profiles(b,p.b);\n    TiledPlan spectral{std::move(pa.reps),std::move(pb.reps),p.n,0,p.moduli,p.step};\n\
+    \    TileField<p0,3> a0;TileField<p1,11> a1;TileField<p2,3> a2;\n    a0.build(a,b,spectral);\n\
+    \    if(p.moduli>=2)a1.build(a,b,spectral);\n    if(p.moduli>=3)a2.build(a,b,spectral);\n\
+    \    std::vector<F> r0(p.n),r1(p.n),r2(p.n);\n    const S signatures=spectral.a.size()*spectral.b.size();\n\
+    \    const bool cache=signatures<=p.a.size()*p.b.size()/4 && signatures<=(S(1)<<18)/p.n;\n\
+    \    std::vector<std::vector<U>> products(cache?signatures:0);\n    std::vector<U>\
+    \ scratch(p.n);\n    struct Pair {U origin; S i,j;};\n    std::vector<Pair> ps;\n\
+    \    ps.reserve(p.a.size()*p.b.size());\n    for(S i=0;i<p.a.size();++i)for(S\
+    \ j=0;j<p.b.size();++j)\n        ps.push_back({p.a[i].origin+p.b[j].origin,i,j});\n\
     \    std::sort(ps.begin(),ps.end(),[](const Pair& x,const Pair& y){return x.origin<y.origin;});\n\
     \    const auto span=[&](const Pair& x){return p.a[x.i].span+p.b[x.j].span-1;};\n\
     \    bool disjoint=true;\n    for(S i=1;i<ps.size();++i)\n        if(W(ps[i].origin-ps[i-1].origin)<=W(span(ps[i-1])-1)*p.step){disjoint=false;break;}\n\
     \    ans.reserve(disjoint ? std::min(p.slots,limit) : p.slots);\n    for(const\
-    \ auto [origin,i,j]:ps) {\n        a0.product(i,j,r0);\n        if(p.moduli>=2)a1.product(i,j,r1);\n\
-    \        if(p.moduli>=3)a2.product(i,j,r2);\n        const S end=p.a[i].span+p.b[j].span-1;\n\
-    \        for(S k=0;k<end;++k) {\n            U val=r0[k];\n            if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);\n\
-    \            if(p.moduli>=3) {\n                const U d=(r2[k]+p2-val%p2)*inv01%p2;\n\
-    \                val=static_cast<U>(W(val)+W(p01)*d);\n            }\n       \
-    \     if(val) {\n                if(disjoint && ans.size()==limit)return Status::output_limit;\n\
-    \                ans.push_back({origin+U(k)*p.step,val});\n            }\n   \
-    \     }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
+    \ auto [origin,i,j]:ps) {\n        const S ai=pa.id[i],bj=pb.id[j],key=ai*spectral.b.size()+bj;\n\
+    \        const S end=p.a[i].span+p.b[j].span-1;\n        const auto eval=[&](std::vector<U>&\
+    \ out){\n            a0.product(ai,bj,r0);\n            if(p.moduli>=2)a1.product(ai,bj,r1);\n\
+    \            if(p.moduli>=3)a2.product(ai,bj,r2);\n            for(S k=0;k<end;++k){\n\
+    \                U val=r0[k];\n                if(p.moduli>=2)val+=p0*((r1[k]+p1-val%p1)*inv0%p1);\n\
+    \                if(p.moduli>=3){\n                    const U d=(r2[k]+p2-val%p2)*inv01%p2;\n\
+    \                    val=static_cast<U>(W(val)+W(p01)*d);\n                }\n\
+    \                out[k]=val;\n            }\n        };\n        const U* out=nullptr;\n\
+    \        if(cache){\n            auto& entry=products[key];\n            if(entry.empty()){entry.resize(end);eval(entry);}\n\
+    \            out=entry.data();\n        }else{eval(scratch);out=scratch.data();}\n\
+    \        const U scale=p.a[i].factor*p.b[j].factor;\n        for(S k=0;k<end;++k)\
+    \ if(const U val=out[k]) {\n            if(disjoint && ans.size()==limit)return\
+    \ Status::output_limit;\n            ans.push_back({origin+U(k)*p.step,val*scale});\n\
+    \        }\n    }\n    if(disjoint)return Status::exact;\n    std::sort(ans.begin(),ans.end(),by_exponent);\n\
     \    S n=0;\n    for(const auto t:ans) {\n        if(n && ans[n-1].exponent==t.exponent)ans[n-1].coefficient+=t.coefficient;\n\
     \        else ans[n++]=t;\n    }\n    ans.resize(n);\n    return n<=limit ? Status::exact\
     \ : Status::output_limit;\n}\n\ninline U next_seed(U& state) {\n    U x = (state\
@@ -1422,13 +1484,15 @@ data:
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
   - benchmarks/sparse_nonnegative_fold_retention.cpp
+  - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_convolution.cpp
   - tests/sparse_nonnegative_mixed_radix.cpp
   - tests/sparse_nonnegative_local_tiles.cpp
   - tests/sparse_nonnegative_retained_folds.cpp
   - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 02:58:12+09:00'
+  timestamp: '2026-12-23 03:19:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -1522,6 +1586,14 @@ $N=n_a+n_b$ とすると、この追加探索は $O(N\log N)$ 時間・$O(N)$ �
 通常の短区間に分けられないときに限り、よく現れる隣接差とそれらの最大公約数から、少数の刻みを候補にする。
 区間に入れる各項について、差が $$d$$ で割り切れることを確認してから局所添字を割り、部分積を結合するときは $$d$$ を掛け戻す。
 適切な候補を必ず見つけるわけではなく、失敗時は従来の折り畳みを使う。
+
+### 係数の倍率だけが異なる区間
+
+短区間ごとに係数の最大公約数を除き、部分積を得た後で両区間の因子を掛け戻す。例えば、同じ並びの係数が区間ごとに別の倍率で繰り返されるとき、全体の最大公約数が1でも、局所的には小さい係数で変換できる。除いた後の係数上界から、使用する NTT の法を選ぶ。
+
+始点を引いた各指数と、因子を除いた各係数を厳密に比較する。両方が一致する区間では、前向き変換を共有する。同じ区間形状の対が十分に多く、保存する係数が合計 $$2^{18}$$ 個以内に収まる場合は、その部分積も再利用する。始点・因子の異なるすべての区間対は個別に出力へ反映する。
+
+実際に異なる形状数を $$U_a,U_b$$、区間対数を $$P=B_aB_b$$ とする。共有できた場合、NTT 部分は $$O((U_a+U_b+U_aU_b)L\log L)$$ 時間。保存を選ばない場合は $$U_aU_b$$ の代わりに $$P$$ とする。部分積の列挙・併合は別途 $$O(PL+P\log P+R\log R)$$ 時間。形状の比較に最悪 $$O((B_a+B_b)L\log(B_a+B_b))$$ 時間を加えるが、形状の整列を試すのは各入力について区間が4,096個以下の場合に限る。倍率や形状に繰り返しがなければ短縮は保証しない。
 
 折り畳みでは指数を小さな素数で割った余りに集め、係数の総和・指数の一次および二次モーメントを計算する。非負係数では加重分散が零のときだけ、零でない項が一つの指数に集まる。バケットの整数平均が分かった後は、その平均からの加重二乗偏差を確認する。整数上界を覆うだけの異なる NTT の法で零と確認し、復元済みの項は次の回から差し引く。非零項をすべて回収するまで、正確な全結果としては返さない。
 
@@ -1632,6 +1704,21 @@ GCC 14.2 `-O3 -march=native`、Xeon Platinum 8573C の同一コアで版を交�
 | 小さい入力（`random-tiny`） | 255 | 0.000456 → 0.000465 | 6 → 5 | 10.4 → 10.4 |
 
 再現コードは `benchmarks/sparse_nonnegative_fold_retention.cpp`。広く散った約20万項の3例では約2倍だが、小さい例では短縮せず、二桁格子の差も小さい。RSS は照合用のデータを含むプロセス全体の中央値。全項を独立した直接積または桁ごとの積と照合した。
+
+### 区間ごとの倍率・形状を再利用した再計測
+
+比較元は保持表対応版（ヘッダ blob `697aad04`）。上と同じ Xeon コアと GCC 14.2 `-O3 -march=native` を使い、旧版・倍率除去のみ・形状の再利用も含む版を交互に実行した。関数全体の実時間で、上から4行は5回、残りは3回の中央値。生成と独立照合は計測外。
+
+| 再現ケース | 非零出力 | 旧版 → 倍率除去のみ → 形状も再利用（秒） |
+| --- | ---: | ---: |
+| 係数が大きい、同じ形の短区間（`profile 202612230017`） | 199,500 | 0.460 → 0.00730 → 0.00298 |
+| 別シード、局所刻みが1,000,000,007（`profile-stride 178119071246`） | 199,500 | 0.503 → 0.00937 → 0.00548 |
+| 別シード、係数が大きい（`profile 1107417826001`） | 199,500 | 0.406 → 0.00580 → 0.00263 |
+| 係数が小さい、旧版も短区間法（`profile-light 202612230017`） | 199,500 | 0.00813 → 0.00602 → 0.00270 |
+| 形状の異なる短区間（`jitter 202612230017`） | 199,584 | 0.0148 → 0.0164 → 0.0151 |
+| 広く散った入力、直接法なし（`scatter 178119071246`） | 197,800 | 0.324 → 0.362 → 0.327 |
+
+最初の3行は入力1,100項と1,045項。倍率を除くだけでも単一法の短区間経路へ切り替わり、プロセス最大 RSS は約42〜43 MiB から10.8 MiBに減った。形状が異なる場合や散乱入力はほぼ変わらない。散乱入力では3版とも折り畳み8回。再現コードは `benchmarks/sparse_nonnegative_tile_profiles.cpp`。全項を独立な区間内の積と併合、または直接積により照合した。
 
 ## 参考
 

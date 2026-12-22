@@ -15,6 +15,9 @@ data:
     path: benchmarks/sparse_nonnegative_mixed_radix.cpp
     title: benchmarks/sparse_nonnegative_mixed_radix.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_tile_profiles.cpp
+    title: benchmarks/sparse_nonnegative_tile_profiles.cpp
+  - icon: ':warning:'
     path: fast/convolution/SparseNonnegativeConvolution.hpp
     title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC\
       \u307F"
@@ -39,6 +42,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_strided_tiles.cpp
     title: tests/sparse_nonnegative_strided_tiles.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_tile_profiles.cpp
+    title: tests/sparse_nonnegative_tile_profiles.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-convolution/convolution64_convolution_mod_1000000007.test.cpp
@@ -189,12 +195,14 @@ data:
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
   - benchmarks/sparse_nonnegative_local_tiles.cpp
   - benchmarks/sparse_nonnegative_fold_retention.cpp
+  - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_convolution.cpp
   - tests/sparse_nonnegative_mixed_radix.cpp
   - tests/sparse_nonnegative_local_tiles.cpp
   - tests/convolution64.cpp
   - tests/sparse_nonnegative_retained_folds.cpp
   - tests/sparse_nonnegative_fold_kernel.cpp
+  - tests/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_strided_tiles.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
