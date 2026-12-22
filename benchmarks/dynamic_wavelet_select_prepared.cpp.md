@@ -1013,24 +1013,49 @@ data:
     \            }else{\n                k-=zeros;less+=zeros;int zl=rank(level,2,l),zr=rank(level,2,r),z=zr-zl;\n\
     \                if(k<z){c=2;nl=zl;nr=zr;}else{c=3;k-=z;less+=z;nl=l-hl-zl;nr=r-hr-zr;}\n\
     \            }\n            value=(value<<2)|U(c);l=start[level][c]+nl;r=start[level][c]+nr;\n\
-    \        }\n        return {T(value),less,r-l};\n    }\n};\n\ntemplate<class T=int,int\
-    \ LOG=std::numeric_limits<T>::digits>\nclass DynamicWaveletMatrix{\n    std::optional<QuadIndex<T,LOG>>\
-    \ quad;\n    bool quad_valid=false;\n    void invalidate_quad(){quad_valid=false;if\
-    \ constexpr(!EEZ_QUAD_RETAIN)quad.reset();}\npublic:\n    struct Counts { int\
-    \ less,equal,greater; };\n    struct Quantile { T value; int less,equal; };\n\
-    \    struct Neighbors { std::optional<T> previous,next; };\nprivate:\n    static_assert(std::is_integral_v<T>);\n\
-    \    static_assert(!std::is_same_v<T,bool>);\n    static_assert(1<=LOG&&LOG<=64);\n\
-    \n    using U=std::make_unsigned_t<T>;\n    using u64=std::uint64_t;\n\n    std::array<DynamicBitVector,LOG>\
-    \ bv;\n    std::array<int,LOG> mid{};\n    int n=0;\n\n    static bool negative(T\
-    \ x){\n        if constexpr(std::is_signed_v<T>)return x<0;\n        else return\
-    \ false;\n    }\n    static u64 as_u64(T x){\n        return (u64)(U)x;\n    }\n\
-    \    static bool valid_value(T x){\n        if(negative(x))return false;\n   \
-    \     if constexpr(LOG==64)return true;\n        else return as_u64(x)<(u64(1)<<LOG);\n\
-    \    }\n    static bool bit(u64 x,int level){\n        return (x>>(LOG-1-level))&1;\n\
-    \    }\n    void range_check([[maybe_unused]] int l,[[maybe_unused]] int r)const{\n\
-    \        assert(0<=l&&l<=r&&r<=n);\n    }\n    int less_suffix(int level,int l,int\
-    \ r,u64 v,int ans)const{\n        for(;level<LOG&&l<r;++level){\n            auto\
-    \ [ol,orr]=bv[level].rank1_pair(l,r);\n            if(bit(v,level)){ans+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
+    \        }\n        return {T(value),less,r-l};\n    }\n};\n\nnamespace detail\
+    \ {\n// The order at a binary stage is full prefix groups in bit-reversed\n//\
+    \ prefix order, with at most one shorter prefix group. Cut out its missing\n//\
+    \ suffix by delaying the periodic stream after its last real position.\nstruct\
+    \ WaveletIotaPlane {\n    using Word=std::uint64_t;\n    int boundary, removed;\n\
+    \n    static WaveletIotaPlane make(int n,int shift,Word preceding){\n        if(shift>=31)return\
+    \ {n,0}; // Higher prefixes are all zero with int-sized n.\n        const Word\
+    \ group=Word(1)<<(shift+1), tail=Word(n)&(group-1);\n        return tail?WaveletIotaPlane{int(preceding*group+tail),int(tail)}\n\
+    \                   :WaveletIotaPlane{n,0};\n    }\n\n    static int zeros(int\
+    \ n,int shift){\n        if(shift>=31)return n;\n        const Word half=Word(1)<<shift;\n\
+    \        return int((Word(n)>>(shift+1))*half+std::min(Word(n)&(2*half-1),half));\n\
+    \    }\n\n    static constexpr Word mask(int len){\n        return len==64?~Word(0):(Word(1)<<len)-1;\n\
+    \    }\n    static Word bits(Word start,int len,int shift){\n        if(shift<6){\n\
+    \            constexpr Word pattern[]={\n                0xaaaaaaaaaaaaaaaaULL,0xccccccccccccccccULL,0xf0f0f0f0f0f0f0f0ULL,\n\
+    \                0xff00ff00ff00ff00ULL,0xffff0000ffff0000ULL,0xffffffff00000000ULL\n\
+    \            };\n            const int offset=int(start&63);\n            const\
+    \ Word p=pattern[shift];\n            return (offset?((p>>offset)|(p<<(64-offset))):p)&mask(len);\n\
+    \        }\n        const Word half=Word(1)<<shift;\n        const Word before=mask(int(std::min(Word(len),half-(start&(half-1)))));\n\
+    \        return start&half?before:mask(len)^before;\n    }\n    void emit(std::vector<Word>&\
+    \ out,int n,int shift)const{\n        const int prefix_words=boundary>>6;\n  \
+    \      for(int i=0;i<prefix_words;++i)out[i]=bits(Word(i)*64,64,shift);\n    \
+    \    int p=prefix_words*64;\n        if(p<boundary){\n            const int a=boundary-p,len=std::min(64,n-p);\n\
+    \            Word w=bits(Word(p),a,shift);\n            if(a<len)w|=bits(Word(boundary-removed),len-a,shift)<<a;\n\
+    \            out[p>>6]=w;\n            p+=len;\n        }\n        for(;p<n;){\n\
+    \            const int len=std::min(64,n-p);\n            out[p>>6]=bits(Word(p-removed),len,shift);\n\
+    \            p+=len;\n        }\n    }\n};\n}\n\ntemplate<class T=int,int LOG=std::numeric_limits<T>::digits>\n\
+    class DynamicWaveletMatrix{\n    std::optional<QuadIndex<T,LOG>> quad;\n    bool\
+    \ quad_valid=false;\n    void invalidate_quad(){quad_valid=false;if constexpr(!EEZ_QUAD_RETAIN)quad.reset();}\n\
+    public:\n    struct Counts { int less,equal,greater; };\n    struct Quantile {\
+    \ T value; int less,equal; };\n    struct Neighbors { std::optional<T> previous,next;\
+    \ };\nprivate:\n    static_assert(std::is_integral_v<T>);\n    static_assert(!std::is_same_v<T,bool>);\n\
+    \    static_assert(1<=LOG&&LOG<=64);\n\n    using U=std::make_unsigned_t<T>;\n\
+    \    using u64=std::uint64_t;\n\n    std::array<DynamicBitVector,LOG> bv;\n  \
+    \  std::array<int,LOG> mid{};\n    int n=0;\n\n    static bool negative(T x){\n\
+    \        if constexpr(std::is_signed_v<T>)return x<0;\n        else return false;\n\
+    \    }\n    static u64 as_u64(T x){\n        return (u64)(U)x;\n    }\n    static\
+    \ bool valid_value(T x){\n        if(negative(x))return false;\n        if constexpr(LOG==64)return\
+    \ true;\n        else return as_u64(x)<(u64(1)<<LOG);\n    }\n    static bool\
+    \ bit(u64 x,int level){\n        return (x>>(LOG-1-level))&1;\n    }\n    void\
+    \ range_check([[maybe_unused]] int l,[[maybe_unused]] int r)const{\n        assert(0<=l&&l<=r&&r<=n);\n\
+    \    }\n    int less_suffix(int level,int l,int r,u64 v,int ans)const{\n     \
+    \   for(;level<LOG&&l<r;++level){\n            auto [ol,orr]=bv[level].rank1_pair(l,r);\n\
+    \            if(bit(v,level)){ans+=(r-l)-(orr-ol);l=mid[level]+ol;r=mid[level]+orr;}\n\
     \            else{l-=ol;r-=orr;}\n        }\n        return ans;\n    }\n    T\
     \ extreme_suffix(int level,int l,int r,u64 value,bool maximum)const{\n       \
     \ for(;level<LOG;++level){\n            auto [ol,orr]=bv[level].rank1_pair(l,r);\n\
@@ -1320,16 +1345,44 @@ data:
     \                invalidate_quad();n=int(a.size());\n                if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();\n\
     \                for([[maybe_unused]] T x:a)assert(valid_value(x));\n        \
     \        if(try_build_few_values(a))return;\n            }\n        }\n      \
-    \  build(a);\n    }\n\n    T access(int k)const{\n        assert(0<=k&&k<n);\n\
-    \        if(quad_valid)return quad->access(k);\n        u64 x=0;\n        int\
-    \ p=k;\n        for(int level=0;level<LOG;++level){\n            auto [b,o]=bv[level].access_rank(p);\n\
-    \            x=(x<<1)|u64(b);\n            p=b?mid[level]+o:p-o;\n        }\n\
-    \        return (T)x;\n    }\n    T get(int k)const{return access(k);}\n    T\
-    \ operator[](int k)const{return access(k);}\n    // Output must not overlap indices.\
-    \ Repeated and unsorted positions are allowed.\n    void access_many(const int*\
-    \ indices,std::size_t count,T* output)const{\n        assert(count==0||(indices&&output));\n\
-    \        if(quad_valid){quad->access_many(indices,count,output);return;}\n   \
-    \     std::size_t i=0;\n        for(;count-i>=8;i+=8){\n            int pos[8],ranks[8];bool\
+    \  build(a);\n    }\n\n    // Construct [0,count) without materializing the values.\
+    \ All subsequent\n    // operations and query preparation use the ordinary mutable\
+    \ data structure.\n    void build_iota(int count){\n        using Plane=detail::WaveletIotaPlane;\n\
+    \        assert(count>=0);\n        if(count){\n            assert(u64(count-1)<=u64(std::numeric_limits<T>::max()));\n\
+    \            if constexpr(LOG<64)assert((u64(count-1)>>LOG)==0);\n        }\n\
+    \        invalidate_quad();\n        n=count;\n        if constexpr(EEZ_WM_QUAD_INDEX)if(!quad)quad.emplace();\n\
+    \        std::vector<u64> words((std::size_t(n)+63)/64),low;\n        u64 preceding=0;\n\
+    \        for(int level=0;level<LOG;++level){\n            const int shift=LOG-level-1;\n\
+    \            const auto order=Plane::make(n,shift,preceding);\n            const\
+    \ int zero=mid[level]=Plane::zeros(n,shift);\n            // Only leading planes\
+    \ can be all zero; words starts zeroed.\n            if(zero<n)order.emit(words,n,shift);\n\
+    \            if(quad){\n                const bool single=(LOG&1)&&level==0;\n\
+    \                if(single){\n                    if(zero==n)quad->append_uniform(n,level,0);\n\
+    \                    else quad->template append_one_plane<false>(words,n,level,0);\n\
+    \                }else if constexpr(LOG>1){\n                    if(((LOG-level)&1)==0){\n\
+    \                        const int low_zero=Plane::zeros(n,shift-1);\n       \
+    \                 if(low_zero==n)quad->append_uniform(n,level,0);\n          \
+    \              else{\n                            if(low.empty())low.resize(words.size());\n\
+    \                            // Both Quad planes are in the high bit's input order,\n\
+    \                            // not the order after its binary stable partition.\n\
+    \                            order.emit(low,n,shift-1);\n                    \
+    \        if(zero==n)quad->template append_one_plane<false>(low,n,level,0);\n \
+    \                           else quad->append_planes(words,low,n,level);\n   \
+    \                     }\n                    }\n                }\n          \
+    \  }\n            bv[level].build_packed(words,n,!quad);\n            // On appending\
+    \ b to the truncated prefix, reversed order first\n            // separates parity.\
+    \ The earlier same-parity count is preserved;\n            // when b=1, all p+1\
+    \ smaller even prefixes come before it.\n            if(0<shift&&shift<31&&((u64(n)>>shift)&1))\n\
+    \                preceding+=(u64(n)>>(shift+1))+1;\n        }\n        quad_valid=bool(quad);\n\
+    \    }\n\n    T access(int k)const{\n        assert(0<=k&&k<n);\n        if(quad_valid)return\
+    \ quad->access(k);\n        u64 x=0;\n        int p=k;\n        for(int level=0;level<LOG;++level){\n\
+    \            auto [b,o]=bv[level].access_rank(p);\n            x=(x<<1)|u64(b);\n\
+    \            p=b?mid[level]+o:p-o;\n        }\n        return (T)x;\n    }\n \
+    \   T get(int k)const{return access(k);}\n    T operator[](int k)const{return\
+    \ access(k);}\n    // Output must not overlap indices. Repeated and unsorted positions\
+    \ are allowed.\n    void access_many(const int* indices,std::size_t count,T* output)const{\n\
+    \        assert(count==0||(indices&&output));\n        if(quad_valid){quad->access_many(indices,count,output);return;}\n\
+    \        std::size_t i=0;\n        for(;count-i>=8;i+=8){\n            int pos[8],ranks[8];bool\
     \ bits[8];u64 values[8]{};\n            for(int j=0;j<8;++j)pos[j]=indices[i+j];\n\
     \            for(int level=0;level<LOG;++level){\n                bv[level].template\
     \ access_rank_batch<8>(pos,bits,ranks);\n                for(int j=0;j<8;++j){\n\
@@ -1673,7 +1726,7 @@ data:
   isVerificationFile: false
   path: benchmarks/dynamic_wavelet_select_prepared.cpp
   requiredBy: []
-  timestamp: '2026-12-22 22:26:19+09:00'
+  timestamp: '2026-12-22 22:38:58+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: benchmarks/dynamic_wavelet_select_prepared.cpp
