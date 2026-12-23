@@ -8,6 +8,8 @@ C++ の競技プログラミングライブラリ。短くて普段使いしや�
 カードを開くと、与えられるもの・求めるもの・使える条件や API を読めます。
 空白区切りは AND 検索です。本文や実装まで探すときは「全文」に切り替えてください。
 
+列を目標列に変える問題では、[許された操作から選ぶ](https://28q.github.io/eezCPLibrary/sequence-operations/)と、最小手数を返すものと実行可能な手順だけを返すものを比較できます。
+
 | 問題 | 選び方 |
 | --- | --- |
 | [予約の追加・取消し](https://28q.github.io/eezCPLibrary/?q=区間スケジューリング) | 全体の最大件数なら [オンライン](docs/data-structure/OnlineIntervalScheduling.md) または [オフライン](docs/data-structure/OfflineIntervalScheduling.md)。時間帯指定・復元なら DynamicIntervalScheduling。報酬付きで長さが短ければ BoundedJumpDAGDP、交差しなければ LaminarDAG。 |

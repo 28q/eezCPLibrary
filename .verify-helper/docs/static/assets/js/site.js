@@ -120,6 +120,19 @@
       .replace(/[ァ-ヶ]/gu, c => String.fromCharCode(c.charCodeAt(0) - 0x60));
   }
 
+  // Match either an isolated catalog stem or a full topic-card header path.
+  const headerNames = names => new RegExp("(?:^|/)(?:" + names.join("|").toLowerCase() + ")(?:\\.hpp\\b|$)");
+  const sequenceTransformHeaders = headerNames([
+    "SwapRearrangement", "LeafRoutedEdgeSwaps", "FixedStrideSwapPlan", "StarSwapPlan", "TwoRoundSwapPlan", "ParallelSwapRounds",
+    "ValueGapSwapIndex", "OneIntervalRearrangement", "PancakePrefixRearrangement", "AdjacentTripleRotation",
+    "MoveToEndTransform", "SingleElementRelocation", "SingleSequenceSplice", "SingleStableSortIntervals",
+    "StablePartitionRounds", "SingleRailwayStack", "UnitRangeAdditionTransform", "FixedMaskIntervalXor",
+    "NeighborUnitTransfer", "IntervalExtremumOverwrite"
+  ]);
+  const tokenTransformHeaders = headerNames([
+    "DirectionalTokenSlide", "BinaryPrefixReverseComplement", "GlobalSymbolReplacementPlan"
+  ]);
+
   // Topic chips describe the problem domain, independent of daily/fast and of the
   // implementation directory. Children are scoped to their parent, never queries.
   const topics = [
@@ -127,7 +140,8 @@
       ["range", "区間クエリ", /segmenttree|fenwick|sparsetable|range|prefixsum|swag|区間集約/],
       ["rank", "順位・k 番目", /rangekth|kth|quantile|wavelet|orderstatistic|順位|順序統計|番目/],
       ["subsequence", "部分列・転倒数", /subsequence|inversion|lcs|lis\.|部分列|転倒数/],
-      ["update", "区間更新", /lazy|dual|imos|beats|区間更新|区間加算/]
+      ["update", "区間更新", /lazy|dual|imos|beats|区間更新|区間加算/],
+      ["transform", "列の変換・並べ替え", sequenceTransformHeaders]
     ]],
     ["graph", "グラフ", "graph logic", [
       ["shortest", "最短路", /shortest|dijkstra|breadthfirst|bellmanford|floyd|最短路|最短経路/],
@@ -146,7 +160,8 @@
       ["match", "パターン照合", /match|kmp|corasick|zalgorithm|照合|ぱたーん/],
       ["palindrome", "回文", /palindrome|manacher|eertree|回文/],
       ["substring", "部分文字列・接尾辞", /substring|suffix|部分文字列|接尾辞/],
-      ["edit", "編集距離・LCS", /edit|lcs|編集距離|最長共通部分列/]
+      ["edit", "編集距離・LCS", /edit|lcs|編集距離|最長共通部分列/],
+      ["transform", "文字列の変換・交換", /adjacentswap|directionaltokenslide|binaryprefixreversecomplement|globalsymbolreplacementplan|文字列の変換/]
     ]],
     ["math", "数・多項式", "math fps convolution linear-algebra", [
       ["integer", "整数・合同式", /prime|gcd|congruence|factor|modular|素数|整数|合同式/],
@@ -276,7 +291,7 @@
     daily: "daily", fast: "fast", "data-structure": "データ構造", "segment-tree": "セグメント木",
     "prefix-fold": "累積和・区間集約", "union-find": "Union-Find", "ordered-sets": "順序付き集合・ヒープ",
     "rank-queries": "区間の順位・頻度", "two-dimensional": "二次元データ構造",
-    sequence: "列・順列", graph: "グラフ", connectivity: "連結性・分解", dag: "DAG・到達可能性",
+    sequence: "列・順列", transform: "変換・並べ替え", "grid-transform": "盤面の操作", graph: "グラフ", connectivity: "連結性・分解", dag: "DAG・到達可能性",
     "shortest-path": "最短路", spanning: "全域木・シュタイナー木",
     "flow-matching": "フロー・マッチング", flow: "フロー・カット", matching: "マッチング",
     tree: "木", "tree-path": "パス・祖先", "tree-dp": "部分木・木 DP", "tree-distance": "距離・重心",
@@ -319,6 +334,7 @@
       ["tree/tree-dp", /reroot|subtree|matching|independentset|knapsack|partition/]
     ],
     string: [
+      ["string/transform", tokenTransformHeaders],
       ["string/palindrome", /palindrom|manacher|eertree/],
       ["string/string-edit", /editdistance|levenshtein|alignment|strings?distance|stringswap|packedbinaryhamming/],
       ["string/string-match", /match|kmp|corasick|zalgorithm|prefixfunction|pattern|dictionaryoccurrence/],
@@ -356,6 +372,8 @@
       ["polynomial/recurrence", /recurrence|berlekamp|bostan|kitamasa/]
     ],
     algorithm: [
+      ["algorithm/grid-transform", /^rectanglecornerflips$/],
+      ["sequence/transform", sequenceTransformHeaders],
       ["graph/connectivity", /offlinelifetimes/],
       ["sequence", /lis$|lcs$|inversion|subsequence|monotone|sliding|permutation|compress/]
     ]

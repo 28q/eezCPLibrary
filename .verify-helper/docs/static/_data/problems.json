@@ -28569,5 +28569,879 @@
     "find": [
       "積の零でない項を、指数の昇順に並べる。"
     ]
+  },
+  "daily/string/DirectionalTokenSlide.hpp": {
+    "problem": "L は左、R は右にのみ進める盤面 P, Q に対し、空きマスに駒を動かして P から Q に至る最小手数を求める。",
+    "statement": "L は左、R は右にのみ進める盤面 P, Q に対し、空きマスに駒を動かして P から Q に至る最小手数を求める。",
+    "how": "空白を除いた駒の順序と各駒の移動方向を照合する。手順は駒ごとの移動区間として返す。",
+    "cost": "時間 O(N)、判定・手数のみの追加空間 O(1)。圧縮手順は O(N) 件。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、判定・手数のみの追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。圧縮手順は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 件。"
+      }
+    ],
+    "tags": "駒の移動 一方向スライド 空白 左右移動 最小手数 directional token slide LR blank move pieces",
+    "constraints": [
+      "盤面は L・R・_ の 3 文字。飛び越し・駒同士の交換は不可。"
+    ],
+    "given": [
+      "一次元盤面 P と目標盤面 Q。"
+    ],
+    "find": [
+      "到達可否・最小手数と、その回数を達成する圧縮手順。"
+    ]
+  },
+  "daily/algorithm/OneIntervalRearrangement.hpp": {
+    "problem": "列 P, Q に対し、P の一区間を反転して Q になる区間、または指定区間の巡回シフトで一致するシフト量を求める。",
+    "statement": "列 P, Q に対し、P の一区間を反転して Q になる区間、または指定区間の巡回シフトで一致するシフト量を求める。",
+    "how": "反転では不一致位置を覆う最小区間、長さ指定の不変区間では回文、指定区間の回転では KMP を用いる。",
+    "cost": "時間 O(N)。最短反転の追加空間 O(1)。指定長反転・シフトは最悪 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。最短反転の追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。指定長反転・シフトは最悪 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "区間反転 一回の反転 一区間の反転 固定長反転 一区間の巡回シフト 部分配列の回転 区間を一回だけ反転 cyclic shift range reversal one reversal subarray rotation",
+    "constraints": [
+      "要素の等値比較を使う。区間は半開で、区間外を変えない。"
+    ],
+    "given": [
+      "重複を許す 2 列と、必要なら区間または反転長。"
+    ],
+    "find": [
+      "最短の反転区間、指定長の反転区間、または指定区間の全シフト量。"
+    ]
+  },
+  "daily/algorithm/UnitRangeAdditionTransform.hpp": {
+    "problem": "整数列 P, Q に対し、区間の全要素を 1 ずつ増減して P を Q にする最小操作回数を求める。",
+    "statement": "整数列 P, Q に対し、区間の全要素を 1 ずつ増減して P を Q にする最小操作回数を求める。",
+    "how": "目標との差を符号つきの高さとみなし、同符号の隣接位置で区間を引き継ぐ。増加のみのモードもある。",
+    "cost": "時間 O(N)、回数のみの追加空間 O(1)。圧縮手順の構築は O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、回数のみの追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。圧縮手順の構築は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "区間±1 区間を1ずつ増減 区間加算 最小操作回数 区間インクリメント 区間減算 区間に1を足す 最小回数 range increment decrement unit range addition",
+    "constraints": [
+      "入力は 64 ビット以下の符号付き整数。総回数は 64 ビット 2 語で返す。"
+    ],
+    "given": [
+      "整数列 P と目標列 Q。各操作の区間は自由に選べる。"
+    ],
+    "find": [
+      "最小手数と、高々 N 組の区間・符号・繰り返し回数による手順。"
+    ]
+  },
+  "daily/algorithm/SwapRearrangement.hpp": {
+    "problem": "列 P, Q と交換できる添字対に対し、P から Q を作る交換手順を求める。",
+    "statement": "列 P, Q と交換できる添字対に対し、P から Q を作る交換手順を求める。",
+    "how": "任意の 2 点を交換できる場合は値の不一致を閉路に分解する。無向グラフの辺だけを交換できる場合は成分ごとに対応を取り、木の道で実現する。",
+    "cost": "任意交換 O(N log N)、辺数 M の辺交換構築 O(N log N + M α(N))、K 手の展開 O(K)。",
+    "cost_parts": [
+      {
+        "text": "任意交換 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、辺数 M の辺交換構築 "
+      },
+      {
+        "text": "O(N log N + M α(N))",
+        "tex": "O(N\\log N+M\\alpha(N))"
+      },
+      {
+        "text": "、K 手の展開 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "任意交換 辺交換 成分ごとの多重集合 交換手順 グラフ上のスワップ 連結成分 arbitrary swaps graph edge swaps connected components token swapping",
+    "constraints": [
+      "一般の重複やグラフ上で最小手数を保証しない。minimum() が真なら最小。"
+    ],
+    "given": [
+      "列 P と目標列 Q。辺交換では許された無向辺も与える。"
+    ],
+    "find": [
+      "到達可否、実現できる交換手順とその手数、最小手数の下界。"
+    ]
+  },
+  "daily/algorithm/MoveToEndTransform.hpp": {
+    "problem": "列 P, Q に対し、選んだ 1 要素を先頭・末尾へ移して P を Q にする最小手数を求める。",
+    "statement": "列 P, Q に対し、選んだ 1 要素を先頭・末尾へ移して P を Q にする最小手数を求める。",
+    "how": "動かさない要素が Q の連続区間になることを使う。先頭のみ・末尾のみ・両端への移動と、両端別の回数上限を区別する。",
+    "cost": "構築 O(N log N)、片側の最小回数 O(N)、両側の最小回数 O(N + Σ fₓ²)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、片側の最小回数 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、両側の最小回数 "
+      },
+      {
+        "text": "O(N + Σ fₓ²)",
+        "tex": "O(N+\\sum_x f_x^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "先頭に移動 末尾に移動 両端移動 最小手数 budget move to front move to back move to either end move to end",
+    "constraints": [
+      "値の出現回数が一致する必要がある。両端を許す一般の重複列では最悪二次。fₓ は値 x の出現数。"
+    ],
+    "given": [
+      "重複を許す 2 列。必要なら先頭・末尾に動かす回数の個別上限。"
+    ],
+    "find": [
+      "最小回数・移動手順、または上限内での可否。"
+    ]
+  },
+  "daily/string/BinaryPrefixReverseComplement.hpp": {
+    "problem": "二進文字列 P, Q に対し、接頭辞の逆順化とビット反転を同時に行って P を Q に変える手順を求める。",
+    "statement": "二進文字列 P, Q に対し、接頭辞の逆順化とビット反転を同時に行って P を Q に変える手順を求める。",
+    "how": "末尾から目標を 1 文字ずつ固定し、残りの区間を左右端と向きで管理する。",
+    "cost": "時間 O(N)、出力を除く追加空間 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、出力を除く追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "接頭辞反転 先頭 k 個 逆順 ビット反転 01列 reverse and invert prefix reverse complement binary prefix flip",
+    "constraints": [
+      "各操作は逆順化と 0/1 反転を必ず同時に行う。返す手数は最小とは限らない。"
+    ],
+    "given": [
+      "同じ長さの二進文字列 P, Q。"
+    ],
+    "find": [
+      "正の長さ N では高々 2N−1 回ですむ接頭辞長の列。"
+    ]
+  },
+  "daily/algorithm/FixedMaskIntervalXor.hpp": {
+    "problem": "列 P, Q と固定マスク M に対し、区間内を一律に M で XOR して P を Q に変える最小回数を求める。",
+    "statement": "列 P, Q と固定マスク M に対し、区間内を一律に M で XOR して P を Q に変える最小回数を求める。",
+    "how": "任意区間・接頭辞・接尾辞・固定長区間から一つを選ぶ。各位置でマスクが必要かを調べ、境界の変化を用いて最短手順を復元する。",
+    "cost": "時間 O(N)、結果を除く追加空間 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、結果を除く追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "列の変換 固定マスク 区間XOR 固定長フリップ K連続ビット反転 prefix suffix fixed length range XOR K consecutive bit flips",
+    "constraints": [
+      "毎回同じマスクを適用する。入力は uint64_t に変換してビット列として扱う。"
+    ]
+  },
+  "daily/algorithm/SingleSequenceSplice.hpp": {
+    "problem": "列 P, Q に対し、一回の連続ブロックの挿入・削除、または一要素の抜き挿しで一致する全位置を求める。",
+    "statement": "列 P, Q に対し、一回の連続ブロックの挿入・削除、または一要素の抜き挿しで一致する全位置を求める。",
+    "how": "一致する接頭辞・接尾辞で候補を絞り、重複する値による自由度を閉区間または長方形にまとめる。",
+    "cost": "時間 O(N+M)、結果を除く追加空間 O(1)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N+M)",
+        "tex": "O(N+M)"
+      },
+      {
+        "text": "、結果を除く追加空間 "
+      },
+      {
+        "text": "O(1)",
+        "tex": "O(1)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "列の変換 連続ブロック削除 ブロック挿入 一要素の抜き挿し 1要素 移動 全移動位置 interval positions erase insert single element move splice all valid splice positions",
+    "constraints": [
+      "挿入先は挿入後の最終位置。長さが違う場合は一要素移動不可。"
+    ]
+  },
+  "daily/algorithm/FixedStrideSwapPlan.hpp": {
+    "problem": "整数列 P, Q と間隔 k に対し、k 個離れた 2 位置の交換で P を Q にする最小回数を求める。",
+    "how": "添字を k ずつ進む鎖に分け、禁止辺で鎖を区切る。各鎖で等しい値を出現順に対応させ、転倒数と最短の交換手順を求める。",
+    "cost": "構築 O(N log N)、空間 O(N)。K 回の交換を展開する時間 O(K)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。K 回の交換を展開する時間 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "距離kの交換 固定間隔 swap 禁止辺 転倒数 最小交換 間隔k k apart fixed stride swaps barriers",
+    "constraints": [
+      "整数要素の値は重複してよい。一般のグラフ辺交換とは異なり、この鎖上の手数は必ず最小。"
+    ],
+    "statement": "整数列 P, Q と間隔 k に対し、k 個離れた 2 位置の交換で P を Q にする最小回数を求める。"
+  },
+  "daily/algorithm/StarSwapPlan.hpp": {
+    "problem": "列 P, Q と固定した中心 h に対し、h と他の位置の交換で P を Q にする最小手数を求める。",
+    "statement": "列 P, Q と固定した中心 h に対し、h と他の位置の交換で P を Q にする最小手数を求める。",
+    "how": "誤った葉を「必要な値から元の値へ」の辺に直し、中心を含まない値の成分ごとに一度だけ余分に訪れる。",
+    "cost": "時間 O(N log N)、領域 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、領域 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "中心との交換 ハブ交換 スター交換 固定点 固定位置 固定の添字 最小スワップ 重複 star swaps hub pivot arbitrary duplicates",
+    "constraints": [
+      "中心は値ではなく固定した添字。等しい値を区別しない。"
+    ]
+  },
+  "daily/algorithm/NeighborUnitTransfer.hpp": {
+    "problem": "直線または円環上の整数列 P, Q に対し、隣へ 1 単位を移して一致させる最小手数を求める。",
+    "statement": "直線または円環上の整数列 P, Q に対し、隣へ 1 単位を移して一致させる最小手数を求める。",
+    "how": "直線では累積差が各辺の流量を決める。円環では中央値で循環分を取り除き、在庫を負にしない実行順も復元する。",
+    "cost": "直線 O(N)、円環は平均 O(N) 時間。",
+    "cost_parts": [
+      {
+        "text": "直線 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、円環は平均 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ],
+    "tags": "隣接移送 隣へ1個移動 円環 均等化 輸送 余剰 不足 unit transfer circular earth mover redistribute",
+    "constraints": [
+      "長さと総和が一致する必要がある。在庫モードでも途中の値が int64_t を超える場合がある。"
+    ]
+  },
+  "daily/algorithm/SingleElementRelocation.hpp": {
+    "problem": "列 P, Q に対し、1 要素を任意位置に挿し直して P を Q にする最小手数と手順を求める。",
+    "statement": "列 P, Q に対し、1 要素を任意位置に挿し直して P を Q にする最小手数と手順を求める。",
+    "how": "手を付けない要素を最長共通部分列として残す。出現の対応が少ないときは LIS、それ以外は線形領域の LCS を使う。",
+    "cost": "両端の一致部分を除いた長さを M とすると、疎な対応は O(N + M log M)、密な対応は O(N + M²) 時間。",
+    "cost_parts": [
+      {
+        "text": "両端の一致部分を除いた長さを M とすると、疎な対応は "
+      },
+      {
+        "text": "O(N + M log M)",
+        "tex": "O(N+M\\log M)"
+      },
+      {
+        "text": "、密な対応は "
+      },
+      {
+        "text": "O(N + M²)",
+        "tex": "O(N+M^2)"
+      },
+      {
+        "text": " 時間。"
+      }
+    ],
+    "tags": "要素を移動 任意位置へ移動 抜き挿し 最小回数 単一要素再挿入 Ulam distance minimum moves relocate reinsert anywhere",
+    "constraints": [
+      "交換ではなく 1 回の削除・再挿入を 1 手と数える。重複してよい。"
+    ]
+  },
+  "daily/algorithm/SingleStableSortIntervals.hpp": {
+    "problem": "列 P, Q に対し、一区間を一度安定ソートして P から Q を得るすべての区間を求める。",
+    "statement": "列 P, Q に対し、一区間を一度安定ソートして P から Q を得るすべての区間を求める。",
+    "how": "最初と最後の不一致を含む範囲で、同じキーのレコードが元の順を保つかを調べ、整列済みの隣接部分へ端点を広げる。",
+    "cost": "時間 O(N + M log D)（M は不一致を覆う区間長、D はそのキーの種類数。D が 0 または 1 なら O(N)）。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N + M log D)",
+        "tex": "O(N+M\\log D)"
+      },
+      {
+        "text": "（M は不一致を覆う区間長、D はそのキーの種類数。D が 0 または 1 なら "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "）。"
+      }
+    ],
+    "tags": "区間安定ソート 一回ソート 区間をソート 安定順序 同一キー stable range sort one substring sort ascending descending",
+    "constraints": [
+      "比較器の同値キーでもレコード全体が違えば順の入れ替えを区別する。"
+    ]
+  },
+  "daily/string/GlobalSymbolReplacementPlan.hpp": {
+    "problem": "列 P, Q と使用可能な記号に対し、同じ記号の全出現を一斉に別の記号へ変えて一致させる最小手数を求める。",
+    "statement": "列 P, Q と使用可能な記号に対し、同じ記号の全出現を一斉に別の記号へ変えて一致させる最小手数を求める。",
+    "how": "各元記号の行き先が一つかを調べる。閉路は流入の有無を区別し、必要なときだけ空き記号を経由する。",
+    "cost": "時間 O(N + K)、追加空間 O(K)（K は記号数）。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N + K)",
+        "tex": "O(N+K)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "（K は記号数）。"
+      }
+    ],
+    "tags": "全出現置換 一括置換 文字を一斉に置き換える 空き文字 global symbol replacement find and replace USACO",
+    "constraints": [
+      "置換は現在その記号である全位置に同時に適用。宣言していない一時記号を使わない。"
+    ]
+  },
+  "daily/algorithm/IntervalExtremumOverwrite.hpp": {
+    "problem": "列 P, Q に対し、区間をその時点の最大値で上書きして P を Q にする最小手数と区間列を求める。最小値だけを使う場合にも対応する。",
+    "statement": "列 P, Q に対し、区間をその時点の最大値で上書きして P を Q にする最小手数と区間列を求める。最小値だけを使う場合にも対応する。",
+    "how": "値を小さい順に処理し、元の値を広げられる連続区間ごとに必要な位置を一度で覆う。最小値版では大小を逆にする。",
+    "cost": "時間 O(N log N)、空間 O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "区間最大 区間最小 伝播 最短操作 Set To Max range min overwrite Codeforces 1904D2 区間を最大値で上書き 区間を最小値でそろえる range maximum overwrite",
+    "constraints": [
+      "最大値版と最小値版は別の問題。1 回ごとに最大・最小を選び直す操作は扱わない。区間は半開。"
+    ],
+    "summary": "Find the fewest interval assignments to the current maximum (or, separately, the current minimum) that transform one sequence into another."
+  },
+  "daily/algorithm/RectangleCornerFlips.hpp": {
+    "problem": "二値盤面 P, Q に対し、長方形の四隅だけを反転して P を Q にする手順を求める。隣接 2×2 に限る場合は最小回数も求める。",
+    "statement": "二値盤面 P, Q に対し、長方形の四隅だけを反転して P を Q にする手順を求める。隣接 2×2 に限る場合は最小回数も求める。",
+    "how": "差分盤面の各行・各列で 1 の個数が偶数かを調べる。任意長方形では基準の行か列に不一致を集め、隣接版では矩形の累積 XOR から必須の操作を決める。",
+    "cost": "時間 O(HW)（幅 0 は O(H)）、出力を除く空間 O(W)。",
+    "cost_parts": [
+      {
+        "text": "時間 "
+      },
+      {
+        "text": "O(HW)",
+        "tex": "O(HW)"
+      },
+      {
+        "text": "（幅 0 は "
+      },
+      {
+        "text": "O(H)",
+        "tex": "O(H)"
+      },
+      {
+        "text": "）、出力を除く空間 "
+      },
+      {
+        "text": "O(W)",
+        "tex": "O(W)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "二値グリッド 行列の偶奇 4隅トグル 2x2 adjacent square flip binary grid 長方形の四隅を反転 隣接する2×2マスを反転 rectangle corner flips",
+    "constraints": [
+      "任意の長方形版は最適の 2 倍以内の構成。下界に一致したときだけ最短と認定する。隣接版は常に最短。行と列を 2 本ずつ選び、内側は反転しない。"
+    ],
+    "summary": "Flip four rectangle corners on a binary board. Arbitrary rectangles give a 2-approximate witness; adjacent 2×2 flips give an exact shortest witness."
+  },
+  "daily/algorithm/StablePartitionRounds.hpp": {
+    "problem": "区別できる要素の列 P, Q に対し、各要素を k 個の箱に安定に分けて番号順に連結し、P を Q にする最小ラウンド数と箱割当を求める。",
+    "statement": "区別できる要素の列 P, Q に対し、各要素を k 個の箱に安定に分けて番号順に連結し、P を Q にする最小ラウンド数と箱割当を求める。",
+    "how": "Q を元の添字で表し、連続する増加区間の本数 R を数える。区間番号を k 進で下位桁から使うと最小ラウンドを達成する。",
+    "cost": "元添字からの構築 O(N)、一般ラベルから O(N log N)。L ラウンドの圧縮手順 O(N+L)、各回の割当の展開 O(N)。空間 O(N)。",
+    "cost_parts": [
+      {
+        "text": "元添字からの構築 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、一般ラベルから "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "。L ラウンドの圧縮手順 "
+      },
+      {
+        "text": "O(N+L)",
+        "tex": "O(N+L)"
+      },
+      {
+        "text": "、各回の割当の展開 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "安定二分割 安定k分割 安定な箱分け 基数ソート 増加ラン stable partition rounds inverse riffle shuffle 順序を保ったまま箱分け 安定二分割の最小回数 inverse riffle shuffle",
+    "constraints": [
+      "箱の中の順序は維持し、空箱も可。異なる元 ID が必要で、重複ラベルを同一視しての最適化はしない。k が 1 以下なら、既に一致しているときだけ可能。"
+    ],
+    "summary": "Find the minimum number of stable k-way partitions that produce a target ordering of distinct items."
+  },
+  "daily/algorithm/TwoRoundSwapPlan.hpp": {
+    "problem": "列 P, Q と 2 段分の交換候補に対し、第 1 段の一部、次に第 2 段の一部を選んで P を Q にする最小交換回数と手順を求める。",
+    "statement": "列 P, Q と 2 段分の交換候補に対し、第 1 段の一部、次に第 2 段の一部を選んで P を Q にする最小交換回数と手順を求める。",
+    "how": "各位置で、第 1 段の直後と第 2 段を逆に適用した直後の値をそろえる。候補のつながりは道か閉路なので、各成分で交換の有無を 2 状態 DP する。",
+    "cost": "時間・空間ともに O(N)。",
+    "cost_parts": [
+      {
+        "text": "時間・空間ともに "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "2段のマッチング 部分集合 最少スワップ 指定ペア 二段階スワップ two matching layers minimum individual swaps 二段の交換候補から選ぶ 決められたペアで二段階交換 two round swap plan",
+    "constraints": [
+      "各段の候補は添字を共有しない。段の順序は固定。同じ対が両段にあってもよく、重複値も可。最小化するのは実行した交換の合計回数。"
+    ],
+    "summary": "Select the fewest swaps from two prescribed matchings applied in order, allowing repeated values."
+  },
+  "daily/algorithm/AdjacentTripleRotation.hpp": {
+    "problem": "列 P, Q に対し、連続する 3 要素を 1 個ずつ右へ回して P を Q にできるか判定し、可能なら圧縮手順とその回数を求める。",
+    "statement": "列 P, Q に対し、連続する 3 要素を 1 個ずつ右へ回して P を Q にできるか判定し、可能なら圧縮手順とその回数を求める。",
+    "how": "同じ値の出現を対応付け、置換の偶奇を調べる。重複があれば対応する 2 個を入れ替えて調整し、Fenwick 木で残りの位置を追いながら左から確定する。",
+    "cost": "判定・圧縮構成 O(N log N) 時間、O(N) 空間。K 回の操作の展開 O(K)。",
+    "cost_parts": [
+      {
+        "text": "判定・圧縮構成 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 時間、"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。K 回の操作の展開 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "3連続巡回シフト 3-cycle 偶置換 奇置換 重複 圧縮列 adjacent triple rotation 連続する3個を右回転 隣り合う3要素を巡回シフト adjacent triple rotation",
+    "constraints": [
+      "1 手は右回転のみ。左回転は 2 手。判定は厳密だが返す回数は構成した手順の長さで、最短保証はない。長さ 3 未満は同じ列のみ可能。"
+    ],
+    "summary": "Decide whether right rotations of adjacent triples can transform one sequence into another, and construct a compressed witness, not necessarily a shortest one."
+  },
+  "daily/algorithm/SingleRailwayStack.hpp": {
+    "problem": "入力列 P を左から 1 本のスタックに通すとき、出力列 Q が可能かを調べる。厳密に解く範囲では最小容量、push/pop 手順、全手順数の剰余も求める。",
+    "statement": "入力列 P を左から 1 本のスタックに通すとき、出力列 Q が可能かを調べる。厳密に解く範囲では最小容量、push/pop 手順、全手順数の剰余も求める。",
+    "how": "相異なる値なら次の出力に合わせて操作が一意に決まる。重複がある短い列は、最初に積んだ要素を何番目に取り出すかで区間を分ける。",
+    "cost": "元添字順列は O(N)。一般ラベルは O(N log D) 時間・O(N) 空間（D は値の種類数、対数は 1 以上）。上限内の重複 DP は O(N⁴) 時間・O(N³) 空間。",
+    "cost_parts": [
+      {
+        "text": "元添字順列は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。一般ラベルは "
+      },
+      {
+        "text": "O(N log D)",
+        "tex": "O(N\\log D)"
+      },
+      {
+        "text": " 時間・"
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間（D は値の種類数、対数は 1 以上）。上限内の重複 DP は "
+      },
+      {
+        "text": "O(N⁴)",
+        "tex": "O(N^4)"
+      },
+      {
+        "text": " 時間・"
+      },
+      {
+        "text": "O(N³)",
+        "tex": "O(N^3)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "列車の入れ替え 待避線 スタック順列 重複 最小スタック容量 push pop 順序 railway siding stack permutation 一本のスタックで並べ替え スタックの最小容量 railway stack permutation",
+    "constraints": [
+      "重複 DP の長さ上限は既定 96、設定しても最大 160。上限超過で貪欲が失敗した結果は不可能でなく Unknown。成功しても最小容量・個数を常に保証するわけではない。手順数は正の法で取る。"
+    ],
+    "summary": "Reorder an input through one stack. Distinct labels and small duplicate instances are solved exactly; on large duplicate inputs, a failed greedy attempt is inconclusive."
+  },
+  "daily/algorithm/PancakePrefixRearrangement.hpp": {
+    "problem": "列 P, Q に対し、先頭から好きな長さだけ逆順にして P を Q にする手順を求める。",
+    "statement": "列 P, Q に対し、先頭から好きな長さだけ逆順にして P を Q にする手順を求める。",
+    "how": "同じ値の出現に番号を振り、目標の右端に置くものを先頭へ、次にその右端へ運ぶ。長い列はパス上の切断・連結で反転手順を生成する。",
+    "cost": "一致している末尾を除く長さ M に対し、生成は償却 O(N+M log M) 時間・O(M) 空間。配列上での素朴な再生は最悪 O(N²)。",
+    "cost_parts": [
+      {
+        "text": "一致している末尾を除く長さ M に対し、生成は償却 "
+      },
+      {
+        "text": "O(N+M log M)",
+        "tex": "O(N+M\\log M)"
+      },
+      {
+        "text": " 時間・"
+      },
+      {
+        "text": "O(M)",
+        "tex": "O(M)"
+      },
+      {
+        "text": " 空間。配列上での素朴な再生は最悪 "
+      },
+      {
+        "text": "O(N²)",
+        "tex": "O(N^2)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "パンケーキソート 前方部分列を逆順 prefix reversal pancake sorting prefix flip sorting 接頭辞を逆順にする 先頭からひっくり返して並べ替え pancake prefix reversal",
+    "constraints": [
+      "値の多重集合が一致するときに可能。N ≥ 2 なら高々 2N−3 回だが最短ではない。値の反転やビットの反転ではなく、選んだ接頭辞の並び順だけを逆にする。"
+    ],
+    "summary": "Reverse prefixes to transform sequences with the same multiset; the generated prefix-flip sequence is not necessarily shortest."
+  },
+  "daily/algorithm/ValueGapSwapIndex.hpp": {
+    "problem": "整数列 P と閾値 L に対し、現在の値の差が L 以下の 2 位置を交換して目標列 Q にできるかを判定する。辞書順最小・最大の列と実現手順も求める。",
+    "statement": "整数列 P と閾値 L に対し、現在の値の差が L 以下の 2 位置を交換して目標列 Q にできるかを判定する。辞書順最小・最大の列と実現手順も求める。",
+    "how": "値をソートし、隣同士の差が L を超える場所で分ける。同じグループ内では中間の値を経由して交換し、手順を圧縮して保持する。",
+    "cost": "前処理 O(N log N)、目標ごとの判定・圧縮構成 O(N log D)（D は異なる値の数、対数は 1 以上）、辞書順の両極値は各 O(N)。K 手の展開 O(N+K)、空間 O(N)。",
+    "cost_parts": [
+      {
+        "text": "前処理 "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": "、目標ごとの判定・圧縮構成 "
+      },
+      {
+        "text": "O(N log D)",
+        "tex": "O(N\\log D)"
+      },
+      {
+        "text": "（D は異なる値の数、対数は 1 以上）、辞書順の両極値は各 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。K 手の展開 "
+      },
+      {
+        "text": "O(N+K)",
+        "tex": "O(N+K)"
+      },
+      {
+        "text": "、空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "値の差が閾値以内 交換制約 辞書順最小 limit allowed value difference lexicographically smallest array 値の差が小さいときだけ交換 値の差で制限された辞書順最小 value gap swaps",
+    "constraints": [
+      "制限は添字間距離ではなく、交換直前の値の差。値は符号付き 64 ビット以下、L は非負整数。重複可。構成した交換数は必ずしも最小ではない。"
+    ],
+    "summary": "Swap positions only if their current values differ by at most a threshold. Query reachability, lexicographic extrema and a compressed, not necessarily shortest witness."
+  },
+  "daily/algorithm/ParallelSwapRounds.hpp": {
+    "problem": "列 P, Q に対し、添字の重ならない任意のペアを同時に交換して P を Q にする最小ラウンド数と、各回の交換対を求める。",
+    "statement": "列 P, Q に対し、添字の重ならない任意のペアを同時に交換して P を Q にする最小ラウンド数と、各回の交換対を求める。",
+    "how": "不一致位置を現在値・目標値の組で数え、逆向きの組と対にできれば 1 回。そうでなくても多重集合が一致すれば、置換の閉路を二つの同時交換に分けて 2 回で終わる。",
+    "cost": "元添字の順列は O(N) 時間、重複を許す一般の列は O(N log N) 時間。どちらも O(N) 空間。",
+    "cost_parts": [
+      {
+        "text": "元添字の順列は "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 時間、重複を許す一般の列は "
+      },
+      {
+        "text": "O(N log N)",
+        "tex": "O(N\\log N)"
+      },
+      {
+        "text": " 時間。どちらも "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": " 空間。"
+      }
+    ],
+    "tags": "同時スワップ 独立な交換 最小ラウンド マッチング 置換の分解 parallel swaps disjoint transpositions ペアを同時に交換 同時交換の最小ラウンド数 parallel swap rounds",
+    "constraints": [
+      "各回のペアは自由に選べ、同じ位置を 1 回に 2 組では使えない。最小化するのはラウンド数（0～2）。一般の重複列で個別交換の総数が最小とは限らない。"
+    ],
+    "summary": "Reach the target in the fewest rounds of arbitrary disjoint swaps. Minimizing rounds is different from minimizing the total number of swaps."
+  },
+  "daily/algorithm/LeafRoutedEdgeSwaps.hpp": {
+    "problem": "無向グラフの各頂点に値がある。辺の両端の値を交換し、成分サイズごとの回数上限を必ず守って目標列を作る。",
+    "how": "全域木の葉を順に確定し、必要な値を木の道に沿って運ぶ。任意の成分サイズ s につき s(s−1)/2 回以下で、入力辺の番号を順に出力する。",
+    "cost": "構築 O(N log N + M α(N) + K)、追加空間 O(N)、K 手の展開 O(K)。",
+    "cost_parts": [
+      {
+        "text": "構築 "
+      },
+      {
+        "text": "O(N log N + M α(N) + K)",
+        "tex": "O(N\\log N+M\\alpha(N)+K)"
+      },
+      {
+        "text": "、追加空間 "
+      },
+      {
+        "text": "O(N)",
+        "tex": "O(N)"
+      },
+      {
+        "text": "、K 手の展開 "
+      },
+      {
+        "text": "O(K)",
+        "tex": "O(K)"
+      },
+      {
+        "text": "。"
+      }
+    ],
+    "tags": "辺交換 回数上限つき 辺番号を出力 葉から確定 50万回 Swap and Sort ABC233 F bounded swaps spanning tree leaf routing",
+    "constraints": [
+      "最短ではなく成分サイズで決まる回数上限を保証。辺 ID は 0 始まり。"
+    ],
+    "statement": "無向グラフの各頂点に値がある。辺の両端の値を交換し、成分サイズごとの回数上限を必ず守って目標列を作る。"
   }
 }
