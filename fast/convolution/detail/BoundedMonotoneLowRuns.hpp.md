@@ -45,6 +45,9 @@ data:
     path: tests/bounded_monotone_packed_search.cpp
     title: tests/bounded_monotone_packed_search.cpp
   - icon: ':warning:'
+    path: tests/bounded_monotone_paper.cpp
+    title: tests/bounded_monotone_paper.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
   - icon: ':warning:'
@@ -589,6 +592,7 @@ data:
   - tests/bounded_monotone_affine_pieces.cpp
   - tests/bounded_monotone_sparse_curvature.cpp
   - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_paper.cpp
   - tests/bounded_monotone_parity.cpp
   - tests/bounded_monotone_marginal.cpp
   - tests/bounded_monotone_packed_search.cpp

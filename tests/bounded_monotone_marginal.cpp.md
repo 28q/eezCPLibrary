@@ -31,11 +31,20 @@ data:
     path: fast/convolution/detail/BoundedMonotoneMarginal.hpp
     title: fast/convolution/detail/BoundedMonotoneMarginal.hpp
   - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneModulusScore.hpp
+    title: fast/convolution/detail/BoundedMonotoneModulusScore.hpp
+  - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
   - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
     title: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotonePaper.hpp
+    title: fast/convolution/detail/BoundedMonotonePaper.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotonePaperCounts.hpp
+    title: fast/convolution/detail/BoundedMonotonePaperCounts.hpp
   - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneParity.hpp
     title: fast/convolution/detail/BoundedMonotoneParity.hpp
@@ -45,6 +54,9 @@ data:
   - icon: ':warning:'
     path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
     title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneWork.hpp
+    title: fast/convolution/detail/BoundedMonotoneWork.hpp
   - icon: ':warning:'
     path: tests/bounded_monotone_marginal_fixtures.hpp
     title: tests/bounded_monotone_marginal_fixtures.hpp
@@ -183,19 +195,313 @@ data:
     \ auto c = convolution(std::vector<mint>(a.begin(), a.end()),\n              \
     \                 std::vector<mint>(b.begin(), b.end()));\n    std::vector<int>\
     \ out;\n    out.reserve(c.size());\n    for (auto x : c) out.push_back(static_cast<int>(x.val()));\n\
-    \    return out;\n}\n}\n#line 2 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
-    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp.html\n\
-    \n#line 5 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\n#include\
-    \ <array>\n#line 11 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
-    \n#include <utility>\n#line 13 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\
-    \n\nnamespace eez::fast::bounded_monotone_min_plus_detail::affine_periods {\n\
-    using I=__int128_t;\nusing u64=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\
-    inline constexpr I inf=I(1)<<110;\n\nstruct Period { int step; I rise; };\n\n\
-    // A d-period of the 2*cap prefix also leaves its shortest p-period block\n//\
-    \ invariant under cycle shift d: x[i+d]==x[i] for all i<p. Therefore gcd(p,d)\n\
-    // would itself be a prefix period, so p divides d. If the repeating\n// p-pattern\
-    \ fails later, every candidate d<=cap fails.\ninline Period detect(Span x,int\
-    \ cap) {\n    const int n=int(x.size()),len=n-1, sample=int(std::min<std::int64_t>(len,2LL*cap));\n\
+    \    return out;\n}\n}\n#line 2 \"fast/convolution/detail/BoundedMonotonePaper.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePaper.hpp.html\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneModulusScore.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneModulusScore.hpp.html\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotonePaperCounts.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePaperCounts.hpp.html\n\
+    #line 4 \"fast/convolution/detail/BoundedMonotonePaperCounts.hpp\"\n#include <array>\n\
+    #line 10 \"fast/convolution/detail/BoundedMonotonePaperCounts.hpp\"\n#include\
+    \ <type_traits>\n#line 12 \"fast/convolution/detail/BoundedMonotonePaperCounts.hpp\"\
+    \n\nnamespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus {\nnamespace\
+    \ coefficient_detail {\nusing Size = std::size_t;\nusing U32 = std::uint32_t;\n\
+    using U64 = std::uint64_t;\nusing Targets = std::vector<std::array<std::int64_t,6>>;\n\
+    using Counts = std::vector<std::array<U32,6>>;\n\ntemplate<U64 M, U64 G, class\
+    \ F> struct Field {\n    static F add(F x, F y) {\n        if constexpr (sizeof(F)==4)\
+    \ {\n            const F s=x+y;\n            return s>=M ? F(s-M) : s;\n     \
+    \   } else {\n            return x>=M-y ? F(x-(M-y)) : F(x+y);\n        }\n  \
+    \  }\n    static F sub(F x, F y) { return x>=y ? F(x-y) : F(x+(M-y)); }\n    static\
+    \ F mul(F x, F y) {\n        if constexpr (sizeof(F)==4) return F(U64(x)*y%M);\n\
+    \        else return F(__uint128_t(x)*y%M);\n    }\n    static F power(F a, U64\
+    \ e) {\n        F z=1;\n        for (;e;e>>=1,a=mul(a,a)) if(e&1) z=mul(z,a);\n\
+    \        return z;\n    }\n    static F inverse_size(Size n) { return power(F(n),M-2);\
+    \ }\n    static F root(Size n) { return power(F(G),(M-1)/n); }\n    struct Plan\
+    \ {\n        Size n;\n        F scale;\n        std::vector<F> w;\n        explicit\
+    \ Plan(Size n_) : n(n_), scale(power(F(n),M-2)), w(n) {\n            if ((M-1)%n)\
+    \ throw std::length_error(\"NTT axis too long\");\n            for (Size h=1;h<n;h*=2)\
+    \ {\n                const F step=root(2*h);\n                w[h]=1;\n      \
+    \          for(Size j=1;j<h;++j) w[h+j]=mul(w[h+j-1],step);\n            }\n \
+    \       }\n        // DIF/DIT share the bit-reversed spectrum. Inverse root for\
+    \ j>0 is -w[h+(h-j)].\n        void fwd(std::vector<F>& a) const {\n         \
+    \   for(Size h=n/2;h;h/=2) for(Size k=0;k<n;k+=2*h) {\n                F x=a[k],\
+    \ y=a[k+h]; a[k]=add(x,y); a[k+h]=sub(x,y);\n                for(Size j=1;j<h;++j)\
+    \ {\n                    x=a[k+j]; y=a[k+h+j];\n                    a[k+j]=add(x,y);\
+    \ a[k+h+j]=mul(sub(x,y),w[h+j]);\n                }\n            }\n        }\n\
+    \        void inv(std::vector<F>& a) const {\n            for(Size h=1;h<n;h*=2)\
+    \ for(Size k=0;k<n;k+=2*h) {\n                F x=a[k], y=a[k+h]; a[k]=add(x,y);\
+    \ a[k+h]=sub(x,y);\n                for(Size j=1;j<h;++j) {\n                \
+    \    x=a[k+j]; y=mul(a[k+h+j],F(M-w[2*h-j]));\n                    a[k+j]=add(x,y);\
+    \ a[k+h+j]=sub(x,y);\n                }\n            }\n            for(F& x:a)\
+    \ x=mul(x,scale);\n        }\n        void product(std::vector<F>& a,std::vector<F>&\
+    \ b) const {\n            fwd(a); fwd(b);\n            for(Size i=0;i<n;++i) a[i]=mul(a[i],b[i]);\n\
+    \            inv(a);\n        }\n    };\n};\n// 998244353 has 2^23-roots; the\
+    \ wider field has 2^32-roots (7 is a generator).\nusing F998=Field<998244353ULL,3,U32>;\n\
+    using FGold=Field<0xffffffff00000001ULL,7,U64>;\n\ninline Counts direct(const\
+    \ std::vector<U32>& a,const std::vector<U32>& b,const Targets& target) {\n   \
+    \ Counts ans(target.size());\n    for(Size i=0;i<a.size();++i) for(Size j=0;j<b.size();++j)\
+    \ {\n        const U64 e=U64(a[i])+b[j];\n        for(Size t=0;t<6;++t) if(target[i+j][t]>=0\
+    \ && e==U64(target[i+j][t])) ++ans[i+j][t];\n    }\n    return ans;\n}\n\ninline\
+    \ Counts flat(const std::vector<U32>& a,const std::vector<U32>& b,\n         \
+    \          const Targets& target,Size width) {\n    const Size n=std::bit_ceil(target.size()*width);\n\
+    \    std::vector<U32> x(n),y(n);\n    for(Size i=0;i<a.size();++i) x[i*width+a[i]]=1;\n\
+    \    for(Size j=0;j<b.size();++j) y[j*width+b[j]]=1;\n    F998::Plan plan(n);\
+    \ plan.product(x,y);\n    Counts ans(target.size());\n    for(Size k=0;k<target.size();++k)\
+    \ for(Size t=0;t<6;++t)\n        if(target[k][t]>=0 && U64(target[k][t])<width)\n\
+    \            ans[k][t]=x[k*width+Size(target[k][t])];\n    return ans;\n}\n\n\
+    // Interpolate only the queried coefficients in the value variable. A complete\n\
+    // row of the 2-D transform never has to be saved across evaluations.\ntemplate<class\
+    \ K,class F>\nCounts streamed(const std::vector<U32>& a,const std::vector<U32>&\
+    \ b,const Targets& target,\n                Size width) {\n    const Size n=std::bit_ceil(target.size()),\
+    \ d=std::bit_ceil(width), mask=d-1;\n    typename K::Plan plan(n);\n    std::vector<F>\
+    \ tw(d),x(n),y(n);\n    const F root=K::root(d);\n    tw[0]=1;\n    for(Size j=1;j<d;++j)\
+    \ tw[j]=K::mul(tw[j-1],root);\n    std::vector<std::array<F,6>> acc(target.size());\n\
+    \    for(Size t=0;t<d;++t) {\n        for(Size i=0;i<a.size();++i) x[i]=tw[(U64(t)*a[i])&mask];\n\
+    \        for(Size j=0;j<b.size();++j) y[j]=tw[(U64(t)*b[j])&mask];\n        std::fill(x.begin()+a.size(),x.end(),F(0));\n\
+    \        std::fill(y.begin()+b.size(),y.end(),F(0));\n        plan.product(x,y);\n\
+    \        for(Size k=0;k<target.size();++k) for(Size s=0;s<6;++s) {\n         \
+    \   if(target[k][s]<0 || U64(target[k][s])>=width) continue;\n            const\
+    \ Size phase=Size((U64(0)-U64(t)*U64(target[k][s]))&mask);\n            acc[k][s]=K::add(acc[k][s],K::mul(x[k],tw[phase]));\n\
+    \        }\n    }\n    const F scale_d=K::inverse_size(d);\n    for(auto& row:acc)\
+    \ for(F& v:row) v=K::mul(v,scale_d);\n    if constexpr (std::is_same_v<F,U32>)\
+    \ return acc;\n    else {\n        Counts ans(target.size());\n        for(Size\
+    \ k=0;k<ans.size();++k) for(Size t=0;t<6;++t) ans[k][t]=U32(acc[k][t]);\n    \
+    \    return ans;\n    }\n}\n} // namespace coefficient_detail\n\n// [k][t] counts\
+    \ i+j=k with ra[i]+rb[j]=target[k][t]. Negative targets are ignored.\n// Time\
+    \ O~((n+m)(max(ra)+max(rb)+1)),\n// workspace O(n+m+max(ra)+max(rb)); every coefficient\
+    \ is at most min(n,m).\ninline coefficient_detail::Counts count_exact(const std::vector<std::uint32_t>&\
+    \ ra,\n        const std::vector<std::uint32_t>& rb,const coefficient_detail::Targets&\
+    \ target) {\n    using namespace coefficient_detail;\n    if(ra.empty() || rb.empty())\
+    \ {\n        if(!target.empty()) throw std::invalid_argument(\"count_exact shape\"\
+    );\n        return {};\n    }\n    constexpr Size limit=Size(std::numeric_limits<int>::max());\n\
+    \    if(rb.size()>limit || ra.size()>limit-rb.size()+1)\n        throw std::length_error(\"\
+    count_exact result too large\");\n    const Size out=ra.size()+rb.size()-1;\n\
+    \    if(target.size()!=out) throw std::invalid_argument(\"count_exact shape\"\
+    );\n    const U64 width=U64(*std::max_element(ra.begin(),ra.end()))+\n       \
+    \                  *std::max_element(rb.begin(),rb.end())+1;\n    const Size small=std::min(ra.size(),rb.size());\n\
+    \    if(small<=8 || small<=width) return direct(ra,rb,target);\n    // Limited\
+    \ flattening: linear workspace and no fixed ceiling on the problem.\n    const\
+    \ U64 flat_limit=std::min<U64>(U64(1)<<20,std::max<U64>(8192,U64(16)*out));\n\
+    \    if(width<=flat_limit/out) return flat(ra,rb,target,Size(width));\n    //\
+    \ Here width < min(n,m), so both axes fit in the indicated field. Under\n    //\
+    \ the 998 path, out<=2^23 also guarantees every count is strictly below 998244353.\n\
+    \    if(out<=(Size(1)<<23)) return streamed<F998,U32>(ra,rb,target,Size(width));\n\
+    \    return streamed<FGold,U64>(ra,rb,target,Size(width));\n}\n} // namespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::paper_minplus\n#line 9 \"fast/convolution/detail/BoundedMonotoneModulusScore.hpp\"\
+    \n#include <utility>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus\
+    \ {\nnamespace score_detail {\nusing coefficient_detail::Size;\nusing coefficient_detail::U32;\n\
+    using coefficient_detail::U64;\nusing W = __uint128_t;\n\nstruct Data {\n    U64\
+    \ q,rem;\n    Size n,m,out;\n    U64 starts;\n    W base;\n    std::vector<U64>\
+    \ a,b,l;\n    std::vector<char> fa,fb;\n    std::vector<Size> b_ends;\n    //\
+    \ [0,q) residues: overflow-free even for q=UINT64_MAX.\n    static U64 addmod(U64\
+    \ x,U64 y,U64 q) { return x>=q-y ? x-(q-y) : x+y; }\n    static U64 submod(U64\
+    \ x,U64 y,U64 q) { return x>=y ? x-y : q-(y-x); }\n    Data(const std::vector<U64>&\
+    \ A,const std::vector<U64>& B,const std::vector<U64>& prev,\n         U64 modulus,U64\
+    \ bucket) :\n        q(modulus), rem(0), n(A.size()), m(B.size()), out(prev.size()),\
+    \ starts(0),base(0),\n        a(n),b(m),l(out),fa(n),fb(m) {\n        if(!q ||\
+    \ !bucket || !n || !m || n>Size(INT32_MAX) ||\n           m>Size(INT32_MAX)-n+1\
+    \ || out!=n+m-1)\n            throw std::invalid_argument(\"modulus_score shape/parameters\"\
+    );\n        U64 ac=0,bc=0;\n        for(Size i=0;i<n;++i){a[i]=A[i]%q;fa[i]=(i==0\
+    \ || A[i]/bucket!=A[i-1]/bucket);ac+=fa[i];}\n        for(Size j=0;j<m;++j){b[j]=B[j]%q;fb[j]=(j+1==m\
+    \ || B[j]/bucket!=B[j+1]/bucket);\n            bc+=fb[j]; if(fb[j])b_ends.push_back(j);}\n\
+    \        starts=U64(n)*m-(U64(n)-ac)*(U64(m)-bc);\n        const W radius=W(4)*bucket,\
+    \ window=2*radius+1;\n        rem=U64(window%q);\n        base=W(3)*starts*(window/q);\n\
+    \        const U64 rad=U64(radius%q);\n        for(Size k=0;k<out;++k) l[k]=submod(U64((W(2)*prev[k])%q),rad,q);\n\
+    \    }\n    // Each of the three targets is shifted by c. One extra count for\
+    \ every\n    // residue in [L+c,L+c+rem) (circularly); whole periods are already\
+    \ in base.\n    U64 direct() const {\n        U64 res=0;\n        auto add=[&](Size\
+    \ i,Size j){\n            U64 x=submod(addmod(a[i],b[j],q),l[i+j],q);\n      \
+    \      for(int c=0;c<3;++c){res+=x<rem; x=x ? x-1 : q-1;}\n        };\n      \
+    \  for(Size i=0;i<n;++i) {\n            if(fa[i]){for(Size j=0;j<m;++j)add(i,j);}\n\
+    \            else for(Size j:b_ends)add(i,j);\n        }\n        return res;\n\
+    \    }\n};\n\ninline U64 flat_remainder(const Data& v) {\n    using K=coefficient_detail::F998;\n\
+    \    const Size q=Size(v.q),s=2*q-1,t=std::bit_ceil(s*v.out);\n    K::Plan plan(t);\n\
+    \    std::vector<U32> x(t),y(t),all;\n    for(Size i=0;i<v.n;++i)x[s*i+v.a[i]]=1;\n\
+    \    for(Size j=0;j<v.m;++j)y[s*j+v.b[j]]=1;\n    plan.product(x,y);\n    all=std::move(x);x.assign(t,0);std::fill(y.begin(),y.end(),0);\n\
+    \    for(Size i=0;i<v.n;++i)if(!v.fa[i])x[s*i+v.a[i]]=1;\n    for(Size j=0;j<v.m;++j)if(!v.fb[j])y[s*j+v.b[j]]=1;\n\
+    \    plan.product(x,y);\n    U64 ret=0;\n    std::vector<U32> pref(q+1);\n   \
+    \ for(Size k=0;k<v.out;++k) {\n        const Size off=k*s;\n        for(Size e=0;e<q;++e)\
+    \ {\n            U32 f=all[off+e]-x[off+e];\n            if(e+q<s)f+=all[off+e+q]-x[off+e+q];\n\
+    \            pref[e+1]=pref[e]+f;\n        }\n        Size L=Size(v.l[k]);\n \
+    \       for(int c=0;c<3;++c) {\n            const Size u=L+Size(v.rem);\n    \
+    \        ret+=u<=q ? pref[u]-pref[L] : pref[q]-pref[L]+pref[u-q];\n          \
+    \  if(++L==q)L=0;\n        }\n    }\n    return ret;\n}\n\n// At a value-axis\
+    \ root y, weight[y,L] is the sum of inverse-DFT factors\n// y^(-e) over e with\
+    \ e mod q in the three requested intervals starting at\n// L,L+1,L+2. This folds\
+    \ the residue axis without requiring a q-th root.\ntemplate<class K,class F> U64\
+    \ streamed_remainder(const Data& v) {\n    const Size q=Size(v.q), d=std::bit_ceil(2*q-1),\
+    \ mask=d-1;\n    const Size z=std::bit_ceil(v.out);\n    typename K::Plan plan(z);\n\
+    \    std::vector<F> tw(d),x(z),y(z),all(v.out),acc(v.out),pref(q+1),weights(q);\n\
+    \    const F root=K::root(d);\n    tw[0]=1;\n    for(Size j=1;j<d;++j)tw[j]=K::mul(tw[j-1],root);\n\
+    \    for(Size h=0;h<d;++h) {\n        for(Size i=0;i<v.n;++i)x[i]=tw[(h*v.a[i])&mask];\n\
+    \        std::fill(x.begin()+v.n,x.end(),F(0));\n        for(Size j=0;j<v.m;++j)y[j]=tw[(h*v.b[j])&mask];\n\
+    \        std::fill(y.begin()+v.m,y.end(),F(0));\n        plan.product(x,y);std::copy_n(x.begin(),v.out,all.begin());\n\
+    \        for(Size i=0;i<v.n;++i)x[i]=v.fa[i]?F(0):tw[(h*v.a[i])&mask];\n     \
+    \   std::fill(x.begin()+v.n,x.end(),F(0));\n        for(Size j=0;j<v.m;++j)y[j]=v.fb[j]?F(0):tw[(h*v.b[j])&mask];\n\
+    \        std::fill(y.begin()+v.m,y.end(),F(0));\n        plan.product(x,y);\n\
+    \        for(Size e=0;e<q;++e){\n            F u=tw[(U64(0)-U64(h)*e)&mask];\n\
+    \            if(e+q<2*q-1)u=K::add(u,tw[(U64(0)-U64(h)*(e+q))&mask]);\n      \
+    \      pref[e+1]=K::add(pref[e],u);\n        }\n        auto window=[&](Size L){\n\
+    \            const Size u=L+Size(v.rem);\n            return u<=q ? K::sub(pref[u],pref[L])\
+    \ : K::add(K::sub(pref[q],pref[L]),pref[u-q]);\n        };\n        F p0=window(0),\
+    \ p1=window(1%q);\n        for(Size L=0;L<q;++L){const F p2=window((L+2)%q);\n\
+    \            weights[L]=K::add(K::add(p0,p1),p2);p0=p1;p1=p2;}\n        for(Size\
+    \ k=0;k<v.out;++k)\n            acc[k]=K::add(acc[k],K::mul(K::sub(all[k],x[k]),weights[Size(v.l[k])]));\n\
+    \    }\n    const F scale=K::inverse_size(d);\n    U64 answer=0;\n    for(F s:acc)answer+=U64(K::mul(s,scale));\n\
+    \    return answer;\n}\n} // namespace score_detail\n\n// Sum of the congruent-start\
+    \ proxy Y over c=0,1,2 at one dyadic bucket b:\n// for every maximal diagonal\
+    \ run of constant (A[i]/b,B[k-i]/b) with start i,\n// count all integers r in\
+    \ [-4b,4b] satisfying A[i]+B[k-i] == 2*prev[k]+c+r (mod Q).\n// O~((n+m)*Q) time;\
+    \ O(n+m+Q) space. Each output's remainder count under the\n// field is at most\
+    \ 3*min(n,m); complete periods and the grand total use 128 bits.\ninline __uint128_t\
+    \ modulus_score(const std::vector<std::uint64_t>& A,\n        const std::vector<std::uint64_t>&\
+    \ B,const std::vector<std::uint64_t>& previous,\n        std::uint64_t Q,std::uint64_t\
+    \ b) {\n    using namespace score_detail;\n    const Data s(A,B,previous,Q,b);\n\
+    \    if(!s.rem)return s.base;\n    if(W(s.starts)<=W(24)*s.out*Q) return s.base+s.direct();\n\
+    \    // Here 24*out*Q < n*m, hence 2Q << out and the axis roots always exist.\n\
+    \    const U64 flat_limit=std::min<U64>(U64(1)<<20,std::max<U64>(8192,U64(32)*s.out));\n\
+    \    if(2*Q-1<=flat_limit/s.out)return s.base+flat_remainder(s);\n    if(s.out<=(Size(1)<<23))return\
+    \ s.base+streamed_remainder<coefficient_detail::F998,U32>(s);\n    return s.base+streamed_remainder<coefficient_detail::FGold,U64>(s);\n\
+    }\n} // namespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus\n\
+    #line 13 \"fast/convolution/detail/BoundedMonotonePaper.hpp\"\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus\
+    \ {\nusing u32 = std::uint32_t;\nusing u64 = std::uint64_t;\nusing u128 = __uint128_t;\n\
+    using i128 = __int128_t;\nusing IntSpan = std::span<const std::int64_t>;\nusing\
+    \ Vec = std::vector<u64>;\n\ninline u64 root_scale(u64 value) {\n    return u64(1)\
+    \ << ((std::bit_width(value) + 1) / 2);\n}\ninline std::vector<i128> direct_signed(IntSpan\
+    \ a,IntSpan b) {\n    std::vector<i128> z(a.size()+b.size()-1,i128(1)<<100);\n\
+    \    for (std::size_t i=0;i<a.size();++i) for (std::size_t j=0;j<b.size();++j)\n\
+    \        z[i+j]=std::min(z[i+j],i128(a[i])+b[j]);\n    return z;\n}\ninline Vec\
+    \ direct_unsigned(const Vec& a,const Vec& b) {\n    Vec z(a.size()+b.size()-1,std::numeric_limits<u64>::max());\n\
+    \    for (std::size_t i=0;i<a.size();++i) for (std::size_t j=0;j<b.size();++j)\n\
+    \        z[i+j]=std::min(z[i+j],a[i]+b[j]);\n    return z;\n}\n\nstruct Statistics\
+    \ {\n    u64 run_levels=0, fixed_levels=0, selected_levels=0, direct_levels=0;\n\
+    \    u64 candidates_scored=0, nodes=0, fixed_aborts=0;\n};\n\n// Internal test\
+    \ seam. The public functions always use adaptive, which retains\n// the worst-case\
+    \ bound. Tests can also force the composite construction.\nenum class Plan {adaptive,\
+    \ force_selected};\n\ninline Vec run_product(const Vec& a,const Vec& b,u64 work)\
+    \ {\n    using Last=std::pair<std::size_t,u64>;\n    const auto pack=[](const\
+    \ Vec& v) {\n        std::vector<Last> z;\n        for (std::size_t i=0;i<v.size();++i)\n\
+    \            if(i+1==v.size()||v[i+1]!=v[i]) z.emplace_back(i,v[i]);\n       \
+    \ return z;\n    };\n    auto x=pack(a),y=pack(b);\n    if(u128(x.size())*y.size()>work)\
+    \ return {};\n    Vec z(a.size()+b.size()-1,std::numeric_limits<u64>::max());\n\
+    \    for(auto [i,u]:x) for(auto [j,v]:y) z[i+j]=std::min(z[i+j],u+v);\n    for(std::size_t\
+    \ k=z.size()-1;k>0;--k) z[k-1]=std::min(z[k-1],z[k]);\n    return z;\n}\n\ninline\
+    \ unsigned prime_scale(u64 v) {\n    unsigned s=2, bits=std::bit_width(v);\n \
+    \   while(s*s<bits) ++s;\n    return 1U<<s;\n}\ninline std::vector<unsigned> small_primes(unsigned\
+    \ r) {\n    std::vector<unsigned> result;\n    for(unsigned p=r;p<=2*r;++p) {\n\
+    \        bool ok=p>=2;\n        for(unsigned d=2;d*d<=p;++d) if(p%d==0) {ok=false;break;}\n\
+    \        if(ok) result.push_back(p);\n    }\n    return result;\n}\n\n// S(Q)\
+    \ counts (segment start, output target, error r) for which Q divides\n// delta-r.\
+    \ The unknown delta=r contributes the SAME constant at every Q.\n// Therefore\
+    \ minimizing this computable score also minimizes its false part.\ninline u64\
+    \ good_modulus(const Vec& a,const Vec& b,const Vec& prev,\n                  \
+    \      u64 d,u64 v,Statistics& stats) {\n    const unsigned r=prime_scale(v);\n\
+    \    auto primes=small_primes(r);\n    u64 q=1;\n    while(q <= d/(2*r)) {\n \
+    \       u128 best=~u128(0);\n        u64 next=q;\n        for(unsigned p:primes)\
+    \ {\n            const u64 mod=q*p;\n            u128 score=0;\n            for(u64\
+    \ width=1;width<=d;width*=2)\n                score+=modulus_score(a,b,prev,mod,width);\n\
+    \            if(score<best) {best=score;next=mod;}\n            ++stats.candidates_scored;\n\
+    \        }\n        q=next;\n    }\n    return q; // d/(2r) < q <= d (including\
+    \ d < 2r).\n}\n\n// For every bit width, jump to the end of the constant dyadic\
+    \ cell of\n// floor(A[i]/2^s) going right, or its start going left for B. No scanning\n\
+    // through all indices in a long constant cell.\nstruct Partitions {\n    std::vector<std::vector<int>>\
+    \ right,left;\n    Partitions(const Vec& a,const Vec& b,int top) : right(top+1),left(top+1)\
+    \ {\n        for(int s=0;s<=top;++s) {\n            auto& x=right[s]; x.resize(a.size());\n\
+    \            auto& y=left[s]; y.resize(b.size());\n            for(int i=int(a.size())-1;i>=0;--i)\n\
+    \                x[i]=i+1==int(a.size())||(a[i]>>s)!=(a[i+1]>>s)?i+1:x[i+1];\n\
+    \            for(int j=0;j<int(b.size());++j)\n                y[j]=j==0||(b[j]>>s)!=(b[j-1]>>s)?j:y[j-1];\n\
+    \        }\n    }\n    int end(int s,int k,int i,int hi)const {\n        // Use\
+    \ 64-bit for k-left+1 at the public output length limit.\n        return int(std::min<std::int64_t>(std::min(hi,right[s][i]),\n\
+    \                    std::int64_t(k)-left[s][k-i]+1));\n    }\n};\n\ninline bool\
+    \ near_nonzero_multiple(u64 magnitude,u64 q,u64 radius) {\n    if(magnitude <\
+    \ q) return q-magnitude <= radius;\n    const u64 residue=magnitude%q;\n    return\
+    \ std::min(residue,q-residue)<=radius;\n}\n\n// For each k, the exact value is\
+    \ 2*prev[k], +1 or +2. Count witnesses\n// modulo q, then remove whole constant\
+    \ intervals whose sum is a false alias.\n// Traversal with a small speculative\
+    \ budget may abort; no partial result is\n// returned. With the chosen composite\
+    \ modulus the audited traversal finishes.\ninline Vec refine(const Vec& a,const\
+    \ Vec& b,const Vec& prev,\n                  const Partitions& parts,int top,u64\
+    \ q,u64 limit,Statistics& st) {\n    const int n=int(a.size()),m=int(b.size()),L=int(prev.size());\n\
+    \    std::vector<u32> x(n),y(m);\n    for(int i=0;i<n;++i) x[i]=u32(a[i]%q);\n\
+    \    for(int j=0;j<m;++j) y[j]=u32(b[j]%q);\n    std::vector<std::array<std::int64_t,6>>\
+    \ target(L);\n    for(int k=0;k<L;++k) for(int s=0;s<3;++s) {\n        const auto\
+    \ r=(2*prev[k]+s)%q;\n        target[k][s]=std::int64_t(r); target[k][s+3]=std::int64_t(r+q);\n\
+    \    }\n    const auto all=count_exact(x,y,target);\n    u64 seen=0;\n    Vec\
+    \ out(L);\n    for(int k=0;k<L;++k) {\n        const u64 base=2*prev[k];\n   \
+    \     std::array<u64,3> c{};\n        for(int t=0;t<3;++t) c[t]=u64(all[k][t])+all[k][t+3];\n\
+    \        const int lo=std::max(0,k-(m-1)),hi=std::min(n-1,k)+1;\n        // The\
+    \ endpoint is a genuine witness and supplies a free upper bound.\n        const\
+    \ u64 upper=std::min(a[lo]+b[k-lo],a[hi-1]+b[k-hi+1]);\n        int active=0;\n\
+    \        for(int t=0;t<2;++t) if(c[t]&&base+t<upper) active|=1<<t;\n        const\
+    \ auto walk=[&](auto&& self,int s,int l,int h,int mask)->bool {\n            if(++seen>limit)return\
+    \ false;\n            const u64 sum=a[l]+b[k-l],radius=u64(4)<<s;\n          \
+    \  int next=0;\n            for(int t=0;t<2;++t) if(mask>>t&1) {\n           \
+    \     const u64 T=base+t;\n                const u64 gap=sum>=T?sum-T:T-sum;\n\
+    \                if(!s) {\n                    if(gap&&gap%q==0) c[t]-=u64(h-l);\n\
+    \                } else if(near_nonzero_multiple(gap,q,radius)) next|=1<<t;\n\
+    \            }\n            if(next) for(int i=l;i<h;) {\n                const\
+    \ int j=parts.end(s-1,k,i,h);\n                if(!self(self,s-1,i,j,next)) return\
+    \ false;\n                i=j;\n            }\n            return true;\n    \
+    \    };\n        if(active) for(int i=lo;i<hi;) {\n            const int j=parts.end(top,k,i,hi);\n\
+    \            if(!walk(walk,top,i,j,active)) {st.nodes+=seen;return {};}\n    \
+    \        i=j;\n        }\n        int t=0;\n        while(t<2&&base+t<upper&&!c[t])\
+    \ ++t;\n        out[k]=base+t;\n    }\n    st.nodes+=seen;\n    return out;\n\
+    }\n\n// Preconditions: nonempty, sorted; the public signed wrapper checks sizes,\n\
+    // input monotonicity and the safe normalized range first.\ninline Vec solve_normalized(const\
+    \ Vec& original_a,const Vec& original_b,\n                            Plan plan,Statistics&\
+    \ st) {\n    const u64 v=std::max(original_a.back(),original_b.back());\n    const\
+    \ u64 L=original_a.size()+original_b.size()-1;\n    Vec prev(L,0),a(original_a.size()),b(original_b.size());\n\
+    \    const u64 pairs=u64(a.size())*b.size();\n    for(int bit=int(std::bit_width(v))-1;bit>=0;--bit)\
+    \ {\n        for(std::size_t i=0;i<a.size();++i)a[i]=original_a[i]>>bit;\n   \
+    \     for(std::size_t j=0;j<b.size();++j)b[j]=original_b[j]>>bit;\n        const\
+    \ u64 level_v=v>>bit,d=root_scale(level_v);\n        if(plan==Plan::adaptive)\
+    \ {\n            // At the high bits the number of distinct levels is often tiny.\n\
+    \            if(auto res=run_product(a,b,2*L*d);!res.empty()) {\n            \
+    \    ++st.run_levels;prev=std::move(res);continue;\n            }\n        }\n\
+    \        const int top=std::countr_zero(d);\n        const Partitions parts(a,b,top);\n\
+    \        if(plan==Plan::adaptive) {\n            auto z=refine(a,b,prev,parts,top,d,4*L*d,st);\n\
+    \            if(!z.empty()) {++st.fixed_levels;prev=std::move(z);continue;}\n\
+    \            ++st.fixed_aborts;\n            // For this finite size direct computation\
+    \ can beat enumerating\n            // even the small-prime candidates. The inequality\
+    \ itself keeps\n            // direct work within L*sqrt(V)*V^o(1), not an unbounded\
+    \ fallback.\n            if(u128(pairs)<=u128(L)*d*prime_scale(level_v)*std::bit_width(L))\
+    \ {\n                ++st.direct_levels;prev=direct_unsigned(a,b);continue;\n\
+    \            }\n        }\n        const u64 q=good_modulus(a,b,prev,d,level_v,st);\n\
+    \        prev=refine(a,b,prev,parts,top,q,std::numeric_limits<u64>::max(),st);\n\
+    \        ++st.selected_levels;\n    }\n    return prev;\n}\n\ninline std::vector<i128>\
+    \ solve(IntSpan a,IntSpan b,Plan plan=Plan::adaptive,\n                      \
+    \         Statistics* counters=nullptr) {\n    if(a.empty()||b.empty()) return\
+    \ {};\n    const std::size_t cap=std::size_t(std::numeric_limits<int>::max());\n\
+    \    if(a.size()>cap||b.size()>cap-a.size()+1) throw std::length_error(\"min-plus\
+    \ result too long\");\n    if(!std::is_sorted(a.begin(),a.end())||!std::is_sorted(b.begin(),b.end()))\n\
+    \        throw std::invalid_argument(\"min-plus operands must be nondecreasing\"\
+    );\n    const u64 v=std::max(u64(a.back())-u64(a.front()),u64(b.back())-u64(b.front()));\n\
+    \    // This test also bounds all normalized intermediate sums by 2^62.\n    if(std::min(a.size(),b.size())<=root_scale(v))\
+    \ return direct_signed(a,b);\n    Vec x(a.size()),y(b.size());\n    for(std::size_t\
+    \ i=0;i<a.size();++i)x[i]=u64(a[i])-u64(a.front());\n    for(std::size_t j=0;j<b.size();++j)y[j]=u64(b[j])-u64(b.front());\n\
+    \    Statistics local;\n    const auto z=solve_normalized(x,y,plan,counters?*counters:local);\n\
+    \    std::vector<i128> result(z.size());\n    const i128 offset=i128(a.front())+b.front();\n\
+    \    for(std::size_t i=0;i<z.size();++i) result[i]=offset+z[i];\n    return result;\n\
+    }\n} // namespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneWork.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneWork.hpp.html\n\
+    #line 4 \"fast/convolution/detail/BoundedMonotoneWork.hpp\"\n\nnamespace eez::fast::bounded_monotone_min_plus_detail\
+    \ {\n// Per-call watchdog for heuristic tree searches. Charge expanded dyadic\n\
+    // nodes once per completed diagonal (or a fixed-size SIMD packet). Every\n//\
+    \ internal node has two children, every leaf tests a fixed number of pairs,\n\
+    // and root/edge work is O(log L) per output. The last group's overshoot is\n\
+    // O(min(n,m)). No partial output is usable; the public caller starts a fresh\n\
+    // exact computation if this particular signal is raised.\nstruct TreeBudgetExceeded\
+    \ {};\nstruct TreeBudget {\n    std::uint64_t remaining;\n    void charge(std::uint64_t\
+    \ expanded) {\n        if (expanded > remaining) throw TreeBudgetExceeded{};\n\
+    \        remaining -= expanded;\n    }\n};\n} // namespace eez::fast::bounded_monotone_min_plus_detail\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp.html\n\
+    \n#line 13 \"fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp\"\n\nnamespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::affine_periods {\nusing I=__int128_t;\n\
+    using u64=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\ninline constexpr\
+    \ I inf=I(1)<<110;\n\nstruct Period { int step; I rise; };\n\n// A d-period of\
+    \ the 2*cap prefix also leaves its shortest p-period block\n// invariant under\
+    \ cycle shift d: x[i+d]==x[i] for all i<p. Therefore gcd(p,d)\n// would itself\
+    \ be a prefix period, so p divides d. If the repeating\n// p-pattern fails later,\
+    \ every candidate d<=cap fails.\ninline Period detect(Span x,int cap) {\n    const\
+    \ int n=int(x.size()),len=n-1, sample=int(std::min<std::int64_t>(len,2LL*cap));\n\
     \    if(sample<=0)return {n,0};\n    const auto value=[&](int i){return u64(x[i+1])-u64(x[i]);};\n\
     \    // A short prefix of the differences must reappear at the true period.\n\
     \    // Reject generic inputs without allocation when no shift can match.\n  \
@@ -776,8 +1082,9 @@ data:
     \    start+=blen;\n    }\n    if(stat)*stat=measured;\n    return out;\n}\n\n\
     } // namespace eez::fast::bounded_monotone_min_plus_detail::one_width\n#line 2\
     \ \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePackedSearch.hpp.html\n\
-    #if defined(__SSE2__)\n#line 9 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
-    \n#include <immintrin.h>\n#line 12 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
+    #line 4 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\n#if defined(__SSE2__)\n\
+    #line 10 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\n#include\
+    \ <immintrin.h>\n#line 13 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
     \n\nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search {\n\n\
     using Z = std::uint16_t;\ninline constexpr Z inf = std::numeric_limits<std::int16_t>::max();\n\
     \n#if defined(__AVX512BW__)\ninline constexpr int lane_count=32;\nusing Vec=__m512i;\n\
@@ -814,8 +1121,8 @@ data:
     \ real pair to test; all pruning depends on exact bounds.\ntemplate<class Init>\n\
     std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,\n    \
     \                               const std::vector<std::uint32_t>& rb, Init init,\n\
-    \                                   std::size_t minimum_side=8192) {\n    const\
-    \ auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
+    \                                   std::size_t minimum_side=8192, TreeBudget*\
+    \ budget=nullptr) {\n    const auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
     \    if(shorter<std::max<std::size_t>(16,minimum_side)||longer>1'000'000||longer>8*shorter)return\
     \ {};\n    constexpr int W=lane_count, B=16, base=4;\n    const int n=int(a.size()),m=int(rb.size()),len=n+(m-1);\n\
     \    const auto am=*std::max_element(a.begin(),a.end()),bm=*std::max_element(rb.begin(),rb.end());\n\
@@ -848,13 +1155,14 @@ data:
     \    // Only these O(W) pairs lie outside the common feasible interval.\n    \
     \        for(int i=l;i<std::min(L,r);++i)direct(i);\n            for(int i=std::max(R,L);i<r;++i)direct(i);\n\
     \            if(K!=W)\n                for(int i=std::max(L,l);i<std::min(R,r);++i)direct(i);\n\
-    \        }\n        if(K==W && unresolved && L<R){\n            Vec vv=load(best.data()),pp=load(where.data());\n\
-    \            const auto live=allowed(load(need.data()));\n            const auto\
-    \ lower=[&](int d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
+    \        }\n        if(K==W && unresolved && L<R){\n            unsigned expanded=0;\n\
+    \            Vec vv=load(best.data()),pp=load(where.data());\n            const\
+    \ auto live=allowed(load(need.data()));\n            const auto lower=[&](int\
+    \ d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
     \            };\n            const auto search=[&](auto&& self,int d,int i,Vec\
     \ lb)->void{\n                if(!any(both(less(lb,vv),live)))return;\n      \
-    \          if(!d){\n                    Vec now=vv;\n                    for(int\
-    \ j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
+    \          ++expanded;\n                if(!d){\n                    Vec now=vv;\n\
+    \                    for(int j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
     \                    pp=blend(pp,fill(Z(i/B)),less(now,vv));\n               \
     \     vv=now;\n                }else{\n                    const int h=i+(B<<(d-1));\n\
     \                    const Vec x=lower(d-1,i),y=lower(d-1,h);\n              \
@@ -868,12 +1176,12 @@ data:
     \                const int align=i?int(std::countr_zero(unsigned(i))):lg;\n  \
     \              const int d=std::min(align,lg)-base;\n                search(search,d,i,lower(d,i));\n\
     \                i+=B<<d;\n            }\n            for(;i<R;++i)thin(i);\n\
-    \            store(best.data(),vv);store(where.data(),pp);\n        }\n      \
-    \  for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return out;\n}\n\n} //\
-    \ namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n#endif\
-    \ // defined(__SSE2__)\n#line 2 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\
+    \            store(best.data(),vv);store(where.data(),pp);\n            if(budget)budget->charge(expanded);\n\
+    \        }\n        for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return\
+    \ out;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n\
+    #endif // defined(__SSE2__)\n#line 2 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\
     \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
-    \n#line 12 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n\nnamespace\
+    \n#line 13 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::parity_band {\nusing I=__int128_t;\n\
     using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\nstruct Shape\
     \ { U lower_high=std::numeric_limits<U>::max(),upper_low=0; };\ninline Shape phase(Span\
@@ -885,9 +1193,9 @@ data:
     \        const int x=2*int(std::int64_t(i)*(hi-1)/(probes-1))+1;\n        w.lower_high=std::min(w.lower_high,U(a[x])-U(a[x-1]));\n\
     \        if(lo){\n            const int y=2*int(std::int64_t(i)*(lo-1)/(probes-1))+2;\n\
     \            w.upper_low=std::max(w.upper_low,U(a[y])-U(a[y-1]));\n        }\n\
-    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192){\n\
-    \    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return {};\n\
-    \    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
+    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192,TreeBudget*\
+    \ budget=nullptr){\n    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return\
+    \ {};\n    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
     \ || bp.lower_high<ap.upper_low)return {};\n    // An odd/odd pair can move the\
     \ coordinate with a successor\n    // forward to its next even index and the other\
     \ one backward.\n    // Only the double odd terminal pair has neither move available.\n\
@@ -930,10 +1238,11 @@ data:
     \ visit=[&](int i) {\n            const T x=even_term(i);\n            if(x<ev){ev=x;ei=i;}\n\
     \            if(odd){\n                const T y=T(x+std::min(ea[i],eb[i+offset]));\n\
     \                if(y<od){od=y;oi=i;}\n            }\n        };\n        visit(ei);visit(oi);visit(l);visit(r-1);\n\
-    \        if(ei+1<r)visit(ei+1);\n        const auto lower=[&](int t,int i){return\
-    \ T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n        const auto search=[&](auto&&\
-    \ self,int t,int i,T bound)->void {\n            if(bound>=ev && (!odd || bound>=od))return;\n\
-    \            if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
+    \        if(ei+1<r)visit(ei+1);\n        unsigned expanded=0;\n        const auto\
+    \ lower=[&](int t,int i){return T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n     \
+    \   const auto search=[&](auto&& self,int t,int i,T bound)->void {\n         \
+    \   if(bound>=ev && (!odd || bound>=od))return;\n            ++expanded;\n   \
+    \         if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
     \ || bound>=od) {\n                    for(int x=i;x<i+W;++x)ne=std::min(ne,even_term(x));\n\
     \                }else if(bound>=ev){\n                    for(int x=i;x<i+W;++x)no=std::min(no,odd_term(x));\n\
     \                }else{\n                    for(int x=i;x<i+W;++x){\n       \
@@ -951,9 +1260,10 @@ data:
     \      const int align=i?int(std::countr_zero(unsigned(i))):lg_width;\n      \
     \      const int t=std::min(align,lg_width)-lg;\n            search(search,t,i,lower(t,i));\n\
     \            i+=W<<t;\n        }\n        for(;i<r;++i)visit(i);\n        prev_even=ei;prev_odd=oi;\n\
-    \        out[2*k]=base+ev;\n        if(odd)out[2*k+1]=base+I(low)+od;\n    }\n\
-    \    return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::parity_band\n\
-    #line 2 \"fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp.html\n\
+    \        if(budget)budget->charge(expanded);\n        out[2*k]=base+ev;\n    \
+    \    if(odd)out[2*k+1]=base+I(low)+od;\n    }\n    return out;\n}\n} // namespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::parity_band\n#line 2 \"fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp\"\
+    \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp.html\n\
     \n#line 9 \"fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp\"\n\nnamespace\
     \ eez::fast::bounded_monotone_min_plus_detail::sparse_curvature {\nusing I=__int128_t;\n\
     using U64=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\nstruct\
@@ -1012,8 +1322,7 @@ data:
     \    int j=int(a.size())-1;\n    for(int v=scale;v>=0;--v) {\n        const auto\
     \ t=std::int64_t(I(a.front())+v);\n        while(a[j]>t)--j;\n        g[scale-v]=int(a.size())-1-j;\n\
     \    }\n    return g;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::value_dual_detail\n\
-    #line 24 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n#include <type_traits>\n\
-    #line 27 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
+    #line 29 \"fast/convolution/BoundedMonotoneMinPlus.hpp\"\n\nnamespace eez::fast\
     \ {\nnamespace bounded_monotone_min_plus_detail {\n\nusing I = __int128_t;\nusing\
     \ U = __uint128_t;\nusing Span = std::span<const std::int64_t>;\nusing Values\
     \ = std::vector<I>;\n\nstruct Shape {\n    bool convex = true;\n    bool concave\
@@ -1219,24 +1528,25 @@ data:
     \ : u) for (const auto& [j, q] : v)\n        out[i + j] = std::min(out[i + j],\
     \ T(p + q));\n    return {std::move(out), T(cut)};\n}\n\ntemplate<class T>\nstd::vector<T>\
     \ pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,\n        \
-    \              bool allow_tiled = false, bool allow_packet = false) {\n    const\
-    \ int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);\n    if\
-    \ (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))\n        return\
-    \ constant_product(reversed_b, a.size(), true);\n    if (std::all_of(reversed_b.begin(),\
-    \ reversed_b.end(), [](T x) { return x == 0; }))\n        return constant_product(a,\
-    \ reversed_b.size(), false);\n    if (std::min(n, m) <= 48) {\n        auto b\
-    \ = reversed_b;\n        std::reverse(b.begin(), b.end());\n        return a.size()\
-    \ <= b.size() ? direct(a, b) : direct(b, a);\n    }\n    const auto zero = zero_hits(a,\
-    \ reversed_b);\n    const auto tiled = allow_tiled ? tiled_band(a, reversed_b,\
-    \ !zero.empty()) : TiledBand<T>{};\n    const auto [seed, cutoff] = tiled.best.empty()\n\
-    \        ? small_band_seed(a, reversed_b, !zero.empty()) : std::pair<std::vector<T>,\
-    \ T>{};\n#if defined(__SSE2__)\n    if constexpr (std::is_same_v<T, std::uint32_t>)\
-    \ {\n        if (allow_packet) {\n            const auto init = [&](int k) ->\
-    \ std::pair<bool,T> {\n                if (!zero.empty() && zero[k]) return {true,\
-    \ 0};\n                if (!tiled.best.empty() && tiled.has(k)) return {true,\
-    \ tiled.best[k]};\n                if (!seed.empty()) return {seed[k] <= cutoff,\
-    \ seed[k]};\n                return {false, ~T(0)};\n            };\n        \
-    \    if (auto packet = packed_search::product(a, reversed_b, init); !packet.empty())\
+    \              bool allow_tiled = false, bool allow_packet = false, TreeBudget*\
+    \ budget = nullptr) {\n    const int n = int(a.size()), m = int(reversed_b.size()),\
+    \ len = n + (m - 1);\n    if (std::all_of(a.begin(), a.end(), [](T x) { return\
+    \ x == 0; }))\n        return constant_product(reversed_b, a.size(), true);\n\
+    \    if (std::all_of(reversed_b.begin(), reversed_b.end(), [](T x) { return x\
+    \ == 0; }))\n        return constant_product(a, reversed_b.size(), false);\n \
+    \   if (std::min(n, m) <= 48) {\n        auto b = reversed_b;\n        std::reverse(b.begin(),\
+    \ b.end());\n        return a.size() <= b.size() ? direct(a, b) : direct(b, a);\n\
+    \    }\n    const auto zero = zero_hits(a, reversed_b);\n    const auto tiled\
+    \ = allow_tiled ? tiled_band(a, reversed_b, !zero.empty()) : TiledBand<T>{};\n\
+    \    const auto [seed, cutoff] = tiled.best.empty()\n        ? small_band_seed(a,\
+    \ reversed_b, !zero.empty()) : std::pair<std::vector<T>, T>{};\n#if defined(__SSE2__)\n\
+    \    if constexpr (std::is_same_v<T, std::uint32_t>) {\n        if (allow_packet)\
+    \ {\n            const auto init = [&](int k) -> std::pair<bool,T> {\n       \
+    \         if (!zero.empty() && zero[k]) return {true, 0};\n                if\
+    \ (!tiled.best.empty() && tiled.has(k)) return {true, tiled.best[k]};\n      \
+    \          if (!seed.empty()) return {seed[k] <= cutoff, seed[k]};\n         \
+    \       return {false, ~T(0)};\n            };\n            if (auto packet =\
+    \ packed_search::product(a, reversed_b, init, 8192, budget); !packet.empty())\
     \ return packet;\n        }\n    }\n#else\n    (void)allow_packet;\n#endif\n \
     \   constexpr int log_block = 4;\n    constexpr int block = 1 << log_block;\n\
     \    const int levels = int(std::bit_width(unsigned(std::min(n, m)))) - log_block;\n\
@@ -1270,48 +1580,49 @@ data:
     \           if (d < best) best = d, pos = i;\n        };\n        if (pos + 1\
     \ < hi) visit(pos + 1);\n        visit(lo);\n        visit(hi - 1);\n\n      \
     \  const auto lower = [&](int level, int i) {\n            return T(amin[level][i\
-    \ >> (log_block + level)] + bmin[level][i + offset]);\n        };\n        const\
-    \ auto search = [&](auto&& self, int s, int i, T bound) -> void {\n          \
-    \  if (bound >= best) return;\n            if (s == 0) {\n                T v\
-    \ = term(i);\n                for (int j = i + 1; j < i + block; ++j) v = std::min(v,\
-    \ term(j));\n                if (v < best) {\n                    int j = i;\n\
-    \                    while (term(j) != v) ++j;\n                    best = v;\n\
-    \                    pos = j;\n                }\n                return;\n  \
-    \          }\n            const int t = i + (block << (s - 1));\n            const\
-    \ T x = lower(s - 1, i), y = lower(s - 1, t);\n            if (x <= y) {\n   \
-    \             self(self, s - 1, i, x);\n                self(self, s - 1, t, y);\n\
-    \            } else {\n                self(self, s - 1, t, y);\n            \
-    \    self(self, s - 1, i, x);\n            }\n        };\n\n        int i = lo;\n\
-    \        for (; i < hi && (i & (block - 1)); ++i) visit(i);\n        while (hi\
-    \ - i >= block) {\n            const int lg = int(std::bit_width(unsigned(hi -\
-    \ i))) - 1;\n            const int align = i ? int(std::countr_zero(unsigned(i)))\
-    \ : lg;\n            const int s = std::min(align, lg) - log_block;\n        \
-    \    search(search, s, i, lower(s, i));\n            i += block << s;\n      \
-    \  }\n        for (; i < hi; ++i) visit(i);\n        c[k] = best;\n        prev\
-    \ = pos;\n    }\n    return c;\n}\n\ntemplate<class T>\nint period(const std::vector<T>&\
-    \ x, int cap) {\n    std::vector<int> pi(x.size());\n    for (int i = 1; i < int(x.size());\
-    \ ++i) {\n        int j = pi[i - 1];\n        while (j && x[i] != x[j]) j = pi[j\
-    \ - 1];\n        pi[i] = j + int(x[i] == x[j]);\n    }\n    const int d = int(x.size())\
-    \ - pi.back();\n    return d <= cap ? d : 0;\n}\n\ntemplate<class T>\nstd::vector<T>\
-    \ affine_periodic_product(const std::vector<T>& a, const std::vector<T>& b) {\n\
-    \    if (std::min(a.size(), b.size()) < 512) return {};\n    const int pa = period(a,\
-    \ 512);\n    if (!pa) return {};\n    const int pb = period(b, 512);\n    if (!pb)\
-    \ return {};\n    const std::size_t d = std::size_t(std::lcm(pa, pb));\n    if\
-    \ (d > 512 || d > std::min(a.size(), b.size())) return {};\n    const std::size_t\
-    \ ar = a.size() % d, br = b.size() % d;\n    const std::size_t base = a.size()\
-    \ / d + b.size() / d - 1;\n    std::array<T, 6> inf;\n    inf.fill(~T(0));\n \
-    \   std::vector<std::array<T, 6>> val(d, inf);\n    for (std::size_t i = 0; i\
-    \ < d; ++i) for (std::size_t j = 0; j < d; ++j) {\n        const std::size_t r\
-    \ = i + j, extra = std::size_t(i < ar) + std::size_t(j < br);\n        T& u =\
-    \ val[r % d][3 * (r / d) + extra];\n        u = std::min(u, T(a[i] + b[j]));\n\
-    \    }\n    std::vector<T> out(a.size() + b.size() - 1, ~T(0));\n    for (std::size_t\
-    \ k = 0; k < out.size(); ++k)\n        for (std::size_t z = 0; z < 6; ++z)\n \
-    \           if (z / 3 <= k / d && k / d < z / 3 + base + z % 3)\n            \
-    \    out[k] = std::min(out[k], val[k % d][z]);\n    return out;\n}\n\n// A periodic\
-    \ low/high mask is only a dispatch hint, not an assumption. A few\n// mask deviations\
-    \ are fine: the residue products still use the original costs.\ntemplate<class\
-    \ T>\nint low_period(const std::vector<T>& x) {\n    if (x.size() < 512) return\
-    \ 0;\n    constexpr int cap = 64;\n    const T cut = *std::max_element(x.begin(),\
+    \ >> (log_block + level)] + bmin[level][i + offset]);\n        };\n        unsigned\
+    \ expanded = 0;\n        const auto search = [&](auto&& self, int s, int i, T\
+    \ bound) -> void {\n            if (bound >= best) return;\n            ++expanded;\n\
+    \            if (s == 0) {\n                T v = term(i);\n                for\
+    \ (int j = i + 1; j < i + block; ++j) v = std::min(v, term(j));\n            \
+    \    if (v < best) {\n                    int j = i;\n                    while\
+    \ (term(j) != v) ++j;\n                    best = v;\n                    pos\
+    \ = j;\n                }\n                return;\n            }\n          \
+    \  const int t = i + (block << (s - 1));\n            const T x = lower(s - 1,\
+    \ i), y = lower(s - 1, t);\n            if (x <= y) {\n                self(self,\
+    \ s - 1, i, x);\n                self(self, s - 1, t, y);\n            } else\
+    \ {\n                self(self, s - 1, t, y);\n                self(self, s -\
+    \ 1, i, x);\n            }\n        };\n\n        int i = lo;\n        for (;\
+    \ i < hi && (i & (block - 1)); ++i) visit(i);\n        while (hi - i >= block)\
+    \ {\n            const int lg = int(std::bit_width(unsigned(hi - i))) - 1;\n \
+    \           const int align = i ? int(std::countr_zero(unsigned(i))) : lg;\n \
+    \           const int s = std::min(align, lg) - log_block;\n            search(search,\
+    \ s, i, lower(s, i));\n            i += block << s;\n        }\n        for (;\
+    \ i < hi; ++i) visit(i);\n        if (budget) budget->charge(expanded);\n    \
+    \    c[k] = best;\n        prev = pos;\n    }\n    return c;\n}\n\ntemplate<class\
+    \ T>\nint period(const std::vector<T>& x, int cap) {\n    std::vector<int> pi(x.size());\n\
+    \    for (int i = 1; i < int(x.size()); ++i) {\n        int j = pi[i - 1];\n \
+    \       while (j && x[i] != x[j]) j = pi[j - 1];\n        pi[i] = j + int(x[i]\
+    \ == x[j]);\n    }\n    const int d = int(x.size()) - pi.back();\n    return d\
+    \ <= cap ? d : 0;\n}\n\ntemplate<class T>\nstd::vector<T> affine_periodic_product(const\
+    \ std::vector<T>& a, const std::vector<T>& b) {\n    if (std::min(a.size(), b.size())\
+    \ < 512) return {};\n    const int pa = period(a, 512);\n    if (!pa) return {};\n\
+    \    const int pb = period(b, 512);\n    if (!pb) return {};\n    const std::size_t\
+    \ d = std::size_t(std::lcm(pa, pb));\n    if (d > 512 || d > std::min(a.size(),\
+    \ b.size())) return {};\n    const std::size_t ar = a.size() % d, br = b.size()\
+    \ % d;\n    const std::size_t base = a.size() / d + b.size() / d - 1;\n    std::array<T,\
+    \ 6> inf;\n    inf.fill(~T(0));\n    std::vector<std::array<T, 6>> val(d, inf);\n\
+    \    for (std::size_t i = 0; i < d; ++i) for (std::size_t j = 0; j < d; ++j) {\n\
+    \        const std::size_t r = i + j, extra = std::size_t(i < ar) + std::size_t(j\
+    \ < br);\n        T& u = val[r % d][3 * (r / d) + extra];\n        u = std::min(u,\
+    \ T(a[i] + b[j]));\n    }\n    std::vector<T> out(a.size() + b.size() - 1, ~T(0));\n\
+    \    for (std::size_t k = 0; k < out.size(); ++k)\n        for (std::size_t z\
+    \ = 0; z < 6; ++z)\n            if (z / 3 <= k / d && k / d < z / 3 + base + z\
+    \ % 3)\n                out[k] = std::min(out[k], val[k % d][z]);\n    return\
+    \ out;\n}\n\n// A periodic low/high mask is only a dispatch hint, not an assumption.\
+    \ A few\n// mask deviations are fine: the residue products still use the original\
+    \ costs.\ntemplate<class T>\nint low_period(const std::vector<T>& x) {\n    if\
+    \ (x.size() < 512) return 0;\n    constexpr int cap = 64;\n    const T cut = *std::max_element(x.begin(),\
     \ x.end()) / 4;\n    int ones = 0;\n    std::vector<unsigned char> mask(x.size());\n\
     \    for (std::size_t i = 0; i < x.size(); ++i) ones += (mask[i] = x[i] <= cut);\n\
     \    if (ones == 0 || ones == int(x.size())) return 0;\n    if (const int d =\
@@ -1322,9 +1633,10 @@ data:
     \   low += yes; high += no;\n            loss += std::min(yes, no);\n        }\n\
     \        if (4 * loss < std::min(low, high)) return d;\n    }\n    return 0;\n\
     }\n\ntemplate<class T>\nstd::vector<T> periodic_product(const std::vector<T>&\
-    \ a, const std::vector<T>& b) {\n    const int pa = low_period(a);\n    if (!pa)\
-    \ return {};\n    const int pb = low_period(b);\n    if (!pb) return {};\n   \
-    \ const int d = std::lcm(pa, pb);\n    if (d > 64) return {};\n    std::vector<std::vector<T>>\
+    \ a, const std::vector<T>& b,\n                                TreeBudget* budget\
+    \ = nullptr) {\n    const int pa = low_period(a);\n    if (!pa) return {};\n \
+    \   const int pb = low_period(b);\n    if (!pb) return {};\n    const int d =\
+    \ std::lcm(pa, pb);\n    if (d > 64) return {};\n    std::vector<std::vector<T>>\
     \ x(d), y(d);\n    const auto slice = [&](const std::vector<T>& in, std::vector<std::vector<T>>&\
     \ out) {\n        std::vector<T> base(d, ~T(0));\n        for (int r = 0; r <\
     \ d; ++r) {\n            out[r].reserve((in.size() - 1 - std::size_t(r)) / d +\
@@ -1354,29 +1666,30 @@ data:
     \   } else {\n            std::vector<T> a0(n), b0(m);\n            for (std::size_t\
     \ i = 0; i < n; ++i) a0[i] = u[i] - al[t.i];\n            for (std::size_t j =\
     \ 0; j < m; ++j) b0[m - 1 - j] = v[j] - bl[t.j];\n            const auto z = pruned(a0,\
-    \ b0);\n            for (std::size_t k = 0; k < z.size(); ++k) visit(k, t.base\
-    \ + z[k]);\n        }\n    }\n    std::vector<T> c(len);\n    for (std::size_t\
-    \ k = 0; k < len; ++k) c[k] = rows[k % d][k / d];\n    return c;\n}\n\ntemplate<class\
-    \ T>\nValues branch(Span a, Span b, const Line& s) {\n    if (a.size() > b.size())\
-    \ {\n        const Line swapped{s.p, s.q, s.blo, s.bhi, s.alo, s.ahi};\n     \
-    \   return branch<T>(b, a, swapped);\n    }\n    auto x = residual<T>(a, s.p,\
-    \ s.q, s.alo), y = residual<T>(b, s.p, s.q, s.blo);\n    auto split = affine_periodic_product(x,\
-    \ y);\n    if (!split.empty()) return restore(split, s);\n    if (a.size() >=\
-    \ 1024) {\n        const auto width = std::uint64_t(a.size() + b.size());\n  \
-    \      auto independent = affine_periods::product(a, b, std::min<std::uint64_t>(24'000'000,\
-    \ 16 * width));\n        if (!independent.empty()) return independent;\n    }\n\
-    \    split = periodic_product(x, y);\n    if (split.empty()) split = periodic_low_runs::product(x,\
-    \ y);\n    if (!split.empty()) return restore(split, s);\n    const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;\n\
-    \    if(std::min(x.size(),y.size())>=512&&std::max(w1,w2)>384){\n        // If\
-    \ the wider operand spends most of its time already near its\n        // global\
-    \ floor, long dense strips (and isolated upward outliers)\n        // favor the\
-    \ incumbent tree. Use this only as a dispatch hint.\n        const auto allow_stripes=[&](const\
-    \ Line& line,I aw,I bw){\n            const bool first_is_wider=aw>bw;\n     \
-    \       const Span wide=first_is_wider?a:b;\n            const I base=first_is_wider?line.alo:line.blo;\n\
-    \            const I w=std::min(aw,bw);\n            int nearby=0;\n         \
-    \   for(int h=0;h<64;++h){\n                const auto i=std::size_t(I(h)*(wide.size()-1)/63);\n\
-    \                nearby+=I(wide[i])*line.q-line.p*i-base<=w;\n            }\n\
-    \            return nearby<=48;\n        };\n        if(std::min(w1,w2)>0&&std::min(w1,w2)<=96&&allow_stripes(s,w1,w2)){\n\
+    \ b0, false, false, budget);\n            for (std::size_t k = 0; k < z.size();\
+    \ ++k) visit(k, t.base + z[k]);\n        }\n    }\n    std::vector<T> c(len);\n\
+    \    for (std::size_t k = 0; k < len; ++k) c[k] = rows[k % d][k / d];\n    return\
+    \ c;\n}\n\ntemplate<class T>\nValues branch(Span a, Span b, const Line& s, TreeBudget*\
+    \ budget = nullptr) {\n    if (a.size() > b.size()) {\n        const Line swapped{s.p,\
+    \ s.q, s.blo, s.bhi, s.alo, s.ahi};\n        return branch<T>(b, a, swapped, budget);\n\
+    \    }\n    auto x = residual<T>(a, s.p, s.q, s.alo), y = residual<T>(b, s.p,\
+    \ s.q, s.blo);\n    auto split = affine_periodic_product(x, y);\n    if (!split.empty())\
+    \ return restore(split, s);\n    if (a.size() >= 1024) {\n        const auto width\
+    \ = std::uint64_t(a.size() + b.size());\n        auto independent = affine_periods::product(a,\
+    \ b, std::min<std::uint64_t>(24'000'000, 16 * width));\n        if (!independent.empty())\
+    \ return independent;\n    }\n    split = periodic_product(x, y, budget);\n  \
+    \  if (split.empty()) split = periodic_low_runs::product(x, y);\n    if (!split.empty())\
+    \ return restore(split, s);\n    const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;\n    if(std::min(x.size(),y.size())>=512&&std::max(w1,w2)>384){\n\
+    \        // If the wider operand spends most of its time already near its\n  \
+    \      // global floor, long dense strips (and isolated upward outliers)\n   \
+    \     // favor the incumbent tree. Use this only as a dispatch hint.\n       \
+    \ const auto allow_stripes=[&](const Line& line,I aw,I bw){\n            const\
+    \ bool first_is_wider=aw>bw;\n            const Span wide=first_is_wider?a:b;\n\
+    \            const I base=first_is_wider?line.alo:line.blo;\n            const\
+    \ I w=std::min(aw,bw);\n            int nearby=0;\n            for(int h=0;h<64;++h){\n\
+    \                const auto i=std::size_t(I(h)*(wide.size()-1)/63);\n        \
+    \        nearby+=I(wide[i])*line.q-line.p*i-base<=w;\n            }\n        \
+    \    return nearby<=48;\n        };\n        if(std::min(w1,w2)>0&&std::min(w1,w2)<=96&&allow_stripes(s,w1,w2)){\n\
     \            if(auto stripe=one_width::product(x,y);!stripe.empty())return restore(stripe,s);\n\
     \        }else if(std::min(w1,w2)>96){\n            // The best shared fit can\
     \ hide a narrow individual operand.\n            // Probe each integer endpoint\
@@ -1400,11 +1713,14 @@ data:
     \ run.template operator()<U>();\n            };\n            if(auto stripe=probe(a);!stripe.empty())return\
     \ stripe;\n            if(auto stripe=probe(b);!stripe.empty())return stripe;\n\
     \        }\n    }\n    std::reverse(y.begin(), y.end());\n    return restore(pruned(x,\
-    \ y, true, s.range() < 32767), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\
-    \n// Exact min-plus for integer nondecreasing operands. No infinity sentinel.\n\
-    inline std::vector<__int128_t> bounded_monotone_min_plus(\n        std::span<const\
-    \ std::int64_t> a, std::span<const std::int64_t> b) {\n    using namespace bounded_monotone_min_plus_detail;\n\
-    \    if (a.empty() || b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
+    \ y, true, s.range() < 32767, budget), s);\n}\n} // namespace bounded_monotone_min_plus_detail\n\
+    \n// Guaranteed deterministic fallback, also callable without practical front-end\
+    \ probes.\ninline std::vector<__int128_t> bounded_monotone_min_plus_paper(\n \
+    \       std::span<const std::int64_t> a, std::span<const std::int64_t> b) {\n\
+    \    return bounded_monotone_min_plus_detail::paper_minplus::solve(a,b);\n}\n\n\
+    namespace bounded_monotone_min_plus_detail {\ninline Values dispatch(Span a, Span\
+    \ b, std::uint64_t max_nodes, bool* used_paper=nullptr) {\n    if (a.empty() ||\
+    \ b.empty()) return {};\n    constexpr auto limit = std::size_t(std::numeric_limits<int>::max());\n\
     \    if (a.size() > limit || b.size() > limit - a.size() + 1)\n        throw std::length_error(\"\
     min-plus result too long\");\n    const int n = int(a.size()), m = int(b.size()),\
     \ len = n + (m - 1);\n    const auto sa = shape(a), sb = shape(b);\n    if (sa.convex\
@@ -1422,26 +1738,40 @@ data:
     \           return restore(plateau_product<std::uint64_t>(a, b), natural);\n \
     \       return restore(plateau_product<U>(a, b), natural);\n    }\n\n    if (auto\
     \ z = value_dual(a, b); !z.empty()) return z;\n    if (auto z = marginal_band::product(a,\
-    \ b); !z.empty()) return z;\n    if (auto z = parity_band::product(a, b); !z.empty())\
-    \ return z;\n    if (auto z = affine_pieces::product(a, b); !z.empty()) return\
-    \ z;\n    if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;\n\
-    \n    Line best = natural, packed = natural;\n    const I slope = natural.range();\
-    \ // sum of rises\n    for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {\n \
-    \       const I den = std::int64_t(n) + m - 2;\n        const I p = (slope * q\
-    \ + den / 2) / den;\n        if (p % 2 == 0 && q != 1) continue; // already tried\
-    \ this exact line\n        const Line v = profile(a, b, p, q);\n        if (v.range()\
-    \ * best.q < best.range() * v.q) best = v;\n        if (v.range() < packed.range())\
-    \ packed = v;\n    }\n    namespace ntt = eez::daily::ntt998;\n    const auto\
-    \ fits = [&](I width) {\n        return std::size_t(std::min(n, m)) < ntt::mod\
-    \ &&\n               width < I(ntt::max_size / std::size_t(len)) && width <= 16;\n\
-    \    };\n    if (fits(packed.range())) {\n        if (auto c = dense_zero_band(a,\
-    \ b, packed); !c.empty()) return c;\n        return narrow_band(a, b, packed,\
-    \ 1);\n    }\n    const I d = lattice(a, b, best);\n    if (d > 1 && fits(best.range()\
-    \ / d)) {\n        if (auto c = dense_zero_band(a, b, best); !c.empty()) return\
-    \ c;\n        return narrow_band(a, b, best, d);\n    }\n    if (auto c = few_values(a,\
-    \ b, best); !c.empty()) return c;\n    if (best.range() <= std::numeric_limits<std::uint32_t>::max())\
-    \ return branch<std::uint32_t>(a, b, best);\n    if (best.range() <= std::numeric_limits<std::uint64_t>::max())\
-    \ return branch<std::uint64_t>(a, b, best);\n    return branch<U>(a, b, best);\n\
+    \ b); !z.empty()) return z;\n    // Limit data-dependent tree work across all\
+    \ routes, including nested calls.\n    const auto span = std::max(std::uint64_t(a.back())-std::uint64_t(a.front()),\n\
+    \                               std::uint64_t(b.back())-std::uint64_t(b.front()));\n\
+    \    const auto scale = std::max<std::uint64_t>(256, paper_minplus::root_scale(span));\n\
+    \    TreeBudget budget{std::min({max_nodes,std::uint64_t(n)*m,std::uint64_t(len)*scale})};\n\
+    \    try {\n        if (auto z = parity_band::product(a, b, 8192, &budget); !z.empty())\
+    \ return z;\n        if (auto z = affine_pieces::product(a, b); !z.empty()) return\
+    \ z;\n        if (auto z = sparse_curvature::product(a, b); !z.empty()) return\
+    \ z;\n\n        Line best = natural, packed = natural;\n        const I slope\
+    \ = natural.range(); // sum of rises\n        for (const std::int64_t q : {1,\
+    \ 2, 4, 8, 16, 64}) {\n            const I den = std::int64_t(n) + m - 2;\n  \
+    \          const I p = (slope * q + den / 2) / den;\n            if (p % 2 ==\
+    \ 0 && q != 1) continue; // already tried this exact line\n            const Line\
+    \ v = profile(a, b, p, q);\n            if (v.range() * best.q < best.range()\
+    \ * v.q) best = v;\n            if (v.range() < packed.range()) packed = v;\n\
+    \        }\n        namespace ntt = eez::daily::ntt998;\n        const auto fits\
+    \ = [&](I width) {\n            return std::size_t(std::min(n, m)) < ntt::mod\
+    \ &&\n                   width < I(ntt::max_size / std::size_t(len)) && width\
+    \ <= 16;\n        };\n        if (fits(packed.range())) {\n            if (auto\
+    \ c = dense_zero_band(a, b, packed); !c.empty()) return c;\n            return\
+    \ narrow_band(a, b, packed, 1);\n        }\n        const I d = lattice(a, b,\
+    \ best);\n        if (d > 1 && fits(best.range() / d)) {\n            if (auto\
+    \ c = dense_zero_band(a, b, best); !c.empty()) return c;\n            return narrow_band(a,\
+    \ b, best, d);\n        }\n        if (auto c = few_values(a, b, best); !c.empty())\
+    \ return c;\n        if (best.range() <= std::numeric_limits<std::uint32_t>::max())\
+    \ return branch<std::uint32_t>(a, b, best, &budget);\n        if (best.range()\
+    \ <= std::numeric_limits<std::uint64_t>::max()) return branch<std::uint64_t>(a,\
+    \ b, best, &budget);\n        return branch<U>(a, b, best, &budget);\n    } catch\
+    \ (const TreeBudgetExceeded&) {\n        if (used_paper) *used_paper=true;\n \
+    \       return bounded_monotone_min_plus_paper(a, b);\n    }\n}\n\n} // namespace\
+    \ bounded_monotone_min_plus_detail\n\n// Exact min-plus for integer nondecreasing\
+    \ operands. No infinity sentinel.\ninline std::vector<__int128_t> bounded_monotone_min_plus(\n\
+    \        std::span<const std::int64_t> a, std::span<const std::int64_t> b) {\n\
+    \    return bounded_monotone_min_plus_detail::dispatch(a,b,std::numeric_limits<std::uint64_t>::max());\n\
     }\n\n} // namespace eez::fast\n#line 5 \"tests/bounded_monotone_marginal_fixtures.hpp\"\
     \n#include <random>\n#line 9 \"tests/bounded_monotone_marginal_fixtures.hpp\"\n\
     \nnamespace marginal_fixture {\nusing I=__int128_t;\nusing U=std::uint64_t;\n\
@@ -1549,6 +1879,10 @@ data:
   - daily/convolution/ConvexKernelMin.hpp
   - daily/algorithm/Smawk.hpp
   - daily/convolution/ntt998.hpp
+  - fast/convolution/detail/BoundedMonotonePaper.hpp
+  - fast/convolution/detail/BoundedMonotoneModulusScore.hpp
+  - fast/convolution/detail/BoundedMonotonePaperCounts.hpp
+  - fast/convolution/detail/BoundedMonotoneWork.hpp
   - fast/convolution/detail/BoundedMonotoneAffinePeriods.hpp
   - fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
   - fast/convolution/detail/BoundedMonotoneLowBand.hpp
@@ -1563,7 +1897,7 @@ data:
   isVerificationFile: false
   path: tests/bounded_monotone_marginal.cpp
   requiredBy: []
-  timestamp: '2026-12-23 05:12:29+09:00'
+  timestamp: '2026-12-23 21:24:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/bounded_monotone_marginal.cpp

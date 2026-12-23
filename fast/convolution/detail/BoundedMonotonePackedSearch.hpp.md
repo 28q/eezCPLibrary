@@ -1,6 +1,9 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneWork.hpp
+    title: fast/convolution/detail/BoundedMonotoneWork.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_marginal.cpp
@@ -45,6 +48,9 @@ data:
     path: tests/bounded_monotone_packed_search.cpp
     title: tests/bounded_monotone_packed_search.cpp
   - icon: ':warning:'
+    path: tests/bounded_monotone_paper.cpp
+    title: tests/bounded_monotone_paper.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
   - icon: ':warning:'
@@ -63,10 +69,22 @@ data:
     - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotonePackedSearch.hpp
   bundledCode: "#line 2 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
     \n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePackedSearch.hpp.html\n\
-    #if defined(__SSE2__)\n#include <algorithm>\n#include <array>\n#include <bit>\n\
-    #include <cstdint>\n#include <cstddef>\n#include <immintrin.h>\n#include <limits>\n\
-    #include <vector>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search\
-    \ {\n\nusing Z = std::uint16_t;\ninline constexpr Z inf = std::numeric_limits<std::int16_t>::max();\n\
+    #line 2 \"fast/convolution/detail/BoundedMonotoneWork.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneWork.hpp.html\n\
+    #include <cstdint>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail {\n\
+    // Per-call watchdog for heuristic tree searches. Charge expanded dyadic\n// nodes\
+    \ once per completed diagonal (or a fixed-size SIMD packet). Every\n// internal\
+    \ node has two children, every leaf tests a fixed number of pairs,\n// and root/edge\
+    \ work is O(log L) per output. The last group's overshoot is\n// O(min(n,m)).\
+    \ No partial output is usable; the public caller starts a fresh\n// exact computation\
+    \ if this particular signal is raised.\nstruct TreeBudgetExceeded {};\nstruct\
+    \ TreeBudget {\n    std::uint64_t remaining;\n    void charge(std::uint64_t expanded)\
+    \ {\n        if (expanded > remaining) throw TreeBudgetExceeded{};\n        remaining\
+    \ -= expanded;\n    }\n};\n} // namespace eez::fast::bounded_monotone_min_plus_detail\n\
+    #line 4 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\n#if defined(__SSE2__)\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#line 9 \"fast/convolution/detail/BoundedMonotonePackedSearch.hpp\"\
+    \n#include <cstddef>\n#include <immintrin.h>\n#include <limits>\n#include <vector>\n\
+    \nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search {\n\nusing\
+    \ Z = std::uint16_t;\ninline constexpr Z inf = std::numeric_limits<std::int16_t>::max();\n\
     \n#if defined(__AVX512BW__)\ninline constexpr int lane_count=32;\nusing Vec=__m512i;\n\
     using Mask=__mmask32;\ninline Vec fill(Z x){return _mm512_set1_epi16(short(x));}\n\
     inline Vec load(const Z* x){return _mm512_loadu_si512(x);}\ninline void store(Z*\
@@ -101,8 +119,8 @@ data:
     \ real pair to test; all pruning depends on exact bounds.\ntemplate<class Init>\n\
     std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,\n    \
     \                               const std::vector<std::uint32_t>& rb, Init init,\n\
-    \                                   std::size_t minimum_side=8192) {\n    const\
-    \ auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
+    \                                   std::size_t minimum_side=8192, TreeBudget*\
+    \ budget=nullptr) {\n    const auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
     \    if(shorter<std::max<std::size_t>(16,minimum_side)||longer>1'000'000||longer>8*shorter)return\
     \ {};\n    constexpr int W=lane_count, B=16, base=4;\n    const int n=int(a.size()),m=int(rb.size()),len=n+(m-1);\n\
     \    const auto am=*std::max_element(a.begin(),a.end()),bm=*std::max_element(rb.begin(),rb.end());\n\
@@ -135,13 +153,14 @@ data:
     \    // Only these O(W) pairs lie outside the common feasible interval.\n    \
     \        for(int i=l;i<std::min(L,r);++i)direct(i);\n            for(int i=std::max(R,L);i<r;++i)direct(i);\n\
     \            if(K!=W)\n                for(int i=std::max(L,l);i<std::min(R,r);++i)direct(i);\n\
-    \        }\n        if(K==W && unresolved && L<R){\n            Vec vv=load(best.data()),pp=load(where.data());\n\
-    \            const auto live=allowed(load(need.data()));\n            const auto\
-    \ lower=[&](int d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
+    \        }\n        if(K==W && unresolved && L<R){\n            unsigned expanded=0;\n\
+    \            Vec vv=load(best.data()),pp=load(where.data());\n            const\
+    \ auto live=allowed(load(need.data()));\n            const auto lower=[&](int\
+    \ d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
     \            };\n            const auto search=[&](auto&& self,int d,int i,Vec\
     \ lb)->void{\n                if(!any(both(less(lb,vv),live)))return;\n      \
-    \          if(!d){\n                    Vec now=vv;\n                    for(int\
-    \ j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
+    \          ++expanded;\n                if(!d){\n                    Vec now=vv;\n\
+    \                    for(int j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
     \                    pp=blend(pp,fill(Z(i/B)),less(now,vv));\n               \
     \     vv=now;\n                }else{\n                    const int h=i+(B<<(d-1));\n\
     \                    const Vec x=lower(d-1,i),y=lower(d-1,h);\n              \
@@ -155,15 +174,15 @@ data:
     \                const int align=i?int(std::countr_zero(unsigned(i))):lg;\n  \
     \              const int d=std::min(align,lg)-base;\n                search(search,d,i,lower(d,i));\n\
     \                i+=B<<d;\n            }\n            for(;i<R;++i)thin(i);\n\
-    \            store(best.data(),vv);store(where.data(),pp);\n        }\n      \
-    \  for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return out;\n}\n\n} //\
-    \ namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n#endif\
-    \ // defined(__SSE2__)\n"
+    \            store(best.data(),vv);store(where.data(),pp);\n            if(budget)budget->charge(expanded);\n\
+    \        }\n        for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return\
+    \ out;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n\
+    #endif // defined(__SSE2__)\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotonePackedSearch.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePackedSearch.hpp.html\n\
-    #if defined(__SSE2__)\n#include <algorithm>\n#include <array>\n#include <bit>\n\
-    #include <cstdint>\n#include <cstddef>\n#include <immintrin.h>\n#include <limits>\n\
-    #include <vector>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search\
+    #include \"BoundedMonotoneWork.hpp\"\n#if defined(__SSE2__)\n#include <algorithm>\n\
+    #include <array>\n#include <bit>\n#include <cstdint>\n#include <cstddef>\n#include\
+    \ <immintrin.h>\n#include <limits>\n#include <vector>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::packed_search\
     \ {\n\nusing Z = std::uint16_t;\ninline constexpr Z inf = std::numeric_limits<std::int16_t>::max();\n\
     \n#if defined(__AVX512BW__)\ninline constexpr int lane_count=32;\nusing Vec=__m512i;\n\
     using Mask=__mmask32;\ninline Vec fill(Z x){return _mm512_set1_epi16(short(x));}\n\
@@ -199,8 +218,8 @@ data:
     \ real pair to test; all pruning depends on exact bounds.\ntemplate<class Init>\n\
     std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,\n    \
     \                               const std::vector<std::uint32_t>& rb, Init init,\n\
-    \                                   std::size_t minimum_side=8192) {\n    const\
-    \ auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
+    \                                   std::size_t minimum_side=8192, TreeBudget*\
+    \ budget=nullptr) {\n    const auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());\n\
     \    if(shorter<std::max<std::size_t>(16,minimum_side)||longer>1'000'000||longer>8*shorter)return\
     \ {};\n    constexpr int W=lane_count, B=16, base=4;\n    const int n=int(a.size()),m=int(rb.size()),len=n+(m-1);\n\
     \    const auto am=*std::max_element(a.begin(),a.end()),bm=*std::max_element(rb.begin(),rb.end());\n\
@@ -233,13 +252,14 @@ data:
     \    // Only these O(W) pairs lie outside the common feasible interval.\n    \
     \        for(int i=l;i<std::min(L,r);++i)direct(i);\n            for(int i=std::max(R,L);i<r;++i)direct(i);\n\
     \            if(K!=W)\n                for(int i=std::max(L,l);i<std::min(R,r);++i)direct(i);\n\
-    \        }\n        if(K==W && unresolved && L<R){\n            Vec vv=load(best.data()),pp=load(where.data());\n\
-    \            const auto live=allowed(load(need.data()));\n            const auto\
-    \ lower=[&](int d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
+    \        }\n        if(K==W && unresolved && L<R){\n            unsigned expanded=0;\n\
+    \            Vec vv=load(best.data()),pp=load(where.data());\n            const\
+    \ auto live=allowed(load(need.data()));\n            const auto lower=[&](int\
+    \ d,int i){\n                return add(fill(amin[d][i>>(base+d)]),load(bmin[d].data()+(rr+i)));\n\
     \            };\n            const auto search=[&](auto&& self,int d,int i,Vec\
     \ lb)->void{\n                if(!any(both(less(lb,vv),live)))return;\n      \
-    \          if(!d){\n                    Vec now=vv;\n                    for(int\
-    \ j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
+    \          ++expanded;\n                if(!d){\n                    Vec now=vv;\n\
+    \                    for(int j=i;j<i+B;++j)\n                        now=minimum(now,add(fill(a0[j]),load(b0.data()+(rr+j))));\n\
     \                    pp=blend(pp,fill(Z(i/B)),less(now,vv));\n               \
     \     vv=now;\n                }else{\n                    const int h=i+(B<<(d-1));\n\
     \                    const Vec x=lower(d-1,i),y=lower(d-1,h);\n              \
@@ -253,11 +273,12 @@ data:
     \                const int align=i?int(std::countr_zero(unsigned(i))):lg;\n  \
     \              const int d=std::min(align,lg)-base;\n                search(search,d,i,lower(d,i));\n\
     \                i+=B<<d;\n            }\n            for(;i<R;++i)thin(i);\n\
-    \            store(best.data(),vv);store(where.data(),pp);\n        }\n      \
-    \  for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return out;\n}\n\n} //\
-    \ namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n#endif\
-    \ // defined(__SSE2__)\n"
-  dependsOn: []
+    \            store(best.data(),vv);store(where.data(),pp);\n            if(budget)budget->charge(expanded);\n\
+    \        }\n        for(int q=0;q<K;++q)out[k+K-1-q]=best[q];\n    }\n    return\
+    \ out;\n}\n\n} // namespace eez::fast::bounded_monotone_min_plus_detail::packed_search\n\
+    #endif // defined(__SSE2__)\n"
+  dependsOn:
+  - fast/convolution/detail/BoundedMonotoneWork.hpp
   isVerificationFile: false
   path: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
   requiredBy:
@@ -275,10 +296,11 @@ data:
   - tests/bounded_monotone_affine_pieces.cpp
   - tests/bounded_monotone_sparse_curvature.cpp
   - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_paper.cpp
   - tests/bounded_monotone_parity.cpp
   - tests/bounded_monotone_marginal.cpp
   - tests/bounded_monotone_packed_search.cpp
-  timestamp: '2026-12-23 05:12:29+09:00'
+  timestamp: '2026-12-23 21:24:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/detail/BoundedMonotonePackedSearch.hpp

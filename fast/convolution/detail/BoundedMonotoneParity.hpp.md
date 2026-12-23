@@ -1,6 +1,9 @@
 ---
 data:
-  _extendedDependsOn: []
+  _extendedDependsOn:
+  - icon: ':warning:'
+    path: fast/convolution/detail/BoundedMonotoneWork.hpp
+    title: fast/convolution/detail/BoundedMonotoneWork.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
     path: benchmarks/bounded_monotone_marginal.cpp
@@ -45,6 +48,9 @@ data:
     path: tests/bounded_monotone_packed_search.cpp
     title: tests/bounded_monotone_packed_search.cpp
   - icon: ':warning:'
+    path: tests/bounded_monotone_paper.cpp
+    title: tests/bounded_monotone_paper.cpp
+  - icon: ':warning:'
     path: tests/bounded_monotone_parity.cpp
     title: tests/bounded_monotone_parity.cpp
   - icon: ':warning:'
@@ -63,8 +69,20 @@ data:
     - https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotoneParity.hpp
   bundledCode: "#line 2 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n//\
     \ https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
-    \n#include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
+    \n#line 2 \"fast/convolution/detail/BoundedMonotoneWork.hpp\"\n// https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneWork.hpp.html\n\
+    #include <cstdint>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail {\n\
+    // Per-call watchdog for heuristic tree searches. Charge expanded dyadic\n// nodes\
+    \ once per completed diagonal (or a fixed-size SIMD packet). Every\n// internal\
+    \ node has two children, every leaf tests a fixed number of pairs,\n// and root/edge\
+    \ work is O(log L) per output. The last group's overshoot is\n// O(min(n,m)).\
+    \ No partial output is usable; the public caller starts a fresh\n// exact computation\
+    \ if this particular signal is raised.\nstruct TreeBudgetExceeded {};\nstruct\
+    \ TreeBudget {\n    std::uint64_t remaining;\n    void charge(std::uint64_t expanded)\
+    \ {\n        if (expanded > remaining) throw TreeBudgetExceeded{};\n        remaining\
+    \ -= expanded;\n    }\n};\n} // namespace eez::fast::bounded_monotone_min_plus_detail\n\
+    #line 5 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\n#include <algorithm>\n\
+    #include <bit>\n#include <cstddef>\n#line 9 \"fast/convolution/detail/BoundedMonotoneParity.hpp\"\
+    \n#include <limits>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
     namespace eez::fast::bounded_monotone_min_plus_detail::parity_band {\nusing I=__int128_t;\n\
     using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\nstruct Shape\
     \ { U lower_high=std::numeric_limits<U>::max(),upper_low=0; };\ninline Shape phase(Span\
@@ -76,9 +94,9 @@ data:
     \        const int x=2*int(std::int64_t(i)*(hi-1)/(probes-1))+1;\n        w.lower_high=std::min(w.lower_high,U(a[x])-U(a[x-1]));\n\
     \        if(lo){\n            const int y=2*int(std::int64_t(i)*(lo-1)/(probes-1))+2;\n\
     \            w.upper_low=std::max(w.upper_low,U(a[y])-U(a[y-1]));\n        }\n\
-    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192){\n\
-    \    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return {};\n\
-    \    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
+    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192,TreeBudget*\
+    \ budget=nullptr){\n    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return\
+    \ {};\n    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
     \ || bp.lower_high<ap.upper_low)return {};\n    // An odd/odd pair can move the\
     \ coordinate with a successor\n    // forward to its next even index and the other\
     \ one backward.\n    // Only the double odd terminal pair has neither move available.\n\
@@ -121,10 +139,11 @@ data:
     \ visit=[&](int i) {\n            const T x=even_term(i);\n            if(x<ev){ev=x;ei=i;}\n\
     \            if(odd){\n                const T y=T(x+std::min(ea[i],eb[i+offset]));\n\
     \                if(y<od){od=y;oi=i;}\n            }\n        };\n        visit(ei);visit(oi);visit(l);visit(r-1);\n\
-    \        if(ei+1<r)visit(ei+1);\n        const auto lower=[&](int t,int i){return\
-    \ T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n        const auto search=[&](auto&&\
-    \ self,int t,int i,T bound)->void {\n            if(bound>=ev && (!odd || bound>=od))return;\n\
-    \            if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
+    \        if(ei+1<r)visit(ei+1);\n        unsigned expanded=0;\n        const auto\
+    \ lower=[&](int t,int i){return T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n     \
+    \   const auto search=[&](auto&& self,int t,int i,T bound)->void {\n         \
+    \   if(bound>=ev && (!odd || bound>=od))return;\n            ++expanded;\n   \
+    \         if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
     \ || bound>=od) {\n                    for(int x=i;x<i+W;++x)ne=std::min(ne,even_term(x));\n\
     \                }else if(bound>=ev){\n                    for(int x=i;x<i+W;++x)no=std::min(no,odd_term(x));\n\
     \                }else{\n                    for(int x=i;x<i+W;++x){\n       \
@@ -142,26 +161,27 @@ data:
     \      const int align=i?int(std::countr_zero(unsigned(i))):lg_width;\n      \
     \      const int t=std::min(align,lg_width)-lg;\n            search(search,t,i,lower(t,i));\n\
     \            i+=W<<t;\n        }\n        for(;i<r;++i)visit(i);\n        prev_even=ei;prev_odd=oi;\n\
-    \        out[2*k]=base+ev;\n        if(odd)out[2*k+1]=base+I(low)+od;\n    }\n\
-    \    return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::parity_band\n"
+    \        if(budget)budget->charge(expanded);\n        out[2*k]=base+ev;\n    \
+    \    if(odd)out[2*k+1]=base+I(low)+od;\n    }\n    return out;\n}\n} // namespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::parity_band\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotoneParity.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html\n\
-    \n#include <algorithm>\n#include <bit>\n#include <cstddef>\n#include <cstdint>\n\
-    #include <limits>\n#include <span>\n#include <utility>\n#include <vector>\n\n\
-    namespace eez::fast::bounded_monotone_min_plus_detail::parity_band {\nusing I=__int128_t;\n\
-    using U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\nstruct Shape\
-    \ { U lower_high=std::numeric_limits<U>::max(),upper_low=0; };\ninline Shape phase(Span\
-    \ x) {\n    Shape out;\n    for(std::size_t i=1;i<x.size();++i){\n        const\
-    \ U delta=U(x[i])-U(x[i-1]);\n        if(i&1)out.lower_high=std::min(out.lower_high,delta);\n\
+    \n#include \"BoundedMonotoneWork.hpp\"\n#include <algorithm>\n#include <bit>\n\
+    #include <cstddef>\n#include <cstdint>\n#include <limits>\n#include <span>\n#include\
+    \ <utility>\n#include <vector>\n\nnamespace eez::fast::bounded_monotone_min_plus_detail::parity_band\
+    \ {\nusing I=__int128_t;\nusing U=std::uint64_t;\nusing Span=std::span<const std::int64_t>;\n\
+    struct Shape { U lower_high=std::numeric_limits<U>::max(),upper_low=0; };\ninline\
+    \ Shape phase(Span x) {\n    Shape out;\n    for(std::size_t i=1;i<x.size();++i){\n\
+    \        const U delta=U(x[i])-U(x[i-1]);\n        if(i&1)out.lower_high=std::min(out.lower_high,delta);\n\
     \        else out.upper_low=std::max(out.upper_low,delta);\n    }\n    return\
     \ out;\n}\n\ninline Shape phase_sample(Span a){\n    const int hi=int(a.size()/2),lo=int((a.size()-1)/2);\n\
     \    Shape w;\n    constexpr int probes=12;\n    for(int i=0;i<probes;++i){\n\
     \        const int x=2*int(std::int64_t(i)*(hi-1)/(probes-1))+1;\n        w.lower_high=std::min(w.lower_high,U(a[x])-U(a[x-1]));\n\
     \        if(lo){\n            const int y=2*int(std::int64_t(i)*(lo-1)/(probes-1))+2;\n\
     \            w.upper_low=std::max(w.upper_low,U(a[y])-U(a[y-1]));\n        }\n\
-    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192){\n\
-    \    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return {};\n\
-    \    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
+    \    }\n    return w;\n}\n\ninline std::vector<I> product(Span a,Span b,int floor=8192,TreeBudget*\
+    \ budget=nullptr){\n    if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return\
+    \ {};\n    const auto ap=phase_sample(a),bp=phase_sample(b);\n    if(ap.lower_high<bp.upper_low\
     \ || bp.lower_high<ap.upper_low)return {};\n    // An odd/odd pair can move the\
     \ coordinate with a successor\n    // forward to its next even index and the other\
     \ one backward.\n    // Only the double odd terminal pair has neither move available.\n\
@@ -204,10 +224,11 @@ data:
     \ visit=[&](int i) {\n            const T x=even_term(i);\n            if(x<ev){ev=x;ei=i;}\n\
     \            if(odd){\n                const T y=T(x+std::min(ea[i],eb[i+offset]));\n\
     \                if(y<od){od=y;oi=i;}\n            }\n        };\n        visit(ei);visit(oi);visit(l);visit(r-1);\n\
-    \        if(ei+1<r)visit(ei+1);\n        const auto lower=[&](int t,int i){return\
-    \ T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n        const auto search=[&](auto&&\
-    \ self,int t,int i,T bound)->void {\n            if(bound>=ev && (!odd || bound>=od))return;\n\
-    \            if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
+    \        if(ei+1<r)visit(ei+1);\n        unsigned expanded=0;\n        const auto\
+    \ lower=[&](int t,int i){return T(am[t][i>>(lg+t)]+bm[t][i+offset]);};\n     \
+    \   const auto search=[&](auto&& self,int t,int i,T bound)->void {\n         \
+    \   if(bound>=ev && (!odd || bound>=od))return;\n            ++expanded;\n   \
+    \         if(t==0) {\n                T ne=ev,no=od;\n                if(!odd\
     \ || bound>=od) {\n                    for(int x=i;x<i+W;++x)ne=std::min(ne,even_term(x));\n\
     \                }else if(bound>=ev){\n                    for(int x=i;x<i+W;++x)no=std::min(no,odd_term(x));\n\
     \                }else{\n                    for(int x=i;x<i+W;++x){\n       \
@@ -225,9 +246,11 @@ data:
     \      const int align=i?int(std::countr_zero(unsigned(i))):lg_width;\n      \
     \      const int t=std::min(align,lg_width)-lg;\n            search(search,t,i,lower(t,i));\n\
     \            i+=W<<t;\n        }\n        for(;i<r;++i)visit(i);\n        prev_even=ei;prev_odd=oi;\n\
-    \        out[2*k]=base+ev;\n        if(odd)out[2*k+1]=base+I(low)+od;\n    }\n\
-    \    return out;\n}\n} // namespace eez::fast::bounded_monotone_min_plus_detail::parity_band\n"
-  dependsOn: []
+    \        if(budget)budget->charge(expanded);\n        out[2*k]=base+ev;\n    \
+    \    if(odd)out[2*k+1]=base+I(low)+od;\n    }\n    return out;\n}\n} // namespace\
+    \ eez::fast::bounded_monotone_min_plus_detail::parity_band\n"
+  dependsOn:
+  - fast/convolution/detail/BoundedMonotoneWork.hpp
   isVerificationFile: false
   path: fast/convolution/detail/BoundedMonotoneParity.hpp
   requiredBy:
@@ -245,10 +268,11 @@ data:
   - tests/bounded_monotone_affine_pieces.cpp
   - tests/bounded_monotone_sparse_curvature.cpp
   - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_paper.cpp
   - tests/bounded_monotone_parity.cpp
   - tests/bounded_monotone_marginal.cpp
   - tests/bounded_monotone_packed_search.cpp
-  timestamp: '2026-12-23 04:17:32+09:00'
+  timestamp: '2026-12-23 21:24:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/detail/BoundedMonotoneParity.hpp

@@ -3601,11 +3601,20 @@ data:
       path: fast/convolution/detail/BoundedMonotoneMarginal.hpp
       title: fast/convolution/detail/BoundedMonotoneMarginal.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneModulusScore.hpp
+      title: fast/convolution/detail/BoundedMonotoneModulusScore.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
       title: fast/convolution/detail/BoundedMonotoneOneWidth.hpp
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
       title: fast/convolution/detail/BoundedMonotonePackedSearch.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotonePaper.hpp
+      title: fast/convolution/detail/BoundedMonotonePaper.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotonePaperCounts.hpp
+      title: fast/convolution/detail/BoundedMonotonePaperCounts.hpp
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneParity.hpp
       title: fast/convolution/detail/BoundedMonotoneParity.hpp
@@ -3615,6 +3624,9 @@ data:
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
       title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneWork.hpp
+      title: fast/convolution/detail/BoundedMonotoneWork.hpp
     - icon: ':warning:'
       path: fast/convolution/detail/SparseProthPolynomial.hpp
       title: fast/convolution/detail/SparseProthPolynomial.hpp
@@ -4344,6 +4356,12 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_packed_search.cpp
       title: tests/bounded_monotone_packed_search.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_paper.cpp
+      title: tests/bounded_monotone_paper.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_paper_kernels.cpp
+      title: tests/bounded_monotone_paper_kernels.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_parity.cpp
       title: tests/bounded_monotone_parity.cpp
