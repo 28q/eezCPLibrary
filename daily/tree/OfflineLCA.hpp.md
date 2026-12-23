@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/SwapRearrangement.hpp
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
+      \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
   - icon: ':heavy_check_mark:'
     path: daily/tree/OfflineTreePathPositions.hpp
     title: "\u6728\u30D1\u30B9\u306E k \u756A\u76EE\u306E\u9802\u70B9\u3092\u4E00\u62EC\
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
+  - icon: ':warning:'
+    path: tests/daily_swap_rearrangement.cpp
+    title: tests/daily_swap_rearrangement.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
@@ -89,7 +96,9 @@ data:
   isVerificationFile: false
   path: daily/tree/OfflineLCA.hpp
   requiredBy:
+  - daily/algorithm/SwapRearrangement.hpp
   - daily/tree/OfflineTreePathPositions.hpp
+  - tests/daily_swap_rearrangement.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

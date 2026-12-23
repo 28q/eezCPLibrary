@@ -15,6 +15,10 @@ data:
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
   - icon: ':warning:'
+    path: daily/algorithm/SwapRearrangement.hpp
+    title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
+      \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
+  - icon: ':warning:'
     path: daily/geometry/CircleBoundaryConnectivity.hpp
     title: "\u6574\u6570\u5186\u5468\u306E\u9023\u7D50\u6210\u5206\u3068\u7D4C\u8DEF"
   - icon: ':warning:'
@@ -114,6 +118,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_suffix_prefix_overlap_index.cpp
     title: tests/daily_suffix_prefix_overlap_index.cpp
+  - icon: ':warning:'
+    path: tests/daily_swap_rearrangement.cpp
+    title: tests/daily_swap_rearrangement.cpp
   - icon: ':warning:'
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
@@ -219,6 +226,7 @@ data:
   - benchmarks/edge_range_connectivity.cpp
   - benchmarks/cactus_vertex_failures.cpp
   - data-structure/UnionFind.hpp
+  - daily/algorithm/SwapRearrangement.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/DiskUnionMeasure.hpp
@@ -234,6 +242,7 @@ data:
   - tests/rectangle_intersection_components.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily.cpp
+  - tests/daily_swap_rearrangement.cpp
   - tests/daily_circle_boundary_connectivity.cpp
   - tests/fast_cactus_vertex_failure_index.cpp
   - tests/daily_palindrome_radii_reconstruction.cpp

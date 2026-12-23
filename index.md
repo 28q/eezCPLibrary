@@ -394,6 +394,11 @@ data:
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
     - icon: ':warning:'
+      path: daily/algorithm/SingleSequenceSplice.hpp
+      title: "1 \u56DE\u306E\u30D6\u30ED\u30C3\u30AF\u524A\u9664\u30FB\u633F\u5165\
+        \u3001\u307E\u305F\u306F 1 \u8981\u7D20\u306E\u79FB\u52D5\u3067\u5217\u3092\
+        \u4E00\u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/SlidingWindowExtrema.hpp
       title: "\u56FA\u5B9A\u5E45\u306E\u5168\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\
         \u5927\u4F4D\u7F6E"
@@ -433,6 +438,10 @@ data:
       path: daily/algorithm/SubarrayXorEndingIndex.hpp
       title: "\u9577\u3055\u5236\u7D04\u4ED8\u304D\u9023\u7D9A\u533A\u9593\u306E XOR\
         \ \u9806\u4F4D"
+    - icon: ':warning:'
+      path: daily/algorithm/SwapRearrangement.hpp
+      title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
+        \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
     - icon: ':warning:'
       path: daily/algorithm/TopKSubarraySums.hpp
       title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\
@@ -5393,6 +5402,9 @@ data:
       path: tests/daily_simplex_projection.cpp
       title: tests/daily_simplex_projection.cpp
     - icon: ':warning:'
+      path: tests/daily_single_sequence_splice.cpp
+      title: tests/daily_single_sequence_splice.cpp
+    - icon: ':warning:'
       path: tests/daily_small_alphabet_range_lis.cpp
       title: tests/daily_small_alphabet_range_lis.cpp
     - icon: ':warning:'
@@ -5491,6 +5503,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_suffix_prefix_overlap_index.cpp
       title: tests/daily_suffix_prefix_overlap_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_swap_rearrangement.cpp
+      title: tests/daily_swap_rearrangement.cpp
     - icon: ':warning:'
       path: tests/daily_sweep_and_contours.cpp
       title: tests/daily_sweep_and_contours.cpp
