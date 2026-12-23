@@ -12,6 +12,9 @@ data:
     path: benchmarks/bounded_monotone_one_width.cpp
     title: benchmarks/bounded_monotone_one_width.cpp
   - icon: ':warning:'
+    path: benchmarks/bounded_monotone_paper.cpp
+    title: benchmarks/bounded_monotone_paper.cpp
+  - icon: ':warning:'
     path: benchmarks/bounded_monotone_periods.cpp
     title: benchmarks/bounded_monotone_periods.cpp
   - icon: ':warning:'
@@ -162,24 +165,25 @@ data:
   isVerificationFile: false
   path: fast/convolution/detail/BoundedMonotoneAffinePieces.hpp
   requiredBy:
-  - tests/bounded_monotone_packed_search.cpp
+  - fast/convolution/BoundedMonotoneMinPlus.hpp
+  - benchmarks/bounded_monotone_value_dual.cpp
+  - benchmarks/bounded_monotone_one_width.cpp
+  - benchmarks/bounded_monotone_sparse_curvature.cpp
+  - benchmarks/bounded_monotone_structures.cpp
+  - benchmarks/bounded_monotone_min_plus.cpp
+  - benchmarks/bounded_monotone_paper.cpp
+  - benchmarks/bounded_monotone_marginal.cpp
+  - benchmarks/bounded_monotone_periods.cpp
+  - tests/bounded_monotone_affine_periods.cpp
   - tests/bounded_monotone_low_runs.cpp
-  - tests/bounded_monotone_min_plus.cpp
+  - tests/bounded_monotone_value_dual.cpp
   - tests/bounded_monotone_affine_pieces.cpp
   - tests/bounded_monotone_sparse_curvature.cpp
-  - tests/bounded_monotone_value_dual.cpp
+  - tests/bounded_monotone_min_plus.cpp
   - tests/bounded_monotone_paper.cpp
   - tests/bounded_monotone_parity.cpp
   - tests/bounded_monotone_marginal.cpp
-  - tests/bounded_monotone_affine_periods.cpp
-  - fast/convolution/BoundedMonotoneMinPlus.hpp
-  - benchmarks/bounded_monotone_periods.cpp
-  - benchmarks/bounded_monotone_min_plus.cpp
-  - benchmarks/bounded_monotone_structures.cpp
-  - benchmarks/bounded_monotone_sparse_curvature.cpp
-  - benchmarks/bounded_monotone_value_dual.cpp
-  - benchmarks/bounded_monotone_one_width.cpp
-  - benchmarks/bounded_monotone_marginal.cpp
+  - tests/bounded_monotone_packed_search.cpp
   timestamp: '2026-12-23 04:17:32+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

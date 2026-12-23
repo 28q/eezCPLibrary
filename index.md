@@ -39,6 +39,9 @@ data:
       path: benchmarks/bounded_monotone_one_width.cpp
       title: benchmarks/bounded_monotone_one_width.cpp
     - icon: ':warning:'
+      path: benchmarks/bounded_monotone_paper.cpp
+      title: benchmarks/bounded_monotone_paper.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_periods.cpp
       title: benchmarks/bounded_monotone_periods.cpp
     - icon: ':warning:'
@@ -3625,6 +3628,9 @@ data:
       path: fast/convolution/detail/BoundedMonotoneParity.hpp
       title: fast/convolution/detail/BoundedMonotoneParity.hpp
     - icon: ':warning:'
+      path: fast/convolution/detail/BoundedMonotoneRefineTiles.hpp
+      title: fast/convolution/detail/BoundedMonotoneRefineTiles.hpp
+    - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
       title: fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp
     - icon: ':warning:'
@@ -4368,6 +4374,9 @@ data:
     - icon: ':warning:'
       path: tests/bounded_monotone_paper_kernels.cpp
       title: tests/bounded_monotone_paper_kernels.cpp
+    - icon: ':warning:'
+      path: tests/bounded_monotone_paper_tiles.cpp
+      title: tests/bounded_monotone_paper_tiles.cpp
     - icon: ':warning:'
       path: tests/bounded_monotone_parity.cpp
       title: tests/bounded_monotone_parity.cpp
