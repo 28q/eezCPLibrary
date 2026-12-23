@@ -1,6 +1,7 @@
 #pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SparseNonnegativeConvolution.hpp
 // https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html
 #include "Convolution64.hpp"
+#include "detail/SparseSupportLifting.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -24,7 +25,7 @@ struct SparseNonnegativeTerm {
     bool operator==(const SparseNonnegativeTerm&) const = default;
 };
 
-enum class SparseNonnegativeMethod { automatic, direct, dense, folded };
+enum class SparseNonnegativeMethod { automatic, direct, dense, folded, deterministic };
 enum class SparseNonnegativeStatus { exact, output_limit, work_limit };
 
 struct SparseNonnegativeOptions {
@@ -43,6 +44,7 @@ struct SparseNonnegativeResult {
     std::vector<SparseNonnegativeTerm> terms;
     unsigned folds = 0;
     std::size_t largest_transform = 0;
+    unsigned support_interpolations = 0, support_bucket_levels = 0;
 };
 
 namespace sparse_nonnegative_detail {
@@ -1881,7 +1883,7 @@ inline bool folded_weight_exceptions(const std::vector<Term>& a,const std::vecto
 // exponent, must each fit in uint64_t. Errors carry no partial answer.
 inline SparseNonnegativeResult sparse_nonnegative_convolution(
         std::span<const SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm> b,
-        SparseNonnegativeOptions cfg={}) {
+        SparseNonnegativeOptions cfg) {
     using namespace sparse_nonnegative_detail;
     const auto zero=[](Term x){return x.coefficient==0;};
     if (std::all_of(a.begin(),a.end(),zero) || std::all_of(b.begin(),b.end(),zero)) return {};
@@ -1934,7 +1936,14 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         else method=Method::folded;
     }
     res.method=method;
-    if(method==Method::direct) {
+    if(method==Method::deterministic) {
+        const auto convolve=[&](const std::vector<U>& u,const std::vector<U>& v) {
+            return W(sa)*sb<998244353 ? dense_one<998244353,3>(u,v) : convolution_wrap_u64(u,v);
+        };
+        res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,
+                                            res.support_bucket_levels,convolve)
+                   ? Status::exact : Status::output_limit;
+    } else if(method==Method::direct) {
         // A single shift/scale always takes linear time, no pair-work throttle.
         if(std::min(x.size(),y.size())==1)
             cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));
@@ -1958,5 +1967,18 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
         t.coefficient*=coefficient_step;
     }
     return res;
+}
+// Two arguments request the full product. Keep the original finite-budget
+// dispatcher as a bounded probe (including its fast paths); if it cannot
+// finish, compute the result with a deterministic output-sensitive bound.
+// Passing an explicit Options object retains all legacy resource-limit semantics.
+inline SparseNonnegativeResult sparse_nonnegative_convolution(
+        std::span<const SparseNonnegativeTerm> a,std::span<const SparseNonnegativeTerm> b) {
+    auto quick=sparse_nonnegative_convolution(a,b,SparseNonnegativeOptions{});
+    if(quick.status==SparseNonnegativeStatus::exact) return quick;
+    SparseNonnegativeOptions cfg;
+    cfg.method=SparseNonnegativeMethod::deterministic;
+    cfg.max_output=std::numeric_limits<std::size_t>::max();
+    return sparse_nonnegative_convolution(a,b,cfg);
 }
 } // namespace eez::fast

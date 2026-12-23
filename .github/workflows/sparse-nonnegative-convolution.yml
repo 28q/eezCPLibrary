@@ -4,6 +4,10 @@ on:
   push:
     paths:
       - 'fast/convolution/SparseNonnegativeConvolution.hpp'
+      - 'fast/convolution/detail/SparseProthPolynomial.hpp'
+      - 'fast/convolution/detail/SparseSupportLifting.hpp'
+      - 'tests/sparse_nonnegative_guaranteed.cpp'
+      - 'benchmarks/sparse_nonnegative_guaranteed.cpp'
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
@@ -29,6 +33,10 @@ on:
   pull_request:
     paths:
       - 'fast/convolution/SparseNonnegativeConvolution.hpp'
+      - 'fast/convolution/detail/SparseProthPolynomial.hpp'
+      - 'fast/convolution/detail/SparseSupportLifting.hpp'
+      - 'tests/sparse_nonnegative_guaranteed.cpp'
+      - 'benchmarks/sparse_nonnegative_guaranteed.cpp'
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
       - 'tests/sparse_nonnegative_mixed_radix.cpp'
@@ -89,6 +97,11 @@ jobs:
           /tmp/sparse-nonnegative-residue_ladders-test
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-test
           /tmp/sparse-nonnegative-factored-origins-test
+      - name: Check deterministic fallback and full-width edge cases
+        run: |
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_guaranteed.cpp -o /tmp/sparse-guaranteed
+          /tmp/sparse-guaranteed
+          "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_guaranteed.cpp -o /tmp/sparse-guaranteed-bench
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
