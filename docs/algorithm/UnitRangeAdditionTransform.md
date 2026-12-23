@@ -1,9 +1,9 @@
 ---
-title: 区間を 1 ずつ増減して目標列に合わせる
+title: 区間を一定値ずつ増減して目標列に合わせる
 documentation_of: ../../daily/algorithm/UnitRangeAdditionTransform.hpp
 ---
 
-整数列 $P,Q$ が与えられる。一回の操作で、空でない半開区間 $[l,r)$ のすべての要素に $+1$ または $-1$ を加える。$P$ を $Q$ にする最小操作回数と、その回数を達成する区間列を求める。$+1$ だけ許す場合も扱う。
+整数列 $P,Q$ が与えられる。一回の操作で、空でない半開区間 $[l,r)$ のすべての要素に $+1$ または $-1$ を加える。$P$ を $Q$ にする最小操作回数と、その回数を達成する区間列を求める。$+1$ だけ許す場合も扱う。固定した整数 $h$ だけを加える版と、各手で $+h,-h$ を選ぶ版も同じヘッダにある。
 
 例えば $(0,0,0)$ を $(2,1,-1)$ にするには、$[0,2)$ に $+1$、$[0,1)$ に $+1$、$[2,3)$ に $-1$ の計 $3$ 回が必要。同じ変換を $+1$ だけで行うことはできない。
 
@@ -21,6 +21,17 @@ documentation_of: ../../daily/algorithm/UnitRangeAdditionTransform.hpp
 - 回数 `UnitRangeAdditionCount` は `hi` と `lo` の 64 ビット 2 語。値は $2^{64}\,\mathrm{hi}+\mathrm{lo}$。表示は `decimal()`、64 ビットに収まることが既知なら `lo` を使う。
 - `plan->batches` の各要素は `{left, right, delta, repeat}`。半開区間に単位操作 `delta` を `repeat` 回行う。区間数は高々 $N$、同一操作の繰り返しを展開しない。返された操作の途中でも、各座標は初期値と目標値の間から出ない。
 
+## 固定の刻み $h$ を使う場合
+
+`fixed_step_range_addition_count(p,q,h,mode)` は最小回数、`fixed_step_range_addition_plan(p,q,h,mode)` は最小回数と圧縮した区間列を返す。どちらも不可能なら `nullopt`。既存の単位版と同じ最適分解を使うため、回数は $O(N)$ 時間・$O(1)$ 領域、手順は $O(N)$ 時間・領域。
+
+- 既定の `FixedStepRangeAdditionMode::both_signs` では毎回 $+h$ または $-h$ を選ぶ。`literal_only` は**入力した $h$ そのもの**だけ。例えば $h=-3$ なら減算しかできない。
+- $h=0$ では最初から一致する場合だけ可能で、最小は 0 回。$h$ は 64 ビット以下の符号付き／符号なし整数で指定する。負の絶対値が符号付き 64 ビットを超える場合は `FixedRangeAdditionStep::negative(magnitude)` を使う（例：`negative(UINT64_MAX)`）。
+- 返った `plan.count` は二語の最小回数。`plan.magnitude` は非負の $\lvert h\rvert$。`plan.batches` の各 `{left,right,delta,repeat}` は $[left,right)$ に **$\mathrm{delta}\,\lvert h\rvert$ を repeat 回**加える。$h<0$ の場合も delta は実際の増減の向きで、$h$ の符号を二度掛けない。
+- `plan.replay(p)` は有効な圧縮手順を $O(N+B)$ 時間・$O(N)$ 領域で適用し、`optional<vector<int64_t>>` を返す（$B$ はバッチ数）。入力長が異なる場合や結果が整数型の範囲外なら `nullopt`。1 回ずつ展開したり自分で符号付きの積を計算したりする必要はない。
+
+**必要十分条件**：$h\ne0$ のとき各 $D_i=Q_i-P_i$ が $\lvert h\rvert$ の倍数であり、片方向版なら $D_i$ が $h$ と逆符号でないこと。十分性は各位置の単独操作から従う。区間操作の最小化では $D_i/\lvert h\rvert$ を単位版の高さと読み替える。1 回の操作が正規化後の 1 回と対応するので、最小回数も保存される。実装は符号を先に比較してから絶対差を符号なし整数で求める。$P_i$ が最小値で $Q_i$ が最大値でも、差を符号付き型で直接引かない。
+
 ~~~cpp
 #include "daily/algorithm/UnitRangeAdditionTransform.hpp"
 #include <cassert>
@@ -36,6 +47,11 @@ int main() {
         std::cout << l << " " << r << " " << delta << " " << times << "\n";
     std::vector<int> zero(3);
     assert(!unit_range_addition_count(zero, q, UnitRangeAdditionMode::increment_only));
+
+    std::vector<std::int64_t> a{7,1,10}, b{1,-2,10};
+    auto fixed = fixed_step_range_addition_plan(a,b,-3,FixedStepRangeAdditionMode::literal_only);
+    assert(fixed && fixed->count.decimal() == "2" && fixed->replay(a) == b);
+    assert(!fixed_step_range_addition_count(a,b,4)); // -6,-3,0 は 4 で割り切れない。
 }
 ~~~
 
