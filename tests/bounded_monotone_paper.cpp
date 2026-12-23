@@ -90,6 +90,22 @@ int main() {
         for(std::size_t j=1;j<b.size();++j) b[j]=b[j-1]+1+z()%113;
         assert(d::dispatch(a,b,0,&used)==oracle<I>(a,b) && used);
     }
+    {
+        for(const uint64_t q: {uint64_t(1),uint64_t(2),uint64_t(3),uint64_t(127),
+                              uint64_t(128),UINT64_MAX-1,UINT64_MAX}) {
+            const p::Reducer div(q);
+            for(int i=0;i<1000;++i) {
+                const auto x=i==0?UINT64_MAX:rng();
+                assert(div.rem(x)==x%q);
+            }
+        }
+        S a(1409),b(1281);
+        for(auto* v:{&a,&b})for(std::size_t i=0;i<v->size();++i)
+            (*v)[i]=std::int64_t(2*i+rng()%3+(i>=7*v->size()/8?v->size():0));
+        assert(p::prefer_tiled_strips(a,b,std::max(uint64_t(a.back()-a.front()),
+                                                  uint64_t(b.back()-b.front()))));
+        verify(a,b);
+    }
     // Exhaust all monotone inputs of length <=4 over {0,1,2,3}.
     std::vector<S> list; S scratch;
     const auto gen=[&](auto&& self,int lo)->void {

@@ -823,6 +823,12 @@ inline Values dispatch(Span a, Span b, std::uint64_t max_nodes, bool* used_paper
     // Limit data-dependent tree work across all routes, including nested calls.
     const auto span = std::max(std::uint64_t(a.back())-std::uint64_t(a.front()),
                                std::uint64_t(b.back())-std::uint64_t(b.front()));
+    // Do not spend the old tree budget on endpoint-slope outliers when the
+    // deterministic tiled refinement can consume verified narrow strips.
+    if (paper_minplus::prefer_tiled_strips(a,b,span)) {
+        if (used_paper) *used_paper=true;
+        return bounded_monotone_min_plus_paper(a,b);
+    }
     const auto scale = std::max<std::uint64_t>(256, paper_minplus::root_scale(span));
     TreeBudget budget{std::min({max_nodes,std::uint64_t(n)*m,std::uint64_t(len)*scale})};
     try {
