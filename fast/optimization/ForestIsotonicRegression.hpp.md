@@ -177,8 +177,8 @@ data:
   isVerificationFile: false
   path: fast/optimization/ForestIsotonicRegression.hpp
   requiredBy:
-  - benchmarks/forest_isotonic_regression.cpp
   - tests/forest_isotonic_regression.cpp
+  - benchmarks/forest_isotonic_regression.cpp
   timestamp: '2026-12-22 14:34:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

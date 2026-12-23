@@ -90,9 +90,9 @@ data:
   isVerificationFile: false
   path: daily/convolution/subset_convolution.hpp
   requiredBy:
-  - daily/fps/SetSeries.hpp
   - tests/subset_convolution.cpp
   - tests/daily_fps_enumeration.cpp
+  - daily/fps/SetSeries.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

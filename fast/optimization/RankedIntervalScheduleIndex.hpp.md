@@ -299,8 +299,8 @@ data:
   isVerificationFile: false
   path: fast/optimization/RankedIntervalScheduleIndex.hpp
   requiredBy:
-  - benchmarks/ranked_interval_schedule_index.cpp
   - tests/fast_ranked_interval_schedule_index.cpp
+  - benchmarks/ranked_interval_schedule_index.cpp
   timestamp: '2026-12-22 14:09:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
