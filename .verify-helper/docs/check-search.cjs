@@ -106,6 +106,10 @@ for (const [id, childId, expected] of branches) {
 console.log(`${rankings.length} top-result checks and ${branches.length} topic drill-down checks over ${records.length} cards`);
 
 const categories = [
+  ["daily/algorithm/RectangleCornerFlips.hpp", "daily/algorithm/grid-transform"],
+  ["daily/string/DirectionalTokenSlide.hpp", "daily/string/transform"],
+  ["daily/algorithm/UnitRangeAdditionTransform.hpp", "daily/sequence/transform"],
+  ["daily/algorithm/SwapRearrangement.hpp", "daily/sequence/transform"],
   ["daily/string/Manacher.hpp", "daily/string/palindrome"],
   ["daily/string/KMP.hpp", "daily/string/string-match"],
   ["fast/string/PalindromeDeque.hpp", "fast/string/palindrome"],
@@ -142,3 +146,58 @@ for (const {card, path: file} of records) {
   }
 }
 console.log(`${categories.length} catalog checks and whole-catalog tier/strings invariants`);
+
+// These named operations share words such as "swap", "sort" and "move".
+// Use user-facing, distinguishing phrases rather than asserting one universal
+// winner for generic searches. Older gh-pages previews may lack a new header.
+const operationCases = [
+  ["string/DirectionalTokenSlide", "string", "駒の移動 空白", "LR blank"],
+  ["algorithm/OneIntervalRearrangement", "sequence", "区間を一回だけ反転", "one reversal"],
+  ["algorithm/UnitRangeAdditionTransform", "sequence", "区間に1を足す", "range increment decrement"],
+  ["algorithm/SwapRearrangement", "sequence", "交換 グラフ 連結成分", "swap edges connected components"],
+  ["algorithm/MoveToEndTransform", "sequence", "先頭 末尾 移動", "move to either end"],
+  ["string/BinaryPrefixReverseComplement", "string", "接頭辞 逆順 ビット反転", "prefix reverse complement"],
+  ["algorithm/FixedMaskIntervalXor", "sequence", "固定マスク 区間XOR", "K consecutive bit flips"],
+  ["algorithm/SingleSequenceSplice", "sequence", "一要素の抜き挿し", "erase insert splice"],
+  ["algorithm/FixedStrideSwapPlan", "sequence", "距離kの交換", "k apart"],
+  ["algorithm/StarSwapPlan", "sequence", "中心との交換", "hub pivot"],
+  ["algorithm/NeighborUnitTransfer", "sequence", "隣接移送 円環", "unit transfer circular"],
+  ["algorithm/SingleElementRelocation", "sequence", "任意位置へ移動", "Ulam distance"],
+  ["algorithm/SingleStableSortIntervals", "sequence", "区間安定ソート", "one stable sort interval"],
+  ["string/GlobalSymbolReplacementPlan", "string", "文字を一斉に置き換える", "global symbol replacement"],
+  ["algorithm/IntervalExtremumOverwrite", "sequence", "区間を最大値で上書き", "range maximum overwrite"],
+  ["algorithm/RectangleCornerFlips", "grid", "長方形の四隅を反転", "rectangle corner flips"],
+  ["algorithm/StablePartitionRounds", "sequence", "安定二分割の最小回数", "inverse riffle shuffle"],
+  ["algorithm/TwoRoundSwapPlan", "sequence", "決められたペアで二段階交換", "two matching layers"],
+  ["algorithm/AdjacentTripleRotation", "sequence", "隣り合う3要素を巡回シフト", "adjacent triple rotation"],
+  ["algorithm/SingleRailwayStack", "sequence", "スタックの最小容量", "railway stack permutation"],
+  ["algorithm/PancakePrefixRearrangement", "sequence", "接頭辞を逆順にする", "pancake prefix reversal"],
+  ["algorithm/ValueGapSwapIndex", "sequence", "値の差が小さいときだけ交換", "allowed value difference"],
+  ["algorithm/ParallelSwapRounds", "sequence", "同時交換の最小ラウンド数", "parallel swaps"],
+  ["algorithm/LeafRoutedEdgeSwaps", "sequence", "辺番号を出力", "bounded swaps spanning tree", "ABC233 F"],
+];
+const transformChips = ["sequence", "string"].map(id => {
+  const topic = topics.find(t => t.id === id);
+  const child = topic.children.find(c => c[0] === "transform");
+  assert.ok(child, id + " transform chip");
+  return [topic,child];
+});
+let operationRecords = 0, operationRanks = 0;
+for (const [stem, family, ...queries] of operationCases) {
+  const file = "daily/" + stem + ".hpp";
+  const category = family === "grid" ? "daily/algorithm/grid-transform" : "daily/" + family + "/transform";
+  assert.equal(catalogCategory(file), category, file);
+  const record = records.find(r => r.path === file);
+  if (!record) continue;
+  ++operationRecords;
+  assert.ok(problemGuides[file]?.tags, file + " guide is missing");
+  assert.equal(record.card.dataset.guideProblem, problemGuides[file].problem, file);
+  for (const [topic, child] of transformChips)
+    assert.equal(topicMatches(topic, record, child), topic.id === family, file + " in " + topic.id);
+  for (const query of queries) {
+    assert.equal(top(query)[0], file, query);
+    ++operationRanks;
+  }
+}
+console.log(operationRanks + " bilingual/problem-ID rankings and both transform chips for "
+  + operationRecords + "/" + operationCases.length + " available named operation cards");

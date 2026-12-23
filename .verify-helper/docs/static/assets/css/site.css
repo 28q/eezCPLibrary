@@ -1218,3 +1218,16 @@ pre {
   .dashboard-title-row { gap: .5rem; }
   .dashboard-title-row .sigma-launch { font-size: 13px; padding: .5rem .65rem; }
 }
+
+/* Operation chooser: keep assumptions alongside the guarantee on narrow screens. */
+.sequence-operations { max-width: 70rem; margin: 0 auto; }
+.sequence-operations h1 { font-size: clamp(1.65rem, 4vw, 2.5rem); }
+.sequence-operations table { border-collapse: collapse; width: 100%; table-layout: fixed; }
+.sequence-operations th, .sequence-operations td {
+  padding: .65rem .8rem; text-align: left; vertical-align: top;
+  border-bottom: 1px solid var(--line); overflow-wrap: anywhere;
+}
+.sequence-operations th:first-child { width: 34%; }
+@media (max-width: 600px) {
+  .sequence-operations th, .sequence-operations td { padding: .45rem .35rem; }
+}
