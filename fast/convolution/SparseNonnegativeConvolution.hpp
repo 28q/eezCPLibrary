@@ -44,7 +44,7 @@ struct SparseNonnegativeResult {
     std::vector<SparseNonnegativeTerm> terms;
     unsigned folds = 0;
     std::size_t largest_transform = 0;
-    unsigned support_interpolations = 0, support_bucket_levels = 0;
+    unsigned support_interpolations = 0, support_bucket_levels = 0, support_moment_sketches = 0;
 };
 
 namespace sparse_nonnegative_detail {
@@ -102,6 +102,16 @@ inline Status direct(const std::vector<Term>& a, const std::vector<Term>& b,
     }
     ans.resize(n);
     return n <= cfg.max_output ? Status::exact : Status::output_limit;
+}
+
+// Intervals row_i + [min(col),max(col)] are disjoint iff every adjacent
+// row gap exceeds the full column span. In that case all |A|*|B| terms
+// are distinct and can be emitted in order without a sort or heap.
+inline bool separated_rows(const std::vector<Term>& rows,const std::vector<Term>& cols){
+    const U span=cols.back().exponent-cols.front().exponent;
+    for(S i=1;i<rows.size();++i)
+        if(rows[i].exponent-rows[i-1].exponent<=span)return false;
+    return true;
 }
 
 enum class DirectShape { ordered, square, shared_support };
@@ -386,6 +396,10 @@ std::vector<U> dense_one(std::span<const U> a, std::span<const U> b) {
     return std::vector<U>(x.begin(), x.begin() + static_cast<std::ptrdiff_t>(out));
 }
 
+// Defined with the vector kernels below; reuse the same checked CRT for a
+// single verified packed product requested by the ordinary dispatcher.
+inline std::vector<U> lift_dense_numbers(const std::vector<U>&, const std::vector<U>&,W);
+
 template<class Packing>
 inline Status dense(const std::vector<Term>& a, const std::vector<Term>& b,
                     const Packing& p, W coefficient_bound, S limit, std::vector<Term>& ans) {
@@ -394,7 +408,8 @@ inline Status dense(const std::vector<Term>& a, const std::vector<Term>& b,
     for (const auto u : b) y[p.pack(u.exponent)] = u.coefficient;
     constexpr U mod = 998244353;
     // Bound on each coefficient, not on the total mass.
-    const auto conv = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);
+    const auto conv = x.size()+y.size()>=2048 ? lift_dense_numbers(x,y,coefficient_bound)
+                    : coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);
     for (S i = 0; i < conv.size(); ++i) if (conv[i]) {
         if (ans.size() == limit) return Status::output_limit;
         ans.push_back({p.unpack(i), conv[i]});
@@ -1116,6 +1131,105 @@ template<U P> struct FoldAvx2 {
 };
 #endif
 
+// Numeric product for certified support lifting. Each bin is a sum of
+// nonnegative weights, hence its coefficient is bounded by both peak(A)*sum(B)
+// and peak(B)*sum(A), also for cyclic convolution. Select the *least* number
+// of primes whose product strictly exceeds that bound. This is exact CRT, not
+// a probabilistic equality check. All arrays below are local to one solve.
+template<U P,U G> struct LiftField {
+    std::vector<F> roots{0,1};
+#if defined(__AVX2__)
+    std::vector<F> inverse{0,1},quot{0,FoldAvx2<P>::quote(1)},iquot=quot;
+#endif
+    void ensure(S n) {
+        if(n<=roots.size())return;
+        const S old=roots.size();
+        roots.resize(n);
+#if defined(__AVX2__)
+        inverse.resize(n);quot.resize(n);iquot.resize(n);
+#endif
+        for(S k=old;k<n;k*=2){
+            const U w=convolution64_detail::power<P>(G,(P-1)/(2*k));
+            roots[k]=1;
+            for(S j=1;j<k;++j) roots[k+j]=F(U(roots[k+j-1])*w%P);
+#if defined(__AVX2__)
+            inverse[k]=1;
+            for(S j=1;j<k;++j) inverse[k+j]=F(P-roots[2*k-j]);
+            for(S j=k;j<2*k;++j){
+                quot[j]=FoldAvx2<P>::quote(roots[j]);
+                iquot[j]=FoldAvx2<P>::quote(inverse[j]);
+            }
+#endif
+        }
+    }
+    std::vector<F> product(std::span<const U> a,std::span<const U> b,S n,S out) {
+        ensure(n);
+        std::vector<F> x(n),y(n);
+        for(S i=0;i<a.size();++i)x[i]=F(a[i]%P);
+        for(S i=0;i<b.size();++i)y[i]=F(b[i]%P);
+#if defined(__AVX2__)
+        if(n>=16){
+            using V=FoldAvx2<P>;
+            V::forward(x,roots,quot); V::forward(y,roots,quot);
+            for(S j=0;j<n;j+=8)V::put(x.data()+j,V::mul(V::load(x.data()+j),V::load(y.data()+j)));
+            V::inverse_scaled(x,inverse,iquot);
+        }else
+#endif
+        {
+            convolution64_detail::forward<P>(x,roots);convolution64_detail::forward<P>(y,roots);
+            for(S i=0;i<n;++i)x[i]=F(U(x[i])*y[i]%P);
+            convolution64_detail::inverse<P>(x,roots);
+        }
+        x.resize(out);return x;
+    }
+};
+struct LiftConvolve {
+    using C=std::vector<U>;
+    LiftField<convolution64_detail::p0,3> f0;
+    LiftField<convolution64_detail::p1,11> f1;
+    LiftField<convolution64_detail::p2,3> f2;
+    C run(const C& a,const C& b,S n,S out){
+        const auto bounds=[](const C& v){
+            U mass=0,peak=0;for(U x:v){mass+=x;peak=std::max(peak,x);}
+            return std::pair{mass,peak};
+        };
+        const auto [sa,ma]=bounds(a);const auto [sb,mb]=bounds(b);
+        return known(a,b,n,out,std::min(W(sa)*mb,W(sb)*ma));
+    }
+    C known(const C& a,const C& b,S n,S out,W bound){
+        using namespace convolution64_detail;
+        C res;
+        {
+            const auto u=f0.product(a,b,n,out);
+            res.assign(u.begin(),u.end());
+        }
+        if(bound<p0)return res;
+        // Keep repeated small plans, not three sets of large twiddle tables.
+        if(n>(S(1)<<19))f0={};
+        constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);
+        {
+            const auto v=f1.product(a,b,n,out);
+            for(S i=0;i<out;++i)res[i]+=p0*((v[i]+p1-res[i]%p1)*inv0%p1);
+        }
+        if(bound<p01)return res;
+        if(n>(S(1)<<19))f1={};
+        const auto w=f2.product(a,b,n,out);
+        for(S i=0;i<out;++i)res[i]+=p01*((w[i]+p2-res[i]%p2)*inv01%p2);
+        return res;
+    }
+    C operator()(const C& a,const C& b){
+        const S out=a.size()+b.size()-1;
+        return run(a,b,std::bit_ceil(out),out);
+    }
+    C cyclic(const C& a,const C& b){return run(a,b,a.size(),a.size());}
+};
+
+inline std::vector<U> lift_dense_numbers(const std::vector<U>& a,const std::vector<U>& b,W bound){
+    LiftConvolve conv;
+    const S out=a.size()+b.size()-1;
+    return conv.known(a,b,std::bit_ceil(out),out,bound);
+}
+
 struct FoldBuckets {
     // For nonpowers of two, ceil(2^64/m) gives the true quotient or
     // one too large. An unsigned underflow exposes the second case.
@@ -1704,6 +1818,41 @@ template<bool Even=false> inline bool peel_retained(std::deque<RetainedFold>& ta
     return false;
 }
 
+// Try to recover the final exponents directly, not one binary digit at a time.
+// A row is emitted only after the existing exact first/second-moment test;
+// subtracting a recovered positive term is valid in every retained table.
+// Accept only zero residual mass. Widths are fixed, pairwise coprime and O(T)
+// by |A|+|B|-1 <= T. An adversary can defeat all three, so discard partial
+// answers and retain the full proved support-lifting algorithm.
+inline Status lift_moment_probe(const std::vector<Term>& a,const std::vector<Term>& b,
+                                U sa,U sb,S limit,Result& result){
+    const W lower=W(a.size())+b.size()-1;
+    if(lower<4096 || lower>(1u<<17) || W(a.size())*b.size()<=16*lower)
+        return Status::work_limit;
+    const S n=std::bit_ceil(8*static_cast<S>(lower));
+    const U high=a.back().exponent+b.back().exponent;
+    if(high<n)return Status::work_limit;
+    const bool square=a==b;
+    std::deque<RetainedFold> tables;
+    std::vector<Term> found;
+    U rem=sa*sb;
+    for(S m:{n/2-1,3*(n/8)-1,7*(n/16)-1}){
+        ++result.support_moment_sketches;
+        tables.push_back(build_retained_fold(a,b,sa,sb,m,n,high,rem,found,square,nullptr,false,true));
+        if(tables.back().occupied>limit-found.size() || peel_retained(tables,rem,limit,found))
+            return Status::output_limit;
+        if(!rem){
+            std::sort(found.begin(),found.end(),by_exponent);
+            result.terms=std::move(found);return Status::exact;
+        }
+        // A completely packed first table with almost no decoded mass is
+        // poor evidence for spending on two more fixed widths.
+        if(tables.size()==1 && 100*tables.front().occupied>99*m && found.size()<m/32)break;
+        tables.back().compact();
+    }
+    return Status::work_limit;
+}
+
 inline void sort_fold_tail(std::vector<Term>& xs,S before){
     if(xs.size()==before)return;
     const auto it=xs.begin()+static_cast<std::ptrdiff_t>(before);
@@ -1913,6 +2062,20 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
     };
     const U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);
     const W pairs=W(x.size())*y.size();
+    if(std::min(x.size(),y.size())>1 && pairs>65536 &&
+       (cfg.method==Method::deterministic || (cfg.method==Method::automatic && pairs>cfg.max_output))){
+        const bool xy=separated_rows(x,y);
+        if(xy || separated_rows(y,x)){
+            res.method=cfg.method==Method::deterministic?Method::deterministic:Method::direct;
+            if(pairs>cfg.max_output){res.status=Status::output_limit;return res;}
+            const auto& rows=xy?x:y;const auto& cols=xy?y:x;
+            res.terms.reserve(static_cast<S>(pairs));
+            for(auto u:rows)for(auto v:cols)
+                res.terms.push_back({(u.exponent+v.exponent)*stride+s0+s1,
+                                     u.coefficient*v.coefficient*coefficient_step});
+            return res;
+        }
+    }
     Plan p;MixedPlan mixed;TiledPlan tiles;LadderPlan ladder;CorePlan core;
     const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);
     if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096 || pairs>cfg.max_pair_products)))
@@ -1937,12 +2100,24 @@ inline SparseNonnegativeResult sparse_nonnegative_convolution(
     }
     res.method=method;
     if(method==Method::deterministic) {
-        const auto convolve=[&](const std::vector<U>& u,const std::vector<U>& v) {
-            return W(sa)*sb<998244353 ? dense_one<998244353,3>(u,v) : convolution_wrap_u64(u,v);
-        };
-        res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,
-                                            res.support_bucket_levels,convolve)
-                   ? Status::exact : Status::output_limit;
+        // A representation is accepted only after *all* input coordinates
+        // pass the no-carry checks. Limit packed span to O(|A|+|B|) <= O(T);
+        // a fixed number of radix proposals, even if all are rejected.
+        const W lower=W(x.size())+y.size()-1;
+        const S limit=static_cast<S>(std::min<W>(8*lower,convolution64_detail::max_length));
+        if(lower>=4096 && pairs>8*lower){
+            p=dense_plan(x,y,limit);
+            if(!p.a)mixed=mixed_dense_plan(x,y,limit);
+        }
+        const W bound=std::min(W(sa)*mb,W(sb)*ma);
+        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);
+        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);
+        else if((res.status=lift_moment_probe(x,y,sa,sb,cfg.max_output,res))==Status::work_limit) {
+            LiftConvolve conv;
+            res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,
+                                                res.support_bucket_levels,conv)
+                       ? Status::exact : Status::output_limit;
+        }
     } else if(method==Method::direct) {
         // A single shift/scale always takes linear time, no pair-work throttle.
         if(std::min(x.size(),y.size())==1)
