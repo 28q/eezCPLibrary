@@ -336,6 +336,10 @@ data:
       title: "\u5C3A\u53D6\u308A\u6CD5\u306B\u3088\u308B\u53EF\u5909\u9577\u533A\u9593\
         \u306E\u5883\u754C"
     - icon: ':warning:'
+      path: daily/algorithm/MoveToEndTransform.hpp
+      title: "1 \u8981\u7D20\u3092\u5217\u306E\u5148\u982D\u30FB\u672B\u5C3E\u306B\
+        \u79FB\u3059\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/MultisetPermutation.hpp
       title: "\u91CD\u8907\u3092\u542B\u3080\u9806\u5217\u306E\u500B\u6570\u30FB\u9806\
         \u4F4D\u30FB\u9078\u629E"
@@ -373,6 +377,10 @@ data:
       path: daily/algorithm/OfflineSubarrayMultisetRelations.hpp
       title: "\u4E8C\u3064\u306E\u533A\u9593\u306E\u96C6\u5408\u30FB\u591A\u91CD\u96C6\
         \u5408\u3092\u53B3\u5BC6\u306B\u6BD4\u8F03\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/OneIntervalRearrangement.hpp
+      title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\
+        \u3067 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':warning:'
       path: daily/algorithm/PairXorOrder.hpp
       title: "\u5168\u4F4D\u7F6E\u30DA\u30A2\u306E XOR \u306E\u9806\u4F4D\u30FB\u7D44\
@@ -429,6 +437,10 @@ data:
       path: daily/algorithm/TopKSubarraySums.hpp
       title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\
         \u914D\u5217\u3068\u7AEF\u70B9"
+    - icon: ':warning:'
+      path: daily/algorithm/UnitRangeAdditionTransform.hpp
+      title: "\u533A\u9593\u3092 1 \u305A\u3064\u5897\u6E1B\u3057\u3066\u76EE\u6A19\
+        \u5217\u306B\u5408\u308F\u305B\u308B"
   - name: daily/algorithm/detail
     pages:
     - icon: ':warning:'
@@ -5126,6 +5138,9 @@ data:
       path: tests/daily_offline_toolkit.cpp
       title: tests/daily_offline_toolkit.cpp
     - icon: ':warning:'
+      path: tests/daily_one_interval_rearrangement.cpp
+      title: tests/daily_one_interval_rearrangement.cpp
+    - icon: ':warning:'
       path: tests/daily_online_closest_equal_pair.cpp
       title: tests/daily_online_closest_equal_pair.cpp
     - icon: ':warning:'
@@ -5561,6 +5576,9 @@ data:
       path: tests/daily_uniform_spanning_forest.cpp
       title: tests/daily_uniform_spanning_forest.cpp
     - icon: ':warning:'
+      path: tests/daily_unit_range_addition_transform.cpp
+      title: tests/daily_unit_range_addition_transform.cpp
+    - icon: ':warning:'
       path: tests/daily_version_bits_and_intervals.cpp
       title: tests/daily_version_bits_and_intervals.cpp
     - icon: ':warning:'
@@ -5866,6 +5884,9 @@ data:
     - icon: ':warning:'
       path: tests/modular_square_roots.cpp
       title: tests/modular_square_roots.cpp
+    - icon: ':warning:'
+      path: tests/move_to_end_transform.cpp
+      title: tests/move_to_end_transform.cpp
     - icon: ':warning:'
       path: tests/multi_min_plus.cpp
       title: tests/multi_min_plus.cpp

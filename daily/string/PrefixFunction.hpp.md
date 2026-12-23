@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/OneIntervalRearrangement.hpp
+    title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u3067\
+      \ 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
+  - icon: ':warning:'
     path: daily/geometry/PolygonCycleIsometries.hpp
     title: "\u591A\u89D2\u5F62\u306E\u9802\u70B9\u5217\u3092\u4FDD\u3064\u56DE\u8EE2\
       \u3068\u93E1\u6620"
@@ -25,6 +29,9 @@ data:
   - icon: ':warning:'
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: tests/daily_one_interval_rearrangement.cpp
+    title: tests/daily_one_interval_rearrangement.cpp
   - icon: ':warning:'
     path: tests/daily_polygon_cycle_isometries.cpp
     title: tests/daily_polygon_cycle_isometries.cpp
@@ -88,6 +95,7 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
+  - daily/algorithm/OneIntervalRearrangement.hpp
   - daily/geometry/PolygonCycleIsometries.hpp
   - daily/string/GrammarPatternOccurrences.hpp
   - daily/string/RunLengthPatternMatching.hpp
@@ -95,6 +103,7 @@ data:
   - daily/string/PrefixBorderIndex.hpp
   - daily/string/RunLengthIndex.hpp
   - tests/daily_text_structure.cpp
+  - tests/daily_one_interval_rearrangement.cpp
   - tests/daily_polygon_cycle_isometries.cpp
   - tests/daily_text_toolbox.cpp
   - tests/daily_string.cpp
