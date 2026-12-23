@@ -3,6 +3,13 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/StarSwapPlan.hpp
+    title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\u6700\
+      \u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
+  - icon: ':warning:'
+    path: tests/daily_star_swap_plan.cpp
+    title: tests/daily_star_swap_plan.cpp
+  - icon: ':warning:'
     path: tests/euler_trail_cover.cpp
     title: tests/euler_trail_cover.cpp
   _extendedVerifiedWith:
@@ -116,6 +123,8 @@ data:
   isVerificationFile: false
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
+  - daily/algorithm/StarSwapPlan.hpp
+  - tests/daily_star_swap_plan.cpp
   - tests/euler_trail_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

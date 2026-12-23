@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SingleElementRelocation.hpp
+    title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
+      \u3059\u308B\u6700\u5C0F\u56DE\u6570"
+  - icon: ':warning:'
     path: tests/daily_sequence.cpp
     title: tests/daily_sequence.cpp
+  - icon: ':warning:'
+    path: tests/single_element_relocation.cpp
+    title: tests/single_element_relocation.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -84,7 +91,9 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestCommonSubsequence.hpp
   requiredBy:
+  - daily/algorithm/SingleElementRelocation.hpp
   - tests/daily_sequence.cpp
+  - tests/single_element_relocation.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -11,6 +11,10 @@ data:
   - icon: ':warning:'
     path: benchmarks/sparse_inversion_edits.cpp
     title: benchmarks/sparse_inversion_edits.cpp
+  - icon: ':warning:'
+    path: daily/algorithm/FixedStrideSwapPlan.hpp
+    title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\u5F62\
+      \uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/algorithm/OfflineRangeInversions.hpp
     title: "\u533A\u9593\u53CD\u8EE2\u6570\u306E\u4E00\u62EC\u8A08\u7B97"
@@ -18,6 +22,10 @@ data:
     path: daily/algorithm/OfflineSubarrayAggregateBands.hpp
     title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
       \u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SingleElementRelocation.hpp
+    title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
+      \u3059\u308B\u6700\u5C0F\u56DE\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SubarraySumIndex.hpp
     title: "\u90E8\u5206\u914D\u5217\u306E\u548C\u306E\u500B\u6570\u30FB\u9806\u5E8F\
@@ -119,6 +127,9 @@ data:
     path: tests/daily_equal_distance_tree_vertices.cpp
     title: tests/daily_equal_distance_tree_vertices.cpp
   - icon: ':warning:'
+    path: tests/daily_fixed_stride_swap_plan.cpp
+    title: tests/daily_fixed_stride_swap_plan.cpp
+  - icon: ':warning:'
     path: tests/daily_interval_majority_mo.cpp
     title: tests/daily_interval_majority_mo.cpp
   - icon: ':warning:'
@@ -163,6 +174,9 @@ data:
   - icon: ':warning:'
     path: tests/offline_distinct_substring_ranges.cpp
     title: tests/offline_distinct_substring_ranges.cpp
+  - icon: ':warning:'
+    path: tests/single_element_relocation.cpp
+    title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
@@ -293,6 +307,8 @@ data:
   - benchmarks/active_forest_best_pair.cpp
   - benchmarks/sparse_inversion_edits.cpp
   - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
+  - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
   - daily/tree/DynamicTreeMedian.hpp
@@ -319,8 +335,10 @@ data:
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/single_element_relocation.cpp
   - tests/offline_distinct_substring_ranges.cpp
   - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
   - tests/daily_partition_and_order.cpp
   - tests/daily_dynamic_tree_radius_count.cpp
   - tests/daily_coverage_and_multisets.cpp

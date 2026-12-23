@@ -2,6 +2,10 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/NeighborUnitTransfer.hpp
+    title: "\u96A3\u306B 1 \u500B\u305A\u3064\u79FB\u3057\u3066\u76EE\u6A19\u5217\u306B\
+      \u5408\u308F\u305B\u308B\uFF08\u76F4\u7DDA\u30FB\u5186\u74B0\uFF09"
   - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
@@ -12,6 +16,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
+    path: tests/daily_neighbor_unit_transfer.cpp
+    title: tests/daily_neighbor_unit_transfer.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
@@ -52,8 +59,10 @@ data:
   isVerificationFile: false
   path: daily/graph/detail/WideGraphSum.hpp
   requiredBy:
+  - daily/algorithm/NeighborUnitTransfer.hpp
   - daily/tree/SignedMaximumTreePath.hpp
   - daily/graph/KBestSpanningTrees.hpp
+  - tests/daily_neighbor_unit_transfer.cpp
   - tests/daily_graph_constrained_spanning.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

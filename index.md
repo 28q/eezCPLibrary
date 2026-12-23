@@ -286,6 +286,14 @@ data:
       path: daily/algorithm/CoordinateCompression.hpp
       title: "\u5EA7\u6A19\u5727\u7E2E\u3068\u5883\u754C\u306E\u691C\u7D22"
     - icon: ':warning:'
+      path: daily/algorithm/FixedMaskIntervalXor.hpp
+      title: "\u540C\u3058\u30DE\u30B9\u30AF\u306E\u533A\u9593 XOR \u3067\u76EE\u6A19\
+        \u5217\u306B\u5408\u308F\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/FixedStrideSwapPlan.hpp
+      title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\
+        \u5F62\uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
+    - icon: ':warning:'
       path: daily/algorithm/InversionClassPermutations.hpp
       title: "\u8EE2\u5012\u6570\u3092\u56FA\u5B9A\u3057\u305F\u9806\u5217\u306E\u500B\
         \u6570\u30FB\u8F9E\u66F8\u9806\u9806\u4F4D"
@@ -344,6 +352,10 @@ data:
       title: "\u91CD\u8907\u3092\u542B\u3080\u9806\u5217\u306E\u500B\u6570\u30FB\u9806\
         \u4F4D\u30FB\u9078\u629E"
     - icon: ':warning:'
+      path: daily/algorithm/NeighborUnitTransfer.hpp
+      title: "\u96A3\u306B 1 \u500B\u305A\u3064\u79FB\u3057\u3066\u76EE\u6A19\u5217\
+        \u306B\u5408\u308F\u305B\u308B\uFF08\u76F4\u7DDA\u30FB\u5186\u74B0\uFF09"
+    - icon: ':warning:'
       path: daily/algorithm/OfflineDominance3D.hpp
       title: "3\u6B21\u5143\u306E\u7D2F\u7A4D\u91CD\u307F"
     - icon: ':heavy_check_mark:'
@@ -394,10 +406,18 @@ data:
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
     - icon: ':warning:'
+      path: daily/algorithm/SingleElementRelocation.hpp
+      title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\
+        \u5165\u3059\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/SingleSequenceSplice.hpp
       title: "1 \u56DE\u306E\u30D6\u30ED\u30C3\u30AF\u524A\u9664\u30FB\u633F\u5165\
         \u3001\u307E\u305F\u306F 1 \u8981\u7D20\u306E\u79FB\u52D5\u3067\u5217\u3092\
         \u4E00\u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/SingleStableSortIntervals.hpp
+      title: "1 \u56DE\u306E\u533A\u9593\u5B89\u5B9A\u30BD\u30FC\u30C8\u3067 2 \u5217\
+        \u3092\u4E00\u81F4\u3055\u305B\u308B\u5168\u533A\u9593"
     - icon: ':warning:'
       path: daily/algorithm/SlidingWindowExtrema.hpp
       title: "\u56FA\u5B9A\u5E45\u306E\u5168\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\
@@ -414,6 +434,10 @@ data:
       path: daily/algorithm/SortedPairSumIndex.hpp
       title: "\u4E8C\u5217\u304B\u3089\u4E00\u3064\u305A\u3064\u9078\u3076\u548C\u306E\
         \u9806\u4F4D\u3068\u500B\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/StarSwapPlan.hpp
+      title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\
+        \u6700\u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
     - icon: ':warning:'
       path: daily/algorithm/SubarrayExtremaProfile.hpp
       title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
@@ -2962,6 +2986,10 @@ data:
       title: "\u6B63\u3057\u3044\u62EC\u5F27\u5217\u306E\u88DC\u5B8C\u6570\u30FB\u8F9E\
         \u66F8\u9806\u9806\u4F4D\u30FB\u9806\u4F4D\u9078\u629E"
     - icon: ':warning:'
+      path: daily/string/BinaryPrefixReverseComplement.hpp
+      title: "\u4E8C\u9032\u5217\u3092\u63A5\u982D\u8F9E\u306E\u9006\u9806\u5316\u3068\
+        \ 0\u30FB1 \u53CD\u8EE2\u3067\u5909\u63DB"
+    - icon: ':warning:'
       path: daily/string/BurrowsWheelerTransform.hpp
       title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
     - icon: ':warning:'
@@ -3053,6 +3081,10 @@ data:
       path: daily/string/GlobMatcher.hpp
       title: "\u4EFB\u610F\u9577\u306E\u30EF\u30A4\u30EB\u30C9\u30AB\u30FC\u30C9\u3092\
         \u542B\u3080glob\u7167\u5408"
+    - icon: ':warning:'
+      path: daily/string/GlobalSymbolReplacementPlan.hpp
+      title: "\u5168\u51FA\u73FE\u3092\u4E00\u6589\u7F6E\u63DB\u3059\u308B\u6700\u77ED\
+        \u624B\u9806"
     - icon: ':warning:'
       path: daily/string/GrammarPatternOccurrences.hpp
       title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
@@ -4541,6 +4573,9 @@ data:
       path: tests/daily_binary_grid_rectangles.cpp
       title: tests/daily_binary_grid_rectangles.cpp
     - icon: ':warning:'
+      path: tests/daily_binary_prefix_reverse_complement.cpp
+      title: tests/daily_binary_prefix_reverse_complement.cpp
+    - icon: ':warning:'
       path: tests/daily_bipartite_minimum_weight_edge_cover.cpp
       title: tests/daily_bipartite_minimum_weight_edge_cover.cpp
     - icon: ':warning:'
@@ -4823,6 +4858,12 @@ data:
       path: tests/daily_factorial_coprime_and_chain.cpp
       title: tests/daily_factorial_coprime_and_chain.cpp
     - icon: ':warning:'
+      path: tests/daily_fixed_mask_interval_xor.cpp
+      title: tests/daily_fixed_mask_interval_xor.cpp
+    - icon: ':warning:'
+      path: tests/daily_fixed_stride_swap_plan.cpp
+      title: tests/daily_fixed_stride_swap_plan.cpp
+    - icon: ':warning:'
       path: tests/daily_floating_interval.cpp
       title: tests/daily_floating_interval.cpp
     - icon: ':warning:'
@@ -4894,6 +4935,12 @@ data:
     - icon: ':warning:'
       path: tests/daily_global_relabel.cpp
       title: tests/daily_global_relabel.cpp
+    - icon: ':warning:'
+      path: tests/daily_global_symbol_replacement.cpp
+      title: tests/daily_global_symbol_replacement.cpp
+    - icon: ':warning:'
+      path: tests/daily_global_symbol_replacement_usaco.cpp
+      title: tests/daily_global_symbol_replacement_usaco.cpp
     - icon: ':warning:'
       path: tests/daily_golden_section_minimum.cpp
       title: tests/daily_golden_section_minimum.cpp
@@ -5104,6 +5151,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_multiplicative_partition_index.cpp
       title: tests/daily_multiplicative_partition_index.cpp
+    - icon: ':warning:'
+      path: tests/daily_neighbor_unit_transfer.cpp
+      title: tests/daily_neighbor_unit_transfer.cpp
     - icon: ':warning:'
       path: tests/daily_nelder_mead.cpp
       title: tests/daily_nelder_mead.cpp
@@ -5405,6 +5455,9 @@ data:
       path: tests/daily_single_sequence_splice.cpp
       title: tests/daily_single_sequence_splice.cpp
     - icon: ':warning:'
+      path: tests/daily_single_stable_sort_intervals.cpp
+      title: tests/daily_single_stable_sort_intervals.cpp
+    - icon: ':warning:'
       path: tests/daily_small_alphabet_range_lis.cpp
       title: tests/daily_small_alphabet_range_lis.cpp
     - icon: ':warning:'
@@ -5452,6 +5505,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_standard_structures.cpp
       title: tests/daily_standard_structures.cpp
+    - icon: ':warning:'
+      path: tests/daily_star_swap_plan.cpp
+      title: tests/daily_star_swap_plan.cpp
     - icon: ':warning:'
       path: tests/daily_static_range_distinct_value_index.cpp
       title: tests/daily_static_range_distinct_value_index.cpp
@@ -6133,6 +6189,9 @@ data:
     - icon: ':warning:'
       path: tests/short_cycles.cpp
       title: tests/short_cycles.cpp
+    - icon: ':warning:'
+      path: tests/single_element_relocation.cpp
+      title: tests/single_element_relocation.cpp
     - icon: ':warning:'
       path: tests/smawk_convex_farthest.cpp
       title: tests/smawk_convex_farthest.cpp

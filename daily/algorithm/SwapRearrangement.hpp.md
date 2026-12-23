@@ -295,7 +295,7 @@ int main() {
     std::vector<int> p{1, 2, 3, 2}, q{2, 3, 1, 2};
     auto free = arbitrary_swap_plan(p,q);
     assert(free && free->minimum() && free->swaps.size() == 2);
-    std::vector<std::pair<int,int>> edges{{0,1},{1,2}};
+    std::vector<std::pair<int,int>> edges{ {0,1},{1,2}};
     auto along = EdgeSwapPlan::build(p,q,edges);
     assert(along);
     along->for_each_swap([&](int i,int j){ std::swap(p[i],p[j]); });

@@ -10,6 +10,10 @@ data:
     title: "\u6700\u9577\u5358\u8ABF\u90E8\u5206\u5217\u306E\u9577\u3055\u3068\u500B\
       \u6570"
   - icon: ':warning:'
+    path: daily/algorithm/SingleElementRelocation.hpp
+    title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
+      \u3059\u308B\u6700\u5C0F\u56DE\u6570"
+  - icon: ':warning:'
     path: daily/data-structure/SmallAlphabetRangeLIS.hpp
     title: "\u5024\u57DF\u304C\u5C0F\u3055\u3044\u5217\u306E\u70B9\u66F4\u65B0\u4ED8\
       \u304D\u533A\u9593 LIS"
@@ -22,6 +26,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_temporal_and_subarray_order.cpp
     title: tests/daily_temporal_and_subarray_order.cpp
+  - icon: ':warning:'
+    path: tests/single_element_relocation.cpp
+    title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-other/yosupo-longest-increasing-subsequence.test.cpp
@@ -86,9 +93,11 @@ data:
   requiredBy:
   - benchmarks/small_alphabet_range_lis.cpp
   - daily/algorithm/LongestMonotoneSubsequenceCount.hpp
+  - daily/algorithm/SingleElementRelocation.hpp
   - daily/data-structure/SmallAlphabetRangeLIS.hpp
   - tests/daily_small_alphabet_range_lis.cpp
   - tests/daily_sequence.cpp
+  - tests/single_element_relocation.cpp
   - tests/daily_temporal_and_subarray_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

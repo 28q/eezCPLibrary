@@ -6,6 +6,10 @@ data:
     title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/FixedStrideSwapPlan.hpp
+    title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\u5F62\
+      \uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
+  - icon: ':warning:'
     path: daily/string/ConstrainedAdjacentSwaps.hpp
     title: "\u7981\u6B62\u7D44\u304C\u3042\u308B\u96A3\u63A5\u4EA4\u63DB\u306E\u6700\
       \u5C0F\u56DE\u6570"
@@ -15,6 +19,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_constrained_adjacent_swaps.cpp
     title: tests/daily_constrained_adjacent_swaps.cpp
+  - icon: ':warning:'
+    path: tests/daily_fixed_stride_swap_plan.cpp
+    title: tests/daily_fixed_stride_swap_plan.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -122,8 +129,10 @@ data:
   isVerificationFile: false
   path: daily/string/AdjacentSwapStringDistance.hpp
   requiredBy:
+  - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/string/ConstrainedAdjacentSwaps.hpp
   - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
   - tests/daily_constrained_adjacent_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
