@@ -1,0 +1,56 @@
+name: Daily transformation plans II
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/IntervalExtremumOverwrite.hpp'
+      - 'daily/algorithm/RectangleCornerFlips.hpp'
+      - 'daily/algorithm/StablePartitionRounds.hpp'
+      - 'daily/algorithm/TwoRoundSwapPlan.hpp'
+      - 'daily/algorithm/AdjacentTripleRotation.hpp'
+      - 'daily/algorithm/SingleRailwayStack.hpp'
+      - 'daily/algorithm/PancakePrefixRearrangement.hpp'
+      - 'daily/algorithm/ValueGapSwapIndex.hpp'
+      - 'daily/algorithm/ParallelSwapRounds.hpp'
+      - 'docs/algorithm/IntervalExtremumOverwrite.md'
+      - 'docs/algorithm/RectangleCornerFlips.md'
+      - 'docs/algorithm/StablePartitionRounds.md'
+      - 'docs/algorithm/TwoRoundSwapPlan.md'
+      - 'docs/algorithm/AdjacentTripleRotation.md'
+      - 'docs/algorithm/SingleRailwayStack.md'
+      - 'docs/algorithm/PancakePrefixRearrangement.md'
+      - 'docs/algorithm/ValueGapSwapIndex.md'
+      - 'docs/algorithm/ParallelSwapRounds.md'
+      - 'tests/daily_interval_extremum_overwrite.cpp'
+      - 'tests/daily_rectangle_corner_flips.cpp'
+      - 'tests/stable_partition_rounds.cpp'
+      - 'tests/daily_two_round_swap_plan.cpp'
+      - 'tests/daily_adjacent_triple_rotation.cpp'
+      - 'tests/single_railway_stack.cpp'
+      - 'tests/daily_pancake_prefix_rearrangement.cpp'
+      - 'tests/daily_value_gap_swap_index.cpp'
+      - 'tests/parallel_swap_rounds.cpp'
+      - 'daily/algorithm/LeafRoutedEdgeSwaps.hpp'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/algorithm/LeafRoutedEdgeSwaps.md'
+      - 'tests/daily_leaf_routed_edge_swaps.cpp'
+      - 'verification/abc233f_leaf_routing.cpp'
+      - 'verification/check_abc233f_leaf_routing.py'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/tree/LinkCutPathFold.hpp'
+      - 'benchmarks/pancake_prefix_rearrangement.cpp'
+      - 'tests/sequence_transforms/check_batch2.py'
+      - '.github/workflows/daily-sequence-plans-batch2.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, rendered-source examples and joint inclusion
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_batch2.py
