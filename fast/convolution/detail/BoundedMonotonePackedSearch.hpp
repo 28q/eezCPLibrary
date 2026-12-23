@@ -1,5 +1,6 @@
 #pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotonePackedSearch.hpp
 // https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePackedSearch.hpp.html
+#include "BoundedMonotoneWork.hpp"
 #if defined(__SSE2__)
 #include <algorithm>
 #include <array>
@@ -71,7 +72,7 @@ inline Z mid(Vec x){return Z(_mm_cvtsi128_si32(_mm_srli_si128(x,4)));}
 template<class Init>
 std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,
                                    const std::vector<std::uint32_t>& rb, Init init,
-                                   std::size_t minimum_side=8192) {
+                                   std::size_t minimum_side=8192, TreeBudget* budget=nullptr) {
     const auto shorter=std::min(a.size(),rb.size()),longer=std::max(a.size(),rb.size());
     if(shorter<std::max<std::size_t>(16,minimum_side)||longer>1'000'000||longer>8*shorter)return {};
     constexpr int W=lane_count, B=16, base=4;
@@ -134,6 +135,7 @@ std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,
                 for(int i=std::max(L,l);i<std::min(R,r);++i)direct(i);
         }
         if(K==W && unresolved && L<R){
+            unsigned expanded=0;
             Vec vv=load(best.data()),pp=load(where.data());
             const auto live=allowed(load(need.data()));
             const auto lower=[&](int d,int i){
@@ -141,6 +143,7 @@ std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,
             };
             const auto search=[&](auto&& self,int d,int i,Vec lb)->void{
                 if(!any(both(less(lb,vv),live)))return;
+                ++expanded;
                 if(!d){
                     Vec now=vv;
                     for(int j=i;j<i+B;++j)
@@ -170,6 +173,7 @@ std::vector<std::uint32_t> product(const std::vector<std::uint32_t>& a,
             }
             for(;i<R;++i)thin(i);
             store(best.data(),vv);store(where.data(),pp);
+            if(budget)budget->charge(expanded);
         }
         for(int q=0;q<K;++q)out[k+K-1-q]=best[q];
     }

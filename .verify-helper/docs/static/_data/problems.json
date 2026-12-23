@@ -28502,12 +28502,12 @@
     "find": [
       "各添字和 k での min(a[i]+b[j]) (i+j=k)。"
     ],
-    "how": "bounded_monotone_min_plus(a,b) に2列を渡す。傾き、凸性、連続区間、残差に応じて厳密な計算経路を選ぶ。",
+    "how": "bounded_monotone_min_plus(a,b) に2列を渡す。凸性や周期性などの特殊経路が重ければ、決定的な一般解法に切り替える。",
     "constraints": [
       "一方が空なら空を返す。非空なら出力長は符号付き32ビット最大値以下。",
       "結果は符号付き128ビット、AVX2不要。一般の単調入力を凸とはみなさない。"
     ],
-    "cost": "一方が凸なら O(N+M)。共通傾きの残差・連続区間が小さい場合も高速化。一般の最悪は二次時間。",
+    "cost": "一方が凸なら O(N+M)。共通傾きの残差・連続区間が小さい場合も高速化。値域が O(L) なら決定的最悪 L^(3/2+o(1))（L=N+M）。",
     "cost_parts": [
       {
         "text": "一方が凸なら "
@@ -28517,10 +28517,17 @@
         "tex": "O(N+M)"
       },
       {
-        "text": "。共通傾きの残差・連続区間が小さい場合も高速化。一般の最悪は二次時間。"
+        "text": "。値域が O(L) なら決定的最悪 "
+      },
+      {
+        "text": "L^(3/2+o(1))",
+        "tex": "L^{3/2+o(1)}"
+      },
+      {
+        "text": "（L=N+M）。"
       }
     ],
-    "tags": "単調 有界 min-plus minplus 最小和畳み込み 畳み込み ナップサック bounded monotone convolution convex SMAWK 128 bit"
+    "tags": "単調 有界 min-plus minplus 決定的 bounded range 最小和畳み込み 畳み込み ナップサック bounded monotone convolution convex SMAWK 128 bit"
   },
   "fast/convolution/SparseNonnegativeConvolution.hpp": {
     "problem": "非負整数係数の疎な畳み込み",
