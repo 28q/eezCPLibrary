@@ -63,22 +63,27 @@ struct Data {
 inline U64 flat_remainder(const Data& v) {
     using K=coefficient_detail::F998;
     const Size q=Size(v.q),s=2*q-1,t=std::bit_ceil(s*v.out);
+    if(!v.rem)return 0;
+    const bool subtract=v.starts!=U64(v.n)*v.m;
     K::Plan plan(t);
     std::vector<U32> x(t),y(t),all;
     for(Size i=0;i<v.n;++i)x[s*i+v.a[i]]=1;
     for(Size j=0;j<v.m;++j)y[s*j+v.b[j]]=1;
     plan.product(x,y);
-    all=std::move(x);x.assign(t,0);std::fill(y.begin(),y.end(),0);
-    for(Size i=0;i<v.n;++i)if(!v.fa[i])x[s*i+v.a[i]]=1;
-    for(Size j=0;j<v.m;++j)if(!v.fb[j])y[s*j+v.b[j]]=1;
-    plan.product(x,y);
+    all=std::move(x);
+    if(subtract) {
+        x.assign(t,0);std::fill(y.begin(),y.end(),0);
+        for(Size i=0;i<v.n;++i)if(!v.fa[i])x[s*i+v.a[i]]=1;
+        for(Size j=0;j<v.m;++j)if(!v.fb[j])y[s*j+v.b[j]]=1;
+        plan.product(x,y);
+    }
     U64 ret=0;
     std::vector<U32> pref(q+1);
     for(Size k=0;k<v.out;++k) {
         const Size off=k*s;
         for(Size e=0;e<q;++e) {
-            U32 f=all[off+e]-x[off+e];
-            if(e+q<s)f+=all[off+e+q]-x[off+e+q];
+            U32 f=all[off+e]-(subtract?x[off+e]:0);
+            if(e+q<s)f+=all[off+e+q]-(subtract?x[off+e+q]:0);
             pref[e+1]=pref[e]+f;
         }
         Size L=Size(v.l[k]);
@@ -95,10 +100,12 @@ inline U64 flat_remainder(const Data& v) {
 // y^(-e) over e with e mod q in the three requested intervals starting at
 // L,L+1,L+2. This folds the residue axis without requiring a q-th root.
 template<class K,class F> U64 streamed_remainder(const Data& v) {
+    if(!v.rem)return 0;
+    const bool subtract=v.starts!=U64(v.n)*v.m;
     const Size q=Size(v.q), d=std::bit_ceil(2*q-1), mask=d-1;
     const Size z=std::bit_ceil(v.out);
     typename K::Plan plan(z);
-    std::vector<F> tw(d),x(z),y(z),all(v.out),acc(v.out),pref(q+1),weights(q);
+    std::vector<F> tw(d),x(z),y(z),all(subtract?v.out:0),acc(v.out),pref(q+1),weights(q);
     const F root=K::root(d);
     tw[0]=1;
     for(Size j=1;j<d;++j)tw[j]=K::mul(tw[j-1],root);
@@ -107,12 +114,15 @@ template<class K,class F> U64 streamed_remainder(const Data& v) {
         std::fill(x.begin()+v.n,x.end(),F(0));
         for(Size j=0;j<v.m;++j)y[j]=tw[(h*v.b[j])&mask];
         std::fill(y.begin()+v.m,y.end(),F(0));
-        plan.product(x,y);std::copy_n(x.begin(),v.out,all.begin());
-        for(Size i=0;i<v.n;++i)x[i]=v.fa[i]?F(0):tw[(h*v.a[i])&mask];
-        std::fill(x.begin()+v.n,x.end(),F(0));
-        for(Size j=0;j<v.m;++j)y[j]=v.fb[j]?F(0):tw[(h*v.b[j])&mask];
-        std::fill(y.begin()+v.m,y.end(),F(0));
         plan.product(x,y);
+        if(subtract){
+            std::copy_n(x.begin(),v.out,all.begin());
+            for(Size i=0;i<v.n;++i)x[i]=v.fa[i]?F(0):tw[(h*v.a[i])&mask];
+            std::fill(x.begin()+v.n,x.end(),F(0));
+            for(Size j=0;j<v.m;++j)y[j]=v.fb[j]?F(0):tw[(h*v.b[j])&mask];
+            std::fill(y.begin()+v.m,y.end(),F(0));
+            plan.product(x,y);
+        }
         for(Size e=0;e<q;++e){
             F u=tw[(U64(0)-U64(h)*e)&mask];
             if(e+q<2*q-1)u=K::add(u,tw[(U64(0)-U64(h)*(e+q))&mask]);
@@ -126,7 +136,7 @@ template<class K,class F> U64 streamed_remainder(const Data& v) {
         for(Size L=0;L<q;++L){const F p2=window((L+2)%q);
             weights[L]=K::add(K::add(p0,p1),p2);p0=p1;p1=p2;}
         for(Size k=0;k<v.out;++k)
-            acc[k]=K::add(acc[k],K::mul(K::sub(all[k],x[k]),weights[Size(v.l[k])]));
+            acc[k]=K::add(acc[k],K::mul(subtract?K::sub(all[k],x[k]):x[k],weights[Size(v.l[k])]));
     }
     const F scale=K::inverse_size(d);
     U64 answer=0;
@@ -152,5 +162,65 @@ inline __uint128_t modulus_score(const std::vector<std::uint64_t>& A,
     if(2*Q-1<=flat_limit/s.out)return s.base+flat_remainder(s);
     if(s.out<=(Size(1)<<23))return s.base+streamed_remainder<coefficient_detail::F998,U32>(s);
     return s.base+streamed_remainder<coefficient_detail::FGold,U64>(s);
+}
+
+// Sum modulus_score over buckets 1,2,...,d. Along a diagonal, a pair is
+// a segment start at scale 2^s iff at least one adjacent floor changes:
+// exactly s < max(bit_width(A[i]^A[i-1]), bit_width(B[j]^B[j+1])).
+// The endpoint is always active. Tabulate the contribution for this prefix
+// of scales and the pair's residue, then visit each active pair only once.
+inline __uint128_t modulus_score_all(const std::vector<std::uint64_t>& A,
+        const std::vector<std::uint64_t>& B,const std::vector<std::uint64_t>& prev,
+        std::uint64_t q,std::uint64_t d) {
+    using namespace score_detail;
+    const Size n=A.size(),m=B.size(),out=prev.size();
+    if(!std::has_single_bit(d)||!q||!n||!m||out!=n+m-1)throw std::invalid_argument("modulus_score_all shape");
+    const unsigned levels=unsigned(std::bit_width(d));
+    const auto standard=[&] {
+        W x=0; for(unsigned s=0;s<levels;++s)x+=modulus_score(A,B,prev,q,U64(1)<<s); return x;
+    };
+    // Cap exact visits by O~((n+m)*q) and table space by O(n+m+q).
+    if(W(q)*3*(levels+1)>std::max<W>(4096,W(8)*out+q) ||
+       W(q)*3*(levels+1)>W(1)<<22)return standard();
+    std::vector<unsigned char> ha(n),hb(m);
+    std::array<U64,66> ca{},cb{};
+    for(Size i=0;i<n;++i){ha[i]=i?std::min<unsigned>(levels,std::bit_width(A[i]^A[i-1])):levels;++ca[ha[i]];}
+    for(Size j=0;j<m;++j){hb[j]=j+1<m?std::min<unsigned>(levels,std::bit_width(B[j]^B[j+1])):levels;++cb[hb[j]];}
+    const U64 pairs=U64(n)*m-ca[0]*cb[0];
+    if(W(pairs)>W(64)*q*out*std::bit_width(out))return standard();
+    const Size stride=3*Size(q);
+    std::vector<U32> lut(stride*(levels+1));
+    U64 na=n-ca[0],nb=m-cb[0]; W base=0;
+    for(unsigned s=0;s<levels;++s) {
+        const W radius=W(4)<<s,window=2*radius+1;
+        const U64 starts=U64(n)*m-(n-na)*(m-nb);
+        base+=W(3)*starts*(window/q);
+        const U64 rem=U64(window%q),rad=U64(radius%q);
+        U32* row=lut.data()+(s+1)*stride;
+        for(Size e=0;e<q;++e){
+            U64 x=(e+rad)%q;
+            unsigned h=0;
+            for(unsigned t=0;t<3;++t){h+=x<rem;x=x?x-1:q-1;}
+            row[e]=row[e+q]=row[e+2*q]=lut[s*stride+e]+h;
+        }
+        na-=ca[s+1];nb-=cb[s+1];
+    }
+    if(q==1)return base;
+    std::vector<U32> b(m),l(out),col(m);
+    std::vector<Size> active;
+    for(Size j=0;j<m;++j){b[j]=U32(B[j]%q);if(hb[j])active.push_back(j);}
+    for(Size k=0;k<out;++k)l[k]=U32(q-U64((W(2)*prev[k])%q));
+    for(unsigned h=0;h<=levels;++h)if(ca[h]){
+        for(Size j=0;j<m;++j)col[j]=U32(stride*std::max<unsigned>(h,hb[j]))+b[j];
+        for(Size i=0;i<n;++i)if(ha[i]==h){
+            const U32 a=U32(A[i]%q); const U32* t=lut.data()+a;
+            U64 sum=0;const U32* ls=l.data()+i;
+            if(h || active.size()>m/4)
+                for(Size j=0;j<m;++j)sum+=t[col[j]+ls[j]];
+            else for(Size j:active)sum+=t[col[j]+ls[j]];
+            base+=sum;
+        }
+    }
+    return base;
 }
 } // namespace eez::fast::bounded_monotone_min_plus_detail::paper_minplus

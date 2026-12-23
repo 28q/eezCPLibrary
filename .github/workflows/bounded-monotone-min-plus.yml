@@ -6,6 +6,7 @@ on:
       - "fast/convolution/detail/BoundedMonotonePaper*.hpp"
       - "fast/convolution/detail/BoundedMonotoneModulusScore.hpp"
       - "fast/convolution/detail/BoundedMonotoneWork.hpp"
+      - "fast/convolution/detail/BoundedMonotoneRefineTiles.hpp"
       - "tests/bounded_monotone_paper*.cpp"
       - "fast/convolution/detail/BoundedMonotoneParity.hpp"
       - "fast/convolution/detail/BoundedMonotonePackedSearch.hpp"
@@ -35,6 +36,7 @@ on:
       - "tests/bounded_monotone_value_dual.cpp"
       - "tests/bounded_monotone_marginal.cpp"
       - "tests/bounded_monotone_marginal_fixtures.hpp"
+      - "benchmarks/bounded_monotone_paper.cpp"
       - "benchmarks/bounded_monotone_min_plus.cpp"
       - "benchmarks/bounded_monotone_periods.cpp"
       - "benchmarks/bounded_monotone_one_width.cpp"
@@ -63,6 +65,12 @@ jobs:
           /tmp/paper
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_paper_kernels.cpp -o /tmp/paper-kernels
           /tmp/paper-kernels
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_paper_tiles.cpp -o /tmp/paper-tiles
+          /tmp/paper-tiles
+          "$CXX" $flags -DEEZ_BOUNDED_MINPLUS_DISABLE_SIMD tests/bounded_monotone_paper_tiles.cpp -o /tmp/paper-tiles-scalar
+          /tmp/paper-tiles-scalar
+          "$CXX" $flags benchmarks/bounded_monotone_paper.cpp -o /tmp/bench-paper
+          /tmp/bench-paper 1024 997 irregular 278351
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_low_runs.cpp -o /tmp/periodic
           /tmp/periodic full
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_affine_periods.cpp -o /tmp/affine-periodic

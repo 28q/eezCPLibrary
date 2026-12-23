@@ -1,6 +1,7 @@
 #pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotonePaper.hpp
 // https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotonePaper.hpp.html
 #include "BoundedMonotoneModulusScore.hpp"
+#include "BoundedMonotoneRefineTiles.hpp"
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -37,7 +38,7 @@ inline Vec direct_unsigned(const Vec& a,const Vec& b) {
 
 struct Statistics {
     u64 run_levels=0, fixed_levels=0, selected_levels=0, direct_levels=0;
-    u64 candidates_scored=0, nodes=0, fixed_aborts=0;
+    u64 candidates_scored=0, nodes=0, fixed_aborts=0, tile_levels=0, tile_aborts=0;
 };
 
 // Internal test seam. The public functions always use adaptive, which retains
@@ -88,9 +89,7 @@ inline u64 good_modulus(const Vec& a,const Vec& b,const Vec& prev,
         u64 next=q;
         for(unsigned p:primes) {
             const u64 mod=q*p;
-            u128 score=0;
-            for(u64 width=1;width<=d;width*=2)
-                score+=modulus_score(a,b,prev,mod,width);
+            const u128 score=modulus_score_all(a,b,prev,mod,d);
             if(score<best) {best=score;next=mod;}
             ++stats.candidates_scored;
         }
@@ -121,11 +120,23 @@ struct Partitions {
     }
 };
 
-inline bool near_nonzero_multiple(u64 magnitude,u64 q,u64 radius) {
-    if(magnitude < q) return q-magnitude <= radius;
-    const u64 residue=magnitude%q;
-    return std::min(residue,q-residue)<=radius;
-}
+// q is constant throughout a refinement: a mask or one high multiplication
+// computes each residue exactly. floor(2^64/q) underestimates its quotient
+// by at most one for every uint64 input.
+struct Reducer {
+    u64 q,magic;bool power;
+    explicit Reducer(u64 mod):q(mod),magic(mod==1?0:u64((u128(1)<<64)/mod)),
+                              power(std::has_single_bit(mod)){}
+    u64 rem(u64 x)const {
+        if(power)return x&(q-1);
+        const u64 r=x-u64((u128(x)*magic)>>64)*q;
+        return r<q?r:r-q;
+    }
+    bool near(u64 gap,u64 radius)const {
+        if(gap<q) return q-gap<=radius;
+        const u64 r=rem(gap);return std::min(r,q-r)<=radius;
+    }
+};
 
 // For each k, the exact value is 2*prev[k], +1 or +2. Count witnesses
 // modulo q, then remove whole constant intervals whose sum is a false alias.
@@ -134,45 +145,45 @@ inline bool near_nonzero_multiple(u64 magnitude,u64 q,u64 radius) {
 inline Vec refine(const Vec& a,const Vec& b,const Vec& prev,
                   const Partitions& parts,int top,u64 q,u64 limit,Statistics& st) {
     const int n=int(a.size()),m=int(b.size()),L=int(prev.size());
+    const Reducer mod(q);
     std::vector<u32> x(n),y(m);
-    for(int i=0;i<n;++i) x[i]=u32(a[i]%q);
-    for(int j=0;j<m;++j) y[j]=u32(b[j]%q);
-    std::vector<std::array<std::int64_t,6>> target(L);
-    for(int k=0;k<L;++k) for(int s=0;s<3;++s) {
-        const auto r=(2*prev[k]+s)%q;
-        target[k][s]=std::int64_t(r); target[k][s+3]=std::int64_t(r+q);
-    }
-    const auto all=count_exact(x,y,target);
+    for(int i=0;i<n;++i) x[i]=u32(mod.rem(a[i]));
+    for(int j=0;j<m;++j) y[j]=u32(mod.rem(b[j]));
+    const auto all=count_residue2(x,y,prev,q);
     u64 seen=0;
     Vec out(L);
     for(int k=0;k<L;++k) {
         const u64 base=2*prev[k];
-        std::array<u64,3> c{};
-        for(int t=0;t<3;++t) c[t]=u64(all[k][t])+all[k][t+3];
+        std::array<u64,2> c{all[k][0],all[k][1]};
         const int lo=std::max(0,k-(m-1)),hi=std::min(n-1,k)+1;
         // The endpoint is a genuine witness and supplies a free upper bound.
-        const u64 upper=std::min(a[lo]+b[k-lo],a[hi-1]+b[k-hi+1]);
+        u64 upper=std::min(a[lo]+b[k-lo],a[hi-1]+b[k-hi+1]);
         int active=0;
         for(int t=0;t<2;++t) if(c[t]&&base+t<upper) active|=1<<t;
         const auto walk=[&](auto&& self,int s,int l,int h,int mask)->bool {
             if(++seen>limit)return false;
             const u64 sum=a[l]+b[k-l],radius=u64(4)<<s;
+            // This pair is real, not just a modular witness. If it
+            // reaches the certified floor we need no further corrections.
+            upper=std::min(upper,sum);
+            if(upper==base)return true;
+            if(upper==base+1)mask&=1;
             int next=0;
             for(int t=0;t<2;++t) if(mask>>t&1) {
                 const u64 T=base+t;
                 const u64 gap=sum>=T?sum-T:T-sum;
                 if(!s) {
-                    if(gap&&gap%q==0) c[t]-=u64(h-l);
-                } else if(near_nonzero_multiple(gap,q,radius)) next|=1<<t;
+                    if(gap&&mod.rem(gap)==0) c[t]-=u64(h-l);
+                } else if(mod.near(gap,radius)) next|=1<<t;
             }
-            if(next) for(int i=l;i<h;) {
+            if(next) for(int i=l;i<h&&upper!=base;) {
                 const int j=parts.end(s-1,k,i,h);
                 if(!self(self,s-1,i,j,next)) return false;
                 i=j;
             }
             return true;
         };
-        if(active) for(int i=lo;i<hi;) {
+        if(active) for(int i=lo;i<hi&&upper!=base;) {
             const int j=parts.end(top,k,i,hi);
             if(!walk(walk,top,i,j,active)) {st.nodes+=seen;return {};}
             i=j;
@@ -193,12 +204,27 @@ inline Vec solve_normalized(const Vec& original_a,const Vec& original_b,
     const u64 L=original_a.size()+original_b.size()-1;
     Vec prev(L,0),a(original_a.size()),b(original_b.size());
     const u64 pairs=u64(a.size())*b.size();
+    bool tried_full=false;
     for(int bit=int(std::bit_width(v))-1;bit>=0;--bit) {
         for(std::size_t i=0;i<a.size();++i)a[i]=original_a[i]>>bit;
         for(std::size_t j=0;j<b.size();++j)b[j]=original_b[j]>>bit;
         const u64 level_v=v>>bit,d=root_scale(level_v);
         if(plan==Plan::adaptive) {
             // At the high bits the number of distinct levels is often tiny.
+            if(auto res=run_product(a,b,std::min(2*L*d,12*L));!res.empty()) {
+                ++st.run_levels;prev=std::move(res);continue;
+            }
+            if(!tried_full && bit>0 && bit<=9) {
+                tried_full=true;
+                if(auto res=tile_detail::run(original_a,original_b,prev,160*L,
+                                             tile_detail::kernel(),u64(2)<<bit);!res.empty()) {
+                    ++st.tile_levels;return res;
+                }
+            }
+            if(auto res=tile_detail::run(a,b,prev,96*L);!res.empty()) {
+                ++st.tile_levels;prev=std::move(res);continue;
+            }
+            ++st.tile_aborts;
             if(auto res=run_product(a,b,2*L*d);!res.empty()) {
                 ++st.run_levels;prev=std::move(res);continue;
             }
@@ -221,6 +247,37 @@ inline Vec solve_normalized(const Vec& original_a,const Vec& original_b,
         ++st.selected_levels;
     }
     return prev;
+}
+
+// The endpoint slope used by the general branch-and-bound search can be
+// misleading after an isolated jump. A handful of cheap secants supplies
+// a candidate; accept ONLY when both entire operands consist of <=4 narrow
+// affine strips separated by large jumps. This is a routing hint, not proof
+// of coefficient values. The general exact solver still certifies each one.
+inline bool prefer_tiled_strips(IntSpan a,IntSpan b,u64 v) {
+    if(std::min(a.size(),b.size())<1024 || v>16*(a.size()+b.size()))return false;
+    constexpr int den=16;
+    std::array<i128,16> slopes{};unsigned pos=0;
+    for(const auto h:{a,b})for(unsigned t=0;t<8;++t) {
+        const auto i=std::size_t(t)*(h.size()-1)/8,j=std::size_t(t+1)*(h.size()-1)/8;
+        slopes[pos++]=((i128(h[j])-h[i])*den+(j-i)/2)/(j-i);
+    }
+    std::sort(slopes.begin(),slopes.end());const i128 slope=(slopes[7]+slopes[8])/2;
+    const auto strips=[&](IntSpan h,bool sample) {
+        i128 mn=0,mx=0;int count=1;
+        const auto add=[&](std::size_t i) {
+            const i128 r=(i128(h[i])-h.front())*den-i128(i)*slope;
+            const i128 low=std::min(mn,r),high=std::max(mx,r);
+            if(high-low<=8*den){mn=low;mx=high;return true;}
+            if(r>mn-64*den&&r<mx+64*den)return false;
+            mn=mx=r;return ++count<=4;
+        };
+        if(sample){for(unsigned t=1;t<=32;++t)if(!add(std::size_t(t)*(h.size()-1)/32))return 0;}
+        else for(std::size_t i=1;i<h.size();++i)if(!add(i))return 0;
+        return count;
+    };
+    const int x=strips(a,true),y=strips(b,true);
+    return x&&y&&x+y>2&&strips(a,false)&&strips(b,false);
 }
 
 inline std::vector<i128> solve(IntSpan a,IntSpan b,Plan plan=Plan::adaptive,
