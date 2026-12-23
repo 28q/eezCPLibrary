@@ -1,0 +1,28 @@
+name: Move-to-end sequence transforms
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/MoveToEndTransform.hpp'
+      - 'docs/algorithm/MoveToEndTransform.md'
+      - 'tests/move_to_end_transform.cpp'
+      - '.github/workflows/move-to-end-transform.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare operation distances and replay physical witnesses
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/move_to_end_transform.cpp -o /tmp/check-end
+          /tmp/check-end
+          awk '/^~~~cpp$/{p=1;next} /^~~~$/{p=0} p' docs/algorithm/MoveToEndTransform.md > /tmp/use-end.cpp
+          "$CXX" "${flags[@]}" -I. /tmp/use-end.cpp -o /tmp/use-end
+          /tmp/use-end
