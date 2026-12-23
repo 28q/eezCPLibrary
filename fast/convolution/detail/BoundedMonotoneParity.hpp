@@ -1,6 +1,7 @@
 #pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/detail/BoundedMonotoneParity.hpp
 // https://28q.github.io/eezCPLibrary/fast/convolution/detail/BoundedMonotoneParity.hpp.html
 
+#include "BoundedMonotoneWork.hpp"
 #include <algorithm>
 #include <bit>
 #include <cstddef>
@@ -40,7 +41,7 @@ inline Shape phase_sample(Span a){
     return w;
 }
 
-inline std::vector<I> product(Span a,Span b,int floor=8192){
+inline std::vector<I> product(Span a,Span b,int floor=8192,TreeBudget* budget=nullptr){
     if(std::min(a.size(),b.size())<std::size_t(std::max(floor,2)))return {};
     const auto ap=phase_sample(a),bp=phase_sample(b);
     if(ap.lower_high<bp.upper_low || bp.lower_high<ap.upper_low)return {};
@@ -126,9 +127,11 @@ inline std::vector<I> product(Span a,Span b,int floor=8192){
         };
         visit(ei);visit(oi);visit(l);visit(r-1);
         if(ei+1<r)visit(ei+1);
+        unsigned expanded=0;
         const auto lower=[&](int t,int i){return T(am[t][i>>(lg+t)]+bm[t][i+offset]);};
         const auto search=[&](auto&& self,int t,int i,T bound)->void {
             if(bound>=ev && (!odd || bound>=od))return;
+            ++expanded;
             if(t==0) {
                 T ne=ev,no=od;
                 if(!odd || bound>=od) {
@@ -166,6 +169,7 @@ inline std::vector<I> product(Span a,Span b,int floor=8192){
         }
         for(;i<r;++i)visit(i);
         prev_even=ei;prev_odd=oi;
+        if(budget)budget->charge(expanded);
         out[2*k]=base+ev;
         if(odd)out[2*k+1]=base+I(low)+od;
     }

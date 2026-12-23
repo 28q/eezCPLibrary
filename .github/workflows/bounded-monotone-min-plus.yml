@@ -3,6 +3,10 @@ on:
   pull_request:
     paths:
       - "fast/convolution/BoundedMonotoneMinPlus.hpp"
+      - "fast/convolution/detail/BoundedMonotonePaper*.hpp"
+      - "fast/convolution/detail/BoundedMonotoneModulusScore.hpp"
+      - "fast/convolution/detail/BoundedMonotoneWork.hpp"
+      - "tests/bounded_monotone_paper*.cpp"
       - "fast/convolution/detail/BoundedMonotoneParity.hpp"
       - "fast/convolution/detail/BoundedMonotonePackedSearch.hpp"
       - "fast/convolution/detail/BoundedMonotoneSparseCurvature.hpp"
@@ -55,6 +59,10 @@ jobs:
           flags="-std=c++20 -O2 -Wall -Wextra -Werror -D_GLIBCXX_ASSERTIONS -I."
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_min_plus.cpp -o /tmp/check
           /tmp/check
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_paper.cpp -o /tmp/paper
+          /tmp/paper
+          "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_paper_kernels.cpp -o /tmp/paper-kernels
+          /tmp/paper-kernels
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_low_runs.cpp -o /tmp/periodic
           /tmp/periodic full
           "$CXX" $flags -fsanitize=undefined -fno-sanitize-recover=all tests/bounded_monotone_affine_periods.cpp -o /tmp/affine-periodic

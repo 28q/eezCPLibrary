@@ -2,6 +2,8 @@
 // https://28q.github.io/eezCPLibrary/fast/convolution/BoundedMonotoneMinPlus.hpp.html
 #include "../../daily/convolution/ConvexKernelMin.hpp"
 #include "../../daily/convolution/ntt998.hpp"
+#include "detail/BoundedMonotonePaper.hpp"
+#include "detail/BoundedMonotoneWork.hpp"
 #include "detail/BoundedMonotoneAffinePeriods.hpp"
 #include "detail/BoundedMonotoneAffinePieces.hpp"
 #include "detail/BoundedMonotoneLowBand.hpp"
@@ -451,7 +453,7 @@ std::pair<std::vector<T>, T> small_band_seed(const std::vector<T>& a,
 
 template<class T>
 std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
-                      bool allow_tiled = false, bool allow_packet = false) {
+                      bool allow_tiled = false, bool allow_packet = false, TreeBudget* budget = nullptr) {
     const int n = int(a.size()), m = int(reversed_b.size()), len = n + (m - 1);
     if (std::all_of(a.begin(), a.end(), [](T x) { return x == 0; }))
         return constant_product(reversed_b, a.size(), true);
@@ -475,7 +477,7 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
                 if (!seed.empty()) return {seed[k] <= cutoff, seed[k]};
                 return {false, ~T(0)};
             };
-            if (auto packet = packed_search::product(a, reversed_b, init); !packet.empty()) return packet;
+            if (auto packet = packed_search::product(a, reversed_b, init, 8192, budget); !packet.empty()) return packet;
         }
     }
 #else
@@ -538,8 +540,10 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
         const auto lower = [&](int level, int i) {
             return T(amin[level][i >> (log_block + level)] + bmin[level][i + offset]);
         };
+        unsigned expanded = 0;
         const auto search = [&](auto&& self, int s, int i, T bound) -> void {
             if (bound >= best) return;
+            ++expanded;
             if (s == 0) {
                 T v = term(i);
                 for (int j = i + 1; j < i + block; ++j) v = std::min(v, term(j));
@@ -572,6 +576,7 @@ std::vector<T> pruned(const std::vector<T>& a, const std::vector<T>& reversed_b,
             i += block << s;
         }
         for (; i < hi; ++i) visit(i);
+        if (budget) budget->charge(expanded);
         c[k] = best;
         prev = pos;
     }
@@ -644,7 +649,8 @@ int low_period(const std::vector<T>& x) {
 }
 
 template<class T>
-std::vector<T> periodic_product(const std::vector<T>& a, const std::vector<T>& b) {
+std::vector<T> periodic_product(const std::vector<T>& a, const std::vector<T>& b,
+                                TreeBudget* budget = nullptr) {
     const int pa = low_period(a);
     if (!pa) return {};
     const int pb = low_period(b);
@@ -696,7 +702,7 @@ std::vector<T> periodic_product(const std::vector<T>& a, const std::vector<T>& b
             std::vector<T> a0(n), b0(m);
             for (std::size_t i = 0; i < n; ++i) a0[i] = u[i] - al[t.i];
             for (std::size_t j = 0; j < m; ++j) b0[m - 1 - j] = v[j] - bl[t.j];
-            const auto z = pruned(a0, b0);
+            const auto z = pruned(a0, b0, false, false, budget);
             for (std::size_t k = 0; k < z.size(); ++k) visit(k, t.base + z[k]);
         }
     }
@@ -706,10 +712,10 @@ std::vector<T> periodic_product(const std::vector<T>& a, const std::vector<T>& b
 }
 
 template<class T>
-Values branch(Span a, Span b, const Line& s) {
+Values branch(Span a, Span b, const Line& s, TreeBudget* budget = nullptr) {
     if (a.size() > b.size()) {
         const Line swapped{s.p, s.q, s.blo, s.bhi, s.alo, s.ahi};
-        return branch<T>(b, a, swapped);
+        return branch<T>(b, a, swapped, budget);
     }
     auto x = residual<T>(a, s.p, s.q, s.alo), y = residual<T>(b, s.p, s.q, s.blo);
     auto split = affine_periodic_product(x, y);
@@ -719,7 +725,7 @@ Values branch(Span a, Span b, const Line& s) {
         auto independent = affine_periods::product(a, b, std::min<std::uint64_t>(24'000'000, 16 * width));
         if (!independent.empty()) return independent;
     }
-    split = periodic_product(x, y);
+    split = periodic_product(x, y, budget);
     if (split.empty()) split = periodic_low_runs::product(x, y);
     if (!split.empty()) return restore(split, s);
     const I w1=s.ahi-s.alo,w2=s.bhi-s.blo;
@@ -776,14 +782,18 @@ Values branch(Span a, Span b, const Line& s) {
         }
     }
     std::reverse(y.begin(), y.end());
-    return restore(pruned(x, y, true, s.range() < 32767), s);
+    return restore(pruned(x, y, true, s.range() < 32767, budget), s);
 }
 } // namespace bounded_monotone_min_plus_detail
 
-// Exact min-plus for integer nondecreasing operands. No infinity sentinel.
-inline std::vector<__int128_t> bounded_monotone_min_plus(
+// Guaranteed deterministic fallback, also callable without practical front-end probes.
+inline std::vector<__int128_t> bounded_monotone_min_plus_paper(
         std::span<const std::int64_t> a, std::span<const std::int64_t> b) {
-    using namespace bounded_monotone_min_plus_detail;
+    return bounded_monotone_min_plus_detail::paper_minplus::solve(a,b);
+}
+
+namespace bounded_monotone_min_plus_detail {
+inline Values dispatch(Span a, Span b, std::uint64_t max_nodes, bool* used_paper=nullptr) {
     if (a.empty() || b.empty()) return {};
     constexpr auto limit = std::size_t(std::numeric_limits<int>::max());
     if (a.size() > limit || b.size() > limit - a.size() + 1)
@@ -810,38 +820,56 @@ inline std::vector<__int128_t> bounded_monotone_min_plus(
 
     if (auto z = value_dual(a, b); !z.empty()) return z;
     if (auto z = marginal_band::product(a, b); !z.empty()) return z;
-    if (auto z = parity_band::product(a, b); !z.empty()) return z;
-    if (auto z = affine_pieces::product(a, b); !z.empty()) return z;
-    if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;
+    // Limit data-dependent tree work across all routes, including nested calls.
+    const auto span = std::max(std::uint64_t(a.back())-std::uint64_t(a.front()),
+                               std::uint64_t(b.back())-std::uint64_t(b.front()));
+    const auto scale = std::max<std::uint64_t>(256, paper_minplus::root_scale(span));
+    TreeBudget budget{std::min({max_nodes,std::uint64_t(n)*m,std::uint64_t(len)*scale})};
+    try {
+        if (auto z = parity_band::product(a, b, 8192, &budget); !z.empty()) return z;
+        if (auto z = affine_pieces::product(a, b); !z.empty()) return z;
+        if (auto z = sparse_curvature::product(a, b); !z.empty()) return z;
 
-    Line best = natural, packed = natural;
-    const I slope = natural.range(); // sum of rises
-    for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {
-        const I den = std::int64_t(n) + m - 2;
-        const I p = (slope * q + den / 2) / den;
-        if (p % 2 == 0 && q != 1) continue; // already tried this exact line
-        const Line v = profile(a, b, p, q);
-        if (v.range() * best.q < best.range() * v.q) best = v;
-        if (v.range() < packed.range()) packed = v;
+        Line best = natural, packed = natural;
+        const I slope = natural.range(); // sum of rises
+        for (const std::int64_t q : {1, 2, 4, 8, 16, 64}) {
+            const I den = std::int64_t(n) + m - 2;
+            const I p = (slope * q + den / 2) / den;
+            if (p % 2 == 0 && q != 1) continue; // already tried this exact line
+            const Line v = profile(a, b, p, q);
+            if (v.range() * best.q < best.range() * v.q) best = v;
+            if (v.range() < packed.range()) packed = v;
+        }
+        namespace ntt = eez::daily::ntt998;
+        const auto fits = [&](I width) {
+            return std::size_t(std::min(n, m)) < ntt::mod &&
+                   width < I(ntt::max_size / std::size_t(len)) && width <= 16;
+        };
+        if (fits(packed.range())) {
+            if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;
+            return narrow_band(a, b, packed, 1);
+        }
+        const I d = lattice(a, b, best);
+        if (d > 1 && fits(best.range() / d)) {
+            if (auto c = dense_zero_band(a, b, best); !c.empty()) return c;
+            return narrow_band(a, b, best, d);
+        }
+        if (auto c = few_values(a, b, best); !c.empty()) return c;
+        if (best.range() <= std::numeric_limits<std::uint32_t>::max()) return branch<std::uint32_t>(a, b, best, &budget);
+        if (best.range() <= std::numeric_limits<std::uint64_t>::max()) return branch<std::uint64_t>(a, b, best, &budget);
+        return branch<U>(a, b, best, &budget);
+    } catch (const TreeBudgetExceeded&) {
+        if (used_paper) *used_paper=true;
+        return bounded_monotone_min_plus_paper(a, b);
     }
-    namespace ntt = eez::daily::ntt998;
-    const auto fits = [&](I width) {
-        return std::size_t(std::min(n, m)) < ntt::mod &&
-               width < I(ntt::max_size / std::size_t(len)) && width <= 16;
-    };
-    if (fits(packed.range())) {
-        if (auto c = dense_zero_band(a, b, packed); !c.empty()) return c;
-        return narrow_band(a, b, packed, 1);
-    }
-    const I d = lattice(a, b, best);
-    if (d > 1 && fits(best.range() / d)) {
-        if (auto c = dense_zero_band(a, b, best); !c.empty()) return c;
-        return narrow_band(a, b, best, d);
-    }
-    if (auto c = few_values(a, b, best); !c.empty()) return c;
-    if (best.range() <= std::numeric_limits<std::uint32_t>::max()) return branch<std::uint32_t>(a, b, best);
-    if (best.range() <= std::numeric_limits<std::uint64_t>::max()) return branch<std::uint64_t>(a, b, best);
-    return branch<U>(a, b, best);
+}
+
+} // namespace bounded_monotone_min_plus_detail
+
+// Exact min-plus for integer nondecreasing operands. No infinity sentinel.
+inline std::vector<__int128_t> bounded_monotone_min_plus(
+        std::span<const std::int64_t> a, std::span<const std::int64_t> b) {
+    return bounded_monotone_min_plus_detail::dispatch(a,b,std::numeric_limits<std::uint64_t>::max());
 }
 
 } // namespace eez::fast
