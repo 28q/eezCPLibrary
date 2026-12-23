@@ -15,6 +15,10 @@ data:
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
   - icon: ':warning:'
+    path: daily/algorithm/LeafRoutedEdgeSwaps.hpp
+    title: "\u8FBA\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048\
+      \uFF08\u51FA\u529B\u56DE\u6570\u306E\u4E0A\u9650\u3092\u4FDD\u8A3C\uFF09"
+  - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
@@ -101,6 +105,9 @@ data:
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
+    path: tests/daily_leaf_routed_edge_swaps.cpp
+    title: tests/daily_leaf_routed_edge_swaps.cpp
+  - icon: ':warning:'
     path: tests/daily_minimum_cycle_basis.cpp
     title: tests/daily_minimum_cycle_basis.cpp
   - icon: ':warning:'
@@ -139,6 +146,9 @@ data:
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
+  - icon: ':warning:'
+    path: verification/abc233f_leaf_routing.cpp
+    title: verification/abc233f_leaf_routing.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
@@ -227,6 +237,7 @@ data:
   - benchmarks/cactus_vertex_failures.cpp
   - data-structure/UnionFind.hpp
   - daily/algorithm/SwapRearrangement.hpp
+  - daily/algorithm/LeafRoutedEdgeSwaps.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/DiskUnionMeasure.hpp
@@ -242,6 +253,7 @@ data:
   - tests/rectangle_intersection_components.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily.cpp
+  - tests/daily_leaf_routed_edge_swaps.cpp
   - tests/daily_swap_rearrangement.cpp
   - tests/daily_circle_boundary_connectivity.cpp
   - tests/fast_cactus_vertex_failure_index.cpp
@@ -258,6 +270,7 @@ data:
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp
+  - verification/abc233f_leaf_routing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

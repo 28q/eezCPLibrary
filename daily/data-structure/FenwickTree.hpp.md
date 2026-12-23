@@ -12,6 +12,10 @@ data:
     path: benchmarks/sparse_inversion_edits.cpp
     title: benchmarks/sparse_inversion_edits.cpp
   - icon: ':warning:'
+    path: daily/algorithm/AdjacentTripleRotation.hpp
+    title: "\u9023\u7D9A 3 \u8981\u7D20\u306E\u53F3\u56DE\u8EE2\u3060\u3051\u3067\u5217\
+      \u3092\u4E00\u81F4\u3055\u305B\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/FixedStrideSwapPlan.hpp
     title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\u5F62\
       \uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
@@ -108,6 +112,9 @@ data:
   - icon: ':warning:'
     path: tests/active_forest_best_pair.cpp
     title: tests/active_forest_best_pair.cpp
+  - icon: ':warning:'
+    path: tests/daily_adjacent_triple_rotation.cpp
+    title: tests/daily_adjacent_triple_rotation.cpp
   - icon: ':warning:'
     path: tests/daily_all_root_tree_inversions.cpp
     title: tests/daily_all_root_tree_inversions.cpp
@@ -310,6 +317,7 @@ data:
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/SubarraySumIndex.hpp
+  - daily/algorithm/AdjacentTripleRotation.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
   - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/AllRootTreeInversions.hpp
@@ -331,6 +339,7 @@ data:
   - tests/daily_dynamic_tree_median.cpp
   - tests/daily_offline_dynamic_tree_path_kth.cpp
   - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_adjacent_triple_rotation.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp

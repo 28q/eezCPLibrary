@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/daily_pancake_prefix_rearrangement.cpp
+    title: tests/daily_pancake_prefix_rearrangement.cpp
+  - icon: ':warning:'
     path: tests/dynamic_sequence_fold.cpp
     title: tests/dynamic_sequence_fold.cpp
   _extendedVerifiedWith:
@@ -183,6 +186,7 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicSequenceFold.hpp
   requiredBy:
+  - tests/daily_pancake_prefix_rearrangement.cpp
   - tests/dynamic_sequence_fold.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

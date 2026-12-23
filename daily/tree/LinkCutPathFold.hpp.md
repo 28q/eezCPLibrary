@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: benchmarks/pancake_prefix_rearrangement.cpp
+    title: benchmarks/pancake_prefix_rearrangement.cpp
+  - icon: ':warning:'
+    path: daily/algorithm/PancakePrefixRearrangement.hpp
+    title: "\u63A5\u982D\u8F9E\u306E\u53CD\u8EE2\u3060\u3051\u3067 2 \u5217\u3092\u4E00\
+      \u81F4\u3055\u305B\u308B\u624B\u9806"
+  - icon: ':warning:'
     path: tests/daily_link_cut_path_fold.cpp
     title: tests/daily_link_cut_path_fold.cpp
+  - icon: ':warning:'
+    path: tests/daily_pancake_prefix_rearrangement.cpp
+    title: tests/daily_pancake_prefix_rearrangement.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -156,6 +166,9 @@ data:
   isVerificationFile: false
   path: daily/tree/LinkCutPathFold.hpp
   requiredBy:
+  - benchmarks/pancake_prefix_rearrangement.cpp
+  - daily/algorithm/PancakePrefixRearrangement.hpp
+  - tests/daily_pancake_prefix_rearrangement.cpp
   - tests/daily_link_cut_path_fold.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

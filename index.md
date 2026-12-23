@@ -177,6 +177,9 @@ data:
       path: benchmarks/orthogonal_winding_index.cpp
       title: benchmarks/orthogonal_winding_index.cpp
     - icon: ':warning:'
+      path: benchmarks/pancake_prefix_rearrangement.cpp
+      title: benchmarks/pancake_prefix_rearrangement.cpp
+    - icon: ':warning:'
       path: benchmarks/path_cover_reachability.cpp
       title: benchmarks/path_cover_reachability.cpp
     - icon: ':warning:'
@@ -271,6 +274,10 @@ data:
   - name: daily/algorithm
     pages:
     - icon: ':warning:'
+      path: daily/algorithm/AdjacentTripleRotation.hpp
+      title: "\u9023\u7D9A 3 \u8981\u7D20\u306E\u53F3\u56DE\u8EE2\u3060\u3051\u3067\
+        \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/BinaryGridRectangles.hpp
       title: "\u4E8C\u5024\u30B0\u30EA\u30C3\u30C9\u306E\u9577\u65B9\u5F62\u30FB\u6B63\
         \u65B9\u5F62"
@@ -294,6 +301,10 @@ data:
       title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\
         \u5F62\uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
     - icon: ':warning:'
+      path: daily/algorithm/IntervalExtremumOverwrite.hpp
+      title: "\u533A\u9593\u3092\u73FE\u5728\u306E\u6700\u5927\u5024\u30FB\u6700\u5C0F\
+        \u5024\u3067\u4E0A\u66F8\u304D\u3059\u308B\u6700\u77ED\u624B\u9806"
+    - icon: ':warning:'
       path: daily/algorithm/InversionClassPermutations.hpp
       title: "\u8EE2\u5012\u6570\u3092\u56FA\u5B9A\u3057\u305F\u9806\u5217\u306E\u500B\
         \u6570\u30FB\u8F9E\u66F8\u9806\u9806\u4F4D"
@@ -304,6 +315,10 @@ data:
       path: daily/algorithm/KWayMerge.hpp
       title: "\u6574\u5217\u6E08\u307F\u8907\u6570\u5217\u306E\u9010\u6B21\u30DE\u30FC\
         \u30B8"
+    - icon: ':warning:'
+      path: daily/algorithm/LeafRoutedEdgeSwaps.hpp
+      title: "\u8FBA\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048\
+        \uFF08\u51FA\u529B\u56DE\u6570\u306E\u4E0A\u9650\u3092\u4FDD\u8A3C\uFF09"
     - icon: ':warning:'
       path: daily/algorithm/LongestCommonMonotoneSubsequence.hpp
       title: "\u6700\u9577\u5171\u901A\u5358\u8ABF\u90E8\u5206\u5217"
@@ -398,9 +413,21 @@ data:
       title: "\u5168\u4F4D\u7F6E\u30DA\u30A2\u306E XOR \u306E\u9806\u4F4D\u30FB\u7D44\
         \u6570\u30FB\u7AEF\u70B9"
     - icon: ':warning:'
+      path: daily/algorithm/PancakePrefixRearrangement.hpp
+      title: "\u63A5\u982D\u8F9E\u306E\u53CD\u8EE2\u3060\u3051\u3067 2 \u5217\u3092\
+        \u4E00\u81F4\u3055\u305B\u308B\u624B\u9806"
+    - icon: ':warning:'
       path: daily/algorithm/ParallelBinarySearch.hpp
       title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
         \u306B\u306A\u308B\u6642\u523B"
+    - icon: ':warning:'
+      path: daily/algorithm/ParallelSwapRounds.hpp
+      title: "\u4F4D\u7F6E\u3092\u5171\u6709\u3057\u306A\u3044 swap \u3092\u540C\u6642\
+        \u306B\u884C\u3046\u6700\u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/RectangleCornerFlips.hpp
+      title: "\u9577\u65B9\u5F62\u306E\u56DB\u9685\u3092\u53CD\u8EE2\u3057\u3066\u4E8C\
+        \u5024\u76E4\u9762\u3092\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':heavy_check_mark:'
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
@@ -409,6 +436,11 @@ data:
       path: daily/algorithm/SingleElementRelocation.hpp
       title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\
         \u5165\u3059\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/SingleRailwayStack.hpp
+      title: "1 \u672C\u306E\u30B9\u30BF\u30C3\u30AF\u3092\u901A\u3057\u305F\u5217\
+        \u306E\u4E26\u3079\u66FF\u3048\uFF08\u91CD\u8907\u30FB\u6700\u5C0F\u5BB9\u91CF\
+        \u30FB\u6570\u3048\u4E0A\u3052\uFF09"
     - icon: ':warning:'
       path: daily/algorithm/SingleSequenceSplice.hpp
       title: "1 \u56DE\u306E\u30D6\u30ED\u30C3\u30AF\u524A\u9664\u30FB\u633F\u5165\
@@ -434,6 +466,10 @@ data:
       path: daily/algorithm/SortedPairSumIndex.hpp
       title: "\u4E8C\u5217\u304B\u3089\u4E00\u3064\u305A\u3064\u9078\u3076\u548C\u306E\
         \u9806\u4F4D\u3068\u500B\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/StablePartitionRounds.hpp
+      title: "\u5B89\u5B9A k \u5206\u5272\u3067\u9806\u5217\u3092\u4F5C\u308B\u6700\
+        \u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
     - icon: ':warning:'
       path: daily/algorithm/StarSwapPlan.hpp
       title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\
@@ -471,9 +507,18 @@ data:
       title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\
         \u914D\u5217\u3068\u7AEF\u70B9"
     - icon: ':warning:'
+      path: daily/algorithm/TwoRoundSwapPlan.hpp
+      title: "2 \u6BB5\u306E\u72EC\u7ACB\u306A\u30DA\u30A2\u4EA4\u63DB\u3067\u5217\
+        \u3092\u5909\u63DB\u3059\u308B\u6700\u77ED\u624B\u9806"
+    - icon: ':warning:'
       path: daily/algorithm/UnitRangeAdditionTransform.hpp
       title: "\u533A\u9593\u3092 1 \u305A\u3064\u5897\u6E1B\u3057\u3066\u76EE\u6A19\
         \u5217\u306B\u5408\u308F\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/ValueGapSwapIndex.hpp
+      title: "\u73FE\u5728\u306E\u5024\u306E\u5DEE\u304C\u95BE\u5024\u4EE5\u4E0B\u306E\
+        \u4EA4\u63DB\uFF08\u5230\u9054\u5224\u5B9A\u30FB\u8F9E\u66F8\u9806\u6700\u5C0F\
+        \u30FB\u624B\u9806\uFF09"
   - name: daily/algorithm/detail
     pages:
     - icon: ':warning:'
@@ -4537,6 +4582,9 @@ data:
       path: tests/daily_adjacent_swap_string_distance.cpp
       title: tests/daily_adjacent_swap_string_distance.cpp
     - icon: ':warning:'
+      path: tests/daily_adjacent_triple_rotation.cpp
+      title: tests/daily_adjacent_triple_rotation.cpp
+    - icon: ':warning:'
       path: tests/daily_advanced_range_maps.cpp
       title: tests/daily_advanced_range_maps.cpp
     - icon: ':warning:'
@@ -5023,6 +5071,9 @@ data:
       path: tests/daily_interval_counts_and_lattice.cpp
       title: tests/daily_interval_counts_and_lattice.cpp
     - icon: ':warning:'
+      path: tests/daily_interval_extremum_overwrite.cpp
+      title: tests/daily_interval_extremum_overwrite.cpp
+    - icon: ':warning:'
       path: tests/daily_interval_graph_coloring.cpp
       title: tests/daily_interval_graph_coloring.cpp
     - icon: ':warning:'
@@ -5055,6 +5106,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_lcs_single_edit_sensitivity.cpp
       title: tests/daily_lcs_single_edit_sensitivity.cpp
+    - icon: ':warning:'
+      path: tests/daily_leaf_routed_edge_swaps.cpp
+      title: tests/daily_leaf_routed_edge_swaps.cpp
     - icon: ':warning:'
       path: tests/daily_lehmer_prime_counter.cpp
       title: tests/daily_lehmer_prime_counter.cpp
@@ -5260,6 +5314,9 @@ data:
       path: tests/daily_palindrome_range_counts.cpp
       title: tests/daily_palindrome_range_counts.cpp
     - icon: ':warning:'
+      path: tests/daily_pancake_prefix_rearrangement.cpp
+      title: tests/daily_pancake_prefix_rearrangement.cpp
+    - icon: ':warning:'
       path: tests/daily_partition_and_order.cpp
       title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
@@ -5358,6 +5415,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_rational_queries.cpp
       title: tests/daily_rational_queries.cpp
+    - icon: ':warning:'
+      path: tests/daily_rectangle_corner_flips.cpp
+      title: tests/daily_rectangle_corner_flips.cpp
     - icon: ':warning:'
       path: tests/daily_rectangle_intersection_pairs.cpp
       title: tests/daily_rectangle_intersection_pairs.cpp
@@ -5638,6 +5698,9 @@ data:
       path: tests/daily_triangle_point_containment_counts.cpp
       title: tests/daily_triangle_point_containment_counts.cpp
     - icon: ':warning:'
+      path: tests/daily_two_round_swap_plan.cpp
+      title: tests/daily_two_round_swap_plan.cpp
+    - icon: ':warning:'
       path: tests/daily_undirected_shortest_cycles.cpp
       title: tests/daily_undirected_shortest_cycles.cpp
     - icon: ':warning:'
@@ -5649,6 +5712,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_unit_range_addition_transform.cpp
       title: tests/daily_unit_range_addition_transform.cpp
+    - icon: ':warning:'
+      path: tests/daily_value_gap_swap_index.cpp
+      title: tests/daily_value_gap_swap_index.cpp
     - icon: ':warning:'
       path: tests/daily_version_bits_and_intervals.cpp
       title: tests/daily_version_bits_and_intervals.cpp
@@ -6019,6 +6085,9 @@ data:
       path: tests/palindrome_deque.cpp
       title: tests/palindrome_deque.cpp
     - icon: ':warning:'
+      path: tests/parallel_swap_rounds.cpp
+      title: tests/parallel_swap_rounds.cpp
+    - icon: ':warning:'
       path: tests/parametric_closure.cpp
       title: tests/parametric_closure.cpp
     - icon: ':warning:'
@@ -6193,6 +6262,9 @@ data:
       path: tests/single_element_relocation.cpp
       title: tests/single_element_relocation.cpp
     - icon: ':warning:'
+      path: tests/single_railway_stack.cpp
+      title: tests/single_railway_stack.cpp
+    - icon: ':warning:'
       path: tests/smawk_convex_farthest.cpp
       title: tests/smawk_convex_farthest.cpp
     - icon: ':warning:'
@@ -6243,6 +6315,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_unit_pairs.cpp
       title: tests/sparse_nonnegative_unit_pairs.cpp
+    - icon: ':warning:'
+      path: tests/stable_partition_rounds.cpp
+      title: tests/stable_partition_rounds.cpp
     - icon: ':warning:'
       path: tests/staircase_monge_envelope.cpp
       title: tests/staircase_monge_envelope.cpp
@@ -6363,6 +6438,19 @@ data:
     - icon: ':warning:'
       path: tests/xor_basis.cpp
       title: tests/xor_basis.cpp
+  - name: tests/sequence_transforms
+    pages:
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_batch2.py
+      title: tests/sequence_transforms/check_batch2.py
+  - name: verification
+    pages:
+    - icon: ':warning:'
+      path: verification/abc233f_leaf_routing.cpp
+      title: verification/abc233f_leaf_routing.cpp
+    - icon: ':warning:'
+      path: verification/check_abc233f_leaf_routing.py
+      title: verification/check_abc233f_leaf_routing.py
   - name: verify/custom
     pages:
     - icon: ':warning:'
