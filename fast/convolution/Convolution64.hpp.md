@@ -15,6 +15,9 @@ data:
     path: benchmarks/sparse_nonnegative_fold_retention.cpp
     title: benchmarks/sparse_nonnegative_fold_retention.cpp
   - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_guaranteed.cpp
+    title: benchmarks/sparse_nonnegative_guaranteed.cpp
+  - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_local_tiles.cpp
     title: benchmarks/sparse_nonnegative_local_tiles.cpp
   - icon: ':warning:'
@@ -45,6 +48,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_fold_kernel.cpp
     title: tests/sparse_nonnegative_fold_kernel.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_guaranteed.cpp
+    title: tests/sparse_nonnegative_guaranteed.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_local_tiles.cpp
     title: tests/sparse_nonnegative_local_tiles.cpp
@@ -212,6 +218,7 @@ data:
   path: fast/convolution/Convolution64.hpp
   requiredBy:
   - fast/convolution/SparseNonnegativeConvolution.hpp
+  - benchmarks/sparse_nonnegative_guaranteed.cpp
   - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_factored_origins.cpp
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
@@ -220,6 +227,7 @@ data:
   - benchmarks/sparse_nonnegative_residue_ladders.cpp
   - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - benchmarks/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_guaranteed.cpp
   - tests/sparse_nonnegative_convolution.cpp
   - tests/sparse_nonnegative_factored_origins.cpp
   - tests/sparse_nonnegative_unit_pairs.cpp

@@ -210,6 +210,9 @@ data:
       path: benchmarks/sparse_nonnegative_fold_retention.cpp
       title: benchmarks/sparse_nonnegative_fold_retention.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_guaranteed.cpp
+      title: benchmarks/sparse_nonnegative_guaranteed.cpp
+    - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_local_tiles.cpp
       title: benchmarks/sparse_nonnegative_local_tiles.cpp
     - icon: ':warning:'
@@ -3612,6 +3615,12 @@ data:
     - icon: ':warning:'
       path: fast/convolution/detail/BoundedMonotoneValueDual.hpp
       title: fast/convolution/detail/BoundedMonotoneValueDual.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/SparseProthPolynomial.hpp
+      title: fast/convolution/detail/SparseProthPolynomial.hpp
+    - icon: ':warning:'
+      path: fast/convolution/detail/SparseSupportLifting.hpp
+      title: fast/convolution/detail/SparseSupportLifting.hpp
   - name: fast/data-structure
     pages:
     - icon: ':heavy_check_mark:'
@@ -6069,6 +6078,9 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_fold_kernel.cpp
       title: tests/sparse_nonnegative_fold_kernel.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_guaranteed.cpp
+      title: tests/sparse_nonnegative_guaranteed.cpp
     - icon: ':warning:'
       path: tests/sparse_nonnegative_local_tiles.cpp
       title: tests/sparse_nonnegative_local_tiles.cpp

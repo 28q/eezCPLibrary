@@ -4,6 +4,12 @@ data:
   - icon: ':heavy_check_mark:'
     path: fast/convolution/Convolution64.hpp
     title: "64\u30D3\u30C3\u30C8\u6CD5\u306E\u591A\u9805\u5F0F\u7573\u307F\u8FBC\u307F"
+  - icon: ':warning:'
+    path: fast/convolution/detail/SparseProthPolynomial.hpp
+    title: fast/convolution/detail/SparseProthPolynomial.hpp
+  - icon: ':warning:'
+    path: fast/convolution/detail/SparseSupportLifting.hpp
+    title: fast/convolution/detail/SparseSupportLifting.hpp
   _extendedRequiredBy:
   - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_convolution.cpp
@@ -17,6 +23,9 @@ data:
   - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_fold_retention.cpp
     title: benchmarks/sparse_nonnegative_fold_retention.cpp
+  - icon: ':warning:'
+    path: benchmarks/sparse_nonnegative_guaranteed.cpp
+    title: benchmarks/sparse_nonnegative_guaranteed.cpp
   - icon: ':warning:'
     path: benchmarks/sparse_nonnegative_local_tiles.cpp
     title: benchmarks/sparse_nonnegative_local_tiles.cpp
@@ -41,6 +50,9 @@ data:
   - icon: ':warning:'
     path: tests/sparse_nonnegative_fold_kernel.cpp
     title: tests/sparse_nonnegative_fold_kernel.cpp
+  - icon: ':warning:'
+    path: tests/sparse_nonnegative_guaranteed.cpp
+    title: tests/sparse_nonnegative_guaranteed.cpp
   - icon: ':warning:'
     path: tests/sparse_nonnegative_local_tiles.cpp
     title: tests/sparse_nonnegative_local_tiles.cpp
@@ -134,25 +146,222 @@ data:
     }\ninline std::vector<std::uint64_t> convolution_wrap_u64(\n        std::span<const\
     \ std::uint64_t> a,std::span<const std::uint64_t> b,\n        std::size_t memory_budget=std::size_t(512)<<20){\n\
     \    return convolution64_detail::run(a,b,0,memory_budget);\n}\n} // namespace\
-    \ eez::fast\n#line 9 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\n#include\
-    \ <deque>\n#include <limits>\n#include <numeric>\n#line 14 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
-    \n#include <utility>\n#line 16 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
+    \ eez::fast\n#line 2 \"fast/convolution/detail/SparseSupportLifting.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/fast/convolution/detail/SparseSupportLifting.hpp.html\n\
+    // Deterministic output-sensitive multiplication; BFN, SODA 2022, sections 3.1\
+    \ and 3.3.\n#line 2 \"fast/convolution/detail/SparseProthPolynomial.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/fast/convolution/detail/SparseProthPolynomial.hpp.html\n\
+    // Internal arithmetic for deterministic interpolation on arbitrary uint64_t indices.\n\
+    // Coefficients of every polynomial are stored in ascending degree.\n#line 11\
+    \ \"fast/convolution/detail/SparseProthPolynomial.hpp\"\n\nnamespace eez::fast::sparse_proth_detail\
+    \ {\nusing U128 = __uint128_t;\nstruct F {\n    static constexpr U128 P = (U128(25)\
+    \ << 64) + 1;\n    U128 v{};\n    constexpr F(std::uint64_t x = 0) : v(x) {}\n\
+    \    static constexpr F raw(U128 x) { F f; f.v = x; return f; }\n    // P = 25*2^64+1.\
+    \ 3^((P-1)/2) = -1 (Proth certificate).\n    // Thus 3^25 has exact order 2^64,\
+    \ including at the largest index.\n    static constexpr F root() { return F(847288609443ULL);\
+    \ }\n    friend constexpr bool operator==(F, F) = default;\n    friend constexpr\
+    \ F operator+(F a, F b) { U128 x=a.v+b.v; return raw(x>=P ? x-P : x); }\n    friend\
+    \ constexpr F operator-(F a, F b) { return raw(a.v>=b.v ? a.v-b.v : a.v+P-b.v);\
+    \ }\n    constexpr F operator-() const { return raw(v ? P-v : 0); }\n    friend\
+    \ constexpr F operator*(F a, F b) {\n        using U64=std::uint64_t;\n      \
+    \  const U64 al=U64(a.v), bl=U64(b.v), ah=U64(a.v>>64), bh=U64(b.v>>64);\n   \
+    \     const U128 ll=U128(al)*bl;\n        // a*b = lo(ll)+2^64*h. Write h=25*q+r,\
+    \ so h*2^64 = r*2^64-q mod P.\n        // h<626*2^64, q<P, and every intermediate\
+    \ in this reduction fits U128.\n        const U128 h=(ll>>64)+U128(ah)*bl+U128(bh)*al+(U128(ah*bh)<<64);\n\
+    \        const U128 q=h/25, r=h-25*q;\n        const U128 x=(r<<64)+U64(ll)+P-q;\n\
+    \        return raw(x>=P ? x-P : x);\n    }\n    constexpr F& operator+=(F b)\
+    \ { return *this=*this+b; }\n    constexpr F& operator-=(F b) { return *this=*this-b;\
+    \ }\n    constexpr F& operator*=(F b) { return *this=*this*b; }\n    constexpr\
+    \ F pow(U128 n) const {\n        F x=*this, y(1);\n        while(n) { if(n & 1)\
+    \ y*=x; n>>=1; if(n) x*=x; }\n        return y;\n    }\n    constexpr F inv()\
+    \ const {\n        if(!v) throw std::domain_error(\"zero has no inverse\");\n\
+    \        return pow(P-2);\n    }\n};\nstatic_assert(F(3).pow((F::P-1)/2) == -F(1));\n\
+    static_assert(F::root().pow(U128(1)<<63) == -F(1));\nusing Poly=std::vector<F>;\n\
+    \ninline const Poly& ntt_roots(std::size_t n) {\n    // Bit-reversal DIF/DIT twiddles,\
+    \ shared within one thread. Cache grows only\n    // to the largest transform\
+    \ length this thread has actually requested.\n    static thread_local Poly roots{F(0),F(1)};\n\
+    \    if(roots.size()<n) {\n        const std::size_t old=roots.size();\n     \
+    \   roots.resize(n);\n        for(std::size_t m=old;m<n;m*=2) {\n            const\
+    \ unsigned lg=unsigned(std::bit_width(m));\n            const F w=F::root().pow(U128(1)<<(64-lg));\n\
+    \            for(std::size_t j=m/2;j<m;++j) {\n                roots[2*j]=roots[j];\
+    \ roots[2*j+1]=roots[j]*w;\n            }\n        }\n    }\n    return roots;\n\
+    }\n\ninline void ntt(Poly& a, bool inverse) {\n    const std::size_t n=a.size();\n\
+    \    if(!std::has_single_bit(n)) throw std::invalid_argument(\"expected a power\
+    \ of two\");\n    if(n==1) return;\n    const auto& r=ntt_roots(n);\n    if(inverse)\
+    \ std::reverse(a.begin()+1,a.end());\n    for(std::size_t i=1,j=0;i<n;++i) {\n\
+    \        std::size_t k=n/2;\n        for(;j&k;k/=2) j^=k;\n        j^=k;\n   \
+    \     if(i<j) std::swap(a[i],a[j]);\n    }\n    for(std::size_t m=1;m<n;m*=2)\
+    \ {\n        for(std::size_t i=0;i<n;i+=2*m)\n            for(std::size_t j=0;j<m;++j)\
+    \ {\n                F x=a[i+j],y=a[i+j+m]*r[m+j];\n                a[i+j]=x+y;\
+    \ a[i+j+m]=x-y;\n            }\n    }\n    if(inverse) {\n        const F inv_n=F::raw(F::P-(F::P-1)/n);\n\
+    \        for(F& x:a) x*=inv_n;\n    }\n}\n\ninline Poly mul(const Poly& a, const\
+    \ Poly& b) {\n    if(a.empty() || b.empty()) return {};\n    const std::size_t\
+    \ mx=a.max_size();\n    if(a.size()>mx-(b.size()-1)) throw std::length_error(\"\
+    polynomial too long\");\n    const std::size_t k=a.size()+b.size()-1;\n    if(std::min(a.size(),b.size())<=20)\
+    \ {\n        Poly c(k);\n        for(std::size_t i=0;i<a.size();++i)\n       \
+    \     for(std::size_t j=0;j<b.size();++j) c[i+j]+=a[i]*b[j];\n        return c;\n\
+    \    }\n    // vector<F>::max_size is well below the highest representable bit.\n\
+    \    const std::size_t n=std::bit_ceil(k);\n    if(n>mx) throw std::length_error(\"\
+    transform too long\");\n    Poly x=a,y=b; x.resize(n); y.resize(n);\n    ntt(x,false);\
+    \ ntt(y,false);\n    for(std::size_t i=0;i<n;++i) x[i]*=y[i];\n    ntt(x,true);\
+    \ x.resize(k); return x;\n}\n\n// Return the first n coefficients of 1/f. n=0\
+    \ is allowed.\ninline Poly inv_series(const Poly& f, std::size_t n) {\n    if(!n)\
+    \ return {};\n    if(f.empty() || !f[0].v) throw std::domain_error(\"series inverse\
+    \ needs an invertible constant\");\n    Poly g{f[0]==F(1)?F(1):f[0].inv()};\n\
+    \    while(g.size()<n) {\n        const auto m=std::min(n,2*g.size());\n     \
+    \   Poly prefix(f.begin(),f.begin()+std::min(f.size(),m));\n        Poly err=mul(prefix,g);\
+    \ err.resize(m);\n        // Only the high half of 2-f*g is needed; the low half\
+    \ is exactly 1.\n        Poly e(err.begin()+g.size(),err.end());\n        Poly\
+    \ high=mul(g,e);\n        const auto old=g.size(); g.resize(m);\n        for(std::size_t\
+    \ i=old;i<m;++i) g[i]=-high[i-old];\n    }\n    return g;\n}\n\n// a modulo a\
+    \ monic b; the returned vector has degree < deg(b) (not trimmed).\ninline Poly\
+    \ rem(const Poly& a, const Poly& b) {\n    if(b.empty() || b.back()!=F(1)) throw\
+    \ std::invalid_argument(\"expected a monic divisor\");\n    if(a.size()<b.size())\
+    \ return a;\n    const std::size_t d=b.size()-1;\n    if(!d) return {};\n    const\
+    \ auto qn=a.size()-d;\n    if(d<=20 || qn<=20) {\n        Poly r=a;\n        for(std::size_t\
+    \ i=r.size();i-- > d;) {\n            const F q=r[i];\n            for(std::size_t\
+    \ j=0;j<d;++j) r[i-d+j]-=q*b[j];\n        }\n        r.resize(d); return r;\n\
+    \    }\n    Poly ar(a.rbegin(),a.rbegin()+qn);\n    Poly br(b.rbegin(),b.rbegin()+std::min(qn,b.size()));\n\
+    \    Poly q=mul(ar,inv_series(br,qn));\n    q.resize(qn); std::reverse(q.begin(),q.end());\n\
+    \    Poly r=mul(q,b); r.resize(d);\n    for(std::size_t i=0;i<d;++i) r[i]=a[i]-r[i];\n\
+    \    return r;\n}\n} // namespace eez::fast::sparse_proth_detail\n#line 10 \"\
+    fast/convolution/detail/SparseSupportLifting.hpp\"\n#include <limits>\n#include\
+    \ <queue>\n#include <utility>\n#line 14 \"fast/convolution/detail/SparseSupportLifting.hpp\"\
+    \n\nnamespace eez::fast::sparse_lift_detail {\nusing sparse_proth_detail::F;\n\
+    using sparse_proth_detail::Poly;\nusing sparse_proth_detail::mul;\nusing sparse_proth_detail::rem;\n\
+    using sparse_proth_detail::inv_series;\nusing S = std::size_t;\nusing U = std::uint64_t;\n\
+    using W = __uint128_t;\n\ninline F node(U e) {\n    static const auto powers=[]\
+    \ {\n        std::array<F,64> v{}; v[0]=F::root();\n        for(S i=1;i<v.size();++i)\
+    \ v[i]=v[i-1]*v[i-1];\n        return v;\n    }();\n    F r(1);\n    while(e)\
+    \ { r*=powers[std::countr_zero(e)]; e&=e-1; }\n    return r;\n}\n\ntemplate<class\
+    \ Term>\nstd::pair<Poly,Poly> generating(const std::vector<Term>& xs,S l,S r)\
+    \ {\n    // numerator / denominator = sum c_i / (1 - root^i X).\n    if(r-l==1)\
+    \ return {{F(xs[l].coefficient)}, {F(1),-node(xs[l].exponent)}};\n    const S\
+    \ m=l+(r-l)/2;\n    auto [al,bl]=generating(xs,l,m);\n    auto [ar,br]=generating(xs,m,r);\n\
+    \    Poly a=mul(al,br),b=mul(ar,bl);\n    for(S i=0;i<a.size();++i) a[i]+=b[i];\
+    \ // both lengths are r-l\n    return {std::move(a),mul(bl,br)};\n}\n\ntemplate<class\
+    \ Term>\nPoly moments(const std::vector<Term>& xs,S n) {\n    auto [a,b]=generating(xs,0,xs.size());\n\
+    \    Poly f=mul(a,inv_series(b,n)); f.resize(n);\n    return f;\n}\n\n// Monic\
+    \ product tree for P=prod(X-r_i), shared by numerator and P' evaluation.\nstruct\
+    \ Tree {\n    static constexpr S leaf=16;\n    struct Block { S l,r,left=0,right=0;\
+    \ Poly p; };\n    const Poly& roots;\n    std::vector<Block> blocks;\n    explicit\
+    \ Tree(const Poly& rs) : roots(rs) { build(0,rs.size()); }\n    S build(S l,S\
+    \ r) {\n        const S at=blocks.size();\n        blocks.push_back({l,r,0,0,{}});\n\
+    \        if(r-l<=leaf) {\n            Poly p{F(1)};\n            for(S i=l;i<r;++i)\
+    \ p=mul(p,Poly{-roots[i],F(1)});\n            blocks[at].p=std::move(p);\n   \
+    \     } else {\n            const S m=l+(r-l)/2;\n            const S a=build(l,m),\
+    \ b=build(m,r);\n            blocks[at].left=a; blocks[at].right=b;\n        \
+    \    blocks[at].p=mul(blocks[a].p,blocks[b].p);\n        }\n        return at;\n\
+    \    }\n    static F horner(const Poly& p,F x) {\n        F v(0);\n        for(S\
+    \ i=p.size();i-->0;) v=v*x+p[i];\n        return v;\n    }\n    void eval(S at,const\
+    \ Poly& f,const Poly& d,Poly& vals,Poly& deriv) const {\n        const auto& b=blocks[at];\n\
+    \        if(b.r-b.l<=leaf) {\n            for(S i=b.l;i<b.r;++i) { vals[i]=horner(f,roots[i]);\
+    \ deriv[i]=horner(d,roots[i]); }\n        } else {\n            for(S j:{b.left,b.right})\
+    \ eval(j,rem(f,blocks[j].p),rem(d,blocks[j].p),vals,deriv);\n        }\n    }\n\
+    };\n\ntemplate<class Term>\nstd::vector<Term> interpolate(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                              const std::vector<U>&\
+    \ support) {\n    const S n=support.size();\n    Poly c=moments(a,n), v=moments(b,n);\n\
+    \    for(S i=0;i<n;++i) c[i]*=v[i]; // (A*B)(g^i)\n    for(S i=0;i<n;++i) v[i]=node(support[i]);\n\
+    \    Tree tree(v);\n    const auto& p=tree.blocks.front().p;\n    Poly q=mul(c,Poly(p.rbegin(),p.rend()));\
+    \ q.resize(n);\n    std::reverse(q.begin(),q.end());\n    Poly d(n); for(S i=1;i<=n;++i)\
+    \ d[i-1]=F(U(i))*p[i];\n    Poly den(n);\n    tree.eval(0,q,d,c,den);\n    //\
+    \ Each desired coefficient is q(r_i) / P'(r_i); use one field inverse.\n    Poly\
+    \ prefix(n);\n    F product(1);\n    for(S i=0;i<n;++i) { prefix[i]=product; product*=den[i];\
+    \ }\n    F inv=product.inv();\n    for(S i=n;i-->0;) {\n        c[i]*=inv*prefix[i];\
+    \ inv*=den[i];\n    }\n    std::vector<Term> out;\n    for(S i=0;i<n;++i) if(c[i].v)\
+    \ {\n        // Nonnegative coefficients sum to at most UINT64_MAX < P.\n    \
+    \    if(c[i].v>std::numeric_limits<U>::max()) throw std::logic_error(\"sparse\
+    \ support lift coefficient\");\n        out.push_back({support[i],U(c[i].v)});\n\
+    \    }\n    return out;\n}\n\ntemplate<class Term>\nstd::vector<Term> shifted(const\
+    \ std::vector<Term>& a,unsigned h) {\n    std::vector<Term> v; v.reserve(a.size());\n\
+    \    for(auto x:a) {\n        x.exponent>>=h;\n        if(!v.empty() && v.back().exponent==x.exponent)\
+    \ v.back().coefficient+=x.coefficient;\n        else v.push_back(x);\n    }\n\
+    \    return v;\n}\n\ntemplate<class Term>\nstd::vector<Term> dense(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b) {\n    Poly x(S(a.back().exponent)+1),y(S(b.back().exponent)+1);\n\
+    \    for(auto t:a) x[S(t.exponent)]=F(t.coefficient);\n    for(auto t:b) y[S(t.exponent)]=F(t.coefficient);\n\
+    \    auto p=mul(x,y);\n    std::vector<Term> z;\n    for(S i=0;i<p.size();++i)\
+    \ if(p[i].v) z.push_back({U(i),U(p[i].v)});\n    return z;\n}\n\n// Stream sorted\
+    \ pair sums, taking O(rows + output size) rather than O(pairs) space.\ntemplate<class\
+    \ Term>\nbool enumerate(const std::vector<Term>& a,const std::vector<Term>& b,S\
+    \ cap,std::vector<Term>& z) {\n    if(a.size()>b.size()) return enumerate(b,a,cap,z);\n\
+    \    struct Pair { U key; S i,j; bool operator<(const Pair& o)const {return key>o.key;}\
+    \ };\n    std::priority_queue<Pair> heap;\n    for(S i=0;i<a.size();++i) heap.push({a[i].exponent+b[0].exponent,i,0});\n\
+    \    z.clear();\n    while(!heap.empty()) {\n        auto [key,i,j]=heap.top();\
+    \ heap.pop();\n        const U c=a[i].coefficient*b[j].coefficient;\n        if(!z.empty()\
+    \ && key==z.back().exponent) z.back().coefficient+=c;\n        else {\n      \
+    \      if(z.size()==cap) { z.clear(); return false; }\n            z.push_back({key,c});\n\
+    \        }\n        if(++j<b.size()) heap.push({a[i].exponent+b[j].exponent,i,j});\n\
+    \    }\n    return true;\n}\n\n// A known candidate set permits exact, deterministic\
+    \ isolation. Before doing\n// any transforms, assign every candidate to a bucket\
+    \ in which it is the only\n// still unknown exponent. If the fixed set of widths\
+    \ cannot certify complete\n// recovery, abandon the plan and use Vandermonde interpolation.\
+    \ No random hash\n// assumptions, fingerprint acceptance, or unbounded retry.\n\
+    template<class Term,class Convolve>\nbool bucket_level(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                  const std::vector<U>& support,Convolve\
+    \ convolve,std::vector<Term>& z) {\n    const S k=support.size();\n    if(k<512\
+    \ || k>(S(1)<<20)) return false;\n    std::vector<unsigned char> phase(k,0);\n\
+    \    S missing=k;\n    std::vector<S> widths;\n    for(S scale:{S(1),S(5),S(9),S(3),S(13),S(7)})\
+    \ {\n        const S m=(k+k*scale/8+11*scale)|S(1);\n        if(2*m-1>(S(1)<<23))\
+    \ continue;\n        std::vector<unsigned char> count(m,0);\n        for(S i=0;i<k;++i)\
+    \ if(!phase[i]) {\n            auto& x=count[support[i]%m]; if(x<2) ++x;\n   \
+    \     }\n        const S before=missing;\n        for(S i=0;i<k;++i) if(!phase[i]\
+    \ && count[support[i]%m]==1) {\n            phase[i]=static_cast<unsigned char>(widths.size()+1);\
+    \ --missing;\n        }\n        if(before!=missing) widths.push_back(m);\n  \
+    \      if(!missing) break;\n    }\n    if(missing) return false;\n    std::vector<U>\
+    \ values(k);\n    for(S j=0;j<widths.size();++j) {\n        const S m=widths[j];\n\
+    \        std::vector<U> x(m),y(m);\n        for(const auto t:a) x[t.exponent%m]+=t.coefficient;\n\
+    \        for(const auto t:b) y[t.exponent%m]+=t.coefficient;\n        auto v=convolve(x,y);\n\
+    \        for(S i=m;i<v.size();++i) v[i-m]+=v[i];\n        for(S i=0;i<k;++i) if(phase[i]<j+1)\
+    \ v[support[i]%m]-=values[i];\n        for(S i=0;i<k;++i) if(phase[i]==j+1) values[i]=v[support[i]%m];\n\
+    \    }\n    z.clear();\n    for(S i=0;i<k;++i) if(values[i]) z.push_back({support[i],values[i]});\n\
+    \    return true;\n}\n\n// Preconditions: sorted positive inputs, no duplicates,\
+    \ exponent sum and total mass fit U.\n// Intermediate cardinality may exceed the\
+    \ actual output by up to a factor of two.\ntemplate<class Term,class Convolve>\n\
+    bool solve(const std::vector<Term>& a,const std::vector<Term>& b,S cap,\n    \
+    \       std::vector<Term>& z,unsigned& interpolations,unsigned& buckets,Convolve\
+    \ convolve) {\n    const U high=a.back().exponent+b.back().exponent;\n    const\
+    \ W pairs=W(a.size())*b.size();\n    const W initial=W(a.size())+b.size()-1;\n\
+    \    // Each positive level sum s is floor(e/2^h) or floor(e/2^h)-1\n    // for\
+    \ some true output exponent e, hence at most 2T, NOT necessarily T.\n    std::vector<Term>\
+    \ prev{{0,1}};\n    for(unsigned remaining=std::max(1u,unsigned(std::bit_width(high)));remaining;--remaining)\
+    \ {\n        const unsigned h=remaining-1;\n        const W bound=std::max(initial,W(prev.size()));\n\
+    \        if(pairs<=8*bound) return enumerate(a,b,cap,z);\n        if(W(high)+1<=4*bound\
+    \ && W(high)+1<=Poly{}.max_size()) {\n            z=dense(a,b); if(z.size()<=cap)\
+    \ return true; z.clear(); return false;\n        }\n        const auto x=shifted(a,h),\
+    \ y=shifted(b,h);\n        const U mx=x.back().exponent+y.back().exponent;\n \
+    \       const W k=std::max(W(x.size())+y.size()-1,W(prev.size()));\n        if(W(mx)+1<=4*k\
+    \ && W(mx)+1<=Poly{}.max_size()) prev=dense(x,y);\n        else if(W(x.size())*y.size()<=8*k)\
+    \ {\n            enumerate(x,y,std::numeric_limits<S>::max(),prev);\n        }\
+    \ else {\n            std::vector<U> candidates;\n            for(const auto t:prev)\
+    \ {\n                // The last candidate of a parent can also be the first of\
+    \ the next.\n                for(unsigned j=0;j<3;++j) {\n                   \
+    \ const W e=2*W(t.exponent)+j;\n                    if(e<=mx && (candidates.empty()\
+    \ || candidates.back()!=U(e))) candidates.push_back(U(e));\n                }\n\
+    \            }\n            if(bucket_level(x,y,candidates,convolve,prev)) ++buckets;\n\
+    \            else { prev=interpolate(x,y,candidates); ++interpolations; }\n  \
+    \      }\n        if(W(prev.size())>2*W(cap)) { z.clear(); return false; }\n \
+    \   }\n    if(prev.size()>cap) { z.clear(); return false; }\n    z=std::move(prev);\
+    \ return true;\n}\n} // namespace eez::fast::sparse_lift_detail\n#line 10 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
+    \n#include <deque>\n#line 12 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
+    \n#include <numeric>\n#line 17 \"fast/convolution/SparseNonnegativeConvolution.hpp\"\
     \n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast\
     \ {\n\nstruct SparseNonnegativeTerm {\n    std::uint64_t exponent, coefficient;\n\
     \    bool operator==(const SparseNonnegativeTerm&) const = default;\n};\n\nenum\
-    \ class SparseNonnegativeMethod { automatic, direct, dense, folded };\nenum class\
-    \ SparseNonnegativeStatus { exact, output_limit, work_limit };\n\nstruct SparseNonnegativeOptions\
-    \ {\n    std::size_t max_output = 1'000'000;\n    std::size_t max_pair_products\
-    \ = 1'000'000;\n    std::size_t max_dense_span = std::size_t(1) << 21;\n    std::size_t\
-    \ max_transform = std::size_t(1) << 21;\n    unsigned max_folds = 16;\n    std::uint64_t\
-    \ seed = 0xe7a12d6b9514f983ULL;\n    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n\
-    };\n\nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
+    \ class SparseNonnegativeMethod { automatic, direct, dense, folded, deterministic\
+    \ };\nenum class SparseNonnegativeStatus { exact, output_limit, work_limit };\n\
+    \nstruct SparseNonnegativeOptions {\n    std::size_t max_output = 1'000'000;\n\
+    \    std::size_t max_pair_products = 1'000'000;\n    std::size_t max_dense_span\
+    \ = std::size_t(1) << 21;\n    std::size_t max_transform = std::size_t(1) << 21;\n\
+    \    unsigned max_folds = 16;\n    std::uint64_t seed = 0xe7a12d6b9514f983ULL;\n\
+    \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n};\n\
+    \nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
     \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n  \
     \  std::vector<SparseNonnegativeTerm> terms;\n    unsigned folds = 0;\n    std::size_t\
-    \ largest_transform = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U\
-    \ = std::uint64_t;\nusing W = __uint128_t;\nusing F = std::uint32_t;\nusing S\
-    \ = std::size_t;\nusing Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\n\
-    using Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
+    \ largest_transform = 0;\n    unsigned support_interpolations = 0, support_bucket_levels\
+    \ = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U = std::uint64_t;\n\
+    using W = __uint128_t;\nusing F = std::uint32_t;\nusing S = std::size_t;\nusing\
+    \ Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\nusing\
+    \ Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
     using Result = SparseNonnegativeResult;\nconstexpr U umax = std::numeric_limits<U>::max();\n\
     constexpr W wmax = W(-1);\n\ninline bool by_exponent(const Term& a, const Term&\
     \ b) {\n    return a.exponent < b.exponent;\n}\n\ninline std::vector<Term> normalized(std::span<const\
@@ -1078,7 +1287,7 @@ data:
     \ in uint64_t. Errors carry no partial answer.\ninline SparseNonnegativeResult\
     \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
     \ a,std::span<const SparseNonnegativeTerm> b,\n        SparseNonnegativeOptions\
-    \ cfg={}) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
+    \ cfg) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
     \ x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero) ||\
     \ std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
     \    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);\n    if(W(sa)*sb>umax)\
@@ -1109,7 +1318,12 @@ data:
     \     if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096\
     \ || !p.a || pairs<=2*W(p.size()))))\n            method=Method::direct;\n   \
     \     else if(p.a||mixed.a||tiles.n||ladder.tiles.n||core.a.kept) method=Method::dense;\n\
-    \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
+    \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::deterministic)\
+    \ {\n        const auto convolve=[&](const std::vector<U>& u,const std::vector<U>&\
+    \ v) {\n            return W(sa)*sb<998244353 ? dense_one<998244353,3>(u,v) :\
+    \ convolution_wrap_u64(u,v);\n        };\n        res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,\n\
+    \                                            res.support_bucket_levels,convolve)\n\
+    \                   ? Status::exact : Status::output_limit;\n    } else if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
     \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
@@ -1124,29 +1338,39 @@ data:
     \                !folded_weight_exceptions(x,y,sa,sb,cfg,res)))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
-    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
-    \ eez::fast\n"
+    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n// Two arguments\
+    \ request the full product. Keep the original finite-budget\n// dispatcher as\
+    \ a bounded probe (including its fast paths); if it cannot\n// finish, compute\
+    \ the result with a deterministic output-sensitive bound.\n// Passing an explicit\
+    \ Options object retains all legacy resource-limit semantics.\ninline SparseNonnegativeResult\
+    \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
+    \ a,std::span<const SparseNonnegativeTerm> b) {\n    auto quick=sparse_nonnegative_convolution(a,b,SparseNonnegativeOptions{});\n\
+    \    if(quick.status==SparseNonnegativeStatus::exact) return quick;\n    SparseNonnegativeOptions\
+    \ cfg;\n    cfg.method=SparseNonnegativeMethod::deterministic;\n    cfg.max_output=std::numeric_limits<std::size_t>::max();\n\
+    \    return sparse_nonnegative_convolution(a,b,cfg);\n}\n} // namespace eez::fast\n"
   code: "#pragma once  // eez CP Library: https://github.com/28q/eezCPLibrary/blob/main/fast/convolution/SparseNonnegativeConvolution.hpp\n\
     // https://28q.github.io/eezCPLibrary/fast/convolution/SparseNonnegativeConvolution.hpp.html\n\
-    #include \"Convolution64.hpp\"\n#include <algorithm>\n#include <array>\n#include\
-    \ <bit>\n#include <cstddef>\n#include <cstdint>\n#include <deque>\n#include <limits>\n\
-    #include <numeric>\n#include <span>\n#include <stdexcept>\n#include <utility>\n\
-    #include <vector>\n#if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace\
-    \ eez::fast {\n\nstruct SparseNonnegativeTerm {\n    std::uint64_t exponent, coefficient;\n\
-    \    bool operator==(const SparseNonnegativeTerm&) const = default;\n};\n\nenum\
-    \ class SparseNonnegativeMethod { automatic, direct, dense, folded };\nenum class\
-    \ SparseNonnegativeStatus { exact, output_limit, work_limit };\n\nstruct SparseNonnegativeOptions\
-    \ {\n    std::size_t max_output = 1'000'000;\n    std::size_t max_pair_products\
-    \ = 1'000'000;\n    std::size_t max_dense_span = std::size_t(1) << 21;\n    std::size_t\
-    \ max_transform = std::size_t(1) << 21;\n    unsigned max_folds = 16;\n    std::uint64_t\
-    \ seed = 0xe7a12d6b9514f983ULL;\n    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n\
+    #include \"Convolution64.hpp\"\n#include \"detail/SparseSupportLifting.hpp\"\n\
+    #include <algorithm>\n#include <array>\n#include <bit>\n#include <cstddef>\n#include\
+    \ <cstdint>\n#include <deque>\n#include <limits>\n#include <numeric>\n#include\
+    \ <span>\n#include <stdexcept>\n#include <utility>\n#include <vector>\n#if defined(__AVX2__)\n\
+    #include <immintrin.h>\n#endif\n\nnamespace eez::fast {\n\nstruct SparseNonnegativeTerm\
+    \ {\n    std::uint64_t exponent, coefficient;\n    bool operator==(const SparseNonnegativeTerm&)\
+    \ const = default;\n};\n\nenum class SparseNonnegativeMethod { automatic, direct,\
+    \ dense, folded, deterministic };\nenum class SparseNonnegativeStatus { exact,\
+    \ output_limit, work_limit };\n\nstruct SparseNonnegativeOptions {\n    std::size_t\
+    \ max_output = 1'000'000;\n    std::size_t max_pair_products = 1'000'000;\n  \
+    \  std::size_t max_dense_span = std::size_t(1) << 21;\n    std::size_t max_transform\
+    \ = std::size_t(1) << 21;\n    unsigned max_folds = 16;\n    std::uint64_t seed\
+    \ = 0xe7a12d6b9514f983ULL;\n    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n\
     };\n\nstruct SparseNonnegativeResult {\n    SparseNonnegativeStatus status = SparseNonnegativeStatus::exact;\n\
     \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n  \
     \  std::vector<SparseNonnegativeTerm> terms;\n    unsigned folds = 0;\n    std::size_t\
-    \ largest_transform = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U\
-    \ = std::uint64_t;\nusing W = __uint128_t;\nusing F = std::uint32_t;\nusing S\
-    \ = std::size_t;\nusing Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\n\
-    using Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
+    \ largest_transform = 0;\n    unsigned support_interpolations = 0, support_bucket_levels\
+    \ = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U = std::uint64_t;\n\
+    using W = __uint128_t;\nusing F = std::uint32_t;\nusing S = std::size_t;\nusing\
+    \ Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\nusing\
+    \ Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
     using Result = SparseNonnegativeResult;\nconstexpr U umax = std::numeric_limits<U>::max();\n\
     constexpr W wmax = W(-1);\n\ninline bool by_exponent(const Term& a, const Term&\
     \ b) {\n    return a.exponent < b.exponent;\n}\n\ninline std::vector<Term> normalized(std::span<const\
@@ -2072,7 +2296,7 @@ data:
     \ in uint64_t. Errors carry no partial answer.\ninline SparseNonnegativeResult\
     \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
     \ a,std::span<const SparseNonnegativeTerm> b,\n        SparseNonnegativeOptions\
-    \ cfg={}) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
+    \ cfg) {\n    using namespace sparse_nonnegative_detail;\n    const auto zero=[](Term\
     \ x){return x.coefficient==0;};\n    if (std::all_of(a.begin(),a.end(),zero) ||\
     \ std::all_of(b.begin(),b.end(),zero)) return {};\n    U sa=0,sb=0,ma=0,mb=0;\n\
     \    auto x=normalized(a,sa,ma), y=normalized(b,sb,mb);\n    if(W(sa)*sb>umax)\
@@ -2103,7 +2327,12 @@ data:
     \     if(std::min(x.size(),y.size())==1 || (pairs<=cfg.max_pair_products && (pairs<=4096\
     \ || !p.a || pairs<=2*W(p.size()))))\n            method=Method::direct;\n   \
     \     else if(p.a||mixed.a||tiles.n||ladder.tiles.n||core.a.kept) method=Method::dense;\n\
-    \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::direct)\
+    \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::deterministic)\
+    \ {\n        const auto convolve=[&](const std::vector<U>& u,const std::vector<U>&\
+    \ v) {\n            return W(sa)*sb<998244353 ? dense_one<998244353,3>(u,v) :\
+    \ convolution_wrap_u64(u,v);\n        };\n        res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,\n\
+    \                                            res.support_bucket_levels,convolve)\n\
+    \                   ? Status::exact : Status::output_limit;\n    } else if(method==Method::direct)\
     \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
     \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
     \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
@@ -2118,13 +2347,24 @@ data:
     \                !folded_weight_exceptions(x,y,sa,sb,cfg,res)))\n        res.status=folded(x,y,sa,sb,cfg,res);\n\
     \    if(res.status!=Status::exact) std::vector<Term>().swap(res.terms);\n    else\
     \ for(auto& t:res.terms) {\n        t.exponent=t.exponent*stride+s0+s1;\n    \
-    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n} // namespace\
-    \ eez::fast\n"
+    \    t.coefficient*=coefficient_step;\n    }\n    return res;\n}\n// Two arguments\
+    \ request the full product. Keep the original finite-budget\n// dispatcher as\
+    \ a bounded probe (including its fast paths); if it cannot\n// finish, compute\
+    \ the result with a deterministic output-sensitive bound.\n// Passing an explicit\
+    \ Options object retains all legacy resource-limit semantics.\ninline SparseNonnegativeResult\
+    \ sparse_nonnegative_convolution(\n        std::span<const SparseNonnegativeTerm>\
+    \ a,std::span<const SparseNonnegativeTerm> b) {\n    auto quick=sparse_nonnegative_convolution(a,b,SparseNonnegativeOptions{});\n\
+    \    if(quick.status==SparseNonnegativeStatus::exact) return quick;\n    SparseNonnegativeOptions\
+    \ cfg;\n    cfg.method=SparseNonnegativeMethod::deterministic;\n    cfg.max_output=std::numeric_limits<std::size_t>::max();\n\
+    \    return sparse_nonnegative_convolution(a,b,cfg);\n}\n} // namespace eez::fast\n"
   dependsOn:
   - fast/convolution/Convolution64.hpp
+  - fast/convolution/detail/SparseSupportLifting.hpp
+  - fast/convolution/detail/SparseProthPolynomial.hpp
   isVerificationFile: false
   path: fast/convolution/SparseNonnegativeConvolution.hpp
   requiredBy:
+  - benchmarks/sparse_nonnegative_guaranteed.cpp
   - benchmarks/sparse_nonnegative_convolution.cpp
   - benchmarks/sparse_nonnegative_factored_origins.cpp
   - benchmarks/sparse_nonnegative_mixed_radix.cpp
@@ -2133,6 +2373,7 @@ data:
   - benchmarks/sparse_nonnegative_residue_ladders.cpp
   - benchmarks/sparse_nonnegative_tile_profiles.cpp
   - benchmarks/sparse_nonnegative_dense_outliers.cpp
+  - tests/sparse_nonnegative_guaranteed.cpp
   - tests/sparse_nonnegative_convolution.cpp
   - tests/sparse_nonnegative_factored_origins.cpp
   - tests/sparse_nonnegative_unit_pairs.cpp
@@ -2144,7 +2385,7 @@ data:
   - tests/sparse_nonnegative_tile_profiles.cpp
   - tests/sparse_nonnegative_dense_outliers.cpp
   - tests/sparse_nonnegative_strided_tiles.cpp
-  timestamp: '2026-12-23 05:02:29+09:00'
+  timestamp: '2026-12-23 21:10:54+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: fast/convolution/SparseNonnegativeConvolution.hpp
@@ -2157,7 +2398,7 @@ title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC
 
 非負整数係数の多項式 $$A(x),B(x)$$ が、零でない項の「指数・係数」の組として与えられる。積 $$A(x)B(x)$$ の零でない項を、指数の昇順で求める。
 
-指数が大きくても、入力の共通の刻みや、大きい桁で分かれた塊を詰めて処理できる場合がある。たとえば度数を係数にすると、二つの多重集合から一つずつ選んだときの和ごとの組数を得られる。
+2 引数版では、入力の形にかかわらず出力項数に対して準線形の決定的経路がある。共通の刻みや局所的な塊があれば、先に専用の高速経路を使う。たとえば度数を係数にすると、二つの多重集合から一つずつ選んだときの和ごとの組数を得られる。
 
 ## 制約（適用条件）
 
@@ -2167,7 +2408,11 @@ title: "\u975E\u8CA0\u6574\u6570\u4FC2\u6570\u306E\u758E\u306A\u7573\u307F\u8FBC
 
 ## API
 
-`eez::fast::sparse_nonnegative_convolution(a,b,options={})` に `SparseNonnegativeTerm{exponent,coefficient}` の列を渡す。C++20、GCC または Clang の 128 ビット整数を使う。AVX2 を有効にしてコンパイルできる場合は、折り畳みの NTT に SIMD 経路を使う。無効でも同じ正確な結果を返す。
+`eez::fast::sparse_nonnegative_convolution(a,b)` に `SparseNonnegativeTerm{exponent,coefficient}` の列を渡す。C++20、GCC または Clang の 128 ビット整数を使う。AVX2 を有効にしてコンパイルできる場合は、折り畳みの NTT に SIMD 経路を使う。無効でも同じ正確な結果を返す。
+
+- **全積が必要:** `sparse_nonnegative_convolution(a,b)`。既存の有限予算の高速経路で解けなければ、決定的な台の復元に切り替える。暗黙の出力項数上限はない。出力が巨大な場合はその分の時間・メモリが必要で、標準の確保時の例外は捕捉しない（各 20 万項の入力なら最大 400 億項）。
+- **打ち切りが必要:** 3 引数版 `sparse_nonnegative_convolution(a,b,options)`。明示的な `Options{}`（型名 `SparseNonnegativeOptions`）は従来どおり 100 万項などの上限を使う。2 引数版とは打ち切りの契約が異なる。
+- **決定的経路を指定:** `options.method=SparseNonnegativeMethod::deterministic`。出力上限だけを適用し、対の積・密幅・折り畳み用の予算は参照しない。`support_interpolations` は代数的補間の段数、`support_bucket_levels` は候補の剰余が十分に分離して補間を省けた段数。
 
 | 結果 | 意味 |
 |---|---|
@@ -2202,6 +2447,7 @@ int main() {
 
 | 経路 | 時間・追加領域 |
 |---|---|
+| 決定的な台の復元 | $$O(TH(L^2+H))$$ 時間・$$O(TL)$$ 作業領域。$$L=\max(1,\lceil\log_2 T\rceil)$$、$$H$$ は正規化後の最大出力指数のビット長（最小 1、最大 64） |
 | 片側 1 項 | $$O(n_a+n_b)$$ |
 | 直接 | 積の個数を $$P$$ とすると $$O(P\log P)$$ 時間・$$O(P)$$ 領域。通常は $$P=n_a n_b$$、同じ指数集合なら $$P=n(n+1)/2$$ |
 | 密 | 圧縮後の指数幅 $$D$$ で $$O(D\log D)$$ 時間・$$O(D)$$ 領域 |
@@ -2209,6 +2455,29 @@ int main() {
 | 折り畳み | 各回の変換長 $$L$$ につき $$O(L\log L+n_a+n_b+T)$$ 時間・$$O(L+n_a+n_b+T)$$ 領域。NTT の法の個数は定数。復元済みの項の整列に合計 $$O(T\log T)$$ 時間を加える |
 
 係数に共通因子があれば先に除き、最後に戻す。密経路は、二入力に共通な指数の刻みを取り除く。さらに、共通の大きな桁で区切れ、下位桁の和が桁上がりしない場合は、下位桁の共通の刻みも取り除いて詰める。出力係数の上界が 998244353 未満なら単一 NTT、それ以外は既存の [Convolution64](https://28q.github.io/eezCPLibrary/fast/convolution/Convolution64.hpp.html) のラップ演算を使う。総和の制約により、後者も整数として正確。
+
+### 決定的な復元が必要なとき
+
+非空の積の台（非零係数の指数集合）の大きさを $T$ とする。時間は固定幅のワード演算数で数える。未整列・重複を含む入力が合計 $R$ 行なら、正規化に別途 $O(R\log R)$ 時間・$O(R)$ 領域が要る。2 引数版の最初の試行は**固定予算**であり、この最悪時計算量の保証を失わない。任意に大きい予算を指定する 3 引数版の `automatic` に同じ上界を主張するものではない。
+
+1. 指数の下位 $h$ ビットを捨て、同じ指数に集まった係数を足す。粗い段で積の指数が $s$ なら、次の段の候補は $2s,2s+1,2s+2$。入力の各対について両側から復活するビットの和が $0,1,2$ のため、取りこぼしはない。
+2. 元の和 $e=i+j$ に対して粗い段の和は $\lfloor e/2^h\rfloor$ かその 1 つ前。従って**各段の台は最大 $2T$**、次段の候補は最大 $6T$。途中の台が $T$ を超える例もあるため、途中の項数をそのまま最終出力上限と比較しない。
+3. 候補の指数を $s_1,\dots,s_k$ とする。素数 $p=25\cdot 2^{64}+1$ 上の位数 $2^{64}$ の元 $g=3^{25}$ を使うと、$r_j=g^{s_j}$ は全て異なる。$A(g^i)B(g^i)$（$0\le i<k$）は積の係数のモーメント。母関数 $\sum_j c_j/(1-r_jx)$ と積木（product tree）・多点評価を用い、**全候補の係数**を復元する。総係数が $2^{64}-1<p$ なので剰余 0 と本当の係数 0 は一致する。
+4. 補間の前に、候補数に比例する幅を最大 6 種類だけ試す。未確定の候補が一つしか残らない剰余バケットに、全候補を順に割り当てられた場合だけ、折り畳んだ積から既知の項を除いて全係数を読む。**候補だけで復元可能性を先に証明**できなければ、3 の補間に戻る。この試行の時間も 1 段 $O(T\log T)$ 以内。
+5. 候補に比べて幅が狭ければ密な NTT、組数が少なければ昇順併合で直接解く。どちらも幅・組数が $O(T)$ と分かるときだけ使う。
+
+この実装は [Bringmann–Fischer–Nakos, SODA 2022, §§3.1, 3.3](https://arxiv.org/abs/2107.07625) の既知の台での積・再帰的な台の絞り込みを、64 ビット指数向けに具体化したもの。各段の多項式積は NTT で $O(T\log T)$、積木・多点評価は $O(T\log^2 T)$。指数から点を作る費用 $O(TH)$ も時間に含めた。乱数の良い引きや、入力に特定の規則があることには依存しない。
+
+[Jin–Xu, STOC 2024](https://arxiv.org/abs/2403.20326) の $O(T\log T)$ は Las Vegas 型の**期待**計算量であり、ここで実装した決定的上界とは別。$T$ は入力項数ではなく**出力**項数なので、各入力が 20 万項なら常に 1 秒以内という意味でもない。`benchmarks/sparse_nonnegative_guaranteed.cpp` では同じ入力・全係数について通常経路と強制した決定的経路を比較できる。後者は積木の定数が重いため、通常は 2 引数版を使う。
+
+実測例（GCC 14.2、`-O3`、AVX2 指定なし）。両入力が 50,002 項で、それぞれ $di,di+5$ と $dj,dj+7$（$d=10^9+7$）に並ぶケース。出力 200,004 項を独立な閉形式で全件照合した。
+
+| 同じ入力に対する呼び出し | 実時間（秒、各 1 回） |
+|---|---:|
+| 通常の 2 引数版（既存の高速経路） | 0.247 |
+| `method=deterministic` 強制（27 段で剰余分離） | 118.36 |
+
+定数の差が大きく、準線形は **20 万出力・1 秒以内の保証ではない**。この計測は `benchmarks/sparse_nonnegative_guaranteed.cpp` に引数 `25001` を指定すると再現できる。
 
 ### 指数集合が同じときの直接法
 
