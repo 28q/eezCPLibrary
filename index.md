@@ -213,11 +213,17 @@ data:
       path: benchmarks/sparse_nonnegative_guaranteed.cpp
       title: benchmarks/sparse_nonnegative_guaranteed.cpp
     - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_interpolation.cpp
+      title: benchmarks/sparse_nonnegative_interpolation.cpp
+    - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_local_tiles.cpp
       title: benchmarks/sparse_nonnegative_local_tiles.cpp
     - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_mixed_radix.cpp
       title: benchmarks/sparse_nonnegative_mixed_radix.cpp
+    - icon: ':warning:'
+      path: benchmarks/sparse_nonnegative_oblique.cpp
+      title: benchmarks/sparse_nonnegative_oblique.cpp
     - icon: ':warning:'
       path: benchmarks/sparse_nonnegative_residue_ladders.cpp
       title: benchmarks/sparse_nonnegative_residue_ladders.cpp
@@ -6099,6 +6105,12 @@ data:
     - icon: ':warning:'
       path: tests/sparse_nonnegative_guaranteed.cpp
       title: tests/sparse_nonnegative_guaranteed.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_interpolation_field.cpp
+      title: tests/sparse_nonnegative_interpolation_field.cpp
+    - icon: ':warning:'
+      path: tests/sparse_nonnegative_lift_kernels.cpp
+      title: tests/sparse_nonnegative_lift_kernels.cpp
     - icon: ':warning:'
       path: tests/sparse_nonnegative_local_tiles.cpp
       title: tests/sparse_nonnegative_local_tiles.cpp

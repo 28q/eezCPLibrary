@@ -92,7 +92,8 @@ data:
     \ https://28q.github.io/eezCPLibrary/fast/convolution/detail/SparseProthPolynomial.hpp.html\n\
     // Internal arithmetic for deterministic interpolation on arbitrary uint64_t indices.\n\
     // Coefficients of every polynomial are stored in ascending degree.\n#line 11\
-    \ \"fast/convolution/detail/SparseProthPolynomial.hpp\"\n\nnamespace eez::fast::sparse_proth_detail\
+    \ \"fast/convolution/detail/SparseProthPolynomial.hpp\"\n#include <type_traits>\n\
+    #if defined(__AVX2__)\n#include <immintrin.h>\n#endif\n\nnamespace eez::fast::sparse_proth_detail\
     \ {\nusing U128 = __uint128_t;\nstruct F {\n    static constexpr U128 P = (U128(25)\
     \ << 64) + 1;\n    U128 v{};\n    constexpr F(std::uint64_t x = 0) : v(x) {}\n\
     \    static constexpr F raw(U128 x) { F f; f.v = x; return f; }\n    // P = 25*2^64+1.\
@@ -108,115 +109,259 @@ data:
     \ so h*2^64 = r*2^64-q mod P.\n        // h<626*2^64, q<P, and every intermediate\
     \ in this reduction fits U128.\n        const U128 h=(ll>>64)+U128(ah)*bl+U128(bh)*al+(U128(ah*bh)<<64);\n\
     \        const U128 q=h/25, r=h-25*q;\n        const U128 x=(r<<64)+U64(ll)+P-q;\n\
-    \        return raw(x>=P ? x-P : x);\n    }\n    constexpr F& operator+=(F b)\
-    \ { return *this=*this+b; }\n    constexpr F& operator-=(F b) { return *this=*this-b;\
-    \ }\n    constexpr F& operator*=(F b) { return *this=*this*b; }\n    constexpr\
-    \ F pow(U128 n) const {\n        F x=*this, y(1);\n        while(n) { if(n & 1)\
-    \ y*=x; n>>=1; if(n) x*=x; }\n        return y;\n    }\n    constexpr F inv()\
-    \ const {\n        if(!v) throw std::domain_error(\"zero has no inverse\");\n\
-    \        return pow(P-2);\n    }\n};\nstatic_assert(F(3).pow((F::P-1)/2) == -F(1));\n\
-    static_assert(F::root().pow(U128(1)<<63) == -F(1));\nusing Poly=std::vector<F>;\n\
-    \ninline const Poly& ntt_roots(std::size_t n) {\n    // Bit-reversal DIF/DIT twiddles,\
-    \ shared within one thread. Cache grows only\n    // to the largest transform\
-    \ length this thread has actually requested.\n    static thread_local Poly roots{F(0),F(1)};\n\
-    \    if(roots.size()<n) {\n        const std::size_t old=roots.size();\n     \
-    \   roots.resize(n);\n        for(std::size_t m=old;m<n;m*=2) {\n            const\
-    \ unsigned lg=unsigned(std::bit_width(m));\n            const F w=F::root().pow(U128(1)<<(64-lg));\n\
-    \            for(std::size_t j=m/2;j<m;++j) {\n                roots[2*j]=roots[j];\
-    \ roots[2*j+1]=roots[j]*w;\n            }\n        }\n    }\n    return roots;\n\
-    }\n\ninline void ntt(Poly& a, bool inverse) {\n    const std::size_t n=a.size();\n\
+    \        return raw(x>=P ? x-P : x);\n    }\n    // Fixed-factor representation\
+    \ b'=b/25 mod P. Then 25ab' equals b*a\n    // mod P, and the divisor in the last\
+    \ reduction has only a 10-bit dividend.\n    constexpr F pre() const { return\
+    \ *this * raw(P-(U128(1)<<64)); }\n    static constexpr F mul_pre(F a,F bs) {\n\
+    \        using U64=std::uint64_t;\n        const U64 al=U64(a.v),bl=U64(bs.v),ah=U64(a.v>>64),bh=U64(bs.v>>64);\n\
+    \        const U128 ll=U128(al)*bl;\n        const U128 h=(ll>>64)+U128(ah)*bl+U128(bh)*al+(U128(ah*bh)<<64);\n\
+    \        // 25*(lo + 2^64*h) = 25*lo-h mod P; 0<=h<=625*2^64.\n        const U128\
+    \ x=(26*P+25*U128(U64(ll)))-h;\n        const unsigned hi=unsigned(x>>64), q=hi/25;\n\
+    \        const U128 r=(U128(hi-q*25)<<64)+U64(x);\n        return raw(r>=q ? r-q\
+    \ : r+P-q);\n    }\n    constexpr F& operator+=(F b) { return *this=*this+b; }\n\
+    \    constexpr F& operator-=(F b) { return *this=*this-b; }\n    constexpr F&\
+    \ operator*=(F b) { return *this=*this*b; }\n    constexpr F pow(U128 n) const\
+    \ {\n        F x=*this, y(1);\n        while(n) { if(n & 1) y*=x; n>>=1; if(n)\
+    \ x*=x; }\n        return y;\n    }\n    static constexpr F stage_root(unsigned\
+    \ lg) { return root().pow(U128(1)<<(64-lg)); }\n    constexpr F inv() const {\n\
+    \        if(!v) throw std::domain_error(\"zero has no inverse\");\n        return\
+    \ pow(P-2);\n    }\n};\nstatic_assert(F(3).pow((F::P-1)/2) == -F(1));\nstatic_assert(F::root().pow(U128(1)<<63)\
+    \ == -F(1));\n// Optional Goldilocks field for supports spanning less than its\
+    \ multiplicative\n// order, with total positive mass below its characteristic.\
+    \ The fixed 69-bit\n// field remains an unconditional full-uint64 fallback.\n\
+    struct Word {\n    using U64=std::uint64_t;\n    static constexpr U64 eps=0xffffffffULL,\
+    \ P=0xffffffff00000001ULL;\n    U64 v{};\n    constexpr Word(U64 x=0):v(x>=P?x-P:x){}\n\
+    \    static constexpr Word raw(U64 x){Word a;a.v=x;return a;}\n    // 7 has order\
+    \ 2^32*(3*5*17*257*65537) in this field.\n    static constexpr Word root(){return\
+    \ Word(7);}\n    friend constexpr bool operator==(Word,Word)=default;\n    friend\
+    \ constexpr Word operator+(Word a,Word b){\n        U64 s=a.v+b.v;\n        if(s<a.v)s+=eps;\n\
+    \        return Word(s);\n    }\n    friend constexpr Word operator-(Word a,Word\
+    \ b){\n        U64 s=a.v-b.v;\n        if(a.v<b.v)s-=eps;\n        return raw(s);\n\
+    \    }\n    constexpr Word operator-()const{return raw(v?P-v:0);}\n    friend\
+    \ constexpr Word operator*(Word a,Word b){\n        const U128 z=U128(a.v)*b.v;\n\
+    \        const U64 l=U64(z), h=U64(z>>64);\n        const U64 u=h>>32, w=std::uint32_t(h)*eps;\n\
+    \        // 2^64 = 2^32-1, 2^96=-1. Thus z = l-u+w (mod P).\n        U64 t=l-u;\
+    \ if(l<u)t-=eps;\n        U64 r=t+w; if(r<t)r+=eps;\n        return Word(r);\n\
+    \    }\n    constexpr Word& operator+=(Word b){return *this=*this+b;}\n    constexpr\
+    \ Word& operator-=(Word b){return *this=*this-b;}\n    constexpr Word& operator*=(Word\
+    \ b){return *this=*this*b;}\n    constexpr Word pre()const{return *this;}\n  \
+    \  static constexpr Word mul_pre(Word a,Word b){return a*b;}\n    constexpr Word\
+    \ pow(U64 k)const {\n        Word x=*this,y(1);\n        while(k){if(k&1)y*=x;k>>=1;if(k)x*=x;}\n\
+    \        return y;\n    }\n    constexpr Word inv()const {\n        if(!v)throw\
+    \ std::domain_error(\"zero has no inverse\");\n        return pow(P-2);\n    }\n\
+    \    static constexpr Word stage_root(unsigned lg){\n        if(lg>32)throw std::length_error(\"\
+    Goldilocks transform length\");\n        return root().pow((P-1)>>lg);\n    }\n\
+    };\nstatic_assert(Word(7).pow(Word::P-1)==Word(1));\nstatic_assert([]{\n    for(std::uint64_t\
+    \ q:{2u,3u,5u,17u,257u,65537u})\n        if(Word(7).pow((Word::P-1)/q)==Word(1))return\
+    \ false;\n    return true;\n}());\n#if defined(__AVX2__)\nnamespace word_simd\
+    \ {\n#if defined(__AVX512F__) && defined(__AVX512DQ__)\nusing V=__m512i; using\
+    \ Mask=__mmask8;\ninline constexpr std::size_t lanes=8;\ninline V load(const Word*\
+    \ p){return _mm512_loadu_si512(p);}\ninline void put(Word* p,V x){_mm512_storeu_si512(p,x);}\n\
+    inline V fill(std::uint64_t x){return _mm512_set1_epi64(std::bit_cast<std::int64_t>(x));}\n\
+    inline V plus(V x,V y){return _mm512_add_epi64(x,y);}\ninline V minus(V x,V y){return\
+    \ _mm512_sub_epi64(x,y);}\ninline V both(V x,V y){return _mm512_and_si512(x,y);}\n\
+    inline V either(V x,V y){return _mm512_or_si512(x,y);}\ninline V shl32(V x){return\
+    \ _mm512_maskz_slli_epi64(0xff,x,32);}\ninline V shr32(V x){return _mm512_maskz_srli_epi64(0xff,x,32);}\n\
+    inline V prod32(V x,V y){return _mm512_maskz_mul_epu32(0xff,x,y);}\ninline Mask\
+    \ less(V x,V y){return _mm512_cmplt_epu64_mask(x,y);}\ninline V incr(V x,Mask\
+    \ m){return _mm512_mask_add_epi64(x,m,x,fill(Word::eps));}\ninline V decr(V x,Mask\
+    \ m){return _mm512_mask_sub_epi64(x,m,x,fill(Word::eps));}\ninline Mask mor(Mask\
+    \ x,Mask y){return Mask(x|y);}\n#else\nusing V=__m256i;using Mask=__m256i;\ninline\
+    \ constexpr std::size_t lanes=4;\ninline V load(const Word* p){return _mm256_loadu_si256(reinterpret_cast<const\
+    \ __m256i_u*>(p));}\ninline void put(Word* p,V x){_mm256_storeu_si256(reinterpret_cast<__m256i_u*>(p),x);}\n\
+    inline V fill(std::uint64_t x){return _mm256_set1_epi64x(std::bit_cast<std::int64_t>(x));}\n\
+    inline V plus(V x,V y){return _mm256_add_epi64(x,y);}\ninline V minus(V x,V y){return\
+    \ _mm256_sub_epi64(x,y);}\ninline V both(V x,V y){return _mm256_and_si256(x,y);}\n\
+    inline V either(V x,V y){return _mm256_or_si256(x,y);}\ninline V shl32(V x){return\
+    \ _mm256_slli_epi64(x,32);}\ninline V shr32(V x){return _mm256_srli_epi64(x,32);}\n\
+    inline V prod32(V x,V y){return _mm256_mul_epu32(x,y);}\ninline Mask less(V x,V\
+    \ y){const auto sign=fill(std::uint64_t(1)<<63);return _mm256_cmpgt_epi64(_mm256_xor_si256(y,sign),_mm256_xor_si256(x,sign));}\n\
+    inline V incr(V x,Mask m){return plus(x,both(m,fill(Word::eps)));}\ninline V decr(V\
+    \ x,Mask m){return minus(x,both(m,fill(Word::eps)));}\ninline Mask mor(Mask x,Mask\
+    \ y){return either(x,y);}\n#endif\nstatic_assert(sizeof(Word)==sizeof(std::uint64_t));\n\
+    inline V add(V x,V y) {\n    const V z=plus(x,y);\n    return incr(z,mor(less(z,x),less(fill(Word::P-1),z)));\n\
+    }\ninline V sub(V x,V y) {return decr(minus(x,y),less(x,y));}\ninline V mul(V\
+    \ a,V b) {\n    const V M=fill(Word::eps),a1=shr32(a),b1=shr32(b);\n    const\
+    \ V ll=prod32(a,b),lh=prod32(a,b1),hl=prod32(a1,b),hh=prod32(a1,b1);\n    const\
+    \ V mid=plus(shr32(ll),plus(both(lh,M),both(hl,M)));\n    const V lo=either(both(ll,M),shl32(mid));\n\
+    \    const V hi=plus(plus(hh,shr32(mid)),plus(shr32(lh),shr32(hl)));\n    const\
+    \ V u=shr32(hi),v=both(hi,M);\n    // Identical Goldilocks reduction to the scalar\
+    \ operator*. After the\n    // borrow adjustment t<=2^64-1; (2^32-1)^2+t<2p, so\
+    \ one carry-adjust suffices.\n    const V t=decr(minus(lo,u),less(lo,u));\n  \
+    \  return add(t,minus(shl32(v),v));\n}\ninline const std::vector<Word>& inverse_roots(const\
+    \ std::vector<Word>& r,std::size_t n){\n    static thread_local std::vector<Word>\
+    \ back{Word(0),Word(1)};\n    if(back.size()<n){\n        const auto old=back.size();back.resize(n);\n\
+    \        for(std::size_t m=old/2;m<n;m*=2){\n            back[m]=Word(1);\n  \
+    \          for(std::size_t i=1;i<m;++i)back[m+i]=-r[2*m-i];\n        }\n    }\n\
+    \    return back;\n}\ninline void long_stage(std::vector<Word>& a,const std::vector<Word>&\
+    \ root,\n                       std::size_t m,bool inverse){\n    for(std::size_t\
+    \ i=0;i<a.size();i+=2*m)for(std::size_t j=0;j<m;j+=lanes){\n        const V x=load(a.data()+i+j),y=load(a.data()+i+j+m),r=load(root.data()+m+j);\n\
+    \        if(!inverse){\n            put(a.data()+i+j,add(x,y));put(a.data()+i+j+m,mul(sub(x,y),r));\n\
+    \        }else{\n            const auto z=mul(y,r);put(a.data()+i+j,add(x,z));put(a.data()+i+j+m,sub(x,z));\n\
+    \        }\n    }\n}\n} // namespace word_simd\n#endif\n\nusing Poly=std::vector<F>;\n\
+    \n// Twiddles in the preconditioned representation. Forward DIF and inverse DIT\n\
+    // share bit-reversed frequency ordering, so convolution needs no permutation.\n\
+    template<class K>\ninline const std::vector<K>& ntt_roots(std::size_t n) {\n \
+    \   using Poly=std::vector<K>;\n    static thread_local Poly roots{K(0),K(1).pre()};\n\
+    \    if(roots.size()<n) {\n        const std::size_t old=roots.size(); roots.resize(n);\n\
+    \        for(std::size_t m=old;m<n;m*=2) {\n            const unsigned lg=unsigned(std::bit_width(m));\n\
+    \            const K w=K::stage_root(lg).pre();\n            for(std::size_t j=m/2;j<m;++j)\
+    \ {\n                roots[2*j]=roots[j]; roots[2*j+1]=K::mul_pre(roots[j],w);\n\
+    \            }\n        }\n    }\n    return roots;\n}\ntemplate<class K>\ninline\
+    \ void ntt_unordered(std::vector<K>& a, bool inverse) {\n    const std::size_t\
+    \ n=a.size();\n    if(!std::has_single_bit(n)) throw std::invalid_argument(\"\
+    expected a power of two\");\n    if(n==1) return;\n    const auto& r=ntt_roots<K>(n);\n\
+    \    if(!inverse) {\n        for(std::size_t m=n/2;m;m/=2) {\n#if defined(__AVX2__)\n\
+    \            if constexpr(std::is_same_v<K,Word>) if(m>=word_simd::lanes){\n \
+    \               word_simd::long_stage(a,r,m,false); continue;\n            }\n\
+    #endif\n            for(std::size_t i=0;i<n;i+=2*m) {\n                const K\
+    \ x0=a[i],y0=a[i+m];a[i]=x0+y0;a[i+m]=x0-y0;\n                for(std::size_t\
+    \ j=1;j<m;++j) {\n                    K x=a[i+j],y=a[i+j+m];a[i+j]=x+y;\n    \
+    \                a[i+j+m]=K::mul_pre(x-y,r[m+j]);\n                }\n       \
+    \     }\n        }\n    } else {\n        for(std::size_t m=1;m<n;m*=2) {\n#if\
+    \ defined(__AVX2__)\n            if constexpr(std::is_same_v<K,Word>) if(m>=word_simd::lanes){\n\
+    \                word_simd::long_stage(a,word_simd::inverse_roots(r,n),m,true);\
+    \ continue;\n            }\n#endif\n            for(std::size_t i=0;i<n;i+=2*m)\
+    \ {\n                const K x0=a[i],y0=a[i+m];a[i]=x0+y0;a[i+m]=x0-y0;\n    \
+    \            for(std::size_t j=1;j<m;++j) {\n                    // w^(-j) = -w^(m-j);\
+    \ swap signs in butterflies instead.\n                    K x=a[i+j],y=K::mul_pre(a[i+j+m],r[2*m-j]);\n\
+    \                    a[i+j]=x-y; a[i+j+m]=x+y;\n                }\n          \
+    \  }\n        }\n        const K inv_n=K::raw(K::P-(K::P-1)/n).pre();\n      \
+    \  for(K& x:a) x=K::mul_pre(x,inv_n);\n    }\n}\ntemplate<class K>\ninline void\
+    \ ntt(std::vector<K>& a, bool inverse) {\n    const std::size_t n=a.size();\n\
     \    if(!std::has_single_bit(n)) throw std::invalid_argument(\"expected a power\
-    \ of two\");\n    if(n==1) return;\n    const auto& r=ntt_roots(n);\n    if(inverse)\
-    \ std::reverse(a.begin()+1,a.end());\n    for(std::size_t i=1,j=0;i<n;++i) {\n\
-    \        std::size_t k=n/2;\n        for(;j&k;k/=2) j^=k;\n        j^=k;\n   \
-    \     if(i<j) std::swap(a[i],a[j]);\n    }\n    for(std::size_t m=1;m<n;m*=2)\
-    \ {\n        for(std::size_t i=0;i<n;i+=2*m)\n            for(std::size_t j=0;j<m;++j)\
-    \ {\n                F x=a[i+j],y=a[i+j+m]*r[m+j];\n                a[i+j]=x+y;\
-    \ a[i+j+m]=x-y;\n            }\n    }\n    if(inverse) {\n        const F inv_n=F::raw(F::P-(F::P-1)/n);\n\
-    \        for(F& x:a) x*=inv_n;\n    }\n}\n\ninline Poly mul(const Poly& a, const\
-    \ Poly& b) {\n    if(a.empty() || b.empty()) return {};\n    const std::size_t\
-    \ mx=a.max_size();\n    if(a.size()>mx-(b.size()-1)) throw std::length_error(\"\
-    polynomial too long\");\n    const std::size_t k=a.size()+b.size()-1;\n    if(std::min(a.size(),b.size())<=20)\
+    \ of two\");\n    const auto bitrev=[&] {\n        for(std::size_t i=1,j=0;i<n;++i)\
+    \ {\n            std::size_t k=n/2; for(;j&k;k/=2)j^=k; j^=k;\n            if(i<j)std::swap(a[i],a[j]);\n\
+    \        }\n    };\n    if(inverse) bitrev();\n    ntt_unordered(a,inverse);\n\
+    \    if(!inverse) bitrev();\n}\ntemplate<class K>\ninline std::vector<K> mul(const\
+    \ std::vector<K>& a, const std::vector<K>& b) {\n    using Poly=std::vector<K>;\n\
+    \    if(a.empty() || b.empty()) return {};\n    const std::size_t mx=a.max_size();\n\
+    \    if(a.size()>mx-(b.size()-1)) throw std::length_error(\"polynomial too long\"\
+    );\n    const std::size_t k=a.size()+b.size()-1;\n    if(std::min(a.size(),b.size())<=20)\
     \ {\n        Poly c(k);\n        for(std::size_t i=0;i<a.size();++i)\n       \
     \     for(std::size_t j=0;j<b.size();++j) c[i+j]+=a[i]*b[j];\n        return c;\n\
     \    }\n    // vector<F>::max_size is well below the highest representable bit.\n\
     \    const std::size_t n=std::bit_ceil(k);\n    if(n>mx) throw std::length_error(\"\
-    transform too long\");\n    Poly x=a,y=b; x.resize(n); y.resize(n);\n    ntt(x,false);\
-    \ ntt(y,false);\n    for(std::size_t i=0;i<n;++i) x[i]*=y[i];\n    ntt(x,true);\
+    transform too long\");\n    Poly x=a,y=b; x.resize(n); y.resize(n);\n    ntt_unordered(x,false);\
+    \ ntt_unordered(y,false);\n    for(std::size_t i=0;i<n;++i) x[i]*=y[i];\n    ntt_unordered(x,true);\
     \ x.resize(k); return x;\n}\n\n// Return the first n coefficients of 1/f. n=0\
-    \ is allowed.\ninline Poly inv_series(const Poly& f, std::size_t n) {\n    if(!n)\
-    \ return {};\n    if(f.empty() || !f[0].v) throw std::domain_error(\"series inverse\
-    \ needs an invertible constant\");\n    Poly g{f[0]==F(1)?F(1):f[0].inv()};\n\
-    \    while(g.size()<n) {\n        const auto m=std::min(n,2*g.size());\n     \
-    \   Poly prefix(f.begin(),f.begin()+std::min(f.size(),m));\n        Poly err=mul(prefix,g);\
-    \ err.resize(m);\n        // Only the high half of 2-f*g is needed; the low half\
-    \ is exactly 1.\n        Poly e(err.begin()+g.size(),err.end());\n        Poly\
-    \ high=mul(g,e);\n        const auto old=g.size(); g.resize(m);\n        for(std::size_t\
-    \ i=old;i<m;++i) g[i]=-high[i-old];\n    }\n    return g;\n}\n\n// a modulo a\
-    \ monic b; the returned vector has degree < deg(b) (not trimmed).\ninline Poly\
-    \ rem(const Poly& a, const Poly& b) {\n    if(b.empty() || b.back()!=F(1)) throw\
-    \ std::invalid_argument(\"expected a monic divisor\");\n    if(a.size()<b.size())\
-    \ return a;\n    const std::size_t d=b.size()-1;\n    if(!d) return {};\n    const\
-    \ auto qn=a.size()-d;\n    if(d<=20 || qn<=20) {\n        Poly r=a;\n        for(std::size_t\
-    \ i=r.size();i-- > d;) {\n            const F q=r[i];\n            for(std::size_t\
-    \ j=0;j<d;++j) r[i-d+j]-=q*b[j];\n        }\n        r.resize(d); return r;\n\
-    \    }\n    Poly ar(a.rbegin(),a.rbegin()+qn);\n    Poly br(b.rbegin(),b.rbegin()+std::min(qn,b.size()));\n\
-    \    Poly q=mul(ar,inv_series(br,qn));\n    q.resize(qn); std::reverse(q.begin(),q.end());\n\
-    \    Poly r=mul(q,b); r.resize(d);\n    for(std::size_t i=0;i<d;++i) r[i]=a[i]-r[i];\n\
-    \    return r;\n}\n} // namespace eez::fast::sparse_proth_detail\n#line 10 \"\
-    fast/convolution/detail/SparseSupportLifting.hpp\"\n#include <limits>\n#include\
-    \ <queue>\n#include <utility>\n#line 14 \"fast/convolution/detail/SparseSupportLifting.hpp\"\
+    \ is allowed.\ntemplate<class K>\ninline std::vector<K> inv_series(const std::vector<K>&\
+    \ f, std::size_t n) {\n    using Poly=std::vector<K>;\n    if(!n) return {};\n\
+    \    if(f.empty() || !f[0].v) throw std::domain_error(\"series inverse needs an\
+    \ invertible constant\");\n    Poly g{f[0]==K(1)?K(1):f[0].inv()};\n    while(g.size()<n)\
+    \ {\n        const auto m=std::min(n,2*g.size());\n        Poly prefix(f.begin(),f.begin()+std::min(f.size(),m));\n\
+    \        Poly err=mul(prefix,g); err.resize(m);\n        // Only the high half\
+    \ of 2-f*g is needed; the low half is exactly 1.\n        Poly e(err.begin()+g.size(),err.end());\n\
+    \        Poly high=mul(g,e);\n        const auto old=g.size(); g.resize(m);\n\
+    \        for(std::size_t i=old;i<m;++i) g[i]=-high[i-old];\n    }\n    return\
+    \ g;\n}\n\n// a modulo a monic b; the returned vector has degree < deg(b) (not\
+    \ trimmed).\ntemplate<class K>\ninline std::vector<K> rem(const std::vector<K>&\
+    \ a, const std::vector<K>& b) {\n    using Poly=std::vector<K>;\n    if(b.empty()\
+    \ || b.back()!=K(1)) throw std::invalid_argument(\"expected a monic divisor\"\
+    );\n    if(a.size()<b.size()) return a;\n    const std::size_t d=b.size()-1;\n\
+    \    if(!d) return {};\n    const auto qn=a.size()-d;\n    if(d<=20 || qn<=20)\
+    \ {\n        Poly r=a;\n        for(std::size_t i=r.size();i-- > d;) {\n     \
+    \       const K q=r[i];\n            for(std::size_t j=0;j<d;++j) r[i-d+j]-=q*b[j];\n\
+    \        }\n        r.resize(d); return r;\n    }\n    Poly ar(a.rbegin(),a.rbegin()+qn);\n\
+    \    Poly br(b.rbegin(),b.rbegin()+std::min(qn,b.size()));\n    Poly q=mul(ar,inv_series(br,qn));\n\
+    \    q.resize(qn); std::reverse(q.begin(),q.end());\n    Poly r=mul(q,b); r.resize(d);\n\
+    \    for(std::size_t i=0;i<d;++i) r[i]=a[i]-r[i];\n    return r;\n}\n} // namespace\
+    \ eez::fast::sparse_proth_detail\n#line 10 \"fast/convolution/detail/SparseSupportLifting.hpp\"\
+    \n#include <limits>\n#include <queue>\n#include <utility>\n#line 14 \"fast/convolution/detail/SparseSupportLifting.hpp\"\
     \n\nnamespace eez::fast::sparse_lift_detail {\nusing sparse_proth_detail::F;\n\
     using sparse_proth_detail::Poly;\nusing sparse_proth_detail::mul;\nusing sparse_proth_detail::rem;\n\
     using sparse_proth_detail::inv_series;\nusing S = std::size_t;\nusing U = std::uint64_t;\n\
-    using W = __uint128_t;\n\ninline F node(U e) {\n    static const auto powers=[]\
-    \ {\n        std::array<F,64> v{}; v[0]=F::root();\n        for(S i=1;i<v.size();++i)\
-    \ v[i]=v[i-1]*v[i-1];\n        return v;\n    }();\n    F r(1);\n    while(e)\
+    using W = __uint128_t;\ninline S dense_max_size(){const Poly empty; return empty.max_size();}\n\
+    \ntemplate<class E> inline E node(U e) {\n    static const auto powers=[] {\n\
+    \        std::array<E,64> v{}; v[0]=E::root();\n        for(S i=1;i<v.size();++i)\
+    \ v[i]=v[i-1]*v[i-1];\n        return v;\n    }();\n    E r(1);\n    while(e)\
     \ { r*=powers[std::countr_zero(e)]; e&=e-1; }\n    return r;\n}\n\ntemplate<class\
-    \ Term>\nstd::pair<Poly,Poly> generating(const std::vector<Term>& xs,S l,S r)\
-    \ {\n    // numerator / denominator = sum c_i / (1 - root^i X).\n    if(r-l==1)\
-    \ return {{F(xs[l].coefficient)}, {F(1),-node(xs[l].exponent)}};\n    const S\
-    \ m=l+(r-l)/2;\n    auto [al,bl]=generating(xs,l,m);\n    auto [ar,br]=generating(xs,m,r);\n\
-    \    Poly a=mul(al,br),b=mul(ar,bl);\n    for(S i=0;i<a.size();++i) a[i]+=b[i];\
-    \ // both lengths are r-l\n    return {std::move(a),mul(bl,br)};\n}\n\ntemplate<class\
-    \ Term>\nPoly moments(const std::vector<Term>& xs,S n) {\n    auto [a,b]=generating(xs,0,xs.size());\n\
-    \    Poly f=mul(a,inv_series(b,n)); f.resize(n);\n    return f;\n}\n\n// Monic\
-    \ product tree for P=prod(X-r_i), shared by numerator and P' evaluation.\nstruct\
-    \ Tree {\n    static constexpr S leaf=16;\n    struct Block { S l,r,left=0,right=0;\
-    \ Poly p; };\n    const Poly& roots;\n    std::vector<Block> blocks;\n    explicit\
-    \ Tree(const Poly& rs) : roots(rs) { build(0,rs.size()); }\n    S build(S l,S\
-    \ r) {\n        const S at=blocks.size();\n        blocks.push_back({l,r,0,0,{}});\n\
-    \        if(r-l<=leaf) {\n            Poly p{F(1)};\n            for(S i=l;i<r;++i)\
-    \ p=mul(p,Poly{-roots[i],F(1)});\n            blocks[at].p=std::move(p);\n   \
+    \ E,class Term>\nstd::pair<std::vector<E>,std::vector<E>> generating(const std::vector<Term>&\
+    \ xs,S l,S r) {\n    using Poly=std::vector<E>;\n    // numerator / denominator\
+    \ = sum c_i / (1 - root^i X).\n    if(r-l==1) return {{E(xs[l].coefficient)},\
+    \ {E(1),-node<E>(xs[l].exponent)}};\n    const S m=l+(r-l)/2;\n    auto [al,bl]=generating<E>(xs,l,m);\n\
+    \    auto [ar,br]=generating<E>(xs,m,r);\n    Poly a=mul(al,br),b=mul(ar,bl);\n\
+    \    for(S i=0;i<a.size();++i) a[i]+=b[i]; // both lengths are r-l\n    return\
+    \ {std::move(a),mul(bl,br)};\n}\n\ntemplate<class E,class Term>\nstd::vector<E>\
+    \ moments(const std::vector<Term>& xs,S n) {\n    using Poly=std::vector<E>;\n\
+    \    auto [a,b]=generating<E>(xs,0,xs.size());\n    Poly f=mul(a,inv_series(b,n));\
+    \ f.resize(n);\n    return f;\n}\n\n// Monic product tree for P=prod(X-r_i), shared\
+    \ by numerator and P' evaluation.\ntemplate<class E> struct BasicTree {\n    using\
+    \ Poly=std::vector<E>;\n    static constexpr S leaf=16;\n    struct Block { S\
+    \ l,r,left=0,right=0; Poly p; };\n    const Poly& roots;\n    std::vector<Block>\
+    \ blocks;\n    explicit BasicTree(const Poly& rs) : roots(rs) { build(0,rs.size());\
+    \ }\n    S build(S l,S r) {\n        const S at=blocks.size();\n        blocks.push_back({l,r,0,0,{}});\n\
+    \        if(r-l<=leaf) {\n            Poly p{E(1)};\n            for(S i=l;i<r;++i)\
+    \ p=mul(p,Poly{-roots[i],E(1)});\n            blocks[at].p=std::move(p);\n   \
     \     } else {\n            const S m=l+(r-l)/2;\n            const S a=build(l,m),\
     \ b=build(m,r);\n            blocks[at].left=a; blocks[at].right=b;\n        \
     \    blocks[at].p=mul(blocks[a].p,blocks[b].p);\n        }\n        return at;\n\
-    \    }\n    static F horner(const Poly& p,F x) {\n        F v(0);\n        for(S\
-    \ i=p.size();i-->0;) v=v*x+p[i];\n        return v;\n    }\n    void eval(S at,const\
-    \ Poly& f,const Poly& d,Poly& vals,Poly& deriv) const {\n        const auto& b=blocks[at];\n\
-    \        if(b.r-b.l<=leaf) {\n            for(S i=b.l;i<b.r;++i) { vals[i]=horner(f,roots[i]);\
-    \ deriv[i]=horner(d,roots[i]); }\n        } else {\n            for(S j:{b.left,b.right})\
-    \ eval(j,rem(f,blocks[j].p),rem(d,blocks[j].p),vals,deriv);\n        }\n    }\n\
-    };\n\ntemplate<class Term>\nstd::vector<Term> interpolate(const std::vector<Term>&\
+    \    }\n    // h are the first d Laurent coefficients of a proper fraction with\n\
+    \    // denominator the node polynomial P: f/P = x^-1 sum h[j] x^-j.\n    // For\
+    \ a child with complement B, discard the polynomial part of\n    // (f/P)*B. Its\
+    \ first d-deg(B) negative coefficients are exactly the\n    // middle product\
+    \ (h * reverse(B))[deg(B)..d). This lets both children\n    // share the two forward\
+    \ transforms; only one reciprocal per tree is needed.\n    void moments_down(S\
+    \ at,const Poly& h,const Poly& k,Poly& vals,Poly& deriv) const {\n        const\
+    \ auto& a=blocks[at];\n        const S n=a.r-a.l;\n        if(n<=leaf) {\n   \
+    \         for(S i=a.l;i<a.r;++i) {\n                // P/(x-r_i), in descending\
+    \ coefficient order (synthetic division).\n                E z(1),v=h[n-1],w=k[n-1];\n\
+    \                for(S j=n-1;j>0;--j) {\n                    z=a.p[j]+roots[i]*z;\
+    \ v+=h[j-1]*z; w+=k[j-1]*z;\n                }\n                vals[i]=v; deriv[i]=w;\n\
+    \            }\n            return;\n        }\n        const S kids[2]={a.left,a.right};\n\
+    \        if(n<=96) {\n            for(unsigned side=0;side<2;++side) {\n     \
+    \           const auto& b=blocks[kids[side^1]].p; const S bd=b.size()-1,d=n-bd;\n\
+    \                Poly v(d),w(d);\n                for(S j=0;j<d;++j) for(S i=0;i<b.size();++i)\
+    \ {\n                    v[j]+=h[j+i]*b[i]; w[j]+=k[j+i]*b[i];\n             \
+    \   }\n                moments_down(kids[side],v,w,vals,deriv);\n            }\n\
+    \            return;\n        }\n        const S N=std::bit_ceil(n);\n       \
+    \ Poly H=h,K=k; H.resize(N); K.resize(N);\n        using sparse_proth_detail::ntt_unordered;\n\
+    \        ntt_unordered(H,false); ntt_unordered(K,false);\n        for(unsigned\
+    \ side=0;side<2;++side) {\n            const auto& b=blocks[kids[side^1]].p; const\
+    \ S bd=b.size()-1;\n            Poly v(b.rbegin(),b.rend()); v.resize(N); ntt_unordered(v,false);\n\
+    \            Poly w(N);\n            for(S i=0;i<N;++i) {w[i]=v[i]*K[i];v[i]*=H[i];}\n\
+    \            ntt_unordered(v,true); ntt_unordered(w,true);\n            // Since\
+    \ N>=n, wraparound from the ordinary product can only\n            // affect indices\
+    \ below bd; the middle interval is unchanged.\n            Poly vh(v.begin()+bd,v.begin()+n),\
+    \ wh(w.begin()+bd,w.begin()+n);\n            moments_down(kids[side],vh,wh,vals,deriv);\n\
+    \        }\n    }\n    // h is already the moment vector of the requested coefficients.\n\
+    \    void from_moments(const Poly& h,Poly& vals,Poly& deriv) const {\n       \
+    \ const auto& p=blocks.front().p; const S n=p.size()-1;\n        Poly reversed(p.rbegin(),p.rend()),\
+    \ rd(n);\n        for(S j=0;j<n;++j) rd[j]=E(U(n-j))*reversed[j];\n        Poly\
+    \ k=mul(rd,inv_series(reversed,n)); k.resize(n);\n        moments_down(0,h,k,vals,deriv);\n\
+    \    }\n\n};\n\ntemplate<class E,class Term>\nstd::vector<Term> interpolate_over(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,\n                         \
+    \     const std::vector<U>& support) {\n    using Poly=std::vector<E>;\n    const\
+    \ S n=support.size();\n    Poly c=moments<E>(a,n), v=moments<E>(b,n);\n    for(S\
+    \ i=0;i<n;++i) c[i]*=v[i]; // (A*B)(g^i)\n    for(S i=0;i<n;++i) v[i]=node<E>(support[i]);\n\
+    \    BasicTree<E> tree(v);\n    Poly den(n);\n    // The numerator's Laurent moments\
+    \ are c itself, so it needn't be formed.\n    Poly out_vals(n); tree.from_moments(c,out_vals,den);\
+    \ c.swap(out_vals);\n    // Each desired coefficient is q(r_i) / P'(r_i); use\
+    \ one field inverse.\n    Poly prefix(n);\n    E product(1);\n    for(S i=0;i<n;++i)\
+    \ { prefix[i]=product; product*=den[i]; }\n    E inv=product.inv();\n    for(S\
+    \ i=n;i-->0;) {\n        c[i]*=inv*prefix[i]; inv*=den[i];\n    }\n    std::vector<Term>\
+    \ out;\n    for(S i=0;i<n;++i) if(c[i].v) {\n        // Nonnegative coefficients\
+    \ sum to at most UINT64_MAX < P.\n        if(c[i].v>std::numeric_limits<U>::max())\
+    \ throw std::logic_error(\"sparse support lift coefficient\");\n        out.push_back({support[i],U(c[i].v)});\n\
+    \    }\n    return out;\n}\n\n// Select the smaller exact field only when all\
+    \ candidate nodes remain\n// distinct and the output coefficients cannot vanish\
+    \ or wrap in it.\ntemplate<class Term>\nstd::vector<Term> interpolate(const std::vector<Term>&\
     \ a,const std::vector<Term>& b,\n                              const std::vector<U>&\
-    \ support) {\n    const S n=support.size();\n    Poly c=moments(a,n), v=moments(b,n);\n\
-    \    for(S i=0;i<n;++i) c[i]*=v[i]; // (A*B)(g^i)\n    for(S i=0;i<n;++i) v[i]=node(support[i]);\n\
-    \    Tree tree(v);\n    const auto& p=tree.blocks.front().p;\n    Poly q=mul(c,Poly(p.rbegin(),p.rend()));\
-    \ q.resize(n);\n    std::reverse(q.begin(),q.end());\n    Poly d(n); for(S i=1;i<=n;++i)\
-    \ d[i-1]=F(U(i))*p[i];\n    Poly den(n);\n    tree.eval(0,q,d,c,den);\n    //\
-    \ Each desired coefficient is q(r_i) / P'(r_i); use one field inverse.\n    Poly\
-    \ prefix(n);\n    F product(1);\n    for(S i=0;i<n;++i) { prefix[i]=product; product*=den[i];\
-    \ }\n    F inv=product.inv();\n    for(S i=n;i-->0;) {\n        c[i]*=inv*prefix[i];\
-    \ inv*=den[i];\n    }\n    std::vector<Term> out;\n    for(S i=0;i<n;++i) if(c[i].v)\
-    \ {\n        // Nonnegative coefficients sum to at most UINT64_MAX < P.\n    \
-    \    if(c[i].v>std::numeric_limits<U>::max()) throw std::logic_error(\"sparse\
-    \ support lift coefficient\");\n        out.push_back({support[i],U(c[i].v)});\n\
-    \    }\n    return out;\n}\n\ntemplate<class Term>\nstd::vector<Term> shifted(const\
-    \ std::vector<Term>& a,unsigned h) {\n    std::vector<Term> v; v.reserve(a.size());\n\
-    \    for(auto x:a) {\n        x.exponent>>=h;\n        if(!v.empty() && v.back().exponent==x.exponent)\
+    \ support) {\n    using Word=sparse_proth_detail::Word;\n    if (!support.empty()\
+    \ && support.back()-support.front()<Word::P-1 &&\n        std::max({support.size(),a.size(),b.size()})<(W(1)<<30))\
+    \ {\n        W sa=0,sb=0;\n        for(const auto& t:a)sa+=t.coefficient;\n  \
+    \      for(const auto& t:b)sb+=t.coefficient;\n        if(sa*sb<Word::P) return\
+    \ interpolate_over<Word>(a,b,support);\n    }\n    return interpolate_over<F>(a,b,support);\n\
+    }\n\ntemplate<class Term>\nstd::vector<Term> shifted(const std::vector<Term>&\
+    \ a,unsigned h) {\n    std::vector<Term> v; v.reserve(a.size());\n    for(auto\
+    \ x:a) {\n        x.exponent>>=h;\n        if(!v.empty() && v.back().exponent==x.exponent)\
     \ v.back().coefficient+=x.coefficient;\n        else v.push_back(x);\n    }\n\
-    \    return v;\n}\n\ntemplate<class Term>\nstd::vector<Term> dense(const std::vector<Term>&\
-    \ a,const std::vector<Term>& b) {\n    Poly x(S(a.back().exponent)+1),y(S(b.back().exponent)+1);\n\
+    \    return v;\n}\n\ntemplate<class Term,class Convolve>\nstd::vector<Term> dense(const\
+    \ std::vector<Term>& a,const std::vector<Term>& b,Convolve& convolve) {\n    if(W(a.back().exponent)+b.back().exponent+1<=(S(1)<<23)){\n\
+    \        std::vector<U> x(S(a.back().exponent)+1), y(S(b.back().exponent)+1);\n\
+    \        for(auto t:a)x[S(t.exponent)]=t.coefficient;\n        for(auto t:b)y[S(t.exponent)]=t.coefficient;\n\
+    \        const auto p=convolve(x,y);std::vector<Term> z;\n        for(S i=0;i<p.size();++i)if(p[i])z.push_back({U(i),p[i]});\n\
+    \        return z;\n    }\n\n    Poly x(S(a.back().exponent)+1),y(S(b.back().exponent)+1);\n\
     \    for(auto t:a) x[S(t.exponent)]=F(t.coefficient);\n    for(auto t:b) y[S(t.exponent)]=F(t.coefficient);\n\
     \    auto p=mul(x,y);\n    std::vector<Term> z;\n    for(S i=0;i<p.size();++i)\
     \ if(p[i].v) z.push_back({U(i),U(p[i].v)});\n    return z;\n}\n\n// Stream sorted\
@@ -236,40 +381,65 @@ data:
     \ cannot certify complete\n// recovery, abandon the plan and use Vandermonde interpolation.\
     \ No random hash\n// assumptions, fingerprint acceptance, or unbounded retry.\n\
     template<class Term,class Convolve>\nbool bucket_level(const std::vector<Term>&\
-    \ a,const std::vector<Term>& b,\n                  const std::vector<U>& support,Convolve\
+    \ a,const std::vector<Term>& b,\n                  const std::vector<U>& support,Convolve&&\
     \ convolve,std::vector<Term>& z) {\n    const S k=support.size();\n    if(k<512\
     \ || k>(S(1)<<20)) return false;\n    std::vector<unsigned char> phase(k,0);\n\
-    \    S missing=k;\n    std::vector<S> widths;\n    for(S scale:{S(1),S(5),S(9),S(3),S(13),S(7)})\
-    \ {\n        const S m=(k+k*scale/8+11*scale)|S(1);\n        if(2*m-1>(S(1)<<23))\
-    \ continue;\n        std::vector<unsigned char> count(m,0);\n        for(S i=0;i<k;++i)\
-    \ if(!phase[i]) {\n            auto& x=count[support[i]%m]; if(x<2) ++x;\n   \
-    \     }\n        const S before=missing;\n        for(S i=0;i<k;++i) if(!phase[i]\
-    \ && count[support[i]%m]==1) {\n            phase[i]=static_cast<unsigned char>(widths.size()+1);\
-    \ --missing;\n        }\n        if(before!=missing) widths.push_back(m);\n  \
-    \      if(!missing) break;\n    }\n    if(missing) return false;\n    std::vector<U>\
-    \ values(k);\n    for(S j=0;j<widths.size();++j) {\n        const S m=widths[j];\n\
-    \        std::vector<U> x(m),y(m);\n        for(const auto t:a) x[t.exponent%m]+=t.coefficient;\n\
-    \        for(const auto t:b) y[t.exponent%m]+=t.coefficient;\n        auto v=convolve(x,y);\n\
-    \        for(S i=m;i<v.size();++i) v[i-m]+=v[i];\n        for(S i=0;i<k;++i) if(phase[i]<j+1)\
-    \ v[support[i]%m]-=values[i];\n        for(S i=0;i<k;++i) if(phase[i]==j+1) values[i]=v[support[i]%m];\n\
-    \    }\n    z.clear();\n    for(S i=0;i<k;++i) if(values[i]) z.push_back({support[i],values[i]});\n\
-    \    return true;\n}\n\n// Preconditions: sorted positive inputs, no duplicates,\
-    \ exponent sum and total mass fit U.\n// Intermediate cardinality may exceed the\
-    \ actual output by up to a factor of two.\ntemplate<class Term,class Convolve>\n\
-    bool solve(const std::vector<Term>& a,const std::vector<Term>& b,S cap,\n    \
-    \       std::vector<Term>& z,unsigned& interpolations,unsigned& buckets,Convolve\
-    \ convolve) {\n    const U high=a.back().exponent+b.back().exponent;\n    const\
-    \ W pairs=W(a.size())*b.size();\n    const W initial=W(a.size())+b.size()-1;\n\
+    \    S missing=k;\n    std::vector<S> widths;\n    // A few unresolved exponents\
+    \ do not require a full product tree. For\n    // a *known* output index e a single\
+    \ two-pointer intersection computes\n    // sum_i A[i] B[e-i] exactly; budget\
+    \ the combined scans by O(T).\n    const auto cheap_tail=[&] {\n        return\
+    \ k>=1024 && (missing<=16 || W(missing)*(a.size()+W(b.size()))<=12*W(k));\n  \
+    \  };\n    // A cyclic power-of-two transform needs no zero padding or division.\n\
+    \    // Admit it only when its singleton coverage pays for the extra sketch;\n\
+    \    // never replace the six original certification attempts with a weaker one.\n\
+    \    if constexpr(requires{convolve.cyclic(std::declval<const std::vector<U>&>(),std::declval<const\
+    \ std::vector<U>&>());}){\n        if(k>=2048){\n            const S m=std::bit_ceil(2*k);\n\
+    \            std::vector<unsigned char> count(m,0);\n            for(U e:support){auto&\
+    \ c=count[e&(m-1)];if(c<2)++c;}\n            S solved=0;\n            for(U e:support)solved+=count[e&(m-1)]==1;\n\
+    \            if(8*solved>=7*k){\n                for(S i=0;i<k;++i)if(count[support[i]&(m-1)]==1)phase[i]=1;\n\
+    \                widths.push_back(m);missing-=solved;\n            }\n       \
+    \ }\n    }\n    for(S scale:{S(1),S(5),S(9),S(3),S(13),S(7)}) {\n        if(!missing\
+    \ || cheap_tail())break;\n        const S m=(k+k*scale/8+11*scale)|S(1);\n   \
+    \     if(2*m-1>(S(1)<<23)) continue;\n        const U reciprocal=U(((W(1)<<64)+m-1)/m);\n\
+    \        const auto bucket=[&](U e){const U r=e-U(W(e)*reciprocal>>64)*m;return\
+    \ r<m?r:r+m;};\n        std::vector<unsigned char> count(m,0);\n        for(S\
+    \ i=0;i<k;++i) if(!phase[i]) {\n            auto& x=count[bucket(support[i])];\
+    \ if(x<2) ++x;\n        }\n        const S before=missing;\n        for(S i=0;i<k;++i)\
+    \ if(!phase[i] && count[bucket(support[i])]==1) {\n            phase[i]=static_cast<unsigned\
+    \ char>(widths.size()+1); --missing;\n        }\n        if(before!=missing) widths.push_back(m);\n\
+    \    }\n    if(missing && !cheap_tail()) return false;\n    std::vector<U> values(k);\n\
+    \    for(S j=0;j<widths.size();++j) {\n        const S m=widths[j];\n        const\
+    \ bool power=std::has_single_bit(m);\n        const U reciprocal=power?0:U(((W(1)<<64)+m-1)/m);\n\
+    \        const auto bucket=[&](U e){if(power)return e&(m-1);const U r=e-U(W(e)*reciprocal>>64)*m;return\
+    \ r<m?r:r+m;};\n        std::vector<U> x(m),y(m);\n        for(const auto t:a)\
+    \ x[bucket(t.exponent)]+=t.coefficient;\n        for(const auto t:b) y[bucket(t.exponent)]+=t.coefficient;\n\
+    \        std::vector<U> v;\n        if constexpr(requires{convolve.cyclic(x,y);}){\n\
+    \            if(power)v=convolve.cyclic(x,y);else v=convolve(x,y);\n        }else\
+    \ v=convolve(x,y);\n        for(S i=m;i<v.size();++i) v[i-m]+=v[i];\n        for(S\
+    \ i=0;i<k;++i) if(phase[i]<j+1) v[bucket(support[i])]-=values[i];\n        for(S\
+    \ i=0;i<k;++i) if(phase[i]==j+1) values[i]=v[bucket(support[i])];\n    }\n   \
+    \ if(missing) for(S id=0;id<k;++id)if(!phase[id]){\n        const U e=support[id];\n\
+    \        S i=0,j=b.size();\n        while(i<a.size()&&j){\n            const U\
+    \ t=a[i].exponent+b[j-1].exponent;\n            if(t<e)++i;\n            else\
+    \ if(t>e)--j;\n            else { values[id]+=a[i].coefficient*b[j-1].coefficient;\
+    \ ++i;--j; }\n        }\n    }\n    z.clear();\n    for(S i=0;i<k;++i) if(values[i])\
+    \ z.push_back({support[i],values[i]});\n    return true;\n}\n\n// Preconditions:\
+    \ sorted positive inputs, no duplicates, exponent sum and total mass fit U.\n\
+    // Intermediate cardinality may exceed the actual output by up to a factor of\
+    \ two.\ntemplate<class Term,class Convolve>\nbool solve(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,S cap,\n           std::vector<Term>& z,unsigned&\
+    \ interpolations,unsigned& buckets,Convolve&& convolve) {\n    const U high=a.back().exponent+b.back().exponent;\n\
+    \    const W pairs=W(a.size())*b.size();\n    const W initial=W(a.size())+b.size()-1;\n\
     \    // Each positive level sum s is floor(e/2^h) or floor(e/2^h)-1\n    // for\
     \ some true output exponent e, hence at most 2T, NOT necessarily T.\n    std::vector<Term>\
     \ prev{{0,1}};\n    for(unsigned remaining=std::max(1u,unsigned(std::bit_width(high)));remaining;--remaining)\
     \ {\n        const unsigned h=remaining-1;\n        const W bound=std::max(initial,W(prev.size()));\n\
     \        if(pairs<=8*bound) return enumerate(a,b,cap,z);\n        if(W(high)+1<=4*bound\
-    \ && W(high)+1<=Poly{}.max_size()) {\n            z=dense(a,b); if(z.size()<=cap)\
+    \ && W(high)+1<=dense_max_size()) {\n            z=dense(a,b,convolve); if(z.size()<=cap)\
     \ return true; z.clear(); return false;\n        }\n        const auto x=shifted(a,h),\
     \ y=shifted(b,h);\n        const U mx=x.back().exponent+y.back().exponent;\n \
     \       const W k=std::max(W(x.size())+y.size()-1,W(prev.size()));\n        if(W(mx)+1<=4*k\
-    \ && W(mx)+1<=Poly{}.max_size()) prev=dense(x,y);\n        else if(W(x.size())*y.size()<=8*k)\
+    \ && W(mx)+1<=dense_max_size()) prev=dense(x,y,convolve);\n        else if(W(x.size())*y.size()<=8*k)\
     \ {\n            enumerate(x,y,std::numeric_limits<S>::max(),prev);\n        }\
     \ else {\n            std::vector<U> candidates;\n            for(const auto t:prev)\
     \ {\n                // The last candidate of a parent can also be the first of\
@@ -297,10 +467,10 @@ data:
     \    SparseNonnegativeMethod method = SparseNonnegativeMethod::automatic;\n  \
     \  std::vector<SparseNonnegativeTerm> terms;\n    unsigned folds = 0;\n    std::size_t\
     \ largest_transform = 0;\n    unsigned support_interpolations = 0, support_bucket_levels\
-    \ = 0;\n};\n\nnamespace sparse_nonnegative_detail {\nusing U = std::uint64_t;\n\
-    using W = __uint128_t;\nusing F = std::uint32_t;\nusing S = std::size_t;\nusing\
-    \ Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\nusing\
-    \ Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
+    \ = 0, support_moment_sketches = 0;\n};\n\nnamespace sparse_nonnegative_detail\
+    \ {\nusing U = std::uint64_t;\nusing W = __uint128_t;\nusing F = std::uint32_t;\n\
+    using S = std::size_t;\nusing Term = SparseNonnegativeTerm;\nusing Method = SparseNonnegativeMethod;\n\
+    using Status = SparseNonnegativeStatus;\nusing Options = SparseNonnegativeOptions;\n\
     using Result = SparseNonnegativeResult;\nconstexpr U umax = std::numeric_limits<U>::max();\n\
     constexpr W wmax = W(-1);\n\ninline bool by_exponent(const Term& a, const Term&\
     \ b) {\n    return a.exponent < b.exponent;\n}\n\ninline std::vector<Term> normalized(std::span<const\
@@ -323,7 +493,13 @@ data:
     \ S n = 0;\n    for (const auto x : ans) {\n        if (n && ans[n - 1].exponent\
     \ == x.exponent) ans[n - 1].coefficient += x.coefficient;\n        else ans[n++]\
     \ = x;\n    }\n    ans.resize(n);\n    return n <= cfg.max_output ? Status::exact\
-    \ : Status::output_limit;\n}\n\nenum class DirectShape { ordered, square, shared_support\
+    \ : Status::output_limit;\n}\n\n// Intervals row_i + [min(col),max(col)] are disjoint\
+    \ iff every adjacent\n// row gap exceeds the full column span. In that case all\
+    \ |A|*|B| terms\n// are distinct and can be emitted in order without a sort or\
+    \ heap.\ninline bool separated_rows(const std::vector<Term>& rows,const std::vector<Term>&\
+    \ cols){\n    const U span=cols.back().exponent-cols.front().exponent;\n    for(S\
+    \ i=1;i<rows.size();++i)\n        if(rows[i].exponent-rows[i-1].exponent<=span)return\
+    \ false;\n    return true;\n}\n\nenum class DirectShape { ordered, square, shared_support\
     \ };\n\ninline W triangular_work(S n) { return W(n)*(W(n)+1)/2; }\n\ninline DirectShape\
     \ direct_shape(const std::vector<Term>& a,const std::vector<Term>& b) {\n    if(a.size()!=b.size())return\
     \ DirectShape::ordered;\n    auto shape=DirectShape::square;\n    for(S i=0;i<a.size();++i){\n\
@@ -462,13 +638,17 @@ data:
     \    convolution64_detail::forward<P>(y,r);\n    for (S i = 0; i < n; ++i) x[i]\
     \ = static_cast<F>(U(x[i]) * y[i] % P);\n    convolution64_detail::inverse<P>(x,r);\n\
     \    return std::vector<U>(x.begin(), x.begin() + static_cast<std::ptrdiff_t>(out));\n\
-    }\n\ntemplate<class Packing>\ninline Status dense(const std::vector<Term>& a,\
-    \ const std::vector<Term>& b,\n                    const Packing& p, W coefficient_bound,\
+    }\n\n// Defined with the vector kernels below; reuse the same checked CRT for\
+    \ a\n// single verified packed product requested by the ordinary dispatcher.\n\
+    inline std::vector<U> lift_dense_numbers(const std::vector<U>&, const std::vector<U>&,W);\n\
+    \ntemplate<class Packing>\ninline Status dense(const std::vector<Term>& a, const\
+    \ std::vector<Term>& b,\n                    const Packing& p, W coefficient_bound,\
     \ S limit, std::vector<Term>& ans) {\n    std::vector<U> x(p.a), y(p.b);\n   \
     \ for (const auto u : a) x[p.pack(u.exponent)] = u.coefficient;\n    for (const\
     \ auto u : b) y[p.pack(u.exponent)] = u.coefficient;\n    constexpr U mod = 998244353;\n\
     \    // Bound on each coefficient, not on the total mass.\n    const auto conv\
-    \ = coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);\n\
+    \ = x.size()+y.size()>=2048 ? lift_dense_numbers(x,y,coefficient_bound)\n    \
+    \                : coefficient_bound < mod ? dense_one<mod,3>(x,y) : convolution_wrap_u64(x,y);\n\
     \    for (S i = 0; i < conv.size(); ++i) if (conv[i]) {\n        if (ans.size()\
     \ == limit) return Status::output_limit;\n        ans.push_back({p.unpack(i),\
     \ conv[i]});\n    }\n    return Status::exact;\n}\n\n// A dense local span does\
@@ -822,33 +1002,78 @@ data:
     \        for(S j=0;j<n/2;j+=8) {\n            const V u=load(a.data()+j),v=mul_const(load(a.data()+j+n/2),load(tw.data()+n/2+j),load(tq.data()+n/2+j));\n\
     \            put(a.data()+j,mul_const(add(u,v),scale,scaling_q));\n          \
     \  put(a.data()+j+n/2,mul_const(sub(u,v),scale,scaling_q));\n        }\n    }\n\
-    };\n#endif\n\nstruct FoldBuckets {\n    // For nonpowers of two, ceil(2^64/m)\
-    \ gives the true quotient or\n    // one too large. An unsigned underflow exposes\
-    \ the second case.\n    S m;\n    U multiplier;\n    explicit FoldBuckets(S m_)\
-    \ : m(m_), multiplier(std::has_single_bit(m) ? 0 :\n        static_cast<U>(((W(1)<<64)+m-1)/m))\
-    \ {}\n    [[nodiscard]] F operator()(U x) const {\n        if (!multiplier) return\
-    \ static_cast<F>(x&(m-1));\n        const U q=static_cast<U>(W(x)*multiplier>>64);\n\
-    \        const U r=x-q*m;\n        return static_cast<F>(r<m ? r : r+m);\n   \
-    \ }\n};\nstruct FoldLayout {\n    std::vector<F> a,b,old;\n    S m,n;\n};\ninline\
-    \ std::vector<F> bucket_ids(const std::vector<Term>& a,const FoldBuckets& h) {\n\
-    \    std::vector<F> r;\n    r.reserve(a.size());\n    for (const auto t:a) r.push_back(h(t.exponent));\n\
-    \    return r;\n}\n\nusing Moments = std::array<std::vector<F>,3>;\ntemplate<U\
-    \ P,U G>\nMoments fold_field(const std::vector<Term>& a, const std::vector<Term>&\
-    \ b,\n                   const std::vector<Term>& recovered, const FoldLayout&\
-    \ layout, bool square, bool second_only) {\n    const S m=layout.m,n=layout.n;\n\
-    \    auto r = convolution64_detail::roots<P,G>(n);\n#if defined(__AVX2__)\n  \
-    \  using Vec=FoldAvx2<P>;\n    std::vector<F> rq(n);\n    for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);\n\
-    #endif\n    Moments out;\n    std::array<std::vector<F>,6> w;\n    const auto\
-    \ plus = [](F& x,U y) { const U z = x + y; x = static_cast<F>(z >= P ? z - P :\
-    \ z); };\n    const auto minus = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y\
-    \ : x + P-y); };\n    const auto load = [&](const std::vector<Term>& xs,const\
-    \ std::vector<F>& ids,S i) {\n        for (S d = 0; d < 3; ++d) w[i+d].resize(n);\n\
-    \        for (S k=0;k<xs.size();++k) {\n            const auto x=xs[k];\n    \
-    \        const S h=ids[k];\n            const U z = x.exponent % P, c = x.coefficient\
-    \ % P, q = c*z % P;\n            plus(w[i][h],c); plus(w[i+1][h],q); plus(w[i+2][h],q*z\
-    \ % P);\n        }\n        for (S d = 0; d < 3; ++d) {\n#if defined(__AVX2__)\n\
-    \            Vec::forward(w[i+d],r,rq);\n#else\n            convolution64_detail::forward<P>(w[i+d],r);\n\
-    #endif\n        }\n    };\n    load(a,layout.a,0);\n    if (!square) load(b,layout.b,3);\n\
+    };\n#endif\n\n// Numeric product for certified support lifting. Each bin is a\
+    \ sum of\n// nonnegative weights, hence its coefficient is bounded by both peak(A)*sum(B)\n\
+    // and peak(B)*sum(A), also for cyclic convolution. Select the *least* number\n\
+    // of primes whose product strictly exceeds that bound. This is exact CRT, not\n\
+    // a probabilistic equality check. All arrays below are local to one solve.\n\
+    template<U P,U G> struct LiftField {\n    std::vector<F> roots{0,1};\n#if defined(__AVX2__)\n\
+    \    std::vector<F> inverse{0,1},quot{0,FoldAvx2<P>::quote(1)},iquot=quot;\n#endif\n\
+    \    void ensure(S n) {\n        if(n<=roots.size())return;\n        const S old=roots.size();\n\
+    \        roots.resize(n);\n#if defined(__AVX2__)\n        inverse.resize(n);quot.resize(n);iquot.resize(n);\n\
+    #endif\n        for(S k=old;k<n;k*=2){\n            const U w=convolution64_detail::power<P>(G,(P-1)/(2*k));\n\
+    \            roots[k]=1;\n            for(S j=1;j<k;++j) roots[k+j]=F(U(roots[k+j-1])*w%P);\n\
+    #if defined(__AVX2__)\n            inverse[k]=1;\n            for(S j=1;j<k;++j)\
+    \ inverse[k+j]=F(P-roots[2*k-j]);\n            for(S j=k;j<2*k;++j){\n       \
+    \         quot[j]=FoldAvx2<P>::quote(roots[j]);\n                iquot[j]=FoldAvx2<P>::quote(inverse[j]);\n\
+    \            }\n#endif\n        }\n    }\n    std::vector<F> product(std::span<const\
+    \ U> a,std::span<const U> b,S n,S out) {\n        ensure(n);\n        std::vector<F>\
+    \ x(n),y(n);\n        for(S i=0;i<a.size();++i)x[i]=F(a[i]%P);\n        for(S\
+    \ i=0;i<b.size();++i)y[i]=F(b[i]%P);\n#if defined(__AVX2__)\n        if(n>=16){\n\
+    \            using V=FoldAvx2<P>;\n            V::forward(x,roots,quot); V::forward(y,roots,quot);\n\
+    \            for(S j=0;j<n;j+=8)V::put(x.data()+j,V::mul(V::load(x.data()+j),V::load(y.data()+j)));\n\
+    \            V::inverse_scaled(x,inverse,iquot);\n        }else\n#endif\n    \
+    \    {\n            convolution64_detail::forward<P>(x,roots);convolution64_detail::forward<P>(y,roots);\n\
+    \            for(S i=0;i<n;++i)x[i]=F(U(x[i])*y[i]%P);\n            convolution64_detail::inverse<P>(x,roots);\n\
+    \        }\n        x.resize(out);return x;\n    }\n};\nstruct LiftConvolve {\n\
+    \    using C=std::vector<U>;\n    LiftField<convolution64_detail::p0,3> f0;\n\
+    \    LiftField<convolution64_detail::p1,11> f1;\n    LiftField<convolution64_detail::p2,3>\
+    \ f2;\n    C run(const C& a,const C& b,S n,S out){\n        const auto bounds=[](const\
+    \ C& v){\n            U mass=0,peak=0;for(U x:v){mass+=x;peak=std::max(peak,x);}\n\
+    \            return std::pair{mass,peak};\n        };\n        const auto [sa,ma]=bounds(a);const\
+    \ auto [sb,mb]=bounds(b);\n        return known(a,b,n,out,std::min(W(sa)*mb,W(sb)*ma));\n\
+    \    }\n    C known(const C& a,const C& b,S n,S out,W bound){\n        using namespace\
+    \ convolution64_detail;\n        C res;\n        {\n            const auto u=f0.product(a,b,n,out);\n\
+    \            res.assign(u.begin(),u.end());\n        }\n        if(bound<p0)return\
+    \ res;\n        // Keep repeated small plans, not three sets of large twiddle\
+    \ tables.\n        if(n>(S(1)<<19))f0={};\n        constexpr U inv0=power<p1>(p0,p1-2),inv01=power<p2>(p01%p2,p2-2);\n\
+    \        {\n            const auto v=f1.product(a,b,n,out);\n            for(S\
+    \ i=0;i<out;++i)res[i]+=p0*((v[i]+p1-res[i]%p1)*inv0%p1);\n        }\n       \
+    \ if(bound<p01)return res;\n        if(n>(S(1)<<19))f1={};\n        const auto\
+    \ w=f2.product(a,b,n,out);\n        for(S i=0;i<out;++i)res[i]+=p01*((w[i]+p2-res[i]%p2)*inv01%p2);\n\
+    \        return res;\n    }\n    C operator()(const C& a,const C& b){\n      \
+    \  const S out=a.size()+b.size()-1;\n        return run(a,b,std::bit_ceil(out),out);\n\
+    \    }\n    C cyclic(const C& a,const C& b){return run(a,b,a.size(),a.size());}\n\
+    };\n\ninline std::vector<U> lift_dense_numbers(const std::vector<U>& a,const std::vector<U>&\
+    \ b,W bound){\n    LiftConvolve conv;\n    const S out=a.size()+b.size()-1;\n\
+    \    return conv.known(a,b,std::bit_ceil(out),out,bound);\n}\n\nstruct FoldBuckets\
+    \ {\n    // For nonpowers of two, ceil(2^64/m) gives the true quotient or\n  \
+    \  // one too large. An unsigned underflow exposes the second case.\n    S m;\n\
+    \    U multiplier;\n    explicit FoldBuckets(S m_) : m(m_), multiplier(std::has_single_bit(m)\
+    \ ? 0 :\n        static_cast<U>(((W(1)<<64)+m-1)/m)) {}\n    [[nodiscard]] F operator()(U\
+    \ x) const {\n        if (!multiplier) return static_cast<F>(x&(m-1));\n     \
+    \   const U q=static_cast<U>(W(x)*multiplier>>64);\n        const U r=x-q*m;\n\
+    \        return static_cast<F>(r<m ? r : r+m);\n    }\n};\nstruct FoldLayout {\n\
+    \    std::vector<F> a,b,old;\n    S m,n;\n};\ninline std::vector<F> bucket_ids(const\
+    \ std::vector<Term>& a,const FoldBuckets& h) {\n    std::vector<F> r;\n    r.reserve(a.size());\n\
+    \    for (const auto t:a) r.push_back(h(t.exponent));\n    return r;\n}\n\nusing\
+    \ Moments = std::array<std::vector<F>,3>;\ntemplate<U P,U G>\nMoments fold_field(const\
+    \ std::vector<Term>& a, const std::vector<Term>& b,\n                   const\
+    \ std::vector<Term>& recovered, const FoldLayout& layout, bool square, bool second_only)\
+    \ {\n    const S m=layout.m,n=layout.n;\n    auto r = convolution64_detail::roots<P,G>(n);\n\
+    #if defined(__AVX2__)\n    using Vec=FoldAvx2<P>;\n    std::vector<F> rq(n);\n\
+    \    for(S i=0;i<n;++i) rq[i]=Vec::quote(r[i]);\n#endif\n    Moments out;\n  \
+    \  std::array<std::vector<F>,6> w;\n    const auto plus = [](F& x,U y) { const\
+    \ U z = x + y; x = static_cast<F>(z >= P ? z - P : z); };\n    const auto minus\
+    \ = [](F& x,U y) { x = static_cast<F>(x >= y ? x-y : x + P-y); };\n    const auto\
+    \ load = [&](const std::vector<Term>& xs,const std::vector<F>& ids,S i) {\n  \
+    \      for (S d = 0; d < 3; ++d) w[i+d].resize(n);\n        for (S k=0;k<xs.size();++k)\
+    \ {\n            const auto x=xs[k];\n            const S h=ids[k];\n        \
+    \    const U z = x.exponent % P, c = x.coefficient % P, q = c*z % P;\n       \
+    \     plus(w[i][h],c); plus(w[i+1][h],q); plus(w[i+2][h],q*z % P);\n        }\n\
+    \        for (S d = 0; d < 3; ++d) {\n#if defined(__AVX2__)\n            Vec::forward(w[i+d],r,rq);\n\
+    #else\n            convolution64_detail::forward<P>(w[i+d],r);\n#endif\n     \
+    \   }\n    };\n    load(a,layout.a,0);\n    if (!square) load(b,layout.b,3);\n\
     #if defined(__AVX2__)\n    // All forward transforms are now complete. At each\
     \ stage the inverse\n    // twiddle at j>0 is -root[k-j]; complement the swapped\
     \ pair in place.\n    for(S k=2;k<n;k*=2) {\n        for(S j=1;j<k/2;++j) {\n\
@@ -1129,7 +1354,27 @@ data:
     \ true;\n        }\n    }else{\n        for(S i=0;i<tables.back().m&&rem;++i)if(recover(slot,i))return\
     \ true;\n    }\n    while(!queue.empty()&&rem){\n        const auto [j,h]=queue.back();queue.pop_back();\n\
     \        auto& f=tables[j];\n        f.queued[f.row(h)]=0;\n        if(recover(j,h))return\
-    \ true;\n    }\n    return false;\n}\n\ninline void sort_fold_tail(std::vector<Term>&\
+    \ true;\n    }\n    return false;\n}\n\n// Try to recover the final exponents\
+    \ directly, not one binary digit at a time.\n// A row is emitted only after the\
+    \ existing exact first/second-moment test;\n// subtracting a recovered positive\
+    \ term is valid in every retained table.\n// Accept only zero residual mass. Widths\
+    \ are fixed, pairwise coprime and O(T)\n// by |A|+|B|-1 <= T. An adversary can\
+    \ defeat all three, so discard partial\n// answers and retain the full proved\
+    \ support-lifting algorithm.\ninline Status lift_moment_probe(const std::vector<Term>&\
+    \ a,const std::vector<Term>& b,\n                                U sa,U sb,S limit,Result&\
+    \ result){\n    const W lower=W(a.size())+b.size()-1;\n    if(lower<4096 || lower>(1u<<17)\
+    \ || W(a.size())*b.size()<=16*lower)\n        return Status::work_limit;\n   \
+    \ const S n=std::bit_ceil(8*static_cast<S>(lower));\n    const U high=a.back().exponent+b.back().exponent;\n\
+    \    if(high<n)return Status::work_limit;\n    const bool square=a==b;\n    std::deque<RetainedFold>\
+    \ tables;\n    std::vector<Term> found;\n    U rem=sa*sb;\n    for(S m:{n/2-1,3*(n/8)-1,7*(n/16)-1}){\n\
+    \        ++result.support_moment_sketches;\n        tables.push_back(build_retained_fold(a,b,sa,sb,m,n,high,rem,found,square,nullptr,false,true));\n\
+    \        if(tables.back().occupied>limit-found.size() || peel_retained(tables,rem,limit,found))\n\
+    \            return Status::output_limit;\n        if(!rem){\n            std::sort(found.begin(),found.end(),by_exponent);\n\
+    \            result.terms=std::move(found);return Status::exact;\n        }\n\
+    \        // A completely packed first table with almost no decoded mass is\n \
+    \       // poor evidence for spending on two more fixed widths.\n        if(tables.size()==1\
+    \ && 100*tables.front().occupied>99*m && found.size()<m/32)break;\n        tables.back().compact();\n\
+    \    }\n    return Status::work_limit;\n}\n\ninline void sort_fold_tail(std::vector<Term>&\
     \ xs,S before){\n    if(xs.size()==before)return;\n    const auto it=xs.begin()+static_cast<std::ptrdiff_t>(before);\n\
     \    std::sort(it,xs.end(),by_exponent);\n    if(before)std::inplace_merge(xs.begin(),it,xs.end(),by_exponent);\n\
     }\n\ninline bool use_unit_pair_recovery(S na,S nb,U sa,U sb,S output_limit,bool\
@@ -1242,8 +1487,16 @@ data:
     \ if(h==1) break; }\n        if(h>1) {\n            for(auto& t:xs) t.coefficient/=h;\n\
     \            sum/=h; peak/=h;\n        }\n        return h;\n    };\n    const\
     \ U coefficient_step=factor(x,sa,ma)*factor(y,sb,mb);\n    const W pairs=W(x.size())*y.size();\n\
-    \    Plan p;MixedPlan mixed;TiledPlan tiles;LadderPlan ladder;CorePlan core;\n\
-    \    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
+    \    if(std::min(x.size(),y.size())>1 && pairs>65536 &&\n       (cfg.method==Method::deterministic\
+    \ || (cfg.method==Method::automatic && pairs>cfg.max_output))){\n        const\
+    \ bool xy=separated_rows(x,y);\n        if(xy || separated_rows(y,x)){\n     \
+    \       res.method=cfg.method==Method::deterministic?Method::deterministic:Method::direct;\n\
+    \            if(pairs>cfg.max_output){res.status=Status::output_limit;return res;}\n\
+    \            const auto& rows=xy?x:y;const auto& cols=xy?y:x;\n            res.terms.reserve(static_cast<S>(pairs));\n\
+    \            for(auto u:rows)for(auto v:cols)\n                res.terms.push_back({(u.exponent+v.exponent)*stride+s0+s1,\n\
+    \                                     u.coefficient*v.coefficient*coefficient_step});\n\
+    \            return res;\n        }\n    }\n    Plan p;MixedPlan mixed;TiledPlan\
+    \ tiles;LadderPlan ladder;CorePlan core;\n    const S dense_limit=std::min(cfg.max_dense_span,convolution64_detail::max_length);\n\
     \    if (cfg.method==Method::dense || (cfg.method==Method::automatic && (pairs>4096\
     \ || pairs>cfg.max_pair_products)))\n        p=dense_plan(x,y,dense_limit);\n\
     \    // Don't tax the established direct and one-/two-digit routes.\n    if (!p.a\
@@ -1258,13 +1511,21 @@ data:
     \ || !p.a || pairs<=2*W(p.size()))))\n            method=Method::direct;\n   \
     \     else if(p.a||mixed.a||tiles.n||ladder.tiles.n||core.a.kept) method=Method::dense;\n\
     \        else method=Method::folded;\n    }\n    res.method=method;\n    if(method==Method::deterministic)\
-    \ {\n        const auto convolve=[&](const std::vector<U>& u,const std::vector<U>&\
-    \ v) {\n            return W(sa)*sb<998244353 ? dense_one<998244353,3>(u,v) :\
-    \ convolution_wrap_u64(u,v);\n        };\n        res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,\n\
-    \                                            res.support_bucket_levels,convolve)\n\
-    \                   ? Status::exact : Status::output_limit;\n    } else if(method==Method::direct)\
-    \ {\n        // A single shift/scale always takes linear time, no pair-work throttle.\n\
-    \        if(std::min(x.size(),y.size())==1)\n            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
+    \ {\n        // A representation is accepted only after *all* input coordinates\n\
+    \        // pass the no-carry checks. Limit packed span to O(|A|+|B|) <= O(T);\n\
+    \        // a fixed number of radix proposals, even if all are rejected.\n   \
+    \     const W lower=W(x.size())+y.size()-1;\n        const S limit=static_cast<S>(std::min<W>(8*lower,convolution64_detail::max_length));\n\
+    \        if(lower>=4096 && pairs>8*lower){\n            p=dense_plan(x,y,limit);\n\
+    \            if(!p.a)mixed=mixed_dense_plan(x,y,limit);\n        }\n        const\
+    \ W bound=std::min(W(sa)*mb,W(sb)*ma);\n        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n\
+    \        else if(mixed.a)res.status=dense(x,y,mixed,bound,cfg.max_output,res.terms);\n\
+    \        else if((res.status=lift_moment_probe(x,y,sa,sb,cfg.max_output,res))==Status::work_limit)\
+    \ {\n            LiftConvolve conv;\n            res.status=sparse_lift_detail::solve(x,y,cfg.max_output,res.terms,res.support_interpolations,\n\
+    \                                                res.support_bucket_levels,conv)\n\
+    \                       ? Status::exact : Status::output_limit;\n        }\n \
+    \   } else if(method==Method::direct) {\n        // A single shift/scale always\
+    \ takes linear time, no pair-work throttle.\n        if(std::min(x.size(),y.size())==1)\n\
+    \            cfg.max_pair_products=std::max(cfg.max_pair_products,std::max(x.size(),y.size()));\n\
     \        if(!try_direct_triangle(x,y,cfg,res))\n            res.status=direct(x,y,cfg,res.terms);\n\
     \    } else if(method==Method::dense){\n        const W bound=std::min(W(ma)*sb,W(mb)*sa);\n\
     \        if(p.a)res.status=dense(x,y,p,bound,cfg.max_output,res.terms);\n    \
@@ -1393,7 +1654,7 @@ data:
   isVerificationFile: false
   path: tests/sparse_nonnegative_strided_tiles.cpp
   requiredBy: []
-  timestamp: '2026-12-23 21:10:54+09:00'
+  timestamp: '2026-12-23 22:34:42+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
 documentation_of: tests/sparse_nonnegative_strided_tiles.cpp

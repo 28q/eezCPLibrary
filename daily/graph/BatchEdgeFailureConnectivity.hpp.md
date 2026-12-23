@@ -114,8 +114,8 @@ data:
   isVerificationFile: false
   path: daily/graph/BatchEdgeFailureConnectivity.hpp
   requiredBy:
-  - benchmarks/cactus_vertex_failures.cpp
   - tests/daily_graph_resilience_and_cover.cpp
+  - benchmarks/cactus_vertex_failures.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

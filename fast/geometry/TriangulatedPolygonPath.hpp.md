@@ -308,8 +308,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/TriangulatedPolygonPath.hpp
   requiredBy:
-  - benchmarks/triangulated_polygon_path.cpp
   - tests/triangulated_polygon_path.cpp
+  - benchmarks/triangulated_polygon_path.cpp
   timestamp: '2026-12-22 12:26:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
