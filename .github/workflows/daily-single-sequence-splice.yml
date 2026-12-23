@@ -1,0 +1,28 @@
+name: Daily single sequence splice
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SingleSequenceSplice.hpp'
+      - 'docs/algorithm/SingleSequenceSplice.md'
+      - 'tests/daily_single_sequence_splice.cpp'
+      - '.github/workflows/daily-single-sequence-splice.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify witnesses and replay guide example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "$CXX" "${flags[@]}" tests/daily_single_sequence_splice.cpp -o /tmp/splice-test
+          /tmp/splice-test
+          sed -n '/^```cpp$/,/^```$/p' docs/algorithm/SingleSequenceSplice.md | sed '1d;$d' >/tmp/splice-example.cpp
+          "$CXX" "${flags[@]}" /tmp/splice-example.cpp -o /tmp/splice-example
+          /tmp/splice-example
