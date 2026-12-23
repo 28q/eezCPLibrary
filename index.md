@@ -300,6 +300,10 @@ data:
       title: "\u9577\u65B9\u5F62\u306E\u30C9\u30DF\u30CE\u6577\u304D\u8A70\u3081\u3092\
         \u6700\u77ED\u306E 2\xD72 \u56DE\u8EE2\u3067\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/EqualRunErasure.hpp
+      title: "\u540C\u3058\u5024\u306E\u9023\u7D9A\u533A\u9593\u3092\u6D88\u3057\u3066\
+        \u76EE\u6A19\u5217\u306B\u3059\u308B\u6700\u5C0F\u624B\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/FixedMaskIntervalXor.hpp
       title: "\u540C\u3058\u30DE\u30B9\u30AF\u306E\u533A\u9593 XOR \u3067\u76EE\u6A19\
         \u5217\u306B\u5408\u308F\u305B\u308B"
@@ -496,6 +500,10 @@ data:
       title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\
         \u6700\u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
     - icon: ':warning:'
+      path: daily/algorithm/StockedRangeChminPlan.hpp
+      title: "\u5728\u5EAB\u4ED8\u304D\u533A\u9593 chmin\u30FBchmax \u3067\u5217\u3092\
+        \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/SubarrayExtremaProfile.hpp
       title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
         \u96C6\u8A08"
@@ -533,8 +541,8 @@ data:
         \u3092\u5909\u63DB\u3059\u308B\u6700\u77ED\u624B\u9806"
     - icon: ':warning:'
       path: daily/algorithm/UnitRangeAdditionTransform.hpp
-      title: "\u533A\u9593\u3092 1 \u305A\u3064\u5897\u6E1B\u3057\u3066\u76EE\u6A19\
-        \u5217\u306B\u5408\u308F\u305B\u308B"
+      title: "\u533A\u9593\u3092\u4E00\u5B9A\u5024\u305A\u3064\u5897\u6E1B\u3057\u3066\
+        \u76EE\u6A19\u5217\u306B\u5408\u308F\u305B\u308B"
     - icon: ':warning:'
       path: daily/algorithm/ValueGapSwapIndex.hpp
       title: "\u73FE\u5728\u306E\u5024\u306E\u5DEE\u304C\u95BE\u5024\u4EE5\u4E0B\u306E\
@@ -3266,6 +3274,10 @@ data:
       path: daily/string/PalindromeRangeIndex.hpp
       title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
     - icon: ':warning:'
+      path: daily/string/ParallelBinaryTraffic.hpp
+      title: "\u96A3\u63A5\u3059\u308B 10 \u3092\u540C\u6642\u306B 01 \u306B\u3059\
+        \u308B\u6700\u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
+    - icon: ':warning:'
       path: daily/string/ParameterizedMatching.hpp
       title: "\u8981\u7D20\u306E\u4E00\u5BFE\u4E00\u7F6E\u63DB\u3067\u4E00\u81F4\u3059\
         \u308B\u90E8\u5206\u5217"
@@ -3407,6 +3419,11 @@ data:
       path: daily/string/UniqueSubstringIndex.hpp
       title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
         \u6587\u5B57\u5217"
+    - icon: ':warning:'
+      path: daily/string/WeightedBinaryPairFlips.hpp
+      title: "\u4EFB\u610F\u306E 2 \u30D3\u30C3\u30C8\u30FB\u96A3\u63A5 2 \u30D3\u30C3\
+        \u30C8\u306E\u53CD\u8EE2\u3067\u5217\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\
+        \u5C0F\u8CBB\u7528"
     - icon: ':warning:'
       path: daily/string/WeightedCykParser.hpp
       title: "\u4E8C\u5206\u6587\u6CD5\u306E\u6700\u5C0F\u30B3\u30B9\u30C8\u69CB\u6587\
@@ -4907,6 +4924,9 @@ data:
       path: tests/daily_equal_distance_tree_vertices.cpp
       title: tests/daily_equal_distance_tree_vertices.cpp
     - icon: ':warning:'
+      path: tests/daily_equal_run_erasure.cpp
+      title: tests/daily_equal_run_erasure.cpp
+    - icon: ':warning:'
       path: tests/daily_euler_tour_forest.cpp
       title: tests/daily_euler_tour_forest.cpp
     - icon: ':warning:'
@@ -4939,6 +4959,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_fixed_mask_interval_xor.cpp
       title: tests/daily_fixed_mask_interval_xor.cpp
+    - icon: ':warning:'
+      path: tests/daily_fixed_step_range_addition.cpp
+      title: tests/daily_fixed_step_range_addition.cpp
     - icon: ':warning:'
       path: tests/daily_fixed_stride_swap_plan.cpp
       title: tests/daily_fixed_stride_swap_plan.cpp
@@ -5354,6 +5377,9 @@ data:
       path: tests/daily_pancake_prefix_rearrangement.cpp
       title: tests/daily_pancake_prefix_rearrangement.cpp
     - icon: ':warning:'
+      path: tests/daily_parallel_binary_traffic.cpp
+      title: tests/daily_parallel_binary_traffic.cpp
+    - icon: ':warning:'
       path: tests/daily_partition_and_order.cpp
       title: tests/daily_partition_and_order.cpp
     - icon: ':warning:'
@@ -5615,6 +5641,9 @@ data:
       path: tests/daily_static_tree_path_xor_basis.cpp
       title: tests/daily_static_tree_path_xor_basis.cpp
     - icon: ':warning:'
+      path: tests/daily_stocked_range_chmin_plan.cpp
+      title: tests/daily_stocked_range_chmin_plan.cpp
+    - icon: ':warning:'
       path: tests/daily_streaming_class_matcher.cpp
       title: tests/daily_streaming_class_matcher.cpp
     - icon: ':warning:'
@@ -5761,6 +5790,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_vertex_deletion_impact.cpp
       title: tests/daily_vertex_deletion_impact.cpp
+    - icon: ':warning:'
+      path: tests/daily_weighted_binary_pair_flips.cpp
+      title: tests/daily_weighted_binary_pair_flips.cpp
     - icon: ':warning:'
       path: tests/daily_weighted_cycle_orbits.cpp
       title: tests/daily_weighted_cycle_orbits.cpp
@@ -6486,6 +6518,9 @@ data:
     - icon: ':warning:'
       path: tests/sequence_transforms/check_batch3.py
       title: tests/sequence_transforms/check_batch3.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_batch4.py
+      title: tests/sequence_transforms/check_batch4.py
   - name: verification
     pages:
     - icon: ':warning:'
