@@ -255,7 +255,7 @@ ResidueCounts direct_residue2(const std::vector<U32>& a,const std::vector<U32>& 
                 V X,Y; __builtin_memcpy(&X,x.data()+lo+i,sizeof(V)); __builtin_memcpy(&Y,y.data()+off+i,sizeof(V));
                 V sum=X+Y;
                 if constexpr(Pow2) sum &= qm;
-                else sum -= (X>(qm-Y)) & qt;
+                else sum -= V(X>(qm-Y)) & qt; // preserve unsigned lane type on Clang
                 p-=V(sum==r);v-=V(sum==s);
             }
             for(Size h=0;h<w;++h){z[0]+=p[h];z[1]+=v[h];}
