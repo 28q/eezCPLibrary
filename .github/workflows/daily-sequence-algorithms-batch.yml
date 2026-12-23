@@ -1,0 +1,40 @@
+name: Daily sequence operation plans
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/StarSwapPlan.hpp'
+      - 'daily/algorithm/NeighborUnitTransfer.hpp'
+      - 'daily/algorithm/SingleElementRelocation.hpp'
+      - 'daily/algorithm/SingleStableSortIntervals.hpp'
+      - 'daily/string/GlobalSymbolReplacementPlan.hpp'
+      - 'daily/algorithm/LongestCommonSubsequence.hpp'
+      - 'daily/algorithm/LongestIncreasingSubsequence.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/graph/EulerTrailCover.hpp'
+      - 'daily/graph/detail/WideGraphSum.hpp'
+      - 'docs/algorithm/StarSwapPlan.md'
+      - 'docs/algorithm/NeighborUnitTransfer.md'
+      - 'docs/algorithm/SingleElementRelocation.md'
+      - 'docs/algorithm/SingleStableSortIntervals.md'
+      - 'docs/string/GlobalSymbolReplacementPlan.md'
+      - 'tests/daily_star_swap_plan.cpp'
+      - 'tests/daily_neighbor_unit_transfer.cpp'
+      - 'tests/single_element_relocation.cpp'
+      - 'tests/daily_single_stable_sort_intervals.cpp'
+      - 'tests/daily_global_symbol_replacement*.cpp'
+      - 'tests/sequence_transforms/check_batch.sh'
+      - '.github/workflows/daily-sequence-algorithms-batch.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check reference oracles, witnesses, examples and joint inclusion
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: bash tests/sequence_transforms/check_batch.sh
