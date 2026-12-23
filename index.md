@@ -135,6 +135,9 @@ data:
       path: benchmarks/interval_graph_distance_index.cpp
       title: benchmarks/interval_graph_distance_index.cpp
     - icon: ':warning:'
+      path: benchmarks/left_neighbor_copy_plan.cpp
+      title: benchmarks/left_neighbor_copy_plan.cpp
+    - icon: ':warning:'
       path: benchmarks/min_cost_backcopy_parse.cpp
       title: benchmarks/min_cost_backcopy_parse.cpp
     - icon: ':warning:'
@@ -293,6 +296,10 @@ data:
       path: daily/algorithm/CoordinateCompression.hpp
       title: "\u5EA7\u6A19\u5727\u7E2E\u3068\u5883\u754C\u306E\u691C\u7D22"
     - icon: ':warning:'
+      path: daily/algorithm/DominoTilingFlips.hpp
+      title: "\u9577\u65B9\u5F62\u306E\u30C9\u30DF\u30CE\u6577\u304D\u8A70\u3081\u3092\
+        \u6700\u77ED\u306E 2\xD72 \u56DE\u8EE2\u3067\u4E00\u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/FixedMaskIntervalXor.hpp
       title: "\u540C\u3058\u30DE\u30B9\u30AF\u306E\u533A\u9593 XOR \u3067\u76EE\u6A19\
         \u5217\u306B\u5408\u308F\u305B\u308B"
@@ -312,6 +319,11 @@ data:
       path: daily/algorithm/InversionCount.hpp
       title: "\u8EE2\u5012\u6570\u3068\u5404\u4F4D\u7F6E\u306E\u5BC4\u4E0E"
     - icon: ':warning:'
+      path: daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+      title: "\u9006\u8EE2\u3057\u305F\u96A3\u63A5\u5BFE\u3060\u3051\u3092\u4EA4\u63DB\
+        \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
+        \uFF09"
+    - icon: ':warning:'
       path: daily/algorithm/KWayMerge.hpp
       title: "\u6574\u5217\u6E08\u307F\u8907\u6570\u5217\u306E\u9010\u6B21\u30DE\u30FC\
         \u30B8"
@@ -319,6 +331,10 @@ data:
       path: daily/algorithm/LeafRoutedEdgeSwaps.hpp
       title: "\u8FBA\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048\
         \uFF08\u51FA\u529B\u56DE\u6570\u306E\u4E0A\u9650\u3092\u4FDD\u8A3C\uFF09"
+    - icon: ':warning:'
+      path: daily/algorithm/LeftNeighborCopyPlan.hpp
+      title: "\u5DE6\u96A3\u306E\u5024\u3092\u30B3\u30D4\u30FC\u3057\u3066\u5217\u3092\
+        \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
     - icon: ':warning:'
       path: daily/algorithm/LongestCommonMonotoneSubsequence.hpp
       title: "\u6700\u9577\u5171\u901A\u5358\u8ABF\u90E8\u5206\u5217"
@@ -432,6 +448,11 @@ data:
       path: daily/algorithm/RollbackMo.hpp
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
+    - icon: ':warning:'
+      path: daily/algorithm/RowColumnSwapDistance.hpp
+      title: "\u96A3\u308A\u5408\u3046\u884C\u30FB\u5217\u3092\u4EA4\u63DB\u3057\u3066\
+        \u30B0\u30EA\u30C3\u30C9\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u624B\
+        \u6570"
     - icon: ':warning:'
       path: daily/algorithm/SingleElementRelocation.hpp
       title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\
@@ -3031,6 +3052,10 @@ data:
       title: "\u6B63\u3057\u3044\u62EC\u5F27\u5217\u306E\u88DC\u5B8C\u6570\u30FB\u8F9E\
         \u66F8\u9806\u9806\u4F4D\u30FB\u9806\u4F4D\u9078\u629E"
     - icon: ':warning:'
+      path: daily/string/BinaryCrossSwapEqualization.hpp
+      title: "2 \u672C\u306E\u4E8C\u9032\u5217\u3092\u5217\u9593\u4EA4\u63DB\u3067\
+        \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
       path: daily/string/BinaryPrefixReverseComplement.hpp
       title: "\u4E8C\u9032\u5217\u3092\u63A5\u982D\u8F9E\u306E\u9006\u9806\u5316\u3068\
         \ 0\u30FB1 \u53CD\u8EE2\u3067\u5909\u63DB"
@@ -4618,6 +4643,9 @@ data:
       path: tests/daily_berlekamp_massey.cpp
       title: tests/daily_berlekamp_massey.cpp
     - icon: ':warning:'
+      path: tests/daily_binary_cross_swap_equalization.cpp
+      title: tests/daily_binary_cross_swap_equalization.cpp
+    - icon: ':warning:'
       path: tests/daily_binary_grid_rectangles.cpp
       title: tests/daily_binary_grid_rectangles.cpp
     - icon: ':warning:'
@@ -4785,6 +4813,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_document_unique_substrings.cpp
       title: tests/daily_document_unique_substrings.cpp
+    - icon: ':warning:'
+      path: tests/daily_domino_tiling_flips.cpp
+      title: tests/daily_domino_tiling_flips.cpp
     - icon: ':warning:'
       path: tests/daily_dp_optimization.cpp
       title: tests/daily_dp_optimization.cpp
@@ -5083,6 +5114,9 @@ data:
       path: tests/daily_inversion_class_permutations.cpp
       title: tests/daily_inversion_class_permutations.cpp
     - icon: ':warning:'
+      path: tests/daily_inversion_only_adjacent_swaps.cpp
+      title: tests/daily_inversion_only_adjacent_swaps.cpp
+    - icon: ':warning:'
       path: tests/daily_k_distinct_walk_distances.cpp
       title: tests/daily_k_distinct_walk_distances.cpp
     - icon: ':warning:'
@@ -5109,6 +5143,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_leaf_routed_edge_swaps.cpp
       title: tests/daily_leaf_routed_edge_swaps.cpp
+    - icon: ':warning:'
+      path: tests/daily_left_neighbor_copy_plan.cpp
+      title: tests/daily_left_neighbor_copy_plan.cpp
     - icon: ':warning:'
       path: tests/daily_lehmer_prime_counter.cpp
       title: tests/daily_lehmer_prime_counter.cpp
@@ -5475,6 +5512,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_rooted_tree_pattern_embedding.cpp
       title: tests/daily_rooted_tree_pattern_embedding.cpp
+    - icon: ':warning:'
+      path: tests/daily_row_column_swap_distance.cpp
+      title: tests/daily_row_column_swap_distance.cpp
     - icon: ':warning:'
       path: tests/daily_run_length_index.cpp
       title: tests/daily_run_length_index.cpp
@@ -6443,14 +6483,23 @@ data:
     - icon: ':warning:'
       path: tests/sequence_transforms/check_batch2.py
       title: tests/sequence_transforms/check_batch2.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_batch3.py
+      title: tests/sequence_transforms/check_batch3.py
   - name: verification
     pages:
     - icon: ':warning:'
       path: verification/abc233f_leaf_routing.cpp
       title: verification/abc233f_leaf_routing.cpp
     - icon: ':warning:'
+      path: verification/abc332d_row_column_swaps.cpp
+      title: verification/abc332d_row_column_swaps.cpp
+    - icon: ':warning:'
       path: verification/check_abc233f_leaf_routing.py
       title: verification/check_abc233f_leaf_routing.py
+    - icon: ':warning:'
+      path: verification/check_abc332d_row_column_swaps.py
+      title: verification/check_abc332d_row_column_swaps.py
   - name: verify/custom
     pages:
     - icon: ':warning:'

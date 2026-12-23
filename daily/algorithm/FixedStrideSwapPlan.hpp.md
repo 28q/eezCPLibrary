@@ -14,8 +14,16 @@ data:
       \u63DB\u8DDD\u96E2"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+    title: "\u9006\u8EE2\u3057\u305F\u96A3\u63A5\u5BFE\u3060\u3051\u3092\u4EA4\u63DB\
+      \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
+      \uFF09"
+  - icon: ':warning:'
     path: tests/daily_fixed_stride_swap_plan.cpp
     title: tests/daily_fixed_stride_swap_plan.cpp
+  - icon: ':warning:'
+    path: tests/daily_inversion_only_adjacent_swaps.cpp
+    title: tests/daily_inversion_only_adjacent_swaps.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -235,6 +243,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/FixedStrideSwapPlan.hpp
   requiredBy:
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
   timestamp: '2026-12-24 00:41:15+09:00'
   verificationStatus: LIBRARY_NO_TESTS
