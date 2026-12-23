@@ -1,0 +1,35 @@
+name: Daily transformation plans V
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-sequence-plans-batch5.yml'
+      - 'daily/algorithm/CircularFixedMaskWindowFlips.hpp'
+      - 'daily/algorithm/HalvingMultisetTransform.hpp'
+      - 'daily/algorithm/StrictNeighborAbsorption.hpp'
+      - 'daily/algorithm/SuffixFrontRotationWalks.hpp'
+      - 'docs/algorithm/CircularFixedMaskWindowFlips.md'
+      - 'docs/algorithm/HalvingMultisetTransform.md'
+      - 'docs/algorithm/StrictNeighborAbsorption.md'
+      - 'docs/algorithm/SuffixFrontRotationWalks.md'
+      - 'tests/daily_circular_fixed_mask_window_flips.cpp'
+      - 'tests/daily_halving_multiset_transform.cpp'
+      - 'tests/daily_strict_neighbor_absorption.cpp'
+      - 'tests/daily_suffix_front_rotation_walks.cpp'
+      - 'tests/sequence_transforms/check_batch2.py'
+      - 'tests/sequence_transforms/check_batch5.py'
+      - 'verification/cf733c_strict_absorption.cpp'
+      - 'verification/check_cf733c_strict_absorption.py'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check all four oracles, executable C++ guides and public sample format
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_batch5.py
