@@ -1,0 +1,30 @@
+name: Daily one-interval reversal and rotation
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OneIntervalRearrangement.hpp'
+      - 'daily/string/PrefixFunction.hpp'
+      - 'daily/string/Manacher.hpp'
+      - 'docs/algorithm/OneIntervalRearrangement.md'
+      - 'tests/daily_one_interval_rearrangement.cpp'
+      - '.github/workflows/daily-one-interval-rearrangement.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify witnesses and replay guide example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -pedantic-errors -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2 -I.)
+          "$CXX" "${flags[@]}" tests/daily_one_interval_rearrangement.cpp -o /tmp/interval-test
+          /tmp/interval-test
+          sed -n '/^```cpp$/,/^```$/p' docs/algorithm/OneIntervalRearrangement.md | sed '1d;$d' >/tmp/interval-example.cpp
+          "$CXX" "${flags[@]}" /tmp/interval-example.cpp -o /tmp/interval-example
+          /tmp/interval-example
