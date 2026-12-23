@@ -21,50 +21,54 @@ using sparse_proth_detail::inv_series;
 using S = std::size_t;
 using U = std::uint64_t;
 using W = __uint128_t;
+inline S dense_max_size(){const Poly empty; return empty.max_size();}
 
-inline F node(U e) {
+template<class E> inline E node(U e) {
     static const auto powers=[] {
-        std::array<F,64> v{}; v[0]=F::root();
+        std::array<E,64> v{}; v[0]=E::root();
         for(S i=1;i<v.size();++i) v[i]=v[i-1]*v[i-1];
         return v;
     }();
-    F r(1);
+    E r(1);
     while(e) { r*=powers[std::countr_zero(e)]; e&=e-1; }
     return r;
 }
 
-template<class Term>
-std::pair<Poly,Poly> generating(const std::vector<Term>& xs,S l,S r) {
+template<class E,class Term>
+std::pair<std::vector<E>,std::vector<E>> generating(const std::vector<Term>& xs,S l,S r) {
+    using Poly=std::vector<E>;
     // numerator / denominator = sum c_i / (1 - root^i X).
-    if(r-l==1) return {{F(xs[l].coefficient)}, {F(1),-node(xs[l].exponent)}};
+    if(r-l==1) return {{E(xs[l].coefficient)}, {E(1),-node<E>(xs[l].exponent)}};
     const S m=l+(r-l)/2;
-    auto [al,bl]=generating(xs,l,m);
-    auto [ar,br]=generating(xs,m,r);
+    auto [al,bl]=generating<E>(xs,l,m);
+    auto [ar,br]=generating<E>(xs,m,r);
     Poly a=mul(al,br),b=mul(ar,bl);
     for(S i=0;i<a.size();++i) a[i]+=b[i]; // both lengths are r-l
     return {std::move(a),mul(bl,br)};
 }
 
-template<class Term>
-Poly moments(const std::vector<Term>& xs,S n) {
-    auto [a,b]=generating(xs,0,xs.size());
+template<class E,class Term>
+std::vector<E> moments(const std::vector<Term>& xs,S n) {
+    using Poly=std::vector<E>;
+    auto [a,b]=generating<E>(xs,0,xs.size());
     Poly f=mul(a,inv_series(b,n)); f.resize(n);
     return f;
 }
 
 // Monic product tree for P=prod(X-r_i), shared by numerator and P' evaluation.
-struct Tree {
+template<class E> struct BasicTree {
+    using Poly=std::vector<E>;
     static constexpr S leaf=16;
     struct Block { S l,r,left=0,right=0; Poly p; };
     const Poly& roots;
     std::vector<Block> blocks;
-    explicit Tree(const Poly& rs) : roots(rs) { build(0,rs.size()); }
+    explicit BasicTree(const Poly& rs) : roots(rs) { build(0,rs.size()); }
     S build(S l,S r) {
         const S at=blocks.size();
         blocks.push_back({l,r,0,0,{}});
         if(r-l<=leaf) {
-            Poly p{F(1)};
-            for(S i=l;i<r;++i) p=mul(p,Poly{-roots[i],F(1)});
+            Poly p{E(1)};
+            for(S i=l;i<r;++i) p=mul(p,Poly{-roots[i],E(1)});
             blocks[at].p=std::move(p);
         } else {
             const S m=l+(r-l)/2;
@@ -74,40 +78,82 @@ struct Tree {
         }
         return at;
     }
-    static F horner(const Poly& p,F x) {
-        F v(0);
-        for(S i=p.size();i-->0;) v=v*x+p[i];
-        return v;
-    }
-    void eval(S at,const Poly& f,const Poly& d,Poly& vals,Poly& deriv) const {
-        const auto& b=blocks[at];
-        if(b.r-b.l<=leaf) {
-            for(S i=b.l;i<b.r;++i) { vals[i]=horner(f,roots[i]); deriv[i]=horner(d,roots[i]); }
-        } else {
-            for(S j:{b.left,b.right}) eval(j,rem(f,blocks[j].p),rem(d,blocks[j].p),vals,deriv);
+    // h are the first d Laurent coefficients of a proper fraction with
+    // denominator the node polynomial P: f/P = x^-1 sum h[j] x^-j.
+    // For a child with complement B, discard the polynomial part of
+    // (f/P)*B. Its first d-deg(B) negative coefficients are exactly the
+    // middle product (h * reverse(B))[deg(B)..d). This lets both children
+    // share the two forward transforms; only one reciprocal per tree is needed.
+    void moments_down(S at,const Poly& h,const Poly& k,Poly& vals,Poly& deriv) const {
+        const auto& a=blocks[at];
+        const S n=a.r-a.l;
+        if(n<=leaf) {
+            for(S i=a.l;i<a.r;++i) {
+                // P/(x-r_i), in descending coefficient order (synthetic division).
+                E z(1),v=h[n-1],w=k[n-1];
+                for(S j=n-1;j>0;--j) {
+                    z=a.p[j]+roots[i]*z; v+=h[j-1]*z; w+=k[j-1]*z;
+                }
+                vals[i]=v; deriv[i]=w;
+            }
+            return;
+        }
+        const S kids[2]={a.left,a.right};
+        if(n<=96) {
+            for(unsigned side=0;side<2;++side) {
+                const auto& b=blocks[kids[side^1]].p; const S bd=b.size()-1,d=n-bd;
+                Poly v(d),w(d);
+                for(S j=0;j<d;++j) for(S i=0;i<b.size();++i) {
+                    v[j]+=h[j+i]*b[i]; w[j]+=k[j+i]*b[i];
+                }
+                moments_down(kids[side],v,w,vals,deriv);
+            }
+            return;
+        }
+        const S N=std::bit_ceil(n);
+        Poly H=h,K=k; H.resize(N); K.resize(N);
+        using sparse_proth_detail::ntt_unordered;
+        ntt_unordered(H,false); ntt_unordered(K,false);
+        for(unsigned side=0;side<2;++side) {
+            const auto& b=blocks[kids[side^1]].p; const S bd=b.size()-1;
+            Poly v(b.rbegin(),b.rend()); v.resize(N); ntt_unordered(v,false);
+            Poly w(N);
+            for(S i=0;i<N;++i) {w[i]=v[i]*K[i];v[i]*=H[i];}
+            ntt_unordered(v,true); ntt_unordered(w,true);
+            // Since N>=n, wraparound from the ordinary product can only
+            // affect indices below bd; the middle interval is unchanged.
+            Poly vh(v.begin()+bd,v.begin()+n), wh(w.begin()+bd,w.begin()+n);
+            moments_down(kids[side],vh,wh,vals,deriv);
         }
     }
+    // h is already the moment vector of the requested coefficients.
+    void from_moments(const Poly& h,Poly& vals,Poly& deriv) const {
+        const auto& p=blocks.front().p; const S n=p.size()-1;
+        Poly reversed(p.rbegin(),p.rend()), rd(n);
+        for(S j=0;j<n;++j) rd[j]=E(U(n-j))*reversed[j];
+        Poly k=mul(rd,inv_series(reversed,n)); k.resize(n);
+        moments_down(0,h,k,vals,deriv);
+    }
+
 };
 
-template<class Term>
-std::vector<Term> interpolate(const std::vector<Term>& a,const std::vector<Term>& b,
+template<class E,class Term>
+std::vector<Term> interpolate_over(const std::vector<Term>& a,const std::vector<Term>& b,
                               const std::vector<U>& support) {
+    using Poly=std::vector<E>;
     const S n=support.size();
-    Poly c=moments(a,n), v=moments(b,n);
+    Poly c=moments<E>(a,n), v=moments<E>(b,n);
     for(S i=0;i<n;++i) c[i]*=v[i]; // (A*B)(g^i)
-    for(S i=0;i<n;++i) v[i]=node(support[i]);
-    Tree tree(v);
-    const auto& p=tree.blocks.front().p;
-    Poly q=mul(c,Poly(p.rbegin(),p.rend())); q.resize(n);
-    std::reverse(q.begin(),q.end());
-    Poly d(n); for(S i=1;i<=n;++i) d[i-1]=F(U(i))*p[i];
+    for(S i=0;i<n;++i) v[i]=node<E>(support[i]);
+    BasicTree<E> tree(v);
     Poly den(n);
-    tree.eval(0,q,d,c,den);
+    // The numerator's Laurent moments are c itself, so it needn't be formed.
+    Poly out_vals(n); tree.from_moments(c,out_vals,den); c.swap(out_vals);
     // Each desired coefficient is q(r_i) / P'(r_i); use one field inverse.
     Poly prefix(n);
-    F product(1);
+    E product(1);
     for(S i=0;i<n;++i) { prefix[i]=product; product*=den[i]; }
-    F inv=product.inv();
+    E inv=product.inv();
     for(S i=n;i-->0;) {
         c[i]*=inv*prefix[i]; inv*=den[i];
     }
@@ -118,6 +164,22 @@ std::vector<Term> interpolate(const std::vector<Term>& a,const std::vector<Term>
         out.push_back({support[i],U(c[i].v)});
     }
     return out;
+}
+
+// Select the smaller exact field only when all candidate nodes remain
+// distinct and the output coefficients cannot vanish or wrap in it.
+template<class Term>
+std::vector<Term> interpolate(const std::vector<Term>& a,const std::vector<Term>& b,
+                              const std::vector<U>& support) {
+    using Word=sparse_proth_detail::Word;
+    if (!support.empty() && support.back()-support.front()<Word::P-1 &&
+        std::max({support.size(),a.size(),b.size()})<(W(1)<<30)) {
+        W sa=0,sb=0;
+        for(const auto& t:a)sa+=t.coefficient;
+        for(const auto& t:b)sb+=t.coefficient;
+        if(sa*sb<Word::P) return interpolate_over<Word>(a,b,support);
+    }
+    return interpolate_over<F>(a,b,support);
 }
 
 template<class Term>
@@ -131,8 +193,17 @@ std::vector<Term> shifted(const std::vector<Term>& a,unsigned h) {
     return v;
 }
 
-template<class Term>
-std::vector<Term> dense(const std::vector<Term>& a,const std::vector<Term>& b) {
+template<class Term,class Convolve>
+std::vector<Term> dense(const std::vector<Term>& a,const std::vector<Term>& b,Convolve& convolve) {
+    if(W(a.back().exponent)+b.back().exponent+1<=(S(1)<<23)){
+        std::vector<U> x(S(a.back().exponent)+1), y(S(b.back().exponent)+1);
+        for(auto t:a)x[S(t.exponent)]=t.coefficient;
+        for(auto t:b)y[S(t.exponent)]=t.coefficient;
+        const auto p=convolve(x,y);std::vector<Term> z;
+        for(S i=0;i<p.size();++i)if(p[i])z.push_back({U(i),p[i]});
+        return z;
+    }
+
     Poly x(S(a.back().exponent)+1),y(S(b.back().exponent)+1);
     for(auto t:a) x[S(t.exponent)]=F(t.coefficient);
     for(auto t:b) y[S(t.exponent)]=F(t.coefficient);
@@ -170,37 +241,77 @@ bool enumerate(const std::vector<Term>& a,const std::vector<Term>& b,S cap,std::
 // assumptions, fingerprint acceptance, or unbounded retry.
 template<class Term,class Convolve>
 bool bucket_level(const std::vector<Term>& a,const std::vector<Term>& b,
-                  const std::vector<U>& support,Convolve convolve,std::vector<Term>& z) {
+                  const std::vector<U>& support,Convolve&& convolve,std::vector<Term>& z) {
     const S k=support.size();
     if(k<512 || k>(S(1)<<20)) return false;
     std::vector<unsigned char> phase(k,0);
     S missing=k;
     std::vector<S> widths;
+    // A few unresolved exponents do not require a full product tree. For
+    // a *known* output index e a single two-pointer intersection computes
+    // sum_i A[i] B[e-i] exactly; budget the combined scans by O(T).
+    const auto cheap_tail=[&] {
+        return k>=1024 && (missing<=16 || W(missing)*(a.size()+W(b.size()))<=12*W(k));
+    };
+    // A cyclic power-of-two transform needs no zero padding or division.
+    // Admit it only when its singleton coverage pays for the extra sketch;
+    // never replace the six original certification attempts with a weaker one.
+    if constexpr(requires{convolve.cyclic(std::declval<const std::vector<U>&>(),std::declval<const std::vector<U>&>());}){
+        if(k>=2048){
+            const S m=std::bit_ceil(2*k);
+            std::vector<unsigned char> count(m,0);
+            for(U e:support){auto& c=count[e&(m-1)];if(c<2)++c;}
+            S solved=0;
+            for(U e:support)solved+=count[e&(m-1)]==1;
+            if(8*solved>=7*k){
+                for(S i=0;i<k;++i)if(count[support[i]&(m-1)]==1)phase[i]=1;
+                widths.push_back(m);missing-=solved;
+            }
+        }
+    }
     for(S scale:{S(1),S(5),S(9),S(3),S(13),S(7)}) {
+        if(!missing || cheap_tail())break;
         const S m=(k+k*scale/8+11*scale)|S(1);
         if(2*m-1>(S(1)<<23)) continue;
+        const U reciprocal=U(((W(1)<<64)+m-1)/m);
+        const auto bucket=[&](U e){const U r=e-U(W(e)*reciprocal>>64)*m;return r<m?r:r+m;};
         std::vector<unsigned char> count(m,0);
         for(S i=0;i<k;++i) if(!phase[i]) {
-            auto& x=count[support[i]%m]; if(x<2) ++x;
+            auto& x=count[bucket(support[i])]; if(x<2) ++x;
         }
         const S before=missing;
-        for(S i=0;i<k;++i) if(!phase[i] && count[support[i]%m]==1) {
+        for(S i=0;i<k;++i) if(!phase[i] && count[bucket(support[i])]==1) {
             phase[i]=static_cast<unsigned char>(widths.size()+1); --missing;
         }
         if(before!=missing) widths.push_back(m);
-        if(!missing) break;
     }
-    if(missing) return false;
+    if(missing && !cheap_tail()) return false;
     std::vector<U> values(k);
     for(S j=0;j<widths.size();++j) {
         const S m=widths[j];
+        const bool power=std::has_single_bit(m);
+        const U reciprocal=power?0:U(((W(1)<<64)+m-1)/m);
+        const auto bucket=[&](U e){if(power)return e&(m-1);const U r=e-U(W(e)*reciprocal>>64)*m;return r<m?r:r+m;};
         std::vector<U> x(m),y(m);
-        for(const auto t:a) x[t.exponent%m]+=t.coefficient;
-        for(const auto t:b) y[t.exponent%m]+=t.coefficient;
-        auto v=convolve(x,y);
+        for(const auto t:a) x[bucket(t.exponent)]+=t.coefficient;
+        for(const auto t:b) y[bucket(t.exponent)]+=t.coefficient;
+        std::vector<U> v;
+        if constexpr(requires{convolve.cyclic(x,y);}){
+            if(power)v=convolve.cyclic(x,y);else v=convolve(x,y);
+        }else v=convolve(x,y);
         for(S i=m;i<v.size();++i) v[i-m]+=v[i];
-        for(S i=0;i<k;++i) if(phase[i]<j+1) v[support[i]%m]-=values[i];
-        for(S i=0;i<k;++i) if(phase[i]==j+1) values[i]=v[support[i]%m];
+        for(S i=0;i<k;++i) if(phase[i]<j+1) v[bucket(support[i])]-=values[i];
+        for(S i=0;i<k;++i) if(phase[i]==j+1) values[i]=v[bucket(support[i])];
+    }
+    if(missing) for(S id=0;id<k;++id)if(!phase[id]){
+        const U e=support[id];
+        S i=0,j=b.size();
+        while(i<a.size()&&j){
+            const U t=a[i].exponent+b[j-1].exponent;
+            if(t<e)++i;
+            else if(t>e)--j;
+            else { values[id]+=a[i].coefficient*b[j-1].coefficient; ++i;--j; }
+        }
     }
     z.clear();
     for(S i=0;i<k;++i) if(values[i]) z.push_back({support[i],values[i]});
@@ -211,7 +322,7 @@ bool bucket_level(const std::vector<Term>& a,const std::vector<Term>& b,
 // Intermediate cardinality may exceed the actual output by up to a factor of two.
 template<class Term,class Convolve>
 bool solve(const std::vector<Term>& a,const std::vector<Term>& b,S cap,
-           std::vector<Term>& z,unsigned& interpolations,unsigned& buckets,Convolve convolve) {
+           std::vector<Term>& z,unsigned& interpolations,unsigned& buckets,Convolve&& convolve) {
     const U high=a.back().exponent+b.back().exponent;
     const W pairs=W(a.size())*b.size();
     const W initial=W(a.size())+b.size()-1;
@@ -222,13 +333,13 @@ bool solve(const std::vector<Term>& a,const std::vector<Term>& b,S cap,
         const unsigned h=remaining-1;
         const W bound=std::max(initial,W(prev.size()));
         if(pairs<=8*bound) return enumerate(a,b,cap,z);
-        if(W(high)+1<=4*bound && W(high)+1<=Poly{}.max_size()) {
-            z=dense(a,b); if(z.size()<=cap) return true; z.clear(); return false;
+        if(W(high)+1<=4*bound && W(high)+1<=dense_max_size()) {
+            z=dense(a,b,convolve); if(z.size()<=cap) return true; z.clear(); return false;
         }
         const auto x=shifted(a,h), y=shifted(b,h);
         const U mx=x.back().exponent+y.back().exponent;
         const W k=std::max(W(x.size())+y.size()-1,W(prev.size()));
-        if(W(mx)+1<=4*k && W(mx)+1<=Poly{}.max_size()) prev=dense(x,y);
+        if(W(mx)+1<=4*k && W(mx)+1<=dense_max_size()) prev=dense(x,y,convolve);
         else if(W(x.size())*y.size()<=8*k) {
             enumerate(x,y,std::numeric_limits<S>::max(),prev);
         } else {

@@ -7,6 +7,10 @@ on:
       - 'fast/convolution/detail/SparseProthPolynomial.hpp'
       - 'fast/convolution/detail/SparseSupportLifting.hpp'
       - 'tests/sparse_nonnegative_guaranteed.cpp'
+      - 'tests/sparse_nonnegative_lift_kernels.cpp'
+      - 'tests/sparse_nonnegative_interpolation_field.cpp'
+      - 'benchmarks/sparse_nonnegative_interpolation.cpp'
+      - 'benchmarks/sparse_nonnegative_oblique.cpp'
       - 'benchmarks/sparse_nonnegative_guaranteed.cpp'
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
@@ -36,6 +40,10 @@ on:
       - 'fast/convolution/detail/SparseProthPolynomial.hpp'
       - 'fast/convolution/detail/SparseSupportLifting.hpp'
       - 'tests/sparse_nonnegative_guaranteed.cpp'
+      - 'tests/sparse_nonnegative_lift_kernels.cpp'
+      - 'tests/sparse_nonnegative_interpolation_field.cpp'
+      - 'benchmarks/sparse_nonnegative_interpolation.cpp'
+      - 'benchmarks/sparse_nonnegative_oblique.cpp'
       - 'benchmarks/sparse_nonnegative_guaranteed.cpp'
       - 'fast/convolution/Convolution64.hpp'
       - 'tests/sparse_nonnegative_convolution.cpp'
@@ -101,10 +109,22 @@ jobs:
         run: |
           "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_guaranteed.cpp -o /tmp/sparse-guaranteed
           /tmp/sparse-guaranteed
+          "$CXX" -std=c++20 -O2 -mno-avx2 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_lift_kernels.cpp -o /tmp/sparse-lift-kernels
+          /tmp/sparse-lift-kernels
+          "$CXX" -std=c++20 -O2 -mno-avx2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_interpolation_field.cpp -o /tmp/sparse-interpolation-field
+          /tmp/sparse-interpolation-field
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_interpolation.cpp -o /tmp/sparse-interpolation
+          /tmp/sparse-interpolation proth 4096 19
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_oblique.cpp -o /tmp/sparse-oblique
+          /tmp/sparse-oblique 3 8 99 deterministic normal
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_guaranteed.cpp -o /tmp/sparse-guaranteed-bench
       - name: Test the AVX2 folding kernel on supported CPUs
         run: |
           if grep -qw avx2 /proc/cpuinfo; then
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_lift_kernels.cpp -o /tmp/sparse-lift-kernels-avx2
+            /tmp/sparse-lift-kernels-avx2
+            "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_guaranteed.cpp -o /tmp/sparse-guaranteed-avx2
+            /tmp/sparse-guaranteed-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-avx2
             /tmp/sparse-nonnegative-avx2
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_mixed_radix.cpp -o /tmp/sparse-nonnegative-mixed-avx2
@@ -128,6 +148,12 @@ jobs:
             "$CXX" -std=c++20 -O2 -mavx2 -Wall -Wextra -Werror -I. tests/sparse_nonnegative_factored_origins.cpp -o /tmp/sparse-nonnegative-factored-origins-avx2
             /tmp/sparse-nonnegative-factored-origins-avx2
           fi
+      - name: Check guarded 64-bit SIMD interpolation kernels
+        run: |
+          "$CXX" -std=c++20 -O2 -mavx2 -mno-avx512f -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_interpolation_field.cpp -o /tmp/lift-avx2
+          "$CXX" -std=c++20 -O2 -mavx2 -mavx512f -mavx512dq -Wall -Wextra -Werror -fsanitize=undefined -fno-sanitize-recover=all -I. tests/sparse_nonnegative_interpolation_field.cpp -o /tmp/lift-avx512
+          if grep -qw avx2 /proc/cpuinfo; then /tmp/lift-avx2; fi
+          if grep -qw avx512dq /proc/cpuinfo && grep -qw avx512f /proc/cpuinfo && grep -qw avx2 /proc/cpuinfo; then /tmp/lift-avx512; fi
       - name: Build the benchmark driver
         run: |
           "$CXX" -std=c++20 -O3 -Wall -Wextra -Werror -I. benchmarks/sparse_nonnegative_convolution.cpp -o /tmp/sparse-nonnegative-bench
