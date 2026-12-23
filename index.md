@@ -2975,6 +2975,10 @@ data:
       title: "\u8F9E\u66F8\u8A9E\u3078\u306E\u533A\u5207\u308A\u65B9\u306E\u6700\u5C0F\
         \u8A9E\u6570\u30FB\u500B\u6570\u30FB\u5FA9\u5143"
     - icon: ':warning:'
+      path: daily/string/DirectionalTokenSlide.hpp
+      title: "\u5DE6\u53F3\u306B\u4E00\u65B9\u5411\u3060\u3051\u52D5\u304F\u99D2\u306E\
+        \u6700\u77ED\u30B9\u30E9\u30A4\u30C9"
+    - icon: ':warning:'
       path: daily/string/DistinctLcsIndex.hpp
       title: "\u7570\u306A\u308B\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\u306E\u500B\
         \u6570\u3068\u8F9E\u66F8\u9806"
@@ -4656,6 +4660,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_directed_walk_period.cpp
       title: tests/daily_directed_walk_period.cpp
+    - icon: ':warning:'
+      path: tests/daily_directional_token_slide.cpp
+      title: tests/daily_directional_token_slide.cpp
     - icon: ':warning:'
       path: tests/daily_disk_polygon_moments.cpp
       title: tests/daily_disk_polygon_moments.cpp
