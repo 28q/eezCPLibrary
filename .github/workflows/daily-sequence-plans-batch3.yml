@@ -1,0 +1,43 @@
+name: Daily fixed sequence and board transformations (batch 3)
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/RowColumnSwapDistance.hpp'
+      - 'daily/algorithm/InversionOnlyAdjacentSwaps.hpp'
+      - 'daily/algorithm/LeftNeighborCopyPlan.hpp'
+      - 'daily/algorithm/DominoTilingFlips.hpp'
+      - 'daily/string/BinaryCrossSwapEqualization.hpp'
+      - 'docs/algorithm/RowColumnSwapDistance.md'
+      - 'docs/algorithm/InversionOnlyAdjacentSwaps.md'
+      - 'docs/algorithm/LeftNeighborCopyPlan.md'
+      - 'docs/algorithm/DominoTilingFlips.md'
+      - 'docs/string/BinaryCrossSwapEqualization.md'
+      - 'tests/daily_row_column_swap_distance.cpp'
+      - 'tests/daily_inversion_only_adjacent_swaps.cpp'
+      - 'tests/daily_left_neighbor_copy_plan.cpp'
+      - 'tests/daily_domino_tiling_flips.cpp'
+      - 'tests/daily_binary_cross_swap_equalization.cpp'
+      - 'daily/algorithm/InversionCount.hpp'
+      - 'daily/algorithm/FixedStrideSwapPlan.hpp'
+      - 'daily/data-structure/FenwickTree.hpp'
+      - 'daily/string/AdjacentSwapStringDistance.hpp'
+      - 'benchmarks/left_neighbor_copy_plan.cpp'
+      - 'verification/abc332d_row_column_swaps.cpp'
+      - 'verification/check_abc332d_row_column_swaps.py'
+      - 'tests/sequence_transforms/check_batch2.py'
+      - 'tests/sequence_transforms/check_batch3.py'
+      - '.github/workflows/daily-sequence-plans-batch3.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run independent oracles, actual examples, joint inclusion, and ABC332 D samples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_batch3.py
