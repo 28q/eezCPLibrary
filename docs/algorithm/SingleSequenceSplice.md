@@ -12,12 +12,12 @@ documentation_of: ../../daily/algorithm/SingleSequenceSplice.hpp
 ## API
 
 名前空間は `eez::daily`。列は `size()`、添字アクセス、要素の等値比較に対応するもの。入力は変更しない。
-**結果で返す位置の範囲は両端を含む**。削除・挿入されるブロック自体は半開区間で表す。
+列の長さをそれぞれ $N,M$ とする。**結果で返す位置の範囲は両端を含む**。削除・挿入されるブロック自体は半開区間で表す。
 
 | 関数 | 結果 |
 |---|---|
-| `single_block_deletion_positions(p,q)` | $d=|P|-|Q|$ とする。$P[g,g+d)$ を削除すると $Q$ になる $g$ の全範囲を `optional<pair<size_t,size_t>>` で返す。解がない、または $d<0$ なら `nullopt`。 |
-| `single_block_insertion_positions(p,q)` | $d=|Q|-|P|$ とする。$P$ の位置 $g$ の直前（$g=|P|$ なら末尾）に $Q[g,g+d)$ を挿すことで一致する $g$ の全範囲。同じ戻り値型。 |
+| `single_block_deletion_positions(p,q)` | $d=N-M$ とする。$P[g,g+d)$ を削除すると $Q$ になる $g$ の全範囲を `optional<pair<size_t,size_t>>` で返す。解がない、または $d<0$ なら `nullopt`。 |
+| `single_block_insertion_positions(p,q)` | $d=M-N$ とする。$P$ の位置 $g$ の直前（$g=N$ なら末尾）に $Q[g,g+d)$ を挿すことで一致する $g$ の全範囲。同じ戻り値型。 |
 | `single_element_moves(p,q)` | 解の組 $(i,j)$ を重複しない長方形の `vector<SingleElementMoveBox>` で返す。$i$ は抜く前の $P$ での要素番号、$j$ は挿した**後**の最終位置。解なしなら空。 |
 
 各長方形は `removed_first <= i <= removed_last` と `final_first <= j <= final_last` の直積。
