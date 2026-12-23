@@ -1,0 +1,31 @@
+name: Daily swap rearrangement
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/SwapRearrangement.hpp"
+      - "daily/data-structure/UnionFind.hpp"
+      - "daily/tree/OfflineLCA.hpp"
+      - "tests/daily_swap_rearrangement.cpp"
+      - "docs/algorithm/SwapRearrangement.md"
+      - ".github/workflows/daily-swap-rearrangement.yml"
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify independent oracle and guide example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_swap_rearrangement.cpp -o /tmp/test-swaps
+          /tmp/test-swaps
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/algorithm/SwapRearrangement.md | sed '1d;$d' >/tmp/test-swaps-guide.cpp
+          "$CXX" $flags -I. /tmp/test-swaps-guide.cpp -o /tmp/test-swaps-guide
+          /tmp/test-swaps-guide

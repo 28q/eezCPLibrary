@@ -27,8 +27,8 @@ documentation_of: ../../daily/algorithm/SingleStableSortIntervals.hpp
 
 int main() {
     using Item = std::pair<int,char>;
-    std::vector<Item> p{{2,'a'},{1,'b'},{2,'c'}};
-    std::vector<Item> q{{1,'b'},{2,'a'},{2,'c'}};
+    std::vector<Item> p{ {2,'a'},{1,'b'},{2,'c'}};
+    std::vector<Item> q{ {1,'b'},{2,'a'},{2,'c'}};
     auto by_key = [](const Item& x, const Item& y) { return x.first < y.first; };
     auto v = eez::daily::single_stable_sort_intervals(p, q, by_key);
     assert(v.size() == 1 && v.front().contains(0, 2) && v.front().contains(0, 3));

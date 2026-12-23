@@ -13,6 +13,7 @@ for i in "${!tests[@]}"; do
 import pathlib,re,sys
 doc=pathlib.Path(sys.argv[1]).read_text()
 examples=re.findall(r"^(~~~|`{3})cpp\s*?\n(.*?)^\1\s*$",doc,re.M|re.S)
+assert all("{{" not in block and "{%" not in block for _,block in examples), "Liquid syntax in C++ example"
 assert len(examples)==1, (sys.argv[1],len(examples))
 pathlib.Path(sys.argv[2]).write_text(examples[0][1])
 PY
