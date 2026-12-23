@@ -1,0 +1,29 @@
+name: Daily fixed mask interval xor
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/FixedMaskIntervalXor.hpp'
+      - 'docs/algorithm/FixedMaskIntervalXor.md'
+      - 'tests/daily_fixed_mask_interval_xor.cpp'
+      - '.github/workflows/daily-fixed-mask-interval-xor.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check shortest paths, witness replay, and the published example
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/daily_fixed_mask_interval_xor.cpp -o /tmp/test-fixed-xor
+          /tmp/test-fixed-xor
+          sed -n '/^~~~cpp$/,/^~~~$/p' docs/algorithm/FixedMaskIntervalXor.md | sed '1d;$d' > /tmp/example-fixed-xor.cpp
+          "$CXX" $flags -I. /tmp/example-fixed-xor.cpp -o /tmp/example-fixed-xor
+          /tmp/example-fixed-xor
