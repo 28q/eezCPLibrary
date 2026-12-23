@@ -11,9 +11,19 @@ using eez::daily::LeafRoutedEdgeSwaps;
 using A=std::vector<int>;using Edges=std::vector<std::pair<int,int>>;
 static std::size_t checks=0;
 static std::vector<A> words(int n,int k){
-    std::vector<A>w(1);
-    for(int i=0;i<n;++i){std::vector<A>next;for(auto a:w)for(int x=0;x<k;++x){
-        a.push_back(x);next.push_back(a);a.pop_back();}w=std::move(next);}return w;
+    std::vector<A> w(1);
+    for (int i=0; i<n; ++i) {
+        std::vector<A> next;
+        for (auto a : w) {
+            for (int x=0; x<k; ++x) {
+                a.push_back(x);
+                next.push_back(a);
+                a.pop_back();
+            }
+        }
+        w=std::move(next);
+    }
+    return w;
 }
 static std::map<A,int> bfs(const A& p,const Edges& e){
     std::map<A,int>d{{p,0}};std::queue<A>que;que.push(p);
