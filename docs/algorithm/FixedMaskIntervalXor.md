@@ -16,7 +16,7 @@ documentation_of: ../../daily/algorithm/FixedMaskIntervalXor.hpp
 
 ## API
 
-名前空間は `eez::daily`。入力は添字・`size()` を持つ 64 ビット以下の整数の列。各値は `uint64_t` に変換してビットを比較する。例えば符号付きの $-1$ は上位ビットもすべて $1$。32 ビットのビット列として扱う場合は、先に `uint32_t` に変換する。
+名前空間は `eez::daily`。入力は `begin()/end()`・`size()`・添字アクセスを持つ 64 ビット以下の整数の範囲（`vector<int>`、`array`、`vector<bool>` など）。各値は `uint64_t` に変換してビットを比較する。例えば符号付きの $-1$ は上位ビットもすべて $1$。32 ビットのビット列として扱う場合は、先に `uint32_t` に変換する。
 
 - `fixed_mask_interval_xor_count(p,q,mask,allowed)`：最小回数（`optional<size_t>`）。$O(N)$ 時間、$O(1)$ 追加空間。
 - `fixed_mask_interval_xor_plan(p,q,mask,allowed)`：最適な区間 `{left,right}` を格納したベクトル。$O(N)$ 時間、出力に $O(K)$ 空間（$K$ は返す区間数）、それ以外は $O(1)$。区間順は保証しないが、どの順でも最終結果は同じ。
