@@ -6,6 +6,7 @@ import platform
 import re
 import shlex
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -19,6 +20,7 @@ MODULES = {
     "PancakePrefixRearrangement": "daily_pancake_prefix_rearrangement",
     "ValueGapSwapIndex": "daily_value_gap_swap_index",
     "ParallelSwapRounds": "parallel_swap_rounds",
+    "LeafRoutedEdgeSwaps": "daily_leaf_routed_edge_swaps",
 }
 
 
@@ -68,6 +70,9 @@ int main() {
     assert(pancake_prefix_rearrangement(p,q).has_value());
     assert(ValueGapSwapIndex(p,1).reachable(q));
     assert(ParallelSwapRounds::solve(p,q)->rounds.size()==2);
+    const std::vector<std::pair<int,int>> edges{std::pair{0,1},std::pair{1,2}};
+    auto leaf=LeafRoutedEdgeSwaps::build(p,q,edges);
+    assert(leaf && leaf->count()<=leaf->component_bound());
 }
 '''
 
@@ -110,13 +115,18 @@ def main():
                 source.write_text(code)
                 build(source)
                 cnt += 1
+        print("Checking ABC233 F official samples + independent cap/replay cases", flush=True)
+        build(ROOT / "verification/abc233f_leaf_routing.cpp", run=False)
+        subprocess.run([sys.executable, str(ROOT / "verification/check_abc233f_leaf_routing.py"),
+                        str(exe)], check=True)
+
         joint = d / "joint.cpp"
         joint.write_text(joint_source())
         build(joint)
         # Timing is not a portable pass/fail threshold; keep the benchmark buildable.
         build(ROOT / "benchmarks/pancake_prefix_rearrangement.cpp", run=False)
         print(f"Passed: {len(MODULES)} oracle programs, {cnt} guide examples, "
-              "joint TU; compiled the optional reproducible benchmark.")
+              "ABC233 F local checker, joint TU; compiled the optional reproducible benchmark.")
 
 
 if __name__ == "__main__":
