@@ -28524,32 +28524,25 @@
   },
   "fast/convolution/SparseNonnegativeConvolution.hpp": {
     "problem": "非負整数係数の疎な畳み込み",
-    "how": "指数の刻みと大きな桁を圧縮して NTT に渡し、幅を縮めにくい場合は素数で折り畳んでモーメントから正確に復元する。",
-    "cost": "圧縮後の幅 D で O(D log D)。折り畳みは1回 O(L log L+n_a+n_b+T)、L は変換長。",
+    "how": "指数を詰めた NTT・折り畳みを先に試し、完了しなければ候補の台をビットごとに復元して正確な全項を返す。",
+    "cost": "2 引数版は入力整列後、64 ビット指数で決定的最悪 O(T log² T)。T は出力項数。",
     "cost_parts": [
       {
-        "text": "圧縮後の幅 D で "
+        "text": "2 引数版は入力整列後、64 ビット指数で決定的最悪 "
       },
       {
-        "text": "O(D log D)",
-        "tex": "O(D\\log D)"
+        "text": "O(T log² T)",
+        "tex": "O(T\\log^2 T)"
       },
       {
-        "text": "。折り畳みは1回 "
-      },
-      {
-        "text": "O(L log L+n_a+n_b+T)",
-        "tex": "O(L\\log L+n_a+n_b+T)"
-      },
-      {
-        "text": "、L は変換長。"
+        "text": "。T は出力項数。"
       }
     ],
     "constraints": [
       "指数・非負係数は uint64_t。最大指数の和と出力係数の総和も uint64_t に収める。",
-      "出力数の上限を超えたことを確認した場合や、計算上限内で未完了の場合は、部分結果を返さず状態を返す。"
+      "2 引数版に出力上限はない。上限が必要なら明示的に Options を渡し、結果の状態を調べる。"
     ],
-    "tags": "疎な畳み込み 非負整数 多項式積 和の個数 疎多項式 度数 分布 NTT sparse nonnegative convolution sumset",
+    "tags": "疎な畳み込み 非負整数 多項式積 和の個数 疎多項式 度数 分布 NTT sparse nonnegative convolution sumset 決定的 出力依存 準線形 support lifting Vandermonde",
     "statement": "非負整数係数の疎な多項式二つに対し、積の非零項を指数の昇順で求める。",
     "statement_parts": [
       {
