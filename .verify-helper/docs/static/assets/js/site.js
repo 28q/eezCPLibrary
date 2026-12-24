@@ -211,9 +211,13 @@
 
   const operationText = typeof document === "undefined" ? require("./sequence-operation-text.js") : window.eezOperationText;
 
+  function queryKey(value) {
+    return compact(value).replace(/[、,+＋]/gu, "");
+  }
+
   function parseQuery(value) {
     const normalized = normalize(operationText.canonical(value));
-    const key = compact(normalized).replace(/[、,+＋]/gu, "");
+    const key = queryKey(normalized);
     const words = normalized.split(/[\s、,]+/u).filter(word => word && word !== "+");
     const terms = [];
     // Prefer multi-word aliases such as "lazy segment tree" over individual tokens.
@@ -266,6 +270,18 @@
     return score + problemScore;
   }
 
+  // Keep relevance scores dominant; an exact authored alias resolves only a
+  // tie, independently of verification-helper's generated card order.
+  function compareSearchResults(a, b, query, mode) {
+    const relevance = b.score - a.score;
+    if (relevance) return relevance;
+    if (mode !== "title" && query.key) {
+      const exact = Number(b.exactOperationAliases.has(query.key)) - Number(a.exactOperationAliases.has(query.key));
+      if (exact) return exact;
+    }
+    return Number(a.helper) - Number(b.helper) || a.index - b.index;
+  }
+
   function operationMap(rows) {
     const byPath = new Map();
     for (const row of rows) {
@@ -283,6 +299,8 @@
     const file = compact(path.split("/").pop().replace(/\.(?:hpp|test\.cpp)$/iu, ""));
     const name = compact(card.dataset.title);
     const namedTitles = new Set(named.flatMap(op => [guideKey(op.id), guideKey(op.title)]));
+    const exactOperationAliases = new Set(named.flatMap(op => op.aliases)
+      .map(alias => queryKey(operationText.canonical(alias))));
     const titleKey = name + " " + file;
     const titleWords = normalize((card.dataset.title + " " + path.split("/").pop())
       .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
@@ -294,7 +312,7 @@
       card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints, ...named.flatMap(op => [op.problem, op.result])];
     // Keep separate fields apart to avoid matches across field boundaries.
     const guide = fields.filter(Boolean).map(guideKey).join(" ");
-    return {card, path, file, name, titleKey, titleWords, namedTitles, tags, statement, guide, index,
+    return {card, path, file, name, titleKey, titleWords, namedTitles, exactOperationAliases, tags, statement, guide, index,
       operationFamily: named[0]?.family, helper: card.dataset.kind === "library" && !named.length && !card.hasAttribute("data-tags")};
   }
 
@@ -633,7 +651,7 @@
       // Leave hidden cards alone; resetting restores the default catalog order.
       for (const [grid, entries] of grids) {
         const ordered = entries.filter(({card}) => !card.hidden).sort((a, b) =>
-          b.score - a.score || Number(a.helper) - Number(b.helper) || a.index - b.index);
+          compareSearchResults(a, b, query, state.mode));
         let cursor = grid.firstElementChild;
         for (const {card} of ordered) {
           while (cursor?.hidden) cursor = cursor.nextElementSibling;
@@ -760,7 +778,7 @@
   }
 
   if (typeof document === "undefined") {
-    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
+    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, compareSearchResults, topicMatches, topics};
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
