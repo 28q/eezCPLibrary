@@ -1,0 +1,144 @@
+[
+  {
+    "id": "ice-stop-route",
+    "family": "grid",
+    "title": "氷上で停止位置まで滑り、目標に止まる",
+    "problem": "壁付きの格子で、一方向を選ぶと次の壁または盤端の直前まで滑る。始点から終点にちょうど停止する経路のうち、移動セル数が最小のものを求める。",
+    "result": "最短距離・方向列",
+    "path": "daily/algorithm/IceStopRoute.hpp",
+    "aliases": [
+      "rolling ball maze",
+      "氷の迷路",
+      "停止点",
+      "LC505",
+      "滑走距離"
+    ]
+  },
+  {
+    "id": "rolling-block-route",
+    "family": "grid",
+    "title": "縦長の直方体を転がして目標に立てる",
+    "problem": "穴のある盤面で 1\\times1\\times2 の直方体を一面ずつ上下左右に転がす。始点で立った状態から、終点で立つまでの最短手順を求める。",
+    "result": "最小回転数・方向列",
+    "path": "daily/algorithm/RollingBlockRoute.hpp",
+    "aliases": [
+      "Bloxorz",
+      "転がるブロック",
+      "直方体パズル",
+      "block rolling"
+    ]
+  },
+  {
+    "id": "corner-pivot-domino-route",
+    "family": "grid",
+    "title": "二マスの棒を右・下移動と支点回転で運ぶ",
+    "problem": "壁付き盤面で水平または垂直のドミノを、右・下への一マス平行移動と、左上セルを支点とする九十度の回転だけで目標姿勢へ運ぶ最短手順を求める。",
+    "result": "最短手順",
+    "path": "daily/algorithm/CornerPivotDominoRoute.hpp",
+    "aliases": [
+      "LC1210",
+      "Minimum Moves to Reach Target with Rotations",
+      "ヘビの回転",
+      "ドミノ搬送"
+    ]
+  },
+  {
+    "id": "chocolate-full-line-cuts",
+    "family": "grid",
+    "title": "各片の 1 が上限以下になる全幅切断",
+    "problem": "二値盤面を、端から端まで通る水平線・垂直線で分ける。各長方形内の 1 が高々 K 個になる最小切断数を求める。既存の片だけを切るギロチン分割とは異なる。",
+    "result": "最少本数・切れ目／短辺上限あり",
+    "path": "daily/algorithm/ChocolateFullLineCuts.hpp",
+    "aliases": [
+      "ABC159 E",
+      "Dividing Chocolate",
+      "チョコレート分割",
+      "縦横全分割"
+    ]
+  },
+  {
+    "id": "matrix-ring-rotation-plan",
+    "family": "grid",
+    "title": "同心の外周ごとに独立に回す",
+    "problem": "二つの整数盤面に対し、同心長方形の各外周を独立に一セルずつ両方向へ循環移動して一致させる最小総手数を求める。中央に残る一直線のセルは動かない。",
+    "result": "最小回転数・層別ずれ",
+    "path": "daily/algorithm/MatrixRingRotationPlan.hpp",
+    "aliases": [
+      "layer rotation",
+      "行列の層回転",
+      "外周シフト",
+      "matrix ring rotation"
+    ]
+  },
+  {
+    "id": "corner-half-turn-puzzle",
+    "family": "grid",
+    "title": "四隅の部分長方形を半回転する",
+    "problem": "高さ H・幅 W の整数盤面に対し、四隅から一つ選び、その隅に接する (H-1)\\times(W-1) の長方形を半回転する。上限以下の最短列で目標にできるかを求める。",
+    "result": "最短操作列／深さ・状態数を区別",
+    "path": "daily/algorithm/CornerHalfTurnPuzzle.hpp",
+    "aliases": [
+      "ABC336 F",
+      "Rotation Puzzle",
+      "四隅半回転",
+      "双方向探索"
+    ]
+  },
+  {
+    "id": "match-three-cascade",
+    "family": "grid",
+    "title": "縦横三連の同時消去と重力を再現する",
+    "problem": "空セル 0 と正の色番号からなる盤面について、縦または横に三個以上連続する同色をすべて同時に消し、各列を下詰めする操作を、消去がなくなるまで繰り返す。",
+    "result": "安定盤面・各回の消去セル",
+    "path": "daily/algorithm/MatchThreeCascade.hpp",
+    "aliases": [
+      "Candy Crush",
+      "LC723",
+      "連鎖消去",
+      "マッチ3",
+      "落ちコンなし"
+    ]
+  },
+  {
+    "id": "matching-paper-fold-plan",
+    "family": "grid",
+    "title": "同じ絵柄だけを重ねる紙折りを復元する",
+    "problem": "整数の絵柄が印刷された長方形を格子線で折る。短い方を長い方へ重ね（同長ならどちらも可）、重なる全セルの絵柄が一致する場合だけ折れる。指定した目標盤面が残る折り順を求める。",
+    "result": "到達判定・合法な折り方／上限あり",
+    "path": "daily/algorithm/MatchingPaperFoldPlan.hpp",
+    "aliases": [
+      "BoardFolding",
+      "折り畳みパズル",
+      "鏡映一致",
+      "paper folding"
+    ]
+  },
+  {
+    "id": "falling-bricks-after-hits",
+    "family": "grid",
+    "title": "打撃ごとの落下レンガ数を求める",
+    "problem": "天井（最上段）と上下左右でつながったレンガだけが保持される。安定な初期盤面と打撃位置の列に対し、各打撃で直接取り除いたレンガ以外に何個落ちるか、最後に何が残るかを求める。",
+    "result": "打撃別落下数・最終盤面",
+    "path": "daily/algorithm/FallingBricksAfterHits.hpp",
+    "aliases": [
+      "LC803",
+      "Bricks Falling When Hit",
+      "天井連結",
+      "落下レンガ"
+    ]
+  },
+  {
+    "id": "latin-rectangle-completion",
+    "family": "grid",
+    "title": "ラテン長方形に行を足して正方形を完成させる",
+    "problem": "各行で記号 0,\\ldots,N-1 を一度ずつ使い、各列に重複がない R\\times N の接頭行列に対し、既存行を変えずに行を追加してラテン方陣を完成させる。",
+    "result": "入力判定・完成した方陣",
+    "path": "daily/algorithm/LatinRectangleCompletion.hpp",
+    "aliases": [
+      "ラテン方陣完成",
+      "Latin rectangle extension",
+      "行補完",
+      "Marshall Hall"
+    ]
+  }
+]

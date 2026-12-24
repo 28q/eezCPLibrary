@@ -1,0 +1,142 @@
+[
+  {
+    "id": "breach-budget-grid-route",
+    "family": "grid",
+    "title": "壁の撤去上限付きで最短路を求める",
+    "problem": "上下左右に進む二値盤面で、壁を高々 K セル撤去してよい。二つの床セル間の最少歩数と撤去すべき壁を求める。",
+    "result": "最短路・撤去セル",
+    "path": "daily/algorithm/BreachBudgetGridRoute.hpp",
+    "aliases": [
+      "LC1293",
+      "障害物除去 K 回",
+      "wall elimination",
+      "最短歩数"
+    ]
+  },
+  {
+    "id": "last-dry-crossing",
+    "family": "grid",
+    "title": "浸水後も上下を渡れる最後の時点を求める",
+    "problem": "最初はすべて陸の長方形と、順番に浸水するセルが与えられる。上から下へ四近傍で渡れる最後の操作接頭辞と、その時点での渡り方を求める。",
+    "result": "最後の時点・横断経路",
+    "path": "daily/algorithm/LastDryCrossing.hpp",
+    "aliases": [
+      "LC1970",
+      "Last Day Where You Can Still Cross",
+      "通行可能最終日",
+      "パーコレーション"
+    ]
+  },
+  {
+    "id": "face-constrained-dice-walk",
+    "family": "grid",
+    "title": "上面指定を守ってサイコロを転がす",
+    "problem": "格子上でサイコロを一マスずつ転がす。数字セルでは着地時の上面がその数字である必要がある。開始・終了位置と任意の終了上面に対し最短方向列を求める。",
+    "result": "最短命令列",
+    "path": "daily/algorithm/FaceConstrainedDiceWalk.hpp",
+    "aliases": [
+      "さいころ迷路",
+      "転がしパズル",
+      "rolling die orientation",
+      "上面制約"
+    ]
+  },
+  {
+    "id": "crossword-word-placements",
+    "family": "grid",
+    "title": "クロスワードの一枠に単語を挿す",
+    "problem": "黒マス、空白、既知文字の盤面と単語に対し、水平または垂直の黒で区切られた最大区間をちょうど使う合法な書き込み位置をすべて求める。逆読みも許す。",
+    "result": "全開始位置・向き",
+    "path": "daily/algorithm/CrosswordWordPlacements.hpp",
+    "aliases": [
+      "LC2018",
+      "Check if Word Can Be Placed In Crossword",
+      "単語配置",
+      "逆読み"
+    ]
+  },
+  {
+    "id": "wall-blocked-bishop-placement",
+    "family": "grid",
+    "title": "遮る壁のある盤面にビショップを最大配置する",
+    "problem": "床と壁の盤面に対し、二つの駒が壁のない同じ斜線上に来ないよう、床に置けるビショップの最大個数と配置を求める。",
+    "result": "最大個数・配置",
+    "path": "daily/algorithm/WallBlockedBishopPlacement.hpp",
+    "aliases": [
+      "ビショップ配置",
+      "bishop matching",
+      "斜線遮断",
+      "チェス盤"
+    ]
+  },
+  {
+    "id": "strict-peak-stabilization",
+    "family": "grid",
+    "title": "厳密な局所最大の単位減算をまとめる",
+    "problem": "整数盤面で、上下左右の隣が存在し、そのすべてより厳密に高いセルを一ずつ下げる。操作不能まで続けた盤面と手数を、値の差に比例せず求める。",
+    "result": "安定形・総手数・圧縮列",
+    "path": "daily/algorithm/StrictPeakStabilization.hpp",
+    "aliases": [
+      "CF1986B",
+      "Matrix Stabilization",
+      "局所最大の減算",
+      "peak clipping"
+    ]
+  },
+  {
+    "id": "three-color-grid-completions",
+    "family": "grid",
+    "title": "既知色を保つ三色格子彩色を数える",
+    "problem": "一部が 0,1,2 で塗られた格子の残りを三色で埋め、上下左右の隣同士が異色になる完成盤面の個数を、指定した正整数の法で求める。",
+    "result": "完成数（法）／短辺上限",
+    "path": "daily/algorithm/ThreeColorGridCompletions.hpp",
+    "aliases": [
+      "LC1931",
+      "Painting a Grid With Three Different Colors",
+      "事前彩色",
+      "列プロファイル"
+    ]
+  },
+  {
+    "id": "costume-conflict-recolor",
+    "family": "grid",
+    "title": "行・列内の重複を最少の塗り替えでなくす",
+    "problem": "整数色の行列に対し、セルを任意の新色へ変更し、各行・各列が同色を二度含まないようにする最少変更数を求める。",
+    "result": "最少変更数・新しいラベル",
+    "path": "daily/algorithm/CostumeConflictRecolor.hpp",
+    "aliases": [
+      "Google Code Jam Costume Change",
+      "GCJ 2018 Round 2",
+      "衣装変更",
+      "行列重複除去"
+    ]
+  },
+  {
+    "id": "largest-island-paint-cross",
+    "family": "grid",
+    "title": "一行と一列を陸にして最大の島を作る",
+    "problem": "二値盤面に対し、一行と一列を選び、その全セルを陸にする。四近傍で連結な最大の島の面積と選択する行列を求める。",
+    "result": "最大面積・中心位置",
+    "path": "daily/algorithm/LargestIslandPaintCross.hpp",
+    "aliases": [
+      "CF1985H2",
+      "Maximize the Largest Component",
+      "十字を塗る",
+      "島面積最大化"
+    ]
+  },
+  {
+    "id": "white-square-line-gain",
+    "family": "grid",
+    "title": "白い正方形を一枚置いて真白な行・列を最大化する",
+    "problem": "二値盤面の盤内に K\\times K の白い正方形を一枚置き、覆ったセルをすべて 0 にする。全セルが 0 の行数と列数の和の最大値を求める。",
+    "result": "最大の行列数・配置左上",
+    "path": "daily/algorithm/WhiteSquareLineGain.hpp",
+    "aliases": [
+      "CF1200D",
+      "White Lines",
+      "正方形白塗り",
+      "真白な行列"
+    ]
+  }
+]
