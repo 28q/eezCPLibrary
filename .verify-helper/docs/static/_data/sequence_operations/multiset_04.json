@@ -1,0 +1,184 @@
+[
+  {
+    "id": "bag-residue-pair-clearable",
+    "family": "multiset",
+    "title": "剰余の和が指定値となるペアで全消去する",
+    "problem": "多重集合から 2 個を選び、和を $m$ で割った余りが $t$ のときだけ消去できる。",
+    "result": "すべて消せるか判定する",
+    "path": "daily/algorithm/ResiduePairClearing.hpp",
+    "aliases": [
+      "complement residues",
+      "剰余ペア",
+      "和が倍数"
+    ]
+  },
+  {
+    "id": "bag-minimum-pair-difference-cap",
+    "family": "multiset",
+    "title": "独立な K 組で差の最大値を最小にする",
+    "problem": "整数の多重集合から互いに重ならない $K$ 個の 2 要素組を作る。",
+    "result": "各組内の絶対差の最大値を最小化する",
+    "path": "daily/algorithm/PairDifferenceBottleneck.hpp",
+    "aliases": [
+      "minimize maximum difference",
+      "差ボトルネック",
+      "非重複ペア"
+    ]
+  },
+  {
+    "id": "bag-maximum-nested-pairs",
+    "family": "multiset",
+    "title": "倍率条件を満たす大小の箱を 1 対 1 に重ねる",
+    "problem": "箱を互いに重ならない大小のペアにし、内箱 $x$ に対し外箱 $y$ は $y\\ge rx$ を満たす必要がある。箱を 2 段以上連鎖させない。",
+    "result": "作れるペア数の最大値を返す",
+    "path": "daily/algorithm/DisjointNestedPairs.hpp",
+    "aliases": [
+      "nested boxes",
+      "k倍以上",
+      "kangaroo hiding"
+    ]
+  },
+  {
+    "id": "bag-minimum-threshold-purchase-cost",
+    "family": "multiset",
+    "title": "累計購入数で値下がりする全商品を買い切る",
+    "problem": "商品 $i$ を $q_i$ 個ずつ買う。購入済み総個数が $b_i$ に達する前は単価 2、以降は単価 1。",
+    "result": "全在庫を買う最小総額を求める",
+    "path": "daily/algorithm/ThresholdBulkPurchase.hpp",
+    "aliases": [
+      "price fixed",
+      "閾値割引",
+      "まとめ買い"
+    ]
+  },
+  {
+    "id": "bag-maximum-token-score",
+    "family": "multiset",
+    "title": "使い切りトークンを表か裏で使い得点を稼ぐ",
+    "problem": "トークンを表で使うとその値だけ体力を払い 1 点、裏で使うと 1 点を払いその値の体力を得る。体力・得点は負にできない。",
+    "result": "初期得点 0 から到達できる最大得点を求める",
+    "path": "daily/algorithm/EnergyTokenTrading.hpp",
+    "aliases": [
+      "bag of tokens",
+      "表裏トークン",
+      "体力売買"
+    ]
+  },
+  {
+    "id": "bag-maximum-neighborhood-earnings",
+    "family": "multiset",
+    "title": "値を選ぶと近い値がすべて消える得点ゲーム",
+    "problem": "整数の個体を一つ選ぶとその値 $x$ の点を得て、他値 $y$ で $0<|y-x|\\le R$ の全個体を消す。選んだ個体も消える。",
+    "result": "獲得点の最大値を求める",
+    "path": "daily/algorithm/NeighborhoodEarning.hpp",
+    "aliases": [
+      "delete and earn",
+      "近接値排除",
+      "頻度得点"
+    ]
+  },
+  {
+    "id": "bag-maximum-sum-after-cross-swaps",
+    "family": "multiset",
+    "title": "2 袋を最大 K 回交換して片方の総和を最大にする",
+    "problem": "2 袋 $P,Q$ の間で各手 1 個ずつ交換できる。高々 $K$ 手を許す。",
+    "result": "交換後の $P$ の総和の最大値を返す",
+    "path": "daily/algorithm/BudgetedBagSwaps.hpp",
+    "aliases": [
+      "2袋スワップ",
+      "maximum bag sum",
+      "k exchanges"
+    ]
+  },
+  {
+    "id": "bag-prescribed-parity-groups",
+    "family": "multiset",
+    "title": "非空グループの和の偶奇を指定して分ける",
+    "problem": "整数の多重集合をすべて使い、非空グループを奇数和 $O$ 個、偶数和 $E$ 個に分ける。",
+    "result": "可能かを判定する",
+    "path": "daily/algorithm/NonemptyParityGrouping.hpp",
+    "aliases": [
+      "parity groups",
+      "偶数和 奇数和",
+      "非空分配"
+    ]
+  },
+  {
+    "id": "bag-minimum-contiguous-value-replacements",
+    "family": "multiset",
+    "title": "値の書き換えで連続する N 種類を一つずつ集める",
+    "problem": "$N$ 個の値を持つ多重集合に対して、1 手で 1 要素を任意の非負整数に書き換えられる。",
+    "result": "連続する $N$ 個の異なる値を一つずつ持つための最少手数を求める",
+    "path": "daily/algorithm/ContinuousBagReplacement.hpp",
+    "aliases": [
+      "make array continuous",
+      "連続整数集合",
+      "置換で区間"
+    ]
+  },
+  {
+    "id": "bag-equal-sum-parcel-groups",
+    "family": "multiset",
+    "title": "分割不可の荷物を同じ合計の K 袋に分ける",
+    "problem": "非負整数の荷物を全て、ちょうど $K$ 個の非空袋に分け、全袋の合計を等しくする。",
+    "result": "可能かを判定する",
+    "path": "daily/algorithm/EqualSumParcelGroups.hpp",
+    "aliases": [
+      "partition k equal subsets",
+      "等和グループ",
+      "マッチ棒正方形"
+    ]
+  },
+  {
+    "id": "bag-minimum-distinct-group-spread",
+    "family": "multiset",
+    "title": "等人数・同値なしの班編成で班内の幅合計を最小にする",
+    "problem": "多重集合を $K$ 個の非空・同人数の班に完全分割する。同一班の値はすべて相異なる。",
+    "result": "各班の最大値と最小値の差の総和の最小値を求める",
+    "path": "daily/algorithm/DistinctGroupSpread.hpp",
+    "aliases": [
+      "minimum incompatibility",
+      "班内幅",
+      "重複なし等分割"
+    ]
+  },
+  {
+    "id": "bag-maximum-equal-support-height",
+    "family": "multiset",
+    "title": "棒を 2 本の同じ高さの支柱に配る",
+    "problem": "各棒を左支柱、右支柱、不使用のいずれかに割り当てる。",
+    "result": "左右の高さが等しいときの共通高さの最大を求める",
+    "path": "daily/algorithm/TwinSupportHeight.hpp",
+    "aliases": [
+      "tallest billboard",
+      "等高支柱",
+      "棒2グループ"
+    ]
+  },
+  {
+    "id": "bag-maximum-three-color-pair-score",
+    "family": "multiset",
+    "title": "異なる 2 色をペアにして積の和を最大化する",
+    "problem": "非負整数の重みを持つ品が 3 色に分かれている。異色 2 品を取り除くと重みの積が得点になる。",
+    "result": "得点総和の最大を求める",
+    "path": "daily/algorithm/ThreeColorProductPairs.hpp",
+    "aliases": [
+      "colored rectangles",
+      "三色ペア",
+      "積の最大化"
+    ]
+  },
+  {
+    "id": "bag-divisible-inventory-payment",
+    "family": "multiset",
+    "title": "倍数列の有限在庫で最少枚数の支払いを作る",
+    "problem": "額面が狭義昇順で各次額面が前額面の倍数であり、各額面の在庫個数が与えられる。",
+    "result": "指定額の支払いに使う最少枚数の内訳を求める",
+    "path": "daily/algorithm/DivisibleCoinInventory.hpp",
+    "aliases": [
+      "bounded wallet",
+      "倍数額面",
+      "有限在庫支払"
+    ]
+  }
+]
