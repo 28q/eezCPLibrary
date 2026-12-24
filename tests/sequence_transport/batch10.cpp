@@ -2,7 +2,7 @@
 #include "../../daily/algorithm/BusyRobotCommands.hpp"
 #include "../../daily/algorithm/TrainSpeedEnvelope.hpp"
 #include "../../daily/algorithm/BrickLadderClimb.hpp"
-#include "../../daily/algorithm/DialSpellingRoute.hpp"
+#include "../../daily/algorithm/ReturningWorkerDispatch.hpp"
 #include "../../daily/algorithm/LineCascadeRadius.hpp"
 #include "../../daily/algorithm/GuardStackMargin.hpp"
 #include "../../daily/algorithm/SunChargeWalk.hpp"
@@ -215,33 +215,43 @@ void transport(mt19937 &r) {
            find(par.begin(), par.end(), gate.path.back()) == par.end());
     }
 }
-void dial(mt19937 &r) {
-    for (int it = 0; it < 2000; ++it) {
-        int n = 1 + r() % 7, l = r() % 7;
-        string a(n, 'a'), b(l, 'a');
-        for (char &c : a)
-            c += r() % 3;
-        for (char &c : b)
-            c += r() % 4;
-        G d(n, V(l + 1, 999));
-        d[0][0] = 0;
-        vector<E> q{{0, 0}};
-        for (size_t h = 0; h < q.size(); ++h) {
-            auto [i, j] = q[h];
-            vector<E> to{{(i + n - 1) % n, j}, {(i + 1) % n, j}};
-            if (j < l && a[i] == b[j])
-                to.emplace_back(i, j + 1);
-            for (auto [x, y] : to)
-                if (d[x][y] == 999) {
-                    d[x][y] = d[i][j] + 1;
-                    q.emplace_back(x, y);
+void dispatch(mt19937 &r) {
+    for (int it = 0; it < 10000; ++it) {
+        int n = r() % 10, m = r() % 13;
+        U time = 0;
+        vector<ReturningWorkerRequest> jobs;
+        vector<U> free(n), received(n);
+        V who;
+        for (int j = 0; j < m; ++j) {
+            time += r() % 4;
+            U amount = r() % 7, d = r() % 10;
+            jobs.push_back({time, amount, d});
+            int v = -1;
+            for (int k = 0; k < n; ++k)
+                if (free[k] <= time) {
+                    v = k;
+                    break;
                 }
+            who.push_back(v);
+            if (v >= 0) {
+                received[v] += amount;
+                free[v] = time + d;
+            }
         }
-        int val = 999;
-        for (auto &row : d)
-            val = min(val, row.back());
-        ok(dial_spelling_route(a, b).value_or(999) == val);
+        auto ans = returning_worker_dispatch(n, jobs);
+        ok(ans.recipient == who && ans.received == received);
     }
+    const U max = ~U(0);
+    auto a = returning_worker_dispatch(
+        1, vector<ReturningWorkerRequest>{{0, 2, max}, {max, 3, 0}, {max, 4, 1}, {max, 5, 0}});
+    ok(a.received == vector<U>{9} && (a.recipient == V{0, 0, 0, -1}));
+    bool overflow = false;
+    try {
+        (void)returning_worker_dispatch(1, vector<ReturningWorkerRequest>{{0, max, 0}, {0, 1, 0}});
+    } catch (const overflow_error &) {
+        overflow = true;
+    }
+    ok(overflow);
 }
 void cascade() {
     for (int mask = 0; mask < 1 << 10; ++mask) {
@@ -316,7 +326,7 @@ int main() {
     mt19937 r(1810);
     wind(r);
     transport(r);
-    dial(r);
+    dispatch(r);
     cascade();
     stack_cases(r);
     cout << "transport X: " << checks << " checks\n";

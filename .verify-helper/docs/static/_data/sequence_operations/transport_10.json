@@ -56,18 +56,19 @@
     ]
   },
   {
-    "id": "dial-spelling-route",
+    "id": "returning-worker-dispatch",
     "family": "transport",
-    "title": "回転ダイヤルを回して指定文字列を打つ",
-    "problem": "文字のある円盤を左右どちらにも単位回転でき、先頭位置を押すと1文字出力する。指定文字列を出力する最少回転・押下手数を求める。",
-    "result": "最少手数、出せない文字があれば `nullopt`",
-    "path": "daily/algorithm/DialSpellingRoute.hpp",
+    "title": "作業員が復帰する待ち行列に荷を渡す",
+    "problem": "荷の到着時刻・数量・受取人の離席時間の列から、毎回その時点で空いている最小番号の作業者に荷を渡した結果を求める。",
+    "result": "作業者ごとの受領合計と、各荷の受取人番号",
+    "path": "daily/algorithm/ReturningWorkerDispatch.hpp",
     "aliases": [
-      "LC514",
-      "Freedom Trail",
-      "円盤",
-      "綴る",
-      "回転と押下"
+      "ABC320 E",
+      "Somen Nagashi",
+      "そうめん流し",
+      "作業員",
+      "復帰イベント",
+      "到着順の配達"
     ]
   },
   {

@@ -14,16 +14,18 @@
     ]
   },
   {
-    "id": "bipartite-token-swap-distance",
+    "id": "ordered-dual-checklist",
     "family": "transport",
-    "title": "二部の反対側との交換だけで駒を整列する",
-    "problem": "各位置の所属する岸と、異なるラベルの配置 $P,Q$ が与えられる。反対の岸にある2駒のみを交換できるときの最少回数を求める。",
-    "result": "最短交換回数、または不可能",
-    "path": "daily/algorithm/BipartiteTokenSwapDistance.hpp",
+    "title": "2本の訪問順を守って全チェック地点を回る",
+    "problem": "2本の座標列に対し、各列の順序を保って1人が全地点をちょうど一度ずつ回る。出発・帰着は第1列の最初・最後とし、各移動の距離の二乗の総和を最小化する。",
+    "result": "最小費用と訪問順。不能なら nullopt",
+    "path": "daily/algorithm/OrderedDualChecklist.hpp",
     "aliases": [
-      "完全二部グラフ交換",
-      "岸をまたぐswap",
-      "token swapping complete bipartite"
+      "USACO Checklist",
+      "Cow Checklist",
+      "2列の訪問順",
+      "順序付き巡回",
+      "二乗距離"
     ]
   },
   {
