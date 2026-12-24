@@ -1,0 +1,44 @@
+name: Sequence transport VI
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/LineSokobanTargets.hpp'
+      - 'docs/algorithm/LineSokobanTargets.md'
+      - 'daily/algorithm/BipartiteTokenSwapDistance.hpp'
+      - 'docs/algorithm/BipartiteTokenSwapDistance.md'
+      - 'daily/algorithm/CircularBouncingAnts.hpp'
+      - 'docs/algorithm/CircularBouncingAnts.md'
+      - 'daily/algorithm/RobotCollisionSurvivors.hpp'
+      - 'docs/algorithm/RobotCollisionSurvivors.md'
+      - 'daily/algorithm/LakeDrainCompletion.hpp'
+      - 'docs/algorithm/LakeDrainCompletion.md'
+      - 'daily/algorithm/PriorityBridgeRelay.hpp'
+      - 'docs/algorithm/PriorityBridgeRelay.md'
+      - 'daily/algorithm/ParcelPickupDeliveryTour.hpp'
+      - 'docs/algorithm/ParcelPickupDeliveryTour.md'
+      - 'daily/algorithm/PricedRoadFuel.hpp'
+      - 'docs/algorithm/PricedRoadFuel.md'
+      - 'daily/algorithm/RoadRestSkipBudget.hpp'
+      - 'docs/algorithm/RoadRestSkipBudget.md'
+      - 'daily/algorithm/RestrictedContainerYard.hpp'
+      - 'docs/algorithm/RestrictedContainerYard.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'daily/algorithm/detail/YardRanks.hpp'
+      - 'tests/sequence_transport/batch06.cpp'
+      - 'tests/sequence_transport/check_batch06.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_06.json'
+      - '.github/workflows/sequence-transport-06.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch06.py

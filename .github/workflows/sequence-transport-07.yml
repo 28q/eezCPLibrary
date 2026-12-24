@@ -1,0 +1,43 @@
+name: Sequence transport VII
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/TubePairUnload.hpp'
+      - 'docs/algorithm/TubePairUnload.md'
+      - 'daily/algorithm/ColorPourPuzzle.hpp'
+      - 'docs/algorithm/ColorPourPuzzle.md'
+      - 'daily/algorithm/GraphOneRoundSwaps.hpp'
+      - 'docs/algorithm/GraphOneRoundSwaps.md'
+      - 'daily/algorithm/LampToggleWalk.hpp'
+      - 'docs/algorithm/LampToggleWalk.md'
+      - 'daily/algorithm/FloodSeedCompletion.hpp'
+      - 'docs/algorithm/FloodSeedCompletion.md'
+      - 'daily/algorithm/IntervalWaypointLeaps.hpp'
+      - 'docs/algorithm/IntervalWaypointLeaps.md'
+      - 'daily/algorithm/EndStonePacking.hpp'
+      - 'docs/algorithm/EndStonePacking.md'
+      - 'daily/algorithm/SameLabelTransit.hpp'
+      - 'docs/algorithm/SameLabelTransit.md'
+      - 'daily/algorithm/SignalSecondArrival.hpp'
+      - 'docs/algorithm/SignalSecondArrival.md'
+      - 'daily/algorithm/LatestPassengerBoarding.hpp'
+      - 'docs/algorithm/LatestPassengerBoarding.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch07.cpp'
+      - 'tests/sequence_transport/check_batch07.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_07.json'
+      - '.github/workflows/sequence-transport-07.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch07.py

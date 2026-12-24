@@ -1,0 +1,141 @@
+[
+  {
+    "id": "line-sokoban-targets",
+    "family": "transport",
+    "title": "数直線の箱を押してできるだけ多くの印に合わせる",
+    "problem": "プレイヤーが原点にいて、箱と目標の印が整数座標に置かれている。隣の箱を連続する箱ごと1歩押せるが引けないとき、同時に印へ合わせられる最大個数を求める。",
+    "result": "印と箱の最大一致数",
+    "path": "daily/algorithm/LineSokobanTargets.hpp",
+    "aliases": [
+      "一次元倉庫番",
+      "箱をまとめて押す",
+      "1D Sokoban",
+      "CF1494C"
+    ]
+  },
+  {
+    "id": "bipartite-token-swap-distance",
+    "family": "transport",
+    "title": "二部の反対側との交換だけで駒を整列する",
+    "problem": "各位置の所属する岸と、異なるラベルの配置 $P,Q$ が与えられる。反対の岸にある2駒のみを交換できるときの最少回数を求める。",
+    "result": "最短交換回数、または不可能",
+    "path": "daily/algorithm/BipartiteTokenSwapDistance.hpp",
+    "aliases": [
+      "完全二部グラフ交換",
+      "岸をまたぐswap",
+      "token swapping complete bipartite"
+    ]
+  },
+  {
+    "id": "circular-bouncing-ants",
+    "family": "transport",
+    "title": "円周上で反射するアリの個体別位置を求める",
+    "problem": "円周上の相異なる位置にラベルつきのアリがいて、速さ1で進む。衝突すると両者が同時に反転する。時刻 $T$ での全ての個体の位置を求める。",
+    "result": "入力番号順の到着座標",
+    "path": "daily/algorithm/CircularBouncingAnts.hpp",
+    "aliases": [
+      "円周 蟻",
+      "衝突 ラベル",
+      "Ants on a Circle",
+      "AGC013 C"
+    ]
+  },
+  {
+    "id": "robot-collision-survivors",
+    "family": "transport",
+    "title": "直線衝突で体力を失うロボットの生存結果を求める",
+    "problem": "数直線に初期位置・方向・正の体力を持つロボットがいる。等速で向かい合って衝突すると弱い方が消え、強い方は体力を1失い、同体力なら両方消える。最終の全体力を求める。",
+    "result": "入力番号ごとの残存体力（消滅は0）",
+    "path": "daily/algorithm/RobotCollisionSurvivors.hpp",
+    "aliases": [
+      "衝突 消滅",
+      "体力 ロボット",
+      "robot collisions",
+      "LeetCode 2751"
+    ]
+  },
+  {
+    "id": "lake-drain-completion",
+    "family": "transport",
+    "title": "あふれさせずに貯水池を指定の最終状態へ戻す",
+    "problem": "各池の初期・最終の満水フラグと、降雨日・排水可能日の列が与えられる。満水の池への雨を一度も起こさず、各排水日に高々1池を空にして目標状態を作れるか求める。",
+    "result": "可否・各日の排水対象",
+    "path": "daily/algorithm/LakeDrainCompletion.hpp",
+    "aliases": [
+      "排水計画",
+      "氾濫回避",
+      "Avoid Flood in The City",
+      "LeetCode 1488"
+    ]
+  },
+  {
+    "id": "priority-bridge-relay",
+    "family": "transport",
+    "title": "待機優先順位のある1本橋で荷物を運ぶ",
+    "problem": "左岸の作業員が右岸で箱を受け取り、左岸へ運ぶ。橋は一度に1人で、右岸待ち優先、同じ岸なら往復の通行時間の和が長い人・番号が大きい人の順とする。最後の箱が左岸へ着く時刻を求める。",
+    "result": "到着時刻・通行した作業員と方向の記録",
+    "path": "daily/algorithm/PriorityBridgeRelay.hpp",
+    "aliases": [
+      "橋 荷物 優先",
+      "作業員",
+      "time to cross a bridge",
+      "LeetCode 2532"
+    ]
+  },
+  {
+    "id": "parcel-pickup-delivery-tour",
+    "family": "transport",
+    "title": "各荷物を受け取ってから届ける最短巡回を求める",
+    "problem": "数直線の各荷物の集荷先・配送先と車の定員、始終点が与えられる。各荷物を必ず受け取ってから対応する配送先へ運ぶ最短距離と順序を求める。",
+    "result": "最短距離・各荷物の集荷/配送イベント順",
+    "path": "daily/algorithm/ParcelPickupDeliveryTour.hpp",
+    "aliases": [
+      "集配順序",
+      "集荷配送 対応",
+      "capacitated pickup and delivery",
+      "dial a ride"
+    ]
+  },
+  {
+    "id": "priced-road-fuel",
+    "family": "transport",
+    "title": "道沿いで安い給油所を選び容量内で全行程を走る",
+    "problem": "道路上の給油所位置・単価、タンク容量、初期燃料と終点が与えられる。距離1につき1消費し、各駅で任意量を購入して目的地へ着く最小費用を求める。",
+    "result": "最小費用・各購入駅と購入量",
+    "path": "daily/algorithm/PricedRoadFuel.hpp",
+    "aliases": [
+      "最安給油",
+      "有限タンク 単価",
+      "gas station minimum cost",
+      "fuel purchase plan"
+    ]
+  },
+  {
+    "id": "road-rest-skip-budget",
+    "family": "transport",
+    "title": "時刻目盛までの休憩を何回省けば締切に間に合うか求める",
+    "problem": "順に走る各区間の所要tickと時刻目盛が与えられる。中間到着では原則として次の目盛まで待つ。締切に間に合うために待機を省く最少回数を求める。",
+    "result": "最少の休憩省略回数、または不可能",
+    "path": "daily/algorithm/RoadRestSkipBudget.hpp",
+    "aliases": [
+      "途中休憩 スキップ",
+      "締切",
+      "minimum skips to arrive",
+      "LeetCode 1883"
+    ]
+  },
+  {
+    "id": "restricted-container-yard",
+    "family": "transport",
+    "title": "次の荷物をふさぐコンテナだけを移して順に搬出する",
+    "problem": "高さ上限がある複数の積み山に番号0からのコンテナがある。番号順に搬出し、次の番号をふさぐ山の最上段だけを他の山へ移す条件で、積み替え回数を最小化する。",
+    "result": "可否・最少回数の積み替え元と先",
+    "path": "daily/algorithm/RestrictedContainerYard.hpp",
+    "aliases": [
+      "コンテナ積替え",
+      "積み山",
+      "restricted block relocation",
+      "container relocation problem"
+    ]
+  }
+]
