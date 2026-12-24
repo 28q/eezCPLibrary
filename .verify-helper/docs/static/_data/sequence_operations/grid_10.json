@@ -1,0 +1,132 @@
+[
+  {
+    "id": "fashion-model-upgrades",
+    "family": "grid",
+    "title": "初期モデルを保ったまま行・列・対角線の得点を最大化",
+    "problem": "正方形の各マスにルーク型 `x`、ビショップ型 `+`、両用型 `o` を置く。初期能力を消さず攻撃範囲が衝突しないように追加・昇格し、能力の総数を最大化する。",
+    "result": "最大得点と初期の能力を保つ配置変更。",
+    "path": "daily/algorithm/FashionModelUpgrades.hpp",
+    "aliases": [
+      "GCJ Fashion Show",
+      "ファッションショー",
+      "ルーク ビショップ 合成配置"
+    ]
+  },
+  {
+    "id": "falling-ball-chutes",
+    "family": "grid",
+    "title": "指定した列別着地数を満たす最も低い落球盤",
+    "problem": "各列の上端から一個ずつ落ちる玉を `/` と逆スラッシュで一行一列ずつ横へ送る。指定された着地数を実現する最少行数の板を求める。",
+    "result": "最少行の構成例、または実現不能。",
+    "path": "daily/algorithm/FallingBallChutes.hpp",
+    "aliases": [
+      "GCJ Falling Balls",
+      "落球の斜板",
+      "ball routing"
+    ]
+  },
+  {
+    "id": "seeded-alphabet-rectangles",
+    "family": "grid",
+    "title": "一文字一個の種から文字別の長方形領域を敷き詰める",
+    "problem": "互いに異なる英大文字と未記入セルからなる盤で、各文字が元の種を含む一つの軸平行長方形を占めるように全セルを埋める。",
+    "result": "各文字が長方形になる埋め方。",
+    "path": "daily/algorithm/SeededAlphabetRectangles.hpp",
+    "aliases": [
+      "Google Code Jam Alphabet Cake",
+      "アルファベットケーキ",
+      "種付き長方形分割"
+    ]
+  },
+  {
+    "id": "solid-rectangle-column-shuffle",
+    "family": "grid",
+    "title": "一度だけ列を並べ替えた盤の最大全黒長方形",
+    "problem": "二値盤の列に同じ一つの順列を全行で適用する。並べ替え後に作れる黒だけの最大面積長方形と、具体的な列順を求める。",
+    "result": "最大面積・実現する列順・矩形範囲。",
+    "path": "daily/algorithm/SolidRectangleColumnShuffle.hpp",
+    "aliases": [
+      "LeetCode 1727",
+      "Largest Submatrix With Rearrangements",
+      "列シャッフル最大矩形"
+    ]
+  },
+  {
+    "id": "cascade-triangle-toggle",
+    "family": "grid",
+    "title": "下方へ一段ずつ広がる三角形反転の最小操作列",
+    "problem": "あるセルを押すと、そのセルおよび d 行下で横方向に左右 d 以内の全セルが反転する。この操作で二値盤 P を Q に変える最少操作列を求める。",
+    "result": "一意な最小押下集合。",
+    "path": "daily/algorithm/CascadeTriangleToggle.hpp",
+    "aliases": [
+      "CF1864D",
+      "Matrix Cascade",
+      "三角形領域反転"
+    ]
+  },
+  {
+    "id": "neighbor-sign-maximum",
+    "family": "grid",
+    "title": "隣り合う二数の符号反転で盤面和を最大化",
+    "problem": "整数盤で、辺を共有する二マスの符号を同時に反転できる。達成可能な最大の盤面和と、それを実現する操作列を求める。",
+    "result": "最大和と高々セル数−1手の隣接対。",
+    "path": "daily/algorithm/NeighborSignMaximum.hpp",
+    "aliases": [
+      "LeetCode 1975",
+      "Maximum Matrix Sum",
+      "隣接符号反転"
+    ]
+  },
+  {
+    "id": "pursuit-boundary-escape",
+    "family": "grid",
+    "title": "複数の追手より先に境界へ着く安全な最短経路",
+    "problem": "壁付きの盤で主人公と複数の追手が同時に毎手一歩ずつ動く。追手が待つ場合も含め、同じ時刻に同じマスを使わずに境界に達する最短経路を求める。",
+    "result": "全ての追手に対して安全な最短移動列。",
+    "path": "daily/algorithm/PursuitBoundaryEscape.hpp",
+    "aliases": [
+      "CSES Monsters",
+      "追跡者から脱出",
+      "multiple pursuers"
+    ]
+  },
+  {
+    "id": "twin-harvest-descent",
+    "family": "grid",
+    "title": "二人が同時に下降する収穫路の最大得点",
+    "problem": "二人が指定列から始まり、各行でそれぞれの列を高々1変えて次の行へ降りる。訪れたマスの値を一度ずつ足すとき、最大得点と二人の経路を求める。",
+    "result": "最大収穫と二本の列軌跡。",
+    "path": "daily/algorithm/TwinHarvestDescent.hpp",
+    "aliases": [
+      "LeetCode 1463",
+      "Cherry Pickup II",
+      "二人同時グリッドDP"
+    ]
+  },
+  {
+    "id": "palindromic-crossword-fill",
+    "family": "grid",
+    "title": "縦横の全単語が回文になるクロスワードの強制文字",
+    "problem": "壁と一部の大文字が書かれた盤で、縦横の各極大な連続非壁区間を回文にする。矛盾の有無と、全ての完成盤で共通に定まる文字を求める。",
+    "result": "矛盾判定と全完成盤で確定する文字。",
+    "path": "daily/algorithm/PalindromicCrosswordFill.hpp",
+    "aliases": [
+      "Kick Start Palindromic Crossword",
+      "回文クロスワード",
+      "強制マスの伝播"
+    ]
+  },
+  {
+    "id": "rectangular-dig-milestones",
+    "family": "grid",
+    "title": "各長方形遺物が全マス発掘済みになる最初の時刻",
+    "problem": "格子上のセルを順に掘る。多数の長方形それぞれについて、中の全セルが掘られる最初の操作回数を求める。",
+    "result": "各矩形の最初の完成時刻または未完了。",
+    "path": "daily/algorithm/RectangularDigMilestones.hpp",
+    "aliases": [
+      "LeetCode 2201",
+      "未発掘の遺物",
+      "rectangle completion time"
+    ]
+  }
+]

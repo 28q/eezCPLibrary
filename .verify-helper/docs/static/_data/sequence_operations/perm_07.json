@@ -1,0 +1,142 @@
+[
+  {
+    "id": "scheduled-sorts-of-prefixes",
+    "family": "perm",
+    "title": "指定順の接頭辞昇順・降順ソートを一括処理",
+    "problem": "各指示 (r,asc) で先頭 r 個を昇順または降順に整列した最終列を求める。",
+    "result": "重複可能な最終列。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "scheduled-sorts-of-prefixes",
+    "aliases": [
+      "prefix sort schedule",
+      "接頭辞 整列 指示列",
+      "CF631C"
+    ]
+  },
+  {
+    "id": "swap-updates-on-collecting-passes",
+    "family": "perm",
+    "title": "交換のたびに昇順収集の走査回数を更新",
+    "problem": "置換を左から繰り返し走査し、未収集の最小ラベルだけ拾う。任意の2位置を交換するたびに必要走査回数を求める。",
+    "result": "初期化後は1回の交換あたり定数時間で回答。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "swap-updates-on-collecting-passes",
+    "aliases": [
+      "collecting numbers II",
+      "昇順回収 掃引 交換",
+      "CSES2217"
+    ]
+  },
+  {
+    "id": "reverse-intervals-with-equal-ends",
+    "family": "perm",
+    "title": "値が等しい両端の間だけ反転する",
+    "problem": "各手で両端の値が等しい区間の全体を逆順にする。2列が相互に変形可能か判定する。",
+    "result": "到達の必要十分条件。最小回数のAPIではない。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "reverse-intervals-with-equal-ends",
+    "aliases": [
+      "equal endpoint reversal",
+      "等しい端点の反転",
+      "ARC216 E 部分問題"
+    ]
+  },
+  {
+    "id": "sort-deck-by-reversing-packet-order",
+    "family": "perm",
+    "title": "各束の内部順を保ったまま束順を逆転して整列",
+    "problem": "置換を毎回複数の連続束に区切り、束の順序だけを逆転させて整列する。",
+    "result": "各回2～4束の長さ。非空列で N−1 回以下、最短とは限らない。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "sort-deck-by-reversing-packet-order",
+    "aliases": [
+      "unshuffling a deck",
+      "山札 束順反転",
+      "CF1427D"
+    ]
+  },
+  {
+    "id": "maximize-colored-swaps-among-shortest-sorts",
+    "family": "perm",
+    "title": "最短の整列手順の中で同色位置の交換を最大化",
+    "problem": "置換と位置の色に対し、全交換回数を最小化し、その条件下で同色位置間の交換数を最大化する。",
+    "result": "最短手数とその中の最高得点。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "maximize-colored-swaps-among-shortest-sorts",
+    "aliases": [
+      "rewarded shortest swaps",
+      "色付き位置 最短交換 得点",
+      "ARC204 B"
+    ]
+  },
+  {
+    "id": "maximize-after-one-fixed-window-sort",
+    "family": "perm",
+    "title": "指定長の窓を必ず1つソートして辞書順最大化",
+    "problem": "置換の連続 K 項を必ず1回昇順にする。得られる最大の列を実現する左端を求める。",
+    "result": "最適な窓の0始まり左端。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "maximize-after-one-fixed-window-sort",
+    "aliases": [
+      "sliding window sort 2",
+      "固定窓 ソート 辞書順最大",
+      "ARC165 B"
+    ]
+  },
+  {
+    "id": "extreme-permutations-for-prefix-maxima",
+    "family": "perm",
+    "title": "接頭辞最大列を実現する最小・最大の置換",
+    "problem": "指定の各接頭辞最大値をもつ置換の辞書順最小・最大を求める。",
+    "result": "両極端の置換。矛盾があれば nullopt。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "extreme-permutations-for-prefix-maxima",
+    "aliases": [
+      "restoring permutation prefix maxima",
+      "累積最大列の逆構成",
+      "CF1506E"
+    ]
+  },
+  {
+    "id": "maximize-prefix-or-by-reordering",
+    "family": "perm",
+    "title": "累積ビットOR列を辞書順最大にする並べ替え",
+    "problem": "非負64ビット整数の列を並べ替え、各接頭辞のORを並べた列を辞書順最大化する。",
+    "result": "元位置の置換。同じ最大ORを作る順序は任意。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "maximize-prefix-or-by-reordering",
+    "aliases": [
+      "orray",
+      "累積 OR 辞書順",
+      "CF1742G"
+    ]
+  },
+  {
+    "id": "draft-remaining-neighbors-of-strongest",
+    "family": "perm",
+    "title": "残りの最大要素と左右 K 人を交互に獲得",
+    "problem": "優先度が相異なる列から、残り最大の人と左右の残存者を各 K 人まで取り除く。2チームが交互に操作した最終所属を求める。",
+    "result": "元の各位置のチーム（0または1）。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "draft-remaining-neighbors-of-strongest",
+    "aliases": [
+      "two teams draft",
+      "最強 隣 K 人 選抜",
+      "CF1154E"
+    ]
+  },
+  {
+    "id": "restore-permutation-from-unordered-triples",
+    "family": "perm",
+    "title": "順不同の連続3項窓から全ての順列を復元",
+    "problem": "置換の全長3窓を、窓内・窓間ともに順序を捨てて受け取る。条件を満たすすべての置換を復元する。",
+    "result": "復元候補（逆向きも別）。壊れた入力には空集合。",
+    "path": "daily/algorithm/ContestOrderProfiles.hpp",
+    "anchor": "restore-permutation-from-unordered-triples",
+    "aliases": [
+      "league of leesins",
+      "順不同の三つ組 順列復元",
+      "CF1255C"
+    ]
+  }
+]

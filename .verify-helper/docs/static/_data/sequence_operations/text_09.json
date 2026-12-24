@@ -1,0 +1,150 @@
+[
+  {
+    "id": "text-nested-repeat-encoding",
+    "family": "text",
+    "title": "反復ブロックで最短に符号化",
+    "problem": "英小文字列に対し、文字の連結とブロック反復で最短の表記を求める。",
+    "result": "最短の表記の一つ",
+    "path": "daily/string/WordPrograms.hpp",
+    "anchor": "text-nested-repeat-encoding",
+    "aliases": [
+      "最短圧縮",
+      "区間DP",
+      "反復表現",
+      "shortest encoding",
+      "LC471"
+    ]
+  },
+  {
+    "id": "text-copied-tape-index",
+    "family": "text",
+    "title": "テープ全体の反復後の文字",
+    "problem": "文字を追記する命令とテープ全体を複製する命令に対し、展開後の指定位置の文字を求める。",
+    "result": "位置の文字または範囲外",
+    "path": "daily/string/WordPrograms.hpp",
+    "anchor": "text-copied-tape-index",
+    "aliases": [
+      "反復テープ",
+      "文字クエリ",
+      "decoded tape",
+      "LC880"
+    ]
+  },
+  {
+    "id": "text-shortest-common-glob",
+    "family": "text",
+    "title": "グロブ2個の最短共通展開",
+    "problem": "指定した文字集合と2個のワイルドカードパターンに対し、両方に一致する最短の文字列を求める。",
+    "result": "最短の一致例または不可能",
+    "path": "daily/string/WordPrograms.hpp",
+    "anchor": "text-shortest-common-glob",
+    "aliases": [
+      "glob共通展開",
+      "wildcard intersection",
+      "最短一致文字列"
+    ]
+  },
+  {
+    "id": "text-interleaved-actor-word",
+    "family": "text",
+    "title": "固定語を並行して発する最小人数",
+    "problem": "相異なる文字からなる語と発話ログに対し、各人がその語を繰り返してログを作る最少人数を求める。",
+    "result": "最少人数と各文字の担当者",
+    "path": "daily/string/WordPrograms.hpp",
+    "anchor": "text-interleaved-actor-word",
+    "aliases": [
+      "カエルの鳴き声",
+      "並行発話",
+      "interleaved copies",
+      "LC1419"
+    ]
+  },
+  {
+    "id": "text-insert-for-universality",
+    "family": "text",
+    "title": "全長k語を部分列として含める挿入",
+    "problem": "有限アルファベット上の列に対し、長さ k の全語を部分列として含むようにする最少挿入を求める。",
+    "result": "最少回数と完成列",
+    "path": "daily/string/WordPrograms.hpp",
+    "anchor": "text-insert-for-universality",
+    "aliases": [
+      "部分列万能性",
+      "全ての部分列",
+      "arch factorization",
+      "subsequence universality"
+    ]
+  },
+  {
+    "id": "text-max-embeddings-one-insert",
+    "family": "text",
+    "title": "1文字挿入後の部分列出現数最大化",
+    "problem": "文字列に1文字を挿入した後の、指定パターンの部分列としての出現数を最大化する。",
+    "result": "最大個数と挿入位置・文字",
+    "path": "daily/string/ConstrainedMirrorEdits.hpp",
+    "anchor": "text-max-embeddings-one-insert",
+    "aliases": [
+      "1文字挿入",
+      "部分列出現数",
+      "subsequence embedding",
+      "LC2207"
+    ]
+  },
+  {
+    "id": "text-allowed-mirror-insert",
+    "family": "text",
+    "title": "許可文字だけを挿入して回文化",
+    "problem": "入力列に対し、許可集合の文字のみを挿入して回文にする最少回数を求める。",
+    "result": "最少回数と完成回文または不可能",
+    "path": "daily/string/ConstrainedMirrorEdits.hpp",
+    "anchor": "text-allowed-mirror-insert",
+    "aliases": [
+      "回文挿入",
+      "許可文字",
+      "minimum palindrome insertion",
+      "LC1312"
+    ]
+  },
+  {
+    "id": "text-largest-budget-palindrome",
+    "family": "text",
+    "title": "予算内の数字置換で最大の回文",
+    "problem": "十進数字列と位置置換の予算に対し、作れる辞書順最大の回文を求める。",
+    "result": "最大の回文または不可能",
+    "path": "daily/string/ConstrainedMirrorEdits.hpp",
+    "anchor": "text-largest-budget-palindrome",
+    "aliases": [
+      "最高値回文",
+      "数字置換",
+      "Highest Value Palindrome"
+    ]
+  },
+  {
+    "id": "text-histogram-palindrome-fill",
+    "family": "text",
+    "title": "文字数指定の最小回文補完",
+    "problem": "穴付き列と使用後の全ての文字を表す多重集合に対し、辞書順最小の回文補完を求める。",
+    "result": "最小回文または不可能",
+    "path": "daily/string/ConstrainedMirrorEdits.hpp",
+    "anchor": "text-histogram-palindrome-fill",
+    "aliases": [
+      "回文穴埋め",
+      "個数指定",
+      "A-B palindrome",
+      "CF1512C"
+    ]
+  },
+  {
+    "id": "text-locked-dyck-deletion",
+    "family": "text",
+    "title": "固定括弧を残す最少削除",
+    "problem": "3種類の括弧列と削除禁止位置に対し、禁止位置を残して整った括弧列にする最少削除数を求める。",
+    "result": "最少回数と残す位置または不可能",
+    "path": "daily/string/ConstrainedMirrorEdits.hpp",
+    "anchor": "text-locked-dyck-deletion",
+    "aliases": [
+      "固定括弧",
+      "括弧列修復",
+      "locked bracket deletion"
+    ]
+  }
+]

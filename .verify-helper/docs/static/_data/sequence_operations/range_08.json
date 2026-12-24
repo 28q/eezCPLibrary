@@ -1,0 +1,140 @@
+[
+  {
+    "id": "noncoprime-neighbor-merges",
+    "family": "range",
+    "title": "互いに素でない隣接二数を最小公倍数に結合する",
+    "problem": "正整数列 P の隣接二数を、最大公約数が 1 より大きいときに限りその最小公倍数に置き換え、Q を得る。",
+    "result": "結合の順序と元区間。",
+    "path": "daily/algorithm/NoncoprimeNeighborMerges.hpp",
+    "aliases": [
+      "LC2197",
+      "隣接LCM",
+      "non-coprime merge",
+      "目標を指定"
+    ]
+  },
+  {
+    "id": "discrete-water-pour",
+    "family": "range",
+    "title": "凹凸のある列に左優先で水滴を落とす",
+    "problem": "同じ注水点から水滴を一個ずつ落とし、左、次に右の順に流れを調べる。指定個数落とした後の高さを求める。",
+    "result": "最終高さの列。",
+    "path": "daily/algorithm/DiscreteWaterPour.hpp",
+    "aliases": [
+      "LC755",
+      "Pour Water",
+      "凹地",
+      "注水"
+    ]
+  },
+  {
+    "id": "prefix-mex-append-construction",
+    "family": "range",
+    "title": "各追加直後の MEX を指定通りにする",
+    "problem": "空列に非負整数を一つずつ追加する。各回の MEX が与えられた列 Q に等しくなる追加値を求める。",
+    "result": "代入する値の列。",
+    "path": "daily/algorithm/PrefixMexAppendConstruction.hpp",
+    "aliases": [
+      "prefix mex",
+      "MEX復元",
+      "要素の逐次追加"
+    ]
+  },
+  {
+    "id": "mirror-crease-folding",
+    "family": "range",
+    "title": "重なる数字が全て一致するように帯の端を折る",
+    "problem": "帯の左または右の一部を折り、鏡写しで対面する数値が全て同じときだけ折った側をたたむ。残る列を Q にする。",
+    "result": "最少回の折り方（元区間、側、幅）。",
+    "path": "daily/algorithm/MirrorCreaseFolding.hpp",
+    "aliases": [
+      "折り目",
+      "数列折り",
+      "mirror fold",
+      "対称区間"
+    ]
+  },
+  {
+    "id": "weighted-zigzag-decrements",
+    "family": "range",
+    "title": "点ごとの単価で値を減らし厳密なジグザグにする",
+    "problem": "位置 i の高さを 1 減らす費用が異なる整数列で、大小関係が交互になる列を作る。",
+    "result": "最小費用と完成列。",
+    "path": "daily/algorithm/WeightedZigzagDecrements.hpp",
+    "aliases": [
+      "LC1144",
+      "谷の減算",
+      "weighted zigzag"
+    ]
+  },
+  {
+    "id": "maximum-zero-prefix-repairs",
+    "family": "range",
+    "title": "指定点を書き換えて和 0 の接頭辞を最大化する",
+    "problem": "指定された位置に限って任意整数を代入し、先頭からの和が 0 になる非空接頭辞をできるだけ多くする。",
+    "result": "最大個数と書換え済み列。",
+    "path": "daily/algorithm/MaximumZeroPrefixRepairs.hpp",
+    "aliases": [
+      "CF1748C",
+      "Zero-Sum Prefixes",
+      "可変位置",
+      "累積和最頻"
+    ]
+  },
+  {
+    "id": "pivot-minimum-prefix-sign-flips",
+    "family": "range",
+    "title": "符号反転で指定接頭辞を全接頭辞和の最小にする",
+    "problem": "列中の任意の点の符号を変え、長さ K の接頭辞の和を空接頭辞を含む全接頭辞和の最小にする。",
+    "result": "最少回の符号反転位置。",
+    "path": "daily/algorithm/PivotMinimumPrefixSignFlips.hpp",
+    "aliases": [
+      "CF1779C",
+      "Least Prefix Sum",
+      "符号反転",
+      "空接頭辞"
+    ]
+  },
+  {
+    "id": "pair-sum-gap-insertion",
+    "family": "range",
+    "title": "二候補の和を一点挿入して最大隙間を縮める",
+    "problem": "昇順列 P に、候補集合 D,F の各一点を足した値を高々一つ挿入し、隣接差の最大を最小にする。",
+    "result": "達成する最大差と、役立つ場合の挿入値。",
+    "path": "daily/algorithm/PairSumGapInsertion.hpp",
+    "aliases": [
+      "CF1941F",
+      "Rudolf and Imbalance",
+      "和集合候補",
+      "隙間挿入"
+    ]
+  },
+  {
+    "id": "deque-insertion-inversion-minimum",
+    "family": "range",
+    "title": "順番に読んだ数を前後に置いて転倒数を最小にする",
+    "problem": "P を左から順に読み、空のデックの先頭または末尾に一個ずつ挿入する。最終転倒数の最小を求める。",
+    "result": "最小転倒数と、デックの完成順を表す元添字列。",
+    "path": "daily/algorithm/DequeInsertionInversionMinimum.hpp",
+    "aliases": [
+      "CF1579E2",
+      "Array Optimization by Deque",
+      "端挿入",
+      "転倒数"
+    ]
+  },
+  {
+    "id": "minimum-front-queue-removal",
+    "family": "range",
+    "title": "先頭が最小なら消し、そうでなければ末尾へ回す",
+    "problem": "現在の先頭がキューの最小値なら削除し、違えば先頭を末尾へ移す。空になるまでの操作数を求める。",
+    "result": "総操作回数と、各削除直前の回転数・削除する元添字。",
+    "path": "daily/algorithm/MinimumFrontQueueRemoval.hpp",
+    "aliases": [
+      "LC2659",
+      "Make Array Empty",
+      "一方向キュー",
+      "同値あり"
+    ]
+  }
+]

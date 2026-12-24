@@ -1,0 +1,91 @@
+name: Daily range operation plans 03 through 05
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-sequence-range-03-05.yml'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_03.json'
+      - 'daily/algorithm/CircularUnitArcIncrements.hpp'
+      - 'docs/algorithm/CircularUnitArcIncrements.md'
+      - 'daily/algorithm/FixedRampWindowStamps.hpp'
+      - 'docs/algorithm/FixedRampWindowStamps.md'
+      - 'daily/algorithm/EnclosedRunInversion.hpp'
+      - 'docs/algorithm/EnclosedRunInversion.md'
+      - 'daily/algorithm/DifferentNeighborsBitFlip.hpp'
+      - 'docs/algorithm/DifferentNeighborsBitFlip.md'
+      - 'daily/algorithm/AppendCopyUnitEdit.hpp'
+      - 'docs/algorithm/AppendCopyUnitEdit.md'
+      - 'daily/algorithm/NeighborSupportedGrowth.hpp'
+      - 'docs/algorithm/NeighborSupportedGrowth.md'
+      - 'daily/algorithm/BandedWalkCornerFlips.hpp'
+      - 'docs/algorithm/BandedWalkCornerFlips.md'
+      - 'daily/algorithm/MultiseedLineBroadcast.hpp'
+      - 'docs/algorithm/MultiseedLineBroadcast.md'
+      - 'daily/algorithm/DecimalThreeWindowTurns.hpp'
+      - 'docs/algorithm/DecimalThreeWindowTurns.md'
+      - 'daily/algorithm/SaturatingAdjacentAbsorption.hpp'
+      - 'docs/algorithm/SaturatingAdjacentAbsorption.md'
+      - 'tests/sequence_transforms/check_range_03.py'
+      - 'tests/sequence_transforms/range_03.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_04.json'
+      - 'daily/algorithm/MinimumSubsetWindowCoupons.hpp'
+      - 'docs/algorithm/MinimumSubsetWindowCoupons.md'
+      - 'daily/algorithm/IntervalTicketAllocation.hpp'
+      - 'docs/algorithm/IntervalTicketAllocation.md'
+      - 'daily/algorithm/IndivisibleWindowPrefix.hpp'
+      - 'docs/algorithm/IndivisibleWindowPrefix.md'
+      - 'daily/algorithm/DoubleJumpBinaryTraffic.hpp'
+      - 'docs/algorithm/DoubleJumpBinaryTraffic.md'
+      - 'daily/algorithm/OrderedMidpointRefinement.hpp'
+      - 'docs/algorithm/OrderedMidpointRefinement.md'
+      - 'daily/algorithm/SingleStrokePalette.hpp'
+      - 'docs/algorithm/SingleStrokePalette.md'
+      - 'daily/algorithm/GrowingComponentFloodPaint.hpp'
+      - 'docs/algorithm/GrowingComponentFloodPaint.md'
+      - 'daily/algorithm/OrderedKaryPileMerges.hpp'
+      - 'docs/algorithm/OrderedKaryPileMerges.md'
+      - 'daily/algorithm/ProperPalettePathDistance.hpp'
+      - 'docs/algorithm/ProperPalettePathDistance.md'
+      - 'daily/algorithm/PrefixMinSuffixMaxCollapse.hpp'
+      - 'docs/algorithm/PrefixMinSuffixMaxCollapse.md'
+      - 'tests/sequence_transforms/check_range_04.py'
+      - 'tests/sequence_transforms/range_04.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_05.json'
+      - 'daily/algorithm/PricedIntervalToggles.hpp'
+      - 'docs/algorithm/PricedIntervalToggles.md'
+      - 'daily/algorithm/StockedPricedIntervalSteps.hpp'
+      - 'docs/algorithm/StockedPricedIntervalSteps.md'
+      - 'daily/algorithm/MonotonePointErasure.hpp'
+      - 'docs/algorithm/MonotonePointErasure.md'
+      - 'daily/algorithm/LowerNeighborErasure.hpp'
+      - 'docs/algorithm/LowerNeighborErasure.md'
+      - 'daily/algorithm/MexContractionZeroCount.hpp'
+      - 'docs/algorithm/MexContractionZeroCount.md'
+      - 'daily/algorithm/DyadicLiteralRepaint.hpp'
+      - 'docs/algorithm/DyadicLiteralRepaint.md'
+      - 'daily/algorithm/SwapUnitValueAlignment.hpp'
+      - 'docs/algorithm/SwapUnitValueAlignment.md'
+      - 'daily/algorithm/ThresholdWindowActivation.hpp'
+      - 'docs/algorithm/ThresholdWindowActivation.md'
+      - 'daily/algorithm/LeftmostMinSumContractions.hpp'
+      - 'docs/algorithm/LeftmostMinSumContractions.md'
+      - 'daily/algorithm/BalloonErasureSurvivors.hpp'
+      - 'docs/algorithm/BalloonErasureSurvivors.md'
+      - 'tests/sequence_transforms/check_range_05.py'
+      - 'tests/sequence_transforms/range_05.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate operation catalog and all three sets of examples and oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          python3 .verify-helper/docs/check-operation-catalog.py
+          for batch in 03 04 05; do python3 tests/sequence_transforms/check_range_${batch}.py; done

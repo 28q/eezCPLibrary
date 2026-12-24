@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sequence-operations/**", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sequence-operations/**", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
 
 permissions:
   contents: read
@@ -22,7 +22,15 @@ jobs:
           ref: gh-pages
           path: preview
       - name: Install the proposed templates
-        run: cp -a .verify-helper/docs/static/. preview/
+        run: |
+          # gh-pages may be ahead of an open PR and contain extra catalog batches.
+          # Mirror only these two owned inputs in the disposable preview: an overlay
+          # alone would mix two revisions while the validator reads only the PR.
+          for group in sequence_operations sequence_operation_sections; do
+            mkdir -p "preview/_data/$group"
+            rsync -a --delete ".verify-helper/docs/static/_data/$group/" "preview/_data/$group/"
+          done
+          cp -a .verify-helper/docs/static/. preview/
       - name: Check and build evidence-aware preview badges
         run: |
           python3 .verify-helper/docs/status/test_status.py
@@ -31,6 +39,8 @@ jobs:
           "$RUNNER_TEMP/eez-badge-test/bin/pip" install 'online-judge-verify-helper==5.6.0' 'setuptools<81'
           PATH="$RUNNER_TEMP/eez-badge-test/bin:$PATH" "$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/status/test_publish.py
           python3 .verify-helper/docs/status/build_status.py preview
+      - name: Preview every named operation guide even when gh-pages metadata lags
+        run: '"$RUNNER_TEMP/eez-badge-test/bin/python" .verify-helper/docs/tests/sequence-operations/preview_missing.py preview'
       - name: Add the proposed Markdown to the generated preview
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
@@ -112,6 +122,7 @@ jobs:
       - name: Check the generated search index
         run: |
           python3 .verify-helper/docs/check-operation-catalog.py _site
+          node .verify-helper/docs/tests/sequence-operations/test-search.cjs _site/assets/js/sequence-operation-text.js
           node --check _site/assets/js/sequence-operation-chooser.js
           node --check _site/assets/js/site.js
           python3 - <<'PY'

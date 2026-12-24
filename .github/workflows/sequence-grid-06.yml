@@ -1,0 +1,49 @@
+name: Sequence operations – grid batch 06
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/ColumnQueensReposition.hpp"
+      - "daily/algorithm/CastleWallMerge.hpp"
+      - "daily/algorithm/TerrainEscapeFill.hpp"
+      - "daily/algorithm/IslandBridgeFill.hpp"
+      - "daily/algorithm/IslandDisconnectPlan.hpp"
+      - "daily/algorithm/KeyDoorGatherRoute.hpp"
+      - "daily/algorithm/DecrementalGridExitCosts.hpp"
+      - "daily/algorithm/QuotaDominoRectangle.hpp"
+      - "daily/algorithm/SparseQueenLampBoard.hpp"
+      - "daily/algorithm/ExamSeatingLayout.hpp"
+      - "docs/algorithm/ColumnQueensReposition.md"
+      - "docs/algorithm/CastleWallMerge.md"
+      - "docs/algorithm/TerrainEscapeFill.md"
+      - "docs/algorithm/IslandBridgeFill.md"
+      - "docs/algorithm/IslandDisconnectPlan.md"
+      - "docs/algorithm/KeyDoorGatherRoute.md"
+      - "docs/algorithm/DecrementalGridExitCosts.md"
+      - "docs/algorithm/QuotaDominoRectangle.md"
+      - "docs/algorithm/SparseQueenLampBoard.md"
+      - "docs/algorithm/ExamSeatingLayout.md"
+      - "daily/graph/MaxFlow.hpp"
+      - "daily/graph/Lowlink.hpp"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_06.cpp"
+      - "tests/sequence_grid_06_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_06.json"
+      - ".github/workflows/sequence-grid-06.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_06.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_06_examples.py

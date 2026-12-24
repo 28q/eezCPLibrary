@@ -1,0 +1,138 @@
+[
+  {
+    "id": "plateau-unit-growth",
+    "family": "range",
+    "title": "同じ高さの極大区間を一段ずつ持ち上げる",
+    "problem": "整数列 P の極大な等値区間を一つ選んで全要素に 1 を加え、Q に一致させる。",
+    "result": "最小手数。",
+    "path": "daily/algorithm/PlateauUnitGrowth.hpp",
+    "aliases": [
+      "極大等値区間",
+      "台地上昇",
+      "plateau growth"
+    ]
+  },
+  {
+    "id": "right-half-copy-uniform",
+    "family": "range",
+    "title": "偶数長区間の右半分を左半分に複写してそろえる",
+    "problem": "P の偶数長の連続区間について右半分を左半分に上書きし、全要素を指定値にする。",
+    "result": "最小手数の区間列。",
+    "path": "daily/algorithm/RightHalfCopyUniform.hpp",
+    "aliases": [
+      "CF1631B",
+      "Fun with Even Subarrays",
+      "右半分コピー"
+    ]
+  },
+  {
+    "id": "seeded-energy-expansion",
+    "family": "range",
+    "title": "残量を負にせず左右へ一マスずつ領域を広げる",
+    "problem": "種点と左右の符号付きエネルギーが与えられる。現在領域に隣接した一要素を吸収し、指定区間全体を得る。",
+    "result": "吸収する元添字の列。",
+    "path": "daily/algorithm/SeededEnergyExpansion.hpp",
+    "aliases": [
+      "左右吸収",
+      "非負残量",
+      "interleaved energy",
+      "区間拡張"
+    ]
+  },
+  {
+    "id": "complement-pair-erasure",
+    "family": "range",
+    "title": "和が一定の隣接二要素を消す",
+    "problem": "和が H になる隣接した二点を同時に削除し、残る列を Q にする。",
+    "result": "削除すべき元添字のペアを実行順で返す。",
+    "path": "daily/algorithm/ComplementPairErasure.hpp",
+    "aliases": [
+      "固定和ペア",
+      "隣接相殺",
+      "complement cancellation"
+    ]
+  },
+  {
+    "id": "menorah-except-one-flips",
+    "family": "range",
+    "title": "点灯した一箇所を残して他の全ビットを反転する",
+    "problem": "値が 1 の添字を選び、その添字以外の全ビットを反転して P を Q にする。",
+    "result": "最小手数の添字列。",
+    "path": "daily/algorithm/MenorahExceptOneFlips.hpp",
+    "aliases": [
+      "CF1615C",
+      "Menorah",
+      "点灯を残す",
+      "全体反転"
+    ]
+  },
+  {
+    "id": "equal-endpoint-block-erasure",
+    "family": "range",
+    "title": "両端の値が等しい区間をまとめて削除する",
+    "problem": "両端の値が等しい非空区間を削除する操作で、指定された順序の列 Q を残す。",
+    "result": "最少回の削除区間（元添字の半開区間）。",
+    "path": "daily/algorithm/EqualEndpointBlockErasure.hpp",
+    "aliases": [
+      "同値両端",
+      "区間削除",
+      "minimum endpoint erasure"
+    ]
+  },
+  {
+    "id": "median-triple-contraction",
+    "family": "range",
+    "title": "隣り合う三点を中央値一個に縮約する",
+    "problem": "連続する三要素を中央値一個に置換し、列 P を指定列 Q にできるか判定する。",
+    "result": "可能なら各三分割とその中央値を、実行順に返す。",
+    "path": "daily/algorithm/MedianTripleContraction.hpp",
+    "aliases": [
+      "中央値縮約",
+      "3要素",
+      "median contraction",
+      "ternary median"
+    ]
+  },
+  {
+    "id": "positive-component-peeling",
+    "family": "range",
+    "title": "正の連結区間全体からその最小値を引く",
+    "problem": "非負列 P の正値の極大連続区間を一つ選び、区間内最小値を一斉に引いて Q にする。",
+    "result": "必要な区間・各回の減算量と回数。",
+    "path": "daily/algorithm/PositiveComponentPeeling.hpp",
+    "aliases": [
+      "極大正区間",
+      "成分の底上げ逆操作",
+      "peel minimum",
+      "Cartesian tree"
+    ]
+  },
+  {
+    "id": "shared-bit-floor-halving",
+    "family": "range",
+    "title": "全要素に同じビットを足してから半減する",
+    "problem": "非負 32 ビット整数列 P の全要素に同じ 0 または 1 を足して切り捨て半減し、指定列 Q にする。",
+    "result": "最短の共通ビット操作列。",
+    "path": "daily/algorithm/SharedBitFloorHalving.hpp",
+    "aliases": [
+      "CF1901C",
+      "Add Divide and Floor",
+      "同時切り上げ切り捨て"
+    ]
+  },
+  {
+    "id": "neighbor-splash-reduction",
+    "family": "range",
+    "title": "中心と両隣に範囲ダメージを与えて指定値まで下げる",
+    "problem": "許可された中心に一手を使い、中心を A、両隣を B だけ減らす。ただし各点はそれぞれの指定目標値で止まる。",
+    "result": "最小手数と、各中心を選ぶ回数。",
+    "path": "daily/algorithm/NeighborSplashReduction.hpp",
+    "aliases": [
+      "CF6D",
+      "中心と隣接",
+      "範囲攻撃",
+      "splash damage",
+      "固定フットプリント"
+    ]
+  }
+]

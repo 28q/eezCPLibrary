@@ -1,0 +1,152 @@
+[
+  {
+    "id": "tree",
+    "label": "木上の回収・避難・伝令",
+    "ids": [
+      "tree-directed-path-reversals",
+      "tree-telephone-broadcast",
+      "tree-pebble-aggregation",
+      "tree-capacitated-evacuation",
+      "tree-carpool-gather",
+      "tree-radius-collection-walk",
+      "tree-quota-excursion",
+      "tree-quarantine-cut",
+      "tree-gate-race"
+    ]
+  },
+  {
+    "id": "queue",
+    "label": "車庫・空港・待ち行列",
+    "ids": [
+      "parallel-fifo-yard",
+      "double-stack-rail-yard",
+      "loaded-deque-dispatch",
+      "streaming-deque-dispatch",
+      "batch-dump-siding",
+      "circular-belt-dispatch",
+      "parking-arrival-order",
+      "restricted-container-yard",
+      "tube-pair-unload",
+      "latest-passenger-boarding",
+      "priority-turnstile",
+      "airport-gate-docking",
+      "round-robin-tickets",
+      "returning-worker-dispatch",
+      "single-railway-stack"
+    ]
+  },
+  {
+    "id": "ferry",
+    "label": "橋・フェリー・集配",
+    "ids": [
+      "bridge-torch-crossing",
+      "timed-ferry-convoys",
+      "ordered-port-delivery",
+      "two-lane-ferry-loading",
+      "two-courier-requests",
+      "safe-bank-crossing",
+      "depot-parcel-delivery",
+      "line-pickup-latency",
+      "passenger-bus-wait",
+      "taxi-fleet-chains",
+      "priority-bridge-relay",
+      "parcel-pickup-delivery-tour",
+      "two-bank-ferry-queue",
+      "weight-limited-bridge-queue"
+    ]
+  },
+  {
+    "id": "supplies",
+    "label": "在庫・燃料・装備のやりくり",
+    "ids": [
+      "line-repair-depots",
+      "circular-fuel-starts",
+      "line-machine-balance",
+      "circular-barn-energy",
+      "single-round-stock-delivery",
+      "minimum-settlement-transfers",
+      "road-refuel-stops",
+      "lake-drain-completion",
+      "priced-road-fuel",
+      "road-rest-skip-budget",
+      "snow-boot-walk",
+      "line-harvest-budget",
+      "bicycle-switch-route",
+      "two-currency-commute",
+      "brick-ladder-climb",
+      "guard-stack-margin",
+      "sun-charge-walk",
+      "neighbor-unit-transfer"
+    ]
+  },
+  {
+    "id": "token",
+    "label": "駒の移動・交換・物理パズル",
+    "ids": [
+      "tree-one-hole-slide",
+      "path-independent-token-slide",
+      "line-peg-capture",
+      "two-jug-transfer",
+      "circular-one-hole-slide",
+      "hanoi-configuration-distance",
+      "line-sokoban-targets",
+      "color-pour-puzzle",
+      "graph-one-round-swaps",
+      "end-stone-packing",
+      "toad-frog-exchange"
+    ]
+  },
+  {
+    "id": "network",
+    "label": "グラフの経路・伝播・点灯",
+    "ids": [
+      "anonymous-deadline-routing",
+      "distinct-color-pair-walk",
+      "directed-cycle-reorientation",
+      "key-door-courier",
+      "escape-before-spread",
+      "undirected-street-inspection",
+      "no-wait-token-meeting",
+      "lamp-toggle-walk",
+      "flood-seed-completion",
+      "same-label-transit",
+      "signal-second-arrival",
+      "flight-coupon-itinerary",
+      "switch-lit-room-access"
+    ]
+  },
+  {
+    "id": "road",
+    "label": "路上の制約・操縦・ルート設計",
+    "ids": [
+      "line-sweep-agents",
+      "momentum-frog-route",
+      "round-trip-frog-stones",
+      "portal-die-route",
+      "interval-waypoint-leaps",
+      "tide-causeway",
+      "river-stone-removals",
+      "race-car-commands",
+      "road-lane-changes",
+      "home-jump-excursion",
+      "road-sign-removal",
+      "wind-assisted-voyage",
+      "busy-robot-commands",
+      "train-speed-envelope",
+      "ordered-dual-checklist"
+    ]
+  },
+  {
+    "id": "motion",
+    "label": "衝突・反射・連鎖運動",
+    "ids": [
+      "falling-ant-exit-order",
+      "car-fleet-merge-times",
+      "domino-push-completion",
+      "circular-bouncing-ants",
+      "robot-collision-survivors",
+      "reflecting-robot-annihilation",
+      "line-cascade-radius"
+    ]
+  }
+]

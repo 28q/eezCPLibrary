@@ -1,0 +1,33 @@
+name: Fixed string operations 09
+on:
+  pull_request:
+    paths:
+      - "daily/string/WordPrograms.hpp"
+      - "docs/string/WordPrograms.md"
+      - "daily/string/ConstrainedMirrorEdits.hpp"
+      - "docs/string/ConstrainedMirrorEdits.md"
+      - "tests/fixed_string_operations_09.cpp"
+      - ".github/workflows/fixed-string-operations-09.yml"
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test oracles and guides
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fixed_string_operations_09.cpp -o /tmp/eez-text
+          /tmp/eez-text
+          for h in WordPrograms ConstrainedMirrorEdits; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/$h.md | sed '1d;$d' > /tmp/eez-text-example.cpp
+            "$CXX" $flags -I. /tmp/eez-text-example.cpp -o /tmp/eez-text-example
+            /tmp/eez-text-example
+          done

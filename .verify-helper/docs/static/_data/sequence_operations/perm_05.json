@@ -1,0 +1,142 @@
+[
+  {
+    "id": "sort-two-parity-rails",
+    "family": "perm",
+    "title": "距離2の交換を許して隣接交換数を最小化",
+    "problem": "置換を距離1と距離2の交換で整列する。距離1の交換だけを数えた回数を最小化する。",
+    "result": "最少の距離1交換数と全操作。総交換数は最少とは限らない。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "sort-two-parity-rails",
+    "aliases": [
+      "parity rail swaps",
+      "一つ飛ばし 交換",
+      "ARC147 B"
+    ]
+  },
+  {
+    "id": "alternate-parity-edge-sort",
+    "family": "perm",
+    "title": "奇偶を交互に指定される隣接交換で整列",
+    "problem": "隣接交換の左端は手番ごとに交互の偶奇でなければならない。この規則の下で置換を整列する。",
+    "result": "可否と実行順の左端。初手の偶奇も指定可能。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "alternate-parity-edge-sort",
+    "aliases": [
+      "odd even sort alternating swap parity",
+      "交換添字の偶奇",
+      "ARC121 C"
+    ]
+  },
+  {
+    "id": "reinsert-a-consecutive-pair",
+    "family": "perm",
+    "title": "隣り合う2要素を組のまま挿し直す",
+    "problem": "隣接2要素を抜き、順序を保って任意の隙間に挿し直して置換を整列する。",
+    "result": "可否と 2N 回以下の組移動。到着添字は取り除いた後の列で数える。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "reinsert-a-consecutive-pair",
+    "aliases": [
+      "cut insert adjacent pair",
+      "隣接二要素 挿入",
+      "ARC162 B"
+    ]
+  },
+  {
+    "id": "slide-two-stones-into-hole",
+    "family": "perm",
+    "title": "2連空きマスへ隣接した2石を移す",
+    "problem": "二色の石が並ぶ列に長さ2の空白が1つある。別の隣接2石を順序を保って空白へ移し、指定配置にする。",
+    "result": "最小手数と各出発位置。上限切れと到達不能は別。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "slide-two-stones-into-hole",
+    "aliases": [
+      "go stone double gap puzzle",
+      "二石移動 二連空白",
+      "ABC361 D"
+    ]
+  },
+  {
+    "id": "self-offset-permutation-sort",
+    "family": "perm",
+    "title": "自分の値だけ先の添字と交換して整列",
+    "problem": "位置 i の要素を (i+p[i]) mod N にある要素と交換できる。この操作だけで置換を整列する。",
+    "result": "同じ位置を繰り返し選ぶ回数を圧縮した手順。最短ではない。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "self-offset-permutation-sort",
+    "aliases": [
+      "self offset swap",
+      "値だけ先の位置と交換",
+      "ARC110 F"
+    ]
+  },
+  {
+    "id": "complete-bipartite-swap-distance",
+    "family": "perm",
+    "title": "異なる側の2位置だけを交換する最短距離",
+    "problem": "各添字に二部の所属があり、反対側の位置どうししか交換できない。固定置換を整列する最少回数を求める。",
+    "result": "最少回数。二部の片側が空なら初期状態のみ。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "complete-bipartite-swap-distance",
+    "aliases": [
+      "complete bipartite token swapping",
+      "二部間 交換 最短",
+      "ARC124 D"
+    ]
+  },
+  {
+    "id": "gather-sorted-all-label-prefixes",
+    "family": "perm",
+    "title": "小さい方から K 個を順序通りの連続位置に集める",
+    "problem": "置換について、各 K ごとに 0,…,K−1 をこの順の連続区間にする最小隣接交換数をすべて求める。",
+    "result": "各 K の最小回数と最適な左端。K ごと別々の初期状態から解く。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "gather-sorted-all-label-prefixes",
+    "aliases": [
+      "ordered prefix gather all k",
+      "小さい K 個 集める",
+      "CF1268C"
+    ]
+  },
+  {
+    "id": "adjacent-swaps-under-lexicographic-bound",
+    "family": "perm",
+    "title": "辞書順の上界を厳密に下回る最小隣接交換数",
+    "problem": "元列を隣接交換して、与えられた比較列より辞書順で真に小さくする。",
+    "result": "可能なら最小回数。重複要素・異なる長さ・空列にも対応。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "adjacent-swaps-under-lexicographic-bound",
+    "aliases": [
+      "lexicographically small enough",
+      "辞書順 上限 隣接交換",
+      "CF1616E"
+    ]
+  },
+  {
+    "id": "least-permutation-consecutive-wide-swaps",
+    "family": "perm",
+    "title": "離れた位置にある連続値だけを交換して辞書順最小化",
+    "problem": "値の差が1で、位置の距離が K 以上の2要素だけを交換して得られる辞書順最小置換を求める。",
+    "result": "最小の到達置換。単なる添字距離制約ではない。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "least-permutation-consecutive-wide-swaps",
+    "aliases": [
+      "wide swap consecutive labels",
+      "連続値 離れた位置",
+      "AGC001 F"
+    ]
+  },
+  {
+    "id": "anchor-one-occurrence-of-each-symbol",
+    "family": "perm",
+    "title": "各記号の指定回目の出現位置を固定する",
+    "problem": "各記号の総個数と、その k 回目を置くべき位置を満たす1本の列を構成する。",
+    "result": "可否と完成列。各記号の個数・順位は異なってよい。",
+    "path": "daily/algorithm/ContestPermutationMoves.hpp",
+    "anchor": "anchor-one-occurrence-of-each-symbol",
+    "aliases": [
+      "kth occurrence placement",
+      "出現順位 指定位置 配置",
+      "AGC008 D"
+    ]
+  }
+]

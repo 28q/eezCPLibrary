@@ -1,0 +1,34 @@
+name: Fixed string operations 10
+on:
+  pull_request:
+    paths:
+      - "daily/string/LocalAlphabetRepairs.hpp"
+      - "docs/string/LocalAlphabetRepairs.md"
+      - "daily/string/WordFragmentsAndFilters.hpp"
+      - "docs/string/WordFragmentsAndFilters.md"
+      - "daily/string/AhoCorasick.hpp"
+      - "tests/fixed_string_operations_10.cpp"
+      - ".github/workflows/fixed-string-operations-10.yml"
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test oracles and guides
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fixed_string_operations_10.cpp -o /tmp/eez-text
+          /tmp/eez-text
+          for h in LocalAlphabetRepairs WordFragmentsAndFilters; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/$h.md | sed '1d;$d' > /tmp/eez-text-example.cpp
+            "$CXX" $flags -I. /tmp/eez-text-example.cpp -o /tmp/eez-text-example
+            /tmp/eez-text-example
+          done

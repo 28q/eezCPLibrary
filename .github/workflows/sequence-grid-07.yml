@@ -1,0 +1,48 @@
+name: Sequence operations – grid batch 07
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/BreachBudgetGridRoute.hpp"
+      - "daily/algorithm/LastDryCrossing.hpp"
+      - "daily/algorithm/FaceConstrainedDiceWalk.hpp"
+      - "daily/algorithm/CrosswordWordPlacements.hpp"
+      - "daily/algorithm/WallBlockedBishopPlacement.hpp"
+      - "daily/algorithm/StrictPeakStabilization.hpp"
+      - "daily/algorithm/ThreeColorGridCompletions.hpp"
+      - "daily/algorithm/CostumeConflictRecolor.hpp"
+      - "daily/algorithm/LargestIslandPaintCross.hpp"
+      - "daily/algorithm/WhiteSquareLineGain.hpp"
+      - "docs/algorithm/BreachBudgetGridRoute.md"
+      - "docs/algorithm/LastDryCrossing.md"
+      - "docs/algorithm/FaceConstrainedDiceWalk.md"
+      - "docs/algorithm/CrosswordWordPlacements.md"
+      - "docs/algorithm/WallBlockedBishopPlacement.md"
+      - "docs/algorithm/StrictPeakStabilization.md"
+      - "docs/algorithm/ThreeColorGridCompletions.md"
+      - "docs/algorithm/CostumeConflictRecolor.md"
+      - "docs/algorithm/LargestIslandPaintCross.md"
+      - "docs/algorithm/WhiteSquareLineGain.md"
+      - "daily/graph/BipartiteMatching.hpp"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_07.cpp"
+      - "tests/sequence_grid_07_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_07.json"
+      - ".github/workflows/sequence-grid-07.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_07.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_07_examples.py

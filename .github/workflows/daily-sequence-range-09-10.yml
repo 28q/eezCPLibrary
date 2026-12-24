@@ -1,0 +1,68 @@
+name: Daily range operation plans 09 through 10
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-sequence-range-09-10.yml'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_09.json'
+      - 'daily/algorithm/ZeroBounceClearStarts.hpp'
+      - 'docs/algorithm/ZeroBounceClearStarts.md'
+      - 'daily/algorithm/WeightedUnequalPairRetention.hpp'
+      - 'docs/algorithm/WeightedUnequalPairRetention.md'
+      - 'daily/algorithm/SuffixHalvingKeyPlan.hpp'
+      - 'docs/algorithm/SuffixHalvingKeyPlan.md'
+      - 'daily/algorithm/AlternatingEndConsumption.hpp'
+      - 'docs/algorithm/AlternatingEndConsumption.md'
+      - 'daily/algorithm/EndRemovalTargetSum.hpp'
+      - 'docs/algorithm/EndRemovalTargetSum.md'
+      - 'daily/algorithm/ThreeBlockDifferenceErasure.hpp'
+      - 'docs/algorithm/ThreeBlockDifferenceErasure.md'
+      - 'daily/algorithm/NondecreasingSegmentSumMerges.hpp'
+      - 'docs/algorithm/NondecreasingSegmentSumMerges.md'
+      - 'daily/algorithm/MaximumMountainUnderCaps.hpp'
+      - 'docs/algorithm/MaximumMountainUnderCaps.md'
+      - 'daily/algorithm/EqualCyclicWindowSumEdits.hpp'
+      - 'docs/algorithm/EqualCyclicWindowSumEdits.md'
+      - 'daily/algorithm/BudgetedBufferResizing.hpp'
+      - 'docs/algorithm/BudgetedBufferResizing.md'
+      - 'tests/sequence_transforms/check_range_09.py'
+      - 'tests/sequence_transforms/range_09.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_10.json'
+      - 'daily/algorithm/EveryWindowThresholdRaises.hpp'
+      - 'docs/algorithm/EveryWindowThresholdRaises.md'
+      - 'daily/algorithm/PaintExactNeighborhoodCount.hpp'
+      - 'docs/algorithm/PaintExactNeighborhoodCount.md'
+      - 'daily/algorithm/TwoRoadCheckpointCollection.hpp'
+      - 'docs/algorithm/TwoRoadCheckpointCollection.md'
+      - 'daily/algorithm/EarliestCalendarMarking.hpp'
+      - 'docs/algorithm/EarliestCalendarMarking.md'
+      - 'daily/algorithm/IllegalCarRemovalCosts.hpp'
+      - 'docs/algorithm/IllegalCarRemovalCosts.md'
+      - 'daily/algorithm/OrderedCooldownWaits.hpp'
+      - 'docs/algorithm/OrderedCooldownWaits.md'
+      - 'daily/algorithm/OrderedMonotonePairSplit.hpp'
+      - 'docs/algorithm/OrderedMonotonePairSplit.md'
+      - 'daily/algorithm/IndivisibleRightBulkPush.hpp'
+      - 'docs/algorithm/IndivisibleRightBulkPush.md'
+      - 'daily/algorithm/AsymmetricSlopeLowering.hpp'
+      - 'docs/algorithm/AsymmetricSlopeLowering.md'
+      - 'daily/algorithm/ParallelModuloIncrementSorting.hpp'
+      - 'docs/algorithm/ParallelModuloIncrementSorting.md'
+      - 'tests/sequence_transforms/check_range_10.py'
+      - 'tests/sequence_transforms/range_10.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate operation catalog and all sets of examples and oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          python3 .verify-helper/docs/check-operation-catalog.py
+          for batch in 09 10; do python3 tests/sequence_transforms/check_range_${batch}.py; done

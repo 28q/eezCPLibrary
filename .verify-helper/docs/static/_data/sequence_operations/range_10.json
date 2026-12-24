@@ -1,0 +1,142 @@
+[
+  {
+    "id": "every-window-threshold-raises",
+    "family": "range",
+    "title": "全ての長さ W の窓にしきい値以上の要素を作る",
+    "problem": "整数列の点に 1 ずつ加え、長さ W の各区間がしきい値 T 以上の要素を少なくとも一つ含むようにする。",
+    "result": "最小単位手数と T まで持ち上げる添字。",
+    "path": "daily/algorithm/EveryWindowThresholdRaises.hpp",
+    "aliases": [
+      "LC2919",
+      "Minimum Increment Operations",
+      "全窓被覆",
+      "閾値上昇"
+    ]
+  },
+  {
+    "id": "paint-exact-neighborhood-count",
+    "family": "range",
+    "title": "既着色点を保って色の連続区間数を指定する",
+    "problem": "固定された色と未着色点をもつ列で、未着色点の各色の価格が与えられる。着色後の極大単色区間数をちょうど G にする。",
+    "result": "最小費用と全ての最終色。",
+    "path": "daily/algorithm/PaintExactNeighborhoodCount.hpp",
+    "aliases": [
+      "LC1473",
+      "Paint House III",
+      "色区間数",
+      "近隣配色"
+    ]
+  },
+  {
+    "id": "two-road-checkpoint-collection",
+    "family": "range",
+    "title": "共通の値で乗り換えながら二列の値を回収する",
+    "problem": "狭義増加する二列のどちらかの先頭から進み、共通値の地点でのみ乗り換えていずれかの末尾まで進む。通った値の総和を最大化する。",
+    "result": "最大総和と各列を読んだ半開区間の列。",
+    "path": "daily/algorithm/TwoRoadCheckpointCollection.hpp",
+    "aliases": [
+      "LC1537",
+      "Get the Maximum Score",
+      "共通値乗換",
+      "増加列経路"
+    ]
+  },
+  {
+    "id": "earliest-calendar-marking",
+    "family": "range",
+    "title": "指定日にだけ印を付けて全カウンターを完了させる",
+    "problem": "各日に正の任意カウンターを 1 減らす、当日指定の値 0 のカウンターに印を付ける、または待つ。全てに印が付く最短日数を求める。",
+    "result": "最短日程の全操作。",
+    "path": "daily/algorithm/EarliestCalendarMarking.hpp",
+    "aliases": [
+      "LC3048",
+      "Earliest Second to Mark Indices",
+      "指定日",
+      "締切減算"
+    ]
+  },
+  {
+    "id": "illegal-car-removal-costs",
+    "family": "range",
+    "title": "両端削除と個別除去を使い分けて全ての印を取り除く",
+    "problem": "二値列を両端から各定額で取り除くか、内部の 1 を位置別単価で取り除き、印 1 を全てなくす。",
+    "result": "最小費用、左右から刈る元の範囲の長さと個別除去する元添字。",
+    "path": "daily/algorithm/IllegalCarRemovalCosts.hpp",
+    "aliases": [
+      "LC2167",
+      "違法貨物",
+      "端削除",
+      "illegal cars"
+    ]
+  },
+  {
+    "id": "ordered-cooldown-waits",
+    "family": "range",
+    "title": "順序を変えずに同じ種類の仕事の間へ待機を挿入する",
+    "problem": "単位時間の仕事列、開始可能時刻、その回の実行後に同じ種類を待たせる時間が与えられる。順序を保って全仕事を終了する。",
+    "result": "最短終了時刻と各仕事の開始時刻。",
+    "path": "daily/algorithm/OrderedCooldownWaits.hpp",
+    "aliases": [
+      "LC2365",
+      "Task Scheduler II",
+      "解禁時刻",
+      "待機挿入"
+    ]
+  },
+  {
+    "id": "ordered-monotone-pair-split",
+    "family": "range",
+    "title": "各値を非減少列と非増加列の和に分ける",
+    "problem": "各位置で非負整数 $P_i=A_i+B_i$ に分け、A は非減少、B は非増加、かつ A の位置別範囲を満たす。",
+    "result": "分解総数の剰余と、一つの実現する二列。",
+    "path": "daily/algorithm/OrderedMonotonePairSplit.hpp",
+    "aliases": [
+      "LC3251",
+      "monotonic pairs",
+      "二列分解",
+      "下限上限"
+    ]
+  },
+  {
+    "id": "indivisible-right-bulk-push",
+    "family": "range",
+    "title": "ある位置の全量をまとめて一つ右へ送る",
+    "problem": "非負列 P のある位置の中身を全部まとめて右隣へ送る操作で Q に一致させる。",
+    "result": "最小手数と圧縮した左から右への掃引列。",
+    "path": "daily/algorithm/IndivisibleRightBulkPush.hpp",
+    "aliases": [
+      "全量移送",
+      "分割禁止",
+      "一方向",
+      "bulk push"
+    ]
+  },
+  {
+    "id": "asymmetric-slope-lowering",
+    "family": "range",
+    "title": "各辺の上り幅・下り幅の制限に合わせて高さを削る",
+    "problem": "高さ列 P の各点を 1 ずつ低くして、辺ごとに指定された上り幅・下り幅の上限を両方満たす。",
+    "result": "最小手数と全点で最大の完成列。",
+    "path": "daily/algorithm/AsymmetricSlopeLowering.hpp",
+    "aliases": [
+      "傾斜平滑化",
+      "辺別制限",
+      "非対称Lipschitz",
+      "terrain leveling"
+    ]
+  },
+  {
+    "id": "parallel-modulo-increment-sorting",
+    "family": "range",
+    "title": "任意部分集合への同時 mod 加算で非減少列にする",
+    "problem": "一ラウンドに選んだ全ての点を 1 ずつ M を法として増加させ、列 P を非減少にする。",
+    "result": "最短ラウンド数・各点の増加回数・完成列。",
+    "path": "daily/algorithm/ParallelModuloIncrementSorting.hpp",
+    "aliases": [
+      "CF1168A",
+      "Increasing by Modulo",
+      "同期加算",
+      "巡回整列"
+    ]
+  }
+]

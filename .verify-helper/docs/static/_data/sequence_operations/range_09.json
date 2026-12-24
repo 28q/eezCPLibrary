@@ -1,0 +1,137 @@
+[
+  {
+    "id": "zero-bounce-clear-starts",
+    "family": "range",
+    "title": "山を一個減らして反射する歩行で列を空にする",
+    "problem": "非負列 P の値 0 の地点から左右どちらかへ歩く。正の値に当たれば 1 減らして向きを反転し、列外へ出るまでに全て 0 にする。",
+    "result": "成功する開始位置と向きの全組。",
+    "path": "daily/algorithm/ZeroBounceClearStarts.hpp",
+    "aliases": [
+      "LC3354",
+      "反射",
+      "Make Array Elements Equal to Zero"
+    ]
+  },
+  {
+    "id": "weighted-unequal-pair-retention",
+    "family": "range",
+    "title": "隣接二個ずつが異なる列へ最小費用で間引く",
+    "problem": "位置別の削除単価をもつ列から、長さが偶数で各組 (0,1),(2,3),… の値が異なる部分列を残す。",
+    "result": "最小削除費用と残す元添字列。",
+    "path": "daily/algorithm/WeightedUnequalPairRetention.hpp",
+    "aliases": [
+      "LC2216",
+      "beautiful array deletion",
+      "異色ペア",
+      "重み付き間引き"
+    ]
+  },
+  {
+    "id": "suffix-halving-key-plan",
+    "family": "range",
+    "title": "宝箱を開けるたびに料金を払うか残り全体を半減する",
+    "problem": "順番に箱を開け、今の額から固定料金を引いて得るか、未開封の全額を切捨て半減してから無料で得るかを選ぶ。",
+    "result": "最大純利益と各箱の鍵の選択。",
+    "path": "daily/algorithm/SuffixHalvingKeyPlan.hpp",
+    "aliases": [
+      "CF1703G",
+      "Good Key Bad Key",
+      "後続半減"
+    ]
+  },
+  {
+    "id": "alternating-end-consumption",
+    "family": "range",
+    "title": "直前の量を上回るまで左右交互に食べる",
+    "problem": "正の重さの列を、左からと右からで交互に消費する。各手は前の手の合計を超える最短区間、足りなければ残り全部とする。",
+    "result": "各手の元区間、向き、消費量。",
+    "path": "daily/algorithm/AlternatingEndConsumption.hpp",
+    "aliases": [
+      "CF1352D",
+      "Alice Bob and Candies",
+      "交互に端を取る"
+    ]
+  },
+  {
+    "id": "end-removal-target-sum",
+    "family": "range",
+    "title": "両端から取った合計を指定値に合わせる",
+    "problem": "符号付き整数列 P の左端または右端を順に消し、消した値の総和をちょうど X にする。",
+    "result": "最少削除の左端個数と右端個数。",
+    "path": "daily/algorithm/EndRemovalTargetSum.hpp",
+    "aliases": [
+      "LC1658",
+      "Reduce X to Zero",
+      "両端削除",
+      "負数対応"
+    ]
+  },
+  {
+    "id": "three-block-difference-erasure",
+    "family": "range",
+    "title": "3N 個から N 個消して残る前半と後半の和の差を最小化する",
+    "problem": "長さ 3N の列から N 点を削除し、残る列の先頭 N 点の和から末尾 N 点の和を引いた値を最小にする。",
+    "result": "最小差と残す 2N 個の元添字。",
+    "path": "daily/algorithm/ThreeBlockDifferenceErasure.hpp",
+    "aliases": [
+      "LC2163",
+      "3N Numbers",
+      "ARC074D",
+      "部分列前後差"
+    ]
+  },
+  {
+    "id": "nondecreasing-segment-sum-merges",
+    "family": "range",
+    "title": "隣接要素を加算結合して最長の非減少列を残す",
+    "problem": "正整数列の隣接二要素を和にまとめ、非減少な結果列の要素数を最大にする。",
+    "result": "最適な各区間の右端（排他的）。最少結合回数は N−区間数。",
+    "path": "daily/algorithm/NondecreasingSegmentSumMerges.hpp",
+    "aliases": [
+      "LC2945",
+      "隣接和結合",
+      "非減少分割",
+      "positive segment sums"
+    ]
+  },
+  {
+    "id": "maximum-mountain-under-caps",
+    "family": "range",
+    "title": "単位減算で山型に直す総手数を最小化する",
+    "problem": "整数列の一要素を 1 減らす操作で、非減少の後に非増加となる列を作る。",
+    "result": "最小減少量、山頂、完成列。",
+    "path": "daily/algorithm/MaximumMountainUnderCaps.hpp",
+    "aliases": [
+      "LC2866",
+      "Beautiful Towers",
+      "山型復元"
+    ]
+  },
+  {
+    "id": "equal-cyclic-window-sum-edits",
+    "family": "range",
+    "title": "全ての円環窓の和を単位編集で等しくする",
+    "problem": "円環列の一点を 1 増減し、長さ K の全ての円環窓の和が一致するようにする。",
+    "result": "最小単位手数と完成列。",
+    "path": "daily/algorithm/EqualCyclicWindowSumEdits.hpp",
+    "aliases": [
+      "LC2607",
+      "Make K-Subarray Sums Equal",
+      "円環窓和"
+    ]
+  },
+  {
+    "id": "budgeted-buffer-resizing",
+    "family": "range",
+    "title": "容量の変更回数を制限して余るバッファを最小化する",
+    "problem": "各時刻の必要容量 P が与えられる。容量が不足しないよう、初期設定後 K 回まで変更し、各時刻の余剰容量の総和を最小にする。",
+    "result": "最小余剰と、設定容量ごとの半開区間。",
+    "path": "daily/algorithm/BudgetedBufferResizing.hpp",
+    "aliases": [
+      "LC1959",
+      "capacity resizing",
+      "再確保",
+      "余剰容量"
+    ]
+  }
+]

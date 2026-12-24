@@ -1,0 +1,51 @@
+name: Daily operation arrangements IX-X
+on:
+  push:
+    paths: &sources
+      - 'daily/algorithm/detail/PermutationInput.hpp'
+      - 'daily/algorithm/PermutationConstructionPuzzles.hpp'
+      - 'daily/algorithm/OrderingRepairPlans.hpp'
+      - 'docs/algorithm/PermutationConstructionPuzzles.md'
+      - 'docs/algorithm/OrderingRepairPlans.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm_09.json'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm_10.json'
+      - 'tests/sequence_transforms/final_permutation_families.cpp'
+      - '.github/workflows/daily-operation-arrangement-final.yml'
+  pull_request:
+    paths: *sources
+permissions:
+  contents: read
+jobs:
+  exhaustive-oracles:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Strict C++20, independent oracles and all published examples
+        run: |
+          CXX=${{ matrix.cxx }}
+          for case in final_permutation_families; do
+            "$CXX" -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror "tests/sequence_transforms/$case.cpp" -o /tmp/arrangements
+            /tmp/arrangements
+          done
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          for name in ("PermutationConstructionPuzzles", "OrderingRepairPlans"):
+              text = Path("docs/algorithm", name + ".md").read_text()
+              example = re.search(r"~~~cpp\n(.*?)\n~~~", text, re.S)[1]
+              Path("/tmp", name + ".cpp").write_text(example)
+          PY
+          for name in PermutationConstructionPuzzles OrderingRepairPlans; do
+            "$CXX" -std=c++20 -I. -Wall -Wextra -Wpedantic -Werror "/tmp/$name.cpp" -o /tmp/example
+            /tmp/example
+          done
+      - name: Address and undefined behavior sanitizers
+        if: matrix.cxx == 'clang++'
+        run: |
+          for case in final_permutation_families; do
+            clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer "tests/sequence_transforms/$case.cpp" -o /tmp/arr-sanitized
+            /tmp/arr-sanitized
+          done

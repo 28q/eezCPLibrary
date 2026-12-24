@@ -1,0 +1,35 @@
+name: Fixed string operations 07
+on:
+  pull_request:
+    paths:
+      - "daily/string/DecimalDigitEdits.hpp"
+      - "docs/string/DecimalDigitEdits.md"
+      - "daily/string/DecimalWordAssembly.hpp"
+      - "docs/string/DecimalWordAssembly.md"
+      - "daily/math/SignedDecimalInteger.hpp"
+      - "daily/string/LexicographicSubsequence.hpp"
+      - "tests/fixed_string_operations_07.cpp"
+      - ".github/workflows/fixed-string-operations-07.yml"
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test oracles and guides
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fixed_string_operations_07.cpp -o /tmp/eez-text
+          /tmp/eez-text
+          for h in DecimalDigitEdits DecimalWordAssembly; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/$h.md | sed '1d;$d' > /tmp/eez-text-example.cpp
+            "$CXX" $flags -I. /tmp/eez-text-example.cpp -o /tmp/eez-text-example
+            /tmp/eez-text-example
+          done
