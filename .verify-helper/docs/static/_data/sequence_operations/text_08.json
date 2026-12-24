@@ -1,0 +1,142 @@
+[
+  {
+    "id": "append-a-or-append-b-and-reverse",
+    "family": "text",
+    "title": "A追記またはB追記後の全文反転で変換する",
+    "problem": "A/B 列 P から、A を追記するか、B を追記してその直後に全文を逆順にする。Q を得る手順を求める。",
+    "result": "操作文字列。可能なら手数は長さの差で固定。",
+    "path": "daily/string/RecursiveWordEdits.hpp",
+    "anchor": "append-a-or-append-b-and-reverse",
+    "aliases": [
+      "A and B 2",
+      "append reverse",
+      "BOJ 12919"
+    ]
+  },
+  {
+    "id": "recursive-scramble-minimum-swapped-nodes",
+    "family": "text",
+    "title": "自由二分割のスクランブルで入替節数を最小化する",
+    "problem": "文字列を好きな位置で非空な二つに再帰分割し、各分割節で左右を交換してもよい。P を Q にする最少の交換節数を求める。",
+    "result": "最少交換節数。固定の中央二分割ではない。",
+    "path": "daily/string/RecursiveWordEdits.hpp",
+    "anchor": "recursive-scramble-minimum-swapped-nodes",
+    "aliases": [
+      "scramble string",
+      "再帰分割交換",
+      "LeetCode 87"
+    ]
+  },
+  {
+    "id": "good-halves-recursive-substitutions",
+    "family": "text",
+    "title": "片方の半分を指定文字にそろえる再帰語へ置換する",
+    "problem": "長さ2の冪の P を、片半分が指定文字だけ、もう片半分が次レベルの同じ条件を満たす語にする。1文字置換数を最小化する。",
+    "result": "最少置換数と結果の語。",
+    "path": "daily/string/RecursiveWordEdits.hpp",
+    "anchor": "good-halves-recursive-substitutions",
+    "aliases": [
+      "a-good string",
+      "再帰良文字列",
+      "CF1385D"
+    ]
+  },
+  {
+    "id": "shortest-uncommon-source-subsequence",
+    "family": "text",
+    "title": "元列から選べる最短の非共通部分列を作る",
+    "problem": "P の部分列であって Q の部分列ではない最短の語を作る。任意のアルファベットから新しい文字を選ぶのではない。",
+    "result": "P 上の元添字。",
+    "path": "daily/string/RecursiveWordEdits.hpp",
+    "anchor": "shortest-uncommon-source-subsequence",
+    "aliases": [
+      "shortest uncommon subsequence",
+      "非共通部分列",
+      "SUS"
+    ]
+  },
+  {
+    "id": "substitute-fresh-labels-for-spacing",
+    "family": "text",
+    "title": "新しいラベルへの置換で同値位置の間隔を確保する",
+    "problem": "各位置を未使用の別々の新ラベルへ置き換えられる。同値な位置間の距離が必ず K を超えるようにする最少置換を求める。",
+    "result": "新ラベルを付ける元添字列。",
+    "path": "daily/string/RecursiveWordEdits.hpp",
+    "anchor": "substitute-fresh-labels-for-spacing",
+    "aliases": [
+      "fresh symbol replacement",
+      "距離制約",
+      "同値文字間隔"
+    ]
+  },
+  {
+    "id": "merge-adjacent-distinct-ternary-to-third",
+    "family": "text",
+    "title": "隣接する異なる二文字を残りの一文字へ融合する",
+    "problem": "a,b,c の列 P の隣接する異字2つを、残りの第三の文字に置換できる。Q に到達するか求める。",
+    "result": "Q の各文字に融合される元ブロックの終端。",
+    "path": "daily/string/NeighborWordReductions.hpp",
+    "anchor": "merge-adjacent-distinct-ternary-to-third",
+    "aliases": [
+      "ternary string reduction",
+      "三色融合",
+      "adjacent merge"
+    ]
+  },
+  {
+    "id": "adjacent-unlike-pair-erasure-to-target",
+    "family": "text",
+    "title": "隣接する異字ペアだけを消して目標を残す",
+    "problem": "P の隣接した異なる2文字を一緒に消し、Q を残せるか判定する。離れた位置の対は直接消せない。",
+    "result": "残す元添字。成功時の手数は $(N-M)/2$。",
+    "path": "daily/string/NeighborWordReductions.hpp",
+    "anchor": "adjacent-unlike-pair-erasure-to-target",
+    "aliases": [
+      "adjacent unlike deletion",
+      "隣接異字消去",
+      "隙間判定"
+    ]
+  },
+  {
+    "id": "parallel-different-neighbor-erosion",
+    "family": "text",
+    "title": "別色の隣人がいる点を一斉に取り除く",
+    "problem": "各ラウンドで、左右いずれかに異なる文字の隣人をもつ全位置を同時に削る。各元位置の削除時刻と安定列を求める。",
+    "result": "元添字ごとのラウンドと最後の列。",
+    "path": "daily/string/NeighborWordReductions.hpp",
+    "anchor": "parallel-different-neighbor-erosion",
+    "aliases": [
+      "colorful points",
+      "同時境界浸食",
+      "CF909D"
+    ]
+  },
+  {
+    "id": "partition-binary-into-alternating-tracks",
+    "family": "text",
+    "title": "二値列を最少本数の交互部分列へ分ける",
+    "problem": "元の順序を保つ部分列に全位置を割り振り、各部分列内で0と1を交互にする。必要な本数を最小化する。",
+    "result": "各元位置が入る0始まりの部分列ID。",
+    "path": "daily/string/NeighborWordReductions.hpp",
+    "anchor": "partition-binary-into-alternating-tracks",
+    "aliases": [
+      "binary string to subsequences",
+      "交互部分列分割",
+      "CF1399D"
+    ]
+  },
+  {
+    "id": "maximize-ranom-notation-by-substitutions",
+    "family": "text",
+    "title": "右側の上位文字で符号が変わる表記を最大化する",
+    "problem": "A..E の重みは1,10,100,1000,10000。右側に自分より大きな文字があれば負、なければ正として和を取る。高々 K 文字の置換で値を最大化する。",
+    "result": "達成可能な最大の符号付き値。",
+    "path": "daily/string/NeighborWordReductions.hpp",
+    "anchor": "maximize-ranom-notation-by-substitutions",
+    "aliases": [
+      "Ranom numbers",
+      "右側最大",
+      "CF1841C"
+    ]
+  }
+]
