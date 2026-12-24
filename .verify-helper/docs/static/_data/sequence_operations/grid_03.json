@@ -1,0 +1,147 @@
+[
+  {
+    "id": "rook-round-decomposition",
+    "family": "grid",
+    "title": "各行・列に一個ずつ置く操作に分解する",
+    "problem": "非負整数の正方行列に対し、一手で各行・各列にちょうど一個ずつ駒を置いて、各セルの個数を指定どおりにできるかを判定する。",
+    "result": "到達判定・圧縮した配置列",
+    "path": "daily/algorithm/RookRoundDecomposition.hpp",
+    "aliases": [
+      "Birkhoff–von Neumann",
+      "置換行列分解",
+      "二重確率行列",
+      "rook rounds",
+      "完全マッチング"
+    ]
+  },
+  {
+    "id": "tetromino-hard-drop",
+    "family": "grid",
+    "title": "テトロミノの直下落とし一手を逆算する",
+    "problem": "固定済み二値盤面とテトロミノ一個に対し、向きと列を決めて真下に落とす。一度に完成行をすべて消した結果が目標盤面になる全配置を求める。",
+    "result": "一致する全着地・消去行",
+    "path": "daily/algorithm/TetrominoHardDrop.hpp",
+    "aliases": [
+      "テトリス",
+      "ハードドロップ",
+      "ライン消去",
+      "tetromino landing"
+    ]
+  },
+  {
+    "id": "minesweeper-reveal-plan",
+    "family": "grid",
+    "title": "既知の地雷盤面を最小クリックで開く",
+    "problem": "地雷の位置が既知の盤面に対し、地雷を押さずにすべての安全セルを開く最小クリック列を求める。周囲八マスに地雷がないセルを開くと、その八近傍が再帰的に開く。",
+    "result": "最小クリック数・座標",
+    "path": "daily/algorithm/MinesweeperRevealPlan.hpp",
+    "aliases": [
+      "マインスイーパー",
+      "最小クリック",
+      "Minesweeper Master",
+      "Minesweeper reveal"
+    ]
+  },
+  {
+    "id": "single-box-push-maze",
+    "family": "grid",
+    "title": "箱一個の倉庫番を最少押しで解く",
+    "problem": "壁付き格子で作業者と箱一個の初期位置、および箱の目的地が与えられる。作業者は隣接セルへ歩き、箱の先が空いているときだけ直線に一マス押せる。必要な最小押下回数を求める。",
+    "result": "最小押下回数・押す方向／打切りあり",
+    "path": "daily/algorithm/SingleBoxPushMaze.hpp",
+    "aliases": [
+      "Sokoban",
+      "倉庫番",
+      "箱押し",
+      "Minimum Moves to Move a Box",
+      "LC1263"
+    ]
+  },
+  {
+    "id": "paired-maze-commands",
+    "family": "grid",
+    "title": "二人に同じ方向を指示して合流させる",
+    "problem": "壁付き格子の二点に対し、二人に毎回同じ上下左右の命令を出し、同じセルに到達させる最短命令列を求める。移動先が壁か盤外の人だけがその場に残る。",
+    "result": "最短命令列／打切りあり",
+    "path": "daily/algorithm/PairedMazeCommands.hpp",
+    "aliases": [
+      "ABC339 D",
+      "Synchronized Players",
+      "二人同時移動",
+      "同期迷路"
+    ]
+  },
+  {
+    "id": "tile2048swipe",
+    "family": "grid",
+    "title": "2048 の一方向スワイプを厳密に再現する",
+    "problem": "空マスまたは二の冪のタイルからなる盤面に対し、上下左右の一方向へのスワイプで得られる盤面と得点を求める。ランダムなタイルの出現は含めない。",
+    "result": "次盤面・変化・得点",
+    "path": "daily/algorithm/Tile2048Swipe.hpp",
+    "aliases": [
+      "2048",
+      "二重合体禁止",
+      "タイル合体",
+      "swipe merge"
+    ]
+  },
+  {
+    "id": "deficient-square-trominoes",
+    "family": "grid",
+    "title": "一マス欠けた正方形を L トロミノで敷き詰める",
+    "problem": "一辺が二の冪で一セルだけ欠けた正方形盤面に対し、L 字型三マスタイルの重なりのない完全な敷き詰めを一つ求める。",
+    "result": "全タイルの配置",
+    "path": "daily/algorithm/DeficientSquareTrominoes.hpp",
+    "aliases": [
+      "欠損チェス盤",
+      "L字トロミノ",
+      "deficient chessboard",
+      "Golomb tromino"
+    ]
+  },
+  {
+    "id": "two-sheet-overlay",
+    "family": "grid",
+    "title": "二枚のシートを平行移動して目標を作る",
+    "problem": "二枚の二値シートと目標盤面に対し、それぞれのシートを一度ずつ平行移動し、1 の和集合が目標の 1 に厳密に一致する配置を求める。回転・切り取りは不可。",
+    "result": "到達判定・二枚のずれ",
+    "path": "daily/algorithm/TwoSheetOverlay.hpp",
+    "aliases": [
+      "ABC307 C",
+      "Ideal Sheet",
+      "二枚重ね",
+      "シート合成",
+      "shape overlay"
+    ]
+  },
+  {
+    "id": "mud-plank-cover",
+    "family": "grid",
+    "title": "泥だけを覆う板の最小枚数を求める",
+    "problem": "二値盤面に対し、1 のセルだけを通る水平または垂直な直線状の板を置き、すべての 1 を覆う最少枚数を求める。板同士は交差してよい。",
+    "result": "最少枚数・各板の両端",
+    "path": "daily/algorithm/MudPlankCover.hpp",
+    "aliases": [
+      "Muddy Fields",
+      "POJ 2226",
+      "泥板",
+      "最小板被覆",
+      "minimum plank cover"
+    ]
+  },
+  {
+    "id": "grid-stone-redistribution",
+    "family": "grid",
+    "title": "隣のマスへの石移動で分布を一致させる",
+    "problem": "非負整数盤面 P,Q に対し、一回に一個の石を上下左右の隣接セルへ運んで P を Q にする最少移動回数を求める。壁や容量制限はない。",
+    "result": "最小移動数・運搬先／個数上限あり",
+    "path": "daily/algorithm/GridStoneRedistribution.hpp",
+    "aliases": [
+      "LC2850",
+      "石を配る",
+      "石の再配置",
+      "stone redistribution",
+      "Manhattan assignment"
+    ]
+  }
+]

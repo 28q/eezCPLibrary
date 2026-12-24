@@ -1,0 +1,37 @@
+name: Fixed string operations 02
+on:
+  pull_request:
+    paths:
+      - 'daily/string/FixedWordBuildAndRewrite.hpp'
+      - 'docs/string/FixedWordBuildAndRewrite.md'
+      - 'daily/string/ConstrainedWordErases.hpp'
+      - 'docs/string/ConstrainedWordErases.md'
+      - 'daily/string/PrefixFunction.hpp'
+      - 'daily/string/ZAlgorithm.hpp'
+      - 'daily/string/MultiStringCommonSubstring.hpp'
+      - 'daily/string/SuffixIndex.hpp'
+      - 'tests/fixed_string_operations_02.cpp'
+      - '.github/workflows/fixed-string-operations-02.yml'
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test oracles and guides
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
+          "$CXX" $flags tests/fixed_string_operations_02.cpp -o /tmp/eez-text
+          /tmp/eez-text
+          for h in FixedWordBuildAndRewrite ConstrainedWordErases; do
+            sed -n '/^~~~cpp$/,/^~~~$/p' docs/string/$h.md | sed '1d;$d' > /tmp/eez-text-example.cpp
+            "$CXX" $flags -I. /tmp/eez-text-example.cpp -o /tmp/eez-text-example
+            /tmp/eez-text-example
+          done

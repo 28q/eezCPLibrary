@@ -1,0 +1,144 @@
+[
+  {
+    "id": "adjacent-swaps-to-balanced-parentheses",
+    "family": "text",
+    "title": "隣接交換で括弧を正しく並べる",
+    "problem": "丸括弧列から隣接 2 文字の交換だけで正しい括弧列を作る。",
+    "result": "最少交換数と左スライドの圧縮手順。",
+    "path": "daily/string/BracketEditOperations.hpp",
+    "anchor": "adjacent-swaps-to-balanced-parentheses",
+    "aliases": [
+      "括弧交換",
+      "bracket balance",
+      "adjacent bracket swaps"
+    ]
+  },
+  {
+    "id": "typed-bracket-insertion-completion",
+    "family": "text",
+    "title": "3種類の括弧を最少挿入で補完する",
+    "problem": "`()[]{}` の文字列に記号を挿入して、対応する種類が正しく入れ子になる列を作る。",
+    "result": "元列を部分列として含む最短の正しい括弧列。",
+    "path": "daily/string/BracketEditOperations.hpp",
+    "anchor": "typed-bracket-insertion-completion",
+    "aliases": [
+      "brackets sequence",
+      "括弧挿入",
+      "UVA 1626",
+      "POJ 1141"
+    ]
+  },
+  {
+    "id": "nullable-star-bracket-expansion",
+    "family": "text",
+    "title": "星印を空・開き・閉じ括弧にする",
+    "problem": "丸括弧と星印の列を、星印を空文字または括弧 1 文字にして正しい括弧列にする。",
+    "result": "使用する星印数が最少の割当。",
+    "path": "daily/string/BracketEditOperations.hpp",
+    "anchor": "nullable-star-bracket-expansion",
+    "aliases": [
+      "nullable star",
+      "wildcard parentheses",
+      "LeetCode 678"
+    ]
+  },
+  {
+    "id": "adjacent-bracket-pair-erasure",
+    "family": "text",
+    "title": "隣接する () だけを消して目標列を残す",
+    "problem": "丸括弧列 P の隣接する `()` を反復削除し、指定した Q を残せるか判定する。Q 自体は正しい括弧列でなくてよい。",
+    "result": "消すべき元の整形式括弧ブロックの列。",
+    "path": "daily/string/BracketEditOperations.hpp",
+    "anchor": "adjacent-bracket-pair-erasure",
+    "aliases": [
+      "括弧対消去",
+      "balanced factor",
+      "adjacent pair deletion"
+    ]
+  },
+  {
+    "id": "consecutive-closing-group-insertions",
+    "family": "text",
+    "title": "閉じ括弧が K 個連続する入れ子へ補完する",
+    "problem": "各開き括弧に対し、閉じ側が連続した K 個の `)` である正しい入れ子にする。入力に足す括弧数を最小化する。",
+    "result": "最少の挿入を元の隙間・文字・個数で圧縮。",
+    "path": "daily/string/BracketEditOperations.hpp",
+    "anchor": "consecutive-closing-group-insertions",
+    "aliases": [
+      "double closing",
+      "二重閉じ括弧",
+      "LeetCode 1541"
+    ]
+  },
+  {
+    "id": "single-byte-deletions-to-palindrome",
+    "family": "text",
+    "title": "1種類の文字だけを削って回文にする",
+    "problem": "削除可能な文字の値を 1 種類選び、P を回文にする。選択を含めて削除数を最小化する。",
+    "result": "最少削除手順の元添字。",
+    "path": "daily/string/PalindromeEditOperations.hpp",
+    "anchor": "single-byte-deletions-to-palindrome",
+    "aliases": [
+      "一種類削除",
+      "palindrome by deletions",
+      "CF1582C"
+    ]
+  },
+  {
+    "id": "erase-palindromic-substrings-to-empty",
+    "family": "text",
+    "title": "回文部分文字列の削除で空にする",
+    "problem": "現在の列から空でない連続した回文を 1 つ選んで削除できる。列を空にする最少回数を求める。",
+    "result": "最少の回文区間削除回数。",
+    "path": "daily/string/PalindromeEditOperations.hpp",
+    "anchor": "erase-palindromic-substrings-to-empty",
+    "aliases": [
+      "palindrome removal",
+      "回文削除",
+      "LeetCode 1246"
+    ]
+  },
+  {
+    "id": "substitute-into-k-palindromes",
+    "family": "text",
+    "title": "文字を置換してちょうど K 個の回文に区切る",
+    "problem": "1 文字置換を許し、P を空でない K 個の回文の連結にする。置換数を最小化する。",
+    "result": "最少置換数・実現する列・各回文の終端。",
+    "path": "daily/string/PalindromeEditOperations.hpp",
+    "anchor": "substitute-into-k-palindromes",
+    "aliases": [
+      "palindrome partition substitutions",
+      "回文分割置換",
+      "LeetCode 1278"
+    ]
+  },
+  {
+    "id": "single-gap-erasure-to-palindrome",
+    "family": "text",
+    "title": "1区間だけ削って回文にする",
+    "problem": "P から半開区間 1 つを消して回文にする。削除文字数を最小化する。",
+    "result": "削除すべき最短区間。",
+    "path": "daily/string/PalindromeEditOperations.hpp",
+    "anchor": "single-gap-erasure-to-palindrome",
+    "aliases": [
+      "最短回文修復",
+      "palindrome gap",
+      "Manacher",
+      "区間除去回文"
+    ]
+  },
+  {
+    "id": "merge-alphabet-symbols-to-palindrome",
+    "family": "text",
+    "title": "全出現の併合で回文を作る",
+    "problem": "1 手である文字の全出現を別の 1 文字に置き換える。固定の目標列ではなく任意の回文へ到達する最少手順を求める。",
+    "result": "最少の全体置換手順。",
+    "path": "daily/string/PalindromeEditOperations.hpp",
+    "anchor": "merge-alphabet-symbols-to-palindrome",
+    "aliases": [
+      "全体併合",
+      "alphabet merges",
+      "ABC206 D"
+    ]
+  }
+]
