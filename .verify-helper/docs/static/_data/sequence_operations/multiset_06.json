@@ -1,0 +1,210 @@
+[
+  {
+    "id": "bag-earliest-stock-completion",
+    "family": "multiset",
+    "title": "生産周期と台数上限から目標在庫の完成時刻を求める",
+    "problem": "機械 $i$ は時刻 $p_i,2p_i,\\ldots$ に 1 個ずつ生産し、合計 $c_i$ 個で停止する。",
+    "result": "総在庫が $T$ に達する最初の時刻を求める",
+    "path": "daily/algorithm/CappedPeriodicProduction.hpp",
+    "aliases": [
+      "factory machines",
+      "周期生産",
+      "台数制限"
+    ]
+  },
+  {
+    "id": "bag-minimum-orange-heap-days",
+    "family": "multiset",
+    "title": "1 個食べるか、割り切れれば半分・3 分の 2 を食べる",
+    "problem": "1 手で 1 山を選び、1 個食べる、偶数個なら半分を食べる、または 3 の倍数なら 3 分の 2 を食べる。",
+    "result": "全山を空にする最小手数を求める",
+    "path": "daily/algorithm/OrangeHeapDays.hpp",
+    "aliases": [
+      "minimum days eat oranges",
+      "山の割り算",
+      "1個食べる"
+    ]
+  },
+  {
+    "id": "bag-whole-sum-build-moves",
+    "family": "multiset",
+    "title": "すべて 1 の山から一山を全体和で置き換える",
+    "problem": "目標と同数の山がすべて 1 から始まる。1 手で一山を、その手の直前の全体和に置き換える。",
+    "result": "目標多重集合に到達できるなら最少手数を返す",
+    "path": "daily/algorithm/ReplaceByWholeBagSum.hpp",
+    "aliases": [
+      "construct target array",
+      "全体和で置換",
+      "ones target"
+    ]
+  },
+  {
+    "id": "bag-complete-pile-stabilization",
+    "family": "multiset",
+    "title": "N 個を払い他の各山に 1 個配る操作の安定化",
+    "problem": "山が $N$ 個ある。$N$ 個以上ある山を一つ選び $N$ 個を取り、他の $N-1$ 山へ 1 個ずつ配る。",
+    "result": "全山が $N$ 未満になるまでの手数と最終各山を求める",
+    "path": "daily/algorithm/UniformPileFiring.hpp",
+    "aliases": [
+      "ARC079 E",
+      "decreasing numbers",
+      "全山への再分配"
+    ]
+  },
+  {
+    "id": "bag-minimum-counter-remainder-time",
+    "family": "multiset",
+    "title": "時刻を一度ずつ加算し全値を指定数の倍数にする",
+    "problem": "時刻 $x=0$ から始まる。各時刻に未使用の個体一つに $x$ を足すか、何もしない。次に時刻が 1 進む。",
+    "result": "全値を $K$ の倍数にするまでの最短経過時間を求める",
+    "path": "daily/algorithm/CounterRemainderJobs.hpp",
+    "aliases": [
+      "zero remainder array",
+      "時刻を加算",
+      "全要素を倍数に"
+    ]
+  },
+  {
+    "id": "bag-paired-gift-equalization",
+    "family": "multiset",
+    "title": "同一の箱で 2 種の品を一緒に減らして全箱をそろえる",
+    "problem": "各箱に品 A・品 B がある。一手は 1 箱だけで A を 1 減らす、B を 1 減らす、または両方を 1 減らす。",
+    "result": "全箱の A 個数と B 個数をそれぞれ等しくする最少手数を求める",
+    "path": "daily/algorithm/PairedGiftEqualization.hpp",
+    "aliases": [
+      "gifts fixing",
+      "同時減算",
+      "2種の品をそろえる"
+    ]
+  },
+  {
+    "id": "bag-minimum-flat-coupon-total",
+    "family": "multiset",
+    "title": "一律値引き券を同じ商品にも適用して支払いを下げる",
+    "problem": "各クーポンは 1 商品の価格を $X$ 減らすが、価格は 0 未満にならない。合計 $K$ 枚を同じ商品にも使える。",
+    "result": "最少総支払額を求める",
+    "path": "daily/algorithm/ReusableFlatDiscount.hpp",
+    "aliases": [
+      "ABC246 C",
+      "一律クーポン",
+      "端数割引"
+    ]
+  },
+  {
+    "id": "bag-maximum-openable-can-value",
+    "family": "multiset",
+    "title": "缶切りも持込枠を使うとき缶の価値を最大にする",
+    "problem": "そのまま食べる缶、缶切りが必要な缶、最大 $c_i$ 缶を開ける缶切りがある。持込枠 $K$ は缶切りにも 1 枠かかる。",
+    "result": "食べられる缶の価値の最大和を求める",
+    "path": "daily/algorithm/CanOpenerSelection.hpp",
+    "aliases": [
+      "ABC312 F",
+      "cans and openers",
+      "缶切り"
+    ]
+  },
+  {
+    "id": "bag-maximum-wildcard-quota-sum",
+    "family": "multiset",
+    "title": "無色の品をどちらにしてもよい 2 色の定数個選択",
+    "problem": "赤を $R$ 個、緑を $G$ 個きっちり選ぶ。無色の各品はどちらか一色として使える。",
+    "result": "達成不能なら空、可能なら選ぶ価値の総和の最大値を返す",
+    "path": "daily/algorithm/WildcardTwoQuotas.hpp",
+    "aliases": [
+      "red and green apples",
+      "ワイルドカード",
+      "二色定員"
+    ]
+  },
+  {
+    "id": "bag-minimum-trained-product-cap",
+    "family": "multiset",
+    "title": "減算訓練と倍率の割り当てで最大積を下げる",
+    "problem": "値 $a_i$ と倍率 $f_j$ の 2 袋を一対一に割り当てる。先に $K$ 手まで値を単位減算でき、負にはできない。",
+    "result": "割り当て後の最大積を最小化する",
+    "path": "daily/algorithm/TrainingMultiplierBottleneck.hpp",
+    "aliases": [
+      "ABC144 E",
+      "Gluttony",
+      "訓練して最大積を最小化"
+    ]
+  },
+  {
+    "id": "bag-maximum-diversity-square-score",
+    "family": "multiset",
+    "title": "K 個の価値と種類数の二乗ボーナスを最大化する",
+    "problem": "ラベルと価値を持つ品からちょうど $K$ 個を選ぶ。価値和に、選んだラベル種類数の二乗を加える。",
+    "result": "最大得点を求める",
+    "path": "daily/algorithm/DiversityBonusSelection.hpp",
+    "aliases": [
+      "various sushi",
+      "種類数ボーナス",
+      "sushi selection"
+    ]
+  },
+  {
+    "id": "bag-maximum-retained-union",
+    "family": "multiset",
+    "title": "2 袋から指定個数だけ残して和集合の種類数を最大にする",
+    "problem": "2 袋 $P,Q$ からそれぞれちょうど $a,b$ 個を残し、残りを消す。",
+    "result": "両袋を合わせたときの異なる値の数の最大値を求める",
+    "path": "daily/algorithm/QuotaUnionRetention.hpp",
+    "aliases": [
+      "maximum set after removals",
+      "色の和集合",
+      "2つの削除枠"
+    ]
+  },
+  {
+    "id": "bag-equal-palette-half-selections",
+    "family": "multiset",
+    "title": "半分ずつに分けて両袋の種類数を等しくする方法数",
+    "problem": "色別の個数が与えられる。個体を区別して半数を左袋、残りを右袋に入れ、両袋の種類数を等しくする。",
+    "result": "選び方の数を与えた法で返す",
+    "path": "daily/algorithm/BalancedColorHalfSubsets.hpp",
+    "aliases": [
+      "equal distinct balls",
+      "色数一致",
+      "半分ずつ配る"
+    ]
+  },
+  {
+    "id": "bag-multiply-two-three-meeting",
+    "family": "multiset",
+    "title": "2 倍または 3 倍して全要素を同じ値にする",
+    "problem": "正整数の各要素を 1 手で 2 倍または 3 倍にできる。",
+    "result": "共通値と、そこまでの総乗算回数の最小の組を求める",
+    "path": "daily/algorithm/TwoThreeScalingMeeting.hpp",
+    "aliases": [
+      "multiply by two or three",
+      "2倍3倍",
+      "共通値"
+    ]
+  },
+  {
+    "id": "bag-last-digit-add-meeting",
+    "family": "multiset",
+    "title": "一の位を自分に足して全値をそろえる",
+    "problem": "各手で一つの整数 $x$ を $x+(x\\bmod 10)$ にできる。",
+    "result": "全要素の共通値と最少総手数、または不可能を返す",
+    "path": "daily/algorithm/LastDigitAddMeeting.hpp",
+    "aliases": [
+      "add modulo 10",
+      "末尾加算",
+      "最下一桁"
+    ]
+  },
+  {
+    "id": "bag-digit-length-meeting-cost",
+    "family": "multiset",
+    "title": "値を十進桁数に変えて 2 袋を一致させる",
+    "problem": "両袋の任意の正整数を、その十進表記の桁数に置き換えられる。",
+    "result": "両袋が等しくなるまでの最少置換数を求める",
+    "path": "daily/algorithm/DigitLengthBagMeeting.hpp",
+    "aliases": [
+      "digital logarithm",
+      "十進桁数",
+      "2袋を一致"
+    ]
+  }
+]

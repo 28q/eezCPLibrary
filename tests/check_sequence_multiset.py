@@ -19,7 +19,12 @@ with tempfile.TemporaryDirectory() as tmp:
         for row in json.loads(manifest.read_text()):
             header = Path(row["path"])
             guide = ROOT / "docs" / header.relative_to("daily").with_suffix(".md")
-            snippets = re.findall(r"^~~~cpp\n(.*?)^~~~\s*$", guide.read_text(), re.S | re.M)
+            authored = guide.read_text()
+            assert "{{" not in authored and "{%" not in authored, ("Liquid token in guide", guide)
+            for line in authored.splitlines():
+                if line.lstrip().startswith("|"):
+                    assert not re.search(r"\$[^$]*[|][^$]*\$", line), ("math pipe in table", guide)
+            snippets = re.findall(r"^~~~cpp\n(.*?)^~~~\s*$", authored, re.S | re.M)
             assert snippets, guide
             for cpp in snippets:
                 example = Path(tmp) / "example.cpp"
