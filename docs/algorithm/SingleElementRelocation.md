@@ -64,3 +64,16 @@ $N$ を列長とする。両列の一致する接頭辞・接尾辞はそのま�
 ## 検証
 
 小さな 3 値列について、可能な全ての抜き取り・挿入操作で独立に最短距離を求め、最小回数と比較する。手順は通常の vector の erase/insert で実行し、操作時の添字・出現 ID・固定部分・最終列を確認する。20 万要素の逆順・回転・少数重複・長い一致部分でも検証する。
+
+## 対応する問題
+
+[CSES 1162 — Sorting Methods](https://cses.fi/problemset/task/1162/) は、$1,\ldots,N$ の順列 $P$ を昇順 $Q$ にする最小手数を、次の **4 種類それぞれの操作** について求める。挿入位置が自由なのは 3 番目だけ。
+
+| 出力順 | 使える操作 | 対応する API |
+|---|---|---|
+| 1 | 隣り合う 2 要素を交換 | [`inversion_count(P)`](https://28q.github.io/eezCPLibrary/daily/algorithm/InversionCount.hpp.html) |
+| 2 | 任意の 2 要素を交換 | [`arbitrary_swap_plan(P,Q)->swaps.size()`](https://28q.github.io/eezCPLibrary/daily/algorithm/SwapRearrangement.hpp.html)（値が相異なるので最短） |
+| 3 | 1 要素を任意の位置へ移動 | `SingleElementRelocation(P,Q).min_moves().value()` |
+| 4 | 1 要素を先頭に移動 | [`MoveToEndTransform(P,Q).front_count().value()`](https://28q.github.io/eezCPLibrary/daily/algorithm/MoveToEndTransform.hpp.html) |
+
+順列に対する 3 番目の答えは $N-\mathrm{LIS}(P)$（狭義 LIS）に等しい。回数だけなら [`P.size() - lis_length(P)`](https://28q.github.io/eezCPLibrary/daily/algorithm/LongestIncreasingSubsequence.hpp.html) でもよい。4 番目は移動先が先頭に限られるので、3 番目とは別の問題。公式サンプルの 4 個の答えは順に $20,6,5,6$（ローカルで照合。オンライン提出ではない）。

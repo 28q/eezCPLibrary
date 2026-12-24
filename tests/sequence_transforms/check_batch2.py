@@ -115,6 +115,8 @@ def main():
                 source.write_text(code)
                 build(source)
                 cnt += 1
+        print("Checking original contest-format adapters: ARC136 B, UVa 514 and CSES 1162", flush=True)
+        build(ROOT / "tests/daily_sequence_judge_samples.cpp")
         print("Checking ABC233 F official samples + independent cap/replay cases", flush=True)
         build(ROOT / "verification/abc233f_leaf_routing.cpp", run=False)
         subprocess.run([sys.executable, str(ROOT / "verification/check_abc233f_leaf_routing.py"),
@@ -126,7 +128,7 @@ def main():
         # Timing is not a portable pass/fail threshold; keep the benchmark buildable.
         build(ROOT / "benchmarks/pancake_prefix_rearrangement.cpp", run=False)
         print(f"Passed: {len(MODULES)} oracle programs, {cnt} guide examples, "
-              "ABC233 F local checker, joint TU; compiled the optional reproducible benchmark.")
+              "4 judge adapters, joint TU; compiled the optional reproducible benchmark.")
 
 
 if __name__ == "__main__":
