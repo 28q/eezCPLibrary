@@ -143,6 +143,34 @@ int main() {
         std::set<int> jumps;
         U divides = 0;
         for (const V &p : all) {
+            for (bool start : {false, true}) {
+                const auto z = alternating_extrema_adjacent_plan(p, start);
+                V live = p;
+                U total = 0;
+                OK(z.steps.size() == p.size());
+                for (int i = 0; i < n; ++i) {
+                    const auto step = z.steps[i];
+                    const bool left = (i % 2 == 0) == start;
+                    int at = int((left ? std::min_element(live.begin(), live.end())
+                                       : std::max_element(live.begin(), live.end())) -
+                                 live.begin());
+                    int value = live[at], count = 0;
+                    OK(step.to_left == left && step.value == value && p[step.original_index] == value);
+                    while (left ? at > 0 : at + 1 < int(live.size())) {
+                        int next = at + (left ? -1 : 1);
+                        std::swap(live[at], live[next]);
+                        at = next;
+                        ++count;
+                    }
+                    if (left)
+                        live.erase(live.begin());
+                    else
+                        live.pop_back();
+                    total += count;
+                    OK(step.swaps == count);
+                }
+                OK(z.total_swaps == total);
+            }
             ++pre[stackout(p)];
             ++bshape[bst(p)];
             ngs.insert(ng(p));
@@ -351,21 +379,6 @@ int main() {
                 need = std::max(need, -bal);
             }
             OK(fuel[t] == need);
-        }
-        for (int k = 0; k <= n / 2; ++k) {
-            int gap = 999;
-            for (auto p : all) {
-                int vv = 0;
-                for (int j = 0; j < 2 * k; j += 2)
-                    vv = std::max(vv, std::abs(a[p[j]] - a[p[j + 1]]));
-                gap = std::min(gap, vv);
-            }
-            auto z = minimize_worst_value_gap_in_pairs(a, k);
-            OK(z && z->maximum == gap && (int)z->pairs.size() == k);
-            std::set<int> used;
-            for (auto [i, j] : z->pairs) {
-                OK(used.insert(i).second && used.insert(j).second && std::abs(a[i] - a[j]) <= gap);
-            }
         }
     }
     for (int n = 0; n <= 4; ++n) {

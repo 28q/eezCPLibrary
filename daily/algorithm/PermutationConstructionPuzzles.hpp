@@ -279,42 +279,38 @@ inline ConsensusOrder minimum_total_adjacent_consensus(int n, const std::vector<
     std::reverse(p.begin(), p.end());
     return {std::move(p), dp.back()};
 }
-struct BottleneckPairs {
-    std::int64_t maximum;
-    std::vector<Swap> pairs;
+struct TurboStep {
+    int value, original_index, swaps;
+    bool to_left;
 };
-inline std::optional<BottleneckPairs> minimize_worst_value_gap_in_pairs(const std::vector<int> &a, int k) {
-    if (k < 0)
-        throw std::invalid_argument("negative pairs");
-    int n = detail::size(a.size());
-    if (k > n / 2)
-        return {};
-    if (!k)
-        return BottleneckPairs{0, {}};
-    std::vector<int> id(n);
-    std::iota(id.begin(), id.end(), 0);
-    std::sort(id.begin(), id.end(), [&](int i, int j) { return a[i] != a[j] ? a[i] < a[j] : i < j; });
-    auto run = [&](std::int64_t d, std::vector<Swap> *out) {
-        int t = 0;
-        for (int i = 0; i + 1 < n && t < k; ++i)
-            if (std::int64_t(a[id[i + 1]]) - a[id[i]] <= d) {
-                if (out)
-                    out->emplace_back(id[i], id[i + 1]);
-                ++i;
-                ++t;
-            }
-        return t == k;
-    };
-    std::int64_t lo = -1, hi = std::int64_t(a[id.back()]) - a[id.front()];
-    while (hi - lo > 1) {
-        auto mid = (hi + lo) / 2;
-        if (run(mid, nullptr))
-            hi = mid;
-        else
-            lo = mid;
+struct TurboSortPlan {
+    std::vector<TurboStep> steps;
+    std::uint64_t total_swaps = 0;
+};
+// Move only the selected minimum/maximum to its end of the active interval.
+inline TurboSortPlan alternating_extrema_adjacent_plan(const std::vector<int> &p, bool minimum_first = true) {
+    detail::permutation(p);
+    const int n = static_cast<int>(p.size());
+    std::vector<int> pos(n), live(n + 1);
+    for (int i = 0; i < n; ++i) {
+        pos[p[i]] = i;
+        live[i + 1] = (i + 1) & -(i + 1);
     }
-    BottleneckPairs out{hi, {}};
-    run(hi, &out.pairs);
-    return out;
+    TurboSortPlan ans;
+    ans.steps.reserve(n);
+    int lo = 0, hi = n - 1;
+    for (int t = 0; t < n; ++t) {
+        const bool left = (t % 2 == 0) == minimum_first;
+        const int x = left ? lo++ : hi--, at = pos[x];
+        int before = 0;
+        for (int i = at; i; i -= i & -i)
+            before += live[i];
+        const int count = left ? before : n - t - 1 - before;
+        ans.steps.push_back({x, at, count, left});
+        ans.total_swaps += static_cast<std::uint64_t>(count);
+        for (int i = at + 1; i <= n; i += i & -i)
+            --live[i];
+    }
+    return ans;
 }
 } // namespace eez::daily::arrangement

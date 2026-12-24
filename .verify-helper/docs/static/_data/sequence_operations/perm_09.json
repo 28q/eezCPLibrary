@@ -110,17 +110,18 @@
     ]
   },
   {
-    "id": "pair-to-minimize-largest-absolute-gap",
+    "id": "alternate-extrema-to-ends-by-adjacent-swaps",
     "family": "perm",
-    "title": "K組の値差の最大値を最小にするペア分け",
-    "problem": "値をもつ N 項から相異なる2K項を選び、Kペア中の値差絶対値の最大を最小化する。",
-    "result": "最適な最大差と元位置のペア列。",
+    "title": "未固定列の最小・最大を交互に両端へ送る",
+    "problem": "置換 P から、未固定部分の最小値を左端、最大値を右端へ交互に隣接交換で送って固定する。各段階の交換数を求める。",
+    "result": "各段階の値・元位置・方向・最小交換数と合計。最大から始める指定も可。",
     "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
-    "anchor": "pair-to-minimize-largest-absolute-gap",
+    "anchor": "alternate-extrema-to-ends-by-adjacent-swaps",
     "aliases": [
-      "minimize maximum pair difference",
-      "K組 ボトルネック ペア",
-      "LC2616"
+      "Turbo Sort",
+      "BOJ3006",
+      "alternating minima maxima adjacent swaps",
+      "最小 最大 交互 隣接交換"
     ]
   }
 ]
