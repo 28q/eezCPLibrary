@@ -4,8 +4,8 @@ on:
     paths:
       - 'daily/algorithm/LineSokobanTargets.hpp'
       - 'docs/algorithm/LineSokobanTargets.md'
-      - 'daily/algorithm/BipartiteTokenSwapDistance.hpp'
-      - 'docs/algorithm/BipartiteTokenSwapDistance.md'
+      - 'daily/algorithm/OrderedDualChecklist.hpp'
+      - 'docs/algorithm/OrderedDualChecklist.md'
       - 'daily/algorithm/CircularBouncingAnts.hpp'
       - 'docs/algorithm/CircularBouncingAnts.md'
       - 'daily/algorithm/RobotCollisionSurvivors.hpp'

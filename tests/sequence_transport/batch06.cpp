@@ -1,5 +1,5 @@
 #include "../../daily/algorithm/LineSokobanTargets.hpp"
-#include "../../daily/algorithm/BipartiteTokenSwapDistance.hpp"
+#include "../../daily/algorithm/OrderedDualChecklist.hpp"
 #include "../../daily/algorithm/CircularBouncingAnts.hpp"
 #include "../../daily/algorithm/RobotCollisionSurvivors.hpp"
 #include "../../daily/algorithm/LakeDrainCompletion.hpp"
@@ -74,30 +74,62 @@ void soko(mt19937 &r) {
         }
     ck(line_sokoban_targets(V{-1, 1, 5, 11, 15}, V{-4, -3, -2, 6, 7, 15}) == 4);
 }
-void swaps(mt19937 &r) {
-    for (int n = 0; n <= 7; ++n)
-        for (int rep = 0; rep < 10; ++rep) {
-            V p(n), shore(n);
-            iota(p.begin(), p.end(), 0);
-            for (auto &x : shore)
-                x = r() % 2;
-            auto d = bfs(p, [&](V s, auto add) {
-                for (int i = 0; i < n; ++i)
-                    for (int j = 0; j < i; ++j)
-                        if (shore[i] != shore[j]) {
-                            swap(s[i], s[j]);
-                            add(s);
-                            swap(s[i], s[j]);
-                        }
-            });
-            V q = p;
-            do {
-                auto a = bipartite_token_swap_distance(p, q, shore);
-                ck(bool(a) == d.count(q));
-                if (a)
-                    ck(*a == d[q]);
-            } while (next_permutation(q.begin(), q.end()));
+void checklists(mt19937 &r) {
+    using I = std::int64_t;
+    auto distance = [](P a, P b) {
+        I x = I(a.first) - b.first, y = I(a.second) - b.second;
+        return U(x * x + y * y);
+    };
+    for (int rep = 0; rep < 8000; ++rep) {
+        int n = 1 + r() % 6, m = r() % 6;
+        vector<P> a(n), b(m);
+        for (auto &p : a)
+            p = {int(r() % 11) - 5, int(r() % 11) - 5};
+        for (auto &p : b)
+            p = {int(r() % 11) - 5, int(r() % 11) - 5};
+        U best = ~U(0);
+        V order(n + m);
+        fill(order.begin() + n, order.end(), 1);
+        do {
+            if (order.front() || order.back())
+                continue;
+            int i = 0, j = 0;
+            U cost = 0;
+            P prev = a[0];
+            for (int k : order) {
+                P x = k ? b[j++] : a[i++];
+                cost += distance(prev, x);
+                prev = x;
+            }
+            best = min(best, cost);
+        } while (next_permutation(order.begin(), order.end()));
+        auto ans = ordered_dual_checklist(a, b);
+        ck(bool(ans) == (best != ~U(0)));
+        if (ans) {
+            ck(ans->cost == best && ans->visits.size() == a.size() + b.size());
+            ck(ans->visits.front().stream == 0 && ans->visits.back().stream == 0);
+            P prev = a[0];
+            U cost = 0;
+            int i = 0, j = 0;
+            for (auto v : ans->visits) {
+                ck(v.stream == 0 || v.stream == 1);
+                ck(v.index == (v.stream ? j : i));
+                P x = v.stream ? b.at(j++) : a.at(i++);
+                cost += distance(prev, x);
+                prev = x;
+            }
+            ck(i == n && j == m && cost == best);
         }
+    }
+    const vector<P> a{{-1000000, -1000000}, {1000000, 1000000}};
+    ck(ordered_dual_checklist(a, vector<P>{})->cost == 8000000000000ULL);
+    bool limited = false;
+    try {
+        (void)ordered_dual_checklist(a, a, 1);
+    } catch (const length_error &) {
+        limited = true;
+    }
+    ck(limited);
 }
 void collisions(mt19937 &r) {
     for (int rep = 0; rep < 3800; ++rep) {
@@ -421,7 +453,7 @@ void yards(mt19937 &r) {
 int main() {
     mt19937 r(20261225);
     soko(r);
-    swaps(r);
+    checklists(r);
     collisions(r);
     lakes(r);
     bridges(r);
