@@ -1,0 +1,149 @@
+[
+  {
+    "id": "ordered-point-repainting",
+    "family": "range",
+    "title": "決まった順の色で点を塗り直す",
+    "problem": "指定された色列を一手ずつすべて使い、毎回一点を塗って目標配色にする。",
+    "result": "全 $M$ 手の塗り先。不要な色も飛ばせない。",
+    "path": "daily/algorithm/OrderedPointRepainting.hpp",
+    "aliases": [
+      "塀",
+      "時刻指定",
+      "順番通り",
+      "fence painting",
+      "CF1481C"
+    ]
+  },
+  {
+    "id": "equal-bit-pair-flip",
+    "family": "range",
+    "title": "隣り合う同色の 2 ビットを反転する",
+    "problem": "隣接する 00 と 11 だけを相互に置換し、目標列にする。",
+    "result": "最小回数、または到達不能。",
+    "path": "daily/algorithm/EqualBitPairFlipDistance.hpp",
+    "aliases": [
+      "等ビット",
+      "隣接ペア",
+      "00 11",
+      "equal adjacent pair"
+    ]
+  },
+  {
+    "id": "east-facilitated-flips",
+    "family": "range",
+    "title": "左が 1 の位置だけ点反転する",
+    "problem": "左隣が 1 の位置だけを反転して目標列にする。",
+    "result": "最短の反転位置列。先頭は固定。",
+    "path": "daily/algorithm/EastFacilitatedFlips.hpp",
+    "aliases": [
+      "制約付き反転",
+      "左隣",
+      "一時点灯",
+      "East model",
+      "facilitated flip"
+    ]
+  },
+  {
+    "id": "clipped-lights-out-line",
+    "family": "range",
+    "title": "中央と両隣の消灯：故障スイッチと価格",
+    "problem": "押した位置と両隣を反転し、故障したスイッチを使わず目標へ合わせる。",
+    "result": "最小費用と押す位置。故障も扱う。",
+    "path": "daily/algorithm/ClippedLightsOutLine.hpp",
+    "aliases": [
+      "ライツアウト",
+      "両隣",
+      "故障",
+      "lights out",
+      "switch"
+    ]
+  },
+  {
+    "id": "start-anchored-unit-intervals",
+    "family": "range",
+    "title": "開始位置ごとに終点が決まった区間加算",
+    "problem": "各始点に指定された一つの区間に 1 を足し、目標列にする。",
+    "result": "唯一の非空区間別回数と最小総数。",
+    "path": "daily/algorithm/StartAnchoredUnitIntervals.hpp",
+    "aliases": [
+      "始点固定",
+      "可変長",
+      "区間の在庫なし",
+      "designated interval",
+      "anchored increment"
+    ]
+  },
+  {
+    "id": "two-ended-unit-increment",
+    "family": "range",
+    "title": "接頭辞または接尾辞に 1 加算する",
+    "problem": "各手で接頭辞または接尾辞に 1 を足し、目標列にする。",
+    "result": "最小回数と反復数付き区間。減算は不可。",
+    "path": "daily/algorithm/TwoEndedUnitIncrement.hpp",
+    "aliases": [
+      "両端",
+      "端から加算",
+      "prefix suffix",
+      "two-ended increment"
+    ]
+  },
+  {
+    "id": "two-ended-literal-painting",
+    "family": "range",
+    "title": "接頭辞・接尾辞を単色で塗り直す",
+    "problem": "各手で接頭辞または接尾辞を単色で上書きし、目標配色にする。",
+    "result": "最小手順。内部区間だけの上書きは禁止。",
+    "path": "daily/algorithm/TwoEndedLiteralPainting.hpp",
+    "aliases": [
+      "prefix paint",
+      "suffix paint",
+      "両端ペイント",
+      "単色上書き"
+    ]
+  },
+  {
+    "id": "dyadic-interval-flip-cost",
+    "family": "range",
+    "title": "二分区間だけを反転する最小費用",
+    "problem": "完全二分木の節点に対応する区間を選んで反転し、目標列にする。",
+    "result": "最安費用と選択した節点。禁止区間可。",
+    "path": "daily/algorithm/DyadicIntervalFlipCost.hpp",
+    "aliases": [
+      "整列二分区間",
+      "二冪",
+      "dyadic",
+      "セグ木の節点",
+      "区間反転コスト"
+    ]
+  },
+  {
+    "id": "fence-horizontal-vertical-strokes",
+    "family": "range",
+    "title": "横一段と縦一列の二種類で柵を塗る",
+    "problem": "区間に一段積むか、一列だけ完成させ、指定された高さを作る。",
+    "result": "最小回数と横・縦の手順。",
+    "path": "daily/algorithm/FenceHorizontalVerticalStrokes.hpp",
+    "aliases": [
+      "paint fence",
+      "柵塗り",
+      "水平垂直",
+      "Cartesian tree",
+      "CF448C"
+    ]
+  },
+  {
+    "id": "dictionary-set-one-cover",
+    "family": "range",
+    "title": "指定区間を買って必要なビットだけを立てる",
+    "problem": "価格付き区間を選び、その範囲をすべて 1 にして目標列にする。",
+    "result": "最小費用と使った元の区間 ID。",
+    "path": "daily/algorithm/DictionarySetOneCover.hpp",
+    "aliases": [
+      "有料区間被覆",
+      "目標の0",
+      "必要点",
+      "weighted set one",
+      "interval offers"
+    ]
+  }
+]

@@ -1,0 +1,42 @@
+name: Daily range operation plans 01
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/OrderedPointRepainting.hpp'
+      - 'daily/algorithm/EqualBitPairFlipDistance.hpp'
+      - 'daily/algorithm/EastFacilitatedFlips.hpp'
+      - 'daily/algorithm/ClippedLightsOutLine.hpp'
+      - 'daily/algorithm/StartAnchoredUnitIntervals.hpp'
+      - 'daily/algorithm/TwoEndedUnitIncrement.hpp'
+      - 'daily/algorithm/TwoEndedLiteralPainting.hpp'
+      - 'daily/algorithm/DyadicIntervalFlipCost.hpp'
+      - 'daily/algorithm/FenceHorizontalVerticalStrokes.hpp'
+      - 'daily/algorithm/DictionarySetOneCover.hpp'
+      - 'docs/algorithm/OrderedPointRepainting.md'
+      - 'docs/algorithm/EqualBitPairFlipDistance.md'
+      - 'docs/algorithm/EastFacilitatedFlips.md'
+      - 'docs/algorithm/ClippedLightsOutLine.md'
+      - 'docs/algorithm/StartAnchoredUnitIntervals.md'
+      - 'docs/algorithm/TwoEndedUnitIncrement.md'
+      - 'docs/algorithm/TwoEndedLiteralPainting.md'
+      - 'docs/algorithm/DyadicIntervalFlipCost.md'
+      - 'docs/algorithm/FenceHorizontalVerticalStrokes.md'
+      - 'docs/algorithm/DictionarySetOneCover.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_01.json'
+      - 'tests/sequence_transforms/range_01.cpp'
+      - 'tests/sequence_transforms/check_range_01.py'
+      - '.github/workflows/daily-sequence-range-01.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile documented APIs and run independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_range_01.py
