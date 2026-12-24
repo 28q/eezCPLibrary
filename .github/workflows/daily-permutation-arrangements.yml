@@ -3,6 +3,11 @@ on:
   push:
     paths: &files
       - 'daily/algorithm/PermutationArrangementPlans.hpp'
+      - 'daily/algorithm/RestrictedPermutationOperations.hpp'
+      - 'daily/algorithm/detail/PermutationInput.hpp'
+      - 'docs/algorithm/RestrictedPermutationOperations.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm_02.json'
+      - 'tests/sequence_transforms/restricted_permutation_operations.cpp'
       - 'docs/algorithm/PermutationArrangementPlans.md'
       - 'tests/sequence_transforms/permutation_arrangements.cpp'
       - '.verify-helper/docs/static/_data/sequence_operations/perm_01.json'
@@ -23,8 +28,12 @@ jobs:
         run: |
           ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror tests/sequence_transforms/permutation_arrangements.cpp -o /tmp/perms
           /tmp/perms
+          ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror tests/sequence_transforms/restricted_permutation_operations.cpp -o /tmp/restricted
+          /tmp/restricted
       - name: Run sanitizers
         if: matrix.cxx == 'clang++'
         run: |
           clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/sequence_transforms/permutation_arrangements.cpp -o /tmp/perms-san
           /tmp/perms-san
+          clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/sequence_transforms/restricted_permutation_operations.cpp -o /tmp/restricted-san
+          /tmp/restricted-san
