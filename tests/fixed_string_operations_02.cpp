@@ -37,8 +37,20 @@ int main(){
             for(Z i=0;i<p.size();++i){auto u=(*w)[i];if(p[i]!=q[i])need|=1u<<i;
                 if(u){assert(slots.insert(u).second);assert(char('a'+(p[i]-'a'+u)%26)==q[i]);cost=std::max(cost,u);}else assert(p[i]==q[i]);}
             std::vector<bool> alive(1u<<p.size());alive[0]=true;
-            Z tic=0;while(!alive[need]){++tic;auto nxt=alive;for(unsigned mask=0;mask<alive.size();++mask)if(alive[mask]){
-                for(Z i=0;i<p.size();i++)if(!(mask>>i&1)&&char('a'+(p[i]-'a'+tic)%26)==q[i])nxt[mask|(1u<<i)]=true;}alive.swap(nxt);assert(tic<=130);}
+            Z tic=0;
+            while(!alive[need]){
+                ++tic;
+                auto nxt=alive;
+                for(unsigned mask=0; mask<alive.size(); ++mask) {
+                    if(!alive[mask]) continue;
+                    for(Z i=0; i<p.size(); ++i) {
+                        if(!(mask>>i&1) && char('a'+(p[i]-'a'+tic)%26)==q[i])
+                            nxt[mask|(1u<<i)]=true;
+                    }
+                }
+                alive.swap(nxt);
+                assert(tic<=130);
+            }
             assert(tic==cost);++checks;
             auto h=histogram_patch(p,q);assert(h);Z len=p.size();
             for(Z i=0;i<=p.size();++i)for(Z j=i;j<=p.size();++j){auto outside=sorted(p.substr(0,i)+p.substr(j));auto want=sorted(q);if(sub(outside,want))len=std::min(len,j-i);}
