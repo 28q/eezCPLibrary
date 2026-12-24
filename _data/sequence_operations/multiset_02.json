@@ -1,0 +1,171 @@
+[
+  {
+    "id": "bag-distinct-label-increment-cost",
+    "family": "multiset",
+    "title": "値を増やしてすべて異なる整数にする",
+    "problem": "非負整数の多重集合に対して、各手で 1 要素を 1 増やす。",
+    "result": "すべての値を相異ならせる最小手数を求める",
+    "path": "daily/algorithm/IncrementDistinctLabels.hpp",
+    "aliases": [
+      "ユニーク化",
+      "increment for unique",
+      "重複解消"
+    ]
+  },
+  {
+    "id": "bag-largest-increment-multiplicity",
+    "family": "multiset",
+    "title": "加算の予算内で一つの値の頻度を最大化する",
+    "problem": "各手で任意の 1 要素を 1 増やせる。手数の上限 $B$ の下で、同じ整数をできるだけ多く集める。",
+    "result": "達成可能な最大出現数を返す",
+    "path": "daily/algorithm/BoostValueMultiplicity.hpp",
+    "aliases": [
+      "最大頻度",
+      "increment frequency budget",
+      "値をそろえる"
+    ]
+  },
+  {
+    "id": "bag-minimum-unit-edit-spread",
+    "family": "multiset",
+    "title": "単位増減で最大と最小の差を縮める",
+    "problem": "非負整数の多重集合に対して、合計 $B$ 手以内で任意の要素を 1 ずつ増減する。",
+    "result": "最大値と最小値の差の最小値を求める",
+    "path": "daily/algorithm/BudgetedValueSpread.hpp",
+    "aliases": [
+      "spread minimization",
+      "最大最小差",
+      "単位増減"
+    ]
+  },
+  {
+    "id": "bag-increment-mex-costs",
+    "family": "multiset",
+    "title": "単位加算で各 MEX にする最小手数",
+    "problem": "非負整数の多重集合 $P$ に対し、1 回で 1 要素を 1 増やす。",
+    "result": "各 $k=0,\\ldots,N$ を最小の欠けた非負整数にする最小手数を列挙する",
+    "path": "daily/algorithm/IncrementMexProfile.hpp",
+    "aliases": [
+      "MEX and array",
+      "mex 操作",
+      "全mex最小値"
+    ]
+  },
+  {
+    "id": "bag-minimum-payment-patches",
+    "family": "multiset",
+    "title": "部分集合で全額を支払えるよう硬貨を追加する",
+    "problem": "各額面を一度だけ使える手持ち硬貨と上限 $T$ に対し、正整数額面の硬貨を何枚か自由に追加できる。",
+    "result": "全額 $1,\\ldots,T$ に対応する最少枚数の追加硬貨そのものを返す",
+    "path": "daily/algorithm/SubsetPaymentPatches.hpp",
+    "aliases": [
+      "patching array",
+      "連続支払",
+      "欠損補完"
+    ]
+  },
+  {
+    "id": "bag-minimum-dyadic-bill-splits",
+    "family": "multiset",
+    "title": "二冪額面を半分に両替して指定額を作る",
+    "problem": "$1,2,4,\\ldots$ の額面からなる手持ち硬貨がある。1 手で 2 以上の一枚を半額 2 枚に替える。余りは使用しなくてよい。",
+    "result": "部分集合でちょうど指定額を支払うための最小両替数を求める",
+    "path": "daily/algorithm/DyadicBillBreaking.hpp",
+    "aliases": [
+      "fill the bag",
+      "power of two split",
+      "二冪両替"
+    ]
+  },
+  {
+    "id": "bag-absorb-all-start-indices",
+    "family": "multiset",
+    "title": "他の山をすべて吸収できる初期山を列挙する",
+    "problem": "非負の質量を持つ山の一つを選ぶ。現在の質量以下の未使用の山を 1 個吸収し、その質量を得る。",
+    "result": "すべて吸収可能な初期山の元添字を返す",
+    "path": "daily/algorithm/AbsorbableStartingPiles.hpp",
+    "aliases": [
+      "吸収合併",
+      "eat the piles",
+      "accumulating victory"
+    ]
+  },
+  {
+    "id": "bag-maximum-dyadic-sum-pairs",
+    "family": "multiset",
+    "title": "和が 2 の冪になる正整数ペアを最大化する",
+    "problem": "正整数から 2 要素ずつ取り、その和が 2 の冪であるペアのみを消せる。",
+    "result": "可能な最大消去ペア数を求める",
+    "path": "daily/algorithm/DyadicSumPairs.hpp",
+    "aliases": [
+      "power of two sum",
+      "2冪和",
+      "二冪ペア"
+    ]
+  },
+  {
+    "id": "bag-minimum-two-seat-containers",
+    "family": "multiset",
+    "title": "容量制限のある 2 人乗りボートに詰める",
+    "problem": "各品物の重さと容量 $C$ が与えられる。各容器には 2 品まで入れられ、合計は $C$ 以下とする。",
+    "result": "すべてを入れる最小容器数を求める",
+    "path": "daily/algorithm/TwoSeatPacking.hpp",
+    "aliases": [
+      "二人乗り",
+      "ferris wheel",
+      "rescue boats"
+    ]
+  },
+  {
+    "id": "bag-suit-melds-possible",
+    "family": "multiset",
+    "title": "数牌を順子と刻子、指定なら雀頭に分ける",
+    "problem": "数字ごとの枚数から、同数 3 枚または連続する数字 3 枚を何度でも取り除く。必要に応じて同数 2 枚をちょうど一度使う。",
+    "result": "すべての牌を取り切れるか判定する",
+    "path": "daily/algorithm/SuitMeldDecomposition.hpp",
+    "aliases": [
+      "mahjong melds",
+      "麻雀",
+      "面子分解"
+    ]
+  },
+  {
+    "id": "bag-maximum-group-mex-sum",
+    "family": "multiset",
+    "title": "複数の袋に分配して MEX の総和を最大にする",
+    "problem": "非負整数を自由に $K$ 袋へ分配する。各袋の最小の欠けた非負整数を MEX とする。",
+    "result": "MEX の総和の最大値を求める",
+    "path": "daily/algorithm/DisjointMexAllocation.hpp",
+    "aliases": [
+      "MEX maximize",
+      "複数袋",
+      "mex sum"
+    ]
+  },
+  {
+    "id": "bag-maximum-strong-teams",
+    "family": "multiset",
+    "title": "人数と最低技能の積が基準を満たすチームを作る",
+    "problem": "各人の技能と基準値 $T$ に対し、同じ人を二度使わず、人数と最低技能の積が $T$ 以上のチームを作る。",
+    "result": "作れる非空チームの最大数を求める",
+    "path": "daily/algorithm/MinimumSkillTeamPacking.hpp",
+    "aliases": [
+      "team strength",
+      "最低スキル",
+      "team formation"
+    ]
+  },
+  {
+    "id": "bag-maximum-trimmed-rectangle-area",
+    "family": "multiset",
+    "title": "各棒を 1 以内だけ削って長方形面積の和を最大化する",
+    "problem": "各棒を高々 1 だけ短くし、等長 2 本を 2 組使って正の辺長の長方形を作る。棒は使い捨てで余りも許す。",
+    "result": "長方形の面積和の最大値を求める",
+    "path": "daily/algorithm/OneTrimStickRectangles.hpp",
+    "aliases": [
+      "rectangle sticks",
+      "棒を削る",
+      "stick pairs"
+    ]
+  }
+]

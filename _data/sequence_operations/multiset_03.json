@@ -1,0 +1,184 @@
+[
+  {
+    "id": "bag-equalize-with-125-decrements",
+    "family": "multiset",
+    "title": "1・2・5 の引き算で全値をそろえる",
+    "problem": "一手で 1 要素から 1、2、5 のいずれかを引く。整数は負になってもよい。",
+    "result": "全値を等しくする最小手数を求める",
+    "path": "daily/algorithm/CouponDecrementEqualization.hpp",
+    "aliases": [
+      "equal chocolates",
+      "1 2 5",
+      "引き算で統一"
+    ]
+  },
+  {
+    "id": "bag-clone-and-swap-equalization",
+    "family": "multiset",
+    "title": "袋全体の複製と交換で一色の袋を作る",
+    "problem": "袋の複製に 1 手、任意の 2 袋間で品を 1 個ずつ交換するのに 1 手かかる。初めに袋は 1 個。",
+    "result": "いずれかの袋を一色にする最小手数を求める",
+    "path": "daily/algorithm/ArrayCloneEqualization.hpp",
+    "aliases": [
+      "array cloning",
+      "配列コピー",
+      "一色化"
+    ]
+  },
+  {
+    "id": "bag-minimum-splash-damage-rounds",
+    "family": "multiset",
+    "title": "一斉ダメージと単体追加ダメージで全 HP を尽くす",
+    "problem": "各ラウンドは全員に $B$ ダメージ、選んだ 1 体には追加で $A$ ダメージを与える。負の HP は 0 と扱う。",
+    "result": "全 HP を 0 にする最少ラウンド数を求める",
+    "path": "daily/algorithm/SplashDamageRounds.hpp",
+    "aliases": [
+      "Widespread",
+      "全体攻撃",
+      "focused damage"
+    ]
+  },
+  {
+    "id": "bag-minimum-parity-deviation",
+    "family": "multiset",
+    "title": "偶数半減・奇数倍化で値域を最小にする",
+    "problem": "正整数に対し、選んだ値が偶数なら半分に、奇数なら 2 倍にできる。",
+    "result": "最終的な最大値と最小値の差の最小値を求める",
+    "path": "daily/algorithm/ParityDeviationReduction.hpp",
+    "aliases": [
+      "minimum deviation",
+      "奇数倍化",
+      "偶数半減"
+    ]
+  },
+  {
+    "id": "bag-two-pile-payments",
+    "family": "multiset",
+    "title": "2 山から異なる額を同時に消費する",
+    "problem": "2 山の残高 $P,Q$ と一手の消費額 $a,b$ がある。どちらの山から $a$ を取るかは手ごとに選べる。",
+    "result": "両方を同時に使い切る手数または不可能を求める",
+    "path": "daily/algorithm/TwoPilePayment.hpp",
+    "aliases": [
+      "coin piles",
+      "2山",
+      "対称消費"
+    ]
+  },
+  {
+    "id": "bag-minimum-squared-piles",
+    "family": "multiset",
+    "title": "単位減算の予算内で二乗和を最小にする",
+    "problem": "各手で正の山一つから 1 を取り去る。使える手数は $B$ 以下である。",
+    "result": "残高の二乗和の最小値を求める",
+    "path": "daily/algorithm/SquaredPileReduction.hpp",
+    "aliases": [
+      "squared difference",
+      "二乗損失",
+      "山を削る"
+    ]
+  },
+  {
+    "id": "bag-maximum-equal-portion",
+    "family": "multiset",
+    "title": "同じ大きさの K 個の取り分を切る",
+    "problem": "山を自由に整数サイズに切れるが、別の山どうしを合体できない。余りを捨てて、同じ正のサイズの取り分を $K$ 個以上作る。",
+    "result": "取り分サイズの最大値を求める",
+    "path": "daily/algorithm/PortionCutting.hpp",
+    "aliases": [
+      "equal candy portions",
+      "取り分",
+      "棒を等長に切る"
+    ]
+  },
+  {
+    "id": "bag-fewest-remaining-classes",
+    "family": "multiset",
+    "title": "取り除ける個数の範囲で残る色数を最小にする",
+    "problem": "多重集合から最大 $K$ 個削除できる。",
+    "result": "残る異なる値の数の最小値を返す",
+    "path": "daily/algorithm/BudgetedClassErasure.hpp",
+    "aliases": [
+      "least unique integers",
+      "色全消去",
+      "distinct after removal"
+    ]
+  },
+  {
+    "id": "bag-maximum-incremented-rank",
+    "family": "multiset",
+    "title": "単位加算で指定順位の値を最大化する",
+    "problem": "任意の要素に合計 $B$ 以下の単位加算を適用する。順位は昇順・0 始まりで与える。",
+    "result": "操作後の指定順位の最大値を求める",
+    "path": "daily/algorithm/BudgetedOrderStatistic.hpp",
+    "aliases": [
+      "maximum median",
+      "中央値を上げる",
+      "rank increment"
+    ]
+  },
+  {
+    "id": "bag-minimum-dice-sum-edits",
+    "family": "multiset",
+    "title": "面の書き換えで 2 袋の合計をそろえる",
+    "problem": "両袋のサイコロの目は $1,\\ldots,F$。各手で 1 個を任意の有効な目に変えられる。",
+    "result": "両袋の目の和を等しくする最少変更数を求める",
+    "path": "daily/algorithm/DiceSumEdits.hpp",
+    "aliases": [
+      "equal sum dice",
+      "ダイス合計",
+      "面変更"
+    ]
+  },
+  {
+    "id": "bag-fair-sum-exchange-count",
+    "family": "multiset",
+    "title": "各袋から 1 個ずつ交換して総和を等しくする",
+    "problem": "非負整数の 2 袋からちょうど 1 個ずつ選んで交換する。",
+    "result": "交換後の総和が等しくなる元添字の組数を求める",
+    "path": "daily/algorithm/FairSingleExchange.hpp",
+    "aliases": [
+      "fair candy swap",
+      "公平交換",
+      "総和一致"
+    ]
+  },
+  {
+    "id": "bag-long-streak-decomposition",
+    "family": "multiset",
+    "title": "長さが K 以上の連続値列にすべて分ける",
+    "problem": "非負整数の多重集合を、長さが $K$ 以上で隣接項が 1 増える列に分割する。各列の長さは異なってよい。",
+    "result": "全個体を使い切れるか判定する",
+    "path": "daily/algorithm/MinimumLengthStreakPacking.hpp",
+    "aliases": [
+      "split consecutive subsequences",
+      "長さ下限",
+      "連続値列分割"
+    ]
+  },
+  {
+    "id": "bag-monochrome-orders-possible",
+    "family": "multiset",
+    "title": "同色のみの分割不可注文を在庫から満たす",
+    "problem": "色別の在庫と顧客別の注文個数がある。各人への品は単一色に限るが、ある色を複数人へ配ってもよい。",
+    "result": "全注文を満たせるか判定する",
+    "path": "daily/algorithm/MonochromeOrderFulfillment.hpp",
+    "aliases": [
+      "distribute repeating integers",
+      "注文割当",
+      "同じ色で納品"
+    ]
+  },
+  {
+    "id": "bag-minimum-last-stone",
+    "family": "multiset",
+    "title": "2 個の石をぶつけて最後の石を軽くする",
+    "problem": "任意の 2 石 $a,b$ を選び、差の絶対値の石 1 個に置き換える。差 0 は消える。",
+    "result": "石が高々 1 個になるまで操作したときの最小残量を求める",
+    "path": "daily/algorithm/LastStoneDiscrepancy.hpp",
+    "aliases": [
+      "last stone weight II",
+      "石の衝突",
+      "差の合成"
+    ]
+  }
+]
