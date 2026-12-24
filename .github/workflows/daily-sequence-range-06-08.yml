@@ -1,0 +1,91 @@
+name: Daily range operation plans 06 through 08
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/daily-sequence-range-06-08.yml'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_06.json'
+      - 'daily/algorithm/PlateauUnitGrowth.hpp'
+      - 'docs/algorithm/PlateauUnitGrowth.md'
+      - 'daily/algorithm/RightHalfCopyUniform.hpp'
+      - 'docs/algorithm/RightHalfCopyUniform.md'
+      - 'daily/algorithm/SeededEnergyExpansion.hpp'
+      - 'docs/algorithm/SeededEnergyExpansion.md'
+      - 'daily/algorithm/ComplementPairErasure.hpp'
+      - 'docs/algorithm/ComplementPairErasure.md'
+      - 'daily/algorithm/MenorahExceptOneFlips.hpp'
+      - 'docs/algorithm/MenorahExceptOneFlips.md'
+      - 'daily/algorithm/EqualEndpointBlockErasure.hpp'
+      - 'docs/algorithm/EqualEndpointBlockErasure.md'
+      - 'daily/algorithm/MedianTripleContraction.hpp'
+      - 'docs/algorithm/MedianTripleContraction.md'
+      - 'daily/algorithm/PositiveComponentPeeling.hpp'
+      - 'docs/algorithm/PositiveComponentPeeling.md'
+      - 'daily/algorithm/SharedBitFloorHalving.hpp'
+      - 'docs/algorithm/SharedBitFloorHalving.md'
+      - 'daily/algorithm/NeighborSplashReduction.hpp'
+      - 'docs/algorithm/NeighborSplashReduction.md'
+      - 'tests/sequence_transforms/check_range_06.py'
+      - 'tests/sequence_transforms/range_06.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_07.json'
+      - 'daily/algorithm/OrderedPositiveSplitRepair.hpp'
+      - 'docs/algorithm/OrderedPositiveSplitRepair.md'
+      - 'daily/algorithm/IncreasingReplacementPalette.hpp'
+      - 'docs/algorithm/IncreasingReplacementPalette.md'
+      - 'daily/algorithm/AbsoluteDistanceSortingCenters.hpp'
+      - 'docs/algorithm/AbsoluteDistanceSortingCenters.md'
+      - 'daily/algorithm/OneRangeOffsetFrequency.hpp'
+      - 'docs/algorithm/OneRangeOffsetFrequency.md'
+      - 'daily/algorithm/LeftmostUphillIncrement.hpp'
+      - 'docs/algorithm/LeftmostUphillIncrement.md'
+      - 'daily/algorithm/BankComplementSorting.hpp'
+      - 'docs/algorithm/BankComplementSorting.md'
+      - 'daily/algorithm/MirroredDifferenceChanges.hpp'
+      - 'docs/algorithm/MirroredDifferenceChanges.md'
+      - 'daily/algorithm/BudgetRadiusPowerFloor.hpp'
+      - 'docs/algorithm/BudgetRadiusPowerFloor.md'
+      - 'daily/algorithm/OriginalStockHeapRetreat.hpp'
+      - 'docs/algorithm/OriginalStockHeapRetreat.md'
+      - 'daily/algorithm/ParallelDescentErosion.hpp'
+      - 'docs/algorithm/ParallelDescentErosion.md'
+      - 'tests/sequence_transforms/check_range_07.py'
+      - 'tests/sequence_transforms/range_07.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_08.json'
+      - 'daily/algorithm/NoncoprimeNeighborMerges.hpp'
+      - 'docs/algorithm/NoncoprimeNeighborMerges.md'
+      - 'daily/algorithm/DiscreteWaterPour.hpp'
+      - 'docs/algorithm/DiscreteWaterPour.md'
+      - 'daily/algorithm/PrefixMexAppendConstruction.hpp'
+      - 'docs/algorithm/PrefixMexAppendConstruction.md'
+      - 'daily/algorithm/MirrorCreaseFolding.hpp'
+      - 'docs/algorithm/MirrorCreaseFolding.md'
+      - 'daily/algorithm/WeightedZigzagDecrements.hpp'
+      - 'docs/algorithm/WeightedZigzagDecrements.md'
+      - 'daily/algorithm/MaximumZeroPrefixRepairs.hpp'
+      - 'docs/algorithm/MaximumZeroPrefixRepairs.md'
+      - 'daily/algorithm/PivotMinimumPrefixSignFlips.hpp'
+      - 'docs/algorithm/PivotMinimumPrefixSignFlips.md'
+      - 'daily/algorithm/PairSumGapInsertion.hpp'
+      - 'docs/algorithm/PairSumGapInsertion.md'
+      - 'daily/algorithm/DequeInsertionInversionMinimum.hpp'
+      - 'docs/algorithm/DequeInsertionInversionMinimum.md'
+      - 'daily/algorithm/MinimumFrontQueueRemoval.hpp'
+      - 'docs/algorithm/MinimumFrontQueueRemoval.md'
+      - 'tests/sequence_transforms/check_range_08.py'
+      - 'tests/sequence_transforms/range_08.cpp'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate operation catalog and all sets of examples and oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          python3 .verify-helper/docs/check-operation-catalog.py
+          for batch in 06 07 08; do python3 tests/sequence_transforms/check_range_${batch}.py; done
