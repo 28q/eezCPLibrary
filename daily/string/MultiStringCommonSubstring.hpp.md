@@ -7,8 +7,15 @@ data:
       \u8F9E\u306E\u7D22\u5F15 (SuffixIndex)"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/FixedWordBuildAndRewrite.hpp
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
+      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+  - icon: ':warning:'
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_02.cpp
+    title: tests/fixed_string_operations_02.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-multi-string-longest-common-substring.test.cpp
@@ -173,6 +180,8 @@ data:
   path: daily/string/MultiStringCommonSubstring.hpp
   requiredBy:
   - tests/daily_substring_queries.cpp
+  - tests/fixed_string_operations_02.cpp
+  - daily/string/FixedWordBuildAndRewrite.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

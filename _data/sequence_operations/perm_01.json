@@ -1,0 +1,166 @@
+[
+  {
+    "id": "weighted-swap-cost",
+    "family": "perm",
+    "title": "要素の重みに比例する交換費用",
+    "problem": "各要素に重みがある置換に対し、2要素の重みの和を毎回支払って整列する最小費用を求める。",
+    "result": "最小費用。手数最小とは異なる。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "weighted-swap-cost",
+    "aliases": [
+      "weighted element swap",
+      "min cost sort",
+      "ALDS1_6_D"
+    ]
+  },
+  {
+    "id": "gather-k-consecutive-marks",
+    "family": "perm",
+    "title": "印を K 個連続させる隣接交換",
+    "problem": "二値列と K に対し、どこかに K 個連続する 1 を作る最小隣接交換数を求める。",
+    "result": "最小手数・移動後の左端・選んだ印の初期順位。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "gather-k-consecutive-marks",
+    "aliases": [
+      "gather k consecutive ones",
+      "隣接交換 1を集める",
+      "LC1703"
+    ]
+  },
+  {
+    "id": "seat-couples-together",
+    "family": "perm",
+    "title": "ペアを隣席にする任意交換",
+    "problem": "全員が違う座席列に対し、各ペアを座席 (0,1),(2,3),… のどこかに同席させる。",
+    "result": "任意交換の最短手順。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "seat-couples-together",
+    "aliases": [
+      "couples holding hands",
+      "夫婦 座席 交換",
+      "LC765"
+    ]
+  },
+  {
+    "id": "join-permutation-cycles",
+    "family": "perm",
+    "title": "置換を一つのサイクルにまとめる交換",
+    "problem": "空でない置換の2位置の行き先を交換し、全頂点が1サイクルになる最小手順を求める。",
+    "result": "最小交換回数とその手順。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "join-permutation-cycles",
+    "aliases": [
+      "merge permutation cycles",
+      "単一サイクル化 交換"
+    ]
+  },
+  {
+    "id": "left-to-right-swap-passes",
+    "family": "perm",
+    "title": "左から右へ掃引する隣接交換",
+    "problem": "1パスで隣接辺を左から順に1回ずつ訪れ、各辺で交換するか選んで整列する。",
+    "result": "必要なパスの最小数。空の確認パスは含めない。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "left-to-right-swap-passes",
+    "aliases": [
+      "left to right swap pass",
+      "bubble sort passes",
+      "バブルソート 掃引回数"
+    ]
+  },
+  {
+    "id": "burnt-pancake-plan",
+    "family": "perm",
+    "title": "向き付き接頭辞反転（焦げたパンケーキ）",
+    "problem": "符号付き置換に対し、接頭辞の順序と全符号を同時に反転して正の昇順に整列する。",
+    "result": "長さの列として 3N 回以下の手順。最短保証なし。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "burnt-pancake-plan",
+    "aliases": [
+      "burnt pancake sorting",
+      "符号付きパンケーキ",
+      "signed prefix flip"
+    ]
+  },
+  {
+    "id": "independent-sort-chunks",
+    "family": "perm",
+    "title": "独立にソートできる最も細かい区間分割",
+    "problem": "比較可能な列に対し、各区間を個別に昇順ソートすると全列が整列する最大個数の連続区間を求める。",
+    "result": "各区間の排他的右端。重複可。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "independent-sort-chunks",
+    "aliases": [
+      "max chunks sorted",
+      "独立ソート 分割",
+      "LC768"
+    ]
+  },
+  {
+    "id": "minimum-color-block-order",
+    "family": "perm",
+    "title": "色の並び順も選べるブロック化",
+    "problem": "各色の出現を1つの連続区間にまとめる。色ブロックの順序を自由に選んだときの最小隣接交換数を求める。",
+    "result": "最小手数と最適な色順。色数20以下。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "minimum-color-block-order",
+    "aliases": [
+      "group colors into blocks",
+      "色順 ビットDP 隣接交換"
+    ]
+  },
+  {
+    "id": "strict-wiggle-arrangement",
+    "family": "perm",
+    "title": "厳密な谷・山交互の並べ替え",
+    "problem": "重複を許す列を並べ替え、偶数位置を谷、奇数位置を山とする厳密不等式をすべて満たす列を求める。",
+    "result": "可能なら実際の順列、無理なら nullopt。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "strict-wiggle-arrangement",
+    "aliases": [
+      "strict wiggle sort",
+      "厳密な山谷",
+      "LC324"
+    ]
+  },
+  {
+    "id": "descending-prefix-rotations",
+    "family": "perm",
+    "title": "長い接頭辞から順に回して整列",
+    "problem": "長さ N,N−1,…,1 の順に各接頭辞を一度ずつ右巡回シフトして置換を整列する。",
+    "result": "各長さに対する一意な正規化回転量。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "descending-prefix-rotations",
+    "aliases": [
+      "twist permutation",
+      "prefix rotations descending",
+      "CF1650D"
+    ]
+  },
+  {
+    "id": "least-one-interval-reversal",
+    "family": "perm",
+    "title": "1区間の反転で辞書順最小化",
+    "problem": "重複を許す列に対し、高々1回の区間反転後に得られる辞書順最小列の反転区間を求める。",
+    "result": "半開区間。無操作が最適なら空区間。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "least-one-interval-reversal",
+    "aliases": [
+      "lexicographic single reversal",
+      "一回反転 辞書順最小"
+    ]
+  },
+  {
+    "id": "minimum-disjoint-reversals",
+    "family": "perm",
+    "title": "重ならない区間反転の最小個数",
+    "problem": "2列に対し、互いに素な区間を各1回反転して目標列に一致させる。",
+    "result": "最小個数の区間列。無理なら nullopt。",
+    "path": "daily/algorithm/PermutationArrangementPlans.hpp",
+    "anchor": "minimum-disjoint-reversals",
+    "aliases": [
+      "minimum disjoint reversals",
+      "重ならない反転 最小"
+    ]
+  }
+]

@@ -105,8 +105,8 @@ data:
   isVerificationFile: false
   path: fast/dp/TightHeightAlphabeticTree.hpp
   requiredBy:
-  - benchmarks/tight_height_alphabetic_tree.cpp
   - tests/tight_height_alphabetic_tree.cpp
+  - benchmarks/tight_height_alphabetic_tree.cpp
   timestamp: '2026-12-22 13:08:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

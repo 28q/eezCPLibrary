@@ -322,8 +322,8 @@ data:
   isVerificationFile: false
   path: daily/geometry/ConvexSurdLatticeIndex.hpp
   requiredBy:
-  - verify/custom/convex_surd_lattice_index.cpp
   - tests/convex_surd_lattice_index.cpp
+  - verify/custom/convex_surd_lattice_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

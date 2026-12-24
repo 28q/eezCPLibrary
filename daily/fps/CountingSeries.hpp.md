@@ -754,18 +754,18 @@ data:
   isVerificationFile: false
   path: daily/fps/CountingSeries.hpp
   requiredBy:
-  - daily/fps/QPolynomial.hpp
-  - daily/fps/GeometricMoments.hpp
-  - daily/fps/RiordanArray.hpp
+  - tests/daily_fps_toolkit.cpp
+  - tests/daily_fps_steps.cpp
+  - tests/daily_weighted_cycle_orbits.cpp
+  - tests/daily_fps_enumeration.cpp
+  - tests/daily_fps_moments.cpp
+  - tests/daily_fps_transforms.cpp
+  - daily/fps/WeightedCycleOrbits.hpp
   - daily/fps/PolynomialSamples.hpp
   - daily/fps/LabeledStructures.hpp
-  - daily/fps/WeightedCycleOrbits.hpp
-  - tests/daily_fps_steps.cpp
-  - tests/daily_fps_transforms.cpp
-  - tests/daily_fps_moments.cpp
-  - tests/daily_fps_enumeration.cpp
-  - tests/daily_weighted_cycle_orbits.cpp
-  - tests/daily_fps_toolkit.cpp
+  - daily/fps/RiordanArray.hpp
+  - daily/fps/QPolynomial.hpp
+  - daily/fps/GeometricMoments.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

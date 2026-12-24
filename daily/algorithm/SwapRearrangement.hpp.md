@@ -10,6 +10,9 @@ data:
     title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
     path: tests/daily_swap_rearrangement.cpp
     title: tests/daily_swap_rearrangement.cpp
   _extendedVerifiedWith: []
@@ -260,6 +263,7 @@ data:
   path: daily/algorithm/SwapRearrangement.hpp
   requiredBy:
   - tests/daily_swap_rearrangement.cpp
+  - tests/daily_sequence_judge_samples.cpp
   timestamp: '2026-12-24 00:34:36+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -9,6 +9,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_adjacent_triple_rotation.cpp
     title: tests/daily_adjacent_triple_rotation.cpp
+  - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -194,6 +197,7 @@ data:
   isVerificationFile: false
   path: daily/algorithm/AdjacentTripleRotation.hpp
   requiredBy:
+  - tests/daily_sequence_judge_samples.cpp
   - tests/daily_adjacent_triple_rotation.cpp
   timestamp: '2026-12-24 01:06:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
@@ -248,3 +252,7 @@ int main() {
 ## 計算量・検証
 
 判定・圧縮手順の生成はともに $O(N\log N)$ 時間、$O(N)$ 空間。展開は出力する操作数を $K$ として $O(K)$ 時間。標準の右回転を $1$ 本の有向辺として BFS を行い、重複列を含む 71,470 組で可否と手順再生を照合した。長さ 20 万で 50 億回の右回転になる例を、10 万段階に圧縮したまま検査する。
+
+## 対応する問題
+
+[AtCoder ARC136 B — Triple Shift](https://atcoder.jp/contests/arc136/tasks/arc136_b) は、連続する 3 項にこのライブラリと同じ向きの右回転だけを許す。任意の 3 添字を選ぶ操作ではない。入力の 2 列をそのまま `adjacent_triple_rotation_reachable(a,b)` に渡し、真なら `Yes`、偽なら `No` を出力すればよい。重複値も許される。手順の生成や展開は不要。公式 3 サンプルの判定をローカルで確認した（オンライン提出ではない）。

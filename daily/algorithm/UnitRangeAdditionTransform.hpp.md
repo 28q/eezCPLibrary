@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/LengthCappedRangeIncrement.hpp
+    title: "\u9577\u3055\u4E0A\u9650\u3064\u304D\u306E\u533A\u9593 +1 \u3067\u76EE\
+      \u6A19\u5217\u306B\u3059\u308B\u6700\u5C0F\u624B\u6570"
+  - icon: ':warning:'
     path: tests/daily_fixed_step_range_addition.cpp
     title: tests/daily_fixed_step_range_addition.cpp
+  - icon: ':warning:'
+    path: tests/daily_length_capped_range_increment.cpp
+    title: tests/daily_length_capped_range_increment.cpp
   - icon: ':warning:'
     path: tests/daily_unit_range_addition_transform.cpp
     title: tests/daily_unit_range_addition_transform.cpp
@@ -265,6 +272,8 @@ data:
   requiredBy:
   - tests/daily_fixed_step_range_addition.cpp
   - tests/daily_unit_range_addition_transform.cpp
+  - tests/daily_length_capped_range_increment.cpp
+  - daily/algorithm/LengthCappedRangeIncrement.hpp
   timestamp: '2026-12-24 01:28:22+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

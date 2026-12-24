@@ -30,6 +30,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_inversion_only_adjacent_swaps.cpp
     title: tests/daily_inversion_only_adjacent_swaps.cpp
+  - icon: ':warning:'
+    path: tests/daily_palindrome_swap_composition.cpp
+    title: tests/daily_palindrome_swap_composition.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -137,13 +140,14 @@ data:
   isVerificationFile: false
   path: daily/string/AdjacentSwapStringDistance.hpp
   requiredBy:
-  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-  - daily/algorithm/FixedStrideSwapPlan.hpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/daily_palindrome_swap_composition.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

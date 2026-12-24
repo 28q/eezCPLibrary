@@ -3,15 +3,29 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/FixedWordBuildAndRewrite.hpp
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
+      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+  - icon: ':warning:'
     path: daily/string/PrefixCoverIndex.hpp
     title: "\u6587\u5B57\u5217\u5168\u4F53\u3092\u8986\u3046\u63A5\u982D\u8F9E\u306E\
       \u9577\u3055"
+  - icon: ':warning:'
+    path: daily/string/TandemPrefixDeletionPlan.hpp
+    title: "\u63A5\u982D\u8F9E\u304C 2 \u56DE\u7D9A\u304F\u3068\u304D\u3060\u3051\u524D\
+      \u534A\u3092\u6D88\u3059"
   - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
   - icon: ':warning:'
     path: tests/daily_text_cover_and_fuzzy.cpp
     title: tests/daily_text_cover_and_fuzzy.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_01.cpp
+    title: tests/fixed_string_operations_01.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_02.cpp
+    title: tests/fixed_string_operations_02.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
@@ -46,9 +60,13 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
-  - daily/string/PrefixCoverIndex.hpp
   - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/fixed_string_operations_01.cpp
   - tests/daily_string.cpp
+  - tests/fixed_string_operations_02.cpp
+  - daily/string/PrefixCoverIndex.hpp
+  - daily/string/TandemPrefixDeletionPlan.hpp
+  - daily/string/FixedWordBuildAndRewrite.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

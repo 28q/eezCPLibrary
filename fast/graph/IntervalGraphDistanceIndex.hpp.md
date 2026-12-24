@@ -166,8 +166,8 @@ data:
   isVerificationFile: false
   path: fast/graph/IntervalGraphDistanceIndex.hpp
   requiredBy:
-  - benchmarks/interval_graph_distance_index.cpp
   - tests/interval_graph_distance_index.cpp
+  - benchmarks/interval_graph_distance_index.cpp
   timestamp: '2026-12-22 12:15:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

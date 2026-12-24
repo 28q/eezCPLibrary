@@ -72,16 +72,18 @@ data:
     \ blocks:\n                raise ValueError(f\"{header}: no standalone C++ example\"\
     )\n            for code in blocks:\n                source = d / (header + \"\
     -example.cpp\")\n                source.write_text(code)\n                build(source)\n\
-    \                cnt += 1\n        print(\"Checking ABC233 F official samples\
-    \ + independent cap/replay cases\", flush=True)\n        build(ROOT / \"verification/abc233f_leaf_routing.cpp\"\
+    \                cnt += 1\n        print(\"Checking original contest-format adapters:\
+    \ ARC136 B, UVa 514 and CSES 1162\", flush=True)\n        build(ROOT / \"tests/daily_sequence_judge_samples.cpp\"\
+    )\n        print(\"Checking ABC233 F official samples + independent cap/replay\
+    \ cases\", flush=True)\n        build(ROOT / \"verification/abc233f_leaf_routing.cpp\"\
     , run=False)\n        subprocess.run([sys.executable, str(ROOT / \"verification/check_abc233f_leaf_routing.py\"\
     ),\n                        str(exe)], check=True)\n\n        joint = d / \"joint.cpp\"\
     \n        joint.write_text(joint_source())\n        build(joint)\n        # Timing\
     \ is not a portable pass/fail threshold; keep the benchmark buildable.\n     \
     \   build(ROOT / \"benchmarks/pancake_prefix_rearrangement.cpp\", run=False)\n\
     \        print(f\"Passed: {len(MODULES)} oracle programs, {cnt} guide examples,\
-    \ \"\n              \"ABC233 F local checker, joint TU; compiled the optional\
-    \ reproducible benchmark.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
+    \ \"\n              \"4 judge adapters, joint TU; compiled the optional reproducible\
+    \ benchmark.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"
   dependsOn: []
   isVerificationFile: false
   path: tests/sequence_transforms/check_batch2.py

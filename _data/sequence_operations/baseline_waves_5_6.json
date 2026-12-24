@@ -1,0 +1,88 @@
+[
+  {
+    "id": "strict-neighbor-absorption",
+    "path": "daily/algorithm/StrictNeighborAbsorption.hpp",
+    "title": "正整数列を隣接吸収で縮める",
+    "family": "range",
+    "problem": "隣り合う異なる2値で、大きい方が小さい方を吸収して列を目標に一致させる。",
+    "result": "可否と N−M 回の手順。",
+    "aliases": [
+      "隣接 吸収",
+      "strict neighbor absorption",
+      "CF733C"
+    ]
+  },
+  {
+    "id": "halving-multiset-transform",
+    "path": "daily/algorithm/HalvingMultisetTransform.hpp",
+    "title": "切り捨て半減で多重集合を一致させる",
+    "family": "multiset",
+    "problem": "各値を切り捨て半減でき、並べ替えは無料とする。指定多重集合への変換を判定する。",
+    "result": "最小操作数と元要素の割当。",
+    "aliases": [
+      "多重集合 半減",
+      "halving multiset"
+    ]
+  },
+  {
+    "id": "suffix-front-rotation-walks",
+    "path": "daily/algorithm/SuffixFrontRotationWalks.hpp",
+    "title": "接尾辞移動を正確に K 回行う",
+    "family": "perm",
+    "problem": "空でない真の接尾辞を先頭へ移し、ちょうど K 回後に目標列を得る。",
+    "result": "可否とシフト列の通り数。任意の正の64ビット法。",
+    "aliases": [
+      "接尾辞 循環シフト",
+      "suffix rotation walks",
+      "LC2851"
+    ]
+  },
+  {
+    "id": "circular-fixed-mask-window-flips",
+    "path": "daily/algorithm/CircularFixedMaskWindowFlips.hpp",
+    "title": "円環の固定長窓に同じ XOR を施す",
+    "family": "range",
+    "problem": "円環上の連続 K 箇所に同じ固定マスクを XOR して目標列にする。",
+    "result": "可否と最少回数の開始位置。",
+    "aliases": [
+      "円環 窓 XOR",
+      "circular fixed mask window"
+    ]
+  },
+  {
+    "id": "row-column-toggle-plan",
+    "path": "daily/algorithm/RowColumnTogglePlan.hpp",
+    "title": "行・列を反転して観測マスを一致させる",
+    "family": "grid",
+    "problem": "二値盤面で行または列全体を反転する。各行・列の料金を使い、指定マスを一致させる。",
+    "result": "最小料金と同額での最小手数。密・疎観測に対応。",
+    "aliases": [
+      "行列 トグル",
+      "row column toggle sparse"
+    ]
+  },
+  {
+    "id": "length-capped-range-increment",
+    "path": "daily/algorithm/LengthCappedRangeIncrement.hpp",
+    "title": "長さ上限つきの区間加算で一致させる",
+    "family": "range",
+    "problem": "長さ K 以下の連続区間を +1 して元列を目標列へ変換する。",
+    "result": "最小手数と圧縮手順。",
+    "aliases": [
+      "長さ上限 区間加算",
+      "length capped range increment"
+    ]
+  },
+  {
+    "id": "binary-adjacent-swap-flip",
+    "path": "daily/string/BinaryAdjacentSwapFlip.hpp",
+    "title": "隣接交換と1点反転の料金を最小化する",
+    "family": "text",
+    "problem": "二値列に対する隣接交換と1ビット反転を使い、指定列への変換費用を最小化する。",
+    "result": "最小費用と圧縮手順。",
+    "aliases": [
+      "二進列 隣接交換 反転",
+      "weighted binary swap flip"
+    ]
+  }
+]

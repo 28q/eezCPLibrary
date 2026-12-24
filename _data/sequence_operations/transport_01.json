@@ -1,0 +1,146 @@
+[
+  {
+    "id": "tree-one-hole-slide",
+    "family": "transport",
+    "title": "木の空きマスに駒を滑らせる",
+    "problem": "木上の配置 $P,Q$ はそれぞれ空きマスを1個持つ。空きマスと隣の駒を交換して $Q$ にできるかを求める。",
+    "result": "可能なら最短経路（空きマスが通る頂点列）",
+    "path": "daily/algorithm/TreeHoleSlide.hpp",
+    "aliases": [
+      "空所パズル",
+      "空白",
+      "sliding puzzle tree",
+      "single vacancy"
+    ]
+  },
+  {
+    "id": "path-independent-token-slide",
+    "family": "transport",
+    "title": "隣り合わない駒のスライド",
+    "problem": "道上の独立集合 $P,Q$ が与えられる。駒を隣へ1マスずつ動かし、途中も常に独立集合を保って $Q$ を作る最小回数を求める。",
+    "result": "最小回数・同じ駒の連続移動をまとめた手順",
+    "path": "daily/algorithm/PathIndependentTokenSlide.hpp",
+    "aliases": [
+      "独立集合",
+      "駒の移動",
+      "token sliding independent set",
+      "path reconfiguration"
+    ]
+  },
+  {
+    "id": "tree-directed-path-reversals",
+    "family": "transport",
+    "title": "有向路の反転で木の辺の向きを直す",
+    "problem": "同じ木の2通りの辺の向き $P,Q$ が与えられる。現在の向きに沿う単純路を選び、全辺を一度に反転させて $Q$ を作る最小回数を求める。",
+    "result": "最小本数の有向路と各頂点列",
+    "path": "daily/algorithm/TreePathReorientation.hpp",
+    "aliases": [
+      "辺の向き",
+      "有向路反転",
+      "tree reorientation",
+      "directed path reversal"
+    ]
+  },
+  {
+    "id": "tree-telephone-broadcast",
+    "family": "transport",
+    "title": "1対1の通話で木の指定頂点に伝言する",
+    "problem": "根だけが情報を持つ木と対象頂点集合が与えられる。各ラウンドで既知の人が隣の1人に電話できるとき、全対象に知らせる最小ラウンド数を求める。",
+    "result": "最小ラウンド数・各通話の時刻と両端",
+    "path": "daily/algorithm/TreeTelephoneInform.hpp",
+    "aliases": [
+      "電話",
+      "情報伝達",
+      "telephone broadcast",
+      "minimum broadcast time"
+    ]
+  },
+  {
+    "id": "tree-pebble-aggregation",
+    "family": "transport",
+    "title": "木を上るたびに石をまとめる",
+    "problem": "木の初期石数と各頂点の交換レート $k_v$ が与えられる。非根 $v$ の石を $k_v$ 個消費して親に1個作る操作で、根に集められる最大個数を求める。",
+    "result": "根の最大個数・各頂点の圧縮操作回数",
+    "path": "daily/algorithm/TreePebbleGather.hpp",
+    "aliases": [
+      "ペブリング",
+      "石の集約",
+      "tree pebbling",
+      "pebble gathering"
+    ]
+  },
+  {
+    "id": "tree-capacitated-evacuation",
+    "family": "transport",
+    "title": "木の辺ごとに毎時1個ずつ荷物を退避する",
+    "problem": "各頂点に荷物がある。1ラウンドに各辺を親方向へ1個まで同時に動かせるとき、全荷物を根へ運ぶ最小ラウンド数を求める。",
+    "result": "最小完了時刻・各荷物の待機を復元できる到着時間帯",
+    "path": "daily/algorithm/TreePacketEvacuation.hpp",
+    "aliases": [
+      "輻輳",
+      "パケット輸送",
+      "store and forward",
+      "convergecast",
+      "evacuation"
+    ]
+  },
+  {
+    "id": "tree-carpool-gather",
+    "family": "transport",
+    "title": "木の合流点で乗り換えて相乗りする",
+    "problem": "木の各頂点の乗客数と各辺を上る車の定員が与えられる。合流点で自由に乗り換えられるとき、全員を根へ運ぶ最小の延べ走行回数を求める。",
+    "result": "最小延べ走行回数・各辺で必要な便数",
+    "path": "daily/algorithm/TreeCarpoolGather.hpp",
+    "aliases": [
+      "相乗り",
+      "乗車定員",
+      "carpool tree",
+      "minimum fuel cost",
+      "LeetCode 2477"
+    ]
+  },
+  {
+    "id": "tree-radius-collection-walk",
+    "family": "transport",
+    "title": "木の印を半径内から回収して出発点に戻る",
+    "problem": "木上の印と半径 $R$ が与えられる。任意の頂点から出発し、訪れた頂点から距離 $R$ 以内の印を回収して出発点に戻る最短の歩道を求める。",
+    "result": "最短の閉じた歩道（移動回数は長さ−1）",
+    "path": "daily/algorithm/TreeRadiusCollectionWalk.hpp",
+    "aliases": [
+      "木 コイン回収",
+      "半径 回収",
+      "collect coins in a tree",
+      "LeetCode 2603"
+    ]
+  },
+  {
+    "id": "line-sweep-agents",
+    "family": "transport",
+    "title": "複数の走者で数直線上の地点をすべて巡る",
+    "problem": "数直線上の走者の初期位置と対象地点が与えられる。全走者が速さ1で同時に動き、誰かが各地点を訪れるまでの最小時間を求める。",
+    "result": "最小時間・走者ごとの訪問順を表す2つの端点",
+    "path": "daily/algorithm/LineSweepAgents.hpp",
+    "aliases": [
+      "掃引",
+      "複数人 巡回",
+      "Read Time",
+      "CF343C",
+      "LeetCode 2604"
+    ]
+  },
+  {
+    "id": "line-repair-depots",
+    "family": "transport",
+    "title": "ロボットを容量付きの修理工場へ割り当てる",
+    "problem": "数直線上のロボットと受入台数に上限がある工場が与えられる。全台を工場へ割り当てたときの総移動距離の最小値を求める。",
+    "result": "最小総移動距離（定員が足りなければ不可能）",
+    "path": "daily/algorithm/LineRepairDepots.hpp",
+    "aliases": [
+      "位置 割当",
+      "修理工場",
+      "capacitated line assignment",
+      "minimum total distance traveled",
+      "LeetCode 2463"
+    ]
+  }
+]

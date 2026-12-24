@@ -30,6 +30,9 @@ data:
       path: benchmarks/banded_distance_index.cpp
       title: benchmarks/banded_distance_index.cpp
     - icon: ':warning:'
+      path: benchmarks/binary_adjacent_swap_flip.cpp
+      title: benchmarks/binary_adjacent_swap_flip.cpp
+    - icon: ':warning:'
       path: benchmarks/bounded_monotone_marginal.cpp
       title: benchmarks/bounded_monotone_marginal.cpp
     - icon: ':warning:'
@@ -293,17 +296,37 @@ data:
       title: "\u5206\u5272\u56DE\u6570\u3092\u5236\u9650\u3057\u3066\u6700\u5927\u306E\
         \u5C71\u3092\u5C0F\u3055\u304F\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/BalancedPrefixComplement.hpp
+      title: "0 \u3068 1 \u304C\u540C\u6570\u306E\u63A5\u982D\u8F9E\u3060\u3051\u53CD\
+        \u8EE2\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/BasketMinimumExchange.hpp
       title: "2 \u3064\u306E\u888B\u3092\u5024\u306E\u5B89\u3044\u4EA4\u63DB\u3067\
         \u540C\u3058\u306B\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/BatchDumpSiding.hpp
+      title: "\u30B9\u30BF\u30C3\u30AF\u7DDA\u8DEF\u306E\u5168\u8ECA\u3092\u307E\u3068\
+        \u3081\u3066\u51FA\u5EAB\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/BinaryGridRectangles.hpp
       title: "\u4E8C\u5024\u30B0\u30EA\u30C3\u30C9\u306E\u9577\u65B9\u5F62\u30FB\u6B63\
         \u65B9\u5F62"
     - icon: ':warning:'
+      path: daily/algorithm/BinaryMarginSwitchPlan.hpp
+      title: "\u4E8C\u5024\u884C\u5217\u306E\u5468\u8FBA\u548C\u3092\u4FDD\u3064\u30B9\
+        \u30A4\u30C3\u30C1\u3092\u69CB\u6210\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/BoardParityRepair.hpp
+      title: "\u5404\u884C\u30FB\u5404\u5217\u306E\u5076\u5947\u3092\u6700\u5C11\u306E\
+        \u30BB\u30EB\u53CD\u8EE2\u3067\u5408\u308F\u305B\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/BoostValueMultiplicity.hpp
       title: "\u52A0\u7B97\u306E\u4E88\u7B97\u5185\u3067\u4E00\u3064\u306E\u5024\u306E\
         \u983B\u5EA6\u3092\u6700\u5927\u5316\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/BridgeTorchCrossing.hpp
+      title: "1\u672C\u306E\u706F\u308A\u3067\u5168\u54E1\u3092\u6A4B\u306E\u5411\u3053\
+        \u3046\u3078\u6E21\u3059"
     - icon: ':warning:'
       path: daily/algorithm/BudgetedClassErasure.hpp
       title: "\u53D6\u308A\u9664\u3051\u308B\u500B\u6570\u306E\u7BC4\u56F2\u3067\u6B8B\
@@ -316,6 +339,22 @@ data:
       path: daily/algorithm/BudgetedValueSpread.hpp
       title: "\u5358\u4F4D\u5897\u6E1B\u3067\u6700\u5927\u3068\u6700\u5C0F\u306E\u5DEE\
         \u3092\u7E2E\u3081\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/CheckerboardLineSwaps.hpp
+      title: "\u884C\u4EA4\u63DB\u30FB\u5217\u4EA4\u63DB\u3067\u5E02\u677E\u6A21\u69D8\
+        \u3092\u4F5C\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/CircularBeltDispatch.hpp
+      title: "\u5186\u5F62\u30D9\u30EB\u30C8\u3092\u56DE\u3057\u3066\u6307\u5B9A\u9806\
+        \u306B\u53D6\u308A\u51FA\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/CircularFixedMaskWindowFlips.hpp
+      title: "\u5186\u74B0\u306E\u56FA\u5B9A\u9577\u533A\u9593\u3092\u540C\u3058\u30DE\
+        \u30B9\u30AF\u3067 XOR \u3059\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/ClippedLightsOutLine.hpp
+      title: "\u4E2D\u592E\u3068\u4E21\u96A3\u306E\u6D88\u706F\uFF1A\u6545\u969C\u30B9\
+        \u30A4\u30C3\u30C1\u3068\u4FA1\u683C"
     - icon: ':warning:'
       path: daily/algorithm/CombinationGrayWalk.hpp
       title: "\u56FA\u5B9A\u500B\u6570\u306E\u7D44\u5408\u305B\u306EGray\u9806\u5217\
@@ -336,9 +375,21 @@ data:
       title: "1\u30FB2\u30FB5 \u306E\u5F15\u304D\u7B97\u3067\u5168\u5024\u3092\u305D\
         \u308D\u3048\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/CrossLightsOutPlan.hpp
+      title: "\u4E0A\u4E0B\u5DE6\u53F3\u3068\u81EA\u8EAB\u306E\u540C\u6642\u53CD\u8EE2\
+        \u3092\u6700\u77ED\u3067\u89E3\u304F"
+    - icon: ':warning:'
+      path: daily/algorithm/DeficientSquareTrominoes.hpp
+      title: "\u4E00\u30DE\u30B9\u6B20\u3051\u305F\u6B63\u65B9\u5F62\u3092 L \u30C8\
+        \u30ED\u30DF\u30CE\u3067\u6577\u304D\u8A70\u3081\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/DiceSumEdits.hpp
       title: "\u9762\u306E\u66F8\u304D\u63DB\u3048\u3067 2 \u888B\u306E\u5408\u8A08\
         \u3092\u305D\u308D\u3048\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/DictionarySetOneCover.hpp
+      title: "\u6307\u5B9A\u533A\u9593\u3092\u8CB7\u3063\u3066\u5FC5\u8981\u306A\u30D3\
+        \u30C3\u30C8\u3060\u3051\u3092\u7ACB\u3066\u308B"
     - icon: ':warning:'
       path: daily/algorithm/DisjointMexAllocation.hpp
       title: "\u8907\u6570\u306E\u888B\u306B\u5206\u914D\u3057\u3066 MEX \u306E\u7DCF\
@@ -352,33 +403,77 @@ data:
       title: "\u9577\u65B9\u5F62\u306E\u30C9\u30DF\u30CE\u6577\u304D\u8A70\u3081\u3092\
         \u6700\u77ED\u306E 2\xD72 \u56DE\u8EE2\u3067\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/DoubleStackRailYard.hpp
+      title: "2\u672C\u306E\u4E26\u5217\u30B9\u30BF\u30C3\u30AF\u3067\u5217\u8ECA\u3092\
+        \u4E26\u3079\u66FF\u3048\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/DyadicBillBreaking.hpp
       title: "\u4E8C\u51AA\u984D\u9762\u3092\u534A\u5206\u306B\u4E21\u66FF\u3057\u3066\
         \u6307\u5B9A\u984D\u3092\u4F5C\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/DyadicIntervalFlipCost.hpp
+      title: "\u4E8C\u5206\u533A\u9593\u3060\u3051\u3092\u53CD\u8EE2\u3059\u308B\u6700\
+        \u5C0F\u8CBB\u7528"
     - icon: ':warning:'
       path: daily/algorithm/DyadicSumPairs.hpp
       title: "\u548C\u304C 2 \u306E\u51AA\u306B\u306A\u308B\u6B63\u6574\u6570\u30DA\
         \u30A2\u3092\u6700\u5927\u5316\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/EastFacilitatedFlips.hpp
+      title: "\u5DE6\u304C 1 \u306E\u4F4D\u7F6E\u3060\u3051\u70B9\u53CD\u8EE2\u3059\
+        \u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/EqualBitPairFlipDistance.hpp
+      title: "\u96A3\u308A\u5408\u3046\u540C\u8272\u306E 2 \u30D3\u30C3\u30C8\u3092\
+        \u53CD\u8EE2\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/EqualFrequencyPruning.hpp
       title: "\u524A\u9664\u5F8C\u306E\u6B63\u983B\u5EA6\u3092\u3059\u3079\u3066\u305D\
         \u308D\u3048\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/EqualLevelNeighborMerges.hpp
+      title: "\u540C\u3058\u5024\u306E\u96A3\u63A5\u4E8C\u8981\u7D20\u3092\u4E00\u6BB5\
+        \u4E0A\u3078\u4F75\u5408\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/EqualRunErasure.hpp
       title: "\u540C\u3058\u5024\u306E\u9023\u7D9A\u533A\u9593\u3092\u6D88\u3057\u3066\
         \u76EE\u6A19\u5217\u306B\u3059\u308B\u6700\u5C0F\u624B\u6570"
     - icon: ':warning:'
+      path: daily/algorithm/ExactKPositionFlips.hpp
+      title: "\u76F8\u7570\u306A\u308B\u3061\u3087\u3046\u3069 K \u70B9\u3092\u540C\
+        \u6642\u306B\u53CD\u8EE2\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/FairSingleExchange.hpp
       title: "\u5404\u888B\u304B\u3089 1 \u500B\u305A\u3064\u4EA4\u63DB\u3057\u3066\
         \u7DCF\u548C\u3092\u7B49\u3057\u304F\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/FenceHorizontalVerticalStrokes.hpp
+      title: "\u6A2A\u4E00\u6BB5\u3068\u7E26\u4E00\u5217\u306E\u4E8C\u7A2E\u985E\u3067\
+        \u67F5\u3092\u5857\u308B"
     - icon: ':warning:'
       path: daily/algorithm/FixedMaskIntervalXor.hpp
       title: "\u540C\u3058\u30DE\u30B9\u30AF\u306E\u533A\u9593 XOR \u3067\u76EE\u6A19\
         \u5217\u306B\u5408\u308F\u305B\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/FixedRectangleBitBrush.hpp
+      title: "\u56FA\u5B9A\u30B5\u30A4\u30BA\u306E\u9577\u65B9\u5F62\u3092\u53CD\u8EE2\
+        \u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/FixedStrideSwapPlan.hpp
       title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\
         \u5F62\uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
+    - icon: ':warning:'
+      path: daily/algorithm/GlobalDoublePointIncrements.hpp
+      title: "\u5168\u5217\u3092\u500D\u306B\u3059\u308B\u64CD\u4F5C\u3068\u4E00\u70B9\
+        \u52A0\u7B97\u3092\u7D44\u307F\u5408\u308F\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/GridStoneRedistribution.hpp
+      title: "\u96A3\u306E\u30DE\u30B9\u3078\u306E\u77F3\u79FB\u52D5\u3067\u5206\u5E03\
+        \u3092\u4E00\u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/HalvingMultisetTransform.hpp
+      title: "\u8981\u7D20\u3092\u5207\u308A\u6368\u3066\u534A\u6E1B\u3057\u3066 2\
+        \ \u3064\u306E\u591A\u91CD\u96C6\u5408\u3092\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':warning:'
       path: daily/algorithm/IncreasingColorGroups.hpp
       title: "\u540C\u8272\u3092\u91CD\u306D\u305A\u5927\u304D\u3055\u304C\u5897\u3048\
@@ -424,6 +519,25 @@ data:
       title: "\u5DE6\u96A3\u306E\u5024\u3092\u30B3\u30D4\u30FC\u3057\u3066\u5217\u3092\
         \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
     - icon: ':warning:'
+      path: daily/algorithm/LengthCappedRangeIncrement.hpp
+      title: "\u9577\u3055\u4E0A\u9650\u3064\u304D\u306E\u533A\u9593 +1 \u3067\u76EE\
+        \u6A19\u5217\u306B\u3059\u308B\u6700\u5C0F\u624B\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/LineOverwriteRecovery.hpp
+      title: "\u884C\u30FB\u5217\u3092\u5358\u8272\u3067\u4E0A\u66F8\u304D\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/LineRepairDepots.hpp
+      title: "\u30ED\u30DC\u30C3\u30C8\u3092\u5BB9\u91CF\u4ED8\u304D\u306E\u4FEE\u7406\
+        \u5DE5\u5834\u3078\u5272\u308A\u5F53\u3066\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/LineSweepAgents.hpp
+      title: "\u8907\u6570\u306E\u8D70\u8005\u3067\u6570\u76F4\u7DDA\u4E0A\u306E\u5730\
+        \u70B9\u3092\u3059\u3079\u3066\u5DE1\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/LoadedDequeDispatch.hpp
+      title: "\u7A4D\u307F\u8FBC\u307F\u6E08\u307F\u306E\u4E21\u7AEF\u304B\u3089\u6307\
+        \u5B9A\u9806\u306B\u53D6\u308A\u51FA\u3059"
+    - icon: ':warning:'
       path: daily/algorithm/LongestCommonMonotoneSubsequence.hpp
       title: "\u6700\u9577\u5171\u901A\u5358\u8ABF\u90E8\u5206\u5217"
     - icon: ':warning:'
@@ -438,6 +552,14 @@ data:
       path: daily/algorithm/LongestMonotoneSubsequenceCount.hpp
       title: "\u6700\u9577\u5358\u8ABF\u90E8\u5206\u5217\u306E\u9577\u3055\u3068\u500B\
         \u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/MexPointPermutationRepair.hpp
+      title: "\u73FE\u5728\u306E MEX \u3092\u4E00\u70B9\u306B\u4EE3\u5165\u3057\u3066\
+        \u9806\u5217\u3092\u4F5C\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/MinesweeperRevealPlan.hpp
+      title: "\u65E2\u77E5\u306E\u5730\u96F7\u76E4\u9762\u3092\u6700\u5C0F\u30AF\u30EA\
+        \u30C3\u30AF\u3067\u958B\u304F"
     - icon: ':warning:'
       path: daily/algorithm/MinimumLengthStreakPacking.hpp
       title: "\u9577\u3055\u304C K \u4EE5\u4E0A\u306E\u9023\u7D9A\u5024\u5217\u306B\
@@ -463,6 +585,14 @@ data:
       title: "\u540C\u8272\u3060\u3051\u3067\u3001\u5168\u888B\u306E\u500B\u6570\u5DEE\
         \u3092 1 \u4EE5\u4E0B\u306B\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/MonochromeGuillotineCuts.hpp
+      title: "\u5358\u8272\u306E\u9577\u65B9\u5F62\u306B\u5206\u3051\u308B\u30AE\u30ED\
+        \u30C1\u30F3\u5207\u65AD\u306E\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/MonochromeLayerPrinter.hpp
+      title: "\u5404\u8272\u4E00\u5EA6\u306E\u9577\u65B9\u5F62\u5370\u5237\u3092\u5FA9\
+        \u5143\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/MonochromeOrderFulfillment.hpp
       title: "\u540C\u8272\u306E\u307F\u306E\u5206\u5272\u4E0D\u53EF\u6CE8\u6587\u3092\
         \u5728\u5EAB\u304B\u3089\u6E80\u305F\u3059"
@@ -483,9 +613,17 @@ data:
       title: "1 \u8981\u7D20\u3092\u5217\u306E\u5148\u982D\u30FB\u672B\u5C3E\u306B\
         \u79FB\u3059\u6700\u5C0F\u56DE\u6570"
     - icon: ':warning:'
+      path: daily/algorithm/MudPlankCover.hpp
+      title: "\u6CE5\u3060\u3051\u3092\u8986\u3046\u677F\u306E\u6700\u5C0F\u679A\u6570\
+        \u3092\u6C42\u3081\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/MultisetPermutation.hpp
       title: "\u91CD\u8907\u3092\u542B\u3080\u9806\u5217\u306E\u500B\u6570\u30FB\u9806\
         \u4F4D\u30FB\u9078\u629E"
+    - icon: ':warning:'
+      path: daily/algorithm/NeighborGcdConsensus.hpp
+      title: "\u96A3\u63A5\u4E8C\u6570\u306E\u7247\u65B9\u3092 GCD \u306B\u3057\u3066\
+        \u4E00\u69D8\u5316\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/NeighborUnitTransfer.hpp
       title: "\u96A3\u306B 1 \u500B\u305A\u3064\u79FB\u3057\u3066\u76EE\u6A19\u5217\
@@ -533,9 +671,33 @@ data:
       title: "\u5404\u68D2\u3092 1 \u4EE5\u5185\u3060\u3051\u524A\u3063\u3066\u9577\
         \u65B9\u5F62\u9762\u7A4D\u306E\u548C\u3092\u6700\u5927\u5316\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/OrderedPointRepainting.hpp
+      title: "\u6C7A\u307E\u3063\u305F\u9806\u306E\u8272\u3067\u70B9\u3092\u5857\u308A\
+        \u76F4\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/OrderedPortDelivery.hpp
+      title: "\u8377\u7269\u306E\u9806\u756A\u3092\u5B88\u3063\u3066\u6E2F\u3078\u307E\
+        \u3068\u3081\u3066\u904B\u3076"
+    - icon: ':warning:'
+      path: daily/algorithm/OrderedSubmatrixDeletion.hpp
+      title: "\u884C\u5217\u304B\u3089\u884C\u30FB\u5217\u3092\u6D88\u3057\u3066\u4E00\
+        \u81F4\u3055\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/OthelloOneMove.hpp
+      title: "\u30AA\u30BB\u30ED\u306E\u4E00\u624B\u3067\u76EE\u6A19\u76E4\u9762\u3092\
+        \u4F5C\u308C\u308B\u304B\u5224\u5B9A\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/PairXorOrder.hpp
       title: "\u5168\u4F4D\u7F6E\u30DA\u30A2\u306E XOR \u306E\u9806\u4F4D\u30FB\u7D44\
         \u6570\u30FB\u7AEF\u70B9"
+    - icon: ':warning:'
+      path: daily/algorithm/PairedMazeCommands.hpp
+      title: "\u4E8C\u4EBA\u306B\u540C\u3058\u65B9\u5411\u3092\u6307\u793A\u3057\u3066\
+        \u5408\u6D41\u3055\u305B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/PalindromicBoardResidue.hpp
+      title: "\u5168\u884C\u30FB\u5168\u5217\u304C\u56DE\u6587\u306B\u306A\u308B\u3088\
+        \u3046\u306B\u30D3\u30C3\u30C8\u3092\u53CD\u8EE2\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/PancakePrefixRearrangement.hpp
       title: "\u63A5\u982D\u8F9E\u306E\u53CD\u8EE2\u3060\u3051\u3067 2 \u5217\u3092\
@@ -545,6 +707,10 @@ data:
       title: "\u8907\u6570\u306E\u5358\u8ABF\u6761\u4EF6\u304C\u521D\u3081\u3066\u771F\
         \u306B\u306A\u308B\u6642\u523B"
     - icon: ':warning:'
+      path: daily/algorithm/ParallelFifoYard.hpp
+      title: "\u4E26\u5217\u306EFIFO\u5F15\u8FBC\u7DDA\u3067\u51FA\u5EAB\u9806\u3092\
+        \u7D44\u3080"
+    - icon: ':warning:'
       path: daily/algorithm/ParallelSwapRounds.hpp
       title: "\u4F4D\u7F6E\u3092\u5171\u6709\u3057\u306A\u3044 swap \u3092\u540C\u6642\
         \u306B\u884C\u3046\u6700\u5C0F\u30E9\u30A6\u30F3\u30C9\u6570"
@@ -553,9 +719,24 @@ data:
       title: "\u5076\u6570\u534A\u6E1B\u30FB\u5947\u6570\u500D\u5316\u3067\u5024\u57DF\
         \u3092\u6700\u5C0F\u306B\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/PathIndependentTokenSlide.hpp
+      title: "\u96A3\u308A\u5408\u308F\u306A\u3044\u99D2\u306E\u30B9\u30E9\u30A4\u30C9"
+    - icon: ':warning:'
+      path: daily/algorithm/PermutationArrangementPlans.hpp
+      title: "\u9806\u5217\u30FB\u4E26\u3079\u66FF\u3048\u306E\u56FA\u5B9A\u64CD\u4F5C\
+        12\u7A2E"
+    - icon: ':warning:'
       path: daily/algorithm/PortionCutting.hpp
       title: "\u540C\u3058\u5927\u304D\u3055\u306E K \u500B\u306E\u53D6\u308A\u5206\
         \u3092\u5207\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/PrefixRectangleUnitPlan.hpp
+      title: "\u5DE6\u4E0A\u306B\u56FA\u5B9A\u3057\u305F\u9577\u65B9\u5F62\u3078\u306E\
+        \u5358\u4F4D\u52A0\u6E1B\u7B97"
+    - icon: ':warning:'
+      path: daily/algorithm/RangeMinimumErasure.hpp
+      title: "\u533A\u9593\u6700\u5C0F\u306E\u5168\u51FA\u73FE\u3060\u3051\u3092 0\
+        \ \u306B\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/RatioPairErasure.hpp
       title: "\u4E00\u5B9A\u500D\u7387\u306E\u7D44\u3092\u6D88\u3057\u3066\u7A7A\u306B\
@@ -565,6 +746,14 @@ data:
       title: "\u9577\u65B9\u5F62\u306E\u56DB\u9685\u3092\u53CD\u8EE2\u3057\u3066\u4E8C\
         \u5024\u76E4\u9762\u3092\u4E00\u81F4\u3055\u305B\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/RectangleStampCoverage.hpp
+      title: "\u540C\u3058\u9577\u65B9\u5F62\u30B9\u30BF\u30F3\u30D7\u3067\u4E8C\u5024\
+        \u76E4\u9762\u3092\u57CB\u3081\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/RestrictedPermutationOperations.hpp
+      title: "\u4F7F\u3048\u308B\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306B\u5236\u7D04\u306E\
+        \u3042\u308B\u9806\u5217\u64CD\u4F5C10\u7A2E"
+    - icon: ':warning:'
       path: daily/algorithm/RobinHoodMultisetDistance.hpp
       title: "\u5927\u304D\u3044\u5C71\u304B\u3089\u5C0F\u3055\u3044\u5C71\u3078 1\
         \ \u500B\u79FB\u3057\u3066\u76EE\u6A19\u306B\u3059\u308B"
@@ -573,18 +762,50 @@ data:
       title: "\u8FFD\u52A0\u30FB\u30ED\u30FC\u30EB\u30D0\u30C3\u30AF\u3067\u533A\u9593\
         \u30AF\u30A8\u30EA\u3092\u51E6\u7406\u3059\u308B (Rollback Mo)"
     - icon: ':warning:'
+      path: daily/algorithm/RookRoundDecomposition.hpp
+      title: "\u5404\u884C\u30FB\u5217\u306B\u4E00\u500B\u305A\u3064\u7F6E\u304F\u64CD\
+        \u4F5C\u306B\u5206\u89E3\u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/RowColumnSwapDistance.hpp
       title: "\u96A3\u308A\u5408\u3046\u884C\u30FB\u5217\u3092\u4EA4\u63DB\u3057\u3066\
         \u30B0\u30EA\u30C3\u30C9\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u624B\
         \u6570"
     - icon: ':warning:'
+      path: daily/algorithm/RowColumnTogglePlan.hpp
+      title: "\u884C\u5168\u4F53\u30FB\u5217\u5168\u4F53\u306E\u53CD\u8EE2\u3067\u4E8C\
+        \u5024\u76E4\u9762\u3092\u5408\u308F\u305B\u308B\u6700\u5C0F\u6599\u91D1"
+    - icon: ':warning:'
       path: daily/algorithm/SameLevelCarryTransform.hpp
       title: "\u540C\u30EC\u30D9\u30EB K \u500B\u3092\u6B21\u306E\u30EC\u30D9\u30EB\
         \u3078\u5408\u6210\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/ScheduledMinorityRewrites.hpp
+      title: "\u6307\u5B9A\u533A\u9593\u304C\u5358\u8272\u306E\u3068\u304D\u3060\u3051\
+        \u534A\u6570\u672A\u6E80\u3092\u5909\u3048\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/SeparatedParallelIncrements.hpp
+      title: "\u9593\u9694\u3092\u7A7A\u3051\u3066\u540C\u6642\u52A0\u7B97\u3059\u308B\
+        \u6700\u5C11\u30E9\u30A6\u30F3\u30C9"
+    - icon: ':warning:'
+      path: daily/algorithm/SignedLeftDonorPlan.hpp
+      title: "\u5DE6\u306E +1\u30FB\u22121 \u3092\u4F7F\u3063\u3066\u53F3\u306E\u8981\
+        \u7D20\u3092\u52D5\u304B\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/SimultaneousLineErosion.hpp
+      title: "\u5358\u8272\u306B\u306A\u3063\u305F\u884C\u30FB\u5217\u3092\u540C\u6642\
+        \u306B\u6D88\u3059\u904E\u7A0B"
+    - icon: ':warning:'
+      path: daily/algorithm/SingleBoxPushMaze.hpp
+      title: "\u7BB1\u4E00\u500B\u306E\u5009\u5EAB\u756A\u3092\u6700\u5C11\u62BC\u3057\
+        \u3067\u89E3\u304F"
+    - icon: ':warning:'
       path: daily/algorithm/SingleElementRelocation.hpp
       title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\
         \u5165\u3059\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/SingleFloodRecolor.hpp
+      title: "\u540C\u8272\u9023\u7D50\u6210\u5206\u3092\u4E00\u5EA6\u3060\u3051\u5857\
+        \u308A\u66FF\u3048\u308B"
     - icon: ':warning:'
       path: daily/algorithm/SingleRailwayStack.hpp
       title: "1 \u672C\u306E\u30B9\u30BF\u30C3\u30AF\u3092\u901A\u3057\u305F\u5217\
@@ -599,6 +820,10 @@ data:
       path: daily/algorithm/SingleStableSortIntervals.hpp
       title: "1 \u56DE\u306E\u533A\u9593\u5B89\u5B9A\u30BD\u30FC\u30C8\u3067 2 \u5217\
         \u3092\u4E00\u81F4\u3055\u305B\u308B\u5168\u533A\u9593"
+    - icon: ':warning:'
+      path: daily/algorithm/SlidingTileReachability.hpp
+      title: "\u7A7A\u767D\u4E00\u500B\u306E\u30B9\u30E9\u30A4\u30C9\u30D1\u30BA\u30EB\
+        \u306E\u5230\u9054\u6027"
     - icon: ':warning:'
       path: daily/algorithm/SlidingWindowExtrema.hpp
       title: "\u56FA\u5B9A\u5E45\u306E\u5168\u533A\u9593\u306E\u6700\u5C0F\u30FB\u6700\
@@ -620,6 +845,10 @@ data:
       title: "\u4E00\u6589\u30C0\u30E1\u30FC\u30B8\u3068\u5358\u4F53\u8FFD\u52A0\u30C0\
         \u30E1\u30FC\u30B8\u3067\u5168 HP \u3092\u5C3D\u304F\u3059"
     - icon: ':warning:'
+      path: daily/algorithm/SquareOverwriteRecovery.hpp
+      title: "2\xD72 \u306E\u91CD\u306D\u5857\u308A\u3092\u9006\u9806\u306B\u5FA9\u5143\
+        \u3059\u308B"
+    - icon: ':warning:'
       path: daily/algorithm/SquaredPileReduction.hpp
       title: "\u5358\u4F4D\u6E1B\u7B97\u306E\u4E88\u7B97\u5185\u3067\u4E8C\u4E57\u548C\
         \u3092\u6700\u5C0F\u306B\u3059\u308B"
@@ -632,9 +861,21 @@ data:
       title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\
         \u6700\u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
     - icon: ':warning:'
+      path: daily/algorithm/StartAnchoredUnitIntervals.hpp
+      title: "\u958B\u59CB\u4F4D\u7F6E\u3054\u3068\u306B\u7D42\u70B9\u304C\u6C7A\u307E\
+        \u3063\u305F\u533A\u9593\u52A0\u7B97"
+    - icon: ':warning:'
       path: daily/algorithm/StockedRangeChminPlan.hpp
       title: "\u5728\u5EAB\u4ED8\u304D\u533A\u9593 chmin\u30FBchmax \u3067\u5217\u3092\
         \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/StreamingDequeDispatch.hpp
+      title: "\u7247\u5074\u304B\u3089\u5165\u5EAB\u3057\u4E21\u5074\u304B\u3089\u51FA\
+        \u5EAB\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/StrictNeighborAbsorption.hpp
+      title: "\u96A3\u308A\u5408\u3046\u5C0F\u3055\u3044\u5024\u3092\u5438\u53CE\u3057\
+        \u3066\u5217\u3092\u7E2E\u3081\u308B"
     - icon: ':warning:'
       path: daily/algorithm/SubarrayExtremaProfile.hpp
       title: "\u5168\u533A\u9593\u9577\u306E\u6700\u5C0F\u5024\u30FB\u6700\u5927\u5024\
@@ -664,6 +905,11 @@ data:
       title: "\u90E8\u5206\u96C6\u5408\u3067\u5168\u984D\u3092\u652F\u6255\u3048\u308B\
         \u3088\u3046\u786C\u8CA8\u3092\u8FFD\u52A0\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/SuffixFrontRotationWalks.hpp
+      title: "\u63A5\u5C3E\u8F9E\u3092\u5148\u982D\u306B\u79FB\u3059\u64CD\u4F5C\u3067\
+        \u3061\u3087\u3046\u3069 K \u624B\u5F8C\u306B\u76EE\u6A19\u5217\u3092\u5F97\
+        \u308B\u901A\u308A\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/SuitMeldDecomposition.hpp
       title: "\u6570\u724C\u3092\u9806\u5B50\u3068\u523B\u5B50\u3001\u6307\u5B9A\u306A\
         \u3089\u96C0\u982D\u306B\u5206\u3051\u308B"
@@ -672,9 +918,69 @@ data:
       title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
         \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
     - icon: ':warning:'
+      path: daily/algorithm/TetrominoHardDrop.hpp
+      title: "\u30C6\u30C8\u30ED\u30DF\u30CE\u306E\u76F4\u4E0B\u843D\u3068\u3057\u4E00\
+        \u624B\u3092\u9006\u7B97\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/ThreeCornerBoardFlips.hpp
+      title: "2\xD72 \u306E\u56DB\u9685\u306E\u3046\u3061\u4E09\u3064\u3092\u53CD\u8EE2\
+        \u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/Tile2048Swipe.hpp
+      title: "2048 \u306E\u4E00\u65B9\u5411\u30B9\u30EF\u30A4\u30D7\u3092\u53B3\u5BC6\
+        \u306B\u518D\u73FE\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TimedFerryConvoys.hpp
+      title: "\u5230\u7740\u6642\u523B\u3064\u304D\u306E\u8ECA\u5217\u3092\u7247\u5CB8\
+        \u304B\u3089\u6E21\u3059"
+    - icon: ':warning:'
       path: daily/algorithm/TopKSubarraySums.hpp
       title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\
         \u914D\u5217\u3068\u7AEF\u70B9"
+    - icon: ':warning:'
+      path: daily/algorithm/ToroidalBoardShifts.hpp
+      title: "\u30C8\u30FC\u30E9\u30B9\u5E73\u884C\u79FB\u52D5\u3067\u4E00\u81F4\u3059\
+        \u308B\u305A\u308C\u3092\u3059\u3079\u3066\u6C42\u3081\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreeCarpoolGather.hpp
+      title: "\u6728\u306E\u5408\u6D41\u70B9\u3067\u4E57\u308A\u63DB\u3048\u3066\u76F8\
+        \u4E57\u308A\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreeHoleSlide.hpp
+      title: "\u6728\u306E\u7A7A\u304D\u30DE\u30B9\u306B\u99D2\u3092\u6ED1\u3089\u305B\
+        \u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreePacketEvacuation.hpp
+      title: "\u6728\u306E\u8FBA\u3054\u3068\u306B\u6BCE\u66421\u500B\u305A\u3064\u8377\
+        \u7269\u3092\u9000\u907F\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreePathReorientation.hpp
+      title: "\u6709\u5411\u8DEF\u306E\u53CD\u8EE2\u3067\u6728\u306E\u8FBA\u306E\u5411\
+        \u304D\u3092\u76F4\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/TreePebbleGather.hpp
+      title: "\u6728\u3092\u4E0A\u308B\u305F\u3073\u306B\u77F3\u3092\u307E\u3068\u3081\
+        \u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreeRadiusCollectionWalk.hpp
+      title: "\u6728\u306E\u5370\u3092\u534A\u5F84\u5185\u304B\u3089\u56DE\u53CE\u3057\
+        \u3066\u51FA\u767A\u70B9\u306B\u623B\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TreeTelephoneInform.hpp
+      title: "1\u5BFE1\u306E\u901A\u8A71\u3067\u6728\u306E\u6307\u5B9A\u9802\u70B9\
+        \u306B\u4F1D\u8A00\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TwoEndedLiteralPainting.hpp
+      title: "\u63A5\u982D\u8F9E\u30FB\u63A5\u5C3E\u8F9E\u3092\u5358\u8272\u3067\u5857\
+        \u308A\u76F4\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/TwoEndedUnitIncrement.hpp
+      title: "\u63A5\u982D\u8F9E\u307E\u305F\u306F\u63A5\u5C3E\u8F9E\u306B 1 \u52A0\
+        \u7B97\u3059\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TwoLaneFerryLoading.hpp
+      title: "2\u8ECA\u7DDA\u306E\u7532\u677F\u3078\u5230\u7740\u9806\u306B\u7A4D\u3081\
+        \u308B\u6700\u5927\u53F0\u6570"
     - icon: ':warning:'
       path: daily/algorithm/TwoPilePayment.hpp
       title: "2 \u5C71\u304B\u3089\u7570\u306A\u308B\u984D\u3092\u540C\u6642\u306B\
@@ -687,6 +993,14 @@ data:
       path: daily/algorithm/TwoSeatPacking.hpp
       title: "\u5BB9\u91CF\u5236\u9650\u306E\u3042\u308B 2 \u4EBA\u4E57\u308A\u30DC\
         \u30FC\u30C8\u306B\u8A70\u3081\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/TwoSheetOverlay.hpp
+      title: "\u4E8C\u679A\u306E\u30B7\u30FC\u30C8\u3092\u5E73\u884C\u79FB\u52D5\u3057\
+        \u3066\u76EE\u6A19\u3092\u4F5C\u308B"
+    - icon: ':warning:'
+      path: daily/algorithm/UniformMonotonePathFlips.hpp
+      title: "\u884C\u5217\u53CD\u8EE2\u3067\u5358\u8272\u306E\u53F3\u4E0B\u7D4C\u8DEF\
+        \u3092\u6700\u5C0F\u8CBB\u7528\u3067\u4F5C\u308B"
     - icon: ':warning:'
       path: daily/algorithm/UniqueFrequencyPruning.hpp
       title: "\u524A\u9664\u5F8C\u306E\u6B63\u983B\u5EA6\u3092\u76F8\u7570\u306A\u3089\
@@ -703,8 +1017,17 @@ data:
   - name: daily/algorithm/detail
     pages:
     - icon: ':warning:'
+      path: daily/algorithm/detail/PermutationInput.hpp
+      title: daily/algorithm/detail/PermutationInput.hpp
+    - icon: ':warning:'
       path: daily/algorithm/detail/SignedPrefixSum.hpp
       title: "\u7B26\u53F7\u4ED8\u304D\u7D2F\u7A4D\u548C\u306E\u5185\u90E8\u88DC\u52A9"
+    - icon: ':warning:'
+      path: daily/algorithm/detail/TransportTree.hpp
+      title: daily/algorithm/detail/TransportTree.hpp
+    - icon: ':warning:'
+      path: daily/algorithm/detail/YardRanks.hpp
+      title: daily/algorithm/detail/YardRanks.hpp
   - name: daily/convolution
     pages:
     - icon: ':warning:'
@@ -3212,6 +3535,10 @@ data:
       title: "\u6B63\u3057\u3044\u62EC\u5F27\u5217\u306E\u88DC\u5B8C\u6570\u30FB\u8F9E\
         \u66F8\u9806\u9806\u4F4D\u30FB\u9806\u4F4D\u9078\u629E"
     - icon: ':warning:'
+      path: daily/string/BinaryAdjacentSwapFlip.hpp
+      title: "\u4E8C\u9032\u5217\u3092\u96A3\u63A5\u4EA4\u63DB\u3068 1 \u70B9\u53CD\
+        \u8EE2\u3067\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u8CBB\u7528"
+    - icon: ':warning:'
       path: daily/string/BinaryCrossSwapEqualization.hpp
       title: "2 \u672C\u306E\u4E8C\u9032\u5217\u3092\u5217\u9593\u4EA4\u63DB\u3067\
         \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
@@ -3219,6 +3546,10 @@ data:
       path: daily/string/BinaryPrefixReverseComplement.hpp
       title: "\u4E8C\u9032\u5217\u3092\u63A5\u982D\u8F9E\u306E\u9006\u9806\u5316\u3068\
         \ 0\u30FB1 \u53CD\u8EE2\u3067\u5909\u63DB"
+    - icon: ':warning:'
+      path: daily/string/BracketEditOperations.hpp
+      title: "\u62EC\u5F27\u306E\u633F\u5165\u30FB\u96A3\u63A5\u4EA4\u63DB\u30FB\u6D88\
+        \u53BB"
     - icon: ':warning:'
       path: daily/string/BurrowsWheelerTransform.hpp
       title: "Burrows\u2013Wheeler\u5909\u63DB\u3068\u9006\u5909\u63DB"
@@ -3235,6 +3566,14 @@ data:
       title: "Cartesian\u6728\u306E\u5F62\u304C\u7B49\u3057\u3044\u9023\u7D9A\u90E8\
         \u5206\u5217\u306E\u7167\u5408"
     - icon: ':warning:'
+      path: daily/string/CaseAbbreviationPlan.hpp
+      title: "\u5C0F\u6587\u5B57\u3092\u524A\u9664\u307E\u305F\u306F\u5927\u6587\u5B57\
+        \u5316\u3057\u3066\u7565\u8A18\u3092\u4F5C\u308B"
+    - icon: ':warning:'
+      path: daily/string/ChunkQueueRefill.hpp
+      title: "\u5148\u982D\u3092\u56FA\u5B9A\u9577\u3060\u3051\u6368\u3066\u3001\u672B\
+        \u5C3E\u306B\u540C\u3058\u9577\u3055\u3092\u8DB3\u3059"
+    - icon: ':warning:'
       path: daily/string/CommonSubsequenceEmbeddings.hpp
       title: "\u5171\u901A\u90E8\u5206\u5217\u3092\u4F5C\u308B\u6DFB\u5B57\u306E\u9078\
         \u3073\u65B9\u306E\u6570\u3048\u4E0A\u3052"
@@ -3242,6 +3581,10 @@ data:
       path: daily/string/ConstrainedAdjacentSwaps.hpp
       title: "\u7981\u6B62\u7D44\u304C\u3042\u308B\u96A3\u63A5\u4EA4\u63DB\u306E\u6700\
         \u5C0F\u56DE\u6570"
+    - icon: ':warning:'
+      path: daily/string/ConstrainedWordErases.hpp
+      title: "\u9078\u3079\u308B\u4F4D\u7F6E\u306B\u5236\u7D04\u306E\u3042\u308B\u6587\
+        \u5B57\u524A\u9664\u30FB\u7F6E\u63DB"
     - icon: ':warning:'
       path: daily/string/CyclicSubstringIndex.hpp
       title: "\u5DE1\u56DE\u30B7\u30D5\u30C8\u306E\u8F9E\u66F8\u9806\u3068\u5468\u671F\
@@ -3300,9 +3643,17 @@ data:
       path: daily/string/Eertree.hpp
       title: "\u56DE\u6587\u6728\u3068\u56DE\u6587\u5206\u5272 (Eertree)"
     - icon: ':warning:'
+      path: daily/string/EqualChunkNormalForm.hpp
+      title: "\u540C\u5B57\u3092\u3061\u3087\u3046\u3069 K \u500B\u305A\u3064\u6D88\
+        \u3057\u5C3D\u304F\u3059"
+    - icon: ':warning:'
       path: daily/string/FMIndex.hpp
       title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\
         \u3068\u51FA\u73FE\u4F4D\u7F6E"
+    - icon: ':warning:'
+      path: daily/string/FixedWordBuildAndRewrite.hpp
+      title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
+        \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
     - icon: ':warning:'
       path: daily/string/GappedPattern.hpp
       title: "\u6587\u5B57\u30D6\u30ED\u30C3\u30AF\u3092\u6307\u5B9A\u7BC4\u56F2\u306E\
@@ -3330,6 +3681,10 @@ data:
       path: daily/string/LcsSingleEditSensitivity.hpp
       title: "\u4E00\u6587\u5B57\u306E\u633F\u5165\u30FB\u524A\u9664\u30FB\u7F6E\u63DB\
         \u5F8C\u306E\u6700\u9577\u5171\u901A\u90E8\u5206\u5217\u9577"
+    - icon: ':warning:'
+      path: daily/string/LeftmostWordCancellation.hpp
+      title: "\u56FA\u5B9A\u8A9E\u306E\u5DE6\u7AEF\u51FA\u73FE\u3092\u7E70\u308A\u8FD4\
+        \u3057\u6D88\u3059"
     - icon: ':warning:'
       path: daily/string/LexicographicConcatenationView.hpp
       title: "\u9023\u7D50\u7D50\u679C\u3092\u8F9E\u66F8\u9806\u6700\u5C0F\u30FB\u6700\
@@ -3371,6 +3726,10 @@ data:
       path: daily/string/Manacher.hpp
       title: "\u5404\u4E2D\u5FC3\u306E\u6700\u9577\u56DE\u6587\uFF08Manacher\uFF09"
     - icon: ':warning:'
+      path: daily/string/MinimumBlockErases.hpp
+      title: "\u76EE\u6A19\u3092\u6B8B\u3059\u305F\u3081\u306E\u6700\u5C11\u533A\u9593\
+        \u524A\u9664"
+    - icon: ':warning:'
       path: daily/string/MinimumCostBracketCompletion.hpp
       title: "\u958B\u304D\u62EC\u5F27\u30FB\u9589\u3058\u62EC\u5F27\u306E\u8CBB\u7528\
         \u304C\u3042\u308B\u62EC\u5F27\u5217\u88DC\u5B8C"
@@ -3399,9 +3758,17 @@ data:
       title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
         \u90E8\u5206\u5217"
     - icon: ':warning:'
+      path: daily/string/OptionalBackspaceKeys.hpp
+      title: "\u5404\u30AD\u30FC\u3092\u6587\u5B57\u5165\u529B\u307E\u305F\u306F\u30D0\
+        \u30C3\u30AF\u30B9\u30DA\u30FC\u30B9\u306B\u3059\u308B"
+    - icon: ':warning:'
       path: daily/string/OrderPreservingMatching.hpp
       title: "\u5927\u5C0F\u95A2\u4FC2\u3092\u4FDD\u3064\u90E8\u5206\u5217\u306E\u7167\
         \u5408"
+    - icon: ':warning:'
+      path: daily/string/OrderedDeletionSubsequence.hpp
+      title: "\u6307\u5B9A\u9806\u306B\u6D88\u3057\u3066\u90E8\u5206\u5217\u304C\u6B8B\
+        \u308B\u6700\u7D42\u6642\u70B9\u3092\u6C42\u3081\u308B"
     - icon: ':warning:'
       path: daily/string/PackedBinaryHamming.hpp
       title: "\u66F4\u65B0\u3067\u304D\u308B\u30D3\u30C3\u30C8\u5217\u306E\u533A\u9593\
@@ -3414,6 +3781,9 @@ data:
       path: daily/string/PalindromeAnagramIndex.hpp
       title: "\u4E26\u3079\u66FF\u3048\u3066\u56DE\u6587\u306B\u306A\u308B\u533A\u9593\
         \u306E\u500B\u6570\u3068\u6700\u9577\u533A\u9593"
+    - icon: ':warning:'
+      path: daily/string/PalindromeEditOperations.hpp
+      title: "\u56DE\u6587\u3078\u5909\u63DB\u3059\u308B\u56FA\u5B9A\u64CD\u4F5C"
     - icon: ':warning:'
       path: daily/string/PalindromeRadiiReconstruction.hpp
       title: "\u56DE\u6587\u534A\u5F84\u304B\u3089\u306E\u6574\u6570\u5217\u306E\u5FA9\
@@ -3492,6 +3862,10 @@ data:
       path: daily/string/RunLengthPatternMatching.hpp
       title: "\u30E9\u30F3\u30EC\u30F3\u30B0\u30B9\u5727\u7E2E\u306E\u307E\u307E\u30D1\
         \u30BF\u30FC\u30F3\u3092\u7167\u5408"
+    - icon: ':warning:'
+      path: daily/string/RunStretchPlan.hpp
+      title: "\u4E00\u5B9A\u9577\u306B\u9054\u3057\u305F\u30E9\u30F3\u306E\u6587\u5B57\
+        \u3060\u3051\u3092\u8907\u88FD\u3059\u308B"
     - icon: ':heavy_check_mark:'
       path: daily/string/Runs.hpp
       title: "\u6700\u5927\u5468\u671F\u533A\u9593\uFF08runs\uFF09\u3068\u6700\u9577\
@@ -3532,6 +3906,10 @@ data:
       title: "\u6587\u5B57\u5217\u96C6\u5408\u306E\u6700\u9577\u5171\u901A\u63A5\u982D\
         \u8F9E\u3068\u63A5\u982D\u8F9E\u30B0\u30EB\u30FC\u30D7"
     - icon: ':warning:'
+      path: daily/string/SubsequenceGapRepair.hpp
+      title: "\u76EE\u6A19\u306E 1 \u533A\u9593\u3092\u53D6\u308A\u9664\u3044\u3066\
+        \u90E8\u5206\u5217\u306B\u3059\u308B"
+    - icon: ':warning:'
       path: daily/string/SubsequenceIndex.hpp
       title: "\u90E8\u5206\u5217\u306E\u524D\u5F8C\u63A2\u7D22\u3068\u57CB\u3081\u8FBC\
         \u307F"
@@ -3563,6 +3941,10 @@ data:
       path: daily/string/SuffixTree.hpp
       title: "\u5727\u7E2E\u63A5\u5C3E\u8F9E\u6728\u306E\u8FBA\u3068\u63A5\u5C3E\u8F9E\
         \u7BC4\u56F2"
+    - icon: ':warning:'
+      path: daily/string/TandemPrefixDeletionPlan.hpp
+      title: "\u63A5\u982D\u8F9E\u304C 2 \u56DE\u7D9A\u304F\u3068\u304D\u3060\u3051\
+        \u524D\u534A\u3092\u6D88\u3059"
     - icon: ':warning:'
       path: daily/string/ThompsonRegex.hpp
       title: "\u30D0\u30C3\u30AF\u30C8\u30E9\u30C3\u30AF\u3057\u306A\u3044\u30D0\u30A4\
@@ -4815,6 +5197,9 @@ data:
       path: tests/daily_berlekamp_massey.cpp
       title: tests/daily_berlekamp_massey.cpp
     - icon: ':warning:'
+      path: tests/daily_binary_adjacent_swap_flip.cpp
+      title: tests/daily_binary_adjacent_swap_flip.cpp
+    - icon: ':warning:'
       path: tests/daily_binary_cross_swap_equalization.cpp
       title: tests/daily_binary_cross_swap_equalization.cpp
     - icon: ':warning:'
@@ -4874,6 +5259,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_circle_boundary_connectivity.cpp
       title: tests/daily_circle_boundary_connectivity.cpp
+    - icon: ':warning:'
+      path: tests/daily_circular_fixed_mask_window_flips.cpp
+      title: tests/daily_circular_fixed_mask_window_flips.cpp
     - icon: ':warning:'
       path: tests/daily_circular_maximin_spacing.cpp
       title: tests/daily_circular_maximin_spacing.cpp
@@ -5244,6 +5632,9 @@ data:
       path: tests/daily_grid_and_lattice.cpp
       title: tests/daily_grid_and_lattice.cpp
     - icon: ':warning:'
+      path: tests/daily_halving_multiset_transform.cpp
+      title: tests/daily_halving_multiset_transform.cpp
+    - icon: ':warning:'
       path: tests/daily_hypergraph_derivation.cpp
       title: tests/daily_hypergraph_derivation.cpp
     - icon: ':warning:'
@@ -5327,6 +5718,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_lehmer_prime_counter.cpp
       title: tests/daily_lehmer_prime_counter.cpp
+    - icon: ':warning:'
+      path: tests/daily_length_capped_range_increment.cpp
+      title: tests/daily_length_capped_range_increment.cpp
     - icon: ':warning:'
       path: tests/daily_lexicographic_within_adjacent_swaps.cpp
       title: tests/daily_lexicographic_within_adjacent_swaps.cpp
@@ -5529,6 +5923,9 @@ data:
       path: tests/daily_palindrome_range_counts.cpp
       title: tests/daily_palindrome_range_counts.cpp
     - icon: ':warning:'
+      path: tests/daily_palindrome_swap_composition.cpp
+      title: tests/daily_palindrome_swap_composition.cpp
+    - icon: ':warning:'
       path: tests/daily_pancake_prefix_rearrangement.cpp
       title: tests/daily_pancake_prefix_rearrangement.cpp
     - icon: ':warning:'
@@ -5697,6 +6094,9 @@ data:
       path: tests/daily_row_column_swap_distance.cpp
       title: tests/daily_row_column_swap_distance.cpp
     - icon: ':warning:'
+      path: tests/daily_row_column_toggle_plan.cpp
+      title: tests/daily_row_column_toggle_plan.cpp
+    - icon: ':warning:'
       path: tests/daily_run_length_index.cpp
       title: tests/daily_run_length_index.cpp
     - icon: ':warning:'
@@ -5711,6 +6111,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_sequence_interleaving.cpp
       title: tests/daily_sequence_interleaving.cpp
+    - icon: ':warning:'
+      path: tests/daily_sequence_judge_samples.cpp
+      title: tests/daily_sequence_judge_samples.cpp
     - icon: ':warning:'
       path: tests/daily_series_and_factorization.cpp
       title: tests/daily_series_and_factorization.cpp
@@ -5808,6 +6211,9 @@ data:
       path: tests/daily_streaming_substring_edit_distance.cpp
       title: tests/daily_streaming_substring_edit_distance.cpp
     - icon: ':warning:'
+      path: tests/daily_strict_neighbor_absorption.cpp
+      title: tests/daily_strict_neighbor_absorption.cpp
+    - icon: ':warning:'
       path: tests/daily_string.cpp
       title: tests/daily_string.cpp
     - icon: ':warning:'
@@ -5840,6 +6246,9 @@ data:
     - icon: ':warning:'
       path: tests/daily_substring_queries.cpp
       title: tests/daily_substring_queries.cpp
+    - icon: ':warning:'
+      path: tests/daily_suffix_front_rotation_walks.cpp
+      title: tests/daily_suffix_front_rotation_walks.cpp
     - icon: ':warning:'
       path: tests/daily_suffix_prefix_overlap_index.cpp
       title: tests/daily_suffix_prefix_overlap_index.cpp
@@ -6122,6 +6531,15 @@ data:
     - icon: ':warning:'
       path: tests/finite_extension_transforms.cpp
       title: tests/finite_extension_transforms.cpp
+    - icon: ':warning:'
+      path: tests/fixed_string_operations_01.cpp
+      title: tests/fixed_string_operations_01.cpp
+    - icon: ':warning:'
+      path: tests/fixed_string_operations_02.cpp
+      title: tests/fixed_string_operations_02.cpp
+    - icon: ':warning:'
+      path: tests/fixed_string_operations_03.cpp
+      title: tests/fixed_string_operations_03.cpp
     - icon: ':warning:'
       path: tests/floor_word_fold.cpp
       title: tests/floor_word_fold.cpp
@@ -6477,6 +6895,24 @@ data:
       path: tests/separable_rectangle_sum.cpp
       title: tests/separable_rectangle_sum.cpp
     - icon: ':warning:'
+      path: tests/sequence_grid_01.cpp
+      title: tests/sequence_grid_01.cpp
+    - icon: ':warning:'
+      path: tests/sequence_grid_01_examples.py
+      title: tests/sequence_grid_01_examples.py
+    - icon: ':warning:'
+      path: tests/sequence_grid_02.cpp
+      title: tests/sequence_grid_02.cpp
+    - icon: ':warning:'
+      path: tests/sequence_grid_02_examples.py
+      title: tests/sequence_grid_02_examples.py
+    - icon: ':warning:'
+      path: tests/sequence_grid_03.cpp
+      title: tests/sequence_grid_03.cpp
+    - icon: ':warning:'
+      path: tests/sequence_grid_03_examples.py
+      title: tests/sequence_grid_03_examples.py
+    - icon: ':warning:'
       path: tests/sequence_operations_multiset_01.cpp
       title: tests/sequence_operations_multiset_01.cpp
     - icon: ':warning:'
@@ -6685,6 +7121,44 @@ data:
     - icon: ':warning:'
       path: tests/sequence_transforms/check_batch4.py
       title: tests/sequence_transforms/check_batch4.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_batch5.py
+      title: tests/sequence_transforms/check_batch5.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_range_01.py
+      title: tests/sequence_transforms/check_range_01.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_range_02.py
+      title: tests/sequence_transforms/check_range_02.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/check_wave6.py
+      title: tests/sequence_transforms/check_wave6.py
+    - icon: ':warning:'
+      path: tests/sequence_transforms/permutation_arrangements.cpp
+      title: tests/sequence_transforms/permutation_arrangements.cpp
+    - icon: ':warning:'
+      path: tests/sequence_transforms/range_01.cpp
+      title: tests/sequence_transforms/range_01.cpp
+    - icon: ':warning:'
+      path: tests/sequence_transforms/range_02.cpp
+      title: tests/sequence_transforms/range_02.cpp
+    - icon: ':warning:'
+      path: tests/sequence_transforms/restricted_permutation_operations.cpp
+      title: tests/sequence_transforms/restricted_permutation_operations.cpp
+  - name: tests/sequence_transport
+    pages:
+    - icon: ':warning:'
+      path: tests/sequence_transport/batch01.cpp
+      title: tests/sequence_transport/batch01.cpp
+    - icon: ':warning:'
+      path: tests/sequence_transport/batch02.cpp
+      title: tests/sequence_transport/batch02.cpp
+    - icon: ':warning:'
+      path: tests/sequence_transport/check_batch01.py
+      title: tests/sequence_transport/check_batch01.py
+    - icon: ':warning:'
+      path: tests/sequence_transport/check_batch02.py
+      title: tests/sequence_transport/check_batch02.py
   - name: verification
     pages:
     - icon: ':warning:'
@@ -6694,11 +7168,17 @@ data:
       path: verification/abc332d_row_column_swaps.cpp
       title: verification/abc332d_row_column_swaps.cpp
     - icon: ':warning:'
+      path: verification/cf733c_strict_absorption.cpp
+      title: verification/cf733c_strict_absorption.cpp
+    - icon: ':warning:'
       path: verification/check_abc233f_leaf_routing.py
       title: verification/check_abc233f_leaf_routing.py
     - icon: ':warning:'
       path: verification/check_abc332d_row_column_swaps.py
       title: verification/check_abc332d_row_column_swaps.py
+    - icon: ':warning:'
+      path: verification/check_cf733c_strict_absorption.py
+      title: verification/check_cf733c_strict_absorption.py
   - name: verify/custom
     pages:
     - icon: ':warning:'

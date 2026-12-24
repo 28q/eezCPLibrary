@@ -17,6 +17,9 @@ data:
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
   - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
     path: tests/daily_swap_rearrangement.cpp
     title: tests/daily_swap_rearrangement.cpp
   _extendedVerifiedWith:
@@ -96,16 +99,17 @@ data:
   isVerificationFile: false
   path: daily/tree/OfflineLCA.hpp
   requiredBy:
-  - daily/algorithm/SwapRearrangement.hpp
-  - daily/tree/OfflineTreePathPositions.hpp
   - tests/daily_swap_rearrangement.cpp
+  - tests/daily_sequence_judge_samples.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - daily/tree/OfflineTreePathPositions.hpp
+  - daily/algorithm/SwapRearrangement.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
   - verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
+  - verify/verify-yosupo-tree/yosupo-lca-offline.test.cpp
 documentation_of: daily/tree/OfflineLCA.hpp
 layout: document
 title: "\u68EE\u306E\u4E00\u62EC\u6700\u5C0F\u5171\u901A\u7956\u5148"

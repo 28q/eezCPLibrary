@@ -129,8 +129,8 @@ data:
   isVerificationFile: false
   path: daily/string/GlobalSymbolReplacementPlan.hpp
   requiredBy:
-  - tests/daily_global_symbol_replacement.cpp
   - tests/daily_global_symbol_replacement_usaco.cpp
+  - tests/daily_global_symbol_replacement.cpp
   timestamp: '2026-12-24 00:53:51+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

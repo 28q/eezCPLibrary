@@ -1,0 +1,135 @@
+[
+  {
+    "id": "minimum-deranging-swaps",
+    "family": "perm",
+    "title": "固定点をすべてなくす最小交換",
+    "problem": "相異なるラベルの置換について、どの位置にもその位置のラベルがない状態にする。",
+    "result": "任意交換の最短手順。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "minimum-deranging-swaps",
+    "aliases": [
+      "derange by swaps",
+      "固定点 ゼロ"
+    ]
+  },
+  {
+    "id": "count-shortest-transposition-schedules",
+    "family": "perm",
+    "title": "整列する最短の任意交換列を数える",
+    "problem": "与えられた置換を任意交換で整列するとき、最短長を達成する異なる位置対の列の数を求める。",
+    "result": "順序を区別した数を 998244353 で割った余り。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "count-shortest-transposition-schedules",
+    "aliases": [
+      "shortest transposition factorizations",
+      "最短交換列 通り数"
+    ]
+  },
+  {
+    "id": "count-one-round-adjacent-matchings",
+    "family": "perm",
+    "title": "隣接対の同時交換を数える",
+    "problem": "2列に対し、互いに位置を共有しない隣接対を1ラウンドで交換し、目標列にする選び方を数える。",
+    "result": "正の32ビット法での個数。等しい値を交換しても別の選び方。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "count-one-round-adjacent-matchings",
+    "aliases": [
+      "one round adjacent matching count",
+      "同時隣接交換 数え上げ"
+    ]
+  },
+  {
+    "id": "route-fixed-adjacent-comparators",
+    "family": "perm",
+    "title": "指定順にだけ使える隣接辺で整列",
+    "problem": "時刻順に与えられる隣接辺について、各時刻に交換か見送りを選んで置換を整列する。",
+    "result": "可否と使った時刻番号。辺番号とは異なる。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "route-fixed-adjacent-comparators",
+    "aliases": [
+      "fixed adjacent comparison schedule",
+      "隣接辺 時刻順"
+    ]
+  },
+  {
+    "id": "sort-with-single-use-boundaries",
+    "family": "perm",
+    "title": "各境界を高々1回だけ使う隣接整列",
+    "problem": "各隣接境界を一度まで使える置換に対し、整列できるかと交換順を求める。",
+    "result": "全境界をちょうど一度ずつ使う場合も判定。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "sort-with-single-use-boundaries",
+    "aliases": [
+      "single use boundary sort",
+      "境界 一度だけ 交換",
+      "ARC110 C"
+    ]
+  },
+  {
+    "id": "sort-optimal-arbitrary-triples",
+    "family": "perm",
+    "title": "任意の3位置の回転で最短整列",
+    "problem": "相異なる3添字を順序付きで選び、その3要素だけを右回転して置換を整列する。",
+    "result": "可能なら最短の3点回転列。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "sort-optimal-arbitrary-triples",
+    "aliases": [
+      "minimum arbitrary 3 cycles",
+      "任意3点 巡回置換 最短"
+    ]
+  },
+  {
+    "id": "best-free-cut-adjacent-swaps",
+    "family": "perm",
+    "title": "最初に切れ目を選べる隣接交換",
+    "problem": "最初に1回だけ無料で円環の切れ目を選び、その後は直線上の隣接交換で置換を整列する。",
+    "result": "最小有料手数と左回転量。途中に再度切れ目を変える操作はない。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "best-free-cut-adjacent-swaps",
+    "aliases": [
+      "optimal cyclic cut inversion",
+      "環状 切れ目 最小転倒"
+    ]
+  },
+  {
+    "id": "reorder-pairs-to-mirrored-rows",
+    "family": "perm",
+    "title": "2列を同時に並べ替えて鏡像にする",
+    "problem": "2つの置換で同じ添字の要素を組のまま並べ替え、片方を逆順にすると他方と一致させる。",
+    "result": "可否と新しい並びの元添字列。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "reorder-pairs-to-mirrored-rows",
+    "aliases": [
+      "simultaneous mirrored permutations",
+      "二列 同時並べ替え 鏡像",
+      "CF2084C"
+    ]
+  },
+  {
+    "id": "sort-by-distant-swaps",
+    "family": "perm",
+    "title": "距離 D 以上の位置だけを交換して整列",
+    "problem": "添字差が D 以上の位置だけを交換できるとき、置換を整列する。",
+    "result": "可否と 5N 回以下の手順。最短保証なし。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "sort-by-distant-swaps",
+    "aliases": [
+      "far swaps",
+      "minimum index gap swap",
+      "CF1148C"
+    ]
+  },
+  {
+    "id": "reorder-and-orient-blocks",
+    "family": "perm",
+    "title": "ブロックを並べ替え最少の向き直しで照合",
+    "problem": "2つのブロック列に対し、元のブロック順は無料で自由、各ブロックを逆順にする費用1で目標と一致させる。",
+    "result": "可否、最小反転数、元ブロックの順序と向き。",
+    "path": "daily/algorithm/RestrictedPermutationOperations.hpp",
+    "anchor": "reorder-and-orient-blocks",
+    "aliases": [
+      "reorder and reverse blocks",
+      "向き付きブロック 照合"
+    ]
+  }
+]

@@ -7,6 +7,9 @@ data:
     title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u3067\
       \ 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/string/PalindromeEditOperations.hpp
+    title: "\u56DE\u6587\u3078\u5909\u63DB\u3059\u308B\u56FA\u5B9A\u64CD\u4F5C"
+  - icon: ':warning:'
     path: daily/string/PalindromeRadiiReconstruction.hpp
     title: "\u56DE\u6587\u534A\u5F84\u304B\u3089\u306E\u6574\u6570\u5217\u306E\u5FA9\
       \u5143"
@@ -32,6 +35,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_substring_queries.cpp
     title: tests/daily_substring_queries.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_03.cpp
+    title: tests/fixed_string_operations_03.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -96,15 +102,17 @@ data:
   isVerificationFile: false
   path: daily/string/Manacher.hpp
   requiredBy:
-  - daily/algorithm/OneIntervalRearrangement.hpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/daily_one_interval_rearrangement.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/daily_substring_queries.cpp
+  - tests/fixed_string_operations_03.cpp
+  - tests/daily_string.cpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/PalindromeRangeCounts.hpp
-  - daily/string/PalindromeRadiiReconstruction.hpp
-  - tests/daily_substring_queries.cpp
-  - tests/daily_palindrome_radii_reconstruction.cpp
-  - tests/daily_one_interval_rearrangement.cpp
-  - tests/daily_string.cpp
-  - tests/daily_palindrome_range_counts.cpp
+  - daily/string/PalindromeEditOperations.hpp
+  - daily/algorithm/OneIntervalRearrangement.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

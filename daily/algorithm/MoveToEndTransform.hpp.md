@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
     path: tests/move_to_end_transform.cpp
     title: tests/move_to_end_transform.cpp
   _extendedVerifiedWith: []
@@ -196,6 +199,7 @@ data:
   isVerificationFile: false
   path: daily/algorithm/MoveToEndTransform.hpp
   requiredBy:
+  - tests/daily_sequence_judge_samples.cpp
   - tests/move_to_end_transform.cpp
   timestamp: '2026-12-24 00:31:55+09:00'
   verificationStatus: LIBRARY_NO_TESTS

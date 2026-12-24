@@ -7,13 +7,30 @@ data:
     title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u3067\
       \ 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/SuffixFrontRotationWalks.hpp
+    title: "\u63A5\u5C3E\u8F9E\u3092\u5148\u982D\u306B\u79FB\u3059\u64CD\u4F5C\u3067\
+      \u3061\u3087\u3046\u3069 K \u624B\u5F8C\u306B\u76EE\u6A19\u5217\u3092\u5F97\u308B\
+      \u901A\u308A\u6570"
+  - icon: ':warning:'
     path: daily/geometry/PolygonCycleIsometries.hpp
     title: "\u591A\u89D2\u5F62\u306E\u9802\u70B9\u5217\u3092\u4FDD\u3064\u56DE\u8EE2\
       \u3068\u93E1\u6620"
   - icon: ':warning:'
+    path: daily/string/ChunkQueueRefill.hpp
+    title: "\u5148\u982D\u3092\u56FA\u5B9A\u9577\u3060\u3051\u6368\u3066\u3001\u672B\
+      \u5C3E\u306B\u540C\u3058\u9577\u3055\u3092\u8DB3\u3059"
+  - icon: ':warning:'
+    path: daily/string/FixedWordBuildAndRewrite.hpp
+    title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
+      \u5FA9\u5143\u306A\u3069\u306E\u6587\u5B57\u5217\u69CB\u7BC9"
+  - icon: ':warning:'
     path: daily/string/GrammarPatternOccurrences.hpp
     title: "\u9023\u7D50\u6587\u6CD5\u3067\u5727\u7E2E\u3055\u308C\u305F\u5217\u306E\
       \u30D1\u30BF\u30FC\u30F3\u51FA\u73FE\u6570"
+  - icon: ':warning:'
+    path: daily/string/LeftmostWordCancellation.hpp
+    title: "\u56FA\u5B9A\u8A9E\u306E\u5DE6\u7AEF\u51FA\u73FE\u3092\u7E70\u308A\u8FD4\
+      \u3057\u6D88\u3059"
   - icon: ':warning:'
     path: daily/string/PrefixBorderIndex.hpp
     title: "\u63A5\u982D\u8F9E\u3069\u3046\u3057\u306E\u5171\u901A\u30DC\u30FC\u30C0\
@@ -42,6 +59,9 @@ data:
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
   - icon: ':warning:'
+    path: tests/daily_suffix_front_rotation_walks.cpp
+    title: tests/daily_suffix_front_rotation_walks.cpp
+  - icon: ':warning:'
     path: tests/daily_text_grammar_and_packing.cpp
     title: tests/daily_text_grammar_and_packing.cpp
   - icon: ':warning:'
@@ -50,6 +70,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_toolbox.cpp
     title: tests/daily_text_toolbox.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_01.cpp
+    title: tests/fixed_string_operations_01.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_02.cpp
+    title: tests/fixed_string_operations_02.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -95,20 +121,27 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
-  - daily/algorithm/OneIntervalRearrangement.hpp
-  - daily/geometry/PolygonCycleIsometries.hpp
-  - daily/string/GrammarPatternOccurrences.hpp
-  - daily/string/RunLengthPatternMatching.hpp
-  - daily/string/ShortestCommonSuperstring.hpp
-  - daily/string/PrefixBorderIndex.hpp
-  - daily/string/RunLengthIndex.hpp
-  - tests/daily_text_structure.cpp
-  - tests/daily_one_interval_rearrangement.cpp
+  - tests/daily_suffix_front_rotation_walks.cpp
   - tests/daily_polygon_cycle_isometries.cpp
   - tests/daily_text_toolbox.cpp
-  - tests/daily_string.cpp
-  - tests/daily_run_length_index.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_run_length_index.cpp
+  - tests/daily_one_interval_rearrangement.cpp
+  - tests/daily_text_structure.cpp
+  - tests/fixed_string_operations_01.cpp
+  - tests/daily_string.cpp
+  - tests/fixed_string_operations_02.cpp
+  - daily/geometry/PolygonCycleIsometries.hpp
+  - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/FixedWordBuildAndRewrite.hpp
+  - daily/string/RunLengthPatternMatching.hpp
+  - daily/string/ChunkQueueRefill.hpp
+  - daily/string/LeftmostWordCancellation.hpp
+  - daily/string/PrefixBorderIndex.hpp
+  - daily/string/ShortestCommonSuperstring.hpp
+  - daily/string/RunLengthIndex.hpp
+  - daily/algorithm/SuffixFrontRotationWalks.hpp
+  - daily/algorithm/OneIntervalRearrangement.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -114,6 +114,9 @@ data:
     path: tests/daily_palindrome_radii_reconstruction.cpp
     title: tests/daily_palindrome_radii_reconstruction.cpp
   - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
     path: tests/daily_small_terminal_steiner_forest.cpp
     title: tests/daily_small_terminal_steiner_forest.cpp
   - icon: ':warning:'
@@ -227,58 +230,59 @@ data:
   isVerificationFile: false
   path: daily/data-structure/UnionFind.hpp
   requiredBy:
-  - fast/geometry/RectangleIntersectionComponents.hpp
-  - fast/graph/CactusVertexFailureIndex.hpp
-  - fast/graph/EdgeRangeConnectivity.hpp
-  - fast/graph/ForestPortalDistanceIndex.hpp
-  - benchmarks/forest_portal_distances.cpp
-  - benchmarks/rectangle_intersection_components.cpp
-  - benchmarks/edge_range_connectivity.cpp
-  - benchmarks/cactus_vertex_failures.cpp
-  - data-structure/UnionFind.hpp
-  - daily/algorithm/SwapRearrangement.hpp
-  - daily/algorithm/LeafRoutedEdgeSwaps.hpp
-  - daily/tree/EqualDistanceTreeVertices.hpp
-  - daily/geometry/CircleBoundaryConnectivity.hpp
-  - daily/geometry/DiskUnionMeasure.hpp
-  - daily/graph/ExactColorSpanningForest.hpp
-  - daily/graph/MinimumSpanningForestCount.hpp
-  - daily/graph/SmallTerminalSteinerForest.hpp
-  - daily/graph/MinimumCycleBasis.hpp
-  - daily/graph/KruskalForest.hpp
-  - daily/graph/KBestSpanningTrees.hpp
-  - daily/string/RepeatedSubstringProfile.hpp
-  - daily/string/SuffixPrefixOverlapIndex.hpp
-  - daily/string/PalindromeRadiiReconstruction.hpp
-  - tests/rectangle_intersection_components.cpp
+  - tests/daily_small_terminal_steiner_forest.cpp
+  - tests/daily_standard_structures.cpp
   - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily.cpp
-  - tests/daily_leaf_routed_edge_swaps.cpp
   - tests/daily_swap_rearrangement.cpp
-  - tests/daily_circle_boundary_connectivity.cpp
-  - tests/fast_cactus_vertex_failure_index.cpp
-  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/daily_sequence_judge_samples.cpp
   - tests/daily_minimum_cycle_basis.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
-  - tests/fast_forest_portal_distance_index.cpp
-  - tests/daily_small_terminal_steiner_forest.cpp
-  - tests/daily_solid_and_visibility.cpp
-  - tests/daily_standard_structures.cpp
+  - tests/daily_leaf_routed_edge_swaps.cpp
+  - tests/standard_trees_undirected.cpp
+  - tests/daily_circle_boundary_connectivity.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_suffix_prefix_overlap_index.cpp
   - tests/fast_edge_range_connectivity.cpp
-  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/fast_cactus_vertex_failure_index.cpp
   - tests/daily_exact_color_spanning_forest.cpp
-  - tests/standard_trees_undirected.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_palindrome_radii_reconstruction.cpp
+  - tests/rectangle_intersection_components.cpp
+  - tests/daily.cpp
+  - tests/fast_forest_portal_distance_index.cpp
+  - data-structure/UnionFind.hpp
+  - fast/geometry/RectangleIntersectionComponents.hpp
+  - fast/graph/CactusVertexFailureIndex.hpp
+  - fast/graph/ForestPortalDistanceIndex.hpp
+  - fast/graph/EdgeRangeConnectivity.hpp
+  - benchmarks/edge_range_connectivity.cpp
+  - benchmarks/forest_portal_distances.cpp
+  - benchmarks/cactus_vertex_failures.cpp
+  - benchmarks/rectangle_intersection_components.cpp
+  - daily/geometry/CircleBoundaryConnectivity.hpp
+  - daily/geometry/DiskUnionMeasure.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - daily/graph/ExactColorSpanningForest.hpp
+  - daily/graph/KruskalForest.hpp
+  - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/graph/SmallTerminalSteinerForest.hpp
+  - daily/graph/MinimumCycleBasis.hpp
+  - daily/string/PalindromeRadiiReconstruction.hpp
+  - daily/string/SuffixPrefixOverlapIndex.hpp
+  - daily/string/RepeatedSubstringProfile.hpp
+  - daily/algorithm/LeafRoutedEdgeSwaps.hpp
+  - daily/algorithm/SwapRearrangement.hpp
   - verification/abc233f_leaf_routing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
-  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
-  - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
   - verify/verify-yosupo-ds/yosupo-unionfind.test.cpp
+  - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+  - verify/verify-yosupo-graph/small-terminal-steiner-forest-tree-projection.test.cpp
 documentation_of: daily/data-structure/UnionFind.hpp
 layout: document
 title: "Union-Find\uFF08\u9023\u7D50\u6210\u5206\u30FB\u30B5\u30A4\u30BA\u30FB\u6210\

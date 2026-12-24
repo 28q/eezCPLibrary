@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: tests/daily_sequence_judge_samples.cpp
+    title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
     path: tests/single_railway_stack.cpp
     title: tests/single_railway_stack.cpp
   _extendedVerifiedWith: []
@@ -161,6 +164,7 @@ data:
   path: daily/algorithm/SingleRailwayStack.hpp
   requiredBy:
   - tests/single_railway_stack.cpp
+  - tests/daily_sequence_judge_samples.cpp
   timestamp: '2026-12-24 01:06:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
@@ -236,3 +240,9 @@ $N$ を列長、$D$ を異なる値の数とし、対数は 1 以上とする。
 ## 検証
 
 小さな二値・三値の列について push/pop 列そのものを全列挙し、出力別の手順数・最小ピークと照合する。全ての返却手順を元添字まで再生し、法 1・合成数・32 ビット上限、不可能と不明の区別も検査。全要素同値なら全手順数は Catalan 数なので、DP 上限でも独立に比較する。
+
+## 対応する問題
+
+[UVa 514 — Rails（公式問題 PDF）](https://onlinejudge.org/external/5/514.pdf) では車両が番号 $1,2,\ldots,N$ の順で入り、引き込み線は 1 本で容量制限はない。指定された出力順は重複のない順列なので、各番号から 1 を引いて `vector<size_t> q` に入れ、`SingleRailwayStack::from_permutation(q)` を呼べばよい。`state == SingleRailwayStack::State::feasible` なら `Yes`、それ以外は `No`。この順列用 API では `unknown` は生じない。
+
+入力の 0 は車両番号ではなく、並べ方のブロックまたは全入力の終端である。出力は各ブロックの後に空行を置く。公式サンプルの 2 ブロック・3 順列から、空行を含む出力をローカルで照合した（オンライン提出ではない）。
