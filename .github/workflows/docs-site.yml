@@ -1,10 +1,10 @@
 name: Documentation site
 on:
   pull_request:
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sequence-operations/**", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
   push:
     branches: [main]
-    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
+    paths: ["docs/**", ".verify-helper/docs/static/**", ".verify-helper/docs/check-search.cjs", ".verify-helper/docs/check-operation-catalog.py", ".verify-helper/docs/tests/sequence-operations/**", ".verify-helper/docs/tests/sigma/**", ".verify-helper/docs/tests/ds/**", ".github/workflows/docs-site.yml", ".verify-helper/docs/status/**", ".verify-helper/docs/tests/verify-status/**", "verification/local-library-checker.json", ".github/workflows/verify.yml"]
 
 permissions:
   contents: read

@@ -218,6 +218,11 @@ console.log(operationRanks + " bilingual/problem-ID rankings and both transform 
 for (const [file, ops] of operations) {
   const record = records.find(r => r.path === file);
   if (!record) continue; // generated pages can lag on a PR
+  const broad = ops[0].family === "text" ? "string" : ops[0].family === "grid" ? "grid" : "sequence";
+  for (const [topic, child] of transformChips) {
+    assert.equal(topicMatches(topic, record), topic.id === broad, file + " broad " + topic.id);
+    assert.equal(topicMatches(topic, record, child), topic.id === broad, file + " transform " + topic.id);
+  }
   for (const op of ops) {
     for (const alias of op.aliases)
       assert.ok(searchScore(record, parseQuery(alias), "guide") >= 0, file + ": " + alias);
