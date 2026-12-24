@@ -1,0 +1,142 @@
+[
+  {
+    "id": "alternate-parity-by-adjacent-swaps",
+    "family": "perm",
+    "title": "隣接交換で偶奇が交互の列を作る",
+    "problem": "整数列の偶数・奇数が交互になるまでの最小隣接交換数を求める。",
+    "result": "最小費用と元IDの並び。無理なら nullopt。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "alternate-parity-by-adjacent-swaps",
+    "aliases": [
+      "alternating parity adjacent swaps",
+      "偶奇 交互 交換",
+      "LC3587"
+    ]
+  },
+  {
+    "id": "permute-to-prescribed-interval-sum",
+    "family": "perm",
+    "title": "指定区間の和がちょうど S になる置換",
+    "problem": "1,…,N を並べ替え、半開区間 [l,r) にちょうど指定した和を作る。",
+    "result": "可能なら実際の1始まりラベル列。空区間も可。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "permute-to-prescribed-interval-sum",
+    "aliases": [
+      "permutation by sum",
+      "指定区間 合計 置換",
+      "CF1512E"
+    ]
+  },
+  {
+    "id": "rotation-costs-of-circular-seat-assignment",
+    "family": "perm",
+    "title": "円卓を回したときの希望席までの総距離",
+    "problem": "各人の希望位置に対し、全員を同じ量だけ円周上で右回転した後の距離和を全回転量について求める。",
+    "result": "各回転量の距離和。希望位置の重複可。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "rotation-costs-of-circular-seat-assignment",
+    "aliases": [
+      "chinese restaurant",
+      "円卓 回転 希望席 距離",
+      "ABC268 E"
+    ]
+  },
+  {
+    "id": "order-blocks-for-cross-pair-score",
+    "family": "perm",
+    "title": "異なるブロック間の前後得点を最大化",
+    "problem": "各ブロックに2種類の非負量 L,R がある。i を j より前に置いた得点 L[i]R[j] の総和を最大化する。",
+    "result": "得点が最大となるブロックID順。得点自体の桁あふれは起こさない。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "order-blocks-for-cross-pair-score",
+    "aliases": [
+      "block concatenation pair score",
+      "前後関係 積 和",
+      "ABC268 F"
+    ]
+  },
+  {
+    "id": "arrange-exact-interior-peak-valley-counts",
+    "family": "perm",
+    "title": "山・谷の個数を指定して置換を作る",
+    "problem": "置換の内側の局所極大が A 個、局所極小が B 個になるように並べる。",
+    "result": "可能なら0始まりの置換。端点は数えない。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "arrange-exact-interior-peak-valley-counts",
+    "aliases": [
+      "build permutation local maxima minima",
+      "山 谷 個数 構成",
+      "CF1608B"
+    ]
+  },
+  {
+    "id": "take-suffix-blocks-for-largest-deck",
+    "family": "perm",
+    "title": "残る末尾から束を取り出して辞書順最大にする",
+    "problem": "置換の末尾から好きな長さの束を順序を変えず出力末尾に付ける。最終の辞書順を最大化する。",
+    "result": "最適手順を元列上の半開区間で返す。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "take-suffix-blocks-for-largest-deck",
+    "aliases": [
+      "card deck take suffix",
+      "末尾 ブロック 辞書順",
+      "CF1492B"
+    ]
+  },
+  {
+    "id": "forced-alternating-odd-even-sort-phases",
+    "family": "perm",
+    "title": "奇偶の隣接比較を交互に同時実行する整列",
+    "problem": "各相で指定偶奇を左端とする全隣接対を比較し、逆転は必ず交換する。整列までの全ラウンドを求める。",
+    "result": "各相の交換左端。待機相も空列として残る。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "forced-alternating-odd-even-sort-phases",
+    "aliases": [
+      "odd even transposition sort",
+      "奇偶 ソート 同期",
+      "CF1561A"
+    ]
+  },
+  {
+    "id": "restore-unspecified-priority-queue-insertions",
+    "family": "perm",
+    "title": "最小値取り出し記録に合う挿入値を復元",
+    "problem": "未記入の挿入と、値が指定された最小値取り出しの時系列から、空で始まり空で終わるキューへの挿入値を復元する。",
+    "result": "適合する挿入値を時刻順に返す。重複可。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "restore-unspecified-priority-queue-insertions",
+    "aliases": [
+      "shurikens queue reconstruction",
+      "min heap 取り出し値 復元",
+      "CF1435D"
+    ]
+  },
+  {
+    "id": "count-reorders-winning-at-every-position",
+    "family": "perm",
+    "title": "全位置で相手を上回る割当数",
+    "problem": "列 A の要素IDを並べ替え、すべての i で A[order[i]]>B[i] となる置換を数える。",
+    "result": "IDを区別した総数を任意の正32ビット法で返す。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "count-reorders-winning-at-every-position",
+    "aliases": [
+      "counting orders",
+      "全勝 割当 数え上げ",
+      "CF1827A"
+    ]
+  },
+  {
+    "id": "arrange-avoiding-intermediate-averages",
+    "family": "perm",
+    "title": "両端の平均値がその間に現れない置換",
+    "problem": "任意の i<k<j について 2P[k]≠P[i]+P[j] となる 0,…,N−1 の一列を構成する。",
+    "result": "条件を同時に満たす置換。",
+    "path": "daily/algorithm/ConstrainedArrangementGoals.hpp",
+    "anchor": "arrange-avoiding-intermediate-averages",
+    "aliases": [
+      "beautiful array no arithmetic progression",
+      "中間の平均値 回避",
+      "LC932"
+    ]
+  }
+]
