@@ -44,10 +44,11 @@ static void subset_flips(){
     for(int n=0;n<=8;++n)for(int it=0;it<16;++it){
         V cost(n);for(auto &c:cost)c=int(rnd()%6)-1;
         V opt(1<<n,INT_MAX);
-        for(int m=0;m<(1<<n);++m){int out=0,d=0;bool ok=true;for(int i=0;i<n;++i)if(m>>i&1){
+        for(int m=0;m<(1<<n);++m){int out=0,d=0;bool ok=true;for(int i=0;i<n;++i){if(m>>i&1){
             if(cost[i]<0){ok=false;break;}d+=cost[i];
             for(int j=std::max(0,i-1);j<std::min(n,i+2);++j)out^=1<<j;
-        }if(ok)opt[out]=std::min(opt[out],d);}
+        }}
+        if(ok)opt[out]=std::min(opt[out],d);}
         for(int b=0;b<(1<<n);++b){auto q=digits(b,n);auto a=clipped_lights_out_line(V(n),q,cost);
             assert((a?a->cost:INT_MAX)==opt[b]);if(a){V p(n);int d=0;for(auto i:a->centers){
                 assert(i<p.size() && cost[i]>=0);d+=cost[i];for(int j=std::max(0,int(i)-1);j<std::min(n,int(i)+2);++j)p[j]^=1;
@@ -58,16 +59,18 @@ static void subset_flips(){
         V opt(1<<n,INT_MAX),where(2*n);
         for(int i=n;i<2*n;++i)where[i]=1<<(i-n);
         for(int i=n-1;i;--i)where[i]=where[2*i]|where[2*i+1];
-        for(int m=0;m<(1<<(2*n-1));++m){int d=0,out=0;bool ok=true;for(int i=1;i<2*n;++i)if(m>>(i-1)&1){
-            if(cost[i]<0){ok=false;break;}d+=cost[i];out^=where[i];}if(ok)opt[out]=std::min(opt[out],d);}
+        for(int m=0;m<(1<<(2*n-1));++m){int d=0,out=0;bool ok=true;for(int i=1;i<2*n;++i){if(m>>(i-1)&1){
+            if(cost[i]<0){ok=false;break;}d+=cost[i];out^=where[i];}}
+        if(ok)opt[out]=std::min(opt[out],d);}
         for(int b=0;b<(1<<n);++b){auto a=dyadic_interval_flip_cost(V(n),digits(b,n),cost);assert((a?a->cost:INT_MAX)==opt[b]);
             if(a){int x=0,d=0;for(auto v:a->heap_nodes){assert(v>0 && v<cost.size() && cost[v]>=0);d+=cost[v];x^=where[v];}assert(x==b && d==a->cost);}++queries;}
     }
     for(int it=0;it<5000;++it){int n=int(rnd()%8),m=int(rnd()%9);auto p=digits(int(rnd()%(1<<n)),n),q=digits(int(rnd()%(1<<n)),n);
         std::vector<SetOneOffer> offers;
         for(int j=0;j<m;++j){U l=rnd()%(n+1),r=rnd()%(n+1);if(l>r)std::swap(l,r);offers.push_back({l,r,int(rnd()%5)});}
-        int best=INT_MAX;for(int mask=0;mask<(1<<m);++mask){V v=p;int c=0;for(int j=0;j<m;++j)if(mask>>j&1){
-            auto [l,r,w]=offers[j];c+=w;std::fill(v.begin()+l,v.begin()+r,1);}if(v==q)best=std::min(best,c);}
+        int best=INT_MAX;for(int mask=0;mask<(1<<m);++mask){V v=p;int c=0;for(int j=0;j<m;++j){if(mask>>j&1){
+            auto [l,r,w]=offers[j];c+=w;std::fill(v.begin()+l,v.begin()+r,1);}}
+        if(v==q)best=std::min(best,c);}
         auto a=dictionary_set_one_cover(p,q,offers);assert((a?a->cost:INT_MAX)==best);
         if(a){int c=0;for(auto id:a->ids){assert(id<offers.size());auto [l,r,w]=offers[id];c+=w;std::fill(p.begin()+l,p.begin()+r,1);}assert(p==q && c==a->cost);}++queries;}
 }
