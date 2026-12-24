@@ -1,0 +1,145 @@
+[
+  {
+    "id": "alphabet-subset-raise",
+    "family": "text",
+    "title": "同じ記号の一部をまとめて昇格する",
+    "problem": "バイト列 P,Q に対して、値が a の位置を任意個選び、一斉に b>a にする操作の最少回数と手順を求める。",
+    "result": "最少手順。各手では目標が現在値より大きい対象だけを選ぶ。",
+    "path": "daily/string/FixedWordBuildAndRewrite.hpp",
+    "anchor": "alphabet-subset-raise",
+    "aliases": [
+      "一括昇格",
+      "subset raise",
+      "CF1383A"
+    ]
+  },
+  {
+    "id": "scheduled-one-shot-letter-shift",
+    "family": "text",
+    "title": "時刻に応じて未使用の 1 文字だけ進める",
+    "problem": "英小文字列 P,Q に対して、時刻 t=1,2,\\ldots に未使用の 1 位置を t 文字だけ巡回昇格できる。操作を飛ばしてもよい。Q への最早完了時刻を達成する割当を求める。",
+    "result": "各位置の使用時刻。最大値が最早完了時刻。",
+    "path": "daily/string/FixedWordBuildAndRewrite.hpp",
+    "anchor": "scheduled-one-shot-letter-shift",
+    "aliases": [
+      "cyclic shift slots",
+      "移動時刻",
+      "LeetCode 1540"
+    ]
+  },
+  {
+    "id": "append-or-whole-word-echo",
+    "family": "text",
+    "title": "1 文字追記と全文複製で目標列を作る",
+    "problem": "文字列 P から始め、1 手で 1 文字を末尾に足すか、現在の文字列全体を末尾に複製する。Q を作る最短手順を求める。",
+    "result": "1文字追記・全文複製の最短手順。",
+    "path": "daily/string/FixedWordBuildAndRewrite.hpp",
+    "anchor": "append-or-whole-word-echo",
+    "aliases": [
+      "全文複製",
+      "copy all and append",
+      "echo build"
+    ]
+  },
+  {
+    "id": "letter-elimination-output-log",
+    "family": "text",
+    "title": "文字種を順に全消去した出力ログを復元する",
+    "problem": "現在の列を出力し、次に指定した文字の出現をすべて消す。各文字種を 1 回ずつ指定して列が空になる。この連結出力 L から元の列と消去順を求める。",
+    "result": "元の列と消去順。不正なログは棄却。",
+    "path": "daily/string/FixedWordBuildAndRewrite.hpp",
+    "anchor": "letter-elimination-output-log",
+    "aliases": [
+      "消去・追記ログ",
+      "string transformation",
+      "CF1560E"
+    ]
+  },
+  {
+    "id": "deque-unit-letter-edits",
+    "family": "text",
+    "title": "両端の 1 文字追加・削除だけで変換する",
+    "problem": "P の先頭・末尾に 1 文字を追加または削除できる。Q にする最小の操作回数と、両端で何文字を変更するかを求める。",
+    "result": "左右の削除数と追加数による簡潔な最短手順。",
+    "path": "daily/string/FixedWordBuildAndRewrite.hpp",
+    "anchor": "deque-unit-letter-edits",
+    "aliases": [
+      "両端編集",
+      "deque edit",
+      "double-ended strings",
+      "CF1506C"
+    ]
+  },
+  {
+    "id": "break-literal-subsequence",
+    "family": "text",
+    "title": "指定語が部分列でなくなる最少文字削除",
+    "problem": "P から何文字かを消し、空でない指定語 Q が部分列としても現れないようにする。必要な削除数の最小値を求める。",
+    "result": "最少削除数。空の禁止語は常に部分列なので実現不能。",
+    "path": "daily/string/ConstrainedWordErases.hpp",
+    "anchor": "break-literal-subsequence",
+    "aliases": [
+      "禁止部分列",
+      "subsequence avoidance",
+      "文字削除"
+    ]
+  },
+  {
+    "id": "histogram-interval-patch",
+    "family": "text",
+    "title": "1 区間を書き換えて文字別の個数を合わせる",
+    "problem": "P の 1 区間を同じ長さの任意文字列に書き換え、各文字の個数を Q と一致させる。最短の書き換え区間と置換内容を求める。",
+    "result": "最短区間の開始位置と具体的な置換文字列。",
+    "path": "daily/string/ConstrainedWordErases.hpp",
+    "anchor": "histogram-interval-patch",
+    "aliases": [
+      "文字頻度",
+      "最短修正区間",
+      "balanced string",
+      "LeetCode 1234"
+    ]
+  },
+  {
+    "id": "uniform-double-ended-peeling",
+    "family": "text",
+    "title": "同じ文字からなる接頭辞と接尾辞を同時に消す",
+    "problem": "同じ 1 種類の文字だけからなる空でない接頭辞と接尾辞を、重ならないように選んで同時に消す。残す文字数を最小化する。",
+    "result": "最短の残存部分を元の半開区間で返す。",
+    "path": "daily/string/ConstrainedWordErases.hpp",
+    "anchor": "uniform-double-ended-peeling",
+    "aliases": [
+      "両端削除",
+      "端のラン",
+      "peeling",
+      "LeetCode 1750"
+    ]
+  },
+  {
+    "id": "delete-unlike-position-pairs",
+    "family": "text",
+    "title": "異なる記号を 2 個ずつ消して目標列を残す",
+    "problem": "P の異なる値をもつ任意の 2 位置を同時に消す。Q を順序通りに残せるかを判定し、できれば消去ペアを列挙する。",
+    "result": "削る元添字の組。成功時の回数は長さ差の半分で固定。",
+    "path": "daily/string/ConstrainedWordErases.hpp",
+    "anchor": "delete-unlike-position-pairs",
+    "aliases": [
+      "異字対消去",
+      "二文字消去",
+      "unequal pairs"
+    ]
+  },
+  {
+    "id": "star-erase-lexicographic-tie",
+    "family": "text",
+    "title": "星印ごとに左の最小文字を削る",
+    "problem": "左から各星印で、その星と左に残る最小バイト 1 個を削る。同じ値の候補から選択して、最終文字列を辞書順最小にする。",
+    "result": "辞書順最小結果と各星印が削った元添字。",
+    "path": "daily/string/ConstrainedWordErases.hpp",
+    "anchor": "star-erase-lexicographic-tie",
+    "aliases": [
+      "星印削除",
+      "lexicographic star removal",
+      "LeetCode 3170"
+    ]
+  }
+]
