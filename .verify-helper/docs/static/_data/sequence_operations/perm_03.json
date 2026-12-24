@@ -1,0 +1,137 @@
+[
+  {
+    "id": "skip-one-prescribed-swap",
+    "family": "perm",
+    "title": "既定交換列から1回省いて照合",
+    "problem": "交換時刻の列が与えられる。ちょうど1時刻の交換を省くと元列から目標列が得られる省略位置をすべて返す。",
+    "result": "すべての時刻番号。等値交換・同位置の交換も扱う。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "skip-one-prescribed-swap",
+    "aliases": [
+      "omit one swap",
+      "あみだくじ 交換 スキップ"
+    ]
+  },
+  {
+    "id": "recursively-swap-equal-halves",
+    "family": "perm",
+    "title": "再帰的な二等分の左右交換",
+    "problem": "偶数長の部分を半分に分けた分割木の節だけで左右の子を丸ごと交換して、2列を一致させる。",
+    "result": "可否と線形本数の半開区間手順。最短保証なし。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "recursively-swap-equal-halves",
+    "aliases": [
+      "recursive equivalent strings",
+      "二等分 左右交換",
+      "CF559B"
+    ]
+  },
+  {
+    "id": "unit-rotations-and-global-reversal",
+    "family": "perm",
+    "title": "単位回転と全体反転の最短手順",
+    "problem": "左右どちらかの1位置回転と全体反転を許し、重複を含む元列から固定した目標列へ変換する。",
+    "result": "最短手数と、最初の反転有無・符号付き左回転数。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "unit-rotations-and-global-reversal",
+    "aliases": [
+      "rotation reflection distance",
+      "全体反転 単位回転 最短"
+    ]
+  },
+  {
+    "id": "reversort-prescribed-cost",
+    "family": "perm",
+    "title": "Reversort の指定コスト実現",
+    "problem": "各 i で未確定接尾辞の最小要素までを反転する Reversort に対し、反転長の和が C となる入力置換を作る。",
+    "result": "存在すれば 0 始まりの具体的な置換。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "reversort-prescribed-cost",
+    "aliases": [
+      "Reversort engineering",
+      "反転ソート コスト指定"
+    ]
+  },
+  {
+    "id": "sort-by-stable-value-thresholds",
+    "family": "perm",
+    "title": "値の閾値を使う安定分割で整列",
+    "problem": "1手で閾値以下を先、残りを後へ、両側の相対順を保って並べる。与えた列を整列する最小の閾値集合を求める。",
+    "result": "必要な閾値と最小回数。重複可。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "sort-by-stable-value-thresholds",
+    "aliases": [
+      "stable threshold partition",
+      "値の閾値 安定分割 整列"
+    ]
+  },
+  {
+    "id": "flip-columns-both-rows-increasing",
+    "family": "perm",
+    "title": "列内交換で2行をともに狭義増加にする",
+    "problem": "等長の2列で同じ添字どうしだけを交換し、両方を狭義増加にする。",
+    "result": "可能なら交換する最少個数の添字。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "flip-columns-both-rows-increasing",
+    "aliases": [
+      "minimum swaps make sequences increasing",
+      "二行 狭義増加",
+      "LC801"
+    ]
+  },
+  {
+    "id": "sort-with-increasing-spare",
+    "family": "perm",
+    "title": "手持ちより大きい要素との交換で整列",
+    "problem": "手持ち x と、それより真に大きい配列要素だけを交換できるとき、元列を非減少に整列する。",
+    "result": "可能なら最短の交換位置列。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "sort-with-increasing-spare",
+    "aliases": [
+      "external value swap",
+      "手持ち x 交換 整列",
+      "CF1455D"
+    ]
+  },
+  {
+    "id": "forced-pop-stack-hitting-time",
+    "family": "perm",
+    "title": "下降 run 強制反転の到達ラウンド",
+    "problem": "各パスで極大な連続下降部分をすべて同時に逆順にする固定規則に対し、置換が目標に初めて一致する回数を求める。",
+    "result": "到達しなければ nullopt。任意境界のスタック分割とは異なる。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "forced-pop-stack-hitting-time",
+    "aliases": [
+      "deterministic pop stack passes",
+      "maximal descending runs",
+      "強制下降列反転"
+    ]
+  },
+  {
+    "id": "weighted-adjacent-crossing-products",
+    "family": "perm",
+    "title": "交差する2要素の重みの積を払う隣接整列",
+    "problem": "隣り合うラベル x,y を交換する費用が w[x]×w[y] のとき、置換を整列する最小費用を求める。",
+    "result": "最小費用。真値が uint64 に入らなければ overflow_error。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "weighted-adjacent-crossing-products",
+    "aliases": [
+      "weighted Kendall crossing",
+      "積 重み 隣接交換"
+    ]
+  },
+  {
+    "id": "double-sort-by-adjacent-columns",
+    "family": "perm",
+    "title": "同じ隣接列交換で2行を非減少にする",
+    "problem": "2行をまたいだ列をひとかたまりとして隣接交換し、両行がともに非減少になる順番を作る。",
+    "result": "可否、最少交換数、元列番号の順序。",
+    "path": "daily/algorithm/SequenceOrderProcesses.hpp",
+    "anchor": "double-sort-by-adjacent-columns",
+    "aliases": [
+      "double sort adjacent columns",
+      "二列 同時整列",
+      "CF1681C"
+    ]
+  }
+]

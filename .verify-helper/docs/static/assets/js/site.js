@@ -290,8 +290,10 @@
 
   function topicMatches(topic, record, child) {
     if (record.card.dataset.kind !== "library") return false;
-    if (record.operationFamily && child?.[0] === "transform" && (topic.id === "sequence" || topic.id === "string")) {
-      return topic.id === (record.operationFamily === "text" ? "string" : record.operationFamily === "grid" ? "grid" : "sequence");
+    if (record.operationFamily && (topic.id === "sequence" || topic.id === "string")) {
+      const canonical = record.operationFamily === "text" ? "string" : record.operationFamily === "grid" ? "grid" : "sequence";
+      if (topic.id !== canonical) return false;
+      if (!child || child[0] === "transform") return true;
     }
     const identity = record.path.toLowerCase();
     const directory = record.path.split("/").slice(-2, -1)[0];

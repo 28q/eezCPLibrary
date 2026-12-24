@@ -1,0 +1,143 @@
+[
+  {
+    "id": "column-queens-reposition",
+    "family": "grid",
+    "title": "列を変えずにクイーンの衝突を解消する",
+    "problem": "各列にクイーン一個の初期位置、配置可能セル、列ごとの変更費用に対し、同じ列内で移動して行・斜線に衝突のない配置にする最小費用を求める。",
+    "result": "最少変更費用・配置",
+    "path": "daily/algorithm/ColumnQueensReposition.hpp",
+    "aliases": [
+      "8 queens",
+      "UVa 11085",
+      "クイーン配置修正",
+      "N queens reposition"
+    ]
+  },
+  {
+    "id": "castle-wall-merge",
+    "family": "grid",
+    "title": "内壁一枚の撤去で最大の部屋を作る",
+    "problem": "壁マスクの長方形盤面に対し、内壁を高々一枚撤去した後の最大連結部屋の面積と撤去例を求める。",
+    "result": "部屋数・最大面積・撤去位置",
+    "path": "daily/algorithm/CastleWallMerge.hpp",
+    "aliases": [
+      "The Castle",
+      "城の壁撤去",
+      "USACO castle",
+      "room merge"
+    ]
+  },
+  {
+    "id": "terrain-escape-fill",
+    "family": "grid",
+    "title": "境界まで排水できる最小の埋立て地形を求める",
+    "problem": "整数標高の盤面に対し、すべてのセルから境界へ高さ非増加の経路ができるように、セルを持ち上げる。各セルに必要な最小の高さと総増加量を求める。",
+    "result": "埋立て後標高・総量",
+    "path": "daily/algorithm/TerrainEscapeFill.hpp",
+    "aliases": [
+      "LC407",
+      "Trapping Rain Water II",
+      "優先度付き洪水",
+      "水たまり",
+      "priority flood"
+    ]
+  },
+  {
+    "id": "island-bridge-fill",
+    "family": "grid",
+    "title": "二つの島を最短の埋立て橋でつなぐ",
+    "problem": "陸地がちょうど二つの四連結成分を作る二値盤面に対し、海をできるだけ少なく陸に変えて二島を連結にする。",
+    "result": "最少埋立て数・セル列",
+    "path": "daily/algorithm/IslandBridgeFill.hpp",
+    "aliases": [
+      "LC934",
+      "Shortest Bridge",
+      "二島を接続",
+      "最少埋立て"
+    ]
+  },
+  {
+    "id": "island-disconnect-plan",
+    "family": "grid",
+    "title": "島が一個でなくなる最少削除セルを求める",
+    "problem": "四近傍の二値盤面に対し、陸を一セルずつ海に変え、島の数を一以外（零を含む）にする最少の削除集合を求める。",
+    "result": "最少削除数・セル",
+    "path": "daily/algorithm/IslandDisconnectPlan.hpp",
+    "aliases": [
+      "LC1568",
+      "Minimum Number of Days to Disconnect Island",
+      "島を分断",
+      "関節点"
+    ]
+  },
+  {
+    "id": "key-door-gather-route",
+    "family": "grid",
+    "title": "迷路で対応する鍵を集めながら扉を通る",
+    "problem": "壁付き迷路に英小文字 a～f の鍵と対応する A～F の扉がある。始点から、存在する種類の鍵をすべて回収する最短経路を求める。",
+    "result": "最短経路／打切りあり",
+    "path": "daily/algorithm/KeyDoorGatherRoute.hpp",
+    "aliases": [
+      "LC864",
+      "Shortest Path to Get All Keys",
+      "鍵付き迷路",
+      "鍵と扉"
+    ]
+  },
+  {
+    "id": "decremental-grid-exit-costs",
+    "family": "grid",
+    "title": "通行料を順に零へ下げる格子の脱出費用",
+    "problem": "初めは全セルに入場料一がある長方形盤面に対し、指定セルの入場料を順次零にする。任意のセルから盤外へ逃げるために払う最小入場料を求める。始点自身の入場料は数えない。",
+    "result": "更新前費用・現在の最短脱出費用",
+    "path": "daily/algorithm/DecrementalGridExitCosts.hpp",
+    "aliases": [
+      "AGC044 B",
+      "Joker",
+      "動的脱出距離",
+      "通行料消去"
+    ]
+  },
+  {
+    "id": "quota-domino-rectangle",
+    "family": "grid",
+    "title": "横向き枚数を指定してドミノで敷き詰める",
+    "problem": "空の長方形に対し、横向きドミノをちょうど K 枚使い、残りを縦向きドミノにして全セルを一度ずつ覆う配置を求める。",
+    "result": "可否・ドミノ全配置",
+    "path": "daily/algorithm/QuotaDominoRectangle.hpp",
+    "aliases": [
+      "CF1551D",
+      "Domino",
+      "横ドミノ指定",
+      "向き別個数"
+    ]
+  },
+  {
+    "id": "sparse-queen-lamp-board",
+    "family": "grid",
+    "title": "疎な照明盤で照会したセルの周囲を消灯する",
+    "problem": "巨大な正方形盤面で点灯中のランプは同じ行・列・二方向の斜線を照らす。あるセルが照らされているかを調べた直後、その周囲八マスと自身を一斉に消灯する操作を扱う。",
+    "result": "照明状態・近傍消灯",
+    "path": "daily/algorithm/SparseQueenLampBoard.hpp",
+    "aliases": [
+      "LC1001",
+      "Grid Illumination",
+      "斜線照明",
+      "疎なランプ"
+    ]
+  },
+  {
+    "id": "exam-seating-layout",
+    "family": "grid",
+    "title": "横・斜めに隣接しない座席配置を最大化する",
+    "problem": "使える座席と席別の非負価値に対し、真横または斜め隣に同時着席しない制約で価値合計が最大の座席集合を求める。縦に隣り合うことは許す。",
+    "result": "最大価値・座席リスト",
+    "path": "daily/algorithm/ExamSeatingLayout.hpp",
+    "aliases": [
+      "LC1349",
+      "Maximum Students Taking Exam",
+      "座席配置",
+      "重み付き不正防止席"
+    ]
+  }
+]

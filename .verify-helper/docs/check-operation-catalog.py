@@ -7,6 +7,10 @@ import re
 import sys
 from urllib.parse import urlsplit, unquote
 
+sys.path.insert(0, str(Path(__file__).parent / "tests/sequence-operations"))
+from rendered_guides import compare_examples, source_examples, self_test
+self_test()
+
 root = Path(__file__).resolve().parents[2]
 manifests = root / ".verify-helper/docs/static/_data/sequence_operations"
 families = {"perm", "range", "text", "multiset", "grid", "transport"}
@@ -75,6 +79,13 @@ class Live(HTMLParser):
         if tag == "li": self.entry = None
         if tag == "script": self.script = False
 
+for path in headers:
+    authored = documents[(root / path).resolve()]
+    try:
+        source_examples(authored.read_text())
+    except ValueError as e:
+        raise ValueError(f"{authored}: {e}") from e
+
 if len(sys.argv) > 1:
     site = Path(sys.argv[1])
     view = Live(); view.feed((site / "sequence-operations/index.html").read_text())
@@ -83,6 +94,13 @@ if len(sys.argv) > 1:
     full = Live(); full.feed((site / "index.html").read_text())
     embedded = json.loads(full.catalog_json)
     assert sorted(embedded, key=lambda x: x["id"]) == sorted(ops, key=lambda x: x["id"])
+    for path in headers:
+        guide = site / (path + ".html")
+        if guide.exists():
+            try:
+                compare_examples(documents[(root / path).resolve()].read_text(), guide.read_text())
+            except ValueError as e:
+                raise ValueError(f"{path}: {e}") from e
     for op in ops:
         u = urlsplit(view.links[op["id"]])
         assert not u.scheme and not u.netloc and u.path.endswith("/"+op["path"]+".html"), op

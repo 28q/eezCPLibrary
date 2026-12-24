@@ -1,0 +1,143 @@
+[
+  {
+    "id": "minimum-subset-window-coupons",
+    "family": "range",
+    "title": "窓内の好きな点を 1 増やす券を最少枚数選ぶ",
+    "problem": "一回限りの区間券から必要なものを選び、それぞれの区間で任意の点を 1 増やして目標列を作る。",
+    "result": "最少枚数分の元の券 ID。",
+    "path": "daily/algorithm/MinimumSubsetWindowCoupons.hpp",
+    "aliases": [
+      "区間券",
+      "部分集合加算",
+      "最大終点",
+      "LC3362"
+    ]
+  },
+  {
+    "id": "interval-ticket-allocation",
+    "family": "range",
+    "title": "有効区間つきの券を一点ずつに配る",
+    "problem": "各券の使用可能な位置と在庫が与えられる。各枚をその区間の一点だけに使って不足量を満たす。",
+    "result": "使ったグループ・位置・枚数の圧縮列。",
+    "path": "daily/algorithm/IntervalTicketAllocation.hpp",
+    "aliases": [
+      "有効期限",
+      "在庫",
+      "区間内の一点",
+      "earliest deadline"
+    ]
+  },
+  {
+    "id": "indivisible-window-prefix",
+    "family": "range",
+    "title": "分割できない区間配布で目標に届く最初の時点",
+    "problem": "指定順の窓ごとに、内部の各位置に所定の量を丸ごと付与するかスキップして目標列にする。",
+    "result": "全位置で厳密一致できる最短の先頭クエリ数。",
+    "path": "daily/algorithm/IndivisibleWindowPrefix.hpp",
+    "aliases": [
+      "不可分量",
+      "区間部分和",
+      "bitset",
+      "LC3489"
+    ]
+  },
+  {
+    "id": "double-jump-binary-traffic",
+    "family": "range",
+    "title": "110 を 011 に置き換える二歩移動",
+    "problem": "二値列で連続する 110 を 011 に書き換え、目標列へ到達する手順を求める。",
+    "result": "0 の順番ごとの連続ジャンプ数。総数は最小。",
+    "path": "daily/algorithm/DoubleJumpBinaryTraffic.hpp",
+    "aliases": [
+      "110 011",
+      "2マス進む",
+      "zero jumps two",
+      "三項書き換え"
+    ]
+  },
+  {
+    "id": "ordered-midpoint-refinement",
+    "family": "range",
+    "title": "隣り合う二整数のちょうど中点を挿入する",
+    "problem": "狭義増加列の隣接する二座標の整数中点だけを挿入して、目標の狭義増加列を作る。",
+    "result": "挿入時に隣接する二点と新座標。",
+    "path": "daily/algorithm/OrderedMidpointRefinement.hpp",
+    "aliases": [
+      "中点挿入",
+      "二分細分",
+      "dyadic refinement",
+      "midpoint insertion"
+    ]
+  },
+  {
+    "id": "single-stroke-palette",
+    "family": "range",
+    "title": "各色一筆だけで区間を塗り分ける",
+    "problem": "背景色 0 の列に各正の色を高々一度ずつ区間塗りし、指定された配色を作る。",
+    "result": "一色一手の塗装順と区間。",
+    "path": "daily/algorithm/SingleStrokePalette.hpp",
+    "aliases": [
+      "一色一回",
+      "入れ子",
+      "一筆塗り",
+      "modern art"
+    ]
+  },
+  {
+    "id": "growing-component-flood-paint",
+    "family": "range",
+    "title": "一つの起点の連だけを塗って全体を同色にする",
+    "problem": "起点を一つ選び、そこを含む極大同色区間全体の塗り替えだけで指定色の一様列を作る。",
+    "result": "最小手数の起点と塗り替え色列。",
+    "path": "daily/algorithm/GrowingComponentFloodPaint.hpp",
+    "aliases": [
+      "一人 flood fill",
+      "起点",
+      "区間拡張",
+      "CF1114D"
+    ]
+  },
+  {
+    "id": "ordered-kary-pile-merges",
+    "family": "range",
+    "title": "連続する K 山を合計にまとめる最小費用",
+    "problem": "正の山をちょうど K 個ずつ連続にまとめ、その都度の合計を支払い指定の山列にする。",
+    "result": "最小総費用と元区間による合流順。",
+    "path": "daily/algorithm/OrderedKaryPileMerges.hpp",
+    "aliases": [
+      "石の合併",
+      "順序固定",
+      "K山",
+      "merge stones",
+      "LC1000"
+    ]
+  },
+  {
+    "id": "proper-palette-path-distance",
+    "family": "range",
+    "title": "隣接色を一致させず円形色順を一段ずつ動かす",
+    "problem": "隣同士の色を異なるまま保ち、一点の色を環状の色順で一段だけ進退して指定列へ変える。",
+    "result": "最小操作回数または到達不能。",
+    "path": "daily/algorithm/ProperPalettePathDistance.hpp",
+    "aliases": [
+      "適正彩色",
+      "円状色",
+      "lifting",
+      "ARC182D"
+    ]
+  },
+  {
+    "id": "prefix-min-suffix-max-collapse",
+    "family": "range",
+    "title": "接頭辞最小・接尾辞最大へ縮めて一点にする",
+    "problem": "接頭辞全体を最小値一個に、あるいは接尾辞全体を最大値一個に縮約し、指定値一個を残す。",
+    "result": "最短の縮約手順。成功時は高々二手。",
+    "path": "daily/algorithm/PrefixMinSuffixMaxCollapse.hpp",
+    "aliases": [
+      "接頭最小",
+      "接尾最大",
+      "縮約",
+      "CF2123C"
+    ]
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "id": "strict-order-replacements-with-fixed-positions",
+    "family": "perm",
+    "title": "固定位置を保って整数列を狭義増加に直す",
+    "problem": "固定位置以外を任意の整数に置き換えられる。元の列を狭義増加にする最小変更個数を求める。",
+    "result": "不可能なら nullopt。変更後の値域は数学的な整数全体。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "strict-order-replacements-with-fixed-positions",
+    "aliases": [
+      "make it increasing anchors",
+      "固定点 整数 狭義増加 最小変更",
+      "CF1437E"
+    ]
+  },
+  {
+    "id": "reverse-one-interval-for-maximum-dot-product",
+    "family": "perm",
+    "title": "1区間反転後の内積を最大化",
+    "problem": "等長の2列に対し、片方の高々1つの区間を反転した後の内積を最大化する。",
+    "result": "最適な内積と半開区間。無操作は空区間。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "reverse-one-interval-for-maximum-dot-product",
+    "aliases": [
+      "maximum sum of products",
+      "内積 区間反転 最大化",
+      "CF1519D"
+    ]
+  },
+  {
+    "id": "assign-directed-values-to-permutation-slots",
+    "family": "perm",
+    "title": "各項を片側にだけ動かして置換へ割り当てる",
+    "problem": "各要素を減らすだけ、または増やすだけに許したとき、全体を1,…,Nの置換にできるか求める。",
+    "result": "可否と元位置ごとの割当値。元の値は任意の int。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "assign-directed-values-to-permutation-slots",
+    "aliases": [
+      "blue red permutation",
+      "片側変更 異なる整数 割当",
+      "CF1607D"
+    ]
+  },
+  {
+    "id": "all-shortest-contiguous-erasures-for-sorting",
+    "family": "perm",
+    "title": "1区間を消して非減少にする最短区間を列挙",
+    "problem": "重複可の列に対し、ある区間を除くと残りが非減少になる最短区間をすべて求める。",
+    "result": "最短の半開区間列。既に整列済みなら代表 [0,0) のみ。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "all-shortest-contiguous-erasures-for-sorting",
+    "aliases": [
+      "shortest subarray removal sorted",
+      "連続削除 ソート 全最短",
+      "LC1574"
+    ]
+  },
+  {
+    "id": "maximize-satisfied-gift-wishes-without-self",
+    "family": "perm",
+    "title": "自分宛を禁止して希望通りの贈り先を最大化",
+    "problem": "各人に希望する贈り先が1人ある。全員に一対一かつ自分宛でない相手を割り当て、希望達成人数を最大化する。",
+    "result": "達成人数と実際の完全順列。自分希望・重複希望も許す。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "maximize-satisfied-gift-wishes-without-self",
+    "aliases": [
+      "secret santa maximum wishes",
+      "贈り先 希望 一対一",
+      "CF1530D"
+    ]
+  },
+  {
+    "id": "count-exact-preserved-successions",
+    "family": "perm",
+    "title": "元の昇順隣接をちょうど K 個残す置換数",
+    "problem": "0,…,N−1 を並べ替え、x の直後が x+1 になる x の個数がちょうど K となる置換を数える。",
+    "result": "1,000,000,007 を法とする総数。逆向き隣接は数えない。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "count-exact-preserved-successions",
+    "aliases": [
+      "permutation successions exact",
+      "元の隣接を残す 包除"
+    ]
+  },
+  {
+    "id": "initial-credit-of-each-cyclic-event-order",
+    "family": "perm",
+    "title": "循環順序ごとに残高不足を防ぐ初期値を求める",
+    "problem": "符号付き入出金列を任意位置から1周実行する。各開始位置で途中の残高が0未満にならない最小初期値を求める。",
+    "result": "全開始位置の必要残高。0の位置は手持ちなしで完走可能。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "initial-credit-of-each-cyclic-event-order",
+    "aliases": [
+      "cycle lemma gas station initial fuel",
+      "円環 全始点 初期残高"
+    ]
+  },
+  {
+    "id": "count-preimages-of-optimal-single-reversal",
+    "family": "perm",
+    "title": "辞書順最小の1反転で指定置換になる元列を数える",
+    "problem": "元置換で辞書順最小となる1区間反転を選んだ結果が P になるような元置換を数える。",
+    "result": "法を取らない正確な64ビット総数。空列は恒等1通りとする。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "count-preimages-of-optimal-single-reversal",
+    "aliases": [
+      "reverse permutation preimages",
+      "最良反転 元置換 数え上げ",
+      "ARC219 B"
+    ]
+  },
+  {
+    "id": "decompose-pointwise-maximum-of-permutations",
+    "family": "perm",
+    "title": "指定列を2置換の位置ごとの最大値に分解",
+    "problem": "整数列 A について、max(P[i],Q[i])=A[i] を満たす2つの0始まり置換を求める。",
+    "result": "P,Q の1組。存在しなければ nullopt。",
+    "path": "daily/algorithm/OrderingRepairPlans.hpp",
+    "anchor": "decompose-pointwise-maximum-of-permutations",
+    "aliases": [
+      "elemental decompress",
+      "位置ごとの最大値 二置換 復元",
+      "CF1768C"
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+name: Sequence transport III
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/ParkingArrivalOrder.hpp'
+      - 'docs/algorithm/ParkingArrivalOrder.md'
+      - 'daily/algorithm/CircularFuelStarts.hpp'
+      - 'docs/algorithm/CircularFuelStarts.md'
+      - 'daily/algorithm/LineMachineBalance.hpp'
+      - 'docs/algorithm/LineMachineBalance.md'
+      - 'daily/algorithm/MomentumFrogRoute.hpp'
+      - 'docs/algorithm/MomentumFrogRoute.md'
+      - 'daily/algorithm/LinePegCapture.hpp'
+      - 'docs/algorithm/LinePegCapture.md'
+      - 'daily/algorithm/TwoCourierRequests.hpp'
+      - 'docs/algorithm/TwoCourierRequests.md'
+      - 'daily/algorithm/CircularBarnEnergy.hpp'
+      - 'docs/algorithm/CircularBarnEnergy.md'
+      - 'daily/algorithm/FallingAntExitOrder.hpp'
+      - 'docs/algorithm/FallingAntExitOrder.md'
+      - 'daily/algorithm/CarFleetMergeTimes.hpp'
+      - 'docs/algorithm/CarFleetMergeTimes.md'
+      - 'daily/algorithm/DominoPushCompletion.hpp'
+      - 'docs/algorithm/DominoPushCompletion.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch03.cpp'
+      - 'tests/sequence_transport/check_batch03.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_03.json'
+      - '.github/workflows/sequence-transport-03.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch03.py

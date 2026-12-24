@@ -1,0 +1,143 @@
+[
+  {
+    "id": "stocked-stripe-painting",
+    "family": "grid",
+    "title": "在庫のある色で幅二以上の帯を敷く",
+    "problem": "高さ H、幅 W の盤面と色別の塗料個数に対し、盤面全体を同方向の帯で覆う。各色は高々一本、帯幅は二以上、各セルが塗料一個を消費する。",
+    "result": "到達判定・帯ごとの割当",
+    "path": "daily/algorithm/StockedStripePainting.hpp",
+    "aliases": [
+      "CF1710A",
+      "Color the Picture",
+      "縦縞 横縞",
+      "塗料在庫"
+    ]
+  },
+  {
+    "id": "visible-abcboard",
+    "family": "grid",
+    "title": "最初に見える文字から ABC 盤面を構成する",
+    "problem": "3\\le N\\le5 の正方形に A,B,C を各行各列にちょうど一個ずつ配置する。左から見た各行、上から見た各列の最初の文字が指定どおりになる盤面を求める。",
+    "result": "可能性・配置例",
+    "path": "daily/algorithm/VisibleABCBoard.hpp",
+    "aliases": [
+      "ABC326 D",
+      "ABC Puzzle",
+      "左から見える文字",
+      "可視条件"
+    ]
+  },
+  {
+    "id": "three-polyomino-tiling",
+    "family": "grid",
+    "title": "三枚のポリオミノを回して 4×4 の目標に敷く",
+    "problem": "4\\times4 で表した三枚のポリオミノに対し、個別の九十度回転と平行移動だけで、指定したセル群をちょうど一度ずつ埋める配置を求める。反転不可。",
+    "result": "到達判定・回転と平行移動",
+    "path": "daily/algorithm/ThreePolyominoTiling.hpp",
+    "aliases": [
+      "ABC322 D",
+      "Polyomino",
+      "ポリオミノ敷詰め",
+      "4×4タイル"
+    ]
+  },
+  {
+    "id": "diagonal-palette-assignment",
+    "family": "grid",
+    "title": "斜めの剰余類ごとに異なる色を割り当てる",
+    "problem": "整数色の盤面、色変換費用、正整数 K に対し、(i+j)\\bmod K の等しいセルを同色にし、異なる剰余類には別色を割り当てる最小費用を求める。",
+    "result": "最小費用・類ごとの色",
+    "path": "daily/algorithm/DiagonalPaletteAssignment.hpp",
+    "aliases": [
+      "ABC099 D",
+      "Good Grid",
+      "3色塗り替え",
+      "斜め周期",
+      "palette assignment"
+    ]
+  },
+  {
+    "id": "no-isolated-row-flip-plan",
+    "family": "grid",
+    "title": "孤立セルがないように行を反転する",
+    "problem": "二値盤面と行別の反転費用に対し、どのセルにも上下左右のどこかに同じ値のセルが隣接するように、行全体を反転する最小費用を求める。",
+    "result": "最小費用・反転行",
+    "path": "daily/algorithm/NoIsolatedRowFlipPlan.hpp",
+    "aliases": [
+      "ABC283 E",
+      "Don't Isolate Elements",
+      "孤立マス",
+      "行反転 DP"
+    ]
+  },
+  {
+    "id": "domino-unit-addition-plan",
+    "family": "grid",
+    "title": "隣接二マスへの同時加算で一致させる",
+    "problem": "符号付き整数の盤面 P,Q に対し、一手で上下左右に隣接する異なる二セルに同時に 1 を加え、Q に一致できるかを判定する。",
+    "result": "到達判定・辺ごとの使用回数",
+    "path": "daily/algorithm/DominoUnitAdditionPlan.hpp",
+    "aliases": [
+      "格子辺加算",
+      "隣接対 +1",
+      "ドミノ同時増加",
+      "grid b-matching"
+    ]
+  },
+  {
+    "id": "ordered-apple-cut-count",
+    "family": "grid",
+    "title": "上または左を順に渡すピザ切断列を数える",
+    "problem": "りんごのあるセルを 1 で表す。毎回、手元の長方形から上側または左側を切って渡し、右下を含む側を残す。最終的な K 片すべてにりんごが一個以上ある切断順の数を求める。",
+    "result": "切断順の数（指定した法）",
+    "path": "daily/algorithm/OrderedAppleCutCount.hpp",
+    "aliases": [
+      "LC1444",
+      "Number of Ways of Cutting a Pizza",
+      "りんごピザ",
+      "切断順数え上げ"
+    ]
+  },
+  {
+    "id": "triangular-adjacent-row-swaps",
+    "family": "grid",
+    "title": "隣接行交換で上三角部分を零にする",
+    "problem": "二値正方行列に対し、隣り合う二行の交換だけで、主対角線より厳密に上のすべてのセルを 0 にする最小交換数を求める。",
+    "result": "最小隣接交換数・圧縮手順",
+    "path": "daily/algorithm/TriangularAdjacentRowSwaps.hpp",
+    "aliases": [
+      "LC1536",
+      "Minimum Swaps to Arrange a Binary Grid",
+      "行の泡上げ",
+      "下三角化"
+    ]
+  },
+  {
+    "id": "palindromic-path-recolor",
+    "family": "grid",
+    "title": "すべての単調経路が回文になるように塗る",
+    "problem": "二値盤面とセル別反転費用に対し、左上から右下への右・下だけの**すべての経路**が回文を読むようにする最小費用を求める。",
+    "result": "最小費用・セル集合",
+    "path": "daily/algorithm/PalindromicPathRecolor.hpp",
+    "aliases": [
+      "CF1366C",
+      "Palindromic Paths",
+      "全経路回文",
+      "二層塗り替え"
+    ]
+  },
+  {
+    "id": "arrow-grid-reroute",
+    "family": "grid",
+    "title": "矢印を書き換えて目標へ導く",
+    "problem": "上下左右の矢印と壁からなる格子に対し、いくつかのセルの矢印を一度ずつ書き換え、始点から矢印に従うと終点に着くようにする。最小の変更数を求める。",
+    "result": "最少変更数・新しい矢印・経路",
+    "path": "daily/algorithm/ArrowGridReroute.hpp",
+    "aliases": [
+      "LC1368",
+      "Minimum Cost to Make at Least One Valid Path",
+      "矢印修復",
+      "最少書換"
+    ]
+  }
+]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "permute-even-sum-triples",
+    "family": "perm",
+    "title": "和が偶数の連続3項だけを並べ替える",
+    "problem": "整数列 P,Q に対し、和が偶数の連続3項を任意順に並べ替える操作で一致するか判定する。",
+    "result": "必要十分な到達判定。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "permute-even-sum-triples",
+    "aliases": [
+      "even sum triplet",
+      "偶奇条件 3項 並べ替え",
+      "ARC155 C"
+    ]
+  },
+  {
+    "id": "swap-equal-prefix-and-suffix",
+    "family": "perm",
+    "title": "同長の先頭ブロックと末尾ブロックを交換",
+    "problem": "長さ K を毎回選び、重ならない先頭・末尾 K 項の順序を保って交換する。2列を一致させられるか求める。",
+    "result": "重複可の到達判定。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "swap-equal-prefix-and-suffix",
+    "aliases": [
+      "swap prefix suffix",
+      "鏡位置のペア 保存",
+      "CF1365F"
+    ]
+  },
+  {
+    "id": "swap-pair-with-gcd-equal-global-min",
+    "family": "perm",
+    "title": "最大公約数が列の最小値である2項を交換",
+    "problem": "正整数列の2項の最大公約数が列全体の最小値なら交換できる。目標列への到達可否を求める。",
+    "result": "整列目標に限らない判定。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "swap-pair-with-gcd-equal-global-min",
+    "aliases": [
+      "mere array",
+      "最小値を介した交換",
+      "CF1401C"
+    ]
+  },
+  {
+    "id": "sort-with-prime-interval-lengths",
+    "family": "perm",
+    "title": "端点を含む長さが素数のときだけ交換",
+    "problem": "置換に対し、j−i+1 が素数の位置 i,j の交換だけで整列する。",
+    "result": "実行可能な交換列。最短・5N 回以下を約束するAPIではない。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "sort-with-prime-interval-lengths",
+    "aliases": [
+      "prime swaps",
+      "区間長 素数 交換",
+      "CF432C"
+    ]
+  },
+  {
+    "id": "minimum-column-flips-into-two-permutations",
+    "family": "perm",
+    "title": "上下を交換して各行に全種類を1つずつ配置",
+    "problem": "2行のラベル列に対し、列の上下交換で各行を同一集合の置換にする。交換列数を最小化する。",
+    "result": "最小個数の列ID。任意の整数ラベルに対応。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "minimum-column-flips-into-two-permutations",
+    "aliases": [
+      "columns swaps",
+      "二行 列反転 置換",
+      "CF1385G"
+    ]
+  },
+  {
+    "id": "choose-swap-minimizing-inversion-count",
+    "family": "perm",
+    "title": "ちょうど1交換後の転倒数を最小化する",
+    "problem": "重複可の整数列に対し、相異なる2位置をちょうど1度交換して転倒数を最小化する。",
+    "result": "転倒数の最小変化量・最適組数・一例。2位置がなければ nullopt。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "choose-swap-minimizing-inversion-count",
+    "aliases": [
+      "insertion sort swap optimum",
+      "転倒数 最小 操作候補数",
+      "CF362C"
+    ]
+  },
+  {
+    "id": "avoid-all-equalities-with-index-price",
+    "family": "perm",
+    "title": "添字の和を払う交換で全位置を不一致にする",
+    "problem": "列 A の位置 i,j を費用 i+j で交換し、すべての位置で A と禁止列 B が異なる最小費用を求める。",
+    "result": "最小費用。存在しない場合は nullopt。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "avoid-all-equalities-with-index-price",
+    "aliases": [
+      "minimum cost arrays unequal",
+      "全位置不一致 添字料金",
+      "LC2499"
+    ]
+  },
+  {
+    "id": "nearest-permutation-with-one-swap",
+    "family": "perm",
+    "title": "ちょうど1交換で得られる直前・直後の列",
+    "problem": "重複可の列に対し、1交換で厳密に小さくなる最大の列、または厳密に大きくなる最小の列を求める。",
+    "result": "最適な交換位置。元列と等しい結果は含めない。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "nearest-permutation-with-one-swap",
+    "aliases": [
+      "previous permutation one swap",
+      "次の列 交換1回",
+      "LC1053"
+    ]
+  },
+  {
+    "id": "reconstruct-timeline-indexed-insertions",
+    "family": "perm",
+    "title": "時系列で指定される位置挿入をまとめて復元",
+    "problem": "空列から時刻 t ごとに値を現在の at[t] 番に挿した最終列を求める。",
+    "result": "重複可能な完成列。不正な挿入位置は例外。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "reconstruct-timeline-indexed-insertions",
+    "aliases": [
+      "create target array",
+      "位置挿入 時系列",
+      "LC1389"
+    ]
+  },
+  {
+    "id": "reconstruct-queue-by-taller-predecessors",
+    "family": "perm",
+    "title": "身長以上の先行人数から並び順を復元",
+    "problem": "各人の身長と、自分以上の身長で前にいる人数から、全条件を満たす行列を復元する。",
+    "result": "IDを並べた適合順序。矛盾すれば nullopt。",
+    "path": "daily/algorithm/GuardedOrderArrangements.hpp",
+    "anchor": "reconstruct-queue-by-taller-predecessors",
+    "aliases": [
+      "queue reconstruction height",
+      "身長 前の人数 行列",
+      "LC406"
+    ]
+  }
+]
