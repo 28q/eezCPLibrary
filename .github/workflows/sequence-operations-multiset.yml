@@ -1,0 +1,98 @@
+name: Sequence operations (multiset)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sequence-operations-multiset.yml'
+      - 'tests/check_sequence_multiset.py'
+      - 'tests/sequence_operations_multiset_*.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/multiset_*.json'
+      - 'daily/algorithm/DistinctColorRoundErase.hpp'
+      - 'docs/algorithm/DistinctColorRoundErase.md'
+      - 'daily/algorithm/EqualFrequencyPruning.hpp'
+      - 'docs/algorithm/EqualFrequencyPruning.md'
+      - 'daily/algorithm/UniqueFrequencyPruning.hpp'
+      - 'docs/algorithm/UniqueFrequencyPruning.md'
+      - 'daily/algorithm/ConsecutiveHandErasure.hpp'
+      - 'docs/algorithm/ConsecutiveHandErasure.md'
+      - 'daily/algorithm/MonochromeBalancedPacking.hpp'
+      - 'docs/algorithm/MonochromeBalancedPacking.md'
+      - 'daily/algorithm/RatioPairErasure.hpp'
+      - 'docs/algorithm/RatioPairErasure.md'
+      - 'daily/algorithm/IncreasingColorGroups.hpp'
+      - 'docs/algorithm/IncreasingColorGroups.md'
+      - 'daily/algorithm/RobinHoodMultisetDistance.hpp'
+      - 'docs/algorithm/RobinHoodMultisetDistance.md'
+      - 'daily/algorithm/BagSplitCap.hpp'
+      - 'docs/algorithm/BagSplitCap.md'
+      - 'daily/algorithm/SameLevelCarryTransform.hpp'
+      - 'docs/algorithm/SameLevelCarryTransform.md'
+      - 'daily/algorithm/BasketMinimumExchange.hpp'
+      - 'docs/algorithm/BasketMinimumExchange.md'
+      - 'daily/algorithm/IncrementDistinctLabels.hpp'
+      - 'docs/algorithm/IncrementDistinctLabels.md'
+      - 'daily/algorithm/BoostValueMultiplicity.hpp'
+      - 'docs/algorithm/BoostValueMultiplicity.md'
+      - 'daily/algorithm/BudgetedValueSpread.hpp'
+      - 'docs/algorithm/BudgetedValueSpread.md'
+      - 'daily/algorithm/IncrementMexProfile.hpp'
+      - 'docs/algorithm/IncrementMexProfile.md'
+      - 'daily/algorithm/SubsetPaymentPatches.hpp'
+      - 'docs/algorithm/SubsetPaymentPatches.md'
+      - 'daily/algorithm/DyadicBillBreaking.hpp'
+      - 'docs/algorithm/DyadicBillBreaking.md'
+      - 'daily/algorithm/AbsorbableStartingPiles.hpp'
+      - 'docs/algorithm/AbsorbableStartingPiles.md'
+      - 'daily/algorithm/DyadicSumPairs.hpp'
+      - 'docs/algorithm/DyadicSumPairs.md'
+      - 'daily/algorithm/TwoSeatPacking.hpp'
+      - 'docs/algorithm/TwoSeatPacking.md'
+      - 'daily/algorithm/SuitMeldDecomposition.hpp'
+      - 'docs/algorithm/SuitMeldDecomposition.md'
+      - 'daily/algorithm/DisjointMexAllocation.hpp'
+      - 'docs/algorithm/DisjointMexAllocation.md'
+      - 'daily/algorithm/MinimumSkillTeamPacking.hpp'
+      - 'docs/algorithm/MinimumSkillTeamPacking.md'
+      - 'daily/algorithm/OneTrimStickRectangles.hpp'
+      - 'docs/algorithm/OneTrimStickRectangles.md'
+      - 'daily/algorithm/CouponDecrementEqualization.hpp'
+      - 'docs/algorithm/CouponDecrementEqualization.md'
+      - 'daily/algorithm/ArrayCloneEqualization.hpp'
+      - 'docs/algorithm/ArrayCloneEqualization.md'
+      - 'daily/algorithm/SplashDamageRounds.hpp'
+      - 'docs/algorithm/SplashDamageRounds.md'
+      - 'daily/algorithm/ParityDeviationReduction.hpp'
+      - 'docs/algorithm/ParityDeviationReduction.md'
+      - 'daily/algorithm/TwoPilePayment.hpp'
+      - 'docs/algorithm/TwoPilePayment.md'
+      - 'daily/algorithm/SquaredPileReduction.hpp'
+      - 'docs/algorithm/SquaredPileReduction.md'
+      - 'daily/algorithm/PortionCutting.hpp'
+      - 'docs/algorithm/PortionCutting.md'
+      - 'daily/algorithm/BudgetedClassErasure.hpp'
+      - 'docs/algorithm/BudgetedClassErasure.md'
+      - 'daily/algorithm/BudgetedOrderStatistic.hpp'
+      - 'docs/algorithm/BudgetedOrderStatistic.md'
+      - 'daily/algorithm/DiceSumEdits.hpp'
+      - 'docs/algorithm/DiceSumEdits.md'
+      - 'daily/algorithm/FairSingleExchange.hpp'
+      - 'docs/algorithm/FairSingleExchange.md'
+      - 'daily/algorithm/MinimumLengthStreakPacking.hpp'
+      - 'docs/algorithm/MinimumLengthStreakPacking.md'
+      - 'daily/algorithm/MonochromeOrderFulfillment.hpp'
+      - 'docs/algorithm/MonochromeOrderFulfillment.md'
+      - 'daily/algorithm/LastStoneDiscrepancy.hpp'
+      - 'docs/algorithm/LastStoneDiscrepancy.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  examples-and-oracles:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_sequence_multiset.py
+        env:
+          CXX: ${{ matrix.cxx }}
