@@ -1,0 +1,126 @@
+[
+  {
+    "id": "count-west-stack-sort-preimages",
+    "family": "perm",
+    "title": "強制スタック整列の出力を持つ元置換を数える",
+    "problem": "左から読み、トップが次値より小さい間に必ず取り出してから挿入する。最後にすべて取り出した出力 Q を生む置換を数える。",
+    "result": "指定の正32ビット法での総数。任意時刻に取り出せる鉄道スタックとは別。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "count-west-stack-sort-preimages",
+    "aliases": [
+      "West stack sorting fertility",
+      "強制スタック 整列 逆像"
+    ]
+  },
+  {
+    "id": "count-orders-preserving-insertion-bst",
+    "family": "perm",
+    "title": "同じ二分探索木を作る挿入順を数える",
+    "problem": "相異なるラベルを順に通常の二分探索木に挿入する。元と同じラベル付き木を作る全挿入順を数える。",
+    "result": "元順も含む総数を 1,000,000,007 で割った余り。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "count-orders-preserving-insertion-bst",
+    "aliases": [
+      "same BST insertion orders",
+      "二分探索木 挿入順 数え上げ",
+      "LC1569"
+    ]
+  },
+  {
+    "id": "realize-partial-next-greater-indices",
+    "family": "perm",
+    "title": "右側の最初の大きい位置を実現する置換",
+    "problem": "各位置について、右側で初めて自身より大きくなる位置を一部または全部指定する。条件を満たす置換を構成する。",
+    "result": "1例または nullopt。N は該当なし、−1は指定なし。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "realize-partial-next-greater-indices",
+    "aliases": [
+      "next greater permutation recovery",
+      "次に大きい位置 逆構成",
+      "CF1158C"
+    ]
+  },
+  {
+    "id": "greatest-distanced-double-occurrences",
+    "family": "perm",
+    "title": "各ラベルの2出現をちょうど指定距離に置く",
+    "problem": "1は1個、2,…,N は2個ずつ置き、値 k の2出現の位置差が k となる辞書順最大列を求める。",
+    "result": "最大列または訪問上限。上限を「不可能」としない。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "greatest-distanced-double-occurrences",
+    "aliases": [
+      "distanced sequence Langford variant",
+      "二重出現 指定間隔",
+      "LC1718"
+    ]
+  },
+  {
+    "id": "count-divisibility-position-arrangements",
+    "family": "perm",
+    "title": "位置と値が割り切れる置換の総数",
+    "problem": "1,…,N の置換のうち、各位置 i の値が i の約数または倍数になるものを数える。",
+    "result": "N≤20 の範囲で正確な64ビット総数。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "count-divisibility-position-arrangements",
+    "aliases": [
+      "beautiful arrangement divisibility",
+      "倍数 約数 置換 配置",
+      "LC526"
+    ]
+  },
+  {
+    "id": "prescribe-number-of-neighbor-gaps",
+    "family": "perm",
+    "title": "隣接差の種類数をちょうど K にする置換",
+    "problem": "0,…,N−1 の置換に対し、隣り合う値の絶対差がちょうど K 種類になる1例を求める。",
+    "result": "可否とその置換。空列・1項では K=0 のみ。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "prescribe-number-of-neighbor-gaps",
+    "aliases": [
+      "beautiful arrangement II",
+      "隣接差 種類数",
+      "LC667"
+    ]
+  },
+  {
+    "id": "complete-chords-for-maximum-crossings",
+    "family": "perm",
+    "title": "円周上の未割当点を組にして交差を最大化",
+    "problem": "円周上の2N個の端点に既存の互いに素なペアがある。残りをペアにして、円内の交差数を最大化する。",
+    "result": "新規ペアと最大交差数。端点の重複は例外。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "complete-chords-for-maximum-crossings",
+    "aliases": [
+      "maximum chord intersections",
+      "円周 ペア補完 最大交差",
+      "CF1552C"
+    ]
+  },
+  {
+    "id": "minimize-total-adjacent-distance-to-rankings",
+    "family": "perm",
+    "title": "複数順位への隣接交換距離和を最小化",
+    "problem": "同じラベルの複数の順位表に対し、各表からの最小隣接交換数の和が最小となる1本の順位を作る。",
+    "result": "最小距離和と1つの最適合意順位。N≤20。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "minimize-total-adjacent-distance-to-rankings",
+    "aliases": [
+      "Kemeny median consensus",
+      "順位集約 ケンドール 距離"
+    ]
+  },
+  {
+    "id": "pair-to-minimize-largest-absolute-gap",
+    "family": "perm",
+    "title": "K組の値差の最大値を最小にするペア分け",
+    "problem": "値をもつ N 項から相異なる2K項を選び、Kペア中の値差絶対値の最大を最小化する。",
+    "result": "最適な最大差と元位置のペア列。",
+    "path": "daily/algorithm/PermutationConstructionPuzzles.hpp",
+    "anchor": "pair-to-minimize-largest-absolute-gap",
+    "aliases": [
+      "minimize maximum pair difference",
+      "K組 ボトルネック ペア",
+      "LC2616"
+    ]
+  }
+]
