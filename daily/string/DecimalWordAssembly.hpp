@@ -31,7 +31,8 @@ inline std::uint64_t nondecreasing_decimal_splits(std::string_view p,std::uint64
             if(l>=len){auto same=std::min(len,lcp[(l-len)*w+l]);if(same==len||p[l-len+same]<p[l+same])cap=len;}
             v=pref[l*w+cap];}}
         auto prev=pref[r*w+len-1];pref[r*w+len]=prev>=mod-v?prev-(mod-v):prev+v;
-    }return pref[n*w+n];
+    }
+    return pref[n*w+n];
 }
 // Extend each positive canonical decimal by appending digits so the list is strictly increasing.
 inline std::vector<std::string> increasing_append_sort(const std::vector<std::string_view>& words){
