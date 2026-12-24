@@ -11,8 +11,17 @@ inline std::optional<IndependentSlidePlan> path_independent_token_slide(
         std::span<const int> occupied,std::span<const int> target) {
     using namespace transport_detail;
     const int n=size(occupied.size()); check(target.size()==occupied.size());
-    auto positions=[n](auto a){bits(a); std::vector<int> x;for(int i=0;i<n;++i) if(a[i]) {
-        check(!i || !a[i-1]); x.push_back(i); }return x;};
+    auto positions=[n](auto a){
+        bits(a);
+        std::vector<int> x;
+        for(int i=0;i<n;++i) {
+            if(a[i]) {
+                check(!i || !a[i-1]);
+                x.push_back(i);
+            }
+        }
+        return x;
+    };
     auto p=positions(occupied),q=positions(target);
     if(p.size()!=q.size())return std::nullopt;
     IndependentSlidePlan out;
