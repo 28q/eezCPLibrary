@@ -1,0 +1,147 @@
+[
+  {
+    "id": "threshold-run-duplication",
+    "family": "text",
+    "title": "一定長に達したランの文字だけを複製する",
+    "problem": "同じ文字が連続する部分の長さが T 以上なら、その中の 1 文字を隣にもう 1 個複製できる。文字列 P を Q に変えられるかを判定する。",
+    "result": "可能なら元の添字と複製数の組、不可能なら `nullopt`。",
+    "path": "daily/string/RunStretchPlan.hpp",
+    "aliases": [
+      "長押し",
+      "ラン長",
+      "文字複製",
+      "long press",
+      "run stretch",
+      "ABC259 C"
+    ]
+  },
+  {
+    "id": "optional-backspace-keys",
+    "family": "text",
+    "title": "各キーを文字入力またはバックスペースにする",
+    "problem": "キー列 P が与えられる。各キーでその文字を入力するか、現在の末尾を 1 文字消す。空のときの削除は何もしない。最終結果を Q にできるかを判定する。",
+    "result": "可能ならバックスペース数最少のキー割当、不可能なら `nullopt`。",
+    "path": "daily/string/OptionalBackspaceKeys.hpp",
+    "aliases": [
+      "backspace",
+      "バックスペース",
+      "入力復元",
+      "CF1553D"
+    ]
+  },
+  {
+    "id": "ascii-abbreviation-edits",
+    "family": "text",
+    "title": "小文字を削除または大文字化して略記を作る",
+    "problem": "英字列 P と大文字列 Q が与えられる。元からの大文字には触れず、小文字は削除するか対応する大文字にする。Q を得る手順を求める。",
+    "result": "元の各文字に対する削除・大文字化・保持の割当。",
+    "path": "daily/string/CaseAbbreviationPlan.hpp",
+    "aliases": [
+      "Abbreviation",
+      "HackerRank",
+      "大文字化",
+      "略記",
+      "文字削除"
+    ]
+  },
+  {
+    "id": "tandem-prefix-erasure",
+    "family": "text",
+    "title": "接頭辞が 2 回続くときだけ前半を消す",
+    "problem": "現在の列が空でない X で XX と始まっていれば最初の X を消せる。P から Q になる手順のうち最短と最長を求める。",
+    "result": "削る長さの列を最短・最長の両方で返す。",
+    "path": "daily/string/TandemPrefixDeletionPlan.hpp",
+    "aliases": [
+      "二乗語",
+      "接頭辞削除",
+      "tandem repeat",
+      "duplicate prefix",
+      "Z algorithm"
+    ]
+  },
+  {
+    "id": "fixed-chunk-queue-refill",
+    "family": "text",
+    "title": "先頭を固定長だけ捨て、末尾に同じ長さを足す",
+    "problem": "長さ N の列 P,Q に対して、1 回で先頭 K 文字を消し、自由に選んだ K 文字を末尾に足す。P を Q に変える最少回数を求める。",
+    "result": "最少回数。正の回数を要求するモードもある。",
+    "path": "daily/string/ChunkQueueRefill.hpp",
+    "aliases": [
+      "queue refill",
+      "接頭辞切り捨て",
+      "末尾補充",
+      "word reversion"
+    ]
+  },
+  {
+    "id": "minimum-interval-erases-to-target",
+    "family": "text",
+    "title": "目標を残すための最少区間削除",
+    "problem": "1 回で現在の文字列の空でない任意の連続区間を削除できる。P を Q に変える最少回数を求める。",
+    "result": "最少の区間削除回数、部分列にできなければ `nullopt`。",
+    "path": "daily/string/MinimumBlockErases.hpp",
+    "aliases": [
+      "連続区間削除",
+      "削除ラン数",
+      "block deletion",
+      "deletion runs"
+    ]
+  },
+  {
+    "id": "subsequence-single-gap-repair",
+    "family": "text",
+    "title": "目標の 1 区間を取り除いて部分列にする",
+    "problem": "文字列 P,Q が与えられる。Q の半開区間を 1 つだけ取り除き、残りを P の部分列にする。捨てる文字数を最小化する。",
+    "result": "最短の半開区間。同点なら左端最小。",
+    "path": "daily/string/SubsequenceGapRepair.hpp",
+    "aliases": [
+      "部分列修復",
+      "区間除去",
+      "minimum score",
+      "LeetCode 2565"
+    ]
+  },
+  {
+    "id": "ordered-deletion-subsequence-threshold",
+    "family": "text",
+    "title": "指定順に消して部分列が残る最終時点を求める",
+    "problem": "P の互いに異なる位置を指定順に消す。Q が残った列の部分列になる最大削除数を求める。",
+    "result": "最大削除数と実際に残せる元添字列。",
+    "path": "daily/string/OrderedDeletionSubsequence.hpp",
+    "aliases": [
+      "削除順",
+      "消失時刻",
+      "removable characters",
+      "LeetCode 1898"
+    ]
+  },
+  {
+    "id": "equal-chunk-normal-form",
+    "family": "text",
+    "title": "同字をちょうど K 個ずつ消し尽くす",
+    "problem": "同じ文字が K 個隣接する部分を選び、その K 個だけを削る。この操作が不可能になるまで続けたときの最終列を求める。",
+    "result": "消去し尽くした一意な列。途中の任意の目標への到達判定ではない。",
+    "path": "daily/string/EqualChunkNormalForm.hpp",
+    "aliases": [
+      "等字消去",
+      "連鎖消去",
+      "duplicate removal",
+      "LeetCode 1209"
+    ]
+  },
+  {
+    "id": "leftmost-literal-word-cancellation",
+    "family": "text",
+    "title": "固定語の左端出現を繰り返し消す",
+    "problem": "空でない語 W がある間、現在の P で最も左にある W を消す。最後に残る列と削除回数を求める。",
+    "result": "最終列と削除回数。削除順は左端に固定。",
+    "path": "daily/string/LeftmostWordCancellation.hpp",
+    "aliases": [
+      "censor",
+      "左端消去",
+      "文字列爆発",
+      "USACO Censoring",
+      "LeetCode 1910"
+    ]
+  }
+]

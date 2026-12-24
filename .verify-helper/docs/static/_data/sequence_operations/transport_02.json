@@ -1,0 +1,142 @@
+[
+  {
+    "id": "parallel-fifo-yard",
+    "family": "transport",
+    "title": "並列のFIFO引込線で出庫順を組む",
+    "problem": "相異なる番号の車両が列 $P$ の順に到着する。各車両をいずれかのFIFO線路に入れ、列 $Q$ の順に出庫できる最小線路数を求める。",
+    "result": "最小線路数と到着順の線路番号",
+    "path": "daily/algorithm/ParallelFifoYard.hpp",
+    "aliases": [
+      "列車",
+      "引込線",
+      "FIFO sidings",
+      "minimum queue partition"
+    ]
+  },
+  {
+    "id": "double-stack-rail-yard",
+    "family": "transport",
+    "title": "2本の並列スタックで列車を並べ替える",
+    "problem": "相異なる車両の入庫順 $P$ と出庫順 $Q$ が与えられる。2本のLIFO線への入庫と出庫を交互に行って $Q$ を作れるか求める。",
+    "result": "可否・入出庫するスタックと車両の手順",
+    "path": "daily/algorithm/DoubleStackRailYard.hpp",
+    "aliases": [
+      "二本のスタック",
+      "列車",
+      "two stacks in parallel",
+      "双栈排序"
+    ]
+  },
+  {
+    "id": "loaded-deque-dispatch",
+    "family": "transport",
+    "title": "積み込み済みの両端から指定順に取り出す",
+    "problem": "両端からしか取り出せない列 $P$ が与えられる。左右いずれかから1個ずつ取り出して列 $Q$ を作れるか求める。値の重複を許す。",
+    "result": "可否・左右の選択列",
+    "path": "daily/algorithm/LoadedDequeDispatch.hpp",
+    "aliases": [
+      "両端抽出",
+      "両端出庫",
+      "loaded deque",
+      "end picking duplicates"
+    ]
+  },
+  {
+    "id": "streaming-deque-dispatch",
+    "family": "transport",
+    "title": "片側から入庫し両側から出庫する",
+    "problem": "番号が異なる車両の到着順 $P$ と出庫順 $Q$ が与えられる。右端からの入庫と両端からの出庫を交互に行って $Q$ を作れるか求める。",
+    "result": "可否・入庫と左右出庫の手順",
+    "path": "daily/algorithm/StreamingDequeDispatch.hpp",
+    "aliases": [
+      "単側入庫",
+      "両端出庫",
+      "output-restricted queue",
+      "input restricted deque"
+    ]
+  },
+  {
+    "id": "batch-dump-siding",
+    "family": "transport",
+    "title": "スタック線路の全車をまとめて出庫する",
+    "problem": "到着順 $P$ と目標 $Q$ が与えられる。連続する何台かを積み、スタックを空になるまで出す操作だけで $Q$ を作る最少の出庫バッチ数を求める。",
+    "result": "可否・バッチの終端（最少バッチ分割）",
+    "path": "daily/algorithm/BatchDumpSiding.hpp",
+    "aliases": [
+      "一括出庫",
+      "バッチ反転",
+      "pop stack",
+      "batch reversal partition"
+    ]
+  },
+  {
+    "id": "circular-belt-dispatch",
+    "family": "transport",
+    "title": "円形ベルトを回して指定順に取り出す",
+    "problem": "異なる番号の荷物が円形に並ぶ。ベルトを左右へ1つずつ回して先頭を取り出し、全荷物を $Q$ の順に取り出す最少回転数を求める。",
+    "result": "最少回転数・各取り出し前の符号付き回転量",
+    "path": "daily/algorithm/CircularBeltDispatch.hpp",
+    "aliases": [
+      "回転キュー",
+      "ベルトコンベア",
+      "rotating queue",
+      "circular extraction"
+    ]
+  },
+  {
+    "id": "bridge-torch-crossing",
+    "family": "transport",
+    "title": "1本の灯りで全員を橋の向こうへ渡す",
+    "problem": "全員が左岸におり、各人の通行時間が与えられる。灯りを持つ1人または2人しか渡れず、遅い人の時間がかかるとき、全員が右岸に着く最短時間を求める。",
+    "result": "最短時間・渡る人と戻る人の実行順",
+    "path": "daily/algorithm/BridgeTorchCrossing.hpp",
+    "aliases": [
+      "橋渡り",
+      "懐中電灯",
+      "bridge and torch",
+      "UVa 10037"
+    ]
+  },
+  {
+    "id": "timed-ferry-convoys",
+    "family": "transport",
+    "title": "到着時刻つきの車列を片岸から渡す",
+    "problem": "出発岸に到着順に現れる車と、フェリーの定員・片道時間が与えられる。最終到着を最も早くし、その中で最少の便数で全車を対岸へ運ぶ。",
+    "result": "最終到着時刻・各便の乗車範囲と出航時刻",
+    "path": "daily/algorithm/TimedFerryConvoys.hpp",
+    "aliases": [
+      "片岸フェリー",
+      "最終到着",
+      "Ferry Loading II",
+      "UVa 10440"
+    ]
+  },
+  {
+    "id": "ordered-port-delivery",
+    "family": "transport",
+    "title": "荷物の順番を守って港へまとめて運ぶ",
+    "problem": "箱の行き先と重さが順に与えられる。個数・総重量の上限を守って連続する箱を積み、順に配送して倉庫へ戻るとき、移動区間数の最小値を求める。",
+    "result": "最少移動区間数・各便の箱の範囲",
+    "path": "daily/algorithm/OrderedPortDelivery.hpp",
+    "aliases": [
+      "荷物配送",
+      "港巡回",
+      "Delivering Boxes from Storage to Ports",
+      "LeetCode 1687"
+    ]
+  },
+  {
+    "id": "two-lane-ferry-loading",
+    "family": "transport",
+    "title": "2車線の甲板へ到着順に積める最大台数",
+    "problem": "各車の長さと左右2本の甲板の長さが与えられる。順番を飛ばさず、各車をどちらかに積むとき、積載できる最長の接頭辞を求める。",
+    "result": "最長接頭辞の長さと各車の左右の配置",
+    "path": "daily/algorithm/TwoLaneFerryLoading.hpp",
+    "aliases": [
+      "フェリー積み込み",
+      "二車線",
+      "Ferry Loading",
+      "UVa 10261"
+    ]
+  }
+]

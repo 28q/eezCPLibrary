@@ -1,0 +1,39 @@
+name: Daily permutation arrangements
+on:
+  push:
+    paths: &files
+      - 'daily/algorithm/PermutationArrangementPlans.hpp'
+      - 'daily/algorithm/RestrictedPermutationOperations.hpp'
+      - 'daily/algorithm/detail/PermutationInput.hpp'
+      - 'docs/algorithm/RestrictedPermutationOperations.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm_02.json'
+      - 'tests/sequence_transforms/restricted_permutation_operations.cpp'
+      - 'docs/algorithm/PermutationArrangementPlans.md'
+      - 'tests/sequence_transforms/permutation_arrangements.cpp'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm_01.json'
+      - '.github/workflows/daily-permutation-arrangements.yml'
+  pull_request:
+    paths: *files
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare independent exhaustive oracles and replay witnesses
+        run: |
+          ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror tests/sequence_transforms/permutation_arrangements.cpp -o /tmp/perms
+          /tmp/perms
+          ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Wpedantic -Werror tests/sequence_transforms/restricted_permutation_operations.cpp -o /tmp/restricted
+          /tmp/restricted
+      - name: Run sanitizers
+        if: matrix.cxx == 'clang++'
+        run: |
+          clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/sequence_transforms/permutation_arrangements.cpp -o /tmp/perms-san
+          /tmp/perms-san
+          clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer tests/sequence_transforms/restricted_permutation_operations.cpp -o /tmp/restricted-san
+          /tmp/restricted-san

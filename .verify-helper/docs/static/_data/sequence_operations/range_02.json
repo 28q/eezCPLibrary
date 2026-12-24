@@ -1,0 +1,141 @@
+[
+  {
+    "id": "balanced-prefix-complement",
+    "family": "range",
+    "title": "0 と 1 が同数の接頭辞だけ反転する",
+    "problem": "現在の 0 と 1 が同数の接頭辞を補数反転し、目標の二値列を作る。",
+    "result": "最小回数の接頭辞長の列。",
+    "path": "daily/algorithm/BalancedPrefixComplement.hpp",
+    "aliases": [
+      "平衡接頭辞",
+      "balanced prefix",
+      "CF1504B"
+    ]
+  },
+  {
+    "id": "signed-left-donor-plan",
+    "family": "range",
+    "title": "左の +1・−1 を使って右の要素を動かす",
+    "problem": "左にある値 +1 または −1 を一つ選び、右側の要素に加えて目標列へ変える。",
+    "result": "最短の donor・変更先・符号・反復数。",
+    "path": "daily/algorithm/SignedLeftDonorPlan.hpp",
+    "aliases": [
+      "左側ドナー",
+      "符号加算",
+      "Kind Anton",
+      "CF1333B"
+    ]
+  },
+  {
+    "id": "exact-k-position-flips",
+    "family": "range",
+    "title": "相異なるちょうど K 点を同時に反転する",
+    "problem": "各手で相異なるちょうど K 個の位置を選び、目標の二値列に一致させる。",
+    "result": "最小操作回数。固定長の連続区間ではない。",
+    "path": "daily/algorithm/ExactKPositionFlips.hpp",
+    "aliases": [
+      "K個反転",
+      "定数重み",
+      "非連続",
+      "exactly k flips"
+    ]
+  },
+  {
+    "id": "separated-parallel-increments",
+    "family": "range",
+    "title": "間隔を空けて同時加算する最少ラウンド",
+    "problem": "一ラウンドに選ぶ位置同士の距離を K 以上に保ち、選んだ全位置に 1 加算して目標列にする。",
+    "result": "最少ラウンド数と位置別の巡回区間。",
+    "path": "daily/algorithm/SeparatedParallelIncrements.hpp",
+    "aliases": [
+      "同時更新",
+      "間隔制約",
+      "独立集合ラウンド",
+      "spaced increments"
+    ]
+  },
+  {
+    "id": "global-double-point-increments",
+    "family": "range",
+    "title": "全列を倍にする操作と一点加算を組み合わせる",
+    "problem": "非負の初期列から、一点への 1 加算と全要素同時の 2 倍化で指定した高さ列を作る。",
+    "result": "最短手数と段階別の圧縮加算回数。",
+    "path": "daily/algorithm/GlobalDoublePointIncrements.hpp",
+    "aliases": [
+      "全体倍化",
+      "一点インクリメント",
+      "doubling",
+      "LC1558"
+    ]
+  },
+  {
+    "id": "range-minimum-erasure",
+    "family": "range",
+    "title": "区間最小の全出現だけを 0 にする",
+    "problem": "非負列から区間を選び、その時点の最小値に等しい要素を全て 0 にして指定した列にする。",
+    "result": "最短の区間・消す値。残す正の値を指定できる。",
+    "path": "daily/algorithm/RangeMinimumErasure.hpp",
+    "aliases": [
+      "最小値消去",
+      "一部保持",
+      "monotone stack",
+      "LC3542"
+    ]
+  },
+  {
+    "id": "neighbor-gcd-consensus",
+    "family": "range",
+    "title": "隣接二数の片方を GCD にして一様化する",
+    "problem": "隣接する二数の最大公約数で片方を上書きし、正整数列を指定された定数列にする。",
+    "result": "最短の上書き先・相手列。",
+    "path": "daily/algorithm/NeighborGcdConsensus.hpp",
+    "aliases": [
+      "隣接最大公約数",
+      "最短GCD区間",
+      "gcd propagation",
+      "LC2654"
+    ]
+  },
+  {
+    "id": "equal-level-neighbor-merges",
+    "family": "range",
+    "title": "同じ値の隣接二要素を一段上へ併合する",
+    "problem": "隣接する x, x を一要素 x+1 に置き換えて指定した列に一致できるかを求める。",
+    "result": "元の区間を使う併合証明。回数は N−M。",
+    "path": "daily/algorithm/EqualLevelNeighborMerges.hpp",
+    "aliases": [
+      "隣接同値合併",
+      "248",
+      "262144",
+      "equal-level merge"
+    ]
+  },
+  {
+    "id": "mex-point-permutation-repair",
+    "family": "range",
+    "title": "現在の MEX を一点に代入して順列を作る",
+    "problem": "現在の列にない最小の非負整数を一点に代入し、指定した順列に一致させる。",
+    "result": "2N 手以下の構成。最小回数は保証しない。",
+    "path": "daily/algorithm/MexPointPermutationRepair.hpp",
+    "aliases": [
+      "MEX 代入",
+      "順列修復",
+      "replace by mex",
+      "CF1375D"
+    ]
+  },
+  {
+    "id": "scheduled-minority-rewrites",
+    "family": "range",
+    "title": "指定区間が単色のときだけ半数未満を変える",
+    "problem": "指定順に二値列の区間を処理し、処理前に全て同色であれば半数未満を書き換えて目標列にする。",
+    "result": "到達判定と、各操作直前の一様ビット。",
+    "path": "daily/algorithm/ScheduledMinorityRewrites.hpp",
+    "aliases": [
+      "区間多数決",
+      "一様区間",
+      "逆順復元",
+      "CF1477B"
+    ]
+  }
+]

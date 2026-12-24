@@ -1,0 +1,42 @@
+name: Daily range operation plans 02
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/BalancedPrefixComplement.hpp'
+      - 'daily/algorithm/SignedLeftDonorPlan.hpp'
+      - 'daily/algorithm/ExactKPositionFlips.hpp'
+      - 'daily/algorithm/SeparatedParallelIncrements.hpp'
+      - 'daily/algorithm/GlobalDoublePointIncrements.hpp'
+      - 'daily/algorithm/RangeMinimumErasure.hpp'
+      - 'daily/algorithm/NeighborGcdConsensus.hpp'
+      - 'daily/algorithm/EqualLevelNeighborMerges.hpp'
+      - 'daily/algorithm/MexPointPermutationRepair.hpp'
+      - 'daily/algorithm/ScheduledMinorityRewrites.hpp'
+      - 'docs/algorithm/BalancedPrefixComplement.md'
+      - 'docs/algorithm/SignedLeftDonorPlan.md'
+      - 'docs/algorithm/ExactKPositionFlips.md'
+      - 'docs/algorithm/SeparatedParallelIncrements.md'
+      - 'docs/algorithm/GlobalDoublePointIncrements.md'
+      - 'docs/algorithm/RangeMinimumErasure.md'
+      - 'docs/algorithm/NeighborGcdConsensus.md'
+      - 'docs/algorithm/EqualLevelNeighborMerges.md'
+      - 'docs/algorithm/MexPointPermutationRepair.md'
+      - 'docs/algorithm/ScheduledMinorityRewrites.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/range_02.json'
+      - 'tests/sequence_transforms/range_02.cpp'
+      - 'tests/sequence_transforms/check_range_02.py'
+      - '.github/workflows/daily-sequence-range-02.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile documented APIs and run independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_range_02.py

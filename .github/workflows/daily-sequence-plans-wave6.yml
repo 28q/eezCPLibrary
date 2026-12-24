@@ -1,0 +1,38 @@
+name: Daily transformations VI and contest mappings
+on:
+  pull_request:
+    paths:
+      - 'daily/string/BinaryAdjacentSwapFlip.hpp'
+      - 'docs/string/BinaryAdjacentSwapFlip.md'
+      - 'tests/daily_binary_adjacent_swap_flip.cpp'
+      - 'benchmarks/binary_adjacent_swap_flip.cpp'
+      - 'daily/algorithm/RowColumnTogglePlan.hpp'
+      - 'daily/algorithm/LengthCappedRangeIncrement.hpp'
+      - 'daily/algorithm/UnitRangeAdditionTransform.hpp'
+      - 'docs/algorithm/RowColumnTogglePlan.md'
+      - 'docs/algorithm/LengthCappedRangeIncrement.md'
+      - 'docs/string/PalindromeAdjacentSwaps.md'
+      - 'docs/algorithm/AdjacentTripleRotation.md'
+      - 'docs/algorithm/SingleRailwayStack.md'
+      - 'docs/algorithm/SingleElementRelocation.md'
+      - 'tests/daily_row_column_toggle_plan.cpp'
+      - 'tests/daily_length_capped_range_increment.cpp'
+      - 'tests/daily_palindrome_swap_composition.cpp'
+      - 'tests/daily_sequence_judge_samples.cpp'
+      - 'tests/sequence_transforms/check_batch2.py'
+      - 'tests/sequence_transforms/check_wave6.py'
+      - '.github/workflows/daily-sequence-plans-wave6.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile same-header oracles, real examples and joint TU
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_wave6.py

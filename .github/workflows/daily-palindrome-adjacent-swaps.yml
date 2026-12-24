@@ -4,6 +4,10 @@ on:
     paths:
       - "daily/string/PalindromeAdjacentSwaps.hpp"
       - "daily/algorithm/InversionCount.hpp"
+      - "daily/algorithm/FixedStrideSwapPlan.hpp"
+      - "daily/string/AdjacentSwapStringDistance.hpp"
+      - "daily/data-structure/FenwickTree.hpp"
+      - "tests/daily_palindrome_swap_composition.cpp"
       - "docs/string/PalindromeAdjacentSwaps.md"
       - "tests/daily_palindrome_adjacent_swaps.cpp"
       - ".github/workflows/daily-palindrome-adjacent-swaps.yml"
@@ -27,6 +31,8 @@ jobs:
           flags="-std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2"
           "$CXX" $flags tests/daily_palindrome_adjacent_swaps.cpp -o /tmp/daily-palindrome-adjacent-swaps
           /tmp/daily-palindrome-adjacent-swaps
+          "$CXX" $flags -I. tests/daily_palindrome_swap_composition.cpp -o /tmp/daily-palindrome-composition
+          /tmp/daily-palindrome-composition
           for h in PalindromeAdjacentSwaps; do
             printf '#include "daily/string/%s.hpp"\nint main() {}\n' "$h" > /tmp/text-header.cpp
             "$CXX" $flags -I. /tmp/text-header.cpp -o /tmp/text-header

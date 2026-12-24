@@ -1,0 +1,47 @@
+name: Sequence operations – grid batch 01
+on:
+  pull_request:
+    paths:
+      - "daily/algorithm/FixedRectangleBitBrush.hpp"
+      - "daily/algorithm/MonochromeLayerPrinter.hpp"
+      - "daily/algorithm/SquareOverwriteRecovery.hpp"
+      - "daily/algorithm/LineOverwriteRecovery.hpp"
+      - "daily/algorithm/CrossLightsOutPlan.hpp"
+      - "daily/algorithm/SingleFloodRecolor.hpp"
+      - "daily/algorithm/SlidingTileReachability.hpp"
+      - "daily/algorithm/RectangleStampCoverage.hpp"
+      - "daily/algorithm/OrderedSubmatrixDeletion.hpp"
+      - "daily/algorithm/PrefixRectangleUnitPlan.hpp"
+      - "docs/algorithm/FixedRectangleBitBrush.md"
+      - "docs/algorithm/MonochromeLayerPrinter.md"
+      - "docs/algorithm/SquareOverwriteRecovery.md"
+      - "docs/algorithm/LineOverwriteRecovery.md"
+      - "docs/algorithm/CrossLightsOutPlan.md"
+      - "docs/algorithm/SingleFloodRecolor.md"
+      - "docs/algorithm/SlidingTileReachability.md"
+      - "docs/algorithm/RectangleStampCoverage.md"
+      - "docs/algorithm/OrderedSubmatrixDeletion.md"
+      - "docs/algorithm/PrefixRectangleUnitPlan.md"
+      - "daily/algorithm/detail/grid_operation_base.inc"
+      - "tests/sequence_grid_01.cpp"
+      - "tests/sequence_grid_01_examples.py"
+      - ".verify-helper/docs/static/_data/sequence_operations/grid_01.json"
+      - ".github/workflows/sequence-grid-01.yml"
+permissions:
+  contents: read
+jobs:
+  exact:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exhaustive state-graph oracles, witness replay, and public examples
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 tests/sequence_grid_01.cpp -o /tmp/grid-check
+          /tmp/grid-check
+          python3 tests/sequence_grid_01_examples.py

@@ -1,0 +1,44 @@
+name: Sequence transport II
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/ParallelFifoYard.hpp'
+      - 'docs/algorithm/ParallelFifoYard.md'
+      - 'daily/algorithm/DoubleStackRailYard.hpp'
+      - 'docs/algorithm/DoubleStackRailYard.md'
+      - 'daily/algorithm/LoadedDequeDispatch.hpp'
+      - 'docs/algorithm/LoadedDequeDispatch.md'
+      - 'daily/algorithm/StreamingDequeDispatch.hpp'
+      - 'docs/algorithm/StreamingDequeDispatch.md'
+      - 'daily/algorithm/BatchDumpSiding.hpp'
+      - 'docs/algorithm/BatchDumpSiding.md'
+      - 'daily/algorithm/CircularBeltDispatch.hpp'
+      - 'docs/algorithm/CircularBeltDispatch.md'
+      - 'daily/algorithm/BridgeTorchCrossing.hpp'
+      - 'docs/algorithm/BridgeTorchCrossing.md'
+      - 'daily/algorithm/TimedFerryConvoys.hpp'
+      - 'docs/algorithm/TimedFerryConvoys.md'
+      - 'daily/algorithm/OrderedPortDelivery.hpp'
+      - 'docs/algorithm/OrderedPortDelivery.md'
+      - 'daily/algorithm/TwoLaneFerryLoading.hpp'
+      - 'docs/algorithm/TwoLaneFerryLoading.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'daily/algorithm/detail/YardRanks.hpp'
+      - 'tests/sequence_transport/batch02.cpp'
+      - 'tests/sequence_transport/check_batch02.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_02.json'
+      - '.github/workflows/sequence-transport-02.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch02.py
