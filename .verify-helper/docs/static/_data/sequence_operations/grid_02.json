@@ -1,0 +1,144 @@
+[
+  {
+    "id": "checkerboard-line-swaps",
+    "family": "grid",
+    "title": "行交換・列交換で市松模様を作る",
+    "problem": "二値盤面に対し、任意の二行または任意の二列を丸ごと入れ替えて、上下左右に異なる色が並ぶ市松模様を作る。左上の色は問わない。",
+    "result": "最小交換数・交換対",
+    "path": "daily/algorithm/CheckerboardLineSwaps.hpp",
+    "aliases": [
+      "チェス盤",
+      "市松模様",
+      "Transform to Chessboard",
+      "LC782"
+    ]
+  },
+  {
+    "id": "palindromic-board-residue",
+    "family": "grid",
+    "title": "全行・全列が回文になるようにビットを反転する",
+    "problem": "二値盤面に対し、個々のセルを反転し、すべての行と列を回文にする。同時に盤面中の 1 の総数を指定の剰余（法 4）にする。",
+    "result": "反転位置・最小個数",
+    "path": "daily/algorithm/PalindromicBoardResidue.hpp",
+    "aliases": [
+      "二方向回文",
+      "回文グリッド",
+      "palindromic grid",
+      "LC3240"
+    ]
+  },
+  {
+    "id": "three-corner-board-flips",
+    "family": "grid",
+    "title": "2×2 の四隅のうち三つを反転する",
+    "problem": "二値盤面 P,Q に対し、隣接する 2\\times2 正方形の四セルのうち、異なる三セルを同時に反転して P を Q にする。",
+    "result": "到達判定・反転操作列",
+    "path": "daily/algorithm/ThreeCornerBoardFlips.hpp",
+    "aliases": [
+      "binary table",
+      "CF1439A2",
+      "3マス反転",
+      "三点反転"
+    ]
+  },
+  {
+    "id": "uniform-monotone-path-flips",
+    "family": "grid",
+    "title": "行列反転で単色の右下経路を最小費用で作る",
+    "problem": "二値盤面と行・列ごとの非負費用に対し、行全体または列全体を反転し、左上から右下まで右・下だけで進む単色経路を一本作る最小費用を求める。",
+    "result": "最小費用・反転線・経路",
+    "path": "daily/algorithm/UniformMonotonePathFlips.hpp",
+    "aliases": [
+      "ABC264 F",
+      "Monochromatic Path",
+      "単色パス",
+      "行列コスト"
+    ]
+  },
+  {
+    "id": "toroidal-board-shifts",
+    "family": "grid",
+    "title": "トーラス平行移動で一致するずれをすべて求める",
+    "problem": "同じ形の整数行列 P,Q に対し、全体を上下・左右へ循環移動して Q に一致する行ずれ・列ずれをすべて求める。",
+    "result": "すべての一致位置",
+    "path": "daily/algorithm/ToroidalBoardShifts.hpp",
+    "aliases": [
+      "ABC300 B",
+      "Same Map in the RPG World",
+      "二次元循環シフト",
+      "toroidal translation"
+    ]
+  },
+  {
+    "id": "othello-one-move",
+    "family": "grid",
+    "title": "オセロの一手で目標盤面を作れるか判定する",
+    "problem": "空白・黒石・白石からなる長方形盤面 P,Q と手番に対し、オセロの合法な着手ちょうど一回で P が Q になるかを判定する。",
+    "result": "合法判定・着点・返る石",
+    "path": "daily/algorithm/OthelloOneMove.hpp",
+    "aliases": [
+      "オセロ",
+      "リバーシ",
+      "石を返す",
+      "reversi legal move"
+    ]
+  },
+  {
+    "id": "board-parity-repair",
+    "family": "grid",
+    "title": "各行・各列の偶奇を最少のセル反転で合わせる",
+    "problem": "二値盤面と各行・各列に要求する 1 の個数の偶奇に対し、一セルずつ反転して同時に満たす最小手数を求める。",
+    "result": "最小反転数・位置",
+    "path": "daily/algorithm/BoardParityRepair.hpp",
+    "aliases": [
+      "行列パリティ",
+      "偶数化",
+      "パリティ修復",
+      "matrix parity repair"
+    ]
+  },
+  {
+    "id": "binary-margin-switch-plan",
+    "family": "grid",
+    "title": "二値行列の周辺和を保つスイッチを構成する",
+    "problem": "二値行列 P,Q に対し、任意の異なる二行と二列の交点が市松状のときだけ、四つの値を反転できる。P を Q にできるかを判定し、操作列を求める。",
+    "result": "到達判定・4セル交換列",
+    "path": "daily/algorithm/BinaryMarginSwitchPlan.hpp",
+    "aliases": [
+      "2-switch",
+      "二部グラフ次数列",
+      "固定周辺和",
+      "Ryser interchange",
+      "checkerboard switch"
+    ]
+  },
+  {
+    "id": "monochrome-guillotine-cuts",
+    "family": "grid",
+    "title": "単色の長方形に分けるギロチン切断の最小回数",
+    "problem": "整数色の長方形盤面に対し、現在の一片を端から端まで水平または垂直に切る。すべての片が単色になる最小切断回数と切り方を求める。",
+    "result": "最小切断数・切断列／上限超過は未判定",
+    "path": "daily/algorithm/MonochromeGuillotineCuts.hpp",
+    "aliases": [
+      "ギロチン分割",
+      "矩形DP",
+      "guillotine partition",
+      "単色区画"
+    ]
+  },
+  {
+    "id": "simultaneous-line-erosion",
+    "family": "grid",
+    "title": "単色になった行・列を同時に消す過程",
+    "problem": "整数色の盤面に対し、残存セルが二個以上でそれらがすべて同色の行・列を、各ラウンドでいっせいにすべて消す。各ラウンドで消える線と最終盤面の添字を求める。",
+    "result": "全ラウンド・残存行列",
+    "path": "daily/algorithm/SimultaneousLineErosion.hpp",
+    "aliases": [
+      "ABC315 D",
+      "Magical Cookies",
+      "クッキー消去",
+      "同時削除",
+      "simultaneous erosion"
+    ]
+  }
+]
