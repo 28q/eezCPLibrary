@@ -1,0 +1,36 @@
+name: Daily transformation plans IV
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/StockedRangeChminPlan.hpp'
+      - 'daily/algorithm/EqualRunErasure.hpp'
+      - 'daily/string/WeightedBinaryPairFlips.hpp'
+      - 'daily/string/ParallelBinaryTraffic.hpp'
+      - 'daily/algorithm/UnitRangeAdditionTransform.hpp'
+      - 'docs/algorithm/StockedRangeChminPlan.md'
+      - 'docs/algorithm/EqualRunErasure.md'
+      - 'docs/string/WeightedBinaryPairFlips.md'
+      - 'docs/string/ParallelBinaryTraffic.md'
+      - 'docs/algorithm/UnitRangeAdditionTransform.md'
+      - 'tests/daily_stocked_range_chmin_plan.cpp'
+      - 'tests/daily_equal_run_erasure.cpp'
+      - 'tests/daily_weighted_binary_pair_flips.cpp'
+      - 'tests/daily_parallel_binary_traffic.cpp'
+      - 'tests/daily_unit_range_addition_transform.cpp'
+      - 'tests/daily_fixed_step_range_addition.cpp'
+      - 'tests/sequence_transforms/check_batch4.py'
+      - '.github/workflows/daily-sequence-plans-batch4.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check per-operation oracles, actual C++ guide examples and joint inclusion
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transforms/check_batch4.py
