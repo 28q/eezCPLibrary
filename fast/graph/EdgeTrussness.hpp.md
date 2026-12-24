@@ -132,8 +132,8 @@ data:
   isVerificationFile: false
   path: fast/graph/EdgeTrussness.hpp
   requiredBy:
-  - benchmarks/edge_trussness.cpp
   - tests/edge_trussness.cpp
+  - benchmarks/edge_trussness.cpp
   timestamp: '2026-12-22 12:15:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -187,8 +187,8 @@ data:
   isVerificationFile: false
   path: daily/string/BinaryAdjacentSwapFlip.hpp
   requiredBy:
-  - benchmarks/binary_adjacent_swap_flip.cpp
   - tests/daily_binary_adjacent_swap_flip.cpp
+  - benchmarks/binary_adjacent_swap_flip.cpp
   timestamp: '2026-12-24 01:26:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

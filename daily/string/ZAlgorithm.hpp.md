@@ -60,13 +60,13 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
+  - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/fixed_string_operations_01.cpp
+  - tests/daily_string.cpp
+  - tests/fixed_string_operations_02.cpp
+  - daily/string/PrefixCoverIndex.hpp
   - daily/string/TandemPrefixDeletionPlan.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
-  - daily/string/PrefixCoverIndex.hpp
-  - tests/fixed_string_operations_02.cpp
-  - tests/fixed_string_operations_01.cpp
-  - tests/daily_text_cover_and_fuzzy.cpp
-  - tests/daily_string.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

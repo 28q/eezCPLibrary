@@ -71,11 +71,11 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/YardRanks.hpp
   requiredBy:
-  - daily/algorithm/StreamingDequeDispatch.hpp
-  - daily/algorithm/ParallelFifoYard.hpp
-  - daily/algorithm/DoubleStackRailYard.hpp
-  - daily/algorithm/CircularBeltDispatch.hpp
   - tests/sequence_transport/batch02.cpp
+  - daily/algorithm/CircularBeltDispatch.hpp
+  - daily/algorithm/DoubleStackRailYard.hpp
+  - daily/algorithm/ParallelFifoYard.hpp
+  - daily/algorithm/StreamingDequeDispatch.hpp
   timestamp: '2026-12-25 01:52:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

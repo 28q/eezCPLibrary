@@ -106,13 +106,13 @@ data:
   isVerificationFile: false
   path: daily/optimization/RectangularAssignment.hpp
   requiredBy:
-  - daily/algorithm/GridStoneRedistribution.hpp
-  - daily/algorithm/DiagonalPaletteAssignment.hpp
-  - daily/optimization/KBestAssignments.hpp
   - tests/sequence_grid_03.cpp
-  - tests/sequence_grid_05.cpp
   - tests/daily_cluster_and_ranked_assignment.cpp
+  - tests/sequence_grid_05.cpp
   - tests/daily_assignment_and_schedules.cpp
+  - daily/optimization/KBestAssignments.hpp
+  - daily/algorithm/DiagonalPaletteAssignment.hpp
+  - daily/algorithm/GridStoneRedistribution.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

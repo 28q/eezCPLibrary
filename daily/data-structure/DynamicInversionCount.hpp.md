@@ -148,9 +148,9 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicInversionCount.hpp
   requiredBy:
-  - benchmarks/sparse_inversion_edits.cpp
-  - tests/daily_rank_inversion_rectangle.cpp
   - tests/fast_sparse_inversion_edit_index.cpp
+  - tests/daily_rank_inversion_rectangle.cpp
+  - benchmarks/sparse_inversion_edits.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

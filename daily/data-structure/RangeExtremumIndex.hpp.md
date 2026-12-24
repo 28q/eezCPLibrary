@@ -187,25 +187,25 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RangeExtremumIndex.hpp
   requiredBy:
-  - fast/data-structure/RectangleTopKIndex.hpp
-  - fast/string/BalancedBracketRangeIndex.hpp
-  - benchmarks/balanced_bracket_range_index.cpp
-  - benchmarks/rectangle_top_k_index.cpp
-  - daily/algorithm/TopKSubarraySums.hpp
-  - daily/string/PalindromeRangeIndex.hpp
-  - daily/string/LexicographicSubsequence.hpp
-  - daily/string/DecimalDigitEdits.hpp
-  - daily/string/UniqueSubstringIndex.hpp
-  - daily/string/LZFactorization.hpp
-  - daily/string/StringSetLCP.hpp
-  - daily/string/DecimalWordAssembly.hpp
-  - tests/daily_substring_queries.cpp
   - tests/daily_string_matching.cpp
-  - tests/range_extremum_index.cpp
   - tests/fixed_string_operations_07.cpp
   - tests/daily_temporal_and_subarray_order.cpp
-  - tests/rectangle_top_k_index.cpp
   - tests/fast_balanced_bracket_range_index.cpp
+  - tests/rectangle_top_k_index.cpp
+  - tests/daily_substring_queries.cpp
+  - tests/range_extremum_index.cpp
+  - fast/data-structure/RectangleTopKIndex.hpp
+  - fast/string/BalancedBracketRangeIndex.hpp
+  - benchmarks/rectangle_top_k_index.cpp
+  - benchmarks/balanced_bracket_range_index.cpp
+  - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/DecimalWordAssembly.hpp
+  - daily/string/StringSetLCP.hpp
+  - daily/string/LexicographicSubsequence.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/DecimalDigitEdits.hpp
+  - daily/string/UniqueSubstringIndex.hpp
+  - daily/algorithm/TopKSubarraySums.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

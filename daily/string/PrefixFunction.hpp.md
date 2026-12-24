@@ -121,27 +121,27 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
-  - daily/algorithm/OneIntervalRearrangement.hpp
-  - daily/algorithm/SuffixFrontRotationWalks.hpp
+  - tests/daily_suffix_front_rotation_walks.cpp
+  - tests/daily_polygon_cycle_isometries.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/daily_text_grammar_and_packing.cpp
+  - tests/daily_run_length_index.cpp
+  - tests/daily_one_interval_rearrangement.cpp
+  - tests/daily_text_structure.cpp
+  - tests/fixed_string_operations_01.cpp
+  - tests/daily_string.cpp
+  - tests/fixed_string_operations_02.cpp
   - daily/geometry/PolygonCycleIsometries.hpp
   - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/RunLengthPatternMatching.hpp
   - daily/string/ChunkQueueRefill.hpp
   - daily/string/LeftmostWordCancellation.hpp
-  - daily/string/ShortestCommonSuperstring.hpp
-  - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/PrefixBorderIndex.hpp
+  - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/RunLengthIndex.hpp
-  - tests/daily_text_structure.cpp
-  - tests/daily_suffix_front_rotation_walks.cpp
-  - tests/daily_one_interval_rearrangement.cpp
-  - tests/fixed_string_operations_02.cpp
-  - tests/fixed_string_operations_01.cpp
-  - tests/daily_polygon_cycle_isometries.cpp
-  - tests/daily_text_toolbox.cpp
-  - tests/daily_string.cpp
-  - tests/daily_run_length_index.cpp
-  - tests/daily_text_grammar_and_packing.cpp
+  - daily/algorithm/SuffixFrontRotationWalks.hpp
+  - daily/algorithm/OneIntervalRearrangement.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

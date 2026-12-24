@@ -148,9 +148,9 @@ data:
   isVerificationFile: false
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
-  - daily/string/DecimalWordAssembly.hpp
-  - tests/daily_integer_and_sparse_tools.cpp
   - tests/fixed_string_operations_07.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - daily/string/DecimalWordAssembly.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

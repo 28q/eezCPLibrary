@@ -134,14 +134,14 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - daily/algorithm/IslandDisconnectPlan.hpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/sequence_grid_06.cpp
+  - daily/graph/StrongOrientation.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
-  - daily/graph/StrongOrientation.hpp
-  - tests/sequence_grid_06.cpp
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_classic_graph.cpp
-  - tests/daily_graph_queries_and_order.cpp
+  - daily/algorithm/IslandDisconnectPlan.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
