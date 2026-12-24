@@ -28,7 +28,7 @@ inline std::optional<SwapValueAlignmentAnswer> swap_unit_value_alignment(
             const auto delta=std::int64_t(q[j])-p[i];const auto a=std::uint64_t(delta<0?-delta:delta)*std::uint64_t(unit_price);
             const auto b=(i-std::size_t(std::popcount(mask&(bit-1))))*std::uint64_t(swap_price);
             if(d[mask]==inf || d[mask]>=inf-a-b)continue;
-            const auto next=mask|bit, c=d[mask]+a+b;
+            const std::size_t next=mask|bit; const std::uint64_t c=d[mask]+a+b;
             if(c<d[next]){d[next]=c;which[next]=static_cast<unsigned char>(i);}
         }
     }
