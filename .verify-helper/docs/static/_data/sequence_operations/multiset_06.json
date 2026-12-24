@@ -52,16 +52,17 @@
     ]
   },
   {
-    "id": "bag-minimum-counter-remainder-time",
+    "id": "bag-recover-ordered-gcd-table",
     "family": "multiset",
-    "title": "時刻を一度ずつ加算し全値を指定数の倍数にする",
-    "problem": "時刻 $x=0$ から始まる。各時刻に未使用の個体一つに $x$ を足すか、何もしない。次に時刻が 1 進む。",
-    "result": "全値を $K$ の倍数にするまでの最短経過時間を求める",
-    "path": "daily/algorithm/CounterRemainderJobs.hpp",
+    "title": "全順序対の GCD 表から元の多重集合を復元する",
+    "problem": "未知の多重集合から、対角を含む全順序対の最大公約数を順不同で書き出した表が与えられる。0 と重複を許す。",
+    "result": "生成可能なら元の値を降順に復元し、不可能も判定する",
+    "path": "daily/algorithm/OrderedPairGcdInventory.hpp",
     "aliases": [
-      "zero remainder array",
-      "時刻を加算",
-      "全要素を倍数に"
+      "GCD table",
+      "最大公約数表",
+      "CF582A",
+      "CF582 A"
     ]
   },
   {
@@ -87,7 +88,8 @@
     "aliases": [
       "ABC246 C",
       "一律クーポン",
-      "端数割引"
+      "端数割引",
+      "ABC246C"
     ]
   },
   {
@@ -100,7 +102,8 @@
     "aliases": [
       "ABC312 F",
       "cans and openers",
-      "缶切り"
+      "缶切り",
+      "ABC312F"
     ]
   },
   {
@@ -113,7 +116,9 @@
     "aliases": [
       "red and green apples",
       "ワイルドカード",
-      "二色定員"
+      "二色定員",
+      "ABC160 E",
+      "ABC160E"
     ]
   },
   {
@@ -126,7 +131,8 @@
     "aliases": [
       "ABC144 E",
       "Gluttony",
-      "訓練して最大積を最小化"
+      "訓練して最大積を最小化",
+      "ABC144E"
     ]
   },
   {
@@ -139,7 +145,9 @@
     "aliases": [
       "various sushi",
       "種類数ボーナス",
-      "sushi selection"
+      "sushi selection",
+      "ABC116 D",
+      "ABC116D"
     ]
   },
   {

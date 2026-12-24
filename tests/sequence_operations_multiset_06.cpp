@@ -2,7 +2,7 @@
 #include "daily/algorithm/OrangeHeapDays.hpp"
 #include "daily/algorithm/ReplaceByWholeBagSum.hpp"
 #include "daily/algorithm/UniformPileFiring.hpp"
-#include "daily/algorithm/CounterRemainderJobs.hpp"
+#include "daily/algorithm/OrderedPairGcdInventory.hpp"
 #include "daily/algorithm/PairedGiftEqualization.hpp"
 #include "daily/algorithm/ReusableFlatDiscount.hpp"
 #include "daily/algorithm/CanOpenerSelection.hpp"
@@ -17,6 +17,7 @@
 #include <bit>
 #include <iostream>
 #include <queue>
+#include <random>
 #include <set>
 #include <string>
 using A = std::vector<std::uint32_t>;
@@ -133,28 +134,56 @@ static void stock() {
             ck(got == check_order(false));
             ck(got == check_order(true));
         });
-    for (unsigned n = 0; n <= 5; ++n)
-        words(n, 5, [&](const A &a) {
-            for (unsigned k = 1; k <= 5; ++k) {
-                unsigned mask = 0;
-                for (unsigned i = 0; i < n; ++i)
-                    if (a[i] % k == 0)
-                        mask |= 1u << i;
-                std::vector<bool> ok(1u << n);
-                ok[mask] = 1;
-                unsigned t = 0;
-                for (; !ok.back(); ++t) {
-                    auto next = ok;
-                    for (unsigned m = 0; m < ok.size(); ++m)
-                        if (ok[m])
-                            for (unsigned i = 0; i < n; ++i)
-                                if ((a[i] + t) % k == 0)
-                                    next[m | 1u << i] = 1;
-                    ok.swap(next);
-                }
-                ck(minimum_counter_remainder_time(a, k) == t);
+    // Generate every small image independently; then test tables that do not
+    // come from a source as well. The oracle uses trial divisors, not Euclid.
+    auto table = [](const A &p) {
+        A t;
+        for (auto x : p)
+            for (auto y : p) {
+                unsigned g = 0;
+                for (unsigned i = 1; i <= std::max(x, y); ++i)
+                    if (x % i == 0 && y % i == 0)
+                        g = i;
+                t.push_back(g);
             }
+        std::sort(t.begin(), t.end());
+        return t;
+    };
+    for (unsigned n = 0; n <= 4; ++n) {
+        std::map<A, A> images;
+        words(n, 4, [&](A p) {
+            auto t = table(p);
+            std::reverse(p.begin(), p.end());
+            images.emplace(t, p);
+            std::reverse(t.begin(), t.end());
+            ck(recover_ordered_gcd_bag(t) == std::optional<A>(p));
         });
+        words(n * n, 4, [&](const A &t) {
+            auto w = recover_ordered_gcd_bag(t);
+            auto it = images.find(t);
+            ck(it == images.end() ? !w : w == std::optional<A>(it->second));
+        });
+    }
+    std::mt19937 rng(582);
+    for (unsigned k = 0; k <= 250; ++k) {
+        A source(k == 250 ? 500 : rng() % 30);
+        for (auto &v : source)
+            v = rng() % 5 == 0 ? 0 : (rng() % 2 ? rng() : rng() % 12);
+        A mixed;
+        for (auto x : source)
+            for (auto y : source)
+                mixed.push_back(std::gcd(x, y));
+        std::shuffle(mixed.begin(), mixed.end(), rng);
+        std::sort(source.rbegin(), source.rend());
+        ck(recover_ordered_gcd_bag(mixed) == std::optional<A>(source));
+    }
+    for (unsigned len = 0; len <= 70; ++len) {
+        unsigned n = 0;
+        while ((n + 1) * (n + 1) <= len)
+            ++n;
+        auto w = recover_ordered_gcd_bag(A(len, 0));
+        ck(n * n == len ? w == std::optional<A>(A(n, 0)) : !w);
+    }
 }
 static void optimize() {
     for (unsigned n = 0; n <= 3; ++n)
@@ -453,7 +482,7 @@ int main() {
     ck(earliest_stock_completion(A{M}, A{M}, M) == U(M) * M);
     ck(whole_sum_build_moves(A{1, M}) == M - 1);
     ck(complete_pile_stabilization(A{M}).first == M);
-    ck(minimum_counter_remainder_time(A{1, 1}, M) == 2 * U(M));
+    ck(recover_ordered_gcd_bag(A{M, M, M, 0}) == std::optional<A>(A{M, 0}));
     ck(minimum_trained_product_cap(A{M}, A{M}, 0) == U(M) * M);
     ck(minimum_flat_coupon_total(A{M, M}, M, std::numeric_limits<U>::max()) == 0);
     ck(equal_palette_half_selections(A(60, 1), 4294967295u) ==

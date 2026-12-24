@@ -61,7 +61,9 @@
     "aliases": [
       "katana thrower",
       "道具投擲",
-      "最小打数"
+      "最小打数",
+      "ABC085 D",
+      "ABC085D"
     ]
   },
   {
@@ -74,7 +76,8 @@
     "aliases": [
       "ABC155 E",
       "payment and change",
-      "釣銭桁DP"
+      "釣銭桁DP",
+      "ABC155E"
     ]
   },
   {
@@ -87,7 +90,10 @@
     "aliases": [
       "ARC092 A",
       "2次元マッチング",
-      "二属性の大小"
+      "二属性の大小",
+      "ABC091 C",
+      "ABC091C",
+      "ARC092A"
     ]
   },
   {
@@ -191,7 +197,9 @@
     "aliases": [
       "weighted majority",
       "局所過半数",
-      "反転ナップサック"
+      "反転ナップサック",
+      "ABC317 D",
+      "ABC317D"
     ]
   },
   {
