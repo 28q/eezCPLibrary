@@ -22,7 +22,9 @@
     "aliases": [
       "minimize maximum difference",
       "差ボトルネック",
-      "非重複ペア"
+      "非重複ペア",
+      "LC2616",
+      "LeetCode 2616"
     ]
   },
   {
