@@ -3,8 +3,15 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/DecimalWordAssembly.hpp
+    title: "\u5341\u9032\u8868\u8A18\u306E\u5206\u5272\u30FB\u4F75\u5408\u30FB\u96A3\
+      \u63A5\u548C"
+  - icon: ':warning:'
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_07.cpp
+    title: tests/fixed_string_operations_07.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
@@ -141,7 +148,9 @@ data:
   isVerificationFile: false
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
+  - daily/string/DecimalWordAssembly.hpp
   - tests/daily_integer_and_sparse_tools.cpp
+  - tests/fixed_string_operations_07.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

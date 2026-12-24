@@ -1,0 +1,212 @@
+[
+  {
+    "id": "bag-minimum-multiset-edit-cost",
+    "family": "multiset",
+    "title": "挿入・削除・置換で目標の多重集合にする",
+    "problem": "多重集合 $P,Q$ と、個体 1 個の挿入・削除・別ラベルへの置換にかかる一律料金が与えられる。",
+    "result": "変換の最小総費用を求める",
+    "path": "daily/algorithm/BagEditTariff.hpp",
+    "aliases": [
+      "bag edit distance",
+      "多重集合編集",
+      "挿入削除置換"
+    ]
+  },
+  {
+    "id": "bag-minimum-step-bag-moves",
+    "family": "multiset",
+    "title": "同じ幅の増減と自由な並べ替えで目標値にする",
+    "problem": "多重集合 $P,Q$ の各個体に、固定の幅 $h$ の加算または減算を繰り返せる。非負範囲を保つ。",
+    "result": "到達可能なら最小手数を返す",
+    "path": "daily/algorithm/StepMatchedBags.hpp",
+    "aliases": [
+      "固定歩幅",
+      "residue matching",
+      "多重集合の距離"
+    ]
+  },
+  {
+    "id": "bag-schedule-two-readers",
+    "family": "multiset",
+    "title": "2 人が同じ本を共有せず全冊を読む最短日程",
+    "problem": "各本は一冊だけで所要時間が決まっている。2 人がそれぞれ全冊を一度ずつ、中断せずに読み、同じ本も同じ人も重複させない。",
+    "result": "最早の完了時刻と全ての読書開始時刻を返す",
+    "path": "daily/algorithm/TwoReadersBookSchedule.hpp",
+    "aliases": [
+      "CSES 1631",
+      "CSES1631",
+      "reading books",
+      "2人の読書",
+      "二人の非分割スケジュール"
+    ]
+  },
+  {
+    "id": "bag-requested-size-teams",
+    "family": "multiset",
+    "title": "指定した人数の班だけに参加できる人を最大限まとめる",
+    "problem": "各人が希望する正の班人数が与えられる。その人を採用するには、希望人数ちょうどの班に入れる必要がある。",
+    "result": "採用人数最大の班分けを元添字で返す",
+    "path": "daily/algorithm/RequestedGroupSizes.hpp",
+    "aliases": [
+      "group the people",
+      "班人数指定",
+      "self-sized groups"
+    ]
+  },
+  {
+    "id": "bag-minimum-voucher-checkout",
+    "family": "multiset",
+    "title": "価格しきい値付き割引券を 1 商品 1 枚ずつ配る",
+    "problem": "各商品の価格と、各券の使用可能な最低価格・割引額が与えられる。券は 1 回限りで、1 商品に高々 1 枚使える。",
+    "result": "全品の最小支払額を求める",
+    "path": "daily/algorithm/ThresholdVoucherAssignment.hpp",
+    "aliases": [
+      "coupon assignment",
+      "Discounted",
+      "割引券割当"
+    ]
+  },
+  {
+    "id": "bag-minimum-bundle-receipt",
+    "family": "multiset",
+    "title": "まとめ買いでグループ内の安い F 個を無料にする",
+    "problem": "$K$ 品で 1 グループを作ると、そのうち安い方から $F$ 個が無料になる。グループ外は定価で買う。",
+    "result": "全品の最小合計金額を求める",
+    "path": "daily/algorithm/CheapestFreeBundles.hpp",
+    "aliases": [
+      "buy two get one",
+      "安い方が無料",
+      "bundle promotion"
+    ]
+  },
+  {
+    "id": "bag-minimum-remaining-bottles",
+    "family": "multiset",
+    "title": "全量を最少本数の瓶に集め、注ぐ量も最小にする",
+    "problem": "各瓶の容量と現在量が与えられる。瓶の間で液体をこぼさず移せる。",
+    "result": "空でない瓶数を最小化し、その中で移動した総量を最小化する",
+    "path": "daily/algorithm/BottleLiquidConsolidation.hpp",
+    "aliases": [
+      "bottles",
+      "液体の詰め替え",
+      "少ない瓶"
+    ]
+  },
+  {
+    "id": "bag-minimum-capacity-bin-count",
+    "family": "multiset",
+    "title": "1 袋に何個でも入る容量制限で最少袋数にする",
+    "problem": "分割不能な品物を容量 $C$ の袋に詰める。袋の個数以外の制約はない。",
+    "result": "すべて入れるのに必要な最少の非空袋数を求める",
+    "path": "daily/algorithm/UnorderedCapacityBins.hpp",
+    "aliases": [
+      "elevator rides",
+      "exact bin packing",
+      "無制限個詰め"
+    ]
+  },
+  {
+    "id": "bag-minimum-cooldown-time",
+    "family": "multiset",
+    "title": "同じラベルの間に一定の休止を置いて全件を消化する",
+    "problem": "ラベルの多重集合から 1 単位時間あたり 1 件を選ぶか休む。同ラベルの 2 回の実行間には少なくとも $c$ 個の時間枠を挟む。",
+    "result": "全件を実行するための最少時間を求める",
+    "path": "daily/algorithm/UniformCooldownBag.hpp",
+    "aliases": [
+      "task scheduler",
+      "cooldown slots",
+      "冷却時間"
+    ]
+  },
+  {
+    "id": "bag-maximum-last-hits",
+    "family": "multiset",
+    "title": "交互攻撃の相手手番をスキップしてとどめを取る",
+    "problem": "各山を独立に、先手が $a$、後手が $b$ ずつ減らす。0 以下になったら終了し、先手が最後なら 1 点。全体で $K$ 回、後手の番を飛ばせる。",
+    "result": "獲得できる最大得点を求める",
+    "path": "daily/algorithm/AlternatingHitBudget.hpp",
+    "aliases": [
+      "fight with monsters",
+      "とどめ",
+      "手番スキップ"
+    ]
+  },
+  {
+    "id": "bag-guaranteed-monochrome-groups",
+    "family": "multiset",
+    "title": "見ずに引いて同色 H 個の組を K 組保証する",
+    "problem": "色別在庫がある。中を見ずに何個か引き、各色から同色 $H$ 個組をいくつでも作れる。",
+    "result": "任意の引き方で合計 $K$ 組を保証する最少取得数を求める",
+    "path": "daily/algorithm/GuaranteedMonochromeDraws.hpp",
+    "aliases": [
+      "blind draw",
+      "靴下の組",
+      "鳩の巣"
+    ]
+  },
+  {
+    "id": "bag-maximum-affordable-recipe-copies",
+    "family": "multiset",
+    "title": "不足材料を買って一つのレシピを最大何回作れるか",
+    "problem": "材料別の 1 回分の必要量・初期在庫・購入単価と総予算がある。同じレシピを繰り返す。",
+    "result": "作成可能な最大回数を求める",
+    "path": "daily/algorithm/SingleRecipeProduction.hpp",
+    "aliases": [
+      "hamburgers",
+      "材料購入",
+      "レシピ最大個数"
+    ]
+  },
+  {
+    "id": "bag-minimum-color-barter",
+    "family": "multiset",
+    "title": "同色 H 個を別色 1 個と交換して注文を満たす",
+    "problem": "色別の在庫と最低必要数が与えられる。任意の 1 色の品 $H$ 個を消費し、別の 1 色の品 1 個を得る。余りは許す。",
+    "result": "可能なら最少交換回数を求める",
+    "path": "daily/algorithm/SurplusColorBarter.hpp",
+    "aliases": [
+      "resource exchange",
+      "同色の交換素材",
+      "在庫融通"
+    ]
+  },
+  {
+    "id": "bag-cyclic-gesture-win-range",
+    "family": "multiset",
+    "title": "3 すくみの 2 袋を対戦させた最少勝数と最多勝数",
+    "problem": "両者の 3 種の手の枚数が与えられ、カードを 1 対 1 に組んで使い切る。手 $i$ は $(i+1)\\bmod3$ にだけ勝つ。",
+    "result": "左側の勝ち数の最小値と最大値を求める",
+    "path": "daily/algorithm/CyclicGestureMatches.hpp",
+    "aliases": [
+      "rock paper scissors",
+      "じゃんけん",
+      "勝数範囲"
+    ]
+  },
+  {
+    "id": "bag-minimum-cookie-mixes",
+    "family": "multiset",
+    "title": "最小 2 個を重み付きで混ぜ、全品を基準以上にする",
+    "problem": "毎手もっとも小さい 2 値 $x\\le y$ を選び、1 個の値 $x+2y$ に混ぜる。",
+    "result": "全値が基準以上になるまでの手数または不可能を返す",
+    "path": "daily/algorithm/TwoMinimumCookieMix.hpp",
+    "aliases": [
+      "Jesse and cookies",
+      "最小2品合成",
+      "混合しきい値"
+    ]
+  },
+  {
+    "id": "bag-maximum-residue-preserving-mex",
+    "family": "multiset",
+    "title": "固定歩幅の増減で MEX を最大にする",
+    "problem": "非負整数の多重集合に対し、1 個を $h$ 増減できる。値が負になる操作は禁止。",
+    "result": "達成可能な MEX の最大値を求める",
+    "path": "daily/algorithm/ResidueMexPromotion.hpp",
+    "aliases": [
+      "maximum MEX",
+      "剰余保存",
+      "加減算mex"
+    ]
+  }
+]

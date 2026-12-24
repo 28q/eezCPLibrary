@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/StockedPricedIntervalSteps.hpp
+    title: "\u5728\u5EAB\u3068\u4FA1\u683C\u306E\u3042\u308B\u533A\u9593 \xB11 \u64CD\
+      \u4F5C\u3092\u8CFC\u5165\u3059\u308B"
+  - icon: ':warning:'
     path: daily/graph/BipartiteMinimumWeightEdgeCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
@@ -26,6 +30,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range_05.cpp
+    title: tests/sequence_transforms/range_05.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -169,13 +176,15 @@ data:
   isVerificationFile: false
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
-  - tests/daily_minimum_cost_disjoint_paths.cpp
-  - tests/daily_graph_toolbox.cpp
-  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
+  - daily/algorithm/StockedPricedIntervalSteps.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
   - daily/graph/MinimumCostDisjointPaths.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/sequence_transforms/range_05.cpp
+  - tests/daily_graph_toolbox.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

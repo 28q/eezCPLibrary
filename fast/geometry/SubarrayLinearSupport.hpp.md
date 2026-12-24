@@ -294,8 +294,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/SubarrayLinearSupport.hpp
   requiredBy:
-  - tests/subarray_linear_support.cpp
   - benchmarks/subarray_linear_support.cpp
+  - tests/subarray_linear_support.cpp
   timestamp: '2026-12-22 14:34:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

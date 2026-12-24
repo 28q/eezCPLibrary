@@ -3,19 +3,72 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/BlockRearrangementPlans.hpp
+    title: "\u30D6\u30ED\u30C3\u30AF\u79FB\u52D5\u30FB\u914D\u7F6E\u5236\u7D04\u30FB\
+      \u8DDD\u96E2\u8AB2\u91D1\u306E\u4E26\u3079\u66FF\u304810\u7A2E"
+  - icon: ':warning:'
+    path: daily/algorithm/ConstrainedArrangementGoals.hpp
+    title: "\u76EE\u6A19\u6761\u4EF6\u3092\u6E80\u305F\u3059\u4E26\u3079\u66FF\u3048\
+      \u306E\u69CB\u6210\u3068\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/ContestOrderProfiles.hpp
+    title: "\u9806\u5E8F\u3092\u5909\u3048\u308B\u64CD\u4F5C\u3068\u89B3\u6E2C\u5217\
+      \u306E\u5FA9\u5143"
+  - icon: ':warning:'
+    path: daily/algorithm/ContestPermutationMoves.hpp
+    title: "\u7AF6\u30D7\u30ED\u3067\u73FE\u308C\u308B10\u7A2E\u985E\u306E\u5236\u7D04\
+      \u4ED8\u304D\u4E26\u3079\u66FF\u3048"
+  - icon: ':warning:'
+    path: daily/algorithm/GuardedOrderArrangements.hpp
+    title: "\u4EA4\u63DB\u6761\u4EF6\u3068\u9806\u5E8F\u5236\u7D04\u3092\u3082\u3064\
+      \u5217\u306E\u6574\u5217"
+  - icon: ':warning:'
+    path: daily/algorithm/OrderingRepairPlans.hpp
+    title: "\u56FA\u5B9A\u70B9\u3092\u542B\u3080\u5217\u306E\u4FEE\u5FA9\u3068\u7F6E\
+      \u63DB\u5236\u7D04\u306E\u5206\u89E3"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementPlans.hpp
     title: "\u9806\u5217\u30FB\u4E26\u3079\u66FF\u3048\u306E\u56FA\u5B9A\u64CD\u4F5C\
       12\u7A2E"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationConstructionPuzzles.hpp
+    title: "\u9806\u5217\u306E\u9006\u69CB\u6210\u30FB\u5408\u610F\u9806\u4F4D\u30FB\
+      \u8DDD\u96E2\u5236\u7D04"
+  - icon: ':warning:'
     path: daily/algorithm/RestrictedPermutationOperations.hpp
     title: "\u4F7F\u3048\u308B\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306B\u5236\u7D04\u306E\
       \u3042\u308B\u9806\u5217\u64CD\u4F5C10\u7A2E"
+  - icon: ':warning:'
+    path: daily/algorithm/SequenceOrderProcesses.hpp
+    title: "\u6307\u5B9A\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u30FB\u5411\u304D\u30FB\
+      \u5024\u6761\u4EF6\u3092\u4F7F\u3046\u9806\u5E8F\u64CD\u4F5C10\u7A2E"
+  - icon: ':warning:'
+    path: tests/sequence_transforms/block_rearrangement_plans.cpp
+    title: tests/sequence_transforms/block_rearrangement_plans.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/constrained_arrangement_goals.cpp
+    title: tests/sequence_transforms/constrained_arrangement_goals.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/contest_order_profiles.cpp
+    title: tests/sequence_transforms/contest_order_profiles.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/contest_permutation_moves.cpp
+    title: tests/sequence_transforms/contest_permutation_moves.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/final_permutation_families.cpp
+    title: tests/sequence_transforms/final_permutation_families.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/guarded_order_arrangements.cpp
+    title: tests/sequence_transforms/guarded_order_arrangements.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/permutation_arrangements.cpp
     title: tests/sequence_transforms/permutation_arrangements.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/restricted_permutation_operations.cpp
     title: tests/sequence_transforms/restricted_permutation_operations.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/sequence_order_processes.cpp
+    title: tests/sequence_transforms/sequence_order_processes.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -50,10 +103,25 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/PermutationInput.hpp
   requiredBy:
-  - tests/sequence_transforms/restricted_permutation_operations.cpp
-  - tests/sequence_transforms/permutation_arrangements.cpp
-  - daily/algorithm/PermutationArrangementPlans.hpp
+  - daily/algorithm/ContestPermutationMoves.hpp
+  - daily/algorithm/OrderingRepairPlans.hpp
   - daily/algorithm/RestrictedPermutationOperations.hpp
+  - daily/algorithm/ContestOrderProfiles.hpp
+  - daily/algorithm/PermutationArrangementPlans.hpp
+  - daily/algorithm/ConstrainedArrangementGoals.hpp
+  - daily/algorithm/BlockRearrangementPlans.hpp
+  - daily/algorithm/PermutationConstructionPuzzles.hpp
+  - daily/algorithm/GuardedOrderArrangements.hpp
+  - daily/algorithm/SequenceOrderProcesses.hpp
+  - tests/sequence_transforms/permutation_arrangements.cpp
+  - tests/sequence_transforms/restricted_permutation_operations.cpp
+  - tests/sequence_transforms/contest_order_profiles.cpp
+  - tests/sequence_transforms/guarded_order_arrangements.cpp
+  - tests/sequence_transforms/block_rearrangement_plans.cpp
+  - tests/sequence_transforms/contest_permutation_moves.cpp
+  - tests/sequence_transforms/constrained_arrangement_goals.cpp
+  - tests/sequence_transforms/final_permutation_families.cpp
+  - tests/sequence_transforms/sequence_order_processes.cpp
   timestamp: '2026-12-25 01:57:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

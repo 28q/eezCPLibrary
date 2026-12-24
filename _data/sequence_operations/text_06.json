@@ -1,0 +1,143 @@
+[
+  {
+    "id": "overlapping-dictionary-occurrence-cover",
+    "family": "text",
+    "title": "出現区間を重ねて全文字を覆う",
+    "problem": "目標 Q にそのまま出現する辞書語の区間を選び、全位置を最少個数で覆う。区間同士が重なってよい。",
+    "result": "語IDと半開区間の最少個数の被覆。",
+    "path": "daily/string/DictionarySpellingOperations.hpp",
+    "anchor": "overlapping-dictionary-occurrence-cover",
+    "aliases": [
+      "色塗り",
+      "overlapping word cover",
+      "CF1714D"
+    ]
+  },
+  {
+    "id": "append-dictionary-prefix-pieces",
+    "family": "text",
+    "title": "辞書語の接頭辞片を連結する",
+    "problem": "各手で辞書語の空でない接頭辞を1つ追記する。目標 Q を作る最少手数を求める。",
+    "result": "元の辞書IDと使った接頭辞長を復元できる。",
+    "path": "daily/string/DictionarySpellingOperations.hpp",
+    "anchor": "append-dictionary-prefix-pieces",
+    "aliases": [
+      "prefix pieces",
+      "有効な文字列",
+      "LeetCode 3291"
+    ]
+  },
+  {
+    "id": "select-increasing-columns-to-spell",
+    "family": "text",
+    "title": "異なる列を左から選んで単語を綴る",
+    "problem": "同じ幅の複数語から、列番号を単調に増やして1列ずつ選ぶ。各列で好きな行の文字を1つ読み、Q になる選択数を求める。",
+    "result": "行と列の異なる選び方の数を指定剰余で返す。",
+    "path": "daily/string/DictionarySpellingOperations.hpp",
+    "anchor": "select-increasing-columns-to-spell",
+    "aliases": [
+      "辞書の列",
+      "form target from dictionary",
+      "LeetCode 1639"
+    ]
+  },
+  {
+    "id": "delete-shared-columns-sort-rows",
+    "family": "text",
+    "title": "全行の同じ列を削り、行列順を辞書順にする",
+    "problem": "同じ長さの語列から列を共通に削除する。残った語が元の並びのまま辞書順非減少になる最少削除列を求める。",
+    "result": "削る列番号（0始まり）。",
+    "path": "daily/string/DictionarySpellingOperations.hpp",
+    "anchor": "delete-shared-columns-sort-rows",
+    "aliases": [
+      "列の共通削除",
+      "delete columns II",
+      "LeetCode 955"
+    ]
+  },
+  {
+    "id": "dictionary-single-letter-insertion-chain",
+    "family": "text",
+    "title": "1文字挿入で辞書語をたどる最長鎖",
+    "problem": "辞書内の任意の語から始め、1文字挿入するたびに再び辞書内の語になる。最長の語列を求める。",
+    "result": "構成する元の単語IDの列。",
+    "path": "daily/string/DictionarySpellingOperations.hpp",
+    "anchor": "dictionary-single-letter-insertion-chain",
+    "aliases": [
+      "longest string chain",
+      "単語挿入鎖",
+      "LeetCode 1048"
+    ]
+  },
+  {
+    "id": "assemble-symmetric-word-square",
+    "family": "text",
+    "title": "辞書語を行に置いて対称な語方陣を作る",
+    "problem": "長さ N の辞書語を N 行選び、行 i と列 i が同じになる方陣を1つ求める。同じ語を複数行で再使用できる。",
+    "result": "構成・不可能・探索上限を区別。",
+    "path": "daily/string/WordAssemblyPuzzles.hpp",
+    "anchor": "assemble-symmetric-word-square",
+    "aliases": [
+      "word square",
+      "語方陣",
+      "LeetCode 425"
+    ]
+  },
+  {
+    "id": "finite-hand-zuma-insertion",
+    "family": "text",
+    "title": "有限の手札で球を挿入し、連鎖で盤面を空にする",
+    "problem": "安定な列に手札の文字を1個挿入する。3個以上連続した同じ文字は消え、安定するまで連鎖する。全消去までの最少挿入回数と手順を求める。",
+    "result": "最短手順、不能、探索上限を区別。",
+    "path": "daily/string/WordAssemblyPuzzles.hpp",
+    "anchor": "finite-hand-zuma-insertion",
+    "aliases": [
+      "Zuma",
+      "連鎖消去",
+      "LeetCode 488"
+    ]
+  },
+  {
+    "id": "fuse-boundary-on-word-attachment",
+    "family": "text",
+    "title": "語を左右に足し、同じ境界文字を融合する",
+    "problem": "入力順を保って各語を左端か右端に付ける。結合部の2文字が等しければ1文字にする。最終長を最小化する。",
+    "result": "最短の最終長。",
+    "path": "daily/string/WordAssemblyPuzzles.hpp",
+    "anchor": "fuse-boundary-on-word-attachment",
+    "aliases": [
+      "boundary merge",
+      "decremental concatenation",
+      "LeetCode 2746"
+    ]
+  },
+  {
+    "id": "recover-word-counts-by-exclusive-letter",
+    "family": "text",
+    "title": "固有の文字からシャッフル前の辞書語個数を復元する",
+    "problem": "辞書内の語を何個か連結し、全文字を並べ替えた列が与えられる。残存候補の1語だけに現れる文字を順に用いて個数を復元する。",
+    "result": "一意復元できた個数、矛盾、またはこの方法では未決。",
+    "path": "daily/string/WordAssemblyPuzzles.hpp",
+    "anchor": "recover-word-counts-by-exclusive-letter",
+    "aliases": [
+      "jumbled digits",
+      "pivot letter",
+      "LeetCode 423",
+      "固有文字"
+    ]
+  },
+  {
+    "id": "ordered-grouped-hamming-one-chain",
+    "family": "text",
+    "title": "グループをまたいで1文字置換を続ける",
+    "problem": "辞書語とグループ番号の列から、元の順に部分列を選ぶ。隣同士が異なるグループで、かつ1文字置換で一致するような最長鎖を求める。",
+    "result": "最長鎖を構成する元ID。",
+    "path": "daily/string/WordAssemblyPuzzles.hpp",
+    "anchor": "ordered-grouped-hamming-one-chain",
+    "aliases": [
+      "grouped word subsequence",
+      "置換鎖",
+      "LeetCode 2901"
+    ]
+  }
+]

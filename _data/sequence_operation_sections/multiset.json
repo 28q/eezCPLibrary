@@ -1,0 +1,151 @@
+[
+  {
+    "id": "frequency",
+    "label": "頻度・重複・MEX",
+    "ids": [
+      "bag-distinct-color-erase-rounds",
+      "bag-equal-frequency-pruning",
+      "bag-distinct-frequency-deletions",
+      "bag-distinct-label-increment-cost",
+      "bag-largest-increment-multiplicity",
+      "bag-increment-mex-costs",
+      "bag-maximum-group-mex-sum",
+      "bag-fewest-remaining-classes",
+      "bag-minimum-contiguous-value-replacements",
+      "bag-guaranteed-monochrome-groups",
+      "bag-maximum-residue-preserving-mex",
+      "bag-maximum-retained-union",
+      "bag-minimum-fresh-positive-sum",
+      "bag-minimum-avoiding-set-maximum"
+    ]
+  },
+  {
+    "id": "pairing",
+    "label": "ペア・マッチング",
+    "ids": [
+      "bag-ratio-pair-erasable",
+      "bag-maximum-dyadic-sum-pairs",
+      "bag-minimum-two-seat-containers",
+      "bag-maximum-trimmed-rectangle-area",
+      "bag-fair-sum-exchange-count",
+      "bag-residue-pair-clearable",
+      "bag-minimum-pair-difference-cap",
+      "bag-maximum-nested-pairs",
+      "bag-maximum-three-color-pair-score",
+      "bag-cyclic-gesture-win-range",
+      "bag-strict-dominance-bag-pairs",
+      "bag-recover-ordered-gcd-table"
+    ]
+  },
+  {
+    "id": "groups",
+    "label": "分割・詰め方・班分け",
+    "ids": [
+      "bag-consecutive-hand-erasable",
+      "bag-balanced-monochrome-packs",
+      "bag-maximum-increasing-color-groups",
+      "bag-minimum-split-peak",
+      "bag-suit-melds-possible",
+      "bag-maximum-strong-teams",
+      "bag-maximum-equal-portion",
+      "bag-long-streak-decomposition",
+      "bag-prescribed-parity-groups",
+      "bag-equal-sum-parcel-groups",
+      "bag-minimum-distinct-group-spread",
+      "bag-maximum-equal-support-height",
+      "bag-requested-size-teams",
+      "bag-minimum-remaining-bottles",
+      "bag-minimum-capacity-bin-count",
+      "bag-equal-palette-half-selections",
+      "bag-maximum-uniform-rainbow-squads",
+      "bag-minimum-value-separated-boxes",
+      "bag-same-average-bag-subset"
+    ]
+  },
+  {
+    "id": "equalizing",
+    "label": "値や総和をそろえる",
+    "ids": [
+      "bag-robin-hood-multiset-distance",
+      "bag-minimum-basket-exchange-cost",
+      "bag-minimum-unit-edit-spread",
+      "bag-equalize-with-125-decrements",
+      "bag-clone-and-swap-equalization",
+      "bag-minimum-parity-deviation",
+      "bag-minimum-squared-piles",
+      "bag-maximum-incremented-rank",
+      "bag-minimum-dice-sum-edits",
+      "bag-minimum-multiset-edit-cost",
+      "bag-minimum-step-bag-moves",
+      "bag-whole-sum-build-moves",
+      "bag-paired-gift-equalization",
+      "bag-multiply-two-three-meeting",
+      "bag-last-digit-add-meeting",
+      "bag-digit-length-meeting-cost",
+      "halving-multiset-transform"
+    ]
+  },
+  {
+    "id": "payment",
+    "label": "両替・買い物・割引",
+    "ids": [
+      "bag-minimum-payment-patches",
+      "bag-minimum-dyadic-bill-splits",
+      "bag-two-pile-payments",
+      "bag-minimum-threshold-purchase-cost",
+      "bag-maximum-token-score",
+      "bag-divisible-inventory-payment",
+      "bag-minimum-voucher-checkout",
+      "bag-minimum-bundle-receipt",
+      "bag-minimum-color-barter",
+      "bag-minimum-flat-coupon-total",
+      "bag-minimum-radix-coin-actions"
+    ]
+  },
+  {
+    "id": "stocks",
+    "label": "在庫・生産・一斉処理",
+    "ids": [
+      "bag-same-level-carry-moves",
+      "bag-monochrome-orders-possible",
+      "bag-minimum-cooldown-time",
+      "bag-maximum-affordable-recipe-copies",
+      "bag-minimum-cookie-mixes",
+      "bag-earliest-stock-completion",
+      "bag-complete-pile-stabilization",
+      "bag-minimum-vat-actions",
+      "bag-minimum-supplier-waste",
+      "bag-schedule-two-readers"
+    ]
+  },
+  {
+    "id": "selection",
+    "label": "選別・予算配分",
+    "ids": [
+      "bag-maximum-neighborhood-earnings",
+      "bag-maximum-sum-after-cross-swaps",
+      "bag-maximum-openable-can-value",
+      "bag-maximum-wildcard-quota-sum",
+      "bag-minimum-trained-product-cap",
+      "bag-maximum-diversity-square-score",
+      "bag-minimum-proportional-pay",
+      "bag-optimal-success-additions",
+      "bag-minimum-weighted-majority-flips"
+    ]
+  },
+  {
+    "id": "removal",
+    "label": "消去・吸収・最少手数",
+    "ids": [
+      "bag-absorb-all-start-indices",
+      "bag-minimum-splash-damage-rounds",
+      "bag-minimum-last-stone",
+      "bag-maximum-last-hits",
+      "bag-minimum-orange-heap-days",
+      "bag-largest-pile-elimination-order",
+      "bag-minimum-peeling-width-sum",
+      "bag-minimum-bounded-spells",
+      "bag-minimum-swing-throw-attacks"
+    ]
+  }
+]

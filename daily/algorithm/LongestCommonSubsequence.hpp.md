@@ -94,10 +94,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LongestCommonSubsequence.hpp
   requiredBy:
-  - tests/daily_sequence_judge_samples.cpp
-  - tests/single_element_relocation.cpp
-  - tests/daily_sequence.cpp
   - daily/algorithm/SingleElementRelocation.hpp
+  - tests/daily_sequence.cpp
+  - tests/single_element_relocation.cpp
+  - tests/daily_sequence_judge_samples.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

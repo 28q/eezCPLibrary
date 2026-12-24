@@ -3,8 +3,22 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PricedIntervalToggles.hpp
+    title: "\u4FA1\u683C\u4ED8\u304D\u306E\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\
+      \u53CD\u8EE2\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/UndirectedStreetInspection.hpp
+    title: "\u3059\u3079\u3066\u306E\u9053\u8DEF\u3092\u5DE1\u56DE\u3057\u3066\u6307\
+      \u5B9A\u306E\u7D42\u70B9\u306B\u7740\u304F"
+  - icon: ':warning:'
     path: tests/daily_small_terminal_t_join.cpp
     title: tests/daily_small_terminal_t_join.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range_05.cpp
+    title: tests/sequence_transforms/range_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch05.cpp
+    title: tests/sequence_transport/batch05.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -124,7 +138,11 @@ data:
   isVerificationFile: false
   path: daily/graph/SmallTerminalTJoin.hpp
   requiredBy:
+  - daily/algorithm/UndirectedStreetInspection.hpp
+  - daily/algorithm/PricedIntervalToggles.hpp
   - tests/daily_small_terminal_t_join.cpp
+  - tests/sequence_transforms/range_05.cpp
+  - tests/sequence_transport/batch05.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -13,6 +13,14 @@ data:
     title: "\u548C\u304C\u5927\u304D\u3044\u9806\u306B K \u500B\u306E\u90E8\u5206\u914D\
       \u5217\u3068\u7AEF\u70B9"
   - icon: ':warning:'
+    path: daily/string/DecimalDigitEdits.hpp
+    title: "\u5341\u9032\u306E\u6841\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u7C21\
+      \u7D04\u3059\u308B\u64CD\u4F5C"
+  - icon: ':warning:'
+    path: daily/string/DecimalWordAssembly.hpp
+    title: "\u5341\u9032\u8868\u8A18\u306E\u5206\u5272\u30FB\u4F75\u5408\u30FB\u96A3\
+      \u63A5\u548C"
+  - icon: ':warning:'
     path: daily/string/LZFactorization.hpp
     title: "\u6700\u9577\u306E\u65E2\u51FA\u56E0\u5B50\u3068 LZ77 \u5206\u89E3"
   - icon: ':warning:'
@@ -50,6 +58,9 @@ data:
   - icon: ':warning:'
     path: tests/fast_balanced_bracket_range_index.cpp
     title: tests/fast_balanced_bracket_range_index.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_07.cpp
+    title: tests/fixed_string_operations_07.cpp
   - icon: ':warning:'
     path: tests/range_extremum_index.cpp
     title: tests/range_extremum_index.cpp
@@ -176,22 +187,25 @@ data:
   isVerificationFile: false
   path: daily/data-structure/RangeExtremumIndex.hpp
   requiredBy:
-  - tests/daily_string_matching.cpp
-  - tests/daily_temporal_and_subarray_order.cpp
-  - tests/fast_balanced_bracket_range_index.cpp
-  - tests/rectangle_top_k_index.cpp
-  - tests/daily_substring_queries.cpp
-  - tests/range_extremum_index.cpp
   - fast/data-structure/RectangleTopKIndex.hpp
   - fast/string/BalancedBracketRangeIndex.hpp
-  - benchmarks/rectangle_top_k_index.cpp
   - benchmarks/balanced_bracket_range_index.cpp
-  - daily/string/PalindromeRangeIndex.hpp
-  - daily/string/StringSetLCP.hpp
-  - daily/string/LexicographicSubsequence.hpp
-  - daily/string/LZFactorization.hpp
-  - daily/string/UniqueSubstringIndex.hpp
+  - benchmarks/rectangle_top_k_index.cpp
   - daily/algorithm/TopKSubarraySums.hpp
+  - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/LexicographicSubsequence.hpp
+  - daily/string/DecimalDigitEdits.hpp
+  - daily/string/UniqueSubstringIndex.hpp
+  - daily/string/LZFactorization.hpp
+  - daily/string/StringSetLCP.hpp
+  - daily/string/DecimalWordAssembly.hpp
+  - tests/daily_substring_queries.cpp
+  - tests/daily_string_matching.cpp
+  - tests/range_extremum_index.cpp
+  - tests/fixed_string_operations_07.cpp
+  - tests/daily_temporal_and_subarray_order.cpp
+  - tests/rectangle_top_k_index.cpp
+  - tests/fast_balanced_bracket_range_index.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

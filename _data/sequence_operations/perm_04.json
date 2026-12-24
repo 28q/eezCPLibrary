@@ -1,0 +1,137 @@
+[
+  {
+    "id": "interchange-unknown-adjacent-blocks",
+    "family": "perm",
+    "title": "境界の分からない2連続ブロックを入れ替える",
+    "problem": "2列について、どこかの連続した AB を BA に高々1回入れ替えて一致させる。A と B の長さ・境界は未知で、重複値を許す。",
+    "result": "実際の3境界、不可、または指定上限で未確定。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "interchange-unknown-adjacent-blocks",
+    "aliases": [
+      "single block transposition",
+      "隣り合うブロックの入れ替え"
+    ]
+  },
+  {
+    "id": "exchange-two-equal-length-blocks",
+    "family": "perm",
+    "title": "離れていてもよい等長2区間を交換する",
+    "problem": "2列に対し、間の部分を動かさず、重ならない等長2区間の中身だけを一度交換して一致させる。",
+    "result": "可能なら最短のブロック長と2つの開始位置。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "exchange-two-equal-length-blocks",
+    "aliases": [
+      "equal length block exchange",
+      "離れた等長区間 交換"
+    ]
+  },
+  {
+    "id": "reverse-one-chosen-subsequence",
+    "family": "perm",
+    "title": "選んだ部分列だけを1回逆順にする",
+    "problem": "どの添字を選んでもよいが、選んだ部分列全体を一度だけ逆順にして目標と一致させる。",
+    "result": "最小個数の変更対象位置。連続区間には限らない。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "reverse-one-chosen-subsequence",
+    "aliases": [
+      "one arbitrary subsequence reversal",
+      "非連続な部分列 反転"
+    ]
+  },
+  {
+    "id": "sort-priced-by-index-distance",
+    "family": "perm",
+    "title": "交換位置の距離を払う最安整列",
+    "problem": "相異なるラベルの置換を任意交換で整列する。位置 i,j を交換するたびに添字差を支払う。",
+    "result": "最小価格は線形時間。必要なら最小価格かつ最小手数の手順も復元。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "sort-priced-by-index-distance",
+    "aliases": [
+      "sorting weighted by index distance",
+      "添字距離 課金 交換"
+    ]
+  },
+  {
+    "id": "arrange-avoiding-forbidden-label",
+    "family": "perm",
+    "title": "各位置の禁止値を避けて並べ替える",
+    "problem": "元列の重複を保って自由に並べ替え、どの位置の値も指定された禁止列の同位置の値と異なる並びを作る。",
+    "result": "可否と元要素の添字列。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "arrange-avoiding-forbidden-label",
+    "aliases": [
+      "multiset derangement against another array",
+      "同じ位置の値を避ける",
+      "ABC178 F"
+    ]
+  },
+  {
+    "id": "space-repeated-labels",
+    "family": "perm",
+    "title": "同じ値どうしを指定距離以上離して並べる",
+    "problem": "元列の多重集合を保つ並べ替えで、同じ値の位置差がすべて K 以上となるものを作る。",
+    "result": "可否と構成列。空き枠の追加はできない。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "space-repeated-labels",
+    "aliases": [
+      "rearrange k distance apart",
+      "同値間隔 配置",
+      "LC358"
+    ]
+  },
+  {
+    "id": "maximize-strict-pairwise-wins",
+    "family": "perm",
+    "title": "相手列に厳密勝利する位置数を最大化",
+    "problem": "元列を並べ替え、対応する相手列の値より真に大きい位置をできるだけ多く作る。",
+    "result": "最大勝数と元要素の割り当て。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "maximize-strict-pairwise-wins",
+    "aliases": [
+      "advantage shuffle",
+      "対応位置 勝数 最大化",
+      "LC870"
+    ]
+  },
+  {
+    "id": "least-permutation-with-comparison-pattern",
+    "family": "perm",
+    "title": "指定の大小パターンを持つ辞書順最小置換",
+    "problem": "隣接する要素どうしの条件列 <, >, ? に対し、条件を満たす辞書順最小の置換を作る。",
+    "result": "実際の置換。? は大小を問わない。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "least-permutation-with-comparison-pattern",
+    "aliases": [
+      "DI pattern minimum permutation",
+      "不等号 辞書順 最小順列",
+      "LC2375"
+    ]
+  },
+  {
+    "id": "cap-cycle-lengths-by-swaps",
+    "family": "perm",
+    "title": "置換サイクルの長さに上限を課す",
+    "problem": "置換の2位置の行き先を交換して、全サイクル長を K 以下にする最小交換列を求める。",
+    "result": "任意交換の最短手順。目標置換は固定しない。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "cap-cycle-lengths-by-swaps",
+    "aliases": [
+      "cap permutation cycle lengths",
+      "サイクル 長さ 制限 分割"
+    ]
+  },
+  {
+    "id": "longest-equal-run-one-swap",
+    "family": "perm",
+    "title": "1回の任意交換で同値 run を最大化",
+    "problem": "元列内の2位置を高々1回交換し、全要素が等しい連続区間の最大長を求める。",
+    "result": "最大長。値は重複可。",
+    "path": "daily/algorithm/BlockRearrangementPlans.hpp",
+    "anchor": "longest-equal-run-one-swap",
+    "aliases": [
+      "longest repeated run one swap",
+      "一回交換 同値区間",
+      "LC1156"
+    ]
+  }
+]

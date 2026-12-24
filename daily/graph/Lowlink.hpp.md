@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/IslandDisconnectPlan.hpp
+    title: "\u5CF6\u304C\u4E00\u500B\u3067\u306A\u304F\u306A\u308B\u6700\u5C11\u524A\
+      \u9664\u30BB\u30EB\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: daily/graph/BridgeAugmentation.hpp
     title: "\u6700\u5C11\u672C\u6570\u306E\u8FBA\u3067\u6A4B\u3092\u89E3\u6D88"
   - icon: ':warning:'
@@ -22,6 +26,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_06.cpp
+    title: tests/sequence_grid_06.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
@@ -127,12 +134,14 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_classic_graph.cpp
-  - daily/graph/StrongOrientation.hpp
+  - daily/algorithm/IslandDisconnectPlan.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
+  - daily/graph/StrongOrientation.hpp
+  - tests/sequence_grid_06.cpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

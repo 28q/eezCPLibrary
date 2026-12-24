@@ -120,11 +120,11 @@ data:
   isVerificationFile: false
   path: daily/graph/ShortestPath.hpp
   requiredBy:
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_graph_constrained_spanning.cpp
   - daily/graph/ShortestPathCriticality.hpp
   - daily/graph/ShortestWalkCount.hpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

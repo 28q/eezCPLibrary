@@ -1,0 +1,145 @@
+[
+  {
+    "id": "neighbor-key-spelling-turns",
+    "family": "text",
+    "title": "隣のキーだけで綴るときの方向転換数",
+    "problem": "1列の文字盤 P で好きな位置から始め、毎回左右の隣へ 1 歩移って次の文字を読む。単語 Q を綴るときの最少方向転換数を求める。",
+    "result": "最少方向転換数、綴れなければ到達不能。",
+    "path": "daily/string/KeyboardSpellingOperations.hpp",
+    "anchor": "neighbor-key-spelling-turns",
+    "aliases": [
+      "折り返し読み",
+      "読み取りヘッド",
+      "minimum turns",
+      "CF1553B"
+    ]
+  },
+  {
+    "id": "rotating-dial-word-spelling",
+    "family": "text",
+    "title": "円盤を回して押す最少操作数",
+    "problem": "環状の文字盤 P の位置 0 から開始する。隣への回転または現在文字の確定を 1 手として Q を綴る。",
+    "result": "回転と確定を合計した最少手数。",
+    "path": "daily/string/KeyboardSpellingOperations.hpp",
+    "anchor": "rotating-dial-word-spelling",
+    "aliases": [
+      "円形ダイヤル",
+      "freedom trail",
+      "LeetCode 514"
+    ]
+  },
+  {
+    "id": "bidirectional-subsequence-passes",
+    "family": "text",
+    "title": "左右を選ぶ複数回走査で単語を綴る",
+    "problem": "毎回 P の左端か右端を選んで一方向に読み、任意の部分列を追記する。Q を作る最少走査回数と走査方向を求める。",
+    "result": "最少回数分の方向と目標の終端。",
+    "path": "daily/string/KeyboardSpellingOperations.hpp",
+    "anchor": "bidirectional-subsequence-passes",
+    "aliases": [
+      "左右部分列",
+      "multiple passes",
+      "bidirectional subsequences"
+    ]
+  },
+  {
+    "id": "cut-stickers-to-spell-target",
+    "family": "text",
+    "title": "シールの文字を切り出して目標を作る",
+    "problem": "各種類を何枚でも使える単語シールから文字を切り離し、自由に並べて Q を作る。使う枚数を最小化する。",
+    "result": "使う最少枚数分のシールの元ID。",
+    "path": "daily/string/KeyboardSpellingOperations.hpp",
+    "anchor": "cut-stickers-to-spell-target",
+    "aliases": [
+      "stickers to spell word",
+      "シール被覆",
+      "LeetCode 691"
+    ]
+  },
+  {
+    "id": "two-finger-keyboard-spelling",
+    "family": "text",
+    "title": "2本指で単語を打つ最短移動距離",
+    "problem": "幅 W の文字盤に A から Z を行順に配置する。両指の初期位置を自由に選び、単語を打つ移動距離の合計を最小化する。",
+    "result": "最少マンハッタン移動距離。",
+    "path": "daily/string/KeyboardSpellingOperations.hpp",
+    "anchor": "two-finger-keyboard-spelling",
+    "aliases": [
+      "二本指",
+      "keyboard distance",
+      "LeetCode 1320"
+    ]
+  },
+  {
+    "id": "delete-before-run-length-encoding",
+    "family": "text",
+    "title": "削除予算の下でラン長符号を最短にする",
+    "problem": "P から高々 K 文字を消し、残った列のラン長符号の長さを最小化する。1 個のランは文字のみ、それ以外は文字と十進個数で表す。",
+    "result": "最短の符号長。",
+    "path": "daily/string/LiteralExpansionOperations.hpp",
+    "anchor": "delete-before-run-length-encoding",
+    "aliases": [
+      "RLE",
+      "削除後圧縮",
+      "string compression II",
+      "LeetCode 1531"
+    ]
+  },
+  {
+    "id": "square-score-equal-run-removal",
+    "family": "text",
+    "title": "同字ブロックを消して二乗得点を最大化する",
+    "problem": "現在隣接する同じ文字 c 個を消すと c^2 点を得る。どの順で列を空にすれば総得点が最大になるかを値として求める。",
+    "result": "最大得点。",
+    "path": "daily/string/LiteralExpansionOperations.hpp",
+    "anchor": "square-score-equal-run-removal",
+    "aliases": [
+      "remove boxes",
+      "連鎖削除得点",
+      "LeetCode 546"
+    ]
+  },
+  {
+    "id": "intersect-digit-abbreviated-words",
+    "family": "text",
+    "title": "長さ省略を含む二語に共通の綴りがあるか",
+    "problem": "英小文字と数字 1..9 からなる二つの省略表記に、共通の展開文字列があるかを判定する。連続数字は最大 3 桁で、任意に区切った各十進数はその長さの自由な文字列を表す。",
+    "result": "共通の展開の有無。",
+    "path": "daily/string/LiteralExpansionOperations.hpp",
+    "anchor": "intersect-digit-abbreviated-words",
+    "aliases": [
+      "数字省略",
+      "encoded string equality",
+      "LeetCode 2060"
+    ]
+  },
+  {
+    "id": "abc-simultaneous-doubling",
+    "family": "text",
+    "title": "A→BC、B→CA、C→AB の同時置換後の文字を読む",
+    "problem": "P の全文字へ固定の倍化規則を同時に t 回適用する。巨大な結果を展開せず、位置 i の文字を求める。",
+    "result": "0始まりの位置照会。展開範囲外なら値なし。",
+    "path": "daily/string/LiteralExpansionOperations.hpp",
+    "anchor": "abc-simultaneous-doubling",
+    "aliases": [
+      "ABC変換",
+      "morphic word",
+      "ABC242 D"
+    ]
+  },
+  {
+    "id": "nested-insertion-of-one-literal",
+    "family": "text",
+    "title": "固定語を好きな隙間に挿入して列を作る",
+    "problem": "空列から、毎回同じ空でない語 W を現在の任意の隙間に丸ごと挿入できる。目標列 P を作れるかを求める。",
+    "result": "厳密な到達判定。固定語が自己重なりする場合も可能。",
+    "path": "daily/string/LiteralExpansionOperations.hpp",
+    "anchor": "nested-insertion-of-one-literal",
+    "aliases": [
+      "固定語挿入",
+      "word insertion",
+      "nested insertions",
+      "挿入生成"
+    ]
+  }
+]

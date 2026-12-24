@@ -246,10 +246,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/FixedStrideSwapPlan.hpp
   requiredBy:
-  - tests/daily_fixed_stride_swap_plan.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
-  - tests/daily_palindrome_swap_composition.cpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/daily_palindrome_swap_composition.cpp
   timestamp: '2026-12-24 00:41:15+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

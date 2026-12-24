@@ -7,6 +7,10 @@ data:
     title: "\u8F9E\u66F8\u8A9E\u3078\u306E\u533A\u5207\u308A\u65B9\u306E\u6700\u5C0F\
       \u8A9E\u6570\u30FB\u500B\u6570\u30FB\u5FA9\u5143"
   - icon: ':warning:'
+    path: daily/string/DictionarySpellingOperations.hpp
+    title: "\u8F9E\u66F8\u306E\u63A5\u982D\u8F9E\u30FB\u51FA\u73FE\u30FB\u5217\u3092\
+      \u7528\u3044\u305F\u7DB4\u308A"
+  - icon: ':warning:'
     path: daily/string/DynamicDictionaryOccurrences.hpp
     title: "\u672A\u767B\u9332\u8A9E\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u3067\u304D\
       \u308B\u8F9E\u66F8\u306E\u90E8\u5206\u6587\u5B57\u5217\u7167\u5408"
@@ -22,6 +26,10 @@ data:
     path: daily/string/WeightedPatternPacking.hpp
     title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
       \u6700\u5927\u91CD\u307F\u9078\u629E"
+  - icon: ':warning:'
+    path: daily/string/WordFragmentsAndFilters.hpp
+    title: "\u8F9E\u66F8\u56DE\u907F\u30FB\u65AD\u7247\u7D44\u7ACB\u30FB\u898F\u5247\
+      \u7684\u306A\u6587\u5B57\u5217\u7DE8\u96C6"
   - icon: ':warning:'
     path: daily/string/weighted_aho_corasick.hpp
     title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
@@ -40,6 +48,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_text_selection.cpp
     title: tests/daily_text_selection.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_06.cpp
+    title: tests/fixed_string_operations_06.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_10.cpp
+    title: tests/fixed_string_operations_10.cpp
   - icon: ':warning:'
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
@@ -167,18 +181,22 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
+  - daily/string/WeightedPatternPacking.hpp
+  - daily/string/WordFragmentsAndFilters.hpp
+  - daily/string/DynamicDictionaryOccurrences.hpp
+  - daily/string/MinimumPatternWindow.hpp
+  - daily/string/GappedPattern.hpp
+  - daily/string/DictionarySegmentation.hpp
+  - daily/string/DictionarySpellingOperations.hpp
+  - daily/string/weighted_aho_corasick.hpp
+  - tests/daily_minimum_pattern_window.cpp
+  - tests/fixed_string_operations_06.cpp
+  - tests/fixed_string_operations_10.cpp
   - tests/daily_string_matching.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
-  - tests/daily_text_grammar_and_packing.cpp
-  - tests/daily_text_selection.cpp
   - tests/weighted_aho_corasick.cpp
-  - tests/daily_minimum_pattern_window.cpp
-  - daily/string/MinimumPatternWindow.hpp
-  - daily/string/DynamicDictionaryOccurrences.hpp
-  - daily/string/weighted_aho_corasick.hpp
-  - daily/string/DictionarySegmentation.hpp
-  - daily/string/WeightedPatternPacking.hpp
-  - daily/string/GappedPattern.hpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_text_grammar_and_packing.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

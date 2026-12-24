@@ -1,0 +1,142 @@
+[
+  {
+    "id": "circular-one-hole-slide",
+    "family": "transport",
+    "title": "円環の1空所を隣の駒と交換する",
+    "problem": "円環上の2配置 $P,Q$ がそれぞれ唯一の空所を持つ。空所を左右どちらかの隣の駒と交換して $Q$ にする最少回数を求める。",
+    "result": "最少回数の符号付き移動量（正は時計回り・負は逆）",
+    "path": "daily/algorithm/CircularHoleSlide.hpp",
+    "aliases": [
+      "円形空所",
+      "輪のスライド",
+      "circular blank slide",
+      "ring sliding puzzle"
+    ]
+  },
+  {
+    "id": "round-trip-frog-stones",
+    "family": "transport",
+    "title": "中継石を2度使わず往復するときの最大跳躍を最小化する",
+    "problem": "順に並んだ石の座標が与えられる。左端から右端へ行き左端へ戻る過程で各中継石は高々1度だけ使えるとき、必要な最大跳躍距離を最小にする。",
+    "result": "最小の最大跳躍距離・往復の石番号列",
+    "path": "daily/algorithm/RoundTripFrogStones.hpp",
+    "aliases": [
+      "石を再利用しない",
+      "往復 跳躍",
+      "Frog Jump II",
+      "LeetCode 2498"
+    ]
+  },
+  {
+    "id": "portal-die-route",
+    "family": "transport",
+    "title": "強制ワープの連鎖を考えて最少の出目列を求める",
+    "problem": "直線の盤、各マスの強制ワープ先、出目の最大値 $D$ が与えられる。1から $D$ の任意の目を選んで進み、ワープが尽きるまで移る操作で終点への最少手順を求める。",
+    "result": "最少手数の出目列、または不可能",
+    "path": "daily/algorithm/PortalDieRoute.hpp",
+    "aliases": [
+      "双六 ワープ",
+      "強制移動",
+      "snakes and ladders",
+      "forced portal chain"
+    ]
+  },
+  {
+    "id": "key-door-courier",
+    "family": "transport",
+    "title": "色鍵を回収して施錠された通路を進む",
+    "problem": "各部屋の鍵と各有向通路に必要な色集合が与えられる。鍵を持ち歩きながら配達員が始点から終点へ行く最少移動手順を求める。",
+    "result": "最少移動の入力通路番号列、または不可能",
+    "path": "daily/algorithm/KeyDoorCourier.hpp",
+    "aliases": [
+      "色鍵 扉",
+      "回収して通過",
+      "colored key maze",
+      "reusable room keys"
+    ]
+  },
+  {
+    "id": "escape-before-spread",
+    "family": "transport",
+    "title": "拡散が来る前に避難できる最遅出発を求める",
+    "problem": "無向グラフの発生源から毎時1辺ずつ火が広がる。歩行者も1辺1時間で進むとき、火より先に出口へ逃げられる最大の出発待ち時間と経路を求める。",
+    "result": "不可能・待機無制限・最大待ち時間と避難経路",
+    "path": "daily/algorithm/EscapeBeforeSpread.hpp",
+    "aliases": [
+      "火事 避難",
+      "最大待機時間",
+      "escape spreading fire",
+      "LeetCode 2258"
+    ]
+  },
+  {
+    "id": "passenger-bus-wait",
+    "family": "transport",
+    "title": "乗客の最大待ち時間が最小になるように配車する",
+    "problem": "到着時刻を持つ乗客、使えるバス台数、定員が与えられる。バスは乗客がそろった時刻に出発できるとき、乗客の待ち時間の最大値を最小にする。",
+    "result": "最小の最大待ち時間・各バスの入力乗客番号",
+    "path": "daily/algorithm/PassengerBusWait.hpp",
+    "aliases": [
+      "バス配車",
+      "待ち時間",
+      "USACO Convention",
+      "passenger batching"
+    ]
+  },
+  {
+    "id": "undirected-street-inspection",
+    "family": "transport",
+    "title": "すべての道路を巡回して指定の終点に着く",
+    "problem": "重み付き無向道路、車庫、終了地点が与えられる。全入力辺を少なくとも1度通って終了地点に着く最小費用と走行辺列を求める。",
+    "result": "最小費用と辺番号つきの巡回経路",
+    "path": "daily/algorithm/UndirectedStreetInspection.hpp",
+    "aliases": [
+      "一筆巡回",
+      "郵便配達人",
+      "Chinese postman",
+      "route inspection"
+    ]
+  },
+  {
+    "id": "taxi-fleet-chains",
+    "family": "transport",
+    "title": "予約済みの乗降を担当する最少タクシー台数を求める",
+    "problem": "各予約の開始・終了時刻と乗降位置が与えられる。予約間をマンハッタン距離だけ空車走行するとき、全予約をこなす最少台数と各車の担当順を求める。",
+    "result": "最少台数分の予約番号列",
+    "path": "daily/algorithm/TaxiFleetChains.hpp",
+    "aliases": [
+      "配車",
+      "予約 乗り継ぎ",
+      "minimum taxi fleet",
+      "taxi scheduling path cover"
+    ]
+  },
+  {
+    "id": "no-wait-token-meeting",
+    "family": "transport",
+    "title": "待機できない複数の駒を同時に1頂点へ集める",
+    "problem": "無向グラフと複数の出発頂点が与えられる。各駒は毎回必ず1辺を進むとき、全員が同じ頂点にそろう最少ラウンドと合流点を求める。",
+    "result": "最短の同時合流時刻・頂点、または不可能",
+    "path": "daily/algorithm/NoWaitTokenMeeting.hpp",
+    "aliases": [
+      "待機できない",
+      "同時合流",
+      "exact length parity walks",
+      "synchronous rendezvous"
+    ]
+  },
+  {
+    "id": "hanoi-configuration-distance",
+    "family": "transport",
+    "title": "3杭ハノイの任意配置間の最少移動回数を求める",
+    "problem": "円盤ごとの現在の杭と目標の杭が与えられる。3本の杭で小さい円盤の上へ大きい円盤を置かずに目標配置を作る最少回数を求める。",
+    "result": "最少回数（指数長の手順は展開しない）",
+    "path": "daily/algorithm/HanoiConfigurationDistance.hpp",
+    "aliases": [
+      "ハノイの塔",
+      "任意配置",
+      "Hanoi graph distance",
+      "Tower of Hanoi"
+    ]
+  }
+]

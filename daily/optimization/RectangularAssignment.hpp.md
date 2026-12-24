@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/DiagonalPaletteAssignment.hpp
+    title: "\u659C\u3081\u306E\u5270\u4F59\u985E\u3054\u3068\u306B\u7570\u306A\u308B\
+      \u8272\u3092\u5272\u308A\u5F53\u3066\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/GridStoneRedistribution.hpp
     title: "\u96A3\u306E\u30DE\u30B9\u3078\u306E\u77F3\u79FB\u52D5\u3067\u5206\u5E03\
       \u3092\u4E00\u81F4\u3055\u305B\u308B"
@@ -19,6 +23,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid_03.cpp
     title: tests/sequence_grid_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_05.cpp
+    title: tests/sequence_grid_05.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-assignment-daily.test.cpp
@@ -99,11 +106,13 @@ data:
   isVerificationFile: false
   path: daily/optimization/RectangularAssignment.hpp
   requiredBy:
+  - daily/algorithm/GridStoneRedistribution.hpp
+  - daily/algorithm/DiagonalPaletteAssignment.hpp
+  - daily/optimization/KBestAssignments.hpp
   - tests/sequence_grid_03.cpp
+  - tests/sequence_grid_05.cpp
   - tests/daily_cluster_and_ranked_assignment.cpp
   - tests/daily_assignment_and_schedules.cpp
-  - daily/optimization/KBestAssignments.hpp
-  - daily/algorithm/GridStoneRedistribution.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

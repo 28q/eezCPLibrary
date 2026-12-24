@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/FloodSeedCompletion.hpp
+    title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
+      \u308B\u6700\u5C11\u7740\u706B\u70B9"
+  - icon: ':warning:'
     path: daily/graph/DirectedReachabilityBatch.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027\u3092\
       \u4E00\u62EC\u5224\u5B9A"
@@ -61,6 +65,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_queries_and_order.cpp
     title: tests/daily_graph_queries_and_order.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch07.cpp
+    title: tests/sequence_transport/batch07.cpp
   - icon: ':warning:'
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
@@ -143,32 +150,34 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
-  - tests/daily_directed_shortest_cycles.cpp
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/twosat_assumptions.cpp
-  - tests/daily_bipartite_tools.cpp
-  - tests/daily_directed_walk_period.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/daily_directed_strong_bridges.cpp
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
+  - daily/algorithm/FloodSeedCompletion.hpp
   - daily/graph/DirectedWalkPeriod.hpp
-  - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
   - daily/graph/DirectedReachabilityBatch.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - daily/graph/DirectedSimpleCycles.hpp
   - daily/graph/DirectedShortestCycles.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
+  - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/DirectedStrongBridges.hpp
   - daily/graph/ShortestWalkCount.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - tests/daily_directed_strong_bridges.cpp
+  - tests/daily_directed_shortest_cycles.cpp
+  - tests/daily_bipartite_tools.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/batch07.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_directed_walk_period.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

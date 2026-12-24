@@ -87,8 +87,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LeftNeighborCopyPlan.hpp
   requiredBy:
-  - tests/daily_left_neighbor_copy_plan.cpp
   - benchmarks/left_neighbor_copy_plan.cpp
+  - tests/daily_left_neighbor_copy_plan.cpp
   timestamp: '2026-12-24 01:23:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -25,10 +25,14 @@ data:
     \    for manifest in sorted((ROOT / \".verify-helper/docs/static/_data/sequence_operations\"\
     ).glob(\"multiset_*.json\")):\n        for row in json.loads(manifest.read_text()):\n\
     \            header = Path(row[\"path\"])\n            guide = ROOT / \"docs\"\
-    \ / header.relative_to(\"daily\").with_suffix(\".md\")\n            snippets =\
-    \ re.findall(r\"^~~~cpp\\n(.*?)^~~~\\s*$\", guide.read_text(), re.S | re.M)\n\
-    \            assert snippets, guide\n            for cpp in snippets:\n      \
-    \          example = Path(tmp) / \"example.cpp\"\n                example.write_text(cpp)\n\
+    \ / header.relative_to(\"daily\").with_suffix(\".md\")\n            authored =\
+    \ guide.read_text()\n            assert \"{{\" not in authored and \"{%\" not\
+    \ in authored, (\"Liquid token in guide\", guide)\n            for line in authored.splitlines():\n\
+    \                if line.lstrip().startswith(\"|\"):\n                    assert\
+    \ not re.search(r\"\\$[^$]*[|][^$]*\\$\", line), (\"math pipe in table\", guide)\n\
+    \            snippets = re.findall(r\"^~~~cpp\\n(.*?)^~~~\\s*$\", authored, re.S\
+    \ | re.M)\n            assert snippets, guide\n            for cpp in snippets:\n\
+    \                example = Path(tmp) / \"example.cpp\"\n                example.write_text(cpp)\n\
     \                run(example)\n                examples += 1\n    assert examples\n\
     \    print(f\"{examples} documented examples passed\", flush=True)\n    for oracle\
     \ in sorted((ROOT / \"tests\").glob(\"sequence_operations_multiset_*.cpp\")):\n\

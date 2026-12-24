@@ -1,0 +1,143 @@
+[
+  {
+    "id": "tube-pair-unload",
+    "family": "transport",
+    "title": "筒先の同色球を対で取り出す",
+    "problem": "各色がちょうど2個ある筒の列に対し、異なる筒の先頭が同色なら同時に取り出し、全て空にできるか求める。",
+    "result": "取り出す筒番号のペア列、不能なら `nullopt`",
+    "path": "daily/algorithm/TubePairUnload.hpp",
+    "aliases": [
+      "ABC216 D",
+      "Pair of Balls",
+      "筒の先頭",
+      "ペア消去"
+    ]
+  },
+  {
+    "id": "color-pour-puzzle",
+    "family": "transport",
+    "title": "色層の注ぎ替えで指定配置を作る",
+    "problem": "同容量の筒の色列と目標配置に対し、最上部の同色層を空か同色の筒へ入るだけ注ぐ最短手順を求める。",
+    "result": "最短の注ぎ元・注ぎ先列、不能なら `nullopt`",
+    "path": "daily/algorithm/ColorPourPuzzle.hpp",
+    "aliases": [
+      "Water Sort",
+      "色水パズル",
+      "ボトル",
+      "注ぐ"
+    ]
+  },
+  {
+    "id": "graph-one-round-swaps",
+    "family": "transport",
+    "title": "許可辺上の交換を同時に1回だけ行う",
+    "problem": "頂点の値列に対し、端点の重ならない辺集合上で同時交換し、目標列に一致させる。",
+    "result": "使う辺番号列、不能なら `nullopt`",
+    "path": "daily/algorithm/GraphOneRoundSwaps.hpp",
+    "aliases": [
+      "一斉交換",
+      "matching routing",
+      "one round swap",
+      "許可グラフ"
+    ]
+  },
+  {
+    "id": "lamp-toggle-walk",
+    "family": "transport",
+    "title": "ランプを反転しながら目的駅へ歩く",
+    "problem": "頂点に到着するたびそのランプだけ反転する。有向隣接リスト・初期と目標の点灯列・始終点から最短の歩行を求める。",
+    "result": "始終点を含む最短頂点列、不能なら `nullopt`",
+    "path": "daily/algorithm/LampToggleWalk.hpp",
+    "aliases": [
+      "parity walk",
+      "ランプ 点灯 消灯",
+      "頂点訪問 偶奇",
+      "散歩"
+    ]
+  },
+  {
+    "id": "flood-seed-completion",
+    "family": "transport",
+    "title": "有向伝播を目標集合で止める最少着火点",
+    "problem": "有向辺に沿って印が必ず伝播する。初期の印に点を追加して、伝播終了時の印を目標集合と一致させる。",
+    "result": "最少追加点の頂点列、不能なら `nullopt`",
+    "path": "daily/algorithm/FloodSeedCompletion.hpp",
+    "aliases": [
+      "source SCC",
+      "伝染",
+      "発火",
+      "最小の種",
+      "domino chain"
+    ]
+  },
+  {
+    "id": "interval-waypoint-leaps",
+    "family": "transport",
+    "title": "区間を順番に訪れる最小の最大跳躍幅",
+    "problem": "整数の出発位置と閉区間列に対し各区間から1点ずつ順番に訪れる。1回当たりの移動幅の最大値を最小化する。",
+    "result": "最小の最大幅 step と訪問位置 positions",
+    "path": "daily/algorithm/IntervalWaypointLeaps.hpp",
+    "aliases": [
+      "Jumping Through Segments",
+      "CF1907D",
+      "経由区間",
+      "最小ジャンプ幅"
+    ]
+  },
+  {
+    "id": "end-stone-packing",
+    "family": "transport",
+    "title": "端の石だけを動かして隙間なく詰める",
+    "problem": "異なる整数座標の石の列に対し、端の石1個を残りの両端の厳密な内側の空所へ移す。全体が連続になるまでの最少・最多手数を求める。",
+    "result": "最少手数と最多手数の対",
+    "path": "daily/algorithm/EndStonePacking.hpp",
+    "aliases": [
+      "Moving Stones Until Consecutive II",
+      "LC1040",
+      "endpoint stone",
+      "端点の移動"
+    ]
+  },
+  {
+    "id": "same-label-transit",
+    "family": "transport",
+    "title": "同じラベルの駅に飛び移る最短経路",
+    "problem": "一直線に並ぶ駅のラベル列と始終点に対し、隣駅または同じラベルの任意駅への移動回数を最小化する。",
+    "result": "始終点を含む最短駅列",
+    "path": "daily/algorithm/SameLabelTransit.hpp",
+    "aliases": [
+      "Jump Game IV",
+      "LC1345",
+      "同色テレポート",
+      "ワープ"
+    ]
+  },
+  {
+    "id": "signal-second-arrival",
+    "family": "transport",
+    "title": "同期信号の下で2番目に早く到着する",
+    "problem": "全道路が同一所要時間で全交差点が同周期で赤青を切り替える。有向道路網の始終点から2番目に小さい異なる到着時刻を求める。",
+    "result": "2番目の時刻、存在しなければ `nullopt`",
+    "path": "daily/algorithm/SignalSecondArrival.hpp",
+    "aliases": [
+      "LC2045",
+      "Second Minimum Time",
+      "交通信号",
+      "2番目の到着"
+    ]
+  },
+  {
+    "id": "latest-passenger-boarding",
+    "family": "transport",
+    "title": "満員バスに乗れる追加客の最終到着時刻",
+    "problem": "各便の発車時刻、共通定員、既存客の相異なる到着時刻に対し、既存客と同時刻を避けて乗車できる追加客の最も遅い時刻を求める。",
+    "result": "最遅の時刻、下限以降になければ `nullopt`",
+    "path": "daily/algorithm/LatestPassengerBoarding.hpp",
+    "aliases": [
+      "LC2332",
+      "Latest Time to Catch a Bus",
+      "先着順",
+      "定員"
+    ]
+  }
+]

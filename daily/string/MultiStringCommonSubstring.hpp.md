@@ -179,9 +179,9 @@ data:
   isVerificationFile: false
   path: daily/string/MultiStringCommonSubstring.hpp
   requiredBy:
+  - daily/string/FixedWordBuildAndRewrite.hpp
   - tests/daily_substring_queries.cpp
   - tests/fixed_string_operations_02.cpp
-  - daily/string/FixedWordBuildAndRewrite.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

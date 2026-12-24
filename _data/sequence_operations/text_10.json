@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-minimax-binary-run-flips",
+    "family": "text",
+    "title": "最大の連続長を抑えるビット反転",
+    "problem": "二値列と点反転の予算に対し、同一ビットの連続長の最大値を最小化する。",
+    "result": "最小の最大run長と反転位置",
+    "path": "daily/string/LocalAlphabetRepairs.hpp",
+    "anchor": "text-minimax-binary-run-flips",
+    "aliases": [
+      "ビット反転",
+      "最大run最小化",
+      "LC3399",
+      "minimum longest run"
+    ]
+  },
+  {
+    "id": "text-shortest-two-end-quota",
+    "family": "text",
+    "title": "必要な各文字を両端から回収",
+    "problem": "列と必要な文字の多重集合に対し、左右の端から最少何文字を取れば必要個数を満たすか求める。",
+    "result": "取る接頭辞長と接尾辞長または不可能",
+    "path": "daily/string/LocalAlphabetRepairs.hpp",
+    "anchor": "text-shortest-two-end-quota",
+    "aliases": [
+      "両端回収",
+      "文字個数制約",
+      "end quota",
+      "LC2516"
+    ]
+  },
+  {
+    "id": "text-directional-transition-fill",
+    "family": "text",
+    "title": "隣接遷移の料金で穴を埋める",
+    "problem": "C・J・? からなる列と向き別の料金に対し、全ての穴を埋める最小遷移費用を求める。",
+    "result": "最小費用と完成列",
+    "path": "daily/string/LocalAlphabetRepairs.hpp",
+    "anchor": "text-directional-transition-fill",
+    "aliases": [
+      "Moons and Umbrellas",
+      "非対称遷移",
+      "穴埋め",
+      "負費用"
+    ]
+  },
+  {
+    "id": "text-next-two-back-distinct",
+    "family": "text",
+    "title": "直前2文字を繰り返さない列の辞書順次候補",
+    "problem": "直前1・2文字のどちらとも異なる文字からなる列に対し、同じ条件と長さを保つ次の列を求める。",
+    "result": "直後の有効語または存在しない",
+    "path": "daily/string/LocalAlphabetRepairs.hpp",
+    "anchor": "text-next-two-back-distinct",
+    "aliases": [
+      "beautiful string",
+      "辞書順後者",
+      "美しい文字列",
+      "LC2663"
+    ]
+  },
+  {
+    "id": "text-neighbor-letter-caption",
+    "family": "text",
+    "title": "各runが3文字以上になる最小コスト置換",
+    "problem": "英小文字列に対し、アルファベットで隣の文字へ置換し、同じ文字の連続部分を全て長さ3以上にする。",
+    "result": "最小コストと同点で辞書順最小の列",
+    "path": "daily/string/LocalAlphabetRepairs.hpp",
+    "anchor": "text-neighbor-letter-caption",
+    "aliases": [
+      "良いキャプション",
+      "最小置換",
+      "good caption",
+      "LC3441"
+    ]
+  },
+  {
+    "id": "text-delete-forbidden-factors",
+    "family": "text",
+    "title": "辞書語が現れない列への最少削除",
+    "problem": "英小文字列と禁止語辞書に対し、削除後に禁止語が連続部分文字列として現れない最少削除数を求める。",
+    "result": "最少回数と残す元位置または不可能",
+    "path": "daily/string/WordFragmentsAndFilters.hpp",
+    "anchor": "text-delete-forbidden-factors",
+    "aliases": [
+      "禁止部分文字列",
+      "最少削除",
+      "Aho Corasick",
+      "avoid forbidden factors"
+    ]
+  },
+  {
+    "id": "text-even-parities-one-erase",
+    "family": "text",
+    "title": "1削除を許す偶数長の周期2化",
+    "problem": "英小文字列に対し、高々1回の削除と位置置換で偶数長かつ偶数位置・奇数位置がそれぞれ同字の列にする。",
+    "result": "最少操作数・削除位置・両側の文字",
+    "path": "daily/string/WordFragmentsAndFilters.hpp",
+    "anchor": "text-even-parities-one-erase",
+    "aliases": [
+      "交互文字列",
+      "1削除",
+      "alternating string",
+      "CF2008E"
+    ]
+  },
+  {
+    "id": "text-assemble-fixed-length-factors",
+    "family": "text",
+    "title": "等長断片を全て用いた文字列復元",
+    "problem": "同じ長さの断片の多重集合に対し、連続する窓がその多重集合に一致する列を1つ復元する。",
+    "result": "復元列・断片の順序または不可能",
+    "path": "daily/string/WordFragmentsAndFilters.hpp",
+    "anchor": "text-assemble-fixed-length-factors",
+    "aliases": [
+      "k-gram",
+      "断片復元",
+      "オイラー路",
+      "de Bruijn assembly"
+    ]
+  },
+  {
+    "id": "text-reconstruct-prefix-suffix-bag",
+    "family": "text",
+    "title": "接頭辞・接尾辞の混合袋から復元",
+    "problem": "長さ n の語の全ての非空な真接頭辞と真接尾辞を混ぜた断片列に対し、可能な元の語を全て求める。",
+    "result": "各候補語とP・Sの割当例",
+    "path": "daily/string/WordFragmentsAndFilters.hpp",
+    "anchor": "text-reconstruct-prefix-suffix-bag",
+    "aliases": [
+      "接頭辞と接尾辞",
+      "Prefix and Suffix",
+      "CF1092C",
+      "断片ラベル"
+    ]
+  },
+  {
+    "id": "text-k-separated-letter-decrements",
+    "family": "text",
+    "title": "指定個数の区間で文字を一つ下げる",
+    "problem": "英小文字列に対し、間を1文字以上空けたちょうど k 個の非空区間の文字を1つ前の文字に変えて辞書順最小の列を求める。",
+    "result": "最小列と半開区間の選択または不可能",
+    "path": "daily/string/WordFragmentsAndFilters.hpp",
+    "anchor": "text-k-separated-letter-decrements",
+    "aliases": [
+      "区間文字減算",
+      "辞書順最小",
+      "alphabet predecessor",
+      "CF708A"
+    ]
+  }
+]

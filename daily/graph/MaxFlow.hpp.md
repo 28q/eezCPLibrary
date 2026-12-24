@@ -2,6 +2,22 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/AnonymousDeadlineRouting.hpp
+    title: "\u533F\u540D\u306E\u99D2\u3092\u885D\u7A81\u3055\u305B\u305A\u6307\u5B9A\
+      \u30E9\u30A6\u30F3\u30C9\u3067\u79FB\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/DominoUnitAdditionPlan.hpp
+    title: "\u96A3\u63A5\u4E8C\u30DE\u30B9\u3078\u306E\u540C\u6642\u52A0\u7B97\u3067\
+      \u4E00\u81F4\u3055\u305B\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ExamSeatingLayout.hpp
+    title: "\u6A2A\u30FB\u659C\u3081\u306B\u96A3\u63A5\u3057\u306A\u3044\u5EA7\u5E2D\
+      \u914D\u7F6E\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SingleRoundStockDelivery.hpp
+    title: "\u914D\u9054\u3092\u4E2D\u7D99\u305B\u305A1\u30E9\u30A6\u30F3\u30C9\u3067\
+      \u5728\u5EAB\u3092\u5408\u308F\u305B\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteWeightedVertexCover.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
@@ -66,6 +82,15 @@ data:
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_05.cpp
+    title: tests/sequence_grid_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_06.cpp
+    title: tests/sequence_grid_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch04.cpp
+    title: tests/sequence_transport/batch04.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/weighted-bipartite-cover-independent.test.cpp
@@ -194,25 +219,32 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
-  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - daily/algorithm/SingleRoundStockDelivery.hpp
+  - daily/algorithm/ExamSeatingLayout.hpp
+  - daily/algorithm/DominoUnitAdditionPlan.hpp
+  - daily/algorithm/AnonymousDeadlineRouting.hpp
+  - daily/graph/BoundedFlow.hpp
+  - daily/graph/GomoryHuTree.hpp
+  - daily/graph/MinimumWeightVertexSeparator.hpp
+  - daily/graph/BipartiteWeightedVertexCover.hpp
+  - daily/graph/MaximumDensitySubgraph.hpp
+  - daily/graph/DisjointDirectedPaths.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/BoundedOutdegreeOrientation.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
+  - tests/daily_minimum_weight_vertex_separator.cpp
   - tests/daily_bounded_outdegree_orientation.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_graph_games_and_forests.cpp
+  - tests/sequence_grid_05.cpp
   - tests/daily_bipartite_tools.cpp
+  - tests/sequence_grid_06.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
-  - tests/daily_graph_games_and_forests.cpp
-  - tests/daily_graph_pareto_and_moments.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/sequence_transport/batch04.cpp
   - tests/daily_structured_graph.cpp
-  - tests/daily_minimum_weight_vertex_separator.cpp
-  - daily/graph/BipartiteWeightedVertexCover.hpp
-  - daily/graph/DisjointDirectedPaths.hpp
-  - daily/graph/MinimumWeightVertexSeparator.hpp
-  - daily/graph/GomoryHuTree.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/MaximumDensitySubgraph.hpp
-  - daily/graph/MinimumCostDisjointPaths.hpp
-  - daily/graph/BoundedFlow.hpp
-  - daily/graph/BoundedOutdegreeOrientation.hpp
+  - tests/daily_graph_pareto_and_moments.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

@@ -1,0 +1,160 @@
+[
+  {
+    "id": "paint-toggle",
+    "label": "塗装・反転・上書きの逆算",
+    "ids": [
+      "fixed-rectangle-bit-brush",
+      "monochrome-layer-printer",
+      "square-overwrite-recovery",
+      "line-overwrite-recovery",
+      "cross-lights-out-plan",
+      "single-flood-recolor",
+      "three-corner-board-flips",
+      "stocked-stripe-painting",
+      "palindromic-path-recolor",
+      "costume-conflict-recolor",
+      "cascade-triangle-toggle",
+      "rectangle-corner-flips",
+      "row-column-toggle-plan"
+    ]
+  },
+  {
+    "id": "matrix-transform",
+    "label": "行・列の並べ替えと盤面変形",
+    "ids": [
+      "ordered-submatrix-deletion",
+      "prefix-rectangle-unit-plan",
+      "checkerboard-line-swaps",
+      "toroidal-board-shifts",
+      "board-parity-repair",
+      "binary-margin-switch-plan",
+      "two-sheet-overlay",
+      "grid-stone-redistribution",
+      "matrix-ring-rotation-plan",
+      "matching-paper-fold-plan",
+      "domino-unit-addition-plan",
+      "triangular-adjacent-row-swaps",
+      "solid-rectangle-column-shuffle",
+      "row-column-swap-distance"
+    ]
+  },
+  {
+    "id": "route-maze",
+    "label": "盤上の移動・迷路・脱出",
+    "ids": [
+      "uniform-monotone-path-flips",
+      "single-box-push-maze",
+      "paired-maze-commands",
+      "ice-stop-route",
+      "rolling-block-route",
+      "corner-pivot-domino-route",
+      "arrow-grid-reroute",
+      "key-door-gather-route",
+      "decremental-grid-exit-costs",
+      "breach-budget-grid-route",
+      "face-constrained-dice-walk",
+      "obstacle-bishop-route",
+      "global-pipe-maze",
+      "white-monotone-rectangle-route",
+      "diagonal-mirror-repair",
+      "pursuit-boundary-escape"
+    ]
+  },
+  {
+    "id": "terrain-connect",
+    "label": "地形の変化・連結・到達範囲",
+    "ids": [
+      "simultaneous-line-erosion",
+      "falling-bricks-after-hits",
+      "castle-wall-merge",
+      "terrain-escape-fill",
+      "island-bridge-fill",
+      "island-disconnect-plan",
+      "last-dry-crossing",
+      "strict-peak-stabilization",
+      "largest-island-paint-cross",
+      "sticky-magnet-grid",
+      "binary-seed-flood-distance",
+      "rectangular-dig-milestones"
+    ]
+  },
+  {
+    "id": "tile-cover-cut",
+    "label": "敷き詰め・被覆・切り分け",
+    "ids": [
+      "rectangle-stamp-coverage",
+      "monochrome-guillotine-cuts",
+      "deficient-square-trominoes",
+      "mud-plank-cover",
+      "chocolate-full-line-cuts",
+      "three-polyomino-tiling",
+      "ordered-apple-cut-count",
+      "quota-domino-rectangle",
+      "three-rectangle-one-cover",
+      "equal-chip-waffle-cuts",
+      "domino-tiling-flips"
+    ]
+  },
+  {
+    "id": "place-construct",
+    "label": "駒の配置・色分け・盤面構成",
+    "ids": [
+      "rook-round-decomposition",
+      "diagonal-palette-assignment",
+      "column-queens-reposition",
+      "sparse-queen-lamp-board",
+      "exam-seating-layout",
+      "wall-blocked-bishop-placement",
+      "three-color-grid-completions",
+      "connected-ink-intersection",
+      "negative-window-positive-total",
+      "two-color-island-count-canvas",
+      "two-distance-lattice-selection",
+      "fashion-model-upgrades",
+      "falling-ball-chutes"
+    ]
+  },
+  {
+    "id": "game-puzzle",
+    "label": "対戦ゲーム・落下・物理パズル",
+    "ids": [
+      "sliding-tile-reachability",
+      "othello-one-move",
+      "tetromino-hard-drop",
+      "minesweeper-reveal-plan",
+      "tile2048swipe",
+      "corner-half-turn-puzzle",
+      "match-three-cascade",
+      "adversarial-compass-survival",
+      "gomoku-last-placement",
+      "two-marble-tilt",
+      "gravity-four-history"
+    ]
+  },
+  {
+    "id": "optimize-count",
+    "label": "行列の評価・最適化・数え上げ",
+    "ids": [
+      "palindromic-board-residue",
+      "no-isolated-row-flip-plan",
+      "white-square-line-gain",
+      "row-column-erase-count",
+      "maximum-heads-line-flips",
+      "periodic-checker-alignment",
+      "neighbor-sign-maximum",
+      "twin-harvest-descent"
+    ]
+  },
+  {
+    "id": "crossword-latin",
+    "label": "文字盤・ラテン方格・数独",
+    "ids": [
+      "latin-rectangle-completion",
+      "visible-abcboard",
+      "crossword-word-placements",
+      "sudoku-nine-completion",
+      "seeded-alphabet-rectangles",
+      "palindromic-crossword-fill"
+    ]
+  }
+]

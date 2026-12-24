@@ -1245,3 +1245,9 @@ pre {
 .op-section ul { margin: 0; padding: 0; list-style: none; }
 .op-section li { padding: .5rem .65rem; overflow-wrap: anywhere; }
 .op-section li a, .op-section li span, .op-section li small { display: block; }
+
+.op-subfilters { margin-block-start: .55rem; padding: .45rem; border-inline-start: 2px solid currentColor; }
+.op-subsection { margin: .25rem 0 .25rem min(1.25rem, 4vw); }
+.op-subsection > summary { font-size: .98rem; padding: .2rem .3rem; }
+.op-subsection ul { border-inline-start: 1px solid currentColor; margin-inline-start: .4rem; }
+.op-section summary small { font-weight: normal; margin-inline-start: .3rem; }

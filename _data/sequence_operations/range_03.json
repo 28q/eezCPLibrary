@@ -1,0 +1,143 @@
+[
+  {
+    "id": "circular-unit-arc-increments",
+    "family": "range",
+    "title": "円環上の任意の連続弧に 1 を加える",
+    "problem": "円形の整数列 P に、一周を越えない連続弧への 1 加算を繰り返し、指定した列 Q にする。",
+    "result": "最小回数と反復数付きの円弧。",
+    "path": "daily/algorithm/CircularUnitArcIncrements.hpp",
+    "aliases": [
+      "円形配列",
+      "輪の区間加算",
+      "wraparound",
+      "circular arcs"
+    ]
+  },
+  {
+    "id": "fixed-ramp-window-stamps",
+    "family": "range",
+    "title": "固定幅の区間に 1,2,…,K を足す",
+    "problem": "長さ K の窓に左から 1,2,…,K を足し、各位置を指定値に一致させるか、指定値以上にする。",
+    "result": "最小回数と開始位置ごとの使用回数。",
+    "path": "daily/algorithm/FixedRampWindowStamps.hpp",
+    "aliases": [
+      "等差ランプ",
+      "進行列スタンプ",
+      "progressions covering",
+      "CF1661D"
+    ]
+  },
+  {
+    "id": "enclosed-run-inversion",
+    "family": "range",
+    "title": "両側に囲まれた同色の連を丸ごと反転する",
+    "problem": "二値列で、先頭・末尾に触れない極大な同色区間だけを全反転して目標列にする。",
+    "result": "合法な最短区間列。",
+    "path": "daily/algorithm/EnclosedRunInversion.hpp",
+    "aliases": [
+      "ラン反転",
+      "囲まれた連",
+      "boundary deletion",
+      "enclosed run"
+    ]
+  },
+  {
+    "id": "different-neighbors-bit-flip",
+    "family": "range",
+    "title": "左右の値が異なるときだけ中央を反転する",
+    "problem": "二値列の内部で、左隣と右隣が異なる場合だけ中央を反転し、指定列にする。",
+    "result": "最小反転回数。両端は動かない。",
+    "path": "daily/algorithm/DifferentNeighborsBitFlip.hpp",
+    "aliases": [
+      "隣が異なる",
+      "光球",
+      "wall movement",
+      "CF1705D"
+    ]
+  },
+  {
+    "id": "append-copy-unit-edit",
+    "family": "range",
+    "title": "途中の値を一度コピーして末尾に追加する",
+    "problem": "一点を 1 増減し、途中で一度だけ既存の値を末尾に足して、長さが 1 大きい列に変える。",
+    "result": "最小回数・コピー元・その時点の値。",
+    "path": "daily/algorithm/AppendCopyUnitEdit.hpp",
+    "aliases": [
+      "append copy",
+      "途中を複製",
+      "点の増減",
+      "LC3724"
+    ]
+  },
+  {
+    "id": "neighbor-supported-growth",
+    "family": "range",
+    "title": "隣の高さを足場に一点を伸ばす",
+    "problem": "現在値以上の高さの隣がある位置だけを 1 増やし、指定した高さ列へ成長させる。",
+    "result": "到達可能なら強制される最小手数。",
+    "path": "daily/algorithm/NeighborSupportedGrowth.hpp",
+    "aliases": [
+      "足場",
+      "隣の高さ",
+      "条件付き成長",
+      "supported increment"
+    ]
+  },
+  {
+    "id": "banded-walk-corner-flips",
+    "family": "range",
+    "title": "上下限のある ±1 歩道で山と谷を入れ替える",
+    "problem": "各歩幅が ±1 の高度列を、各点の許容高度帯から出ずに内側の山と谷を入れ替えて変形する。",
+    "result": "最小反転数。端点は固定。",
+    "path": "daily/algorithm/BandedWalkCornerFlips.hpp",
+    "aliases": [
+      "Dyck path",
+      "角反転",
+      "高度帯",
+      "lattice path",
+      "corner flip"
+    ]
+  },
+  {
+    "id": "multiseed-line-broadcast",
+    "family": "range",
+    "title": "複数の起点から隣へ一人ずつ並列に知らせる",
+    "problem": "一次元の複数の起点から、毎ラウンド各既知点が隣一人にだけ通知して指定範囲を埋める。",
+    "result": "最少ラウンドと、各種点からの両腕の広げ方。",
+    "path": "daily/algorithm/MultiseedLineBroadcast.hpp",
+    "aliases": [
+      "多点放送",
+      "両腕の配分",
+      "一次元伝播",
+      "telephone broadcast"
+    ]
+  },
+  {
+    "id": "decimal-three-window-turns",
+    "family": "range",
+    "title": "連続 1～3 色を十色環で一段回す",
+    "problem": "0～9 の色列で、連続する 1～3 点を一緒に一段進めるか戻して目標配色にする。",
+    "result": "最小回転回数。",
+    "path": "daily/algorithm/DecimalThreeWindowTurns.hpp",
+    "aliases": [
+      "十進の色",
+      "窓回転",
+      "1〜3連",
+      "cyclic palette"
+    ]
+  },
+  {
+    "id": "saturating-adjacent-absorption",
+    "family": "range",
+    "title": "隣接二要素の飽和減算吸収",
+    "problem": "隣接するどちらかが他方を吸収して非負の差だけを残す操作で、指定した列を作る。",
+    "result": "到達判定と元区間に対する吸収手順。",
+    "path": "daily/algorithm/SaturatingAdjacentAbsorption.hpp",
+    "aliases": [
+      "飽和減算",
+      "隣接スライム",
+      "区間DP",
+      "saturating absorption"
+    ]
+  }
+]

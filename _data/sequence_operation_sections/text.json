@@ -1,0 +1,164 @@
+[
+  {
+    "id": "dyck-palindrome",
+    "label": "括弧列・回文",
+    "ids": [
+      "adjacent-swaps-to-balanced-parentheses",
+      "typed-bracket-insertion-completion",
+      "nullable-star-bracket-expansion",
+      "adjacent-bracket-pair-erasure",
+      "consecutive-closing-group-insertions",
+      "single-byte-deletions-to-palindrome",
+      "erase-palindromic-substrings-to-empty",
+      "substitute-into-k-palindromes",
+      "single-gap-erasure-to-palindrome",
+      "merge-alphabet-symbols-to-palindrome",
+      "text-allowed-mirror-insert",
+      "text-largest-budget-palindrome",
+      "text-histogram-palindrome-fill",
+      "text-locked-dyck-deletion"
+    ]
+  },
+  {
+    "id": "decimal-notation",
+    "label": "十進数字列・数値表記",
+    "ids": [
+      "seven-segment-add-exact-lights",
+      "delete-digits-to-positive-modulus",
+      "one-contiguous-digit-map",
+      "insert-digit-maximize-signed-value",
+      "silly-substitution-phases",
+      "append-allowed-digits-to-multiple",
+      "split-nondecreasing-decimal-numbers",
+      "append-sort-decimal-prefixes",
+      "maximum-two-source-interleaved-number",
+      "split-additive-decimal-word",
+      "adjacent-decimal-sum-triangle",
+      "maximize-ranom-notation-by-substitutions"
+    ]
+  },
+  {
+    "id": "keyboard-editor",
+    "label": "打鍵・編集履歴",
+    "ids": [
+      "optional-backspace-keys",
+      "neighbor-key-spelling-turns",
+      "rotating-dial-word-spelling",
+      "two-finger-keyboard-spelling",
+      "append-snapshot-copied-interval",
+      "undo-including-undo-command-editor",
+      "trie-type-printer-shortest-tour",
+      "home-end-inline-editor",
+      "reverse-buffer-typing-key",
+      "caps-lock-or-shift-cost-typing",
+      "optimize-multitap-key-layout",
+      "decode-unseparated-multitap-presses"
+    ]
+  },
+  {
+    "id": "subsequence-edits",
+    "label": "部分列・順序付き削除",
+    "ids": [
+      "ascii-abbreviation-edits",
+      "minimum-interval-erases-to-target",
+      "subsequence-single-gap-repair",
+      "ordered-deletion-subsequence-threshold",
+      "break-literal-subsequence",
+      "delete-unlike-position-pairs",
+      "bidirectional-subsequence-passes",
+      "shortest-uncommon-source-subsequence",
+      "partition-binary-into-alternating-tracks",
+      "text-insert-for-universality",
+      "text-max-embeddings-one-insert"
+    ]
+  },
+  {
+    "id": "dictionary-fragments",
+    "label": "辞書語・断片組立",
+    "ids": [
+      "cut-stickers-to-spell-target",
+      "overlapping-dictionary-occurrence-cover",
+      "append-dictionary-prefix-pieces",
+      "select-increasing-columns-to-spell",
+      "delete-shared-columns-sort-rows",
+      "dictionary-single-letter-insertion-chain",
+      "assemble-symmetric-word-square",
+      "fuse-boundary-on-word-attachment",
+      "recover-word-counts-by-exclusive-letter",
+      "ordered-grouped-hamming-one-chain",
+      "text-interleaved-actor-word",
+      "text-delete-forbidden-factors",
+      "text-assemble-fixed-length-factors",
+      "text-reconstruct-prefix-suffix-bag"
+    ]
+  },
+  {
+    "id": "encoded-words",
+    "label": "反復・省略表現・構文展開",
+    "ids": [
+      "delete-before-run-length-encoding",
+      "intersect-digit-abbreviated-words",
+      "abc-simultaneous-doubling",
+      "nested-insertion-of-one-literal",
+      "recursive-scramble-minimum-swapped-nodes",
+      "text-nested-repeat-encoding",
+      "text-copied-tape-index",
+      "text-shortest-common-glob"
+    ]
+  },
+  {
+    "id": "letter-repair",
+    "label": "置換・隣接条件・穴埋め",
+    "ids": [
+      "alphabet-subset-raise",
+      "scheduled-one-shot-letter-shift",
+      "histogram-interval-patch",
+      "good-halves-recursive-substitutions",
+      "substitute-fresh-labels-for-spacing",
+      "text-directional-transition-fill",
+      "text-next-two-back-distinct",
+      "text-neighbor-letter-caption",
+      "text-even-parities-one-erase",
+      "text-k-separated-letter-decrements",
+      "binary-adjacent-swap-flip",
+      "binary-cross-swap-equalization",
+      "directional-token-slide",
+      "global-symbol-replacement-plan",
+      "parallel-binary-traffic",
+      "weighted-binary-pair-flips"
+    ]
+  },
+  {
+    "id": "runs-reductions",
+    "label": "ラン・局所消去・併合",
+    "ids": [
+      "threshold-run-duplication",
+      "tandem-prefix-erasure",
+      "equal-chunk-normal-form",
+      "leftmost-literal-word-cancellation",
+      "letter-elimination-output-log",
+      "uniform-double-ended-peeling",
+      "star-erase-lexicographic-tie",
+      "square-score-equal-run-removal",
+      "finite-hand-zuma-insertion",
+      "merge-adjacent-distinct-ternary-to-third",
+      "adjacent-unlike-pair-erasure-to-target",
+      "parallel-different-neighbor-erosion",
+      "text-minimax-binary-run-flips",
+      "equal-run-erasure"
+    ]
+  },
+  {
+    "id": "append-ends",
+    "label": "追記・両端加工",
+    "ids": [
+      "fixed-chunk-queue-refill",
+      "append-or-whole-word-echo",
+      "deque-unit-letter-edits",
+      "exact-append-backspace-budget",
+      "append-a-or-append-b-and-reverse",
+      "text-shortest-two-end-quota",
+      "binary-prefix-reverse-complement"
+    ]
+  }
+]

@@ -4,15 +4,17 @@
 {% for batch in site.data.sequence_operations %}{% assign all_ops = all_ops | concat: batch[1] %}{% endfor %}
 <section id="operation-chooser" markdown="0" aria-label="列操作のカタログ">
   <h2>操作から探す</h2>
+  <p>分野を開いて操作の種類を選ぶか、問題名・操作名で絞り込めます。</p>
   <div id="op-controls" hidden>
     <label for="op-query">操作名・条件・問題番号</label>
-    <input type="search" id="op-query" placeholder="例：隣接 交換、ABC233 F" autocomplete="off">
+    <input type="search" id="op-query" placeholder="例：隣接 交換、ABC233F" autocomplete="off">
     <div class="op-filters" aria-label="分野で絞り込む">
       <button type="button" data-op-filter="" aria-pressed="true">すべて</button>
       {% for key in seq_families %}{% assign items = all_ops | where: "family", key %}{% if items.size > 0 %}
       <button type="button" data-op-filter="{{ key }}" aria-pressed="false">{{ seq_labels[forloop.index0] }}</button>
       {% endif %}{% endfor %}
     </div>
+    <div class="op-filters op-subfilters" id="op-subfilters" aria-label="操作の種類で絞り込む" hidden></div>
     <p role="status" aria-live="polite" id="op-count"></p>
   </div>
   {% for key in seq_families %}
@@ -20,15 +22,24 @@
     {% if items.size > 0 %}
     <details class="op-section" data-op-family="{{ key }}">
       <summary>{{ seq_labels[forloop.index0] }} <small>{{ items.size }} 件</small></summary>
-      <ul>
-        {% for op in items %}
-        {% assign target = "/" | append: op.path | append: ".html" | relative_url %}
-        <li data-op-id="{{ op.id | escape }}" data-op-aliases="{{ op.aliases | join: ' ' | escape }}">
-          <a href="{{ target }}{% if op.anchor %}#{{ op.anchor | escape }}{% endif %}">{{ op.title | escape }}</a>
-          <span>{{ op.problem | escape }}</span><small>{{ op.result | escape }}</small>
-        </li>
-        {% endfor %}
-      </ul>
+      {% for section in site.data.sequence_operation_sections[key] %}
+      {% assign item_count = 0 %}{% capture section_rows %}
+        {% for op in items %}{% if section.ids contains op.id %}
+          {% assign item_count = item_count | plus: 1 %}{% assign target = "/" | append: op.path | append: ".html" | relative_url %}
+<li data-op-id="{{ op.id | escape }}" data-op-aliases="{{ op.aliases | join: ' ' | escape }}">
+  <a href="{{ target }}{% if op.anchor %}#{{ op.anchor | escape }}{% endif %}">{{ op.title | escape }}</a>
+  <span>{{ op.problem | escape }}</span><small>{{ op.result | escape }}</small>
+</li>
+
+        {% endif %}{% endfor %}
+      {% endcapture %}
+      {% if item_count > 0 %}
+      <details class="op-subsection" data-op-sub="{{ section.id | escape }}" data-op-label="{{ section.label | escape }}">
+        <summary>{{ section.label | escape }} <small>{{ item_count }} 件</small></summary>
+        <ul>{{ section_rows }}</ul>
+      </details>
+      {% endif %}
+      {% endfor %}
     </details>
     {% endif %}
   {% endfor %}

@@ -1,0 +1,143 @@
+[
+  {
+    "id": "priced-interval-toggles",
+    "family": "range",
+    "title": "価格付きの指定区間だけを反転する",
+    "problem": "指定された価格付き区間を選んで二値列を反転し、目標へ合わせる。",
+    "result": "最小費用と、実際に反転する元の区間 ID。",
+    "path": "daily/algorithm/PricedIntervalToggles.hpp",
+    "aliases": [
+      "有料区間反転",
+      "T-join",
+      "奇境界",
+      "weighted toggle"
+    ]
+  },
+  {
+    "id": "stocked-priced-interval-steps",
+    "family": "range",
+    "title": "在庫と価格のある区間 ±1 操作を購入する",
+    "problem": "各道具の区間、固定方向、在庫、単価が与えられる。区間への単位加減算で指定列にする。",
+    "result": "最小費用と道具別の使用回数。",
+    "path": "daily/algorithm/StockedPricedIntervalSteps.hpp",
+    "aliases": [
+      "区間在庫",
+      "単位加算減算",
+      "境界需給",
+      "min cost range steps"
+    ]
+  },
+  {
+    "id": "monotone-point-erasure",
+    "family": "range",
+    "title": "両隣の間にある値だけを列から消す",
+    "problem": "両隣の値で挟まれた内部の点だけを取り除き、元の順序を保ちながら目標列にする。",
+    "result": "消す元添字の合法な順番。",
+    "path": "daily/algorithm/MonotonePointErasure.hpp",
+    "aliases": [
+      "折れ線簡略化",
+      "全変動保存",
+      "極値保持",
+      "between-neighbor deletion"
+    ]
+  },
+  {
+    "id": "lower-neighbor-erasure",
+    "family": "range",
+    "title": "値が一つ小さい隣の助けで一点を消す",
+    "problem": "値 x−1 の隣人が生き残っている時だけ x を消し、指定された列を残す。",
+    "result": "各削除位置と実行時に隣接している donor の元添字。",
+    "path": "daily/algorithm/LowerNeighborErasure.hpp",
+    "aliases": [
+      "ちょうど1小さい",
+      "消去条件",
+      "区間消去",
+      "predecessor erase"
+    ]
+  },
+  {
+    "id": "mex-contraction-zero-count",
+    "family": "range",
+    "title": "区間を MEX 一個に縮めて指定個数の 0 を残す",
+    "problem": "任意の非空区間を一個の MEX に縮約し、最終列をちょうど M 個の 0 にする。",
+    "result": "最小手数と、各 0 に対応する元区間・手数。",
+    "path": "daily/algorithm/MexContractionZeroCount.hpp",
+    "aliases": [
+      "MEX破壊",
+      "指定長",
+      "縮約",
+      "mex destruction",
+      "CF2049A"
+    ]
+  },
+  {
+    "id": "dyadic-literal-repaint",
+    "family": "range",
+    "title": "二分区間を任意色で塗り直す最小費用",
+    "problem": "完全二分木の節点に対応する区間を任意色で塗りつぶし、指定の配色へ変える。",
+    "result": "最安の費用・節点・塗る色。",
+    "path": "daily/algorithm/DyadicLiteralRepaint.hpp",
+    "aliases": [
+      "区間木ペイント",
+      "色継承",
+      "dyadic repaint",
+      "節点コスト"
+    ]
+  },
+  {
+    "id": "swap-unit-value-alignment",
+    "family": "range",
+    "title": "隣接交換と一点の ±1 を組み合わせる",
+    "problem": "隣接交換と各要素の単位増減に別々の費用があるとき、元列を目標列にする。",
+    "result": "最小費用と、目標の各位置に運ぶ元要素 ID。",
+    "path": "daily/algorithm/SwapUnitValueAlignment.hpp",
+    "aliases": [
+      "隣接交換と数値編集",
+      "転倒数費用",
+      "subset alignment",
+      "ABC232F"
+    ]
+  },
+  {
+    "id": "threshold-window-activation",
+    "family": "range",
+    "title": "点灯数が閾値以上の窓を全点灯する",
+    "problem": "長さ K の窓に T 個以上の 1 があれば全て 1 にできる。指定された二値列へ到達する手順を求める。",
+    "result": "合法な窓の始点列。最短手数の保証なし。",
+    "path": "daily/algorithm/ThresholdWindowActivation.hpp",
+    "aliases": [
+      "ブートストラップ",
+      "窓の閾値",
+      "区間伝播",
+      "bootstrap percolation"
+    ]
+  },
+  {
+    "id": "leftmost-min-sum-contractions",
+    "family": "range",
+    "title": "最小和の隣接対を左優先で縮約する",
+    "problem": "和が最小の隣接二要素を一個の和に縮める。同点なら最左の対を選び、指定した列を経由するかを判定する。",
+    "result": "唯一の縮約列。各手を元の隣接区間で記録。",
+    "path": "daily/algorithm/LeftmostMinSumContractions.hpp",
+    "aliases": [
+      "隣接最小和",
+      "左優先",
+      "linked heap",
+      "LC3510"
+    ]
+  },
+  {
+    "id": "balloon-erasure-survivors",
+    "family": "range",
+    "title": "残す列を指定して風船削除の報酬を最大化する",
+    "problem": "一点を消した時点の左隣・自分・右隣の積が得点となる。指定の値列を残す範囲で最大得点を求める。",
+    "result": "最大報酬と削除する元添字の順序。",
+    "path": "daily/algorithm/BalloonErasureSurvivors.hpp",
+    "aliases": [
+      "風船割り",
+      "指定部分列",
+      "burst balloons",
+      "LC312"
+    ]
+  }
+]

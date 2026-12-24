@@ -12,6 +12,22 @@ data:
     path: benchmarks/two_resource_order.cpp
     title: benchmarks/two_resource_order.cpp
   - icon: ':warning:'
+    path: daily/algorithm/CostumeConflictRecolor.hpp
+    title: "\u884C\u30FB\u5217\u5185\u306E\u91CD\u8907\u3092\u6700\u5C11\u306E\u5857\
+      \u308A\u66FF\u3048\u3067\u306A\u304F\u3059"
+  - icon: ':warning:'
+    path: daily/algorithm/FashionModelUpgrades.hpp
+    title: "\u521D\u671F\u30E2\u30C7\u30EB\u3092\u4FDD\u3063\u305F\u307E\u307E\u884C\
+      \u30FB\u5217\u30FB\u5BFE\u89D2\u7DDA\u306E\u5F97\u70B9\u3092\u6700\u5927\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/GraphOneRoundSwaps.hpp
+    title: "\u8A31\u53EF\u8FBA\u4E0A\u306E\u4EA4\u63DB\u3092\u540C\u6642\u306B1\u56DE\
+      \u3060\u3051\u884C\u3046"
+  - icon: ':warning:'
+    path: daily/algorithm/LatinRectangleCompletion.hpp
+    title: "\u30E9\u30C6\u30F3\u9577\u65B9\u5F62\u306B\u884C\u3092\u8DB3\u3057\u3066\
+      \u6B63\u65B9\u5F62\u3092\u5B8C\u6210\u3055\u305B\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/MudPlankCover.hpp
     title: "\u6CE5\u3060\u3051\u3092\u8986\u3046\u677F\u306E\u6700\u5C0F\u679A\u6570\
       \u3092\u6C42\u3081\u308B"
@@ -19,6 +35,14 @@ data:
     path: daily/algorithm/RookRoundDecomposition.hpp
     title: "\u5404\u884C\u30FB\u5217\u306B\u4E00\u500B\u305A\u3064\u7F6E\u304F\u64CD\
       \u4F5C\u306B\u5206\u89E3\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/TaxiFleetChains.hpp
+    title: "\u4E88\u7D04\u6E08\u307F\u306E\u4E57\u964D\u3092\u62C5\u5F53\u3059\u308B\
+      \u6700\u5C11\u30BF\u30AF\u30B7\u30FC\u53F0\u6570\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/WallBlockedBishopPlacement.hpp
+    title: "\u906E\u308B\u58C1\u306E\u3042\u308B\u76E4\u9762\u306B\u30D3\u30B7\u30E7\
+      \u30C3\u30D7\u3092\u6700\u5927\u914D\u7F6E\u3059\u308B"
   - icon: ':heavy_check_mark:'
     path: daily/graph/BipartiteEdgeColoring.hpp
     title: "\u4E8C\u90E8\u591A\u91CD\u30B0\u30E9\u30D5\u306E\u6700\u5C0F\u8FBA\u5F69\
@@ -92,6 +116,21 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid_03.cpp
     title: tests/sequence_grid_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_04.cpp
+    title: tests/sequence_grid_04.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_07.cpp
+    title: tests/sequence_grid_07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid_10.cpp
+    title: tests/sequence_grid_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch05.cpp
+    title: tests/sequence_transport/batch05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch07.cpp
+    title: tests/sequence_transport/batch07.cpp
   - icon: ':warning:'
     path: tests/two_resource_order.cpp
     title: tests/two_resource_order.cpp
@@ -219,40 +258,51 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteMatching.hpp
   requiredBy:
-  - tests/daily_graph_toolbox.cpp
-  - tests/orthogonal_segment_matching.cpp
-  - tests/sequence_grid_03.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/two_resource_order.cpp
+  - fast/geometry/OrthogonalSegmentMatching.hpp
+  - fast/geometry/OrthogonalRectanglePartition.hpp
+  - benchmarks/orthogonal_rectangle_partition.cpp
+  - benchmarks/orthogonal_segment_matching.cpp
+  - benchmarks/two_resource_order.cpp
+  - daily/algorithm/WallBlockedBishopPlacement.hpp
+  - daily/algorithm/MudPlankCover.hpp
+  - daily/algorithm/LatinRectangleCompletion.hpp
+  - daily/algorithm/FashionModelUpgrades.hpp
+  - daily/algorithm/GraphOneRoundSwaps.hpp
+  - daily/algorithm/RookRoundDecomposition.hpp
+  - daily/algorithm/CostumeConflictRecolor.hpp
+  - daily/algorithm/TaxiFleetChains.hpp
+  - daily/tree/ForestListEdgeColoring.hpp
+  - daily/tree/RootedTreePatternEmbedding.hpp
+  - daily/optimization/BottleneckAssignment.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/BipartiteMatchingAnalysis.hpp
+  - daily/graph/BipartiteEdgeColoring.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - tests/daily_constructive_graph.cpp
   - tests/daily_forest_list_edge_coloring.cpp
-  - tests/bipartite_edge_coloring.cpp
-  - tests/daily_bipartite_tools.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/sequence_grid_03.cpp
   - tests/orthogonal_rectangle_partition.cpp
+  - tests/sequence_grid_04.cpp
+  - tests/sequence_grid_07.cpp
+  - tests/bipartite_edge_coloring.cpp
+  - tests/daily_graph_toolbox.cpp
   - tests/bipartite_matching_analysis.cpp
   - tests/daily_density_and_scheduling.cpp
   - tests/daily_rooted_tree_pattern_embedding.cpp
-  - tests/daily_constructive_graph.cpp
-  - fast/geometry/OrthogonalSegmentMatching.hpp
-  - fast/geometry/OrthogonalRectanglePartition.hpp
-  - benchmarks/orthogonal_segment_matching.cpp
-  - benchmarks/two_resource_order.cpp
-  - benchmarks/orthogonal_rectangle_partition.cpp
-  - daily/optimization/BottleneckAssignment.hpp
-  - daily/tree/ForestListEdgeColoring.hpp
-  - daily/tree/RootedTreePatternEmbedding.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/BipartiteEdgeColoring.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - daily/graph/BipartiteMatchingAnalysis.hpp
-  - daily/algorithm/RookRoundDecomposition.hpp
-  - daily/algorithm/MudPlankCover.hpp
+  - tests/daily_bipartite_tools.cpp
+  - tests/orthogonal_segment_matching.cpp
+  - tests/sequence_grid_10.cpp
+  - tests/two_resource_order.cpp
+  - tests/sequence_transport/batch07.cpp
+  - tests/sequence_transport/batch05.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
   - verify/verify-yosupo-graph/yosupo-bipartite-matching.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-graph/yosupo-bipartite-edge-coloring.test.cpp
 documentation_of: daily/graph/BipartiteMatching.hpp
 layout: document
 title: "\u4E8C\u90E8\u6700\u5927\u30DE\u30C3\u30C1\u30F3\u30B0\u30FB\u6700\u5C0F\u9802\

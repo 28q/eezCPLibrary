@@ -11,8 +11,15 @@ data:
       \u8DEF"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/TaxiFleetChains.hpp
+    title: "\u4E88\u7D04\u6E08\u307F\u306E\u4E57\u964D\u3092\u62C5\u5F53\u3059\u308B\
+      \u6700\u5C11\u30BF\u30AF\u30B7\u30FC\u53F0\u6570\u3092\u6C42\u3081\u308B"
+  - icon: ':warning:'
     path: tests/daily_constructive_graph.cpp
     title: tests/daily_constructive_graph.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch05.cpp
+    title: tests/sequence_transport/batch05.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -138,7 +145,9 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGPathCover.hpp
   requiredBy:
+  - daily/algorithm/TaxiFleetChains.hpp
   - tests/daily_constructive_graph.cpp
+  - tests/sequence_transport/batch05.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

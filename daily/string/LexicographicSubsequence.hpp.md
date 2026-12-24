@@ -7,8 +7,19 @@ data:
       \u7F6E"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/DecimalDigitEdits.hpp
+    title: "\u5341\u9032\u306E\u6841\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u7C21\
+      \u7D04\u3059\u308B\u64CD\u4F5C"
+  - icon: ':warning:'
+    path: daily/string/DecimalWordAssembly.hpp
+    title: "\u5341\u9032\u8868\u8A18\u306E\u5206\u5272\u30FB\u4F75\u5408\u30FB\u96A3\
+      \u63A5\u548C"
+  - icon: ':warning:'
     path: tests/daily_string_matching.cpp
     title: tests/daily_string_matching.cpp
+  - icon: ':warning:'
+    path: tests/fixed_string_operations_07.cpp
+    title: tests/fixed_string_operations_07.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -114,7 +125,10 @@ data:
   isVerificationFile: false
   path: daily/string/LexicographicSubsequence.hpp
   requiredBy:
+  - daily/string/DecimalDigitEdits.hpp
+  - daily/string/DecimalWordAssembly.hpp
   - tests/daily_string_matching.cpp
+  - tests/fixed_string_operations_07.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "bag-largest-pile-elimination-order",
+    "family": "multiset",
+    "title": "最大の山を定数ずつ削ったときの消滅順",
+    "problem": "毎手、今もっとも高い正の山から $K$ 個を取り除く（0 で打ち切る）。同じ高さなら元添字が小さい方を選ぶ。",
+    "result": "全山の消滅順を求める",
+    "path": "daily/algorithm/LargestPileStrikeOrder.hpp",
+    "aliases": [
+      "largest heap strikes",
+      "monsters",
+      "消滅順"
+    ]
+  },
+  {
+    "id": "bag-minimum-peeling-width-sum",
+    "family": "multiset",
+    "title": "取り除くごとに残る値域幅を足して最小化する",
+    "problem": "値の多重集合から 1 個ずつ取り除く。各手の費用はその手の直前の最大値と最小値の差。",
+    "result": "空にする総費用の最小値を求める",
+    "path": "daily/algorithm/RangeWidthPeeling.hpp",
+    "aliases": [
+      "sports festival",
+      "累積値域",
+      "幅コスト除去"
+    ]
+  },
+  {
+    "id": "bag-maximum-uniform-rainbow-squads",
+    "family": "multiset",
+    "title": "同一色班と全色異なる班を同人数で編成する",
+    "problem": "一つの多重集合から同じサイズの 2 班を作る。一班の色は全て同一、もう一班は全て相異なる。残りは不採用でよい。",
+    "result": "班サイズの最大値を求める",
+    "path": "daily/algorithm/UniformRainbowSquads.hpp",
+    "aliases": [
+      "two teams composing",
+      "同色班",
+      "多色班"
+    ]
+  },
+  {
+    "id": "bag-minimum-bounded-spells",
+    "family": "multiset",
+    "title": "半減補正と一定ダメージを回数内で組み合わせる",
+    "problem": "HP を $\\lfloor h/2\\rfloor+c$ に変える術と、$d$ 減らす術にそれぞれ回数上限がある。HP は 0 で停止する。",
+    "result": "HP を 0 にできる最少術数、または不可能を求める",
+    "path": "daily/algorithm/HalvingSpellBudget.hpp",
+    "aliases": [
+      "dragon quest",
+      "半減術",
+      "有限回ダメージ"
+    ]
+  },
+  {
+    "id": "bag-minimum-swing-throw-attacks",
+    "family": "multiset",
+    "title": "繰り返せる一打と、道具を失う一投を使い分ける",
+    "problem": "各道具は何回でも振れて、投げると一度だけ大きなダメージを与え失われる。HP を 0 以下にする。",
+    "result": "必要な最少攻撃数を求める",
+    "path": "daily/algorithm/ReusableAndThrownTools.hpp",
+    "aliases": [
+      "katana thrower",
+      "道具投擲",
+      "最小打数",
+      "ABC085 D",
+      "ABC085D"
+    ]
+  },
+  {
+    "id": "bag-minimum-radix-coin-actions",
+    "family": "multiset",
+    "title": "各桁の硬貨で過払いと釣銭も使い枚数を減らす",
+    "problem": "基数 $b$ の累乗硬貨が無制限にあり、硬貨の支払い・釣銭受け取りのどちらも 1 枚 1 手である。",
+    "result": "指定額を正味支払う最少枚数を求める",
+    "path": "daily/algorithm/RadixPaymentChange.hpp",
+    "aliases": [
+      "ABC155 E",
+      "payment and change",
+      "釣銭桁DP",
+      "ABC155E"
+    ]
+  },
+  {
+    "id": "bag-strict-dominance-bag-pairs",
+    "family": "multiset",
+    "title": "2 属性とも小さい品を大きい品に 1 対 1 で収める",
+    "problem": "赤と青の 2 種類の品はそれぞれ 2 属性を持つ。赤の両属性が青より厳密に小さいときのみまとめて消費できる。",
+    "result": "最大個数の対応を元添字ペアで返す",
+    "path": "daily/algorithm/TwoTraitDominancePairs.hpp",
+    "aliases": [
+      "ARC092 A",
+      "2次元マッチング",
+      "二属性の大小",
+      "ABC091 C",
+      "ABC091C",
+      "ARC092A"
+    ]
+  },
+  {
+    "id": "bag-minimum-value-separated-boxes",
+    "family": "multiset",
+    "title": "同じ箱内のどの 2 値も距離 D 以上にして詰める",
+    "problem": "整数の多重集合を、同じ箱の任意の 2 個の値が少なくとも $D$ 離れるように分ける。",
+    "result": "全個体を詰める最少箱数と、各個体に使う箱番号を返す",
+    "path": "daily/algorithm/ValueSeparatedBoxes.hpp",
+    "aliases": [
+      "minimum spaced boxes",
+      "spacing partition",
+      "箱内距離"
+    ]
+  },
+  {
+    "id": "bag-minimum-vat-actions",
+    "family": "multiset",
+    "title": "バケツを個別に拡張し一斉注水で各水槽を満たす",
+    "problem": "バケツ $i$ の容量と水槽 $i$ の必要量がある。一手は 1 個のバケツ容量を 1 増やすか、全バケツで対応水槽へそれぞれ容量ぶんを注ぐ。",
+    "result": "すべての水槽を必要量以上にする最少手数を求める",
+    "path": "daily/algorithm/VatUpgradePour.hpp",
+    "aliases": [
+      "store water",
+      "LCP 33",
+      "バケツ容量"
+    ]
+  },
+  {
+    "id": "bag-minimum-supplier-waste",
+    "family": "multiset",
+    "title": "梱包箱の仕入れ先を一つ選び総余りを最小にする",
+    "problem": "荷物はそれぞれ箱 1 個を必要とする。指定した一社だけの箱を使い、その会社の各サイズは何個でも使える。",
+    "result": "総空き容量最小の仕入先番号と空き容量を返す",
+    "path": "daily/algorithm/SingleSupplierPackageWaste.hpp",
+    "aliases": [
+      "minimum space wasted",
+      "包装ロス",
+      "仕入先選択"
+    ]
+  },
+  {
+    "id": "bag-minimum-proportional-pay",
+    "family": "multiset",
+    "title": "最低要求を満たす比例配分で K 人を選ぶ",
+    "problem": "各人は正の品質 $q_i$ と最低額 $w_i$ を持つ。選んだ全員の配分は品質に比例し、各人の最低額以上とする。",
+    "result": "ちょうど $K$ 人の総配分の最小値を既約分数で返す",
+    "path": "daily/algorithm/ProportionalWageSelection.hpp",
+    "aliases": [
+      "proportional wages",
+      "比例配分",
+      "minimum workers cost"
+    ]
+  },
+  {
+    "id": "bag-optimal-success-additions",
+    "family": "multiset",
+    "title": "追加の成功を各集団に配って成功率の平均を最大にする",
+    "problem": "各集団の成功数と試行数がある。追加の 1 個を集団に配ると、その成功数と試行数がともに 1 増える。",
+    "result": "指定個数を配る最適な追加数ベクトルを返す",
+    "path": "daily/algorithm/ClassSuccessAllocation.hpp",
+    "aliases": [
+      "maximum average pass ratio",
+      "成功率配分",
+      "限界利得"
+    ]
+  },
+  {
+    "id": "bag-minimum-fresh-positive-sum",
+    "family": "multiset",
+    "title": "既存値を避けて正の異なる K 値を追加する",
+    "problem": "多重集合の既存値に含まれない正整数を、互いに重ならないよう $K$ 個追加する。",
+    "result": "追加した値の合計の最小を求める",
+    "path": "daily/algorithm/MinimumFreshLabelSum.hpp",
+    "aliases": [
+      "append k integers",
+      "minimal k sum",
+      "最小の未使用ラベル"
+    ]
+  },
+  {
+    "id": "bag-minimum-avoiding-set-maximum",
+    "family": "multiset",
+    "title": "倍数を避ける 2 袋を重複なしで作る",
+    "problem": "正整数を 2 袋に必要個数ずつ入れる。第 1 袋では $a$ の倍数、第 2 袋では $b$ の倍数を禁じ、同じ数は全体で 1 回まで。",
+    "result": "使用する整数の最大値の最小を求める",
+    "path": "daily/algorithm/TwoForbiddenDivisorSets.hpp",
+    "aliases": [
+      "minimize maximum of two arrays",
+      "倍数回避",
+      "排他的割当"
+    ]
+  },
+  {
+    "id": "bag-minimum-weighted-majority-flips",
+    "family": "multiset",
+    "title": "局所多数で得る重みの総和を過半数にする",
+    "problem": "各箱に A 個体・B 個体と重みがある。1 手で B の 1 個を A に変える。箱は A の個数が B を厳密に超えるとその重みを獲得する。",
+    "result": "獲得重みを全体の過半数にする最少手数を求める",
+    "path": "daily/algorithm/WeightedMajorityFlips.hpp",
+    "aliases": [
+      "weighted majority",
+      "局所過半数",
+      "反転ナップサック",
+      "ABC317 D",
+      "ABC317D"
+    ]
+  },
+  {
+    "id": "bag-same-average-bag-subset",
+    "family": "multiset",
+    "title": "2 つの非空袋に分けて平均を等しくする",
+    "problem": "すべての品を 2 つの非空袋に分配し、両袋の値の算術平均を一致させる。",
+    "result": "一方に入れる元添字集合、または不可能を返す",
+    "path": "daily/algorithm/EqualAverageBipartition.hpp",
+    "aliases": [
+      "split array same average",
+      "平均一致",
+      "半分全列挙"
+    ]
+  }
+]
