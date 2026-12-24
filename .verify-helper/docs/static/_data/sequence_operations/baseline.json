@@ -1,0 +1,404 @@
+[
+  {
+    "id": "directional-token-slide",
+    "family": "text",
+    "title": "左右に一方向だけ動く駒の最短スライド",
+    "problem": "L は左、R は右にのみ進める盤面 P, Q に対し、空きマスに駒を動かして P から Q に至る最小手数を求める。",
+    "result": "時間 O(N)、判定・手数のみの追加空間 O(1)。圧縮手順は O(N) 件。",
+    "path": "daily/string/DirectionalTokenSlide.hpp",
+    "aliases": [
+      "駒の移動 空白",
+      "LR blank"
+    ]
+  },
+  {
+    "id": "one-interval-rearrangement",
+    "family": "perm",
+    "title": "1 区間の反転・巡回シフトで 2 列を一致させる",
+    "problem": "列 P, Q に対し、P の一区間を反転して Q になる区間、または指定区間の巡回シフトで一致するシフト量を求める。",
+    "result": "時間 O(N)。最短反転の追加空間 O(1)。指定長反転・シフトは最悪 O(N)。",
+    "path": "daily/algorithm/OneIntervalRearrangement.hpp",
+    "aliases": [
+      "区間を一回だけ反転",
+      "one reversal"
+    ]
+  },
+  {
+    "id": "unit-range-addition-transform",
+    "family": "range",
+    "title": "区間を一定値ずつ増減して目標列に合わせる",
+    "problem": "整数列 P, Q に対し、区間の全要素を 1 ずつ増減して P を Q にする最小操作回数を求める。",
+    "result": "時間 O(N)、回数のみの追加空間 O(1)。圧縮手順の構築は O(N) 空間。",
+    "path": "daily/algorithm/UnitRangeAdditionTransform.hpp",
+    "aliases": [
+      "区間に1を足す",
+      "range increment decrement"
+    ]
+  },
+  {
+    "id": "swap-rearrangement",
+    "family": "perm",
+    "title": "任意交換・無向辺上の交換による列の並べ替え",
+    "problem": "列 P, Q と交換できる添字対に対し、P から Q を作る交換手順を求める。",
+    "result": "任意交換 O(N log N)、辺数 M の辺交換構築 O(N log N + M α(N))、K 手の展開 O(K)。",
+    "path": "daily/algorithm/SwapRearrangement.hpp",
+    "aliases": [
+      "交換 グラフ 連結成分",
+      "swap edges connected components"
+    ]
+  },
+  {
+    "id": "move-to-end-transform",
+    "family": "perm",
+    "title": "1 要素を列の先頭・末尾に移す最小回数",
+    "problem": "列 P, Q に対し、選んだ 1 要素を先頭・末尾へ移して P を Q にする最小手数を求める。",
+    "result": "構築 O(N log N)、片側の最小回数 O(N)、両側の最小回数 O(N + Σ fₓ²)。",
+    "path": "daily/algorithm/MoveToEndTransform.hpp",
+    "aliases": [
+      "先頭 末尾 移動",
+      "move to either end"
+    ]
+  },
+  {
+    "id": "binary-prefix-reverse-complement",
+    "family": "text",
+    "title": "二進列を接頭辞の逆順化と 0・1 反転で変換",
+    "problem": "二進文字列 P, Q に対し、接頭辞の逆順化とビット反転を同時に行って P を Q に変える手順を求める。",
+    "result": "時間 O(N)、出力を除く追加空間 O(1)。",
+    "path": "daily/string/BinaryPrefixReverseComplement.hpp",
+    "aliases": [
+      "接頭辞 逆順 ビット反転",
+      "prefix reverse complement"
+    ]
+  },
+  {
+    "id": "fixed-mask-interval-xor",
+    "family": "range",
+    "title": "同じマスクの区間 XOR で目標列に合わせる",
+    "problem": "列 P, Q と固定マスク M に対し、区間内を一律に M で XOR して P を Q に変える最小回数を求める。",
+    "result": "時間 O(N)、結果を除く追加空間 O(1)。",
+    "path": "daily/algorithm/FixedMaskIntervalXor.hpp",
+    "aliases": [
+      "固定マスク 区間XOR",
+      "K consecutive bit flips"
+    ]
+  },
+  {
+    "id": "single-sequence-splice",
+    "family": "perm",
+    "title": "1 回のブロック削除・挿入、または 1 要素の移動で列を一致させる",
+    "problem": "列 P, Q に対し、一回の連続ブロックの挿入・削除、または一要素の抜き挿しで一致する全位置を求める。",
+    "result": "時間 O(N+M)、結果を除く追加空間 O(1)。",
+    "path": "daily/algorithm/SingleSequenceSplice.hpp",
+    "aliases": [
+      "一要素の抜き挿し",
+      "erase insert splice"
+    ]
+  },
+  {
+    "id": "fixed-stride-swap-plan",
+    "family": "perm",
+    "title": "距離 k の交換による列の変形（最小回数・圧縮手順）",
+    "problem": "整数列 P, Q と間隔 k に対し、k 個離れた 2 位置の交換で P を Q にする最小回数を求める。",
+    "result": "構築 O(N log N)、空間 O(N)。K 回の交換を展開する時間 O(K)。",
+    "path": "daily/algorithm/FixedStrideSwapPlan.hpp",
+    "aliases": [
+      "距離kの交換",
+      "k apart"
+    ]
+  },
+  {
+    "id": "star-swap-plan",
+    "family": "perm",
+    "title": "指定した 1 位置を経由する最短交換列（重複可）",
+    "problem": "列 P, Q と固定した中心 h に対し、h と他の位置の交換で P を Q にする最小手数を求める。",
+    "result": "時間 O(N log N)、領域 O(N)。",
+    "path": "daily/algorithm/StarSwapPlan.hpp",
+    "aliases": [
+      "中心との交換",
+      "hub pivot"
+    ]
+  },
+  {
+    "id": "neighbor-unit-transfer",
+    "family": "transport",
+    "title": "隣に 1 個ずつ移して目標列に合わせる（直線・円環）",
+    "problem": "直線または円環上の整数列 P, Q に対し、隣へ 1 単位を移して一致させる最小手数を求める。",
+    "result": "直線 O(N)、円環は平均 O(N) 時間。",
+    "path": "daily/algorithm/NeighborUnitTransfer.hpp",
+    "aliases": [
+      "隣接移送 円環",
+      "unit transfer circular"
+    ]
+  },
+  {
+    "id": "single-element-relocation",
+    "family": "perm",
+    "title": "1 要素を任意の位置へ再挿入する最小回数",
+    "problem": "列 P, Q に対し、1 要素を任意位置に挿し直して P を Q にする最小手数と手順を求める。",
+    "result": "両端の一致部分を除いた長さを M とすると、疎な対応は O(N + M log M)、密な対応は O(N + M²) 時間。",
+    "path": "daily/algorithm/SingleElementRelocation.hpp",
+    "aliases": [
+      "任意位置へ移動",
+      "Ulam distance"
+    ]
+  },
+  {
+    "id": "single-stable-sort-intervals",
+    "family": "perm",
+    "title": "1 回の区間安定ソートで 2 列を一致させる全区間",
+    "problem": "列 P, Q に対し、一区間を一度安定ソートして P から Q を得るすべての区間を求める。",
+    "result": "時間 O(N + M log D)（M は不一致を覆う区間長、D はそのキーの種類数。D が 0 または 1 なら O(N)）。",
+    "path": "daily/algorithm/SingleStableSortIntervals.hpp",
+    "aliases": [
+      "区間安定ソート",
+      "one stable sort interval"
+    ]
+  },
+  {
+    "id": "global-symbol-replacement-plan",
+    "family": "text",
+    "title": "全出現を一斉置換する最短手順",
+    "problem": "列 P, Q と使用可能な記号に対し、同じ記号の全出現を一斉に別の記号へ変えて一致させる最小手数を求める。",
+    "result": "時間 O(N + K)、追加空間 O(K)（K は記号数）。",
+    "path": "daily/string/GlobalSymbolReplacementPlan.hpp",
+    "aliases": [
+      "文字を一斉に置き換える",
+      "global symbol replacement"
+    ]
+  },
+  {
+    "id": "interval-extremum-overwrite",
+    "family": "range",
+    "title": "区間を現在の最大値・最小値で上書きする最短手順",
+    "problem": "列 P, Q に対し、区間をその時点の最大値で上書きして P を Q にする最小手数と区間列を求める。最小値だけを使う場合にも対応する。",
+    "result": "時間 O(N log N)、空間 O(N)。",
+    "path": "daily/algorithm/IntervalExtremumOverwrite.hpp",
+    "aliases": [
+      "区間を最大値で上書き",
+      "range maximum overwrite"
+    ]
+  },
+  {
+    "id": "rectangle-corner-flips",
+    "family": "grid",
+    "title": "長方形の四隅を反転して二値盤面を一致させる",
+    "problem": "二値盤面 P, Q に対し、長方形の四隅だけを反転して P を Q にする手順を求める。隣接 2×2 に限る場合は最小回数も求める。",
+    "result": "時間 O(HW)（幅 0 は O(H)）、出力を除く空間 O(W)。",
+    "path": "daily/algorithm/RectangleCornerFlips.hpp",
+    "aliases": [
+      "長方形の四隅を反転",
+      "rectangle corner flips"
+    ]
+  },
+  {
+    "id": "stable-partition-rounds",
+    "family": "perm",
+    "title": "安定 k 分割で順列を作る最小ラウンド数",
+    "problem": "区別できる要素の列 P, Q に対し、各要素を k 個の箱に安定に分けて番号順に連結し、P を Q にする最小ラウンド数と箱割当を求める。",
+    "result": "元添字からの構築 O(N)、一般ラベルから O(N log N)。L ラウンドの圧縮手順 O(N+L)、各回の割当の展開 O(N)。空間 O(N)。",
+    "path": "daily/algorithm/StablePartitionRounds.hpp",
+    "aliases": [
+      "安定二分割の最小回数",
+      "inverse riffle shuffle"
+    ]
+  },
+  {
+    "id": "two-round-swap-plan",
+    "family": "perm",
+    "title": "2 段の独立なペア交換で列を変換する最短手順",
+    "problem": "列 P, Q と 2 段分の交換候補に対し、第 1 段の一部、次に第 2 段の一部を選んで P を Q にする最小交換回数と手順を求める。",
+    "result": "時間・空間ともに O(N)。",
+    "path": "daily/algorithm/TwoRoundSwapPlan.hpp",
+    "aliases": [
+      "決められたペアで二段階交換",
+      "two matching layers"
+    ]
+  },
+  {
+    "id": "adjacent-triple-rotation",
+    "family": "perm",
+    "title": "連続 3 要素の右回転だけで列を一致させる",
+    "problem": "列 P, Q に対し、連続する 3 要素を 1 個ずつ右へ回して P を Q にできるか判定し、可能なら圧縮手順とその回数を求める。",
+    "result": "判定・圧縮構成 O(N log N) 時間、O(N) 空間。K 回の操作の展開 O(K)。",
+    "path": "daily/algorithm/AdjacentTripleRotation.hpp",
+    "aliases": [
+      "隣り合う3要素を巡回シフト",
+      "adjacent triple rotation"
+    ]
+  },
+  {
+    "id": "single-railway-stack",
+    "family": "transport",
+    "title": "1 本のスタックを通した列の並べ替え（重複・最小容量・数え上げ）",
+    "problem": "入力列 P を左から 1 本のスタックに通すとき、出力列 Q が可能かを調べる。厳密に解く範囲では最小容量、push/pop 手順、全手順数の剰余も求める。",
+    "result": "元添字順列は O(N)。一般ラベルは O(N log D) 時間・O(N) 空間（D は値の種類数、対数は 1 以上）。上限内の重複 DP は O(N⁴) 時間・O(N³) 空間。",
+    "path": "daily/algorithm/SingleRailwayStack.hpp",
+    "aliases": [
+      "スタックの最小容量",
+      "railway stack permutation"
+    ]
+  },
+  {
+    "id": "pancake-prefix-rearrangement",
+    "family": "perm",
+    "title": "接頭辞の反転だけで 2 列を一致させる手順",
+    "problem": "列 P, Q に対し、先頭から好きな長さだけ逆順にして P を Q にする手順を求める。",
+    "result": "一致している末尾を除く長さ M に対し、生成は償却 O(N+M log M) 時間・O(M) 空間。配列上での素朴な再生は最悪 O(N²)。",
+    "path": "daily/algorithm/PancakePrefixRearrangement.hpp",
+    "aliases": [
+      "接頭辞を逆順にする",
+      "pancake prefix reversal"
+    ]
+  },
+  {
+    "id": "value-gap-swap-index",
+    "family": "perm",
+    "title": "現在の値の差が閾値以下の交換（到達判定・辞書順最小・手順）",
+    "problem": "整数列 P と閾値 L に対し、現在の値の差が L 以下の 2 位置を交換して目標列 Q にできるかを判定する。辞書順最小・最大の列と実現手順も求める。",
+    "result": "前処理 O(N log N)、目標ごとの判定・圧縮構成 O(N log D)（D は異なる値の数、対数は 1 以上）、辞書順の両極値は各 O(N)。K 手の展開 O(N+K)、空間 O(N)。",
+    "path": "daily/algorithm/ValueGapSwapIndex.hpp",
+    "aliases": [
+      "値の差が小さいときだけ交換",
+      "allowed value difference"
+    ]
+  },
+  {
+    "id": "parallel-swap-rounds",
+    "family": "perm",
+    "title": "位置を共有しない swap を同時に行う最小ラウンド数",
+    "problem": "列 P, Q に対し、添字の重ならない任意のペアを同時に交換して P を Q にする最小ラウンド数と、各回の交換対を求める。",
+    "result": "元添字の順列は O(N) 時間、重複を許す一般の列は O(N log N) 時間。どちらも O(N) 空間。",
+    "path": "daily/algorithm/ParallelSwapRounds.hpp",
+    "aliases": [
+      "同時交換の最小ラウンド数",
+      "parallel swaps"
+    ]
+  },
+  {
+    "id": "leaf-routed-edge-swaps",
+    "family": "perm",
+    "title": "辺交換による列の並べ替え（出力回数の上限を保証）",
+    "problem": "無向グラフの各頂点に値がある。辺の両端の値を交換し、成分サイズごとの回数上限を必ず守って目標列を作る。",
+    "result": "構築 O(N log N + M α(N) + K)、追加空間 O(N)、K 手の展開 O(K)。",
+    "path": "daily/algorithm/LeafRoutedEdgeSwaps.hpp",
+    "aliases": [
+      "辺番号を出力",
+      "bounded swaps spanning tree",
+      "ABC233 F"
+    ]
+  },
+  {
+    "id": "domino-tiling-flips",
+    "family": "grid",
+    "title": "長方形のドミノ敷き詰めを最短の 2×2 回転で一致させる",
+    "problem": "穴のない長方形の2つのドミノ敷き詰めを、2×2部分の回転で一致させる。",
+    "result": "可否・最小回転数・手順",
+    "path": "daily/algorithm/DominoTilingFlips.hpp",
+    "aliases": [
+      "ドミノ回転",
+      "domino tiling flips"
+    ]
+  },
+  {
+    "id": "inversion-only-adjacent-swaps",
+    "family": "perm",
+    "title": "逆転した隣接対だけを交換する列変換（最短手順・反証）",
+    "problem": "逆順の隣接対だけを交換し、指定した列に一致させる。",
+    "result": "最小手数と圧縮手順、または不可の証拠",
+    "path": "daily/algorithm/InversionOnlyAdjacentSwaps.hpp",
+    "aliases": [
+      "逆順だけ交換",
+      "inversion only adjacent swaps"
+    ]
+  },
+  {
+    "id": "left-neighbor-copy-plan",
+    "family": "range",
+    "title": "左隣の値をコピーして列を一致させる最小回数",
+    "problem": "右隣の要素を左隣の現在値で上書きし、目標列を作る。",
+    "result": "最小代入回数と手順",
+    "path": "daily/algorithm/LeftNeighborCopyPlan.hpp",
+    "aliases": [
+      "左隣をコピー",
+      "left neighbor copy"
+    ]
+  },
+  {
+    "id": "row-column-swap-distance",
+    "family": "grid",
+    "title": "隣り合う行・列を交換してグリッドを一致させる最小手数",
+    "problem": "隣接する行または列を交換し、2つの盤面を一致させる。",
+    "result": "確定時は最短手数・手順。探索上限あり",
+    "path": "daily/algorithm/RowColumnSwapDistance.hpp",
+    "aliases": [
+      "行列交換",
+      "row column swapping puzzle",
+      "ABC332 D"
+    ]
+  },
+  {
+    "id": "binary-cross-swap-equalization",
+    "family": "text",
+    "title": "2 本の二進列を列間交換で一致させる最小回数",
+    "problem": "2本の二値列のあいだで1要素ずつを交換し、2列を等しくする。",
+    "result": "最小交換数と手順",
+    "path": "daily/string/BinaryCrossSwapEqualization.hpp",
+    "aliases": [
+      "二列の交差交換",
+      "binary cross swap",
+      "LC1247"
+    ]
+  },
+  {
+    "id": "stocked-range-chmin-plan",
+    "family": "range",
+    "title": "在庫付き区間 chmin・chmax で列を一致させる最小回数",
+    "problem": "各工具を高々一度使って区間に上限を課し、目標列を作る。",
+    "result": "工具在庫つき最短手順・双対の下限制約",
+    "path": "daily/algorithm/StockedRangeChminPlan.hpp",
+    "aliases": [
+      "在庫区間chmin",
+      "stocked range chmin",
+      "CF1779D"
+    ]
+  },
+  {
+    "id": "equal-run-erasure",
+    "family": "text",
+    "title": "同じ値の連続区間を消して目標列にする最小手数",
+    "problem": "同じ記号だけの連続部分を消し、指定した部分列を残す。",
+    "result": "最小削除回数と手順",
+    "path": "daily/algorithm/EqualRunErasure.hpp",
+    "aliases": [
+      "同一ラン削除",
+      "equal run erasure"
+    ]
+  },
+  {
+    "id": "weighted-binary-pair-flips",
+    "family": "text",
+    "title": "任意の 2 ビット・隣接 2 ビットの反転で列を一致させる最小費用",
+    "problem": "二値列の2か所を反転する。隣接かどうかで料金が異なる。",
+    "result": "可否・最小コストと手順",
+    "path": "daily/string/WeightedBinaryPairFlips.hpp",
+    "aliases": [
+      "二点反転料金",
+      "weighted binary pair flips",
+      "LC2896"
+    ]
+  },
+  {
+    "id": "parallel-binary-traffic",
+    "family": "text",
+    "title": "隣接する 10 を同時に 01 にする最小ラウンド数",
+    "problem": "各ラウンドで重ならない 10 をいくつか 01 にして目標列を作る。",
+    "result": "最小ラウンド数・指定回数のスケジュール",
+    "path": "daily/string/ParallelBinaryTraffic.hpp",
+    "aliases": [
+      "並列二進交通",
+      "parallel binary traffic",
+      "CF1333D"
+    ]
+  }
+]
