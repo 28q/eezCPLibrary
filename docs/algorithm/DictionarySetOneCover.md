@@ -22,7 +22,7 @@ SetOneOffer は (left,right,price)。半開区間・非負 int 費用。空区�
 int main() {
     using namespace eez::daily;
     std::vector<int> p{0,1,0}, q{1,1,1};
-    std::vector<SetOneOffer> offers{{0,3,3},{0,1,2},{2,3,2}};
+    std::vector<SetOneOffer> offers{ {0,3,3},{0,1,2},{2,3,2} };
     assert(dictionary_set_one_cover(p,q,offers)->cost==3);
 }
 ~~~

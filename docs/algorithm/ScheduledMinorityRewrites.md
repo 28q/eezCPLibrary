@@ -22,7 +22,7 @@ documentation_of: ../../daily/algorithm/ScheduledMinorityRewrites.hpp
 int main() {
     using namespace eez::daily;
     std::vector<int> p{1,1,1},q{1,0,1};
-    std::vector<BinaryRewriteInterval> w{{0,3}};
+    std::vector<BinaryRewriteInterval> w{ {0,3} };
     assert(scheduled_minority_rewrites(p,q,w)->front()==1);
 }
 ~~~

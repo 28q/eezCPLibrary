@@ -20,6 +20,7 @@ with tempfile.TemporaryDirectory() as temporary:
         snippets = re.findall(r"^~~~cpp\n(.*?)^~~~$", text, re.M | re.S)
         assert snippets, path
         for snippet in snippets:
+            assert "{{" not in snippet and "{%" not in snippet, f"Liquid would modify C++ in {path}"
             (d/"example.cpp").write_text(snippet)
             subprocess.run([*flags, str(d/"example.cpp"), "-o", str(d/"ex")], check=True)
             subprocess.run([str(d/"ex")], check=True)
