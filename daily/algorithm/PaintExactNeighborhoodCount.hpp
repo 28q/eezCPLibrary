@@ -37,7 +37,8 @@ paint_exact_neighborhood_count(std::span<const int> p, int colors, int groups,
     const auto rows = std::size_t(groups) + 1;
     if (rows > cells / p.size() / std::size_t(colors))
         throw std::length_error("paint DP budget");
-    const auto w = rows * colors, inf = std::uint64_t(std::numeric_limits<std::int64_t>::max());
+    const std::size_t w = rows * colors;
+    constexpr auto inf = std::uint64_t(std::numeric_limits<std::int64_t>::max());
     std::vector<std::uint64_t> prev(w, inf), next(w);
     std::vector<int> link(p.size() * w, -1);
     auto ix = [&](int g, int c) { return std::size_t(g) * colors + c; };
