@@ -1,0 +1,142 @@
+[
+  {
+    "id": "delete-digits-to-positive-modulus",
+    "family": "text",
+    "title": "最少個の桁を消して倍数を残す",
+    "problem": "十進列 P から何桁か消し、先頭ゼロのない非負の M の倍数を残す。数 0 は1桁で表す。",
+    "result": "最少削除数。不可能なら値なし。",
+    "path": "daily/string/DecimalDigitEdits.hpp",
+    "anchor": "delete-digits-to-positive-modulus",
+    "aliases": [
+      "倍数部分列",
+      "桁削除",
+      "remove digits divisible"
+    ]
+  },
+  {
+    "id": "one-contiguous-digit-map",
+    "family": "text",
+    "title": "1区間に桁写像を適用して文字列を最大化する",
+    "problem": "数字ごとの置換先を与え、P の高々1つの区間の全桁を指定通りに置換できる。辞書順最大の結果を求める。",
+    "result": "最大の数字列と適用区間。",
+    "path": "daily/string/DecimalDigitEdits.hpp",
+    "anchor": "one-contiguous-digit-map",
+    "aliases": [
+      "digit mutation",
+      "区間写像",
+      "LeetCode 1946"
+    ]
+  },
+  {
+    "id": "insert-digit-maximize-signed-value",
+    "family": "text",
+    "title": "1桁を挿入して符号付き数を最大化する",
+    "problem": "符号を保ったまま与えた十進1桁を P の数字部分に挿入し、値が最大の表記を求める。",
+    "result": "最大の挿入結果。",
+    "path": "daily/string/DecimalDigitEdits.hpp",
+    "anchor": "insert-digit-maximize-signed-value",
+    "aliases": [
+      "insert digit",
+      "符号付き十進",
+      "LeetCode 1881"
+    ]
+  },
+  {
+    "id": "silly-substitution-phases",
+    "family": "text",
+    "title": "連続数字の簡約を指定の10相順で繰り返す",
+    "problem": "0から9の相を巡回し、相 d では隣接する d,(d+1) mod 10 を (d+2) mod 10 に縮める。1周で変化しなくなった列を求める。",
+    "result": "決められた相順に従う最終列。",
+    "path": "daily/string/DecimalDigitEdits.hpp",
+    "anchor": "silly-substitution-phases",
+    "aliases": [
+      "Silly Substitutions",
+      "Kick Start",
+      "桁の連鎖簡約"
+    ]
+  },
+  {
+    "id": "append-allowed-digits-to-multiple",
+    "family": "text",
+    "title": "許可桁を末尾に足して倍数にする",
+    "problem": "非空の十進表記 P へ許可された桁だけを追記して M の倍数にする。最短で、同じ長さなら辞書順最小の接尾辞を求める。",
+    "result": "最短の追記語。到達できなければ値なし。",
+    "path": "daily/string/DecimalDigitEdits.hpp",
+    "anchor": "append-allowed-digits-to-multiple",
+    "aliases": [
+      "append digits",
+      "remainder BFS",
+      "最短倍数"
+    ]
+  },
+  {
+    "id": "split-nondecreasing-decimal-numbers",
+    "family": "text",
+    "title": "桁列を非減少な正整数の列に区切る",
+    "problem": "十進列 P に区切りを加える。各項が先頭ゼロなしの正整数で、非減少になる区切り方の数を求める。",
+    "result": "指定剰余での区切り数。",
+    "path": "daily/string/DecimalWordAssembly.hpp",
+    "anchor": "split-nondecreasing-decimal-numbers",
+    "aliases": [
+      "number of ways to separate",
+      "桁分割",
+      "LeetCode 1977"
+    ]
+  },
+  {
+    "id": "append-sort-decimal-prefixes",
+    "family": "text",
+    "title": "各数の末尾に桁を足して狭義増加にする",
+    "problem": "正整数の十進表記列の各項に数字を追記し、与えられた順で狭義増加にする。総追記桁数を最小化する。",
+    "result": "最少追記後の全表記。",
+    "path": "daily/string/DecimalWordAssembly.hpp",
+    "anchor": "append-sort-decimal-prefixes",
+    "aliases": [
+      "append sort",
+      "Code Jam 2021",
+      "追記整列"
+    ]
+  },
+  {
+    "id": "maximum-two-source-interleaved-number",
+    "family": "text",
+    "title": "2つの数字列から順序を保って最大数を作る",
+    "problem": "P,Q のそれぞれから部分列を選び、各列内の順を保ちながら交ぜる。全 K 桁の辞書順最大の結果を求める。",
+    "result": "最大の K 桁表記。",
+    "path": "daily/string/DecimalWordAssembly.hpp",
+    "anchor": "maximum-two-source-interleaved-number",
+    "aliases": [
+      "create maximum number",
+      "二列の安定併合",
+      "LeetCode 321"
+    ]
+  },
+  {
+    "id": "split-additive-decimal-word",
+    "family": "text",
+    "title": "十進列を加法列に分割する",
+    "problem": "P を3項以上の非負整数へ区切り、第3項以降が直前2項の和になるかを判定する。",
+    "result": "実現する全終端位置（exclusive）。",
+    "path": "daily/string/DecimalWordAssembly.hpp",
+    "anchor": "split-additive-decimal-word",
+    "aliases": [
+      "additive number",
+      "十進加法列",
+      "LeetCode 306"
+    ]
+  },
+  {
+    "id": "adjacent-decimal-sum-triangle",
+    "family": "text",
+    "title": "隣接和で縮める十進三角形の任意の桁を読む",
+    "problem": "P の各隣接対を同時に和の一の位へ置換して1桁短くする。指定した回数後の位置 i の桁を求める。",
+    "result": "全段を構築せず指定位置を照会。",
+    "path": "daily/string/DecimalWordAssembly.hpp",
+    "anchor": "adjacent-decimal-sum-triangle",
+    "aliases": [
+      "隣接和",
+      "decimal triangle",
+      "LeetCode 3463"
+    ]
+  }
+]
