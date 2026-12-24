@@ -1231,3 +1231,17 @@ pre {
 @media (max-width: 600px) {
   .sequence-operations th, .sequence-operations td { padding: .45rem .35rem; }
 }
+
+/* Operation catalog: progressive disclosure works without JavaScript. */
+#operation-chooser { margin-block: 1.5rem; }
+#operation-chooser [hidden] { display: none !important; }
+#op-controls label, #op-query { display: block; }
+#op-query { width: min(100%, 40rem); box-sizing: border-box; padding: .55rem .7rem; margin-block: .35rem .65rem; border: 1px solid currentColor; border-radius: .45rem; color: inherit; background: transparent; }
+.op-filters { display: flex; flex-wrap: wrap; gap: .4rem; }
+.op-filters button { padding: .35rem .7rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 1rem; cursor: pointer; }
+.op-filters [aria-pressed=true] { font-weight: 700; box-shadow: inset 0 0 0 1px currentColor; }
+.op-section { margin-block: .6rem; }
+.op-section summary { cursor: pointer; font-size: 1.08rem; font-weight: 600; }
+.op-section ul { margin: 0; padding: 0; list-style: none; }
+.op-section li { padding: .5rem .65rem; overflow-wrap: anywhere; }
+.op-section li a, .op-section li span, .op-section li small { display: block; }
