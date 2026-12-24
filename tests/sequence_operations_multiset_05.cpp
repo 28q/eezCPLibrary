@@ -1,6 +1,6 @@
 #include "daily/algorithm/BagEditTariff.hpp"
 #include "daily/algorithm/StepMatchedBags.hpp"
-#include "daily/algorithm/IntervalDemandBijection.hpp"
+#include "daily/algorithm/TwoReadersBookSchedule.hpp"
 #include "daily/algorithm/RequestedGroupSizes.hpp"
 #include "daily/algorithm/ThresholdVoucherAssignment.hpp"
 #include "daily/algorithm/CheapestFreeBundles.hpp"
@@ -101,40 +101,60 @@ static void edits() {
             });
 }
 static void assignments() {
-    for (unsigned n = 0; n <= 3; ++n)
-        words(
-            n, 2,
-            [&](const A &l) {
-                words(
-                    n, 2,
-                    [&](const A &h) {
-                        words(
-                            n, 2,
-                            [&](const A &a) {
-                                auto v = a;
-                                bool ok = false;
-                                do {
-                                    bool t = true;
-                                    for (unsigned i = 0; i < n; ++i)
-                                        t &= l[i] <= v[i] && v[i] <= h[i];
-                                    ok |= t;
-                                } while (std::next_permutation(v.begin(), v.end()));
-                                auto w = interval_item_bijection(l, h, a);
-                                ck(bool(w) == ok);
-                                if (w) {
-                                    std::set<std::size_t> used;
-                                    for (unsigned i = 0; i < n; ++i) {
-                                        auto j = w->at(i);
-                                        ck(j < n && l[i] <= a[j] && a[j] <= h[i] &&
-                                           used.insert(j).second);
-                                    }
-                                }
-                            },
-                            true);
-                    },
-                    false);
-            },
-            false);
+    // Enumerate start orders of all 2N reader/book operations, allowing
+    // different book orders and idle time. Each resource starts its next
+    // scheduled task at max(reader free time, book free time).
+    auto replay = [](const A &t) {
+        auto p = schedule_two_readers(t);
+        ck(p.start[0].size() == t.size() && p.start[1].size() == t.size());
+        U end = 0;
+        for (auto &row : p.start) {
+            std::vector<std::pair<U, U>> slots;
+            for (std::size_t i = 0; i < t.size(); ++i)
+                if (t[i]) {
+                    slots.emplace_back(row[i], row[i] + t[i]);
+                    end = std::max(end, row[i] + t[i]);
+                }
+            std::sort(slots.begin(), slots.end());
+            for (std::size_t j = 1; j < slots.size(); ++j)
+                ck(slots[j - 1].second <= slots[j].first);
+        }
+        for (std::size_t i = 0; i < t.size(); ++i)
+            ck(!t[i] || p.start[0][i] + t[i] <= p.start[1][i] ||
+               p.start[1][i] + t[i] <= p.start[0][i]);
+        ck(end == p.finish);
+        return end;
+    };
+    for (unsigned n = 0; n <= 4; ++n)
+        words(n, 5, [&](const A &t) {
+            std::array<U, 2> readers{};
+            std::vector<U> books(n);
+            U best = std::numeric_limits<U>::max();
+            auto rec = [&](auto &&self, unsigned used) -> void {
+                if (used == ((1u << (2 * n)) - 1)) {
+                    best = std::min(best, std::max(readers[0], readers[1]));
+                    return;
+                }
+                for (unsigned r = 0; r < 2; ++r)
+                    for (unsigned j = 0; j < n; ++j) {
+                        unsigned bit = 1u << (r * n + j);
+                        if (used & bit)
+                            continue;
+                        auto x = readers[r], y = books[j], next = std::max(x, y) + t[j];
+                        if (next >= best)
+                            continue;
+                        readers[r] = books[j] = next;
+                        self(self, used | bit);
+                        readers[r] = x;
+                        books[j] = y;
+                    }
+            };
+            rec(rec, 0);
+            ck(replay(t) == best);
+        });
+    constexpr auto W = std::numeric_limits<std::uint32_t>::max();
+    ck(replay(A{W, 2, 1}) == 2 * U(W));
+    ck(replay(A(200000, W)) == U(200000) * W);
     for (unsigned n = 0; n <= 7; ++n)
         words(n, 4, [&](const A &a) {
             auto groups = requested_size_teams(a);

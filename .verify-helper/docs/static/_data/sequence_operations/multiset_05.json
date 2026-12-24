@@ -26,16 +26,18 @@
     ]
   },
   {
-    "id": "bag-interval-item-bijection",
+    "id": "bag-schedule-two-readers",
     "family": "multiset",
-    "title": "受け取り可能区間の異なる注文に全品を一対一で割り当てる",
-    "problem": "各注文の許容値の閉区間と品物の値が与えられる。各注文にちょうど 1 個の許容品を、一品も重ねず割り当てる。",
-    "result": "全品を使い切る元添字の割当、または不可能を返す",
-    "path": "daily/algorithm/IntervalDemandBijection.hpp",
+    "title": "2 人が同じ本を共有せず全冊を読む最短日程",
+    "problem": "各本は一冊だけで所要時間が決まっている。2 人がそれぞれ全冊を一度ずつ、中断せずに読み、同じ本も同じ人も重複させない。",
+    "result": "最早の完了時刻と全ての読書開始時刻を返す",
+    "path": "daily/algorithm/TwoReadersBookSchedule.hpp",
     "aliases": [
-      "interval assignment",
-      "許容範囲",
-      "区間と点のマッチング"
+      "CSES 1631",
+      "CSES1631",
+      "reading books",
+      "2人の読書",
+      "二人の非分割スケジュール"
     ]
   },
   {
