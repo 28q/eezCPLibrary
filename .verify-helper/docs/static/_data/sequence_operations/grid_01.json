@@ -1,0 +1,145 @@
+[
+  {
+    "id": "fixed-rectangle-bit-brush",
+    "family": "grid",
+    "title": "固定サイズの長方形を反転する",
+    "problem": "二値盤面を同じ大きさの長方形の反転で一致させる。",
+    "result": "最小手数・反転位置",
+    "path": "daily/algorithm/FixedRectangleBitBrush.hpp",
+    "aliases": [
+      "二次元いもす",
+      "長方形反転",
+      "fixed rectangle xor",
+      "minimum flip"
+    ]
+  },
+  {
+    "id": "monochrome-layer-printer",
+    "family": "grid",
+    "title": "各色一度の長方形印刷を復元する",
+    "problem": "空白盤面から各色一度の長方形印刷で目標を作る。",
+    "result": "到達判定・最短印刷順",
+    "path": "daily/algorithm/MonochromeLayerPrinter.hpp",
+    "aliases": [
+      "Strange Printer II",
+      "LeetCode 1591",
+      "重ね塗り",
+      "色矩形",
+      "描画順"
+    ]
+  },
+  {
+    "id": "square-overwrite-recovery",
+    "family": "grid",
+    "title": "2×2 の重ね塗りを逆順に復元する",
+    "problem": "空白盤面から単色の 2×2 正方形を重ねて目標を作る。",
+    "result": "塗れるか・塗る手順",
+    "path": "daily/algorithm/SquareOverwriteRecovery.hpp",
+    "aliases": [
+      "Big Brush",
+      "CF1638D",
+      "2x2 上書き",
+      "逆順ペイント"
+    ]
+  },
+  {
+    "id": "line-overwrite-recovery",
+    "family": "grid",
+    "title": "行・列を単色で上書きする",
+    "problem": "空白盤面から選んだ行・列を単色で上書きする。",
+    "result": "到達判定・塗る順番",
+    "path": "daily/algorithm/LineOverwriteRecovery.hpp",
+    "aliases": [
+      "行塗り列塗り",
+      "行列ペイント",
+      "last writer",
+      "row column overwrite"
+    ]
+  },
+  {
+    "id": "cross-lights-out-plan",
+    "family": "grid",
+    "title": "上下左右と自身の同時反転を最短で解く",
+    "problem": "二値盤面でマスと上下左右を反転し、目標を最短で作る。",
+    "result": "最小押下数・押下位置／幅超過は未判定",
+    "path": "daily/algorithm/CrossLightsOutPlan.hpp",
+    "aliases": [
+      "ライツアウト",
+      "十字反転",
+      "フリップタイル",
+      "Lights Out",
+      "row chasing"
+    ]
+  },
+  {
+    "id": "single-flood-recolor",
+    "family": "grid",
+    "title": "同色連結成分を一度だけ塗り替える",
+    "problem": "上下左右で連結な同色成分を高々一度だけ塗り替える。",
+    "result": "0手・1手・不可能",
+    "path": "daily/algorithm/SingleFloodRecolor.hpp",
+    "aliases": [
+      "塗りつぶし",
+      "連結成分塗り替え",
+      "1回 flood fill",
+      "flood recolor"
+    ]
+  },
+  {
+    "id": "sliding-tile-reachability",
+    "family": "grid",
+    "title": "空白一個のスライドパズルの到達性",
+    "problem": "長方形盤面で空白一個を動かして目標のタイル配置にする。",
+    "result": "到達判定のみ",
+    "path": "daily/algorithm/SlidingTileReachability.hpp",
+    "aliases": [
+      "15 puzzle",
+      "8 puzzle",
+      "15パズル",
+      "空白交換",
+      "パリティ"
+    ]
+  },
+  {
+    "id": "rectangle-stamp-coverage",
+    "family": "grid",
+    "title": "同じ長方形スタンプで二値盤面を埋める",
+    "problem": "同じ長方形のスタンプで 1 を追加し、二値盤面を一致させる。",
+    "result": "到達判定・押す位置",
+    "path": "daily/algorithm/RectangleStampCoverage.hpp",
+    "aliases": [
+      "スタンプ被覆",
+      "二値膨張逆算",
+      "判定 スタンプ",
+      "rectangle stamp union"
+    ]
+  },
+  {
+    "id": "ordered-submatrix-deletion",
+    "family": "grid",
+    "title": "行列から行・列を消して一致させる",
+    "problem": "行・列の相対順を変えずに削除して目標行列を得る。",
+    "result": "到達判定・残す行列番号",
+    "path": "daily/algorithm/OrderedSubmatrixDeletion.hpp",
+    "aliases": [
+      "ABC264 C",
+      "Matrix Reducing",
+      "部分行列",
+      "行列削減"
+    ]
+  },
+  {
+    "id": "prefix-rectangle-unit-plan",
+    "family": "grid",
+    "title": "左上に固定した長方形への単位加減算",
+    "problem": "左上を固定した任意の長方形への単位加減算で整数盤面を一致させる。",
+    "result": "最小手数・符号付き反復数",
+    "path": "daily/algorithm/PrefixRectangleUnitPlan.hpp",
+    "aliases": [
+      "左上矩形加算",
+      "二次元差分",
+      "prefix rectangle increment",
+      "最小操作数"
+    ]
+  }
+]
