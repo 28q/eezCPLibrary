@@ -1,0 +1,144 @@
+[
+  {
+    "id": "single-round-stock-delivery",
+    "family": "transport",
+    "title": "配達を中継せず1ラウンドで在庫を合わせる",
+    "problem": "頂点ごとの初期在庫 $P$、目標 $Q$、容量つきの有向路線が与えられる。各荷物を留めるか1辺だけ運び、1ラウンドで $Q$ を作れるか求める。",
+    "result": "可否・各入力辺で運ぶ個数",
+    "path": "daily/algorithm/SingleRoundStockDelivery.hpp",
+    "aliases": [
+      "一時刻 輸送",
+      "中継不可",
+      "one hop transshipment",
+      "simultaneous inventory"
+    ]
+  },
+  {
+    "id": "anonymous-deadline-routing",
+    "family": "transport",
+    "title": "匿名の駒を衝突させず指定ラウンドで移す",
+    "problem": "無向グラフの0/1占有配置 $P,Q$ が与えられる。毎回各駒が待つか隣へ動き、同じ頂点での衝突と逆走によるすれ違いを禁止するとき、指定時刻に $Q$ を作れるか求める。",
+    "result": "可否・各ラウンドの有向移動一覧",
+    "path": "daily/algorithm/AnonymousDeadlineRouting.hpp",
+    "aliases": [
+      "時間展開",
+      "多駒 衝突回避",
+      "anonymous MAPF",
+      "time-expanded flow"
+    ]
+  },
+  {
+    "id": "distinct-color-pair-walk",
+    "family": "transport",
+    "title": "異色の頂点へ2駒を同時に進める",
+    "problem": "有向グラフ、各頂点の色、区別される2駒の初期・目標位置が与えられる。各回で両方が1辺ずつ進み、到着色が相異なる条件で目標に着く最少回数を求める。",
+    "result": "最少ラウンドの位置対の列、または不可能",
+    "path": "daily/algorithm/DistinctColorPairWalk.hpp",
+    "aliases": [
+      "2人 同時移動 色",
+      "位置対",
+      "ABC289 E",
+      "Swap Places"
+    ]
+  },
+  {
+    "id": "directed-cycle-reorientation",
+    "family": "transport",
+    "title": "有向閉路だけを反転して辺向きを合わせる",
+    "problem": "向き付きグラフと反転したい辺の0/1列が与えられる。その時点の有向単純閉路の全辺を一度に反転する操作で、目標の辺向きを作る手順を求める。",
+    "result": "可否・実行可能な有向閉路の辺番号列（本数最小とは限らない）",
+    "path": "daily/algorithm/DirectedCycleReorientation.hpp",
+    "aliases": [
+      "閉路反転",
+      "辺向き保存",
+      "Eulerian orientation",
+      "directed cycle reversal"
+    ]
+  },
+  {
+    "id": "minimum-settlement-transfers",
+    "family": "transport",
+    "title": "任意額を移して最少回数で残高を精算する",
+    "problem": "非負の初期残高 $P$ と目標残高 $Q$ が与えられる。任意の相手への正額振替を繰り返し、途中も残高を負にせず $Q$ を作る最少回数と手順を求める。",
+    "result": "最少振替回数の送金手順",
+    "path": "daily/algorithm/MinimumSettlementTransfers.hpp",
+    "aliases": [
+      "最小精算回数",
+      "貸し借り",
+      "minimum debt settlement",
+      "Optimal Account Balancing",
+      "LeetCode 465"
+    ]
+  },
+  {
+    "id": "two-jug-transfer",
+    "family": "transport",
+    "title": "2つの水差しを指定の水量にする",
+    "problem": "水差し2つの容量と初期・目標水量の組が与えられる。満たす・空にする・片方が空または他方が満杯になるまで注ぐ操作で、最短の手順を求める。",
+    "result": "最短操作列、または不可能",
+    "path": "daily/algorithm/TwoJugTransfer.hpp",
+    "aliases": [
+      "水量パズル",
+      "水移し",
+      "water jug puzzle",
+      "pour until full"
+    ]
+  },
+  {
+    "id": "safe-bank-crossing",
+    "family": "transport",
+    "title": "両岸の人数制約を保ちながら全員を渡す",
+    "problem": "2種の人数 $A,B$ と船の定員が与えられる。どの岸も「Aが0人、またはAがB以上」を満たすまま、全員を対岸に渡す最少の乗船手順を求める。",
+    "result": "最少渡航回数・各回の2種の乗船人数",
+    "path": "daily/algorithm/SafeBankCrossing.hpp",
+    "aliases": [
+      "川渡り",
+      "両岸安全",
+      "river crossing",
+      "missionaries and cannibals"
+    ]
+  },
+  {
+    "id": "depot-parcel-delivery",
+    "family": "transport",
+    "title": "両側の届け先へ定員つきで配送し最終便だけ片道にする",
+    "problem": "原点にある荷物の届け先と1便の積載上限が与えられる。最終便を除いて原点に戻る条件で、数直線上の配送の最短総距離を求める。",
+    "result": "最短距離と便ごとに訪れる入力荷物番号",
+    "path": "daily/algorithm/DepotParcelPickup.hpp",
+    "aliases": [
+      "容量配送",
+      "最後だけ片道",
+      "Minimize Distance",
+      "CF 1591C"
+    ]
+  },
+  {
+    "id": "line-pickup-latency",
+    "family": "transport",
+    "title": "数直線の集荷順を選んで重み付き待ち時間を最小にする",
+    "problem": "集荷地点・重みと1人の出発位置が与えられる。速さ1で数直線を動き、各地点の初回到着時刻と重みの積の総和を最小にする。",
+    "result": "最小の重み付き到着時間和",
+    "path": "daily/algorithm/LinePickupLatency.hpp",
+    "aliases": [
+      "集荷 遅延",
+      "重み付き待ち時間",
+      "traveling repairman line",
+      "minimum latency line"
+    ]
+  },
+  {
+    "id": "road-refuel-stops",
+    "family": "transport",
+    "title": "燃料切れを避けて停車する補給地点数を最小にする",
+    "problem": "直線路の終点、初期燃料、途中の駅ごとの位置と供給量が与えられる。進む距離だけ燃料を消費し、容量無制限で走るときの最少補給停車数を求める。",
+    "result": "最少停車の駅番号列、または到達不能",
+    "path": "daily/algorithm/RoadRefuelStops.hpp",
+    "aliases": [
+      "給油 最小回数",
+      "燃料補給",
+      "Expedition",
+      "minimum refueling stops",
+      "LeetCode 871"
+    ]
+  }
+]

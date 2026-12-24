@@ -1,0 +1,43 @@
+name: Sequence transport IV
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/SingleRoundStockDelivery.hpp'
+      - 'docs/algorithm/SingleRoundStockDelivery.md'
+      - 'daily/algorithm/AnonymousDeadlineRouting.hpp'
+      - 'docs/algorithm/AnonymousDeadlineRouting.md'
+      - 'daily/algorithm/DistinctColorPairWalk.hpp'
+      - 'docs/algorithm/DistinctColorPairWalk.md'
+      - 'daily/algorithm/DirectedCycleReorientation.hpp'
+      - 'docs/algorithm/DirectedCycleReorientation.md'
+      - 'daily/algorithm/MinimumSettlementTransfers.hpp'
+      - 'docs/algorithm/MinimumSettlementTransfers.md'
+      - 'daily/algorithm/TwoJugTransfer.hpp'
+      - 'docs/algorithm/TwoJugTransfer.md'
+      - 'daily/algorithm/SafeBankCrossing.hpp'
+      - 'docs/algorithm/SafeBankCrossing.md'
+      - 'daily/algorithm/DepotParcelPickup.hpp'
+      - 'docs/algorithm/DepotParcelPickup.md'
+      - 'daily/algorithm/LinePickupLatency.hpp'
+      - 'docs/algorithm/LinePickupLatency.md'
+      - 'daily/algorithm/RoadRefuelStops.hpp'
+      - 'docs/algorithm/RoadRefuelStops.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch04.cpp'
+      - 'tests/sequence_transport/check_batch04.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_04.json'
+      - '.github/workflows/sequence-transport-04.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch04.py
