@@ -17,7 +17,7 @@
     "id": "scheduled-one-shot-letter-shift",
     "family": "text",
     "title": "時刻に応じて未使用の 1 文字だけ進める",
-    "problem": "英小文字列 P,Q に対して、時刻 t=1,2,\\ldots に未使用の 1 位置を t 文字だけ巡回昇格できる。操作を飛ばしてもよい。Q への最早完了時刻を達成する割当を求める。",
+    "problem": "英小文字列 P,Q に対して、時刻 t=1, 2, … に未使用の 1 位置を t 文字だけ巡回昇格できる。操作を飛ばしてもよい。Q への最早完了時刻を達成する割当を求める。",
     "result": "各位置の使用時刻。最大値が最早完了時刻。",
     "path": "daily/string/FixedWordBuildAndRewrite.hpp",
     "anchor": "scheduled-one-shot-letter-shift",
