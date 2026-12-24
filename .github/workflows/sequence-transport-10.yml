@@ -1,0 +1,43 @@
+name: Sequence transport X
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/WindAssistedVoyage.hpp'
+      - 'docs/algorithm/WindAssistedVoyage.md'
+      - 'daily/algorithm/BusyRobotCommands.hpp'
+      - 'docs/algorithm/BusyRobotCommands.md'
+      - 'daily/algorithm/TrainSpeedEnvelope.hpp'
+      - 'docs/algorithm/TrainSpeedEnvelope.md'
+      - 'daily/algorithm/BrickLadderClimb.hpp'
+      - 'docs/algorithm/BrickLadderClimb.md'
+      - 'daily/algorithm/DialSpellingRoute.hpp'
+      - 'docs/algorithm/DialSpellingRoute.md'
+      - 'daily/algorithm/LineCascadeRadius.hpp'
+      - 'docs/algorithm/LineCascadeRadius.md'
+      - 'daily/algorithm/GuardStackMargin.hpp'
+      - 'docs/algorithm/GuardStackMargin.md'
+      - 'daily/algorithm/SunChargeWalk.hpp'
+      - 'docs/algorithm/SunChargeWalk.md'
+      - 'daily/algorithm/RoundRobinTickets.hpp'
+      - 'docs/algorithm/RoundRobinTickets.md'
+      - 'daily/algorithm/TreeGateRace.hpp'
+      - 'docs/algorithm/TreeGateRace.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch10.cpp'
+      - 'tests/sequence_transport/check_batch10.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_10.json'
+      - '.github/workflows/sequence-transport-10.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch10.py

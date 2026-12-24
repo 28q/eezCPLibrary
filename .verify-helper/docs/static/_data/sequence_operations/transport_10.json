@@ -1,0 +1,143 @@
+[
+  {
+    "id": "wind-assisted-voyage",
+    "family": "transport",
+    "title": "周期風を受ける船で指定座標へ着く最少日数",
+    "problem": "周期的な四方の風が毎日船を1マス運ぶ。さらに自力で1マス進むか停止できるとき、出発点から指定座標への最少日数を求める。",
+    "result": "最少日数、到達不能なら `nullopt`",
+    "path": "daily/algorithm/WindAssistedVoyage.hpp",
+    "aliases": [
+      "CF1117C",
+      "Magic Ship",
+      "周期風",
+      "航海"
+    ]
+  },
+  {
+    "id": "busy-robot-commands",
+    "family": "transport",
+    "title": "走行中は新命令を無視するロボットの達成列",
+    "problem": "時刻と目的座標の命令列に対し、ロボットは停止中に限り新しい目的地へ単位速度で走り始める。各命令の座標を次の命令までに通ったか求める。",
+    "result": "元の命令順の達成可否列",
+    "path": "daily/algorithm/BusyRobotCommands.hpp",
+    "aliases": [
+      "CF1463C",
+      "Busy Robot",
+      "命令無視",
+      "通過判定"
+    ]
+  },
+  {
+    "id": "train-speed-envelope",
+    "family": "transport",
+    "title": "区間別制限速度と加速度から最大走行距離を求める",
+    "problem": "各区間の継続時間と制限速度、加速度の絶対値1、始終端速度0のもとで最大走行距離を求める。",
+    "result": "最大距離の4倍を表す整数",
+    "path": "daily/algorithm/TrainSpeedEnvelope.hpp",
+    "aliases": [
+      "ABC076D",
+      "AtCoder Express",
+      "速度包絡線",
+      "加速度"
+    ]
+  },
+  {
+    "id": "brick-ladder-climb",
+    "family": "transport",
+    "title": "レンガとはしごで到達できる最遠の建物",
+    "problem": "高さの列に対し、登る段差はその高さ分のレンガか1本のはしごを使い、下りは無料とする。最遠到着点と道具割当を求める。",
+    "result": "最遠位置 furthest と、はしごを使う辺番号列",
+    "path": "daily/algorithm/BrickLadderClimb.hpp",
+    "aliases": [
+      "LC1642",
+      "Furthest Building You Can Reach",
+      "レンガ",
+      "はしご"
+    ]
+  },
+  {
+    "id": "dial-spelling-route",
+    "family": "transport",
+    "title": "回転ダイヤルを回して指定文字列を打つ",
+    "problem": "文字のある円盤を左右どちらにも単位回転でき、先頭位置を押すと1文字出力する。指定文字列を出力する最少回転・押下手数を求める。",
+    "result": "最少手数、出せない文字があれば `nullopt`",
+    "path": "daily/algorithm/DialSpellingRoute.hpp",
+    "aliases": [
+      "LC514",
+      "Freedom Trail",
+      "円盤",
+      "綴る",
+      "回転と押下"
+    ]
+  },
+  {
+    "id": "line-cascade-radius",
+    "family": "transport",
+    "title": "一度の合図を数直線上の全地点まで連鎖させる",
+    "problem": "数直線上のマーカー列に対し、任意実数地点から半径 R で合図を送る。新しく届いた各点から、世代ごとに半径を1減らして全点へ届く最小 R を求める。",
+    "result": "最小半径の2倍を表す整数",
+    "path": "daily/algorithm/LineCascadeRadius.hpp",
+    "aliases": [
+      "USACO Angry Cows Gold",
+      "連鎖伝播",
+      "初期半径",
+      "中継"
+    ]
+  },
+  {
+    "id": "guard-stack-margin",
+    "family": "transport",
+    "title": "高さと耐荷重を持つ荷を安全余裕最大で積む",
+    "problem": "荷物ごとの高さ・重さ・上に載せられる限度と必要高さに対し、指定高さに達する積み方で全段の耐荷重の余裕の最小値を最大化する。",
+    "result": "最大余裕と下からの荷物番号列、不能なら `nullopt`",
+    "path": "daily/algorithm/GuardStackMargin.hpp",
+    "aliases": [
+      "USACO Guard Mark",
+      "積載",
+      "耐荷重",
+      "最大安全余裕"
+    ]
+  },
+  {
+    "id": "sun-charge-walk",
+    "family": "transport",
+    "title": "晴天区間で蓄電池を充電しながら歩く",
+    "problem": "晴天・曇天の道と使い捨て電池・満充電の蓄電池から、各地点で1単位を使って進む。晴天で使い捨て電池を使えば蓄電池が1回復する。",
+    "result": "最大進行距離と、各歩で使い捨て電池を使ったかの列",
+    "path": "daily/algorithm/SunChargeWalk.hpp",
+    "aliases": [
+      "CF1154D",
+      "Walking Robot",
+      "太陽電池",
+      "蓄電池"
+    ]
+  },
+  {
+    "id": "round-robin-tickets",
+    "family": "transport",
+    "title": "1枚ずつ発券して並び直す各客の完了時刻",
+    "problem": "各客の必要チケット枚数に対し、先頭が1枚受け取り、未完了なら最後尾に回る。全員の完了時刻を枚数に比例せず求める。",
+    "result": "元の客番号順の完了時刻列",
+    "path": "daily/algorithm/RoundRobinTickets.hpp",
+    "aliases": [
+      "LC2073",
+      "Time Needed to Buy Tickets",
+      "ラウンドロビン",
+      "発券"
+    ]
+  },
+  {
+    "id": "tree-gate-race",
+    "family": "transport",
+    "title": "競争相手のいる木で一度限りのゲート報酬を得る",
+    "problem": "主人公は根から葉へ、相手は指定頂点から根へ毎秒1辺進む。各頂点に先着した側が全報酬、同着は半分とし、主人公の最大利益を求める。",
+    "result": "最大利益の2倍 reward_twice と実際の根から葉への path",
+    "path": "daily/algorithm/TreeGateRace.hpp",
+    "aliases": [
+      "LC2467",
+      "Most Profitable Path in a Tree",
+      "先着報酬",
+      "ゲート"
+    ]
+  }
+]
