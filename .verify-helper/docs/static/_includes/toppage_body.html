@@ -50,6 +50,8 @@
 
       <div class="library-grid">
         {% for category in page.data.libraryCategories %}
+          {% assign directory = category.name | split: "/" | first %}
+          {% if directory == "verification" %}{% continue %}{% endif %}
           {% for item in category.pages %}
             {% assign guide = site.data.problems[item.path] | default: site.data.fps_search[item.path] %}
             {% assign key = site.data.verify_status[item.path] %}
@@ -107,35 +109,19 @@
       </header>
 
       <div class="library-grid">
+        {% comment %}
+        Standalone contest drivers in verification/ need not have a PROBLEM
+        directive: verification-helper then emits them under libraryCategories.
+        Keep their real paths, full-text records and Tests section membership.
+        {% endcomment %}
+        {% for category in page.data.libraryCategories %}
+          {% assign directory = category.name | split: "/" | first %}
+          {% if directory == "verification" %}
+            {% for item in category.pages %}{% include verification_card.html %}{% endfor %}
+          {% endif %}
+        {% endfor %}
         {% for category in page.data.verificationCategories %}
-          {% for item in category.pages %}
-            {% assign key = site.data.verify_status[item.path] %}
-            {% assign status = site.data.verification_labels[key] | default: site.data.verification_labels.unverified %}
-
-            <a
-              class="library-card"
-              href="{{ item.path | absolute_url }}"
-              data-library-card
-              data-kind="verification"
-              data-status="{{ status.key }}"
-              data-category="verification"
-              data-path="{{ item.path | escape }}"
-              data-title="{{ item.title | escape }}"
-            >
-              <span class="library-card-icon library-card-icon-{{ status.key }}" aria-hidden="true">{{ status.mark }}</span>
-
-              <span class="library-card-copy">
-                <span class="library-card-title">{{ item.title }}</span>
-                <span class="library-card-path">{{ item.path }}</span>
-                <span class="library-card-meta">
-                  <span class="library-category">Test</span>
-                  <span class="status-badge is-{{ status.key }}" title="{{ status.description | escape }}">{{ status.label }}</span>
-                </span>
-              </span>
-
-              <span class="library-card-arrow" aria-hidden="true">›</span>
-            </a>
-          {% endfor %}
+          {% for item in category.pages %}{% include verification_card.html %}{% endfor %}
         {% endfor %}
       </div>
     </section>
