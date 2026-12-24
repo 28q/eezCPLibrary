@@ -27,6 +27,15 @@ function top(query, mode = "guide") {
     .map(([record]) => record.path);
 }
 
+// Standalone contest adapters have no PROBLEM marker and upstream can return
+// them as library pages. Keep filename/title search working under Tests, not
+// competing with the reusable header in problem-first library search.
+for (const r of records.filter(r => r.path.startsWith("verification/"))) {
+  assert.equal(r.card.dataset.kind, "verification", r.path);
+  const name = r.path.split("/").pop();
+  assert.ok(searchScore(r, parseQuery(name), "title") >= 0, name);
+}
+
 // New headers may not yet have a generated page in the preview checkout.
 // Check every available FPS card, including the tags used in guide mode.
 const readGuides = name => JSON.parse(fs.readFileSync(path.join(__dirname, "static/_data", name + ".json"), "utf8"));
