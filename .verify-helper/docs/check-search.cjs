@@ -3,7 +3,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
+const {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, compareSearchResults, topicMatches, topics} =
   require(path.resolve(process.argv[2]));
 const fixtures = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
 
@@ -25,10 +25,31 @@ const records = fixtures.map(([attrs, problem], index) => {
 function top(query, mode = "guide") {
   const parsed = parseQuery(query);
   return records.filter(r => r.card.dataset.kind === "library")
-    .map(record => [record, searchScore(record, parsed, mode)])
-    .filter(([, score]) => score >= 0)
-    .sort(([a, x], [b, y]) => y - x || Number(a.helper) - Number(b.helper) || a.index - b.index)
-    .map(([record]) => record.path);
+    .map(record => ({...record, score: searchScore(record, parsed, mode)}))
+    .filter(record => record.score >= 0)
+    .sort((a, b) => compareSearchResults(a, b, parsed, mode))
+    .map(record => record.path);
+}
+
+// Generated metadata can change card order after deployment. Recreate the
+// equal-score case with the less specific card earlier than the exact alias,
+// regardless of ordering or how much metadata the PR preview already has.
+{
+  const exact = records.find(r => r.path === "daily/algorithm/FixedStrideSwapPlan.hpp");
+  const partial = records.find(r => r.path === "daily/algorithm/BlockRearrangementPlans.hpp");
+  assert.ok(exact && partial);
+  const query = parseQuery("Ｋ　ａｐａｒｔ");
+  const winner = {...exact, score: 64, index: 1}, earlier = {...partial, score: 64, index: 0};
+  assert.ok(winner.exactOperationAliases.has(query.key));
+  assert.ok(!earlier.exactOperationAliases.has(query.key));
+  for (const mode of ["guide", "full"]) {
+    assert.ok(compareSearchResults(winner, earlier, query, mode) < 0);
+    assert.ok(compareSearchResults({...winner, score: 63}, earlier, query, mode) > 0);
+  }
+  assert.ok(compareSearchResults(winner, earlier, query, "title") > 0);
+  assert.ok(compareSearchResults(winner, earlier, parseQuery(""), "guide") > 0);
+  assert.ok(compareSearchResults(winner, earlier, parseQuery("apart"), "guide") > 0);
+  assert.equal(top("k apart")[0], exact.path);
 }
 
 // Standalone contest adapters have no PROBLEM marker and upstream can return
