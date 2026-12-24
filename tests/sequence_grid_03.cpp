@@ -58,10 +58,28 @@ void rooks(){std::vector<std::array<int,3>> perm;std::array<int,3> x{0,1,2};do{p
  for(int s=0;s<512;++s){Matrix a(3,std::vector<std::int32_t>(3));for(int k=0;k<9;++k)a[k/3][k%3]=(s>>k)&1;ck(bool(rook_round_decomposition(a))==bool(all.count(a)));}
  ck(rook_round_decomposition({{INT32_MAX,0},{0,INT32_MAX}})->runs.size()==1);
 }
-void swipe(){for(int s=0;s<4096;++s){int v=s;Tile2048Board a(1,std::vector<std::uint64_t>(6));for(auto& x:a[0]){int k=v%4;v/=4;x=k?(1U<<k):0;}
- for(char dir:{'L','R'}){auto y=a[0];if(dir=='R')std::reverse(y.begin(),y.end());std::vector<bool> merged(6);std::uint64_t score=0;for(int i=0;i<6;++i)if(y[i]){int j=i;while(j>0&&!y[j-1]){std::swap(y[j],y[j-1]);--j;}
- if(j>0&&y[j-1]==y[j]&&!merged[j-1]){y[j-1]*=2;score+=y[j-1];y[j]=0;merged[j-1]=true;}}if(dir=='R')std::reverse(y.begin(),y.end());auto z=tile_2048_swipe(a,dir);ck(z.board[0]==y&&z.score==score&&z.changed==(a!=z.board));}}
- const auto t=std::uint64_t(1)<<62;auto v=tile_2048_swipe({{t,t,t,t}},'L');ck(!v.score&&v.board[0][0]==2*t);
+void swipe() {
+    for (int s=0;s<4096;++s) {
+        int v=s; Tile2048Board a(1,std::vector<std::uint64_t>(6));
+        for (auto& x:a[0]) {int k=v%4; v/=4; x=k?(1U<<k):0;}
+        for (char dir:{'L','R'}) {
+            auto y=a[0];
+            if (dir=='R') std::reverse(y.begin(),y.end());
+            std::vector<bool> merged(6); std::uint64_t score=0;
+            for (int i=0;i<6;++i) {
+                if (!y[i]) continue;
+                int j=i;
+                while (j>0&&!y[j-1]) {std::swap(y[j],y[j-1]); --j;}
+                if (j>0&&y[j-1]==y[j]&&!merged[j-1]) {
+                    y[j-1]*=2; score+=y[j-1]; y[j]=0; merged[j-1]=true;
+                }
+            }
+            if (dir=='R') std::reverse(y.begin(),y.end());
+            auto z=tile_2048_swipe(a,dir); ck(z.board[0]==y&&z.score==score&&z.changed==(a!=z.board));
+        }
+    }
+    const auto t=std::uint64_t(1)<<62;
+    auto v=tile_2048_swipe({{t,t,t,t}},'L'); ck(!v.score&&v.board[0][0]==2*t);
 }
 void tetris(){
  // Independently enumerate absolute occupied cells; verify landing, line removal & all matching drops on fixed SRS-free rules.
