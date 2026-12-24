@@ -21,7 +21,8 @@ inline std::optional<std::size_t> leftmost_uphill_increment(std::span<const int>
         while(!runs.empty() && runs.back().first<p[j]){
             const auto [v,start]=runs.back();runs.pop_back();l=start;
             const int to=runs.empty()?p[j]:std::min(p[j],runs.back().first);
-            const auto width=j-l,delta=std::uint64_t(std::int64_t(to)-v)*width;
+            const std::size_t width=j-l;
+            const std::uint64_t delta=std::uint64_t(std::int64_t(to)-v)*width;
             if(step<=delta)return j-1-std::size_t((step-1)%width);
             step-=delta;
         }

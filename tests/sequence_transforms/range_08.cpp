@@ -94,6 +94,26 @@ int main(){int cases=0;
             for(int j=0;j<r;++j){assert(p[ids.front()]!=low);int x=ids.front();ids.pop_front();ids.push_back(x);}
             assert(ids.front()==i && p[i]==low);ids.pop_front();moves+=r+1;}assert(ids.empty() && moves==int(b.moves));cases+=2;
     }
+    // With negative and positive entries, both scans can require a sign flip.
+    for(int n=0;n<=6;++n)for(auto p:words(n,3)){
+        for(int& x:p)x=(x-1)*2;
+        for(int k=0;k<=n;++k){
+            int best=n;
+            for(int mask=0;mask<(1<<n);++mask){
+                int sum=0,low=0,pivot=0;
+                for(int i=0;i<n;++i){
+                    sum+=(mask>>i&1)?-p[i]:p[i];low=std::min(low,sum);
+                    if(i+1==k)pivot=sum;
+                }
+                if(low==pivot)best=std::min(best,std::popcount(unsigned(mask)));
+            }
+            auto s=pivot_minimum_prefix_sign_flips(p,k);assert(s && int(s->size())==best);
+            auto y=p;for(auto i:*s)y[i]=-y[i];
+            int sum=0,low=0,pivot=0;
+            for(int i=0;i<n;++i){sum+=y[i];low=std::min(low,sum);if(i+1==k)pivot=sum;}
+            assert(low==pivot);++cases;
+        }
+    }
     assert(!prefix_mex_append_construction(V{2}));assert(!pair_sum_gap_insertion(V{2,1},V{},V{}));
     std::cout<<"range 08: "<<cases<<" independent comparisons passed\n";
 }
