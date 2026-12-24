@@ -1,0 +1,146 @@
+[
+  {
+    "id": "bag-distinct-color-erase-rounds",
+    "family": "multiset",
+    "title": "異なる K 色を同時に取り除く",
+    "problem": "色ごとの所持数 $p_i$ と目標 $q_i$ に対し、毎手ちょうど $K$ 種の色を選び各 1 個消す。",
+    "result": "目標までの手数または不可能を求める",
+    "path": "daily/algorithm/DistinctColorRoundErase.hpp",
+    "aliases": [
+      "異色ペア削除",
+      "k distinct colours",
+      "同時消去"
+    ]
+  },
+  {
+    "id": "bag-equal-frequency-pruning",
+    "family": "multiset",
+    "title": "削除後の正頻度をすべてそろえる",
+    "problem": "ラベル別の個数が与えられる。1 個ずつ削除し、残るすべてのラベルの個数を等しくする。",
+    "result": "最小削除数と選んだ共通頻度を返す",
+    "path": "daily/algorithm/EqualFrequencyPruning.hpp",
+    "aliases": [
+      "同頻度",
+      "frequency equalization",
+      "頻度均一化"
+    ]
+  },
+  {
+    "id": "bag-distinct-frequency-deletions",
+    "family": "multiset",
+    "title": "削除後の正頻度を相異ならせる",
+    "problem": "ラベル別の個数が与えられる。1 個ずつ削除し、正の頻度をどの 2 ラベル間でも異なるようにする。",
+    "result": "最小削除数を求める",
+    "path": "daily/algorithm/UniqueFrequencyPruning.hpp",
+    "aliases": [
+      "重ならない頻度",
+      "unique frequencies",
+      "頻度衝突"
+    ]
+  },
+  {
+    "id": "bag-consecutive-hand-erasable",
+    "family": "multiset",
+    "title": "公差固定の等差数列を 1 組ずつ消す",
+    "problem": "非負整数の多重集合から、長さ $K$、公差 $d>0$ の等差数列を 1 本ずつ取り除く。",
+    "result": "空にできるか判定する",
+    "path": "daily/algorithm/ConsecutiveHandErasure.hpp",
+    "aliases": [
+      "hand of straights",
+      "連続グループ",
+      "等差グループ"
+    ]
+  },
+  {
+    "id": "bag-balanced-monochrome-packs",
+    "family": "multiset",
+    "title": "同色だけで、全袋の個数差を 1 以下にする",
+    "problem": "色別個数を、各袋が一色のみで全袋の大きさの差が 1 以下となるように袋詰めする。",
+    "result": "空袋を使わない最小袋数を求める",
+    "path": "daily/algorithm/MonochromeBalancedPacking.hpp",
+    "aliases": [
+      "同色梱包",
+      "group size difference one",
+      "balanced packing"
+    ]
+  },
+  {
+    "id": "bag-ratio-pair-erasable",
+    "family": "multiset",
+    "title": "一定倍率の組を消して空にする",
+    "problem": "非負整数の多重集合から、$x$ と $rx$ を 1 個ずつ消す。",
+    "result": "全要素をペアにできるか判定する",
+    "path": "daily/algorithm/RatioPairErasure.hpp",
+    "aliases": [
+      "doubled pairs",
+      "倍数ペア",
+      "倍率ペア"
+    ]
+  },
+  {
+    "id": "bag-maximum-increasing-color-groups",
+    "family": "multiset",
+    "title": "同色を重ねず大きさが増えるグループを作る",
+    "problem": "色別上限が与えられる。各グループは同色を 2 回使わず、グループの大きさは正で狭義増加とする。余りは捨ててよい。",
+    "result": "作れるグループ数の最大値を求める",
+    "path": "daily/algorithm/IncreasingColorGroups.hpp",
+    "aliases": [
+      "increasing groups",
+      "重複なし班分け",
+      "usage limits"
+    ]
+  },
+  {
+    "id": "bag-robin-hood-multiset-distance",
+    "family": "multiset",
+    "title": "大きい山から小さい山へ 1 個移して目標にする",
+    "problem": "非負整数の山の多重集合 $P,Q$ が与えられる。差が 2 以上の 2 山を選び、高い方から低い方へ 1 個移す。並べ替えは自由。",
+    "result": "到達可能なら最小移動数を求める",
+    "path": "daily/algorithm/RobinHoodMultisetDistance.hpp",
+    "aliases": [
+      "majorization",
+      "優越順序",
+      "均等化移動",
+      "Robin Hood transfer"
+    ]
+  },
+  {
+    "id": "bag-minimum-split-peak",
+    "family": "multiset",
+    "title": "分割回数を制限して最大の山を小さくする",
+    "problem": "非負整数の各山は、1 手で任意の正整数 2 山に分けられる。操作回数に上限 $B$ がある。",
+    "result": "達成可能な最大山サイズの最小値を求める",
+    "path": "daily/algorithm/BagSplitCap.hpp",
+    "aliases": [
+      "minimum bag penalty",
+      "山の二分割",
+      "split budget"
+    ]
+  },
+  {
+    "id": "bag-same-level-carry-moves",
+    "family": "multiset",
+    "title": "同レベル K 個を次のレベルへ合成する",
+    "problem": "各レベルの個数 $P_i,Q_i$ と $K\\ge2$ に対し、同レベルの品 $K$ 個を 1 段上の品 1 個にできる。",
+    "result": "ちょうど目標になる合成回数または不可能を求める",
+    "path": "daily/algorithm/SameLevelCarryTransform.hpp",
+    "aliases": [
+      "k進繰り上がり",
+      "equal level merge",
+      "合成素材"
+    ]
+  },
+  {
+    "id": "bag-minimum-basket-exchange-cost",
+    "family": "multiset",
+    "title": "2 つの袋を値の安い交換で同じにする",
+    "problem": "非負整数の 2 袋から 1 個ずつ選び交換する。コストは交換する 2 値の小さい方である。",
+    "result": "両袋の多重集合を一致させる最小コストを求める",
+    "path": "daily/algorithm/BasketMinimumExchange.hpp",
+    "aliases": [
+      "fruit baskets",
+      "2袋を等しく",
+      "交換費用"
+    ]
+  }
+]
