@@ -54,12 +54,34 @@ for path, group in headers.items():
         assert all("anchor" in row for row in group), ("shared guide requires per-family anchor", path)
     assert len({row["family"] for row in group}) == 1, ("choose one category for a shared header", path)
 
+# One explicit home for every operation, including the older 40 named entries.
+# The six lane files are separate so a new category never requires changing another lane.
+sections = manifests.parent / "sequence_operation_sections"
+assigned = {}; declared = set()
+for family in sorted(families):
+    groups = json.loads((sections / (family + ".json")).read_text())
+    assert isinstance(groups, list) and groups, family
+    labels = set()
+    for group in groups:
+        assert set(group) == {"id", "label", "ids"} and slug.fullmatch(group["id"]), group
+        pair = (family, group["id"])
+        assert pair not in declared and group["label"] not in labels and group["label"].strip(), pair
+        assert isinstance(group["ids"], list) and group["ids"], pair
+        declared.add(pair); labels.add(group["label"])
+        for ident in group["ids"]:
+            assert ident not in assigned, ("multiple subcategories", ident)
+            assigned[ident] = pair
+assert set(assigned) == ids, ("unclassified or stale IDs", sorted(ids-set(assigned)), sorted(set(assigned)-ids))
+for op in ops:
+    assert assigned[op["id"]][0] == op["family"], op
+
 class Live(HTMLParser):
     def __init__(self):
         super().__init__()
         self.rows, self.ids, self.links = [], set(), {}
         self.entry = None
         self.groups = []
+        self.facets, self.row_facets, self.stack = set(), {}, []
         self.catalog_json = None
         self.script = False
     def handle_starttag(self, tag, attrs):
@@ -68,14 +90,25 @@ class Live(HTMLParser):
         if tag == "script" and a.get("id") == "sequence-operation-catalog":
             self.script = True
             self.catalog_json = ""
-        if tag == "details" and "data-op-family" in a: self.groups.append(a["data-op-family"])
+        if tag == "details":
+            family, section = self.stack[-1] if self.stack else (None,None)
+            if "data-op-family" in a:
+                family, section = a["data-op-family"], None
+                self.groups.append(family)
+            if "data-op-sub" in a:
+                section = a["data-op-sub"]
+                assert family and (family,section) not in self.facets and a.get("data-op-label")
+                self.facets.add((family,section))
+            self.stack.append((family,section))
         if tag == "li" and "data-op-id" in a:
             self.entry = a["data-op-id"]
             self.rows.append(self.entry)
+            self.row_facets[self.entry] = self.stack[-1] if self.stack else None
         if self.entry and tag == "a": self.links[self.entry] = a["href"]
     def handle_data(self, data):
         if self.script: self.catalog_json += data
     def handle_endtag(self, tag):
+        if tag == "details" and self.stack: self.stack.pop()
         if tag == "li": self.entry = None
         if tag == "script": self.script = False
 
@@ -91,23 +124,26 @@ if len(sys.argv) > 1:
     view = Live(); view.feed((site / "sequence-operations/index.html").read_text())
     assert set(view.rows) == ids and len(view.rows) == len(ids), (len(view.rows), len(ids))
     assert set(view.groups) == {op["family"] for op in ops}, view.groups
+    assert view.facets == declared and view.row_facets == assigned, "rendered subcategory membership"
     full = Live(); full.feed((site / "index.html").read_text())
     embedded = json.loads(full.catalog_json)
     assert sorted(embedded, key=lambda x: x["id"]) == sorted(ops, key=lambda x: x["id"])
+    anchor_ids = {}
     for path in headers:
         guide = site / (path + ".html")
-        if guide.exists():
-            try:
-                compare_examples(documents[(root / path).resolve()].read_text(), guide.read_text())
-            except ValueError as e:
-                raise ValueError(f"{path}: {e}") from e
+        assert guide.is_file(), ("operation detail missing from actual Jekyll preview", path)
+        html = guide.read_text()
+        try:
+            compare_examples(documents[(root / path).resolve()].read_text(), html)
+        except ValueError as e:
+            raise ValueError(f"{path}: {e}") from e
+        if any(op.get("anchor") for op in headers[path]):
+            actual = Live(); actual.feed(html); anchor_ids[path] = actual.ids
     for op in ops:
         u = urlsplit(view.links[op["id"]])
         assert not u.scheme and not u.netloc and u.path.endswith("/"+op["path"]+".html"), op
         assert unquote(u.fragment) == op.get("anchor", ""), op
-        guide = site / (op["path"]+".html")
-        # On PR preview, new headers may be unavailable on gh-pages.
-        # Source and authored anchors are always checked above.
-        if guide.exists() and op.get("anchor"):
-            actual = Live(); actual.feed(guide.read_text()); assert op["anchor"] in actual.ids, op
-print(f"{len(ops)} unique operations, {len(headers)} documented headers, {len(families)} supported families")
+        if op.get("anchor"):
+            assert op["anchor"] in anchor_ids[op["path"]], op
+
+print(f"{len(ops)} unique operations, {len(headers)} documented headers, {len(families)} families, {len(declared)} subcategories")

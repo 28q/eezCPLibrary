@@ -1,0 +1,170 @@
+[
+  {
+    "id": "bit-flips",
+    "label": "ビット反転と二値列の書き換え",
+    "ids": [
+      "equal-bit-pair-flip",
+      "east-facilitated-flips",
+      "clipped-lights-out-line",
+      "dyadic-interval-flip-cost",
+      "balanced-prefix-complement",
+      "exact-k-position-flips",
+      "scheduled-minority-rewrites",
+      "enclosed-run-inversion",
+      "different-neighbors-bit-flip",
+      "priced-interval-toggles",
+      "menorah-except-one-flips",
+      "circular-fixed-mask-window-flips",
+      "fixed-mask-interval-xor"
+    ]
+  },
+  {
+    "id": "window-steps",
+    "label": "区間加算・窓操作・固定形スタンプ",
+    "ids": [
+      "start-anchored-unit-intervals",
+      "two-ended-unit-increment",
+      "separated-parallel-increments",
+      "circular-unit-arc-increments",
+      "fixed-ramp-window-stamps",
+      "decimal-three-window-turns",
+      "stocked-priced-interval-steps",
+      "neighbor-splash-reduction",
+      "one-range-offset-frequency",
+      "every-window-threshold-raises",
+      "length-capped-range-increment",
+      "unit-range-addition-transform"
+    ]
+  },
+  {
+    "id": "repaint-copy",
+    "label": "塗り替え・複写・色の連続区間",
+    "ids": [
+      "ordered-point-repainting",
+      "two-ended-literal-painting",
+      "fence-horizontal-vertical-strokes",
+      "dictionary-set-one-cover",
+      "append-copy-unit-edit",
+      "single-stroke-palette",
+      "growing-component-flood-paint",
+      "proper-palette-path-distance",
+      "dyadic-literal-repaint",
+      "threshold-window-activation",
+      "right-half-copy-uniform",
+      "paint-exact-neighborhood-count",
+      "interval-extremum-overwrite",
+      "left-neighbor-copy-plan"
+    ]
+  },
+  {
+    "id": "height-profiles",
+    "label": "高さ列・隣接制約・地形の平滑化",
+    "ids": [
+      "range-minimum-erasure",
+      "neighbor-supported-growth",
+      "banded-walk-corner-flips",
+      "plateau-unit-growth",
+      "positive-component-peeling",
+      "leftmost-uphill-increment",
+      "discrete-water-pour",
+      "weighted-zigzag-decrements",
+      "maximum-mountain-under-caps",
+      "asymmetric-slope-lowering"
+    ]
+  },
+  {
+    "id": "merge-split",
+    "label": "隣接結合・数値の分割・区間縮約",
+    "ids": [
+      "equal-level-neighbor-merges",
+      "saturating-adjacent-absorption",
+      "ordered-midpoint-refinement",
+      "ordered-kary-pile-merges",
+      "prefix-min-suffix-max-collapse",
+      "mex-contraction-zero-count",
+      "leftmost-min-sum-contractions",
+      "median-triple-contraction",
+      "ordered-positive-split-repair",
+      "noncoprime-neighbor-merges",
+      "nondecreasing-segment-sum-merges",
+      "ordered-monotone-pair-split",
+      "strict-neighbor-absorption"
+    ]
+  },
+  {
+    "id": "erase-survive",
+    "label": "削除・折りたたみ・残す部分列",
+    "ids": [
+      "monotone-point-erasure",
+      "lower-neighbor-erasure",
+      "balloon-erasure-survivors",
+      "complement-pair-erasure",
+      "equal-endpoint-block-erasure",
+      "parallel-descent-erosion",
+      "mirror-crease-folding",
+      "weighted-unequal-pair-retention",
+      "end-removal-target-sum",
+      "three-block-difference-erasure",
+      "illegal-car-removal-costs"
+    ]
+  },
+  {
+    "id": "value-order",
+    "label": "値の置換・挿入で順序を整える",
+    "ids": [
+      "mex-point-permutation-repair",
+      "swap-unit-value-alignment",
+      "increasing-replacement-palette",
+      "absolute-distance-sorting-centers",
+      "bank-complement-sorting",
+      "mirrored-difference-changes",
+      "pair-sum-gap-insertion",
+      "deque-insertion-inversion-minimum",
+      "parallel-modulo-increment-sorting"
+    ]
+  },
+  {
+    "id": "prefix-algebra",
+    "label": "一括数値操作・接頭辞と窓の条件",
+    "ids": [
+      "signed-left-donor-plan",
+      "global-double-point-increments",
+      "neighbor-gcd-consensus",
+      "shared-bit-floor-halving",
+      "prefix-mex-append-construction",
+      "maximum-zero-prefix-repairs",
+      "pivot-minimum-prefix-sign-flips",
+      "equal-cyclic-window-sum-edits"
+    ]
+  },
+  {
+    "id": "line-travel",
+    "label": "一次元の伝播・移送・端からの消費",
+    "ids": [
+      "multiseed-line-broadcast",
+      "double-jump-binary-traffic",
+      "seeded-energy-expansion",
+      "original-stock-heap-retreat",
+      "minimum-front-queue-removal",
+      "zero-bounce-clear-starts",
+      "alternating-end-consumption",
+      "two-road-checkpoint-collection",
+      "indivisible-right-bulk-push"
+    ]
+  },
+  {
+    "id": "stock-calendar",
+    "label": "在庫・予算・時間指定付き操作",
+    "ids": [
+      "minimum-subset-window-coupons",
+      "interval-ticket-allocation",
+      "indivisible-window-prefix",
+      "budget-radius-power-floor",
+      "suffix-halving-key-plan",
+      "budgeted-buffer-resizing",
+      "earliest-calendar-marking",
+      "ordered-cooldown-waits",
+      "stocked-range-chmin-plan"
+    ]
+  }
+]

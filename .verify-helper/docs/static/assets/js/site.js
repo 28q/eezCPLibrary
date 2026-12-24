@@ -209,8 +209,10 @@
       /^(?:segmenttree|int32mintree|bitsegmenttree)$/, "segmenttree"]
   ];
 
+  const operationText = typeof document === "undefined" ? require("./sequence-operation-text.js") : window.eezOperationText;
+
   function parseQuery(value) {
-    const normalized = normalize(value);
+    const normalized = normalize(operationText.canonical(value));
     const key = compact(normalized).replace(/[、,+＋]/gu, "");
     const words = normalized.split(/[\s、,]+/u).filter(word => word && word !== "+");
     const terms = [];
@@ -237,6 +239,12 @@
     if (!terms.length) return 0;
     const problemScore = mode !== "title" && problem?.[1].test(record.file)
       && record.card.dataset.kind === "library" ? (record.file === problem[2] ? 500 : 190) : 0;
+    // An independently named, anchored operation can share a guide with others.
+    if (key && record.namedTitles?.has(key)) return 180 + problemScore;
+    // Only in title mode: a query may match one named operation title. It must
+    // not fabricate a match across two different operations in a shared header.
+    if (mode === "title" && record.namedTitles &&
+        [...record.namedTitles].some(title => terms.every(term => term.key && title.includes(term.key)))) return 46;
     let score = 0;
     for (const term of terms) {
       let strength = 0;
@@ -269,22 +277,24 @@
 
   function makeSearchRecord(card, index, operations) {
     const named = operations instanceof Map ? operations.get(card.dataset.path) || [] : [];
-    const opAliases = named.flatMap(op => [op.title, ...op.aliases]).map(compact).join(" ");
+    const guideKey = value => compact(operationText.canonical(value));
+    const opAliases = named.flatMap(op => [op.id, op.title, ...op.aliases]).map(guideKey).join(" ");
     const path = card.dataset.path;
     const file = compact(path.split("/").pop().replace(/\.(?:hpp|test\.cpp)$/iu, ""));
     const name = compact(card.dataset.title);
+    const namedTitles = new Set(named.flatMap(op => [guideKey(op.id), guideKey(op.title)]));
     const titleKey = name + " " + file;
     const titleWords = normalize((card.dataset.title + " " + path.split("/").pop())
       .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
       .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2")).split(/[^a-z0-9]+/u);
-    const tags = [compact(card.dataset.tags), opAliases].filter(Boolean).join(" ");
+    const tags = [guideKey(card.dataset.tags), opAliases].filter(Boolean).join(" ");
     const statement = compact(card.querySelector(".guide-problem")?.textContent);
     const fields = [path, card.dataset.tags, statement, card.dataset.guideProblem,
       card.dataset.guideSummary, card.dataset.guideHow, card.dataset.guideCost,
       card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints, ...named.flatMap(op => [op.problem, op.result])];
     // Keep separate fields apart to avoid matches across field boundaries.
-    const guide = fields.filter(Boolean).map(compact).join(" ");
-    return {card, path, file, name, titleKey, titleWords, tags, statement, guide, index,
+    const guide = fields.filter(Boolean).map(guideKey).join(" ");
+    return {card, path, file, name, titleKey, titleWords, namedTitles, tags, statement, guide, index,
       operationFamily: named[0]?.family, helper: card.dataset.kind === "library" && !named.length && !card.hasAttribute("data-tags")};
   }
 

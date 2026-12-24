@@ -217,14 +217,29 @@ console.log(operationRanks + " bilingual/problem-ID rankings and both transform 
 
 for (const [file, ops] of operations) {
   const record = records.find(r => r.path === file);
-  if (!record) continue; // generated pages can lag on a PR
+  assert.ok(record, "missing named operation on the rendered homepage: " + file);
   const broad = ops[0].family === "text" ? "string" : ops[0].family === "grid" ? "grid" : "sequence";
   for (const [topic, child] of transformChips) {
     assert.equal(topicMatches(topic, record), topic.id === broad, file + " broad " + topic.id);
     assert.equal(topicMatches(topic, record, child), topic.id === broad, file + " transform " + topic.id);
   }
   for (const op of ops) {
-    for (const alias of op.aliases)
+    for (const title of [op.id, op.title]) {
+      assert.ok(searchScore(record, parseQuery(title), "title") >= 0, file + ": " + title);
+    }
+    for (const alias of [op.id, op.title, ...op.aliases])
       assert.ok(searchScore(record, parseQuery(alias), "guide") >= 0, file + ": " + alias);
   }
 }
+
+// End-to-end judge-ID queries across the six lanes, using the actual home cards.
+// The aliases may be authored with different spacing from a contestant's input.
+for (const [query, name] of [
+  ["ＢＯＪ 3006", "daily/algorithm/PermutationConstructionPuzzles.hpp"],
+  ["CF 1481_C", "daily/algorithm/OrderedPointRepainting.hpp"],
+  ["ABC259C", "daily/string/RunStretchPlan.hpp"],
+  ["LeetCode-2616", "daily/algorithm/PairDifferenceBottleneck.hpp"],
+  ["差ボトルネック", "daily/algorithm/PairDifferenceBottleneck.hpp"],
+  ["abc-351-d", "daily/algorithm/StickyMagnetGrid.hpp"],
+  ["ＡＢＣ３２０＿Ｅ", "daily/algorithm/ReturningWorkerDispatch.hpp"],
+]) assert.equal(top(query)[0], name, query);

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "adjacent",
+    "label": "隣接交換・交差",
+    "ids": [
+      "gather-k-consecutive-marks",
+      "minimum-color-block-order",
+      "sort-with-single-use-boundaries",
+      "best-free-cut-adjacent-swaps",
+      "weighted-adjacent-crossing-products",
+      "double-sort-by-adjacent-columns",
+      "sort-two-parity-rails",
+      "gather-sorted-all-label-prefixes",
+      "adjacent-swaps-under-lexicographic-bound",
+      "alternate-parity-by-adjacent-swaps",
+      "inversion-only-adjacent-swaps",
+      "alternate-extrema-to-ends-by-adjacent-swaps"
+    ]
+  },
+  {
+    "id": "guarded-swaps",
+    "label": "制約付き交換・サイクル",
+    "ids": [
+      "weighted-swap-cost",
+      "join-permutation-cycles",
+      "minimum-deranging-swaps",
+      "sort-optimal-arbitrary-triples",
+      "sort-by-distant-swaps",
+      "sort-with-increasing-spare",
+      "sort-priced-by-index-distance",
+      "cap-cycle-lengths-by-swaps",
+      "self-offset-permutation-sort",
+      "complete-bipartite-swap-distance",
+      "least-permutation-consecutive-wide-swaps",
+      "permute-even-sum-triples",
+      "swap-pair-with-gcd-equal-global-min",
+      "sort-with-prime-interval-lengths",
+      "nearest-permutation-with-one-swap",
+      "fixed-stride-swap-plan",
+      "leaf-routed-edge-swaps",
+      "star-swap-plan",
+      "swap-rearrangement",
+      "value-gap-swap-index"
+    ]
+  },
+  {
+    "id": "blocks",
+    "label": "反転・回転・ブロック移動",
+    "ids": [
+      "burnt-pancake-plan",
+      "descending-prefix-rotations",
+      "least-one-interval-reversal",
+      "minimum-disjoint-reversals",
+      "reorder-and-orient-blocks",
+      "recursively-swap-equal-halves",
+      "unit-rotations-and-global-reversal",
+      "interchange-unknown-adjacent-blocks",
+      "exchange-two-equal-length-blocks",
+      "reverse-one-chosen-subsequence",
+      "reinsert-a-consecutive-pair",
+      "slide-two-stones-into-hole",
+      "swap-equal-prefix-and-suffix",
+      "reverse-intervals-with-equal-ends",
+      "sort-deck-by-reversing-packet-order",
+      "take-suffix-blocks-for-largest-deck",
+      "adjacent-triple-rotation",
+      "move-to-end-transform",
+      "one-interval-rearrangement",
+      "pancake-prefix-rearrangement",
+      "single-element-relocation",
+      "single-sequence-splice",
+      "suffix-front-rotation-walks"
+    ]
+  },
+  {
+    "id": "sort-process",
+    "label": "ソート手順・同時操作",
+    "ids": [
+      "left-to-right-swap-passes",
+      "independent-sort-chunks",
+      "route-fixed-adjacent-comparators",
+      "skip-one-prescribed-swap",
+      "reversort-prescribed-cost",
+      "sort-by-stable-value-thresholds",
+      "forced-pop-stack-hitting-time",
+      "alternate-parity-edge-sort",
+      "scheduled-sorts-of-prefixes",
+      "swap-updates-on-collecting-passes",
+      "maximize-after-one-fixed-window-sort",
+      "draft-remaining-neighbors-of-strongest",
+      "forced-alternating-odd-even-sort-phases",
+      "parallel-swap-rounds",
+      "single-stable-sort-intervals",
+      "stable-partition-rounds",
+      "two-round-swap-plan"
+    ]
+  },
+  {
+    "id": "assignment",
+    "label": "ペア・人への割当",
+    "ids": [
+      "seat-couples-together",
+      "reorder-pairs-to-mirrored-rows",
+      "flip-columns-both-rows-increasing",
+      "arrange-avoiding-forbidden-label",
+      "maximize-strict-pairwise-wins",
+      "minimum-column-flips-into-two-permutations",
+      "avoid-all-equalities-with-index-price",
+      "complete-chords-for-maximum-crossings",
+      "assign-directed-values-to-permutation-slots",
+      "maximize-satisfied-gift-wishes-without-self"
+    ]
+  },
+  {
+    "id": "construction",
+    "label": "条件を満たす配置",
+    "ids": [
+      "strict-wiggle-arrangement",
+      "space-repeated-labels",
+      "least-permutation-with-comparison-pattern",
+      "permute-to-prescribed-interval-sum",
+      "arrange-exact-interior-peak-valley-counts",
+      "arrange-avoiding-intermediate-averages",
+      "greatest-distanced-double-occurrences",
+      "prescribe-number-of-neighbor-gaps",
+      "strict-order-replacements-with-fixed-positions",
+      "all-shortest-contiguous-erasures-for-sorting"
+    ]
+  },
+  {
+    "id": "reconstruction",
+    "label": "観測・記録から復元",
+    "ids": [
+      "anchor-one-occurrence-of-each-symbol",
+      "reconstruct-timeline-indexed-insertions",
+      "reconstruct-queue-by-taller-predecessors",
+      "extreme-permutations-for-prefix-maxima",
+      "restore-permutation-from-unordered-triples",
+      "restore-unspecified-priority-queue-insertions",
+      "realize-partial-next-greater-indices",
+      "decompose-pointwise-maximum-of-permutations"
+    ]
+  },
+  {
+    "id": "enumeration",
+    "label": "手順の数え上げ・逆像",
+    "ids": [
+      "count-shortest-transposition-schedules",
+      "count-one-round-adjacent-matchings",
+      "count-reorders-winning-at-every-position",
+      "count-west-stack-sort-preimages",
+      "count-orders-preserving-insertion-bst",
+      "count-divisibility-position-arrangements",
+      "count-exact-preserved-successions",
+      "count-preimages-of-optimal-single-reversal"
+    ]
+  },
+  {
+    "id": "optimization",
+    "label": "順位・得点・費用の最適化",
+    "ids": [
+      "longest-equal-run-one-swap",
+      "choose-swap-minimizing-inversion-count",
+      "maximize-colored-swaps-among-shortest-sorts",
+      "maximize-prefix-or-by-reordering",
+      "rotation-costs-of-circular-seat-assignment",
+      "order-blocks-for-cross-pair-score",
+      "minimize-total-adjacent-distance-to-rankings",
+      "reverse-one-interval-for-maximum-dot-product",
+      "initial-credit-of-each-cyclic-event-order"
+    ]
+  }
+]
