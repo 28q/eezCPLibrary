@@ -1,0 +1,43 @@
+name: Sequence transport I
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/TreeHoleSlide.hpp'
+      - 'docs/algorithm/TreeHoleSlide.md'
+      - 'daily/algorithm/PathIndependentTokenSlide.hpp'
+      - 'docs/algorithm/PathIndependentTokenSlide.md'
+      - 'daily/algorithm/TreePathReorientation.hpp'
+      - 'docs/algorithm/TreePathReorientation.md'
+      - 'daily/algorithm/TreeTelephoneInform.hpp'
+      - 'docs/algorithm/TreeTelephoneInform.md'
+      - 'daily/algorithm/TreePebbleGather.hpp'
+      - 'docs/algorithm/TreePebbleGather.md'
+      - 'daily/algorithm/TreePacketEvacuation.hpp'
+      - 'docs/algorithm/TreePacketEvacuation.md'
+      - 'daily/algorithm/TreeCarpoolGather.hpp'
+      - 'docs/algorithm/TreeCarpoolGather.md'
+      - 'daily/algorithm/TreeRadiusCollectionWalk.hpp'
+      - 'docs/algorithm/TreeRadiusCollectionWalk.md'
+      - 'daily/algorithm/LineSweepAgents.hpp'
+      - 'docs/algorithm/LineSweepAgents.md'
+      - 'daily/algorithm/LineRepairDepots.hpp'
+      - 'docs/algorithm/LineRepairDepots.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch01.cpp'
+      - 'tests/sequence_transport/check_batch01.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_01.json'
+      - '.github/workflows/sequence-transport-01.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch01.py
