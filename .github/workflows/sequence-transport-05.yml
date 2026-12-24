@@ -1,0 +1,43 @@
+name: Sequence transport V
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/CircularHoleSlide.hpp'
+      - 'docs/algorithm/CircularHoleSlide.md'
+      - 'daily/algorithm/RoundTripFrogStones.hpp'
+      - 'docs/algorithm/RoundTripFrogStones.md'
+      - 'daily/algorithm/PortalDieRoute.hpp'
+      - 'docs/algorithm/PortalDieRoute.md'
+      - 'daily/algorithm/KeyDoorCourier.hpp'
+      - 'docs/algorithm/KeyDoorCourier.md'
+      - 'daily/algorithm/EscapeBeforeSpread.hpp'
+      - 'docs/algorithm/EscapeBeforeSpread.md'
+      - 'daily/algorithm/PassengerBusWait.hpp'
+      - 'docs/algorithm/PassengerBusWait.md'
+      - 'daily/algorithm/UndirectedStreetInspection.hpp'
+      - 'docs/algorithm/UndirectedStreetInspection.md'
+      - 'daily/algorithm/TaxiFleetChains.hpp'
+      - 'docs/algorithm/TaxiFleetChains.md'
+      - 'daily/algorithm/NoWaitTokenMeeting.hpp'
+      - 'docs/algorithm/NoWaitTokenMeeting.md'
+      - 'daily/algorithm/HanoiConfigurationDistance.hpp'
+      - 'docs/algorithm/HanoiConfigurationDistance.md'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/batch05.cpp'
+      - 'tests/sequence_transport/check_batch05.py'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport_05.json'
+      - '.github/workflows/sequence-transport-05.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch05.py
