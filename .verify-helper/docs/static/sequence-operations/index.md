@@ -9,6 +9,10 @@ title: 列の操作で選ぶ
 
 同じ「並べ替え」でも、**何を 1 手と数えるか**で答えが変わる。たとえば `abcd → dcba` は、隣接交換なら 6 手、接頭辞反転なら 1 手、重ならない交換を同時に行えるなら 1 ラウンド。
 
+{% include sequence_operation_chooser.html %}
+
+<details markdown="1"><summary>似た操作の選び分け・具体例</summary>
+
 ## 2 位置の値を交換する
 
 | 問題文で許される操作 | 選ぶライブラリと返るもの |
@@ -75,5 +79,7 @@ title: 列の操作で選ぶ
 [symbol]: https://28q.github.io/eezCPLibrary/daily/string/GlobalSymbolReplacementPlan.hpp.html
 [extreme]: https://28q.github.io/eezCPLibrary/daily/algorithm/IntervalExtremumOverwrite.hpp.html
 [corner]: https://28q.github.io/eezCPLibrary/daily/algorithm/RectangleCornerFlips.hpp.html
+
+</details>
 
 </article>

@@ -258,7 +258,18 @@
     return score + problemScore;
   }
 
-  function makeSearchRecord(card, index) {
+  function operationMap(rows) {
+    const byPath = new Map();
+    for (const row of rows) {
+      if (!byPath.has(row.path)) byPath.set(row.path, []);
+      byPath.get(row.path).push(row);
+    }
+    return byPath;
+  }
+
+  function makeSearchRecord(card, index, operations) {
+    const named = operations instanceof Map ? operations.get(card.dataset.path) || [] : [];
+    const opAliases = named.flatMap(op => [op.title, ...op.aliases]).map(compact).join(" ");
     const path = card.dataset.path;
     const file = compact(path.split("/").pop().replace(/\.(?:hpp|test\.cpp)$/iu, ""));
     const name = compact(card.dataset.title);
@@ -266,19 +277,22 @@
     const titleWords = normalize((card.dataset.title + " " + path.split("/").pop())
       .replace(/([a-z0-9])([A-Z])/gu, "$1 $2")
       .replace(/([A-Z])([A-Z][a-z])/gu, "$1 $2")).split(/[^a-z0-9]+/u);
-    const tags = compact(card.dataset.tags);
+    const tags = [compact(card.dataset.tags), opAliases].filter(Boolean).join(" ");
     const statement = compact(card.querySelector(".guide-problem")?.textContent);
     const fields = [path, card.dataset.tags, statement, card.dataset.guideProblem,
       card.dataset.guideSummary, card.dataset.guideHow, card.dataset.guideCost,
-      card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints];
+      card.dataset.guideGiven, card.dataset.guideFind, card.dataset.guideConstraints, ...named.flatMap(op => [op.problem, op.result])];
     // Keep separate fields apart to avoid matches across field boundaries.
     const guide = fields.filter(Boolean).map(compact).join(" ");
     return {card, path, file, name, titleKey, titleWords, tags, statement, guide, index,
-      helper: card.dataset.kind === "library" && !card.hasAttribute("data-tags")};
+      operationFamily: named[0]?.family, helper: card.dataset.kind === "library" && !named.length && !card.hasAttribute("data-tags")};
   }
 
   function topicMatches(topic, record, child) {
     if (record.card.dataset.kind !== "library") return false;
+    if (record.operationFamily && child?.[0] === "transform" && (topic.id === "sequence" || topic.id === "string")) {
+      return topic.id === (record.operationFamily === "text" ? "string" : record.operationFamily === "grid" ? "grid" : "sequence");
+    }
     const identity = record.path.toLowerCase();
     const directory = record.path.split("/").slice(-2, -1)[0];
     if (!topic.dirs.includes(directory) && !topic.extra?.test(identity)) return false;
@@ -379,11 +393,12 @@
     ]
   };
 
-  function catalogCategory(path) {
+  function catalogCategory(path, family) {
     const [tier, directory, ...rest] = path.toLowerCase().split("/");
     if (!path.toLowerCase().endsWith(".hpp")) return "reference-files/verification";
     if (tier !== "daily" && tier !== "fast") return "reference-files/compatibility";
     if (rest.length === 0 || rest.slice(0, -1).includes("detail")) return tier + "/internal";
+    if (family) return tier + (family === "grid" ? "/algorithm/grid-transform" : family === "text" ? "/string/transform" : "/sequence/transform");
     const file = rest.at(-1).slice(0, -4).replace(/[-_]/gu, "");
     const classification = categoryRules[directory]?.find(([, pattern]) => pattern.test(file))?.[0]
       ?? ({fps: "polynomial/fps", convolution: "polynomial/convolution"}[directory])
@@ -395,12 +410,12 @@
     return path.split("/").map(id => categoryLabels[id] ?? id).join(" / ");
   }
 
-  function buildCategoryTree(root, cards) {
+  function buildCategoryTree(root, cards, operations) {
     if (!root) return;
     const tree = new Map();
     for (const card of cards) {
       if (card.dataset.kind !== "library") continue;
-      const category = catalogCategory(card.dataset.path);
+      const category = catalogCategory(card.dataset.path, operations.get(card.dataset.path)?.[0]?.family);
       card.dataset.category = category;
       const badge = card.querySelector(".library-category");
       if (badge) badge.textContent = catalogLabel(category);
@@ -460,7 +475,8 @@
     const cards = Array.from(document.querySelectorAll("[data-library-card]"));
     if (!searchInput || cards.length === 0) return;
 
-    buildCategoryTree(document.getElementById("category-tree"), cards);
+    const operations = operationMap(JSON.parse(document.getElementById("sequence-operation-catalog")?.textContent || "[]"));
+    buildCategoryTree(document.getElementById("category-tree"), cards, operations);
     const filterToggle = document.getElementById("filter-toggle");
     if (filterToggle) {
       filterToggle.parentElement.classList.add("can-collapse");
@@ -492,7 +508,7 @@
     const state = {kind: "all", status: "all", category: "all", topic: null, child: null,
       mode: modes.find(mode => mode.checked)?.value ?? "guide"};
     const guidePlaceholder = searchInput.placeholder;
-    const records = cards.map(makeSearchRecord);
+    const records = cards.map((card, i) => makeSearchRecord(card, i, operations));
     const grids = new Map();
     for (const record of records) {
       const grid = record.card.parentElement;
@@ -732,7 +748,7 @@
   }
 
   if (typeof document === "undefined") {
-    module.exports = {catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
+    module.exports = {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics};
   } else if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initialize);
   } else {
