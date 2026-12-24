@@ -3,9 +3,13 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const {catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
+const {operationMap, catalogCategory, catalogLabel, makeSearchRecord, parseQuery, searchScore, topicMatches, topics} =
   require(path.resolve(process.argv[2]));
 const fixtures = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+
+const manifestDir = path.join(__dirname, "static/_data/sequence_operations");
+const operations = operationMap(fs.readdirSync(manifestDir).filter(f => f.endsWith(".json"))
+  .flatMap(f => JSON.parse(fs.readFileSync(path.join(manifestDir, f), "utf8"))));
 
 const records = fixtures.map(([attrs, problem], index) => {
   const dataset = Object.fromEntries(Object.entries(attrs)
@@ -15,7 +19,7 @@ const records = fixtures.map(([attrs, problem], index) => {
     dataset,
     hasAttribute: name => Object.hasOwn(attrs, name),
     querySelector: () => problem ? {textContent: problem} : null
-  }, index);
+  }, index, operations);
 });
 
 function top(query, mode = "guide") {
@@ -210,3 +214,12 @@ for (const [stem, family, ...queries] of operationCases) {
 }
 console.log(operationRanks + " bilingual/problem-ID rankings and both transform chips for "
   + operationRecords + "/" + operationCases.length + " available named operation cards");
+
+for (const [file, ops] of operations) {
+  const record = records.find(r => r.path === file);
+  if (!record) continue; // generated pages can lag on a PR
+  for (const op of ops) {
+    for (const alias of op.aliases)
+      assert.ok(searchScore(record, parseQuery(alias), "guide") >= 0, file + ": " + alias);
+  }
+}

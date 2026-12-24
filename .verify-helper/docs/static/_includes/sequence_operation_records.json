@@ -1,0 +1,6 @@
+[{%- assign op_sep = "" -%}
+{%- for batch in site.data.sequence_operations -%}
+  {%- for op in batch[1] -%}
+    {{ op_sep }}{{ op | jsonify | replace: "<", "\u003c" }}{%- assign op_sep = "," -%}
+  {%- endfor -%}
+{%- endfor -%}]
