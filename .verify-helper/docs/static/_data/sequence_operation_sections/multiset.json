@@ -18,7 +18,10 @@
       "bag-minimum-fresh-positive-sum",
       "bag-minimum-avoiding-set-maximum",
       "bag-max-mex-insert-growth",
-      "bag-label-frequency-self-quota"
+      "bag-label-frequency-self-quota",
+      "bag-score-frequency-classes",
+      "bag-active-cohort-set-add",
+      "bag-global-label-substitute-total"
     ]
   },
   {
@@ -40,7 +43,15 @@
       "bag-best-allowed-menu-pair",
       "bag-descending-ledger-pairing",
       "bag-wildcard-color-pairs",
-      "bag-pair-with-guest-height"
+      "bag-pair-with-guest-height",
+      "bag-disjoint-preference-pair-count",
+      "bag-top-pair-sum-receipts",
+      "bag-high-low-card-rounds",
+      "bag-optimal-agreeing-dice",
+      "bag-disjoint-equal-sum-barter",
+      "bag-strict-winning-assignments",
+      "bag-best-near-value-trade",
+      "bag-finite-deck-hand-strength"
     ]
   },
   {
@@ -71,7 +82,10 @@
       "bag-splitting-worker-blocks",
       "bag-increasing-unit-split",
       "bag-split-and-cede-largest-baskets",
-      "bag-largest-midpoint-splits"
+      "bag-largest-midpoint-splits",
+      "bag-bounded-diameter-groups",
+      "bag-threshold-patience-stack-removal",
+      "bag-movable-group-maximum-floor"
     ]
   },
   {
@@ -100,7 +114,8 @@
       "bag-positive-blank-sum",
       "bag-uniform-domino-face",
       "bag-lossy-liquid-leveling",
-      "bag-paired-or-single-increments"
+      "bag-paired-or-single-increments",
+      "bag-next-lower-existing-level"
     ]
   },
   {
@@ -120,7 +135,15 @@
       "bag-minimum-radix-coin-actions",
       "bag-dyadic-bulk-cover",
       "bag-trade-for-prefix-volumes",
-      "bag-ordered-dual-discounts"
+      "bag-ordered-dual-discounts",
+      "bag-bounded-wallet-with-change",
+      "bag-greedy-coin-variety",
+      "bag-market-clearing-price",
+      "bag-single-or-joint-orders",
+      "bag-three-note-exact-count",
+      "bag-limited-display-or-cash",
+      "bag-first-special-price-purchases",
+      "bag-roulette-target-credit"
     ]
   },
   {
@@ -144,7 +167,15 @@
       "bag-funded-project-selection",
       "bag-portioned-package-kits",
       "bag-perishable-lot-consumption",
-      "bag-two-star-unlock-completion"
+      "bag-two-star-unlock-completion",
+      "bag-one-drink-fruit-feast",
+      "bag-harvest-uniform-growth",
+      "bag-exchange-labelled-nests",
+      "bag-joint-stock-two-recipes",
+      "bag-square-rectangle-stick-stock",
+      "bag-decimal-growth-population",
+      "bag-overlapping-production-streams",
+      "bag-three-counter-transfers"
     ]
   },
   {
@@ -175,7 +206,21 @@
       "bag-signed-product-selection",
       "bag-largest-stick-polygon",
       "bag-coordinate-maximum-join",
-      "bag-widely-spaced-selection"
+      "bag-widely-spaced-selection",
+      "bag-reference-copy-error-reduction",
+      "bag-top-trading-house-cycles",
+      "bag-largest-remainder-seats",
+      "bag-transferable-runoff-ballots",
+      "bag-increasing-multibag-selections",
+      "bag-integral-average-subsets",
+      "bag-processor-startup-groups",
+      "bag-high-value-refractory-days",
+      "bag-first-repeat-flower-value",
+      "bag-majority-dominant-runner",
+      "bag-reward-quest-cooldown",
+      "bag-best-fixed-size-mixture",
+      "bag-select-distinct-label-subsets",
+      "bag-subset-spread-total"
     ]
   },
   {
@@ -195,7 +240,10 @@
       "bag-copy-or-decrement-sum",
       "bag-majority-safe-evacuation",
       "bag-uniform-plate-depletion",
-      "bag-absorb-or-edit-motes"
+      "bag-absorb-or-edit-motes",
+      "bag-adversarial-countdown-removals",
+      "bag-limited-growth-multipliers",
+      "bag-consecutive-residue-discard-chain"
     ]
   }
 ]

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-active-cohort-set-add",
+    "family": "multiset",
+    "title": "出席者を切り替えて全員に出席人数分を配る",
+    "problem": "各手で指定の一人の出席を反転し、その直後の出席者全員に現在の出席人数と同じ点を加える。",
+    "result": "全手後の各人の累積点を求める",
+    "path": "daily/algorithm/ActiveCohortRewards.hpp",
+    "aliases": [
+      "ABC347E",
+      "set add query",
+      "出席中全員 人数配点"
+    ]
+  },
+  {
+    "id": "bag-roulette-target-credit",
+    "family": "multiset",
+    "title": "得点くじを選び、目標点までの期待費用を最小にする",
+    "problem": "各くじには正の購入費と等確率の非負整数の出目列がある。各回、過去の得点を見て購入するくじを選べる。",
+    "result": "目標以上を得る最小期待費用と残り点数別の購入先を求める",
+    "path": "daily/algorithm/TargetCreditRoulette.hpp",
+    "aliases": [
+      "ABC314E",
+      "roulette expected cost",
+      "外れくじ 期待コスト 目標得点"
+    ]
+  },
+  {
+    "id": "bag-overlapping-production-streams",
+    "family": "multiset",
+    "title": "毎日一つ生産器を起動し、最速で目標量に届く",
+    "problem": "各日一台を選んで起動する。種類 $(t,d)$ の生産器は起動日から $t$ 日間、毎日 $d$ 個ずつ独立して生産する。同じ種類を何台でも起動できる。",
+    "result": "累計生産量が目標に届く最初の日数を求める",
+    "path": "daily/algorithm/OverlappingProductionStreams.hpp",
+    "aliases": [
+      "ABC303F",
+      "damage over time",
+      "寿命つき生産 重ね掛け 累積生産"
+    ]
+  },
+  {
+    "id": "bag-best-near-value-trade",
+    "family": "multiset",
+    "title": "価格差に上限を付けて二袋から一品ずつ選ぶ",
+    "problem": "別々の二袋から一つずつ選ぶ。選んだ値の絶対差は $D$ 以下でなければならない。",
+    "result": "二品の和が最大となる元の添字とその和を返す",
+    "path": "daily/algorithm/BestNearbyBagTrade.hpp",
+    "aliases": [
+      "ABC302D",
+      "implicit restrictions",
+      "価格差 最大和 二袋"
+    ]
+  },
+  {
+    "id": "bag-consecutive-residue-discard-chain",
+    "family": "multiset",
+    "title": "同じ剰余か次の剰余の札を続けて捨てる",
+    "problem": "最初は任意の札を捨てる。以後、直前が $x$ なら $x$ または $(x+1)\\bmod M$ が描かれた札を一枚捨てられる。",
+    "result": "残る札の値の和の最小値を求める",
+    "path": "daily/algorithm/DiscardConsecutiveResidues.hpp",
+    "aliases": [
+      "ABC277D",
+      "takahashi solitaire",
+      "剰余札 循環 連続 消去"
+    ]
+  },
+  {
+    "id": "bag-threshold-patience-stack-removal",
+    "family": "multiset",
+    "title": "山札を頂上の順に置き、規定枚数で山ごと取り除く",
+    "problem": "値が互いに異なるカードが順に到着する。値以上の頂上のうち最小の山に置き、なければ新しい山を作る。山の枚数が $K$ に達したら山全体を除去する。",
+    "result": "到着添字ごとに除去された手数を返す",
+    "path": "daily/algorithm/ThresholdPatienceRemoval.hpp",
+    "aliases": [
+      "ABC260D",
+      "draw your cards",
+      "パイル 山札 消える時刻"
+    ]
+  },
+  {
+    "id": "bag-select-distinct-label-subsets",
+    "family": "multiset",
+    "title": "全て異なるラベルからなる品の選び方を数える",
+    "problem": "ラベル付きの品から $K$ 個を選び、同じラベルを二つ以上使わない。等しいラベルでも個々の品は区別する。",
+    "result": "条件を満たす添字部分集合の個数を指定した法で求める",
+    "path": "daily/algorithm/DistinctLabelSubsets.hpp",
+    "aliases": [
+      "ABC252D",
+      "distinct trio",
+      "異色組合せ 異なるラベル 選び方"
+    ]
+  },
+  {
+    "id": "bag-finite-deck-hand-strength",
+    "family": "multiset",
+    "title": "有限の数字山札から一枚ずつ配った時の勝率を求める",
+    "problem": "数字1から9の札が各 $K$ 枚あり、二人が既に四枚ずつ持つ。残りから一枚ずつ無復元で配り、各手札の値を $\\sum_d d\\,10^{c_d}$ とする。",
+    "result": "先手が厳密に大きな値を得る確率を既約分数で返す",
+    "path": "daily/algorithm/FiniteDeckDigitDuel.hpp",
+    "aliases": [
+      "ABC193D",
+      "poker digit deck",
+      "数字札 残り山札 無復元 勝率"
+    ]
+  },
+  {
+    "id": "bag-global-label-substitute-total",
+    "family": "multiset",
+    "title": "袋の同じ値を一括で置き換え総和を更新する",
+    "problem": "非負整数の袋に対し、値 $x$ の品を全て同時に $y$ に変える操作を繰り返す。",
+    "result": "操作後の値の総和と、任意の指定値の個数を返す",
+    "path": "daily/algorithm/GlobalBagSubstitutions.hpp",
+    "aliases": [
+      "ABC171D",
+      "replacing bag values",
+      "一括置換 全品 総和 同値"
+    ]
+  },
+  {
+    "id": "bag-movable-group-maximum-floor",
+    "family": "multiset",
+    "title": "所属が変わるたびに各組の最高評価のうち最も低い値を求める",
+    "problem": "各人が評価値と所属する組を持つ。指定された人を別の組に移す。",
+    "result": "空の組を除き、各組の最高評価の最小値を動的に求める",
+    "path": "daily/algorithm/MovableGroupMaxima.hpp",
+    "aliases": [
+      "ABC170E",
+      "smart infants",
+      "幼児 移籍 組内最大 最小"
+    ]
+  },
+  {
+    "id": "bag-three-counter-transfers",
+    "family": "multiset",
+    "title": "指定された二種類の在庫間で一つずつ融通する",
+    "problem": "非負の在庫 $A,B,C$ がある。各手で二つの異なる種類が指定され、どちらかからもう一方へちょうど1個を移す。",
+    "result": "どの途中在庫も負にならずに全手を行えるか判定し、各手の受取側を返す",
+    "path": "daily/algorithm/ThreeCounterTransferPlan.hpp",
+    "aliases": [
+      "ABC166F",
+      "three variables game",
+      "三在庫 指定ペア 負にしない移転"
+    ]
+  },
+  {
+    "id": "bag-subset-spread-total",
+    "family": "multiset",
+    "title": "全ての定数個選択について最大値と最小値の差を足す",
+    "problem": "符号付き整数の袋からちょうど $K$ 個を選ぶ。等しい値でも元の添字が異なれば別の選択とする。",
+    "result": "全選択の最大値と最小値の差の総和を法 $10^9+7$ で求める",
+    "path": "daily/algorithm/FixedSubsetSpreadSum.hpp",
+    "aliases": [
+      "ABC151E",
+      "max-min sums",
+      "全組合せ 範囲 max min 合計"
+    ]
+  }
+]
