@@ -1,0 +1,226 @@
+[
+  {
+    "id": "cyclic-unit-consumption-quotas",
+    "family": "range",
+    "title": "円環を巡って空の点を飛ばし K 個消費した後の残量",
+    "problem": "非負在庫列を位置 0 から円環順に巡る。空でない点からだけ一つずつ取り、合計 $K$ 個取ったときの全在庫を求める。",
+    "result": "元の順序の残量列。在庫が $K$ に満たなければ全て 0。",
+    "path": "daily/algorithm/CyclicUnitConsumption.hpp",
+    "aliases": [
+      "ABC270E",
+      "Apple Baskets on Circle",
+      "円環かごを順に1消費"
+    ]
+  },
+  {
+    "id": "all-subarray-palindrome-repair-sum",
+    "family": "range",
+    "title": "全ての部分区間の回文化に必要な一点置換数の総和",
+    "problem": "各連続部分列について、一点の値を自由に置き換えて回文にする最少手数を求め、その全区間での総和を返す。区間同士の変更は独立とする。",
+    "result": "全ての非空部分列の修正回数の総和。",
+    "path": "daily/algorithm/SubarrayPalindromeRepairTotal.hpp",
+    "aliases": [
+      "ABC290E",
+      "Make it Palindrome",
+      "区間別回文修正量の総計"
+    ]
+  },
+  {
+    "id": "typed-demand-minimum-peak-stock",
+    "family": "range",
+    "title": "需要を全て満たし保管数のピークを最小にする採取計画",
+    "problem": "時刻順に品目付きの入手機会と必須消費が与えられる。各機会を受け取るか見送るか選び、全消費を満たしたときの同時保管個数のピークを最小化する。",
+    "result": "最少ピークと、受け取るイベントの 0 始まりの位置。実現不能なら `nullopt`。",
+    "path": "daily/algorithm/TypedDemandPeakInventory.hpp",
+    "aliases": [
+      "ABC333E",
+      "Takahashi Quest",
+      "品目別の必須需要と採集"
+    ]
+  },
+  {
+    "id": "bounded-step-subsequence-retention",
+    "family": "range",
+    "title": "採用後の隣接差が指定範囲の最長部分列を復元する",
+    "problem": "整数列から要素を削除する。残った列の隣接差「次の値−直前の値」が毎回 $[L,R]$ に入るようにして、最も多くの位置を残す。",
+    "result": "最長の残存部分列の元添字リスト。",
+    "path": "daily/algorithm/BoundedStepSubsequence.hpp",
+    "aliases": [
+      "ABC339E",
+      "Smooth Subsequence",
+      "LC2407",
+      "Longest Increasing Subsequence II",
+      "採用後の方向付き差制限"
+    ]
+  },
+  {
+    "id": "exact-colorful-subsequence-deletions",
+    "family": "range",
+    "title": "ちょうど K 点消して隣接色の異なる最大価値列を残す",
+    "problem": "各点に色と得点がある。ちょうど $K$ 点消して残りの隣接点が全て異色になるようにし、残存得点の総和を最大化する。",
+    "result": "最大残存得点、または `nullopt`。全削除の得点は 0。",
+    "path": "daily/algorithm/ExactColorfulDeletions.hpp",
+    "aliases": [
+      "ABC345E",
+      "Colorful Subsequence",
+      "色が連続しない固定長の削除"
+    ]
+  },
+  {
+    "id": "monochrome-component-online-repaint",
+    "family": "range",
+    "title": "指定点の単色連を塗り替えて任意色の個数を答える",
+    "problem": "整数色列に対し、「指定位置を含む極大な同色区間全体を指定色に塗る」と「指定色の点数を返す」を順次行う。",
+    "result": "`paint(i,v)`、`count(v)`、`color_at(i)` で更新と状態参照を行う。",
+    "path": "daily/algorithm/MonochromeComponentRepaint.hpp",
+    "aliases": [
+      "ABC380E",
+      "1D Bucket Tool",
+      "同色成分バケツ塗り"
+    ]
+  },
+  {
+    "id": "add-source-sort-witness",
+    "family": "range",
+    "title": "要素を別の要素に加える操作で非減少列を構成する",
+    "problem": "整数列で、ある位置の現在値を別の位置へ加算できる。高々 $2N$ 回の加算だけで列を非減少にする具体的な手順を求める。",
+    "result": "0 始まりの `(加算元,加算先)` のリストと 64-bit の最終値列。手数は最少とは限らない。",
+    "path": "daily/algorithm/SourceAddNondecreasingPlan.hpp",
+    "aliases": [
+      "ARC086D",
+      "Non-decreasing",
+      "CF1854A1",
+      "符号を揃える構成"
+    ]
+  },
+  {
+    "id": "prefix-add-divisibility-targets",
+    "family": "range",
+    "title": "各点が指定数の倍数になるまで接頭辞を加算する",
+    "problem": "接頭辞を選び、含まれる全要素に 1 加える。各位置の値がそれぞれに指定された正整数で割り切れるようにする最少回数を求める。",
+    "result": "最小総手数と、各接頭辞に加える回数。",
+    "path": "daily/algorithm/PrefixDivisibilitySteps.hpp",
+    "aliases": [
+      "AGC009A",
+      "Multiple Array",
+      "接頭辞加算と割切り"
+    ]
+  },
+  {
+    "id": "spacing-two-color-partition-count",
+    "family": "range",
+    "title": "色ごとに異なる間隔下限で二色に分ける方法を数える",
+    "problem": "整列済みの座標をすべて二色に分ける。同じ色を選んだどの二点も、第一色なら距離 $A$ 以上、第二色なら $B$ 以上離す。可能な色列の個数を求める。",
+    "result": "色列の個数を指定された正整数で割った余り。両色は区別し、片方が空でもよい。",
+    "path": "daily/algorithm/TwoSpacingColoringCount.hpp",
+    "aliases": [
+      "AGC009C",
+      "Division into Two",
+      "色別の禁止距離"
+    ]
+  },
+  {
+    "id": "window-minimum-removal-spread",
+    "family": "range",
+    "title": "窓最小値の逐次削除で取り除いた値幅を最小にする",
+    "problem": "現存する長さ $K$ の窓を選び、その最小要素を一個取り除く。同値最小は任意に選べる。この操作を $Q$ 回行い、取り除いた値の最大値と最小値の差を最小化する。",
+    "result": "最小の値幅。規定回数の操作が不可能なら `nullopt`。",
+    "path": "daily/algorithm/WindowMinimumRemovalSpread.hpp",
+    "aliases": [
+      "ARC098E",
+      "Range Minimum Queries window deletions",
+      "窓最小を縮約"
+    ]
+  },
+  {
+    "id": "equal-endpoint-repaint-outcome-count",
+    "family": "range",
+    "title": "同色両端の内部を塗って作れる配色の総数を求める",
+    "problem": "同じ色の二点を選ぶと、その間の全点をその色に塗れる。この操作を任意回行って到達できる、異なる最終配色の個数を求める。",
+    "result": "配色数を指定された正整数で割った余り。操作列自体は数えない。",
+    "path": "daily/algorithm/EqualEndpointRepaintCount.hpp",
+    "aliases": [
+      "AGC031B",
+      "Reversi endpoint repaint",
+      "同色端点の最終配色数"
+    ]
+  },
+  {
+    "id": "one-solid-block-weighted-repainting",
+    "family": "range",
+    "title": "一つの固定長区間を単色とする二色塗りの最大得点",
+    "problem": "各点を白か黒にし、選んだ長さ $K$ の一つの区間だけは全体を同色にする。黒い点の重み和を最大化する。",
+    "result": "最大得点、採用した半開区間の左端、区間を黒くするかどうか。",
+    "path": "daily/algorithm/OneSolidWeightedWindow.hpp",
+    "aliases": [
+      "AGC008B",
+      "Contiguous Repainting",
+      "一窓単色の重み最大化"
+    ]
+  },
+  {
+    "id": "rounded-multiple-initial-interval",
+    "family": "range",
+    "title": "順に指定倍数へ切り下げて目標範囲に入る初期値を求める",
+    "problem": "非負整数を、指定順に各単位の倍数へ切り下げる。最終値が指定閉区間に入るような、上限以下の初期値をすべて求める。",
+    "result": "該当初期値の閉区間。存在しない場合は `nullopt`。",
+    "path": "daily/algorithm/FloorMultiplePreimage.hpp",
+    "aliases": [
+      "AGC020B",
+      "Ice Rink Game",
+      "倍数切下げの逆区間"
+    ]
+  },
+  {
+    "id": "paired-distinct-retained-window",
+    "family": "range",
+    "title": "各値が等しい二個組だけに一回ずつ現れる最長区間を残す",
+    "problem": "両端を好きな個数ずつ削り、残る列を「同じ値 2 個ずつの組からなり、各値の組は一度だけ」の形にする。残せる最長区間を求める。",
+    "result": "0 始まり半開区間。最長が複数なら最も左のもの、有効な非空区間がないなら `[0,0)`。",
+    "path": "daily/algorithm/DistinctEqualPairWindow.hpp",
+    "aliases": [
+      "ABC381D",
+      "1122 Substring",
+      "等しい二個ずつの異値窓"
+    ]
+  },
+  {
+    "id": "trampoline-pass-minimum",
+    "family": "range",
+    "title": "以前の跳躍幅で前進しつつ各台を1へ減らす最少走査",
+    "problem": "正の整数列の任意の位置から走査を開始する。現在値 $s$ だけ右へ跳び、踏んだ点の値は $\\max(1,s-1)$ にする。列外で一走査を終える。全点を 1 にする最少走査数を求める。",
+    "result": "最少走査数と各位置から追加で開始する回数。",
+    "path": "daily/algorithm/ForwardTrampolinePasses.hpp",
+    "aliases": [
+      "CF1491C",
+      "Pekora and Trampoline",
+      "跳躍幅を縮める前進走査"
+    ]
+  },
+  {
+    "id": "bounded-monotone-fill-count",
+    "family": "range",
+    "title": "点ごとの許容範囲で非減少列の補完数を求める",
+    "problem": "各位置に許された整数の閉区間が与えられる。各位置から一つずつ選んで作る非減少列を数える。",
+    "result": "異なる完成列の個数を指定正整数で割った余り。",
+    "path": "daily/algorithm/BoundedMonotoneFillCount.hpp",
+    "aliases": [
+      "ABC222D",
+      "Between Two Arrays",
+      "有界非減少列の数"
+    ]
+  },
+  {
+    "id": "batched-quota-debt-repayments",
+    "family": "range",
+    "title": "残量に比例する日次引き落としの最大除数を求める",
+    "problem": "残量 $D$ から毎日、現在残量を除数 $X$ で割った商と最低日量 $M$ の大きい方だけを引く（0 を下回ると終了）。$K$ 日以内に終える正の除数のうち指定上限以下で最大のものを求める。",
+    "result": "最大の除数。正の上限が無いか期日内に終えられない場合は `nullopt`。",
+    "path": "daily/algorithm/GroupedQuotaRepayment.hpp",
+    "aliases": [
+      "USACO 2020 January Silver Loan Repayment",
+      "同じ商の日をまとめる",
+      "日次残量比例の完了閾値"
+    ]
+  }
+]

@@ -40,7 +40,9 @@
       "ordered-radius-attack-plan",
       "bounded-carpet-coverage",
       "range-decimal-digit-sum-rewrites",
-      "coupled-suffix-dial-alignment"
+      "coupled-suffix-dial-alignment",
+      "uniform-stamp-blank-gaps",
+      "prefix-add-divisibility-targets"
     ]
   },
   {
@@ -66,7 +68,10 @@
       "reflected-house-paint-cost",
       "maximum-block-broadcast-sum",
       "count-covered-fixed-width-stamp-words",
-      "ordered-brush-unpainted-gap"
+      "ordered-brush-unpainted-gap",
+      "monochrome-component-online-repaint",
+      "equal-endpoint-repaint-outcome-count",
+      "one-solid-block-weighted-repainting"
     ]
   },
   {
@@ -114,7 +119,8 @@
       "monotone-right-absorption",
       "tile-equal-or-consecutive-blocks",
       "adjacent-sum-palindrome-merges",
-      "fewest-and-sum-most-blocks"
+      "fewest-and-sum-most-blocks",
+      "bundle-ratio-contiguous-offers"
     ]
   },
   {
@@ -142,7 +148,13 @@
       "retain-longest-strict-mountain",
       "circle-triple-slice-draft",
       "timed-multiplier-end-picks",
-      "exact-stack-top-pop-restore"
+      "exact-stack-top-pop-restore",
+      "parallel-neighbor-threshold-erasure",
+      "rank-weighted-subsequence-retention",
+      "bounded-step-subsequence-retention",
+      "exact-colorful-subsequence-deletions",
+      "window-minimum-removal-spread",
+      "paired-distinct-retained-window"
     ]
   },
   {
@@ -163,7 +175,12 @@
       "two-subsequence-rising-cost",
       "interval-preference-fewest-resets",
       "greater-count-stream-split",
-      "parity-class-two-distinct-labels"
+      "parity-class-two-distinct-labels",
+      "sorted-prefix-fifo-queue",
+      "all-subarray-palindrome-repair-sum",
+      "add-source-sort-witness",
+      "spacing-two-color-partition-count",
+      "bounded-monotone-fill-count"
     ]
   },
   {
@@ -183,7 +200,11 @@
       "one-time-doubling-gcd-window",
       "last-prefix-sums-monotone-fill",
       "periodic-subsequence-padding",
-      "alternating-segment-restarts"
+      "alternating-segment-restarts",
+      "ignore-set-add-instructions",
+      "adjacent-sum-lucky-labels",
+      "ramped-additions-mex-timeline",
+      "rounded-multiple-initial-interval"
     ]
   },
   {
@@ -200,7 +221,11 @@
       "two-road-checkpoint-collection",
       "indivisible-right-bulk-push",
       "leftward-transfer-peak",
-      "adjacent-pair-decrement-equality"
+      "adjacent-pair-decrement-equality",
+      "cycle-neighbor-feed-purchases",
+      "compressed-acceleration-peak",
+      "cyclic-unit-consumption-quotas",
+      "trampoline-pass-minimum"
     ]
   },
   {
@@ -224,7 +249,12 @@
       "earliest-adjacent-bouquet-packing",
       "breakout-log-repair-spectrum",
       "three-mode-limited-switch-rewards",
-      "ordered-pile-prefix-quota"
+      "ordered-pile-prefix-quota",
+      "mandatory-cooldown-workdays",
+      "repeating-threshold-packages",
+      "rewarded-run-reset-sequence",
+      "typed-demand-minimum-peak-stock",
+      "batched-quota-debt-repayments"
     ]
   }
 ]

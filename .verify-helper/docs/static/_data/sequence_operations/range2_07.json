@@ -1,0 +1,171 @@
+[
+  {
+    "id": "parallel-neighbor-threshold-erasure",
+    "family": "range",
+    "title": "両隣の値の合計が耐量を超える点を同時消去",
+    "problem": "各点に隣へ与える重みと自身の耐量がある。各ラウンド開始時、左右の現存する最近点の重み和が耐量を超えた点を同時に全て消す。消去順と最後の生存点を求める。",
+    "result": "各ラウンドに消えた元添字の集合と生存した元添字。ラウンド内は順不同、空ラウンドは記録しない。",
+    "path": "daily/algorithm/ParallelNeighborThresholdErasure.hpp",
+    "aliases": [
+      "CF1922D",
+      "Berserk Monsters",
+      "同時隣接閾値侵食"
+    ]
+  },
+  {
+    "id": "mandatory-cooldown-workdays",
+    "family": "range",
+    "title": "休み日数を守る全勤務予定に共通する勤務日",
+    "problem": "勤務可否が日別に与えられる。勤務後は少なくとも $C$ 日休み、合計ちょうど $K$ 日働く。どの有効な予定でも必ず働く日を全て求める。",
+    "result": "必須日の昇順リスト、または予定なし。",
+    "path": "daily/algorithm/MandatoryCooldownWorkdays.hpp",
+    "aliases": [
+      "ABC161E",
+      "Yutori",
+      "強制勤務日"
+    ]
+  },
+  {
+    "id": "uniform-stamp-blank-gaps",
+    "family": "range",
+    "title": "障害に触れない共通幅スタンプで空白を埋める",
+    "problem": "列の一部は着色禁止、それ以外はすべて塗る。正の幅を一つ選んで、その同じ幅のスタンプだけを重なりを許して押すときの最少回数を求める。",
+    "result": "選んだ共通幅と最少回数。全て禁止位置なら幅 0・0 回。",
+    "path": "daily/algorithm/BlankGapStampWidth.hpp",
+    "aliases": [
+      "ABC185D",
+      "Stamp fixed obstacles",
+      "未塗装の隙間"
+    ]
+  },
+  {
+    "id": "ignore-set-add-instructions",
+    "family": "range",
+    "title": "代入と加算の命令列からの省略で最終値を最大化",
+    "problem": "整数変数への定数代入・定数加算の列が与えられる。高々 $K$ 個を飛ばし、残りを記載順に実行した後の最終値を最大化する。",
+    "result": "到達可能な最終値の最大値。",
+    "path": "daily/algorithm/SkipSetAddStream.hpp",
+    "aliases": [
+      "ABC249F",
+      "Ignore Operations",
+      "定数代入・加算の省略"
+    ]
+  },
+  {
+    "id": "cycle-neighbor-feed-purchases",
+    "family": "range",
+    "title": "円環で自己と次点に配る購入で全点を最安被覆",
+    "problem": "円環の位置 $i$ で購入すると自身と次の点を満たす。各購入費用が与えられたとき、全点を満たす最小費用と購入位置を求める。",
+    "result": "最小費用と昇順の購入位置。",
+    "path": "daily/algorithm/CircularNeighborFeedCover.hpp",
+    "aliases": [
+      "ABC251E",
+      "Takahashi and Animals",
+      "円環への隣接配布"
+    ]
+  },
+  {
+    "id": "adjacent-sum-lucky-labels",
+    "family": "range",
+    "title": "隣接和を固定して好きな値と一致する位置を最大化",
+    "problem": "全隣接対の和と有限の目標値集合から、一致位置数が最大となる元の整数列を一つ求める。",
+    "result": "最大一致数と、各隣接和を正しく実現する元列。",
+    "path": "daily/algorithm/AdjacentSumLuckyLabels.hpp",
+    "aliases": [
+      "ABC255E",
+      "Lucky Numbers",
+      "隣接和と目標値集合"
+    ]
+  },
+  {
+    "id": "repeating-threshold-packages",
+    "family": "range",
+    "title": "円環を順に消費する定量箱詰めの第K箱",
+    "problem": "正の重さが円環上に並ぶ。位置 0 から順に取り、合計が指定量以上に初めて達したら一箱を終えて、次の位置から続ける。第 $K$ 箱を求める。",
+    "result": "最初の位置（0 始まり）と入った個数。第何箱かは 1 始まり。",
+    "path": "daily/algorithm/RepeatingThresholdPackages.hpp",
+    "aliases": [
+      "ABC258E",
+      "Packing Potatoes",
+      "円環の繰返し定量箱詰め"
+    ]
+  },
+  {
+    "id": "rewarded-run-reset-sequence",
+    "family": "range",
+    "title": "点ごとの採用得点と連続長のボーナスで総得点を最大化",
+    "problem": "各時刻に採用またはリセットを一つ選ぶ。採用するとその時刻の得点と現在の連続採用長へのボーナスを得る。リセットは無得点で連続長を 0 にする。最大得点を求める。",
+    "result": "最大総得点。ボーナスは各連長に達するたびに発生する。",
+    "path": "daily/algorithm/RewardedRunResetSequence.hpp",
+    "aliases": [
+      "ABC261D",
+      "Flipping and Bonus",
+      "連続採用コンボ報酬"
+    ]
+  },
+  {
+    "id": "rank-weighted-subsequence-retention",
+    "family": "range",
+    "title": "順序を保ってK個を残し採用順の重みで得点を最大化",
+    "problem": "整数列から順序を保ってちょうど $K$ 個を残す。残した第 $j$ 要素に係数 $j$ を掛けた総和の最大値を求める。",
+    "result": "得られる最大総和。$K>N$ の場合は `nullopt`。",
+    "path": "daily/algorithm/RankWeightedRetention.hpp",
+    "aliases": [
+      "ABC267D",
+      "Index × A",
+      "部分列の採用順得点"
+    ]
+  },
+  {
+    "id": "ramped-additions-mex-timeline",
+    "family": "range",
+    "title": "位置別の等差加算を一斉に繰り返した各回のMEX",
+    "problem": "第 $i$ 成分（1 始まり）に毎回 $i$ を足す全列一斉更新を $M$ 回行う。各更新直後に列に含まれない最小の非負整数を求める。",
+    "result": "第 1 回から第 $M$ 回までの MEX の列。",
+    "path": "daily/algorithm/RampedAdditionMexTimeline.hpp",
+    "aliases": [
+      "ABC272E",
+      "Add and Mex",
+      "増分が添字のMEX時系列"
+    ]
+  },
+  {
+    "id": "compressed-acceleration-peak",
+    "family": "range",
+    "title": "等加速度の区間列から二重累積和の最高位置を計算",
+    "problem": "初速と初期位置を 0 とし、各ステップで「速度に加速度を足し、その新速度を位置に足す」。区間ごとに一定加速度と反復数が与えられたとき、1 ステップ目以降の最高位置を求める。",
+    "result": "最高位置とそれを最初に取るステップ番号。空または全て長さ 0 なら `nullopt`。",
+    "path": "daily/algorithm/CompressedAccelerationPeak.hpp",
+    "aliases": [
+      "ABC240F",
+      "Sum Sum Max",
+      "等加速度区間の最高位置"
+    ]
+  },
+  {
+    "id": "bundle-ratio-contiguous-offers",
+    "family": "range",
+    "title": "各点の倍数・約数条件に共通解がある最少区間へ分ける",
+    "problem": "正整数の組 $(a_i,b_i)$ の列を最少個数の連続区間に分ける。各区間では共通の正整数 $x$ を選び、その区間の全ての組に対して $b_i\\mid x$ かつ $x\\mid a_i b_i$ を満たすこと。",
+    "result": "最少区間分割の各右端と、区間ごとの実現可能な共通倍数。",
+    "path": "daily/algorithm/BundleRatioOfferBlocks.hpp",
+    "aliases": [
+      "CF1798C",
+      "Candy Store",
+      "共通梱包候補の連続分割"
+    ]
+  },
+  {
+    "id": "sorted-prefix-fifo-queue",
+    "family": "range",
+    "title": "未整列の末尾をまとめて安定整列できる待ち行列",
+    "problem": "待ち行列への末尾追加、現在の全列の値順安定ソート、先頭取り出しをオンラインで処理する。ソートの後に足された値は次のソートまでは末尾に留まる。",
+    "result": "取り出した値とその通算追加番号。空なら `nullopt`。",
+    "path": "daily/algorithm/StableSortTailQueue.hpp",
+    "aliases": [
+      "ABC217E",
+      "Sorting Queries",
+      "安定整列命令付きFIFO"
+    ]
+  }
+]
