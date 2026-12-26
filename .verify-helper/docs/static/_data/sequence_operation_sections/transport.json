@@ -41,7 +41,27 @@
       "equal-xor-tree-cut-budget",
       "monochrome-tree-flood-flips",
       "span-bounded-connected-tree-crews",
-      "two-hop-subway-distance-total"
+      "two-hop-subway-distance-total",
+      "hit-every-requested-tree-route",
+      "pairwise-equidistant-tree-meetings",
+      "interval-station-level-differences",
+      "disjoint-peak-profit-territories",
+      "minimum-tree-to-line-rewires",
+      "incomparable-tree-crew-pairs",
+      "bounded-diameter-road-cut-count",
+      "root-connected-unit-clearing",
+      "alternating-depth-subtree-flips",
+      "root-reset-height-budget",
+      "largest-smallest-cut-region",
+      "maximum-leaf-removal-mileage",
+      "one-hub-monochrome-branches",
+      "single-rewire-centroid-candidates",
+      "branch-divisible-server-pairs",
+      "uniform-road-class-path-edits",
+      "summit-level-good-tree-paths",
+      "asymmetric-tree-activation-times",
+      "one-road-cubic-cycle-additions",
+      "fewest-full-binary-tree-prunings"
     ]
   },
   {
@@ -70,7 +90,11 @@
       "cyclic-preferred-server",
       "wheel-last-profitable-turn",
       "stack-washable-arrival-prefix",
-      "ordered-league-match-days"
+      "ordered-league-match-days",
+      "cyclic-timetable-task-span",
+      "semester-capped-prerequisite-plan",
+      "favorite-neighbor-circle-invites",
+      "no-wait-brewing-line-starts"
     ]
   },
   {
@@ -120,7 +144,10 @@
       "calendar-ride-passes",
       "alternating-barter-chain",
       "single-use-roundtrip-fuel",
-      "recharging-station-capacity"
+      "recharging-station-capacity",
+      "downstream-leaf-load-cap",
+      "subtree-coin-decay-harvest",
+      "one-time-coins-directed-tour"
     ]
   },
   {
@@ -141,7 +168,12 @@
       "two-hand-ring-instructions",
       "left-reach-bowl-consolidation",
       "unicyclic-escape-to-loop",
-      "alternating-tree-territory-race"
+      "alternating-tree-territory-race",
+      "alternating-tree-tag-survival",
+      "no-revisit-tree-jump-probability",
+      "banned-position-reversal-token",
+      "shortest-parity-visit-profile",
+      "adversarial-prize-erasure-tree-descent"
     ]
   },
   {
@@ -207,7 +239,15 @@
       "three-group-adjacent-city-labels",
       "vertex-charge-road-network",
       "incident-road-color-toggles",
-      "bipartite-team-group-pair-count"
+      "bipartite-team-group-pair-count",
+      "maximum-adjacent-tier-grouping",
+      "resending-network-idle-time",
+      "outdegree-one-road-orientations",
+      "diameter-safe-station-closures",
+      "restricted-crew-union-requests",
+      "isolated-station-road-updates",
+      "minimum-ring-jump-road-cost",
+      "even-boundary-station-markings"
     ]
   },
   {
@@ -257,7 +297,16 @@
       "repair-only-one-shortest-route",
       "four-city-world-tour",
       "two-capped-route-road-retention",
-      "obstacle-pipeline-level-plan"
+      "obstacle-pipeline-level-plan",
+      "single-retreat-capital-layers",
+      "ordered-road-discovery-sweeps",
+      "priced-tree-road-halvings",
+      "fewest-flights-richest-souvenirs",
+      "opposing-shortest-routes-no-collision",
+      "repeatable-road-bitand-fares",
+      "noncrossing-road-shortcut-stream",
+      "shared-two-origin-road-subgraph",
+      "endurance-limited-relay-horses"
     ]
   },
   {
@@ -286,7 +335,8 @@
       "weighted-barn-exit-meetings",
       "opposite-parity-jump-distance",
       "arrow-line-population",
-      "toggle-portal-line-crossing"
+      "toggle-portal-line-crossing",
+      "uniform-jump-power-to-reach-all"
     ]
   }
 ]

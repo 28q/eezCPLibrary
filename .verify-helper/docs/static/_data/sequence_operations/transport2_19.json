@@ -1,0 +1,132 @@
+[
+  {
+    "id": "isolated-station-road-updates",
+    "family": "transport",
+    "title": "道路増設と一駅の全線撤去後の孤立駅数",
+    "problem": "道路を一本加える操作と、一駅に接続する全道路を撤去する操作の各直後について孤立駅数を求める。",
+    "result": "一回の編集ごとに更新された孤立駅数。",
+    "path": "daily/algorithm/IsolatedStationRoadUpdates.hpp",
+    "aliases": [
+      "ABC302E",
+      "孤立点 全隣接辺削除",
+      "isolation road updates"
+    ]
+  },
+  {
+    "id": "minimum-ring-jump-road-cost",
+    "family": "transport",
+    "title": "環状路線の固定幅接続で全駅を結ぶ最小費用",
+    "problem": "N 駅の環で、指定された歩幅の二駅間に指定単価で線路を敷ける。全駅を結ぶ最小費用と歩幅別の購入本数を求める。",
+    "result": "最少総費用と入力順の購入本数。非連結なら `nullopt`。",
+    "path": "daily/algorithm/MinimumRingJumpRoadCost.hpp",
+    "aliases": [
+      "ABC210E",
+      "環状 差固定 道路 全域木",
+      "ring MST jump roads"
+    ]
+  },
+  {
+    "id": "shortest-parity-visit-profile",
+    "family": "transport",
+    "title": "全ての訪問偶奇パターンへの最短駅列",
+    "problem": "無向道路網の歩道について、各駅の訪問回数の偶奇を指定する。全偶奇パターンごとに、条件を満たす最短の駅列長を求める。",
+    "result": "各マスクに対する最小駅数。空歩道のマスク 0 は 0、不能は -1。",
+    "path": "daily/algorithm/ShortestParityVisitProfile.hpp",
+    "aliases": [
+      "ABC244F",
+      "訪問 parity bitmask 最短歩道",
+      "shortest good path visit parity"
+    ]
+  },
+  {
+    "id": "even-boundary-station-markings",
+    "family": "transport",
+    "title": "異色を結ぶ道路が偶数になる駅の色分け数",
+    "problem": "無向道路網で赤駅をちょうど K 個選ぶ。異なる色の駅を結ぶ道路が偶数本になる色分けを数える。",
+    "result": "赤駅が指定個数で境界路が偶数本の色分け数（法 998244353）。",
+    "path": "daily/algorithm/EvenBoundaryStationMarkings.hpp",
+    "aliases": [
+      "ABC262E",
+      "偶数本 カット 赤青 K頂点",
+      "red blue graph boundary parity"
+    ]
+  },
+  {
+    "id": "one-road-cubic-cycle-additions",
+    "family": "transport",
+    "title": "辺一本で全て三叉路の環を作る駅対",
+    "problem": "木に未設の道路を一本加える。できる唯一の環の上の駅が追加後すべて次数 3 となるような駅対の数を求める。",
+    "result": "実現する相異なる駅の非順序対数。",
+    "path": "daily/algorithm/OneRoadCubicCycleAdditions.hpp",
+    "aliases": [
+      "ABC378F",
+      "三叉路になる環 辺追加",
+      "add one edge all degree three"
+    ]
+  },
+  {
+    "id": "adversarial-prize-erasure-tree-descent",
+    "family": "transport",
+    "title": "報酬が一つずつ消される木下降ゲーム",
+    "problem": "根から子へ一歩進む前に、相手が任意の非根頂点の報酬を一つ消す。移動後にいつでも停止できるとき、保証できる最大報酬を求める。",
+    "result": "相手が各手で一頂点の報酬を消すとき保証できる得点。",
+    "path": "daily/algorithm/AdversarialPrizeErasureTreeDescent.hpp",
+    "aliases": [
+      "ABC246G",
+      "木の下降 報酬消去 ゲーム",
+      "game on tree 3 prize erasures"
+    ]
+  },
+  {
+    "id": "shared-two-origin-road-subgraph",
+    "family": "transport",
+    "title": "二つの始点から同一目的地へ通す最安の道路集合",
+    "problem": "正の費用を持つ有向路から、二つの始点が同一の目的地に達するために購入すべき道路集合の最小費用を求める。",
+    "result": "必要な最小費用と最適な合流駅。両始点から届かなければ `nullopt`。",
+    "path": "daily/algorithm/SharedTwoOriginRoadSubgraph.hpp",
+    "aliases": [
+      "LC2203",
+      "二始点 一目的地 有向道路 購入",
+      "minimum weighted subgraph required paths"
+    ]
+  },
+  {
+    "id": "no-wait-brewing-line-starts",
+    "family": "transport",
+    "title": "工程間で待てない製造ラインの最短完了時刻",
+    "problem": "工程能率と製品ごとの係数の積を処理時間とし、同じ順に製品を全工程へ流す。各製品が工程間で待機できないときの最短完了時刻と投入時刻列を求める。",
+    "result": "最短完了時刻と、各製品の最初の投入時刻列。",
+    "path": "daily/algorithm/NoWaitBrewingLineStarts.hpp",
+    "aliases": [
+      "LC3494",
+      "無待機 製造ライン 二係数",
+      "minimum time brew potions no wait"
+    ]
+  },
+  {
+    "id": "fewest-full-binary-tree-prunings",
+    "family": "transport",
+    "title": "根を選び完全二分岐で残す最少頂点削除",
+    "problem": "無向木から頂点を取り除き、残る木の根を選び直す。全ての頂点の子が 0 または 2 個となるための最少削除と残す頂点を求める。",
+    "result": "最少削除数・選ぶ根・残す頂点の列。",
+    "path": "daily/algorithm/FewestFullBinaryTreePrunings.hpp",
+    "aliases": [
+      "GCJ2014R1AFullBinaryTree",
+      "二子または葉 根を選択 最小削除",
+      "full binary tree GCJ2014"
+    ]
+  },
+  {
+    "id": "endurance-limited-relay-horses",
+    "family": "transport",
+    "title": "馬ごとの速度と持久距離を持つ最速乗継",
+    "problem": "各都市で異なる速度と持久距離の乗り物に交換できる。道路距離を消費しながら向かうときの、各出発地から目的地への最短所要時間を求める。",
+    "result": "都市対ごとに最速の所要時間（近似）。届かなければ `nullopt`。",
+    "path": "daily/algorithm/EnduranceLimitedRelayHorses.hpp",
+    "aliases": [
+      "GCJ2017R1BPonyExpress",
+      "馬の持久距離 乗継 最速",
+      "pony express horse relay GCJ2017"
+    ]
+  }
+]
