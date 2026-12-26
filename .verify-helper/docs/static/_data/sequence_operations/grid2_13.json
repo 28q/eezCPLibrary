@@ -1,0 +1,132 @@
+[
+  {
+    "id": "periodic-ink-rectangle",
+    "family": "grid",
+    "title": "無限に反復する二値タイルの指定矩形にあるインク総量",
+    "problem": "H×W の二値タイルを第1象限に縦横に繰り返す。与えた半開矩形に含まれる黒セル数を各クエリで求める。",
+    "result": "繰り返し領域を展開せずに得た黒セル数。",
+    "path": "daily/algorithm/PeriodicInkRectangle.hpp",
+    "aliases": [
+      "ABC331D",
+      "Tile Pattern rectangle sums",
+      "無限周期タイル 二次元累積和"
+    ]
+  },
+  {
+    "id": "candy-cross-totals",
+    "family": "grid",
+    "title": "行と列の和集合にちょうどK個の飴がある交点数",
+    "problem": "疎な飴の座標を与える。行と列を1本ずつ選び、両者の和集合に含まれる飴がちょうど K 個となる交点の数を求める。",
+    "result": "飴のある交点を二重に数えない正確な交点数。",
+    "path": "daily/algorithm/CandyCrossTotals.hpp",
+    "aliases": [
+      "ABC023C",
+      "Candy Cross Counting",
+      "収集王 行列 飴の重複補正"
+    ]
+  },
+  {
+    "id": "sparse-three-window-histogram",
+    "family": "grid",
+    "title": "疎な黒セル盤で3×3窓中の黒セル数分布を求める",
+    "problem": "縦横が大きな盤と相異なる黒セル座標を与える。含む黒セル数が0..9個の各場合について、該当する3×3窓の配置数を求める。",
+    "result": "10区分の配置数ヒストグラム。",
+    "path": "daily/algorithm/SparseThreeWindowHistogram.hpp",
+    "aliases": [
+      "ABC045D",
+      "ARC061D Snuke Coloring",
+      "3x3 窓 黒マス ヒストグラム"
+    ]
+  },
+  {
+    "id": "main-street-grid-fare",
+    "family": "grid",
+    "title": "一定間隔の大通りだけ安い無限格子の最少運賃",
+    "problem": "B の倍数の行に沿う水平移動、または B の倍数の列に沿う垂直移動は1、その他の1辺は K の格子を考える。二つの整数座標間の最少料金を求める。",
+    "result": "無限格子を展開しない最少料金。",
+    "path": "daily/algorithm/MainStreetGridFare.hpp",
+    "aliases": [
+      "ABC258F",
+      "Main Street",
+      "一定間隔 大通り 格子 最短料金"
+    ]
+  },
+  {
+    "id": "mitm-grid-xor-paths",
+    "family": "grid",
+    "title": "経路全体のXORが指定値になる右下歩行を半分ずつ数える",
+    "problem": "20×20以下の整数盤で左上から右下へ右または下に移動する。通った全セルの32bit XORが指定値に等しい経路の総数を求める。",
+    "result": "XOR値域に比例する配列を作らない厳密な経路数。",
+    "path": "daily/algorithm/MitmGridXorPaths.hpp",
+    "aliases": [
+      "ABC271F",
+      "XOR on Grid meet in the middle",
+      "半分全列挙 対角線 XOR 経路数"
+    ]
+  },
+  {
+    "id": "small-tatami-count",
+    "family": "grid",
+    "title": "1畳と半畳の枚数を指定して敷き詰める方法を数える",
+    "problem": "面積16以下の長方形に、2セルのドミノ A 枚と1セルのモノミノ B 枚を敷き詰める。ドミノの向きは自由で、同種の畳を区別しないときの配置数を求める。",
+    "result": "個数制約を満たす完全な敷き方の数。",
+    "path": "daily/algorithm/SmallTatamiCount.hpp",
+    "aliases": [
+      "ABC196D",
+      "Hanjo tatami tiling",
+      "半畳 モノミノ ドミノ 枚数指定"
+    ]
+  },
+  {
+    "id": "clear-diamond-centers",
+    "family": "grid",
+    "title": "障害を含まず盤に収まる菱形の中心を数える",
+    "problem": "二値盤の許可セルに、マンハッタン距離が R 以下の全セルが許可される菱形を置く。盤外にはみ出さない中心をすべて求める。",
+    "result": "指定半径 R の菱形が完全に入る中心セル列。",
+    "path": "daily/algorithm/ClearDiamondCenters.hpp",
+    "aliases": [
+      "ABC018C",
+      "菱型カウント",
+      "Manhattan diamond clearance radius"
+    ]
+  },
+  {
+    "id": "all-increasing-grid-walks",
+    "family": "grid",
+    "title": "4近傍を狭義増加で進む任意始終点の全経路数",
+    "problem": "整数盤から任意のセルで始まり、上下左右に隣接するより大きな値のセルへ何度でも進む。出発から終了までの全セル列の個数を、1セルのみの列も含め指定法で求める。",
+    "result": "全始点の経路数と、それぞれのセルで終わる経路数。",
+    "path": "daily/algorithm/AllIncreasingGridWalks.hpp",
+    "aliases": [
+      "ABC037D",
+      "Increasing Paths grid",
+      "4近傍 狭義増加 全経路数"
+    ]
+  },
+  {
+    "id": "ladder-row-configurations",
+    "family": "grid",
+    "title": "隣り合う横棒を置かないあみだくじの到着列別の個数",
+    "problem": "W 本の縦線に H 段の横棒を置き、同じ段に隣接する横棒がない配置だけを許す。指定列から下りたときの到着列別の配置数を求める。",
+    "result": "全到着列へのあみだくじの個数（指定法）。",
+    "path": "daily/algorithm/LadderRowConfigurations.hpp",
+    "aliases": [
+      "ABC113D",
+      "Number of Amidakuji",
+      "あみだくじ 横棒 隣接禁止 配置数"
+    ]
+  },
+  {
+    "id": "rook-stone-cut",
+    "family": "grid",
+    "title": "同行・同列へ跳べる足場から最少何個を外せば二地点を分離できるか",
+    "problem": "S,T と普通の足場、空白からなる盤を与える。同行または同列にある足場へ距離を問わず跳べる。S,T 以外から取り除く足場の最少個数と具体的な取り除き方を求める。",
+    "result": "最小カットの足場リスト、またはSとTが直接行き来できて分離不可能。",
+    "path": "daily/algorithm/RookStoneCut.hpp",
+    "aliases": [
+      "ARC074F",
+      "Lotus Leaves",
+      "同行列ワープ 足場除去 最小カット"
+    ]
+  }
+]
