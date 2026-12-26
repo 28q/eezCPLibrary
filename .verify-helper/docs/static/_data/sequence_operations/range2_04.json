@@ -1,0 +1,145 @@
+[
+  {
+    "id": "adjacent-band-fence-construction",
+    "family": "range",
+    "title": "各点の許容区間と辺ごとの段差から高さ列を構成する",
+    "problem": "各位置の高さを整数区間から選ぶ。隣接する高さの差の絶対値が辺ごとの上限を超えない列を一つ求める。",
+    "result": "条件を満たす高さ列、または構成不能。",
+    "path": "daily/algorithm/BandedFenceConstruction.hpp",
+    "aliases": [
+      "CF1469C",
+      "各点の高さ区間",
+      "fence interval propagation"
+    ]
+  },
+  {
+    "id": "interval-median-overwrite-consensus",
+    "family": "range",
+    "title": "区間を下側中央値で上書きして指定値に揃える",
+    "problem": "整数列に対し、任意の非空区間をその下側中央値で塗りつぶせる。全要素を指定値 $T$ に揃えられるか判定する。",
+    "result": "到達可否。操作回数の最小化は扱わない。",
+    "path": "daily/algorithm/MedianOverwriteConsensus.hpp",
+    "aliases": [
+      "CF1350D",
+      "Orac and Medians",
+      "区間半数上書き"
+    ]
+  },
+  {
+    "id": "two-subsequence-rising-cost",
+    "family": "range",
+    "title": "二つの部分列への振り分けで増加する隣接対を最少化する",
+    "problem": "整数列を元の順序を保った二列へ振り分ける。二列のそれぞれで直前より値が大きい箇所の総数を最小化する。",
+    "result": "最小個数と各位置の振り分け先（0 または 1）。",
+    "path": "daily/algorithm/TwoTrackRisePartition.hpp",
+    "aliases": [
+      "CF1919C",
+      "Grouping Increases",
+      "二列の増加ペナルティ"
+    ]
+  },
+  {
+    "id": "prefix-solvent-maximum-retention",
+    "family": "range",
+    "title": "累積残高を負にせず最大個数の増減を採用する",
+    "problem": "符号付きの増減列を左から処理し、各値を採用するか飛ばす。すべての時点で残高を非負に保ちながら採用できる最大の個数を求める。",
+    "result": "最大個数を達成する位置の昇順リスト。",
+    "path": "daily/algorithm/PrefixSolventRetention.hpp",
+    "aliases": [
+      "CF1526C2",
+      "Potions Hard",
+      "残高制約の最大部分列"
+    ]
+  },
+  {
+    "id": "interval-preference-fewest-resets",
+    "family": "range",
+    "title": "各点の許容範囲を満たす設定値の変更を最少化する",
+    "problem": "時刻ごとに許容される整数区間が与えられる。各時刻の設定値を一つ選び、隣接時刻で値を変更する回数を最小化する。",
+    "result": "最少個数の定値区間。各区間の右端は開区間、位置は 0 始まり。",
+    "path": "daily/algorithm/IntervalPreferenceResets.hpp",
+    "aliases": [
+      "CF1704B",
+      "Luke is a Foodie",
+      "共通設定リセット"
+    ]
+  },
+  {
+    "id": "reflected-house-paint-cost",
+    "family": "range",
+    "title": "左右対称の対も異色になるよう三色で家を塗る",
+    "problem": "偶数個の家に 3 色の塗装費用が与えられる。隣接する家同士と、左右対称の家同士が異色になる塗り方の最小費用を求める。",
+    "result": "最小塗装費用。費用は負でもよい。",
+    "path": "daily/algorithm/ReflectedHousePainting.hpp",
+    "aliases": [
+      "LC3429",
+      "Paint House IV",
+      "対称制約付き塗り分け"
+    ]
+  },
+  {
+    "id": "tile-equal-or-consecutive-blocks",
+    "family": "range",
+    "title": "同値の二・三要素または三連番で列を敷き詰める",
+    "problem": "整数列を、同じ値の 2 個、同じ値の 3 個、または公差 1 の増加する 3 個のブロックに分割できるか判定する。",
+    "result": "分割可能なら各ブロックの右端（0 始まり、右端を含まない）。",
+    "path": "daily/algorithm/EqualOrRunTiling.hpp",
+    "aliases": [
+      "LC2369",
+      "Check if There is a Valid Partition For The Array",
+      "二個三個タイル分割"
+    ]
+  },
+  {
+    "id": "earliest-adjacent-bouquet-packing",
+    "family": "range",
+    "title": "開花日の列から連続した花束を必要数作れる最初の日を求める",
+    "problem": "各花が利用可能になる日が与えられる。重ならない長さ $K$ の連続区間を $M$ 個採れる最も早い日を求める。",
+    "result": "最初の日と、選択した花束の開始位置。",
+    "path": "daily/algorithm/ActivationBouquetPacking.hpp",
+    "aliases": [
+      "LC1482",
+      "Minimum Number of Days to Make m Bouquets",
+      "開花日の隣接パッキング"
+    ]
+  },
+  {
+    "id": "cheapest-neighbor-mark-history",
+    "family": "range",
+    "title": "最安の未処理点と元の隣を印付けして選択順を求める",
+    "problem": "値と元の添字の辞書順が最小の未処理点を選び、そこおよび元の両隣を処理済みにする。この操作を全点が処理済みになるまで繰り返す。",
+    "result": "選んだ位置の順序と値の総和。",
+    "path": "daily/algorithm/CheapestNeighborMarks.hpp",
+    "aliases": [
+      "LC2593",
+      "Find Score of an Array After Marking All Elements",
+      "最安点と隣を除去"
+    ]
+  },
+  {
+    "id": "breakout-log-repair-spectrum",
+    "family": "range",
+    "title": "リセット回数ごとに経過日数の記録を最少訂正する",
+    "problem": "各日には直近のリセット日からの経過日数が記録されている。初日は必ずリセットするとして、回数 $K$ ごとの最小訂正数をすべて求める。",
+    "result": "添字 $K$ にちょうど $K$ 回リセットする最小訂正数。達成不能は $-1$。",
+    "path": "daily/algorithm/BreakoutLogRepairs.hpp",
+    "aliases": [
+      "USACO 2018 February Gold Taming the Herd",
+      "脱走記録の最小訂正",
+      "breakout history repair"
+    ]
+  },
+  {
+    "id": "range-decimal-digit-sum-rewrites",
+    "family": "range",
+    "title": "区間の各整数を桁和で置換し、任意の位置を読む",
+    "problem": "非負整数列の指定半開区間を各値の十進桁和で一回置換する。この更新と一点参照をオンラインで処理する。",
+    "result": "元列を保持するオブジェクト。区間更新で実際に変化した点数も返す。",
+    "path": "daily/algorithm/RangeDigitSumRewrites.hpp",
+    "aliases": [
+      "CF1791F",
+      "Range Update Point Query",
+      "十進各桁の和の区間置換"
+    ]
+  }
+]

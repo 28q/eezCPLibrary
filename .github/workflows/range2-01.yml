@@ -1,91 +1,50 @@
-name: Range edit additions 01 to 03
+name: Verify expanded range operations
 on:
+  workflow_dispatch:
   pull_request:
     paths:
-      - '.github/workflows/range2-01.yml'
-      - '.verify-helper/docs/static/_data/sequence_operations/range2_01.json'
+      - 'daily/**'
+      - 'docs/algorithm/**'
+      - '.verify-helper/docs/static/_data/sequence_operations/range2_*.json'
       - '.verify-helper/docs/static/_data/sequence_operation_sections/range.json'
-      - 'daily/algorithm/CyclicWindowSumPreimage.hpp'
-      - 'docs/algorithm/CyclicWindowSumPreimage.md'
-      - 'daily/algorithm/AdjacentExtremumObservations.hpp'
-      - 'docs/algorithm/AdjacentExtremumObservations.md'
-      - 'daily/algorithm/WeightedLipschitzReplacements.hpp'
-      - 'docs/algorithm/WeightedLipschitzReplacements.md'
-      - 'daily/algorithm/BudgetNeighborCopyMinimum.hpp'
-      - 'docs/algorithm/BudgetNeighborCopyMinimum.md'
-      - 'daily/algorithm/EraseValueMaxSubarray.hpp'
-      - 'docs/algorithm/EraseValueMaxSubarray.md'
-      - 'daily/algorithm/OneEditBalancedCuts.hpp'
-      - 'docs/algorithm/OneEditBalancedCuts.md'
-      - 'daily/algorithm/OneTimeDoublingGcdWindow.hpp'
-      - 'docs/algorithm/OneTimeDoublingGcdWindow.md'
-      - 'daily/algorithm/CyclicPurchaseRotations.hpp'
-      - 'docs/algorithm/CyclicPurchaseRotations.md'
-      - 'tests/sequence_transforms/range2_01.cpp'
-      - 'tests/sequence_transforms/range2_examples.py'
-      - '.verify-helper/docs/static/_data/sequence_operations/range2_02.json'
-      - 'tests/sequence_transforms/range2_02.cpp'
-      - 'daily/algorithm/CircularStaircaseAdditions.hpp'
-      - 'docs/algorithm/CircularStaircaseAdditions.md'
-      - 'daily/algorithm/FixedWindowAddSubrangeIndex.hpp'
-      - 'docs/algorithm/FixedWindowAddSubrangeIndex.md'
-      - 'daily/algorithm/AdjacentAndMergeMinimumOr.hpp'
-      - 'docs/algorithm/AdjacentAndMergeMinimumOr.md'
-      - 'daily/algorithm/AdjacentEqualShiftOrdering.hpp'
-      - 'docs/algorithm/AdjacentEqualShiftOrdering.md'
-      - 'daily/algorithm/LastPrefixSumsMonotoneFill.hpp'
-      - 'docs/algorithm/LastPrefixSumsMonotoneFill.md'
-      - 'daily/algorithm/PeriodicSubsequencePadding.hpp'
-      - 'docs/algorithm/PeriodicSubsequencePadding.md'
-      - 'daily/algorithm/DeletedComponentSums.hpp'
-      - 'docs/algorithm/DeletedComponentSums.md'
-      - 'daily/algorithm/TwoEndedCandidateRemovals.hpp'
-      - 'docs/algorithm/TwoEndedCandidateRemovals.md'
-      - 'daily/algorithm/LeftwardTransferPeak.hpp'
-      - 'docs/algorithm/LeftwardTransferPeak.md'
-      - '.verify-helper/docs/static/_data/sequence_operations/range2_03.json'
-      - 'tests/sequence_transforms/range2_03.cpp'
-      - 'daily/algorithm/OrderedRadiusAttackPlan.hpp'
-      - 'docs/algorithm/OrderedRadiusAttackPlan.md'
-      - 'daily/algorithm/RoundedSleepSchedule.hpp'
-      - 'docs/algorithm/RoundedSleepSchedule.md'
-      - 'daily/algorithm/ConsecutiveSpellDemands.hpp'
-      - 'docs/algorithm/ConsecutiveSpellDemands.md'
-      - 'daily/algorithm/BoundedCarpetCoverage.hpp'
-      - 'docs/algorithm/BoundedCarpetCoverage.md'
-      - 'daily/algorithm/ValidSumSplitTree.hpp'
-      - 'docs/algorithm/ValidSumSplitTree.md'
-      - 'daily/algorithm/AlternatingSegmentRestarts.hpp'
-      - 'docs/algorithm/AlternatingSegmentRestarts.md'
-      - 'daily/algorithm/EqualXorBlockPartition.hpp'
-      - 'docs/algorithm/EqualXorBlockPartition.md'
-      - 'daily/algorithm/CapacityExpandingMerge.hpp'
-      - 'docs/algorithm/CapacityExpandingMerge.md'
-      - 'daily/algorithm/MonotoneRightAbsorption.hpp'
-      - 'docs/algorithm/MonotoneRightAbsorption.md'
-      - 'daily/algorithm/UnitEditProgression.hpp'
-      - 'docs/algorithm/UnitEditProgression.md'
-      - 'daily/algorithm/DailySnowMelt.hpp'
-      - 'docs/algorithm/DailySnowMelt.md'
-      - 'daily/algorithm/NondecreasingEdgeFilterPreimage.hpp'
-      - 'docs/algorithm/NondecreasingEdgeFilterPreimage.md'
-      - 'daily/algorithm/AverageBarrierDeletions.hpp'
-      - 'docs/algorithm/AverageBarrierDeletions.md'
+      - 'tests/sequence_transforms/range2*'
+      - '.github/workflows/range2-01.yml'
 permissions:
   contents: read
 jobs:
-  oracle:
+  select:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        cxx: [g++, clang++]
+    outputs:
+      batches: ${{ steps.choose.outputs.batches }}
     steps:
       - uses: actions/checkout@v4
-      - run: |
+        with:
+          fetch-depth: 0
+      - name: Test the change selector
+        run: python3 tests/sequence_transforms/range2_selection_test.py
+      - id: choose
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "batches=$(python3 tests/sequence_transforms/range2_select.py "${BASE:-all}")" >> "$GITHUB_OUTPUT"
+  exact:
+    needs: select
+    if: needs.select.outputs.batches != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: ${{ fromJSON(needs.select.outputs.batches) }}
+        cxx: [g++, clang++]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, guide examples, and official samples
+        env:
+          CXX: ${{ matrix.cxx }}
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -I. -mno-avx -mno-avx2 "tests/sequence_transforms/range2_${BATCH}.cpp" -o /tmp/range-test
+          /tmp/range-test
+          python3 tests/sequence_transforms/range2_examples.py "$BATCH"
           python3 .verify-helper/docs/check-operation-catalog.py
-          for batch in 01 02 03; do
-            ${{ matrix.cxx }} -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -I. tests/sequence_transforms/range2_${batch}.cpp -o /tmp/range-plans
-            /tmp/range-plans
-            CXX=${{ matrix.cxx }} python3 tests/sequence_transforms/range2_examples.py "${batch}"
-          done
