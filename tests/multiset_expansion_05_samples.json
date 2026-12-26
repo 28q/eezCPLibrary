@@ -1,0 +1,80 @@
+{
+  "arc084_a": {
+    "source": "https://atcoder.jp/contests/abc077/tasks/arc084_a?lang=en",
+    "cases": [
+      [
+        "2\r\n1 5\r\n2 4\r\n3 6\n",
+        "3\n"
+      ],
+      [
+        "3\r\n1 1 1\r\n2 2 2\r\n3 3 3\n",
+        "27\n"
+      ],
+      [
+        "6\r\n3 14 159 2 6 53\r\n58 9 79 323 84 6\r\n2643 383 2 79 50 288\n",
+        "87\n"
+      ]
+    ]
+  },
+  "abc149_e": {
+    "source": "https://atcoder.jp/contests/abc149/tasks/abc149_e?lang=en",
+    "cases": [
+      [
+        "5 3\r\n10 14 19 34 33\n",
+        "202\n"
+      ],
+      [
+        "9 14\r\n1 3 5 110 24 21 34 5 3\n",
+        "1837\n"
+      ],
+      [
+        "9 73\r\n67597 52981 5828 66249 75177 64141 40773 79105 16076\n",
+        "8128170\n"
+      ]
+    ]
+  },
+  "abc312_c": {
+    "source": "https://atcoder.jp/contests/abc312/tasks/abc312_c?lang=en",
+    "cases": [
+      [
+        "3 4\r\n110 90 120\r\n100 80 120 10000\n",
+        "110\n"
+      ],
+      [
+        "5 2\r\n100000 100000 100000 100000 100000\r\n100 200\n",
+        "201\n"
+      ],
+      [
+        "3 2\r\n100 100 100\r\n80 120\n",
+        "100\n"
+      ]
+    ]
+  },
+  "feast": {
+    "source": "https://usaco.org/index.php?page=viewproblem2&cpid=574",
+    "cases": [
+      [
+        "8 5 6\n",
+        "8\n"
+      ]
+    ]
+  },
+  "cowpatibility": {
+    "source": "https://usaco.org/index.php?page=viewproblem2&cpid=862",
+    "cases": [
+      [
+        "4\n1 2 3 4 5\n1 2 3 10 8\n10 9 8 7 6\n50 60 70 80 90\n",
+        "4\n"
+      ]
+    ]
+  },
+  "cardgame": {
+    "source": "https://usaco.org/index.php?page=viewproblem2&cpid=573",
+    "cases": [
+      [
+        "4\n1\n8\n4\n3\n",
+        "2\n"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-score-frequency-classes",
+    "family": "multiset",
+    "title": "個別加点のたびに存在する得点の種類数を求める",
+    "problem": "同点から開始する各選手に対し、指定した一人の点数を符号付きで更新する。",
+    "result": "各更新直後の異なる得点の種類数と、指定得点の人数を返す",
+    "path": "daily/algorithm/ScoreFrequencyClasses.hpp",
+    "aliases": [
+      "ABC343D",
+      "diversity of scores",
+      "同点 得点分布 個別更新 人数"
+    ]
+  },
+  {
+    "id": "bag-harvest-uniform-growth",
+    "family": "multiset",
+    "title": "植えた株を一律に育て、指定の高さ以上を一括収穫する",
+    "problem": "高さ 0 の株をまとめて植える・全株を同じ非負量だけ育てる・指定高さ以上をすべて収穫する、という三操作を行う。",
+    "result": "各収穫で取り除いた株数と残る株数を求める",
+    "path": "daily/algorithm/UniformGrowthHarvest.hpp",
+    "aliases": [
+      "ABC379D",
+      "home garden",
+      "植え付け 一斉成長 まとめて収穫"
+    ]
+  },
+  {
+    "id": "bag-optimal-agreeing-dice",
+    "family": "multiset",
+    "title": "二つのサイコロで同じ目が出る確率を最大にする",
+    "problem": "各サイコロの全ての等確率な面にラベルがある。同じラベルが複数の面に現れてよい。二つの異なるサイコロを独立に一度ずつ振る。",
+    "result": "一致確率が最大の二個と、その確率を既約分数で求める",
+    "path": "daily/algorithm/OptimalAgreeingDice.hpp",
+    "aliases": [
+      "ABC392D",
+      "doubles best dice agreement",
+      "サイコロ 一致 確率 最大"
+    ]
+  },
+  {
+    "id": "bag-exchange-labelled-nests",
+    "family": "multiset",
+    "title": "巣の中身を丸ごと交換しながら各個体の居場所を求める",
+    "problem": "初め、鳩 $i$ は巣 $i$ にいる。鳩一羽の移動と、二つの巣に属する全ての鳩の同時交換を繰り返す。",
+    "result": "任意の鳩が今いる巣の番号を定数時間で返す",
+    "path": "daily/algorithm/ExchangeableNestLabels.hpp",
+    "aliases": [
+      "ABC395D",
+      "pigeon swap",
+      "鳩 巣 箱ラベル 中身交換"
+    ]
+  },
+  {
+    "id": "bag-integral-average-subsets",
+    "family": "multiset",
+    "title": "平均が整数になる空でない選択の個数を求める",
+    "problem": "整数の袋から空でない添字集合を選ぶ。選択した値の平均が整数となることを要求する。",
+    "result": "条件を満たす選び方の個数を指定の正の法で求める",
+    "path": "daily/algorithm/IntegralAverageSubsetCount.hpp",
+    "aliases": [
+      "ABC262D",
+      "I hate non-integer number",
+      "平均 整数 部分集合 個数"
+    ]
+  },
+  {
+    "id": "bag-joint-stock-two-recipes",
+    "family": "multiset",
+    "title": "共通在庫で二種類の料理を合わせて何皿作れるか求める",
+    "problem": "各材料の在庫と、料理 A・B を 1 皿作るための必要量が与えられる。材料は購入・交換できない。",
+    "result": "在庫の範囲で二種類合計の皿数が最大となる A と B の皿数を返す",
+    "path": "daily/algorithm/JointStockTwoRecipes.hpp",
+    "aliases": [
+      "ABC338C",
+      "leftover recipes",
+      "残り物 二料理 皿数 最大"
+    ]
+  },
+  {
+    "id": "bag-single-or-joint-orders",
+    "family": "multiset",
+    "title": "単品と二品セットで必要個数を最小費用で買う",
+    "problem": "商品 A・B にそれぞれ必要個数と単価がある。A と B が 1 個ずつ入ったセットも定価で何個でも購入できる。余った品を捨ててもよい。",
+    "result": "両商品の必要数を満たす最小費用と、単品・セットの購入数を求める",
+    "path": "daily/algorithm/SingleOrJointOrders.hpp",
+    "aliases": [
+      "ABC095C",
+      "half and half pizza",
+      "単品 セット 余り まとめ買い"
+    ]
+  },
+  {
+    "id": "bag-three-note-exact-count",
+    "family": "multiset",
+    "title": "三種類の額面で総額と合計枚数を同時に合わせる",
+    "problem": "互いに異なる三つの正の額面がある。使う紙幣の合計枚数と支払う総額の両方が指定される。",
+    "result": "すべての非負枚数解の個数と、可能なら一つの内訳を求める",
+    "path": "daily/algorithm/ThreeNoteExactCount.hpp",
+    "aliases": [
+      "ABC085C",
+      "otoshidama",
+      "お年玉 三額面 枚数 金額"
+    ]
+  },
+  {
+    "id": "bag-processor-startup-groups",
+    "family": "multiset",
+    "title": "起動完了時刻の異なる並列枠に仕事を配る",
+    "problem": "各処理器には起動完了時刻と並列実行枠数がある。各仕事は一つの枠で起動完了と同時に始まり、指定時間後に終わる。各枠は一仕事に限る。",
+    "result": "全仕事の最終完了時刻が最小となる割当を返す",
+    "path": "daily/algorithm/ProcessorStartupGroups.hpp",
+    "aliases": [
+      "LC2895",
+      "minimum processing time",
+      "プロセッサ 起動 並行枠 仕事 割当"
+    ]
+  },
+  {
+    "id": "bag-disjoint-equal-sum-barter",
+    "family": "multiset",
+    "title": "同じ合計価値の二品同士を添字の重複なく交換する",
+    "problem": "整数価値の袋から、互いに共通する添字のない二品組を二つ選ぶ。組の合計価値が等しい場合だけ交換できる。",
+    "result": "交換できる四つの異なる元添字の例を返すか、不可能と判定する",
+    "path": "daily/algorithm/DisjointEqualSumBarter.hpp",
+    "aliases": [
+      "CF1500A",
+      "going home equal pair sums",
+      "四添字 二品 等価交換"
+    ]
+  },
+  {
+    "id": "bag-bounded-diameter-groups",
+    "family": "multiset",
+    "title": "各組の値幅が上限以下になるよう最少数の組に分ける",
+    "problem": "全品を空でないグループへ分け、同じ組の最大値と最小値の差を $K$ 以下にする。元の位置順の制約はない。",
+    "result": "必要な最少グループ数と、各品の所属を求める",
+    "path": "daily/algorithm/BoundedDiameterGroups.hpp",
+    "aliases": [
+      "LC2294",
+      "partition array such that maximum difference is k",
+      "値幅 グループ数 最小 直径 分割"
+    ]
+  },
+  {
+    "id": "bag-next-lower-existing-level",
+    "family": "multiset",
+    "title": "最大の一品を直下の既存値に下げ続けて全品をそろえる",
+    "problem": "各手で現在最大値の品を一つ選び、最大値より小さい既存値のうち最も大きいものまで下げる。",
+    "result": "全ての値が一致するまでに必要な操作回数を求める",
+    "path": "daily/algorithm/NextLowerExistingLevel.hpp",
+    "aliases": [
+      "LC1887",
+      "reduction operations to make array elements equal",
+      "既存値 次に大きい値 最大品 書換回数"
+    ]
+  }
+]
