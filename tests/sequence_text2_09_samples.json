@@ -1,0 +1,15 @@
+{
+  "arc151_a": {
+    "url": "https://atcoder.jp/contests/arc151/tasks/arc151_a",
+    "cases": [
+      [
+        "5\r\n00100\r\n10011",
+        "00001"
+      ],
+      [
+        "1\r\n0\r\n1",
+        "-1"
+      ]
+    ]
+  }
+}

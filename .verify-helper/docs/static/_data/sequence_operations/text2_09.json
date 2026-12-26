@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-balanced-abc-avoid-two-bigrams",
+    "family": "text",
+    "title": "三文字を等数使い禁止された二連字を二つとも避ける",
+    "problem": "a,b,c各文字の共通個数と禁止する長さ2の語二つに対し、禁止語を連続片に持たずに全在庫を使う語を求める。",
+    "result": "条件を満たす完成語",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-balanced-abc-avoid-two-bigrams",
+    "aliases": [
+      "CF1213E",
+      "Two Small Strings",
+      "二つの禁止隣接対",
+      "abcの均等在庫"
+    ]
+  },
+  {
+    "id": "text-periodic-whole-palindrome-repair",
+    "family": "text",
+    "title": "周期と全文回文を同時に満たす最少置換",
+    "problem": "列と正の周期に対し、その周期を持ち、かつ全体が回文となる最少の位置置換を求める。",
+    "result": "最少数と同率辞書順最小の完成語",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-periodic-whole-palindrome-repair",
+    "aliases": [
+      "CF1332C",
+      "K-Complete Word",
+      "周期回文の修復",
+      "合同類と鏡位置"
+    ]
+  },
+  {
+    "id": "text-class-consistent-bracket-assignment",
+    "family": "text",
+    "title": "同じ記号は同じ括弧にして正しい列に変換",
+    "problem": "記号列に対し、同じ記号の全出現を一律に開きか閉じ括弧へ割り当てて、正しい括弧列を作れるか求める。",
+    "result": "整合する完成語、または不可能",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-class-consistent-bracket-assignment",
+    "aliases": [
+      "CF1494A",
+      "ABC String",
+      "記号クラスの括弧割当",
+      "全出現共通の向き"
+    ]
+  },
+  {
+    "id": "text-increment-reinsert-digit-minimum",
+    "family": "text",
+    "title": "取り出した桁を一つ増やして好きな位置へ差し戻す",
+    "problem": "十進桁列に対し、1桁を取り出し9を上限に1増やして任意位置へ挿入する操作を繰り返し、辞書順最小の列を求める。",
+    "result": "到達可能な最小列",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-increment-reinsert-digit-minimum",
+    "aliases": [
+      "CF1730C",
+      "Minimum Notation",
+      "桁の昇格と差し戻し",
+      "インクリメント再挿入"
+    ]
+  },
+  {
+    "id": "text-balanced-trim-zero-inside-one-outside",
+    "family": "text",
+    "title": "内側の0と外側の1の多い方を最少にする切り出し",
+    "problem": "二進列に対し、前後を捨てて1区間を残し、残す0の数と捨てる1の数の最大を最小にする。",
+    "result": "最少費用と最適区間の一例",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-balanced-trim-zero-inside-one-outside",
+    "aliases": [
+      "CF1680C",
+      "Binary String trimming cost",
+      "内側0と外側1",
+      "両端削除コスト"
+    ]
+  },
+  {
+    "id": "text-lex-smallest-equal-hamming",
+    "family": "text",
+    "title": "二語から等距離の最小二進語を求める",
+    "problem": "同じ長さの二進列2本に対し、双方へのハミング距離が等しくなる二進列の辞書順最小値を求める。",
+    "result": "最小列、または不可能",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-lex-smallest-equal-hamming",
+    "aliases": [
+      "ARC151A",
+      "Equal Hamming Distances",
+      "二語からの等距離",
+      "辞書順最小の中間語"
+    ]
+  },
+  {
+    "id": "text-choose-longest-kfold-embedded-word",
+    "family": "text",
+    "title": "K回連結して部分列になる最長の語を選ぶ",
+    "problem": "元の列と正の反復数に対し、同じ語をK回連結した列が部分列となるような最長語を求める。",
+    "result": "最長同率なら辞書順最大の語",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-choose-longest-kfold-embedded-word",
+    "aliases": [
+      "LC2014",
+      "Longest Subsequence Repeated k Times",
+      "反復部分列の語選択",
+      "最長の繰返し単位"
+    ]
+  },
+  {
+    "id": "text-costed-kept-literal-copies",
+    "family": "text",
+    "title": "指定語を最多回出しつつ途中で消す文字の費用を最小化",
+    "problem": "列、非空の目標語、各位置の削除料金に対し、削除後に互いに重ならない目標語の連続出現を最多化し、そのための料金を最小化する。",
+    "result": "最多出現数と必要な最小費用",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-costed-kept-literal-copies",
+    "aliases": [
+      "USACO1330",
+      "Pareidolia Gold",
+      "重みつき連続語収穫",
+      "削除費用つきパターン"
+    ]
+  },
+  {
+    "id": "text-distinct-cyclic-alphabet-cuts",
+    "family": "text",
+    "title": "循環アルファベット順に並ぶ相異なる切り出し語数",
+    "problem": "列と、各文字が一度だけ現れる循環順に対し、元の列の非空連続片で循環順に1文字ずつ進むものを綴りの重複なしに数える。",
+    "result": "相異なる切り出し語の総数",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-distinct-cyclic-alphabet-cuts",
+    "aliases": [
+      "LC467",
+      "Unique Substrings in Wraparound String",
+      "循環辞書の連続語",
+      "終字別最大長"
+    ]
+  },
+  {
+    "id": "text-ordered-key-direction-repair",
+    "family": "text",
+    "title": "大小・等号をできるだけ保存して少数キーに写す",
+    "problem": "整数列とキー数に対し、隣り合う元の値の大小・等号とキーの大小・等号が異なる辺の個数を最小化し、キー列を構成する。",
+    "result": "最少違反数とキー割当",
+    "path": "daily/string/WordRepairsAndWeights.hpp",
+    "anchor": "text-ordered-key-direction-repair",
+    "aliases": [
+      "KS2020-D-AlienPiano",
+      "Alien Piano",
+      "大小記号を維持する写像",
+      "順序キーの違反最小化"
+    ]
+  }
+]

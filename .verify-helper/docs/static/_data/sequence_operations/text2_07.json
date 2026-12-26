@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-restore-a-literal-in-holes",
+    "family": "text",
+    "title": "指定語を含む辞書順最小の穴埋め",
+    "problem": "小文字と疑問符の列、連続して含める目標語に対し、全穴を英小文字で埋めた辞書順最小解を求める。",
+    "result": "完成語、または不可能",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-restore-a-literal-in-holes",
+    "aliases": [
+      "ABC076C",
+      "Dubious Document 2",
+      "文字列の復元",
+      "指定部分文字列を挿入"
+    ]
+  },
+  {
+    "id": "text-no-palindrome-window-fill",
+    "family": "text",
+    "title": "指定長の回文を含まない二文字の穴埋め数",
+    "problem": "A・B・疑問符の列と正の窓長に対し、どの該当長の窓も回文でないように穴を埋める方法数を求める。",
+    "result": "法998244353の完成数",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-no-palindrome-window-fill",
+    "aliases": [
+      "ABC359D",
+      "Avoid K Palindrome",
+      "回文窓を禁止",
+      "末尾ビットDP"
+    ]
+  },
+  {
+    "id": "text-zero-or-digit-seven-game",
+    "family": "text",
+    "title": "各桁を0か元の数字にする7倍数ゲーム",
+    "problem": "十進数字と手番列に対し、各手番が左から次の桁を0または元の数字にする。最終値が7の倍数になることをT側が強制できるか求める。",
+    "result": "双方最善時のT側の勝敗",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-zero-or-digit-seven-game",
+    "aliases": [
+      "ABC195E",
+      "Lucky 7 Battle",
+      "桁選択のゲーム",
+      "7の倍数ミニマックス"
+    ]
+  },
+  {
+    "id": "text-minimum-width-for-line-budget",
+    "family": "text",
+    "title": "行数上限内で単語を折り返す最小の幅",
+    "problem": "正の単語幅の列と最大行数に対し、順序を保ち行内を1幅の空白でつなぐ折返しのうち、必要幅の最小値を求める。",
+    "result": "最小幅とその改行位置",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-minimum-width-for-line-budget",
+    "aliases": [
+      "ABC319D",
+      "Minimum Width",
+      "折返しの最小幅",
+      "行数予算"
+    ]
+  },
+  {
+    "id": "text-symbolwise-stretch-in-repetitions",
+    "family": "text",
+    "title": "反復テープに埋め込める各文字の等倍率引伸ばし",
+    "problem": "基礎語と反復数、非空の目標語に対し、目標の各文字をそれぞれ $K$ 回ずつ連続させた語が反復テープの部分列となる最大の $K$ を求める。",
+    "result": "1文字当たりの最大反復数",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-symbolwise-stretch-in-repetitions",
+    "aliases": [
+      "ABC346F",
+      "SSttrriinngg in StringString",
+      "各文字の繰り返し",
+      "周期文字列部分列"
+    ]
+  },
+  {
+    "id": "text-periodic-tape-repair-window",
+    "family": "text",
+    "title": "反復テープで限られた印を直せる最長区間",
+    "problem": "基礎語と複製数、印文字、変更予算に対し、展開せずに、印文字が予算以下である最長の連続区間を求める。",
+    "result": "同長なら開始位置が最小の半開区間",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-periodic-tape-repair-window",
+    "aliases": [
+      "ABC300F",
+      "More Holidays",
+      "繰返し列の休日",
+      "周期上の変更窓"
+    ]
+  },
+  {
+    "id": "text-lexical-substitution-trajectory",
+    "family": "text",
+    "title": "最短置換列の途中経過を辞書順最小にする",
+    "problem": "等長2語に対し、1回に1文字を置換して目標へ移る最短手順のうち、各手後の語の列が辞書順最小のものを求める。",
+    "result": "各手で目標文字に変える位置の列",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-lexical-substitution-trajectory",
+    "aliases": [
+      "ABC370C",
+      "Word Ladder",
+      "辞書順最小の置換経路",
+      "中間語の最小化"
+    ]
+  },
+  {
+    "id": "text-unrank-star-b-runs",
+    "family": "text",
+    "title": "星をbの列に展開した相異なる語の順位復元",
+    "problem": "aと星の列、星1個が出せるbの上限と順位に対し、相異なる完成語を辞書順に並べた指定順位の語を求める。",
+    "result": "文字と長さのラン列、または順位外",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-unrank-star-b-runs",
+    "aliases": [
+      "CF1620C",
+      "BA-String",
+      "星の混合基数展開",
+      "長大語の順位"
+    ]
+  },
+  {
+    "id": "text-ternary-minimax-digit-split",
+    "family": "text",
+    "title": "三進の各桁和を保ち大きい方を最小化",
+    "problem": "三進数字列に対し、各桁和が3を法として元の桁になり、辞書順で大きい方が最小となる等長2列を求める。",
+    "result": "最適な2本の三進列",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-ternary-minimax-digit-split",
+    "aliases": [
+      "CF1328C",
+      "Ternary XOR",
+      "桁ごと和の分解",
+      "三進最小最大"
+    ]
+  },
+  {
+    "id": "text-erase-typing-triples-and-double-pairs",
+    "family": "text",
+    "title": "三連字と二連続ペアを同時に除く最少削除",
+    "problem": "文字列に対し、同じ文字3連続と、異なる文字での AABB をどちらも含まないように、最少の文字を削除する。",
+    "result": "最長の有効な部分列",
+    "path": "daily/string/ContestWordGameAndGrowth.hpp",
+    "anchor": "text-erase-typing-triples-and-double-pairs",
+    "aliases": [
+      "CF363C",
+      "Fixing Typos",
+      "三連字とAABB",
+      "連打の修正"
+    ]
+  }
+]

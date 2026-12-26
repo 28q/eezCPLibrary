@@ -26,7 +26,15 @@
       "text-two-subseq-balanced-superword",
       "text-balanced-depth-coloring",
       "text-palindrome-count-word-redistribution",
-      "text-minimum-length-palindrome-packing"
+      "text-minimum-length-palindrome-packing",
+      "text-ordered-palindrome-word-pairs",
+      "text-odd-mirror-span-product",
+      "text-no-palindrome-window-fill",
+      "text-two-word-subsequence-palindrome",
+      "text-score-nested-pair-reduction",
+      "text-remove-one-outer-layer-per-primitive",
+      "text-periodic-whole-palindrome-repair",
+      "text-class-consistent-bracket-assignment"
     ]
   },
   {
@@ -55,7 +63,12 @@
       "text-unequal-digit-halves-game",
       "text-maximum-digit-supply-palindrome",
       "text-three-equal-onecount-splits",
-      "text-single-global-digit-remap-extremes"
+      "text-single-global-digit-remap-extremes",
+      "text-zero-or-digit-seven-game",
+      "text-ternary-minimax-digit-split",
+      "text-sum-two-avoiding-decimal-summands",
+      "text-increment-reinsert-digit-minimum",
+      "text-sum-all-decimal-plus-placements"
     ]
   },
   {
@@ -74,7 +87,9 @@
       "caps-lock-or-shift-cost-typing",
       "optimize-multitap-key-layout",
       "decode-unseparated-multitap-presses",
-      "text-one-stack-print-minimum"
+      "text-one-stack-print-minimum",
+      "text-expiring-position-equality",
+      "text-ordered-key-direction-repair"
     ]
   },
   {
@@ -98,7 +113,14 @@
       "text-ordered-joins-embed-target",
       "text-insert-distinct-superwords",
       "text-bounded-letter-rank-steps",
-      "text-three-run-mirror-subsequence"
+      "text-three-run-mirror-subsequence",
+      "text-symbolwise-stretch-in-repetitions",
+      "text-count-canonical-binary-subseqs",
+      "text-substring-spelling-yield",
+      "text-choose-longest-kfold-embedded-word",
+      "text-costed-kept-literal-copies",
+      "text-fixed-length-letter-quota-subsequence",
+      "text-delete-into-distinct-adjacent-pairs"
     ]
   },
   {
@@ -124,7 +146,17 @@
       "text-unique-bytes-per-factor",
       "text-parenthesized-name-allocation",
       "text-vowel-priority-dictionary",
-      "text-disjoint-alphabet-word-selection"
+      "text-disjoint-alphabet-word-selection",
+      "text-shortest-dictionary-root",
+      "text-all-prefixes-in-dictionary",
+      "text-unlisted-underscore-join",
+      "text-prune-listed-descendant-paths",
+      "text-balanced-abc-avoid-two-bigrams",
+      "text-distinct-cyclic-alphabet-cuts",
+      "text-distinct-rhyming-suffix-matching",
+      "text-single-run-letter-train",
+      "text-missing-column-alphabet-word",
+      "text-lex-interval-forbidden-factor-count"
     ]
   },
   {
@@ -144,7 +176,10 @@
       "text-nested-parenthesis-reverse",
       "text-periodic-word-consecutive-copies",
       "text-middle-bit-mirror-word",
-      "text-line-block-comment-erasure"
+      "text-line-block-comment-erasure",
+      "text-terminator-suffix-reference",
+      "text-unrank-star-b-runs",
+      "text-rotated-copy-tape-probe"
     ]
   },
   {
@@ -167,7 +202,15 @@
       "global-symbol-replacement-plan",
       "parallel-binary-traffic",
       "weighted-binary-pair-flips",
-      "text-one-error-consensus"
+      "text-one-error-consensus",
+      "text-rank-separated-neighbor-substitutions",
+      "text-flexible-source-match-intervals",
+      "text-restore-a-literal-in-holes",
+      "text-periodic-tape-repair-window",
+      "text-lexical-substitution-trajectory",
+      "text-unlisted-binary-preference-optimum",
+      "text-count-one-edit-window-pairs",
+      "text-lex-smallest-equal-hamming"
     ]
   },
   {
@@ -190,7 +233,11 @@
       "equal-run-erasure",
       "text-opposite-pair-reward",
       "text-fixed-gap-distinct-deletions",
-      "text-binary-two-rule-maximum"
+      "text-binary-two-rule-maximum",
+      "text-run-limited-greatest-subbag",
+      "text-erase-typing-triples-and-double-pairs",
+      "text-optional-double-smallest-word",
+      "text-independent-round-uniform-erasure"
     ]
   },
   {
@@ -208,7 +255,10 @@
       "text-cut-reversed-prefix-to-binary-runs",
       "text-undo-reverse-word-insertion",
       "text-wildcard-ends-splice-cuts",
-      "text-doubled-prefix-minimum"
+      "text-doubled-prefix-minimum",
+      "text-minimum-width-for-line-budget",
+      "text-balanced-trim-zero-inside-one-outside",
+      "text-greatest-online-deque-word"
     ]
   }
 ]

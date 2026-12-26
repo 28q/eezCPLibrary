@@ -1,0 +1,153 @@
+[
+  {
+    "id": "text-distinct-rhyming-suffix-matching",
+    "family": "text",
+    "title": "異なる韻を一度ずつ使い最多の語を組にする",
+    "problem": "単語列に対し、各語を高々1回使い、各ペアに共通の非空接尾辞を一つ割り当てて、選ばれた接尾辞も重ならないように最多の語をペアにする。",
+    "result": "ペアにできる語数の最大値",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-distinct-rhyming-suffix-matching",
+    "aliases": [
+      "GCJ2019-R1A-C",
+      "Alien Rhyme",
+      "接尾辞を使い切るペア",
+      "韻の割当"
+    ]
+  },
+  {
+    "id": "text-single-run-letter-train",
+    "family": "text",
+    "title": "全ブロックをつなぎ各文字を一つのランに集める",
+    "problem": "語片の列に対し、語片を壊さず全て1回ずつ連結し、各文字が高々一つの連続ランを作る順序を求める。",
+    "result": "語片の添字順、または不可能",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-single-run-letter-train",
+    "aliases": [
+      "GCJ2022-R1C-A",
+      "Letter Blocks",
+      "文字が分断されない列車",
+      "単文字ブロックの挿入"
+    ]
+  },
+  {
+    "id": "text-greatest-online-deque-word",
+    "family": "text",
+    "title": "一文字ずつ前か後ろに付けて最大語を作る",
+    "problem": "文字列に対し、左から1文字ずつ取り、それまでの列の先頭か末尾に付けて得られる辞書順最大語を求める。",
+    "result": "最大語",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-greatest-online-deque-word",
+    "aliases": [
+      "GCJ2016-R1A-A",
+      "The Last Word",
+      "両端への順次挿入",
+      "最大デック語"
+    ]
+  },
+  {
+    "id": "text-missing-column-alphabet-word",
+    "family": "text",
+    "title": "各列の既出文字で未掲載の語を作る",
+    "problem": "非空の等長語辞書に対し、第i文字に辞書第i列に現れる文字のみを使い、辞書に含まれない辞書順最小の語を求める。",
+    "result": "最小の未掲載語、または不可能",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-missing-column-alphabet-word",
+    "aliases": [
+      "GCJ2018-R1C-A",
+      "A Whole New Word",
+      "列別の使用可能文字",
+      "辞書にない単語"
+    ]
+  },
+  {
+    "id": "text-lex-interval-forbidden-factor-count",
+    "family": "text",
+    "title": "辞書順区間から禁止語を含まない列を数える",
+    "problem": "等長の英小文字列の下限・上限と禁止語に対し、辞書順閉区間内で禁止語が連続出現しない語の個数を求める。",
+    "result": "法1000000007の語数",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-lex-interval-forbidden-factor-count",
+    "aliases": [
+      "LC1397",
+      "Find All Good Strings",
+      "辞書順上下限と禁止語",
+      "KMP桁DP"
+    ]
+  },
+  {
+    "id": "text-fixed-length-letter-quota-subsequence",
+    "family": "text",
+    "title": "特定文字の最低個数を満たす固定長最小部分列",
+    "problem": "文字列・抽出長・注目文字と最低個数に対し、注目文字を必要数以上含む固定長部分列の辞書順最小値を求める。",
+    "result": "最小部分列、または不可能",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-fixed-length-letter-quota-subsequence",
+    "aliases": [
+      "LC2030",
+      "Smallest K-Length Subsequence With Occurrences of a Letter",
+      "文字クォータ付き辞書順選択",
+      "指定長の部分列"
+    ]
+  },
+  {
+    "id": "text-delete-into-distinct-adjacent-pairs",
+    "family": "text",
+    "title": "各二文字組を異字にして最多のペアを残す",
+    "problem": "文字列に対し、位置を削除して偶数長にし、第1・2文字、第3・4文字のように区切った各組が異字となる最長部分列を求める。",
+    "result": "削除数が最少の完成語",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-delete-into-distinct-adjacent-pairs",
+    "aliases": [
+      "CF1165C",
+      "Good String",
+      "異字二文字組",
+      "偶数長ペアへの削除"
+    ]
+  },
+  {
+    "id": "text-independent-round-uniform-erasure",
+    "family": "text",
+    "title": "隣り合わない文字の同時削除で一色にする最少日数",
+    "problem": "文字列に対し、各回に現在の列で互いに隣り合わない位置を同時に削除して非空の同字列にする最少回数を求める。",
+    "result": "最少回数と残す文字、空入力では0と文字なし",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-independent-round-uniform-erasure",
+    "aliases": [
+      "CF1821C",
+      "Tear It Apart",
+      "非隣接同時削除",
+      "一色化の日数"
+    ]
+  },
+  {
+    "id": "text-sum-all-decimal-plus-placements",
+    "family": "text",
+    "title": "桁の隙間に加号を置く全式の値の総和",
+    "problem": "非空の十進桁列に対し、隙間ごとに加号を入れるか選んで作る全ての式について、値の総和を求める。",
+    "result": "任意精度十進表記または指定法の剰余",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-sum-all-decimal-plus-placements",
+    "aliases": [
+      "ABC045C",
+      "ABC224F",
+      "Many Formulas",
+      "Problem where +s Separate Digits",
+      "全加号配置の和"
+    ]
+  },
+  {
+    "id": "text-rotated-copy-tape-probe",
+    "family": "text",
+    "title": "一文字右回転した複製を追記する無限語を読む",
+    "problem": "非空の初期語に対し、現在語を一文字右回転した語を後ろに加えて倍化する操作を繰り返す。この無限語の1始まり指定位置を求める。",
+    "result": "指定位置にある1バイト",
+    "path": "daily/string/WordTrainAndFrontier.hpp",
+    "anchor": "text-rotated-copy-tape-probe",
+    "aliases": [
+      "USACO692",
+      "Secret Cow Code",
+      "右回転コピー列",
+      "展開しない文字照会"
+    ]
+  }
+]
