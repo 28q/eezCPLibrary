@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-live-limit-order-book",
+    "family": "multiset",
+    "title": "最良の反対気配から売買注文を約定させる",
+    "problem": "売り・買い・指値・数量を持つ注文が一つずつ到着する。買いは指値以下の最安売り、売りは指値以上の最高買いと、双方の残量の小さい方だけ約定する。",
+    "result": "各注文の成立数量、残りの注文総量と最良気配を求める",
+    "path": "daily/algorithm/LiveLimitOrderBook.hpp",
+    "aliases": [
+      "LC1801",
+      "number of orders in the backlog",
+      "売買板 指値 最安売り 最高買い"
+    ]
+  },
+  {
+    "id": "bag-recent-frequency-pops",
+    "family": "multiset",
+    "title": "最多頻度の中で最も新しく積んだ値を取り出す",
+    "problem": "品を一つ挿入する操作と、最多出現の品を一つ取り出す操作を行う。同頻度の値が複数なら現在残る挿入の時刻が最も新しいものを優先する。",
+    "result": "取り出した品と、現在の最大出現回数を返す",
+    "path": "daily/algorithm/RecentFrequencyPops.hpp",
+    "aliases": [
+      "LC895",
+      "maximum frequency stack",
+      "頻度スタック 同点 新しい方をpop"
+    ]
+  },
+  {
+    "id": "bag-exact-half-sum-cuts",
+    "family": "multiset",
+    "title": "一要素を半分にして袋の総和を半減させる",
+    "problem": "非負整数列の要素を選んで正確に半分にする操作を繰り返す（小数も残る）。",
+    "result": "総和を初期値の半分以下にする最少回数と各要素の切断回数を求める",
+    "path": "daily/algorithm/ExactHalfSumCuts.hpp",
+    "aliases": [
+      "LC2208",
+      "minimum operations to halve array sum",
+      "二等分 総和 半減 浮動小数不要"
+    ]
+  },
+  {
+    "id": "bag-three-nutrient-floor",
+    "family": "multiset",
+    "title": "予算内の食材で三種類の栄養の最低量を最大化する",
+    "problem": "各食材は価格と栄養の種類一つ、栄養量を持つ。一つの食材は高々一度だけ選べる。",
+    "result": "予算を超えずに得られる三種類の合計摂取量の最小値を最大化する",
+    "path": "daily/algorithm/ThreeNutrientFloor.hpp",
+    "aliases": [
+      "ABC390E",
+      "vitamin balance",
+      "ビタミン 三種類 ナップサック 最低量"
+    ]
+  },
+  {
+    "id": "bag-matching-face-pair-game",
+    "family": "multiset",
+    "title": "表または裏の印が等しいカード二枚を交互に取り除く",
+    "problem": "各札には二つの印がある。手番プレイヤーは第一の印同士または第二の印同士が等しい二枚を一緒に除く。動けない側が負ける。",
+    "result": "先手勝敗と、勝てるときの初手を返す",
+    "path": "daily/algorithm/MatchingFacePairGame.hpp",
+    "aliases": [
+      "ABC354E",
+      "remove pairs game",
+      "表の印 裏の印 ペア除去 対戦"
+    ]
+  },
+  {
+    "id": "bag-threshold-top-benefits",
+    "family": "multiset",
+    "title": "条件値が厳密に小さい品から上位の利得を選ぶ",
+    "problem": "各品には条件値 $a_i$ と利得 $b_i$ がある。品 $i$ の候補は $a_j<a_i$ となる品に限る。",
+    "result": "各品ごとに候補から高々 $K$ 個を選んで得られる最大利得総和を元順で返す",
+    "path": "daily/algorithm/ThresholdTopBenefits.hpp",
+    "aliases": [
+      "LC3478",
+      "choose k elements with maximum sum",
+      "条件値 未満 上位K 利得"
+    ]
+  },
+  {
+    "id": "bag-product-triples",
+    "family": "multiset",
+    "title": "二つの品の値の積が第三の品の値に等しい三つ組を数える",
+    "problem": "小さな正整数の袋があり、三つの添字を順序付きで選ぶ。同じ添字を何度使ってもよい。",
+    "result": "積 $a_i a_j=a_k$ を満たす三つ組数を求める",
+    "path": "daily/algorithm/OrderedBagProductTriples.hpp",
+    "aliases": [
+      "ABC249D",
+      "index trio product",
+      "積イコール 値 頻度三つ組"
+    ]
+  },
+  {
+    "id": "bag-uniform-anchor-distance-allocation",
+    "family": "multiset",
+    "title": "全品を距離枠に割り振れる整数拠点を列挙する",
+    "problem": "数直線上の品の座標と、各品に一つずつ配る距離上限の袋がある。拠点を整数 $x$ とし、品と距離枠の対応は自由に決める。",
+    "result": "全ての品が割当枠に収まる拠点の個数と、連続する拠点の閉区間を返す",
+    "path": "daily/algorithm/AnchorDistanceAllocation.hpp",
+    "aliases": [
+      "ABC318F",
+      "octopus distance matching",
+      "整数拠点 距離枠 全単射 宝"
+    ]
+  },
+  {
+    "id": "bag-full-and-partial-garden-score",
+    "family": "multiset",
+    "title": "満杯の庭数と成長途中の最低量を同時に評価する",
+    "problem": "各庭の花を予算の範囲で一つずつ増やせる。目標本数以上の庭ごとに固定点、未達の庭があればその最低本数に比例した点を得る。",
+    "result": "両者の和を最大化する",
+    "path": "daily/algorithm/FullPartialGardenScore.hpp",
+    "aliases": [
+      "LC2234",
+      "maximum total beauty of the gardens",
+      "満杯数 未完成庭 最低花数 追加予算"
+    ]
+  },
+  {
+    "id": "bag-diminishing-item-knapsack",
+    "family": "multiset",
+    "title": "同じ型を買うほど価値が逓減する品を重さ予算で選ぶ",
+    "problem": "種類 $i$ を $k$ 個買うと重さは $kw_i$、価値は $kv_i-k^2$。何も買わなくてもよい。",
+    "result": "重さの合計が上限以下の最大価値を求める",
+    "path": "daily/algorithm/DiminishingItemKnapsack.hpp",
+    "aliases": [
+      "ABC373F",
+      "knapsack with diminishing values",
+      "同種品 二次価値 同重量 逓減"
+    ]
+  },
+  {
+    "id": "bag-pivotal-voting-coalitions",
+    "family": "multiset",
+    "title": "ある票団が加わることで初めて可決される連合の数を求める",
+    "problem": "各票団の票数と可決に必要な票数 $Q$ がある。票団 $i$ を含まない連合で、参加前は否決、$i$ 参加後は可決となるものを数える。",
+    "result": "全票団について自身が決定票となる連合の個数を返す",
+    "path": "daily/algorithm/PivotalVotingCoalitions.hpp",
+    "aliases": [
+      "UVa435",
+      "block voting banzhaf power index",
+      "議決力指数 票団 ピボット 臨界連合"
+    ]
+  },
+  {
+    "id": "bag-floor-installment-repayment",
+    "family": "multiset",
+    "title": "残高の整数商と最低額で返済できる最大分母を求める",
+    "problem": "毎日、残りの元本 $R$ から $\\max(M,\\lfloor R/X\\rfloor)$ を返し、完済したら停止する。分母 $X$ は期間を通して同じ正整数。",
+    "result": "期限内に完済できる最大の分母、無上限または不可能を求める",
+    "path": "daily/algorithm/FloorInstallmentRepayment.hpp",
+    "aliases": [
+      "USACO 2020 January Silver Loan Repayment",
+      "loan repayment divisor",
+      "残額 整数商 最低返済額 期限"
+    ]
+  }
+]
