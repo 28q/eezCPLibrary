@@ -1,0 +1,132 @@
+[
+  {
+    "id": "north-west-mex-grid",
+    "family": "grid",
+    "title": "行の左と列の上に見えない最小非負整数を置く格子を構成する",
+    "problem": "北西から埋める格子で、各セルに「同じ行の左側または同じ列の上側に現れない最小の非負整数」を書く。指定セルの値、または任意の長方部分を求める。",
+    "result": "単一セルの即時計算と指定長方形の盤。",
+    "path": "daily/algorithm/NorthWestMexGrid.hpp",
+    "aliases": [
+      "CSES Mex Grid Construction",
+      "CSES Mex Grid Queries",
+      "mex 格子 上と左 XOR 整数"
+    ]
+  },
+  {
+    "id": "four-color-grid-derangement",
+    "family": "grid",
+    "title": "元の全セルを変えながら隣接セルを異色に塗り直す",
+    "problem": "A,B,C,D の長方形盤を同じ4色で塗り直す。全セルが元と別色で、辺を共有するどの2セルも異色となる盤を一つ構成する。",
+    "result": "常に存在する適格な塗り直し盤。",
+    "path": "daily/algorithm/FourColorGridDerangement.hpp",
+    "aliases": [
+      "CSES Grid Coloring I",
+      "4色グリッド 完全塗り替え 隣接異色",
+      "different original and neighbours"
+    ]
+  },
+  {
+    "id": "guillotine-square-cuts",
+    "family": "grid",
+    "title": "長方形を一辺平行の直線切りだけで正方形にする最少切断列",
+    "problem": "整数辺長の長方形から、毎回一つの切片を端から端まで直線で二つの整数辺長長方形に切る。全切片が正方形となる最少切断数と順番を求める。",
+    "result": "最少回数を実現する各切片と切断座標。",
+    "path": "daily/algorithm/GuillotineSquareCuts.hpp",
+    "aliases": [
+      "CSES Rectangle Cutting",
+      "整数長方形 正方形 ギロチン 最少切断",
+      "minimum guillotine cuts to squares"
+    ]
+  },
+  {
+    "id": "sparse-trap-monotone-paths",
+    "family": "grid",
+    "title": "大きな盤で列挙された少数の罠を踏まない右下経路数",
+    "problem": "縦横が大きく罠の座標だけが少数与えられる盤で、左上から右下へ右・下移動を行う。どの罠にも着地しない経路の個数を法10^9+7で求める。",
+    "result": "盤を展開せずに得られる経路数の剰余。",
+    "path": "daily/algorithm/SparseTrapMonotonePaths.hpp",
+    "aliases": [
+      "CSES Grid Paths II",
+      "AtCoder DP Grid 2",
+      "疎障害 単調路 罠 最初の禁止点"
+    ]
+  },
+  {
+    "id": "disjoint-letter-permutation-completions",
+    "family": "grid",
+    "title": "各行各列にAとBを1個ずつ置く部分盤の補完数",
+    "problem": "正方形盤に A,B の一部が固定されている。各セルには高々一文字とし、全ての行と列に A,B がそれぞれ1個ずつある最終盤の個数を法10^9+7で求める。",
+    "result": "固定文字と衝突しない補完数。矛盾した固定配置は0。",
+    "path": "daily/algorithm/DisjointLetterPermutationCompletions.hpp",
+    "aliases": [
+      "CSES Grid Completion",
+      "two disjoint permutation matrices",
+      "二つの置換行列 A B 補完数"
+    ]
+  },
+  {
+    "id": "quadrant-knight-distance",
+    "family": "grid",
+    "title": "第1象限から出られないナイトを原点へ運ぶ最少手数",
+    "problem": "非負座標だけからなる無限盤で、ナイトの位置 (r,c) を原点まで移す最少手数を求める。負座標へ出る経路は使えない。",
+    "result": "無限の盤を展開せずに得られる正確な距離。",
+    "path": "daily/algorithm/QuadrantKnightDistance.hpp",
+    "aliases": [
+      "CSES Knight Moves Queries",
+      "第一象限 ナイト 原点 距離 O(1)",
+      "quadrant knight distance"
+    ]
+  },
+  {
+    "id": "knight-circuit-eight",
+    "family": "grid",
+    "title": "8×8のどの開始マスからでも閉じたナイト全周路を返す",
+    "problem": "通常の8×8盤と開始セルを与える。全64セルを一度ずつ通り、最後のセルから開始セルにもナイトの1手で戻れる巡回を返す。",
+    "result": "開始セルを先頭にした64座標の閉巡回。",
+    "path": "daily/algorithm/KnightCircuitEight.hpp",
+    "aliases": [
+      "CSES Knights Tour",
+      "閉ナイトツアー 8x8",
+      "closed knights tour certificate"
+    ]
+  },
+  {
+    "id": "independent-robot-vacancies",
+    "family": "grid",
+    "title": "各セルから独立に歩くロボットが残す空きセルの期待数",
+    "problem": "長方形盤の全セルに1台ずつロボットを置く。各刻、各ロボットが上下左右の合法な隣接セルから等確率・独立に1つを選ぶ。K刻後に無人となるセルの期待個数を求める。",
+    "result": "空きセル数の期待値と、各セルが空く確率。",
+    "path": "daily/algorithm/IndependentRobotVacancies.hpp",
+    "aliases": [
+      "CSES Moving Robots",
+      "独立ランダムウォーク 空きセル 期待値",
+      "expected empty squares"
+    ]
+  },
+  {
+    "id": "nonattacking-bishop-counts",
+    "family": "grid",
+    "title": "障害のない正方形に互いに取れないビショップをK個置く数",
+    "problem": "空の N×N 盤から K 個のセルを選び、異なるどの2セルも同じ斜めの線上にない配置を数える。駒は区別しない。",
+    "result": "二つのマス色にまたがる合計K個の配置数（指定法）。",
+    "path": "daily/algorithm/NonattackingBishopCounts.hpp",
+    "aliases": [
+      "CSES Counting Bishops",
+      "ビショップ 配置数 斜線DP",
+      "count nonattacking bishops"
+    ]
+  },
+  {
+    "id": "square-color-symmetry-classes",
+    "family": "grid",
+    "title": "回転または鏡映で一致する正方形の塗り分けを同一視して数える",
+    "problem": "N×N盤の全セルを Q 色で独立に塗る。90度回転で一致する塗り方を同一視する場合と、さらに鏡映も同一視する場合の異なる塗り方数を求める。",
+    "result": "回転での同値類数と、回転・鏡映での同値類数を法10^9+7で返す。",
+    "path": "daily/algorithm/SquareColorSymmetryClasses.hpp",
+    "aliases": [
+      "CSES Counting Grids",
+      "Burnside square colorings",
+      "正方形 彩色 回転 鏡映 同一視"
+    ]
+  }
+]
