@@ -38,7 +38,8 @@ int main(){
             for(unsigned j=0;j<n;++j)if(!(mask>>j&1)){
                 unsigned extra=w[i]<a[j];
                 if(extra<=left && a[j]<=w[i]+(extra?boost:0))best=std::max(best,1+rec(rec,i+1,mask|(1u<<j),left-extra));
-            }return best;
+            }
+            return best;
         };
         check(max_boosted_jobs(a,w,p,boost)==assign(assign,0,0,p));
         std::vector<std::vector<I>> bags(1+g()%4);
@@ -122,7 +123,8 @@ int main(){
                 if(ok(state)&&rec(rec,state))return true;
                 for(unsigned t=s;t<3;++t)if(state[t]){--state[t];if(ok(state)&&rec(rec,state))return true;++state[t];}
                 ++state[s];
-            }return false;
+            }
+            return false;
         };
         auto plan=majority_safe_evacuation(v);check(bool(plan)==search(search,v));if(plan){for(auto [a,b]:*plan){check(v[a]-->0);if(b)check(v[*b]-->0);check(ok(v));}check(v==V(3,0));}
     }

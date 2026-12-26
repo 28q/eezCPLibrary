@@ -58,12 +58,14 @@ W donate(const std::vector<A>& orig,std::vector<A>& added,std::vector<int>& gone
             for(U j=0;j<orig[i].size();++j)if(int(j)!=gone[i])mn=std::min(mn,orig[i][j]);
             for(auto x:added[i])mn=std::min(mn,x);
             ans+=mn;
-        }return ans;
+        }
+        return ans;
     }
     W ans=donate(orig,added,gone,at+1);
     for(U g=0;g<orig.size();++g)if(g!=at)for(U j=0;j<orig[at].size();++j){
         gone[at]=int(j);added[g].push_back(orig[at][j]);ans=std::max(ans,donate(orig,added,gone,at+1));added[g].pop_back();gone[at]=-1;
-    }return ans;
+    }
+    return ans;
 }
 U copy_bfs(const A& a,int ceiling){
     using V=std::vector<int>;V x(a.begin(),a.end());std::sort(x.begin(),x.end());
@@ -83,7 +85,8 @@ U reviews(A& a,U k,U l){
         for(U i=0;i<a.size();++i)a[i]+=m>>i&1U;
         best=std::max(best,reviews(a,k-1,l));
         for(U i=0;i<a.size();++i)a[i]-=m>>i&1U;
-    }return best;
+    }
+    return best;
 }
 int draft(const std::vector<DraftValuations>& a,U mask,bool first){
     if(!mask)return 0;
@@ -91,7 +94,8 @@ int draft(const std::vector<DraftValuations>& a,U mask,bool first){
     for(U i=0;i<a.size();++i)if(mask>>i&1U){
         auto d=draft(a,mask^(1U<<i),!first)+(first?int(a[i].first):-int(a[i].second));
         best=first?std::max(best,d):std::min(best,d);
-    }return best;
+    }
+    return best;
 }
 using Col=std::optional<U>;
 U match(const std::vector<Col>& a,const std::vector<Col>& b,U at,U used){
