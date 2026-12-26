@@ -1,0 +1,46 @@
+name: Sequence transport II - 01
+on:
+  pull_request:
+    paths:
+      - 'daily/algorithm/FirstDeparturePassenger.hpp'
+      - 'docs/algorithm/FirstDeparturePassenger.md'
+      - 'daily/algorithm/ReciprocalDelayRoute.hpp'
+      - 'docs/algorithm/ReciprocalDelayRoute.md'
+      - 'daily/algorithm/ForwardStationClosures.hpp'
+      - 'docs/algorithm/ForwardStationClosures.md'
+      - 'daily/algorithm/MovableHubStops.hpp'
+      - 'docs/algorithm/MovableHubStops.md'
+      - 'daily/algorithm/TemporaryTreeShortcutWalk.hpp'
+      - 'docs/algorithm/TemporaryTreeShortcutWalk.md'
+      - 'daily/algorithm/FuelCountedCityWalks.hpp'
+      - 'docs/algorithm/FuelCountedCityWalks.md'
+      - 'daily/algorithm/DegradingTireRace.hpp'
+      - 'docs/algorithm/DegradingTireRace.md'
+      - 'daily/algorithm/WeightedFifoServerDispatch.hpp'
+      - 'docs/algorithm/WeightedFifoServerDispatch.md'
+      - 'daily/algorithm/CalendarRidePasses.hpp'
+      - 'docs/algorithm/CalendarRidePasses.md'
+      - 'daily/algorithm/RepeatingRobotFootprint.hpp'
+      - 'docs/algorithm/RepeatingRobotFootprint.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/transport2_01.json'
+      - '.verify-helper/docs/static/_data/sequence_operation_sections/transport.json'
+      - 'daily/tree/HeavyLightDecomposition.hpp'
+      - 'daily/algorithm/detail/TransportTree.hpp'
+      - 'tests/sequence_transport/official2_01.*'
+      - 'tests/sequence_transport/batch2_01.cpp'
+      - 'tests/sequence_transport/check_batch2_01.py'
+      - '.github/workflows/sequence-transport2-01.yml'
+permissions:
+  contents: read
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check public guide examples and independent oracles
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: python3 tests/sequence_transport/check_batch2_01.py

@@ -1,0 +1,171 @@
+[
+  {
+    "id": "ordered-radius-attack-plan",
+    "family": "range",
+    "title": "一次元の範囲ダメージで全ての敵を倒す",
+    "problem": "数直線上の各点に体力がある。任意の中心から距離 $R$ 以下の全点に同じダメージを与えて全体を倒す最少回数を求める。",
+    "result": "最少回数 `attacks` と中心ごとの圧縮攻撃列 `batches`。",
+    "path": "daily/algorithm/OrderedRadiusAttackPlan.hpp",
+    "aliases": [
+      "ABC153 F",
+      "Silver Fox vs Monster",
+      "一次元 範囲ダメージ"
+    ]
+  },
+  {
+    "id": "rounded-sleep-schedule",
+    "family": "range",
+    "title": "一日を一単位だけ短縮して指定時間帯の到着日を増やす",
+    "problem": "周期 $H$ の時計で、各日の経過時間は $a_i$ または $a_i-1$。指定された閉時間帯に一日の終わりが入る日数の最大値を求める。",
+    "result": "時間帯内に着く最大日数。",
+    "path": "daily/algorithm/RoundedSleepSchedule.hpp",
+    "aliases": [
+      "CF1324E",
+      "Sleeping Schedule",
+      "一時間短縮 睡眠計画"
+    ]
+  },
+  {
+    "id": "consecutive-spell-demands",
+    "family": "range",
+    "title": "時刻ごとの威力条件を満たす連続詠唱の最小魔力を求める",
+    "problem": "整数時刻ごとに待機・威力1で再始動・直前より威力を1増やして継続のいずれかを選ぶ。指定時刻の最低威力を満たす魔力合計を最小化する。",
+    "result": "最小魔力 `mana` とリスタートで区切った詠唱の半開区間 `runs`。",
+    "path": "daily/algorithm/ConsecutiveSpellDemands.hpp",
+    "aliases": [
+      "CF1626C",
+      "Monsters And Spells",
+      "連続詠唱 威力"
+    ]
+  },
+  {
+    "id": "bounded-carpet-coverage",
+    "family": "range",
+    "title": "固定長の敷物で重み付きの点を隠す",
+    "problem": "非負の重みの列に高々 $C$ 枚の敷物を置く。一枚が連続する高々 $L$ 点を覆うとき、覆われない重みの最小和を求める。",
+    "result": "最小の未被覆重み。",
+    "path": "daily/algorithm/BoundedCarpetCoverage.hpp",
+    "aliases": [
+      "LC2209",
+      "minimum white tiles after covering with carpets",
+      "白タイル 敷物"
+    ]
+  },
+  {
+    "id": "valid-sum-split-tree",
+    "family": "range",
+    "title": "両側の和の下限を守って全列を単点へ分割する",
+    "problem": "非負の列を二つの非空区間に分割する操作を繰り返す。各操作の子は一点か、総和が $M$ 以上でなければならない。全列を一点ずつにできるか求める。",
+    "result": "可能なら分割順 `left,middle,right`（半開）、不可能なら `nullopt`。",
+    "path": "daily/algorithm/ValidSumSplitTree.hpp",
+    "aliases": [
+      "LC2811",
+      "check if possible to split array",
+      "閾値和 再帰分割"
+    ]
+  },
+  {
+    "id": "alternating-segment-restarts",
+    "family": "range",
+    "title": "区間の先頭で符号をリセットして交代和を最大化する",
+    "problem": "整数列を連続区間に分割し、各区間の先頭を正符号として以後交互に加減算する。全区間の得点和の最大値を求める。",
+    "result": "最大得点。空列は0。",
+    "path": "daily/algorithm/AlternatingSegmentRestarts.hpp",
+    "aliases": [
+      "LC3196",
+      "maximize total cost of alternating subarrays",
+      "区間分割 交代和"
+    ]
+  },
+  {
+    "id": "equal-xor-block-partition",
+    "family": "range",
+    "title": "全ブロックのXORが等しい連続分割を構成する",
+    "problem": "符号なし32ビットの列を2個以上の非空連続区間に切り、区間ごとのXORがすべて同じになる分割を求める。",
+    "result": "各区間の排他的な右端。不能なら `nullopt`。",
+    "path": "daily/algorithm/EqualXorBlockPartition.hpp",
+    "aliases": [
+      "CF1516B",
+      "AGAGA XOOORRR",
+      "等XOR 連続分割"
+    ]
+  },
+  {
+    "id": "capacity-expanding-merge",
+    "family": "range",
+    "title": "容量を広げる命令つきの二列を合法にマージする",
+    "problem": "二つの命令列を各列内の順序を保ってマージする。0は容量を1増やし、正の値は現在の容量以下の場合に限り実行できる。全命令を並べる順を求める。",
+    "result": "実行可能な元列識別子 `from_second` と `index` の列。不能なら `nullopt`。",
+    "path": "daily/algorithm/CapacityExpandingMerge.hpp",
+    "aliases": [
+      "CF1547C",
+      "Pair Programming",
+      "容量 命令列 マージ"
+    ]
+  },
+  {
+    "id": "monotone-right-absorption",
+    "family": "range",
+    "title": "右が左以上の隣接対を足し合わせて最大の一要素を作る",
+    "problem": "非負の隣接対 $(x,y)$ で $x\\le y$ なら、二つを一個の $x+y$ に置き換えられる。作れる単一要素の最大値を求める。",
+    "result": "最大値 `value` と、それを作る半開区間 `left,right`。",
+    "path": "daily/algorithm/MonotoneRightAbsorption.hpp",
+    "aliases": [
+      "LC2789",
+      "largest element after merge operations",
+      "右側吸収 大小制限"
+    ]
+  },
+  {
+    "id": "unit-edit-progression",
+    "family": "range",
+    "title": "各点を一度だけ1増減して等差列を最小費用で作る",
+    "problem": "整数列の各点をそのままにするか、一度だけ1増減する。方向と位置ごとの価格で、等差数列に直す最小費用を求める。",
+    "result": "最小費用 `cost` と等差列 `values`。不能なら `nullopt`。",
+    "path": "daily/algorithm/UnitEditProgression.hpp",
+    "aliases": [
+      "CF978D",
+      "Almost Arithmetic Progression",
+      "等差数列 一度だけ増減"
+    ]
+  },
+  {
+    "id": "daily-snow-melt",
+    "family": "range",
+    "title": "毎日追加される雪山が一斉に溶ける量を計算する",
+    "problem": "各日の朝に雪山が一つ加わり、その日の気温に応じて各山が独立に一定量まで溶ける。日ごとに全山から溶ける量の合計を求める。",
+    "result": "日ごとの総融雪量。",
+    "path": "daily/algorithm/DailySnowMelt.hpp",
+    "aliases": [
+      "CF923B",
+      "Producing Snow",
+      "毎日 融雪"
+    ]
+  },
+  {
+    "id": "nondecreasing-edge-filter-preimage",
+    "family": "range",
+    "title": "前の値以上の項だけ残した出力から最短の入力を作る",
+    "problem": "先頭と、元列で直前の値以上だった各項だけを順に出力するフィルタがある。指定された出力になる最短の入力列を求める。",
+    "result": "最短の元列。入力出力とも空を許す。",
+    "path": "daily/algorithm/NondecreasingEdgeFilterPreimage.hpp",
+    "aliases": [
+      "CF1862B",
+      "Sequence Game",
+      "降下 フィルタ 逆像"
+    ]
+  },
+  {
+    "id": "average-barrier-deletions",
+    "family": "range",
+    "title": "全ての残存連続区間の平均下限を守る最少の切れ目を置く",
+    "problem": "点を消すとそこが障壁になる。消されていない長さ2以上の連続区間がどれも平均 $T$ 以上になるように、最少個の削除位置を求める。",
+    "result": "削除位置の昇順列（0始まり）。",
+    "path": "daily/algorithm/AverageBarrierDeletions.hpp",
+    "aliases": [
+      "CF1616D",
+      "Keep the Average High",
+      "平均下限 障壁削除"
+    ]
+  }
+]

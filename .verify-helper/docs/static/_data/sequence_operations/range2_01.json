@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cyclic-window-sum-preimage",
+    "family": "range",
+    "title": "円環の各窓の和と上下限から元列を構成する",
+    "problem": "幅 $K$ の円環窓の和と各点の許容閉区間が与えられる。すべての条件を満たす整数列を一つ求める。",
+    "result": "実現列。解がなければ `nullopt`。",
+    "path": "daily/algorithm/CyclicWindowSumPreimage.hpp",
+    "aliases": [
+      "円環窓 復元",
+      "cyclic window sum preimage",
+      "各点上下限"
+    ]
+  },
+  {
+    "id": "mixed-adjacent-extrema-preimage",
+    "family": "range",
+    "title": "隣接対の最小値・最大値が混在する観測から列を構成する",
+    "problem": "各隣接対について、その最小値または最大値が一つ与えられる。点ごとの許容範囲内で観測をすべて満たす列を求める。",
+    "result": "条件を満たす整数列。不能なら `nullopt`。",
+    "path": "daily/algorithm/AdjacentExtremumObservations.hpp",
+    "aliases": [
+      "隣接対 min max 復元",
+      "mixed adjacent extrema",
+      "観測値 復元"
+    ]
+  },
+  {
+    "id": "weighted-lipschitz-replacements",
+    "family": "range",
+    "title": "点置換の費用を最小にして隣接差を制限する",
+    "problem": "各点の元の値と変更単価が与えられる。一点を任意の整数に置き換え、隣接差の絶対値を $B$ 以下にする最小費用を求める。",
+    "result": "最小費用 `cost` と編集後の `values`。",
+    "path": "daily/algorithm/WeightedLipschitzReplacements.hpp",
+    "aliases": [
+      "点置換 傾き制約",
+      "weighted Lipschitz repair",
+      "有界隣接差"
+    ]
+  },
+  {
+    "id": "budget-neighbor-copy-minimum",
+    "family": "range",
+    "title": "隣の値をコピーする予算内で列の総和を最小化する",
+    "problem": "整数列に対し、隣り合うどちらかの値をもう一方へコピーできる。高々 $K$ 回の操作後の最小総和を求める。",
+    "result": "最小総和（`int64_t`）。",
+    "path": "daily/algorithm/BudgetNeighborCopyMinimum.hpp",
+    "aliases": [
+      "CF1969C",
+      "Minimizing the Sum",
+      "隣接コピー 総和"
+    ]
+  },
+  {
+    "id": "erase-value-max-subarray",
+    "family": "range",
+    "title": "同じ値を一斉に消したあとの非空区間和を最大化する",
+    "problem": "整数列からある一つの値の全出現を消すか、何も消さない。残った空でない列の中で連続区間和の最大値を求める。",
+    "result": "最大和 `sum` と、消した値 `erased`。入力が空なら `nullopt`。",
+    "path": "daily/algorithm/EraseValueMaxSubarray.hpp",
+    "aliases": [
+      "LC3410",
+      "remove all occurrences maximum subarray",
+      "同値一括削除 区間和"
+    ]
+  },
+  {
+    "id": "one-edit-balanced-cuts",
+    "family": "range",
+    "title": "一点を指定値に変えて等和の分割点を最多にする",
+    "problem": "整数列の高々一点を値 $K$ に書き換える。左右がともに空でなく、和が等しい分割点の個数を最大化する。",
+    "result": "最多個数 `cuts`、変更位置 `position`（不要なら `nullopt`）。",
+    "path": "daily/algorithm/OneEditBalancedCuts.hpp",
+    "aliases": [
+      "LC2025",
+      "maximum ways to partition array",
+      "等和 分割 一点変更"
+    ]
+  },
+  {
+    "id": "one-time-doubling-gcd-window",
+    "family": "range",
+    "title": "各点一度の倍化で区間の長さ×GCDを最大化する",
+    "problem": "正整数列の高々 $K$ 点を一度ずつ2倍にする。連続区間の長さと最大公約数の積を最大化する。",
+    "result": "最大値 `score`、半開区間 `left,right` と倍化指示 `doubled`。",
+    "path": "daily/algorithm/OneTimeDoublingGcdWindow.hpp",
+    "aliases": [
+      "LC3574",
+      "maximize subarray gcd score",
+      "一度だけ倍化 区間GCD"
+    ]
+  },
+  {
+    "id": "cyclic-purchase-rotations",
+    "family": "range",
+    "title": "価格の並びを回転させながら全種類を最安で集める",
+    "problem": "各位置の購入価格が固定され、一度の有料操作で品種だけが円環上を一斉に一つ進む。全種類を一度ずつ購入する最小費用を求める。",
+    "result": "最小総額 `cost` と必要な一括回転数 `rotations`。",
+    "path": "daily/algorithm/CyclicPurchaseRotations.hpp",
+    "aliases": [
+      "LC2735",
+      "collecting chocolates",
+      "一括回転 購入",
+      "AGC004 B"
+    ]
+  }
+]
