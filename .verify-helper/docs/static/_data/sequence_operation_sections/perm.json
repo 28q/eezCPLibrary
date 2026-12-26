@@ -24,7 +24,8 @@
       "minimum-paid-adjacent-swaps-with-free-distance-two",
       "minimum-path-parallel-swap-rounds",
       "minimum-adjacent-swaps-to-mountain-order",
-      "minimum-two-row-adjacent-swaps-for-lex-comparison"
+      "minimum-two-row-adjacent-swaps-for-lex-comparison",
+      "minimum-adjacent-swaps-to-break-bounded-subsequence"
     ]
   },
   {
@@ -58,7 +59,11 @@
       "interval-extrema-position-swap",
       "minimum-arbitrary-swaps-to-alternate-classes",
       "error-drift-arbitrary-swaps",
-      "four-symbol-optimal-arbitrary-swaps"
+      "four-symbol-optimal-arbitrary-swaps",
+      "minimum-swaps-across-only-correct-positions",
+      "minimum-alternating-global-pair-half-swaps",
+      "maximum-single-use-distant-inversion-swaps",
+      "sort-via-prefix-extrema-swaps"
     ]
   },
   {
@@ -91,7 +96,8 @@
       "equal-endpoint-left-rotation-reachability",
       "largest-reverse-and-block-reorder-once",
       "minimum-fixed-width-reversal-schedule",
-      "maximum-endpoint-difference-after-one-segment-rotation"
+      "maximum-endpoint-difference-after-one-segment-rotation",
+      "least-worst-permutation-block-division"
     ]
   },
   {
@@ -124,7 +130,10 @@
       "split-reversal-inversion-sum-index",
       "move-to-front-permutation-query-ranks",
       "track-label-under-range-sorts",
-      "inverse-compose-permutation-recurrence"
+      "inverse-compose-permutation-recurrence",
+      "sort-through-central-insertion-extraction",
+      "circular-coprime-successor-erasure-order",
+      "sort-by-one-sided-additive-neighbor-swaps"
     ]
   },
   {
@@ -140,7 +149,8 @@
       "avoid-all-equalities-with-index-price",
       "complete-chords-for-maximum-crossings",
       "assign-directed-values-to-permutation-slots",
-      "maximize-satisfied-gift-wishes-without-self"
+      "maximize-satisfied-gift-wishes-without-self",
+      "minimum-l1-priority-group-reranking"
     ]
   },
   {
@@ -163,7 +173,14 @@
       "median-pyramid-permutation-construction",
       "equalize-via-permutation-additions",
       "minimum-parity-changes-under-partial-permutation-fill",
-      "maximize-lis-of-gaps-with-fixed-first"
+      "maximize-lis-of-gaps-with-fixed-first",
+      "ranked-layered-almost-sorted-permutation",
+      "construct-square-index-sum-permutation",
+      "maximize-distinct-circular-neighbor-gcds",
+      "sort-permutation-with-prescribed-increasing-suffix-adds",
+      "maximize-resetting-accumulator-permutation",
+      "avoid-contiguous-smallest-label-sets",
+      "minimum-fixed-cardinality-modular-increments-to-permutation"
     ]
   },
   {
@@ -188,7 +205,11 @@
       "sliding-minimum-permutation-window-profile",
       "restore-from-smaller-predecessor-value-sums",
       "restore-circular-prefix-record-counts",
-      "restore-path-from-unordered-adjacent-pairs"
+      "restore-path-from-unordered-adjacent-pairs",
+      "unmerge-competitive-head-selection",
+      "restore-binary-array-from-prefix-sort-sums",
+      "count-permutations-from-previous-smaller-positions",
+      "recover-brackets-from-extreme-balanced-reading-orders"
     ]
   },
   {
@@ -230,7 +251,27 @@
       "count-index-value-common-divisor-pairs",
       "sum-all-decimal-block-permutation-concatenations",
       "count-and-balanced-split-reorders",
-      "probability-sort-success-by-random-prefix-operations"
+      "probability-sort-success-by-random-prefix-operations",
+      "count-cyclic-sliding-window-sort-preimages",
+      "online-comparator-network-sorted-input-count",
+      "count-arbitrary-pair-maxima-constrained-permutations",
+      "range-threshold-shuffle-result-counts",
+      "count-binary-search-trace-permutations",
+      "sum-inversions-over-reversed-concatenated-permutations",
+      "count-pair-orders-unsorted-in-both-coordinates",
+      "inversions-after-all-value-modular-shifts",
+      "count-distinct-single-window-sort-results",
+      "sum-inversions-after-optional-swap-schedule",
+      "sum-inversions-with-position-upper-bounds",
+      "count-optimal-first-arbitrary-swaps",
+      "count-odd-inversions-under-monotone-bounds",
+      "count-reorders-by-divisible-neighbor-sum-swaps",
+      "sum-permutation-order-powers",
+      "count-even-edge-swap-orbit-after-diameter",
+      "count-permutation-neighbor-fixed-difference-histogram",
+      "count-three-label-reorders-within-adjacent-swap-budget",
+      "count-three-label-reorders-within-arbitrary-swap-budget",
+      "count-single-use-tree-edge-swap-permutations"
     ]
   },
   {
@@ -267,7 +308,16 @@
       "maximize-hamming-by-cycle-choices",
       "minimum-arbitrary-swaps-to-cyclic-sorted-order",
       "maximize-directed-gcd-pair-score",
-      "maximize-balanced-lis-lds-reordering"
+      "maximize-balanced-lis-lds-reordering",
+      "maximum-rearranged-adjacent-xor-pyramid",
+      "kth-mismatch-of-two-periodic-distinct-words",
+      "minimum-arbitrary-swaps-to-one-inversion",
+      "minimum-sum-of-prefix-spans-over-reorders",
+      "recolor-to-allow-different-color-adjacent-sort",
+      "maximize-timed-adjacent-swap-target-rewards",
+      "minimax-coprime-adjacent-swap-arrangement",
+      "max-two-deque-end-transfers-to-increasing-order",
+      "min-cost-lis-under-local-inversion-thresholds"
     ]
   }
 ]
