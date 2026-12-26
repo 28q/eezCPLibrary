@@ -17,7 +17,11 @@ documentation_of: ../../daily/algorithm/DownwardCascadeSelection.hpp
 #include <cassert>
 int main() {
     using namespace eez::daily::board;
-    auto [v,b]=downward_cascade_selection({"+","-"}); assert(v==1 && b[0]=="1");
+    Bits board(2, std::string(1, '-'));
+    board[0][0] = '+';
+    const auto result = downward_cascade_selection(board);
+    assert(result.first == 1 && result.second.size() == 2);
+    assert(result.second[0] == "1" && result.second[1] == "0");
 }
 ~~~
 {% endraw %}
