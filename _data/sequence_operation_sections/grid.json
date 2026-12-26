@@ -20,7 +20,9 @@
       "straight-run-repair",
       "ferrers-marked-canvas",
       "diamond-wall-erasure",
-      "adjacent-square-unit-edits"
+      "adjacent-square-unit-edits",
+      "checker-patch-repaints",
+      "disjoint-paint-coat-gains"
     ]
   },
   {
@@ -46,7 +48,10 @@
       "frequency-sorted-board-steps",
       "column-major-star-packing",
       "row-column-or-preimage",
-      "column-minimum-row-assignment"
+      "column-minimum-row-assignment",
+      "ice-block-firestorm",
+      "binary-image-quadtree",
+      "skyline-height-increases"
     ]
   },
   {
@@ -83,7 +88,11 @@
       "max-clearance-grid-route",
       "selective-exit-barriers",
       "clipped-spiral-walk",
-      "sparse-blocked-square-escape"
+      "sparse-blocked-square-escape",
+      "arrow-belt-fates",
+      "mountable-mirror-route",
+      "capped-straight-stroke-route",
+      "shared-doors-for-two"
     ]
   },
   {
@@ -109,7 +118,11 @@
       "room-switch-illumination",
       "exterior-cheese-melting",
       "monochrome-grid-cycle",
-      "thawing-swan-meeting"
+      "thawing-swan-meeting",
+      "iceberg-split-year",
+      "ski-waypoint-threshold",
+      "population-border-averaging",
+      "monopole-magnet-components"
     ]
   },
   {
@@ -133,7 +146,8 @@
       "mixed-apartment-lights",
       "separated-l-trominoes",
       "vacant-rectangle-size-inventory",
-      "fence-clear-rectangle"
+      "fence-clear-rectangle",
+      "garden-boundary-sections"
     ]
   },
   {
@@ -160,7 +174,12 @@
       "prefix-entry-ball-pushes",
       "blocked-room-lamp-sight",
       "scored-margin-cells",
-      "ladder-identity-repairs"
+      "ladder-identity-repairs",
+      "translated-mask-overlap",
+      "comfortable-cow-closure",
+      "lamp-facing-coverage",
+      "moat-layout-table",
+      "three-barrier-flood"
     ]
   },
   {
@@ -191,7 +210,15 @@
       "reflecting-lake-harvest",
       "orbiting-rain-clouds",
       "air-purifier-dust-steps",
-      "rotating-disc-erasure"
+      "rotating-disc-erasure",
+      "broken-mineral-cave",
+      "territory-expansion-turns",
+      "two-row-clearing-duel",
+      "face-turn-cube",
+      "colored-stack-board",
+      "parity-split-fireballs",
+      "spiral-marble-cascades",
+      "component-score-die"
     ]
   },
   {
@@ -209,7 +236,10 @@
       "row-quota-harvest",
       "increasing-rook-cell-chain",
       "lateral-cost-row-selection",
-      "residue-monotone-path-count"
+      "residue-monotone-path-count",
+      "corner-product-trailing-zeros",
+      "stay-or-step-reward-tour",
+      "largest-magic-patch"
     ]
   },
   {

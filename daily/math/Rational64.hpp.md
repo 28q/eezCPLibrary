@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/MixedSlowdownCheckpoints.hpp
+    title: "\u6642\u523B\u3068\u8DDD\u96E2\u306E\u4E21\u65B9\u306B\u6E1B\u901F\u4E88\
+      \u5B9A\u304C\u3042\u308B\u8D70\u884C\u306E\u5230\u7740\u6642\u523B"
+  - icon: ':warning:'
     path: daily/math/FieldExtension.hpp
     title: "\u4F53\u62E1\u5927\u306E\u7D71\u4E00 API\u30FB\u5E73\u65B9\u6839\u30FB\
       k \u4E57\u6839\u30FB\u4EE3\u6570\u62E1\u5927\u3068\u6709\u9650\u4F53"
@@ -16,6 +20,12 @@ data:
   - icon: ':warning:'
     path: tests/polynomial_extension_field.cpp
     title: tests/polynomial_extension_field.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_07.cpp
+    title: tests/sequence_transport/batch2_07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_07.cpp
+    title: tests/sequence_transport/official2_07.cpp
   - icon: ':warning:'
     path: tests/unified_field_extension.cpp
     title: tests/unified_field_extension.cpp
@@ -154,11 +164,14 @@ data:
   isVerificationFile: false
   path: daily/math/Rational64.hpp
   requiredBy:
+  - daily/algorithm/MixedSlowdownCheckpoints.hpp
   - daily/math/QuadraticExtensionRoots.hpp
   - daily/math/FieldExtension.hpp
   - tests/polynomial_extension_field.cpp
   - tests/daily_rational64.cpp
   - tests/unified_field_extension.cpp
+  - tests/sequence_transport/batch2_07.cpp
+  - tests/sequence_transport/official2_07.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

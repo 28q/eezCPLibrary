@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-strict-winning-assignments",
+    "family": "multiset",
+    "title": "全ラウンドで相手より強い札を出す全割当を数える",
+    "problem": "二つの同じ長さの袋がある。自分の各札を一度ずつ使い、相手の各札にそれより厳密に強い自分の札を一枚割り当てる。",
+    "result": "全ラウンドに勝つ添字全単射の個数を指定法で求める",
+    "path": "daily/algorithm/StrictWinningAssignments.hpp",
+    "aliases": [
+      "CF1828C",
+      "counting orders",
+      "全勝 割当数 強いカード 全単射"
+    ]
+  },
+  {
+    "id": "bag-high-value-refractory-days",
+    "family": "multiset",
+    "title": "大きい報酬の後に連休を入れ、期限内の収入を最大化する",
+    "problem": "各仕事は一度だけ選べ、任意の日に一件実行できる。報酬が $M$ を超す仕事の翌日から $d$ 日間は全ての仕事ができない。",
+    "result": "与えられた日数内で得られる最大の報酬を求める",
+    "path": "daily/algorithm/HighRewardRestDays.hpp",
+    "aliases": [
+      "CF1394A",
+      "boboniu chats with du",
+      "高報酬 休止日 無活動 期限"
+    ]
+  },
+  {
+    "id": "bag-first-repeat-flower-value",
+    "family": "multiset",
+    "title": "同じ種類の初回と再購入で評価の違う花を選ぶ",
+    "problem": "各花は初回の価値 $a_i$ と二本目以降毎回の価値 $b_i$ を持ち、同じ種類を何本でも選べる。",
+    "result": "ちょうど $K$ 本で最大の総価値とその購入内訳を求める",
+    "path": "daily/algorithm/FirstRepeatFlowerValue.hpp",
+    "aliases": [
+      "CF1379C",
+      "choosing flowers",
+      "初回 ボーナス リピート 価値 花"
+    ]
+  },
+  {
+    "id": "bag-square-rectangle-stick-stock",
+    "family": "multiset",
+    "title": "棒を追加・回収しながら正方形と長方形を同時に作れるか判定する",
+    "problem": "長さの袋に棒を追加したり取り去ったりする。切断はできない。正方形には同長4本、長方形には同長2本ずつが必要で、長方形が正方形になってもよい。",
+    "result": "指定個数の両図形を同時に組めるか返す",
+    "path": "daily/algorithm/SquareRectangleStickStock.hpp",
+    "aliases": [
+      "CF1393B",
+      "applejack and storages",
+      "棒 在庫 4本組 2本組 正方形 長方形"
+    ]
+  },
+  {
+    "id": "bag-limited-display-or-cash",
+    "family": "multiset",
+    "title": "各人に限定品か希望額の現金を贈り総支出を最小化する",
+    "problem": "商品価格は番号順に非減少で、各実物の在庫は 1 個。希望番号 $k_i$ の人には番号 $j\\le k_i$ の未使用品を買うか、$k_i$ 番商品の価格と同額の現金を渡せる。",
+    "result": "全員に贈る最少支出と商品・現金の内訳を求める",
+    "path": "daily/algorithm/DisplayGiftOrCash.hpp",
+    "aliases": [
+      "CF1470A",
+      "strange birthday party",
+      "限定品 現金 ギフト 希望リスト"
+    ]
+  },
+  {
+    "id": "bag-decimal-growth-population",
+    "family": "multiset",
+    "title": "十進数字を一斉に育て分裂後の個数を求める",
+    "problem": "各世代に全ての数字粒を同時に 1 増やす。0～8 は次の数字一粒へ、9 は 1 と 0 の二粒になる。粒の並びは考えない。",
+    "result": "与えられた世代数後の総粒数を剰余で求める",
+    "path": "daily/algorithm/DecimalGrowthPopulation.hpp",
+    "aliases": [
+      "CF1513C",
+      "add one digital growth",
+      "十進数字 9 分裂 世代 個数"
+    ]
+  },
+  {
+    "id": "bag-majority-dominant-runner",
+    "family": "multiset",
+    "title": "全てのライバルに種目の過半数で勝つ選手を探す",
+    "problem": "各選手の種目別記録が与えられ、小さい記録が勝ち、同記録は勝ちに含めない。相手ごとに全種目の厳密な過半数で勝つことを要求する。",
+    "result": "全ての他選手に勝つ候補がいればその添字を返す",
+    "path": "daily/algorithm/MajorityDominantRunner.hpp",
+    "aliases": [
+      "CF1552B",
+      "running for gold Condorcet winner",
+      "五種競技 過半数 全対戦 勝者"
+    ]
+  },
+  {
+    "id": "bag-adversarial-countdown-removals",
+    "family": "multiset",
+    "title": "敵対する加算を受けながら降順上限で品を取り除く",
+    "problem": "最初に $k$ を選ぶ。$t=k,k-1,\\ldots,1$ の順に、自分は値が $t$ 以下の品を一つ除き、敵は残りの好きな一品に $t$ を足す（空の場合は何もしない）。",
+    "result": "相手の選択にかかわらず最後まで除去できる最大の $k$ を求める",
+    "path": "daily/algorithm/AdversarialCountdownRemovals.hpp",
+    "aliases": [
+      "CF1749C",
+      "number game countdown",
+      "敵対加算 削除 閾値 交互"
+    ]
+  },
+  {
+    "id": "bag-limited-growth-multipliers",
+    "family": "multiset",
+    "title": "三つの増幅薬を使い吸収できる粒数を最大化する",
+    "problem": "自分より厳密に小さい強さ $x$ の粒は吸収でき、強さが $\\lfloor x/2\\rfloor$ 増える。途中で強さを 2 倍にする薬を二つ、3 倍にする薬を一つ、それぞれ高々一度使える。",
+    "result": "初期の強さから吸収可能な最大個数を求める",
+    "path": "daily/algorithm/LimitedGrowthMultipliers.hpp",
+    "aliases": [
+      "CF1759E",
+      "the humanoid three serums",
+      "成長 二倍 三倍 有限 資源"
+    ]
+  },
+  {
+    "id": "bag-reward-quest-cooldown",
+    "family": "multiset",
+    "title": "目標報酬を達成できる最長の再使用待ち日数を求める",
+    "problem": "各仕事には一定の非負報酬があり、1 日に 1 件まで実行できる。同じ仕事は実行の間に少なくとも $k$ 日の別日を挟まなければならない。",
+    "result": "期限 $D$ 日で目標に届く最大の $k$、不可能、または制限なしを判定する",
+    "path": "daily/algorithm/RewardQuestCooldown.hpp",
+    "aliases": [
+      "CF1760F",
+      "quests maximum cooldown",
+      "クエスト 再使用 待ち日数 目標報酬"
+    ]
+  },
+  {
+    "id": "bag-first-special-price-purchases",
+    "family": "multiset",
+    "title": "最初の一品だけ専用価格で買って購入数を最大にする",
+    "problem": "商品ごとに「最初に買う価格」と「二品目以降の通常価格」がある。各商品は 1 回までで、何か買うなら必ず一品を最初の価格で買う。",
+    "result": "予算内の最大購入数と最初に選ぶ商品を含む購入順を求める",
+    "path": "daily/algorithm/FirstSpecialPricePurchases.hpp",
+    "aliases": [
+      "CF1791G2",
+      "teleporters hard first price",
+      "入口 初回価格 予算 最多購入数"
+    ]
+  },
+  {
+    "id": "bag-best-fixed-size-mixture",
+    "family": "multiset",
+    "title": "指定個数の食塩水を混ぜ、濃度が最大になる選択を厳密に求める",
+    "problem": "容器ごとに正の重量と 0～100 の整数パーセント濃度がある。ちょうど $K$ 個を選んで全量を混ぜる。",
+    "result": "質量加重濃度を最大にする容器と、その百分率を既約分数で返す",
+    "path": "daily/algorithm/ExactFixedSizeMixture.hpp",
+    "aliases": [
+      "ABC034D",
+      "salt water maximum average ratio",
+      "食塩水 加重平均 濃度 厳密分数"
+    ]
+  }
+]

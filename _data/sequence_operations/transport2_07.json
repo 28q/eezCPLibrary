@@ -1,0 +1,132 @@
+[
+  {
+    "id": "alternating-successor-jumps",
+    "family": "transport",
+    "title": "大小の向きが交互の次候補へ跳んで終点に着く始点",
+    "problem": "奇数手は現在値以上の最小値、偶数手は現在値以下の最大値を持つ右の位置へ跳ぶ。同値なら最左を選ぶ。全始点・手番から終点に届くか。",
+    "result": "各始点・手番の成功可否",
+    "path": "daily/algorithm/AlternatingSuccessorJumps.hpp",
+    "aliases": [
+      "LC975",
+      "Odd Even Jump",
+      "交互の天井床候補ジャンプ"
+    ]
+  },
+  {
+    "id": "descending-view-jumps",
+    "family": "transport",
+    "title": "より高い障害に遮られず低い地点へ跳んで最多地点を訪れる",
+    "problem": "距離上限内で現在地より低い地点に跳び、途中に現在以上の高さがあってはならない。各始点の最多訪問数を求める。",
+    "result": "各開始位置からの最大訪問数",
+    "path": "daily/algorithm/DescendingViewJumps.hpp",
+    "aliases": [
+      "LC1340",
+      "Jump Game V",
+      "障壁越え禁止 下降跳躍"
+    ]
+  },
+  {
+    "id": "sparse-express-manhattan-trip",
+    "family": "transport",
+    "title": "平面の自由移動と特急道路を組み合わせて最少運賃にする",
+    "problem": "平面はマンハッタン距離で自由に移動できる。端点と料金が指定された有向特急を好きなだけ使い、出発地から目的地への最少運賃。",
+    "result": "指定目的地までの最少費用",
+    "path": "daily/algorithm/SparseExpressManhattanTrip.hpp",
+    "aliases": [
+      "LC2662",
+      "Minimum Cost of a Path With Special Roads",
+      "特急道路 マンハッタン自由移動"
+    ]
+  },
+  {
+    "id": "parity-return-room-visits",
+    "family": "transport",
+    "title": "奇数回目は指定部屋へ戻る巡回で全室の初訪問日を得る",
+    "problem": "部屋iは奇数回目の訪問後に以前の部屋next[i]へ戻り、偶数回目はi+1へ。最初の部屋から各部屋を初めて訪れる日を剰余で算出する。",
+    "result": "全室の最初の到着日を法で割った余り",
+    "path": "daily/algorithm/ParityReturnRoomVisits.hpp",
+    "aliases": [
+      "LC1997",
+      "First Day Where You Have Been in All the Rooms",
+      "奇偶訪問 部屋の初到着日"
+    ]
+  },
+  {
+    "id": "half-price-flight-ticket",
+    "family": "transport",
+    "title": "片道便の一枚だけを半額にして最少費用で到着する",
+    "problem": "非負整数運賃の有向便で、一便の運賃だけを半額切り捨てにできる。割引対象と最安費用を求める。",
+    "result": "最少費用と割引適用便ID",
+    "path": "daily/algorithm/HalfPriceFlightTicket.hpp",
+    "aliases": [
+      "CSES1195",
+      "Flight Discount",
+      "一便を半額にする片道航空券"
+    ]
+  },
+  {
+    "id": "circular-entrance-placement",
+    "family": "transport",
+    "title": "円形に並ぶ厩舎で入口を選び歩行距離を最小化する",
+    "problem": "円周の各部屋に来る人数があり、ちょうどK個の扉を設置する。各客が一方向に歩行して自室に至る総距離を最小化。",
+    "result": "最少合計歩行距離",
+    "path": "daily/algorithm/CircularEntrancePlacement.hpp",
+    "aliases": [
+      "USACO2016FEBCBARN2",
+      "Circular Barn Revisited",
+      "環状部屋 Kか所の入口"
+    ]
+  },
+  {
+    "id": "intersecting-pasture-trails",
+    "family": "transport",
+    "title": "東進と北進の草原歩行者がいつ止まり誰を間接的に止めるか",
+    "problem": "各歩行者が東または北に直進し、別の人が早く通った地点で停止する。停止時刻・きっかけの歩行者と連鎖人数を求める。",
+    "result": "停止距離・直接の原因と間接影響数",
+    "path": "daily/algorithm/IntersectingPastureTrails.hpp",
+    "aliases": [
+      "USACO2020DECRUT",
+      "Stuck in a Rut silver",
+      "直交する足跡 停止連鎖"
+    ]
+  },
+  {
+    "id": "clock-tree-starts",
+    "family": "transport",
+    "title": "訪れるたび時計が一目盛り進む木で全時計を揃える始点",
+    "problem": "木の辺を歩き到着した都市の時計が一つ進む。初期位置は進めない。全時計を同時に12にできる出発点を全列挙。",
+    "result": "成功可能な出発頂点の一覧",
+    "path": "daily/algorithm/ClockTreeStarts.hpp",
+    "aliases": [
+      "USACO2020FEBCLOCKTREE",
+      "Clock Tree",
+      "12時に揃える 木の歩道"
+    ]
+  },
+  {
+    "id": "fixed-radius-planar-steps",
+    "family": "transport",
+    "title": "歩幅が一定の平面移動で指定の整数座標に立つ最少歩数",
+    "problem": "平面で任意の向きにちょうどRだけ進む操作を繰り返す。原点から指定整数座標に至る最少回数を丸め誤差なく求める。",
+    "result": "原点から届く最少歩数",
+    "path": "daily/algorithm/FixedRadiusPlanarSteps.hpp",
+    "aliases": [
+      "ABC198C",
+      "Compass Walking",
+      "任意角 一定歩幅 最少歩数"
+    ]
+  },
+  {
+    "id": "mixed-slowdown-checkpoints",
+    "family": "transport",
+    "title": "時刻と距離の両方に減速予定がある走行の到着時刻",
+    "problem": "経過時刻または通過距離が指定値となるたび、単位距離の走行時間が一ずつ増える。全イベントに従った目標距離への到着時刻。",
+    "result": "指定距離への到着時刻（有理数）",
+    "path": "daily/algorithm/MixedSlowdownCheckpoints.hpp",
+    "aliases": [
+      "USACO2014JANSLOWDOWN",
+      "Bessie Slows Down",
+      "時間と通過距離の減速"
+    ]
+  }
+]

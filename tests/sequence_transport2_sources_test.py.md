@@ -20,15 +20,16 @@ data:
     .verify-helper/docs/static/_data/sequence_operations\"\ndef tag(alias):\n    s\
     \ = re.sub(\"[^a-z0-9]\", \"\", unicodedata.normalize(\"NFKC\", alias).casefold())\n\
     \    s = re.sub(\"^leetcode\", \"lc\", s)\n    return s if re.fullmatch(r\"(?:(?:abc|agc|arc|ahc)\\\
-    d+[a-z]|(?:lc|uva)\\d+|cf\\d+[a-z]\\d*|usaco\\d{4}[a-z0-9]+)\", s) else None\n\
+    d+[a-z]|(?:lc|uva|cses)\\d+|cf\\d+[a-z]\\d*|usaco\\d{4}[a-z0-9]+)\", s) else None\n\
     assert tag(\"ABC164 E\") == tag(\"\uFF21\uFF22\uFF23\uFF11\uFF16\uFF14\uFF25\"\
-    ) == tag(\"ABC164E\")\nassert tag(\"LeetCode 882\") == tag(\"LC-882\")\nrecords\
-    \ = {}\nfor path in folder.glob(\"*.json\"):\n    for row in json.loads(path.read_text()):\n\
-    \        for key in {tag(x) for x in row[\"aliases\"]} - {None}:\n           \
-    \ records.setdefault(key, []).append((row[\"id\"],path.stem.startswith(\"transport2_\"\
-    )))\nfor key, rows in records.items():\n    if any(is_new for _,is_new in rows):\n\
-    \        assert len(rows)==1, (\"duplicate normalized source id\", key, rows)\n\
-    print(\"contest ID cross-check passed\")\n"
+    ) == tag(\"ABC164E\")\nassert tag(\"LeetCode 882\") == tag(\"LC-882\")\nassert\
+    \ tag(\"CSES 1195\") == tag(\"CSES1195\")\nrecords = {}\nfor path in folder.glob(\"\
+    *.json\"):\n    for row in json.loads(path.read_text()):\n        for key in {tag(x)\
+    \ for x in row[\"aliases\"]} - {None}:\n            records.setdefault(key, []).append((row[\"\
+    id\"],path.stem.startswith(\"transport2_\")))\nfor key, rows in records.items():\n\
+    \    if any(is_new for _,is_new in rows):\n        assert len(rows)==1, (\"duplicate\
+    \ normalized source id\", key, rows)\nprint(\"contest ID cross-check passed\"\
+    )\n"
   dependsOn: []
   isVerificationFile: false
   path: tests/sequence_transport2_sources_test.py

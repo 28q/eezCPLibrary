@@ -1,0 +1,82 @@
+[
+  {
+    "id": "decreasing-speed-train-groups",
+    "family": "range",
+    "title": "点減速後の追従列車グループを求める",
+    "problem": "各列車は前方の全車より速く走れない。指定車の上限速度を順次下げたとき、実速度が等しい連続グループを求める。",
+    "result": "グループ数・各位置の実速度・先頭位置列。",
+    "path": "daily/algorithm/PrefixRecordTrainGroups.hpp",
+    "aliases": [
+      "CF1690G",
+      "Count the Trains",
+      "列車の連結群",
+      "prefix record slowdown"
+    ]
+  },
+  {
+    "id": "single-edit-hill-valley-minimum",
+    "family": "range",
+    "title": "一点置換で厳密な山と谷を最少にする",
+    "problem": "整数列の高々一箇所を任意の整数に置き換える。隣接二要素の双方より大きいか双方より小さい内点の個数を最小化する。",
+    "result": "最小個数と置換する位置・値（変更不要なら位置は `-1`）。",
+    "path": "daily/algorithm/SingleEditTurningPoints.hpp",
+    "aliases": [
+      "CF1467B",
+      "Hills And Valleys",
+      "一箇所の書換えで極値を減らす"
+    ]
+  },
+  {
+    "id": "stride-chain-monotone-repair",
+    "family": "range",
+    "title": "歩幅ごとの非減少列にする最少置換を復元する",
+    "problem": "整数列の任意の点を書き換え、すべての $i$ で $a_i\\le a_{i+K}$ にする。変更点が最少の完成列を求める。",
+    "result": "最少変更数と、変更後の列そのもの。",
+    "path": "daily/algorithm/StrideMonotoneReplacements.hpp",
+    "aliases": [
+      "LC2111",
+      "Minimum Operations to Make the Array K-Increasing",
+      "歩幅残余ごとの非減少化"
+    ]
+  },
+  {
+    "id": "left-fed-water-tank-first-arrivals",
+    "family": "range",
+    "title": "左端から注水したとき各仕切りを初めて越える時刻",
+    "problem": "空の水槽を高さ $H_i$ の板で区切り、左端へ毎回一単位注ぐ。左から順に、左水位が右水位と板高の両方を超えたら一単位を右へ送る。各区画に初めて水が届く回を求める。",
+    "result": "各板を越える最初の回数。",
+    "path": "daily/algorithm/WaterTankFirstArrivals.hpp",
+    "aliases": [
+      "ABC359E",
+      "Water Tank",
+      "仕切り板の初到達",
+      "左からの水槽"
+    ]
+  },
+  {
+    "id": "affordable-contiguous-robot-block",
+    "family": "range",
+    "title": "最大起動費と累積運転費で稼働可能な最長区間",
+    "problem": "起動費 $C_i$ と単位運転費 $R_i$ を持つロボット列がある。連続区間を稼働させる費用が $\\max C_i+L\\sum R_i$ のとき、予算内で最長の区間を求める。",
+    "result": "最長区間の半開端点。並ぶときは最左。",
+    "path": "daily/algorithm/ContiguousRobotBudget.hpp",
+    "aliases": [
+      "LC2398",
+      "Maximum Number of Robots Within Budget",
+      "最大起動費と時間積の予算窓"
+    ]
+  },
+  {
+    "id": "periodic-prefix-harvest-resets",
+    "family": "range",
+    "title": "周期的な接頭辞加算と全消去で固定点収穫を最大化",
+    "problem": "$D$ 日間、毎日その日の指定接頭辞に一を足すか、$a_i=i+1$ の個数を得点に加えて全列を零に戻す。接頭辞長の列は周期的に繰り返す。得点の最大値を求める。",
+    "result": "最大得点と最初に全消去する日（1始まり、日数ゼロなら0）。",
+    "path": "daily/algorithm/PeriodicPrefixHarvest.hpp",
+    "aliases": [
+      "CF1917C",
+      "Watering an Array",
+      "周期接頭辞の収穫"
+    ]
+  }
+]

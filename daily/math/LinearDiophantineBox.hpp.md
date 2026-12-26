@@ -7,8 +7,15 @@ data:
       \u9006\u5143"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/ThreeNoteExactCount.hpp
+    title: "\u4E09\u7A2E\u985E\u306E\u984D\u9762\u3067\u7DCF\u984D\u3068\u5408\u8A08\
+      \u679A\u6570\u3092\u540C\u6642\u306B\u5408\u308F\u305B\u308B"
+  - icon: ':warning:'
     path: tests/daily_series_and_factorization.cpp
     title: tests/daily_series_and_factorization.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_06.cpp
+    title: tests/multiset_expansion_06.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -94,6 +101,8 @@ data:
   isVerificationFile: false
   path: daily/math/LinearDiophantineBox.hpp
   requiredBy:
+  - daily/algorithm/ThreeNoteExactCount.hpp
+  - tests/multiset_expansion_06.cpp
   - tests/daily_series_and_factorization.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

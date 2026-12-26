@@ -15,6 +15,11 @@ data:
     path: benchmarks/rectangle_intersection_components.cpp
     title: benchmarks/rectangle_intersection_components.cpp
   - icon: ':warning:'
+    path: daily/algorithm/AncestorReturnPasses.hpp
+    title: "\u6728\u306E\u4E0B\u308A\u4E00\u65B9\u901A\u884C\u306B\u7956\u5148\u3078\
+      \u306E\u5E30\u9084\u8DEF\u3092\u8FFD\u52A0\u3057\u3066\u6700\u5C0F\u5230\u9054\
+      \u756A\u53F7\u3092\u5F97\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ForestDegreeRoadCompletion.hpp
     title: "\u65E2\u8A2D\u9053\u8DEF\u3092\u7DAD\u6301\u3057\u3066\u6307\u5B9A\u6B21\
       \u6570\u306E\u9053\u8DEF\u6728\u3092\u5B8C\u6210\u3059\u308B"
@@ -27,9 +32,30 @@ data:
     title: "\u540C\u884C\u30FB\u540C\u5217\u306E\u5927\u5C0F\u3068\u7B49\u53F7\u3092\
       \u4FDD\u5B58\u3059\u308B\u6700\u5C0F\u306E\u9806\u4F4D\u884C\u5217"
   - icon: ':warning:'
+    path: daily/algorithm/MinimumCableEndRewires.hpp
+    title: "\u65E2\u8A2D\u30B1\u30FC\u30D6\u30EB\u306E\u7247\u7AEF\u3092\u6700\u5C11\
+      \u56DE\u3064\u306A\u304E\u66FF\u3048\u3066\u5168\u4F53\u3092\u9023\u7D50\u3059\
+      \u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/OneUseInspectionBridges.hpp
+    title: "\u6307\u5B9A\u8FBA\u3060\u3051\u3092\u5404\u4E00\u5EA6\u4F7F\u3046\u8857\
+      \u8DEF\u5DE1\u56DE\u306E\u53EF\u5426"
+  - icon: ':warning:'
+    path: daily/algorithm/OptionalAirportPortNetwork.hpp
+    title: "\u7A7A\u6E2F\u30FB\u6E2F\u3092\u4EFB\u610F\u306B\u4F75\u7528\u3057\u3066\
+      \u5168\u90FD\u5E02\u3092\u3064\u306A\u3050\u6700\u5C11\u5EFA\u8A2D\u8CBB"
+  - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
+  - icon: ':warning:'
+    path: daily/algorithm/TwoExplorerStampThreshold.hpp
+    title: "\u4E8C\u5730\u70B9\u304B\u3089\u5408\u308F\u305B\u3066\u6307\u5B9A\u6570\
+      \u3092\u8A2A\u554F\u3067\u304D\u308B\u6700\u521D\u306E\u9053\u8DEF\u958B\u901A"
+  - icon: ':warning:'
+    path: daily/algorithm/TwoNewBarnLinks.hpp
+    title: "\u756A\u53F7\u5DEE\u4E8C\u4E57\u306E\u9053\u8DEF\u3092\u4E8C\u672C\u307E\
+      \u3067\u65B0\u8A2D\u3057\u3066\u4E8C\u3064\u306E\u8FB2\u5834\u3092\u7D50\u3076"
   - icon: ':warning:'
     path: daily/geometry/CircleBoundaryConnectivity.hpp
     title: "\u6574\u6570\u5186\u5468\u306E\u9023\u7D50\u6210\u5206\u3068\u7D4C\u8DEF"
@@ -169,8 +195,26 @@ data:
     path: tests/sequence_transport/batch2_03.cpp
     title: tests/sequence_transport/batch2_03.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_06.cpp
+    title: tests/sequence_transport/batch2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_08.cpp
+    title: tests/sequence_transport/batch2_08.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_09.cpp
+    title: tests/sequence_transport/batch2_09.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_03.cpp
     title: tests/sequence_transport/official2_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_06.cpp
+    title: tests/sequence_transport/official2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_08.cpp
+    title: tests/sequence_transport/official2_08.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_09.cpp
+    title: tests/sequence_transport/official2_09.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -273,10 +317,16 @@ data:
   - benchmarks/edge_range_connectivity.cpp
   - benchmarks/cactus_vertex_failures.cpp
   - data-structure/UnionFind.hpp
+  - daily/algorithm/AncestorReturnPasses.hpp
   - daily/algorithm/SwapRearrangement.hpp
+  - daily/algorithm/TwoExplorerStampThreshold.hpp
+  - daily/algorithm/MinimumCableEndRewires.hpp
   - daily/algorithm/ForestDegreeRoadCompletion.hpp
+  - daily/algorithm/OptionalAirportPortNetwork.hpp
   - daily/algorithm/LeafRoutedEdgeSwaps.hpp
+  - daily/algorithm/TwoNewBarnLinks.hpp
   - daily/algorithm/MatrixRankCompression.hpp
+  - daily/algorithm/OneUseInspectionBridges.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/DiskUnionMeasure.hpp
@@ -311,7 +361,13 @@ data:
   - tests/sequence_grid2_02.cpp
   - tests/fast_edge_range_connectivity.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_transport/official2_09.cpp
+  - tests/sequence_transport/batch2_08.cpp
+  - tests/sequence_transport/official2_08.cpp
   - tests/sequence_transport/official2_03.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/batch2_09.cpp
+  - tests/sequence_transport/official2_06.cpp
   - tests/sequence_transport/batch2_03.cpp
   - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp

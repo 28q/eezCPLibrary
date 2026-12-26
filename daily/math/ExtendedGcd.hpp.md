@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/ThreeNoteExactCount.hpp
+    title: "\u4E09\u7A2E\u985E\u306E\u984D\u9762\u3067\u7DCF\u984D\u3068\u5408\u8A08\
+      \u679A\u6570\u3092\u540C\u6642\u306B\u5408\u308F\u305B\u308B"
+  - icon: ':warning:'
     path: daily/convolution/ArbitraryModConvolution.hpp
     title: "\u4EFB\u610F\u306E 32 \u30D3\u30C3\u30C8\u56FA\u5B9A\u6CD5\u306E\u7573\
       \u307F\u8FBC\u307F"
@@ -147,6 +151,9 @@ data:
     path: tests/finite_extension_transforms.cpp
     title: tests/finite_extension_transforms.cpp
   - icon: ':warning:'
+    path: tests/multiset_expansion_06.cpp
+    title: tests/multiset_expansion_06.cpp
+  - icon: ':warning:'
     path: tests/polynomial_extension_field.cpp
     title: tests/polynomial_extension_field.cpp
   - icon: ':warning:'
@@ -248,6 +255,7 @@ data:
   requiredBy:
   - daily/fps/PrimeFieldPolynomialRoots.hpp
   - daily/fps/ModFPS.hpp
+  - daily/algorithm/ThreeNoteExactCount.hpp
   - daily/math/ChineseRemainder.hpp
   - daily/math/FieldExtension.hpp
   - daily/math/LinearDiophantineBox.hpp
@@ -276,6 +284,7 @@ data:
   - tests/field_extensions_interop.cpp
   - tests/daily_polynomial_and_count_indices.cpp
   - tests/polynomial_extension_map.cpp
+  - tests/multiset_expansion_06.cpp
   - tests/daily_rank_inversion_rectangle.cpp
   - tests/daily_interval_counts_and_lattice.cpp
   - tests/daily_certificates_and_digits.cpp

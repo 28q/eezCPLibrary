@@ -3,6 +3,19 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/CapacityFeeRouteRatio.hpp
+    title: "\u7D4C\u8DEF\u6700\u5C0F\u8F38\u9001\u91CF\u3092\u7DCF\u8CBB\u7528\u3067\
+      \u5272\u3063\u305F\u52B9\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/ExactFixedSizeMixture.hpp
+    title: "\u6307\u5B9A\u500B\u6570\u306E\u98DF\u5869\u6C34\u3092\u6DF7\u305C\u3001\
+      \u6FC3\u5EA6\u304C\u6700\u5927\u306B\u306A\u308B\u9078\u629E\u3092\u53B3\u5BC6\
+      \u306B\u6C42\u3081\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/OptimalAgreeingDice.hpp
+    title: "\u4E8C\u3064\u306E\u30B5\u30A4\u30B3\u30ED\u3067\u540C\u3058\u76EE\u304C\
+      \u51FA\u308B\u78BA\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
+  - icon: ':warning:'
     path: daily/geometry/PolygonLatticeRows.hpp
     title: "\u591A\u89D2\u5F62\u306E\u6C34\u5E73\u683C\u5B50\u884C\u3092\u6574\u6570\
       \u533A\u9593\u3067\u53D6\u5F97"
@@ -33,6 +46,24 @@ data:
   - icon: ':warning:'
     path: tests/daily_triangle_box_section_3d.cpp
     title: tests/daily_triangle_box_section_3d.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_06.cpp
+    title: tests/multiset_expansion_06.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_06_samples.cpp
+    title: tests/multiset_expansion_06_samples.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_07.cpp
+    title: tests/multiset_expansion_07.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_07_samples.cpp
+    title: tests/multiset_expansion_07_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_06.cpp
+    title: tests/sequence_transport/batch2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_06.cpp
+    title: tests/sequence_transport/official2_06.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -76,15 +107,24 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
+  - daily/algorithm/CapacityFeeRouteRatio.hpp
+  - daily/algorithm/OptimalAgreeingDice.hpp
+  - daily/algorithm/ExactFixedSizeMixture.hpp
   - daily/optimization/WeightedCompletionSchedule.hpp
   - daily/geometry/PolygonLatticeRows.hpp
   - daily/geometry/TriangleBoxSection3D.hpp
   - daily/geometry/SimplePolygonVisibility.hpp
+  - tests/multiset_expansion_07_samples.cpp
   - tests/daily_ranked_schedules_and_matroids.cpp
   - tests/daily_ring_and_combinatorics.cpp
   - tests/daily_simple_polygon_visibility.cpp
+  - tests/multiset_expansion_06_samples.cpp
+  - tests/multiset_expansion_06.cpp
   - tests/daily_polygon_lattice_rows.cpp
   - tests/daily_triangle_box_section_3d.cpp
+  - tests/multiset_expansion_07.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/official2_06.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

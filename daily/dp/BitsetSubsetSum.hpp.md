@@ -3,8 +3,18 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/FourDirectionPrescribedJumps.hpp
+    title: "\u9577\u3055\u6307\u5B9A\u306E\u8DF3\u8E8D\u3092\u56DB\u65B9\u5411\u306B\
+      \u5272\u308A\u632F\u308A\u76EE\u6A19\u5EA7\u6A19\u3078\u7740\u304F"
+  - icon: ':warning:'
     path: tests/daily_exact_math.cpp
     title: tests/daily_exact_math.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_06.cpp
+    title: tests/sequence_transport/batch2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_06.cpp
+    title: tests/sequence_transport/official2_06.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -76,7 +86,10 @@ data:
   isVerificationFile: false
   path: daily/dp/BitsetSubsetSum.hpp
   requiredBy:
+  - daily/algorithm/FourDirectionPrescribedJumps.hpp
   - tests/daily_exact_math.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/official2_06.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -3,6 +3,14 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/CapacityFeeRouteRatio.hpp
+    title: "\u7D4C\u8DEF\u6700\u5C0F\u8F38\u9001\u91CF\u3092\u7DCF\u8CBB\u7528\u3067\
+      \u5272\u3063\u305F\u52B9\u7387\u3092\u6700\u5927\u306B\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/HalfPriceFlightTicket.hpp
+    title: "\u7247\u9053\u4FBF\u306E\u4E00\u679A\u3060\u3051\u3092\u534A\u984D\u306B\
+      \u3057\u3066\u6700\u5C11\u8CBB\u7528\u3067\u5230\u7740\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/RequiredTransferHubRoutes.hpp
     title: "\u6307\u5B9A\u306E\u4E57\u63DB\u62E0\u70B9\u3092\u7D4C\u7531\u3059\u308B\
       \u6700\u77ED\u904B\u8CC3\u3092\u307E\u3068\u3081\u3066\u7B54\u3048\u308B"
@@ -10,6 +18,11 @@ data:
     path: daily/algorithm/SharedCommuteShortcut.hpp
     title: "\u4E00\u6589\u901A\u52E4\u7D4C\u8DEF\u306E\u4E00\u70B9\u306B\u8FD1\u9053\
       \u3092\u8A2D\u7F6E\u3059\u308B\u6700\u5927\u6642\u77ED"
+  - icon: ':warning:'
+    path: daily/algorithm/SingleBonusMealReturn.hpp
+    title: "\u5E30\u8DEF\u3067\u4E00\u7B87\u6240\u306E\u4F11\u61A9\u98DF\u3092\u53D7\
+      \u3051\u53D6\u3063\u3066\u8A31\u5BB9\u640D\u5931\u3092\u6E80\u305F\u305B\u308B\
+      \u304B"
   - icon: ':warning:'
     path: daily/graph/GraphAdapters.hpp
     title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
@@ -38,8 +51,20 @@ data:
     path: tests/sequence_transport/batch2_05.cpp
     title: tests/sequence_transport/batch2_05.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_06.cpp
+    title: tests/sequence_transport/batch2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_07.cpp
+    title: tests/sequence_transport/batch2_07.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_06.cpp
+    title: tests/sequence_transport/official2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_07.cpp
+    title: tests/sequence_transport/official2_07.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
@@ -142,7 +167,10 @@ data:
   isVerificationFile: false
   path: daily/graph/ShortestPath.hpp
   requiredBy:
+  - daily/algorithm/HalfPriceFlightTicket.hpp
+  - daily/algorithm/CapacityFeeRouteRatio.hpp
   - daily/algorithm/RequiredTransferHubRoutes.hpp
+  - daily/algorithm/SingleBonusMealReturn.hpp
   - daily/algorithm/SharedCommuteShortcut.hpp
   - daily/graph/ShortestPathCriticality.hpp
   - daily/graph/GraphAdapters.hpp
@@ -150,8 +178,12 @@ data:
   - tests/graph_template.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_transport/batch2_07.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/official2_07.cpp
   - tests/sequence_transport/official2_05.cpp
   - tests/sequence_transport/batch2_05.cpp
+  - tests/sequence_transport/official2_06.cpp
   - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

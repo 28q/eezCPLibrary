@@ -3,6 +3,11 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/IndependentTreeTripDiscounts.hpp
+    title: "\u96A3\u63A5\u3057\u306A\u3044\u90FD\u5E02\u306B\u5272\u5F15\u3092\u9069\
+      \u7528\u3057\u3066\u6728\u306E\u5168\u65C5\u7A0B\u3092\u6700\u5B89\u306B\u3059\
+      \u308B"
+  - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
@@ -22,6 +27,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_swap_rearrangement.cpp
     title: tests/daily_swap_rearrangement.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_09.cpp
+    title: tests/sequence_transport/batch2_09.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_09.cpp
+    title: tests/sequence_transport/official2_09.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
@@ -100,11 +111,14 @@ data:
   path: daily/tree/OfflineLCA.hpp
   requiredBy:
   - daily/algorithm/SwapRearrangement.hpp
+  - daily/algorithm/IndependentTreeTripDiscounts.hpp
   - daily/tree/OfflineTreePathPositions.hpp
   - tests/daily_swap_rearrangement.cpp
   - tests/daily_sequence_judge_samples.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/official2_09.cpp
+  - tests/sequence_transport/batch2_09.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

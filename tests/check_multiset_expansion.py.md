@@ -46,11 +46,23 @@ data:
     .cpp\")\n        subprocess.run([*flags,str(src),\"-o\",str(exe)],check=True)\n\
     \        samples=0\n        for task,record in json.loads(fixture.read_text()).items():\n\
     \            for case,answer in record[\"cases\"]:\n                actual=subprocess.run([str(exe),task],input=case,capture_output=True,text=True,check=True).stdout\n\
-    \                if \"rel_tol\" in record:\n                    assert len(actual.split())==1\
-    \ and math.isclose(float(actual),float(answer),rel_tol=record[\"rel_tol\"]),(task,case,actual,answer)\n\
-    \                else:\n                    assert actual.split()==answer.split(),(task,case,actual,answer)\n\
-    \                samples+=1\n        print(f\"{samples} official input/output\
-    \ fixtures passed ({fixture.stem})\",flush=True)\n"
+    \                if record.get(\"validator\") == \"three-counter-witness\":\n\
+    \                    words = case.split()\n                    n, *stock = map(int,\
+    \ words[:4])\n                    out, expected = actual.split(), answer.split()\n\
+    \                    assert out and out[0] == expected[0], (task,case,actual)\n\
+    \                    if out[0] == \"No\":\n                        assert len(out)\
+    \ == 1\n                    else:\n                        assert len(stock)==3\
+    \ and len(out)==n+1 and len(words)==n+4\n                        for pair, dest\
+    \ in zip(words[4:], out[1:]):\n                            assert len(dest)==1\
+    \ and dest in pair, (task,case,actual)\n                            source = next(c\
+    \ for c in pair if c != dest)\n                            stock[ord(source)-65]\
+    \ -= 1\n                            stock[ord(dest)-65] += 1\n               \
+    \             assert min(stock)>=0, (task,case,actual)\n                elif \"\
+    rel_tol\" in record:\n                    assert len(actual.split())==1 and math.isclose(float(actual),float(answer),rel_tol=record[\"\
+    rel_tol\"]),(task,case,actual,answer)\n                else:\n               \
+    \     assert actual.split()==answer.split(),(task,case,actual,answer)\n      \
+    \          samples+=1\n        print(f\"{samples} official input/output fixtures\
+    \ passed ({fixture.stem})\",flush=True)\n"
   dependsOn: []
   isVerificationFile: false
   path: tests/check_multiset_expansion.py
