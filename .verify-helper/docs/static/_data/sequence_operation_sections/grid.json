@@ -15,7 +15,9 @@
       "costume-conflict-recolor",
       "cascade-triangle-toggle",
       "rectangle-corner-flips",
-      "row-column-toggle-plan"
+      "row-column-toggle-plan",
+      "window-paint-exterior-colors",
+      "straight-run-repair"
     ]
   },
   {
@@ -57,7 +59,11 @@
       "global-pipe-maze",
       "white-monotone-rectangle-route",
       "diagonal-mirror-repair",
-      "pursuit-boundary-escape"
+      "pursuit-boundary-escape",
+      "watcher-shadow-route",
+      "refill-medicine-route",
+      "letter-teleport-route",
+      "free-walk-square-warp"
     ]
   },
   {
@@ -75,7 +81,8 @@
       "largest-island-paint-cross",
       "sticky-magnet-grid",
       "binary-seed-flood-distance",
-      "rectangular-dig-milestones"
+      "rectangular-dig-milestones",
+      "cross-blast-walls"
     ]
   },
   {
@@ -128,7 +135,8 @@
       "adversarial-compass-survival",
       "gomoku-last-placement",
       "two-marble-tilt",
-      "gravity-four-history"
+      "gravity-four-history",
+      "monotone-signed-board-game"
     ]
   },
   {
@@ -142,7 +150,8 @@
       "maximum-heads-line-flips",
       "periodic-checker-alignment",
       "neighbor-sign-maximum",
-      "twin-harvest-descent"
+      "twin-harvest-descent",
+      "row-quota-harvest"
     ]
   },
   {
@@ -154,7 +163,8 @@
       "crossword-word-placements",
       "sudoku-nine-completion",
       "seeded-alphabet-rectangles",
-      "palindromic-crossword-fill"
+      "palindromic-crossword-fill",
+      "least-monotone-board-word"
     ]
   }
 ]

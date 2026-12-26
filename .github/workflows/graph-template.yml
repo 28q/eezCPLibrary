@@ -1,0 +1,55 @@
+name: Graph template
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'daily/graph/**'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/graph/Graph*.md'
+      - 'tests/graph_template.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-graph-template-*.test.cpp'
+      - '.github/workflows/graph-template.yml'
+  pull_request:
+    paths:
+      - 'daily/graph/**'
+      - 'daily/data-structure/UnionFind.hpp'
+      - 'docs/graph/Graph*.md'
+      - 'tests/graph_template.cpp'
+      - 'verify/verify-yosupo-graph/yosupo-graph-template-*.test.cpp'
+      - '.github/workflows/graph-template.yml'
+
+permissions: {contents: read}
+
+jobs:
+  portable:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, multigraphs and a deep DFS
+        env:
+          CXX: ${{ matrix.cxx }}
+        run: |
+          flags=(-std=c++20 -O2 -Wall -Wextra -Werror -mno-avx -mno-avx2)
+          "$CXX" "${flags[@]}" tests/graph_template.cpp -o /tmp/graph-template
+          /tmp/graph-template
+          for header in Graph GraphAlgorithms GraphAdapters; do
+            printf '#include "daily/graph/%s.hpp"\nint main() {}\n' "$header" > /tmp/eez-header.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-header.cpp -o /tmp/eez-header
+            sed -n '/^```cpp$/,/^```$/ { /^```/!p; }' "docs/graph/$header.md" > /tmp/eez-example.cpp
+            "$CXX" "${flags[@]}" -I. /tmp/eez-example.cpp -o /tmp/eez-example
+            /tmp/eez-example
+          done
+          for source in verify/verify-yosupo-graph/yosupo-graph-template-*.test.cpp; do
+            "$CXX" "${flags[@]}" "$source" -o /tmp/eez-verify
+          done
+  undefined-behavior:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run with undefined behavior checks
+        run: |
+          g++ -std=c++20 -O1 -g -fsanitize=undefined -fno-sanitize-recover=all tests/graph_template.cpp -o /tmp/graph-template
+          /tmp/graph-template
