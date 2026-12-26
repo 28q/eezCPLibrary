@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-balanced-bracket-block-order",
+    "family": "text",
+    "title": "括弧の語片を並べ替えて全体を均衡させる",
+    "problem": "複数の丸括弧列に対し、全てを一度ずつ連結して正しい括弧列にできるなら、その順序を求める。",
+    "result": "語片の添字順、または不可能",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-balanced-bracket-block-order",
+    "aliases": [
+      "ABC167F",
+      "Bracket Sequencing",
+      "括弧列をブロック単位で整列",
+      "均衡連結"
+    ]
+  },
+  {
+    "id": "text-next-variable-distinct-letter-word",
+    "family": "text",
+    "title": "相異なる文字だけからなる可変長語の辞書順次項",
+    "problem": "順序付きアルファベットと重複文字のない語に対し、同じ条件を満たす非空語のうち入力の直後にある語を求める。",
+    "result": "次の語、最終なら nullopt",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-next-variable-distinct-letter-word",
+    "aliases": [
+      "AGC022A",
+      "Diverse Word",
+      "可変長の辞書順次項",
+      "相異文字の辞書"
+    ]
+  },
+  {
+    "id": "text-reverse-color-reading-splits",
+    "family": "text",
+    "title": "赤を順読み・青を逆読みして同じ語になる彩色数",
+    "problem": "列の各位置を赤または青に塗ったとき、赤の順読みと青の逆読みが一致する彩色数を求める。",
+    "result": "位置を区別する正確な彩色数",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-reverse-color-reading-splits",
+    "aliases": [
+      "AGC026C",
+      "String Coloring",
+      "二色の逆向き読み",
+      "半分全列挙の部分列"
+    ]
+  },
+  {
+    "id": "text-minimum-alphabet-for-word-lengths",
+    "family": "text",
+    "title": "指定長の語を辞書順で増やす最小文字種数",
+    "problem": "正の長さの列に対し、指定長を持つ語を順に狭義辞書順増加で選ぶための最小アルファベット数を求める。",
+    "result": "必要な文字種数",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-minimum-alphabet-for-word-lengths",
+    "aliases": [
+      "AGC029C",
+      "Lexicographic Constraints",
+      "長さだけから最小基数",
+      "辞書順キャリー"
+    ]
+  },
+  {
+    "id": "text-neighbor-unequal-factor-partition",
+    "family": "text",
+    "title": "隣同士だけ違う片へ最多分割する",
+    "problem": "文字列を非空連続片に分け、隣り合う片だけが等しくない条件で片数を最大化する。",
+    "result": "最多分割の各終端",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-neighbor-unequal-factor-partition",
+    "aliases": [
+      "AGC037A",
+      "Dividing a String",
+      "隣接区画だけ相異",
+      "短い片の分割DP"
+    ]
+  },
+  {
+    "id": "text-unequal-ends-substring-deletion",
+    "family": "text",
+    "title": "両端が異なる区間を消し尽くす最少手順",
+    "problem": "文字列に対し、先頭と末尾の文字が異なる連続片だけを削除して空にする最少手順を求める。",
+    "result": "各手直前の列に対する半開区間列、または不可能",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-unequal-ends-substring-deletion",
+    "aliases": [
+      "AGC054A",
+      "Remove Substrings",
+      "端文字が異なる削除",
+      "二手の証人"
+    ]
+  },
+  {
+    "id": "text-equal-pair-rightward-overwrite-count",
+    "family": "text",
+    "title": "同字二連の直後を染める最大操作数",
+    "problem": "列に対し、同じ文字が2個並びその直後が異なるとき、3文字目を前2文字と同じに変える操作を最多何回行えるか求める。",
+    "result": "最大回数",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-equal-pair-rightward-overwrite-count",
+    "aliases": [
+      "ARC113C",
+      "String Invasion",
+      "右向き上書き連鎖",
+      "二連からの伝播"
+    ]
+  },
+  {
+    "id": "text-literal-ab-overwrite-palindrome",
+    "family": "text",
+    "title": "隣接2字をABに上書きして回文へ変換",
+    "problem": "AとBの列に対し、任意の隣接2字を固定語ABにする操作で回文にできるか判定し、可能なら一例を求める。",
+    "result": "上書き開始位置の列、または不可能（最短ではない）",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-literal-ab-overwrite-palindrome",
+    "aliases": [
+      "ARC145A",
+      "AB Palindrome",
+      "ABの隣接上書き",
+      "定型二字スタンプ"
+    ]
+  },
+  {
+    "id": "text-palindrome-in-both-orders",
+    "family": "text",
+    "title": "同じ長さ指定の補助語を前後につなぎ共に回文にする",
+    "problem": "語Sと非負の長さKに対し、長さKの同じ語Tを使ってSTとTSの両方を回文にできるか求める。",
+    "result": "存在判定",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-palindrome-in-both-orders",
+    "aliases": [
+      "ARC155A",
+      "ST and TS Palindrome",
+      "両向き連結回文",
+      "長大な補助語"
+    ]
+  },
+  {
+    "id": "text-substitute-for-fewest-rotations",
+    "family": "text",
+    "title": "置換予算内で相異なる回転語の個数を最小化",
+    "problem": "語と一点置換の上限に対し、置換後の語の全循環シフトのうち相異なるものの個数を最小化する。",
+    "result": "最少個数、必要置換数、達成語",
+    "path": "daily/string/AtCoderWordTransformations.hpp",
+    "anchor": "text-substitute-for-fewest-rotations",
+    "aliases": [
+      "ARC140A",
+      "Right String",
+      "回転軌道の最小化",
+      "周期への置換予算"
+    ]
+  }
+]

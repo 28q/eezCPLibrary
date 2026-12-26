@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-subset-with-majority-letter",
+    "family": "text",
+    "title": "連結後に過半数の文字を持つ語の部分集合を最大化する",
+    "problem": "語の列に対し、選んだ語の総文字数の半分を超えて現れる文字が存在するように、選ぶ語数を最大化する。",
+    "result": "過半数の文字と選ぶ元添字",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-subset-with-majority-letter",
+    "aliases": [
+      "CF1551C",
+      "Interesting Story",
+      "過半数になる語集合",
+      "文字の収支順"
+    ]
+  },
+  {
+    "id": "text-count-alternating-fillable-factors",
+    "family": "text",
+    "title": "交互列に補完できる部分文字列を数える",
+    "problem": "0・1・疑問符からなる語に対し、疑問符を埋めて隣り合う文字が異なるようにできる部分文字列の添字区間数を求める。",
+    "result": "空でない区間の個数",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-count-alternating-fillable-factors",
+    "aliases": [
+      "CF1535C",
+      "Unstable String",
+      "交互列にできる部分文字列の個数",
+      "ワイルドカード交互性"
+    ]
+  },
+  {
+    "id": "text-sum-embeddings-all-wildcard-assignments",
+    "family": "text",
+    "title": "全ての穴埋めについて指定部分列の出現数を合計する",
+    "problem": "有限アルファベット、穴のある語、目標語に対し、全完成語に含まれる目標部分列の添字の選び方の総和を指定法で求める。",
+    "result": "各補完と各位置埋込みを区別した総数",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-sum-embeddings-all-wildcard-assignments",
+    "aliases": [
+      "CF1426F",
+      "Number of Subsequences",
+      "全穴埋めの埋込み数",
+      "ワイルドカード経由の部分列個数"
+    ]
+  },
+  {
+    "id": "text-maximize-pair-subsequence-under-replacements",
+    "family": "text",
+    "title": "置換予算内で指定2文字部分列の出現数を最大化する",
+    "problem": "語、2文字からなる目標、置換予算に対し、目標を部分列として選ぶ添字対の個数を最大化する。",
+    "result": "達成できる最大対数",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-maximize-pair-subsequence-under-replacements",
+    "aliases": [
+      "CF1409F",
+      "Subsequences of Length Two",
+      "置換予算と二字部分列",
+      "先行字数の動的計画"
+    ]
+  },
+  {
+    "id": "text-sweep-reverse-all-windows",
+    "family": "text",
+    "title": "全ての同幅窓を左から反転した後の最小語を選ぶ",
+    "problem": "語に対し、幅を一つ決め全てのその幅の窓を左から順に反転するとき、結果が辞書順最小になる幅を求める。",
+    "result": "最適幅と結果語",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-sweep-reverse-all-windows",
+    "aliases": [
+      "CF1316B",
+      "String Modification",
+      "全窓を左端順に反転",
+      "窓幅を選ぶ並べ替え"
+    ]
+  },
+  {
+    "id": "text-expand-from-finite-letter-reserve",
+    "family": "text",
+    "title": "有限の文字在庫から挿入して指定語にできるか判定する",
+    "problem": "元語、目標語、挿入用の文字袋に対し、元語の順序を保ちつつ袋から文字を選び挿入して目標語にできるかを判定する。",
+    "result": "元文字と供給文字の目標上の位置、または不可能",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-expand-from-finite-letter-reserve",
+    "aliases": [
+      "CF1194C",
+      "From S To T",
+      "文字在庫から挿入",
+      "部分列と残余頻度"
+    ]
+  },
+  {
+    "id": "text-pair-words-by-vowel-count-and-tail",
+    "family": "text",
+    "title": "母音数と末尾母音に制約のある四語組を最大個数作る",
+    "problem": "語の列に対し、第1・第3語の母音数が等しく第2・第4語は母音数と末尾母音が等しくなる、互いに素な四語組を最大限作る。",
+    "result": "達成する元添字の四つ組列",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-pair-words-by-vowel-count-and-tail",
+    "aliases": [
+      "CF1182C",
+      "Beautiful Lyrics",
+      "母音数と最後の母音",
+      "弱い組と強い組"
+    ]
+  },
+  {
+    "id": "text-doubled-symbol-around-separator",
+    "family": "text",
+    "title": "同じ文字の隣接対で区切り字を挟む方法を数える",
+    "problem": "語と異なる二つの文字に対し、指定の区切り字より前と後で、もう一方の文字の隣接対を一つずつ選ぶ方法の個数を求める。",
+    "result": "2対と1文字の添字の選び方",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-doubled-symbol-around-separator",
+    "aliases": [
+      "CF1178B",
+      "WOW Factor",
+      "隣接二字を1単位として数える",
+      "vv-o-vv 集計"
+    ]
+  },
+  {
+    "id": "text-reorder-avoid-alphabet-neighbors",
+    "family": "text",
+    "title": "隣接2字がアルファベットで隣同士にならないように並べ替える",
+    "problem": "英小文字列に対し、文字を並べ替えてどの隣接2字の順位差も1でなくできるかを判定し、可能ならその語を求める。",
+    "result": "条件を満たす並べ替え、または不可能",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-reorder-avoid-alphabet-neighbors",
+    "aliases": [
+      "CF1156B",
+      "Ugly Pairs",
+      "順位差1を避ける並べ替え",
+      "英字の偶奇ブロック"
+    ]
+  },
+  {
+    "id": "text-midpoint-of-fixed-width-letter-ranks",
+    "family": "text",
+    "title": "同じ長さの2語の辞書順位の中点を返す",
+    "problem": "同じ長さの英小文字列二つに対し、全等長語を辞書順で0から付番したとき、二つの順位の平均を切り捨てた位置の語を求める。",
+    "result": "平均順位にある固定長の語",
+    "path": "daily/string/WordSelectionsAndEmbeddings.hpp",
+    "anchor": "text-midpoint-of-fixed-width-letter-ranks",
+    "aliases": [
+      "CF1144E",
+      "Median String",
+      "26進語の中点",
+      "辞書順位の平均"
+    ]
+  }
+]

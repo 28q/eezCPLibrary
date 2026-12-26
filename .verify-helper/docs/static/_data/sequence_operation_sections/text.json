@@ -34,7 +34,16 @@
       "text-score-nested-pair-reduction",
       "text-remove-one-outer-layer-per-primitive",
       "text-periodic-whole-palindrome-repair",
-      "text-class-consistent-bracket-assignment"
+      "text-class-consistent-bracket-assignment",
+      "text-balanced-bracket-block-order",
+      "text-literal-ab-overwrite-palindrome",
+      "text-palindrome-in-both-orders",
+      "text-least-cost-palindrome-from-dictionary",
+      "text-shift-range-no-palindrome-query",
+      "text-anagram-palindrome-substitution-optimum",
+      "text-longest-palindrome-by-equal-width-blocks",
+      "text-forward-or-reverse-bracket-coloring",
+      "text-palindromic-recursive-degree-histogram"
     ]
   },
   {
@@ -68,7 +77,11 @@
       "text-ternary-minimax-digit-split",
       "text-sum-two-avoiding-decimal-summands",
       "text-increment-reinsert-digit-minimum",
-      "text-sum-all-decimal-plus-placements"
+      "text-sum-all-decimal-plus-placements",
+      "text-ordered-divisible-decimal-concatenations",
+      "text-equal-half-sum-ticket-concatenations",
+      "text-periodic-decimal-ceiling",
+      "text-least-positive-decimal-split-sum"
     ]
   },
   {
@@ -89,7 +102,11 @@
       "decode-unseparated-multitap-presses",
       "text-one-stack-print-minimum",
       "text-expiring-position-equality",
-      "text-ordered-key-direction-repair"
+      "text-ordered-key-direction-repair",
+      "text-sweep-reverse-all-windows",
+      "text-erase-live-interval-literal",
+      "text-align-word-list-by-left-steps",
+      "text-delete-parenthesis-scope-at-cursor"
     ]
   },
   {
@@ -120,7 +137,12 @@
       "text-choose-longest-kfold-embedded-word",
       "text-costed-kept-literal-copies",
       "text-fixed-length-letter-quota-subsequence",
-      "text-delete-into-distinct-adjacent-pairs"
+      "text-delete-into-distinct-adjacent-pairs",
+      "text-reverse-color-reading-splits",
+      "text-construct-1337-embeddings",
+      "text-sum-embeddings-all-wildcard-assignments",
+      "text-maximize-pair-subsequence-under-replacements",
+      "text-doubled-symbol-around-separator"
     ]
   },
   {
@@ -156,7 +178,20 @@
       "text-distinct-rhyming-suffix-matching",
       "text-single-run-letter-train",
       "text-missing-column-alphabet-word",
-      "text-lex-interval-forbidden-factor-count"
+      "text-lex-interval-forbidden-factor-count",
+      "text-next-variable-distinct-letter-word",
+      "text-minimum-alphabet-for-word-lengths",
+      "text-neighbor-unequal-factor-partition",
+      "text-weighted-incomparable-substrings",
+      "text-optimize-local-word-scores",
+      "text-increasing-two-factor-cuts",
+      "text-construct-adjacent-lcp-schedule",
+      "text-subset-with-majority-letter",
+      "text-pair-words-by-vowel-count-and-tail",
+      "text-permute-inventory-pattern-occurrences",
+      "text-truncate-suffixes-for-sorted-words",
+      "text-per-letter-capped-word-segments",
+      "text-reverse-some-words-for-order"
     ]
   },
   {
@@ -179,7 +214,8 @@
       "text-line-block-comment-erasure",
       "text-terminator-suffix-reference",
       "text-unrank-star-b-runs",
-      "text-rotated-copy-tape-probe"
+      "text-rotated-copy-tape-probe",
+      "text-midpoint-of-fixed-width-letter-ranks"
     ]
   },
   {
@@ -210,7 +246,15 @@
       "text-lexical-substitution-trajectory",
       "text-unlisted-binary-preference-optimum",
       "text-count-one-edit-window-pairs",
-      "text-lex-smallest-equal-hamming"
+      "text-lex-smallest-equal-hamming",
+      "text-substitute-for-fewest-rotations",
+      "text-uniform-nonmultiple-overwrite",
+      "text-divisible-letter-frequency-ceiling",
+      "text-balanced-every-window-fill",
+      "text-count-alternating-fillable-factors",
+      "text-expand-from-finite-letter-reserve",
+      "text-reorder-avoid-alphabet-neighbors",
+      "text-maximize-two-pattern-score-in-fill"
     ]
   },
   {
@@ -237,7 +281,12 @@
       "text-run-limited-greatest-subbag",
       "text-erase-typing-triples-and-double-pairs",
       "text-optional-double-smallest-word",
-      "text-independent-round-uniform-erasure"
+      "text-independent-round-uniform-erasure",
+      "text-unequal-ends-substring-deletion",
+      "text-equal-pair-rightward-overwrite-count",
+      "text-delete-ten-inversion-shortlex",
+      "text-erase-alphabet-neighbor-exposure",
+      "text-erase-one-interval-to-monochrome"
     ]
   },
   {
@@ -258,7 +307,8 @@
       "text-doubled-prefix-minimum",
       "text-minimum-width-for-line-budget",
       "text-balanced-trim-zero-inside-one-outside",
-      "text-greatest-online-deque-word"
+      "text-greatest-online-deque-word",
+      "text-period-prefix-signed-balance"
     ]
   }
 ]
