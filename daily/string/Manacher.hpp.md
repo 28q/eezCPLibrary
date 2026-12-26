@@ -24,6 +24,10 @@ data:
     path: daily/string/WordSelectionAndBrackets.hpp
     title: "\u62EC\u5F27\u30FB\u8A9E\u306E\u9078\u629E\u30FB\u8F9E\u66F8\u7167\u5408"
   - icon: ':warning:'
+    path: daily/string/WordSupplyAndMatching.hpp
+    title: "\u8A9E\u306E\u5728\u5EAB\u30FB\u8F9E\u66F8\u63A5\u982D\u8F9E\u30FB\u7167\
+      \u5408\u306E\u7DE8\u96C6"
+  - icon: ':warning:'
     path: tests/daily_one_interval_rearrangement.cpp
     title: tests/daily_one_interval_rearrangement.cpp
   - icon: ':warning:'
@@ -44,6 +48,9 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_05.cpp
     title: tests/sequence_text2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_06.cpp
+    title: tests/sequence_text2_06.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -110,6 +117,7 @@ data:
   requiredBy:
   - daily/algorithm/OneIntervalRearrangement.hpp
   - daily/string/PalindromeRangeIndex.hpp
+  - daily/string/WordSupplyAndMatching.hpp
   - daily/string/PalindromeEditOperations.hpp
   - daily/string/PalindromeRangeCounts.hpp
   - daily/string/PalindromeRadiiReconstruction.hpp
@@ -117,6 +125,7 @@ data:
   - tests/daily_substring_queries.cpp
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_one_interval_rearrangement.cpp
+  - tests/sequence_text2_06.cpp
   - tests/fixed_string_operations_03.cpp
   - tests/sequence_text2_05.cpp
   - tests/daily_string.cpp

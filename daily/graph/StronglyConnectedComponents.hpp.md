@@ -7,6 +7,10 @@ data:
     title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
       \u308B\u6700\u5C11\u7740\u706B\u70B9"
   - icon: ':warning:'
+    path: daily/algorithm/SingleReversedArcRoundtrip.hpp
+    title: "\u4E00\u5EA6\u3060\u3051\u6709\u5411\u9053\u8DEF\u3092\u9006\u8D70\u3059\
+      \u308B\u5F80\u5FA9\u3067\u8A2A\u554F\u9802\u70B9\u6570\u3092\u6700\u5927\u5316"
+  - icon: ':warning:'
     path: daily/graph/DirectedReachabilityBatch.hpp
     title: "\u6709\u5411\u30B0\u30E9\u30D5\u306E\u5230\u9054\u53EF\u80FD\u6027\u3092\
       \u4E00\u62EC\u5224\u5B9A"
@@ -76,6 +80,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/batch07.cpp
     title: tests/sequence_transport/batch07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_05.cpp
+    title: tests/sequence_transport/batch2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_05.cpp
+    title: tests/sequence_transport/official2_05.cpp
   - icon: ':warning:'
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
@@ -169,6 +179,7 @@ data:
   requiredBy:
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
+  - daily/algorithm/SingleReversedArcRoundtrip.hpp
   - daily/algorithm/FloodSeedCompletion.hpp
   - daily/graph/DirectedWalkPeriod.hpp
   - daily/graph/DirectedReachabilityBatch.hpp
@@ -187,6 +198,8 @@ data:
   - tests/twosat_assumptions.cpp
   - tests/daily_graph_batch_and_dynamic.cpp
   - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/official2_05.cpp
+  - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/batch07.cpp
   - tests/daily_directed_core.cpp
   - tests/daily_directed_walk_period.cpp

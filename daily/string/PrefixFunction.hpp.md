@@ -51,6 +51,10 @@ data:
     title: "\u8A9E\u306E\u63A5\u5408\u30FB\u53CD\u5FA9\u30FB\u5207\u65AD\u3068\u5FA9\
       \u5143"
   - icon: ':warning:'
+    path: daily/string/WordTrainAndFrontier.hpp
+    title: "\u8A9E\u306E\u5217\u8ECA\u30FB\u5217\u6319\u9806\u30FB\u4E21\u7AEF\u633F\
+      \u5165"
+  - icon: ':warning:'
     path: tests/daily_one_interval_rearrangement.cpp
     title: tests/daily_one_interval_rearrangement.cpp
   - icon: ':warning:'
@@ -86,6 +90,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_03_samples.cpp
     title: tests/sequence_text2_03_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_10.cpp
+    title: tests/sequence_text2_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_10_samples.cpp
+    title: tests/sequence_text2_10_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -134,6 +144,7 @@ data:
   - daily/algorithm/OneIntervalRearrangement.hpp
   - daily/algorithm/SuffixFrontRotationWalks.hpp
   - daily/geometry/PolygonCycleIsometries.hpp
+  - daily/string/WordTrainAndFrontier.hpp
   - daily/string/GrammarPatternOccurrences.hpp
   - daily/string/RunLengthPatternMatching.hpp
   - daily/string/ChunkQueueRefill.hpp
@@ -152,6 +163,8 @@ data:
   - tests/daily_polygon_cycle_isometries.cpp
   - tests/daily_text_toolbox.cpp
   - tests/daily_string.cpp
+  - tests/sequence_text2_10_samples.cpp
+  - tests/sequence_text2_10.cpp
   - tests/daily_run_length_index.cpp
   - tests/daily_text_grammar_and_packing.cpp
   - tests/sequence_text2_03.cpp

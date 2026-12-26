@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ordered-color-line-tour",
+    "family": "transport",
+    "title": "色番号順に直線上の品をすべて回収して戻る最短距離",
+    "problem": "始点、終点、色付きの地点が与えられる。色が昇順になる順に全品を回収し終点まで進む最短距離。",
+    "result": "全品を回収し指定地点に着く最短距離",
+    "path": "daily/algorithm/OrderedColorLineTour.hpp",
+    "aliases": [
+      "ABC197E",
+      "Traveler ordered color balls",
+      "色ごとの区間巡回"
+    ]
+  },
+  {
+    "id": "safe-landing-dice-route",
+    "family": "transport",
+    "title": "着地禁止マスを避け終点に着く最短サイコロ操作列",
+    "problem": "進む幅は毎回1以上の指定上限以下。着地できるマスだけを経由し終点にちょうど達する最少手数の出目列。",
+    "result": "最短の出目列、または不可能",
+    "path": "daily/algorithm/SafeLandingDiceRoute.hpp",
+    "aliases": [
+      "ABC146F",
+      "Sugoroku shortest dice",
+      "通行禁止マス 出目復元"
+    ]
+  },
+  {
+    "id": "station-track-mode-switches",
+    "family": "transport",
+    "title": "指定駅の転換器で通れる線路の種類を替える",
+    "problem": "二種類の線路がある無向網で、転換駅にいるときだけ利用できる線路種を無料で反転する。出発モードからの最少乗車区間数。",
+    "result": "全駅の最少乗車数",
+    "path": "daily/algorithm/StationTrackModeSwitches.hpp",
+    "aliases": [
+      "ABC277E",
+      "Crystal Switches",
+      "指定駅の無料モード反転"
+    ]
+  },
+  {
+    "id": "palindrome-labeled-itinerary",
+    "family": "transport",
+    "title": "路線の標識列が回文になる最短移動",
+    "problem": "ラベル付き有向道を歩き、通るラベル列が回文となる始終点間の最少道路数。",
+    "result": "回文になる道路列の最少長さ",
+    "path": "daily/algorithm/PalindromeLabeledItinerary.hpp",
+    "aliases": [
+      "ABC197F",
+      "Construct a Palindrome",
+      "回文ラベル 有向道路"
+    ]
+  },
+  {
+    "id": "pipeline-transit-completion",
+    "family": "transport",
+    "title": "複数区間を並列運転する輸送ラインの全員到着時刻",
+    "problem": "各段は一刻に定員まで発車し、所定の移動時間を経て次段へ。全員初めに一箇所から出発し、最後の到着時刻を求める。",
+    "result": "最後の旅客が終点に着く時刻",
+    "path": "daily/algorithm/PipelineTransitCompletion.hpp",
+    "aliases": [
+      "ABC123C",
+      "Five Transportations",
+      "定員付き多段パイプライン"
+    ]
+  },
+  {
+    "id": "quadratic-day-return-earnings",
+    "family": "transport",
+    "title": "日数の二乗の旅費を払って出発都市へ戻る最大収益",
+    "problem": "有向道路を一日ごとに進み訪問都市で収入を得る。始点に戻る日数Tに対する二乗費用を引いた最大利益と最短の最適日数。",
+    "result": "最大利益と最適な最初の帰還日",
+    "path": "daily/algorithm/QuadraticDayReturnEarnings.hpp",
+    "aliases": [
+      "USACO2020JANTIME",
+      "Time Is Mooney",
+      "日数二乗 収益往復"
+    ]
+  },
+  {
+    "id": "shared-commute-shortcut",
+    "family": "transport",
+    "title": "一斉通勤経路の一点に近道を設置する最大時短",
+    "problem": "正重み無向網で各人が同距離なら最小番号の次駅を選んで終点へ向かう。任意一点から一定時間で終点に短絡するとき全員の節約時間を最大化。",
+    "result": "最大総時短と近道設置都市",
+    "path": "daily/algorithm/SharedCommuteShortcut.hpp",
+    "aliases": [
+      "USACO2019JANSHORTCUT",
+      "USACO Shortcut",
+      "一斉通勤 近道設置 節約総時間"
+    ]
+  },
+  {
+    "id": "skybridge-elevator-routes",
+    "family": "transport",
+    "title": "建物間の連絡橋と部分階エレベーターの最短経路照会",
+    "problem": "同じ階なら各建物間は1分で移動可能。一部の縦区間だけを階差分の時間で昇降する設備を与え、多数の始終点対に答える。",
+    "result": "任意の二地点間に要する最短時間",
+    "path": "daily/algorithm/SkybridgeElevatorRoutes.hpp",
+    "aliases": [
+      "ABC254G",
+      "Elevators skyscraper skybridge",
+      "連絡橋 部分階昇降"
+    ]
+  },
+  {
+    "id": "single-reversed-arc-roundtrip",
+    "family": "transport",
+    "title": "一度だけ有向道路を逆走する往復で訪問頂点数を最大化",
+    "problem": "指定地点から戻る閉歩道で高々一度だけ道路を逆向きに通る。訪問した異なる頂点数の最大値。",
+    "result": "往復で訪問できる相異なる頂点数",
+    "path": "daily/algorithm/SingleReversedArcRoundtrip.hpp",
+    "aliases": [
+      "USACO2015JANGRASS",
+      "Grass Cownoisseur",
+      "逆向き一回 閉歩道"
+    ]
+  },
+  {
+    "id": "required-transfer-hub-routes",
+    "family": "transport",
+    "title": "指定の乗換拠点を経由する最短運賃をまとめて答える",
+    "problem": "非負運賃の有向網と乗換都市集合がある。各旅程で少なくとも一つ乗換都市を経由する最少費用。",
+    "result": "指定ハブを少なくとも一つ含む経路の最少運賃",
+    "path": "daily/algorithm/RequiredTransferHubRoutes.hpp",
+    "aliases": [
+      "USACO2013DECVACATIONGOLD",
+      "Vacation Planning Gold",
+      "必須乗換ハブ 旅程照会"
+    ]
+  }
+]

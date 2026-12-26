@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/ScoredMarginCells.hpp
+    title: "\u6307\u5B9A\u3057\u305F\u884C\u30FB\u5217\u306E\u500B\u6570\u3060\u3051\
+      \u30BB\u30EB\u3092\u9078\u3073\u5F97\u70B9\u3092\u6700\u5927\u5316\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/StockedPricedIntervalSteps.hpp
     title: "\u5728\u5EAB\u3068\u4FA1\u683C\u306E\u3042\u308B\u533A\u9593 \xB11 \u64CD\
       \u4F5C\u3092\u8CFC\u5165\u3059\u308B"
@@ -38,6 +42,9 @@ data:
   - icon: ':warning:'
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_07.cpp
+    title: tests/sequence_grid2_07.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/range_05.cpp
     title: tests/sequence_transforms/range_05.cpp
@@ -185,6 +192,7 @@ data:
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
   - daily/algorithm/StockedPricedIntervalSteps.hpp
+  - daily/algorithm/ScoredMarginCells.hpp
   - daily/graph/WeightedDAGPathCover.hpp
   - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
   - daily/graph/GraphAdapters.hpp
@@ -195,6 +203,7 @@ data:
   - tests/daily_graph_toolbox.cpp
   - tests/daily_minimum_cost_disjoint_paths.cpp
   - tests/daily_bipartite_minimum_weight_edge_cover.cpp
+  - tests/sequence_grid2_07.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
