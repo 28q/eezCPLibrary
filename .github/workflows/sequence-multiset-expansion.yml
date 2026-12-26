@@ -1,0 +1,47 @@
+name: Additional multiset operations
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/sequence-multiset-expansion.yml'
+      - 'tests/check_multiset_expansion.py'
+      - 'tests/multiset_expansion_*.cpp'
+      - 'daily/algorithm/BalanceSockSides.hpp'
+      - 'daily/algorithm/BoundedTeamWidths.hpp'
+      - 'daily/algorithm/ChainExtensionOutlets.hpp'
+      - 'daily/algorithm/DescendingLedgerPairing.hpp'
+      - 'daily/algorithm/DyadicBulkCoverCost.hpp'
+      - 'daily/algorithm/ForbiddenMenuPairs.hpp'
+      - 'daily/algorithm/HeaviestStoneCollisions.hpp'
+      - 'daily/algorithm/MaxMexInsertGrowth.hpp'
+      - 'daily/algorithm/OverlappingApprovalQuotas.hpp'
+      - 'daily/algorithm/SwappableBatteryRuntime.hpp'
+      - 'daily/algorithm/TeamEfficiencyPerformance.hpp'
+      - 'daily/algorithm/TwoTariffEviction.hpp'
+      - 'docs/algorithm/BalanceSockSides.md'
+      - 'docs/algorithm/BoundedTeamWidths.md'
+      - 'docs/algorithm/ChainExtensionOutlets.md'
+      - 'docs/algorithm/DescendingLedgerPairing.md'
+      - 'docs/algorithm/DyadicBulkCoverCost.md'
+      - 'docs/algorithm/ForbiddenMenuPairs.md'
+      - 'docs/algorithm/HeaviestStoneCollisions.md'
+      - 'docs/algorithm/MaxMexInsertGrowth.md'
+      - 'docs/algorithm/OverlappingApprovalQuotas.md'
+      - 'docs/algorithm/SwappableBatteryRuntime.md'
+      - 'docs/algorithm/TeamEfficiencyPerformance.md'
+      - 'docs/algorithm/TwoTariffEviction.md'
+      - '.verify-helper/docs/static/_data/sequence_operations/multiset2_*.json'
+      - '.verify-helper/docs/static/_data/sequence_operation_sections/multiset.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  oracle:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cxx: [g++, clang++]
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/check_multiset_expansion.py
+        env:
+          CXX: ${{ matrix.cxx }}

@@ -16,7 +16,8 @@
       "bag-maximum-residue-preserving-mex",
       "bag-maximum-retained-union",
       "bag-minimum-fresh-positive-sum",
-      "bag-minimum-avoiding-set-maximum"
+      "bag-minimum-avoiding-set-maximum",
+      "bag-max-mex-insert-growth"
     ]
   },
   {
@@ -34,7 +35,9 @@
       "bag-maximum-three-color-pair-score",
       "bag-cyclic-gesture-win-range",
       "bag-strict-dominance-bag-pairs",
-      "bag-recover-ordered-gcd-table"
+      "bag-recover-ordered-gcd-table",
+      "bag-best-allowed-menu-pair",
+      "bag-descending-ledger-pairing"
     ]
   },
   {
@@ -59,7 +62,8 @@
       "bag-equal-palette-half-selections",
       "bag-maximum-uniform-rainbow-squads",
       "bag-minimum-value-separated-boxes",
-      "bag-same-average-bag-subset"
+      "bag-same-average-bag-subset",
+      "bag-bounded-team-widths"
     ]
   },
   {
@@ -82,7 +86,8 @@
       "bag-multiply-two-three-meeting",
       "bag-last-digit-add-meeting",
       "bag-digit-length-meeting-cost",
-      "halving-multiset-transform"
+      "halving-multiset-transform",
+      "bag-balance-sock-sides"
     ]
   },
   {
@@ -99,7 +104,8 @@
       "bag-minimum-bundle-receipt",
       "bag-minimum-color-barter",
       "bag-minimum-flat-coupon-total",
-      "bag-minimum-radix-coin-actions"
+      "bag-minimum-radix-coin-actions",
+      "bag-dyadic-bulk-cover"
     ]
   },
   {
@@ -115,7 +121,9 @@
       "bag-complete-pile-stabilization",
       "bag-minimum-vat-actions",
       "bag-minimum-supplier-waste",
-      "bag-schedule-two-readers"
+      "bag-schedule-two-readers",
+      "bag-synchronized-battery-runtime",
+      "bag-chain-extension-outlets"
     ]
   },
   {
@@ -130,7 +138,10 @@
       "bag-maximum-diversity-square-score",
       "bag-minimum-proportional-pay",
       "bag-optimal-success-additions",
-      "bag-minimum-weighted-majority-flips"
+      "bag-minimum-weighted-majority-flips",
+      "bag-two-tariff-eviction",
+      "bag-overlapping-approval-quotas",
+      "bag-team-efficiency-performance"
     ]
   },
   {
@@ -145,7 +156,8 @@
       "bag-largest-pile-elimination-order",
       "bag-minimum-peeling-width-sum",
       "bag-minimum-bounded-spells",
-      "bag-minimum-swing-throw-attacks"
+      "bag-minimum-swing-throw-attacks",
+      "bag-heaviest-stone-collisions"
     ]
   }
 ]
