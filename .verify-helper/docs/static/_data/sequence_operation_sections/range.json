@@ -55,7 +55,11 @@
       "selectable-interval-decrement-spread",
       "one-outlier-unit-step-subarray-sums",
       "one-subrange-scaled-best-subarray",
-      "point-bonus-subarray-spectrum"
+      "point-bonus-subarray-spectrum",
+      "decreasing-length-rising-sum-chains",
+      "maximum-retained-nonnegative-intervals",
+      "alternating-weighted-disjoint-subarray-chain",
+      "single-aligned-segment-swap-best-row-total"
     ]
   },
   {
@@ -91,7 +95,9 @@
       "charged-neighbor-painting-seeds",
       "independent-segments-exactly-once",
       "omit-two-paints-max-covered",
-      "mex-overwrite-maximum-sum-witness"
+      "mex-overwrite-maximum-sum-witness",
+      "ranked-maximal-paint-run-scores",
+      "bounded-replacements-common-mirror-sum"
     ]
   },
   {
@@ -118,7 +124,8 @@
       "minimum-gap-carry-raises",
       "neighbor-ranking-minimum-rewards",
       "priced-raises-for-unequal-neighbors",
-      "neighbor-supported-peak-fill-count"
+      "neighbor-supported-peak-fill-count",
+      "least-expansion-for-total-pair-overlap"
     ]
   },
   {
@@ -154,7 +161,11 @@
       "duplicate-penalty-block-partition",
       "maximize-minimum-block-mex",
       "choose-product-collapse-for-maximum-sum",
-      "longest-common-sum-coarsening"
+      "longest-common-sum-coarsening",
+      "distinct-minimum-collapse-outcomes",
+      "minimum-within-block-occurrence-spans",
+      "lexicographic-maximum-prefix-mex-cuts",
+      "contiguous-partition-sums-maximum-and"
     ]
   },
   {
@@ -203,7 +214,8 @@
       "length-coded-subsequence-blocks",
       "single-erasure-nondecreasing-gcd-chain",
       "remove-leftmost-longest-run-trace",
-      "repeated-rank-multiple-erasures"
+      "repeated-rank-multiple-erasures",
+      "one-swap-neighbor-pair-drain"
     ]
   },
   {
@@ -242,7 +254,13 @@
       "all-intervals-have-singleton-repairs",
       "prefix-maximum-agreement-all-intervals",
       "increasing-window-retention-repair-totals",
-      "nondecreasing-by-point-doublings"
+      "nondecreasing-by-point-doublings",
+      "binary-heap-neighbor-sequence-completion",
+      "color-two-subsequences-run-extremes",
+      "subsequence-two-sided-rank-quotas",
+      "dynamic-nondecreasing-subarray-census",
+      "one-point-repair-longest-rising-run",
+      "subsequence-bottleneck-on-one-parity"
     ]
   },
   {
@@ -273,7 +291,10 @@
       "two-end-replacement-total-minimum",
       "append-and-repeat-point-index",
       "range-shift-fibonacci-arguments",
-      "flattened-subarray-sum-row-queries"
+      "flattened-subarray-sum-row-queries",
+      "two-sided-length-block-decoding",
+      "parallel-power-round-order-repair",
+      "insert-separators-to-block-zero-sums"
     ]
   },
   {
@@ -299,7 +320,11 @@
       "decreasing-speed-train-groups",
       "dynamic-farthest-aisle-seat",
       "increase-antenna-radii-line-cover",
-      "declining-marginal-track-rewards"
+      "declining-marginal-track-rewards",
+      "insert-required-values-least-variation",
+      "ordered-signed-steps-minimum-span",
+      "narrowest-weight-band-connected-cover",
+      "forward-visits-with-parity-change-toll"
     ]
   },
   {
@@ -344,7 +369,12 @@
       "expiring-capacity-appointment-batches",
       "cyclic-duel-no-loss-no-repeat",
       "deadline-decaying-event-rewards",
-      "budgeted-winter-mode-switches"
+      "budgeted-winter-mode-switches",
+      "floor-quotient-point-growth-prizes",
+      "odd-even-watering-equal-heights",
+      "prefix-fruit-paid-coverage",
+      "least-cost-nonoverlap-exact-total-length",
+      "ordered-bundles-cheapest-item-cashback"
     ]
   }
 ]

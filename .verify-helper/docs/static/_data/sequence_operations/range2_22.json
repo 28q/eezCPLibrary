@@ -1,0 +1,94 @@
+[
+  {
+    "id": "color-two-subsequences-run-extremes",
+    "family": "range",
+    "title": "二色の部分列で同値の連の合計を最小・最大にする",
+    "problem": "整数列を二色に分け、各色だけを元の順番で読む。同じ値の連続を一個と数えた二列の連数の合計について、その最小と最大を求める。",
+    "result": "最小連数・最大連数の組。各色は空でもよい。",
+    "path": "daily/algorithm/TwoSubsequenceRunExtremes.hpp",
+    "aliases": [
+      "CF1480D2",
+      "CF1480D1",
+      "Painting the Array",
+      "二色部分列の連圧縮"
+    ]
+  },
+  {
+    "id": "one-swap-neighbor-pair-drain",
+    "family": "range",
+    "title": "隣接交換を一度だけ許して隣接ペア消去で全点を空にする",
+    "problem": "非負整数列で初めに高々一度だけ隣接交換し、その後は隣り合う二点から同時に一ずつ減らす。すべてを零にできるか求める。",
+    "result": "成功なら交換する左添字（−1 は不要）と各辺の減算回数、不能なら nullopt。",
+    "path": "daily/algorithm/OneSwapPairDrain.hpp",
+    "aliases": [
+      "CF1474D",
+      "Cleaning",
+      "一交換して隣接対を減らす"
+    ]
+  },
+  {
+    "id": "minimum-within-block-occurrence-spans",
+    "family": "range",
+    "title": "同値の最初と最後の距離和が最小になるように分割する",
+    "problem": "列をちょうど $K$ 個の非空連続区間に切る。各区間・各値で最初と最後の出現位置の差をとり、その総和を最小にする。",
+    "result": "区間内の出現幅の最小合計。",
+    "path": "daily/algorithm/OccurrenceSpanPartition.hpp",
+    "aliases": [
+      "CF1527E",
+      "Partition Game",
+      "区間内の出現距離で分割"
+    ]
+  },
+  {
+    "id": "narrowest-weight-band-connected-cover",
+    "family": "range",
+    "title": "重みの幅を最小化して端から端まで区間をつなぐ",
+    "problem": "閉区間に符号付き重みがある。選んだ区間を乗り継いで整数直線の零から $D$ に行けるようにするとき、最大重みと最小重みの差を最小にする。",
+    "result": "実現する指示番号と最小重み幅。つなげないと nullopt。",
+    "path": "daily/algorithm/NarrowWeightIntervalCover.hpp",
+    "aliases": [
+      "CF1555E",
+      "Boring Segments",
+      "区間接続の重み幅"
+    ]
+  },
+  {
+    "id": "lexicographic-maximum-prefix-mex-cuts",
+    "family": "range",
+    "title": "接頭区間MEXを並べた列を辞書順最大にする",
+    "problem": "毎回、非空の接頭区間を一つ取り去り、その MEX を出力する。列が空になるまでの出力を辞書順で最大化し、切れ目を求める。",
+    "result": "各区間の MEX と、その区間の直後の添字。",
+    "path": "daily/algorithm/LexMaximumMexCut.hpp",
+    "aliases": [
+      "CF1628A",
+      "Meximum Array",
+      "辞書順最大のMEX列"
+    ]
+  },
+  {
+    "id": "odd-even-watering-equal-heights",
+    "family": "range",
+    "title": "奇数日と偶数日で成長量が違う列を最速で揃える",
+    "problem": "奇数日は選んだ一項を一、偶数日は二だけ増やせる。どの日も休んでよい。全ての高さを同じにする最少の日数を求める。",
+    "result": "最少日数と達成可能な目標高さ。空入力は (0,0)。",
+    "path": "daily/algorithm/AlternatingWaterEqualization.hpp",
+    "aliases": [
+      "CF1661C",
+      "Water the Trees",
+      "一日交代の成長量"
+    ]
+  },
+  {
+    "id": "subsequence-two-sided-rank-quotas",
+    "family": "range",
+    "title": "前後の許容人数を守って招ける最大の部分列を復元する",
+    "problem": "順序のある候補者に、自分より前と後に招いてよい人数の上限がそれぞれ与えられる。全員の上限を満たす招待者数を最大化する。",
+    "result": "元の順序に並べた招待者の0始まり添字。",
+    "path": "daily/algorithm/OrderedTwoSidedQuotaGuests.hpp",
+    "aliases": [
+      "CF1610C",
+      "Keshi Is Throwing a Party",
+      "各人の左右人数上限"
+    ]
+  }
+]
