@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-one-error-consensus",
+    "family": "text",
+    "title": "全候補と1文字以内で一致する共通語",
+    "problem": "等長の語の列に対し、各語と異なる位置が高々1個の語を1つ求める。",
+    "result": "共通語、または不可能",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-one-error-consensus",
+    "aliases": [
+      "CF1360F",
+      "Spy String",
+      "ハミング距離1の中心",
+      "1文字の合意"
+    ]
+  },
+  {
+    "id": "text-two-subseq-balanced-superword",
+    "family": "text",
+    "title": "二つの括弧列を部分列に含む最短の正しい括弧列",
+    "problem": "二つの括弧列に対し、両方を部分列として含む正しい括弧列のうち最短のものを1つ求める。",
+    "result": "最短の均衡括弧列",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-two-subseq-balanced-superword",
+    "aliases": [
+      "CF1272F",
+      "Two Bracket Sequences",
+      "均衡共通上位列",
+      "最短括弧スーパーシーケンス"
+    ]
+  },
+  {
+    "id": "text-three-run-mirror-subsequence",
+    "family": "text",
+    "title": "左右が同じ長さの三ブロック回文部分列",
+    "problem": "バイト列に対し、同一文字の左右両翼と、1種類の中央文字からなる回文部分列の最長長を求める。",
+    "result": "長さの最大値",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-three-run-mirror-subsequence",
+    "aliases": [
+      "CF1335E2",
+      "Three Blocks Palindrome",
+      "三ブロック回文",
+      "両翼と中央列"
+    ]
+  },
+  {
+    "id": "text-balanced-depth-coloring",
+    "family": "text",
+    "title": "括弧列を色分けして最大ネスト深さを最小化",
+    "problem": "正しい括弧列と色数に対し、各色の部分列が正しく、各色の最大深さの最大値が最小となる彩色を求める。",
+    "result": "各位置の色番号",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-balanced-depth-coloring",
+    "aliases": [
+      "LC1111",
+      "Maximum Nesting Depth of Two Valid Parentheses Strings",
+      "括弧の深さ均等化",
+      "括弧対の彩色"
+    ]
+  },
+  {
+    "id": "text-palindrome-count-word-redistribution",
+    "family": "text",
+    "title": "単語間で文字を交換して回文の個数を最大化",
+    "problem": "語列に対し、任意の二文字を入れ替えて各語の長さを変えずに作れる回文の最大個数を求める。",
+    "result": "回文にできる語数の最大値",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-palindrome-count-word-redistribution",
+    "aliases": [
+      "LC3035",
+      "Maximum Palindromes After Operations",
+      "語間の文字交換",
+      "回文の個数最大化"
+    ]
+  },
+  {
+    "id": "text-vowel-priority-dictionary",
+    "family": "text",
+    "title": "完全一致・大小文字・母音置換の順で辞書を補正",
+    "problem": "英字の辞書と照会語に対し、完全一致、大小無視、母音の同一視の優先順で辞書の最初の候補を返す。",
+    "result": "採用した元の辞書語、または候補なし",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-vowel-priority-dictionary",
+    "aliases": [
+      "LC966",
+      "Vowel Spellchecker",
+      "母音の綴り補正",
+      "優先順位辞書"
+    ]
+  },
+  {
+    "id": "text-line-block-comment-erasure",
+    "family": "text",
+    "title": "行コメントと複数行コメントを取り除いて行を復元",
+    "problem": "ソース行の列に対し、固定規則の行コメントとブロックコメントを消去し、残った非空行を求める。",
+    "result": "消去後の非空行の列",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-line-block-comment-erasure",
+    "aliases": [
+      "LC722",
+      "Remove Comments",
+      "字句コメント消去",
+      "複数行結合"
+    ]
+  },
+  {
+    "id": "text-minimum-length-palindrome-packing",
+    "family": "text",
+    "title": "長さ下限付き回文区間を非交差で最多採用",
+    "problem": "文字列と正の長さ下限に対し、互いに重ならない下限長以上の回文区間を最大個数選ぶ。",
+    "result": "採用区間の半開区間列",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-minimum-length-palindrome-packing",
+    "aliases": [
+      "LC2472",
+      "Maximum Number of Non-overlapping Palindrome Substrings",
+      "回文区間パッキング",
+      "長さ下限つき回文"
+    ]
+  },
+  {
+    "id": "text-disjoint-alphabet-word-selection",
+    "family": "text",
+    "title": "重複文字のない連結語を作る単語の選択",
+    "problem": "小文字語の列に対し、一部を入力順に連結し、どの文字も2度現れない語の最長長を求める。",
+    "result": "最長の連結長",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-disjoint-alphabet-word-selection",
+    "aliases": [
+      "LC1239",
+      "Maximum Length of a Concatenated String with Unique Characters",
+      "非交差文字マスク",
+      "単語部分列の連結"
+    ]
+  },
+  {
+    "id": "text-doubled-prefix-minimum",
+    "family": "text",
+    "title": "末尾削除と語の倍化で指定長の辞書順最小語",
+    "problem": "非空のバイト列と目標長に対し、末尾1文字の削除と現在の語の2回連結を繰り返し、指定長の辞書順最小列を求める。",
+    "result": "長さ指定の最小列",
+    "path": "daily/string/WordSelectionAndBrackets.hpp",
+    "anchor": "text-doubled-prefix-minimum",
+    "aliases": [
+      "CF1537E2",
+      "Erase and Extend",
+      "末尾削除と倍化",
+      "最小周期接頭辞"
+    ]
+  }
+]

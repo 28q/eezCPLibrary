@@ -1,0 +1,186 @@
+[
+  {
+    "id": "bag-boosted-worker-task-matches",
+    "family": "multiset",
+    "title": "補助券付きの作業者に割り当てられる件数を最大化する",
+    "problem": "作業ごとの必要能力と各人の能力が与えられる。各人は 1 件を担当でき、全体で $P$ 人までその人の能力に $B$ を足せる。",
+    "result": "担当可能な最大件数を求める",
+    "path": "daily/algorithm/BoostedWorkerMatches.hpp",
+    "aliases": [
+      "LC2071",
+      "maximum number of tasks you can assign",
+      "作業 能力 ドーピング ピル 補助券"
+    ]
+  },
+  {
+    "id": "bag-covered-representative-range",
+    "family": "multiset",
+    "title": "各袋を少なくとも一度覆う最短の値域を求める",
+    "problem": "複数の整数袋が与えられる。各袋から 1 個ずつ代表を選ぶ。",
+    "result": "全代表を含む幅最小の閉区間と各袋の代表添字を求める",
+    "path": "daily/algorithm/RepresentativeValueRange.hpp",
+    "aliases": [
+      "LC632",
+      "smallest range covering elements from k lists",
+      "複数袋 代表点 最短範囲",
+      "CF1413C",
+      "perform easily"
+    ]
+  },
+  {
+    "id": "bag-funded-project-selection",
+    "family": "multiset",
+    "title": "資金条件を満たす事業を選び収益を再投資する",
+    "problem": "各事業には必要資金と非負の純利益がある。着手時の資金は減らず、完了後に利益がそのまま加わる。",
+    "result": "初期資金から高々 $K$ 件を選び最終資金を最大化する",
+    "path": "daily/algorithm/FundedProjectSelection.hpp",
+    "aliases": [
+      "LC502",
+      "IPO project reinvestment",
+      "着手可能事業 資本 利益 最大化"
+    ]
+  },
+  {
+    "id": "bag-two-location-quota-assignment",
+    "family": "multiset",
+    "title": "二会場の定員を満たす最小費用の配属を求める",
+    "problem": "全員を二会場のいずれかへ派遣する。人ごとに両会場への非負費用があり、第一会場にはちょうど $K$ 人を送る。",
+    "result": "合計費用が最小となる第一会場の人の添字を求める",
+    "path": "daily/algorithm/TwoLocationQuotaAssignment.hpp",
+    "aliases": [
+      "LC1029",
+      "two city scheduling",
+      "二都市 定員 コスト差 配置"
+    ]
+  },
+  {
+    "id": "bag-splitting-worker-blocks",
+    "family": "multiset",
+    "title": "作業者を二分して全工区を並行建築する",
+    "problem": "最初の作業者は 1 人。人は $S$ 時間で 2 人になるか、未着手の工区 1 つに入って指定時間施工し終了する。",
+    "result": "全工区が終了する最小時刻を求める",
+    "path": "daily/algorithm/SplittingWorkerBlocks.hpp",
+    "aliases": [
+      "LC1199",
+      "minimum time to build blocks",
+      "分身 作業者 工区 並列建築 最短時刻"
+    ]
+  },
+  {
+    "id": "bag-signed-product-selection",
+    "family": "multiset",
+    "title": "符号付き整数から指定個数を選び積を最大にする",
+    "problem": "符号付き整数が入った袋と $K$ が与えられる。添字の重複なくちょうど $K$ 個を選ぶ。",
+    "result": "通常の整数として積を最大にする添字を、巨大な積を実際に作らず求める",
+    "path": "daily/algorithm/SignedProductSelection.hpp",
+    "aliases": [
+      "ABC173E",
+      "multiplication 4",
+      "積 最大 符号 絶対値 負数 選択"
+    ]
+  },
+  {
+    "id": "bag-increasing-unit-split",
+    "family": "multiset",
+    "title": "全量を相異なる単位倍数に分けて個数を最大にする",
+    "problem": "総量 $S$ を、互いに異なる正の $U$ の倍数に分ける。",
+    "result": "合計がちょうど $S$ となる最大個数とその簡潔な分割表現を返す",
+    "path": "daily/algorithm/DistinctUnitPortions.hpp",
+    "aliases": [
+      "LC2178",
+      "maximum split of positive even integers",
+      "異なる取り分 偶数 分解 最大個数"
+    ]
+  },
+  {
+    "id": "bag-majority-safe-evacuation",
+    "family": "multiset",
+    "title": "一手二人までで絶対多数を残さず退場させる",
+    "problem": "各党の人数が与えられる。1 手で 1 人または 2 人を退場させ、各手の直後にどの党も残った全員の半数を超えないようにする。",
+    "result": "全員の退場手順を構成するか、不可能と判定する",
+    "path": "daily/algorithm/MajoritySafeEvacuation.hpp",
+    "aliases": [
+      "Code Jam Senate Evacuation",
+      "党員 過半数 退場",
+      "senate evacuation plan"
+    ]
+  },
+  {
+    "id": "bag-portioned-package-kits",
+    "family": "multiset",
+    "title": "共通の人数分に使える材料パックでキットを組む",
+    "problem": "一人分に必要な各材料の重量と、材料別の不可分な袋の重さが与えられる。キットは各材料を未使用の 1 袋ずつ選び、同じ正整数 $s$ 人分の規定量の 90% 以上 110% 以下に収める。",
+    "result": "互いに袋を共有しないキットの最大個数を求める",
+    "path": "daily/algorithm/PortionedPackageKits.hpp",
+    "aliases": [
+      "Code Jam Ratatouille",
+      "recipe kits serving size",
+      "料理 材料袋 90% 110%"
+    ]
+  },
+  {
+    "id": "bag-largest-stick-polygon",
+    "family": "multiset",
+    "title": "残す棒で非退化多角形の周長を最大化する",
+    "problem": "正の長さの棒の袋から 3 本以上を選び、すべての棒を辺として面積が正の単純多角形を作る。",
+    "result": "最大周長または不可能を求める",
+    "path": "daily/algorithm/LargestStickPolygon.hpp",
+    "aliases": [
+      "LC2971",
+      "find polygon with the largest perimeter",
+      "棒 多角不等式 周長 最大"
+    ]
+  },
+  {
+    "id": "bag-coordinate-maximum-join",
+    "family": "multiset",
+    "title": "座標最大だけで目標ベクトルを組み立てる",
+    "problem": "同じ次元の整数ベクトルの袋が与えられる。空でない部分集合を選び、各座標で選んだ値の最大値を取る。",
+    "result": "結果が指定ベクトルと一致する選択を返すか、不可能と判定する",
+    "path": "daily/algorithm/CoordinateMaximumSelection.hpp",
+    "aliases": [
+      "LC1899",
+      "merge triplets to form target triplet",
+      "座標別最大 ベクトル 選択 証人"
+    ]
+  },
+  {
+    "id": "bag-ordered-dual-discounts",
+    "family": "multiset",
+    "title": "半額と定額引きを品ごとに順序を選んで適用する",
+    "problem": "各品には切り上げ半額と、価格が $K$ 以上のときの $K$ 引きをそれぞれ最大 1 回使える。同じ品で両方使うときの順は任意。",
+    "result": "全体の使用上限 $A,B$ を守って合計価格を最小にする",
+    "path": "daily/algorithm/OrderedDualDiscounts.hpp",
+    "aliases": [
+      "LC3366",
+      "minimum array sum",
+      "半額券 定額券 併用順序 値引き"
+    ]
+  },
+  {
+    "id": "bag-widely-spaced-selection",
+    "family": "multiset",
+    "title": "候補座標から互いに離れたものを選ぶ",
+    "problem": "整数直線上の候補座標から添字の異なる $K$ 点を選ぶ。",
+    "result": "任意の二点間の最小距離が最大となる選択と、その距離を求める",
+    "path": "daily/algorithm/WidelySpacedSelection.hpp",
+    "aliases": [
+      "LC1552",
+      "AGGRCOW magnetic force between two balls",
+      "牛小屋 配置 最小間隔 最大"
+    ]
+  },
+  {
+    "id": "bag-lossy-liquid-leveling",
+    "family": "multiset",
+    "title": "移送損失のある液量を正確な有理数で均等化する",
+    "problem": "各容器の液量と移送時に届く割合 $p/100$ が与えられる。量は実数単位で分けられる。",
+    "result": "すべての容器を同じ液量にできる最大値を既約分数として求める",
+    "path": "daily/algorithm/LossyLiquidLeveling.hpp",
+    "aliases": [
+      "LC2137",
+      "pour water between buckets to make water levels equal",
+      "移送損失 等水位 分数"
+    ]
+  }
+]

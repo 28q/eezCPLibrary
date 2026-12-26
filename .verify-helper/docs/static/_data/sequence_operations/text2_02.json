@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-sibling-dyck-max",
+    "family": "text",
+    "title": "隣接する正則二進ブロックを交換して最大化",
+    "problem": "1を開き、0を閉じとする正則列に対し、隣接する非空正則部分列（連続区間）を交換して得られる辞書順最大の列を求める。",
+    "result": "最大列",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-sibling-dyck-max",
+    "aliases": [
+      "LC761",
+      "特殊二進文字列",
+      "隣接Dyck交換",
+      "special binary string"
+    ]
+  },
+  {
+    "id": "text-nested-parenthesis-reverse",
+    "family": "text",
+    "title": "括弧の内側を内から順に反転",
+    "problem": "整合した丸括弧を含むバイト列に対し、各括弧の中身を内側から反転して括弧を除いた列を求める。",
+    "result": "反転後の本文",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-nested-parenthesis-reverse",
+    "aliases": [
+      "LC1190",
+      "入れ子反転",
+      "括弧反転",
+      "reverse parentheses"
+    ]
+  },
+  {
+    "id": "text-cross-palindrome-cut",
+    "family": "text",
+    "title": "二語の同じ切れ目でつなぎ替えて回文にする",
+    "problem": "等長の二語に対し、一方の接頭辞ともう一方の同じ位置からの接尾辞を連結して回文となる向きと切断点を求める。",
+    "result": "切れ目と向きまたは不可能",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-cross-palindrome-cut",
+    "aliases": [
+      "LC1616",
+      "交差接合回文",
+      "二語の切断",
+      "split two strings palindrome"
+    ]
+  },
+  {
+    "id": "text-closed-letter-blocks",
+    "family": "text",
+    "title": "内部の文字の全出現を含む区間を切り出す",
+    "problem": "全ての中身の文字について同じ文字の全出現を含む非空区間を、互いに交わらず最多個選び、同数なら総長を最小化する。",
+    "result": "選ばれた区間列",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-closed-letter-blocks",
+    "aliases": [
+      "LC1520",
+      "出現閉包",
+      "全出現を含む",
+      "closed character intervals"
+    ]
+  },
+  {
+    "id": "text-fixed-gap-distinct-deletions",
+    "family": "text",
+    "title": "固定長の区間を1回削除した相異なる列",
+    "problem": "バイト列と削除長に対し、連続した指定長をちょうど1回消して得られる各結果の代表開始位置を求める。",
+    "result": "各異なる結果を1回ずつ表す左端",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-fixed-gap-distinct-deletions",
+    "aliases": [
+      "CF1800D",
+      "二文字削除",
+      "異なる削除結果",
+      "distinct window deletions"
+    ]
+  },
+  {
+    "id": "text-break-palindrome-lex",
+    "family": "text",
+    "title": "回文を一文字だけ置換して最小の非回文にする",
+    "problem": "英小文字の回文に対し、ちょうど1文字を変えた非回文のうち辞書順最小のものを求める。",
+    "result": "非回文または不可能",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-break-palindrome-lex",
+    "aliases": [
+      "LC1328",
+      "回文を崩す",
+      "一文字置換",
+      "break palindrome"
+    ]
+  },
+  {
+    "id": "text-ordered-overlap-append",
+    "family": "text",
+    "title": "語を入力順に最大重なりで追記する",
+    "problem": "語列に対し、各語の接頭辞と現本文の接尾辞の最長一致部分を共有して追記した最終文字列を求める。",
+    "result": "連結済みの本文",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-ordered-overlap-append",
+    "aliases": [
+      "CF1200E",
+      "順次重なり連結",
+      "語圧縮",
+      "compress words"
+    ]
+  },
+  {
+    "id": "text-binary-subsequence-clockwise-rotations",
+    "family": "text",
+    "title": "二進部分列を右回転して目標列にする",
+    "problem": "二つの二進列に対し、選んだ任意の部分列を右へ1つ巡回させる操作の最少回数と操作列を求める。",
+    "result": "各回で選ぶ添字列または不可能",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-binary-subsequence-clockwise-rotations",
+    "aliases": [
+      "CF1370E",
+      "二進部分列右回転",
+      "過不足レベル",
+      "binary subsequence rotation"
+    ]
+  },
+  {
+    "id": "text-cut-reversed-prefix-to-binary-runs",
+    "family": "text",
+    "title": "反転接頭辞を末尾へ移し等幅の二進ブロックにする",
+    "problem": "二進列と長さを割り切る正整数に対し、空でない接頭辞を反転して末尾へ移した結果が指定長の交互な同色ブロックになる全ての切れ目を求める。",
+    "result": "可能な接頭辞長の昇順列",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-cut-reversed-prefix-to-binary-runs",
+    "aliases": [
+      "CF1979D",
+      "反転移送",
+      "等長ラン",
+      "fixing binary string"
+    ]
+  },
+  {
+    "id": "text-disjoint-half-palindrome-shuffles",
+    "family": "text",
+    "title": "左右各1区間の独立シャッフルで回文化",
+    "problem": "偶数長の英小文字列と、左半分・右半分に1つずつある区間に対し、両区間を別々に並べ替えて全文を回文にできるか答える。",
+    "result": "各独立クエリの真偽",
+    "path": "daily/string/BlockRewritesAndMirrors.hpp",
+    "anchor": "text-disjoint-half-palindrome-shuffles",
+    "aliases": [
+      "LC2983",
+      "二領域回文",
+      "独立区間交換",
+      "palindrome rearrangement queries"
+    ]
+  }
+]

@@ -16,7 +16,9 @@
       "bag-maximum-residue-preserving-mex",
       "bag-maximum-retained-union",
       "bag-minimum-fresh-positive-sum",
-      "bag-minimum-avoiding-set-maximum"
+      "bag-minimum-avoiding-set-maximum",
+      "bag-max-mex-insert-growth",
+      "bag-label-frequency-self-quota"
     ]
   },
   {
@@ -34,7 +36,11 @@
       "bag-maximum-three-color-pair-score",
       "bag-cyclic-gesture-win-range",
       "bag-strict-dominance-bag-pairs",
-      "bag-recover-ordered-gcd-table"
+      "bag-recover-ordered-gcd-table",
+      "bag-best-allowed-menu-pair",
+      "bag-descending-ledger-pairing",
+      "bag-wildcard-color-pairs",
+      "bag-pair-with-guest-height"
     ]
   },
   {
@@ -59,7 +65,13 @@
       "bag-equal-palette-half-selections",
       "bag-maximum-uniform-rainbow-squads",
       "bag-minimum-value-separated-boxes",
-      "bag-same-average-bag-subset"
+      "bag-same-average-bag-subset",
+      "bag-bounded-team-widths",
+      "bag-gift-extrema-allocation",
+      "bag-splitting-worker-blocks",
+      "bag-increasing-unit-split",
+      "bag-split-and-cede-largest-baskets",
+      "bag-largest-midpoint-splits"
     ]
   },
   {
@@ -82,7 +94,13 @@
       "bag-multiply-two-three-meeting",
       "bag-last-digit-add-meeting",
       "bag-digit-length-meeting-cost",
-      "halving-multiset-transform"
+      "halving-multiset-transform",
+      "bag-balance-sock-sides",
+      "bag-one-donation-minima",
+      "bag-positive-blank-sum",
+      "bag-uniform-domino-face",
+      "bag-lossy-liquid-leveling",
+      "bag-paired-or-single-increments"
     ]
   },
   {
@@ -99,7 +117,10 @@
       "bag-minimum-bundle-receipt",
       "bag-minimum-color-barter",
       "bag-minimum-flat-coupon-total",
-      "bag-minimum-radix-coin-actions"
+      "bag-minimum-radix-coin-actions",
+      "bag-dyadic-bulk-cover",
+      "bag-trade-for-prefix-volumes",
+      "bag-ordered-dual-discounts"
     ]
   },
   {
@@ -115,7 +136,15 @@
       "bag-complete-pile-stabilization",
       "bag-minimum-vat-actions",
       "bag-minimum-supplier-waste",
-      "bag-schedule-two-readers"
+      "bag-schedule-two-readers",
+      "bag-synchronized-battery-runtime",
+      "bag-chain-extension-outlets",
+      "bag-specialist-job-reassignment",
+      "bag-rent-or-sell-yield",
+      "bag-funded-project-selection",
+      "bag-portioned-package-kits",
+      "bag-perishable-lot-consumption",
+      "bag-two-star-unlock-completion"
     ]
   },
   {
@@ -130,7 +159,23 @@
       "bag-maximum-diversity-square-score",
       "bag-minimum-proportional-pay",
       "bag-optimal-success-additions",
-      "bag-minimum-weighted-majority-flips"
+      "bag-minimum-weighted-majority-flips",
+      "bag-two-tariff-eviction",
+      "bag-overlapping-approval-quotas",
+      "bag-team-efficiency-performance",
+      "bag-guaranteed-election-top",
+      "bag-one-hero-reserve",
+      "bag-parallel-or-personal",
+      "bag-h-index-reviews",
+      "bag-manhattan-cake-selection",
+      "bag-alternating-two-valuations",
+      "bag-boosted-worker-task-matches",
+      "bag-covered-representative-range",
+      "bag-two-location-quota-assignment",
+      "bag-signed-product-selection",
+      "bag-largest-stick-polygon",
+      "bag-coordinate-maximum-join",
+      "bag-widely-spaced-selection"
     ]
   },
   {
@@ -145,7 +190,12 @@
       "bag-largest-pile-elimination-order",
       "bag-minimum-peeling-width-sum",
       "bag-minimum-bounded-spells",
-      "bag-minimum-swing-throw-attacks"
+      "bag-minimum-swing-throw-attacks",
+      "bag-heaviest-stone-collisions",
+      "bag-copy-or-decrement-sum",
+      "bag-majority-safe-evacuation",
+      "bag-uniform-plate-depletion",
+      "bag-absorb-or-edit-motes"
     ]
   }
 ]
