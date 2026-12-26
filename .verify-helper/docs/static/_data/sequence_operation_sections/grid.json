@@ -19,7 +19,8 @@
       "window-paint-exterior-colors",
       "straight-run-repair",
       "ferrers-marked-canvas",
-      "diamond-wall-erasure"
+      "diamond-wall-erasure",
+      "adjacent-square-unit-edits"
     ]
   },
   {
@@ -41,7 +42,11 @@
       "solid-rectangle-column-shuffle",
       "row-column-swap-distance",
       "column-add-row-reset-queries",
-      "matrix-rank-compression"
+      "matrix-rank-compression",
+      "frequency-sorted-board-steps",
+      "column-major-star-packing",
+      "row-column-or-preimage",
+      "column-minimum-row-assignment"
     ]
   },
   {
@@ -71,7 +76,14 @@
       "right-down-jump-visits",
       "dungeon-initial-health",
       "sparse-wall-command-walk",
-      "alternating-axis-maze"
+      "alternating-axis-maze",
+      "opposed-chute-ball-exits",
+      "growing-fish-hunt",
+      "forced-opening-times-walk",
+      "max-clearance-grid-route",
+      "selective-exit-barriers",
+      "clipped-spiral-walk",
+      "sparse-blocked-square-escape"
     ]
   },
   {
@@ -91,7 +103,13 @@
       "binary-seed-flood-distance",
       "rectangular-dig-milestones",
       "cross-blast-walls",
-      "slime-frontier-growth"
+      "slime-frontier-growth",
+      "slash-fence-regions",
+      "retain-k-inland-lakes",
+      "room-switch-illumination",
+      "exterior-cheese-melting",
+      "monochrome-grid-cycle",
+      "thawing-swan-meeting"
     ]
   },
   {
@@ -109,7 +127,13 @@
       "three-rectangle-one-cover",
       "equal-chip-waffle-cuts",
       "domino-tiling-flips",
-      "cut-point-portions"
+      "cut-point-portions",
+      "runway-ramp-lines",
+      "cube-net-folding",
+      "mixed-apartment-lights",
+      "separated-l-trominoes",
+      "vacant-rectangle-size-inventory",
+      "fence-clear-rectangle"
     ]
   },
   {
@@ -131,7 +155,12 @@
       "falling-ball-chutes",
       "sparse-margin-table",
       "dual-axis-label-placement",
-      "two-diamond-facilities"
+      "two-diamond-facilities",
+      "dragon-curve-unit-squares",
+      "prefix-entry-ball-pushes",
+      "blocked-room-lamp-sight",
+      "scored-margin-cells",
+      "ladder-identity-repairs"
     ]
   },
   {
@@ -151,7 +180,18 @@
       "gravity-four-history",
       "monotone-signed-board-game",
       "falling-horizontal-bars",
-      "toroidal-turning-ant"
+      "toroidal-turning-ant",
+      "finite-life-generation",
+      "rotate-settling-box",
+      "copying-board-die",
+      "left-turning-floor-cleaner",
+      "growing-apple-snake",
+      "legal-hex-position",
+      "scored-three-in-row",
+      "reflecting-lake-harvest",
+      "orbiting-rain-clouds",
+      "air-purifier-dust-steps",
+      "rotating-disc-erasure"
     ]
   },
   {

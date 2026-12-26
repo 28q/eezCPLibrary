@@ -1,0 +1,134 @@
+[
+  {
+    "id": "vacant-rectangle-size-inventory",
+    "family": "grid",
+    "title": "全サイズの長方形スタンプを空きマスに置く方法数",
+    "problem": "空き・障害物の盤面に対し、すべての高さと幅の組について、障害物に重ならずに長方形を置ける左上隅の個数をまとめて求める。",
+    "result": "高さ i+1、幅 j+1 ごとの配置数を持つ二次元配列。",
+    "path": "daily/algorithm/VacantRectangleSizeInventory.hpp",
+    "aliases": [
+      "CSES Maximum Building II",
+      "全サイズ 空き長方形 配置数",
+      "rectangle placement size histogram"
+    ]
+  },
+  {
+    "id": "fence-clear-rectangle",
+    "family": "grid",
+    "title": "内部に障害物を許す長方形の柵を最大面積で置く",
+    "problem": "障害物のある盤面に、外周の全セルが空いている軸平行長方形を置く。内部には障害物があってもよいとき、最大面積と一つの配置を求める。",
+    "result": "最大セル数と両端の角。空きがなければ空。",
+    "path": "daily/algorithm/FenceClearRectangle.hpp",
+    "aliases": [
+      "USACO Fort Moo",
+      "最大面積 長方形 外周だけ空",
+      "clear rectangular border"
+    ]
+  },
+  {
+    "id": "blocked-room-lamp-sight",
+    "family": "grid",
+    "title": "障害物で遮られる四方向灯の照明域と追加灯の最適位置",
+    "problem": "壁と床、設置済みの灯りを与える。各灯りは壁まで四方向を照らす。現在の照明域を求め、さらに空いている床に1灯を追加して新しく照らせる最大セル数とその位置を求める。",
+    "result": "現時点の照明盤と、追加1灯による最大増分・設置例。",
+    "path": "daily/algorithm/BlockedRoomLampSight.hpp",
+    "aliases": [
+      "ABC182 E Akari",
+      "ABC129 D Lamp",
+      "壁 照明域 追加灯",
+      "wall stopped cross lighting"
+    ]
+  },
+  {
+    "id": "monochrome-grid-cycle",
+    "family": "grid",
+    "title": "同じ色の升目だけを順に歩いて一周できるか",
+    "problem": "文字色の長方形盤で、四近傍の同色セルだけを使い、4個以上の異なるセルで単純閉路を作れるか求める。可能なら一周の順序を返す。",
+    "result": "始点を末尾で繰り返した閉路、または不可能。",
+    "path": "daily/algorithm/MonochromeGridCycle.hpp",
+    "aliases": [
+      "CF510B",
+      "LeetCode 1559",
+      "Fox And Two Dots",
+      "同色格子 閉路 経路復元"
+    ]
+  },
+  {
+    "id": "adjacent-square-unit-edits",
+    "family": "grid",
+    "title": "隣接2×2に同じ整数を加えて目標行列にする",
+    "problem": "整数行列2枚に対し、任意の隣接2×2の4セルへ同時に1または−1を加える。初期行列を目標に一致させる最少手数と、同じ場所の連続操作をまとめた操作表を求める。",
+    "result": "到達時の最少手数・各左上隅の符号付き回数。不能なら空。",
+    "path": "daily/algorithm/AdjacentSquareUnitEdits.hpp",
+    "aliases": [
+      "typical90 079",
+      "Two by Two",
+      "隣接四升 加減 最少回数"
+    ]
+  },
+  {
+    "id": "scored-margin-cells",
+    "family": "grid",
+    "title": "指定した行・列の個数だけセルを選び得点を最大化する",
+    "problem": "整数得点盤と行・列の選択個数を与える。使用可能なセルを各1回まで選んで両方の個数を厳密に満たす配置のうち、総得点最大のものを求める。",
+    "result": "最大得点と選択セルの二値盤、または不可能。",
+    "path": "daily/algorithm/ScoredMarginCells.hpp",
+    "aliases": [
+      "CSES Grid Puzzle II",
+      "weighted binary margins",
+      "行和 列和 セル選択 得点最大"
+    ]
+  },
+  {
+    "id": "thawing-swan-meeting",
+    "family": "grid",
+    "title": "氷が毎日岸から融ける湖で二羽の白鳥が出会う最初の日",
+    "problem": "水または氷のセルからなる長方形がある。水に四近傍で接する氷は1日で一斉に水になる。2羽の白鳥が水だけを歩いて出会える最初の日を求める。",
+    "result": "最初に同じ水域へ入れる日。最初から同じなら0。",
+    "path": "daily/algorithm/ThawingSwanMeeting.hpp",
+    "aliases": [
+      "BOJ 3197",
+      "Swan Lake",
+      "白鳥 凍った湖 同時融解"
+    ]
+  },
+  {
+    "id": "air-purifier-dust-steps",
+    "family": "grid",
+    "title": "微塵を同時拡散し上下二つの循環路で取り除く",
+    "problem": "空気清浄機が左端の連続二段にある。毎秒、各室の微塵の5分の1を通行可能な四近傍の各室へ同時に移し、次いで上室では反時計回り・下室では時計回りの外周循環で微塵を除去する。指定手数後の水準を求める。",
+    "result": "各室の微塵量。吸入口セルは0。",
+    "path": "daily/algorithm/AirPurifierDustSteps.hpp",
+    "aliases": [
+      "BOJ 17144",
+      "Goodbye Fine Dust",
+      "空気清浄機 拡散 循環"
+    ]
+  },
+  {
+    "id": "ladder-identity-repairs",
+    "family": "grid",
+    "title": "あみだくじに横棒を高々3本足して恒等にする",
+    "problem": "複数の縦線と段ごとの横棒の配置に対し、横棒を高々3本追加し、すべての縦線が最上段から同じ番号の最下段へ着くようにする。可能なら最少の追加と位置を求める。",
+    "result": "追加する (段,左縦線) の最短列、または不可能。",
+    "path": "daily/algorithm/LadderIdentityRepairs.hpp",
+    "aliases": [
+      "BOJ 15684",
+      "Ladder Manipulation",
+      "あみだくじ 恒等 横棒追加"
+    ]
+  },
+  {
+    "id": "rotating-disc-erasure",
+    "family": "grid",
+    "title": "円盤を回して隣接等値を消し、消えないとき平均へ近付ける",
+    "problem": "同じ数の目盛を持つ同心円盤に正整数を書き込む。指定番号の倍数の円盤を回し、円周または半径方向に等しい数で隣接する全セルを同時に消す。対象なしなら残った各値を全体平均に向けて1変化させる。全指示後の状態を求める。",
+    "result": "0を消失セルとする最終行列。",
+    "path": "daily/algorithm/RotatingDiscErasure.hpp",
+    "aliases": [
+      "BOJ 17822",
+      "Spinning Disks",
+      "円盤回転 同値消去 平均補正"
+    ]
+  }
+]
