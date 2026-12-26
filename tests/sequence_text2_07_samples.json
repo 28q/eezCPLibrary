@@ -1,0 +1,125 @@
+{
+  "abc076_c": {
+    "url": "https://atcoder.jp/contests/abc076/tasks/abc076_c",
+    "cases": [
+      [
+        "?tc????\r\ncoder",
+        "atcoder"
+      ],
+      [
+        "??p??d??\r\nabc",
+        "UNRESTORABLE"
+      ]
+    ]
+  },
+  "abc359_d": {
+    "url": "https://atcoder.jp/contests/abc359/tasks/abc359_d",
+    "cases": [
+      [
+        "7 4\r\nAB?A?BA",
+        "1"
+      ],
+      [
+        "40 7\r\n????????????????????????????????????????",
+        "116295436"
+      ],
+      [
+        "15 5\r\nABABA??????????",
+        "0"
+      ],
+      [
+        "40 8\r\n?A?B??B?B?AA?A?B??B?A???B?BB?B???BA??BAA",
+        "259240"
+      ]
+    ]
+  },
+  "abc195_e": {
+    "url": "https://atcoder.jp/contests/abc195/tasks/abc195_e",
+    "cases": [
+      [
+        "2\r\n35\r\nAT",
+        "Takahashi"
+      ],
+      [
+        "5\r\n12345\r\nAAAAT",
+        "Aoki"
+      ],
+      [
+        "5\r\n67890\r\nTTTTA",
+        "Takahashi"
+      ],
+      [
+        "5\r\n12345\r\nATATA",
+        "Aoki"
+      ]
+    ]
+  },
+  "abc319_d": {
+    "url": "https://atcoder.jp/contests/abc319/tasks/abc319_d",
+    "cases": [
+      [
+        "13 3\r\n9 5 2 7 1 8 8 2 1 5 2 3 6",
+        "26"
+      ],
+      [
+        "10 1\r\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000",
+        "10000000009"
+      ],
+      [
+        "30 8\r\n8 55 26 97 48 37 47 35 55 5 17 62 2 60 23 99 73 34 75 7 46 82 84 29 41 32 31 52 32 60",
+        "189"
+      ]
+    ]
+  },
+  "abc346_f": {
+    "url": "https://atcoder.jp/contests/abc346/tasks/abc346_f",
+    "cases": [
+      [
+        "3\nabc\nab",
+        "2"
+      ],
+      [
+        "3\nabc\narc",
+        "0"
+      ],
+      [
+        "1000000000000\nkzazkakxkk\nazakxk",
+        "344827586207"
+      ]
+    ]
+  },
+  "abc300_f": {
+    "url": "https://atcoder.jp/contests/abc300/tasks/abc300_f",
+    "cases": [
+      [
+        "10 1 2\nooxxooooox",
+        "9"
+      ],
+      [
+        "5 3 4\noxxox",
+        "8"
+      ],
+      [
+        "30 1000000000 9982443530\noxoxooxoxoxooxoxooxxxoxxxooxox",
+        "19964887064"
+      ]
+    ]
+  },
+  "abc370_c": {
+    "url": "https://atcoder.jp/contests/abc370/tasks/abc370_c",
+    "cases": [
+      [
+        "adbe\r\nbcbc",
+        "3\r\nacbe\r\nacbc\r\nbcbc"
+      ],
+      [
+        "abcde\r\nabcde",
+        "0"
+      ],
+      [
+        "afwgebrw\r\noarbrenq",
+        "8\r\naawgebrw\r\naargebrw\r\naarbebrw\r\naarbebnw\r\naarbebnq\r\naarbeenq\r\naarbrenq\r\noarbrenq"
+      ]
+    ]
+  }
+}

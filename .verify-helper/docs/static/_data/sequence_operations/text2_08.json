@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-optional-double-smallest-word",
+    "family": "text",
+    "title": "各文字を高々一度複製する辞書順最小語",
+    "problem": "バイト列に対し、各位置の文字をその場に1個追加するか、そのままにするか選んで得られる辞書順最小語を求める。",
+    "result": "最小の完成語",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-optional-double-smallest-word",
+    "aliases": [
+      "GCJ2022-R1A-A",
+      "Double or One Thing",
+      "各位置で任意複製",
+      "連打の辞書順最小化"
+    ]
+  },
+  {
+    "id": "text-sum-two-avoiding-decimal-summands",
+    "family": "text",
+    "title": "禁止桁を含まない二つの正整数の和に分解",
+    "problem": "非負整数の十進表記と禁止する非零桁集合に対し、禁止桁を含まない2つの正整数の和に書けるか判定し、一例を求める。",
+    "result": "2加数の正規十進表記、または不可能",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-sum-two-avoiding-decimal-summands",
+    "aliases": [
+      "GCJ2019-Q-A",
+      "Foregone Solution",
+      "桁の禁止つき加数",
+      "十進分解の繰上がりDP"
+    ]
+  },
+  {
+    "id": "text-unlisted-binary-preference-optimum",
+    "family": "text",
+    "title": "禁止候補を避けて不満総数が最小の二進語を作る",
+    "problem": "同じ長さの希望語列と禁止語集合に対し、希望語からのハミング距離の和を最小にする禁止外の二進語を求める。",
+    "result": "最小費用と同率辞書順最小の語、全禁止なら nullopt",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-unlisted-binary-preference-optimum",
+    "aliases": [
+      "KS2018-E-MilkTea",
+      "Milk Tea",
+      "ビット希望の合意",
+      "禁止リストつき最適選択"
+    ]
+  },
+  {
+    "id": "text-prune-listed-descendant-paths",
+    "family": "text",
+    "title": "一覧に祖先があるディレクトリをまとめて除去",
+    "problem": "絶対パスの一覧に対し、別の掲載パスの配下にあるものと重複を除き、根になる掲載パスだけを求める。",
+    "result": "残る正規パスのリスト",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-prune-listed-descendant-paths",
+    "aliases": [
+      "LC1233",
+      "Remove Sub-Folders from the Filesystem",
+      "祖先パスの除去",
+      "サブフォルダ整理"
+    ]
+  },
+  {
+    "id": "text-count-canonical-binary-subseqs",
+    "family": "text",
+    "title": "部分列として作れる正規二進表記を重複なく数える",
+    "problem": "二進列に対し、文字を削除して得られる、0単独以外に先頭ゼロのない相異なる非空表記の個数を求める。",
+    "result": "法1000000007の異なる二進語数",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-count-canonical-binary-subseqs",
+    "aliases": [
+      "LC1987",
+      "Number of Unique Good Subsequences",
+      "先頭ゼロ禁止",
+      "相異なる数の部分列"
+    ]
+  },
+  {
+    "id": "text-count-one-edit-window-pairs",
+    "family": "text",
+    "title": "一文字だけ違う部分文字列の位置対を数える",
+    "problem": "二語に対し、同じ長さの非空連続片をそれぞれから選び、相違位置がちょうど1個になる開始位置・長さの組を数える。",
+    "result": "位置を区別する正確な組数",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-count-one-edit-window-pairs",
+    "aliases": [
+      "LC1638",
+      "Count Substrings That Differ by One Character",
+      "同長窓の一置換",
+      "一か所違いの部分文字列対"
+    ]
+  },
+  {
+    "id": "text-two-word-subsequence-palindrome",
+    "family": "text",
+    "title": "両語から非空部分列を選んで最長回文を作る",
+    "problem": "二つの語に対し、各語から非空の部分列を1つずつ選んで順に連結し、得られる回文の最長長を求める。",
+    "result": "最大長、不可能なら0",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-two-word-subsequence-palindrome",
+    "aliases": [
+      "LC1771",
+      "Maximize Palindrome Length From Subsequences",
+      "境界をまたぐ回文",
+      "二語の部分列選択"
+    ]
+  },
+  {
+    "id": "text-substring-spelling-yield",
+    "family": "text",
+    "title": "全部分文字列から順に綴れる語の総収穫数",
+    "problem": "文字列と非空パターンに対し、各連続部分文字列から順序を保ち非交差に取り出せるパターンの最大個数を、全ての非空区間について合計する。",
+    "result": "全区間にわたる正確な合計",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-substring-spelling-yield",
+    "aliases": [
+      "USACO1328",
+      "Pareidolia Silver",
+      "bessieの総数",
+      "全部分文字列の部分列収穫"
+    ]
+  },
+  {
+    "id": "text-score-nested-pair-reduction",
+    "family": "text",
+    "title": "括弧の基本対を1、入れ子を倍、連結を和として縮約",
+    "problem": "正しい括弧列に対し、基本対を1、非空列を1対で包むと倍、2列を連結すると和と定めた値を求める。",
+    "result": "正確な縮約値",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-score-nested-pair-reduction",
+    "aliases": [
+      "LC856",
+      "Score of Parentheses",
+      "入れ子倍加スコア",
+      "連結と和の縮約"
+    ]
+  },
+  {
+    "id": "text-remove-one-outer-layer-per-primitive",
+    "family": "text",
+    "title": "各原始括弧ブロックの外側一対だけを剥がす",
+    "problem": "正しい括弧列に対し、深さが0に戻るたびに得られる各原始ブロックから外側の1対だけを除いた列を求める。",
+    "result": "内部の順序を保った括弧列",
+    "path": "daily/string/WordRepetitionAndSelection.hpp",
+    "anchor": "text-remove-one-outer-layer-per-primitive",
+    "aliases": [
+      "LC1021",
+      "Remove Outermost Parentheses",
+      "原始括弧の殻",
+      "各ブロック一層除去"
+    ]
+  }
+]
