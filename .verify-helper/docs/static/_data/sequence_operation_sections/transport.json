@@ -64,7 +64,14 @@
       "fewest-full-binary-tree-prunings",
       "induced-tree-region-count-profile",
       "implicit-heap-tree-distance-shell",
-      "divisible-load-tree-regions"
+      "divisible-load-tree-regions",
+      "depth-capped-subtree-grants",
+      "descendant-upward-budget-coverage",
+      "minimax-route-missing-road-number",
+      "mutually-meeting-tree-path-cover",
+      "white-component-expansion-score",
+      "affine-descendant-jump-to-leaf",
+      "preorder-band-nearest-leaf"
     ]
   },
   {
@@ -253,7 +260,8 @@
       "minimum-ring-jump-road-cost",
       "even-boundary-station-markings",
       "station-beacon-remaining-reach",
-      "priced-clique-road-group-purchases"
+      "priced-clique-road-group-purchases",
+      "toggle-detour-dfs-root-counts"
     ]
   },
   {
@@ -315,7 +323,9 @@
       "endurance-limited-relay-horses",
       "all-pairs-preserving-road-removals",
       "monotone-level-road-score",
-      "signed-road-profit-trip-status"
+      "signed-road-profit-trip-status",
+      "homecoming-first-visit-prizes",
+      "stacked-return-ticket-postcode-tour"
     ]
   },
   {
