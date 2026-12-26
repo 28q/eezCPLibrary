@@ -1,0 +1,51 @@
+name: Verify expanded transport operations
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'daily/**'
+      - 'docs/algorithm/**'
+      - '.verify-helper/docs/static/_data/sequence_operations/*.json'
+      - '.verify-helper/docs/static/_data/sequence_operation_sections/transport.json'
+      - 'tests/sequence_transport2*'
+      - 'tests/sequence_transport/*2_*'
+      - '.github/workflows/sequence-transport-expansion.yml'
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.choose.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test the change selector
+        run: |
+          python3 tests/sequence_transport2_selection_test.py
+          python3 tests/sequence_transport2_sources_test.py
+      - id: choose
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "batches=$(python3 tests/sequence_transport2_select.py "${BASE:-all}")" >> "$GITHUB_OUTPUT"
+  exact:
+    needs: select
+    if: needs.select.outputs.batches != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: ${{ fromJSON(needs.select.outputs.batches) }}
+        cxx: [g++, clang++]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, guide examples, and official samples
+        env:
+          CXX: ${{ matrix.cxx }}
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -eu
+          python3 "tests/sequence_transport/check_batch2_${BATCH}.py"
+          python3 .verify-helper/docs/check-operation-catalog.py

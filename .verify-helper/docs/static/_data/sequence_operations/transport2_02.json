@@ -1,0 +1,142 @@
+[
+  {
+    "id": "daily-relay-radius",
+    "family": "transport",
+    "title": "日ごとの移動距離予算で補給拠点を広げる",
+    "problem": "辺に非負の長さを持つ無向交通網と初期拠点が与えられる。各日の開始時の全拠点から、その日の予算距離以内の頂点を次の拠点に加える。各頂点が初めて拠点になる日を求める。",
+    "result": "全頂点の初到達日",
+    "path": "daily/algorithm/DailyRelayRadius.hpp",
+    "aliases": [
+      "ABC307F",
+      "日別走行予算",
+      "daily relay expansion",
+      "拠点 到達日"
+    ]
+  },
+  {
+    "id": "grouped-arrival-queue",
+    "family": "transport",
+    "title": "同所属の最後尾に続けて並ぶチーム待ち行列",
+    "problem": "入場者は、同じ所属の人がすでにいればその所属の最後の人の直後、いなければ待ち行列の末尾に加わる。入退場をオンラインで処理して次に退場する人を求める。",
+    "result": "退場した人の ID",
+    "path": "daily/algorithm/GroupedArrivalQueue.hpp",
+    "aliases": [
+      "UVa540",
+      "Team Queue",
+      "チームキュー",
+      "所属別 入退場"
+    ]
+  },
+  {
+    "id": "minimum-dance-stage",
+    "family": "transport",
+    "title": "順番固定の演目を締切内に終える最少舞台枠",
+    "problem": "演目を入力順に、空き枠ができた瞬間に開始する。各演目の時間と全体の締切から、全演目を締切内に終えられる最小の並列枠数を求める。",
+    "result": "締切を満たす最小枠数",
+    "path": "daily/algorithm/MinimumDanceStage.hpp",
+    "aliases": [
+      "USACO Cow Dance Show",
+      "舞台サイズ",
+      "最少並列枠",
+      "fixed-order stage slots"
+    ]
+  },
+  {
+    "id": "rest-stop-lead-rewards",
+    "family": "transport",
+    "title": "追い越されない範囲で休憩時間の報酬を最大化する",
+    "problem": "数直線を先行する人は1単位進むごとに一定の時間差を稼ぎ、休憩所でその時間を消費して単位時間あたりの報酬を得る。後続者より遅れない休憩列で最大報酬を求める。",
+    "result": "最大報酬と休憩時間列",
+    "path": "daily/algorithm/RestStopLeadRewards.hpp",
+    "aliases": [
+      "USACO Rest Stops",
+      "休憩所 単価",
+      "lead time reward",
+      "先行時間 消費"
+    ]
+  },
+  {
+    "id": "two-navigator-complaints",
+    "family": "transport",
+    "title": "二台の経路案内からの警告数が最小になる道順",
+    "problem": "各有向道路には二台の経路案内用の別々の費用がつく。現在地から目的地への最短路に含められない次の道路を選ぶと、その案内から警告を1回受ける。始点から終点までの最少警告数を求める。",
+    "result": "最少警告数",
+    "path": "daily/algorithm/TwoNavigatorComplaints.hpp",
+    "aliases": [
+      "USACO GPS Duel",
+      "GPS disagreements",
+      "二台 ナビ",
+      "警告数 経路"
+    ]
+  },
+  {
+    "id": "two-traveler-piggyback",
+    "family": "transport",
+    "title": "二人が途中で合流し共通運賃で帰る最安の合流点",
+    "problem": "無向の交通網に二人の出発点と共通の目的地がある。別々に進む間は各人の単価、合流後は二人共通の単価を1辺ごとに支払う。最小費用と合流点を求める。",
+    "result": "最安費用と合流地点",
+    "path": "daily/algorithm/TwoTravelerPiggyback.hpp",
+    "aliases": [
+      "USACO Piggyback",
+      "相乗り 合流地点",
+      "shared fare meeting",
+      "別行動 合流"
+    ]
+  },
+  {
+    "id": "booster-checkpoint-tour",
+    "family": "transport",
+    "title": "加速点を任意に経由して全必須地点を巡る最短時間",
+    "problem": "原点から出発して平面上の全必須地点を巡り原点へ戻る。任意地点のブースターを初めて回収すると以後の速度が2倍になる。最小の移動時間を求める。",
+    "result": "原点に帰るまでの最短時間",
+    "path": "daily/algorithm/BoosterCheckpointTour.hpp",
+    "aliases": [
+      "ABC274E",
+      "Booster checkpoint tour",
+      "巡回 加速点",
+      "optional speed pickups"
+    ]
+  },
+  {
+    "id": "signed-tree-itinerary",
+    "family": "transport",
+    "title": "木の経路列の赤と青の通過回数差を指定値にする",
+    "problem": "木の辺を赤・青に塗り、与えられた順番に地点間を木の単純路で移動する。赤辺と青辺の累積通過回数の差が目標値になる辺の彩色数を求める。",
+    "result": "条件を満たす辺彩色数の剰余",
+    "path": "daily/algorithm/SignedTreeItinerary.hpp",
+    "aliases": [
+      "ABC222E",
+      "Red and Blue Tree",
+      "経路列 辺の塗り方",
+      "signed route edge usage"
+    ]
+  },
+  {
+    "id": "nonpreemptive-seniority",
+    "family": "transport",
+    "title": "到着済みの先任者を優先する窓口の開始時刻を求める",
+    "problem": "到着時刻と所要時間をもつ客を、空いた窓口が到着済み客のうち最も先任の順に受け付ける。処理は中断できないとき、全員の開始時刻と最大待ち時間を求める。",
+    "result": "各客の開始時刻と最大待ち時間",
+    "path": "daily/algorithm/NonpreemptiveSeniority.hpp",
+    "aliases": [
+      "USACO Convention II",
+      "先任順 窓口",
+      "seniority waiting time",
+      "nonpreemptive service"
+    ]
+  },
+  {
+    "id": "escape-tree-blockers",
+    "family": "transport",
+    "title": "木の出口から駒を置き、逃げ駒を必ず止める最少数",
+    "problem": "無向木の指定頂点に逃げ駒があり、どれかの葉に到達すれば脱出する。選んだ葉から止め駒が同速で出発し、同じ場所に同時に着けば止められる。脱出を防げる最少の葉集合を求める。",
+    "result": "止め駒を配置する最少の葉集合",
+    "path": "daily/algorithm/EscapeTreeBlockers.hpp",
+    "aliases": [
+      "USACO At Large",
+      "木 脱出 出口",
+      "tree leaf interception",
+      "葉からの同時移動"
+    ]
+  }
+]

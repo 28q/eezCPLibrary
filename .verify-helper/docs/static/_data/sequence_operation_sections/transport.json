@@ -12,7 +12,10 @@
       "tree-quota-excursion",
       "tree-quarantine-cut",
       "tree-gate-race",
-      "temporary-tree-shortcut-walk"
+      "temporary-tree-shortcut-walk",
+      "signed-tree-itinerary",
+      "escape-tree-blockers",
+      "forest-degree-road-completion"
     ]
   },
   {
@@ -34,7 +37,13 @@
       "round-robin-tickets",
       "returning-worker-dispatch",
       "single-railway-stack",
-      "weighted-fifo-server-dispatch"
+      "weighted-fifo-server-dispatch",
+      "grouped-arrival-queue",
+      "minimum-dance-stage",
+      "nonpreemptive-seniority",
+      "cyclic-preferred-server",
+      "wheel-last-profitable-turn",
+      "stack-washable-arrival-prefix"
     ]
   },
   {
@@ -54,7 +63,8 @@
       "priority-bridge-relay",
       "parcel-pickup-delivery-tour",
       "two-bank-ferry-queue",
-      "weight-limited-bridge-queue"
+      "weight-limited-bridge-queue",
+      "two-traveler-piggyback"
     ]
   },
   {
@@ -80,7 +90,8 @@
       "sun-charge-walk",
       "neighbor-unit-transfer",
       "fuel-counted-city-walks",
-      "calendar-ride-passes"
+      "calendar-ride-passes",
+      "alternating-barter-chain"
     ]
   },
   {
@@ -120,7 +131,28 @@
       "first-departure-passenger",
       "reciprocal-delay-route",
       "forward-station-closures",
-      "movable-hub-stops"
+      "movable-hub-stops",
+      "daily-relay-radius",
+      "two-navigator-complaints",
+      "subdivided-road-budget",
+      "destination-decreasing-walks",
+      "exact-nearest-beacon-paint",
+      "residue-fare-network",
+      "target-shortest-road-signs",
+      "downhill-enjoyment-trip",
+      "directed-arc-closure-detours",
+      "full-tank-refuel-hops",
+      "simultaneous-meeting-news",
+      "single-mode-switch-tour",
+      "uniform-fork-closure",
+      "route-ordered-trade",
+      "station-track-mode-switches",
+      "palindrome-labeled-itinerary",
+      "quadratic-day-return-earnings",
+      "shared-commute-shortcut",
+      "skybridge-elevator-routes",
+      "single-reversed-arc-roundtrip",
+      "required-transfer-hub-routes"
     ]
   },
   {
@@ -142,7 +174,12 @@
       "busy-robot-commands",
       "train-speed-envelope",
       "ordered-dual-checklist",
-      "degrading-tire-race"
+      "degrading-tire-race",
+      "rest-stop-lead-rewards",
+      "booster-checkpoint-tour",
+      "daily-open-road-migration",
+      "ordered-color-line-tour",
+      "pipeline-transit-completion"
     ]
   },
   {
@@ -156,7 +193,10 @@
       "robot-collision-survivors",
       "reflecting-robot-annihilation",
       "line-cascade-radius",
-      "repeating-robot-footprint"
+      "repeating-robot-footprint",
+      "restart-die-road",
+      "joint-walk-radio-cost",
+      "safe-landing-dice-route"
     ]
   }
 ]
