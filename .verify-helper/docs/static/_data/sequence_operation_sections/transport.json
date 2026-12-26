@@ -20,7 +20,8 @@
       "ancestor-return-passes",
       "clock-tree-starts",
       "directory-base-typing-cost",
-      "minimum-traversal-potion-route"
+      "minimum-traversal-potion-route",
+      "independent-tree-trip-discounts"
     ]
   },
   {
@@ -48,7 +49,8 @@
       "nonpreemptive-seniority",
       "cyclic-preferred-server",
       "wheel-last-profitable-turn",
-      "stack-washable-arrival-prefix"
+      "stack-washable-arrival-prefix",
+      "ordered-league-match-days"
     ]
   },
   {
@@ -113,7 +115,9 @@
       "color-pour-puzzle",
       "graph-one-round-swaps",
       "end-stone-packing",
-      "toad-frog-exchange"
+      "toad-frog-exchange",
+      "two-hand-ring-instructions",
+      "left-reach-bowl-consolidation"
     ]
   },
   {
@@ -167,7 +171,9 @@
       "sparse-express-manhattan-trip",
       "half-price-flight-ticket",
       "free-endpoint-required-city-tour",
-      "two-new-barn-links"
+      "two-new-barn-links",
+      "whole-network-direction-flips",
+      "minimum-cable-end-rewires"
     ]
   },
   {
@@ -198,7 +204,11 @@
       "circular-entrance-placement",
       "first-circular-relay-times",
       "contested-pasture-placement",
-      "breed-compatible-line-relay"
+      "breed-compatible-line-relay",
+      "last-periodic-train-departures",
+      "timetable-connection-delay",
+      "fewest-cyclic-bus-boardings",
+      "time-budgeted-city-tolls"
     ]
   },
   {
