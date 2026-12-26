@@ -18,7 +18,9 @@
       "forest-degree-road-completion",
       "maximum-tree-metric-itinerary",
       "ancestor-return-passes",
-      "clock-tree-starts"
+      "clock-tree-starts",
+      "directory-base-typing-cost",
+      "minimum-traversal-potion-route"
     ]
   },
   {
@@ -163,7 +165,9 @@
       "single-bonus-meal-return",
       "capacity-fee-route-ratio",
       "sparse-express-manhattan-trip",
-      "half-price-flight-ticket"
+      "half-price-flight-ticket",
+      "free-endpoint-required-city-tour",
+      "two-new-barn-links"
     ]
   },
   {
@@ -191,7 +195,10 @@
       "daily-open-road-migration",
       "ordered-color-line-tour",
       "pipeline-transit-completion",
-      "circular-entrance-placement"
+      "circular-entrance-placement",
+      "first-circular-relay-times",
+      "contested-pasture-placement",
+      "breed-compatible-line-relay"
     ]
   },
   {
@@ -216,7 +223,10 @@
       "parity-return-room-visits",
       "intersecting-pasture-trails",
       "fixed-radius-planar-steps",
-      "mixed-slowdown-checkpoints"
+      "mixed-slowdown-checkpoints",
+      "weighted-barn-exit-meetings",
+      "opposite-parity-jump-distance",
+      "arrow-line-population"
     ]
   }
 ]
