@@ -1,0 +1,132 @@
+[
+  {
+    "id": "two-explorer-stamp-threshold",
+    "family": "transport",
+    "title": "二地点から合わせて指定数を訪問できる最初の道路開通",
+    "problem": "道路が固定順に一つずつ開く。二人の始点と必要な相異なる訪問数から必要な最初の辺番号を求める。",
+    "result": "各探索の最初の開通本数",
+    "path": "daily/algorithm/TwoExplorerStampThreshold.hpp",
+    "aliases": [
+      "AGC002D",
+      "Stamp Rally prefix roads",
+      "道路開放 二人の成分和"
+    ]
+  },
+  {
+    "id": "four-direction-prescribed-jumps",
+    "family": "transport",
+    "title": "長さ指定の跳躍を四方向に割り振り目標座標へ着く",
+    "problem": "指定長のジャンプごとに東西南北の一方向を選び、指定最終座標に至る方向列を構成する。",
+    "result": "各跳躍の東西南北、または不可能",
+    "path": "daily/algorithm/FourDirectionPrescribedJumps.hpp",
+    "aliases": [
+      "ABC221G",
+      "Jumping sequence",
+      "固定長四方向跳躍 証人復元"
+    ]
+  },
+  {
+    "id": "one-use-inspection-bridges",
+    "family": "transport",
+    "title": "指定辺だけを各一度使う街路巡回の可否",
+    "problem": "指定された無向道路はちょうど一度、その他は自由に反復して使ってよい。両端を任意に選ぶ歩道が可能か。",
+    "result": "指定道路の通過順・方向、または不可能",
+    "path": "daily/algorithm/OneUseInspectionBridges.hpp",
+    "aliases": [
+      "ABC286G",
+      "Unique Walk marked edges",
+      "指定橋を一度だけ通過"
+    ]
+  },
+  {
+    "id": "mandatory-subsequence-road-labels",
+    "family": "transport",
+    "title": "すべての経路で都市標識の指定部分列を通過するか",
+    "problem": "頂点列の標識と指定部分列に対して、各終点へのどの経路でも先頭何個の標識が順に現れるか。",
+    "result": "各到達可能先について全経路に保証される接頭辞の長さ",
+    "path": "daily/algorithm/MandatorySubsequenceRoadLabels.hpp",
+    "aliases": [
+      "ARC150C",
+      "Path and Subsequence",
+      "全経路で通る部分列"
+    ]
+  },
+  {
+    "id": "maximum-tree-metric-itinerary",
+    "family": "transport",
+    "title": "樹上距離を移動費とする全都市巡回順で総距離を最大化",
+    "problem": "非負重み木の全頂点を任意順に一度ずつ並べ、連続する頂点間の木距離の最大総和を求める。",
+    "result": "距離を最大化する全都市の並べ方の値",
+    "path": "daily/algorithm/MaximumTreeMetricItinerary.hpp",
+    "aliases": [
+      "AGC018D",
+      "Tree and Hamilton Path",
+      "木距離 最大ハミルトン路"
+    ]
+  },
+  {
+    "id": "optional-airport-port-network",
+    "family": "transport",
+    "title": "空港・港を任意に併用して全都市をつなぐ最少建設費",
+    "problem": "個別の橋に加え、各都市に空港・港を各々設置できる。同種設備を置いた都市同士はすべて直結する。全都市の最少建設費を求める。",
+    "result": "全都市を連結する最少設置費",
+    "path": "daily/algorithm/OptionalAirportPortNetwork.hpp",
+    "aliases": [
+      "ABC270F",
+      "Transportation shared hubs",
+      "空港 港 橋のMST"
+    ]
+  },
+  {
+    "id": "alternating-lotus-leaps",
+    "family": "transport",
+    "title": "二つの一定の前後跳躍を交互に繰り返して葉の得点を最大化",
+    "problem": "沈む足場が並ぶ直線上で、初めに前後の跳躍幅を選び、交互に跳んで終点に到達するときの最大得点。",
+    "result": "最大得点と前・後の跳躍幅",
+    "path": "daily/algorithm/AlternatingLotusLeaps.hpp",
+    "aliases": [
+      "ABC128F",
+      "Frog Jump alternating lotuses",
+      "蓮の葉 前後固定跳躍"
+    ]
+  },
+  {
+    "id": "single-bonus-meal-return",
+    "family": "transport",
+    "title": "帰路で一箇所の休憩食を受け取って許容損失を満たせるか",
+    "problem": "帰宅ルートのどこかで一度だけ休憩価値を差し引いてよい。全出発都市について、通常の最短路との差を求める。",
+    "result": "各出発点で得られる最大の正味改善量",
+    "path": "daily/algorithm/SingleBonusMealReturn.hpp",
+    "aliases": [
+      "USACO2018DECDINING",
+      "USACO Fine Dining",
+      "帰路の食事 報酬差"
+    ]
+  },
+  {
+    "id": "ancestor-return-passes",
+    "family": "transport",
+    "title": "木の下り一方通行に祖先への帰還路を追加して最小到達番号を得る",
+    "problem": "番号増加方向の根付き木に部分木内から祖先へ帰る辺を追加する。各時点で指定点から到達できる最小頂点番号。",
+    "result": "祖先帰還辺を動的に追加した後の最小到達番号",
+    "path": "daily/algorithm/AncestorReturnPasses.hpp",
+    "aliases": [
+      "ABC295G",
+      "Minimum Reachable City",
+      "帰還辺 木上の強連結成分"
+    ]
+  },
+  {
+    "id": "capacity-fee-route-ratio",
+    "family": "transport",
+    "title": "経路最小輸送量を総費用で割った効率を最大にする",
+    "problem": "各辺に正の費用と一回の輸送上限がある。経路を一つ選び最小辺容量対総費用の最大比を正確に返す。",
+    "result": "最適なボトルネック容量と料金合計",
+    "path": "daily/algorithm/CapacityFeeRouteRatio.hpp",
+    "aliases": [
+      "USACO2019DECPUMP",
+      "Milk Pumping",
+      "流量対費用 最大比経路"
+    ]
+  }
+]

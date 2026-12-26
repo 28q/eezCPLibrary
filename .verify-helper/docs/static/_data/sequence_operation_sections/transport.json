@@ -15,7 +15,9 @@
       "temporary-tree-shortcut-walk",
       "signed-tree-itinerary",
       "escape-tree-blockers",
-      "forest-degree-road-completion"
+      "forest-degree-road-completion",
+      "maximum-tree-metric-itinerary",
+      "ancestor-return-passes"
     ]
   },
   {
@@ -152,7 +154,13 @@
       "shared-commute-shortcut",
       "skybridge-elevator-routes",
       "single-reversed-arc-roundtrip",
-      "required-transfer-hub-routes"
+      "required-transfer-hub-routes",
+      "two-explorer-stamp-threshold",
+      "one-use-inspection-bridges",
+      "mandatory-subsequence-road-labels",
+      "optional-airport-port-network",
+      "single-bonus-meal-return",
+      "capacity-fee-route-ratio"
     ]
   },
   {
@@ -196,7 +204,9 @@
       "repeating-robot-footprint",
       "restart-die-road",
       "joint-walk-radio-cost",
-      "safe-landing-dice-route"
+      "safe-landing-dice-route",
+      "four-direction-prescribed-jumps",
+      "alternating-lotus-leaps"
     ]
   }
 ]
