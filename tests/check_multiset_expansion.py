@@ -1,8 +1,10 @@
 """Compile and run the authored examples and independent tests for expanded bag operations."""
 import json
+import math
 import os
 from pathlib import Path
 import re
+import sys
 import subprocess
 import tempfile
 
@@ -15,6 +17,8 @@ assert len(all_ids) == len(set(all_ids))
 sections = json.loads((meta / "sequence_operation_sections/multiset.json").read_text())
 members = [i for s in sections for i in s["ids"]]
 assert len(members) == len(set(members)) and set(members) == {r["id"] for r in cards if r["family"] == "multiset"}
+batch = sys.argv[1] if len(sys.argv)>1 else None
+if batch and not re.fullmatch(r"[0-9]{2}",batch): raise ValueError(batch)
 with tempfile.TemporaryDirectory() as d:
     work = Path(d)
     exe = work / "run"
@@ -23,6 +27,7 @@ with tempfile.TemporaryDirectory() as d:
         subprocess.run([str(exe)],check=True)
     examples = []
     for p in sorted((meta / "sequence_operations").glob("multiset2_*.json")):
+        if batch and p.stem[-2:]!=batch:continue
         for r in json.loads(p.read_text()):
             h = Path(r["path"]); assert (root/h).is_file()
             guide = (root / "docs" / h.relative_to("daily").with_suffix(".md")).read_text()
@@ -34,4 +39,19 @@ with tempfile.TemporaryDirectory() as d:
                 run(example); examples.append(r["id"])
     assert examples
     print(f"{len(examples)} examples passed",flush=True)
-    for p in sorted((root / "tests").glob("multiset_expansion_*.cpp")): run(p)
+    for p in sorted((root / "tests").glob("multiset_expansion_[0-9][0-9].cpp")):
+        if not batch or p.stem[-2:]==batch:run(p)
+    for fixture in sorted((root / "tests").glob("multiset_expansion_[0-9][0-9]_samples.json")):
+        if batch and fixture.stem.split("_")[2]!=batch:continue
+        src=fixture.with_suffix(".cpp")
+        subprocess.run([*flags,str(src),"-o",str(exe)],check=True)
+        samples=0
+        for task,record in json.loads(fixture.read_text()).items():
+            for case,answer in record["cases"]:
+                actual=subprocess.run([str(exe),task],input=case,capture_output=True,text=True,check=True).stdout
+                if "rel_tol" in record:
+                    assert len(actual.split())==1 and math.isclose(float(actual),float(answer),rel_tol=record["rel_tol"]),(task,case,actual,answer)
+                else:
+                    assert actual.split()==answer.split(),(task,case,actual,answer)
+                samples+=1
+        print(f"{samples} official input/output fixtures passed ({fixture.stem})",flush=True)
