@@ -34,7 +34,7 @@
     "path": "daily/algorithm/ScheduledRoadSubsequence.hpp",
     "aliases": [
       "ABC271E",
-      "E - Subsequence Path",
+      "Subsequence Path",
       "辺ID列から旅程を選択"
     ]
   },
