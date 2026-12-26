@@ -29,7 +29,12 @@
       "degree-capped-longest-road-tree",
       "all-marked-tree-radius-centers",
       "ancestral-distance-limit-pruning",
-      "heaviest-child-tree-promotions"
+      "heaviest-child-tree-promotions",
+      "separate-marked-tree-stations",
+      "grouped-tree-road-multipliers",
+      "cover-marked-tree-roads",
+      "optimal-forest-diameter-merges",
+      "prescribed-leaf-inspection-tour"
     ]
   },
   {
@@ -107,7 +112,8 @@
       "fuel-counted-city-walks",
       "calendar-ride-passes",
       "alternating-barter-chain",
-      "single-use-roundtrip-fuel"
+      "single-use-roundtrip-fuel",
+      "recharging-station-capacity"
     ]
   },
   {
@@ -190,7 +196,9 @@
       "forbidden-three-stop-route",
       "mandatory-shortest-road-discounts",
       "minimum-weight-shortest-path-tree",
-      "three-group-adjacent-city-labels"
+      "three-group-adjacent-city-labels",
+      "vertex-charge-road-network",
+      "incident-road-color-toggles"
     ]
   },
   {
@@ -237,7 +245,9 @@
       "paired-edge-square-fares",
       "adversarial-special-city-shortcut",
       "assigned-road-prices-three-stop",
-      "repair-only-one-shortest-route"
+      "repair-only-one-shortest-route",
+      "four-city-world-tour",
+      "two-capped-route-road-retention"
     ]
   },
   {
