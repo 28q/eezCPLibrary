@@ -5,7 +5,7 @@ on:
     paths:
       - 'daily/**'
       - 'docs/algorithm/**'
-      - '.verify-helper/docs/static/_data/sequence_operations/transport2_*.json'
+      - '.verify-helper/docs/static/_data/sequence_operations/*.json'
       - '.verify-helper/docs/static/_data/sequence_operation_sections/transport.json'
       - 'tests/sequence_transport2*'
       - 'tests/sequence_transport/*2_*'
@@ -22,7 +22,9 @@ jobs:
         with:
           fetch-depth: 0
       - name: Test the change selector
-        run: python3 tests/sequence_transport2_selection_test.py
+        run: |
+          python3 tests/sequence_transport2_selection_test.py
+          python3 tests/sequence_transport2_sources_test.py
       - id: choose
         env:
           BASE: ${{ github.event.pull_request.base.sha }}

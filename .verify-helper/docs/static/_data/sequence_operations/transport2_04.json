@@ -26,16 +26,16 @@
     ]
   },
   {
-    "id": "time-silver-rail-exchange",
+    "id": "uniform-fork-closure",
     "family": "transport",
-    "title": "銀貨と時間を使う列車と両替所の最早到着",
-    "problem": "列車ごとに銀貨・時間が必要で各都市に固定枚数の両替操作があるとき、初期資金から各都市までの最少所要時間。",
-    "result": "各都市の最短所要時間",
-    "path": "daily/algorithm/TimeSilverRailExchange.hpp",
+    "title": "無作為分岐で通る一辺を閉鎖して最少期待到着手数にする",
+    "problem": "各非終点で出辺を等確率に選ぶ前向き道路網。行き止まりを作らず一本まで閉鎖した場合の最少期待手数と辺。",
+    "result": "最少期待手数、閉鎖する辺の入力番号",
+    "path": "daily/algorithm/UniformForkClosure.hpp",
     "aliases": [
-      "ABC164E",
-      "Two Currencies",
-      "銀貨両替 鉄道時間"
+      "ABC144F",
+      "Fork in the Road",
+      "前向き道路 期待歩数 閉鎖"
     ]
   },
   {

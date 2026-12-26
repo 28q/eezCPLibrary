@@ -1,6 +1,6 @@
 #include "daily/algorithm/SimultaneousMeetingNews.hpp"
 #include "daily/algorithm/SingleModeSwitchTrip.hpp"
-#include "daily/algorithm/TimeSilverRailExchange.hpp"
+#include "daily/algorithm/UniformForkClosure.hpp"
 #include "daily/algorithm/RouteOrderedTrade.hpp"
 #include "daily/algorithm/CyclicPreferredServer.hpp"
 #include "daily/algorithm/WheelLastProfitableTurn.hpp"
@@ -78,16 +78,18 @@ int main(){
     for(int n=1;n<=7;++n){vector<int64_t>a(n);iota(a.begin(),a.end(),0);
         do{int p=0;for(int k=n;k>=0;--k){if(dishes_oracle(vector<int64_t>(a.begin(),a.begin()+k))){p=k;break;}}
             ok(stack_washable_prefix(a)==p);}while(next_permutation(a.begin(),a.end()));}
-    for(int z=0;z<200;++z){int n=1+roll(5),s=roll(n),initial=roll(9);vector<SilverRail>e;vector<SilverBooth>ex(n);
-        for(int i=0;i<n;++i){ex[i]={unsigned(roll(6)),unsigned(roll(6))};for(int j=0;j<i;++j)if(roll(2))e.push_back({i,j,unsigned(roll(4)),unsigned(roll(6))});}
-        // Reference permits up to 35 coins, strictly larger than the cap actually used.
-        vector<V>val(n,V(36,INF));val[s][initial]=0;
-        for(int iter=0;iter<n*36;++iter){bool changed=false;auto relax=[&](int&x,int y){if(y<x){x=y;changed=true;}};
-            for(int u=0;u<n;++u)for(int k=0;k<=35;++k){auto [g,t]=ex[u];relax(val[u][min(35,k+int(g))],val[u][k]+int(t));
-                for(auto [a,b,cost,tm]:e){if(b==u)swap(a,b);if(u==a&&k>=int(cost))relax(val[b][k-cost],val[u][k]+int(tm));}}
-            if(!changed)break;}
-        auto got=silver_rail_times(n,e,ex,s,initial);for(int u=0;u<n;++u){int v=*min_element(val[u].begin(),val[u].end());
-            ok(v==INF?!got[u]:(got[u]&&*got[u]==unsigned(v)));}}
+    for(int z=0;z<900;++z){int n=1+roll(9),s=roll(n);vector<P>e;for(int u=0;u<n-1;++u){
+            e.emplace_back(u,u+1);for(int v=u+1;v<n;++v)if(roll(3)==0)e.emplace_back(u,v);}
+        auto exact=[&](int ban)->long double{
+            // Enumerate paths with their native probabilities on the modified graph.
+            auto go=[&](auto&&self,int u)->long double{if(u==n-1)return 0;
+                long double sum=0;int degree=0;for(int i=0;i<int(e.size());++i)if(i!=ban&&e[i].first==u){
+                    ++degree;sum+=1+self(self,e[i].second);}
+                return degree?sum/degree:std::numeric_limits<long double>::infinity();};
+            if(ban>=0){int cnt=0;for(auto [u,v]:e){(void)v;cnt+=u==e[ban].first;}if(cnt==1)return std::numeric_limits<long double>::infinity();}
+            return go(go,s);};
+        long double best=exact(-1);for(int i=0;i<int(e.size());++i)best=min(best,exact(i));
+        auto ans=uniform_fork_closure(n,e,s);ok(std::abs(ans.first-best)<1e-10L);ok(std::abs(exact(ans.second)-best)<1e-10L);}
     {using X=uint32_t;vector<X>a{numeric_limits<X>::max()};auto w=best_wheel_turn(a,1,1,0);ok(w.first==int64_t(a[0])&&w.second==a[0]);}
     cout<<checks<<" independent checks\n";
 }

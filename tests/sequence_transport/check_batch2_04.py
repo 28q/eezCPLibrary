@@ -34,5 +34,8 @@ with tempfile.TemporaryDirectory() as tmp:
         for i, sample in enumerate(samples, 1):
             output = subprocess.run([str(official), slug], input=sample["Input"], text=True,
                                     capture_output=True, check=True).stdout
-            assert output.split() == sample["Output"].split(), (slug, i, output)
+            if slug=="abc144_f":
+                assert abs(float(output)-float(sample["Output"]))<=1e-8*max(1.,abs(float(sample["Output"])))
+            else:
+                assert output.split() == sample["Output"].split(), (slug, i, output)
     print(sum(map(len, fixtures.values())), "official samples passed")

@@ -9,7 +9,7 @@ documentation_of: ../../daily/algorithm/DailyOpenRoadMigration.hpp
 
 ## API
 
-`daily_open_road_arrivals(intervals,journeys)`。各要素は `int64_t` の対。初日に出発済みなら 0、到着不能なら -1、それ以外は 1 始まりの日番号。座標系は離散・負値とも可。
+`daily_open_road_arrivals(intervals,journeys)`。各要素は `int64_t` の対。出発点と目的地が同じなら 0、到着不能なら -1、それ以外は 1 始まりの日番号。座標系は離散・負値とも可。
 
 ## 計算量
 
