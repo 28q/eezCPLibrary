@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-least-cost-palindrome-from-dictionary",
+    "family": "text",
+    "title": "繰返し使える語をつないで最安の非空回文を作る",
+    "problem": "非空の辞書語と各使用料金に対し、語を何度使ってもよいとして、1語以上の連結が回文になる最小料金を求める。",
+    "result": "最小料金、作れなければ nullopt",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-least-cost-palindrome-from-dictionary",
+    "aliases": [
+      "ABC175F",
+      "Making Palindrome",
+      "語片の再使用",
+      "回文連結の残余グラフ"
+    ]
+  },
+  {
+    "id": "text-weighted-incomparable-substrings",
+    "family": "text",
+    "title": "互いの部分文字列にならない語を最大重みで選ぶ",
+    "problem": "重みつきの語列に対し、選んだ異なる添字の語が互いに連続部分文字列とならない部分集合の最大重みを求める。",
+    "result": "最大重みと元添字の選択集合",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-weighted-incomparable-substrings",
+    "aliases": [
+      "ABC354G",
+      "Select Strings",
+      "部分文字列の反鎖",
+      "重み付き辞書選択"
+    ]
+  },
+  {
+    "id": "text-optimize-local-word-scores",
+    "family": "text",
+    "title": "1〜3文字の出現点数を持つ任意長の語を最大化",
+    "problem": "アルファベットと長さ1〜3の各語片の整数点数に対し、作る非空語の全ての語片出現点数の和が有限最大か上限なしかを求める。",
+    "result": "有限なら最大点、または上限なし",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-optimize-local-word-scores",
+    "aliases": [
+      "ABC264G",
+      "String Fair",
+      "二文字文脈の重み",
+      "トライグラム正閉路"
+    ]
+  },
+  {
+    "id": "text-increasing-two-factor-cuts",
+    "family": "text",
+    "title": "前半より後半が辞書順で大きい切れ目を全て求める",
+    "problem": "語を二つの非空連続片に切ったとき、左片が右片より辞書順で小さい全ての切れ目を求める。",
+    "result": "条件を満たす全ての分割位置",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-increasing-two-factor-cuts",
+    "aliases": [
+      "ARC163A",
+      "Divide String",
+      "狭義辞書順分割",
+      "前半と後半の比較"
+    ]
+  },
+  {
+    "id": "text-shift-range-no-palindrome-query",
+    "family": "text",
+    "title": "区間の一斉文字シフト後に回文を含まないか調べる",
+    "problem": "英小文字列に対し、半開区間の全字を循環シフトする更新と、指定区間に長さ2以上の回文部分文字列がないかの照会を処理する。",
+    "result": "各照会時点の真偽",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-shift-range-no-palindrome-query",
+    "aliases": [
+      "CF1881G",
+      "Anya and the Mysterious String",
+      "巡回シフトと回文禁止",
+      "隣接差分の更新"
+    ]
+  },
+  {
+    "id": "text-ordered-divisible-decimal-concatenations",
+    "family": "text",
+    "title": "順に連結して指定整数の倍数になる異添字対を数える",
+    "problem": "十進表記の列と法に対し、二つの相異なる添字を順に連結した数が法で割り切れる順序対の数を求める。",
+    "result": "位置を区別する対数",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-ordered-divisible-decimal-concatenations",
+    "aliases": [
+      "CF1029D",
+      "Concatenated Multiples",
+      "十進連結の剰余",
+      "桁数別頻度"
+    ]
+  },
+  {
+    "id": "text-anagram-palindrome-substitution-optimum",
+    "family": "text",
+    "title": "自由な並び替えを許し最少置換で最小回文を作る",
+    "problem": "バイト列に対し、文字の並べ替えは無料として、最少の1文字置換で作れる辞書順最小の回文を求める。",
+    "result": "最少置換数と完成回文",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-anagram-palindrome-substitution-optimum",
+    "aliases": [
+      "CF600C",
+      "Make Palindrome",
+      "並び替え前の文字置換",
+      "奇数頻度の割当"
+    ]
+  },
+  {
+    "id": "text-longest-palindrome-by-equal-width-blocks",
+    "family": "text",
+    "title": "等幅語片を一度ずつ使い最長回文を構成",
+    "problem": "等長の非空語片の列に対し、一部を選んで好きな順に連結して得られる回文の最長構成を求める。",
+    "result": "採用した語片の元添字順",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-longest-palindrome-by-equal-width-blocks",
+    "aliases": [
+      "CF1304B",
+      "Longest Palindrome blocks",
+      "逆語ブロック対",
+      "回文連結の手札"
+    ]
+  },
+  {
+    "id": "text-forward-or-reverse-bracket-coloring",
+    "family": "text",
+    "title": "順読みか逆読みで均衡する最少色数の括弧分け",
+    "problem": "括弧列に対し、各色の部分列が順方向か逆方向の少なくとも一方で均衡するように最少色数で彩色する。",
+    "result": "最少色数と各位置の色、または不可能",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-forward-or-reverse-bracket-coloring",
+    "aliases": [
+      "CF1837D",
+      "Bracket Coloring",
+      "逆読みの正則括弧",
+      "正負のエクスカーション"
+    ]
+  },
+  {
+    "id": "text-equal-half-sum-ticket-concatenations",
+    "family": "text",
+    "title": "左右の桁和が等しくなる切符の順序対を数える",
+    "problem": "十進切符の列に対し、2枚を順に連結すると偶数長かつ前半と後半の桁和が等しくなる順序対の数を求める。",
+    "result": "自己対を含む正確な順序対数",
+    "path": "daily/string/WordCatalogAndIntervals.hpp",
+    "anchor": "text-equal-half-sum-ticket-concatenations",
+    "aliases": [
+      "CF1895C",
+      "Torn Lucky Ticket",
+      "幸運な切符の連結",
+      "半分の桁和"
+    ]
+  }
+]

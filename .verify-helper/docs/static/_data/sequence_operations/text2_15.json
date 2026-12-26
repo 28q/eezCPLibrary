@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-maximize-two-pattern-score-in-fill",
+    "family": "text",
+    "title": "穴を埋めて二つのパターンの出現回数差を最大化する",
+    "problem": "穴のある語と二つの非空パターンに対し、完成語での第1パターンの出現数から第2パターンの出現数を引いた差の最大値を求める。",
+    "result": "重なりを含む最大出現回数差",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-maximize-two-pattern-score-in-fill",
+    "aliases": [
+      "CF1163D",
+      "Mysterious Code",
+      "二つのパターンの出現差",
+      "ワイルドカード得点最大化"
+    ]
+  },
+  {
+    "id": "text-permute-inventory-pattern-occurrences",
+    "family": "text",
+    "title": "文字袋を並べ替えて固定パターンの連続出現数を最大化する",
+    "problem": "文字の多重集合と非空パターンに対し、全文字を並べ替えてパターンの部分文字列としての出現数を最大化する。",
+    "result": "最大出現数と一つの配置語",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-permute-inventory-pattern-occurrences",
+    "aliases": [
+      "CF1137B",
+      "Camp Schedule",
+      "文字袋で重なり最大化",
+      "最長境界の継ぎ足し"
+    ]
+  },
+  {
+    "id": "text-erase-one-interval-to-monochrome",
+    "family": "text",
+    "title": "一区間を消して残りが単色になる切り方を数える",
+    "problem": "語に対し、空でない連続区間を一度削除して、残りを空または単一種類の文字だけにできる区間数を求める。",
+    "result": "削除する半開区間の個数",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-erase-one-interval-to-monochrome",
+    "aliases": [
+      "CF1096B",
+      "Substring Removal",
+      "単色になる削除区間数",
+      "両端の同字run"
+    ]
+  },
+  {
+    "id": "text-erase-live-interval-literal",
+    "family": "text",
+    "title": "削除後の現在位置で区間指定し特定文字だけ消す",
+    "problem": "語と順序付き編集列に対し、各回の現存語の指定区間にある指定文字を全て消し、最後の語を求める。",
+    "result": "編集完了後の語",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-erase-live-interval-literal",
+    "aliases": [
+      "CF899F",
+      "Letters Removing",
+      "現存添字の範囲消去",
+      "区間の指定文字を全削除"
+    ]
+  },
+  {
+    "id": "text-palindromic-recursive-degree-histogram",
+    "family": "text",
+    "title": "半分も再帰的に回文となる次数ごとに部分語数を集計する",
+    "problem": "語に対し、各次数について、その次数以上の回文部分文字列の出現数を求める。非回文は0次、非空回文は左半分の次数に1を足す。",
+    "result": "1次以上、2次以上、の順の頻度列",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-palindromic-recursive-degree-histogram",
+    "aliases": [
+      "CF835D",
+      "Palindromic Characteristics",
+      "再帰回文の次数",
+      "左半分の回文深さ"
+    ]
+  },
+  {
+    "id": "text-align-word-list-by-left-steps",
+    "family": "text",
+    "title": "複数語を左回転だけで一致させる総費用を最小化する",
+    "problem": "語の列に対し、各語を左に1文字回す操作によって全語を同一にするための最小総回数を求める。",
+    "result": "最小総回数・共通語・語ごとの回数、または不可能",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-align-word-list-by-left-steps",
+    "aliases": [
+      "CF798B",
+      "Mike and Strings",
+      "左シフトで語列を統一",
+      "周期内の位相差最小化"
+    ]
+  },
+  {
+    "id": "text-truncate-suffixes-for-sorted-words",
+    "family": "text",
+    "title": "辞書順になる範囲で各語をできるだけ長く残す",
+    "problem": "語の列に対し、各語の末尾を削って非減少順にしたとき、各語を成分ごとに最長に残す結果を求める。",
+    "result": "各語の最長の同時実現可能な接頭辞",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-truncate-suffixes-for-sorted-words",
+    "aliases": [
+      "CF777D",
+      "Cloud of Hashtags",
+      "語列の接頭辞切詰め",
+      "末尾を削って辞書順に整列"
+    ]
+  },
+  {
+    "id": "text-per-letter-capped-word-segments",
+    "family": "text",
+    "title": "各文字が許す長さ上限に従う語の分割を集計する",
+    "problem": "語と文字別の長さ上限に対し、各片の長さがその片に含む全ての文字の上限以下である分割の個数・最長の片・最少片数を求める。",
+    "result": "法での分割数、最長幅、最少片数",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-per-letter-capped-word-segments",
+    "aliases": [
+      "CF766C",
+      "Mahmoud and a Message",
+      "文字ごとの部分語長制限",
+      "許容分割の三統計"
+    ]
+  },
+  {
+    "id": "text-reverse-some-words-for-order",
+    "family": "text",
+    "title": "語ごとの反転費用で語列を辞書順にする",
+    "problem": "語列と語ごとの非負反転費用に対し、選んだ語を逆順にして全体を非減少順にする最小費用を求める。",
+    "result": "最小費用と反転する元添字、または不可能",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-reverse-some-words-for-order",
+    "aliases": [
+      "CF706C",
+      "Hard problem",
+      "反転費用付き辞書順整列",
+      "語ごとの向きを選ぶ"
+    ]
+  },
+  {
+    "id": "text-delete-parenthesis-scope-at-cursor",
+    "family": "text",
+    "title": "括弧のカーソルと対応括弧を含む区間を削除する",
+    "problem": "正しい括弧列、カーソル、左右移動・削除の命令列に対し、削除ではカーソルの括弧からその対応相手までを消した後の最終状態を求める。",
+    "result": "残る括弧列と現存語上のカーソル位置",
+    "path": "daily/string/EditableWordSchedules.hpp",
+    "anchor": "text-delete-parenthesis-scope-at-cursor",
+    "aliases": [
+      "CF670E",
+      "Correct Bracket Sequence Editor",
+      "対応括弧ごと消すエディタ",
+      "カーソルから範囲削除"
+    ]
+  }
+]

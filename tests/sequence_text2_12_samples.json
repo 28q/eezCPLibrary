@@ -1,0 +1,62 @@
+{
+  "abc175_f": {
+    "url": "https://atcoder.jp/contests/abc175/tasks/abc175_f",
+    "cases": [
+      [
+        "3\r\nba 3\r\nabc 4\r\ncbaa 5",
+        "7"
+      ],
+      [
+        "2\r\nabcab 5\r\ncba 3",
+        "11"
+      ],
+      [
+        "4\r\nab 5\r\ncba 3\r\na 12\r\nab 10",
+        "8"
+      ],
+      [
+        "2\r\nabc 1\r\nab 2",
+        "-1"
+      ]
+    ]
+  },
+  "abc354_g": {
+    "url": "https://atcoder.jp/contests/abc354/tasks/abc354_g",
+    "cases": [
+      [
+        "4\r\natcoder\r\nat\r\ncoder\r\ncode\r\n5 2 3 4",
+        "6"
+      ],
+      [
+        "10\r\nabcd\r\nabc\r\nab\r\na\r\nb\r\nc\r\nd\r\nab\r\nbc\r\ncd\r\n100 10 50 30 60 90 80 70 40 20",
+        "260"
+      ]
+    ]
+  },
+  "abc264_g": {
+    "url": "https://atcoder.jp/contests/abc264/tasks/abc264_g",
+    "cases": [
+      [
+        "3\r\na -5\r\nab 10\r\nba -20",
+        "Infinity"
+      ],
+      [
+        "28\r\na -5\r\nab 10\r\nba -20\r\nbb -20\r\nbc -20\r\nbd -20\r\nbe -20\r\nbf -20\r\nbg -20\r\nbh -20\r\nbi -20\r\nbj -20\r\nbk -20\r\nbl -20\r\nbm -20\r\nbn -20\r\nbo -20\r\nbp -20\r\nbq -20\r\nbr -20\r\nbs -20\r\nbt -20\r\nbu -20\r\nbv -20\r\nbw -20\r\nbx -20\r\nby -20\r\nbz -20",
+        "5"
+      ],
+      [
+        "26\r\na -1\r\nb -1\r\nc -1\r\nd -1\r\ne -1\r\nf -1\r\ng -1\r\nh -1\r\ni -1\r\nj -1\r\nk -1\r\nl -1\r\nm -1\r\nn -1\r\no -1\r\np -1\r\nq -1\r\nr -1\r\ns -1\r\nt -1\r\nu -1\r\nv -1\r\nw -1\r\nx -1\r\ny -1\r\nz -1",
+        "-1"
+      ]
+    ]
+  },
+  "arc163_a": {
+    "url": "https://atcoder.jp/contests/arc163/tasks/arc163_a",
+    "cases": [
+      [
+        "5\r\n4\r\nabac\r\n3\r\ncac\r\n2\r\nab\r\n12\r\nabababababab\r\n5\r\nedcba",
+        "Yes\r\nNo\r\nYes\r\nYes\r\nNo"
+      ]
+    ]
+  }
+}
