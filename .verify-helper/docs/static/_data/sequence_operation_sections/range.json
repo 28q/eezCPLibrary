@@ -15,7 +15,8 @@
       "priced-interval-toggles",
       "menorah-except-one-flips",
       "circular-fixed-mask-window-flips",
-      "fixed-mask-interval-xor"
+      "fixed-mask-interval-xor",
+      "leaf-updates-alternating-or-xor"
     ]
   },
   {
@@ -37,7 +38,9 @@
       "circular-staircase-additions",
       "fixed-window-add-subrange-index",
       "ordered-radius-attack-plan",
-      "bounded-carpet-coverage"
+      "bounded-carpet-coverage",
+      "range-decimal-digit-sum-rewrites",
+      "coupled-suffix-dial-alignment"
     ]
   },
   {
@@ -58,7 +61,12 @@
       "paint-exact-neighborhood-count",
       "interval-extremum-overwrite",
       "left-neighbor-copy-plan",
-      "budget-neighbor-copy-minimum"
+      "budget-neighbor-copy-minimum",
+      "interval-median-overwrite-consensus",
+      "reflected-house-paint-cost",
+      "maximum-block-broadcast-sum",
+      "count-covered-fixed-width-stamp-words",
+      "ordered-brush-unpainted-gap"
     ]
   },
   {
@@ -77,7 +85,10 @@
       "asymmetric-slope-lowering",
       "mixed-adjacent-extrema-preimage",
       "weighted-lipschitz-replacements",
-      "unit-edit-progression"
+      "unit-edit-progression",
+      "adjacent-band-fence-construction",
+      "strictly-increasing-shelf-harvest",
+      "indexed-increasing-subrange-increments"
     ]
   },
   {
@@ -100,7 +111,10 @@
       "adjacent-and-merge-minimum-or",
       "valid-sum-split-tree",
       "equal-xor-block-partition",
-      "monotone-right-absorption"
+      "monotone-right-absorption",
+      "tile-equal-or-consecutive-blocks",
+      "adjacent-sum-palindrome-merges",
+      "fewest-and-sum-most-blocks"
     ]
   },
   {
@@ -121,7 +135,14 @@
       "erase-value-max-subarray",
       "deleted-component-sums",
       "two-ended-candidate-removals",
-      "average-barrier-deletions"
+      "average-barrier-deletions",
+      "prefix-solvent-maximum-retention",
+      "cheapest-neighbor-mark-history",
+      "same-sum-extreme-pair-erasure",
+      "retain-longest-strict-mountain",
+      "circle-triple-slice-draft",
+      "timed-multiplier-end-picks",
+      "exact-stack-top-pop-restore"
     ]
   },
   {
@@ -138,7 +159,11 @@
       "deque-insertion-inversion-minimum",
       "parallel-modulo-increment-sorting",
       "adjacent-equal-shift-ordering",
-      "nondecreasing-edge-filter-preimage"
+      "nondecreasing-edge-filter-preimage",
+      "two-subsequence-rising-cost",
+      "interval-preference-fewest-resets",
+      "greater-count-stream-split",
+      "parity-class-two-distinct-labels"
     ]
   },
   {
@@ -174,7 +199,8 @@
       "alternating-end-consumption",
       "two-road-checkpoint-collection",
       "indivisible-right-bulk-push",
-      "leftward-transfer-peak"
+      "leftward-transfer-peak",
+      "adjacent-pair-decrement-equality"
     ]
   },
   {
@@ -194,7 +220,11 @@
       "rounded-sleep-schedule",
       "consecutive-spell-demands",
       "capacity-expanding-merge",
-      "daily-snow-melt"
+      "daily-snow-melt",
+      "earliest-adjacent-bouquet-packing",
+      "breakout-log-repair-spectrum",
+      "three-mode-limited-switch-rewards",
+      "ordered-pile-prefix-quota"
     ]
   }
 ]
