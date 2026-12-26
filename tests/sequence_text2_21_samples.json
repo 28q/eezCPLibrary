@@ -1,0 +1,96 @@
+{
+  "CF1917B": {
+    "url": "https://codeforces.com/problemset/problem/1917/B",
+    "cases": [
+      [
+        "5\n5\naaaaa\n1\nz\n5\nababa\n14\nbcdaaaabcdaaaa\n20\nabcdefghijklmnopqrst",
+        "5\n1\n9\n50\n210"
+      ]
+    ]
+  },
+  "CF1913B": {
+    "url": "https://codeforces.com/problemset/problem/1913/B",
+    "cases": [
+      [
+        "4\n0\n011\n0101110001\n111100",
+        "1\n1\n0\n4"
+      ]
+    ]
+  },
+  "CF1905C": {
+    "url": "https://codeforces.com/problemset/problem/1905/C",
+    "cases": [
+      [
+        "6\n5\naaabc\n3\nacb\n3\nbac\n4\nzbca\n15\nczddeneeeemigec\n13\ncdefmopqsvxzz",
+        "0\n1\n-1\n2\n6\n0"
+      ]
+    ]
+  },
+  "CF1902E": {
+    "url": "https://codeforces.com/problemset/problem/1902/E",
+    "cases": [
+      [
+        "3\naba\nab\nba",
+        "20"
+      ],
+      [
+        "5\nabab\nbabx\nxab\nxba\nbab",
+        "126"
+      ]
+    ]
+  },
+  "CF1907B": {
+    "url": "https://codeforces.com/problemset/problem/1907/B",
+    "cases": [
+      [
+        "12\nARaBbbitBaby\nYetAnotherBrokenKeyboard\nBubble\nImprobable\nabbreviable\nBbBB\nBusyasaBeeinaBedofBloomingBlossoms\nCoDEBARbIES\ncodeforces\nbobebobbes\nb\nTheBBlackbboard",
+        "ity\nYetnotherrokenKeoard\nle\nImprle\nrevile\n\nusyasaeeinaedofloominglossoms\nCDARIES\ncodeforces\nes\n\nhelaoard"
+      ]
+    ]
+  },
+  "CF1943B": {
+    "url": "https://codeforces.com/problemset/problem/1943/B",
+    "cases": [
+      [
+        "5\n4 4\naaab\n1 4\n1 3\n3 4\n2 4\n3 2\nabc\n1 3\n1 2\n5 4\npqpcc\n1 5\n4 5\n1 3\n2 4\n2 1\naa\n1 2\n12 1\nsteponnopets\n1 12",
+        "9\n0\n2\n5\n5\n2\n14\n0\n2\n5\n0\n65"
+      ]
+    ]
+  },
+  "CF1971D": {
+    "url": "https://codeforces.com/problemset/problem/1971/D",
+    "cases": [
+      [
+        "6\n11010\n00000000\n1\n10\n0001111\n0110",
+        "3\n1\n1\n2\n1\n2"
+      ]
+    ]
+  },
+  "CF1989B": {
+    "url": "https://codeforces.com/problemset/problem/1989/B",
+    "cases": [
+      [
+        "5\naba\ncb\ner\ncf\nmmm\nmmm\ncontest\ntest\ncde\nabcefg",
+        "4\n4\n3\n7\n7"
+      ]
+    ]
+  },
+  "CF2025A": {
+    "url": "https://codeforces.com/problemset/problem/2025/A",
+    "cases": [
+      [
+        "3\nGARAGE\nGARAGEFORSALE\nABCDE\nAABCD\nTRAINING\nDRAINING",
+        "14\n10\n16"
+      ]
+    ]
+  },
+  "CF2050D": {
+    "url": "https://codeforces.com/problemset/problem/2050/D",
+    "cases": [
+      [
+        "6\n19\n1709\n11555\n51476\n9876543210\n5891917899",
+        "81\n6710\n33311\n55431\n9876543210\n7875567711"
+      ]
+    ]
+  }
+}

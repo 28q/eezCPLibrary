@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-wildcard-minimum-completion-embedding",
+    "family": "text",
+    "title": "指定語が部分列になる最小の穴埋めを求める",
+    "problem": "英小文字と疑問符からなる語、目標語に対し、全ての穴を埋めて目標を部分列として含む辞書順最小の完成語を求める。",
+    "result": "最小の完成語、または不可能",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-wildcard-minimum-completion-embedding",
+    "aliases": [
+      "CF1999D",
+      "Slavic's Exam",
+      "埋込みを保つ最小補完",
+      "部分列のワイルドカード"
+    ]
+  },
+  {
+    "id": "text-select-whole-words-for-cycle-reward",
+    "family": "text",
+    "title": "語を丸ごと採否して周回成立の得点を最大化する",
+    "problem": "順序つき語列と異なる字からなる周回パターンに対し、一部の語を順に連結する。パターンを貪欲に周回して完了に使った字を加点し、他のパターン字を減点した最大スコアを求める。",
+    "result": "空選択を許す最大スコア",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-select-whole-words-for-cycle-reward",
+    "aliases": [
+      "CF2005C",
+      "Lazy Narek",
+      "周回スコアの語選択",
+      "未完文字への罰点"
+    ]
+  },
+  {
+    "id": "text-overlapping-identical-word-factorizations",
+    "family": "text",
+    "title": "同じ語を真に重ねて全体を覆うすべての長さを列挙する",
+    "problem": "語に対し、同じ二つの語を同じ向きにずらして非空かつ真に重ね、指定語を得られる全てのコピー長を求める。",
+    "result": "コピー長の降順列、各コピー自体は入力接頭辞",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-overlapping-identical-word-factorizations",
+    "aliases": [
+      "CF2010C2",
+      "Message Transmission Error Hard",
+      "同語二枚の被覆",
+      "重なりを持つ2コピー"
+    ]
+  },
+  {
+    "id": "text-substitute-to-a-whole-word-interleaving",
+    "family": "text",
+    "title": "2語の順序を維持したマージにする最少文字置換を求める",
+    "problem": "二語と候補語に対し、候補の文字を最少回数置き換えて、二語の全ての文字を各語内の順序のまま混ぜた語にする。",
+    "result": "最少置換数、修復語、各位置の出典A/B、または長さ不一致",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-substitute-to-a-whole-word-interleaving",
+    "aliases": [
+      "CF2050E",
+      "Three Strings",
+      "マージ語の最少置換",
+      "混合した2列の修復"
+    ]
+  },
+  {
+    "id": "text-exact-factor-balance-span-with-inventory",
+    "family": "text",
+    "title": "全部分語の最大の0・1個数差が指定値となる語を構成する",
+    "problem": "0と1の在庫と整数 $k$ に対し、在庫を使い切り、連続部分語について0と1の個数差の絶対値の最大がちょうど $k$ になる二進語を作る。",
+    "result": "構成した二進語、または不可能",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-exact-factor-balance-span-with-inventory",
+    "aliases": [
+      "CF2065E",
+      "Skibidus and Rizz",
+      "二進歩行の振幅指定",
+      "部分語の最大不均衡"
+    ]
+  },
+  {
+    "id": "text-shortest-palindromizing-shuffle-interval",
+    "family": "text",
+    "title": "中だけを並べ替えて回文化できる最短区間を求める",
+    "problem": "英小文字列に対し、一つの連続区間内だけを任意に並べ替えて全文を回文にできる最短区間を求める。",
+    "result": "最短かつ最も左の半開区間、または不可能",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-shortest-palindromizing-shuffle-interval",
+    "aliases": [
+      "CF2069D",
+      "Palindrome Shuffle",
+      "回文の最小シャッフル窓",
+      "一区間並べ替え修復"
+    ]
+  },
+  {
+    "id": "text-append-to-miss-a-subsequence-index",
+    "family": "text",
+    "title": "与えた接頭辞への最短追記で本文の部分列から外す",
+    "problem": "固定の本文と複数の問い合わせ語に対し、許可文字を右に足し、本文の部分列でなくする最小の追記長と実例を求める。",
+    "result": "必要な長さと追記語、既に未出なら長さ0",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-append-to-miss-a-subsequence-index",
+    "aliases": [
+      "CF2104E",
+      "Unpleasant Strings",
+      "部分列から外す最短追記",
+      "問いごとの未出延長"
+    ]
+  },
+  {
+    "id": "text-count-dyck-breaking-open-close-removals",
+    "family": "text",
+    "title": "開き括弧と閉じ括弧を1個ずつ消して不正となる対を数える",
+    "problem": "正しい括弧列から開き括弧・閉じ括弧を各1個消すとき、残りが正しい括弧列でなくなる位置対を数える。",
+    "result": "削除位置の対の総数",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-count-dyck-breaking-open-close-removals",
+    "aliases": [
+      "CF2110B",
+      "Down with Brackets",
+      "括弧を崩す2削除",
+      "原始成分をまたぐ削除対"
+    ]
+  },
+  {
+    "id": "text-least-full-bag-permutation-covering-subsequence",
+    "family": "text",
+    "title": "指定語を部分列に含む文字袋の最小並べ替えを求める",
+    "problem": "必須の語と文字袋に対し、袋を使い切る全順列のうち、必須語を部分列として含む辞書順最小の語を求める。",
+    "result": "最小語、必要文字が不足なら不可能",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-least-full-bag-permutation-covering-subsequence",
+    "aliases": [
+      "CF2174A",
+      "Needle in a Haystack",
+      "必要部分列と余り文字のマージ",
+      "文字袋の辞書順制約"
+    ]
+  },
+  {
+    "id": "text-cyclic-shift-or-price-to-fill",
+    "family": "text",
+    "title": "循環シフトとの論理和を重ねて全ビットを立てる最小費用を求める",
+    "problem": "二進円環に対し、現在の列と $d$ 個右に循環した列の論理和を取る操作に費用 $d$ がかかるとき、全てを1にする最小費用を求める。",
+    "result": "最小費用、全て0の非空列なら不可能",
+    "path": "daily/string/WildcardEmbeddingsAndShuffles.hpp",
+    "anchor": "text-cyclic-shift-or-price-to-fill",
+    "aliases": [
+      "CF2176B",
+      "Optimal Shifts",
+      "回転ORの全点点灯",
+      "1からの有向空白"
+    ]
+  }
+]
