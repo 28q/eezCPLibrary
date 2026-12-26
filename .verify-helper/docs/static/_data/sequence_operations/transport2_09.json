@@ -1,0 +1,132 @@
+[
+  {
+    "id": "whole-network-direction-flips",
+    "family": "transport",
+    "title": "道路全体の向きを一括反転しながら最少費用で移動する",
+    "problem": "有向道路の順行に1、道路すべての向きの同時反転にXを払う。始点から終点へ到達する最少費用。",
+    "result": "必要な道路通行・反転操作の最少合計費用。到達不能は空",
+    "path": "daily/algorithm/WholeNetworkDirectionFlips.hpp",
+    "aliases": [
+      "ABC395E",
+      "Flip Edge road orientation",
+      "全辺を一斉に逆転する移動"
+    ]
+  },
+  {
+    "id": "last-periodic-train-departures",
+    "family": "transport",
+    "title": "期限までに目的駅へ着ける各駅の最終乗車時刻",
+    "problem": "起点・周期・本数で表される有向列車便を乗り継ぎ、期限までに目的地に達する各駅の最も遅い出発時刻を求める。",
+    "result": "各駅の最終出発時刻。目的駅自身は到着期限、到達不能は空",
+    "path": "daily/algorithm/LastPeriodicTrainDepartures.hpp",
+    "aliases": [
+      "ABC342E",
+      "Last Train timetable",
+      "有限周期列車の逆向き乗換"
+    ]
+  },
+  {
+    "id": "timetable-connection-delay",
+    "family": "transport",
+    "title": "時刻表の乗継をすべて保存する最小遅延列",
+    "problem": "各便に最低遅延があるとき、元の時刻表で可能だった全乗継を保つよう各便の遅延を成分別に最小化する。",
+    "result": "全乗継可能性を維持する成分ごとの最小遅延列",
+    "path": "daily/algorithm/TimetableConnectionDelay.hpp",
+    "aliases": [
+      "ABC368E",
+      "Train Delay connection preservation",
+      "全乗継を壊さない最小遅延"
+    ]
+  },
+  {
+    "id": "minimum-cable-end-rewires",
+    "family": "transport",
+    "title": "既設ケーブルの片端を最少回つなぎ替えて全体を連結する",
+    "problem": "無向ケーブルのどちらか一端を任意の新しい頂点へつなぎ替える操作で全体を連結し、最短の操作列を返す。",
+    "result": "最少つなぎ替え列。不可能は空の optional",
+    "path": "daily/algorithm/MinimumCableEndRewires.hpp",
+    "aliases": [
+      "ABC392E",
+      "Cables and Servers",
+      "余剰ケーブル付け替えの証拠列"
+    ]
+  },
+  {
+    "id": "two-hand-ring-instructions",
+    "family": "transport",
+    "title": "二つの手を衝突させず円周の指定位置へ順に到達させる",
+    "problem": "円周上で異なる位置にある左右の手を隣接位置に動かす。指定された手を順に指定位置へ置く最少総手数。",
+    "result": "二つの手を順に指定位置へ置く最少隣接移動数",
+    "path": "daily/algorithm/TwoHandRingInstructions.hpp",
+    "aliases": [
+      "ABC376F",
+      "Hands on Ring hard",
+      "円周二手の押し退けDP"
+    ]
+  },
+  {
+    "id": "left-reach-bowl-consolidation",
+    "family": "transport",
+    "title": "各椀から左の許容区間へ豆を移して全量を先頭へ集める",
+    "problem": "位置ごとの左への可動幅と初期の豆の有無に対し、一つの椀の任意個をその左の許容区間へ分配し全量を先頭へ集める最少操作数。",
+    "result": "豆を全量 0 番へ集める最少操作数。不可能は空",
+    "path": "daily/algorithm/LeftReachBowlConsolidation.hpp",
+    "aliases": [
+      "ABC404E",
+      "Bowls and Beans",
+      "豆の左区間への集約"
+    ]
+  },
+  {
+    "id": "ordered-league-match-days",
+    "family": "transport",
+    "title": "各選手の対戦順を守る総当たりの最短開催日程",
+    "problem": "各選手に対戦相手の全順序が指定される。一人一日一試合までで全試合を行う最少の日数と各日の組合せを求める。",
+    "result": "最短日程の日別対戦表。不可能は空の optional",
+    "path": "daily/algorithm/OrderedLeagueMatchDays.hpp",
+    "aliases": [
+      "ABC139E",
+      "League daily fixtures",
+      "対戦順リストの最短日程"
+    ]
+  },
+  {
+    "id": "fewest-cyclic-bus-boardings",
+    "family": "transport",
+    "title": "環状バス路線を乗り継いで目的停留所へ行く最少乗車回数",
+    "problem": "繰り返し巡回する路線の停留所列と二地点から、目的地までの乗車回数が最少の路線列を求める。",
+    "result": "最少乗車回数を達成する路線 ID 列。到達不能は空の optional",
+    "path": "daily/algorithm/FewestCyclicBusBoardings.hpp",
+    "aliases": [
+      "LC815",
+      "Bus Routes transfers",
+      "巡回バスの乗換路線列"
+    ]
+  },
+  {
+    "id": "time-budgeted-city-tolls",
+    "family": "transport",
+    "title": "制限時間内に通過都市料金が最小となる旅程を選ぶ",
+    "problem": "移動時間のある無向道路と都市別の訪問料金、到着制限時間から両端を含む最安の旅費を求める。",
+    "result": "制限時間以下の旅程の最小通過料。到達できなければ空",
+    "path": "daily/algorithm/TimeBudgetedCityTolls.hpp",
+    "aliases": [
+      "LC1928",
+      "Minimum cost to reach destination in time",
+      "到着期限付き都市通行料"
+    ]
+  },
+  {
+    "id": "independent-tree-trip-discounts",
+    "family": "transport",
+    "title": "隣接しない都市に割引を適用して木の全旅程を最安にする",
+    "problem": "木の頂点別料金と複数の旅程に対し、隣接しない頂点で恒久的に半額にできるとき、全旅程合計の最少費用を求める。",
+    "result": "全旅程について最安にできる総料金と実際の割引都市集合",
+    "path": "daily/algorithm/IndependentTreeTripDiscounts.hpp",
+    "aliases": [
+      "LC2646",
+      "Minimize the total price of the trips",
+      "木の旅程割引独立集合"
+    ]
+  }
+]

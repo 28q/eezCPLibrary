@@ -15,7 +15,13 @@
       "temporary-tree-shortcut-walk",
       "signed-tree-itinerary",
       "escape-tree-blockers",
-      "forest-degree-road-completion"
+      "forest-degree-road-completion",
+      "maximum-tree-metric-itinerary",
+      "ancestor-return-passes",
+      "clock-tree-starts",
+      "directory-base-typing-cost",
+      "minimum-traversal-potion-route",
+      "independent-tree-trip-discounts"
     ]
   },
   {
@@ -43,7 +49,8 @@
       "nonpreemptive-seniority",
       "cyclic-preferred-server",
       "wheel-last-profitable-turn",
-      "stack-washable-arrival-prefix"
+      "stack-washable-arrival-prefix",
+      "ordered-league-match-days"
     ]
   },
   {
@@ -108,7 +115,9 @@
       "color-pour-puzzle",
       "graph-one-round-swaps",
       "end-stone-packing",
-      "toad-frog-exchange"
+      "toad-frog-exchange",
+      "two-hand-ring-instructions",
+      "left-reach-bowl-consolidation"
     ]
   },
   {
@@ -152,7 +161,19 @@
       "shared-commute-shortcut",
       "skybridge-elevator-routes",
       "single-reversed-arc-roundtrip",
-      "required-transfer-hub-routes"
+      "required-transfer-hub-routes",
+      "two-explorer-stamp-threshold",
+      "one-use-inspection-bridges",
+      "mandatory-subsequence-road-labels",
+      "optional-airport-port-network",
+      "single-bonus-meal-return",
+      "capacity-fee-route-ratio",
+      "sparse-express-manhattan-trip",
+      "half-price-flight-ticket",
+      "free-endpoint-required-city-tour",
+      "two-new-barn-links",
+      "whole-network-direction-flips",
+      "minimum-cable-end-rewires"
     ]
   },
   {
@@ -179,7 +200,15 @@
       "booster-checkpoint-tour",
       "daily-open-road-migration",
       "ordered-color-line-tour",
-      "pipeline-transit-completion"
+      "pipeline-transit-completion",
+      "circular-entrance-placement",
+      "first-circular-relay-times",
+      "contested-pasture-placement",
+      "breed-compatible-line-relay",
+      "last-periodic-train-departures",
+      "timetable-connection-delay",
+      "fewest-cyclic-bus-boardings",
+      "time-budgeted-city-tolls"
     ]
   },
   {
@@ -196,7 +225,18 @@
       "repeating-robot-footprint",
       "restart-die-road",
       "joint-walk-radio-cost",
-      "safe-landing-dice-route"
+      "safe-landing-dice-route",
+      "four-direction-prescribed-jumps",
+      "alternating-lotus-leaps",
+      "alternating-successor-jumps",
+      "descending-view-jumps",
+      "parity-return-room-visits",
+      "intersecting-pasture-trails",
+      "fixed-radius-planar-steps",
+      "mixed-slowdown-checkpoints",
+      "weighted-barn-exit-meetings",
+      "opposite-parity-jump-distance",
+      "arrow-line-population"
     ]
   }
 ]
