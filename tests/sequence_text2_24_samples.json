@@ -1,0 +1,105 @@
+{
+  "CF1320D": {
+    "url": "https://codeforces.com/problemset/problem/1320/D",
+    "cases": [
+      [
+        "5\n11011\n3\n1 3 3\n1 4 2\n1 2 3",
+        "Yes\nYes\nNo"
+      ]
+    ]
+  },
+  "CF1003F": {
+    "url": "https://codeforces.com/problemset/problem/1003/F",
+    "cases": [
+      [
+        "6\nto be or not to be",
+        "12"
+      ],
+      [
+        "10\na ab a a b ab a a b c",
+        "13"
+      ],
+      [
+        "6\naa bb aa aa bb bb",
+        "11"
+      ]
+    ]
+  },
+  "CF758D": {
+    "url": "https://codeforces.com/problemset/problem/758/D",
+    "cases": [
+      [
+        "13\n12",
+        "12"
+      ],
+      [
+        "16\n11311",
+        "475"
+      ],
+      [
+        "20\n999",
+        "3789"
+      ],
+      [
+        "17\n2016",
+        "594"
+      ]
+    ]
+  },
+  "CF1146B": {
+    "url": "https://codeforces.com/problemset/problem/1146/B",
+    "cases": [
+      [
+        "aaaaa",
+        "aaaaa"
+      ],
+      [
+        "aacaababc",
+        ":("
+      ],
+      [
+        "ababacacbbcc",
+        "ababacac"
+      ],
+      [
+        "baba",
+        ":("
+      ]
+    ]
+  },
+  "CF746B": {
+    "url": "https://codeforces.com/problemset/problem/746/B",
+    "cases": [
+      [
+        "5\nlogva",
+        "volga"
+      ],
+      [
+        "2\nno",
+        "no"
+      ],
+      [
+        "4\nabba",
+        "baba"
+      ]
+    ]
+  },
+  "CF2192A": {
+    "url": "https://codeforces.com/problemset/problem/2192/A",
+    "cases": [
+      [
+        "4\n4\nabcd\n4\nabbc\n4\nabba\n6\nabbccc",
+        "4\n4\n3\n4"
+      ]
+    ]
+  },
+  "CF2276B": {
+    "url": "https://codeforces.com/problemset/problem/2276/B",
+    "cases": [
+      [
+        "7\n001\n000\n010\n00010\n100111011\n001011010\n1111",
+        "1\n2\n2\n3\n3\n2\n2"
+      ]
+    ]
+  }
+}

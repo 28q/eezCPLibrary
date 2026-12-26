@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-parallel-left-neighbor-copy-journey",
+    "family": "text",
+    "title": "左隣の同時コピーで目標にする最少ラウンドと中間語を求める",
+    "problem": "等長の二語に対し、毎ラウンド各位置が自分か左隣の変更前の文字を選ぶとき、一方を他方にする最少ラウンドを求める。",
+    "result": "最少回数と各文字の起点、必要なら全中間語",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-parallel-left-neighbor-copy-journey",
+    "aliases": [
+      "CF2164D",
+      "Copy String",
+      "左隣からの並列伝播",
+      "各ラウンドの文字列を再生"
+    ]
+  },
+  {
+    "id": "text-minimum-all-nonpalindrome-factor-partition",
+    "family": "text",
+    "title": "全文を非回文の連続片だけに切る最少分割を求める",
+    "problem": "語に対し、全ての片が非回文となる非空連続片への分割のうち最少片数と切れ目を求める。",
+    "result": "高々2片の最適区間列、または不可能",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-minimum-all-nonpalindrome-factor-partition",
+    "aliases": [
+      "CF1951E",
+      "No Palindromes",
+      "全片非回文分割",
+      "非回文の境界選択"
+    ]
+  },
+  {
+    "id": "text-double-one-slide-factor-equivalence",
+    "family": "text",
+    "title": "011と110を相互に置き換える二進語の距離と区間到達を求める",
+    "problem": "二進語に対し、011と110の相互置換による最少手数を求める。同じ本文の等長二区間については到達可否を繰り返し照会できる。",
+    "result": "最少手数または不可、索引版は到達可否",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-double-one-slide-factor-equivalence",
+    "aliases": [
+      "CF1320D",
+      "Reachable Strings",
+      "1のペアを0の向こうへ渡す",
+      "ゼロ位置の偶奇列"
+    ]
+  },
+  {
+    "id": "text-replace-repeated-word-phrase-by-initials",
+    "family": "text",
+    "title": "同じ語句の非交差出現を一種の略語に換えた最短文を求める",
+    "problem": "空白区切りの語列に対し、一つの語句の互いに重ならない2箇所以上の出現を各語の頭文字だけの略語に置換した後の最短長を求める。",
+    "result": "最短長、語句の語数、置換した開始添字",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-replace-repeated-word-phrase-by-initials",
+    "aliases": [
+      "CF1003F",
+      "Abbreviation",
+      "同一語句の略語圧縮",
+      "語単位の非重複反復"
+    ]
+  },
+  {
+    "id": "text-minimum-radix-value-from-joined-decimal-digits",
+    "family": "text",
+    "title": "各桁を区切りなしの十進数で書いた基数表記の最小値を求める",
+    "problem": "基数と十進数字列に対し、各基数桁を先頭0なしの十進数で書いて連結した結果が指定列となる最小の非負整数を求める。",
+    "result": "最小値と基数桁列、または不可能",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-minimum-radix-value-from-joined-decimal-digits",
+    "aliases": [
+      "CF758D",
+      "Ability To Convert",
+      "十進で連結した大基数桁",
+      "区切りのない基数変換"
+    ]
+  },
+  {
+    "id": "text-validate-word-plus-filtered-echo",
+    "family": "text",
+    "title": "元語と指定字を除いた元語の連結になっているか判定する",
+    "problem": "語と除外文字に対し、ある接頭辞と、そこから除外文字を全て消した語の連結として表せるか求める。",
+    "result": "一意の切れ目、または不可能",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-validate-word-plus-filtered-echo",
+    "aliases": [
+      "CF1146B",
+      "Hate A",
+      "フィルタ済みの接尾コピー",
+      "指定字を落とした反復"
+    ]
+  },
+  {
+    "id": "text-invert-repeated-left-median-drain",
+    "family": "text",
+    "title": "中央左の文字を順に消した記録を元の位置順へ戻す",
+    "problem": "毎回、残りの語の左寄り中央1字を記録して消した列に対し、元の文字順を求める。",
+    "result": "元の語",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-invert-repeated-left-median-drain",
+    "aliases": [
+      "CF746B",
+      "Decoding Median Letters",
+      "左中央削除の逆配置",
+      "中央順読み取り"
+    ]
+  },
+  {
+    "id": "text-rotate-to-maximize-linear-run-count",
+    "family": "text",
+    "title": "循環の切れ目を選び等文字ランが最多になる開始位置を列挙する",
+    "problem": "語を自由に循環回転した後の、線形な同一文字ランの最大個数と、それを達成する全ての回転開始位置を求める。",
+    "result": "最大ラン数と回転開始添字列",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-rotate-to-maximize-linear-run-count",
+    "aliases": [
+      "CF2192A",
+      "String Rotation Game",
+      "円環の切れ目とラン数",
+      "等文字境界の分断"
+    ]
+  },
+  {
+    "id": "text-one-nested-erasure-to-remove-all-bracket-pairs",
+    "family": "text",
+    "title": "入れ子型部分列の削除を尽くす最少手順を求める",
+    "problem": "括弧列に対し、開き括弧を $k$ 個選んだ後に閉じ括弧を $k$ 個選んで同時に消す操作を、もう何も消せなくなるまで行う最少手順を求める。",
+    "result": "1回で消す元添字列、操作不要なら空",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-one-nested-erasure-to-remove-all-bracket-pairs",
+    "aliases": [
+      "CF1305B",
+      "Kuroni and Simple Strings",
+      "山型部分列を一括削除",
+      "全ての括弧対を除去"
+    ]
+  },
+  {
+    "id": "text-optional-point-flip-before-run-contraction",
+    "family": "text",
+    "title": "端以外の高々1反転とラン縮約で得る異なる二進語を列挙する",
+    "problem": "二進語の内部位置を高々1つ反転し、各等文字ランを1文字に縮約して得る相異なる語を求める。",
+    "result": "異なる縮約長の昇順列、各結果は元の先頭字から始まる交互語",
+    "path": "daily/string/OneWayCopyAndRunGrammar.hpp",
+    "anchor": "text-optional-point-flip-before-run-contraction",
+    "aliases": [
+      "CF2276B",
+      "Binary Run Signature After Flip",
+      "端を固定したラン縮約",
+      "1反転で増減する境界"
+    ]
+  }
+]
