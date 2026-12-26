@@ -11,7 +11,8 @@
       "tree-radius-collection-walk",
       "tree-quota-excursion",
       "tree-quarantine-cut",
-      "tree-gate-race"
+      "tree-gate-race",
+      "temporary-tree-shortcut-walk"
     ]
   },
   {
@@ -32,7 +33,8 @@
       "airport-gate-docking",
       "round-robin-tickets",
       "returning-worker-dispatch",
-      "single-railway-stack"
+      "single-railway-stack",
+      "weighted-fifo-server-dispatch"
     ]
   },
   {
@@ -76,7 +78,9 @@
       "brick-ladder-climb",
       "guard-stack-margin",
       "sun-charge-walk",
-      "neighbor-unit-transfer"
+      "neighbor-unit-transfer",
+      "fuel-counted-city-walks",
+      "calendar-ride-passes"
     ]
   },
   {
@@ -112,7 +116,11 @@
       "same-label-transit",
       "signal-second-arrival",
       "flight-coupon-itinerary",
-      "switch-lit-room-access"
+      "switch-lit-room-access",
+      "first-departure-passenger",
+      "reciprocal-delay-route",
+      "forward-station-closures",
+      "movable-hub-stops"
     ]
   },
   {
@@ -133,7 +141,8 @@
       "wind-assisted-voyage",
       "busy-robot-commands",
       "train-speed-envelope",
-      "ordered-dual-checklist"
+      "ordered-dual-checklist",
+      "degrading-tire-race"
     ]
   },
   {
@@ -146,7 +155,8 @@
       "circular-bouncing-ants",
       "robot-collision-survivors",
       "reflecting-robot-annihilation",
-      "line-cascade-radius"
+      "line-cascade-radius",
+      "repeating-robot-footprint"
     ]
   }
 ]

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "first-departure-passenger",
+    "family": "transport",
+    "title": "必ず最初の便に乗る旅客を指定時刻に観測する",
+    "problem": "発着時刻つきの便が与えられる。旅客は駅に着くたびに乗車可能な最初の便を選ぶ。出発駅・開始時刻・観測時刻から、その時点の駅または乗車中の便を求める。",
+    "result": "駅 ID または便 ID",
+    "path": "daily/algorithm/FirstDeparturePassenger.hpp",
+    "aliases": [
+      "ABC212F",
+      "Greedy Takahashi",
+      "強制乗継",
+      "時刻表 旅客位置"
+    ]
+  },
+  {
+    "id": "reciprocal-delay-route",
+    "family": "transport",
+    "title": "待つと通行時間が短くなる道路の最早到着",
+    "problem": "有向道を整数時刻 $t$ に発つと $c+\\lfloor d/(t+1)\\rfloor$ 時間かかる。各頂点で自由に待機できるとき、指定始点から各地点への最早到着時刻を求める。",
+    "result": "各頂点の最早到着時刻",
+    "path": "daily/algorithm/ReciprocalDelayRoute.hpp",
+    "aliases": [
+      "ABC204E",
+      "Rush Hour 2",
+      "ラッシュアワー 待機",
+      "reciprocal travel delay"
+    ]
+  },
+  {
+    "id": "forward-station-closures",
+    "family": "transport",
+    "title": "前向き交通網で各駅を閉鎖したときの最少移動回数",
+    "problem": "番号の増える方向のみに移動できる交通網が与えられる。各駅を1つずつ閉鎖した場合の、駅0から終点までの最少移動回数をすべて求める。",
+    "result": "各閉鎖駅についての距離列",
+    "path": "daily/algorithm/ForwardStationClosures.hpp",
+    "aliases": [
+      "ABC291F",
+      "Teleporter and Closed off",
+      "各駅閉鎖",
+      "forward DAG vertex detours"
+    ]
+  },
+  {
+    "id": "movable-hub-stops",
+    "family": "transport",
+    "title": "接続先未定の路線を同じ駅に集めた各場合の最短距離",
+    "problem": "無向交通網と、片方の駅だけが決まっている路線のリストが与えられる。未定端点をすべて同じ候補駅に置いたとき、始点から終点への最少移動回数を全候補駅について求める。",
+    "result": "接続先ごとの最短距離列",
+    "path": "daily/algorithm/MovableHubStops.hpp",
+    "aliases": [
+      "ABC257F",
+      "Teleporter Setting",
+      "未定端点",
+      "movable hub placement"
+    ]
+  },
+  {
+    "id": "temporary-tree-shortcut-walk",
+    "family": "transport",
+    "title": "木に1本だけ臨時道路を加えてちょうど指定歩数で移る",
+    "problem": "無向木に各問い合わせだけで有効な辺 $(x,y)$ を1本加える。指定の始点から終点までちょうど $K$ 回の移動が可能か判定する。",
+    "result": "ちょうど K 歩の到達可否",
+    "path": "daily/algorithm/TemporaryTreeShortcutWalk.hpp",
+    "aliases": [
+      "CF1304E",
+      "1 Trees and Queries",
+      "臨時辺 歩数偶奇",
+      "tree plus one edge exact length"
+    ]
+  },
+  {
+    "id": "fuel-counted-city-walks",
+    "family": "transport",
+    "title": "燃料内で都市間を往来する経路の個数",
+    "problem": "数直線上の相異なる都市間を任意に移動でき、1回ごとに座標差の絶対値だけ燃料を使う。燃料予算内で始点から終点に到達して停止する経路列の個数を法 $m$ で求める。",
+    "result": "経路数の剰余",
+    "path": "daily/algorithm/FuelCountedCityWalks.hpp",
+    "aliases": [
+      "LC1575",
+      "Count All Possible Routes",
+      "燃料 経路数",
+      "fuel bounded line walks"
+    ]
+  },
+  {
+    "id": "degrading-tire-race",
+    "family": "transport",
+    "title": "劣化タイヤの交換タイミングを決めてレース時間を最小化する",
+    "problem": "新品での周回時間 $f$ と連続周回ごとの倍率 $r$ が異なるタイヤを何本でも使える。交換時間が一定のとき、規定の周回数を走り切る最短時間を求める。",
+    "result": "規定周回の最少所要時間",
+    "path": "daily/algorithm/DegradingTireRace.hpp",
+    "aliases": [
+      "LC2188",
+      "Minimum Time to Finish the Race",
+      "タイヤ交換",
+      "ピット スティント"
+    ]
+  },
+  {
+    "id": "weighted-fifo-server-dispatch",
+    "family": "transport",
+    "title": "優先度付きサーバーに待機タスクを到着順で割り振る",
+    "problem": "到着時刻と処理時間を持つタスク列およびサーバーの重みが与えられる。タスクを捨てずに到着順で処理し、空きサーバーのうち重み・番号が最小のものを選んだ担当と開始時刻を求める。",
+    "result": "担当 ID・開始時刻の列",
+    "path": "daily/algorithm/WeightedFifoServerDispatch.hpp",
+    "aliases": [
+      "LC1882",
+      "Process Tasks Using Servers",
+      "重み付きサーバー",
+      "FIFO 待ち行列 割当"
+    ]
+  },
+  {
+    "id": "calendar-ride-passes",
+    "family": "transport",
+    "title": "利用日を覆う期間乗車券の最安購入計画",
+    "problem": "利用日が昇順に並び、有効日数と価格の異なる期間券を何枚でも購入できる。全利用日を覆う料金の最小値と、購入日・券種を求める。",
+    "result": "最安料金と購入列",
+    "path": "daily/algorithm/CalendarRidePasses.hpp",
+    "aliases": [
+      "LC983",
+      "Minimum Cost For Tickets",
+      "利用日 乗車券",
+      "calendar pass cover"
+    ]
+  },
+  {
+    "id": "repeating-robot-footprint",
+    "family": "transport",
+    "title": "同じ操縦列を繰り返すロボットの全訪問範囲",
+    "problem": "ロボットが原点から北向きで出発し、前進・左折・右折の指令列を無限に反復する。訪問位置が有界か判定し、有界なら全訪問点の最小軸平行矩形を求める。",
+    "result": "全訪問点の外接矩形または非有界",
+    "path": "daily/algorithm/RepeatingRobotFootprint.hpp",
+    "aliases": [
+      "LC1041",
+      "Robot Bounded In Circle",
+      "周期操縦",
+      "robot walk footprint"
+    ]
+  }
+]
