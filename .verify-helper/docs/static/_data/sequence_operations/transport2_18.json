@@ -1,0 +1,132 @@
+[
+  {
+    "id": "diameter-safe-station-closures",
+    "family": "transport",
+    "title": "支店を一斉閉鎖して全営業店対を距離内に残す",
+    "problem": "重み付き無向道路網で支店の部分集合を閉鎖し、その頂点を通る道路を使えなくする。営業店間の全最短距離が上限以下となる閉鎖集合を数える。",
+    "result": "条件を満たす営業店の選び方。空集合・一店のみも含む。",
+    "path": "daily/algorithm/DiameterSafeStationClosures.hpp",
+    "aliases": [
+      "LC2959",
+      "閉店集合 距離上限",
+      "closing branches diameter subsets"
+    ]
+  },
+  {
+    "id": "banned-position-reversal-token",
+    "family": "transport",
+    "title": "固定長反転で一個の駒を禁止位置を避けて運ぶ",
+    "problem": "直線上の駒を含む長さ K の区間を反転できる。禁止位置への着地を避けたときの、全位置への最少手数を求める。",
+    "result": "各位置の最少反転回数。到達不能または禁止なら -1。",
+    "path": "daily/algorithm/BannedPositionReversalToken.hpp",
+    "aliases": [
+      "LC2612",
+      "固定幅反転 一駒 禁止地点",
+      "minimum reverse operations token"
+    ]
+  },
+  {
+    "id": "repeatable-road-bitand-fares",
+    "family": "transport",
+    "title": "同じ道路を再訪できるときの運賃 AND 最小",
+    "problem": "非負のビット運賃を持つ無向道路網で、何度でも辺を辿れる。移動で使った全運賃の AND を最小化する全端点対問い合わせに答える。",
+    "result": "各クエリの最小運賃。非連結なら `nullopt`。",
+    "path": "daily/algorithm/RepeatableRoadBitAndFares.hpp",
+    "aliases": [
+      "LC3108",
+      "歩道 運賃 bitwise and",
+      "minimum cost walk AND fares"
+    ]
+  },
+  {
+    "id": "restricted-crew-union-requests",
+    "family": "transport",
+    "title": "同居禁止を保つ合流要求の逐次採否",
+    "problem": "初めは一人ずつの班に対し、禁止ペアを同班にしない範囲で二人の班を合流させる。要求を順に受理したかを返す。",
+    "result": "入力順の要求ごとの採否。すでに同班なら受理。",
+    "path": "daily/algorithm/RestrictedCrewUnionRequests.hpp",
+    "aliases": [
+      "LC2076",
+      "同班禁止 合流申請 逐次",
+      "restricted friend requests merge"
+    ]
+  },
+  {
+    "id": "uniform-road-class-path-edits",
+    "family": "transport",
+    "title": "木道の全区間を同じ規格に替える最少工事数",
+    "problem": "道路規格付き木の各二駅クエリに対し、その経路上の道路全てを同じ規格にするため個別に変更する最少本数を求める。",
+    "result": "経路を統一する最小変更数と、統一先の規格。",
+    "path": "daily/algorithm/UniformRoadClassPathEdits.hpp",
+    "aliases": [
+      "LC2846",
+      "木道 重みを揃える 最頻値",
+      "edge weight equilibrium path edits"
+    ]
+  },
+  {
+    "id": "summit-level-good-tree-paths",
+    "family": "transport",
+    "title": "両端標高を越えない同標高間の木道の数",
+    "problem": "標高付き木に対し、両端の標高が同じで、道中の標高がそれを越えない単純路の個数を求める。単独の駅も数える。",
+    "result": "長さ 0 を含む条件付きの無向単純路の本数。",
+    "path": "daily/algorithm/SummitLevelGoodTreePaths.hpp",
+    "aliases": [
+      "LC2421",
+      "同標高道 最大値が端点",
+      "number of good paths tree levels"
+    ]
+  },
+  {
+    "id": "subtree-coin-decay-harvest",
+    "family": "transport",
+    "title": "子孫一斉の半価化と徴収費用を選ぶ木の収益",
+    "problem": "根付き木の各地点を親から順に回収する。費用を払って現価全額を得るか、その部分木の今後の価値を半減して半額を得るかを各地点で選んだときの最大収益を求める。",
+    "result": "最大収益と、半額回収を選ぶ頂点集合。",
+    "path": "daily/algorithm/SubtreeCoinDecayHarvest.hpp",
+    "aliases": [
+      "LC2920",
+      "木 半額回収 子孫 コイン",
+      "maximum points after collecting coins from all nodes"
+    ]
+  },
+  {
+    "id": "noncrossing-road-shortcut-stream",
+    "family": "transport",
+    "title": "交差しない近道を一つずつ増設した後の距離",
+    "problem": "一方向の一本道に、互いに厳密交差しない順方向の近道を順次加える。追加のたびに端から端への最少辺数を求める。",
+    "result": "各増設後の 0 から N−1 への最短距離列。",
+    "path": "daily/algorithm/NoncrossingRoadShortcutStream.hpp",
+    "aliases": [
+      "LC3244",
+      "非交差 近道 増分 距離",
+      "shortest distance road addition noncrossing"
+    ]
+  },
+  {
+    "id": "asymmetric-tree-activation-times",
+    "family": "transport",
+    "title": "駅別の受信遅延で全駅に広がるまでの時間",
+    "problem": "木の駅ごとに受信遅延がある。一駅から同時に隣接駅へ伝播し、受信した駅が同じように伝播するとき、各始点から全駅への完了時間を求める。",
+    "result": "各駅を初期地点にしたときの全網の完了時刻。",
+    "path": "daily/algorithm/AsymmetricTreeActivationTimes.hpp",
+    "aliases": [
+      "LC3241",
+      "受信時間の異なる駅 全点伝播",
+      "time taken to mark all nodes"
+    ]
+  },
+  {
+    "id": "one-time-coins-directed-tour",
+    "family": "transport",
+    "title": "再訪できる有向道路で一度限りの金貨を最大回収",
+    "problem": "有向道路網の各駅に一度だけ回収できる非負の金貨がある。任意の駅を何度でも通れるとき、一回の旅程で集められる最大金額を求める。",
+    "result": "任意の開始・終了地点で回収できる最大合計。",
+    "path": "daily/algorithm/OneTimeCoinsDirectedTour.hpp",
+    "aliases": [
+      "CSES1686",
+      "再訪可 一度限り 金貨 強連結",
+      "coin collector directed rooms"
+    ]
+  }
+]

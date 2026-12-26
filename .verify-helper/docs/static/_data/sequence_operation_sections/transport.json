@@ -56,7 +56,10 @@
       "maximum-leaf-removal-mileage",
       "one-hub-monochrome-branches",
       "single-rewire-centroid-candidates",
-      "branch-divisible-server-pairs"
+      "branch-divisible-server-pairs",
+      "uniform-road-class-path-edits",
+      "summit-level-good-tree-paths",
+      "asymmetric-tree-activation-times"
     ]
   },
   {
@@ -139,7 +142,9 @@
       "alternating-barter-chain",
       "single-use-roundtrip-fuel",
       "recharging-station-capacity",
-      "downstream-leaf-load-cap"
+      "downstream-leaf-load-cap",
+      "subtree-coin-decay-harvest",
+      "one-time-coins-directed-tour"
     ]
   },
   {
@@ -162,7 +167,8 @@
       "unicyclic-escape-to-loop",
       "alternating-tree-territory-race",
       "alternating-tree-tag-survival",
-      "no-revisit-tree-jump-probability"
+      "no-revisit-tree-jump-probability",
+      "banned-position-reversal-token"
     ]
   },
   {
@@ -231,7 +237,9 @@
       "bipartite-team-group-pair-count",
       "maximum-adjacent-tier-grouping",
       "resending-network-idle-time",
-      "outdegree-one-road-orientations"
+      "outdegree-one-road-orientations",
+      "diameter-safe-station-closures",
+      "restricted-crew-union-requests"
     ]
   },
   {
@@ -286,7 +294,9 @@
       "ordered-road-discovery-sweeps",
       "priced-tree-road-halvings",
       "fewest-flights-richest-souvenirs",
-      "opposing-shortest-routes-no-collision"
+      "opposing-shortest-routes-no-collision",
+      "repeatable-road-bitand-fares",
+      "noncrossing-road-shortcut-stream"
     ]
   },
   {
