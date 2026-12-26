@@ -1,0 +1,93 @@
+[
+  {
+    "id": "one-point-repair-longest-rising-run",
+    "family": "range",
+    "title": "一点を任意整数に直して最長の狭義増加区間を作る",
+    "problem": "整数列の高々一点を任意の整数に変更できる。変更後に狭義単調増加となる最長の連続区間と、達成する変更を求める。",
+    "result": "区間 [l,r)、変更添字と変更値。変更不要なら添字は −1。",
+    "path": "daily/algorithm/OnePointRisingRunRepair.hpp",
+    "aliases": [
+      "CF446A",
+      "DZY Loves Sequences",
+      "一箇所の変更で増加区間を接続"
+    ]
+  },
+  {
+    "id": "least-cost-nonoverlap-exact-total-length",
+    "family": "range",
+    "title": "合計長が指定値の非交差区間二本を最安で選ぶ",
+    "problem": "開始・終了・費用のある複数の区間から、重ならず長さの和が指定値となるちょうど二本を選び、総費用を最小化する。",
+    "result": "最少総費用と、左・右に採用した元の区間番号。存在しなければ nullopt。",
+    "path": "daily/algorithm/FixedTotalDisjointIntervalPair.hpp",
+    "aliases": [
+      "CF822C",
+      "Hacker Pack Your Bags",
+      "長さ合計の非交差二区間"
+    ]
+  },
+  {
+    "id": "ordered-bundles-cheapest-item-cashback",
+    "family": "range",
+    "title": "並び順固定の買物を分けて最安品の還元を最大化する",
+    "problem": "順番を変えず連続する購入会計に分ける。一会計の $s$ 品のうち安い方から $\\lfloor s/C\\rfloor$ 品が無料になる。全品の最少支払額を求める。",
+    "result": "最小支払額と、一品ずつ無料にできる長さ $C$ の会計開始位置。ほかの品は個別会計でよい。",
+    "path": "daily/algorithm/ConsecutiveBundleCashback.hpp",
+    "aliases": [
+      "CF940E",
+      "Cashback",
+      "連続会計で安い品が無料"
+    ]
+  },
+  {
+    "id": "contiguous-partition-sums-maximum-and",
+    "family": "range",
+    "title": "各区間和のビットANDが最大になる切れ目を復元する",
+    "problem": "非負整数列をちょうど $K$ 本の非空区間に分割する。各区間和のビット積を最大にし、その切れ目を求める。",
+    "result": "最大のビットANDと各区間の右端（半開）。",
+    "path": "daily/algorithm/PartitionSumAndMaximum.hpp",
+    "aliases": [
+      "CF981D",
+      "Bookshelves",
+      "区間和のAND最大化"
+    ]
+  },
+  {
+    "id": "subsequence-bottleneck-on-one-parity",
+    "family": "range",
+    "title": "部分列の交互の位置だけにかかる上限を最小化する",
+    "problem": "長さ $K$ の部分列を残す。奇数順位に並ぶ値の最大と偶数順位に並ぶ値の最大のうち、小さい方を最小化する。選ぶ位置も求める。",
+    "result": "最適値、選んだ0始まり添字、上限を課した順位の偶奇。",
+    "path": "daily/algorithm/AlternatingPositionThresholdPick.hpp",
+    "aliases": [
+      "CF1370D",
+      "Odd-Even Subsequence",
+      "片側順位だけのボトルネック"
+    ]
+  },
+  {
+    "id": "least-expansion-for-total-pair-overlap",
+    "family": "range",
+    "title": "同じ区間ペアの複製を伸ばし総共通長を安く確保する",
+    "problem": "同じ二つの区間を $N$ 組用意する。単位費用で選んだ一区間の片端を一だけ外へ伸ばし、対応ペアごとの共通長の合計を $K$ 以上にする最少費用を求める。",
+    "result": "必要な最少費用。長さは幾何学的な差で、共通端点だけの長さは零。",
+    "path": "daily/algorithm/ReplicatedIntervalOverlapGrowth.hpp",
+    "aliases": [
+      "CF1389D",
+      "Segment Intersections",
+      "複製区間の総共通長"
+    ]
+  },
+  {
+    "id": "insert-separators-to-block-zero-sums",
+    "family": "range",
+    "title": "符号付き列に最少の区切り値を挿入し零和区間をなくす",
+    "problem": "隣接する要素の間に整数を挿入できる。和が零となる非空区間が一つも残らないようにする最少の挿入位置と値を求める。",
+    "result": "挿入する各元添字の直前と全てに共用できる値。元列に零があると nullopt。",
+    "path": "daily/algorithm/ZeroSumGapSeparators.hpp",
+    "aliases": [
+      "CF1426D",
+      "Non-zero Segments",
+      "零和区間を遮断する挿入"
+    ]
+  }
+]

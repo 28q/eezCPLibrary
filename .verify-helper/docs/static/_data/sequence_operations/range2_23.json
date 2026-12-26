@@ -1,0 +1,95 @@
+[
+  {
+    "id": "dynamic-nondecreasing-subarray-census",
+    "family": "range",
+    "title": "一点更新しながら指定区間内の非減少部分列を数える",
+    "problem": "整数列の一点を任意の値に置き換えながら、指定区間に含まれる非空の非減少な**連続**部分列の個数を求める。",
+    "result": "半開区間の答えを符号付き64ビットで返す。",
+    "path": "daily/algorithm/DynamicNondecreasingSubarrayCount.hpp",
+    "aliases": [
+      "CF1567E",
+      "Non-Decreasing Dilemma",
+      "非減少区間の動的個数"
+    ]
+  },
+  {
+    "id": "parallel-power-round-order-repair",
+    "family": "range",
+    "title": "二冪ずつ増加幅が変わる一斉加算で列を非減少にする",
+    "problem": "第 $t$ 回に好きな個数の相異なる位置を選び、それぞれに $2^{t-1}$ を加える。最少回数で列を非減少にし、各回どの位置を選ぶか復元できる形で返す。",
+    "result": "最少回数と点別のビットマスク。第 $t$ 回の選択は下から $t$ ビット目。",
+    "path": "daily/algorithm/ParallelPowerRoundIncrements.hpp",
+    "aliases": [
+      "CF1338A",
+      "Powered Addition",
+      "日替わり二冪一斉加算"
+    ]
+  },
+  {
+    "id": "bounded-replacements-common-mirror-sum",
+    "family": "range",
+    "title": "鏡位置の全ペアを共通和に揃える最少書換えを復元する",
+    "problem": "偶数長列の各値は $1\\ldots K$。値を同範囲の別の整数へ書き換えて、全ての鏡位置ペアの和を一致させる最少手数を求める。",
+    "result": "共通の和、最少変更数、完成列。",
+    "path": "daily/algorithm/MirroredCommonSumRepairs.hpp",
+    "aliases": [
+      "CF1343D",
+      "LC1674",
+      "Constant Palindrome Sum",
+      "Minimum Moves to Make Array Complementary"
+    ]
+  },
+  {
+    "id": "prefix-fruit-paid-coverage",
+    "family": "range",
+    "title": "品番と同数の後続商品が無料になる購入計画を復元する",
+    "problem": "一始まりの品番 $i$ の商品を買うと、次に並ぶ $i$ 品まで無料にできる。無料対象もあえて購入できる。全品取得に必要な最小支払いと購入位置を求める。",
+    "result": "最小費用と、実際に代金を支払う0始まり添字。",
+    "path": "daily/algorithm/FruitPurchaseCoveragePlan.hpp",
+    "aliases": [
+      "LC2944",
+      "LC2969",
+      "Minimum Number of Coins for Fruits",
+      "段階的な商品無料区間"
+    ]
+  },
+  {
+    "id": "alternating-weighted-disjoint-subarray-chain",
+    "family": "range",
+    "title": "交互の符号と逓減重みで互いに重ならない連続区間を選ぶ",
+    "problem": "整数列から左順にちょうど $K$ 個の非空区間を残す。第 $j$ 区間の和に $(-1)^{j-1}(K-j+1)$ を掛け、その合計を最大化する。",
+    "result": "得点の最大値。区間は隣接してよい。",
+    "path": "daily/algorithm/AlternatingWeightedSubarrayChain.hpp",
+    "aliases": [
+      "LC3077",
+      "Maximum Strength of K Disjoint Subarrays",
+      "逓減係数の区間列選択"
+    ]
+  },
+  {
+    "id": "forward-visits-with-parity-change-toll",
+    "family": "range",
+    "title": "前方だけを訪れ偶奇を切り替えるたび課金される最高得点",
+    "problem": "整数列の先頭から始め、その後は大きな添字へ好きに飛べる。訪問点の値を得るが、直前と偶奇が異なる移動には固定の費用がかかる。最高得点の道順を求める。",
+    "result": "到達できる最大得点と、飛び先を含む訪問添字列。",
+    "path": "daily/algorithm/ParityChangeVisitPlan.hpp",
+    "aliases": [
+      "LC2786",
+      "Visit Array Positions to Maximize Score",
+      "偶奇に応じた移動課金"
+    ]
+  },
+  {
+    "id": "single-aligned-segment-swap-best-row-total",
+    "family": "range",
+    "title": "二列の同位置区間を一度交換して片方の総和を最大化する",
+    "problem": "同長の整数列 $A,B$ に対し、高々一つの同位置区間を両列で交換する。得られる二列のうち大きい方の総和を最大化する。",
+    "result": "最大総和、どちらの列が得点を達成するか、交換する半開区間。",
+    "path": "daily/algorithm/CrossArraySingleSegmentSwap.hpp",
+    "aliases": [
+      "LC2321",
+      "Maximum Score Of Spliced Array",
+      "平行な区間を一回交換"
+    ]
+  }
+]
