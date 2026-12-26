@@ -47,7 +47,15 @@
       "interval-station-level-differences",
       "disjoint-peak-profit-territories",
       "minimum-tree-to-line-rewires",
-      "incomparable-tree-crew-pairs"
+      "incomparable-tree-crew-pairs",
+      "bounded-diameter-road-cut-count",
+      "root-connected-unit-clearing",
+      "alternating-depth-subtree-flips",
+      "root-reset-height-budget",
+      "largest-smallest-cut-region",
+      "maximum-leaf-removal-mileage",
+      "one-hub-monochrome-branches",
+      "single-rewire-centroid-candidates"
     ]
   },
   {
@@ -76,7 +84,8 @@
       "cyclic-preferred-server",
       "wheel-last-profitable-turn",
       "stack-washable-arrival-prefix",
-      "ordered-league-match-days"
+      "ordered-league-match-days",
+      "cyclic-timetable-task-span"
     ]
   },
   {
@@ -148,7 +157,8 @@
       "two-hand-ring-instructions",
       "left-reach-bowl-consolidation",
       "unicyclic-escape-to-loop",
-      "alternating-tree-territory-race"
+      "alternating-tree-territory-race",
+      "alternating-tree-tag-survival"
     ]
   },
   {
