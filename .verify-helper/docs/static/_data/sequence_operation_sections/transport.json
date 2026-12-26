@@ -21,7 +21,10 @@
       "clock-tree-starts",
       "directory-base-typing-cost",
       "minimum-traversal-potion-route",
-      "independent-tree-trip-discounts"
+      "independent-tree-trip-discounts",
+      "minimum-quadratic-road-degrees",
+      "tree-stock-redistribution",
+      "equal-edge-path-delegation"
     ]
   },
   {
@@ -98,7 +101,8 @@
       "neighbor-unit-transfer",
       "fuel-counted-city-walks",
       "calendar-ride-passes",
-      "alternating-barter-chain"
+      "alternating-barter-chain",
+      "single-use-roundtrip-fuel"
     ]
   },
   {
@@ -173,7 +177,10 @@
       "free-endpoint-required-city-tour",
       "two-new-barn-links",
       "whole-network-direction-flips",
-      "minimum-cable-end-rewires"
+      "minimum-cable-end-rewires",
+      "weighted-neighbor-demolition",
+      "successive-barn-closures",
+      "paired-portal-network-upgrades"
     ]
   },
   {
@@ -208,7 +215,10 @@
       "last-periodic-train-departures",
       "timetable-connection-delay",
       "fewest-cyclic-bus-boardings",
-      "time-budgeted-city-tolls"
+      "time-budgeted-city-tolls",
+      "ordered-hammers-wall-route",
+      "scheduled-road-subsequence",
+      "exponential-skipped-checkpoints"
     ]
   },
   {
