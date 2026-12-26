@@ -1,0 +1,133 @@
+[
+  {
+    "id": "translated-mask-overlap",
+    "family": "grid",
+    "title": "二つの図形を平行移動で重ねて最大一致数を求める",
+    "problem": "二つの二値長方形に対し、第一の図形の黒セルを整数ベクトルで平行移動して、第二の黒セルと重なる個数を最大にする。盤外へのはみ出しは許す。",
+    "result": "最大重なり数と移動ベクトル。",
+    "path": "daily/algorithm/TranslatedMaskOverlap.hpp",
+    "aliases": [
+      "LeetCode 835",
+      "Image Overlap",
+      "平行移動 黒セル 重なり最大"
+    ]
+  },
+  {
+    "id": "arrow-belt-fates",
+    "family": "grid",
+    "title": "全開始セルからベルトの出口または巡回入口を求める",
+    "problem": "各セルの矢印に従って毎回1セルだけ上下左右に運ばれる。全ての開始位置について、盤外に出る直前のセルか最初に入る閉路セル、そのセルまでの歩数と周期を求める。",
+    "result": "各セルの終点/巡回入口、そこへの歩数、巡回長（盤外なら0）。",
+    "path": "daily/algorithm/ArrowBeltFates.hpp",
+    "aliases": [
+      "ABC265 C",
+      "Belt Conveyor all starts",
+      "ベルトコンベヤ 出口 巡回入口"
+    ]
+  },
+  {
+    "id": "garden-boundary-sections",
+    "family": "grid",
+    "title": "同じ作物の各連結区画を囲む柵の長さと直線本数",
+    "problem": "文字盤の同じ文字で四連結な各区画について、面積、露出辺の長さ、外周と穴を取り囲む最大直線区間の本数を求める。同じ直線上でも離れた柵は別々に数える。",
+    "result": "各区画の先頭座標・文字・面積・周長・直線柵数。",
+    "path": "daily/algorithm/GardenBoundarySections.hpp",
+    "aliases": [
+      "Advent of Code 2024 Day 12",
+      "Garden Groups",
+      "畑 区画 直線柵 角の数"
+    ]
+  },
+  {
+    "id": "corner-product-trailing-zeros",
+    "family": "grid",
+    "title": "高々一度折れる経路の積の末尾ゼロ数を最大化する",
+    "problem": "正整数盤上で、行または列に沿って進み、高々一度だけ直角に曲がる経路を選ぶ。通過セルの積の末尾に並ぶ十進の0の数を最大にする経路を一つ求める。",
+    "result": "最大の末尾ゼロ数と、両端・曲がり角の座標。",
+    "path": "daily/algorithm/CornerProductTrailingZeros.hpp",
+    "aliases": [
+      "LeetCode 2245",
+      "Maximum Trailing Zeros in a Cornered Path",
+      "L字経路 積 末尾0"
+    ]
+  },
+  {
+    "id": "stay-or-step-reward-tour",
+    "family": "grid",
+    "title": "膨大な手数で移動か待機を選ぶ獲得点の最大値",
+    "problem": "整数報酬盤と開始セル、手数 K を与える。毎手、その場に残るか四近傍へ移り、手の終了時にいるセルの報酬を得る。ちょうど K 手後の最大総得点を求める。",
+    "result": "獲得点の最大値。",
+    "path": "daily/algorithm/StayOrStepRewardTour.hpp",
+    "aliases": [
+      "ABC358 G",
+      "AtCoder Tour",
+      "待機 格子 最大得点 大きいK"
+    ]
+  },
+  {
+    "id": "mountable-mirror-route",
+    "family": "grid",
+    "title": "設置可能な場所だけに鏡を置いて二点を結ぶ",
+    "problem": "壁のある直交格子で光線を水平または垂直に発射する。指定されたセルのみで光を直角に曲げられるとき、始点から終点へ届くための最少の鏡と設置位置を求める。",
+    "result": "光の進む順の鏡設置セル。届かない場合は空のoptional。",
+    "path": "daily/algorithm/MountableMirrorRoute.hpp",
+    "aliases": [
+      "BOJ 2151",
+      "BOJ 6087",
+      "Laser Communication",
+      "直角反射 鏡 設置可能セル"
+    ]
+  },
+  {
+    "id": "capped-straight-stroke-route",
+    "family": "grid",
+    "title": "壁を越えず一手で K マスまで直進する最短経路",
+    "problem": "壁付き長方形で、毎手一方向へ1〜Kセル移動し、途中で壁を越えることはできない。好きな位置で停止できるとき、始点から終点への最少手数と停止位置を求める。",
+    "result": "最短の停止位置列（始・終点を含む）、または不可能。",
+    "path": "daily/algorithm/CappedStraightStrokeRoute.hpp",
+    "aliases": [
+      "ABC170 F",
+      "Pond Skater",
+      "直線 K マス 最少手数 中途停止"
+    ]
+  },
+  {
+    "id": "iceberg-split-year",
+    "family": "grid",
+    "title": "露出した海の辺数だけ減る氷山が初めて分裂する年",
+    "problem": "各セルに氷山の高さがあり、0は海で盤外も海とする。毎年、年初に四近傍に接する海セル数だけ高さを減らし、0未満を0にする。正のセルが初めて二成分以上になる年、または分裂しないまま消えることを求める。",
+    "result": "初めて分裂した年。分裂せず全融解なら空。",
+    "path": "daily/algorithm/IcebergSplitYear.hpp",
+    "aliases": [
+      "BOJ 2573",
+      "Iceberg split year",
+      "氷山 海面 高さ減少 分裂"
+    ]
+  },
+  {
+    "id": "broken-mineral-cave",
+    "family": "grid",
+    "title": "水平に鉱石を一つ砕き浮いた塊を下へ落とす",
+    "problem": "床に支えられた鉱石の洞窟に、指定された行へ左・右交互に棒を投げる。最初の鉱石を砕き、床と四連結でなくなった一つの塊を形のまま垂直に落とす。全投擲後の盤面を求める。",
+    "result": "落下が終わった鉱石盤。",
+    "path": "daily/algorithm/BrokenMineralCave.hpp",
+    "aliases": [
+      "BOJ 2933",
+      "Mineral cave gravity",
+      "鉱石 棒 投擲 浮遊クラスタ"
+    ]
+  },
+  {
+    "id": "ice-block-firestorm",
+    "family": "grid",
+    "title": "部分正方形を回転して周囲の薄い氷を同時に減らす",
+    "problem": "辺長が2の冪の氷盤と指数列を与える。各手で盤を辺長 $2^L$ の正方形に分け、個別に90度時計回りに回す。その後、正の氷がある四近傍が3個未満の正セルは氷を1失う。最後の盤・氷の総量・最大連結氷面積を求める。",
+    "result": "最終盤、氷の総和、最大氷成分のセル数。",
+    "path": "daily/algorithm/IceBlockFirestorm.hpp",
+    "aliases": [
+      "BOJ 20058",
+      "Firestorm",
+      "部分正方形 回転 氷 同時融解"
+    ]
+  }
+]
