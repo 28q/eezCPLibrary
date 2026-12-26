@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-terminator-suffix-reference",
+    "family": "text",
+    "title": "共通接尾辞を共有する最短の参照テープ",
+    "problem": "語の列と終端文字に対し、各語を指定位置から次の終端文字まで読む形式で格納する最短テープと開始位置を求める。",
+    "result": "最短テープと各語の開始位置",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-terminator-suffix-reference",
+    "aliases": [
+      "LC820",
+      "Short Encoding of Words",
+      "接尾辞の参照テープ",
+      "終端付き単語格納"
+    ]
+  },
+  {
+    "id": "text-ordered-palindrome-word-pairs",
+    "family": "text",
+    "title": "順に連結して回文になる相異なる二添字を列挙",
+    "problem": "語列に対し、指定順に連結すると回文になる相異なる添字の順序対を全て求める。",
+    "result": "重複のない添字対（出力順は任意）",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-ordered-palindrome-word-pairs",
+    "aliases": [
+      "LC336",
+      "Palindrome Pairs",
+      "回文連結対",
+      "単語ペア列挙"
+    ]
+  },
+  {
+    "id": "text-shortest-dictionary-root",
+    "family": "text",
+    "title": "単語を最短の辞書語根に置き換える",
+    "problem": "語根辞書と単語に対し、接頭辞になっている最短の語根があれば単語をその語根に置換する。",
+    "result": "置換後の語（該当なしなら元の語）",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-shortest-dictionary-root",
+    "aliases": [
+      "LC648",
+      "Replace Words",
+      "最短の語根",
+      "接頭辞で単語を短縮"
+    ]
+  },
+  {
+    "id": "text-all-prefixes-in-dictionary",
+    "family": "text",
+    "title": "一字ずつ完成語を経由できる最長辞書語",
+    "problem": "辞書に対し、空語から1文字ずつ末尾に付け、各段階で辞書に含まれる語だけを経由して作れる最長の非空語を求める。",
+    "result": "最長同率なら辞書順最小、なければ nullopt",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-all-prefixes-in-dictionary",
+    "aliases": [
+      "LC720",
+      "Longest Word in Dictionary",
+      "完成語だけで追記",
+      "全接頭辞が辞書語"
+    ]
+  },
+  {
+    "id": "text-run-limited-greatest-subbag",
+    "family": "text",
+    "title": "同字ランの上限を守り在庫から最大の語を作る",
+    "problem": "文字の在庫と同字の連続長上限に対し、一部を捨ててもよいとして構成可能な辞書順最大語を求める。",
+    "result": "符号なしバイト順の最大語",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-run-limited-greatest-subbag",
+    "aliases": [
+      "LC2182",
+      "Construct String With Repeat Limit",
+      "余り廃棄可",
+      "同字ラン上限の最大語"
+    ]
+  },
+  {
+    "id": "text-rank-separated-neighbor-substitutions",
+    "family": "text",
+    "title": "隣り合う英字の順位差を2以上にする最少置換",
+    "problem": "英小文字列に対し、隣り合う文字のアルファベット順位差がどこでも2以上になるようにする最少1文字置換と結果を求める。",
+    "result": "最少置換数と完成語",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-rank-separated-neighbor-substitutions",
+    "aliases": [
+      "LC2957",
+      "Remove Adjacent Almost-Equal Characters",
+      "近すぎる隣字を置換",
+      "英字順位差の修復"
+    ]
+  },
+  {
+    "id": "text-flexible-source-match-intervals",
+    "family": "text",
+    "title": "自由に合わせる文字種を選び一致区間数を最大化",
+    "problem": "等長2文字列と種類数上限に対し、元の語の高々指定種類の文字を出現ごとに自由に変更して、一致する連続区間の個数を最大化する。",
+    "result": "最大の区間数と選んだ元の文字種",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-flexible-source-match-intervals",
+    "aliases": [
+      "CF1778C",
+      "Flexible String",
+      "一致区間の総数",
+      "文字種予算"
+    ]
+  },
+  {
+    "id": "text-unlisted-underscore-join",
+    "family": "text",
+    "title": "禁止一覧にない下線連結の名前を構成",
+    "problem": "非空成分語の列、禁止名集合、長さ範囲に対し、全成分を一度ずつ好きな順に並べ間に1個以上の下線を入れた未登録名を1つ求める。",
+    "result": "構成名、または不可能",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-unlisted-underscore-join",
+    "aliases": [
+      "ABC268D",
+      "Unique Username",
+      "下線の配分",
+      "禁止ユーザー名"
+    ]
+  },
+  {
+    "id": "text-odd-mirror-span-product",
+    "family": "text",
+    "title": "重ならない二つの奇数長回文の長さの積を最大化",
+    "problem": "文字列に対し、重ならない非空の奇数長回文区間を二つ選ぶとき、その長さの積の最大値を求める。",
+    "result": "最大積、二つ取れなければ0",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-odd-mirror-span-product",
+    "aliases": [
+      "LC1960",
+      "Maximum Product of the Length of Two Palindromic Substrings",
+      "奇数回文の積",
+      "二回文区間"
+    ]
+  },
+  {
+    "id": "text-expiring-position-equality",
+    "family": "text",
+    "title": "一時非表示と交換を挟んで二語の一致を照会",
+    "problem": "等長2語に対し、指定期限まで両語の同じ位置を比較から外す操作・任意2セルの交換・非表示位置を除く一致照会を時刻順に処理する。",
+    "result": "各照会時点の一致判定",
+    "path": "daily/string/WordSupplyAndMatching.hpp",
+    "anchor": "text-expiring-position-equality",
+    "aliases": [
+      "CF1840E",
+      "Character Blocking",
+      "期限つき位置隠し",
+      "文字交換と一致"
+    ]
+  }
+]
