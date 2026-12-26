@@ -1,0 +1,133 @@
+[
+  {
+    "id": "binary-image-quadtree",
+    "family": "grid",
+    "title": "二値の正方形画像を一様四分木に圧縮・展開する",
+    "problem": "一辺が2の冪の二値画像に対し、全域同色なら1文字、異なるなら左上・右上・左下・右下の4領域を再帰的に記す正規表現を構成する。また、辺長と括弧表現から画像を展開できる。",
+    "result": "正規な圧縮文字列、または復元画像。",
+    "path": "daily/algorithm/BinaryImageQuadtree.hpp",
+    "aliases": [
+      "BOJ 1992",
+      "QuadTree image compression",
+      "四分木 二値画像 圧縮 デコーダ"
+    ]
+  },
+  {
+    "id": "checker-patch-repaints",
+    "family": "grid",
+    "title": "指定寸法の一領域を市松模様にする最少塗り替え",
+    "problem": "二値盤の中から指定された縦横の長方形を一つ選び、セルを個別に塗り替えてその部分だけを市松模様にする。左上をどちらの色にしてもよいときの最少回数と配置を求める。",
+    "result": "選んだ左上座標・目標の左上色・最少塗り替え数。",
+    "path": "daily/algorithm/CheckerPatchRepaints.hpp",
+    "aliases": [
+      "BOJ 25682",
+      "chessboard repaint patch",
+      "部分盤 市松 塗り替え"
+    ]
+  },
+  {
+    "id": "ski-waypoint-threshold",
+    "family": "grid",
+    "title": "全ウェイポイントを往来できる最小の高低差制限",
+    "problem": "標高盤と複数の必須地点に対し、高低差が D 以下の隣接セルだけを移動してすべての必須地点を往来できるような最小 D を求める。",
+    "result": "全必須地点を含む連結成分ができる最小 D。",
+    "path": "daily/algorithm/SkiWaypointThreshold.hpp",
+    "aliases": [
+      "USACO Cross Country Skiing",
+      "ウェイポイント 標高差 閾値",
+      "ski difficulty threshold"
+    ]
+  },
+  {
+    "id": "shared-doors-for-two",
+    "family": "grid",
+    "title": "二人が外へ出るために一度だけ開けるドアの最少数",
+    "problem": "壁・廊下・閉じたドアの長方形で、指定した二人の開始セルから盤外に出る。開けたドアは両方の経路で何度でも使える。合計で開けるドアの最少数を求める。",
+    "result": "共通ドアを重複計上しない最少数。脱出不能なら空。",
+    "path": "daily/algorithm/SharedDoorsForTwo.hpp",
+    "aliases": [
+      "BOJ 9376",
+      "Prison Break shared doors",
+      "二人 脱出 共用するドア"
+    ]
+  },
+  {
+    "id": "territory-expansion-turns",
+    "family": "grid",
+    "title": "各陣営の速度と手番に従って空きマスを占有する",
+    "problem": "壁・空きマスと各陣営の初期領土を与える。陣営0,1,…が順に、自陣から自陣と空きが使える経路で速度分以内に届く全空きセルを占有する。これを繰り返した最終領土を求める。",
+    "result": "セルの所有者と各陣営の領土数。",
+    "path": "daily/algorithm/TerritoryExpansionTurns.hpp",
+    "aliases": [
+      "CF1105D",
+      "BOJ 16920",
+      "Kilani and the Game",
+      "速度別 領土拡大 手番"
+    ]
+  },
+  {
+    "id": "two-row-clearing-duel",
+    "family": "grid",
+    "title": "二段の道を先手が消した後の後手の最大得点を抑える",
+    "problem": "非負得点の2行盤で、先手と後手が順に左上から右下まで右・下に歩く。先手は自分が通った得点を0にし、後手は通った残存得点を集める。先手が後手の最大得点を最小にする値と両者の最善経路を求める。",
+    "result": "最適な後手の得点と、先手・後手が下に降りる列。",
+    "path": "daily/algorithm/TwoRowClearingDuel.hpp",
+    "aliases": [
+      "LeetCode 2017",
+      "Grid Game minimax",
+      "2行 経路 消去 後手"
+    ]
+  },
+  {
+    "id": "skyline-height-increases",
+    "family": "grid",
+    "title": "各行・各列のスカイラインを保ったまま建物を最大限に高くする",
+    "problem": "各セルの建物の高さを与える。任意のセルの高さを増やせるが、各行と各列の最大高度は変えてはいけない。増やせる総量の最大値と、それを実現する最終盤を求める。",
+    "result": "最大上昇量と、各セルが最大となる高さ盤。",
+    "path": "daily/algorithm/SkylineHeightIncreases.hpp",
+    "aliases": [
+      "LeetCode 807",
+      "Max Increase to Keep City Skyline",
+      "スカイライン 高さ 増加"
+    ]
+  },
+  {
+    "id": "population-border-averaging",
+    "family": "grid",
+    "title": "人口差が指定範囲の国境を開き連結成分ごとに均す",
+    "problem": "非負の人口盤と整数 L,R に対し、隣接セルの人口差の絶対値が L 以上 R 以下の国境をすべて開く。できた各連結成分を平均の床に同時更新する。国境が一つも開かなくなるまでの日数と最終盤を求める。",
+    "result": "人口を移した日数と安定した配置。",
+    "path": "daily/algorithm/PopulationBorderAveraging.hpp",
+    "aliases": [
+      "BOJ 16234",
+      "Population Movement",
+      "国境開放 成分 平均 更新"
+    ]
+  },
+  {
+    "id": "disjoint-paint-coat-gains",
+    "family": "grid",
+    "title": "重ならない長方形を高々二つ重ね塗りしてちょうど K 層を最大化する",
+    "problem": "現在の塗り回数を各セルに与える。互いにセルを共有しない軸平行長方形を高々二個まで追加で1回ずつ塗り、塗り回数がちょうど K になるセル数を最大化する。",
+    "result": "最大の面積と追加する半開長方形。",
+    "path": "daily/algorithm/DisjointPaintCoatGains.hpp",
+    "aliases": [
+      "USACO Painting the Barn Gold",
+      "paintbarn gold",
+      "ちょうど K 層 長方形2枚"
+    ]
+  },
+  {
+    "id": "comfortable-cow-closure",
+    "family": "grid",
+    "title": "四近傍の三方向が埋まった牛へ足りない仲間を追加する",
+    "problem": "指定された格子点に牛を1頭ずつ置く。四近傍のうち丁度3セルに仲間がいる牛があれば、残り1セルにも牛を追加する。これをなくなるまで繰り返すとき、各指定挿入後の追加頭数の最小値を求める。",
+    "result": "各時点の強制追加数。後から指定された既追加セルは以後、指定挿入として数え直す。",
+    "path": "daily/algorithm/ComfortableCowClosure.hpp",
+    "aliases": [
+      "USACO Comfortable Cows Silver",
+      "comfortable cows cascading",
+      "格子 牛 強制追加"
+    ]
+  }
+]

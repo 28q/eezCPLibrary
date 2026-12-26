@@ -1,0 +1,122 @@
+{
+  "boj2151": {
+    "url": "https://acmicpc.net/problem/2151",
+    "cases": [
+      [
+        "5\n***#*\n*.!.*\n*!.!*\n*.!.*\n*#***",
+        "2"
+      ]
+    ]
+  },
+  "boj6087": {
+    "url": "https://acmicpc.net/problem/6087",
+    "cases": [
+      [
+        "7 8\n.......\n......C\n......*\n*****.*\n....*..\n....*..\n.C..*..\n.......",
+        "3"
+      ]
+    ]
+  },
+  "boj2573": {
+    "url": "https://acmicpc.net/problem/2573",
+    "cases": [
+      [
+        "5 7\n0 0 0 0 0 0 0\n0 2 4 5 3 0 0\n0 3 0 2 5 2 0\n0 7 6 2 4 0 0\n0 0 0 0 0 0 0",
+        "2"
+      ]
+    ]
+  },
+  "boj2933": {
+    "url": "https://acmicpc.net/problem/2933",
+    "cases": [
+      [
+        "5 6\n......\n..xx..\n..x...\n..xx..\n.xxxx.\n1\n3",
+        "......\n......\n..xx..\n..xx..\n.xxxx."
+      ],
+      [
+        "8 8\n........\n........\n...x.xx.\n...xxx..\n..xxx...\n..x.xxx.\n..x...x.\n.xxx..x.\n5\n6 6 4 3 1",
+        "........\n........\n........\n........\n.....x..\n..xxxx..\n..xxx.x.\n..xxxxx."
+      ],
+      [
+        "7 6\n......\n......\nxx....\n.xx...\n..xx..\n...xx.\n....x.\n2\n6 4",
+        "......\n......\n......\n......\n..xx..\nxx.xx.\n.x..x."
+      ]
+    ]
+  },
+  "boj20058": {
+    "url": "https://acmicpc.net/problem/20058",
+    "cases": [
+      [
+        "3 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1",
+        "284\n64"
+      ],
+      [
+        "3 2\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2",
+        "280\n64"
+      ],
+      [
+        "3 5\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 0 3 2",
+        "268\n64"
+      ],
+      [
+        "3 10\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 0 3 2 1 2 3 2 3",
+        "248\n62"
+      ],
+      [
+        "3 10\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 4 5 6 7 8\n8 7 6 5 4 3 2 1\n1 2 3 1 2 3 1 2 3 1",
+        "246\n60"
+      ],
+      [
+        "3 10\n1 0 3 4 5 6 7 0\n8 0 6 5 4 3 2 1\n1 2 0 4 5 6 7 0\n8 7 6 5 4 3 2 1\n1 2 3 4 0 6 7 0\n8 7 0 5 4 3 2 1\n1 2 3 4 5 6 7 0\n0 7 0 5 4 3 2 1\n1 2 3 1 2 3 1 2 3 1",
+        "37\n9"
+      ]
+    ]
+  },
+  "abc170_f": {
+    "url": "https://atcoder.jp/contests/abc170/tasks/abc170_f?lang=en",
+    "cases": [
+      [
+        "3 5 2\r\n3 2 3 4\r\n.....\r\n.@..@\r\n..@..",
+        "5"
+      ],
+      [
+        "1 6 4\r\n1 1 1 6\r\n......",
+        "2"
+      ],
+      [
+        "3 3 1\r\n2 1 2 3\r\n.@.\r\n.@.\r\n.@.",
+        "-1"
+      ]
+    ]
+  },
+  "abc265_c": {
+    "url": "https://atcoder.jp/contests/abc265/tasks/abc265_c?lang=en",
+    "cases": [
+      [
+        "2 3\r\nRDU\r\nLRU",
+        "1 3"
+      ],
+      [
+        "2 3\r\nRRD\r\nULL",
+        "-1"
+      ],
+      [
+        "9 44\r\nRRDDDDRRRDDDRRRRRRDDDRDDDDRDDRDDDDDDRRDRRRRR\r\nRRRDLRDRDLLLLRDRRLLLDDRDLLLRDDDLLLDRRLLLLLDD\r\nDRDLRLDRDLRDRLDRLRDDLDDLRDRLDRLDDRLRRLRRRDRR\r\nDDLRRDLDDLDDRLDDLDRDDRDDDDRLRRLRDDRRRLDRDRDD\r\nRDLRRDLRDLLLLRRDLRDRRDRRRDLRDDLLLLDDDLLLLRDR\r\nRDLLLLLRDLRDRLDDLDDRDRRDRLDRRRLDDDLDDDRDDLDR\r\nRDLRRDLDDLRDRLRDLDDDLDDRLDRDRDLDRDLDDLRRDLRR\r\nRDLDRRLDRLLLLDRDRLLLRDDLLLLLRDRLLLRRRRLLLDDR\r\nRRRRDRDDRRRDDRDDDRRRDRDRDRDRRRRRRDDDRDDDDRRR",
+        "9 5"
+      ]
+    ]
+  },
+  "abc358_g": {
+    "url": "https://atcoder.jp/contests/abc358/tasks/abc358_g?lang=en",
+    "cases": [
+      [
+        "2 3 3\r\n1 2\r\n2 1 2\r\n3 4 5",
+        "14"
+      ],
+      [
+        "2 2 1000000000\r\n2 1\r\n100 100\r\n100 99",
+        "100000000000"
+      ]
+    ]
+  }
+}
