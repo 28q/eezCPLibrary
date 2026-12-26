@@ -5,6 +5,13 @@ on:
     branches:
     - main
 
+# Only the verification helper writes gh-pages. Keep the running verifier;
+# GitHub retains one pending run, replacing older pending runs with newer pushes.
+# Each PR's exact algorithm/doc checks remain independent.
+concurrency:
+  group: eezcp-gh-pages-publish-${{ github.repository }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -38,5 +45,15 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         YUKICODER_TOKEN: ${{ secrets.YUKICODER_TOKEN }}
         GH_PAT: ${{ secrets.GH_PAT }}
+        EEZ_VERIFY_EVIDENCE_DIR: ${{ runner.temp }}/eez-verify-evidence
       run: |
         python3 .verify-helper/docs/status/build_status.py publish
+
+    - name: Retain verification evidence even when publication is superseded
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: verification-evidence-${{ github.sha }}-${{ github.run_attempt }}
+        path: ${{ runner.temp }}/eez-verify-evidence/
+        if-no-files-found: ignore
+        retention-days: 14
