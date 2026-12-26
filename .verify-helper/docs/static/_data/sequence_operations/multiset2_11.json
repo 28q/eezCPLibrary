@@ -1,0 +1,159 @@
+[
+  {
+    "id": "bag-skill-width-budget-partitions",
+    "family": "multiset",
+    "title": "班ごとの最大値と最小値の差の合計が予算以下になる班分けを数える",
+    "problem": "番号付きの人がそれぞれ一つの技能値を持つ。全員を無名の空でない班へ分ける。各班の費用は最大技能値から最小技能値を引いたもの。",
+    "result": "全班の費用合計が上限以下となる分け方の個数を指定法で求める",
+    "path": "daily/algorithm/BudgetedSkillPartitions.hpp",
+    "aliases": [
+      "CSES1665",
+      "coding company",
+      "班分け 幅合計 制限 集合分割"
+    ]
+  },
+  {
+    "id": "bag-tolerant-apartment-matches",
+    "family": "multiset",
+    "title": "希望面積との許容差を守って部屋をできるだけ多く割り当てる",
+    "problem": "希望値を持つ人と、実値を持つ部屋がある。差の絶対値が $D$ 以下の人と部屋を一対一に対応させられる。",
+    "result": "対応数最大の割当を元の添字対で求める",
+    "path": "daily/algorithm/TolerantApartmentMatches.hpp",
+    "aliases": [
+      "CSES1084",
+      "apartments matching tolerance",
+      "希望面積 許容差 一人一部屋"
+    ]
+  },
+  {
+    "id": "bag-card-duel-outcome-permutations",
+    "family": "multiset",
+    "title": "勝敗数を指定したとき二人の札順の組を数える",
+    "problem": "二人がそれぞれ $1$ から $N$ を一枚ずつ持ち、全札を一枚ずつ出す。値が大きい人が勝ち、同値は引分とする。",
+    "result": "それぞれが $A,B$ 回勝つ二つの札順の組数と、条件を満たす一例を求める",
+    "path": "daily/algorithm/CardDuelOutcomeTable.hpp",
+    "aliases": [
+      "CSES3400",
+      "CSES3399",
+      "raab game wins losses permutations",
+      "勝数 負数 引分 デッキ順列"
+    ]
+  },
+  {
+    "id": "bag-uniform-dice-sum-range",
+    "family": "multiset",
+    "title": "独立な一様ダイスの合計点が指定範囲に入る確率を求める",
+    "problem": "各サイコロは1からその面数までを等確率で出す。全てを独立に一回ずつ振る。",
+    "result": "合計点の確率分布と、指定した閉区間内に入る確率を返す",
+    "path": "daily/algorithm/UniformDiceSumDistribution.hpp",
+    "aliases": [
+      "CSES1725",
+      "dice probability interval",
+      "異なる面数 ダイス 合計分布 区間確率"
+    ]
+  },
+  {
+    "id": "bag-best-of-repeated-prizes",
+    "family": "multiset",
+    "title": "重み付き抽選を繰り返して得る最高景品値の期待値を求める",
+    "problem": "各景品の値と正または0の抽選重みがある。同じ分布で独立に $N$ 回引き、一番大きい値を受け取る。",
+    "result": "受け取る値の期待値を返す",
+    "path": "daily/algorithm/RepeatedPrizeMaximum.hpp",
+    "aliases": [
+      "CSES1727",
+      "candy lottery expected maximum",
+      "反復抽選 最高値の期待値 景品"
+    ]
+  },
+  {
+    "id": "bag-exact-subset-gcd-histogram",
+    "family": "multiset",
+    "title": "選んだ品の最大公約数ごとに部分集合の数を集計する",
+    "problem": "明示された小さな正整数の袋から空でない添字集合を選ぶ。",
+    "result": "各正整数 $d$ について、選んだ値の最大公約数が $d$ に等しい場合の数を指定法で求める",
+    "path": "daily/algorithm/ExplicitSubsetGcdHistogram.hpp",
+    "aliases": [
+      "CSES3161",
+      "gcd subsets",
+      "公約数別 部分集合数 倍数ヒストグラム"
+    ]
+  },
+  {
+    "id": "bag-happy-participation-sizes",
+    "family": "multiset",
+    "title": "参加・不参加の全員が規模に納得できる人数を列挙する",
+    "problem": "各人にしきい値がある。参加者は参加人数が自分の値より大きいときだけ、不参加者は参加人数が自分の値より小さいときだけ満足する。",
+    "result": "全員が満足できる参加人数を昇順に返す",
+    "path": "daily/algorithm/HappyParticipationSizes.hpp",
+    "aliases": [
+      "LC2860",
+      "happy students group size",
+      "全員が満足 人数 閾値 参加と不参加"
+    ]
+  },
+  {
+    "id": "bag-reusable-recipe-unlocks",
+    "family": "multiset",
+    "title": "材料を消費せずに作れる料理を順番に解放する",
+    "problem": "最初から使える材料の集合があり、それぞれの料理には必要な材料リストが一つある。材料は使っても減らず、完成した料理も以後の材料にできる。",
+    "result": "使えるようになる全品と新しく作った料理の順番を求める",
+    "path": "daily/algorithm/ReusableRecipeUnlocks.hpp",
+    "aliases": [
+      "LC2115",
+      "find all possible recipes from given supplies",
+      "レシピ 材料依存 連鎖開放"
+    ]
+  },
+  {
+    "id": "bag-ranked-share-groups",
+    "family": "multiset",
+    "title": "同人数の各組で指定順位の品の価値を取り出す",
+    "problem": "全品を大きさ $s$ の組に分け、各組の価値の降順で $r$ 番目の品を受け取る。",
+    "result": "取り分総和の最大値と、実現する組の元添字を求める",
+    "path": "daily/algorithm/RankedShareGroups.hpp",
+    "aliases": [
+      "LC1561",
+      "maximum number of coins you can get",
+      "各組の順位 中央取り 取り分"
+    ]
+  },
+  {
+    "id": "bag-two-dimensional-coin-radius",
+    "family": "multiset",
+    "title": "二成分の硬貨を重ねて指定半径に届く最少枚数を求める",
+    "problem": "硬貨は二つの非負成分を持つ。各種類を何枚でも選び、成分別に合計した座標を $(x,y)$ とする。",
+    "result": " $x^2+y^2=R^2$ に届く最少枚数と使った硬貨の種類列を返す",
+    "path": "daily/algorithm/TwoDimensionalCoinRadius.hpp",
+    "aliases": [
+      "UVA10306",
+      "e-coins",
+      "二成分硬貨 円周 ちょうど 最少枚数"
+    ]
+  },
+  {
+    "id": "bag-triggered-rebate-shopping",
+    "family": "multiset",
+    "title": "一定額を超すと還元される店で満足度を最大にする",
+    "problem": "各品を高々一度買う。値札総計がしきい値を厳密に超えたときだけ一定額の還元を受け、それ以外は値札通り支払う。",
+    "result": "精算後の負担が予算以下になる購入の最大満足度と、その値札総計を求める",
+    "path": "daily/algorithm/TriggeredRebateShopping.hpp",
+    "aliases": [
+      "UVA10819",
+      "trouble of 13-dots",
+      "購入額 閾値超過 還元 予算の穴"
+    ]
+  },
+  {
+    "id": "bag-balanced-two-slot-chambers",
+    "family": "multiset",
+    "title": "各室二品までで部屋の重さを平均に近づける",
+    "problem": "質量のある品を、各室に高々二品ずつ全て割り当てる。室内の総質量と全室平均との絶対差を各室で取る。",
+    "result": "絶対差の総和を最小にする部屋割りと、最小値の厳密な分子を返す",
+    "path": "daily/algorithm/BalancedTwoSlotChambers.hpp",
+    "aliases": [
+      "UVa410",
+      "station balance",
+      "二枠の部屋 試料配分 平均絶対偏差"
+    ]
+  }
+]

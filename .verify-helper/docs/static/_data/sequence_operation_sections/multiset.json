@@ -21,7 +21,11 @@
       "bag-label-frequency-self-quota",
       "bag-score-frequency-classes",
       "bag-active-cohort-set-add",
-      "bag-global-label-substitute-total"
+      "bag-global-label-substitute-total",
+      "bag-recent-frequency-pops",
+      "bag-product-triples",
+      "bag-changing-output-leaders",
+      "bag-exact-subset-gcd-histogram"
     ]
   },
   {
@@ -51,7 +55,12 @@
       "bag-disjoint-equal-sum-barter",
       "bag-strict-winning-assignments",
       "bag-best-near-value-trade",
-      "bag-finite-deck-hand-strength"
+      "bag-finite-deck-hand-strength",
+      "bag-uniform-anchor-distance-allocation",
+      "bag-round-weighted-pair-scores",
+      "bag-tolerant-apartment-matches",
+      "bag-card-duel-outcome-permutations",
+      "bag-ranked-team-building-count"
     ]
   },
   {
@@ -85,7 +94,13 @@
       "bag-largest-midpoint-splits",
       "bag-bounded-diameter-groups",
       "bag-threshold-patience-stack-removal",
-      "bag-movable-group-maximum-floor"
+      "bag-movable-group-maximum-floor",
+      "bag-stable-gap-bridges",
+      "bag-skill-width-budget-partitions",
+      "bag-happy-participation-sizes",
+      "bag-ranked-share-groups",
+      "bag-balanced-two-slot-chambers",
+      "bag-fresh-batch-service-orders"
     ]
   },
   {
@@ -115,7 +130,8 @@
       "bag-uniform-domino-face",
       "bag-lossy-liquid-leveling",
       "bag-paired-or-single-increments",
-      "bag-next-lower-existing-level"
+      "bag-next-lower-existing-level",
+      "bag-full-and-partial-garden-score"
     ]
   },
   {
@@ -143,7 +159,15 @@
       "bag-three-note-exact-count",
       "bag-limited-display-or-cash",
       "bag-first-special-price-purchases",
-      "bag-roulette-target-credit"
+      "bag-roulette-target-credit",
+      "bag-live-limit-order-book",
+      "bag-floor-installment-repayment",
+      "bag-rising-daily-store-prices",
+      "bag-exact-two-component-purchase",
+      "bag-two-dimensional-coin-radius",
+      "bag-triggered-rebate-shopping",
+      "bag-base-and-double-toppings",
+      "bag-shopping-offer-baskets"
     ]
   },
   {
@@ -175,7 +199,13 @@
       "bag-square-rectangle-stick-stock",
       "bag-decimal-growth-population",
       "bag-overlapping-production-streams",
-      "bag-three-counter-transfers"
+      "bag-three-counter-transfers",
+      "bag-two-choice-priority-suffix",
+      "bag-reusable-recipe-unlocks",
+      "bag-capped-checkout-lanes",
+      "bag-stack-of-exercise-plates",
+      "bag-nearest-spare-integer-seats",
+      "bag-nth-periodic-service-start"
     ]
   },
   {
@@ -220,7 +250,21 @@
       "bag-reward-quest-cooldown",
       "bag-best-fixed-size-mixture",
       "bag-select-distinct-label-subsets",
-      "bag-subset-spread-total"
+      "bag-subset-spread-total",
+      "bag-three-nutrient-floor",
+      "bag-threshold-top-benefits",
+      "bag-diminishing-item-knapsack",
+      "bag-pivotal-voting-coalitions",
+      "bag-ranked-quarters-pursuit",
+      "bag-complete-series-bonuses",
+      "bag-stick-triangle-profiles",
+      "bag-weighted-completion-dishes",
+      "bag-uniform-dice-sum-range",
+      "bag-best-of-repeated-prizes",
+      "bag-teach-one-shared-language",
+      "bag-positional-ballot-ranking",
+      "bag-weight-quota-talent-ratio",
+      "bag-complete-two-distance-marks"
     ]
   },
   {
@@ -243,7 +287,11 @@
       "bag-absorb-or-edit-motes",
       "bag-adversarial-countdown-removals",
       "bag-limited-growth-multipliers",
-      "bag-consecutive-residue-discard-chain"
+      "bag-consecutive-residue-discard-chain",
+      "bag-exact-half-sum-cuts",
+      "bag-matching-face-pair-game",
+      "bag-extreme-one-or-two-disposals",
+      "bag-priority-quantum-completions"
     ]
   }
 ]
