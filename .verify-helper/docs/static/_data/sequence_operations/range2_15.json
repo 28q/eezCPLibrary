@@ -1,0 +1,93 @@
+[
+  {
+    "id": "length-multiple-range-alignment",
+    "family": "range",
+    "title": "区間長の倍数を各点へ足して三手以内で目標列にする",
+    "problem": "区間を選び、その長さの任意の整数倍を各位置に独立に加える。整数列 $P$ を同長の $Q$ にする三手以内の手順を求める。",
+    "result": "各手の半開区間と位置ごとの加算量。最短性は保証しない。",
+    "path": "daily/algorithm/LengthMultipleRangeAlignment.hpp",
+    "aliases": [
+      "CF1396A",
+      "Multiples of Length",
+      "区間長倍数の一斉補正"
+    ]
+  },
+  {
+    "id": "strictly-increasing-deque-harvest",
+    "family": "range",
+    "title": "両端から取った順が厳密増加になる最長の取り出し列",
+    "problem": "整数列の左端か右端を一つずつ取り、取り出した値が狭義増加になるようにする。最大回数の取り方を求める。",
+    "result": "最長手順を L（左）と R（右）の文字列で返す。",
+    "path": "daily/algorithm/IncreasingDequeHarvest.hpp",
+    "aliases": [
+      "CF1157C2",
+      "Increasing Subsequence (Hard Version)",
+      "両端採取の厳密増加列"
+    ]
+  },
+  {
+    "id": "alternating-one-two-session-cost",
+    "family": "range",
+    "title": "交互に一個か二個を処理し片方の費用を最小にする",
+    "problem": "並んだ仕事を二人が交互に処理する。一回で先頭から一個または二個を選び、先手だけがその仕事の費用を支払う。二人が協力するときの最小総費用を求める。",
+    "result": "最小費用と各交代時に処理する個数。",
+    "path": "daily/algorithm/AlternatingTowerSessions.hpp",
+    "aliases": [
+      "CF1418C",
+      "Mortal Kombat Tower",
+      "交互セッションの最小負担"
+    ]
+  },
+  {
+    "id": "skipped-trap-suffix-surcharge",
+    "family": "range",
+    "title": "飛ばすたび後続が割増になる列の最小支払額",
+    "problem": "列の各位置を通って基礎額に過去のスキップ数を加えた額を払うか、その位置を無料で飛ばす。高々 $K$ 回飛ばせるとき、総支払額を最小化する。",
+    "result": "最小額と飛ばす位置の昇順列。同額なら少ないスキップを選ぶ。",
+    "path": "daily/algorithm/DeferredTrapSkippedCosts.hpp",
+    "aliases": [
+      "CF1684D",
+      "Traps",
+      "後続割増つきスキップ"
+    ]
+  },
+  {
+    "id": "promotion-chain-saving-days",
+    "family": "range",
+    "title": "賃金上昇の研修をはさみ目標額への日数を最小化する",
+    "problem": "初期資金零から各日、現在の等級の賃金を得るか、費用を払って次の等級へ昇る。賃金が非減少の列で、目標額を貯める最少日数を求める。",
+    "result": "最小日数、最終等級、各等級で働く日数。昇格そのものに各一日かかる。",
+    "path": "daily/algorithm/LinearPromotionSavings.hpp",
+    "aliases": [
+      "CF1512F",
+      "Education",
+      "日当と昇格費の最短貯蓄"
+    ]
+  },
+  {
+    "id": "cyclic-increasing-day-vacation",
+    "family": "range",
+    "title": "月内で一ずつ増える報酬から連続休日を選ぶ",
+    "problem": "各月の日数が与えられ、その月の第 $d$ 日の報酬が $d$。同じ暦を繰り返す一周期の中から指定日数だけ連続して取り、合計が最大になる日程を求める。",
+    "result": "最大報酬と終了する月・日（0始まりの月、1始まりの日）。零日なら終了月は -1。",
+    "path": "daily/algorithm/CyclicIncreasingDayVacation.hpp",
+    "aliases": [
+      "CF1358D",
+      "The Best Vacation",
+      "日番号報酬の周期区間"
+    ]
+  },
+  {
+    "id": "expiring-capacity-appointment-batches",
+    "family": "range",
+    "title": "開封後の期限と待ち時間を守る最少バッチ",
+    "problem": "到着時刻の昇順列がある。各人は到着後 $W$ まで待て、一バッチは開封後 $D$ まで、最大 $K$ 人に利用できる。全員を処理する最少のバッチ数を求める。",
+    "result": "各バッチに割り当てる連続した到着位置と開封時刻。",
+    "path": "daily/algorithm/ExpiringBatchAppointments.hpp",
+    "aliases": [
+      "CF1804B",
+      "Vaccination",
+      "期限付きバッチの開封時刻"
+    ]
+  }
+]
