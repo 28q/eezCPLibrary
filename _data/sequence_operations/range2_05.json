@@ -1,0 +1,132 @@
+[
+  {
+    "id": "maximum-block-broadcast-sum",
+    "family": "range",
+    "title": "長さ制限内の各ブロックを最大値で塗り総和を最大にする",
+    "problem": "列を長さ $K$ 以下の非空区間に分け、区間内をその最大値で一括上書きする。最終総和を最大にする分割を求める。",
+    "result": "最大総和と各区間の右端（0 始まり、右端を含まない）。",
+    "path": "daily/algorithm/BlockMaximumBroadcast.hpp",
+    "aliases": [
+      "LC1043",
+      "Partition Array for Maximum Sum",
+      "ブロック最大値を複写"
+    ]
+  },
+  {
+    "id": "adjacent-sum-palindrome-merges",
+    "family": "range",
+    "title": "隣接和への縮約で回文の整数列を最少回数で作る",
+    "problem": "正整数列の隣り合う二要素をその和に置き換えられる。回文列にする最少回数と、最後に一つにする各ブロックの位置を求める。",
+    "result": "最少縮約回数と左から並べたブロックの右端。",
+    "path": "daily/algorithm/AdjacentSumPalindromeMerges.hpp",
+    "aliases": [
+      "LC2422",
+      "Merge Operations to Turn Array Into a Palindrome",
+      "隣接和回文化"
+    ]
+  },
+  {
+    "id": "fewest-and-sum-most-blocks",
+    "family": "range",
+    "title": "各ブロックの AND の総和を最小にした上で個数を最大にする",
+    "problem": "非負整数列を連続ブロックに分ける。各ブロックのビット AND の総和を最小化し、その最小値を保てる最多ブロック数の分割を一つ求める。",
+    "result": "AND 総和の最小値と分割の右端。",
+    "path": "daily/algorithm/ZeroAndSegmentPacking.hpp",
+    "aliases": [
+      "LC2871",
+      "Split Array Into Maximum Number of Subarrays",
+      "ゼロAND区間を最大パック"
+    ]
+  },
+  {
+    "id": "same-sum-extreme-pair-erasure",
+    "family": "range",
+    "title": "列の端から同じ和になる二個ずつをできるだけ多く消す",
+    "problem": "先頭二個・末尾二個・各端一個のいずれかを消去できる。毎回消す二数の和が同じになる手順の最大回数を求める。",
+    "result": "最大手数。二個未満なら 0。",
+    "path": "daily/algorithm/SameCostEndPairRemoval.hpp",
+    "aliases": [
+      "LC3040",
+      "Maximum Number of Operations With the Same Score II",
+      "三択両端二個消去"
+    ]
+  },
+  {
+    "id": "retain-longest-strict-mountain",
+    "family": "range",
+    "title": "部分列削除で両斜面を持つ厳密な山形を残す",
+    "problem": "任意の位置を削除し、少なくとも一回ずつ狭義増加と狭義減少をする山形列を作る。元の順序を保ち、残す個数を最大化する。",
+    "result": "最長山形を実現する元の添字列。構成できない場合は `nullopt`。",
+    "path": "daily/algorithm/MaximumStrictMountainRetention.hpp",
+    "aliases": [
+      "LC1671",
+      "Minimum Number of Removals to Make Mountain Array",
+      "最長bitonic部分列の証人"
+    ]
+  },
+  {
+    "id": "coupled-suffix-dial-alignment",
+    "family": "range",
+    "title": "増加が後続へ連動する十進ダイヤル列を目標に合わせる",
+    "problem": "十進数字列の位置 $i$ で、接尾辞全体を 1 増やすか、その一点だけを 1 減らす。数字は 10 で循環する。目標列までの最小回転数を求める。",
+    "result": "最小回転数と位置順の符号付き回転。正なら接尾辞加算、負なら一点減算。",
+    "path": "daily/algorithm/CoupledSuffixDialAlignment.hpp",
+    "aliases": [
+      "BOJ2494",
+      "숫자 맞추기",
+      "接尾辞連動ダイヤル"
+    ]
+  },
+  {
+    "id": "count-covered-fixed-width-stamp-words",
+    "family": "range",
+    "title": "固定幅の単色スタンプで全面を塗れる配色数を求める",
+    "problem": "長さ $N$ の空の列に、$M$ 色から選んだ幅 $K$ の単色スタンプを上書きできる。空白を残さず作れる相異なる最終配色を数える。",
+    "result": "配色数を指定した正整数で割った余り。塗り順違いは数えない。",
+    "path": "daily/algorithm/FixedWidthStampWordCount.hpp",
+    "aliases": [
+      "USACO 2018 January Gold Stamp Painting",
+      "上書きスタンプの配色数",
+      "monochrome run count"
+    ]
+  },
+  {
+    "id": "ordered-brush-unpainted-gap",
+    "family": "range",
+    "title": "指定区間を塗らずに残したときに必要な濃色上書きの筆数を求める",
+    "problem": "区間を一色に塗る一筆を繰り返す。上書きは同じ色かより濃い色だけ。目標色列の指定区間を空白のまま、それ以外を一致させる最小筆数を答える。",
+    "result": "複数の空白区間候補を独立に問い合わせる索引。",
+    "path": "daily/algorithm/OrderedBrushGapIndex.hpp",
+    "aliases": [
+      "USACO 2021 January Silver No Time to Paint",
+      "空白区間の両側の筆数",
+      "濃色のみ上書き"
+    ]
+  },
+  {
+    "id": "adjacent-pair-decrement-equality",
+    "family": "range",
+    "title": "隣接二点の同時減算だけで全点を最少手数で揃える",
+    "problem": "非負整数列で隣接二点の値を同時に 1 減らす。負値を作らず全要素を同じにする最少回数と、各辺での回数を求める。",
+    "result": "最少手数、最後の共通値、辺ごとの回数。揃えられなければ `nullopt`。",
+    "path": "daily/algorithm/AdjacentPairDecrementEquality.hpp",
+    "aliases": [
+      "USACO 2022 January Bronze Drought",
+      "隣接二点の同時消費",
+      "pair feeding"
+    ]
+  },
+  {
+    "id": "three-mode-limited-switch-rewards",
+    "family": "range",
+    "title": "三つの設定を予算内で切り替えて時刻別の得点を最大化する",
+    "problem": "各時刻で三つのモードから一つを選び、そのモードの得点を受け取る。初回の選択は無料で、以降のモード変更は $K$ 回以内として総得点を最大化する。",
+    "result": "最大総得点。負の得点でも毎時刻一つを選ぶ。",
+    "path": "daily/algorithm/ThreeModeSwitchBudget.hpp",
+    "aliases": [
+      "USACO 2017 January Gold Hoof Paper Scissors",
+      "三モード変更回数制限",
+      "HPS strategy switches"
+    ]
+  }
+]

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "falling-horizontal-bars",
+    "family": "grid",
+    "title": "同時に落下する横棒の停止行",
+    "problem": "長方形の盤に重ならない横棒を置き、他の棒や床に支えられるまで全てを下へ落とす。すべてが停止したときの各棒の行番号を求める。",
+    "result": "入力順の停止行。",
+    "path": "daily/algorithm/FallingHorizontalBars.hpp",
+    "aliases": [
+      "ABC382 F",
+      "Falling Bars",
+      "横棒 落下 停止行"
+    ]
+  },
+  {
+    "id": "column-add-row-reset-queries",
+    "family": "grid",
+    "title": "列区間への加算・行全体の初期化後の点の値",
+    "problem": "全0の整数行列で、連続する列への全行加算、指定行全体を定数にする代入、セル値照会が順に与えられる。全照会への答えを求める。",
+    "result": "照会順の64ビット整数列。",
+    "path": "daily/algorithm/ColumnAddRowResetQueries.hpp",
+    "aliases": [
+      "ABC253 F",
+      "Operations on a Matrix",
+      "列加算 行代入 一点取得"
+    ]
+  },
+  {
+    "id": "sparse-margin-table",
+    "family": "grid",
+    "title": "行和と列和を満たす疎な非負整数表を構成する",
+    "problem": "各行・各列の目標和が与えられる。それらと一致する非負整数行列を、非零セルの列として構成する。",
+    "result": "一致する疎行列、または不可能。",
+    "path": "daily/algorithm/SparseMarginTable.hpp",
+    "aliases": [
+      "LeetCode 1605",
+      "Find Valid Matrix Given Row and Column Sums",
+      "行和 列和 非負行列 復元"
+    ]
+  },
+  {
+    "id": "dual-axis-label-placement",
+    "family": "grid",
+    "title": "上下と左右の順序制約を満たすラベルの座標を作る",
+    "problem": "相異なる N ラベルを N 行 N 列に、一行一列につき一つずつ配置する。上下関係・左右関係として指定された厳密な先行制約をすべて満たす座標を求める。",
+    "result": "各ラベルの座標。矛盾時は nullopt。",
+    "path": "daily/algorithm/DualAxisLabelPlacement.hpp",
+    "aliases": [
+      "LeetCode 2392",
+      "Build a Matrix With Conditions",
+      "上下左右 ラベル 順序制約"
+    ]
+  },
+  {
+    "id": "increasing-rook-cell-chain",
+    "family": "grid",
+    "title": "同行・同列で値を増やしながら進む最長の列",
+    "problem": "整数行列の任意のセルから始め、同じ行または同じ列の任意のより大きな値へ移れる。訪問するセル数が最大となる経路を一つ求める。",
+    "result": "最大長を達成するセル列。",
+    "path": "daily/algorithm/IncreasingRookCellChain.hpp",
+    "aliases": [
+      "LeetCode 2713",
+      "Maximum Strictly Increasing Cells in a Matrix",
+      "行列 昇順 飛車 最長路"
+    ]
+  },
+  {
+    "id": "right-down-jump-visits",
+    "family": "grid",
+    "title": "各床の跳躍上限で右下まで訪問する最少セル数",
+    "problem": "非負整数の盤で各セルからその値以下の正の距離だけ右または下へ跳べる。左上から右下へ着くまでの最少訪問数を求める。",
+    "result": "両端を含む最少訪問セル数。到達不能なら −1。",
+    "path": "daily/algorithm/RightDownJumpVisits.hpp",
+    "aliases": [
+      "LeetCode 2617",
+      "Minimum Number of Visited Cells in a Grid",
+      "跳躍上限 最少訪問マス"
+    ]
+  },
+  {
+    "id": "lateral-cost-row-selection",
+    "family": "grid",
+    "title": "行ごとに一つの値を取り横移動の費用を引く",
+    "problem": "整数の得点表から各行ちょうど一セルを選ぶ。次行に移るとき、列の違いの絶対値と指定された単価の積だけ費用を払う。合計得点から費用を引いた最大値を求める。",
+    "result": "費用を差し引いた最適な得点。",
+    "path": "daily/algorithm/LateralCostRowSelection.hpp",
+    "aliases": [
+      "LeetCode 1937",
+      "Maximum Number of Points with Cost",
+      "行ごと選択 横移動費用"
+    ]
+  },
+  {
+    "id": "dungeon-initial-health",
+    "family": "grid",
+    "title": "単調な経路で体力を常に正に保つ最小初期値",
+    "problem": "各マスに体力増減がある盤で、左上と右下を含む右・下移動経路のすべての時点で体力を正に保つ。必要な最小初期体力を求める。",
+    "result": "入場前に必要な正の最小体力。",
+    "path": "daily/algorithm/DungeonInitialHealth.hpp",
+    "aliases": [
+      "LeetCode 174",
+      "Dungeon Game",
+      "ダンジョン 初期体力"
+    ]
+  },
+  {
+    "id": "residue-monotone-path-count",
+    "family": "grid",
+    "title": "経路和が指定の余りになる単調路を数える",
+    "problem": "整数の長方形格子と正整数 K が与えられる。右・下だけの左上から右下への経路のうち、通るセル値の総和が K を法として指定値になる本数を求める。",
+    "result": "経路数を指定の正の法で割った余り。",
+    "path": "daily/algorithm/ResidueMonotonePathCount.hpp",
+    "aliases": [
+      "LeetCode 2435",
+      "Paths in Matrix Whose Sum Is Divisible by K",
+      "格子 経路和 剰余"
+    ]
+  },
+  {
+    "id": "matrix-rank-compression",
+    "family": "grid",
+    "title": "同行・同列の大小と等号を保存する最小の順位行列",
+    "problem": "各行と各列の任意の2セルについて、元の大小・等号をちょうど保つよう正整数の順位を付ける。成分ごとに最小の順位表を求める。",
+    "result": "最小の順位行列。",
+    "path": "daily/algorithm/MatrixRankCompression.hpp",
+    "aliases": [
+      "LeetCode 1632",
+      "Rank Transform of a Matrix",
+      "行列の順位変換"
+    ]
+  }
+]

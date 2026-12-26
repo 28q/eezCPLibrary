@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-nearest-other-palindrome",
+    "family": "text",
+    "title": "数値差が最小の別の十進回文を求める",
+    "problem": "非負整数の正規十進表記に対し、自身とは異なる非負回文のうち数値差の絶対値が最小のものを求める。",
+    "result": "最寄りの回文（同点なら小さい方）",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-nearest-other-palindrome",
+    "aliases": [
+      "LC564",
+      "最も近い回文",
+      "nearest palindromic number",
+      "桁境界"
+    ]
+  },
+  {
+    "id": "text-descending-unit-decimal-cuts",
+    "family": "text",
+    "title": "1ずつ減少する数列へ十進文字列を切断",
+    "problem": "十進文字列に対し、先頭ゼロを許して、ちょうど1ずつ減少する非負整数2個以上の列へ分割できるか求める。",
+    "result": "区間の排他的右端または不可能",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-descending-unit-decimal-cuts",
+    "aliases": [
+      "LC1849",
+      "降順の連続整数",
+      "splitting descending consecutive values",
+      "零埋め"
+    ]
+  },
+  {
+    "id": "text-prime-head-decimal-segments",
+    "family": "text",
+    "title": "素数数字で始まり非素数数字で終わる分割数",
+    "problem": "数字列と片数・最短片長に対し、各片の先頭が2,3,5,7で末尾がそれ以外となる分割の通り数を求める。",
+    "result": "法1000000007の分割数",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-prime-head-decimal-segments",
+    "aliases": [
+      "LC2478",
+      "Beautiful Partitions",
+      "桁境界DP",
+      "素数数字で開始"
+    ]
+  },
+  {
+    "id": "text-binary-increment-halve-steps",
+    "family": "text",
+    "title": "奇数を1増やし偶数を半分にして1まで進める",
+    "problem": "正整数の二進表記に対し、偶数を2で割り奇数に1を加える規則で1に至る手数を求める。",
+    "result": "厳密な操作数",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-binary-increment-halve-steps",
+    "aliases": [
+      "LC1404",
+      "繰り上がりと半減",
+      "binary reduction steps",
+      "odd increment"
+    ]
+  },
+  {
+    "id": "text-binary-two-rule-maximum",
+    "family": "text",
+    "title": "二つの隣接書換えで最大の二進列を作る",
+    "problem": "二進列に対し、00を10にする操作と10を01にする操作を任意回用いて得られる辞書順最大列を求める。",
+    "result": "最大の到達列",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-binary-two-rule-maximum",
+    "aliases": [
+      "LC1702",
+      "Maximum Binary String After Change",
+      "00→10 と10→01",
+      "隣接書換え"
+    ]
+  },
+  {
+    "id": "text-middle-bit-mirror-word",
+    "family": "text",
+    "title": "中央1と反転補数で増殖する語の指定ビット",
+    "problem": "0から始め、現語・1・現語の逆順補数を連結する規則を段階的に適用した語に対し、指定位置のビットを求める。",
+    "result": "指定位置が1か",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-middle-bit-mirror-word",
+    "aliases": [
+      "LC1545",
+      "Find Kth Bit in Nth Binary String",
+      "逆順補数再帰",
+      "中央ビット"
+    ]
+  },
+  {
+    "id": "text-unequal-digit-halves-game",
+    "family": "text",
+    "title": "交互に空欄を埋めて左右の桁和を競う",
+    "problem": "偶数長の十進数字と空欄の列に対し、任意の空欄に0から9を交互に書き、先手が左右の和を異ならせて勝てるか求める。",
+    "result": "双方最善時の先手勝敗",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-unequal-digit-halves-game",
+    "aliases": [
+      "LC1927",
+      "Sum Game",
+      "桁和対戦",
+      "穴埋めゲーム"
+    ]
+  },
+  {
+    "id": "text-maximum-digit-supply-palindrome",
+    "family": "text",
+    "title": "与えられた桁の一部から最大の回文数を組み立てる",
+    "problem": "空でない十進桁の袋に対し、一部または全部を任意順に使い、先頭ゼロのない最大の回文数を求める。",
+    "result": "最大の回文の十進表記",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-maximum-digit-supply-palindrome",
+    "aliases": [
+      "LC2384",
+      "Largest Palindromic Number",
+      "桁の袋",
+      "回文構成"
+    ]
+  },
+  {
+    "id": "text-three-equal-onecount-splits",
+    "family": "text",
+    "title": "1の個数をそろえる二進列の三分割",
+    "problem": "二進列に対し、1の個数が等しい3個の非空連続片へ切る方法数を求める。",
+    "result": "法1000000007の分割数",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-three-equal-onecount-splits",
+    "aliases": [
+      "LC1573",
+      "Number of Ways to Split a String",
+      "二進三分割",
+      "1個数均等"
+    ]
+  },
+  {
+    "id": "text-single-global-digit-remap-extremes",
+    "family": "text",
+    "title": "同じ桁の一斉置換で得られる数の最大差",
+    "problem": "正整数の十進表記に対し、1種類の桁の全出現を1種類に置換して得られる正規表記の最大・最小とその差を求める。",
+    "result": "最大・最小・差の任意精度十進表記",
+    "path": "daily/string/DecimalAndBinaryWordChanges.hpp",
+    "anchor": "text-single-global-digit-remap-extremes",
+    "aliases": [
+      "LC1432",
+      "Max Difference You Can Get From Changing an Integer",
+      "全出現桁置換",
+      "極値の差"
+    ]
+  }
+]

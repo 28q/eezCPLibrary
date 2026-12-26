@@ -19,6 +19,10 @@ data:
     title: "\u8FBA\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048\
       \uFF08\u51FA\u529B\u56DE\u6570\u306E\u4E0A\u9650\u3092\u4FDD\u8A3C\uFF09"
   - icon: ':warning:'
+    path: daily/algorithm/MatrixRankCompression.hpp
+    title: "\u540C\u884C\u30FB\u540C\u5217\u306E\u5927\u5C0F\u3068\u7B49\u53F7\u3092\
+      \u4FDD\u5B58\u3059\u308B\u6700\u5C0F\u306E\u9806\u4F4D\u884C\u5217"
+  - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
@@ -155,6 +159,9 @@ data:
     path: tests/rectangle_intersection_components.cpp
     title: tests/rectangle_intersection_components.cpp
   - icon: ':warning:'
+    path: tests/sequence_grid2_02.cpp
+    title: tests/sequence_grid2_02.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   - icon: ':warning:'
@@ -258,6 +265,7 @@ data:
   - data-structure/UnionFind.hpp
   - daily/algorithm/SwapRearrangement.hpp
   - daily/algorithm/LeafRoutedEdgeSwaps.hpp
+  - daily/algorithm/MatrixRankCompression.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/DiskUnionMeasure.hpp
@@ -289,6 +297,7 @@ data:
   - tests/daily_standard_structures.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
   - tests/daily_suffix_prefix_overlap_index.cpp
+  - tests/sequence_grid2_02.cpp
   - tests/fast_edge_range_connectivity.cpp
   - tests/daily_graph_constrained_spanning.cpp
   - tests/daily_exact_color_spanning_forest.cpp

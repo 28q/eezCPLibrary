@@ -21,6 +21,9 @@ data:
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
   - icon: ':warning:'
+    path: daily/string/WordSelectionAndBrackets.hpp
+    title: "\u62EC\u5F27\u30FB\u8A9E\u306E\u9078\u629E\u30FB\u8F9E\u66F8\u7167\u5408"
+  - icon: ':warning:'
     path: tests/daily_one_interval_rearrangement.cpp
     title: tests/daily_one_interval_rearrangement.cpp
   - icon: ':warning:'
@@ -38,6 +41,9 @@ data:
   - icon: ':warning:'
     path: tests/fixed_string_operations_03.cpp
     title: tests/fixed_string_operations_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_05.cpp
+    title: tests/sequence_text2_05.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -107,10 +113,12 @@ data:
   - daily/string/PalindromeEditOperations.hpp
   - daily/string/PalindromeRangeCounts.hpp
   - daily/string/PalindromeRadiiReconstruction.hpp
+  - daily/string/WordSelectionAndBrackets.hpp
   - tests/daily_substring_queries.cpp
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_one_interval_rearrangement.cpp
   - tests/fixed_string_operations_03.cpp
+  - tests/sequence_text2_05.cpp
   - tests/daily_string.cpp
   - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

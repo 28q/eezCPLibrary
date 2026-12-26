@@ -1,0 +1,182 @@
+[
+  {
+    "id": "text-undo-reverse-word-insertion",
+    "family": "text",
+    "title": "逆語を一度挿入した列から原語を復元",
+    "problem": "ある語の切れ目に語全体の逆順を挿入してできたバイト列に対し、元の語と挿入位置を1組求める。",
+    "result": "復元語と位置または不可能",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-undo-reverse-word-insertion",
+    "aliases": [
+      "ABC284F",
+      "ABCBAC",
+      "逆語の挿入復元",
+      "reverse insertion"
+    ]
+  },
+  {
+    "id": "text-wildcard-ends-splice-cuts",
+    "family": "text",
+    "title": "両端から繋いでワイルドカード語と一致する切れ目",
+    "problem": "2本のバイト列に対し、元列の先頭と末尾を目標長へつなぎ、両側のワイルドカードを埋めて一致できる全ての境界を求める。",
+    "result": "可能な先頭側の採用長",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-wildcard-ends-splice-cuts",
+    "aliases": [
+      "ABC287D",
+      "Match or Not",
+      "両端ワイルドカード",
+      "prefix suffix wildcard splice"
+    ]
+  },
+  {
+    "id": "text-ordered-joins-embed-target",
+    "family": "text",
+    "title": "目標を部分列に含む順序付き二語連結を数える",
+    "problem": "語のリストと目標語に対し、選んだ2語を順に連結すると目標を部分列として含む添字対の個数を求める。",
+    "result": "順序付き添字対数",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-ordered-joins-embed-target",
+    "aliases": [
+      "ABC324E",
+      "Joint Two Strings",
+      "二語の結合",
+      "pair subsequence"
+    ]
+  },
+  {
+    "id": "text-insert-distinct-superwords",
+    "family": "text",
+    "title": "任意文字を挿入してできる相異なる拡張語数",
+    "problem": "固定アルファベット上の1語に対し、指定個数の文字を任意位置に挿入して得られる異なる語の個数を求める。",
+    "result": "法1000000007の結果数",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-insert-distinct-superwords",
+    "aliases": [
+      "ABC171F",
+      "Strivore",
+      "挿入後の相異文字列",
+      "distinct insertion superwords"
+    ]
+  },
+  {
+    "id": "text-erase-matched-parenthetical-blocks",
+    "family": "text",
+    "title": "対応する括弧で囲まれた本文を全て除去",
+    "problem": "不整合も許す括弧混じりのバイト列に対し、対応する括弧とその内側を削除して残った本文を求める。",
+    "result": "対応しない括弧を保つ残存列",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-erase-matched-parenthetical-blocks",
+    "aliases": [
+      "ABC307D",
+      "Mismatched Parentheses",
+      "括弧内削除",
+      "erase parenthetical spans"
+    ]
+  },
+  {
+    "id": "text-periodic-word-consecutive-copies",
+    "family": "text",
+    "title": "周期無限列に連続して置ける指定語の最大個数",
+    "problem": "非空の周期語と非空の指定語に対し、周期語を無限反復した列のある位置から指定語を連続何個読めるかの最大とその開始位置を求める。",
+    "result": "有限最大値と開始位相、または無限",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-periodic-word-consecutive-copies",
+    "aliases": [
+      "ABC135F",
+      "Strings of Eternity",
+      "周期語の連鎖",
+      "pattern run on infinite word"
+    ]
+  },
+  {
+    "id": "text-mirrored-chunk-partition",
+    "family": "text",
+    "title": "左右で同じ断片になる最多の回文状分割",
+    "problem": "バイト列に対し、対称位置の断片が同一となる非空連続片への分割のうち、最大片数のものを求める。",
+    "result": "最適分割の排他的右端",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-mirrored-chunk-partition",
+    "aliases": [
+      "LC1147",
+      "チャンク回文",
+      "Longest Chunked Palindrome Decomposition",
+      "鏡像分割"
+    ]
+  },
+  {
+    "id": "text-unique-bytes-per-factor",
+    "family": "text",
+    "title": "各片の中で文字が重ならない最少分割",
+    "problem": "バイト列に対し、どの片の内部にも同じ文字が2回現れないよう、連続部分文字列へ最少個数で分ける。",
+    "result": "最少分割の排他的右端",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-unique-bytes-per-factor",
+    "aliases": [
+      "LC2405",
+      "区間内重複禁止",
+      "Optimal Partition of String",
+      "unique bytes per part"
+    ]
+  },
+  {
+    "id": "text-bounded-binary-value-subsequence",
+    "family": "text",
+    "title": "上限を超えない最長の二進部分列",
+    "problem": "二進列と値の上限に対し、二進整数として上限以下になる最長部分列の位置を求める。",
+    "result": "最長の採用添字列",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-bounded-binary-value-subsequence",
+    "aliases": [
+      "LC2311",
+      "二進上限",
+      "longest binary subsequence",
+      "先頭ゼロ許可"
+    ]
+  },
+  {
+    "id": "text-decibinary-digit-layers",
+    "family": "text",
+    "title": "0と1だけの十進数の和で最少項分解",
+    "problem": "非負の十進文字列に対し、十進表記が0と1だけの正整数の和として表す最少個数の分解を求める。",
+    "result": "各加数の十進表記",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-decibinary-digit-layers",
+    "aliases": [
+      "LC1689",
+      "十進01分解",
+      "decibinary summands",
+      "桁ごとの層"
+    ]
+  },
+  {
+    "id": "text-parenthesized-name-allocation",
+    "family": "text",
+    "title": "衝突を避ける最小番号接尾辞で名前を割り当てる",
+    "problem": "名前の要求列に対し、既使用なら最小の正整数を括弧付きで末尾に加え、各時点で一意になる実際の名前を求める。",
+    "result": "順番通りの割当名",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-parenthesized-name-allocation",
+    "aliases": [
+      "LC1487",
+      "Making File Names Unique",
+      "名前衝突回避",
+      "最小未使用番号"
+    ]
+  },
+  {
+    "id": "text-bounded-letter-rank-steps",
+    "family": "text",
+    "title": "連続する文字の順位差を抑えた最長の選択列",
+    "problem": "英小文字列と差の上限に対し、隣り合う採用文字のアルファベット順位差が常に上限以下の最長部分列を構成する。",
+    "result": "最長部分列の添字",
+    "path": "daily/string/WordSplicesAndFactors.hpp",
+    "anchor": "text-bounded-letter-rank-steps",
+    "aliases": [
+      "LC2370",
+      "Longest Ideal Subsequence",
+      "隣接文字差",
+      "文字飛び幅"
+    ]
+  }
+]

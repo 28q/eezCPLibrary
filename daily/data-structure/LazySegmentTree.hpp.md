@@ -10,6 +10,10 @@ data:
     path: benchmarks/dominance_downset.cpp
     title: benchmarks/dominance_downset.cpp
   - icon: ':warning:'
+    path: daily/algorithm/FallingHorizontalBars.hpp
+    title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
+      \u884C"
+  - icon: ':warning:'
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
       \u90E8\u5206\u5217\u548C"
@@ -54,6 +58,12 @@ data:
   - icon: ':warning:'
     path: tests/dominance_downset.cpp
     title: tests/dominance_downset.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_02.cpp
+    title: tests/sequence_grid2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_02_samples.cpp
+    title: tests/sequence_grid2_02_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -253,6 +263,7 @@ data:
   requiredBy:
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
+  - daily/algorithm/FallingHorizontalBars.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
@@ -260,6 +271,8 @@ data:
   - daily/geometry/AxisAlignedSquareCoverage.hpp
   - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp
+  - tests/sequence_grid2_02_samples.cpp
+  - tests/sequence_grid2_02.cpp
   - tests/dominance_downset.cpp
   - tests/daily_axis_aligned_square_coverage.cpp
   - tests/daily_version_bits_and_intervals.cpp

@@ -47,6 +47,10 @@ data:
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
   - icon: ':warning:'
+    path: daily/string/WordSplicesAndFactors.hpp
+    title: "\u8A9E\u306E\u63A5\u5408\u30FB\u53CD\u5FA9\u30FB\u5207\u65AD\u3068\u5FA9\
+      \u5143"
+  - icon: ':warning:'
     path: tests/daily_one_interval_rearrangement.cpp
     title: tests/daily_one_interval_rearrangement.cpp
   - icon: ':warning:'
@@ -76,6 +80,12 @@ data:
   - icon: ':warning:'
     path: tests/fixed_string_operations_02.cpp
     title: tests/fixed_string_operations_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_03.cpp
+    title: tests/sequence_text2_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_03_samples.cpp
+    title: tests/sequence_text2_03_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -131,10 +141,12 @@ data:
   - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/PrefixBorderIndex.hpp
+  - daily/string/WordSplicesAndFactors.hpp
   - daily/string/RunLengthIndex.hpp
   - tests/daily_text_structure.cpp
   - tests/daily_suffix_front_rotation_walks.cpp
   - tests/daily_one_interval_rearrangement.cpp
+  - tests/sequence_text2_03_samples.cpp
   - tests/fixed_string_operations_02.cpp
   - tests/fixed_string_operations_01.cpp
   - tests/daily_polygon_cycle_isometries.cpp
@@ -142,6 +154,7 @@ data:
   - tests/daily_string.cpp
   - tests/daily_run_length_index.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/sequence_text2_03.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

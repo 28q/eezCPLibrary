@@ -16,6 +16,10 @@ data:
     title: "\u9023\u7D9A 3 \u8981\u7D20\u306E\u53F3\u56DE\u8EE2\u3060\u3051\u3067\u5217\
       \u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/ColumnAddRowResetQueries.hpp
+    title: "\u5217\u533A\u9593\u3078\u306E\u52A0\u7B97\u30FB\u884C\u5168\u4F53\u306E\
+      \u521D\u671F\u5316\u5F8C\u306E\u70B9\u306E\u5024"
+  - icon: ':warning:'
     path: daily/algorithm/FixedStrideSwapPlan.hpp
     title: "\u8DDD\u96E2 k \u306E\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u5909\u5F62\
       \uFF08\u6700\u5C0F\u56DE\u6570\u30FB\u5727\u7E2E\u624B\u9806\uFF09"
@@ -196,6 +200,12 @@ data:
     path: tests/offline_distinct_substring_ranges.cpp
     title: tests/offline_distinct_substring_ranges.cpp
   - icon: ':warning:'
+    path: tests/sequence_grid2_02.cpp
+    title: tests/sequence_grid2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_02_samples.cpp
+    title: tests/sequence_grid2_02_samples.cpp
+  - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
@@ -331,6 +341,7 @@ data:
   - daily/algorithm/OfflineRangeInversions.hpp
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/SingleElementRelocation.hpp
+  - daily/algorithm/ColumnAddRowResetQueries.hpp
   - daily/algorithm/SubarraySumIndex.hpp
   - daily/algorithm/AdjacentTripleRotation.hpp
   - daily/algorithm/OfflineSubarrayAggregateBands.hpp
@@ -371,8 +382,10 @@ data:
   - tests/daily_manhattan_distance_pairs.cpp
   - tests/daily_standard_structures.cpp
   - tests/active_forest_best_pair.cpp
+  - tests/sequence_grid2_02_samples.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_signed_sequence_dp.cpp
+  - tests/sequence_grid2_02.cpp
   - tests/daily_all_root_tree_inversions.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_temporal_rank_ranges.cpp

@@ -3,6 +3,9 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/DecimalAndBinaryWordChanges.hpp
+    title: "\u5341\u9032\u30FB\u4E8C\u9032\u8A9E\u306E\u5909\u63DB\u3068\u5206\u5272"
+  - icon: ':warning:'
     path: daily/string/DecimalWordAssembly.hpp
     title: "\u5341\u9032\u8868\u8A18\u306E\u5206\u5272\u30FB\u4F75\u5408\u30FB\u96A3\
       \u63A5\u548C"
@@ -12,6 +15,9 @@ data:
   - icon: ':warning:'
     path: tests/fixed_string_operations_07.cpp
     title: tests/fixed_string_operations_07.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_04.cpp
+    title: tests/sequence_text2_04.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-math/yosupo-daily-decimal-integer-addition.test.cpp
@@ -148,7 +154,9 @@ data:
   isVerificationFile: false
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
+  - daily/string/DecimalAndBinaryWordChanges.hpp
   - daily/string/DecimalWordAssembly.hpp
+  - tests/sequence_text2_04.cpp
   - tests/daily_integer_and_sparse_tools.cpp
   - tests/fixed_string_operations_07.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

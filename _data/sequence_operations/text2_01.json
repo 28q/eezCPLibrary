@@ -1,0 +1,122 @@
+[
+  {
+    "id": "text-opposite-pair-reward",
+    "family": "text",
+    "title": "逆向き2種の隣接対を消して報酬を最大化",
+    "problem": "バイト列と相異なる2文字、向き別の非負報酬に対し、隣接する指定対を消して得る最大報酬を求める。",
+    "result": "最大報酬",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-opposite-pair-reward",
+    "aliases": [
+      "LC1717",
+      "ab ba 消去",
+      "得点付き隣接削除",
+      "opposite pair removal"
+    ]
+  },
+  {
+    "id": "text-one-mismatch-index-witness",
+    "family": "text",
+    "title": "1文字まで違ってよい部分列の辞書順最小添字",
+    "problem": "元列と目標列に対し、選んだ部分列と目標の不一致が高々1か所になる辞書順最小の添字列を求める。",
+    "result": "0始まりの添字列または不可能",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-one-mismatch-index-witness",
+    "aliases": [
+      "LC3302",
+      "一箇所違い",
+      "辞書順最小添字",
+      "one mismatch indices"
+    ]
+  },
+  {
+    "id": "text-numbered-message-split",
+    "family": "text",
+    "title": "部番号を含む文字数制限でメッセージを分冊",
+    "problem": "本文と1通の最大バイト数に対し、各末尾に部番号と総数を付けて送れる最少通数の分割を求める。",
+    "result": "組版済みの全通または不可能",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-numbered-message-split",
+    "aliases": [
+      "LC2468",
+      "分冊番号",
+      "メッセージ分割",
+      "numbered message parts"
+    ]
+  },
+  {
+    "id": "text-distinct-factor-cut",
+    "family": "text",
+    "title": "すべて異なる連続片への最多分割",
+    "problem": "1本のバイト列に対し、互いに異なる非空の連続片へ分けられる最大個数と、その分割を求める。",
+    "result": "最適分割の各末尾（半開区間）",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-distinct-factor-cut",
+    "aliases": [
+      "LC1593",
+      "重複なし分割",
+      "相異なる断片",
+      "unique substring split"
+    ]
+  },
+  {
+    "id": "text-bounded-decimal-cut-count",
+    "family": "text",
+    "title": "上限以内の正整数列に十進列を分割",
+    "problem": "数字列と整数上限に対し、先頭ゼロなしの正整数だけに分割する方法数を指定法で求める。",
+    "result": "指定法での分割数",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-bounded-decimal-cut-count",
+    "aliases": [
+      "LC1416",
+      "数の復元",
+      "上限付き分割",
+      "bounded decimal partitions"
+    ]
+  },
+  {
+    "id": "text-greedy-text-justification",
+    "family": "text",
+    "title": "単語を最長行に詰めて両端揃えする",
+    "problem": "語列と行幅に対し、各行に最大個数の語を詰め、余った空白を均等に配した表示行を求める。",
+    "result": "指定幅で埋めた行の列",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-greedy-text-justification",
+    "aliases": [
+      "LC68",
+      "文字組版",
+      "均等割付",
+      "text justification"
+    ]
+  },
+  {
+    "id": "text-one-stack-print-minimum",
+    "family": "text",
+    "title": "単一のスタックを経由して辞書順最小の語を印字",
+    "problem": "バイト列の先頭をスタックに移す操作と頂上を印字する操作を用い、全バイトを印字して得られる最小の語を求める。",
+    "result": "バイト辞書順最小の印字列",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-one-stack-print-minimum",
+    "aliases": [
+      "LC2434",
+      "ロボット印字",
+      "スタック出力",
+      "robot printer"
+    ]
+  },
+  {
+    "id": "text-parallel-cyclic-promotion-embedding",
+    "family": "text",
+    "title": "一斉に選んだ英小文字を1つ進めて部分列を作る",
+    "problem": "2本の英小文字列に対し、元列の選んだ位置を同時に1文字進めた後で目標を部分列にできるか求める。",
+    "result": "採用位置と進める位置または不可能",
+    "path": "daily/string/WordEditsAndPagination.hpp",
+    "anchor": "text-parallel-cyclic-promotion-embedding",
+    "aliases": [
+      "LC2825",
+      "循環文字昇格",
+      "同時1段進行",
+      "cyclic increment subsequence"
+    ]
+  }
+]

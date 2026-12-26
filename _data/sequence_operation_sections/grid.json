@@ -17,7 +17,9 @@
       "rectangle-corner-flips",
       "row-column-toggle-plan",
       "window-paint-exterior-colors",
-      "straight-run-repair"
+      "straight-run-repair",
+      "ferrers-marked-canvas",
+      "diamond-wall-erasure"
     ]
   },
   {
@@ -37,7 +39,9 @@
       "domino-unit-addition-plan",
       "triangular-adjacent-row-swaps",
       "solid-rectangle-column-shuffle",
-      "row-column-swap-distance"
+      "row-column-swap-distance",
+      "column-add-row-reset-queries",
+      "matrix-rank-compression"
     ]
   },
   {
@@ -63,7 +67,11 @@
       "watcher-shadow-route",
       "refill-medicine-route",
       "letter-teleport-route",
-      "free-walk-square-warp"
+      "free-walk-square-warp",
+      "right-down-jump-visits",
+      "dungeon-initial-health",
+      "sparse-wall-command-walk",
+      "alternating-axis-maze"
     ]
   },
   {
@@ -82,7 +90,8 @@
       "sticky-magnet-grid",
       "binary-seed-flood-distance",
       "rectangular-dig-milestones",
-      "cross-blast-walls"
+      "cross-blast-walls",
+      "slime-frontier-growth"
     ]
   },
   {
@@ -99,7 +108,8 @@
       "quota-domino-rectangle",
       "three-rectangle-one-cover",
       "equal-chip-waffle-cuts",
-      "domino-tiling-flips"
+      "domino-tiling-flips",
+      "cut-point-portions"
     ]
   },
   {
@@ -118,7 +128,10 @@
       "two-color-island-count-canvas",
       "two-distance-lattice-selection",
       "fashion-model-upgrades",
-      "falling-ball-chutes"
+      "falling-ball-chutes",
+      "sparse-margin-table",
+      "dual-axis-label-placement",
+      "two-diamond-facilities"
     ]
   },
   {
@@ -136,7 +149,9 @@
       "gomoku-last-placement",
       "two-marble-tilt",
       "gravity-four-history",
-      "monotone-signed-board-game"
+      "monotone-signed-board-game",
+      "falling-horizontal-bars",
+      "toroidal-turning-ant"
     ]
   },
   {
@@ -151,7 +166,10 @@
       "periodic-checker-alignment",
       "neighbor-sign-maximum",
       "twin-harvest-descent",
-      "row-quota-harvest"
+      "row-quota-harvest",
+      "increasing-rook-cell-chain",
+      "lateral-cost-row-selection",
+      "residue-monotone-path-count"
     ]
   },
   {
@@ -164,7 +182,9 @@
       "sudoku-nine-completion",
       "seeded-alphabet-rectangles",
       "palindromic-crossword-fill",
-      "least-monotone-board-word"
+      "least-monotone-board-word",
+      "one-dark-rectangle-completion",
+      "torus-ray-maximum-word"
     ]
   }
 ]
