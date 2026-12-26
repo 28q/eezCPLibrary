@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ferrers-marked-canvas",
+    "family": "grid",
+    "title": "疎な色指定を満たす左上閉包の盤面を作る",
+    "problem": "黒いセルの左上にある全セルも黒でなければならない。巨大な盤で指定された黒と白を保つ塗り方が存在するか判定し、最小の黒領域を圧縮して返す。",
+    "result": "各行の黒領域を生成する段差列。矛盾なら nullopt。",
+    "path": "daily/algorithm/FerrersMarkedCanvas.hpp",
+    "aliases": [
+      "ABC386 D",
+      "Diagonal Separation",
+      "左上閉包 黒白 指定"
+    ]
+  },
+  {
+    "id": "sparse-wall-command-walk",
+    "family": "grid",
+    "title": "疎な壁でスライド指示が停止する座標列",
+    "problem": "巨大な長方形の盤、壁の座標列、初期位置が与えられる。各コマンドで指定方向に指定歩数まで進み、壁・盤端直前で止まる。各コマンド後の座標を求める。",
+    "result": "コマンド後の位置の列。",
+    "path": "daily/algorithm/SparseWallCommandWalk.hpp",
+    "aliases": [
+      "ABC273 D",
+      "LRUD Instructions",
+      "壁 長距離 指示 座標"
+    ]
+  },
+  {
+    "id": "one-dark-rectangle-completion",
+    "family": "grid",
+    "title": "未確定セルを埋めて黒領域を一つの長方形にする",
+    "problem": "黒・白・未確定の長方形盤に対し、既知の色を保って未確定セルを塗り、黒セル全体がちょうど一つの非空な長方形になるかを判定する。可能なら面積最小の一例を求める。",
+    "result": "半開黒長方形。実現不能なら nullopt。",
+    "path": "daily/algorithm/OneDarkRectangleCompletion.hpp",
+    "aliases": [
+      "ABC390 C",
+      "Paint to make a rectangle",
+      "未知セル 黒長方形"
+    ]
+  },
+  {
+    "id": "toroidal-turning-ant",
+    "family": "grid",
+    "title": "トーラス盤で色を反転しながら曲がるアリを進める",
+    "problem": "二値盤の指定位置・向きから始め、白なら右折、黒なら左折し、そのセルを反転して一歩進む。端から反対側へ回るとき、指定手数後の盤・位置・向きを求める。",
+    "result": "更新後の盤面とアリの状態。",
+    "path": "daily/algorithm/ToroidalTurningAnt.hpp",
+    "aliases": [
+      "ABC339 B",
+      "Langton ant torus",
+      "ラングトンのアリ"
+    ]
+  },
+  {
+    "id": "torus-ray-maximum-word",
+    "family": "grid",
+    "title": "トーラス盤を八方向に直進して最大の数列を読む",
+    "problem": "正方形の数字盤から開始セルと八近傍方向を一つ選び、端をまたいで辺長ぶんの数字を読む。得られる最大の数字列と読み始めの座標・方向を求める。",
+    "result": "先頭0も保持した最大語と実現する向き。",
+    "path": "daily/algorithm/TorusRayMaximumWord.hpp",
+    "aliases": [
+      "ABC258 B",
+      "Number Box",
+      "八方向 トーラス 最大数"
+    ]
+  },
+  {
+    "id": "diamond-wall-erasure",
+    "family": "grid",
+    "title": "複数の菱形消去を同時に盤へ適用する",
+    "problem": "壁と床の盤で、指定中心からマンハッタン半径以内の壁をすべて消す。複数の消去を重ねた最終盤面を求める。既存の壁は消去を遮らない。",
+    "result": "消去後の盤。",
+    "path": "daily/algorithm/DiamondWallErasure.hpp",
+    "aliases": [
+      "ABC295 B",
+      "Diamond radius clearing",
+      "菱形消去 壁"
+    ]
+  },
+  {
+    "id": "cut-point-portions",
+    "family": "grid",
+    "title": "直交する切断で分けた全区画の点数の最小・最大",
+    "problem": "長方形の内部にある点と、幅全体・高さ全体を貫く切断線が与えられる。点を線上に置かないとき、すべての区画の点数の最小・最大を求める。",
+    "result": "空き区画も含めた最小と最大。",
+    "path": "daily/algorithm/CutPointPortions.hpp",
+    "aliases": [
+      "ABC304 D",
+      "A Piece of Cake",
+      "いちご 直線切断 区画"
+    ]
+  },
+  {
+    "id": "slime-frontier-growth",
+    "family": "grid",
+    "title": "体積の比率条件を満たす隣接領域を吸収する",
+    "problem": "正の体積を持つ盤で始点を一つ支配する。辺で領域に接するセルの体積 v が現在の総体積 S に対して $Xv<S$ のときだけ吸収できる。達成できる最大総体積を求める。",
+    "result": "最大体積と合法な吸収順。",
+    "path": "daily/algorithm/SlimeFrontierGrowth.hpp",
+    "aliases": [
+      "ABC384 E",
+      "Takahashi is Slime 2",
+      "隣接吸収 体積 比率"
+    ]
+  },
+  {
+    "id": "alternating-axis-maze",
+    "family": "grid",
+    "title": "縦と横の移動を交互に行う最短路",
+    "problem": "壁付き格子で縦移動と横移動を厳密に交互に行う。最初はどちらでもよい場合に、指定点間の最短経路を求める。",
+    "result": "最短の座標列。到達不能なら nullopt。",
+    "path": "daily/algorithm/AlternatingAxisMaze.hpp",
+    "aliases": [
+      "ABC387 D",
+      "Snaky Walk",
+      "縦横 交互 最短路"
+    ]
+  },
+  {
+    "id": "two-diamond-facilities",
+    "family": "grid",
+    "title": "二地点に設備を置いて距離内の床の和集合を最大化",
+    "problem": "床と使用禁止セルの盤に、異なる床を二つ選んで設備を置く。いずれかからマンハッタン距離 D 以内の床の数を最大化する。障害物は距離の計算を遮らない。",
+    "result": "最大被覆数と二つの設置位置。",
+    "path": "daily/algorithm/TwoDiamondFacilities.hpp",
+    "aliases": [
+      "ABC383 B",
+      "Humidifier 2",
+      "設備 2地点 菱形被覆"
+    ]
+  }
+]
