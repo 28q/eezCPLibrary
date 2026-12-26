@@ -4,7 +4,9 @@ A verification always runs on its checked-out revision and computes its ordinary
 status. Only the publication of superseded results is withheld. No force push,
 test skipping, success coercion, or rewriting of another run's ledger.
 """
+import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -71,11 +73,56 @@ class MainPublicationGuard:
                 raise
             self.log_superseded("main timestamp push raced a newer commit", latest)
 
+    def published_source(self):
+        # The pinned helper always records GITHUB_SHA in this exact message.
+        # Also require the previously published CI evidence to match that
+        # source's tracked code/config blob digest. Unknown/malformed metadata
+        # or an unavailable ref must not authorize a stale/intermediate write.
+        ref = "refs/eez-publication/gh-pages"
+        try:
+            subprocess.run(["git", "fetch", "--no-tags", "--no-write-fetch-head", "origin",
+                            f"refs/heads/gh-pages:{ref}"], cwd=self.repo,
+                           check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            message = self.git("show", "-s", "--format=%B", ref)
+            match = re.fullmatch(r"\[auto-verifier\] docs commit ([0-9a-f]{40})", message)
+            if match is None:
+                return None
+            source = match.group(1)
+            if self.git("cat-file", "-t", source) != "commit":
+                return None
+            ledger = json.loads(self.git("show", f"{ref}:_data/verify_ci.json"))
+            blobs = {}
+            for row in subprocess.check_output(
+                    ["git", "ls-tree", "-r", "-z", source], cwd=self.repo).split(b"\0"):
+                if row:
+                    info, path = row.split(b"\t", 1)
+                    _, kind, sha = info.split()
+                    if kind == b"blob":
+                        blobs[os.fsdecode(path)] = sha.decode("ascii")
+            from build_status import source_tree
+            code = source_tree(blobs)
+            if code is None or ledger.get("schema") != 1 or ledger.get("tree") != code:
+                return None
+            return source
+        except (subprocess.CalledProcessError, ValueError, TypeError, AttributeError):
+            # Fail closed for intermediate publishing. Exact-current publishing
+            # retains the existing path and ordinary push-error behavior.
+            return None
+
     def write_pages(self, write, **kwargs):
         latest = self.latest_main()
         if not self.code_is_current(latest):
-            self.log_superseded("GitHub Pages publication", latest)
-            return
+            prior = self.published_source()
+            if (prior is None or prior == self.source
+                    or not self.is_ancestor(prior, self.source)
+                    or not self.is_ancestor(self.source, latest)):
+                self.log_superseded("GitHub Pages publication", latest)
+                if prior is None:
+                    print("[publication] Intermediate publication requires verified prior source provenance.", flush=True)
+                return
+            print(f"[publication] Advancing GitHub Pages from {prior} to verified "
+                  f"intermediate main ancestor {self.source}; current main {latest}. "
+                  "Test outcomes are unchanged.", flush=True)
         # The workflow-level concurrency group serializes this write against
         # all other verification runs. Actual write failures still propagate.
         write(**kwargs)
