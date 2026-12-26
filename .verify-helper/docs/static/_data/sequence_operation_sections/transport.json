@@ -12,7 +12,9 @@
       "tree-quota-excursion",
       "tree-quarantine-cut",
       "tree-gate-race",
-      "temporary-tree-shortcut-walk"
+      "temporary-tree-shortcut-walk",
+      "signed-tree-itinerary",
+      "escape-tree-blockers"
     ]
   },
   {
@@ -34,7 +36,10 @@
       "round-robin-tickets",
       "returning-worker-dispatch",
       "single-railway-stack",
-      "weighted-fifo-server-dispatch"
+      "weighted-fifo-server-dispatch",
+      "grouped-arrival-queue",
+      "minimum-dance-stage",
+      "nonpreemptive-seniority"
     ]
   },
   {
@@ -54,7 +59,8 @@
       "priority-bridge-relay",
       "parcel-pickup-delivery-tour",
       "two-bank-ferry-queue",
-      "weight-limited-bridge-queue"
+      "weight-limited-bridge-queue",
+      "two-traveler-piggyback"
     ]
   },
   {
@@ -120,7 +126,9 @@
       "first-departure-passenger",
       "reciprocal-delay-route",
       "forward-station-closures",
-      "movable-hub-stops"
+      "movable-hub-stops",
+      "daily-relay-radius",
+      "two-navigator-complaints"
     ]
   },
   {
@@ -142,7 +150,9 @@
       "busy-robot-commands",
       "train-speed-envelope",
       "ordered-dual-checklist",
-      "degrading-tire-race"
+      "degrading-tire-race",
+      "rest-stop-lead-rewards",
+      "booster-checkpoint-tour"
     ]
   },
   {
