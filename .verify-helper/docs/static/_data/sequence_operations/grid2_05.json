@@ -1,0 +1,132 @@
+[
+  {
+    "id": "cube-net-folding",
+    "family": "grid",
+    "title": "6枚の正方形を折り上げて立方体の展開図か判定",
+    "problem": "長方形内の塗られた正方形6枚に対し、共有辺で直角に折り上げて重なりのない単位立方体の6面を作れるか求める。",
+    "result": "立方体の展開図なら true。",
+    "path": "daily/algorithm/CubeNetFolding.hpp",
+    "aliases": [
+      "hexomino cube net",
+      "立方体 展開図 折り上げ",
+      "cube folding six faces"
+    ]
+  },
+  {
+    "id": "dragon-curve-unit-squares",
+    "family": "grid",
+    "title": "ドラゴン曲線の頂点で囲まれる単位正方形を数える",
+    "problem": "指定された位置と向きから長さ1の線分を描く。一世代ごとに直前の折れ線をその終点まわりに時計回り90度回転してつなぎ足す。すべての曲線で印の付いた格子点のうち、四隅すべてに印のある単位正方形の個数を求める。",
+    "result": "印の和集合上での単位正方形数。",
+    "path": "daily/algorithm/DragonCurveUnitSquares.hpp",
+    "aliases": [
+      "BOJ 15685",
+      "Dragon Curve unit square",
+      "ドラゴンカーブ 世代"
+    ]
+  },
+  {
+    "id": "growing-fish-hunt",
+    "family": "grid",
+    "title": "最寄りの小魚を食べながら成長する捕食者の経路",
+    "problem": "魚の大きさが記された盤面で、初期サイズ2の捕食者は自分より大きな魚を通れず、小さな魚だけを食べる。最短距離、上の行、左の列の順に次の獲物を選び、現在サイズと同数食べるたびに成長する。停止までの移動時間と捕食順を求める。",
+    "result": "総移動時間、成長後の大きさ、捕食順。",
+    "path": "daily/algorithm/GrowingFishHunt.hpp",
+    "aliases": [
+      "BOJ 16236",
+      "Baby Shark",
+      "ベビーシャーク 捕食 順番"
+    ]
+  },
+  {
+    "id": "forced-opening-times-walk",
+    "family": "grid",
+    "title": "足踏みできない格子で解禁時刻を満たす最短到着",
+    "problem": "各セルに初めて進入可能な時刻がある盤面で、左上から毎秒必ず四近傍の一つへ移る。元のセルで待機できないとき、右下へ着く最少時刻を求める。",
+    "result": "最少到着時刻、または到達不能。",
+    "path": "daily/algorithm/ForcedOpeningTimesWalk.hpp",
+    "aliases": [
+      "LeetCode 2577",
+      "minimum time to visit a cell",
+      "解禁時刻 格子 往復 偶奇"
+    ]
+  },
+  {
+    "id": "max-clearance-grid-route",
+    "family": "grid",
+    "title": "危険地点までの距離の最小値を最大化した経路",
+    "problem": "危険地点をマークした長方形で、左上から右下まで歩く。経路上から最寄り危険地点までのマンハッタン距離の最小値を最大にし、それを満たす最短の経路を一つ求める。",
+    "result": "最大の安全距離と、その条件で最短の経路。",
+    "path": "daily/algorithm/MaxClearanceGridRoute.hpp",
+    "aliases": [
+      "LeetCode 2812",
+      "safest path thief distance",
+      "危険地点 安全距離 ボトルネック"
+    ]
+  },
+  {
+    "id": "mixed-apartment-lights",
+    "family": "grid",
+    "title": "点灯列を一人部屋と二人部屋に分けるときの入居数の幅",
+    "problem": "各行の窓の点灯状況が与えられる。横隣接2セルをまとめた部屋を行ごとにちょうど K 個、残りを単独の部屋にする。点灯セルを一つでも含む部屋の最少数と最多数を求める。",
+    "result": "可能な入居部屋数の最小値・最大値。",
+    "path": "daily/algorithm/MixedApartmentLights.hpp",
+    "aliases": [
+      "CF1804D",
+      "Accommodation windows",
+      "照明 2セル部屋 マッチング"
+    ]
+  },
+  {
+    "id": "column-major-star-packing",
+    "family": "grid",
+    "title": "セル反転ごとに星を列優先の先頭へ詰める最少交換数",
+    "problem": "星と空きからなる長方形と、1セルの星の有無を反転する指示列が与えられる。各反転直後の盤について、星を列優先で先頭から詰めるのに必要な任意2セル交換の最少回数を求める。交換は計算上だけ行い、次の指示には持ち越さない。",
+    "result": "各反転に対する最少交換回数。",
+    "path": "daily/algorithm/ColumnMajorStarPacking.hpp",
+    "aliases": [
+      "CF1674F",
+      "Desktop Rearrangement",
+      "星詰め デスクトップ 列優先"
+    ]
+  },
+  {
+    "id": "separated-l-trominoes",
+    "family": "grid",
+    "title": "隅でも接しないL型トロミノに印を分解する",
+    "problem": "マス目の印をすべて、3マスのL字型タイルでちょうど覆う。異なるタイルが辺または頂点を共有してはならないとき、可能なら全タイルの3座標を返す。",
+    "result": "L字タイルへの分解、または不可能。",
+    "path": "daily/algorithm/SeparatedLTrominoes.hpp",
+    "aliases": [
+      "CF1722F",
+      "L-shapes tromino",
+      "L字 斜め接触禁止 タイル分解"
+    ]
+  },
+  {
+    "id": "scored-three-in-row",
+    "family": "grid",
+    "title": "三目並べが引分なら獲得マスの合計で勝者を決める",
+    "problem": "重みが書かれた空の3×3盤に先後が交互に石を置く。先に縦・横・斜めに3石をそろえると即勝利。それが起きず全マスが埋まると、重みの合計が高い側が勝つ。最善プレイ時の勝者と最善の初手を求める。",
+    "result": "勝敗（同点なら引分）と、その結果を保証する初手すべて。",
+    "path": "daily/algorithm/ScoredThreeInRow.hpp",
+    "aliases": [
+      "ABC349 E",
+      "Weighted Tic-Tac-Toe",
+      "点数付き 三目並べ 初手"
+    ]
+  },
+  {
+    "id": "reflecting-lake-harvest",
+    "family": "grid",
+    "title": "列ごとに最上の魚を釣り、反射移動後は最大魚だけ残す",
+    "problem": "釣り人が左から右へ一列ずつ進み、その列の最上段の魚を1匹釣る。各魚は指定速度で壁で反射しながら移動し、同じセルで出会うと最大魚のみが残る。釣った魚の大きさの和を求める。",
+    "result": "全列の処理で釣った魚の総サイズ。",
+    "path": "daily/algorithm/ReflectingLakeHarvest.hpp",
+    "aliases": [
+      "BOJ 17143",
+      "Fishing King",
+      "釣り王 反射 移動 捕食"
+    ]
+  }
+]

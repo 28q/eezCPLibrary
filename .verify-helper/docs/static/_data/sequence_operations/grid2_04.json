@@ -1,0 +1,132 @@
+[
+  {
+    "id": "finite-life-generation",
+    "family": "grid",
+    "title": "八近傍の生存・誕生規則で世代を同時更新する",
+    "problem": "二値長方形の生きたセルは生きた八近傍が2個または3個のときだけ残り、空きセルはちょうど3個のときに生まれる。外側を常に空として次世代の盤面を求める。",
+    "result": "同時更新後の二値盤。",
+    "path": "daily/algorithm/FiniteLifeGeneration.hpp",
+    "aliases": [
+      "LeetCode 289",
+      "Conway Game of Life",
+      "ライフゲーム 次世代"
+    ]
+  },
+  {
+    "id": "rotate-settling-box",
+    "family": "grid",
+    "title": "箱を時計回りに回して石を障害物まで落とす",
+    "problem": "石・固定された障害物・空きセルからなる箱を90度時計回りに回す。石が同時に下へ落ちて停止した配置を求める。",
+    "result": "回転・落下後の箱。",
+    "path": "daily/algorithm/RotateSettlingBox.hpp",
+    "aliases": [
+      "LeetCode 1861",
+      "Rotating the Box",
+      "箱 回転 石 落下"
+    ]
+  },
+  {
+    "id": "copying-board-die",
+    "family": "grid",
+    "title": "盤面と底面の数を写すサイコロを転がす",
+    "problem": "盤上の数入りサイコロを指示どおり転がす。移動先が0なら底面の値を書き込み、0でなければセル値を底面に写してセルを0にする。各有効移動後の上面と最終状態を求める。",
+    "result": "上面の履歴、盤面、位置と6面。",
+    "path": "daily/algorithm/CopyingBoardDie.hpp",
+    "aliases": [
+      "BOJ 14499",
+      "Dice Rolling",
+      "転がす サイコロ 値 転写"
+    ]
+  },
+  {
+    "id": "left-turning-floor-cleaner",
+    "family": "grid",
+    "title": "左旋回・後退する掃除機の停止状態を求める",
+    "problem": "壁付き格子に掃除機がある。現在の床を掃除し、隣に未清掃床があれば左へ回りながら最初に向いた未清掃床へ進む。無ければ向きを変えず後退し、後ろが壁なら停止する。最終状態を求める。",
+    "result": "清掃数・清掃済み盤・停止位置と向き。",
+    "path": "daily/algorithm/LeftTurningFloorCleaner.hpp",
+    "aliases": [
+      "BOJ 14503",
+      "Robot Cleaner",
+      "左回り 後退 清掃"
+    ]
+  },
+  {
+    "id": "runway-ramp-lines",
+    "family": "grid",
+    "title": "高さの段差に長さ一定の斜面を重ねず置ける行・列",
+    "problem": "高さの整数盤と斜面長 L に対し、各行・列を一端から他端へ移動可能にできるか求める。高さ差1の段では低い側に L セルの平坦地が必要で、斜面同士は一セルも共有できない。",
+    "result": "可能な行番号と列番号。",
+    "path": "daily/algorithm/RunwayRampLines.hpp",
+    "aliases": [
+      "BOJ 14890",
+      "Runway ramps",
+      "斜面 滑走路 重複禁止"
+    ]
+  },
+  {
+    "id": "growing-apple-snake",
+    "family": "grid",
+    "title": "リンゴで伸びる蛇が壁か胴体に当たる時刻",
+    "problem": "長方形の左上から右向きに長さ1の蛇が動く。毎秒、次のセルへ頭を伸ばし、リンゴなら食べ、無ければ尾を縮める。指定した秒の終了時に左右へ曲がるとき、最初の衝突時刻を求める。",
+    "result": "壁または移動前の胴体に衝突する最初の秒。",
+    "path": "daily/algorithm/GrowingAppleSnake.hpp",
+    "aliases": [
+      "BOJ 3190",
+      "Snake apple turn schedule",
+      "リンゴ 蛇 衝突時刻"
+    ]
+  },
+  {
+    "id": "frequency-sorted-board-steps",
+    "family": "grid",
+    "title": "短い軸を増やす頻度順ペア整列で指定セルを作る",
+    "problem": "正整数と0の初期行列に対し、行数が列数以上なら各行、それ以外なら各列を同時変換する。0以外の値を（値,頻度）ペアにして頻度・値の順に並べるとき、指定セルが目標値になる最初の時刻を求める。",
+    "result": "制限内での最少手数、または見つからない。",
+    "path": "daily/algorithm/FrequencySortedBoardSteps.hpp",
+    "aliases": [
+      "BOJ 17140",
+      "R operation C operation",
+      "二次元配列 整列 頻度"
+    ]
+  },
+  {
+    "id": "opposed-chute-ball-exits",
+    "family": "grid",
+    "title": "逆向きの斜板の間で詰まる球の落下先",
+    "problem": "すべてのセルに左または右へ傾いた斜板がある。上端の各列に球を入れる。斜板の向く側が壁、または隣の斜板とV字を作るなら球は詰まり、それ以外なら隣の列へ移って一段下に落ちる。各球の出口を求める。",
+    "result": "開始列ごとの出口列。詰まる列は −1。",
+    "path": "daily/algorithm/OpposedChuteBallExits.hpp",
+    "aliases": [
+      "LeetCode 1706",
+      "Where Will the Ball Fall",
+      "V字 斜板 詰まり"
+    ]
+  },
+  {
+    "id": "slash-fence-regions",
+    "family": "grid",
+    "title": "升目に引いた斜線で仕切られる領域を数える",
+    "problem": "長方形の各セルに右上がりまたは右下がりの対角柵を1本まで設置したとき、長方形内がいくつの領域に分かれるかを求める。",
+    "result": "柵を横切らず互いに行き来できる開領域の数。",
+    "path": "daily/algorithm/SlashFenceRegions.hpp",
+    "aliases": [
+      "LeetCode 959",
+      "Regions Cut By Slashes",
+      "対角柵 領域分割"
+    ]
+  },
+  {
+    "id": "legal-hex-position",
+    "family": "grid",
+    "title": "勝利で終局する六角格子の石配置が合法かを判定",
+    "problem": "ひし形の六角格子に X と O が交互に1石ずつ置く。Xが先手で上下、Oが左右をつないだ瞬間に終局する。与えた盤面が対局の途中または終局直後として到達可能かを求める。",
+    "result": "不正・対局途中・X勝・O勝のいずれか。",
+    "path": "daily/algorithm/LegalHexPosition.hpp",
+    "aliases": [
+      "Hex fixed first player",
+      "六角格子 終局判定",
+      "Hex legal last move"
+    ]
+  }
+]
