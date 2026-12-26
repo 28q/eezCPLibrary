@@ -1,0 +1,106 @@
+[
+  {
+    "id": "bag-pair-with-guest-height",
+    "family": "multiset",
+    "title": "ゲスト一人を足して身長差の総和が最小のペアを組む",
+    "problem": "奇数人の身長とゲスト候補の身長が与えられる。候補から 1 人を選び、全員を 2 人組にする。",
+    "result": "組内の身長差の合計が最小となる値とゲストの添字を求める",
+    "path": "daily/algorithm/GuestHeightPairing.hpp",
+    "aliases": [
+      "ABC181E",
+      "transformable teacher",
+      "身長差 ペアリング 先生 候補"
+    ]
+  },
+  {
+    "id": "bag-perishable-lot-consumption",
+    "family": "multiset",
+    "title": "失効時刻の違う入荷ロットを日々できるだけ消費する",
+    "problem": "各ロットには入荷日 $s$、失効日 $e$、個数がある。利用日は $s\\le d<e$ で、全ロット合計で 1 日に 1 個まで消費できる。",
+    "result": "消費可能な最大個数を、日付ごとの配列に展開せず求める",
+    "path": "daily/algorithm/PerishableLotConsumption.hpp",
+    "aliases": [
+      "LC1705",
+      "maximum number of eaten apples",
+      "賞味期限 消費 ロット 入荷 りんご"
+    ]
+  },
+  {
+    "id": "bag-split-and-cede-largest-baskets",
+    "family": "multiset",
+    "title": "果実を籠に分け、大きい半分を譲った後の収穫を最大にする",
+    "problem": "木ごとに果実数がある。偶数 $K$ 個の籠に分け、同じ籠に異なる木の果実は入れない。取り残し・空の籠を許す。",
+    "result": "中身の大きい $K/2$ 籠を相手に渡したあとの個数を最大化する",
+    "path": "daily/algorithm/CededBerryBaskets.hpp",
+    "aliases": [
+      "USACO Berry Picking",
+      "berries baskets elsie",
+      "果実 大きい半分 譲る 籠"
+    ]
+  },
+  {
+    "id": "bag-uniform-plate-depletion",
+    "family": "multiset",
+    "title": "空皿も含めた一様抽選で全皿を空にする期待回数を求める",
+    "problem": "各皿に 0～3 個の寿司がある。毎回、空皿を含め全皿から一様に選び、中身があれば 1 個食べる。",
+    "result": "全て空になるまでに選ぶ回数の期待値を求める",
+    "path": "daily/algorithm/UniformPlateDepletion.hpp",
+    "aliases": [
+      "AtCoder DP J",
+      "sushi expected operations",
+      "寿司 空皿 一様抽選 期待値"
+    ]
+  },
+  {
+    "id": "bag-paired-or-single-increments",
+    "family": "multiset",
+    "title": "単独と二人同時の加算を使い最小費用で全値をそろえる",
+    "problem": "一つの値を 1 増やす費用を $u$、異なる二つの値をそれぞれ 1 増やす費用を $v$ とする。目標値は自由。",
+    "result": "全部が同じ値になる最小費用と、省略できない場合がある初期最大値を超えた目標も求める",
+    "path": "daily/algorithm/PairedOrSingleIncrements.hpp",
+    "aliases": [
+      "LC3139",
+      "minimum cost to equalize array",
+      "二点 同時加算 単価 均等化"
+    ]
+  },
+  {
+    "id": "bag-largest-midpoint-splits",
+    "family": "multiset",
+    "title": "最大の空区間から中央を使う第 K 回の左右長を求める",
+    "problem": "独立な空区間の長さが複数与えられる。各回、現在最長の区間から中央 1 箇所を消費して左右 2 区間に分ける。",
+    "result": "第 $K$ 回に残る長い側と短い側の長さを求める",
+    "path": "daily/algorithm/LargestMidpointSplits.hpp",
+    "aliases": [
+      "Code Jam Bathroom Stalls",
+      "kth largest free segment split",
+      "中央 分割 第K回 左右 空き区間"
+    ]
+  },
+  {
+    "id": "bag-two-star-unlock-completion",
+    "family": "multiset",
+    "title": "二段階の星条件を満たして全ステージを最少手数で完了する",
+    "problem": "ステージごとに 1 星・2 星クリアの現在星数しきい値がある。2 星は直接クリアでき、各ステージから得る星は合計 2 まで。",
+    "result": "全ステージで 2 星にする最少プレイ回数と順番を求める",
+    "path": "daily/algorithm/TwoStarUnlockCompletion.hpp",
+    "aliases": [
+      "Code Jam Kingdom Rush",
+      "two star levels",
+      "星 条件 二段階 ゲーム 最少プレイ"
+    ]
+  },
+  {
+    "id": "bag-absorb-or-edit-motes",
+    "family": "multiset",
+    "title": "小さい粒を吸収し、全粒を処理する最小編集回数を求める",
+    "problem": "初期の正の大きさが与えられる。それより厳密に小さい粒は無料で吸収して自分に加えられる。正の大きさの新粒追加と既存粒削除は 1 回 1 費用。",
+    "result": "既存粒をすべて吸収または削除するための最少費用を求める",
+    "path": "daily/algorithm/AbsorbOrEditMotes.hpp",
+    "aliases": [
+      "Code Jam Osmos",
+      "absorb motes",
+      "粒 吸収 追加 消去 最小回数"
+    ]
+  }
+]

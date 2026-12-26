@@ -12,6 +12,22 @@ data:
       \u3059\u308B\u5217\u5909\u63DB\uFF08\u6700\u77ED\u624B\u9806\u30FB\u53CD\u8A3C\
       \uFF09"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedMoves.hpp
+    title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
+      \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationArrangementCounting.hpp
+    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
+      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRestrictedMovePlans.hpp
+    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
+      \u63DB\u8A08\u753B"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationScheduledTransformations.hpp
+    title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
+      \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+  - icon: ':warning:'
     path: daily/algorithm/RowColumnSwapDistance.hpp
     title: "\u96A3\u308A\u5408\u3046\u884C\u30FB\u5217\u3092\u4EA4\u63DB\u3057\u3066\
       \u30B0\u30EA\u30C3\u30C9\u3092\u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u624B\
@@ -55,6 +71,18 @@ data:
   - icon: ':warning:'
     path: tests/daily_sequence_judge_samples.cpp
     title: tests/daily_sequence_judge_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_01.cpp
+    title: tests/sequence_perm2_01.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_01_samples.cpp
+    title: tests/sequence_perm2_01_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02.cpp
+    title: tests/sequence_perm2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02_samples.cpp
+    title: tests/sequence_perm2_02_samples.cpp
   - icon: ':warning:'
     path: verification/abc332d_row_column_swaps.cpp
     title: verification/abc332d_row_column_swaps.cpp
@@ -118,6 +146,10 @@ data:
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/RowColumnSwapDistance.hpp
   - daily/string/PalindromeAdjacentSwaps.hpp
@@ -126,12 +158,16 @@ data:
   - tests/daily_palindrome_adjacent_swaps.cpp
   - tests/daily_adjacent_swap_string_distance.cpp
   - tests/daily_sequence.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
   - tests/daily_sequence_judge_samples.cpp
+  - tests/sequence_perm2_01_samples.cpp
   - tests/daily_constrained_adjacent_swaps.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_row_column_swap_distance.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/sequence_perm2_01.cpp
   - verification/abc332d_row_column_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

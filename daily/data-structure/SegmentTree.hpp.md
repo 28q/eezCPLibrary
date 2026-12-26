@@ -16,6 +16,14 @@ data:
     title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
       \u884C"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedMoves.hpp
+    title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
+      \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationScheduledTransformations.hpp
+    title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
+      \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+  - icon: ':warning:'
     path: daily/data-structure/ClampedWalkIndex.hpp
     title: "\u4E0A\u4E0B\u9650\u4ED8\u304D\u52A0\u6E1B\u7B97\u306E\u533A\u9593\u5408\
       \u6210\u3068\u9006\u50CF"
@@ -157,6 +165,12 @@ data:
     path: tests/sequence_grid2_02_samples.cpp
     title: tests/sequence_grid2_02_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_02.cpp
+    title: tests/sequence_perm2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02_samples.cpp
+    title: tests/sequence_perm2_02_samples.cpp
+  - icon: ':warning:'
     path: tests/two_resource_order.cpp
     title: tests/two_resource_order.cpp
   _extendedVerifiedWith:
@@ -279,6 +293,8 @@ data:
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/dominance_downset.cpp
   - benchmarks/two_resource_order.cpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
@@ -301,6 +317,7 @@ data:
   - tests/daily_text_edits_and_ladders.cpp
   - tests/daily_clamped_walk.cpp
   - tests/rectangle_intersection_components.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/daily_advanced_range_maps.cpp
   - tests/daily_sparse_persistent_statistics.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
@@ -318,6 +335,7 @@ data:
   - tests/two_resource_order.cpp
   - tests/daily_version_bits_and_intervals.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/sequence_perm2_02.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

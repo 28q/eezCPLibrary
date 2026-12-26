@@ -5,6 +5,9 @@ data:
   - icon: ':warning:'
     path: tests/multiset_expansion_01.cpp
     title: tests/multiset_expansion_01.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_01_samples.cpp
+    title: tests/multiset_expansion_01_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -53,6 +56,7 @@ data:
   path: daily/algorithm/ForbiddenMenuPairs.hpp
   requiredBy:
   - tests/multiset_expansion_01.cpp
+  - tests/multiset_expansion_01_samples.cpp
   timestamp: '2026-12-27 02:01:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

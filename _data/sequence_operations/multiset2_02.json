@@ -1,0 +1,210 @@
+[
+  {
+    "id": "bag-guaranteed-election-top",
+    "family": "multiset",
+    "title": "残余票をどう配られても当選できる票数を候補別に求める",
+    "problem": "現在票と未配分の $R$ 票が与えられる。ある候補に $x$ 票を確保した後、他候補に残り全票を任意に配る。自分より票が多い候補が $M$ 人未満なら当選する。",
+    "result": "全候補それぞれについて当選を保証する最少の $x$ を求める",
+    "path": "daily/algorithm/GuaranteedTopElection.hpp",
+    "aliases": [
+      "ABC373E",
+      "how to win the election",
+      "敵対配分 当選保証"
+    ]
+  },
+  {
+    "id": "bag-gift-extrema-allocation",
+    "family": "multiset",
+    "title": "指定個数ずつ贈り物を配って最小価値と最大価値の合計を最大にする",
+    "problem": "各人の受取個数が正整数で指定される。全品を使い切り、各人に最小価値と最大価値の和（1 品ならその 2 倍）を与える。",
+    "result": "評価総和が最大の元添字による贈り分けを返す",
+    "path": "daily/algorithm/GiftExtremaAllocation.hpp",
+    "aliases": [
+      "CF1369C",
+      "rationallee",
+      "贈り物 最安 最高 受取個数"
+    ]
+  },
+  {
+    "id": "bag-one-hero-reserve",
+    "family": "multiset",
+    "title": "代表一人と残り全員の二つの強さ下限を満たす",
+    "problem": "代表一人の強さを $X$ 以上にし、残る全員の強さの合計を $Y$ 以上にする。訓練 1 回で誰か一人の強さを 1 上げられる。",
+    "result": "各下限に対して最少の訓練回数を求める",
+    "path": "daily/algorithm/OneHeroReserve.hpp",
+    "aliases": [
+      "CF1574C",
+      "slay the dragon",
+      "代表選出 残り合計 訓練"
+    ]
+  },
+  {
+    "id": "bag-specialist-job-reassignment",
+    "family": "multiset",
+    "title": "担当者なら一時間・代役なら二時間の仕事を再配分する",
+    "problem": "仕事にはそれぞれ一人の専門担当者がいる。自分の仕事は 1 時間、それ以外の人の仕事は 2 時間かかり、各人は同時に一つだけ作業できる。",
+    "result": "全仕事を終える最短時間を求める",
+    "path": "daily/algorithm/SpecialistJobReassignment.hpp",
+    "aliases": [
+      "CF1701C",
+      "schedule management",
+      "専門担当 代役 並列"
+    ]
+  },
+  {
+    "id": "bag-one-donation-minima",
+    "family": "multiset",
+    "title": "各袋から高々一品だけ寄付して袋の最小値の和を最大にする",
+    "problem": "各袋に 2 品以上入っている。各袋は元の品のうち高々一つを他の任意の袋へ送れる。受け取る品数は無制限。",
+    "result": "操作後の各袋の最小値の総和の最大値を求める",
+    "path": "daily/algorithm/OneDonationMinima.hpp",
+    "aliases": [
+      "CF1859B",
+      "olya and game with arrays",
+      "寄付 最小値和"
+    ]
+  },
+  {
+    "id": "bag-copy-or-decrement-sum",
+    "family": "multiset",
+    "title": "一点を減らすか既存値をコピーして総和を上限以下にする",
+    "problem": "一手で一点を 1 減らすか、その値を別要素の現在値に置き換える。初期値は非負だが操作後の値に下限はない。",
+    "result": "総和を指定上限以下にする最少手数を求める",
+    "path": "daily/algorithm/CopyOrDecrementSum.hpp",
+    "aliases": [
+      "CF1622C",
+      "set or decrease",
+      "一点コピー 総和制限"
+    ]
+  },
+  {
+    "id": "bag-parallel-or-personal",
+    "family": "multiset",
+    "title": "並行配送と一人の逐次受取を組み合わせる",
+    "problem": "品ごとに配送に任せたときの時間 $a_i$ と、自分が取りに行く時間 $b_i$ がある。配送は全件同時開始、自分は受取を一件ずつ行い、両方を並行できる。",
+    "result": "すべて受け取るまでの最短時間を求める",
+    "path": "daily/algorithm/ParallelOrPersonalOrders.hpp",
+    "aliases": [
+      "CF1443C",
+      "delivery dilemma",
+      "並行配送 逐次受取"
+    ]
+  },
+  {
+    "id": "bag-rent-or-sell-yield",
+    "family": "multiset",
+    "title": "設備を賃貸に回すか生産物を有限の注文に売る",
+    "problem": "設備ごとに非負生産量があり、設備をまるごと貸すと一つの賃貸オファーの代金を得る。貸さなかった全設備の生産物は、単価と最大数量のある買い注文に分けて販売できる。",
+    "result": "賃貸料と売上の総和の最大値を求める",
+    "path": "daily/algorithm/RentOrSellYield.hpp",
+    "aliases": [
+      "USACO rental service",
+      "牛 貸出 生乳 販売",
+      "rent or sell milk"
+    ]
+  },
+  {
+    "id": "bag-h-index-reviews",
+    "family": "multiset",
+    "title": "一つのレビューが同じ論文を二度引用しない条件で H 指数を上げる",
+    "problem": "論文の現在引用数と、追加レビュー $K$ 本が与えられる。各レビューは相異なる論文を高々 $L$ 本選び、それぞれを一度引用する。",
+    "result": "実現できる最大の H 指数を求める",
+    "path": "daily/algorithm/ReviewCitationIndex.hpp",
+    "aliases": [
+      "USACO Acowdemia",
+      "h index surveys",
+      "追加引用 論文 レビュー"
+    ]
+  },
+  {
+    "id": "bag-manhattan-cake-selection",
+    "family": "multiset",
+    "title": "三つの属性の合計ベクトルの絶対値和を最大にする",
+    "problem": "符号つきの属性を三つ持つ品から、ちょうど $K$ 個を選ぶ。属性ごとに選択品の値を足してから各合計の絶対値を取る。",
+    "result": "三属性の絶対値和の最大値を求める",
+    "path": "daily/algorithm/ManhattanCakeSelection.hpp",
+    "aliases": [
+      "ABC100D",
+      "patisserie abc",
+      "三属性 ケーキ 絶対値和"
+    ]
+  },
+  {
+    "id": "bag-positive-blank-sum",
+    "family": "multiset",
+    "title": "空欄を正整数で埋めて二つの袋の合計を一致させる",
+    "problem": "0 は空欄、他の正整数は変更不可とする。各袋の空欄すべてを個別に任意の正整数に置き換える。",
+    "result": "両袋で一致させられる最小の総和を求める",
+    "path": "daily/algorithm/PositiveBlankSum.hpp",
+    "aliases": [
+      "LC2918",
+      "minimum equal sum after replacing zeros",
+      "空欄 正整数 合計調整"
+    ]
+  },
+  {
+    "id": "bag-alternating-two-valuations",
+    "family": "multiset",
+    "title": "二人が異なる評価額で交互に品を取る",
+    "problem": "各品につける二人の評価額が与えられる。交互に残る一品を選び、自分の評価額を得る。どちらも最終得点差を自分に有利にする。",
+    "result": "先手得点から後手得点を引いた最適差と最適な取り順を求める",
+    "path": "daily/algorithm/AlternatingValuationDraft.hpp",
+    "aliases": [
+      "LC1686",
+      "stone game vi",
+      "交互ドラフト 個別評価"
+    ]
+  },
+  {
+    "id": "bag-label-frequency-self-quota",
+    "family": "multiset",
+    "title": "各種類の頻度をラベル値そのものにそろえる",
+    "problem": "非負整数の袋から一個ずつ削除できる。残った各値 $x$ はちょうど $x$ 個含まれる必要がある。",
+    "result": "条件を満たす最少削除個数を求める",
+    "path": "daily/algorithm/LabelSelfFrequency.hpp",
+    "aliases": [
+      "ABC082C",
+      "good sequence multiplicities",
+      "値と出現数を一致"
+    ]
+  },
+  {
+    "id": "bag-uniform-domino-face",
+    "family": "multiset",
+    "title": "各ドミノを反転して片側の記号を一色にする",
+    "problem": "上下に記号のあるドミノを複数並べる。1 手で任意の一枚を反転し、その上下の記号を入れ替えられる。片側は上でも下でもよい。",
+    "result": "一色にする最少反転数を求める",
+    "path": "daily/algorithm/UniformDominoFace.hpp",
+    "aliases": [
+      "LC1007",
+      "minimum domino rotations",
+      "ドミノ 上下 片面を揃える"
+    ]
+  },
+  {
+    "id": "bag-trade-for-prefix-volumes",
+    "family": "multiset",
+    "title": "不要な巻をまとめて交換し先頭から通読する",
+    "problem": "巻番号つきの本が重複を許して与えられる。任意の $R$ 冊を渡すと、任意の巻番号の一冊を受け取れる。",
+    "result": "同時に所持できる $1,2,\\ldots,K$ の最大 $K$ を求める",
+    "path": "daily/algorithm/TradeForPrefixVolumes.hpp",
+    "aliases": [
+      "ABC271C",
+      "manga book trade",
+      "欠巻 まとめて交換"
+    ]
+  },
+  {
+    "id": "bag-wildcard-color-pairs",
+    "family": "multiset",
+    "title": "無色の品を含む左右二袋から最大数の同色ペアを作る",
+    "problem": "左と右から一品ずつ使う。通常は同じ色だけ組めるが、無色の品はどの色・無色ともペアにできる。各品は一度しか使えない。",
+    "result": "作れる最大個数のペアを元添字で返す",
+    "path": "daily/algorithm/WildcardColorPairs.hpp",
+    "aliases": [
+      "CF1141D",
+      "colored boots wildcard matching",
+      "無色 同色 二袋 ペア"
+    ]
+  }
+]

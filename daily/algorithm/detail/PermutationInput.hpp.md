@@ -27,13 +27,37 @@ data:
     title: "\u56FA\u5B9A\u70B9\u3092\u542B\u3080\u5217\u306E\u4FEE\u5FA9\u3068\u7F6E\
       \u63DB\u5236\u7D04\u306E\u5206\u89E3"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationAdvancedMoves.hpp
+    title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
+      \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationArrangementCounting.hpp
+    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
+      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationArrangementPlans.hpp
     title: "\u9806\u5217\u30FB\u4E26\u3079\u66FF\u3048\u306E\u56FA\u5B9A\u64CD\u4F5C\
       12\u7A2E"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationClueRecovery.hpp
+    title: "\u9806\u5217\u306E\u5C40\u6240\u89B3\u6E2C\u304B\u3089\u306E\u5FA9\u5143\
+      \u30FB\u914D\u7F6E\u5236\u7D04"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationConstructionPuzzles.hpp
     title: "\u9806\u5217\u306E\u9006\u69CB\u6210\u30FB\u5408\u610F\u9806\u4F4D\u30FB\
       \u8DDD\u96E2\u5236\u7D04"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationOrderOptimization.hpp
+    title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\
+      \u306E\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u9078\u629E"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRestrictedMovePlans.hpp
+    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
+      \u63DB\u8A08\u753B"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationScheduledTransformations.hpp
+    title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
+      \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
   - icon: ':warning:'
     path: daily/algorithm/RestrictedPermutationOperations.hpp
     title: "\u4F7F\u3048\u308B\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306B\u5236\u7D04\u306E\
@@ -42,6 +66,18 @@ data:
     path: daily/algorithm/SequenceOrderProcesses.hpp
     title: "\u6307\u5B9A\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB\u30FB\u5411\u304D\u30FB\
       \u5024\u6761\u4EF6\u3092\u4F7F\u3046\u9806\u5E8F\u64CD\u4F5C10\u7A2E"
+  - icon: ':warning:'
+    path: tests/sequence_perm2_01.cpp
+    title: tests/sequence_perm2_01.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_01_samples.cpp
+    title: tests/sequence_perm2_01_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02.cpp
+    title: tests/sequence_perm2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02_samples.cpp
+    title: tests/sequence_perm2_02_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/block_rearrangement_plans.cpp
     title: tests/sequence_transforms/block_rearrangement_plans.cpp
@@ -108,11 +144,17 @@ data:
   - daily/algorithm/RestrictedPermutationOperations.hpp
   - daily/algorithm/ContestOrderProfiles.hpp
   - daily/algorithm/PermutationArrangementPlans.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
   - daily/algorithm/ConstrainedArrangementGoals.hpp
+  - daily/algorithm/PermutationOrderOptimization.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
   - daily/algorithm/BlockRearrangementPlans.hpp
   - daily/algorithm/PermutationConstructionPuzzles.hpp
   - daily/algorithm/GuardedOrderArrangements.hpp
   - daily/algorithm/SequenceOrderProcesses.hpp
+  - daily/algorithm/PermutationClueRecovery.hpp
   - tests/sequence_transforms/permutation_arrangements.cpp
   - tests/sequence_transforms/restricted_permutation_operations.cpp
   - tests/sequence_transforms/contest_order_profiles.cpp
@@ -122,6 +164,10 @@ data:
   - tests/sequence_transforms/constrained_arrangement_goals.cpp
   - tests/sequence_transforms/final_permutation_families.cpp
   - tests/sequence_transforms/sequence_order_processes.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/sequence_perm2_01.cpp
   timestamp: '2026-12-25 01:57:24+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

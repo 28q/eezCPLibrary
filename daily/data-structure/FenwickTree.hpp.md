@@ -36,6 +36,18 @@ data:
     title: "\u533A\u9593\u9577\u3068\u96C6\u7D04\u5024\u3067\u9023\u7D9A\u533A\u9593\
       \u3092\u6570\u3048\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationArrangementCounting.hpp
+    title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
+      \u679C\u306E\u6570\u3048\u4E0A\u3052"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationOrderOptimization.hpp
+    title: "\u5171\u901A\u306E\u4E26\u3079\u66FF\u3048\u30FB\u53CD\u8EE2\u7D50\u679C\
+      \u306E\u9806\u4F4D\u30FB\u90E8\u5206\u5217\u9078\u629E"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationRestrictedMovePlans.hpp
+    title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
+      \u63DB\u8A08\u753B"
+  - icon: ':warning:'
     path: daily/algorithm/SingleElementRelocation.hpp
     title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
       \u3059\u308B\u6700\u5C0F\u56DE\u6570"
@@ -206,6 +218,18 @@ data:
     path: tests/sequence_grid2_02_samples.cpp
     title: tests/sequence_grid2_02_samples.cpp
   - icon: ':warning:'
+    path: tests/sequence_perm2_01.cpp
+    title: tests/sequence_perm2_01.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_01_samples.cpp
+    title: tests/sequence_perm2_01_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02.cpp
+    title: tests/sequence_perm2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_02_samples.cpp
+    title: tests/sequence_perm2_02_samples.cpp
+  - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
@@ -339,6 +363,9 @@ data:
   - benchmarks/sparse_inversion_edits.cpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
+  - daily/algorithm/PermutationOrderOptimization.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/ColumnAddRowResetQueries.hpp
@@ -368,6 +395,7 @@ data:
   - tests/daily_adjacent_triple_rotation.cpp
   - tests/daily_spatial_tools.cpp
   - tests/daily_interval_majority_mo.cpp
+  - tests/sequence_perm2_02_samples.cpp
   - tests/daily_offline_subarray_aggregate_bands.cpp
   - tests/daily_equal_distance_tree_vertices.cpp
   - tests/single_element_relocation.cpp
@@ -385,11 +413,14 @@ data:
   - tests/sequence_grid2_02_samples.cpp
   - tests/daily_plane_and_rook.cpp
   - tests/daily_signed_sequence_dp.cpp
+  - tests/sequence_perm2_01_samples.cpp
   - tests/sequence_grid2_02.cpp
   - tests/daily_all_root_tree_inversions.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_temporal_rank_ranges.cpp
+  - tests/sequence_perm2_02.cpp
   - tests/fast_sparse_inversion_edit_index.cpp
+  - tests/sequence_perm2_01.cpp
   - tests/daily_palindrome_range_counts.cpp
   - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
