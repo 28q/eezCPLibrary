@@ -1,0 +1,132 @@
+[
+  {
+    "id": "first-return-color-tree-paths",
+    "family": "transport",
+    "title": "同色が両端だけに現れる木道の本数",
+    "problem": "色付きの木に対し、両端の色が一致し、その色が内部に現れない単純路の本数を求める。",
+    "result": "端点の順序を区別しない本数。",
+    "path": "daily/algorithm/FirstReturnColorTreePaths.hpp",
+    "aliases": [
+      "CF1923E",
+      "同色端点 内部異色",
+      "beautiful path color tree"
+    ]
+  },
+  {
+    "id": "marked-road-tuple-itineraries",
+    "family": "transport",
+    "title": "特別道路を踏む地点列の個数",
+    "problem": "辺に印のある木と整数 K に対し、K 個の訪問地点を順に最短路で結んだとき印付き辺を通る地点列を数える。",
+    "result": "順序と重複を許す訪問列の個数を指定法で返す。",
+    "path": "daily/algorithm/MarkedRoadTupleItineraries.hpp",
+    "aliases": [
+      "CF1139C",
+      "黒辺を通る頂点列",
+      "edgy trees tuple"
+    ]
+  },
+  {
+    "id": "bounded-weight-downchain-partition",
+    "family": "transport",
+    "title": "段数と積載量に上限がある下降鎖分割",
+    "problem": "正の荷重を持つ根付き木を、頂点数・荷重和に上限がある下降路へ分割する。必要な下降路の最小本数と分割を求める。",
+    "result": "最小本数を達成する頂点列の列。不可能なら `nullopt`。",
+    "path": "daily/algorithm/BoundedWeightDownchainPartition.hpp",
+    "aliases": [
+      "CF1059E",
+      "下降パス 被覆 長さ 重み制限",
+      "split tree downward chain packing"
+    ]
+  },
+  {
+    "id": "equal-xor-tree-cut-budget",
+    "family": "transport",
+    "title": "成分の XOR が等しくなる道路切断",
+    "problem": "値付き木と K に対し、1 本以上 K−1 本以下の道路を切って全成分の XOR を等しくできるか判定する。",
+    "result": "条件を満たす切断があるか。",
+    "path": "daily/algorithm/EqualXorTreeCutBudget.hpp",
+    "aliases": [
+      "CF1592C",
+      "木 成分値 同じ排他的論理和",
+      "bakry tree partition cuts"
+    ]
+  },
+  {
+    "id": "monochrome-tree-flood-flips",
+    "family": "transport",
+    "title": "木の単色連結領域の反転で全体を統一",
+    "problem": "白黒の木に対し、単色連結成分を選んで色を反転する操作の最少回数を求める。",
+    "result": "木全体の色を揃える最少手数。",
+    "path": "daily/algorithm/MonochromeTreeFloodFlips.hpp",
+    "aliases": [
+      "CF734E",
+      "単色成分 木 反転 回数",
+      "anton monochrome tree flood"
+    ]
+  },
+  {
+    "id": "obstacle-pipeline-level-plan",
+    "family": "transport",
+    "title": "障害区間をまたぐ二段高パイプラインの最小費用",
+    "problem": "一列の区間と障害位置に対し、障害を越える二段高のパイプを敷く。支柱高と管長の総費用の最小値を求める。",
+    "result": "両端低段で敷設できる最少費用。不可能なら `nullopt`。",
+    "path": "daily/algorithm/ObstaclePipelineLevelPlan.hpp",
+    "aliases": [
+      "CF1207C",
+      "高架管 障害 支柱",
+      "gas pipeline height supports"
+    ]
+  },
+  {
+    "id": "span-bounded-connected-tree-crews",
+    "family": "transport",
+    "title": "標高差を制限した連結担当区域の数",
+    "problem": "各頂点に標高のある木に対し、標高の最大値と最小値の差が D 以下となる空でない連結頂点集合の個数を求める。",
+    "result": "指定の法で数えた連結区域の数。",
+    "path": "daily/algorithm/SpanBoundedConnectedTreeCrews.hpp",
+    "aliases": [
+      "CF486D",
+      "木 連結集合 最大最小差",
+      "valid sets on tree"
+    ]
+  },
+  {
+    "id": "two-hop-subway-distance-total",
+    "family": "transport",
+    "title": "二駅先への直通を加えた全駅対距離の和",
+    "problem": "木の全ての距離 2 の駅対に直通線を加える。異なる駅の非順序対について最短乗車回数の和を求める。",
+    "result": "新路線での全駅対最短距離の和。",
+    "path": "daily/algorithm/TwoHopSubwayDistanceTotal.hpp",
+    "aliases": [
+      "CF1060E",
+      "木 二駅飛ばし 全距離和",
+      "sergey subway two-hop"
+    ]
+  },
+  {
+    "id": "alternating-tree-territory-race",
+    "family": "transport",
+    "title": "交互に隣接地を取る木の陣取り",
+    "problem": "木の異なる二地点から交互に、自分の領地に隣接する未占領地を 1 頂点取る。手がなくなると負けるとき先手の必勝可否を求める。",
+    "result": "最適な両者の領地数と先手の勝敗。",
+    "path": "daily/algorithm/AlternatingTreeTerritoryRace.hpp",
+    "aliases": [
+      "ABC067D",
+      "木 交互 陣取り 先手",
+      "fennec snuke territory"
+    ]
+  },
+  {
+    "id": "bipartite-team-group-pair-count",
+    "family": "transport",
+    "title": "二組合同チームを二分できる組対の数",
+    "problem": "所属組と同時配属を禁止する辺に対し、二組が合同で全員を衝突のない二班に分けられる非順序組対を数える。",
+    "result": "合同で二班に配属できる異なる組の選び方。",
+    "path": "daily/algorithm/BipartiteTeamGroupPairCount.hpp",
+    "aliases": [
+      "CF1444C",
+      "二組合同 二班 分割可能",
+      "team building class pair bipartite"
+    ]
+  }
+]

@@ -21,7 +21,27 @@
       "clock-tree-starts",
       "directory-base-typing-cost",
       "minimum-traversal-potion-route",
-      "independent-tree-trip-discounts"
+      "independent-tree-trip-discounts",
+      "minimum-quadratic-road-degrees",
+      "tree-stock-redistribution",
+      "equal-edge-path-delegation",
+      "monotone-binary-tree-routes",
+      "degree-capped-longest-road-tree",
+      "all-marked-tree-radius-centers",
+      "ancestral-distance-limit-pruning",
+      "heaviest-child-tree-promotions",
+      "separate-marked-tree-stations",
+      "grouped-tree-road-multipliers",
+      "cover-marked-tree-roads",
+      "optimal-forest-diameter-merges",
+      "prescribed-leaf-inspection-tour",
+      "first-return-color-tree-paths",
+      "marked-road-tuple-itineraries",
+      "bounded-weight-downchain-partition",
+      "equal-xor-tree-cut-budget",
+      "monochrome-tree-flood-flips",
+      "span-bounded-connected-tree-crews",
+      "two-hop-subway-distance-total"
     ]
   },
   {
@@ -98,7 +118,9 @@
       "neighbor-unit-transfer",
       "fuel-counted-city-walks",
       "calendar-ride-passes",
-      "alternating-barter-chain"
+      "alternating-barter-chain",
+      "single-use-roundtrip-fuel",
+      "recharging-station-capacity"
     ]
   },
   {
@@ -117,7 +139,9 @@
       "end-stone-packing",
       "toad-frog-exchange",
       "two-hand-ring-instructions",
-      "left-reach-bowl-consolidation"
+      "left-reach-bowl-consolidation",
+      "unicyclic-escape-to-loop",
+      "alternating-tree-territory-race"
     ]
   },
   {
@@ -173,7 +197,17 @@
       "free-endpoint-required-city-tour",
       "two-new-barn-links",
       "whole-network-direction-flips",
-      "minimum-cable-end-rewires"
+      "minimum-cable-end-rewires",
+      "weighted-neighbor-demolition",
+      "successive-barn-closures",
+      "paired-portal-network-upgrades",
+      "forbidden-three-stop-route",
+      "mandatory-shortest-road-discounts",
+      "minimum-weight-shortest-path-tree",
+      "three-group-adjacent-city-labels",
+      "vertex-charge-road-network",
+      "incident-road-color-toggles",
+      "bipartite-team-group-pair-count"
     ]
   },
   {
@@ -208,7 +242,22 @@
       "last-periodic-train-departures",
       "timetable-connection-delay",
       "fewest-cyclic-bus-boardings",
-      "time-budgeted-city-tolls"
+      "time-budgeted-city-tolls",
+      "ordered-hammers-wall-route",
+      "scheduled-road-subsequence",
+      "exponential-skipped-checkpoints",
+      "complementary-road-rail-pair",
+      "redundant-capital-express-trains",
+      "blocked-station-departure-times",
+      "extreme-road-weight-adjustments",
+      "navigation-recalculation-range",
+      "paired-edge-square-fares",
+      "adversarial-special-city-shortcut",
+      "assigned-road-prices-three-stop",
+      "repair-only-one-shortest-route",
+      "four-city-world-tour",
+      "two-capped-route-road-retention",
+      "obstacle-pipeline-level-plan"
     ]
   },
   {
@@ -236,7 +285,8 @@
       "mixed-slowdown-checkpoints",
       "weighted-barn-exit-meetings",
       "opposite-parity-jump-distance",
-      "arrow-line-population"
+      "arrow-line-population",
+      "toggle-portal-line-crossing"
     ]
   }
 ]

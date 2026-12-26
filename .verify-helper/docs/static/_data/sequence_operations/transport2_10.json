@@ -1,0 +1,132 @@
+[
+  {
+    "id": "ordered-hammers-wall-route",
+    "family": "transport",
+    "title": "対応するハンマーを拾いながら数直線の壁を越えてゴールへ向かう",
+    "problem": "通過には専用ハンマーを要する壁と道具の座標から、始点0から目的地への最短歩行距離を求める。",
+    "result": "ハンマーを先に取得する条件を守る最短歩行距離。行けない場合は空",
+    "path": "daily/algorithm/OrderedHammersWallRoute.hpp",
+    "aliases": [
+      "ABC273F",
+      "Hammer 2 on a line",
+      "対応する壁と道具の区間DP"
+    ]
+  },
+  {
+    "id": "minimum-quadratic-road-degrees",
+    "family": "transport",
+    "title": "次数二乗に都市別重みを掛けた維持費が最小の道路木を設計する",
+    "problem": "各都市の非負重みから、全体を木で結び次数二乗に比例する維持費が最小になる次数と総費用を求める。",
+    "result": "最適な頂点次数列と道路維持費",
+    "path": "daily/algorithm/MinimumQuadraticRoadDegrees.hpp",
+    "aliases": [
+      "ABC359F",
+      "Tree Degree Optimization",
+      "二乗次数コストの限界利益"
+    ]
+  },
+  {
+    "id": "scheduled-road-subsequence",
+    "family": "transport",
+    "title": "指示リストの部分列だけを使い目的地へ到達する最安の辺列",
+    "problem": "有向辺の時系列の利用権から任意の部分列を選んで歩き、指定の終点への最小費用と採用時刻の証拠を返す。",
+    "result": "最安費用と、使う辺の指示列内の位置（厳密な昇順）",
+    "path": "daily/algorithm/ScheduledRoadSubsequence.hpp",
+    "aliases": [
+      "ABC271E",
+      "Subsequence Path",
+      "辺ID列から旅程を選択"
+    ]
+  },
+  {
+    "id": "exponential-skipped-checkpoints",
+    "family": "transport",
+    "title": "通過を省略するほど罰金が倍増するチェックポイント競走",
+    "problem": "平面上の順序付き地点の一部を飛ばして両端を結び、ユークリッド距離と省略個数の指数罰金の合計を最小にする。",
+    "result": "移動距離と飛ばした地点数による罰金の合計の最小値",
+    "path": "daily/algorithm/ExponentialSkippedCheckpoints.hpp",
+    "aliases": [
+      "ABC315F",
+      "More Holidays Checkpoint race",
+      "指数ペナルティ付き順路短縮"
+    ]
+  },
+  {
+    "id": "single-use-roundtrip-fuel",
+    "family": "transport",
+    "title": "往復を通して一度だけ使える給油券で最小費用の往復を作る",
+    "problem": "容量Hで一直線上の終点へ往復し、途中の各スタンドで一度しか買えない燃料パックを適切な方向で購入する最小費用。",
+    "result": "片道使い切りパックで往復する最少費用。不可能なら空",
+    "path": "daily/algorithm/SingleUseRoundtripFuel.hpp",
+    "aliases": [
+      "ABC320F",
+      "Fuel Round Trip",
+      "往路と復路で共有する給油パック"
+    ]
+  },
+  {
+    "id": "weighted-neighbor-demolition",
+    "family": "transport",
+    "title": "残っている隣接頂点の重み和の最大値を最小にして全頂点を撤去する",
+    "problem": "各頂点を一度ずつ消す。消す瞬間に残る隣の重み和の、全手順における最大値が最小の順を求める。",
+    "result": "撤去時の最大料金の最小値と達成順序",
+    "path": "daily/algorithm/WeightedNeighborDemolition.hpp",
+    "aliases": [
+      "ABC267E",
+      "Erasing Vertices 2",
+      "隣接重量の最大撤去料金"
+    ]
+  },
+  {
+    "id": "successive-barn-closures",
+    "family": "transport",
+    "title": "順番に農場を閉鎖したとき開いている道路網の連結を追跡する",
+    "problem": "無向道路と頂点の閉鎖順に対し、各閉鎖直前に残りの頂点同士が行き来できるかの列を返す。",
+    "result": "各閉鎖直前に残存駅が一つの連結成分をなすかの真偽列",
+    "path": "daily/algorithm/SuccessiveBarnClosures.hpp",
+    "aliases": [
+      "USACO2016OPENCLOSING",
+      "Closing the Farm",
+      "頂点を順に閉鎖する道路網"
+    ]
+  },
+  {
+    "id": "tree-stock-redistribution",
+    "family": "transport",
+    "title": "隣接した倉庫間でまとめて在庫を移し、指定の目標量にそろえる",
+    "problem": "木の各頂点の初期量と目標量から、在庫を超えない一括輸送による最少回数の移動列を返す。",
+    "result": "途中でも在庫が負にならない最短輸送列。総量不一致なら空",
+    "path": "daily/algorithm/TreeStockRedistribution.hpp",
+    "aliases": [
+      "USACO2022DECBARNTREE",
+      "Barn Tree hay transfers",
+      "木の在庫を一括輸送でそろえる"
+    ]
+  },
+  {
+    "id": "paired-portal-network-upgrades",
+    "family": "transport",
+    "title": "通路のペアリング変更で全ポータルを往来可能にする最小費用",
+    "problem": "各駅で四ポータルを二対につなぐネットワークに対し、一部の駅で有料の再ペアリングを行い全域を巡回可能にする。",
+    "result": "全体を往来可能にする最少費用と、再ペアリングすべき駅の添字列",
+    "path": "daily/algorithm/PairedPortalNetworkUpgrades.hpp",
+    "aliases": [
+      "USACO2021OPENPORTALS",
+      "USACO Portals pairing fees",
+      "四通路の再ペアリングで巡回統合"
+    ]
+  },
+  {
+    "id": "equal-edge-path-delegation",
+    "family": "transport",
+    "title": "木の全道路を同じ辺数の単純路へ分担できる長さを列挙する",
+    "problem": "木の辺すべてを重なりなく同じ長さの単純路に分けられるか、各長さについて答える。頂点の共有はよい。",
+    "result": "木の全道路を同じ長さの道に分担できるかの長さ別真偽列",
+    "path": "daily/algorithm/EqualEdgePathDelegation.hpp",
+    "aliases": [
+      "USACO2020FEBDELEG",
+      "Delegation USACO Gold",
+      "木を同長辺パスへ分割"
+    ]
+  }
+]
