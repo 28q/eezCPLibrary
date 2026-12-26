@@ -25,7 +25,11 @@
       "minimum-quadratic-road-degrees",
       "tree-stock-redistribution",
       "equal-edge-path-delegation",
-      "monotone-binary-tree-routes"
+      "monotone-binary-tree-routes",
+      "degree-capped-longest-road-tree",
+      "all-marked-tree-radius-centers",
+      "ancestral-distance-limit-pruning",
+      "heaviest-child-tree-promotions"
     ]
   },
   {
@@ -122,7 +126,8 @@
       "end-stone-packing",
       "toad-frog-exchange",
       "two-hand-ring-instructions",
-      "left-reach-bowl-consolidation"
+      "left-reach-bowl-consolidation",
+      "unicyclic-escape-to-loop"
     ]
   },
   {
@@ -183,7 +188,9 @@
       "successive-barn-closures",
       "paired-portal-network-upgrades",
       "forbidden-three-stop-route",
-      "mandatory-shortest-road-discounts"
+      "mandatory-shortest-road-discounts",
+      "minimum-weight-shortest-path-tree",
+      "three-group-adjacent-city-labels"
     ]
   },
   {
@@ -228,7 +235,9 @@
       "extreme-road-weight-adjustments",
       "navigation-recalculation-range",
       "paired-edge-square-fares",
-      "adversarial-special-city-shortcut"
+      "adversarial-special-city-shortcut",
+      "assigned-road-prices-three-stop",
+      "repair-only-one-shortest-route"
     ]
   },
   {
@@ -256,7 +265,8 @@
       "mixed-slowdown-checkpoints",
       "weighted-barn-exit-meetings",
       "opposite-parity-jump-distance",
-      "arrow-line-population"
+      "arrow-line-population",
+      "toggle-portal-line-crossing"
     ]
   }
 ]
