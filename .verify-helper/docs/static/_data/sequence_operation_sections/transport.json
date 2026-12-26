@@ -41,7 +41,13 @@
       "equal-xor-tree-cut-budget",
       "monochrome-tree-flood-flips",
       "span-bounded-connected-tree-crews",
-      "two-hop-subway-distance-total"
+      "two-hop-subway-distance-total",
+      "hit-every-requested-tree-route",
+      "pairwise-equidistant-tree-meetings",
+      "interval-station-level-differences",
+      "disjoint-peak-profit-territories",
+      "minimum-tree-to-line-rewires",
+      "incomparable-tree-crew-pairs"
     ]
   },
   {
@@ -120,7 +126,8 @@
       "calendar-ride-passes",
       "alternating-barter-chain",
       "single-use-roundtrip-fuel",
-      "recharging-station-capacity"
+      "recharging-station-capacity",
+      "downstream-leaf-load-cap"
     ]
   },
   {
@@ -257,7 +264,10 @@
       "repair-only-one-shortest-route",
       "four-city-world-tour",
       "two-capped-route-road-retention",
-      "obstacle-pipeline-level-plan"
+      "obstacle-pipeline-level-plan",
+      "single-retreat-capital-layers",
+      "ordered-road-discovery-sweeps",
+      "priced-tree-road-halvings"
     ]
   },
   {
