@@ -1,0 +1,132 @@
+[
+  {
+    "id": "semester-capped-prerequisite-plan",
+    "family": "transport",
+    "title": "先修科目と履修上限から最小学期数を求める",
+    "problem": "各科目の先修関係と一学期の履修上限 K に対し、全科目を取り終える最小学期数と履修計画を求める。",
+    "result": "各学期の履修科目列。閉路があり卒業不能なら `nullopt`。",
+    "path": "daily/algorithm/SemesterCappedPrerequisitePlan.hpp",
+    "aliases": [
+      "LC1494",
+      "学期 履修上限 先修関係",
+      "parallel courses II semesters"
+    ]
+  },
+  {
+    "id": "maximum-adjacent-tier-grouping",
+    "family": "transport",
+    "title": "隣接駅を隣の層に置く最大層数",
+    "problem": "無向道路網の駅を連続する空でない層に分け、道路の両端の層差を必ず 1 とする。可能な最大層数と割当を求める。",
+    "result": "最大層数と各駅の層番号。実現不能なら `nullopt`。",
+    "path": "daily/algorithm/MaximumAdjacentTierGrouping.hpp",
+    "aliases": [
+      "LC2493",
+      "最大グループ数 隣接層差1",
+      "magnificent sets tier labels"
+    ]
+  },
+  {
+    "id": "favorite-neighbor-circle-invites",
+    "family": "transport",
+    "title": "指名相手の隣に座れる円卓の最大招待人数",
+    "problem": "各人が他の一人を指名する。招待された全員が指名相手の隣に座れる一つの円卓の最大人数を求める。",
+    "result": "最大人数を達成する円順の参加者列。",
+    "path": "daily/algorithm/FavoriteNeighborCircleInvites.hpp",
+    "aliases": [
+      "LC2127",
+      "円卓 指名 招待",
+      "maximum employees favorite meeting"
+    ]
+  },
+  {
+    "id": "resending-network-idle-time",
+    "family": "transport",
+    "title": "再送を伴う返信網が空く最初の時刻",
+    "problem": "各サーバーが中央へ送信し、初返信まで指定の周期で再送する。等速最短路で往復した全通信が消える最初の整数時刻を求める。",
+    "result": "送信・返信・伝送中のいずれもない最初の整数時刻。",
+    "path": "daily/algorithm/ResendingNetworkIdleTime.hpp",
+    "aliases": [
+      "LC2039",
+      "ネットワーク 再送 空になる",
+      "network idle time patience"
+    ]
+  },
+  {
+    "id": "branch-divisible-server-pairs",
+    "family": "transport",
+    "title": "別の枝から周期が合うサーバー対を接続する",
+    "problem": "正の距離付き木に対し、各中継駅からの距離がともに周期の倍数で、同じ最初の辺を使わない終点対の個数を求める。",
+    "result": "各駅を中継できる非順序対数。中継駅自身は終点に含めない。",
+    "path": "daily/algorithm/BranchDivisibleServerPairs.hpp",
+    "aliases": [
+      "LC3067",
+      "信号周期 中継駅 別枝",
+      "connectable servers weighted tree"
+    ]
+  },
+  {
+    "id": "no-revisit-tree-jump-probability",
+    "family": "transport",
+    "title": "戻らない等確率跳躍の指定時刻到達確率",
+    "problem": "木の根から毎秒、未訪問の隣接点を等確率で一つ選ぶ。行き止まりなら停止するとき、時刻 T に指定点にいる確率を求める。",
+    "result": "到達不能かどうかと、分岐数の積の逆数として表した正確な確率。",
+    "path": "daily/algorithm/NoRevisitTreeJumpProbability.hpp",
+    "aliases": [
+      "LC1377",
+      "木 カエル 等確率 時刻",
+      "frog position after t seconds"
+    ]
+  },
+  {
+    "id": "outdegree-one-road-orientations",
+    "family": "transport",
+    "title": "全駅の出発路を一本にする道路方向の数",
+    "problem": "無向道路に向きを付け、各駅からちょうど一本だけ出発できるようにする。実現する向き付けの総数を求める。",
+    "result": "全駅の出発路がちょうど一本になる向き付け数を指定法で返す。",
+    "path": "daily/algorithm/OutdegreeOneRoadOrientations.hpp",
+    "aliases": [
+      "ABC226E",
+      "出次数1 辺向き付け 全通り",
+      "just one road orientation"
+    ]
+  },
+  {
+    "id": "uniform-jump-power-to-reach-all",
+    "family": "transport",
+    "title": "一つの発射台から全点に渡れる最小訓練量",
+    "problem": "座標と跳躍力を持つ地点に対し、跳躍力を共通倍率で強化する。どこか一点から全地点へ渡れる最小非負整数倍率と始点を求める。",
+    "result": "必要な最小倍率と到達を保証する始点。",
+    "path": "daily/algorithm/UniformJumpPowerToReachAll.hpp",
+    "aliases": [
+      "ABC257D",
+      "ジャンプ台 訓練 マンハッタン到達",
+      "jumping takahashi reach all"
+    ]
+  },
+  {
+    "id": "fewest-flights-richest-souvenirs",
+    "family": "transport",
+    "title": "最少搭乗の中で土産価値最大の全都市間旅程",
+    "problem": "有向の直行便と都市の価値に対し、任意の二都市間の最少搭乗回数と、その回数内で得られる最大価値を求める。",
+    "result": "任意の二都市の最少搭乗回数と最大土産価値。到達不能は `nullopt`。",
+    "path": "daily/algorithm/FewestFlightsRichestSouvenirs.hpp",
+    "aliases": [
+      "ABC286E",
+      "最少フライト 最大土産",
+      "souvenir best value shortest flights"
+    ]
+  },
+  {
+    "id": "opposing-shortest-routes-no-collision",
+    "family": "transport",
+    "title": "対向する最短旅程が途中で出会わない組数",
+    "problem": "二地点から同時に互いの目的地へ向かう二人に対し、等速でそれぞれ最短路を歩いて駅でも道路の途中でも衝突しない経路対を数える。",
+    "result": "互いに衝突しない二人の最短経路の組数を指定法で返す。",
+    "path": "daily/algorithm/OpposingShortestRoutesNoCollision.hpp",
+    "aliases": [
+      "ARC090E",
+      "対向最短経路 中点 衝突回避",
+      "avoiding collision ARC090C"
+    ]
+  }
+]
