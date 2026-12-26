@@ -1,0 +1,57 @@
+name: Verify expanded permutation operations
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'daily/**'
+      - 'docs/algorithm/**'
+      - '.verify-helper/docs/static/_data/sequence_operations/perm2_*.json'
+      - '.verify-helper/docs/static/_data/sequence_operation_sections/perm.json'
+      - 'tests/sequence_perm2*'
+      - '.github/workflows/sequence-permutation-expansion.yml'
+permissions:
+  contents: read
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    outputs:
+      batches: ${{ steps.choose.outputs.batches }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Test the change selector
+        run: python3 tests/sequence_perm2_selection_test.py
+      - id: choose
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: echo "batches=$(python3 tests/sequence_perm2_select.py "${BASE:-all}")" >> "$GITHUB_OUTPUT"
+  exact:
+    needs: select
+    if: needs.select.outputs.batches != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        batch: ${{ fromJSON(needs.select.outputs.batches) }}
+        cxx: [g++, clang++]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check independent oracles, guide examples, and official samples
+        env:
+          CXX: ${{ matrix.cxx }}
+          BATCH: ${{ matrix.batch }}
+        run: |
+          set -eu
+          "$CXX" -std=c++20 -O2 -Wall -Wextra -Werror -pedantic-errors -mno-avx -mno-avx2 "tests/sequence_perm2_${BATCH}.cpp" -o /tmp/perm-test
+          /tmp/perm-test
+          python3 tests/sequence_perm2_examples.py "$BATCH"
+          python3 .verify-helper/docs/check-operation-catalog.py
+      - name: Address and undefined behavior sanitizers
+        if: matrix.cxx == 'clang++'
+        env:
+          BATCH: ${{ matrix.batch }}
+        run: |
+          clang++ -std=c++20 -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer "tests/sequence_perm2_${BATCH}.cpp" -o /tmp/perm-sanitized
+          /tmp/perm-sanitized
