@@ -1,0 +1,94 @@
+[
+  {
+    "id": "independent-segments-exactly-once",
+    "family": "range",
+    "title": "独立に有効化する区間で各点を一度だけ覆う確率",
+    "problem": "整数点列と半開区間が与えられる。区間ごとに指定された確率で独立に塗るとき、全ての点がちょうど一度塗られる確率を求める。",
+    "result": "法 $998244353$ での確率の値。",
+    "path": "daily/algorithm/ExactOnceRandomSegmentCover.hpp",
+    "aliases": [
+      "CF2125D",
+      "Segments Covering",
+      "独立なランダム区間の完全被覆"
+    ]
+  },
+  {
+    "id": "increasing-window-retention-repair-totals",
+    "family": "range",
+    "title": "固定長の連続増加列を作る最少修正費を接頭辞別に集計する",
+    "problem": "整数列と窓長 $K$ を固定する。区間の各接頭辞で、どこかの長さ $K$ の窓を公差一にする最少の点置換数を求め、その総和を返す。",
+    "result": "窓ごとの置換数、または指定した全接頭辞についての合計。",
+    "path": "daily/algorithm/ConsecutiveWindowRepairIndex.hpp",
+    "aliases": [
+      "CF2009G2",
+      "CF2009G1",
+      "Yunli's Subarray Queries",
+      "窓の置換費 接頭最小"
+    ]
+  },
+  {
+    "id": "one-subrange-scaled-best-subarray",
+    "family": "range",
+    "title": "一区間だけ定数乗算した後の最大部分列和を復元する",
+    "problem": "符号付き列の高々一つの連続区間に整数 $X$ を掛ける。操作後の連続部分列和を最大化し、採用した部分列と乗算範囲を求める。",
+    "result": "最大和、採用区間とその中の乗算区間（半開）。空区間も可。",
+    "path": "daily/algorithm/SingleMultiplierSubarrayPlan.hpp",
+    "aliases": [
+      "CF1155D",
+      "Beautiful Array",
+      "部分列に一度だけ乗算"
+    ]
+  },
+  {
+    "id": "omit-two-paints-max-covered",
+    "family": "range",
+    "title": "二つの塗装指示を取り消して被覆点を最大化する",
+    "problem": "点列に塗る区間が複数与えられる。ちょうど二つの指示を取り消し、残る指示が一回以上塗る点の総数を最大化する。",
+    "result": "被覆点数と取り消す二つの0始まり指示番号。",
+    "path": "daily/algorithm/TwoPaintOrderOmissions.hpp",
+    "aliases": [
+      "CF1132C",
+      "Painting the Fence",
+      "二指示取消と被覆"
+    ]
+  },
+  {
+    "id": "mex-overwrite-maximum-sum-witness",
+    "family": "range",
+    "title": "区間MEXによる一括代入で到達する最大総和を復元する",
+    "problem": "非負整数列の任意の非空区間の全要素を、操作直前の区間 MEX に置き換えられる。最終総和を最大化する具体的な操作列を求める。",
+    "result": "最大和と実行順の0始まり半開区間。",
+    "path": "daily/algorithm/MexOverwriteMaximumSumPlan.hpp",
+    "aliases": [
+      "CF1956D",
+      "Nene and the Mex Operator",
+      "区間mex上書き構成"
+    ]
+  },
+  {
+    "id": "nondecreasing-by-point-doublings",
+    "family": "range",
+    "title": "点倍増で非減少列にする最少指数列を出力する",
+    "problem": "正整数列の一つの値を選び二倍にできる。全体を非減少にする最少操作回数と各点で二倍にする回数を求める。",
+    "result": "最少総数と、実際の巨大整数を作らずに表す各位置の指数。",
+    "path": "daily/algorithm/OrderedDoublingExponents.hpp",
+    "aliases": [
+      "CF1883E",
+      "Look Back",
+      "二倍化で単調整列"
+    ]
+  },
+  {
+    "id": "point-bonus-subarray-spectrum",
+    "family": "range",
+    "title": "指定個数の点に加算した後の最大区間和を個数別に求める",
+    "problem": "整数列のちょうど $k$ 個の相異なる位置に一定値 $X$ を加算し、その後で一つの連続区間を残す。得られる最大和を全ての $k$ について求める。",
+    "result": "$k=0,\\ldots,N$ の順の最大区間和。空区間を残せば零。",
+    "path": "daily/algorithm/PointBonusSubarraySpectrum.hpp",
+    "aliases": [
+      "CF1644C",
+      "Increase Subarray Sums",
+      "点ボーナス数ごとの応答"
+    ]
+  }
+]
