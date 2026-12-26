@@ -1,0 +1,156 @@
+{
+  "lc1750": {
+    "url": "https://leetcode.com/problems/minimum-length-of-string-after-deleting-similar-ends/",
+    "cases": [
+      [
+        "ca",
+        "2"
+      ],
+      [
+        "cabaabac",
+        "0"
+      ],
+      [
+        "aabccabba",
+        "3"
+      ]
+    ]
+  },
+  "lc3403": {
+    "url": "https://leetcode.com/problems/find-the-lexicographically-largest-string-from-the-box-i/",
+    "cases": [
+      [
+        "dbca 2",
+        "dbc"
+      ],
+      [
+        "gggg 4",
+        "g"
+      ]
+    ]
+  },
+  "lc3455": {
+    "url": "https://leetcode.com/problems/shortest-matching-substring/",
+    "cases": [
+      [
+        "abaacbaecebce ba*c*ce",
+        "8"
+      ],
+      [
+        "baccbaadbc cc*baa*adb",
+        "-1"
+      ],
+      [
+        "a **",
+        "0"
+      ],
+      [
+        "madlogic *adlogi*",
+        "6"
+      ]
+    ]
+  },
+  "lc3448": {
+    "url": "https://leetcode.com/problems/count-substrings-divisible-by-last-digit/",
+    "cases": [
+      [
+        "12936",
+        "11"
+      ],
+      [
+        "5701283",
+        "18"
+      ],
+      [
+        "1010101010",
+        "25"
+      ]
+    ]
+  },
+  "lc2306": {
+    "url": "https://leetcode.com/problems/naming-a-company/",
+    "cases": [
+      [
+        "4 coffee donuts time toffee",
+        "6"
+      ],
+      [
+        "2 lack back",
+        "0"
+      ]
+    ]
+  },
+  "lc2002": {
+    "url": "https://leetcode.com/problems/maximum-product-of-the-length-of-two-palindromic-subsequences/",
+    "cases": [
+      [
+        "leetcodecom",
+        "9"
+      ],
+      [
+        "bb",
+        "1"
+      ],
+      [
+        "accbcaxxcxx",
+        "25"
+      ]
+    ]
+  },
+  "lc2781": {
+    "url": "https://leetcode.com/problems/length-of-the-longest-valid-substring/",
+    "cases": [
+      [
+        "cbaaaabc 2 aaa cb",
+        "4"
+      ],
+      [
+        "leetcode 3 de le e",
+        "4"
+      ]
+    ]
+  },
+  "lc3093": {
+    "url": "https://leetcode.com/problems/longest-common-suffix-queries/",
+    "cases": [
+      [
+        "3 abcd bcd xbcd 3 cd bcd xyz",
+        "1 1 1"
+      ],
+      [
+        "3 abcdefgh poiuygh ghghgh 3 gh acbfgh acbfegh",
+        "2 0 2"
+      ]
+    ]
+  },
+  "lc2953": {
+    "url": "https://leetcode.com/problems/count-complete-substrings/",
+    "cases": [
+      [
+        "igigee 2",
+        "3"
+      ],
+      [
+        "aaabbbccc 3",
+        "6"
+      ]
+    ]
+  },
+  "lc3138": {
+    "url": "https://leetcode.com/problems/minimum-length-of-anagram-concatenation/",
+    "cases": [
+      [
+        "abba",
+        "2"
+      ],
+      [
+        "cdef",
+        "4"
+      ],
+      [
+        "abcbcacabbaccba",
+        "3"
+      ]
+    ]
+  }
+}
