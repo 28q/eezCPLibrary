@@ -18,7 +18,8 @@
       "fixed-mask-interval-xor",
       "leaf-updates-alternating-or-xor",
       "xor-mask-group-flip",
-      "interval-and-preimage"
+      "interval-and-preimage",
+      "ternary-majority-leaf-edits"
     ]
   },
   {
@@ -48,7 +49,10 @@
       "lexicographic-prefix-purchase",
       "recurrence-weighted-range-additions",
       "affordable-contiguous-robot-block",
-      "earliest-exact-unbloomed-gap"
+      "earliest-exact-unbloomed-gap",
+      "cyclic-full-pile-sowing",
+      "pair-endpoint-window-spectrum",
+      "selectable-interval-decrement-spread"
     ]
   },
   {
@@ -133,7 +137,11 @@
       "fewest-and-sum-most-blocks",
       "bundle-ratio-contiguous-offers",
       "minimum-leaf-max-product-tree",
-      "majority-district-partition"
+      "majority-district-partition",
+      "forbidden-block-sum-splits",
+      "ranked-block-sum-cut-profit",
+      "ordered-job-peak-partition",
+      "duplicate-penalty-block-partition"
     ]
   },
   {
@@ -170,7 +178,15 @@
       "paired-distinct-retained-window",
       "blocking-cost-surviving-sum",
       "front-three-two-erasure-cost",
-      "interval-last-champion-labels"
+      "interval-last-champion-labels",
+      "longest-monochrome-block-path-count",
+      "parity-fair-interval-erasure",
+      "maximum-subarray-with-deletion-budget",
+      "strictly-increasing-deque-harvest",
+      "skipped-trap-suffix-surcharge",
+      "isolated-intersecting-interval-pairs",
+      "closed-interval-coverage-depth-pruning",
+      "no-consecutive-skip-mean-median"
     ]
   },
   {
@@ -200,7 +216,9 @@
       "sorted-multiples-unit-edit",
       "alternating-subsequence-edit-index",
       "single-edit-hill-valley-minimum",
-      "stride-chain-monotone-repair"
+      "stride-chain-monotone-repair",
+      "whole-array-absolute-fold-zero",
+      "independent-edit-good-subarray-count"
     ]
   },
   {
@@ -225,7 +243,10 @@
       "adjacent-sum-lucky-labels",
       "ramped-additions-mex-timeline",
       "rounded-multiple-initial-interval",
-      "periodic-prefix-harvest-resets"
+      "periodic-prefix-harvest-resets",
+      "coming-of-age-stone-gifts",
+      "length-multiple-range-alignment",
+      "two-end-replacement-total-minimum"
     ]
   },
   {
@@ -249,7 +270,8 @@
       "trampoline-pass-minimum",
       "line-delivery-price-updates",
       "decreasing-speed-train-groups",
-      "dynamic-farthest-aisle-seat"
+      "dynamic-farthest-aisle-seat",
+      "increase-antenna-radii-line-cover"
     ]
   },
   {
@@ -284,7 +306,15 @@
       "first-nonfull-stack-bank",
       "leftmost-capacity-allocation",
       "shared-interval-quota-activation",
-      "rain-dry-lake-calendar"
+      "rain-dry-lake-calendar",
+      "dual-resource-enemy-prefix",
+      "cyclic-holiday-productivity",
+      "one-unit-daily-inventory-trades",
+      "alternating-one-two-session-cost",
+      "promotion-chain-saving-days",
+      "cyclic-increasing-day-vacation",
+      "expiring-capacity-appointment-batches",
+      "cyclic-duel-no-loss-no-repeat"
     ]
   }
 ]
