@@ -180,8 +180,8 @@ data:
   isVerificationFile: false
   path: fast/string/WeightedCommonBlocks.hpp
   requiredBy:
-  - tests/weighted_common_blocks.cpp
   - benchmarks/weighted_common_blocks.cpp
+  - tests/weighted_common_blocks.cpp
   timestamp: '2026-12-22 12:26:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

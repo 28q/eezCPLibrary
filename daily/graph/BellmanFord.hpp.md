@@ -3,6 +3,11 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/GraphAdapters.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
+      \u3059\u308B"
+  - icon: ':warning:'
     path: daily/graph/NegativeCycle.hpp
     title: "\u8CA0\u9589\u8DEF\u306E\u5FA9\u5143"
   - icon: ':warning:'
@@ -17,6 +22,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -112,11 +120,13 @@ data:
   isVerificationFile: false
   path: daily/graph/BellmanFord.hpp
   requiredBy:
+  - daily/graph/GraphAdapters.hpp
+  - daily/graph/NegativeCycle.hpp
+  - tests/graph_template.cpp
   - tests/daily_graph_toolbox.cpp
   - tests/daily_graph_witnesses.cpp
   - tests/daily_classic_graph.cpp
   - tests/daily_structured_graph.cpp
-  - daily/graph/NegativeCycle.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -2,13 +2,30 @@
 data:
   _extendedDependsOn: []
   _extendedRequiredBy:
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
-  _extendedVerifiedWith: []
+  _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
-  _verificationStatusIcon: ':warning:'
+  _verificationStatusIcon: ':heavy_check_mark:'
   attributes:
     links:
     - https://28q.github.io/eezCPLibrary/daily/graph/BipartiteColoring.hpp.html
@@ -76,10 +93,15 @@ data:
   isVerificationFile: false
   path: daily/graph/BipartiteColoring.hpp
   requiredBy:
+  - daily/graph/GraphAlgorithms.hpp
+  - tests/graph_template.cpp
   - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
-  verificationStatus: LIBRARY_NO_TESTS
-  verifiedWith: []
+  verificationStatus: LIBRARY_ALL_AC
+  verifiedWith:
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/BipartiteColoring.hpp
 layout: document
 title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\u9589\

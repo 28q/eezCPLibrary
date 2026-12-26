@@ -568,6 +568,10 @@ data:
       title: "1\u30FB2\u30FB5 \u306E\u5F15\u304D\u7B97\u3067\u5168\u5024\u3092\u305D\
         \u308D\u3048\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/CrossBlastWalls.hpp
+      title: "\u540C\u3058\u5834\u6240\u3092\u518D\u3073\u53E9\u304F\u3068\u56DB\u65B9\
+        \u5411\u306E\u6700\u5BC4\u308A\u306E\u58C1\u3092\u58CA\u3059"
+    - icon: ':warning:'
       path: daily/algorithm/CrossLightsOutPlan.hpp
       title: "\u4E0A\u4E0B\u5DE6\u53F3\u3068\u81EA\u8EAB\u306E\u540C\u6642\u53CD\u8EE2\
         \u3092\u6700\u77ED\u3067\u89E3\u304F"
@@ -824,6 +828,10 @@ data:
       title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
         \u308B\u6700\u5C11\u7740\u706B\u70B9"
     - icon: ':warning:'
+      path: daily/algorithm/FreeWalkSquareWarp.hpp
+      title: "\u7121\u6599\u306E\u6B69\u884C\u3068\u8FD1\u508D\u3078\u306E\u30EF\u30FC\
+        \u30D7\u306E\u6700\u5C11\u56DE\u6570"
+    - icon: ':warning:'
       path: daily/algorithm/GlobalDoublePointIncrements.hpp
       title: "\u5168\u5217\u3092\u500D\u306B\u3059\u308B\u64CD\u4F5C\u3068\u4E00\u70B9\
         \u52A0\u7B97\u3092\u7D44\u307F\u5408\u308F\u305B\u308B"
@@ -996,6 +1004,10 @@ data:
       title: "\u8FBA\u4EA4\u63DB\u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048\
         \uFF08\u51FA\u529B\u56DE\u6570\u306E\u4E0A\u9650\u3092\u4FDD\u8A3C\uFF09"
     - icon: ':warning:'
+      path: daily/algorithm/LeastMonotoneBoardWord.hpp
+      title: "\u53F3\u30FB\u4E0B\u79FB\u52D5\u3067\u8AAD\u3080\u6700\u5C0F\u306E\u76E4\
+        \u9762\u6587\u5B57\u5217"
+    - icon: ':warning:'
       path: daily/algorithm/LeftNeighborCopyPlan.hpp
       title: "\u5DE6\u96A3\u306E\u5024\u3092\u30B3\u30D4\u30FC\u3057\u3066\u5217\u3092\
         \u4E00\u81F4\u3055\u305B\u308B\u6700\u5C0F\u56DE\u6570"
@@ -1011,6 +1023,10 @@ data:
       path: daily/algorithm/LengthCappedRangeIncrement.hpp
       title: "\u9577\u3055\u4E0A\u9650\u3064\u304D\u306E\u533A\u9593 +1 \u3067\u76EE\
         \u6A19\u5217\u306B\u3059\u308B\u6700\u5C0F\u624B\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/LetterTeleportRoute.hpp
+      title: "\u540C\u3058\u6587\u5B57\u306E\u5E8A\u3078\u306E\u8EE2\u79FB\u3092\u4F7F\
+        \u3046\u6700\u77ED\u6B69\u6570"
     - icon: ':warning:'
       path: daily/algorithm/LineCascadeRadius.hpp
       title: "\u4E00\u5EA6\u306E\u5408\u56F3\u3092\u6570\u76F4\u7DDA\u4E0A\u306E\u5168\
@@ -1189,6 +1205,10 @@ data:
       path: daily/algorithm/MonotonePointErasure.hpp
       title: "\u4E21\u96A3\u306E\u9593\u306B\u3042\u308B\u5024\u3060\u3051\u3092\u5217\
         \u304B\u3089\u6D88\u3059"
+    - icon: ':warning:'
+      path: daily/algorithm/MonotoneSignedBoardGame.hpp
+      title: "\u4EA4\u4E92\u306B\u53F3\u4E0B\u3078\u52D5\u304B\u3059\u5F97\u70B9\u30B2\
+        \u30FC\u30E0\u306E\u6700\u9069\u306A\u70B9\u5DEE"
     - icon: ':warning:'
       path: daily/algorithm/MonotoneWindowFrontiers.hpp
       title: "\u5C3A\u53D6\u308A\u6CD5\u306B\u3088\u308B\u53EF\u5909\u9577\u533A\u9593\
@@ -1560,6 +1580,10 @@ data:
       title: "\u5404\u9577\u65B9\u5F62\u907A\u7269\u304C\u5168\u30DE\u30B9\u767A\u6398\
         \u6E08\u307F\u306B\u306A\u308B\u6700\u521D\u306E\u6642\u523B"
     - icon: ':warning:'
+      path: daily/algorithm/RefillMedicineRoute.hpp
+      title: "\u4E00\u5EA6\u304D\u308A\u306E\u56DE\u5FA9\u85AC\u3067\u79FB\u52D5\u30A8\
+        \u30CD\u30EB\u30AE\u30FC\u3092\u88DC\u3046"
+    - icon: ':warning:'
       path: daily/algorithm/ReflectingRobotAnnihilation.hpp
       title: "\u58C1\u3067\u53CD\u5C04\u3057\u885D\u7A81\u6D88\u6EC5\u3059\u308B\u30ED\
         \u30DC\u30C3\u30C8\u306E\u6642\u523B"
@@ -1665,6 +1689,10 @@ data:
       path: daily/algorithm/RowColumnTogglePlan.hpp
       title: "\u884C\u5168\u4F53\u30FB\u5217\u5168\u4F53\u306E\u53CD\u8EE2\u3067\u4E8C\
         \u5024\u76E4\u9762\u3092\u5408\u308F\u305B\u308B\u6700\u5C0F\u6599\u91D1"
+    - icon: ':warning:'
+      path: daily/algorithm/RowQuotaHarvest.hpp
+      title: "\u53F3\u4E0B\u3078\u9032\u307F\u5404\u884C\u306E\u4E0A\u9650\u307E\u3067\
+        \u306E\u5546\u54C1\u3092\u56DE\u53CE\u3059\u308B"
     - icon: ':warning:'
       path: daily/algorithm/SafeBankCrossing.hpp
       title: "\u4E21\u5CB8\u306E\u4EBA\u6570\u5236\u7D04\u3092\u4FDD\u3061\u306A\u304C\
@@ -1834,6 +1862,10 @@ data:
       path: daily/algorithm/StockedStripePainting.hpp
       title: "\u5728\u5EAB\u306E\u3042\u308B\u8272\u3067\u5E45\u4E8C\u4EE5\u4E0A\u306E\
         \u5E2F\u3092\u6577\u304F"
+    - icon: ':warning:'
+      path: daily/algorithm/StraightRunRepair.hpp
+      title: "\u4E00\u76F4\u7DDA\u306B\u6307\u5B9A\u500B\u6570\u306E\u5370\u3092\u5B8C\
+        \u6210\u3059\u308B\u6700\u5C11\u306E\u88DC\u4FEE"
     - icon: ':warning:'
       path: daily/algorithm/StreamingDequeDispatch.hpp
       title: "\u7247\u5074\u304B\u3089\u5165\u5EAB\u3057\u4E21\u5074\u304B\u3089\u51FA\
@@ -2180,6 +2212,10 @@ data:
       title: "\u906E\u308B\u58C1\u306E\u3042\u308B\u76E4\u9762\u306B\u30D3\u30B7\u30E7\
         \u30C3\u30D7\u3092\u6700\u5927\u914D\u7F6E\u3059\u308B"
     - icon: ':warning:'
+      path: daily/algorithm/WatcherShadowRoute.hpp
+      title: "\u76E3\u8996\u8005\u306E\u8996\u7DDA\u3092\u6A2A\u5207\u3089\u305A\u306B\
+        \u6B69\u304F\u6700\u77ED\u8DEF"
+    - icon: ':warning:'
       path: daily/algorithm/WeightLimitedBridgeQueue.hpp
       title: "\u8ECA\u5217\u3092\u91CD\u91CF\u5236\u9650\u306E\u6A4B\u306B\u901A\u3059\
         \u6700\u65E9\u901A\u904E\u6642\u523B"
@@ -2211,6 +2247,10 @@ data:
       path: daily/algorithm/WindAssistedVoyage.hpp
       title: "\u5468\u671F\u98A8\u3092\u53D7\u3051\u308B\u8239\u3067\u6307\u5B9A\u5EA7\
         \u6A19\u3078\u7740\u304F\u6700\u5C11\u65E5\u6570"
+    - icon: ':warning:'
+      path: daily/algorithm/WindowPaintExteriorColors.hpp
+      title: "\u4E00\u679A\u306E\u7A93\u3092\u8986\u3063\u305F\u5F8C\u306B\u5916\u5074\
+        \u306B\u6B8B\u308B\u8272\u6570"
     - icon: ':warning:'
       path: daily/algorithm/ZeroBounceClearStarts.hpp
       title: "\u5C71\u3092\u4E00\u500B\u6E1B\u3089\u3057\u3066\u53CD\u5C04\u3059\u308B\
@@ -3540,7 +3580,7 @@ data:
     - icon: ':warning:'
       path: daily/graph/BellmanFord.hpp
       title: "\u8CA0\u8FBA\u3092\u542B\u3080\u5358\u4E00\u59CB\u70B9\u6700\u77ED\u8DEF"
-    - icon: ':warning:'
+    - icon: ':heavy_check_mark:'
       path: daily/graph/BipartiteColoring.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u4E8C\u90E8\u5F69\u8272\u30FB\u5947\
         \u9589\u8DEF\u306E\u5FA9\u5143"
@@ -3732,6 +3772,20 @@ data:
       path: daily/graph/GomoryHuTree.hpp
       title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
         \u30AB\u30C3\u30C8"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/Graph.hpp
+      title: "\u8FBA ID \u3068\u91CD\u307F\u3092\u4E00\u5143\u7BA1\u7406\u3059\u308B\
+        \u30B0\u30E9\u30D5\u30C6\u30F3\u30D7\u30EC\u30FC\u30C8"
+    - icon: ':warning:'
+      path: daily/graph/GraphAdapters.hpp
+      title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+        \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
+        \u3059\u308B"
+    - icon: ':heavy_check_mark:'
+      path: daily/graph/GraphAlgorithms.hpp
+      title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+        \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+        \u308B"
     - icon: ':warning:'
       path: daily/graph/GraphDegreeRealization.hpp
       title: "\u6B21\u6570\u5217\u304B\u3089\u306E\u5358\u7D14\u30B0\u30E9\u30D5\u69CB\
@@ -7846,6 +7900,9 @@ data:
       path: tests/geometric_sum.cpp
       title: tests/geometric_sum.cpp
     - icon: ':warning:'
+      path: tests/graph_template.cpp
+      title: tests/graph_template.cpp
+    - icon: ':warning:'
       path: tests/hafnian_minors.cpp
       title: tests/hafnian_minors.cpp
     - icon: ':warning:'
@@ -8172,6 +8229,15 @@ data:
     - icon: ':warning:'
       path: tests/separable_rectangle_sum.cpp
       title: tests/separable_rectangle_sum.cpp
+    - icon: ':warning:'
+      path: tests/sequence_grid2_01.cpp
+      title: tests/sequence_grid2_01.cpp
+    - icon: ':warning:'
+      path: tests/sequence_grid2_01_examples.py
+      title: tests/sequence_grid2_01_examples.py
+    - icon: ':warning:'
+      path: tests/sequence_grid2_01_samples.cpp
+      title: tests/sequence_grid2_01_samples.cpp
     - icon: ':warning:'
       path: tests/sequence_grid_01.cpp
       title: tests/sequence_grid_01.cpp
@@ -9183,6 +9249,15 @@ data:
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
       title: verify/verify-yosupo-graph/yosupo-global-minimum-cut-of-dynamic-star-augmented-graph.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    - icon: ':heavy_check_mark:'
+      path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+      title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
     - icon: ':heavy_check_mark:'
       path: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp
       title: verify/verify-yosupo-graph/yosupo-incremental-minimum-spanning-forest.test.cpp

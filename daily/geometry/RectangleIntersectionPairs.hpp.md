@@ -147,10 +147,10 @@ data:
   isVerificationFile: false
   path: daily/geometry/RectangleIntersectionPairs.hpp
   requiredBy:
-  - tests/daily_rectangle_intersection_pairs.cpp
-  - tests/rectangle_intersection_components.cpp
   - fast/geometry/RectangleIntersectionComponents.hpp
   - benchmarks/rectangle_intersection_components.cpp
+  - tests/rectangle_intersection_components.cpp
+  - tests/daily_rectangle_intersection_pairs.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

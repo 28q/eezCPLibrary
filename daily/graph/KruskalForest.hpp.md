@@ -7,6 +7,11 @@ data:
       \u6210\u5206\u4E00\u89A7\uFF09"
   _extendedRequiredBy:
   - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
+  - icon: ':heavy_check_mark:'
     path: daily/graph/KBestSpanningTrees.hpp
     title: "\u91CD\u307F\u9806\u306E\u4E0A\u4F4D K \u5168\u57DF\u6728 (KBestSpanningTrees)"
   - icon: ':heavy_check_mark:'
@@ -19,6 +24,9 @@ data:
     path: tests/daily_graph_optimal_certificates.cpp
     title: tests/daily_graph_optimal_certificates.cpp
   - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
+  - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
   _extendedVerifiedWith:
@@ -28,6 +36,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
     title: verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
     title: verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
@@ -108,17 +125,22 @@ data:
   isVerificationFile: false
   path: daily/graph/KruskalForest.hpp
   requiredBy:
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/standard_trees_undirected.cpp
-  - tests/daily_graph_constrained_spanning.cpp
-  - daily/graph/KBestSpanningTrees.hpp
   - daily/graph/MinimumSpanningForestCount.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/KBestSpanningTrees.hpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/graph_template.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/standard_trees_undirected.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-count-spanning-tree-kruskal.test.cpp
-  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
   - verify/verify-yosupo-graph/yosupo-kruskal-forest.test.cpp
+  - verify/verify-yosupo-graph/k_best_spanning_trees_mst_projection.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/KruskalForest.hpp
 layout: document
 title: "Kruskal \u6CD5\u306B\u3088\u308B\u6700\u5C0F\u30FB\u6700\u5927\u5168\u57DF\

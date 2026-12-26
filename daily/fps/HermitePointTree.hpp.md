@@ -243,14 +243,14 @@ data:
   isVerificationFile: false
   path: daily/fps/HermitePointTree.hpp
   requiredBy:
+  - daily/fps/PartialFractions.hpp
   - tests/hermite_point_tree.cpp
   - tests/daily_rational_queries.cpp
-  - daily/fps/PartialFractions.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
   - verify/verify-yosupo-fps/hermite-multipoint-evaluation.test.cpp
+  - verify/verify-yosupo-fps/hermite-polynomial-interpolation.test.cpp
 documentation_of: daily/fps/HermitePointTree.hpp
 layout: document
 title: "Hermite \u591A\u70B9\u8A55\u4FA1\u30FB\u88DC\u9593"

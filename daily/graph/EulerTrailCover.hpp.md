@@ -6,12 +6,20 @@ data:
     path: daily/algorithm/StarSwapPlan.hpp
     title: "\u6307\u5B9A\u3057\u305F 1 \u4F4D\u7F6E\u3092\u7D4C\u7531\u3059\u308B\u6700\
       \u77ED\u4EA4\u63DB\u5217\uFF08\u91CD\u8907\u53EF\uFF09"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
   - icon: ':warning:'
     path: tests/daily_star_swap_plan.cpp
     title: tests/daily_star_swap_plan.cpp
   - icon: ':warning:'
     path: tests/euler_trail_cover.cpp
     title: tests/euler_trail_cover.cpp
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
@@ -19,6 +27,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
     title: verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -123,14 +140,19 @@ data:
   isVerificationFile: false
   path: daily/graph/EulerTrailCover.hpp
   requiredBy:
-  - tests/euler_trail_cover.cpp
-  - tests/daily_star_swap_plan.cpp
   - daily/algorithm/StarSwapPlan.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - tests/daily_star_swap_plan.cpp
+  - tests/graph_template.cpp
+  - tests/euler_trail_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
   - verify/verify-yosupo-graph/yosupo-eulerian-trail-directed.test.cpp
+  - verify/verify-yosupo-graph/yosupo-eulerian-trail-undirected.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/EulerTrailCover.hpp
 layout: document
 title: "\u8FBA\u3092\u5168\u3066\u901A\u308B\u30C8\u30EC\u30A4\u30EB\u3078\u306E\u6700\

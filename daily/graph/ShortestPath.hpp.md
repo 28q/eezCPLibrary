@@ -3,6 +3,11 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/graph/GraphAdapters.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
+      \u3059\u308B"
+  - icon: ':warning:'
     path: daily/graph/ShortestPathCriticality.hpp
     title: "\u6700\u77ED\u7D4C\u8DEF\u306E\u5FC5\u9808\u9802\u70B9\u30FB\u8FBA (ShortestPathCriticality)"
   - icon: ':warning:'
@@ -18,6 +23,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_graph_constrained_spanning.cpp
     title: tests/daily_graph_constrained_spanning.cpp
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-shortest-path.test.cpp
@@ -120,11 +128,13 @@ data:
   isVerificationFile: false
   path: daily/graph/ShortestPath.hpp
   requiredBy:
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_graph_constrained_spanning.cpp
   - daily/graph/ShortestPathCriticality.hpp
+  - daily/graph/GraphAdapters.hpp
   - daily/graph/ShortestWalkCount.hpp
+  - tests/graph_template.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_constrained_spanning.cpp
+  - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

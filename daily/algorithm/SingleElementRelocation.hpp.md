@@ -270,8 +270,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SingleElementRelocation.hpp
   requiredBy:
-  - tests/daily_sequence_judge_samples.cpp
   - tests/single_element_relocation.cpp
+  - tests/daily_sequence_judge_samples.cpp
   timestamp: '2026-12-24 00:53:51+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

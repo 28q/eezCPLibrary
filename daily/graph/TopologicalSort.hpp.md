@@ -29,6 +29,11 @@ data:
   - icon: ':warning:'
     path: daily/graph/DAGTransitiveReduction.hpp
     title: "DAG \u306E\u63A8\u79FB\u7C21\u7D04 (DAGTransitiveReduction)"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
   - icon: ':warning:'
     path: daily/graph/IncrementalTopologicalOrder.hpp
     title: "\u8FBA\u306E\u8FFD\u52A0\u306B\u5BFE\u5FDC\u3059\u308B\u30C8\u30DD\u30ED\
@@ -79,6 +84,9 @@ data:
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
   - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
+  - icon: ':warning:'
     path: tests/path_cover_reachability.cpp
     title: tests/path_cover_reachability.cpp
   - icon: ':warning:'
@@ -88,6 +96,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   _isVerificationFailed: false
   _pathExtension: hpp
   _verificationStatusIcon: ':heavy_check_mark:'
@@ -150,35 +167,40 @@ data:
   isVerificationFile: false
   path: daily/graph/TopologicalSort.hpp
   requiredBy:
-  - tests/path_cover_reachability.cpp
-  - tests/daily_incremental_topological_order.cpp
-  - tests/daily_graph_optimal_certificates.cpp
-  - tests/daily_dag_grundy_game.cpp
-  - tests/sequence_transport/batch05.cpp
-  - tests/daily_graph_resilience_and_cover.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_online_incremental_scc.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
-  - tests/daily_constructive_graph.cpp
-  - tests/daily_reduction_and_timetable.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
   - fast/graph/PathCoverReachability.hpp
   - benchmarks/path_cover_reachability.cpp
-  - daily/graph/IncrementalTopologicalOrder.hpp
-  - daily/graph/PosetChainDecomposition.hpp
-  - daily/graph/DAGPathCover.hpp
-  - daily/graph/DAGReachability.hpp
-  - daily/graph/CriticalPathSchedule.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/OnlineIncrementalSCC.hpp
-  - daily/graph/DAGGrundyGame.hpp
-  - daily/graph/DAGTransitiveReduction.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
   - daily/algorithm/TaxiFleetChains.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
+  - daily/graph/OnlineIncrementalSCC.hpp
+  - daily/graph/PosetChainDecomposition.hpp
+  - daily/graph/DAGGrundyGame.hpp
+  - daily/graph/IncrementalTopologicalOrder.hpp
+  - daily/graph/DAGPathCover.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/CriticalPathSchedule.hpp
+  - daily/graph/DAGTransitiveReduction.hpp
+  - daily/graph/DAGReachability.hpp
+  - tests/daily_constructive_graph.cpp
+  - tests/daily_graph_optimal_certificates.cpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/daily_reduction_and_timetable.cpp
+  - tests/graph_template.cpp
+  - tests/path_cover_reachability.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_incremental_topological_order.cpp
+  - tests/daily_dag_grundy_game.cpp
+  - tests/daily_online_incremental_scc.cpp
+  - tests/daily_graph_resilience_and_cover.cpp
+  - tests/sequence_transport/batch05.cpp
+  - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-cycle-detection.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/TopologicalSort.hpp
 layout: document
 title: "\u30C8\u30DD\u30ED\u30B8\u30AB\u30EB\u9806\u5E8F\u3068\u6709\u5411\u9589\u8DEF"

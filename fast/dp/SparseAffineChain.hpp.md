@@ -123,8 +123,8 @@ data:
   isVerificationFile: false
   path: fast/dp/SparseAffineChain.hpp
   requiredBy:
-  - tests/sparse_affine_chain.cpp
   - benchmarks/sparse_affine_chain.cpp
+  - tests/sparse_affine_chain.cpp
   timestamp: '2026-12-22 12:15:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

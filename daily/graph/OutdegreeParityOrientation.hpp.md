@@ -99,9 +99,9 @@ data:
   isVerificationFile: false
   path: daily/graph/OutdegreeParityOrientation.hpp
   requiredBy:
-  - tests/daily_bounded_outdegree_orientation.cpp
-  - tests/daily_outdegree_parity_orientation.cpp
   - daily/graph/BoundedOutdegreeOrientation.hpp
+  - tests/daily_outdegree_parity_orientation.cpp
+  - tests/daily_bounded_outdegree_orientation.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

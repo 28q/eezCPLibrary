@@ -151,8 +151,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/WeightedBoxMaximumDepth.hpp
   requiredBy:
-  - tests/weighted_box_maximum_depth.cpp
   - benchmarks/weighted_box_maximum_depth.cpp
+  - tests/weighted_box_maximum_depth.cpp
   timestamp: '2026-12-22 13:57:12+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

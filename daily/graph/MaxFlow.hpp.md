@@ -43,6 +43,11 @@ data:
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5168\u9802\u70B9\u5BFE\u6700\u5C0F\
       \u30AB\u30C3\u30C8"
   - icon: ':warning:'
+    path: daily/graph/GraphAdapters.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
+      \u3059\u308B"
+  - icon: ':warning:'
     path: daily/graph/MaximumDensitySubgraph.hpp
     title: "\u6700\u5BC6\u306A\u8A98\u5C0E\u90E8\u5206\u30B0\u30E9\u30D5"
   - icon: ':warning:'
@@ -82,6 +87,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_structured_graph.cpp
     title: tests/daily_structured_graph.cpp
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   - icon: ':warning:'
     path: tests/sequence_grid_05.cpp
     title: tests/sequence_grid_05.cpp
@@ -219,32 +227,34 @@ data:
   isVerificationFile: false
   path: daily/graph/MaxFlow.hpp
   requiredBy:
-  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - daily/algorithm/SingleRoundStockDelivery.hpp
+  - daily/algorithm/ExamSeatingLayout.hpp
+  - daily/algorithm/DominoUnitAdditionPlan.hpp
+  - daily/algorithm/AnonymousDeadlineRouting.hpp
+  - daily/graph/BoundedFlow.hpp
+  - daily/graph/GomoryHuTree.hpp
+  - daily/graph/MinimumWeightVertexSeparator.hpp
+  - daily/graph/BipartiteWeightedVertexCover.hpp
+  - daily/graph/MaximumDensitySubgraph.hpp
+  - daily/graph/DisjointDirectedPaths.hpp
+  - daily/graph/GraphAdapters.hpp
+  - daily/graph/DAGMaximumWeightAntichain.hpp
+  - daily/graph/BoundedOutdegreeOrientation.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
+  - tests/daily_minimum_weight_vertex_separator.cpp
   - tests/daily_bounded_outdegree_orientation.cpp
-  - tests/sequence_transport/batch04.cpp
+  - tests/graph_template.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/daily_graph_games_and_forests.cpp
   - tests/sequence_grid_05.cpp
   - tests/daily_bipartite_tools.cpp
+  - tests/sequence_grid_06.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
   - tests/daily_classic_graph.cpp
-  - tests/daily_graph_games_and_forests.cpp
-  - tests/sequence_grid_06.cpp
-  - tests/daily_graph_pareto_and_moments.cpp
-  - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/sequence_transport/batch04.cpp
   - tests/daily_structured_graph.cpp
-  - tests/daily_minimum_weight_vertex_separator.cpp
-  - daily/graph/BipartiteWeightedVertexCover.hpp
-  - daily/graph/DisjointDirectedPaths.hpp
-  - daily/graph/MinimumWeightVertexSeparator.hpp
-  - daily/graph/GomoryHuTree.hpp
-  - daily/graph/DAGMaximumWeightAntichain.hpp
-  - daily/graph/MaximumDensitySubgraph.hpp
-  - daily/graph/MinimumCostDisjointPaths.hpp
-  - daily/graph/BoundedFlow.hpp
-  - daily/graph/BoundedOutdegreeOrientation.hpp
-  - daily/algorithm/DominoUnitAdditionPlan.hpp
-  - daily/algorithm/ExamSeatingLayout.hpp
-  - daily/algorithm/AnonymousDeadlineRouting.hpp
-  - daily/algorithm/SingleRoundStockDelivery.hpp
+  - tests/daily_graph_pareto_and_moments.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

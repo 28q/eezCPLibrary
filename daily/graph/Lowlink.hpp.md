@@ -13,6 +13,11 @@ data:
     path: daily/graph/EdgeFailureConnectivity.hpp
     title: "\u8FBA\u3092\u4E00\u672C\u9664\u3044\u305F\u3068\u304D\u306E\u9023\u7D50\
       \u6027"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
   - icon: ':warning:'
     path: daily/graph/StrongOrientation.hpp
     title: "\u7121\u5411\u30B0\u30E9\u30D5\u306E\u5F37\u9023\u7D50\u306A\u5411\u304D\
@@ -27,9 +32,21 @@ data:
     path: tests/daily_graph_witnesses.cpp
     title: tests/daily_graph_witnesses.cpp
   - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
+  - icon: ':warning:'
     path: tests/sequence_grid_06.cpp
     title: tests/sequence_grid_06.cpp
   _extendedVerifiedWith:
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
     title: verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
@@ -134,18 +151,23 @@ data:
   isVerificationFile: false
   path: daily/graph/Lowlink.hpp
   requiredBy:
-  - tests/daily_graph_witnesses.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_classic_graph.cpp
-  - tests/sequence_grid_06.cpp
-  - daily/graph/StrongOrientation.hpp
+  - daily/algorithm/IslandDisconnectPlan.hpp
   - daily/graph/BridgeAugmentation.hpp
   - daily/graph/EdgeFailureConnectivity.hpp
-  - daily/algorithm/IslandDisconnectPlan.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/StrongOrientation.hpp
+  - tests/graph_template.cpp
+  - tests/sequence_grid_06.cpp
+  - tests/daily_graph_witnesses.cpp
+  - tests/daily_classic_graph.cpp
+  - tests/daily_graph_queries_and_order.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
   - verify/verify-yosupo-graph/yosupo-two-edge-components-lowlink.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/Lowlink.hpp
 layout: document
 title: "\u6A4B\u30FB\u95A2\u7BC0\u70B9\u30FB\u4E8C\u8FBA\u9023\u7D50\u6210\u5206"

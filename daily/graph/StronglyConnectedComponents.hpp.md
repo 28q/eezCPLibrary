@@ -27,6 +27,11 @@ data:
     path: daily/graph/DulmageMendelsohn.hpp
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u30C0\u30EB\u30E1\u30FC\u30B8\u30FB\
       \u30E1\u30F3\u30C7\u30EB\u30BD\u30FC\u30F3\u5206\u89E3 (DulmageMendelsohn)"
+  - icon: ':heavy_check_mark:'
+    path: daily/graph/GraphAlgorithms.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u304B\u3089\u63A2\u7D22\u30FB\u7D4C\u8DEF\
+      \u5FA9\u5143\u30FB\u9023\u7D50\u6027\u30FB\u5168\u57DF\u68EE\u3092\u6C42\u3081\
+      \u308B"
   - icon: ':warning:'
     path: daily/graph/ShortestWalkCount.hpp
     title: "\u6700\u77ED\u30A6\u30A9\u30FC\u30AF\u306E\u500B\u6570\u3068\u7121\u9650\
@@ -66,6 +71,9 @@ data:
     path: tests/daily_graph_queries_and_order.cpp
     title: tests/daily_graph_queries_and_order.cpp
   - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/batch07.cpp
     title: tests/sequence_transport/batch07.cpp
   - icon: ':warning:'
@@ -78,6 +86,15 @@ data:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
     title: verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
+  - icon: ':heavy_check_mark:'
+    path: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
+    title: verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-graph/yosupo-scc.test.cpp
     title: verify/verify-yosupo-graph/yosupo-scc.test.cpp
@@ -150,34 +167,39 @@ data:
   isVerificationFile: false
   path: daily/graph/StronglyConnectedComponents.hpp
   requiredBy:
-  - tests/daily_directed_shortest_cycles.cpp
-  - tests/daily_graph_batch_and_dynamic.cpp
-  - tests/sequence_transport/batch07.cpp
-  - tests/twosat_assumptions.cpp
-  - tests/daily_bipartite_tools.cpp
-  - tests/daily_directed_walk_period.cpp
-  - tests/daily_graph_queries_and_order.cpp
-  - tests/daily_directed_core.cpp
-  - tests/daily_graph_cuts_paths_cycles.cpp
-  - tests/daily_directed_strong_bridges.cpp
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
-  - daily/graph/DirectedWalkPeriod.hpp
-  - daily/graph/DirectedStrongBridges.hpp
-  - daily/graph/StrongConnectivityAugmentation.hpp
-  - daily/graph/DirectedReachabilityBatch.hpp
-  - daily/graph/DulmageMendelsohn.hpp
-  - daily/graph/DirectedSimpleCycles.hpp
-  - daily/graph/DirectedShortestCycles.hpp
-  - daily/graph/ShortestWalkCount.hpp
   - daily/algorithm/FloodSeedCompletion.hpp
+  - daily/graph/DirectedWalkPeriod.hpp
+  - daily/graph/DirectedReachabilityBatch.hpp
+  - daily/graph/DirectedShortestCycles.hpp
+  - daily/graph/StrongConnectivityAugmentation.hpp
+  - daily/graph/DirectedSimpleCycles.hpp
+  - daily/graph/GraphAlgorithms.hpp
+  - daily/graph/DirectedStrongBridges.hpp
+  - daily/graph/ShortestWalkCount.hpp
+  - daily/graph/DulmageMendelsohn.hpp
+  - tests/graph_template.cpp
+  - tests/daily_directed_strong_bridges.cpp
+  - tests/daily_directed_shortest_cycles.cpp
+  - tests/daily_bipartite_tools.cpp
+  - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/twosat_assumptions.cpp
+  - tests/daily_graph_batch_and_dynamic.cpp
+  - tests/daily_graph_queries_and_order.cpp
+  - tests/sequence_transport/batch07.cpp
+  - tests/daily_directed_core.cpp
+  - tests/daily_directed_walk_period.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
   - verify/verify-yosupo-graph/yosupo-scc.test.cpp
   - verify/verify-yosupo-graph/yosupo-cycle-detection-johnson-first.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-minimum-spanning-tree.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-scc.test.cpp
   - verify/verify-yosupo-graph/dulmage-mendelsohn-matching.test.cpp
-  - verify/verify-yosupo-other/yosupo-two-sat.test.cpp
+  - verify/verify-yosupo-graph/yosupo-graph-template-shortest-path.test.cpp
 documentation_of: daily/graph/StronglyConnectedComponents.hpp
 layout: document
 title: "\u5F37\u9023\u7D50\u6210\u5206\u5206\u89E3\u3068\u7E2E\u7D04 DAG"

@@ -125,9 +125,9 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-fps/newton_stirling_first.test.cpp
-  - verify/verify-yosupo-fps/newton_basis_plan.test.cpp
   - verify/verify-yosupo-fps/newton_stirling_second.test.cpp
+  - verify/verify-yosupo-fps/newton_basis_plan.test.cpp
+  - verify/verify-yosupo-fps/newton_stirling_first.test.cpp
 documentation_of: daily/fps/NewtonBasisPlan.hpp
 layout: document
 title: "\u5358\u9805\u5F0F\u57FA\u5E95\u3068 Newton \u57FA\u5E95\u306E\u76F8\u4E92\

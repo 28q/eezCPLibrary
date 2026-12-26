@@ -11,6 +11,11 @@ data:
     title: "\u4E8C\u90E8\u30B0\u30E9\u30D5\u306E\u91CD\u307F\u4ED8\u304D\u6700\u5C0F\
       \u8FBA\u88AB\u8986 (BipartiteMinimumWeightEdgeCover)"
   - icon: ':warning:'
+    path: daily/graph/GraphAdapters.hpp
+    title: "\u5171\u901A\u30B0\u30E9\u30D5\u3092\u8CA0\u8FBA\u6700\u77ED\u8DEF\u30FB\
+      \u5168\u70B9\u5BFE\u6700\u77ED\u8DEF\u30FB\u30D5\u30ED\u30FC\u306B\u63A5\u7D9A\
+      \u3059\u308B"
+  - icon: ':warning:'
     path: daily/graph/MinimumCostDisjointPaths.hpp
     title: "\u6307\u5B9A\u672C\u6570\u306E\u8FBA\u7D20\u30FB\u5185\u90E8\u9802\u70B9\
       \u7D20\u30D1\u30B9\u306E\u6700\u5C0F\u8CBB\u7528 (MinimumCostDisjointPaths)"
@@ -30,6 +35,9 @@ data:
   - icon: ':warning:'
     path: tests/daily_weighted_dag_path_cover.cpp
     title: tests/daily_weighted_dag_path_cover.cpp
+  - icon: ':warning:'
+    path: tests/graph_template.cpp
+    title: tests/graph_template.cpp
   - icon: ':warning:'
     path: tests/sequence_transforms/range_05.cpp
     title: tests/sequence_transforms/range_05.cpp
@@ -176,15 +184,17 @@ data:
   isVerificationFile: false
   path: daily/graph/MinCostFlow.hpp
   requiredBy:
-  - tests/daily_minimum_cost_disjoint_paths.cpp
-  - tests/daily_graph_toolbox.cpp
-  - tests/sequence_transforms/range_05.cpp
-  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
-  - tests/daily_weighted_dag_path_cover.cpp
-  - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
-  - daily/graph/MinimumCostDisjointPaths.hpp
-  - daily/graph/WeightedDAGPathCover.hpp
   - daily/algorithm/StockedPricedIntervalSteps.hpp
+  - daily/graph/WeightedDAGPathCover.hpp
+  - daily/graph/BipartiteMinimumWeightEdgeCover.hpp
+  - daily/graph/GraphAdapters.hpp
+  - daily/graph/MinimumCostDisjointPaths.hpp
+  - tests/daily_weighted_dag_path_cover.cpp
+  - tests/graph_template.cpp
+  - tests/sequence_transforms/range_05.cpp
+  - tests/daily_graph_toolbox.cpp
+  - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/daily_bipartite_minimum_weight_edge_cover.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

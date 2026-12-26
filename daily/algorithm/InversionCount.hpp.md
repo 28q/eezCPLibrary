@@ -117,21 +117,21 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - tests/daily_fixed_stride_swap_plan.cpp
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
+  - daily/algorithm/RowColumnSwapDistance.hpp
+  - daily/string/PalindromeAdjacentSwaps.hpp
+  - daily/string/AdjacentSwapStringDistance.hpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
   - tests/daily_palindrome_adjacent_swaps.cpp
-  - tests/daily_sequence_judge_samples.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
-  - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
   - tests/daily_sequence.cpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/daily_sequence_judge_samples.cpp
+  - tests/daily_constrained_adjacent_swaps.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_row_column_swap_distance.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
-  - daily/string/AdjacentSwapStringDistance.hpp
-  - daily/string/PalindromeAdjacentSwaps.hpp
-  - daily/algorithm/FixedStrideSwapPlan.hpp
-  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
-  - daily/algorithm/RowColumnSwapDistance.hpp
   - verification/abc332d_row_column_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

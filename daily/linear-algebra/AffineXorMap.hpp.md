@@ -111,9 +111,9 @@ data:
   isVerificationFile: false
   path: daily/linear-algebra/AffineXorMap.hpp
   requiredBy:
+  - daily/math/BinaryFieldAffinePlan.hpp
   - tests/daily_affine_xor_map.cpp
   - tests/binary_field_affine_plan.cpp
-  - daily/math/BinaryFieldAffinePlan.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

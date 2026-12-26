@@ -139,8 +139,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/SubarrayIntegerGapHistogram.hpp
   requiredBy:
-  - tests/subarray_integer_gap_histogram.cpp
   - benchmarks/subarray_integer_gap_histogram.cpp
+  - tests/subarray_integer_gap_histogram.cpp
   timestamp: '2026-12-22 12:56:27+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -129,8 +129,8 @@ data:
   isVerificationFile: false
   path: daily/optimization/ParametricOptimumEnvelope.hpp
   requiredBy:
-  - tests/parametric_optimum_envelope.cpp
   - verify/custom/parametric_optimum_envelope.cpp
+  - tests/parametric_optimum_envelope.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
