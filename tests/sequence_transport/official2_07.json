@@ -1,0 +1,46 @@
+{
+  "abc198_c": [
+    {
+      "Input": "5 15 0\n",
+      "Output": "3\n"
+    },
+    {
+      "Input": "5 11 0\n",
+      "Output": "3\n"
+    },
+    {
+      "Input": "3 4 4\n",
+      "Output": "2\n"
+    }
+  ],
+  "usaco_cbarn": [
+    {
+      "Input": "6 2\n2\n5\n4\n2\n6\n2\n",
+      "Output": "14\n"
+    }
+  ],
+  "usaco_rut": [
+    {
+      "Input": "6\nE 3 5\nN 5 3\nE 4 6\nE 10 4\nN 11 1\nE 9 2\n",
+      "Output": "0\n0\n1\n2\n1\n0\n"
+    }
+  ],
+  "usaco_clock": [
+    {
+      "Input": "4\n11 10 11 11\n1 2\n2 3\n2 4\n",
+      "Output": "1\n"
+    }
+  ],
+  "cses1195": [
+    {
+      "Input": "3 4\n1 2 3\n2 3 1\n1 3 7\n2 1 5\n",
+      "Output": "2\n"
+    }
+  ],
+  "usaco_slow": [
+    {
+      "Input": "2\nT 30\nD 10\n",
+      "Output": "2970\n"
+    }
+  ]
+}

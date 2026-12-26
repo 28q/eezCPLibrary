@@ -17,7 +17,8 @@
       "escape-tree-blockers",
       "forest-degree-road-completion",
       "maximum-tree-metric-itinerary",
-      "ancestor-return-passes"
+      "ancestor-return-passes",
+      "clock-tree-starts"
     ]
   },
   {
@@ -160,7 +161,9 @@
       "mandatory-subsequence-road-labels",
       "optional-airport-port-network",
       "single-bonus-meal-return",
-      "capacity-fee-route-ratio"
+      "capacity-fee-route-ratio",
+      "sparse-express-manhattan-trip",
+      "half-price-flight-ticket"
     ]
   },
   {
@@ -187,7 +190,8 @@
       "booster-checkpoint-tour",
       "daily-open-road-migration",
       "ordered-color-line-tour",
-      "pipeline-transit-completion"
+      "pipeline-transit-completion",
+      "circular-entrance-placement"
     ]
   },
   {
@@ -206,7 +210,13 @@
       "joint-walk-radio-cost",
       "safe-landing-dice-route",
       "four-direction-prescribed-jumps",
-      "alternating-lotus-leaps"
+      "alternating-lotus-leaps",
+      "alternating-successor-jumps",
+      "descending-view-jumps",
+      "parity-return-room-visits",
+      "intersecting-pasture-trails",
+      "fixed-radius-planar-steps",
+      "mixed-slowdown-checkpoints"
     ]
   }
 ]
