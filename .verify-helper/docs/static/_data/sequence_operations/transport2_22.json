@@ -1,0 +1,132 @@
+[
+  {
+    "id": "industry-capital-ancestor-rewards",
+    "family": "transport",
+    "title": "産業駅から首都までに通る観光駅数の最大化",
+    "problem": "首都を根とする木でちょうど K 駅を産業駅とし、残りを観光駅にする。各産業駅から首都までに通る観光駅数の総和を最大化する。",
+    "result": "最大報酬と選んだ産業駅の番号列。",
+    "path": "daily/algorithm/IndustryCapitalAncestorRewards.hpp",
+    "aliases": [
+      "CF1336A",
+      "産業都市と観光祖先",
+      "Linova and Kingdom"
+    ]
+  },
+  {
+    "id": "one-marked-station-per-cut-region",
+    "family": "transport",
+    "title": "全区域に指定駅をちょうど一つ残す切断の数",
+    "problem": "指定駅を持つ木の辺を切り、得られる各連結区域に指定駅がちょうど一つ存在する切り方の個数を求める。",
+    "result": "有効な切断辺集合の数を指定の剰余で返す。",
+    "path": "daily/algorithm/OneMarkedStationPerCutRegion.hpp",
+    "aliases": [
+      "CF461B",
+      "りんごの駅を一個ずつ分割",
+      "Appleman and Tree"
+    ]
+  },
+  {
+    "id": "distance-separated-prize-stations",
+    "family": "transport",
+    "title": "距離を空けて獲得する駅賞品の最大合計",
+    "problem": "賞品付き木に対し、選んだ二駅の辺距離が全て K より大きくなるように駅を選ぶ。最大賞品合計を求める。",
+    "result": "距離制限を満たす最大の賞品合計。",
+    "path": "daily/algorithm/DistanceSeparatedPrizeStations.hpp",
+    "aliases": [
+      "CF1249F",
+      "駅間隔付き賞品の独立集合",
+      "Maximum Weight Subset tree distance"
+    ]
+  },
+  {
+    "id": "most-unavoidable-roads-between-stations",
+    "family": "transport",
+    "title": "二駅間で避けようのない道路の最大本数",
+    "problem": "無向連結道路網から二駅を選ぶ。二駅を結ぶ全ての経路が必ず使う道路の本数を最大化し、その二駅を返す。",
+    "result": "始点・終点と、両者の間で回避不能な道路 ID の順序列。",
+    "path": "daily/algorithm/MostUnavoidableRoadsBetweenStations.hpp",
+    "aliases": [
+      "CF1000E",
+      "必通道路の最多となる起終点",
+      "We Need More Bosses"
+    ]
+  },
+  {
+    "id": "minimum-acyclic-road-calendar",
+    "family": "transport",
+    "title": "各曜日の道路を閉路なしにする最少曜日割当",
+    "problem": "有向道路に曜日を割り当て、同一曜日の道路だけでは有向閉路を作れないようにする。最少曜日数と割当を求める。",
+    "result": "必要最少の曜日数と各道路を使う曜日番号（0 始まり）。自己ループがあれば `nullopt`。",
+    "path": "daily/algorithm/MinimumAcyclicRoadCalendar.hpp",
+    "aliases": [
+      "CF1217D",
+      "道路を閉路のない曜日に彩色",
+      "Coloring Edges DAG calendar"
+    ]
+  },
+  {
+    "id": "three-terminal-longest-road-union",
+    "family": "transport",
+    "title": "三駅間を結ぶ木の共用道路を最長にする",
+    "problem": "木から異なる三駅を選ぶ。それらを結ぶ単純路の和集合に含まれる道路本数を最大化し、その三駅を返す。",
+    "result": "和集合の最大道路数と、それを実現する相異なる三駅。",
+    "path": "daily/algorithm/ThreeTerminalLongestRoadUnion.hpp",
+    "aliases": [
+      "CF1294F",
+      "三駅の共有路線長最大",
+      "Three Paths on a Tree"
+    ]
+  },
+  {
+    "id": "one-cycle-network-simple-itineraries",
+    "family": "transport",
+    "title": "環状線一本を持つ道路網の単純旅程総数",
+    "problem": "無向連結道路網に唯一の単純閉路がある。異なる二駅を結ぶ単純路を、逆向きの同じ旅程を一回だけ数えて合計する。",
+    "result": "単純旅程の総数と、環状線の各駅に付く枝群の駅数。",
+    "path": "daily/algorithm/OneCycleNetworkSimpleItineraries.hpp",
+    "aliases": [
+      "CF1454E",
+      "環状線付き全単純路数",
+      "Number of Simple Paths unicyclic"
+    ]
+  },
+  {
+    "id": "one-time-parent-credit-order",
+    "family": "transport",
+    "title": "親駅への一度きり送金を並べ替えて回収総額を最大化",
+    "problem": "根付き森で全駅を一度ずつ処理する。処理時の残高を得点にし、その額を親の残高に足す。最大得点と達成順を求める。",
+    "result": "最大回収総額と、その額を達成する全駅の処理順。",
+    "path": "daily/algorithm/OneTimeParentCreditOrder.hpp",
+    "aliases": [
+      "CF1388D",
+      "親送金順による回収",
+      "Captain Flint and Treasure"
+    ]
+  },
+  {
+    "id": "zero-fare-road-for-delivery-list",
+    "family": "transport",
+    "title": "一道路の無料化で全配達の合計距離を最小化",
+    "problem": "非負距離の無向道路網と配達の始終点リストに対し、最大一本道路を無料にした後の配達最短距離の総和を最小化する。",
+    "result": "最小総配達距離と無料化する道路 ID。改善不要なら ID -1、配達不能なら `nullopt`。",
+    "path": "daily/algorithm/ZeroFareRoadForDeliveryList.hpp",
+    "aliases": [
+      "CF1433G",
+      "共通の一道路無料化",
+      "Reducing Delivery Cost"
+    ]
+  },
+  {
+    "id": "one-step-lifts-to-common-root-route",
+    "family": "transport",
+    "title": "各駅を一段まで上げて一本の首都行き路線にそろえる",
+    "problem": "根付き木の駅リストを受け取り、各駅をその場または親に移して全駅を一本の根からの単純路に載せられるか判定する。",
+    "result": "各照会が成立するか、成立時に全てを載せられる経路の終点駅。",
+    "path": "daily/algorithm/OneStepLiftsToCommonRootRoute.hpp",
+    "aliases": [
+      "CF1328E",
+      "各駅を一段上げる経路判定",
+      "Tree Queries lift to one path"
+    ]
+  }
+]

@@ -71,7 +71,13 @@
       "mutually-meeting-tree-path-cover",
       "white-component-expansion-score",
       "affine-descendant-jump-to-leaf",
-      "preorder-band-nearest-leaf"
+      "preorder-band-nearest-leaf",
+      "industry-capital-ancestor-rewards",
+      "one-marked-station-per-cut-region",
+      "distance-separated-prize-stations",
+      "three-terminal-longest-road-union",
+      "one-time-parent-credit-order",
+      "one-step-lifts-to-common-root-route"
     ]
   },
   {
@@ -261,7 +267,9 @@
       "even-boundary-station-markings",
       "station-beacon-remaining-reach",
       "priced-clique-road-group-purchases",
-      "toggle-detour-dfs-root-counts"
+      "toggle-detour-dfs-root-counts",
+      "most-unavoidable-roads-between-stations",
+      "minimum-acyclic-road-calendar"
     ]
   },
   {
@@ -325,7 +333,9 @@
       "monotone-level-road-score",
       "signed-road-profit-trip-status",
       "homecoming-first-visit-prizes",
-      "stacked-return-ticket-postcode-tour"
+      "stacked-return-ticket-postcode-tour",
+      "one-cycle-network-simple-itineraries",
+      "zero-fare-road-for-delivery-list"
     ]
   },
   {
