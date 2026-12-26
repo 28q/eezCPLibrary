@@ -7,7 +7,7 @@ documentation_of: ../../daily/algorithm/DistinctNeighborDigitColumns.hpp
 
 ## API
 
-`distinct_neighbor_digit_columns(a)`。空盤なら変更0、列列は空。縦方向が同値、横方向だけ異値。
+`distinct_neighbor_digit_columns(a)`。空盤なら変更0、列色は空。縦方向が同値、横方向だけ異値。
 
 名前空間は `eez::daily::board`。座標は0始まり。
 

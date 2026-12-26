@@ -1,0 +1,132 @@
+[
+  {
+    "id": "stacked-five-maze",
+    "family": "grid",
+    "title": "5層を並べ替え・回転して立方迷路の対角間距離を最小化する",
+    "problem": "5枚の5×5の通行盤を、各々90度単位で回し任意の順に積み重ねる。6方向移動で最下層左上から最上層右下に達する最短距離と、実現する組み方を求める。",
+    "result": "最小距離と、下からの層番号・時計回り回転数。不可能なら空。",
+    "path": "daily/algorithm/StackedFiveMaze.hpp",
+    "aliases": [
+      "BOJ 16985",
+      "Maaaaaaaaaze",
+      "5層立方迷路 積層回転"
+    ]
+  },
+  {
+    "id": "five-district-balance",
+    "family": "grid",
+    "title": "斜め境界で分けた5地区の人口差を最小にする",
+    "problem": "人口盤で中心地区を4本の傾き±1の辺を持つ平行四辺形とする。残るセルは4頂点の行・列を起点とした外側4区画に分ける。5区画の最大人口と最小人口の差を最小化する。",
+    "result": "最小差、その配置（上頂点・左下／右下への長さ）、5区画の人口。",
+    "path": "daily/algorithm/FiveDistrictBalance.hpp",
+    "aliases": [
+      "BOJ 17779",
+      "Gerrymandering 2",
+      "5地区 斜め境界 人口均等"
+    ]
+  },
+  {
+    "id": "rotating-sand-stencil",
+    "family": "grid",
+    "title": "渦巻きに進む砂の分配パターンを回転し盤外流出を求める",
+    "problem": "奇数辺の砂量盤の中心から左・下・右・上と渦巻きに歩く。踏み入れたセルの砂を、進行方向に回転した固定の割合配置に分配し、端から出た砂量を求める。",
+    "result": "盤外に出た砂の合計と最終盤。",
+    "path": "daily/algorithm/RotatingSandStencil.hpp",
+    "aliases": [
+      "BOJ 20057",
+      "Tornado sand stencil",
+      "渦巻き 回転ステンシル 砂の流出"
+    ]
+  },
+  {
+    "id": "nearest-fare-taxi",
+    "family": "grid",
+    "title": "近い乗客を座標順に選ぶタクシーの燃料と配達順を求める",
+    "problem": "壁盤、出発点、燃料と乗客ごとの乗降場所を与える。最短距離、乗車行、乗車列の順で最小の未配達客を選ぶ。移動1辺に燃料1を払い、降車成功時に実車距離の2倍を補給する。",
+    "result": "全配達時の燃料・配達順、または不可能。",
+    "path": "daily/algorithm/NearestFareTaxi.hpp",
+    "aliases": [
+      "BOJ 19238",
+      "Start Taxi",
+      "格子 タクシー 同距離 座標優先 燃料"
+    ]
+  },
+  {
+    "id": "preference-class-seating",
+    "family": "grid",
+    "title": "好きな隣人・空き隣席・座標の順に教室の席を決める",
+    "problem": "N×Nの教室に生徒を指定順に座らせる。各生徒は(1)上下左右に好きな人が多い、(2)上下左右に空席が多い、(3)行、列が小さい、の優先順で空席を選ぶ。最後の座席と満足度を求める。",
+    "result": "生徒IDの盤と、最終盤での総満足度。",
+    "path": "daily/algorithm/PreferenceClassSeating.hpp",
+    "aliases": [
+      "BOJ 21608",
+      "Shark Elementary School",
+      "教室 座席順 好きな隣人 満足度"
+    ]
+  },
+  {
+    "id": "choose-broadcast-sites",
+    "family": "grid",
+    "title": "候補地点を指定数だけ起動して全ての対象セルに届く最少時間",
+    "problem": "壁・対象セル・起動候補の盤で、候補からちょうど M 個を選ぶ。4近傍に1刻で伝播する信号が全ての対象セルに届く最少時間を求める。未選択の候補も通過できるが、そこに届く必要はない。",
+    "result": "最少時間と、行優先に番号付けした選択候補の座標。全対象を覆えないなら空。",
+    "path": "daily/algorithm/ChooseBroadcastSites.hpp",
+    "aliases": [
+      "BOJ 17142",
+      "Laboratory 3 activation sites",
+      "候補選択 多点伝播 全対象の完了時間"
+    ]
+  },
+  {
+    "id": "single-wall-opening-sizes",
+    "family": "grid",
+    "title": "各壁を独立に1個だけ開いたときその位置から届く広さを求める",
+    "problem": "二値盤の各壁について、その壁だけを空きセルに変えた盤を考える。元の壁位置を含めて4近傍で到達可能なセル数をすべての壁について求める。",
+    "result": "壁セルには独立変更後の到達数、元の空きセルには0を置いた盤。",
+    "path": "daily/algorithm/SingleWallOpeningSizes.hpp",
+    "aliases": [
+      "BOJ 16946",
+      "Break Wall Move 4",
+      "壁一個を独立に壊す 到達面積"
+    ]
+  },
+  {
+    "id": "stocked-square-cover",
+    "family": "grid",
+    "title": "各辺長の在庫が限られる正方形紙で印だけを覆う最少枚数",
+    "problem": "10×10以下の二値盤で、1..5の各辺長に有限の在庫がある。1セルちょうど全部を、0セルにかからず重ならない正方形紙で覆うときの最少枚数と貼り方を求める。",
+    "result": "最少枚数の貼付位置と辺長。在庫不足または形状不適合なら空。",
+    "path": "daily/algorithm/StockedSquareCover.hpp",
+    "aliases": [
+      "BOJ 17136",
+      "Color Paper limited square inventory",
+      "在庫付き正方形紙 最少被覆"
+    ]
+  },
+  {
+    "id": "timed-bulb-garden",
+    "family": "grid",
+    "title": "定時に埋め直す電球が十字近傍を消す盤の巨大時刻状態",
+    "problem": "時刻1の点灯盤を与える。偶数時刻は空セルに電球を置いてすべて点灯する。各奇数時刻（3以降）に3刻前に置いた電球が、自分自身と4近傍を同時に消灯する。指定時刻の点灯盤を求める。",
+    "result": "10^18を超える時刻でも盤を反復計算しない点灯状態。",
+    "path": "daily/algorithm/TimedBulbGarden.hpp",
+    "aliases": [
+      "BOJ 16918",
+      "Bomberman period four",
+      "十字消灯 偶数全点灯 周期4"
+    ]
+  },
+  {
+    "id": "scented-ice-maze",
+    "family": "grid",
+    "title": "香りで開く通路と直進を強制する氷床の迷路を解く",
+    "problem": "0=壁、1=普通床、2=香りを付ける床、3=香りがあるときだけ入れる床、4=香りを消す氷床の盤で、左上から右下への最少歩数を求める。氷上では進んだ方向に合法なら必ず直進する。",
+    "result": "滑走距離を一歩ずつ計上した最短距離。不能なら空。",
+    "path": "daily/algorithm/ScentedIceMaze.hpp",
+    "aliases": [
+      "USACO Bessies Dream",
+      "Bessie’s Dream",
+      "香りゲート 強制直進 氷床 迷路"
+    ]
+  }
+]

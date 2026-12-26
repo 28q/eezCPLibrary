@@ -1,0 +1,144 @@
+{
+  "abc147_e": {
+    "url": "https://atcoder.jp/contests/abc147/tasks/abc147_e?lang=en",
+    "cases": [
+      [
+        "2 2\n1 2\n3 4\n3 4\n2 1",
+        "0"
+      ],
+      [
+        "2 3\n1 10 80\n80 10 1\n1 2 3\n4 5 6",
+        "2"
+      ]
+    ]
+  },
+  "abc311_g": {
+    "url": "https://atcoder.jp/contests/abc311/tasks/abc311_g?lang=en",
+    "cases": [
+      [
+        "3 3\n5 4 3\n4 3 2\n3 2 1",
+        "48"
+      ],
+      [
+        "4 5\n3 1 4 1 5\n9 2 6 5 3\n5 8 9 7 9\n3 2 3 8 4",
+        "231"
+      ],
+      [
+        "6 6\n1 300 300 300 300 300\n300 1 300 300 300 300\n300 300 1 300 300 300\n300 300 300 1 300 300\n300 300 300 300 1 300\n300 300 300 300 300 1",
+        "810000"
+      ]
+    ]
+  },
+  "abc344_f": {
+    "url": "https://atcoder.jp/contests/abc344/tasks/abc344_f?lang=en",
+    "cases": [
+      [
+        "3\n1 2 3\n3 1 2\n2 1 1\n1 2\n4 3\n4 2\n1 5 7\n5 3 3",
+        "8"
+      ],
+      [
+        "3\n1 1 1\n1 1 1\n1 1 1\n1000000000 1000000000\n1000000000 1000000000\n1000000000 1000000000\n1000000000 1000000000 1000000000\n1000000000 1000000000 1000000000",
+        "4000000004"
+      ]
+    ]
+  },
+  "abc089_d": {
+    "url": "https://atcoder.jp/contests/abc089/tasks/abc089_d?lang=en",
+    "cases": [
+      [
+        "3 3 2\n1 4 3\n2 5 7\n8 9 6\n1\n4 8",
+        "5"
+      ],
+      [
+        "4 2 3\n3 7\n1 4\n5 2\n6 8\n2\n2 2\n2 2",
+        "0\n0"
+      ],
+      [
+        "5 5 4\n13 25 7 15 17\n16 22 20 2 9\n14 11 12 1 19\n10 6 23 8 18\n3 21 5 24 4\n3\n13 13\n2 10\n13 13",
+        "0\n5\n0"
+      ]
+    ]
+  },
+  "abc054_b": {
+    "url": "https://atcoder.jp/contests/abc054/tasks/abc054_b?lang=en",
+    "cases": [
+      [
+        "3 2\n#.#\n.#.\n#.#\n#.\n.#",
+        "Yes"
+      ],
+      [
+        "4 1\n....\n....\n....\n....\n#",
+        "No"
+      ]
+    ]
+  },
+  "hhkb2020_e": {
+    "url": "https://atcoder.jp/contests/hhkb2020/tasks/hhkb2020_e?lang=en",
+    "cases": [
+      [
+        "1 5\n..#..",
+        "48"
+      ],
+      [
+        "2 3\n..#\n#..",
+        "52"
+      ]
+    ]
+  },
+  "abc205_f": {
+    "url": "https://atcoder.jp/contests/abc205/tasks/abc205_f?lang=en",
+    "cases": [
+      [
+        "2 3 3\n1 1 2 2\n1 2 2 3\n1 1 1 3",
+        "2"
+      ],
+      [
+        "5 5 3\n1 1 5 5\n1 1 4 4\n2 2 3 3",
+        "3"
+      ]
+    ]
+  },
+  "abc193_f": {
+    "url": "https://atcoder.jp/contests/abc193/tasks/abc193_f?lang=en",
+    "cases": [
+      [
+        "2\nBB\nBW",
+        "2"
+      ],
+      [
+        "3\nBBB\nBBB\nW?W",
+        "4"
+      ],
+      [
+        "5\n?????\n?????\n?????\n?????\n?????",
+        "40"
+      ]
+    ]
+  },
+  "abc210_d": {
+    "url": "https://atcoder.jp/contests/abc210/tasks/abc210_d?lang=en",
+    "cases": [
+      [
+        "3 4 2\n1 7 7 9\n9 6 3 7\n7 8 6 4",
+        "10"
+      ],
+      [
+        "3 3 1000000000\n1000000 1000000 1\n1000000 1000000 1000000\n1 1000000 1000000",
+        "1001000001"
+      ]
+    ]
+  },
+  "abc005_4": {
+    "url": "https://atcoder.jp/contests/abc005/tasks/abc005_4",
+    "cases": [
+      [
+        "3\n3 2 1\n2 2 1\n1 1 1\n3\n1\n4\n9",
+        "3\n9\n14"
+      ],
+      [
+        "3\n1 1 1\n1 1 1\n9 9 9\n1\n4",
+        "27"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "one-way-pipe-tilts",
+    "family": "grid",
+    "title": "横・縦・斜めのパイプ先端を右下へ運ぶ",
+    "problem": "横に並んだ左上2マスのパイプを、後戻りせず右・下・右下の許された向きに押す。四角の角をすり抜けずに右下へ先端を運ぶ手順の総数を求める。",
+    "result": "手順数。始点がふさがると0。",
+    "path": "daily/algorithm/OneWayPipeTilts.hpp",
+    "aliases": [
+      "BOJ17070",
+      "BOJ17069",
+      "파이프 옮기기"
+    ]
+  },
+  {
+    "id": "falling-maze-shelter",
+    "family": "grid",
+    "title": "一斉に下がる壁を避けて盤内を移動する",
+    "problem": "毎手8近傍に移動または停止した後に壁が全て一行落ちる。移動前後の壁に当たらず指定点に到達できるかを求める。",
+    "result": "到達可能なら true。",
+    "path": "daily/algorithm/FallingMazeShelter.hpp",
+    "aliases": [
+      "BOJ16954",
+      "움직이는 미로 탈출",
+      "falling chess walls"
+    ]
+  },
+  {
+    "id": "orthogonal-peg-solitaire",
+    "family": "grid",
+    "title": "隣のピンを飛び越えて消す最少残数",
+    "problem": "穴・ピン・使用不能マスがある小盤で、ピンで隣のピンを飛び越えてその先の空き穴に入り、飛び越えたピンを消す。最少の残数とその手数を求める。",
+    "result": "最少残数と、それを実現する手数。",
+    "path": "daily/algorithm/OrthogonalPegSolitaire.hpp",
+    "aliases": [
+      "BOJ9207",
+      "Peg Solitaire orthogonal",
+      "ペグソリティア 飛び越し"
+    ]
+  },
+  {
+    "id": "disjoint-cross-product",
+    "family": "grid",
+    "title": "重ならない十字形二枚の面積積を最大化する",
+    "problem": "使用可能マスに、中心と同じ長さの上下左右四本の腕から成る十字形を二枚置く。互いにマスを共有せず得られる面積の積の最大値を求める。",
+    "result": "最大面積積。二枚置けない場合は0。",
+    "path": "daily/algorithm/DisjointCrossProduct.hpp",
+    "aliases": [
+      "BOJ17085",
+      "HackerRank Emas Supercomputer",
+      "two nonoverlapping pluses"
+    ]
+  },
+  {
+    "id": "descending-token-collectors",
+    "family": "grid",
+    "title": "落下するコマを同時に回収する三つの列を選ぶ",
+    "problem": "盤面の最下行の一つ下に三つの回収点を異なる列に置く。各手で距離上限以内の最寄りのコマを同時回収し、残りが一行落ちる。回収できるコマの最大数を求める。",
+    "result": "最大回収数と、それを実現する三列。",
+    "path": "daily/algorithm/DescendingTokenCollectors.hpp",
+    "aliases": [
+      "BOJ17135",
+      "캐슬 디펜스",
+      "three descending token collectors"
+    ]
+  },
+  {
+    "id": "three-rectangle-sum-product",
+    "family": "grid",
+    "title": "数字盤を三長方形に切って三つの和の積を最大化する",
+    "problem": "非負の数字が並んだ盤を三つの空でない軸平行長方形に分け、それぞれに含まれる数字の和の積を最大化する。",
+    "result": "最大の積。三分割できないときは nullopt。",
+    "path": "daily/algorithm/ThreeRectangleSumProduct.hpp",
+    "aliases": [
+      "BOJ1451",
+      "직사각형으로 나누기",
+      "three rectangle partition product"
+    ]
+  },
+  {
+    "id": "color-cluster-gravity-chains",
+    "family": "grid",
+    "title": "同色の大きな連結成分を同時に消して落とす",
+    "problem": "色と空白からなる盤で、指定個数以上の同色四連結成分を全て同時に消し、各列を落下させる。消去を伴う回数および静止盤を求める。",
+    "result": "連鎖数と重力適用後の盤。",
+    "path": "daily/algorithm/ColorClusterGravityChains.hpp",
+    "aliases": [
+      "BOJ11559",
+      "Puyo Puyo 連鎖",
+      "component popping gravity"
+    ]
+  },
+  {
+    "id": "weighted-elbow-packing",
+    "family": "grid",
+    "title": "中心を二重に評価するL字部品を詰める",
+    "problem": "重み付きの小盤に、中心と直交する二つの隣マスを覆うL字部品を重なりなく配置する。各中心の重みを二重に、両腕の重みを一重に数えた合計の最大値を求める。",
+    "result": "最大得点。空の配置を許す。",
+    "path": "daily/algorithm/WeightedElbowPacking.hpp",
+    "aliases": [
+      "BOJ18430",
+      "무기 공학",
+      "weighted L tromino packing"
+    ]
+  },
+  {
+    "id": "distinct-alphabet-walk",
+    "family": "grid",
+    "title": "一度読んだ英字を再び読まずに歩ける最大長",
+    "problem": "英大文字からなる盤面と開始セルに対し、上下左右に1歩ずつ歩き、通過した各文字を高々1回だけ読む。開始セルを含む最大の長さを求める。",
+    "result": "最大長。",
+    "path": "daily/algorithm/DistinctAlphabetWalk.hpp",
+    "aliases": [
+      "BOJ1987",
+      "알파벳",
+      "unique letters four-neighbor walk"
+    ]
+  },
+  {
+    "id": "priority-scent-walkers",
+    "family": "grid",
+    "title": "期限付きの跡と優先方向に従う複数の駒を進める",
+    "problem": "複数の駒が各位置に期限付きの自分の印を残す。各手で無印の隣マスを最優先、なければ自分の印を選び、向き別の優先順で同時移動する。同着は最小番号だけを残す。1駒になる最初の手を求める。",
+    "result": "手数。指定上限までに1駒にならないと −1。",
+    "path": "daily/algorithm/PriorityScentWalkers.hpp",
+    "aliases": [
+      "BOJ19237",
+      "어른 상어",
+      "expiring scent priority walkers"
+    ]
+  }
+]

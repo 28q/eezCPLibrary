@@ -1,0 +1,132 @@
+[
+  {
+    "id": "signed-difference-monotone-path",
+    "family": "grid",
+    "title": "単調路上で二枚の盤の差に符号を選んで釣り合わせる",
+    "problem": "同サイズの二枚の整数盤の左上から右下へ右・下に進む。各訪問マスで両盤の値の差を加えるか引くか選び、終点での合計の絶対値を最小化する。",
+    "result": "最小の絶対値。",
+    "path": "daily/algorithm/SignedDifferenceMonotonePath.hpp",
+    "aliases": [
+      "ABC147 E",
+      "Balanced Path",
+      "盤面 正負差分ビット集合"
+    ]
+  },
+  {
+    "id": "rectangle-minimum-sum-product",
+    "family": "grid",
+    "title": "長方形内の最小値と総和の積を最大化する",
+    "problem": "非負整数の盤に対し、空でない軸平行長方形に含まれる最小値と総和の積の最大値を求める。",
+    "result": "最大の積。空盤は0。",
+    "path": "daily/algorithm/RectangleMinimumSumProduct.hpp",
+    "aliases": [
+      "ABC311 G",
+      "One More Grid Task",
+      "min times sum submatrix"
+    ]
+  },
+  {
+    "id": "monotone-wage-journey",
+    "family": "grid",
+    "title": "途中のマスで働いて通行料を払い右下へ進む",
+    "problem": "各マスの日給、右・下の辺ごとの通行料が与えられる。所持金0から、その場で1日働くか通行料を払って1日で次のマスに進む。左上から右下に達する最少日数を求める。",
+    "result": "移動日も含む最少日数。",
+    "path": "daily/algorithm/MonotoneWageJourney.hpp",
+    "aliases": [
+      "ABC344 F",
+      "Earn to Advance",
+      "日給 通行費 単調路"
+    ]
+  },
+  {
+    "id": "stride-label-grid-distance",
+    "family": "grid",
+    "title": "番号を一定間隔でたどる移動距離を繰り返し調べる",
+    "problem": "1 から HW を一度ずつ書いた格子と間隔 D に対し、L, L+D, …, R の順にラベル間をマンハッタン距離で移動する。各区間の総距離を求める。",
+    "result": "前処理後、各区間の距離を定数時間で取得。",
+    "path": "daily/algorithm/StrideLabelGridDistance.hpp",
+    "aliases": [
+      "ABC089 D",
+      "Practical Skill Test",
+      "等差ラベル 盤面移動"
+    ]
+  },
+  {
+    "id": "area-capped-rectangle-ledger",
+    "family": "grid",
+    "title": "面積上限ごとの長方形最大和を前計算する",
+    "problem": "符号付き整数の盤に対し、面積が P 以下の空でない長方形の総和の最大値を多数の P について求める。",
+    "result": "上限ごとの最大和。選べる長方形がなければ nullopt。",
+    "path": "daily/algorithm/AreaCappedRectangleLedger.hpp",
+    "aliases": [
+      "ABC005 D",
+      "たこ焼き 面積上限",
+      "area budget best rectangle sums"
+    ]
+  },
+  {
+    "id": "exact-subboard-occurrences",
+    "family": "grid",
+    "title": "矩形パターンと完全に一致する全ての位置を求める",
+    "problem": "文字盤と長方形の文字パターンに対し、回転や反転をせずパターンが一致する全ての左上位置を求める。",
+    "result": "重なりを許すすべての一致座標。",
+    "path": "daily/algorithm/ExactSubboardOccurrences.hpp",
+    "aliases": [
+      "ABC054 B",
+      "Baker Bird 二次元パターン照合",
+      "Template Matching exact subboard"
+    ]
+  },
+  {
+    "id": "all-lamp-subset-illumination",
+    "family": "grid",
+    "title": "ランプ配置の全ての部分集合について照らされる床数を合計する",
+    "problem": "壁に遮られるまで上下左右を照らすランプを、任意の床の部分集合に置く。全ての配置について照らされる床数の合計を指定法で求める。",
+    "result": "配置ごとの照明マス数の総和を指定法で返す。",
+    "path": "daily/algorithm/AllLampSubsetIllumination.hpp",
+    "aliases": [
+      "HHKB2020 E",
+      "Lamps 全配置総和",
+      "sum over all lamp subsets"
+    ]
+  },
+  {
+    "id": "rectangle-token-assignments",
+    "family": "grid",
+    "title": "長方形制約つきの駒を別々の行・列にできるだけ置く",
+    "problem": "駒ごとに置ける行列の長方形が指定される。各行・各列に高々一駒、各駒も一度だけという条件で最大個数を置き、割当を求める。",
+    "result": "駒順の optional 座標。値がある駒の個数が最適値。",
+    "path": "daily/algorithm/RectangleTokenAssignments.hpp",
+    "aliases": [
+      "ABC205 F",
+      "Grid and Tokens",
+      "長方形制約 行列割当"
+    ]
+  },
+  {
+    "id": "maximum-zebra-neighbors",
+    "family": "grid",
+    "title": "未確定セルを塗り隣り合う異色対を最大にする",
+    "problem": "白・黒・未確定の盤で、確定した色を保ったまま他のセルを二色に塗る。四近傍の異色対の最大数とその塗り分けを求める。",
+    "result": "最適な異色隣接対数と完成済み盤。",
+    "path": "daily/algorithm/MaximumZebraNeighbors.hpp",
+    "aliases": [
+      "ABC193 F",
+      "Zebraness",
+      "白黒自由マス 最小カット"
+    ]
+  },
+  {
+    "id": "manhattan-station-pair",
+    "family": "grid",
+    "title": "二地点の設置費とマンハッタン接続費の和を最小化する",
+    "problem": "セルごとの設置費と1歩当たりの接続費 C に対し、異なる二セルに設備を置き、設置費の和と C 倍のマンハッタン距離の合計を最小化する。",
+    "result": "最少費用と両端の座標。二地点がなければ nullopt。",
+    "path": "daily/algorithm/ManhattanStationPair.hpp",
+    "aliases": [
+      "ABC210 D",
+      "National Railway",
+      "二駅 マンハッタン 建設費"
+    ]
+  }
+]

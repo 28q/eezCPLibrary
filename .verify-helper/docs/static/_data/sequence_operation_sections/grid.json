@@ -25,7 +25,11 @@
       "disjoint-paint-coat-gains",
       "periodic-ink-rectangle",
       "sparse-three-window-histogram",
-      "distinct-neighbor-digit-columns"
+      "distinct-neighbor-digit-columns",
+      "four-color-grid-derangement",
+      "odd-even-square-flips",
+      "color-cluster-gravity-chains",
+      "maximum-zebra-neighbors"
     ]
   },
   {
@@ -55,7 +59,10 @@
       "ice-block-firestorm",
       "binary-image-quadtree",
       "skyline-height-increases",
-      "half-turn-row-column-order"
+      "half-turn-row-column-order",
+      "north-west-mex-grid",
+      "square-color-symmetry-classes",
+      "exact-subboard-occurrences"
     ]
   },
   {
@@ -107,7 +114,20 @@
       "rook-stone-cut",
       "visit-every-floor-path",
       "clockwise-v-pattern",
-      "recharge-litter-tour"
+      "recharge-litter-tour",
+      "stacked-five-maze",
+      "nearest-fare-taxi",
+      "choose-broadcast-sites",
+      "scented-ice-maze",
+      "sparse-trap-monotone-paths",
+      "quadrant-knight-distance",
+      "inverted-gravity-rescue",
+      "routed-border-herd",
+      "periodic-grass-toll-route",
+      "falling-maze-shelter",
+      "distinct-alphabet-walk",
+      "monotone-wage-journey",
+      "stride-label-grid-distance"
     ]
   },
   {
@@ -141,7 +161,13 @@
       "postman-altitude-band",
       "two-breed-pasture",
       "dual-coast-drainage",
-      "threshold-flood-profile"
+      "threshold-flood-profile",
+      "rotating-sand-stencil",
+      "single-wall-opening-sizes",
+      "expanding-robot-footprint",
+      "carved-cube-lines",
+      "maximal-two-color-patches",
+      "two-row-toggle-corridor"
     ]
   },
   {
@@ -168,7 +194,11 @@
       "fence-clear-rectangle",
       "garden-boundary-sections",
       "small-tatami-count",
-      "balanced-cut-with-discount"
+      "balanced-cut-with-discount",
+      "five-district-balance",
+      "stocked-square-cover",
+      "guillotine-square-cuts",
+      "three-rectangle-sum-product"
     ]
   },
   {
@@ -206,7 +236,14 @@
       "traced-fence-gates",
       "marked-lattice-squares",
       "connected-red-selections",
-      "clear-diamond-centers"
+      "clear-diamond-centers",
+      "preference-class-seating",
+      "knight-circuit-eight",
+      "nonattacking-bishop-counts",
+      "near-regular-one-board",
+      "disjoint-cross-product",
+      "weighted-elbow-packing",
+      "rectangle-token-assignments"
     ]
   },
   {
@@ -251,7 +288,11 @@
       "knight-survival-probability",
       "falling-block-layer-times",
       "earliest-bingo-draw",
-      "ladder-row-configurations"
+      "ladder-row-configurations",
+      "timed-bulb-garden",
+      "orthogonal-peg-solitaire",
+      "descending-token-collectors",
+      "priority-scent-walkers"
     ]
   },
   {
@@ -278,7 +319,15 @@
       "candy-cross-totals",
       "max-signed-path-product",
       "three-corner-fruit-tour",
-      "top-rhombus-borders"
+      "top-rhombus-borders",
+      "independent-robot-vacancies",
+      "colored-hopscotch-paths",
+      "one-way-pipe-tilts",
+      "signed-difference-monotone-path",
+      "rectangle-minimum-sum-product",
+      "area-capped-rectangle-ledger",
+      "all-lamp-subset-illumination",
+      "manhattan-station-pair"
     ]
   },
   {
@@ -294,7 +343,8 @@
       "least-monotone-board-word",
       "one-dark-rectangle-completion",
       "torus-ray-maximum-word",
-      "board-dictionary-words"
+      "board-dictionary-words",
+      "disjoint-letter-permutation-completions"
     ]
   }
 ]
