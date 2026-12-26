@@ -59,7 +59,9 @@
       "branch-divisible-server-pairs",
       "uniform-road-class-path-edits",
       "summit-level-good-tree-paths",
-      "asymmetric-tree-activation-times"
+      "asymmetric-tree-activation-times",
+      "one-road-cubic-cycle-additions",
+      "fewest-full-binary-tree-prunings"
     ]
   },
   {
@@ -91,7 +93,8 @@
       "ordered-league-match-days",
       "cyclic-timetable-task-span",
       "semester-capped-prerequisite-plan",
-      "favorite-neighbor-circle-invites"
+      "favorite-neighbor-circle-invites",
+      "no-wait-brewing-line-starts"
     ]
   },
   {
@@ -168,7 +171,9 @@
       "alternating-tree-territory-race",
       "alternating-tree-tag-survival",
       "no-revisit-tree-jump-probability",
-      "banned-position-reversal-token"
+      "banned-position-reversal-token",
+      "shortest-parity-visit-profile",
+      "adversarial-prize-erasure-tree-descent"
     ]
   },
   {
@@ -239,7 +244,10 @@
       "resending-network-idle-time",
       "outdegree-one-road-orientations",
       "diameter-safe-station-closures",
-      "restricted-crew-union-requests"
+      "restricted-crew-union-requests",
+      "isolated-station-road-updates",
+      "minimum-ring-jump-road-cost",
+      "even-boundary-station-markings"
     ]
   },
   {
@@ -296,7 +304,9 @@
       "fewest-flights-richest-souvenirs",
       "opposing-shortest-routes-no-collision",
       "repeatable-road-bitand-fares",
-      "noncrossing-road-shortcut-stream"
+      "noncrossing-road-shortcut-stream",
+      "shared-two-origin-road-subgraph",
+      "endurance-limited-relay-horses"
     ]
   },
   {
