@@ -31,6 +31,10 @@ data:
     title: "\u8D70\u884C\u4E2D\u306F\u65B0\u547D\u4EE4\u3092\u7121\u8996\u3059\u308B\
       \u30ED\u30DC\u30C3\u30C8\u306E\u9054\u6210\u5217"
   - icon: ':warning:'
+    path: daily/algorithm/CalendarRidePasses.hpp
+    title: "\u5229\u7528\u65E5\u3092\u8986\u3046\u671F\u9593\u4E57\u8ECA\u5238\u306E\
+      \u6700\u5B89\u8CFC\u5165\u8A08\u753B"
+  - icon: ':warning:'
     path: daily/algorithm/CarFleetMergeTimes.hpp
     title: "\u524D\u306E\u8ECA\u5217\u306B\u8FFD\u3044\u3064\u304F\u6700\u521D\u306E\
       \u6642\u523B\u3092\u5206\u6570\u3067\u6C42\u3081\u308B"
@@ -59,6 +63,11 @@ data:
     path: daily/algorithm/ColorPourPuzzle.hpp
     title: "\u8272\u5C64\u306E\u6CE8\u304E\u66FF\u3048\u3067\u6307\u5B9A\u914D\u7F6E\
       \u3092\u4F5C\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/DegradingTireRace.hpp
+    title: "\u52A3\u5316\u30BF\u30A4\u30E4\u306E\u4EA4\u63DB\u30BF\u30A4\u30DF\u30F3\
+      \u30B0\u3092\u6C7A\u3081\u3066\u30EC\u30FC\u30B9\u6642\u9593\u3092\u6700\u5C0F\
+      \u5316\u3059\u308B"
   - icon: ':warning:'
     path: daily/algorithm/DepotParcelPickup.hpp
     title: "\u4E21\u5074\u306E\u5C4A\u3051\u5148\u3078\u5B9A\u54E1\u3064\u304D\u3067\
@@ -92,6 +101,10 @@ data:
     title: "\u885D\u7A81\u3067\u5411\u304D\u3092\u5909\u3048\u308B\u30A2\u30EA\u306E\
       \u843D\u4E0B\u9806\u3092\u5FA9\u5143\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/FirstDeparturePassenger.hpp
+    title: "\u5FC5\u305A\u6700\u521D\u306E\u4FBF\u306B\u4E57\u308B\u65C5\u5BA2\u3092\
+      \u6307\u5B9A\u6642\u523B\u306B\u89B3\u6E2C\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/FlightCouponItinerary.hpp
     title: "\u822A\u7A7A\u5238\u3092\u4F7F\u3044\u5207\u308B\u8F9E\u66F8\u9806\u6700\
       \u5C0F\u306E\u65C5\u7A0B"
@@ -99,6 +112,14 @@ data:
     path: daily/algorithm/FloodSeedCompletion.hpp
     title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
       \u308B\u6700\u5C11\u7740\u706B\u70B9"
+  - icon: ':warning:'
+    path: daily/algorithm/ForwardStationClosures.hpp
+    title: "\u524D\u5411\u304D\u4EA4\u901A\u7DB2\u3067\u5404\u99C5\u3092\u9589\u9396\
+      \u3057\u305F\u3068\u304D\u306E\u6700\u5C11\u79FB\u52D5\u56DE\u6570"
+  - icon: ':warning:'
+    path: daily/algorithm/FuelCountedCityWalks.hpp
+    title: "\u71C3\u6599\u5185\u3067\u90FD\u5E02\u9593\u3092\u5F80\u6765\u3059\u308B\
+      \u7D4C\u8DEF\u306E\u500B\u6570"
   - icon: ':warning:'
     path: daily/algorithm/GraphOneRoundSwaps.hpp
     title: "\u8A31\u53EF\u8FBA\u4E0A\u306E\u4EA4\u63DB\u3092\u540C\u6642\u306B1\u56DE\
@@ -180,6 +201,10 @@ data:
     title: "\u76F4\u524D\u306E\u8DF3\u8E8D\u8DDD\u96E2\u304B\u30891\u3060\u3051\u4F38\
       \u7E2E\u3057\u3066\u77F3\u3092\u6E21\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/MovableHubStops.hpp
+    title: "\u63A5\u7D9A\u5148\u672A\u5B9A\u306E\u8DEF\u7DDA\u3092\u540C\u3058\u99C5\
+      \u306B\u96C6\u3081\u305F\u5404\u5834\u5408\u306E\u6700\u77ED\u8DDD\u96E2"
+  - icon: ':warning:'
     path: daily/algorithm/NoWaitTokenMeeting.hpp
     title: "\u5F85\u6A5F\u3067\u304D\u306A\u3044\u8907\u6570\u306E\u99D2\u3092\u540C\
       \u6642\u306B1\u9802\u70B9\u3078\u96C6\u3081\u308B"
@@ -231,9 +256,17 @@ data:
     title: "\u52A0\u901F\u30FB\u53CD\u8EE2\u30B3\u30DE\u30F3\u30C9\u3067\u76EE\u7684\
       \u5EA7\u6A19\u3078\u5230\u9054\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/ReciprocalDelayRoute.hpp
+    title: "\u5F85\u3064\u3068\u901A\u884C\u6642\u9593\u304C\u77ED\u304F\u306A\u308B\
+      \u9053\u8DEF\u306E\u6700\u65E9\u5230\u7740"
+  - icon: ':warning:'
     path: daily/algorithm/ReflectingRobotAnnihilation.hpp
     title: "\u58C1\u3067\u53CD\u5C04\u3057\u885D\u7A81\u6D88\u6EC5\u3059\u308B\u30ED\
       \u30DC\u30C3\u30C8\u306E\u6642\u523B"
+  - icon: ':warning:'
+    path: daily/algorithm/RepeatingRobotFootprint.hpp
+    title: "\u540C\u3058\u64CD\u7E26\u5217\u3092\u7E70\u308A\u8FD4\u3059\u30ED\u30DC\
+      \u30C3\u30C8\u306E\u5168\u8A2A\u554F\u7BC4\u56F2"
   - icon: ':warning:'
     path: daily/algorithm/RestrictedContainerYard.hpp
     title: "\u6B21\u306E\u8377\u7269\u3092\u3075\u3055\u3050\u30B3\u30F3\u30C6\u30CA\
@@ -400,6 +433,10 @@ data:
     title: "\u8ECA\u5217\u3092\u91CD\u91CF\u5236\u9650\u306E\u6A4B\u306B\u901A\u3059\
       \u6700\u65E9\u901A\u904E\u6642\u523B"
   - icon: ':warning:'
+    path: daily/algorithm/WeightedFifoServerDispatch.hpp
+    title: "\u512A\u5148\u5EA6\u4ED8\u304D\u30B5\u30FC\u30D0\u30FC\u306B\u5F85\u6A5F\
+      \u30BF\u30B9\u30AF\u3092\u5230\u7740\u9806\u3067\u5272\u308A\u632F\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/WindAssistedVoyage.hpp
     title: "\u5468\u671F\u98A8\u3092\u53D7\u3051\u308B\u8239\u3067\u6307\u5B9A\u5EA7\
       \u6A19\u3078\u7740\u304F\u6700\u5C11\u65E5\u6570"
@@ -436,6 +473,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/batch10.cpp
     title: tests/sequence_transport/batch10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_01.cpp
+    title: tests/sequence_transport/batch2_01.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_01.cpp
+    title: tests/sequence_transport/official2_01.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -501,6 +544,7 @@ data:
   - daily/algorithm/EscapeBeforeSpread.hpp
   - daily/algorithm/TimedFerryConvoys.hpp
   - daily/algorithm/HomeJumpExcursion.hpp
+  - daily/algorithm/ReciprocalDelayRoute.hpp
   - daily/algorithm/MomentumFrogRoute.hpp
   - daily/algorithm/TwoBankFerryQueue.hpp
   - daily/algorithm/TreeHoleSlide.hpp
@@ -516,21 +560,26 @@ data:
   - daily/algorithm/LakeDrainCompletion.hpp
   - daily/algorithm/TideCauseway.hpp
   - daily/algorithm/RoadLaneChanges.hpp
+  - daily/algorithm/DegradingTireRace.hpp
   - daily/algorithm/UndirectedStreetInspection.hpp
   - daily/algorithm/LineMachineBalance.hpp
   - daily/algorithm/PortalDieRoute.hpp
   - daily/algorithm/ReturningWorkerDispatch.hpp
+  - daily/algorithm/FuelCountedCityWalks.hpp
   - daily/algorithm/LinePegCapture.hpp
+  - daily/algorithm/ForwardStationClosures.hpp
   - daily/algorithm/ToadFrogExchange.hpp
   - daily/algorithm/TreeGateRace.hpp
   - daily/algorithm/CircularFuelStarts.hpp
   - daily/algorithm/BrickLadderClimb.hpp
   - daily/algorithm/BridgeTorchCrossing.hpp
   - daily/algorithm/LineSokobanTargets.hpp
+  - daily/algorithm/MovableHubStops.hpp
   - daily/algorithm/EndStonePacking.hpp
   - daily/algorithm/LineRepairDepots.hpp
   - daily/algorithm/DominoPushCompletion.hpp
   - daily/algorithm/WindAssistedVoyage.hpp
+  - daily/algorithm/WeightedFifoServerDispatch.hpp
   - daily/algorithm/SignalSecondArrival.hpp
   - daily/algorithm/BatchDumpSiding.hpp
   - daily/algorithm/LinePickupLatency.hpp
@@ -540,6 +589,7 @@ data:
   - daily/algorithm/TwoCourierRequests.hpp
   - daily/algorithm/OrderedPortDelivery.hpp
   - daily/algorithm/RoundTripFrogStones.hpp
+  - daily/algorithm/RepeatingRobotFootprint.hpp
   - daily/algorithm/TreeTelephoneInform.hpp
   - daily/algorithm/GraphOneRoundSwaps.hpp
   - daily/algorithm/AnonymousDeadlineRouting.hpp
@@ -565,6 +615,8 @@ data:
   - daily/algorithm/PricedRoadFuel.hpp
   - daily/algorithm/AirportGateDocking.hpp
   - daily/algorithm/ParallelFifoYard.hpp
+  - daily/algorithm/CalendarRidePasses.hpp
+  - daily/algorithm/FirstDeparturePassenger.hpp
   - daily/algorithm/WeightLimitedBridgeQueue.hpp
   - daily/algorithm/LoadedDequeDispatch.hpp
   - daily/algorithm/TaxiFleetChains.hpp
@@ -584,10 +636,12 @@ data:
   - daily/algorithm/CircularBeltDispatch.hpp
   - daily/algorithm/MinimumSettlementTransfers.hpp
   - daily/algorithm/NoWaitTokenMeeting.hpp
+  - tests/sequence_transport/batch2_01.cpp
   - tests/sequence_transport/batch06.cpp
   - tests/sequence_transport/batch03.cpp
   - tests/sequence_transport/batch08.cpp
   - tests/sequence_transport/batch01.cpp
+  - tests/sequence_transport/official2_01.cpp
   - tests/sequence_transport/batch09.cpp
   - tests/sequence_transport/batch07.cpp
   - tests/sequence_transport/batch04.cpp

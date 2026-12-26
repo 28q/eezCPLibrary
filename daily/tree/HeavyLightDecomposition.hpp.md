@@ -12,6 +12,10 @@ data:
     path: benchmarks/forest_portal_distances.cpp
     title: benchmarks/forest_portal_distances.cpp
   - icon: ':warning:'
+    path: daily/algorithm/TemporaryTreeShortcutWalk.hpp
+    title: "\u6728\u306B1\u672C\u3060\u3051\u81E8\u6642\u9053\u8DEF\u3092\u52A0\u3048\
+      \u3066\u3061\u3087\u3046\u3069\u6307\u5B9A\u6B69\u6570\u3067\u79FB\u308B"
+  - icon: ':warning:'
     path: daily/graph/CactusPathFold.hpp
     title: "\u30AB\u30AF\u30BF\u30B9\u4E0A\u306E\u5358\u7D14\u8DEF\u7A4D\u548C"
   - icon: ':warning:'
@@ -141,6 +145,9 @@ data:
   - icon: ':warning:'
     path: tests/heavy_light_decomposition.cpp
     title: tests/heavy_light_decomposition.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_01.cpp
+    title: tests/sequence_transport/batch2_01.cpp
   - icon: ':warning:'
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
@@ -319,6 +326,7 @@ data:
   - benchmarks/forest_portal_distances.cpp
   - benchmarks/balanced_bracket_range_index.cpp
   - benchmarks/cactus_vertex_failures.cpp
+  - daily/algorithm/TemporaryTreeShortcutWalk.hpp
   - daily/tree/DynamicTreeMatching.hpp
   - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/VirtualForest.hpp
@@ -358,6 +366,7 @@ data:
   - tests/spanning_forest_sensitivity.cpp
   - tests/fast_balanced_bracket_range_index.cpp
   - tests/daily_all_root_tree_inversions.cpp
+  - tests/sequence_transport/batch2_01.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/daily_active_tree_diameter.cpp
   - tests/daily_structured_graph.cpp
