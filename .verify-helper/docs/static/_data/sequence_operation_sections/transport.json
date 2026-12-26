@@ -61,7 +61,10 @@
       "summit-level-good-tree-paths",
       "asymmetric-tree-activation-times",
       "one-road-cubic-cycle-additions",
-      "fewest-full-binary-tree-prunings"
+      "fewest-full-binary-tree-prunings",
+      "induced-tree-region-count-profile",
+      "implicit-heap-tree-distance-shell",
+      "divisible-load-tree-regions"
     ]
   },
   {
@@ -173,7 +176,8 @@
       "no-revisit-tree-jump-probability",
       "banned-position-reversal-token",
       "shortest-parity-visit-profile",
-      "adversarial-prize-erasure-tree-descent"
+      "adversarial-prize-erasure-tree-descent",
+      "alternating-tree-path-median-game"
     ]
   },
   {
@@ -247,7 +251,9 @@
       "restricted-crew-union-requests",
       "isolated-station-road-updates",
       "minimum-ring-jump-road-cost",
-      "even-boundary-station-markings"
+      "even-boundary-station-markings",
+      "station-beacon-remaining-reach",
+      "priced-clique-road-group-purchases"
     ]
   },
   {
@@ -306,7 +312,10 @@
       "repeatable-road-bitand-fares",
       "noncrossing-road-shortcut-stream",
       "shared-two-origin-road-subgraph",
-      "endurance-limited-relay-horses"
+      "endurance-limited-relay-horses",
+      "all-pairs-preserving-road-removals",
+      "monotone-level-road-score",
+      "signed-road-profit-trip-status"
     ]
   },
   {
@@ -336,7 +345,8 @@
       "opposite-parity-jump-distance",
       "arrow-line-population",
       "toggle-portal-line-crossing",
-      "uniform-jump-power-to-reach-all"
+      "uniform-jump-power-to-reach-all",
+      "deadline-chick-overtake-assists"
     ]
   }
 ]
