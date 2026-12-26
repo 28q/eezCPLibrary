@@ -14,7 +14,8 @@
       "tree-gate-race",
       "temporary-tree-shortcut-walk",
       "signed-tree-itinerary",
-      "escape-tree-blockers"
+      "escape-tree-blockers",
+      "forest-degree-road-completion"
     ]
   },
   {
@@ -128,7 +129,15 @@
       "forward-station-closures",
       "movable-hub-stops",
       "daily-relay-radius",
-      "two-navigator-complaints"
+      "two-navigator-complaints",
+      "subdivided-road-budget",
+      "destination-decreasing-walks",
+      "exact-nearest-beacon-paint",
+      "residue-fare-network",
+      "target-shortest-road-signs",
+      "downhill-enjoyment-trip",
+      "directed-arc-closure-detours",
+      "full-tank-refuel-hops"
     ]
   },
   {
@@ -166,7 +175,8 @@
       "robot-collision-survivors",
       "reflecting-robot-annihilation",
       "line-cascade-radius",
-      "repeating-robot-footprint"
+      "repeating-robot-footprint",
+      "restart-die-road"
     ]
   }
 ]
