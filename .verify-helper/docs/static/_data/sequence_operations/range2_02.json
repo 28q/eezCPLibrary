@@ -1,0 +1,119 @@
+[
+  {
+    "id": "circular-staircase-additions",
+    "family": "range",
+    "title": "円環に階段状の加算を重ねて目標列を作る",
+    "problem": "整数列 $P,Q$ に対して、円環上の好きな位置から順に $1,2,\\ldots,N$ を全周に加算して $Q$ を作れるか判定する。",
+    "result": "開始位置別の非負の使用回数。不能なら `nullopt`。",
+    "path": "daily/algorithm/CircularStaircaseAdditions.hpp",
+    "aliases": [
+      "AGC010 B",
+      "Boxes",
+      "円環 階段 加算"
+    ]
+  },
+  {
+    "id": "fixed-window-add-subrange-index",
+    "family": "range",
+    "title": "指定区間の内側だけで固定幅加算して目標に合わせる",
+    "problem": "二列 $P,Q$ と窓幅 $K$ を固定する。問い合わせ区間に含まれる長さ $K$ の窓だけに任意の整数を加えて区間内を一致させられるか求める。",
+    "result": "静的な列に対する半開区間 `[l,r)` の到達可否。",
+    "path": "daily/algorithm/FixedWindowAddSubrangeIndex.hpp",
+    "aliases": [
+      "ABC288 D",
+      "Range Add Query",
+      "部分区間 固定幅 加算"
+    ]
+  },
+  {
+    "id": "adjacent-and-merge-minimum-or",
+    "family": "range",
+    "title": "隣接AND縮約で残る列のORを最小化する",
+    "problem": "符号なし32ビット列の隣接対をビットANDに置き換えて一個に縮める。高々 $K$ 回の縮約後、列全体のORの最小値を求める。",
+    "result": "最小OR `value`、各縮約ブロックの排他的右端 `ends`。",
+    "path": "daily/algorithm/AdjacentAndMergeMinimumOr.hpp",
+    "aliases": [
+      "LC3022",
+      "minimize OR remaining elements",
+      "隣接AND 縮約"
+    ]
+  },
+  {
+    "id": "adjacent-equal-shift-ordering",
+    "family": "range",
+    "title": "隣接する二点の同量増減で非減少列を作る",
+    "problem": "整数列の隣り合う二要素を一緒に1増やすか1減らす。有限回の操作で非減少にできるかと、その手順を求める。",
+    "result": "各隣接対に加える符号付きの回数。不能なら `nullopt`（最少回数ではない）。",
+    "path": "daily/algorithm/AdjacentEqualShiftOrdering.hpp",
+    "aliases": [
+      "CF1816C",
+      "Ian and Array Sorting",
+      "隣接二点 同量増減"
+    ]
+  },
+  {
+    "id": "last-prefix-sums-monotone-fill",
+    "family": "range",
+    "title": "末尾側の累積和を指定して非減少列を構成する",
+    "problem": "長さ $N$ と最後の $K$ 個の累積和に一致する非減少整数列を一つ求める。",
+    "result": "実現列（64ビット）。不能なら `nullopt`。",
+    "path": "daily/algorithm/LastPrefixSumsMonotoneFill.hpp",
+    "aliases": [
+      "CF1738B",
+      "Prefix Sum Addicts",
+      "末尾 累積和 復元"
+    ]
+  },
+  {
+    "id": "periodic-subsequence-padding",
+    "family": "range",
+    "title": "整数を挿入して固定幅の窓和が等しい列を作る",
+    "problem": "元列を部分列として保ったまま整数を挿入する。長さ $K$ の窓の和がどこでも等しくなる列を一つ構成する。",
+    "result": "周期 `period`、元要素の出力位置 `retained`、展開長 `length`。不能なら `nullopt`。",
+    "path": "daily/algorithm/PeriodicSubsequencePadding.hpp",
+    "aliases": [
+      "CF1348B",
+      "Phoenix and Beauty",
+      "窓和 周期 挿入"
+    ]
+  },
+  {
+    "id": "deleted-component-sums",
+    "family": "range",
+    "title": "点を順に消したあとに残る連結区間の最大総和を求める",
+    "problem": "各点を与えられた順に取り除き、穴をまたがない極大な残存区間全体の和の最大値を毎回求める。",
+    "result": "各削除後の最大成分和（0との大きい方）。",
+    "path": "daily/algorithm/DeletedComponentSums.hpp",
+    "aliases": [
+      "LC2382",
+      "maximum segment sum after removals",
+      "点削除 残存区間"
+    ]
+  },
+  {
+    "id": "two-ended-candidate-removals",
+    "family": "range",
+    "title": "両端から見える候補の最安点を順に取り除く",
+    "problem": "毎回、残った列の先頭または末尾 $C$ 個に含まれる最安点を取り除く。価格が同じなら元の添字の小さい方を選び、$K$ 回の取り出し順を求める。",
+    "result": "支払総額 `total` と元添字の列 `order`。",
+    "path": "daily/algorithm/TwoEndedCandidateRemovals.hpp",
+    "aliases": [
+      "LC2462",
+      "total cost to hire K workers",
+      "両端 候補 採用順"
+    ]
+  },
+  {
+    "id": "leftward-transfer-peak",
+    "family": "range",
+    "title": "在庫を左隣へ送って最終最大値を最小化する",
+    "problem": "非負の整数列で、右の点から左隣へ1単位ずつ移せる。最終列の最大値の最小値と移送量を求める。",
+    "result": "最小最大値 `peak`、各境界を左に渡る量 `crossings`。",
+    "path": "daily/algorithm/LeftwardTransferPeak.hpp",
+    "aliases": [
+      "LC2439",
+      "minimize maximum of array",
+      "左移送 最大値 最小化"
+    ]
+  }
+]
