@@ -1,0 +1,112 @@
+{
+  "abc284_f": {
+    "url": "https://atcoder.jp/contests/abc284/tasks/abc284_f",
+    "cases": [
+      [
+        "3\nabcbac",
+        "abc\n2"
+      ],
+      [
+        "4\nabababab",
+        "abab\n1"
+      ],
+      [
+        "3\nagccga",
+        "cga\n0"
+      ],
+      [
+        "4\natcodeer",
+        "-1"
+      ]
+    ]
+  },
+  "abc287_d": {
+    "url": "https://atcoder.jp/contests/abc287/tasks/abc287_d",
+    "cases": [
+      [
+        "a?c\r\nb?",
+        "Yes\r\nNo\r\nNo"
+      ],
+      [
+        "atcoder\r\n?????",
+        "Yes\r\nYes\r\nYes\r\nYes\r\nYes\r\nYes"
+      ],
+      [
+        "beginner\r\ncontest",
+        "No\r\nNo\r\nNo\r\nNo\r\nNo\r\nNo\r\nNo\r\nNo"
+      ]
+    ]
+  },
+  "abc324_e": {
+    "url": "https://atcoder.jp/contests/abc324/tasks/abc324_e",
+    "cases": [
+      [
+        "3 bac\r\nabba\r\nbcb\r\naaca",
+        "3"
+      ],
+      [
+        "5 xx\r\nx\r\nx\r\nx\r\nx\r\nx",
+        "25"
+      ],
+      [
+        "1 y\r\nx",
+        "0"
+      ],
+      [
+        "10 ms\r\nmkgn\r\nm\r\nhlms\r\nvmsle\r\nmxsm\r\nnnzdhi\r\numsavxlb\r\nffnsybomr\r\nyvmm\r\nnaouel",
+        "68"
+      ]
+    ]
+  },
+  "abc171_f": {
+    "url": "https://atcoder.jp/contests/abc171/tasks/abc171_f",
+    "cases": [
+      [
+        "5\r\noof",
+        "575111451"
+      ],
+      [
+        "37564\r\nwhydidyoudesertme",
+        "318008117"
+      ]
+    ]
+  },
+  "abc307_d": {
+    "url": "https://atcoder.jp/contests/abc307/tasks/abc307_d",
+    "cases": [
+      [
+        "8\r\na(b(d))c",
+        "ac"
+      ],
+      [
+        "5\r\na(b)(",
+        "a("
+      ],
+      [
+        "2\r\n()",
+        ""
+      ],
+      [
+        "6\r\n)))(((",
+        ")))((("
+      ]
+    ]
+  },
+  "abc135_f": {
+    "url": "https://atcoder.jp/contests/abc135/tasks/abc135_f",
+    "cases": [
+      [
+        "abcabab\r\nab",
+        "3"
+      ],
+      [
+        "aa\r\naaaaaaa",
+        "-1"
+      ],
+      [
+        "aba\r\nbaaab",
+        "0"
+      ]
+    ]
+  }
+}
