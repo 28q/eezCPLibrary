@@ -1,0 +1,132 @@
+[
+  {
+    "id": "falling-block-layer-times",
+    "family": "grid",
+    "title": "縦に落ちるブロックが全列そろって消える時刻を求める",
+    "problem": "各列の異なる正の高さに単位ブロックを置く。各整数時刻に全列の最下段が埋まっていればそれを消し、残りを下から順に可能なら1段落とす。各ブロックが盤から消える時刻を求める。",
+    "result": "ブロックごとの消滅時刻、または永久に消えないこと。",
+    "path": "daily/algorithm/FallingBlockLayerTimes.hpp",
+    "aliases": [
+      "ABC391D",
+      "Gravity falling blocks layer times",
+      "全列揃う 重力 ブロック 消滅時刻"
+    ]
+  },
+  {
+    "id": "brick-floor-tile-distance",
+    "family": "grid",
+    "title": "互い違いの横長タイルで辺を渡る最少回数",
+    "problem": "無限の整数格子の各行を2セル横長のタイルで敷き、行ごとに接合部を1セルずらす。タイル内移動は無料、隣接タイルへの移動に1を払うときの指定2セル間の最少料金を求める。",
+    "result": "無限盤を展開しない最少タイル越境回数。",
+    "path": "daily/algorithm/BrickFloorTileDistance.hpp",
+    "aliases": [
+      "ABC359C",
+      "Tile Distance 2",
+      "横長敷石 半マスずらし マンハッタン"
+    ]
+  },
+  {
+    "id": "marked-lattice-squares",
+    "family": "grid",
+    "title": "傾き自由で4頂点すべて印の格子正方形を数える",
+    "problem": "長方形の二値盤の印付き格子点を頂点とする正方形の個数を数える。軸平行に限らず辺が斜めの正方形も、同じ4頂点なら一度だけ数える。",
+    "result": "傾いたものを含む異なる正方形の数。",
+    "path": "daily/algorithm/MarkedLatticeSquares.hpp",
+    "aliases": [
+      "ABC275C",
+      "Counting Squares grid",
+      "四点 直角回転 斜め正方形"
+    ]
+  },
+  {
+    "id": "no-repeat-monotone-paths",
+    "family": "grid",
+    "title": "同じ値のセルを二度踏まない右下経路を数える",
+    "problem": "10×10以下の整数盤の左上から右下へ右・下移動し、踏んだセルの値がすべて相異なる経路の総数を求める。",
+    "result": "同じ値が離れて再登場する場合も除いた経路数。",
+    "path": "daily/algorithm/NoRepeatMonotonePaths.hpp",
+    "aliases": [
+      "ABC293C",
+      "Make Takahashi Happy",
+      "値全相異 単調グリッド経路"
+    ]
+  },
+  {
+    "id": "earliest-bingo-draw",
+    "family": "grid",
+    "title": "呼ばれたセル列で初めて一列がそろう時刻を求める",
+    "problem": "空の正方形盤に指定されたセルを順にマークする。横一列、縦一列または盤を貫く2本の対角線のいずれかが初めて全マークとなる時刻と、その時点で完成した線を求める。",
+    "result": "最初の1始まり手数と、その手で完成した全ての線（無ければ空）。",
+    "path": "daily/algorithm/EarliestBingoDraw.hpp",
+    "aliases": [
+      "ABC355C",
+      "Bingo 2",
+      "ビンゴ 一番早い 回答手数"
+    ]
+  },
+  {
+    "id": "connected-red-selections",
+    "family": "grid",
+    "title": "障害セルを避けてちょうどKセルを辺連結に選ぶ方法を数える",
+    "problem": "8×8以下の許可セルの中から異なる K セルを選ぶ。辺でつながる選択集合の数を、塗る順番の違いを区別せずに求める。",
+    "result": "最終的な赤セル集合の個数。穴の有無は問わない。",
+    "path": "daily/algorithm/ConnectedRedSelections.hpp",
+    "aliases": [
+      "ABC211E",
+      "Red Polyomino",
+      "連結Kマス 選択順を区別しない"
+    ]
+  },
+  {
+    "id": "expected-marked-bounds",
+    "family": "grid",
+    "title": "Kセルを均等に選ぶときの最小外接矩形の期待面積",
+    "problem": "H×W 個の全セルから相異なる K セルを等確率に選ぶ。選んだセルをすべて含む最小軸平行矩形の期待面積を法 998244353 で求める。",
+    "result": "外接矩形のセル数の期待値（剰余）。",
+    "path": "daily/algorithm/ExpectedMarkedBounds.hpp",
+    "aliases": [
+      "ABC297F",
+      "Minimum Bounding Box 2",
+      "K個無作為選択 外接矩形 期待面積"
+    ]
+  },
+  {
+    "id": "half-turn-row-column-order",
+    "family": "grid",
+    "title": "行・列を並べ替えて180度回転で一致する文字盤を構成する",
+    "problem": "12×12以下の文字盤の行・列をそれぞれ任意に並べ替える。180度回転して元と同じになる並びがあれば、その行順・列順を求める。",
+    "result": "行・列の元番号の順列、または不可能。",
+    "path": "daily/algorithm/HalfTurnRowColumnOrder.hpp",
+    "aliases": [
+      "ARC095E",
+      "Symmetric Grid ARC095C",
+      "行列置換 点対称 180度"
+    ]
+  },
+  {
+    "id": "two-rook-reach-count",
+    "family": "grid",
+    "title": "右・下のルーク移動2回以内で到達できるセル数",
+    "problem": "長方形盤の障害セルを座標列で与える。左上から右または下に障害を越えず任意距離を進む手を2回まで使い、到達できる異なるセル数を求める。",
+    "result": "到達可能セル数（開始点を含む）。密な盤を作らない。",
+    "path": "daily/algorithm/TwoRookReachCount.hpp",
+    "aliases": [
+      "ABC186F",
+      "Rook on Grid",
+      "右下ルーク 2手 到達数 疎障害"
+    ]
+  },
+  {
+    "id": "three-disjoint-squares",
+    "family": "grid",
+    "title": "同じ辺長の正方形を3個重ねず選んで合計を最大化する",
+    "problem": "整数盤と辺長 K に対し、内部セルを共有しない軸平行な K×K 正方部分をちょうど3個選ぶ。含まれる全セルの値の合計を最大化する。負の入力も許す。",
+    "result": "最大合計と3個の左上座標、または配置不可能。",
+    "path": "daily/algorithm/ThreeDisjointSquares.hpp",
+    "aliases": [
+      "ABC347F",
+      "Non-overlapping Squares",
+      "固定辺長 正方形3個 仕切り 最大和"
+    ]
+  }
+]
