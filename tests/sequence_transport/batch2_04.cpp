@@ -20,7 +20,7 @@ bool dishes_oracle(vector<int64_t> a){
         if(fed==int(a.size()))return out==fed;
         for(int i=0;i<=int(piles.size());++i){auto next=piles;if(i==int(next.size()))next.emplace_back();
             else if(next[i].back()<a[fed])continue;
-            next[i].push_back(a[fed]);if(self(self,fed+1,out,move(next)))return true;}
+            next[i].push_back(a[fed]);if(self(self,fed+1,out,std::move(next)))return true;}
         return false;};
     return dfs(dfs,0,0,{});
 }

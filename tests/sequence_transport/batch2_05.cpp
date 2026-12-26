@@ -20,7 +20,7 @@ int main(){mt19937 rng(43321);auto rr=[&](int n){return int(rng()%n);};int check
         V a(n);for(int i=0;i<n;++i)a[i]=(mask>>i)&1;
         vector<optional<V>>p(n);if(a[0])p[0]=V{};
         for(int v=1;v<n;++v)if(a[v])for(int j=1;j<=step&&j<=v;++j)if(p[v-j]){V z=*p[v-j];z.push_back(j);
-            if(!p[v]||z.size()<p[v]->size()||(z.size()==p[v]->size()&&z<*p[v]))p[v]=move(z);}
+            if(!p[v]||z.size()<p[v]->size()||(z.size()==p[v]->size()&&z<*p[v]))p[v]=std::move(z);}
         ok(safe_landing_dice_route(a,step)==p.back());}
     for(int rep=0;rep<450;++rep){int n=1+rr(5),s=rr(n),t=rr(n),k=rr(7);
         vector<LineColorItem>items(k);for(auto&[x,c]:items){x=rr(11)-5;c=rr(4);}int start=rr(9)-4,finish=rr(9)-4,best=inf;V order(k);iota(order.begin(),order.end(),0);
@@ -38,7 +38,7 @@ int main(){mt19937 rng(43321);auto rr=[&](int n){return int(rng()%n);};int check
         for(auto [u,v,c]:lab){(void)c;lang[1][u][v]=1;}
         optional<uint64_t> recognized;
         for(int len=0;len<=2*n*n+1;++len){int b=len&1;if(lang[b][s][t]){recognized=len;break;}
-            vector<V> nxt(n,V(n));for(auto [a0,b0,c]:lab)for(auto [a1,b1,cc]:lab)if(c==cc&&lang[b][b0][a1])nxt[a0][b1]=1;lang[b]=move(nxt);}
+            vector<V> nxt(n,V(n));for(auto [a0,b0,c]:lab)for(auto [a1,b1,cc]:lab)if(c==cc&&lang[b][b0][a1])nxt[a0][b1]=1;lang[b]=std::move(nxt);}
         ok(palindrome_itinerary_length(n,lab,s,t)==recognized);
         int people=rr(15),stations=rr(6);vector<PipelineStage>sp(stations);for(auto&v:sp)v={unsigned(1+rr(4)),unsigned(rr(4))};
         vector<V>pack(stations+1,V(100));pack[0][0]=people;int last=0;
