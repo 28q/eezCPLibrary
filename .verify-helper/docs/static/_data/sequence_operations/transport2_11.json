@@ -1,0 +1,133 @@
+[
+  {
+    "id": "complementary-road-rail-pair",
+    "family": "transport",
+    "title": "補路線同士を二人が同時に通って早く終点へ着く",
+    "problem": "全都市間の各組が鉄道か道路の一方でつながる。二人は別々の交通種別で始点から終点へ進み、終点以外の同時滞在を避ける最早完了時間。",
+    "result": "鉄道用・道路用の都市列と、二人とも着くまでの最小時間",
+    "path": "daily/algorithm/ComplementaryRoadRailPair.hpp",
+    "aliases": [
+      "CF601A",
+      "The Two Routes",
+      "道路鉄道の補グラフ同時旅程"
+    ]
+  },
+  {
+    "id": "forbidden-three-stop-route",
+    "family": "transport",
+    "title": "指定の三都市連続訪問を避ける最短の旅程",
+    "problem": "無向道路と通行禁止の順序付き三都市列のリストに対し、そのどれも連続して現れない最短経路を構成する。",
+    "result": "禁止三つ組を含まない最少辺数の都市列。到達不能は空",
+    "path": "daily/algorithm/ForbiddenThreeStopRoute.hpp",
+    "aliases": [
+      "CF59E",
+      "Shortest Path forbidden triples",
+      "禁止三つ組の都市遷移"
+    ]
+  },
+  {
+    "id": "redundant-capital-express-trains",
+    "family": "transport",
+    "title": "全都市への最短距離を変えず取り止められる首都特急の最大集合",
+    "problem": "通常の無向道路と首都発の特急候補がある。各都市への最短距離を保存したまま廃止可能な最多の特急IDを返す。",
+    "result": "全都市への最短距離を保って廃止できる特急の最多 ID 列",
+    "path": "daily/algorithm/RedundantCapitalExpressTrains.hpp",
+    "aliases": [
+      "CF449B",
+      "Jzzhu and Cities",
+      "並行特急の不要路線選択"
+    ]
+  },
+  {
+    "id": "mandatory-shortest-road-discounts",
+    "family": "transport",
+    "title": "必須の最短路辺と費用を下げれば必須にできる辺を分類する",
+    "problem": "正の有向道路グラフで各辺を、全最短旅程が必ず通る、その辺だけ値下げすれば必須にできる、どちらでもない、に分ける。",
+    "result": "各辺の必須判定、および一辺だけ下げて全最短路に載せるための最小値下げ額",
+    "path": "daily/algorithm/MandatoryShortestRoadDiscounts.hpp",
+    "aliases": [
+      "CF567E",
+      "President and Roads",
+      "必須最短路辺の値下げ幅"
+    ]
+  },
+  {
+    "id": "blocked-station-departure-times",
+    "family": "transport",
+    "title": "各駅で発車を禁じる離散時刻を避けて最早到着する",
+    "problem": "都市ごとの有限個の発車禁止時刻と移動時間つき道路に対し、待機を許すときの最早到着時刻を求める。",
+    "result": "指定駅から目的駅への最早到着時刻。到達不能は空",
+    "path": "daily/algorithm/BlockedStationDepartureTimes.hpp",
+    "aliases": [
+      "CF229B",
+      "Planets blocked departure schedule",
+      "発車不能時刻を待つ惑星間移動"
+    ]
+  },
+  {
+    "id": "extreme-road-weight-adjustments",
+    "family": "transport",
+    "title": "旅程の最重辺を無料・最軽辺を倍額にして最安値を求める",
+    "problem": "旅程の辺重み合計から最大重みを引き最小重みを足した値が最小となる、各都市への歩道費用を返す。",
+    "result": "非空の歩道の辺重み和から最大を引き最小を加えた最小料金の都市別配列",
+    "path": "daily/algorithm/ExtremeRoadWeightAdjustments.hpp",
+    "aliases": [
+      "CF1473E",
+      "Minimum Path extremes",
+      "経路料金から最大を引き最小を加える"
+    ]
+  },
+  {
+    "id": "monotone-binary-tree-routes",
+    "family": "transport",
+    "title": "0色の道のあとにだけ1色の道を使える頂点対を数える",
+    "problem": "二色の辺を持つ木から、歩く辺色の列が0の並びに続く1の並びである異なる始終点の順序対を数える。",
+    "result": "辺色が単調非減少な単純路を持つ、互いに異なる頂点の順序対数",
+    "path": "daily/algorithm/MonotoneBinaryTreeRoutes.hpp",
+    "aliases": [
+      "CF1156D",
+      "0-1-Tree ordered paths",
+      "木の0から1への単調旅程"
+    ]
+  },
+  {
+    "id": "navigation-recalculation-range",
+    "family": "transport",
+    "title": "記録した旅程で案内が再計算された回数の最小・最大を求める",
+    "problem": "無向でなく有向の道路上の実際の移動列に対し、案内が常に目的地への最短路を選んだとき再計算が起きた回数の範囲を求める。",
+    "result": "案内の再計算の最少回数と最大回数",
+    "path": "daily/algorithm/NavigationRecalculationRange.hpp",
+    "aliases": [
+      "CF1320B",
+      "CF1321D",
+      "Navigation System route changes",
+      "カーナビの再案内回数"
+    ]
+  },
+  {
+    "id": "paired-edge-square-fares",
+    "family": "transport",
+    "title": "連続する二辺の重み和の二乗を払う偶数辺の最安旅程",
+    "problem": "無向グラフで辺を二本ずつ使い、各組の重みの和の二乗を加算する。始点から各地点への条件付き最小費用。",
+    "result": "二本一組の旅行だけで到達可能な都市の各最少運賃",
+    "path": "daily/algorithm/PairedEdgeSquareFares.hpp",
+    "aliases": [
+      "CF1486E",
+      "Paired Payment",
+      "二本合算二乗運賃"
+    ]
+  },
+  {
+    "id": "adversarial-special-city-shortcut",
+    "family": "transport",
+    "title": "指定都市同士に一本新設したあとの最短距離をできるだけ長く保つ",
+    "problem": "二つの特別都市の間に必ず無重み辺を新設する。新設後の始点終点間最短距離が最大になる接続と距離を返す。",
+    "result": "最大化された最短距離と、それを達成する新設道路の両端",
+    "path": "daily/algorithm/AdversarialSpecialCityShortcut.hpp",
+    "aliases": [
+      "CF1307D",
+      "Cow and Fields special road",
+      "追加後の最短路を最大化する特別道路"
+    ]
+  }
+]

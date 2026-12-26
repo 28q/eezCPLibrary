@@ -24,7 +24,8 @@
       "independent-tree-trip-discounts",
       "minimum-quadratic-road-degrees",
       "tree-stock-redistribution",
-      "equal-edge-path-delegation"
+      "equal-edge-path-delegation",
+      "monotone-binary-tree-routes"
     ]
   },
   {
@@ -180,7 +181,9 @@
       "minimum-cable-end-rewires",
       "weighted-neighbor-demolition",
       "successive-barn-closures",
-      "paired-portal-network-upgrades"
+      "paired-portal-network-upgrades",
+      "forbidden-three-stop-route",
+      "mandatory-shortest-road-discounts"
     ]
   },
   {
@@ -218,7 +221,14 @@
       "time-budgeted-city-tolls",
       "ordered-hammers-wall-route",
       "scheduled-road-subsequence",
-      "exponential-skipped-checkpoints"
+      "exponential-skipped-checkpoints",
+      "complementary-road-rail-pair",
+      "redundant-capital-express-trains",
+      "blocked-station-departure-times",
+      "extreme-road-weight-adjustments",
+      "navigation-recalculation-range",
+      "paired-edge-square-fares",
+      "adversarial-special-city-shortcut"
     ]
   },
   {
