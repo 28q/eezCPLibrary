@@ -64,8 +64,20 @@ static void names(){
 }
 static void match(){
     std::mt19937 rng(86273);for(int rep=0;rep<16000;++rep){std::size_t n=rng()%9;S a(n,'a'),b=a;for(auto& c:a)c+=rng()%4;for(auto& c:b)c+=rng()%4;
-        std::size_t k=rng()%5;auto score=[&](const S& chosen){std::uint64_t value=0;for(std::size_t l=0;l<n;++l)for(std::size_t r=l;r<n;++r){
-            bool ok=true;for(std::size_t i=l;i<=r;++i)if(a[i]!=b[i]&&chosen.find(a[i])==S::npos)ok=false;value+=ok;}return value;};
+        std::size_t k=rng()%5;
+        auto score=[&](const S& chosen){
+            std::uint64_t value=0;
+            for(std::size_t l=0;l<n;++l){
+                for(std::size_t r=l;r<n;++r){
+                    bool ok=true;
+                    for(std::size_t i=l;i<=r;++i){
+                        if(a[i]!=b[i]&&chosen.find(a[i])==S::npos)ok=false;
+                    }
+                    value+=ok;
+                }
+            }
+            return value;
+        };
         std::uint64_t best=0;for(unsigned m=0;m<16;++m)if(std::size_t(std::popcount(m))<=k){
             S chars;for(unsigned j=0;j<4;++j)if(m>>j&1)chars+=char('a'+j);best=std::max(best,score(chars));}
         auto got=maximize_flexible_match_intervals(a,b,k);assert(got.intervals==best&&got.chosen.size()<=k&&score(got.chosen)==best);++checks;

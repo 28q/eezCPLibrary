@@ -114,7 +114,12 @@ int main() {
     using namespace eez::daily;
     assert(smallest_optional_duplication("PEEL")=="PEEEEL");
     auto pair=split_sum_avoiding_digits("4"); assert(pair && std::stoi(pair->first)+std::stoi(pair->second)==4);
-    auto choice=least_complaint_unlisted_word(2,{"00","00","11"},{"00"}); assert(choice && choice->word=="01" && choice->cost==3);
+    std::vector<std::string> preferences(2, "00");
+    preferences.emplace_back("11");
+    const std::set<std::string> forbidden{"00"};
+    auto choice=least_complaint_unlisted_word(2,preferences,forbidden);
+    assert(choice && choice->word=="01" && choice->cost==3);
+    assert(!least_complaint_unlisted_word(1,{},{"0","1"}));
     assert(minimal_listed_directory_roots({"/a","/a/x","/ab"})==std::vector<std::string>({"/a","/ab"}));
     assert(distinct_canonical_binary_subsequences("001")==2);
     assert(single_substitution_substring_pairs("aba","baba")==6);
