@@ -1,0 +1,132 @@
+[
+  {
+    "id": "cross-blast-walls",
+    "family": "grid",
+    "title": "同じ場所を再び叩くと四方向の最寄りの壁を壊す",
+    "problem": "全マスに壁がある長方形と爆破座標の列に対し、壁ならその一枚を壊し、更地なら上下左右の各方向で最初の壁を同時に壊す。各時刻の残存数を求める。",
+    "result": "各爆破の直後に残る壁数。",
+    "path": "daily/algorithm/CrossBlastWalls.hpp",
+    "aliases": [
+      "ABC370 D",
+      "Cross Explosion",
+      "十字爆破 残り壁"
+    ]
+  },
+  {
+    "id": "watcher-shadow-route",
+    "family": "grid",
+    "title": "監視者の視線を横切らずに歩く最短路",
+    "problem": "壁・四方向を向く監視者・出発点・目標がある格子に対し、遮られない視線上のセルには立ち入らずに歩く最少歩数を求める。",
+    "result": "最少歩数。到達不能なら −1。",
+    "path": "daily/algorithm/WatcherShadowRoute.hpp",
+    "aliases": [
+      "ABC317 E",
+      "Avoid Eye Contact",
+      "見張り 視線 迷路"
+    ]
+  },
+  {
+    "id": "refill-medicine-route",
+    "family": "grid",
+    "title": "一度きりの回復薬で移動エネルギーを補う",
+    "problem": "床と壁、任意地点の使い切り薬が与えられる。初期エネルギー0から隣接移動で1消費し、その場の薬で値を指定量に置換して終点に着けるか判定する。",
+    "result": "到達可能かを返す。",
+    "path": "daily/algorithm/RefillMedicineRoute.hpp",
+    "aliases": [
+      "ABC348 D",
+      "Medicines on Grid",
+      "回復薬 エネルギー 一度"
+    ]
+  },
+  {
+    "id": "letter-teleport-route",
+    "family": "grid",
+    "title": "同じ文字の床への転移を使う最短歩数",
+    "problem": "壁のない隣接マスへ歩くか、同じ小文字の任意の床に転移する操作を各1手として、指定始点から終点までの最少手数を求める。",
+    "result": "最少手数。到達不能なら −1。",
+    "path": "daily/algorithm/LetterTeleportRoute.hpp",
+    "aliases": [
+      "ABC184 E",
+      "Third Avenue",
+      "同じ文字 テレポート"
+    ]
+  },
+  {
+    "id": "row-quota-harvest",
+    "family": "grid",
+    "title": "右下へ進み各行の上限までの商品を回収する",
+    "problem": "各セルに一つの価値と行ごとの回収上限がある。左上から右・下だけで右下まで進み、通ったセルの品を任意に回収するときの最大合計価値を求める。",
+    "result": "最大合計価値。",
+    "path": "daily/algorithm/RowQuotaHarvest.hpp",
+    "aliases": [
+      "ABC175 E",
+      "Picking Goods",
+      "各行 収穫 上限"
+    ]
+  },
+  {
+    "id": "monotone-signed-board-game",
+    "family": "grid",
+    "title": "交互に右下へ動かす得点ゲームの最適な点差",
+    "problem": "整数の得点がある格子の左上から2人が交互に右または下へ駒を1歩動かし、移動先の得点を自分に加える。両者が最適なときの先手得点−後手得点を求める。",
+    "result": "先手から見た最適点差。",
+    "path": "daily/algorithm/MonotoneSignedBoardGame.hpp",
+    "aliases": [
+      "ABC201 D",
+      "Game in Momotetsu World",
+      "二人 零和 盤面得点"
+    ]
+  },
+  {
+    "id": "window-paint-exterior-colors",
+    "family": "grid",
+    "title": "一枚の窓を覆った後に外側に残る色数",
+    "problem": "色つきの盤と固定サイズの窓について、窓を任意の位置に置き、その内側をすべて隠す。各配置で見えている異なる色の数を求める。",
+    "result": "窓の左上座標ごとの可視色数。",
+    "path": "daily/algorithm/WindowPaintExteriorColors.hpp",
+    "aliases": [
+      "ABC278 E",
+      "Grid Filling",
+      "窓の外 色数"
+    ]
+  },
+  {
+    "id": "straight-run-repair",
+    "family": "grid",
+    "title": "一直線に指定個数の印を完成する最少の補修",
+    "problem": "良品 o、補修可能 .、補修不能 x からなる盤で、横または縦に連続した K マスをすべて良品にする最少補修数と位置を求める。",
+    "result": "補修数・始点・向き。不能なら nullopt。",
+    "path": "daily/algorithm/StraightRunRepair.hpp",
+    "aliases": [
+      "ABC337 D",
+      "Cheating Gomoku Narabe",
+      "一列 補修"
+    ]
+  },
+  {
+    "id": "free-walk-square-warp",
+    "family": "grid",
+    "title": "無料の歩行と近傍へのワープの最少回数",
+    "problem": "壁付き格子の床で四近傍は無料、縦横の座標差がともに2以内の任意の床へは壁を飛び越えて1回でワープできる。終点までの最小ワープ回数を求める。",
+    "result": "最小ワープ回数。到達不能なら −1。",
+    "path": "daily/algorithm/FreeWalkSquareWarp.hpp",
+    "aliases": [
+      "ABC176 D",
+      "Wizard in Maze",
+      "魔法 ワープ 5×5"
+    ]
+  },
+  {
+    "id": "least-monotone-board-word",
+    "family": "grid",
+    "title": "右・下移動で読む最小の盤面文字列",
+    "problem": "同じ行幅の文字盤に対し、左上から右か下に一歩ずつ進み右下まで読む。始終点を含む文字列の辞書順最小値を求める。",
+    "result": "辞書順最小の文字列。",
+    "path": "daily/algorithm/LeastMonotoneBoardWord.hpp",
+    "aliases": [
+      "CSES Minimal Grid Path",
+      "辞書順最小 格子 単調路",
+      "lexicographic monotone word"
+    ]
+  }
+]
