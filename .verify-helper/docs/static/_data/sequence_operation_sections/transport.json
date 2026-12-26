@@ -145,7 +145,14 @@
       "simultaneous-meeting-news",
       "single-mode-switch-tour",
       "time-silver-rail-exchange",
-      "route-ordered-trade"
+      "route-ordered-trade",
+      "station-track-mode-switches",
+      "palindrome-labeled-itinerary",
+      "quadratic-day-return-earnings",
+      "shared-commute-shortcut",
+      "skybridge-elevator-routes",
+      "single-reversed-arc-roundtrip",
+      "required-transfer-hub-routes"
     ]
   },
   {
@@ -170,7 +177,9 @@
       "degrading-tire-race",
       "rest-stop-lead-rewards",
       "booster-checkpoint-tour",
-      "daily-open-road-migration"
+      "daily-open-road-migration",
+      "ordered-color-line-tour",
+      "pipeline-transit-completion"
     ]
   },
   {
@@ -186,7 +195,8 @@
       "line-cascade-radius",
       "repeating-robot-footprint",
       "restart-die-road",
-      "joint-walk-radio-cost"
+      "joint-walk-radio-cost",
+      "safe-landing-dice-route"
     ]
   }
 ]
