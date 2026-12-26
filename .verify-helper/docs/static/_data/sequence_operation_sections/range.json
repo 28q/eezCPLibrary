@@ -33,7 +33,11 @@
       "one-range-offset-frequency",
       "every-window-threshold-raises",
       "length-capped-range-increment",
-      "unit-range-addition-transform"
+      "unit-range-addition-transform",
+      "circular-staircase-additions",
+      "fixed-window-add-subrange-index",
+      "ordered-radius-attack-plan",
+      "bounded-carpet-coverage"
     ]
   },
   {
@@ -53,7 +57,8 @@
       "right-half-copy-uniform",
       "paint-exact-neighborhood-count",
       "interval-extremum-overwrite",
-      "left-neighbor-copy-plan"
+      "left-neighbor-copy-plan",
+      "budget-neighbor-copy-minimum"
     ]
   },
   {
@@ -69,7 +74,10 @@
       "discrete-water-pour",
       "weighted-zigzag-decrements",
       "maximum-mountain-under-caps",
-      "asymmetric-slope-lowering"
+      "asymmetric-slope-lowering",
+      "mixed-adjacent-extrema-preimage",
+      "weighted-lipschitz-replacements",
+      "unit-edit-progression"
     ]
   },
   {
@@ -88,7 +96,11 @@
       "noncoprime-neighbor-merges",
       "nondecreasing-segment-sum-merges",
       "ordered-monotone-pair-split",
-      "strict-neighbor-absorption"
+      "strict-neighbor-absorption",
+      "adjacent-and-merge-minimum-or",
+      "valid-sum-split-tree",
+      "equal-xor-block-partition",
+      "monotone-right-absorption"
     ]
   },
   {
@@ -105,7 +117,11 @@
       "weighted-unequal-pair-retention",
       "end-removal-target-sum",
       "three-block-difference-erasure",
-      "illegal-car-removal-costs"
+      "illegal-car-removal-costs",
+      "erase-value-max-subarray",
+      "deleted-component-sums",
+      "two-ended-candidate-removals",
+      "average-barrier-deletions"
     ]
   },
   {
@@ -120,7 +136,9 @@
       "mirrored-difference-changes",
       "pair-sum-gap-insertion",
       "deque-insertion-inversion-minimum",
-      "parallel-modulo-increment-sorting"
+      "parallel-modulo-increment-sorting",
+      "adjacent-equal-shift-ordering",
+      "nondecreasing-edge-filter-preimage"
     ]
   },
   {
@@ -134,7 +152,13 @@
       "prefix-mex-append-construction",
       "maximum-zero-prefix-repairs",
       "pivot-minimum-prefix-sign-flips",
-      "equal-cyclic-window-sum-edits"
+      "equal-cyclic-window-sum-edits",
+      "cyclic-window-sum-preimage",
+      "one-edit-balanced-cuts",
+      "one-time-doubling-gcd-window",
+      "last-prefix-sums-monotone-fill",
+      "periodic-subsequence-padding",
+      "alternating-segment-restarts"
     ]
   },
   {
@@ -149,7 +173,8 @@
       "zero-bounce-clear-starts",
       "alternating-end-consumption",
       "two-road-checkpoint-collection",
-      "indivisible-right-bulk-push"
+      "indivisible-right-bulk-push",
+      "leftward-transfer-peak"
     ]
   },
   {
@@ -164,7 +189,12 @@
       "budgeted-buffer-resizing",
       "earliest-calendar-marking",
       "ordered-cooldown-waits",
-      "stocked-range-chmin-plan"
+      "stocked-range-chmin-plan",
+      "cyclic-purchase-rotations",
+      "rounded-sleep-schedule",
+      "consecutive-spell-demands",
+      "capacity-expanding-merge",
+      "daily-snow-melt"
     ]
   }
 ]
