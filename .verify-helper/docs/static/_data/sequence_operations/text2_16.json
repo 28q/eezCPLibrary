@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-enforce-literal-placement-list",
+    "family": "text",
+    "title": "指定位置に辞書語を置いて辞書順最小の語を作る",
+    "problem": "長さと英小文字辞書および配置指定に対し、全ての指定開始位置に指定語が現れる辞書順最小の語を求める。",
+    "result": "完成語、矛盾する場合は不可能",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-enforce-literal-placement-list",
+    "aliases": [
+      "CF827A",
+      "String Reconstruction",
+      "重なる固定配置を検証",
+      "開始位置付きパターン"
+    ]
+  },
+  {
+    "id": "text-dyck-word-with-marked-literal-block",
+    "family": "text",
+    "title": "固定の括弧部分語を指定位置に含む正しい列を数える",
+    "problem": "長さと固定の括弧列に対し、その括弧列を各開始位置に置いたときに前後を補って作れる正しい括弧列の個数を求める。",
+    "result": "開始位置別の個数（指定法）",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-dyck-word-with-marked-literal-block",
+    "aliases": [
+      "CF629C",
+      "Famil Door and Brackets",
+      "括弧固定片を埋め込む",
+      "前後の括弧歩道"
+    ]
+  },
+  {
+    "id": "text-suffix-dictionary-unequal-two-three",
+    "family": "text",
+    "title": "長さ2・3の相異なる隣接片で読める接尾辞の語彙を列挙する",
+    "problem": "語と保留する先頭長に対し、それ以降から始まる接尾辞を長さ2または3の片に切り隣接片を異ならせたとき、使える全ての異なる片を求める。",
+    "result": "辞書順の重複のない短語一覧",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-suffix-dictionary-unequal-two-three",
+    "aliases": [
+      "CF666A",
+      "Reberland Linguistics",
+      "長さ2と3の語彙",
+      "終端まで読める短語"
+    ]
+  },
+  {
+    "id": "text-extend-tail-for-largest-tandem",
+    "family": "text",
+    "title": "任意の文字を末尾に足して最大の連続二乗語を作る",
+    "problem": "語と追加文字数に対し、その数の任意文字を末尾に加えた後で、同じ語を2回続けた部分文字列の長さを最大化する。",
+    "result": "二乗語の開始位置と片側長",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-extend-tail-for-largest-tandem",
+    "aliases": [
+      "CF443B",
+      "Kolya and Tandem Repeat",
+      "追記できる最大の二乗語",
+      "固定接頭辞と自由な末尾"
+    ]
+  },
+  {
+    "id": "text-max-prefixes-selected-from-lexical-interval",
+    "family": "text",
+    "title": "辞書順区間から語を選んで異なる接頭辞数を最大化する",
+    "problem": "等長の二進語の辞書順区間と個数上限に対し、区間内から上限個までの語を選んだときの異なる非空接頭辞数の最大値を求める。",
+    "result": "最大の異なる接頭辞総数",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-max-prefixes-selected-from-lexical-interval",
+    "aliases": [
+      "CF1083B",
+      "The Fair Nut and Strings",
+      "辞書順区間から選ぶ二進語",
+      "trieの接頭辞多様度"
+    ]
+  },
+  {
+    "id": "text-erase-pattern-occurrences-independently",
+    "family": "text",
+    "title": "重ならない出現を印付けして全パターン出現を壊す",
+    "problem": "語と非空パターンに対し、まだ壊れていない出現を一つ選んでその区間を全て印に変え、全出現を壊す最少選択数と最適な位置集合数を求める。",
+    "result": "最少個数と指定法での最適集合数",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-erase-pattern-occurrences-independently",
+    "aliases": [
+      "CF1729G",
+      "Cut Substrings",
+      "独立な出現による支配",
+      "重なりを壊す最少選択"
+    ]
+  },
+  {
+    "id": "text-certify-bracket-completion-multiplicity",
+    "family": "text",
+    "title": "括弧の補完が不可能・一意・複数かを証人付きで区別する",
+    "problem": "開括弧・閉括弧・穴からなる語に対し、正しい括弧列への補完を0・1・2通り以上に分類する。",
+    "result": "存在すれば1例、さらに別解があれば2例目",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-certify-bracket-completion-multiplicity",
+    "aliases": [
+      "CF1709C",
+      "Recover an RBS",
+      "括弧補完の一意性",
+      "別解付き曖昧性判定"
+    ]
+  },
+  {
+    "id": "text-maximize-after-one-digit-pair-sum",
+    "family": "text",
+    "title": "隣接する十進2桁を和で置換して最大表記を作る",
+    "problem": "長さ2以上の十進列に対し、隣り合う2桁をその和の十進表記にちょうど一度置き換えた結果のうち、長さ優先・同長なら辞書順で最大のものを求める。",
+    "result": "最大の変換結果",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-maximize-after-one-digit-pair-sum",
+    "aliases": [
+      "CF1626B",
+      "Minor Reduction",
+      "二桁を足して戻す",
+      "一度の隣接桁合併"
+    ]
+  },
+  {
+    "id": "text-least-mirrored-prefix-word",
+    "family": "text",
+    "title": "接頭辞とその逆順を連結した最小語を選ぶ",
+    "problem": "非空語に対し、一つの非空接頭辞とその反転を連結して得る辞書順最小の語を求める。",
+    "result": "最適な回文語",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-least-mirrored-prefix-word",
+    "aliases": [
+      "CF1616B",
+      "Mirror in the String",
+      "接頭辞を鏡に映す",
+      "前半を選ぶ回文生成"
+    ]
+  },
+  {
+    "id": "text-parallel-erase-before-special-letter",
+    "family": "text",
+    "title": "特殊文字の直前を同時消去して停止までの回数を求める",
+    "problem": "語と特殊文字に対し、各ラウンドで全ての特殊文字の直前の現存文字を同時に消すとき、変化が終わるまでのラウンド数と残る語を求める。",
+    "result": "停止までの回数、残る接尾辞",
+    "path": "daily/string/PlacedPatternsAndDyckChoices.hpp",
+    "anchor": "text-parallel-erase-before-special-letter",
+    "aliases": [
+      "CF1670B",
+      "Dorms War",
+      "左隣を同時消去",
+      "特殊文字間の最大間隔"
+    ]
+  }
+]
