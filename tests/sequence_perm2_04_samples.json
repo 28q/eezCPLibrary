@@ -1,0 +1,341 @@
+{
+  "ABC328G": {
+    "source": "https://atcoder.jp/contests/abc328/tasks/abc328_g?lang=en",
+    "cases": [
+      [
+        "5 1\n3 1 4 1 5\n9 2 6 5 3",
+        "12"
+      ],
+      [
+        "5 1000000000\n3 1 4 1 5\n9 2 6 5 3",
+        "15"
+      ],
+      [
+        "22 467772225675200\n814424018890229 837987908732596 281175505732576 405797525366223 319378664987871 305374284356649 519144936694626 316916938328237 590332737480143 506785561790072 945769796193819 365498597798550 5386616044591 672368930784037 478017750715806 340276460237787 176509793332130 2734777402752 677509027289850 250325127275409 260270543315523 103584313625431\n720386673780641 77160494100361 540947273460639 255177791002759 969333325196025 477751866935037 369600749728569 466236682780196 343161112138696 541310338013515 42740499599240 165778332156355 618106559852784 16582487395877 591851763813728 221861304303645 982850624742022 728669467505250 337968530842725 746724490610504 61587851254728 451153536869240",
+        "4370668608634071"
+      ]
+    ]
+  },
+  "ARC187C": {
+    "source": "https://atcoder.jp/contests/arc187/tasks/arc187_c?lang=en",
+    "cases": [
+      [
+        "4\n-1 -1 2 4",
+        "6"
+      ],
+      [
+        "6\n-1 -1 -1 -1 2 -1",
+        "120"
+      ],
+      [
+        "15\n-1 -1 -1 -1 -1 4 -1 -1 -1 -1 7 -1 -1 -1 -1",
+        "237554682"
+      ]
+    ]
+  },
+  "AGC032D": {
+    "source": "https://atcoder.jp/contests/agc032/tasks/agc032_d?lang=en",
+    "cases": [
+      [
+        "3 20 30\n3 1 2",
+        "20"
+      ],
+      [
+        "4 20 30\n4 2 3 1",
+        "50"
+      ],
+      [
+        "1 10 10\n1",
+        "0"
+      ],
+      [
+        "4 1000000000 1000000000\n4 3 2 1",
+        "3000000000"
+      ],
+      [
+        "9 40 50\n5 3 4 7 6 1 2 9 8",
+        "220"
+      ]
+    ]
+  },
+  "AGC038F": {
+    "source": "https://atcoder.jp/contests/agc038/tasks/agc038_f?lang=en",
+    "cases": [
+      [
+        "4\n2 1 3 0\n0 2 3 1",
+        "3"
+      ],
+      [
+        "10\n0 4 5 3 7 8 2 1 9 6\n3 8 5 6 4 0 2 1 7 9",
+        "8"
+      ],
+      [
+        "32\n22 31 30 29 7 17 16 3 14 9 19 11 2 5 10 1 25 18 15 24 20 0 12 21 27 4 26 28 8 6 23 13\n22 3 2 7 17 9 16 4 14 8 19 26 28 5 10 1 25 18 15 13 11 0 12 23 21 20 29 24 27 6 30 31",
+        "28"
+      ]
+    ]
+  },
+  "ARC140C": {
+    "source": "https://atcoder.jp/contests/arc140/tasks/arc140_c?lang=en",
+    "cases": [
+      [
+        "3 2",
+        "2"
+      ],
+      [
+        "3 1",
+        "1"
+      ]
+    ],
+    "normalization": "Project official witness to its gap LIS length; validate constructed permutation and fixed first value."
+  },
+  "AGC030F": {
+    "source": "https://atcoder.jp/contests/agc030/tasks/agc030_f?lang=en",
+    "cases": [
+      [
+        "3\n1 -1 -1 3 6 -1",
+        "5"
+      ],
+      [
+        "4\n7 1 8 3 5 2 6 4",
+        "1"
+      ],
+      [
+        "10\n7 -1 -1 -1 -1 -1 -1 6 14 12 13 -1 15 -1 -1 -1 -1 20 -1 -1",
+        "9540576"
+      ],
+      [
+        "20\n-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 6 -1 -1 -1 -1 -1 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 34 -1 -1 -1 -1 31 -1 -1 -1 -1 -1 -1 -1 -1",
+        "374984201"
+      ]
+    ]
+  },
+  "ARC159C": {
+    "source": "https://atcoder.jp/contests/arc159/tasks/arc159_c?lang=en",
+    "cases": [
+      [
+        "2\n15 9",
+        "Yes"
+      ],
+      [
+        "5\n1 2 3 10 10",
+        "No"
+      ],
+      [
+        "4\n1 1 1 1",
+        "Yes"
+      ]
+    ],
+    "normalization": "Feasibility of official witness; replay our permutation additions within official hand limit."
+  },
+  "ARC154E": {
+    "source": "https://atcoder.jp/contests/arc154/tasks/arc154_e?lang=en",
+    "cases": [
+      [
+        "2 1\n1 2",
+        "1"
+      ],
+      [
+        "3 2\n3 2 1",
+        "90"
+      ],
+      [
+        "10 2023\n5 8 1 9 3 10 4 7 2 6",
+        "543960046"
+      ]
+    ]
+  },
+  "ARC158F": {
+    "source": "https://atcoder.jp/contests/arc158/tasks/arc158_f?lang=en",
+    "cases": [
+      [
+        "3 2 3\n74 42 54\n42 54 74",
+        "5"
+      ],
+      [
+        "2 1 1\n2 3\n3 2",
+        "0"
+      ],
+      [
+        "5 100 4\n0 12 34 56 78\n0 12 34 56 78",
+        "982924732"
+      ]
+    ]
+  },
+  "AGC031D": {
+    "source": "https://atcoder.jp/contests/agc031/tasks/agc031_d?lang=en",
+    "cases": [
+      [
+        "3 3\n1 2 3\n3 2 1",
+        "3 2 1"
+      ],
+      [
+        "5 5\n4 5 1 2 3\n3 2 1 5 4",
+        "4 3 2 1 5"
+      ],
+      [
+        "10 1000000000\n7 10 6 5 4 2 9 1 3 8\n4 1 9 2 3 7 8 10 6 5",
+        "7 9 4 8 2 5 1 6 10 3"
+      ]
+    ]
+  },
+  "ARC228C": {
+    "source": "https://atcoder.jp/contests/arc228/tasks/arc228_c?lang=en",
+    "cases": [
+      [
+        "3\n3 1 2",
+        "12"
+      ],
+      [
+        "5\n4 2 5 3 1",
+        "148"
+      ],
+      [
+        "13\n2 7 4 9 3 13 8 12 6 5 10 11 1",
+        "174080"
+      ]
+    ]
+  },
+  "ABC230G": {
+    "source": "https://atcoder.jp/contests/abc230/tasks/abc230_g?lang=en",
+    "cases": [
+      [
+        "6\n5 1 3 2 4 6",
+        "6"
+      ],
+      [
+        "12\n1 2 3 4 5 6 7 8 9 10 11 12",
+        "32"
+      ]
+    ]
+  },
+  "ABC390G": {
+    "source": "https://atcoder.jp/contests/abc390/tasks/abc390_g?lang=en",
+    "cases": [
+      [
+        "3",
+        "1332"
+      ],
+      [
+        "390",
+        "727611652"
+      ],
+      [
+        "79223",
+        "184895744"
+      ]
+    ]
+  },
+  "CF1208D": {
+    "source": "https://codeforces.com/problemset/problem/1208/D",
+    "cases": [
+      [
+        "3\n0 0 0",
+        "3 2 1"
+      ],
+      [
+        "2\n0 1",
+        "1 2"
+      ],
+      [
+        "5\n0 1 1 1 10",
+        "1 4 3 2 5"
+      ]
+    ]
+  },
+  "CF1573B": {
+    "source": "https://codeforces.com/problemset/problem/1573/B",
+    "cases": [
+      [
+        "3\n2\n3 1\n4 2\n3\n5 3 1\n2 4 6\n5\n7 5 9 1 3\n2 4 6 10 8",
+        "0\n2\n3"
+      ]
+    ]
+  },
+  "CF1513B": {
+    "source": "https://codeforces.com/problemset/problem/1513/B",
+    "cases": [
+      [
+        "4\n3\n1 1 1\n5\n1 2 3 4 5\n5\n0 2 0 3 0\n4\n1 3 5 1",
+        "6\n0\n36\n4"
+      ]
+    ]
+  },
+  "CF1535B": {
+    "source": "https://codeforces.com/problemset/problem/1535/B",
+    "cases": [
+      [
+        "3\n4\n3 6 5 3\n2\n1 7\n5\n1 4 2 4 1",
+        "4\n0\n9"
+      ]
+    ]
+  },
+  "CF1461C": {
+    "source": "https://codeforces.com/problemset/problem/1461/C",
+    "cases": [
+      [
+        "4\n4 3\n4 3 2 1\n1 0.3\n3 1\n4 0.6\n5 3\n4 2 1 3 5\n3 0.8\n4 0.6\n5 0.3\n6 5\n1 3 2 4 5 6\n4 0.9\n5 0.3\n2 0.4\n6 0.7\n3 0.5\n4 2\n1 2 3 4\n2 0.5\n4 0.1",
+        "0.600000\n0.720000\n0.989500\n1.000000"
+      ]
+    ],
+    "normalization": "Output probabilities rounded to six decimal places, matching the official examples."
+  },
+  "CF1726A": {
+    "source": "https://codeforces.com/problemset/problem/1726/A",
+    "cases": [
+      [
+        "5\n6\n1 3 9 11 5 7\n1\n20\n3\n9 99 999\n4\n2 1 8 1\n3\n2 1 5",
+        "10\n0\n990\n7\n4"
+      ]
+    ]
+  },
+  "CF1682C": {
+    "source": "https://codeforces.com/problemset/problem/1682/C",
+    "cases": [
+      [
+        "3\n3\n6 6 6\n6\n2 5 4 5 2 4\n4\n1 3 2 2",
+        "1\n3\n2"
+      ]
+    ]
+  },
+  "CF1658C": {
+    "source": "https://codeforces.com/problemset/problem/1658/C",
+    "cases": [
+      [
+        "6\n1\n1\n2\n1 2\n2\n2 2\n6\n1 2 4 6 3 5\n6\n2 3 1 2 3 4\n3\n3 2 1",
+        "YES\nYES\nNO\nNO\nYES\nNO"
+      ]
+    ]
+  },
+  "CF1287C": {
+    "source": "https://codeforces.com/problemset/problem/1287/C",
+    "cases": [
+      [
+        "5\n0 5 0 2 3",
+        "2"
+      ],
+      [
+        "7\n1 0 0 5 0 0 2",
+        "1"
+      ]
+    ]
+  },
+  "LC1743": {
+    "source": "https://leetcode.com/problems/restore-the-array-from-adjacent-pairs/",
+    "normalization": "Canonicalize official and actual path orientation by lexicographic minimum between the path and its reversal; convert method argument to edge count then pairs.",
+    "cases": [
+      [
+        "3\n2 1\n3 4\n3 2",
+        "1 2 3 4"
+      ],
+      [
+        "3\n4 -2\n1 4\n-3 1",
+        "-3 1 4 -2"
+      ],
+      [
+        "1\n100000 -100000",
+        "-100000 100000"
+      ]
+    ]
+  }
+}
