@@ -16,7 +16,10 @@
       "menorah-except-one-flips",
       "circular-fixed-mask-window-flips",
       "fixed-mask-interval-xor",
-      "leaf-updates-alternating-or-xor"
+      "leaf-updates-alternating-or-xor",
+      "xor-mask-group-flip",
+      "interval-and-preimage",
+      "ternary-majority-leaf-edits"
     ]
   },
   {
@@ -42,7 +45,14 @@
       "range-decimal-digit-sum-rewrites",
       "coupled-suffix-dial-alignment",
       "uniform-stamp-blank-gaps",
-      "prefix-add-divisibility-targets"
+      "prefix-add-divisibility-targets",
+      "lexicographic-prefix-purchase",
+      "recurrence-weighted-range-additions",
+      "affordable-contiguous-robot-block",
+      "earliest-exact-unbloomed-gap",
+      "cyclic-full-pile-sowing",
+      "pair-endpoint-window-spectrum",
+      "selectable-interval-decrement-spread"
     ]
   },
   {
@@ -71,7 +81,9 @@
       "ordered-brush-unpainted-gap",
       "monochrome-component-online-repaint",
       "equal-endpoint-repaint-outcome-count",
-      "one-solid-block-weighted-repainting"
+      "one-solid-block-weighted-repainting",
+      "immutable-subrange-copy-view",
+      "editable-run-fold-statistics"
     ]
   },
   {
@@ -93,7 +105,10 @@
       "unit-edit-progression",
       "adjacent-band-fence-construction",
       "strictly-increasing-shelf-harvest",
-      "indexed-increasing-subrange-increments"
+      "indexed-increasing-subrange-increments",
+      "left-fed-water-tank-first-arrivals",
+      "minimum-gap-carry-raises",
+      "neighbor-ranking-minimum-rewards"
     ]
   },
   {
@@ -120,7 +135,13 @@
       "tile-equal-or-consecutive-blocks",
       "adjacent-sum-palindrome-merges",
       "fewest-and-sum-most-blocks",
-      "bundle-ratio-contiguous-offers"
+      "bundle-ratio-contiguous-offers",
+      "minimum-leaf-max-product-tree",
+      "majority-district-partition",
+      "forbidden-block-sum-splits",
+      "ranked-block-sum-cut-profit",
+      "ordered-job-peak-partition",
+      "duplicate-penalty-block-partition"
     ]
   },
   {
@@ -154,7 +175,18 @@
       "bounded-step-subsequence-retention",
       "exact-colorful-subsequence-deletions",
       "window-minimum-removal-spread",
-      "paired-distinct-retained-window"
+      "paired-distinct-retained-window",
+      "blocking-cost-surviving-sum",
+      "front-three-two-erasure-cost",
+      "interval-last-champion-labels",
+      "longest-monochrome-block-path-count",
+      "parity-fair-interval-erasure",
+      "maximum-subarray-with-deletion-budget",
+      "strictly-increasing-deque-harvest",
+      "skipped-trap-suffix-surcharge",
+      "isolated-intersecting-interval-pairs",
+      "closed-interval-coverage-depth-pruning",
+      "no-consecutive-skip-mean-median"
     ]
   },
   {
@@ -180,7 +212,13 @@
       "all-subarray-palindrome-repair-sum",
       "add-source-sort-witness",
       "spacing-two-color-partition-count",
-      "bounded-monotone-fill-count"
+      "bounded-monotone-fill-count",
+      "sorted-multiples-unit-edit",
+      "alternating-subsequence-edit-index",
+      "single-edit-hill-valley-minimum",
+      "stride-chain-monotone-repair",
+      "whole-array-absolute-fold-zero",
+      "independent-edit-good-subarray-count"
     ]
   },
   {
@@ -204,7 +242,11 @@
       "ignore-set-add-instructions",
       "adjacent-sum-lucky-labels",
       "ramped-additions-mex-timeline",
-      "rounded-multiple-initial-interval"
+      "rounded-multiple-initial-interval",
+      "periodic-prefix-harvest-resets",
+      "coming-of-age-stone-gifts",
+      "length-multiple-range-alignment",
+      "two-end-replacement-total-minimum"
     ]
   },
   {
@@ -225,7 +267,11 @@
       "cycle-neighbor-feed-purchases",
       "compressed-acceleration-peak",
       "cyclic-unit-consumption-quotas",
-      "trampoline-pass-minimum"
+      "trampoline-pass-minimum",
+      "line-delivery-price-updates",
+      "decreasing-speed-train-groups",
+      "dynamic-farthest-aisle-seat",
+      "increase-antenna-radii-line-cover"
     ]
   },
   {
@@ -254,7 +300,21 @@
       "repeating-threshold-packages",
       "rewarded-run-reset-sequence",
       "typed-demand-minimum-peak-stock",
-      "batched-quota-debt-repayments"
+      "batched-quota-debt-repayments",
+      "one-meal-interval-feeding",
+      "ordered-book-shelf-height",
+      "first-nonfull-stack-bank",
+      "leftmost-capacity-allocation",
+      "shared-interval-quota-activation",
+      "rain-dry-lake-calendar",
+      "dual-resource-enemy-prefix",
+      "cyclic-holiday-productivity",
+      "one-unit-daily-inventory-trades",
+      "alternating-one-two-session-cost",
+      "promotion-chain-saving-days",
+      "cyclic-increasing-day-vacation",
+      "expiring-capacity-appointment-batches",
+      "cyclic-duel-no-loss-no-repeat"
     ]
   }
 ]

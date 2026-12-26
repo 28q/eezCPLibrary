@@ -1,0 +1,119 @@
+[
+  {
+    "id": "lexicographic-prefix-purchase",
+    "family": "range",
+    "title": "接頭辞を予算内で買って得る加算列を辞書順最大にする",
+    "problem": "長さごとに価格が定まる接頭辞への $+1$ を予算内で何度でも買える。ゼロ列から作れる辞書順最大の列を求める。",
+    "result": "辞書順最大の各位置の値。隣との差（最後は値そのもの）が各接頭辞の購入回数になる。",
+    "path": "daily/algorithm/LexicographicPrefixPurchase.hpp",
+    "aliases": [
+      "CF1870D",
+      "Prefix Purchase",
+      "辞書順最大の接頭辞購入"
+    ]
+  },
+  {
+    "id": "sorted-multiples-unit-edit",
+    "family": "range",
+    "title": "位置固有の一歩幅で増減して狭義増加列を最少手で構成",
+    "problem": "位置 $i$ は 0 から始まり、一手でその値を $a_i$ だけ増減できる。狭義増加列を作る最小総手数と各位置の符号付き手数を求める。",
+    "result": "最小総手数と倍数係数列。係数が負なら減算。",
+    "path": "daily/algorithm/StrictlySortedMultiples.hpp",
+    "aliases": [
+      "CF1667A",
+      "Make it Increasing",
+      "位置ごとの倍数を昇順に"
+    ]
+  },
+  {
+    "id": "one-meal-interval-feeding",
+    "family": "range",
+    "title": "各来訪区間を一回まで給餌し合計報酬を最大化する",
+    "problem": "各対象は決まった期間に滞在し、一回だけ給餌されると報酬を得る。日を選ぶとその日に滞在中の全対象へ給餌する。同じ対象への二回給餌を禁止して報酬合計を最大にする。",
+    "result": "最大報酬と選ぶ日の昇順リスト。",
+    "path": "daily/algorithm/SingleMealIntervalSchedule.hpp",
+    "aliases": [
+      "CF1932F",
+      "Feed Cats",
+      "来訪区間の一回制限給餌"
+    ]
+  },
+  {
+    "id": "blocking-cost-surviving-sum",
+    "family": "range",
+    "title": "消去費と残存各連続区間和の大きい方を最小にする",
+    "problem": "各点に消去費用と重みがある。いくつかを障壁として消し、費用合計と、消去点を跨がない連続部分の最大重み和の大きいほうを最小化する。",
+    "result": "最小の上限値と、達成する削除位置。",
+    "path": "daily/algorithm/BalancedBlockingCost.hpp",
+    "aliases": [
+      "CF1918D",
+      "Blocking Elements",
+      "消去総額と最大連結和"
+    ]
+  },
+  {
+    "id": "xor-mask-group-flip",
+    "family": "range",
+    "title": "区間反転する所属マスクごとに各組のXORを答える",
+    "problem": "値が固定の列で各点が二組の片方に属する。半開区間内の全点の所属を逆転し、各組の値の XOR を随時答える。",
+    "result": "区間反転と各組の XOR の定数時間問い合わせ。",
+    "path": "daily/algorithm/XorMembershipFlipIndex.hpp",
+    "aliases": [
+      "CF1872E",
+      "Data Structures Fan",
+      "所属マスクの区間反転"
+    ]
+  },
+  {
+    "id": "front-three-two-erasure-cost",
+    "family": "range",
+    "title": "先頭三点のうち二点ずつ消し支払う最大値の合計を最小化",
+    "problem": "先頭三個のうち好きな二個を消し、その大きいほうの値を支払う。残りが二個以下なら残り全部を最大値一回分で消す。列を空にする最小総費用を求める。",
+    "result": "最少費用。空列の費用は 0。",
+    "path": "daily/algorithm/FrontThreePairErasure.hpp",
+    "aliases": [
+      "LC3469",
+      "Find Minimum Cost to Remove Array Elements",
+      "先頭三個から二個消す"
+    ]
+  },
+  {
+    "id": "ordered-book-shelf-height",
+    "family": "range",
+    "title": "順序を保って本棚に詰める総段高を最小にする",
+    "problem": "順序が決まった本を連続区間ごとの棚に並べる。各棚は幅制限があり、その段高は載せた本の最大高さ。全段の高さの和を最小化する。",
+    "result": "最小高さと各段の右端（0 始まり、右端を含まない）。一冊でも幅が合わなければ `nullopt`。",
+    "path": "daily/algorithm/OrderedBookShelfHeight.hpp",
+    "aliases": [
+      "LC1105",
+      "Filling Bookcase Shelves",
+      "順序を変えない段組み"
+    ]
+  },
+  {
+    "id": "minimum-leaf-max-product-tree",
+    "family": "range",
+    "title": "葉の順番を保って子孫最大値の積による木の合計を最小化",
+    "problem": "隣接する二ブロックを結合し、左右のブロックそれぞれの最大葉値を掛けた費用を払う。正整数の葉列を一つの木に結合する最小総費用を求める。",
+    "result": "最小の内部ノード費用合計。",
+    "path": "daily/algorithm/LeafMaximumMergeProduct.hpp",
+    "aliases": [
+      "LC1130",
+      "Minimum Cost Tree From Leaf Values",
+      "左右部分木の最大葉値の積"
+    ]
+  },
+  {
+    "id": "first-nonfull-stack-bank",
+    "family": "range",
+    "title": "左の空きへ積み右の非空から下ろすスタック列を管理",
+    "problem": "等しい容量のスタックが左から無限に並ぶ。空きのある一番左へ積む操作、右端の非空スタックから取り出す操作、指定スタックから取り出す操作を実行する。",
+    "result": "取り出した値を返し、該当スタックが空または未使用なら `nullopt`。",
+    "path": "daily/algorithm/FirstOpenStackBank.hpp",
+    "aliases": [
+      "LC1172",
+      "Dinner Plate Stacks",
+      "左端空き皿スタック"
+    ]
+  }
+]

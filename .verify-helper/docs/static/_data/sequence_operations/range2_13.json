@@ -1,0 +1,106 @@
+[
+  {
+    "id": "cyclic-full-pile-sowing",
+    "family": "range",
+    "title": "選んだ山を空にして巡回配布した後の個数",
+    "problem": "石の山が円形に並ぶ。指定された山の石をすべて取り、その右隣から一つずつ巡回して配る。指示列の後の石の個数を求める。",
+    "result": "各山の最終個数。何周しても一周ずつは処理しない。",
+    "path": "daily/algorithm/CyclicMancalaSowing.hpp",
+    "aliases": [
+      "ABC340E",
+      "Mancala 2",
+      "巡回の全石まき"
+    ]
+  },
+  {
+    "id": "coming-of-age-stone-gifts",
+    "family": "range",
+    "title": "成人順に渡せる限り一個ずつ贈った後の所持数",
+    "problem": "一列の人が左から一人ずつ成人する。成人済みで石を持つ全員が、新成人へそれぞれ一個を渡す。全員成人した後の所持数を求める。",
+    "result": "全員の最終個数を `int64_t` の列で返す。",
+    "path": "daily/algorithm/ComingOfAgeStoneGifts.hpp",
+    "aliases": [
+      "ABC388D",
+      "Coming of Age Celebration",
+      "年齢順の全員贈与"
+    ]
+  },
+  {
+    "id": "ternary-majority-leaf-edits",
+    "family": "range",
+    "title": "三つ組多数決の根を指定値にする最小費用の葉反転",
+    "problem": "長さが三の冪の二値列を連続する三つごとの多数決で縮め、最後の一点を得る。各点に反転費用があるとき、結果を指定ビットにする最小費用と変更する葉を求める。",
+    "result": "最小費用と反転する0始まりの葉。",
+    "path": "daily/algorithm/TernaryMajorityLeafEdits.hpp",
+    "aliases": [
+      "ABC391E",
+      "Hierarchical Majority Vote",
+      "重み付き三分木多数決"
+    ]
+  },
+  {
+    "id": "dual-resource-enemy-prefix",
+    "family": "range",
+    "title": "二種類の支払いから選んで進める最長の敵列",
+    "problem": "各敵を倒すにはその敵の体力コストか魔力コストのどちらか一方を払う。敵を並び順に処理し、資源が負にならない範囲で倒せる最大の先頭個数を求める。",
+    "result": "最大討伐数と、その時点で実現できる体力・魔力の残量の一例。",
+    "path": "daily/algorithm/DualResourceEnemyPrefix.hpp",
+    "aliases": [
+      "ABC410E",
+      "Battles in a Row",
+      "体力魔力の二択消費"
+    ]
+  },
+  {
+    "id": "cyclic-holiday-productivity",
+    "family": "range",
+    "title": "最寄りの休日までの距離で決まる週の生産量を最大化",
+    "problem": "円環の曜日のうち一日以上を休日にする。平日の生産量は最も近い休日までの距離 $d$ に応じて $A_d$、休日は零のとき、一週間の総生産量を最大化する。",
+    "result": "最大総量とそれを実現する休日の添字列。",
+    "path": "daily/algorithm/CyclicHolidayProductivity.hpp",
+    "aliases": [
+      "ABC285E",
+      "Work or Rest",
+      "休日距離による周期生産"
+    ]
+  },
+  {
+    "id": "one-unit-daily-inventory-trades",
+    "family": "range",
+    "title": "一日一口の売買と複数口保有で利益を最大化",
+    "problem": "価格列に対して各日、購入・売却・休みのいずれか一つを選ぶ。一回の売買は一口、空売り不可、同時保有数は無制限として最終利益を最大化する。",
+    "result": "最大利益と、各日の操作（購入 `-1`、休み `0`、売却 `1`）。最後の保有数は零。",
+    "path": "daily/algorithm/OneUnitDailyInventoryTrades.hpp",
+    "aliases": [
+      "ABC250G",
+      "Stonks",
+      "保有上限なし一日一口売買"
+    ]
+  },
+  {
+    "id": "pair-endpoint-window-spectrum",
+    "family": "range",
+    "title": "各組のどちらか一端を残す区間の個数を長さ別に求める",
+    "problem": "$M$ 個の並んだ位置と、位置の組が与えられる。両端から削って一つの非空区間を残し、どの組も少なくとも片方を残す。各区間長について選び方を数える。",
+    "result": "長さ $d$ の個数を `result[d]` に返す（`result[0]=0`）。",
+    "path": "daily/algorithm/PairEndpointWindowSpectrum.hpp",
+    "aliases": [
+      "ABC260E",
+      "At Least One",
+      "全組の一端を含む窓"
+    ]
+  },
+  {
+    "id": "forbidden-block-sum-splits",
+    "family": "range",
+    "title": "禁止和の区間を作らない分割の通り数を求める",
+    "problem": "整数列を任意個数の非空な連続区間に分割する。どの区間和も指定された禁止集合に含まれない分割の個数を求める。",
+    "result": "指定した正の整数を法とする分割数。空列の空分割は一通り。",
+    "path": "daily/algorithm/ForbiddenBlockSumSplits.hpp",
+    "aliases": [
+      "ABC370E",
+      "Avoid K Partition",
+      "禁止和集合の区切り方"
+    ]
+  }
+]

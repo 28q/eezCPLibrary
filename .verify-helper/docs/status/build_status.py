@@ -149,14 +149,18 @@ def local_evidence(path):
 def run_helper(local_path, arguments, prior):
     # 5.6.0's 'all' renders *and pushes* docs before returning or raising for test
     # failures. Observe its existing runner and add two files to its generated output
-    # at render time. Nothing is re-run, and its time limit, markers/exit code, and
-    # publication conditions stay untouched.
+    # at render time. Nothing is re-run, and its test time limit, marker contents,
+    # and exit code remain untouched. The publication guard only withholds a stale write.
     import onlinejudge_verify.main as cli
     import onlinejudge_verify.verify as runner
     import onlinejudge_verify.documentation.build as build
+    from publish_guard import active_guard
 
     observed = {}
     original_check, original_render = runner.verify_file, build.render_pages
+    guard = active_guard()
+    original_timestamp = cli.push_timestamp_to_branch
+    original_pages = cli.push_documents_to_gh_pages
 
     def check(path, **kwargs):
         result = original_check(path, **kwargs)
@@ -172,13 +176,28 @@ def run_helper(local_path, arguments, prior):
         out = kwargs["site_render_config"].destination_dir
         pages[out / LEDGER] = dump(snapshot)
         pages[out / STATUS] = dump(display(snapshot, local_evidence(local_path), blobs, observed))
+        # Keep exact evidence out of the checkout (upstream switches to
+        # gh-pages when it publishes). A superseded run is still observable.
+        evidence = os.environ.get("EEZ_VERIFY_EVIDENCE_DIR")
+        if evidence:
+            directory = Path(evidence)
+            directory.mkdir(parents=True, exist_ok=True)
+            (directory / LEDGER.name).write_bytes(pages[out / LEDGER])
+            (directory / STATUS.name).write_bytes(pages[out / STATUS])
+            (directory / "source.json").write_bytes(dump({
+                "source": guard.source if guard else None, "tree": snapshot["tree"]}))
         return pages
 
     runner.verify_file, build.render_pages = check, render
+    if guard:
+        cli.push_timestamp_to_branch = lambda: guard.write_timestamps(original_timestamp)
+        cli.push_documents_to_gh_pages = lambda **kwargs: guard.write_pages(original_pages, **kwargs)
     try:
         cli.main(arguments)
     finally:
         runner.verify_file, build.render_pages = original_check, original_render
+        cli.push_timestamp_to_branch = original_timestamp
+        cli.push_documents_to_gh_pages = original_pages
 
 
 def main():

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "closed-grid-walk-costs",
+    "family": "grid",
+    "title": "重み付き格子の各セルへちょうどK歩で戻る最小移動費",
+    "problem": "上下左右の辺に非負の対称コストを与える。同じ辺を繰り返し使えて、各出発セルへちょうど K 歩で戻る最少費用を、全出発セルについて求める。",
+    "result": "各始点の最小閉路歩行費用。実行不能は -1。",
+    "path": "daily/algorithm/ClosedGridWalkCosts.hpp",
+    "aliases": [
+      "CF1517D",
+      "Explorer Space",
+      "ちょうどK歩 元のセル 格子 辺重み"
+    ]
+  },
+  {
+    "id": "corner-coaster-tour",
+    "family": "grid",
+    "title": "正得点の格子を左上から右下へ重複なしで巡る最大得点経路",
+    "problem": "全セルに正の得点がある長方形で、左上から右下まで上下左右に移動し各セルを高々一度訪問する。総得点が最大となる移動列を構成する。",
+    "result": "移動列と最大得点、飛ばした1セル（もしあれば）。",
+    "path": "daily/algorithm/CornerCoasterTour.hpp",
+    "aliases": [
+      "BOJ 2873",
+      "Roller Coaster Hamilton path",
+      "格子 一筆書き 両偶数 1セル省略"
+    ]
+  },
+  {
+    "id": "digit-jump-board",
+    "family": "grid",
+    "title": "表示された桁だけ跳ぶ盤で停止までの最大手数・無限性を判定する",
+    "problem": "穴と1..9の数字からなる盤の指定セルから、現在の数字の距離だけ上下左右の一方向に跳ぶ。着地が穴または盤外なら終了する。終了手を含めた最大手数、または無限に跳べるかを判定する。",
+    "result": "有限の最長手数、または到達可能な有向サイクルがあること。",
+    "path": "daily/algorithm/DigitJumpBoard.hpp",
+    "aliases": [
+      "BOJ 1103",
+      "Game numbered jump board",
+      "数字マス 4方向ジャンプ 無限ループ"
+    ]
+  },
+  {
+    "id": "first-fit-notebook-stickers",
+    "family": "grid",
+    "title": "回転順・位置順を守って抜き型シールを順に貼る",
+    "problem": "空の方眼ノートと二値シール列に対し、各シールを0・90・180・270度の順、各向きでは左上座標の行優先順で試す。既存の着色部と重ならない最初の位置に貼り、なければ飛ばす。",
+    "result": "完成した着色盤と、各シールの採用座標・回転数。",
+    "path": "daily/algorithm/FirstFitNotebookStickers.hpp",
+    "aliases": [
+      "BOJ 18808",
+      "Sticker Placement notebook",
+      "抜き型シール 最初の配置 回転"
+    ]
+  },
+  {
+    "id": "numbered-chess-tour",
+    "family": "grid",
+    "title": "番号順に全マスを巡るチェス駒の最少手数・駒替え数",
+    "problem": "1から N² までの番号が1個ずつ並ぶ正方形で、ナイト・ビショップ・ルークから初期駒を選び、番号順に全番号を訪れる。移動とその場の駒替えを各1手として、手数を最小化し、その範囲で駒替えを最小化する。",
+    "result": "辞書順で最小の（総手数・駒替え数）。",
+    "path": "daily/algorithm/NumberedChessTour.hpp",
+    "aliases": [
+      "BOJ 16952",
+      "Chessboard Travel 2",
+      "番号順 盤面 乗り換え ナイト ビショップ ルーク"
+    ]
+  },
+  {
+    "id": "postman-altitude-band",
+    "family": "grid",
+    "title": "出発点から全家を訪問できる最も狭い標高帯を求める",
+    "problem": "標高盤・出発点・家の集合に対し、縦横斜めに隣り合うセルを歩いて全家を訪問する。経路上の最高標高と最低標高の差を最小化する。",
+    "result": "最小の標高幅と、訪問を可能にする下限・上限。",
+    "path": "daily/algorithm/PostmanAltitudeBand.hpp",
+    "aliases": [
+      "BOJ 2842",
+      "Postman Hansangdeok",
+      "8近傍 配達 標高帯 疲労"
+    ]
+  },
+  {
+    "id": "traced-fence-gates",
+    "family": "grid",
+    "title": "歩いて張った格子辺の柵が囲う部屋の数を求める",
+    "problem": "格子点から上下左右に1辺ずつ進み、通ったすべての辺に柵を張る。同じ辺を歩き直しても柵を増やさない。最後に外部と分かれた有界領域の数を求める。",
+    "result": "有界領域数（全領域を接続するのに必要な最少ゲート数）。",
+    "path": "daily/algorithm/TracedFenceGates.hpp",
+    "aliases": [
+      "USACO Build Gates",
+      "格子歩行 柵 有界領域 再通過",
+      "closed fence cycle count"
+    ]
+  },
+  {
+    "id": "two-breed-pasture",
+    "family": "grid",
+    "title": "同一ラベルまたはちょうど二種のラベルからなる最大連結領域",
+    "problem": "ラベル付き格子盤で、1種類だけのセルからなる最大の4連結領域と、ちょうど2種類を両方含む最大の4連結領域を求める。",
+    "result": "単色の最大面積と、ちょうど2色の最大面積（なければ0）。",
+    "path": "daily/algorithm/TwoBreedPasture.hpp",
+    "aliases": [
+      "USACO Multiplayer Moo",
+      "Multimoo",
+      "2種類の牛 最大異色連結成分"
+    ]
+  },
+  {
+    "id": "dual-coast-drainage",
+    "family": "grid",
+    "title": "下りまたは水平移動で二つの海岸へ流れ出せるセルを列挙する",
+    "problem": "標高盤の上辺・左辺を一方の海、下辺・右辺を他方の海とする。セルから、標高の上がらない4近傍移動でどちらの海にも個別に到達できる出発地点をすべて求める。",
+    "result": "条件を満たす全セルを行優先順で返す。",
+    "path": "daily/algorithm/DualCoastDrainage.hpp",
+    "aliases": [
+      "LC417",
+      "Pacific Atlantic Water Flow",
+      "二つの海岸 逆向き浸水 標高"
+    ]
+  },
+  {
+    "id": "knight-survival-probability",
+    "family": "grid",
+    "title": "各手で8方向を等確率に選ぶナイトが盤上に留まる確率",
+    "problem": "長方形盤上の指定セルから、毎手ナイトの8着地点を等確率で選ぶ。盤外に出ればそこで失敗とし、K手すべてが盤内に留まる確率を求める。",
+    "result": "盤外移動を振り直さないときの生存確率（浮動小数）。",
+    "path": "daily/algorithm/KnightSurvivalProbability.hpp",
+    "aliases": [
+      "LC688",
+      "Knight Probability in Chessboard",
+      "ランダムナイト 盤外吸収 生存確率"
+    ]
+  }
+]

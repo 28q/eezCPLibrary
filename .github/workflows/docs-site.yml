@@ -34,6 +34,7 @@ jobs:
       - name: Check and build evidence-aware preview badges
         run: |
           python3 .verify-helper/docs/status/test_status.py
+          python3 .verify-helper/docs/status/test_publish_guard.py
           python3 .verify-helper/docs/status/test_verified_evidence.py
           python3 -m venv "$RUNNER_TEMP/eez-badge-test"
           "$RUNNER_TEMP/eez-badge-test/bin/pip" install 'online-judge-verify-helper==5.6.0' 'setuptools<81'

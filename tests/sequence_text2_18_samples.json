@@ -1,0 +1,135 @@
+{
+  "abc434_f": {
+    "url": "https://atcoder.jp/contests/abc434/tasks/abc434_f",
+    "cases": [
+      [
+        "3\r\n3\r\nabc\r\nac\r\nahc\r\n4\r\naaa\r\na\r\naaaa\r\na\r\n15\r\nks\r\nsy\r\nk\r\nysk\r\nyks\r\nky\r\nksy\r\nsk\r\nsyk\r\ns\r\nkys\r\nsky\r\nys\r\nyk\r\ny",
+        "abcahcac\r\naaaaaaaaa\r\nkksksykykysskskyssyksyyksykyskyys"
+      ]
+    ]
+  },
+  "abc416_c": {
+    "url": "https://atcoder.jp/contests/abc416/tasks/abc416_c",
+    "cases": [
+      [
+        "3 2 6\r\nabc\r\nxxx\r\nabc",
+        "abcxxx"
+      ],
+      [
+        "5 5 416\r\na\r\naa\r\naaa\r\naa\r\na",
+        "aaaaaaa"
+      ]
+    ]
+  },
+  "abc363_c": {
+    "url": "https://atcoder.jp/contests/abc363/tasks/abc363_c",
+    "cases": [
+      [
+        "3 2\naab",
+        "1"
+      ],
+      [
+        "5 3\nzzyyx",
+        "16"
+      ],
+      [
+        "10 5\nabcwxyzyxw",
+        "440640"
+      ]
+    ]
+  },
+  "abc433_c": {
+    "url": "https://atcoder.jp/contests/abc433/tasks/abc433_c",
+    "cases": [
+      [
+        "1122",
+        "2"
+      ],
+      [
+        "7788788",
+        "3"
+      ],
+      [
+        "2025",
+        "0"
+      ],
+      [
+        "1112222334445556555",
+        "11"
+      ]
+    ]
+  },
+  "abc433_f": {
+    "url": "https://atcoder.jp/contests/abc433/tasks/abc433_f",
+    "cases": [
+      [
+        "1122",
+        "5"
+      ],
+      [
+        "2025",
+        "0"
+      ],
+      [
+        "0777468889971",
+        "30"
+      ]
+    ]
+  },
+  "arc191_a": {
+    "url": "https://atcoder.jp/contests/arc191/tasks/arc191_a",
+    "cases": [
+      [
+        "3 3\n191\n325",
+        "593"
+      ],
+      [
+        "3 9\n191\n998244353",
+        "993"
+      ],
+      [
+        "11 13\n31415926535\n2718281828459",
+        "98888976555"
+      ]
+    ]
+  },
+  "arc201_c": {
+    "url": "https://atcoder.jp/contests/arc201/tasks/arc201_c",
+    "cases": [
+      [
+        "6\r\nA\r\nB\r\nBA\r\nBB\r\nAA\r\nAB",
+        "0\r\n1\r\n2\r\n5\r\n10\r\n25"
+      ],
+      [
+        "10\r\nA\r\nB\r\nAABA\r\nAABB\r\nAB\r\nAA\r\nAAA\r\nBB\r\nAAB\r\nBA",
+        "0\r\n1\r\n2\r\n4\r\n8\r\n20\r\n41\r\n82\r\n170\r\n425"
+      ]
+    ]
+  },
+  "arc175_b": {
+    "url": "https://atcoder.jp/contests/arc175/tasks/arc175_b",
+    "cases": [
+      [
+        "3 3 2\r\n)))(()",
+        "5"
+      ],
+      [
+        "1 175 1000000000\r\n()",
+        "0"
+      ],
+      [
+        "7 2622 26092458\r\n))()((((()()((",
+        "52187538"
+      ]
+    ]
+  },
+  "abc381_e": {
+    "url": "https://atcoder.jp/contests/abc381/tasks/abc381_e",
+    "cases": [
+      [
+        "12 5\n111/212/1122\n1 7\n9 12\n3 6\n4 10\n1 12",
+        "5\n0\n3\n1\n7"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-read-minimum-deletion-chain-tape",
+    "family": "text",
+    "title": "1字削除で常に最小にした語を順につないだテープを読む",
+    "problem": "語に対し、残りから1字消して辞書順最小にすることを繰り返し、元語から長さ1まで順に連結したテープの指定位置の文字を求める。",
+    "result": "指定文字、範囲外なら不可能",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-read-minimum-deletion-chain-tape",
+    "aliases": [
+      "CF1886C",
+      "Decreasing String",
+      "辞書最小の1削除連鎖",
+      "減少文字列のテープ位置"
+    ]
+  },
+  {
+    "id": "text-canonical-sorted-binary-copy-intervals",
+    "family": "text",
+    "title": "コピーごとに一区間を整列して異なる結果の個数を求める",
+    "problem": "二進語と複数の区間に対し、各区間を元語の別々のコピーで昇順整列したとき、得られる異なる全体語の個数を求める。",
+    "result": "重複を除いたコピー数",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-canonical-sorted-binary-copy-intervals",
+    "aliases": [
+      "CF1849C",
+      "Binary String Copying",
+      "区間ソート結果数",
+      "最初の1と最後の0"
+    ]
+  },
+  {
+    "id": "text-temporary-suffix-prefix-function-queries",
+    "family": "text",
+    "title": "共通の基底語へ一時追記した部分の接頭辞関数を求める",
+    "problem": "基底語と各問い合わせ語に対し、問い合わせ語を基底語の末尾に一時的に足したとき、新たな各位置の最長真境界長を求める。",
+    "result": "問い合わせごとの新しい接頭辞関数値の列",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-temporary-suffix-prefix-function-queries",
+    "aliases": [
+      "CF1721E",
+      "Prefix Function Queries",
+      "一時追記と境界長",
+      "KMPの基底オートマトン"
+    ]
+  },
+  {
+    "id": "text-shortest-windows-with-requested-occurrence-counts",
+    "family": "text",
+    "title": "各検索語が指定回数出現する最短区間を一括で求める",
+    "problem": "本文と複数の検索語・必要回数の組に対し、各語が必要回数以上現れる最短の連続区間を求める。",
+    "result": "各要求の最短半開区間、同長なら最も左、なければ不可能",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-shortest-windows-with-requested-occurrence-counts",
+    "aliases": [
+      "CF963D",
+      "Frequency of String",
+      "指定回数の出現を含む窓",
+      "辞書出現の幅最小"
+    ]
+  },
+  {
+    "id": "text-least-minimum-hamming-histogram-repair",
+    "family": "text",
+    "title": "指定文字頻度に最少置換で整えて辞書順最小にする",
+    "problem": "語と同じ総長の目標ヒストグラムに対し、目標頻数を満たすための置換数を最小化し、その中の辞書順最小語を求める。",
+    "result": "最少変更数と結果語",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-least-minimum-hamming-histogram-repair",
+    "aliases": [
+      "CF1102D",
+      "Balanced Ternary String",
+      "目標ヒストグラムへ最少置換",
+      "頻数修復の辞書順"
+    ]
+  },
+  {
+    "id": "text-min-replacements-for-ternary-no-palindrome-range",
+    "family": "text",
+    "title": "三文字アルファベットの区間で非自明回文をなくす最少置換を答える",
+    "problem": "三種類の文字からなる語に対し、各指定区間を長さ2以上の回文がない語に変える最少の文字置換数を求める。",
+    "result": "半開区間ごとの最少置換数",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-min-replacements-for-ternary-no-palindrome-range",
+    "aliases": [
+      "CF1555D",
+      "Say No to Palindromes",
+      "三文字で回文を全排除",
+      "6周期候補の区間距離"
+    ]
+  },
+  {
+    "id": "text-budgeted-global-predecessor-demotions",
+    "family": "text",
+    "title": "指定字の全出現を前の英字に変える予算内で最小化する",
+    "problem": "英小文字列と予算に対し、指定した一種類の文字を全箇所でアルファベットの直前の文字に置換する操作で得られる辞書順最小語を求める。",
+    "result": "最小語と実行する文字の列",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-budgeted-global-predecessor-demotions",
+    "aliases": [
+      "CF1675E",
+      "Replace With the Previous Minimize",
+      "文字クラス全体を下げる",
+      "大きい字からの操作証人"
+    ]
+  },
+  {
+    "id": "text-count-chaotic-interleavings-of-two-factors",
+    "family": "text",
+    "title": "二語から部分語を一つずつ選び同字を隣接させずマージする",
+    "problem": "二語に対し、各語から非空の連続部分語を選び、各部分語内の順序を保って混ぜた結果に隣接同字がない選び方を求める。",
+    "result": "区間とマージ元の選択列を区別した総数（指定法）",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-count-chaotic-interleavings-of-two-factors",
+    "aliases": [
+      "CF1499E",
+      "Chaotic Merge",
+      "異字隣接だけの二列マージ",
+      "部分語選択と交互出典"
+    ]
+  },
+  {
+    "id": "text-least-greater-fixed-width-observed-alphabet",
+    "family": "text",
+    "title": "元にある文字だけを使う指定長の厳密な辞書順後続語を求める",
+    "problem": "語と目標長に対し、元語に現れた字だけで作るちょうどその長さの語の中から、元語より厳密に大きい最小語を求める。",
+    "result": "最小語、または候補なし",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-least-greater-fixed-width-observed-alphabet",
+    "aliases": [
+      "CF940C",
+      "Phone Numbers",
+      "出現済み字のみの固定長後続語",
+      "辞書順の桁上げと長さ変更"
+    ]
+  },
+  {
+    "id": "text-nearest-dictionary-by-delete-and-append",
+    "family": "text",
+    "title": "自由削除と右端追記の費用で最も近い辞書語を選ぶ",
+    "problem": "元語と目標語一覧に対し、元語から任意位置を1字消すか末尾に1字加える操作の最小回数が最も小さい目標を求める。",
+    "result": "最少回数、辞書添字、保持する元添字と追記語",
+    "path": "daily/string/WordPrefixesAndCopyEdits.hpp",
+    "anchor": "text-nearest-dictionary-by-delete-and-append",
+    "aliases": [
+      "CF1560D",
+      "Make a Power of Two",
+      "自由消去と右追加で辞書照合",
+      "残すのは目標の接頭辞"
+    ]
+  }
+]

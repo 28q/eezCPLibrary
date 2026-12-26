@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-reference-copy-error-reduction",
+    "family": "multiset",
+    "title": "共通の参照値から複製して絶対誤差の総和を下げる",
+    "problem": "入力組 $(a_i,b_i)$ と参照値の袋が与えられる。高々 $K$ 個の $a_i$ を袋の値で上書きでき、同じ参照値の複製回数に制限はない。",
+    "result": "置換後の絶対差和の最小値と、使う参照値・位置を求める",
+    "path": "daily/algorithm/ReferenceCopyErrorReduction.hpp",
+    "aliases": [
+      "LC1818",
+      "minimum absolute sum difference",
+      "複製 置換 誤差 最小化"
+    ]
+  },
+  {
+    "id": "bag-bounded-wallet-with-change",
+    "family": "multiset",
+    "title": "有限の財布から支払い、釣銭も含めた受渡枚数を最小化する",
+    "problem": "客の額面別在庫と店が無制限に使える釣銭の額面が与えられる。買物額より多く渡しても、差額をすべて釣銭で受け取ればよい。",
+    "result": "受け渡す総枚数の最小値と最適な支払額を求める",
+    "path": "daily/algorithm/WalletAndTillExchange.hpp",
+    "aliases": [
+      "UVA166",
+      "making change wallet cash register",
+      "有限財布 釣銭 過払い 最小枚数"
+    ]
+  },
+  {
+    "id": "bag-greedy-coin-variety",
+    "family": "multiset",
+    "title": "貪欲な払い出しで最多種類の額面を得る金額を選ぶ",
+    "problem": "額面 1 を含む正の相異なる硬貨が無制限にある。銀行は選んだ金額を大きな額面から貪欲に払い出す。",
+    "result": "現れる異なる額面数が最大の払い出し金額と、得る額面の一覧を求める",
+    "path": "daily/algorithm/GreedyCoinVariety.hpp",
+    "aliases": [
+      "UVA11264",
+      "coin collector greedy variety",
+      "引き出し金額 硬貨 種類数 最大"
+    ]
+  },
+  {
+    "id": "bag-top-trading-house-cycles",
+    "family": "multiset",
+    "title": "各人が現在の第一希望を指して住宅をサイクル交換する",
+    "problem": "各人 $i$ が物件 $i$ を初めに所有し、全物件の厳密な希望順位を指定する。未決定の各人は残っている第一希望を指す。所有者への矢印が作る全サイクルで希望をかなえ、決定者とその所有物件を除く。",
+    "result": "全ラウンド完了後の物件配分を返す",
+    "path": "daily/algorithm/TopTradingHouseCycles.hpp",
+    "aliases": [
+      "Shapley Scarf top trading cycles",
+      "housing market TTC",
+      "住宅交換 サイクル 所有権 厳密選好"
+    ]
+  },
+  {
+    "id": "bag-largest-remainder-seats",
+    "family": "multiset",
+    "title": "人数比に従い余り順で整数の枠数を配る",
+    "problem": "非負の人数 $w_i$ と配る枠数 $H$ が与えられる。各群の理想枠数は $Hw_i/\\sum w_i$。まず床を配り、残りは小数部分が大きい群から 1 枠ずつ配る。",
+    "result": "同じ余りは小さい添字を優先した配分を厳密な整数計算で返す",
+    "path": "daily/algorithm/LargestRemainderSeats.hpp",
+    "aliases": [
+      "Hamilton method",
+      "Hare Niemeyer largest remainder apportionment",
+      "最大剰余法 定員 比例配分"
+    ]
+  },
+  {
+    "id": "bag-transferable-runoff-ballots",
+    "family": "multiset",
+    "title": "順位票を移譲し最下位を同時除外する選挙を集計する",
+    "problem": "全候補の厳密な順位を書いた複数の票がある。各票を残存候補のうち最上位に数え、過半数なら当選、全員同数なら全員同着、そうでなければ最下位を全員同時に除外して繰り返す。",
+    "result": "最終当選候補の添字と各回で除外した候補を求める",
+    "path": "daily/algorithm/TransferableRunoffBallots.hpp",
+    "aliases": [
+      "UVA10142",
+      "Australian voting instant runoff",
+      "順位投票 最下位同時脱落 票の移譲"
+    ]
+  },
+  {
+    "id": "bag-one-drink-fruit-feast",
+    "family": "multiset",
+    "title": "一度だけ満腹度を半分にし二種類の果物を食べる",
+    "problem": "初め満腹度は 0。上限 $T$ を超えない範囲で、食べるたびに $A$ または $B$ を加えられる。途中で一度だけ水を飲むと切り捨て半分になる。",
+    "result": "到達できる最大の満腹度を求める",
+    "path": "daily/algorithm/OneDrinkFruitFeast.hpp",
+    "aliases": [
+      "USACO Fruit Feast",
+      "fruit and water fullness",
+      "水 半減 二種類 りんご オレンジ"
+    ]
+  },
+  {
+    "id": "bag-disjoint-preference-pair-count",
+    "family": "multiset",
+    "title": "共通の好物が一つもない二人の組を数える",
+    "problem": "各人が相異なる五つの好物ラベルを持つ。異なる二人の好物集合に共通要素がなければ、その二人を一組として選べる。",
+    "result": "選べる順序なしペアの個数を求める",
+    "path": "daily/algorithm/DisjointPreferencePairCount.hpp",
+    "aliases": [
+      "USACO Cowpatibility",
+      "five flavor sets disjoint pairs",
+      "好み 非共通 5 種 選択"
+    ]
+  },
+  {
+    "id": "bag-increasing-multibag-selections",
+    "family": "multiset",
+    "title": "各袋から一品ずつ厳密な昇順に選ぶ方法を数える",
+    "problem": "順に並ぶ複数の袋から元添字を一つずつ選ぶ。選ばれた値が狭義単調増加となることを要求する。袋の中の並び順には制約がない。",
+    "result": "条件を満たす添字列の個数を指定の正整数の剰余で求める",
+    "path": "daily/algorithm/IncreasingMultibagSelections.hpp",
+    "aliases": [
+      "ABC077C",
+      "ARC084A Snuke Festival",
+      "三段祭壇 各段の選択 昇順 三袋"
+    ]
+  },
+  {
+    "id": "bag-top-pair-sum-receipts",
+    "family": "multiset",
+    "title": "異なる左右の組から上位 K 件の和の総額を求める",
+    "problem": "二つの非負整数袋から添字対を選ぶ。組 $(i,j)$ の金額は $a_i+b_j$。同じ値の組でも添字が異なれば別に使える。",
+    "result": "ちょうど $K$ 種類の添字対の金額合計を最大化する",
+    "path": "daily/algorithm/TopPairSumReceipts.hpp",
+    "aliases": [
+      "ABC149E",
+      "handshake top pair sums",
+      "握手 上位 M ペア 収益 総和"
+    ]
+  },
+  {
+    "id": "bag-high-low-card-rounds",
+    "family": "multiset",
+    "title": "大小二種類の勝利条件に手札を振り分ける",
+    "problem": "大きい札を出すと勝つラウンド群と、小さい札を出すと勝つラウンド群がある。相手の札と、自分の同数の手札はすべて既知で各札は 1 回だけ使える。等しい場合は勝ちでない。",
+    "result": "最大勝数と全ラウンドで実際に出す手札の添字を求める",
+    "path": "daily/algorithm/TwoRuleCardDuel.hpp",
+    "aliases": [
+      "USACO High Card Low Card",
+      "cardgame two phases",
+      "大小 札 二部 前半 後半 勝数"
+    ]
+  },
+  {
+    "id": "bag-market-clearing-price",
+    "family": "multiset",
+    "title": "供給が需要に追いつく最小の整数価格を求める",
+    "problem": "売り手は提示価格が希望売値以上なら 1 個売り、買い手は提示価格が希望買値以下なら 1 個買う。市場全体が同じ非負整数価格を提示する。",
+    "result": "供給数が需要数以上となる最小価格を求める",
+    "path": "daily/algorithm/MarketClearingPrice.hpp",
+    "aliases": [
+      "ABC312C",
+      "invisible hand market clearing",
+      "市場清算 需要 供給 希望売値 買値"
+    ]
+  }
+]

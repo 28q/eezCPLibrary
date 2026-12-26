@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-normalize-leftmost-wa-to-ac",
+    "family": "text",
+    "title": "左端のWAをACにする規則で語を正規化する",
+    "problem": "語と相異なる三文字に対し、先頭二文字の組を見つけるたび左端から後ろ二文字の組へ置き換えた最終語を求める。",
+    "result": "書換えが止まった後の語",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-normalize-leftmost-wa-to-ac",
+    "aliases": [
+      "ABC394C",
+      "Debug",
+      "WAをACに連鎖変換",
+      "追跡する文字の左移動"
+    ]
+  },
+  {
+    "id": "text-implicit-case-complement-doubling",
+    "family": "text",
+    "title": "大文字小文字を反転して倍化した語の指定文字を読む",
+    "problem": "非空の英字列に対し、元の語の後ろに大小文字反転版を追記し続けた無限語の指定位置を求める。",
+    "result": "指定した1バイトの英字",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-implicit-case-complement-doubling",
+    "aliases": [
+      "ABC380D",
+      "Strange Mirroring",
+      "大小反転語の連結倍化",
+      "ブロック番号の偶数パリティ"
+    ]
+  },
+  {
+    "id": "text-distinct-subsequences-with-source-spacing",
+    "family": "text",
+    "title": "隣接位置を同時に選ばずに作れる異なる部分列を数える",
+    "problem": "語に対し、元の添字で隣り合う文字を両方とも採用しないで作れる、異なる非空部分列の個数を求める。",
+    "result": "異なる結果語数を指定法で返す",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-distinct-subsequences-with-source-spacing",
+    "aliases": [
+      "ABC214F",
+      "Substrings",
+      "飛び石の相異部分列",
+      "隣接位置を両方選ばない"
+    ]
+  },
+  {
+    "id": "text-online-blacklist-prefix-word-stock",
+    "family": "text",
+    "title": "禁止接頭辞または語が追加されるたび有効語数を答える",
+    "problem": "二つの空の文字列袋に対し、一方へ禁止接頭辞を加え、もう一方へ候補語を加える操作後の、禁止接頭辞を持たない候補語数を求める。",
+    "result": "各更新直後の有効な登録個数",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-online-blacklist-prefix-word-stock",
+    "aliases": [
+      "ABC403E",
+      "Forbidden Prefix",
+      "接頭辞ブラックリスト",
+      "逐次追加と被覆数"
+    ]
+  },
+  {
+    "id": "text-least-after-one-left-interval-rotation",
+    "family": "text",
+    "title": "一区間を左に1回回して辞書順最小にする",
+    "problem": "語に対し、一つの連続区間を左に1文字回す操作で得られる辞書順最小の語を求める。",
+    "result": "結果語と回す半開区間",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-least-after-one-left-interval-rotation",
+    "aliases": [
+      "ABC409D",
+      "String Rotation One Interval",
+      "区間左回転で辞書最小",
+      "1文字を後方へ抜き差し"
+    ]
+  },
+  {
+    "id": "text-count-windows-without-given-subsequence",
+    "family": "text",
+    "title": "指定語を部分列に含まない区間を数える",
+    "problem": "二語に対し、第1語の非空区間のうち、第2語を部分列として含まない区間の個数を求める。",
+    "result": "位置を区別した区間数",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-count-windows-without-given-subsequence",
+    "aliases": [
+      "ABC452D",
+      "No-Subsequence Substring",
+      "目標部分列のない区間",
+      "最も右の開始位置"
+    ]
+  },
+  {
+    "id": "text-count-intervals-with-at-most-one-mirror-mismatch",
+    "family": "text",
+    "title": "高々1文字の置換で回文にできる区間を数える",
+    "problem": "語に対し、0または1回の文字置換で回文になる非空部分文字列の総数を求める。",
+    "result": "添字区間ごとの個数",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-count-intervals-with-at-most-one-mirror-mismatch",
+    "aliases": [
+      "ABC468D",
+      "Pre-Palindrome",
+      "鏡像1不一致以下の区間",
+      "一字修正可能な回文"
+    ]
+  },
+  {
+    "id": "text-exact-sum-all-decimal-substrings",
+    "family": "text",
+    "title": "全ての連続桁列が表す整数の総和を十進表記で返す",
+    "problem": "十進文字列に対し、その全ての非空連続部分列を整数として読んだ値の和を求める。",
+    "result": "剰余ではない正規化した十進表記",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-exact-sum-all-decimal-substrings",
+    "aliases": [
+      "ABC379E",
+      "Sum of All Substrings",
+      "全区間の十進整数和",
+      "桁列の寄与と繰上げ"
+    ]
+  },
+  {
+    "id": "text-shortest-word-with-two-strided-readings",
+    "family": "text",
+    "title": "二つの等間隔な読み方をもつ最短の語長を求める",
+    "problem": "二つの非空語に対し、一つの語から同じ先頭を起点にそれぞれ異なる等間隔でサンプリングして両方を得られるとき、その最短の全長を求める。",
+    "result": "最小全長、または不可能",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-shortest-word-with-two-strided-readings",
+    "aliases": [
+      "AGC028A",
+      "Two Abbreviations",
+      "二つの間引き表記",
+      "等間隔に読む共通語"
+    ]
+  },
+  {
+    "id": "text-convert-c-and-slide-a-right",
+    "family": "text",
+    "title": "CをAかBに変換しABをBAにして目標語へ移す",
+    "problem": "ABC三文字の二語に対し、元語のCをAまたはBに変え、隣接ABをBAにする操作で目標語にできるかを判定する。",
+    "result": "先に置換した語と、それを目標にできる交換回数、または不可能",
+    "path": "daily/string/WordSamplingAndLocalMoves.hpp",
+    "anchor": "text-convert-c-and-slide-a-right",
+    "aliases": [
+      "ARC166A",
+      "Replace C or Swap AB",
+      "置換できる区切り文字",
+      "右への安定スワップ"
+    ]
+  }
+]

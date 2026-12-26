@@ -92,6 +92,7 @@ def main():
         # upstream does not submit; the synthetic wrong answer must still exit nonzero.
         env = {k: v for k, v in os.environ.items() if not k.startswith(("GITHUB", "GH_", "YUKICODER", "DROPBOX"))}
         env["HOME"] = str(Path(tmp))
+        env["EEZ_VERIFY_EVIDENCE_DIR"] = str(Path(tmp) / "evidence")
         env["XDG_CACHE_HOME"] = str(Path(tmp) / "cache")
         cache = Path(env["XDG_CACHE_HOME"]) / "online-judge-tools/pypi.json"
         cache.parent.mkdir(parents=True)
@@ -111,6 +112,10 @@ def main():
         datafile = repo / ".verify-helper/markdown/_data/verify_status.json"
         statuses = json.loads(datafile.read_bytes())
         assert statuses == expected, statuses
+        evidence = Path(env["EEZ_VERIFY_EVIDENCE_DIR"])
+        assert json.loads((evidence / "verify_status.json").read_bytes()) == expected
+        assert (evidence / "verify_ci.json").read_bytes() == (datafile.parent / "verify_ci.json").read_bytes()
+        assert json.loads((evidence / "source.json").read_bytes())["tree"] is not None
         if args.jekyll:
             check_site(args.jekyll, args.templates, repo / ".verify-helper/markdown", Path(tmp) / "site",
                        expected, repo, env)

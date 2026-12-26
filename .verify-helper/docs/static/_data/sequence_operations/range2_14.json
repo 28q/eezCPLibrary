@@ -1,0 +1,106 @@
+[
+  {
+    "id": "whole-array-absolute-fold-zero",
+    "family": "range",
+    "title": "絶対差を取る全体操作で整数列をすべて零にする",
+    "problem": "非負整数列に対し一手で整数 $x$ を選び、全要素を同時に $|a_i-x|$ へ置き換える。列を全零にできるかと、そのための中心列を求める。",
+    "result": "実現する中心の列。不能なら `nullopt`。最短手数は保証しない。",
+    "path": "daily/algorithm/AbsoluteFoldZeroPlan.hpp",
+    "aliases": [
+      "CF1991C",
+      "Absolute Zero",
+      "一斉絶対値の折り畳み"
+    ]
+  },
+  {
+    "id": "ranked-block-sum-cut-profit",
+    "family": "range",
+    "title": "区間番号を重みとする区間和を最大に分割する",
+    "problem": "整数列を非空の連続ブロックに分ける。左から $j$ 番目のブロック和に $j$ を掛けた総和を最大化する。",
+    "result": "最大の重み付き和と実現するブロックの開始位置。",
+    "path": "daily/algorithm/RankedBlockSumCuts.hpp",
+    "aliases": [
+      "CF1903C",
+      "Theofanis' Nightmare",
+      "区切りごとの後方報酬"
+    ]
+  },
+  {
+    "id": "independent-edit-good-subarray-count",
+    "family": "range",
+    "title": "仮の一点置換後に区間内順位以上の値をもつ区間数を求める",
+    "problem": "正整数列の各問い合わせで一点を仮に置換する。各位置の値がその区間での1始まり順位以上になる非空区間の数を返す。問い合わせごとに元の列へ戻る。",
+    "result": "無変更の個数と、独立な仮置換ごとの個数。",
+    "path": "daily/algorithm/GoodSubarrayOverrideIndex.hpp",
+    "aliases": [
+      "CF1736C2",
+      "Good Subarrays (Hard Version)",
+      "独立点更新の良区間数"
+    ]
+  },
+  {
+    "id": "longest-monochrome-block-path-count",
+    "family": "range",
+    "title": "同色の固定長ブロックを並べた最長部分列を数える",
+    "problem": "色列から部分列を選び、選んだ列を長さ $K$ の同色ブロックに分解する。選べる最大長と、その長さを達成する添字列の個数を求める。",
+    "result": "最長長と指定法での通り数。何も選べなければ空列が一通り。",
+    "path": "daily/algorithm/MonochromeSubsequenceBlockCount.hpp",
+    "aliases": [
+      "CF1811G2",
+      "Vlad and the Nice Paths",
+      "最大同色ブロック部分列"
+    ]
+  },
+  {
+    "id": "parity-fair-interval-erasure",
+    "family": "range",
+    "title": "区間を消した後の偶数位置和と奇数位置和が等しくなる削り方",
+    "problem": "符号付き整数列から非空の連続区間を一つ削り、残りを詰め直す。偶数位置と奇数位置の和が等しくなる削除区間を数える。",
+    "result": "全削除区間の個数、一要素削除に限った個数、最短の削除区間の一例。",
+    "path": "daily/algorithm/ParityFairIntervalErasure.hpp",
+    "aliases": [
+      "LC1664",
+      "Ways to Make a Fair Array",
+      "偶奇和を揃える区間削除"
+    ]
+  },
+  {
+    "id": "maximum-subarray-with-deletion-budget",
+    "family": "range",
+    "title": "区間の中から高々 K 点を取り除いて残る和を最大化する",
+    "problem": "整数列の非空区間を選び、その中の高々 $K$ 点を削除する。少なくとも一要素を残すとき、最大の残存和と実現方法を求める。",
+    "result": "最大和、元の区間、削除した添字列。空の入力では `nullopt`。",
+    "path": "daily/algorithm/PuncturedMaximumSubarray.hpp",
+    "aliases": [
+      "LC1186",
+      "Maximum Subarray Sum with One Deletion",
+      "穴を開けた区間最大和"
+    ]
+  },
+  {
+    "id": "ordered-job-peak-partition",
+    "family": "range",
+    "title": "仕事順を保ち日ごとの最大難度の合計を最小化する",
+    "problem": "仕事列を順序を保ってちょうど $D$ 個の非空な日に分割する。一日の費用がその日の仕事の最大難度であるとき、総費用を最小化する。",
+    "result": "最小費用と任意で各日の終了位置（半開端）。分割不能なら `nullopt`。",
+    "path": "daily/algorithm/OrderedJobPeakPartition.hpp",
+    "aliases": [
+      "LC1335",
+      "Minimum Difficulty of a Job Schedule",
+      "区間最大値合計の最小分割"
+    ]
+  },
+  {
+    "id": "duplicate-penalty-block-partition",
+    "family": "range",
+    "title": "重複した値を全出現分数える料金で列を最小費用分割する",
+    "problem": "列を非空ブロックに分割する。一ブロックの費用を基本料金と、そのブロックで二回以上出現する各値の出現総数との和とし、総費用最小の分割を求める。",
+    "result": "最小費用と各ブロックの半開右端。",
+    "path": "daily/algorithm/DuplicatePenaltyPartition.hpp",
+    "aliases": [
+      "LC2547",
+      "Minimum Cost to Split an Array",
+      "トリム後重複料金の分割"
+    ]
+  }
+]

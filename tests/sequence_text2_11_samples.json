@@ -1,0 +1,164 @@
+{
+  "abc167_f": {
+    "url": "https://atcoder.jp/contests/abc167/tasks/abc167_f",
+    "cases": [
+      [
+        "2\r\n)\r\n(()",
+        "Yes"
+      ],
+      [
+        "2\r\n)(\r\n()",
+        "No"
+      ],
+      [
+        "4\r\n((()))\r\n((((((\r\n))))))\r\n()()()",
+        "Yes"
+      ],
+      [
+        "3\r\n(((\r\n)\r\n)",
+        "No"
+      ]
+    ]
+  },
+  "agc022_a": {
+    "url": "https://atcoder.jp/contests/agc022/tasks/agc022_a",
+    "cases": [
+      [
+        "atcoder",
+        "atcoderb"
+      ],
+      [
+        "abc",
+        "abcd"
+      ],
+      [
+        "zyxwvutsrqponmlkjihgfedcba",
+        "-1"
+      ],
+      [
+        "abcdefghijklmnopqrstuvwzyx",
+        "abcdefghijklmnopqrstuvx"
+      ]
+    ]
+  },
+  "agc026_c": {
+    "url": "https://atcoder.jp/contests/agc026/tasks/agc026_c",
+    "cases": [
+      [
+        "4\r\ncabaacba",
+        "4"
+      ],
+      [
+        "11\r\nmippiisssisssiipsspiim",
+        "504"
+      ],
+      [
+        "4\r\nabcdefgh",
+        "0"
+      ],
+      [
+        "18\r\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "9075135300"
+      ]
+    ]
+  },
+  "agc029_c": {
+    "url": "https://atcoder.jp/contests/agc029/tasks/agc029_c",
+    "cases": [
+      [
+        "3\r\n3 2 1",
+        "2"
+      ],
+      [
+        "5\r\n2 3 2 1 2",
+        "2"
+      ]
+    ]
+  },
+  "agc037_a": {
+    "url": "https://atcoder.jp/contests/agc037/tasks/agc037_a",
+    "cases": [
+      [
+        "aabbaa",
+        "4"
+      ],
+      [
+        "aaaccacabaababc",
+        "12"
+      ]
+    ]
+  },
+  "agc054_a": {
+    "url": "https://atcoder.jp/contests/agc054/tasks/agc054_a",
+    "cases": [
+      [
+        "4\r\nabba",
+        "2"
+      ],
+      [
+        "3\r\naba",
+        "-1"
+      ]
+    ]
+  },
+  "arc113_c": {
+    "url": "https://atcoder.jp/contests/arc113/tasks/arc113_c",
+    "cases": [
+      [
+        "accept",
+        "3"
+      ],
+      [
+        "atcoder",
+        "0"
+      ],
+      [
+        "anerroroccurred",
+        "16"
+      ]
+    ]
+  },
+  "arc145_a": {
+    "url": "https://atcoder.jp/contests/arc145/tasks/arc145_a",
+    "cases": [
+      [
+        "3\r\nBBA",
+        "Yes"
+      ],
+      [
+        "4\r\nABAB",
+        "No"
+      ]
+    ]
+  },
+  "arc155_a": {
+    "url": "https://atcoder.jp/contests/arc155/tasks/arc155_a",
+    "cases": [
+      [
+        "2\r\n6 2\r\nabbaab\r\n5 3\r\nabcbb",
+        "Yes\r\nNo"
+      ],
+      [
+        "3\r\n12 400378271514996652\r\nnjvhhvjnnjvh\r\n10 884633988115575508\r\nrrhiyvrrur\r\n36 71630165869626180\r\nvsxmxajrrduhhudrrjaxmxsvvsxmxajrrduh",
+        "Yes\r\nNo\r\nYes"
+      ]
+    ]
+  },
+  "arc140_a": {
+    "url": "https://atcoder.jp/contests/arc140/tasks/arc140_a",
+    "cases": [
+      [
+        "4 1\r\nabac",
+        "2"
+      ],
+      [
+        "10 0\r\naaaaaaaaaa",
+        "1"
+      ],
+      [
+        "6 1\r\nabcaba",
+        "3"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-uniform-nonmultiple-overwrite",
+    "family": "text",
+    "title": "倍数位置以外を上書きして最少手で単色化する",
+    "problem": "語と目標文字に対し、正整数を選び、その倍数でない位置を目標文字にする操作の最少回数と操作列を求める。",
+    "result": "選ぶ整数の列、または不可能",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-uniform-nonmultiple-overwrite",
+    "aliases": [
+      "CF1594C",
+      "Make Them Equal",
+      "倍数位置を温存",
+      "非倍数添字の上書き"
+    ]
+  },
+  {
+    "id": "text-divisible-letter-frequency-ceiling",
+    "family": "text",
+    "title": "各文字数が指定数の倍数となる次の語を求める",
+    "problem": "英小文字列と正整数に対し、同じ長さで入力以上かつ各文字の出現数が指定数の倍数となる辞書順最小の語を求める。",
+    "result": "最小語、または不可能",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-divisible-letter-frequency-ceiling",
+    "aliases": [
+      "CF1493C",
+      "K-Beautiful Strings",
+      "出現数全てが倍数",
+      "辞書順下限と頻数"
+    ]
+  },
+  {
+    "id": "text-balanced-every-window-fill",
+    "family": "text",
+    "title": "全ての指定幅窓が均衡するように穴を埋める",
+    "problem": "0・1・疑問符の列と窓幅に対し、各窓の0と1が同数になる辞書順最小の補完を求める。",
+    "result": "完成列、または不可能",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-balanced-every-window-fill",
+    "aliases": [
+      "CF1404A",
+      "Balanced Bitstring",
+      "全窓の零の数が半分",
+      "周期剰余類の矛盾"
+    ]
+  },
+  {
+    "id": "text-construct-adjacent-lcp-schedule",
+    "family": "text",
+    "title": "隣接語の共通接頭辞長を指定して語列を構成する",
+    "problem": "非負整数列に対し、隣接する各語対の最長共通接頭辞長が順に指定値となる二文字アルファベットの等長語列を構成する。",
+    "result": "全ての語を返す構成証人",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-construct-adjacent-lcp-schedule",
+    "aliases": [
+      "CF1384A",
+      "Common Prefixes",
+      "隣接LCP長の指定",
+      "二文字で語を構成"
+    ]
+  },
+  {
+    "id": "text-delete-ten-inversion-shortlex",
+    "family": "text",
+    "title": "隣接する10の片方を消して短い順で最小にする",
+    "problem": "二進語に対し、隣接する10からどちらか1字を消す操作で到達する最短の語のうち、辞書順最小のものを求める。",
+    "result": "最短長・同長なら辞書順最小の結果",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-delete-ten-inversion-shortlex",
+    "aliases": [
+      "CF1369B",
+      "AccurateLee",
+      "隣接逆転から消去",
+      "二進語の短辞書順"
+    ]
+  },
+  {
+    "id": "text-erase-alphabet-neighbor-exposure",
+    "family": "text",
+    "title": "直前のアルファベット文字に隣接する文字を最多消去する",
+    "problem": "英小文字列に対し、直前のアルファベット文字が左右に隣接する文字だけ消せるとき、最多消去を達成する手順を求める。",
+    "result": "消す元の添字を時系列で返す",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-erase-alphabet-neighbor-exposure",
+    "aliases": [
+      "CF1321C",
+      "Remove Adjacent",
+      "一つ小さい文字に隣接",
+      "露出した文字の消去"
+    ]
+  },
+  {
+    "id": "text-period-prefix-signed-balance",
+    "family": "text",
+    "title": "無限反復する二進語の接頭辞で指定の収支となる回数を数える",
+    "problem": "非空の二進語と整数に対し、語を無限に反復したとき、0の数から1の数を引いた値が指定値になる接頭辞数を求める。",
+    "result": "有限個数、または無限の区別",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-period-prefix-signed-balance",
+    "aliases": [
+      "CF1295B",
+      "Infinite Prefixes",
+      "無限周期語の収支",
+      "目標の累積差"
+    ]
+  },
+  {
+    "id": "text-periodic-decimal-ceiling",
+    "family": "text",
+    "title": "指定周期を持つ同じ桁数の最小の上側表記を作る",
+    "problem": "非空の十進表記と周期に対し、入力以上かつ指定周期を持つ同じ文字数の辞書順最小表記を求める。",
+    "result": "固定長の十進表記",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-periodic-decimal-ceiling",
+    "aliases": [
+      "CF1268A",
+      "Long and Beautiful Integer",
+      "周期付き十進繰上げ",
+      "小さくない周期数"
+    ]
+  },
+  {
+    "id": "text-construct-1337-embeddings",
+    "family": "text",
+    "title": "1337という部分列が指定数だけ現れる語を作る",
+    "problem": "非負整数に対し、部分列1337の添字の選び方が指定数に等しい1・3・7だけの語を求める。",
+    "result": "指定の埋込み数を実現する1語",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-construct-1337-embeddings",
+    "aliases": [
+      "CF1202D",
+      "Print a 1337-string",
+      "三角数で部分列数構成",
+      "指定した埋込み数"
+    ]
+  },
+  {
+    "id": "text-least-positive-decimal-split-sum",
+    "family": "text",
+    "title": "正の整数表記を一度切って二数の和を最小化する",
+    "problem": "先頭0のない正の十進表記に対し、両片を先頭0のない正整数にする一つの切れ目のうち、和を最小にするものを求める。",
+    "result": "切れ目と多倍長の正確な和、または不可能",
+    "path": "daily/string/DivisibilityAndPeriodEdits.hpp",
+    "anchor": "text-least-positive-decimal-split-sum",
+    "aliases": [
+      "CF1181B",
+      "Split a Number",
+      "十進二分割の最小和",
+      "先頭零のない両側"
+    ]
+  }
+]

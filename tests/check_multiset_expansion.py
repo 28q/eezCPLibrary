@@ -49,7 +49,22 @@ with tempfile.TemporaryDirectory() as d:
         for task,record in json.loads(fixture.read_text()).items():
             for case,answer in record["cases"]:
                 actual=subprocess.run([str(exe),task],input=case,capture_output=True,text=True,check=True).stdout
-                if "rel_tol" in record:
+                if record.get("validator") == "three-counter-witness":
+                    words = case.split()
+                    n, *stock = map(int, words[:4])
+                    out, expected = actual.split(), answer.split()
+                    assert out and out[0] == expected[0], (task,case,actual)
+                    if out[0] == "No":
+                        assert len(out) == 1
+                    else:
+                        assert len(stock)==3 and len(out)==n+1 and len(words)==n+4
+                        for pair, dest in zip(words[4:], out[1:]):
+                            assert len(dest)==1 and dest in pair, (task,case,actual)
+                            source = next(c for c in pair if c != dest)
+                            stock[ord(source)-65] -= 1
+                            stock[ord(dest)-65] += 1
+                            assert min(stock)>=0, (task,case,actual)
+                elif "rel_tol" in record:
                     assert len(actual.split())==1 and math.isclose(float(actual),float(answer),rel_tol=record["rel_tol"]),(task,case,actual,answer)
                 else:
                     assert actual.split()==answer.split(),(task,case,actual,answer)
