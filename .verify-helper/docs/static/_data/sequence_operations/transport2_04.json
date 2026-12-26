@@ -1,0 +1,132 @@
+[
+  {
+    "id": "simultaneous-meeting-news",
+    "family": "transport",
+    "title": "同時刻の面会を伝って知らせが届く最初の時刻",
+    "problem": "時刻付きの二者面会で既知の知らせは即時に伝わり、同じ時刻の別の面会にも引き継げる。各人の初受領時刻を求める。",
+    "result": "各人の最初の受領時刻",
+    "path": "daily/algorithm/SimultaneousMeetingNews.hpp",
+    "aliases": [
+      "LC2092",
+      "Find All People With Secret",
+      "同時刻の面会 即時伝播"
+    ]
+  },
+  {
+    "id": "single-mode-switch-tour",
+    "family": "transport",
+    "title": "途中で一度だけ車から列車へ乗り換える最少料金",
+    "problem": "非対称も許す都市間距離表に対し、前半と後半で料金規則が異なる移動の最少料金と乗換地点。",
+    "result": "最少運賃と乗り換える都市",
+    "path": "daily/algorithm/SingleModeSwitchTrip.hpp",
+    "aliases": [
+      "ABC325E",
+      "Our clients please wait a moment",
+      "車から列車 一度だけ乗り換え"
+    ]
+  },
+  {
+    "id": "time-silver-rail-exchange",
+    "family": "transport",
+    "title": "銀貨と時間を使う列車と両替所の最早到着",
+    "problem": "列車ごとに銀貨・時間が必要で各都市に固定枚数の両替操作があるとき、初期資金から各都市までの最少所要時間。",
+    "result": "各都市の最短所要時間",
+    "path": "daily/algorithm/TimeSilverRailExchange.hpp",
+    "aliases": [
+      "ABC164E",
+      "Two Currencies",
+      "銀貨両替 鉄道時間"
+    ]
+  },
+  {
+    "id": "route-ordered-trade",
+    "family": "transport",
+    "title": "前向き街道で移動前後に一度ずつ取引するときの最大差益",
+    "problem": "番号が増加する道を少なくとも一度通り、先の街で購入し後の街で売却する最大差益とその二地点。",
+    "result": "最大利益と売買都市の組",
+    "path": "daily/algorithm/RouteOrderedTrade.hpp",
+    "aliases": [
+      "ABC188E",
+      "Peddler",
+      "前向き路線 売買二地点"
+    ]
+  },
+  {
+    "id": "cyclic-preferred-server",
+    "family": "transport",
+    "title": "順繰りに指名されるサーバーが満員なら依頼を破棄する",
+    "problem": "依頼ごとの指名番号から巡回順で最初の空きサーバーが処理、全員ビジーなら破棄。担当と処理回数を求める。",
+    "result": "各依頼の担当番号・全担当回数",
+    "path": "daily/algorithm/CyclicPreferredServer.hpp",
+    "aliases": [
+      "LC1606",
+      "Find Servers That Handled Most Number of Requests",
+      "巡回指名 サーバ棄却"
+    ]
+  },
+  {
+    "id": "wheel-last-profitable-turn",
+    "family": "transport",
+    "title": "待ち客を載せる観覧車の利益が最大になる運転回数",
+    "problem": "各回の到着客・定員・運賃・運転費を与え、先頭から連続して営業して累積利益が最大になる停止時点。",
+    "result": "最大純利益と最初の停止回",
+    "path": "daily/algorithm/WheelLastProfitableTurn.hpp",
+    "aliases": [
+      "LC1599",
+      "Maximum Profit of Operating a Centennial Wheel",
+      "観覧車 営業停止時刻"
+    ]
+  },
+  {
+    "id": "stack-washable-arrival-prefix",
+    "family": "transport",
+    "title": "食器を仮置きして番号順に回収できる最長到着列",
+    "problem": "食器を到着順に既存の山または一番右の新しい山に積み、左端の山からだけ回収する。昇順回収できる最長接頭辞を求める。",
+    "result": "食器を昇順に回収できる最長接頭辞長",
+    "path": "daily/algorithm/StackWashableArrivalPrefix.hpp",
+    "aliases": [
+      "USACO2019FEBDISHES",
+      "USACO Dishwashing",
+      "食器仮置き 最長処理接頭辞"
+    ]
+  },
+  {
+    "id": "daily-open-road-migration",
+    "family": "transport",
+    "title": "毎日一本開く区間を使い各旅行者が到着する最初の日",
+    "problem": "各日に指定された閉区間内なら移動自由。複数の出発点・行先に対して最も早い到着日を求める。",
+    "result": "旅客ごとの最早到着日",
+    "path": "daily/algorithm/DailyOpenRoadMigration.hpp",
+    "aliases": [
+      "ABC024C",
+      "民族大移動 日別通行区間",
+      "Daily migration intervals"
+    ]
+  },
+  {
+    "id": "alternating-barter-chain",
+    "family": "transport",
+    "title": "交互の贈答で価値差条件を保ち終端の品につなげる",
+    "problem": "二者の品ごとに両者の評価額がある。受取側が評価0なら終了、それ以外は直前と近い評価の品を返す。各開始品の最少贈答回数。",
+    "result": "各開始品から双方が満足するまでの最少個数",
+    "path": "daily/algorithm/AlternatingBarterChain.hpp",
+    "aliases": [
+      "USACO2017DECPIEPIE",
+      "A Pie for a Pie",
+      "交互の贈り物 最短評価鎖"
+    ]
+  },
+  {
+    "id": "joint-walk-radio-cost",
+    "family": "transport",
+    "title": "二人が所定ルート上で待ち合わせながら通信費を最小にする",
+    "problem": "二人に各自の順序付き座標列がある。一手で一人または二人が次へ進むとき、その後の距離二乗の総和を最小化する。",
+    "result": "最少通信エネルギー",
+    "path": "daily/algorithm/JointWalkRadioCost.hpp",
+    "aliases": [
+      "USACO2016JANRADIO",
+      "Radio Contact",
+      "同時歩行 距離二乗費用"
+    ]
+  }
+]

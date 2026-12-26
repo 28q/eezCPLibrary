@@ -40,7 +40,10 @@
       "weighted-fifo-server-dispatch",
       "grouped-arrival-queue",
       "minimum-dance-stage",
-      "nonpreemptive-seniority"
+      "nonpreemptive-seniority",
+      "cyclic-preferred-server",
+      "wheel-last-profitable-turn",
+      "stack-washable-arrival-prefix"
     ]
   },
   {
@@ -87,7 +90,8 @@
       "sun-charge-walk",
       "neighbor-unit-transfer",
       "fuel-counted-city-walks",
-      "calendar-ride-passes"
+      "calendar-ride-passes",
+      "alternating-barter-chain"
     ]
   },
   {
@@ -137,7 +141,11 @@
       "target-shortest-road-signs",
       "downhill-enjoyment-trip",
       "directed-arc-closure-detours",
-      "full-tank-refuel-hops"
+      "full-tank-refuel-hops",
+      "simultaneous-meeting-news",
+      "single-mode-switch-tour",
+      "time-silver-rail-exchange",
+      "route-ordered-trade"
     ]
   },
   {
@@ -161,7 +169,8 @@
       "ordered-dual-checklist",
       "degrading-tire-race",
       "rest-stop-lead-rewards",
-      "booster-checkpoint-tour"
+      "booster-checkpoint-tour",
+      "daily-open-road-migration"
     ]
   },
   {
@@ -176,7 +185,8 @@
       "reflecting-robot-annihilation",
       "line-cascade-radius",
       "repeating-robot-footprint",
-      "restart-die-road"
+      "restart-die-road",
+      "joint-walk-radio-cost"
     ]
   }
 ]
