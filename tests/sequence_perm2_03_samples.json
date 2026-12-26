@@ -1,0 +1,297 @@
+{
+  "ABC199E": {
+    "source": "https://atcoder.jp/contests/abc199/tasks/abc199_e?lang=en",
+    "cases": [
+      [
+        "3 1\n2 2 1",
+        "4"
+      ],
+      [
+        "5 2\n3 3 2\n4 4 3",
+        "90"
+      ],
+      [
+        "18 0",
+        "6402373705728000"
+      ]
+    ]
+  },
+  "ABC468G": {
+    "source": "https://atcoder.jp/contests/abc468/tasks/abc468_g?lang=en",
+    "cases": [
+      [
+        "3\noxo",
+        "2"
+      ],
+      [
+        "7\nxxxxxxx",
+        "0"
+      ],
+      [
+        "15\noxxxoxxxxxooxxo",
+        "1627648"
+      ]
+    ]
+  },
+  "ABC371G": {
+    "source": "https://atcoder.jp/contests/abc371/tasks/abc371_g?lang=en",
+    "cases": [
+      [
+        "6\n3 1 5 6 2 4\n4 3 1 6 2 5",
+        "1 4 2 5 3 6"
+      ],
+      [
+        "8\n3 5 8 7 2 6 1 4\n1 2 3 4 5 6 7 8",
+        "1 2 3 4 5 6 7 8"
+      ],
+      [
+        "26\n24 14 4 20 15 19 16 11 23 22 12 18 21 3 6 8 26 2 25 7 13 1 5 9 17 10\n15 3 10 1 13 19 22 24 20 4 14 23 7 26 25 18 11 6 9 12 2 21 5 16 8 17",
+        "4 1 22 18 20 13 14 6 15 11 3 26 2 12 5 23 9 10 25 24 7 17 16 21 19 8"
+      ]
+    ]
+  },
+  "ARC132C": {
+    "source": "https://atcoder.jp/contests/arc132/tasks/arc132_c?lang=en",
+    "cases": [
+      [
+        "4 2\n3 -1 1 -1",
+        "2"
+      ],
+      [
+        "5 1\n2 3 4 5 -1",
+        "0"
+      ],
+      [
+        "16 5\n-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+        "794673086"
+      ]
+    ]
+  },
+  "ARC198C": {
+    "source": "https://atcoder.jp/contests/arc198/tasks/arc198_c?lang=en",
+    "cases": [
+      [
+        "4\n2 2 1 4\n3 2 2 2",
+        "Yes"
+      ],
+      [
+        "6\n5 4 4 3 4 2\n5 1 2 3 4 1",
+        "No"
+      ],
+      [
+        "7\n2 4 2 4 3 2 5\n5 4 3 2 5 1 2",
+        "Yes"
+      ]
+    ],
+    "normalization": "Output projected to official feasibility; adapter validates its own constructive witness."
+  },
+  "ARC218E": {
+    "source": "https://atcoder.jp/contests/arc218/tasks/arc218_e?lang=en",
+    "cases": [
+      [
+        "3 2\n1 3 2\n1 1\n2 1",
+        "4\n4"
+      ],
+      [
+        "4 4\n3 2 4 1\n2 1\n2 2\n3 3\n1 4",
+        "11\n28\n67\n242"
+      ],
+      [
+        "10 7\n7 9 3 10 5 2 4 6 8 1\n2 29\n1 86\n3 30\n8 64\n1 24\n1 9\n5 55",
+        "29362950\n633265500\n847469581\n741165544\n385334408\n653522086\n169485402"
+      ]
+    ]
+  },
+  "ABC302G": {
+    "source": "https://atcoder.jp/contests/abc302/tasks/abc302_g?lang=en",
+    "cases": [
+      [
+        "6\n3 4 1 1 2 4",
+        "3"
+      ],
+      [
+        "4\n2 3 4 1",
+        "3"
+      ]
+    ]
+  },
+  "AGC006B": {
+    "source": "https://atcoder.jp/contests/agc006/tasks/agc006_b?lang=en",
+    "cases": [
+      [
+        "4 4",
+        "Yes"
+      ],
+      [
+        "2 1",
+        "No"
+      ]
+    ],
+    "normalization": "Output projected to official feasibility; adapter validates its own constructive witness."
+  },
+  "ABC380G": {
+    "source": "https://atcoder.jp/contests/abc380/tasks/abc380_g?lang=en",
+    "cases": [
+      [
+        "4 2\n1 4 2 3",
+        "166374061"
+      ],
+      [
+        "1 1\n1",
+        "0"
+      ],
+      [
+        "10 6\n7 4 10 5 6 1 8 2 3 9",
+        "499122200"
+      ]
+    ]
+  },
+  "AGC054C": {
+    "source": "https://atcoder.jp/contests/agc054/tasks/agc054_c?lang=en",
+    "cases": [
+      [
+        "3 1\n3 1 2",
+        "2"
+      ],
+      [
+        "4 3\n4 3 2 1",
+        "1"
+      ],
+      [
+        "5 2\n4 2 1 5 3",
+        "3"
+      ]
+    ]
+  },
+  "ABC431G": {
+    "source": "https://atcoder.jp/contests/abc431/tasks/abc431_g?lang=en",
+    "cases": [
+      [
+        "4 3\n1 2 1 2\n1\n3\n5",
+        "1 1 2 2\n1 2 1 2\n2 1 1 2"
+      ],
+      [
+        "10 10\n1 1 2 7 6 3 5 7 3 3\n21\n36\n9\n17\n13\n24\n7\n45\n33\n1",
+        "1 1 2 7 6 7 5 3 3 3\n1 7 2 1 6 3 5 7 3 3\n1 1 2 7 5 3 6 7 3 3\n1 1 2 7 6 3 5 7 3 3\n1 1 2 7 6 3 5 3 7 3\n1 1 3 7 6 3 5 7 2 3\n1 1 2 7 3 3 5 7 6 3\n7 1 2 7 6 3 5 1 3 3\n1 3 2 7 6 3 5 7 3 1\n1 1 2 3 6 3 5 7 3 7"
+      ]
+    ],
+    "normalization": "Project each official and actual valid swap pair to the resulting array to accommodate multiple valid pairs."
+  },
+  "ARC214E": {
+    "source": "https://atcoder.jp/contests/arc214/tasks/arc214_e?lang=en",
+    "cases": [
+      [
+        "3\n5 4\n3 1 4 1 5\n5 1 3 1 4\n2 1000000000\n1 2\n2 1\n10 13\n1 2 3 4 5 6 7 8 9 10\n10 9 8 7 6 5 4 3 2 1",
+        "2\n-1\n5"
+      ]
+    ]
+  },
+  "ARC195D": {
+    "source": "https://atcoder.jp/contests/arc195/tasks/arc195_d?lang=en",
+    "cases": [
+      [
+        "3\n5\n1 1 2 1 2\n4\n4 2 1 3\n11\n1 2 1 2 1 2 1 2 1 2 1",
+        "3\n4\n8"
+      ]
+    ]
+  },
+  "ABC237G": {
+    "source": "https://atcoder.jp/contests/abc237/tasks/abc237_g?lang=en",
+    "cases": [
+      [
+        "5 2 1\n1 4 5 2 3\n1 3 5\n2 1 3",
+        "3"
+      ],
+      [
+        "7 3 3\n7 5 3 1 2 4 6\n1 1 7\n2 3 6\n2 5 7",
+        "7"
+      ]
+    ]
+  },
+  "AGC003C": {
+    "source": "https://atcoder.jp/contests/agc003/tasks/agc003_c?lang=en",
+    "cases": [
+      [
+        "4\n2\n4\n3\n1",
+        "1"
+      ],
+      [
+        "5\n10\n8\n5\n3\n2",
+        "0"
+      ]
+    ]
+  },
+  "CF1792D": {
+    "source": "https://codeforces.com/problemset/problem/1792/D",
+    "cases": [
+      [
+        "3\n3 4\n2 4 1 3\n1 2 4 3\n2 1 3 4\n2 2\n1 2\n2 1\n8 10\n3 4 9 6 10 2 7 8 1 5\n3 9 1 8 5 7 4 10 2 6\n3 10 1 7 5 9 6 4 2 8\n1 2 3 4 8 6 10 7 9 5\n1 2 3 4 10 6 8 5 7 9\n9 6 1 2 10 4 7 8 3 5\n7 9 3 2 5 6 4 8 1 10\n9 4 3 7 5 6 1 10 8 2",
+        "1 4 4\n2 2\n10 8 1 6 8 10 1 7"
+      ]
+    ]
+  },
+  "CF1833D": {
+    "source": "https://codeforces.com/problemset/problem/1833/D",
+    "cases": [
+      [
+        "9\n5\n2 3 1 5 4\n9\n4 1 6 7 2 8 5 3 9\n4\n4 3 2 1\n2\n2 1\n6\n3 2 4 1 5 6\n7\n3 2 1 5 7 6 4\n10\n10 2 5 6 1 9 3 8 4 7\n4\n4 2 1 3\n1\n1",
+        "5 4 1 3 2\n9 4 1 6 7 2 8 5 3\n3 2 1 4\n1 2\n6 5 3 2 4 1\n7 6 4 5 3 2 1\n9 3 8 4 7 1 10 2 5 6\n3 4 2 1\n1"
+      ]
+    ]
+  },
+  "CF1374F": {
+    "source": "https://codeforces.com/problemset/problem/1374/F",
+    "normalization": "Output projected to feasibility; validate own sorting witness and official length limit.",
+    "cases": [
+      [
+        "5\n5\n1 2 3 4 5\n5\n5 4 3 2 1\n8\n8 4 5 2 3 6 7 3\n7\n5 2 1 6 4 7 3\n6\n1 2 3 3 6 4",
+        "Yes Yes Yes No Yes"
+      ]
+    ]
+  },
+  "CF1450D": {
+    "source": "https://codeforces.com/problemset/problem/1450/D",
+    "cases": [
+      [
+        "5\n5\n1 5 3 4 2\n4\n1 3 2 1\n5\n1 3 3 3 2\n10\n1 2 3 4 5 6 7 8 9 10\n3\n3 3 2",
+        "10111 0001 00111 1111111111 000"
+      ]
+    ]
+  },
+  "LC3193": {
+    "source": "https://leetcode.com/problems/count-the-number-of-inversions/",
+    "normalization": "Convert method arguments to n, requirement count, then (end,cnt) pairs.",
+    "cases": [
+      [
+        "3 2\n2 2\n0 0",
+        "2"
+      ],
+      [
+        "3 3\n2 2\n1 1\n0 0",
+        "1"
+      ],
+      [
+        "2 2\n0 0\n1 0",
+        "1"
+      ]
+    ]
+  },
+  "LC1409": {
+    "source": "https://leetcode.com/problems/queries-on-a-permutation-with-key/",
+    "normalization": "Convert method arguments to m, query count and query list.",
+    "cases": [
+      [
+        "5 4\n3 1 2 1",
+        "2 1 2 1"
+      ],
+      [
+        "4 4\n4 1 2 2",
+        "3 1 2 0"
+      ],
+      [
+        "8 5\n7 5 5 8 3",
+        "6 5 0 7 5"
+      ]
+    ]
+  }
+}

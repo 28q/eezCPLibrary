@@ -18,7 +18,13 @@
       "adjacent-swaps-to-pair-mates",
       "position-drift-adjacent-swaps",
       "sort-by-unlocking-adjacent-indices",
-      "pack-prescribed-extreme-words"
+      "pack-prescribed-extreme-words",
+      "adjacent-triple-right-rotation-sort",
+      "minimum-exact-k-adjacent-swap-packages",
+      "minimum-paid-adjacent-swaps-with-free-distance-two",
+      "minimum-path-parallel-swap-rounds",
+      "minimum-adjacent-swaps-to-mountain-order",
+      "minimum-two-row-adjacent-swaps-for-lex-comparison"
     ]
   },
   {
@@ -50,7 +56,9 @@
       "arbitrary-inversion-only-swap-reachability",
       "capacity-fatigue-permutation-sort",
       "interval-extrema-position-swap",
-      "minimum-arbitrary-swaps-to-alternate-classes"
+      "minimum-arbitrary-swaps-to-alternate-classes",
+      "error-drift-arbitrary-swaps",
+      "four-symbol-optimal-arbitrary-swaps"
     ]
   },
   {
@@ -80,7 +88,10 @@
       "single-element-relocation",
       "single-sequence-splice",
       "suffix-front-rotation-walks",
-      "equal-endpoint-left-rotation-reachability"
+      "equal-endpoint-left-rotation-reachability",
+      "largest-reverse-and-block-reorder-once",
+      "minimum-fixed-width-reversal-schedule",
+      "maximum-endpoint-difference-after-one-segment-rotation"
     ]
   },
   {
@@ -109,7 +120,11 @@
       "swap-schedule-omitted-interval-index",
       "lexicographic-pair-swap-subrange",
       "nondecreasing-prefix-bubble-inversion-profile",
-      "inverse-and-point-swap-permutation"
+      "inverse-and-point-swap-permutation",
+      "split-reversal-inversion-sum-index",
+      "move-to-front-permutation-query-ranks",
+      "track-label-under-range-sorts",
+      "inverse-compose-permutation-recurrence"
     ]
   },
   {
@@ -144,7 +159,11 @@
       "all-shortest-contiguous-erasures-for-sorting",
       "construct-half-extrema-permutation",
       "permute-to-prescribed-mirror-pair-sums",
-      "minimum-alphabet-comparison-pattern"
+      "minimum-alphabet-comparison-pattern",
+      "median-pyramid-permutation-construction",
+      "equalize-via-permutation-additions",
+      "minimum-parity-changes-under-partial-permutation-fill",
+      "maximize-lis-of-gaps-with-fixed-first"
     ]
   },
   {
@@ -165,7 +184,11 @@
       "restore-permutation-prefix-extrema-pair",
       "restore-permutation-adjacent-maxima",
       "restore-permutation-absolute-adjacent-gaps",
-      "inverse-position-valued-insertion"
+      "inverse-position-valued-insertion",
+      "sliding-minimum-permutation-window-profile",
+      "restore-from-smaller-predecessor-value-sums",
+      "restore-circular-prefix-record-counts",
+      "restore-path-from-unordered-adjacent-pairs"
     ]
   },
   {
@@ -190,7 +213,24 @@
       "count-permutations-exact-absolute-displacement",
       "count-band-avoiding-permutations",
       "count-permutation-pairs-comparison-agreement",
-      "sum-inversions-over-all-single-reversals"
+      "sum-inversions-over-all-single-reversals",
+      "count-permutations-with-prefix-threshold-bounds",
+      "count-permutations-with-contiguous-smallest-flags",
+      "count-partial-permutations-with-bounded-displacement",
+      "count-permutations-with-prefix-inversion-checkpoints",
+      "roughly-sorted-inversion-cap-preimages",
+      "count-permutations-with-two-sided-records",
+      "random-window-shuffle-inversion-rational",
+      "ranked-arbitrary-single-swap-index",
+      "count-partial-one-pass-bubble-preimages",
+      "count-minimum-pair-projections-of-partial-permutation",
+      "sum-distance-weighted-inversions-after-reversals",
+      "count-random-stable-digit-sort-schedules",
+      "sum-inversions-after-all-subsequence-sorts",
+      "count-index-value-common-divisor-pairs",
+      "sum-all-decimal-block-permutation-concatenations",
+      "count-and-balanced-split-reorders",
+      "probability-sort-success-by-random-prefix-operations"
     ]
   },
   {
@@ -217,7 +257,17 @@
       "weighted-end-or-arbitrary-reinsertion-sort",
       "minimum-inversion-stable-interleaving",
       "rotation-inversions-all-fixed-strides",
-      "max-position-matches-cyclic-offset"
+      "max-position-matches-cyclic-offset",
+      "least-fixed-permutation-repetition",
+      "maximum-identity-prefix-composition",
+      "minimum-adjacent-swaps-and-prefix-erasure",
+      "weighted-boundary-adjacent-swap-distance",
+      "minimum-cut-reorder-and-point-edit-cost",
+      "minimum-direction-priced-unit-rotation-sort",
+      "maximize-hamming-by-cycle-choices",
+      "minimum-arbitrary-swaps-to-cyclic-sorted-order",
+      "maximize-directed-gcd-pair-score",
+      "maximize-balanced-lis-lds-reordering"
     ]
   }
 ]
