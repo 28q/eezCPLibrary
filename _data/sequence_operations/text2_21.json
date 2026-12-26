@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-first-or-second-erasure-length-profile",
+    "family": "text",
+    "title": "先頭か2文字目の消去で残る異なる語を長さ別に数える",
+    "problem": "語の先頭または2文字目を繰り返し消せるとき、各長さで到達できる異なる語の個数を求める。",
+    "result": "空語を含む長さ別個数",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-first-or-second-erasure-length-profile",
+    "aliases": [
+      "CF1917B",
+      "Erase First or Second Letter",
+      "先頭二択の削除",
+      "末尾固定の残存語"
+    ]
+  },
+  {
+    "id": "text-deletion-free-swaps-avoid-source-prefix",
+    "family": "text",
+    "title": "自由交換と最少削除で元の接頭辞と全位置を違える",
+    "problem": "語に対し、文字を自由に交換し、一部を削除して、同じ長さの元語接頭辞と全位置で文字が異なる語を作る最少削除数を求める。",
+    "result": "最少削除数と結果の一例",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-deletion-free-swaps-avoid-source-prefix",
+    "aliases": [
+      "CF1913B",
+      "Swap and Delete",
+      "位置ごとの禁止字を避ける",
+      "接頭辞との完全不一致"
+    ]
+  },
+  {
+    "id": "text-sort-largest-subsequence-right-rotation",
+    "family": "text",
+    "title": "毎回最大の部分列だけを右回転して整列する",
+    "problem": "語に対し、その時点の辞書順最大部分列を1つ右循環する操作だけで昇順にできるか、できるなら最少回数を求める。",
+    "result": "最少回数と初回の選択添字、あるいは不可能",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-sort-largest-subsequence-right-rotation",
+    "aliases": [
+      "CF1905C",
+      "Largest Subsequence",
+      "最大部分列の強制回転",
+      "後方最大位置列"
+    ]
+  },
+  {
+    "id": "text-sum-boundary-pair-collapsed-lengths",
+    "family": "text",
+    "title": "語の順序対すべてで境界の一致文字を消した後の長さを合計する",
+    "problem": "複数語に対し、順序対ごとに左語末尾と右語先頭が一致する間は双方を消し、残った総長を全組で合計する。",
+    "result": "同じ語同士の対も含む長さの合計",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-sum-boundary-pair-collapsed-lengths",
+    "aliases": [
+      "CF1902E",
+      "Collapsing Strings",
+      "接合境界の対消滅",
+      "逆順照合トライ"
+    ]
+  },
+  {
+    "id": "text-backspace-by-case-class",
+    "family": "text",
+    "title": "小文字用と大文字用の独立した消去キーを再生する",
+    "problem": "英字のキー列に対し、bは直近の小文字、Bは直近の大文字を消去するとき、最後の表示を求める。",
+    "result": "入力順に残る表示語",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-backspace-by-case-class",
+    "aliases": [
+      "CF1907B",
+      "YetnotherrokenKeoard",
+      "大小別バックスペース",
+      "大文字小文字の履歴消去"
+    ]
+  },
+  {
+    "id": "text-sum-attainable-nonpalindromic-factor-lengths",
+    "family": "text",
+    "title": "区間中に非回文が存在する長さを重複なく合計する",
+    "problem": "語と複数の区間に対し、区間内に長さ $k$ の非回文部分文字列が存在する各 $k$ を1回ずつ足した値を求める。",
+    "result": "半開区間ごとの長さの和",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-sum-attainable-nonpalindromic-factor-lengths",
+    "aliases": [
+      "CF1943B",
+      "Non-Palindromic Substring",
+      "異なる非回文の長さ和",
+      "距離2不一致による区間照会"
+    ]
+  },
+  {
+    "id": "text-minimum-binary-pieces-to-sort-by-rearrangement",
+    "family": "text",
+    "title": "区切った二進語を並べ替えて整列する最小片数を求める",
+    "problem": "二進語に対し、連続片に切り分け、各片内の順序を保って片を並べ替えた結果が昇順となる最少片数を求める。",
+    "result": "元語の分割と最少片の並べ順",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-minimum-binary-pieces-to-sort-by-rearrangement",
+    "aliases": [
+      "CF1971D",
+      "Binary Cut",
+      "二進ソートの最小カット",
+      "各片の順序を保存"
+    ]
+  },
+  {
+    "id": "text-shortest-superword-with-factor-and-subsequence",
+    "family": "text",
+    "title": "一方を連続に、他方を部分列に含む最短語を構成する",
+    "problem": "二語に対し、一方を連続部分文字列として、他方を部分列として含む最短の語を求める。",
+    "result": "最短語と連続部分の開始位置",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-shortest-superword-with-factor-and-subsequence",
+    "aliases": [
+      "CF1989B",
+      "Substring and Subsequence",
+      "部分語と部分列の最短上界語",
+      "連続制約付き上位語"
+    ]
+  },
+  {
+    "id": "text-minimum-two-display-append-copy-plan",
+    "family": "text",
+    "title": "2画面への追記と全体コピーで2語を最短時間で入力する",
+    "problem": "空の2画面に対し、一方への1字追記または一方の内容で他方を上書きする操作で指定の2語を表示する最小時間を求める。",
+    "result": "最小時間と共有してコピーする接頭辞長",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-minimum-two-display-append-copy-plan",
+    "aliases": [
+      "CF2025A",
+      "Two Screens",
+      "2画面入力と全体複写",
+      "接頭辞共有タイピング"
+    ]
+  },
+  {
+    "id": "text-maximize-decimal-decrement-left-swaps",
+    "family": "text",
+    "title": "左へ1つ進むたびに桁を1減らせる十進語を最大化する",
+    "problem": "十進桁列に対し、正の桁を1減らして左の桁と交換する操作を繰り返して得られる辞書順最大語を求める。",
+    "result": "最大語と、現在位置から左へ動かす区間の圧縮列",
+    "path": "daily/string/PrefixErasureAndScreenPlans.hpp",
+    "anchor": "text-maximize-decimal-decrement-left-swaps",
+    "aliases": [
+      "CF2050D",
+      "Digital String Maximization",
+      "左移動で桁を消費",
+      "十進桁の左移動最大化"
+    ]
+  }
+]

@@ -15,6 +15,23 @@ data:
     title: "\u6A2A\u30FB\u659C\u3081\u306B\u96A3\u63A5\u3057\u306A\u3044\u5EA7\u5E2D\
       \u914D\u7F6E\u3092\u6700\u5927\u5316\u3059\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/MaximumZebraNeighbors.hpp
+    title: "\u672A\u78BA\u5B9A\u30BB\u30EB\u3092\u5857\u308A\u96A3\u308A\u5408\u3046\
+      \u7570\u8272\u5BFE\u3092\u6700\u5927\u306B\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationStructuralOptimization.hpp
+    title: "\u30D6\u30ED\u30C3\u30AF\u30FB\u65B9\u5411\u4ED8\u304D\u56DE\u8EE2\u30FB\
+      \u30B5\u30A4\u30AF\u30EB\u9078\u629E\u306E\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/RectangleTokenAssignments.hpp
+    title: "\u9577\u65B9\u5F62\u5236\u7D04\u3064\u304D\u306E\u99D2\u3092\u5225\u3005\
+      \u306E\u884C\u30FB\u5217\u306B\u3067\u304D\u308B\u3060\u3051\u7F6E\u304F"
+  - icon: ':warning:'
+    path: daily/algorithm/RookStoneCut.hpp
+    title: "\u540C\u884C\u30FB\u540C\u5217\u3078\u8DF3\u3079\u308B\u8DB3\u5834\u304B\
+      \u3089\u6700\u5C11\u4F55\u500B\u3092\u5916\u305B\u3070\u4E8C\u5730\u70B9\u3092\
+      \u5206\u96E2\u3067\u304D\u308B\u304B"
+  - icon: ':warning:'
     path: daily/algorithm/SingleRoundStockDelivery.hpp
     title: "\u914D\u9054\u3092\u4E2D\u7D99\u305B\u305A1\u30E9\u30A6\u30F3\u30C9\u3067\
       \u5728\u5EAB\u3092\u5408\u308F\u305B\u308B"
@@ -58,6 +75,10 @@ data:
     path: daily/graph/MinimumWeightVertexSeparator.hpp
     title: "\u6700\u5C0F\u91CD\u307F\u9802\u70B9\u5206\u96E2\u96C6\u5408 (MinimumWeightVertexSeparator)"
   - icon: ':warning:'
+    path: daily/string/WordCatalogAndIntervals.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
+      \u533A\u9593\u5224\u5B9A"
+  - icon: ':warning:'
     path: tests/daily_bipartite_tools.cpp
     title: tests/daily_bipartite_tools.cpp
   - icon: ':warning:'
@@ -91,11 +112,35 @@ data:
     path: tests/graph_template.cpp
     title: tests/graph_template.cpp
   - icon: ':warning:'
+    path: tests/sequence_grid2_13.cpp
+    title: tests/sequence_grid2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_13_samples.cpp
+    title: tests/sequence_grid2_13_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_19.cpp
+    title: tests/sequence_grid2_19.cpp
+  - icon: ':warning:'
+    path: tests/sequence_grid2_19_samples.cpp
+    title: tests/sequence_grid2_19_samples.cpp
+  - icon: ':warning:'
     path: tests/sequence_grid_05.cpp
     title: tests/sequence_grid_05.cpp
   - icon: ':warning:'
     path: tests/sequence_grid_06.cpp
     title: tests/sequence_grid_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04.cpp
+    title: tests/sequence_perm2_04.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04_samples.cpp
+    title: tests/sequence_perm2_04_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12.cpp
+    title: tests/sequence_text2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12_samples.cpp
+    title: tests/sequence_text2_12_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch04.cpp
     title: tests/sequence_transport/batch04.cpp
@@ -229,8 +274,12 @@ data:
   requiredBy:
   - daily/algorithm/SingleRoundStockDelivery.hpp
   - daily/algorithm/ExamSeatingLayout.hpp
+  - daily/algorithm/RectangleTokenAssignments.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/DominoUnitAdditionPlan.hpp
+  - daily/algorithm/MaximumZebraNeighbors.hpp
   - daily/algorithm/AnonymousDeadlineRouting.hpp
+  - daily/algorithm/RookStoneCut.hpp
   - daily/graph/BoundedFlow.hpp
   - daily/graph/GomoryHuTree.hpp
   - daily/graph/MinimumWeightVertexSeparator.hpp
@@ -241,18 +290,27 @@ data:
   - daily/graph/DAGMaximumWeightAntichain.hpp
   - daily/graph/BoundedOutdegreeOrientation.hpp
   - daily/graph/MinimumCostDisjointPaths.hpp
+  - daily/string/WordCatalogAndIntervals.hpp
   - tests/daily_minimum_weight_vertex_separator.cpp
   - tests/daily_bounded_outdegree_orientation.cpp
   - tests/graph_template.cpp
   - tests/daily_minimum_cost_disjoint_paths.cpp
+  - tests/sequence_grid2_19.cpp
+  - tests/sequence_grid2_13_samples.cpp
   - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_graph_games_and_forests.cpp
   - tests/sequence_grid_05.cpp
+  - tests/sequence_perm2_04.cpp
   - tests/daily_bipartite_tools.cpp
+  - tests/sequence_text2_12_samples.cpp
   - tests/sequence_grid_06.cpp
   - tests/daily_graph_cuts_paths_cycles.cpp
+  - tests/sequence_perm2_04_samples.cpp
   - tests/daily_classic_graph.cpp
+  - tests/sequence_grid2_13.cpp
   - tests/sequence_transport/batch04.cpp
+  - tests/sequence_text2_12.cpp
+  - tests/sequence_grid2_19_samples.cpp
   - tests/daily_structured_graph.cpp
   - tests/daily_graph_pareto_and_moments.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

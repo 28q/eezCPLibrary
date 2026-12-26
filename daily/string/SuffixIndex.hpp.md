@@ -47,6 +47,10 @@ data:
     title: "\u91CD\u306A\u3089\u306A\u3044\u6700\u9577\u306E\u7E70\u308A\u8FD4\u3057\
       \u90E8\u5206\u5217"
   - icon: ':warning:'
+    path: daily/string/OneWayCopyAndRunGrammar.hpp
+    title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
+      \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
+  - icon: ':warning:'
     path: daily/string/PeriodicSubstringQueries.hpp
     title: "\u9023\u7D9A\u533A\u9593\u306E\u77ED\u3044\u6700\u5C0F\u5468\u671F\u3092\
       \u4E00\u62EC\u691C\u7D22 (PeriodicSubstringQueries)"
@@ -82,6 +86,10 @@ data:
     path: daily/string/UniqueSubstringIndex.hpp
     title: "\u533A\u9593\u3092\u8986\u3046\u6700\u77ED\u306E\u4E00\u610F\u90E8\u5206\
       \u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: daily/string/WordSamplingAndLocalMoves.hpp
+    title: "\u6A19\u672C\u5316\u30FB\u5C40\u6240\u79FB\u52D5\u3068\u90E8\u5206\u8A9E\
+      \u306E\u96C6\u8A08"
   - icon: ':warning:'
     path: fast/string/MinCostBackcopyParse.hpp
     title: "\u8DDD\u96E2\u30FB\u9577\u3055\u5236\u9650\u4ED8\u304D\u306E\u6700\u5C0F\
@@ -141,6 +149,18 @@ data:
   - icon: ':warning:'
     path: tests/runs.cpp
     title: tests/runs.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_17.cpp
+    title: tests/sequence_text2_17.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_17_samples.cpp
+    title: tests/sequence_text2_17_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_24.cpp
+    title: tests/sequence_text2_24.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_24_samples.cpp
+    title: tests/sequence_text2_24_samples.cpp
   - icon: ':warning:'
     path: tests/suffix_index.cpp
     title: tests/suffix_index.cpp
@@ -331,6 +351,8 @@ data:
   - fast/string/OfflineDistinctSubstringRanges.hpp
   - benchmarks/offline_distinct_substring_ranges.cpp
   - benchmarks/min_cost_backcopy_parse.cpp
+  - daily/string/OneWayCopyAndRunGrammar.hpp
+  - daily/string/WordSamplingAndLocalMoves.hpp
   - daily/string/SubstringConcatenation.hpp
   - daily/string/SuffixTree.hpp
   - daily/string/RepeatedSubstringProfile.hpp
@@ -350,6 +372,7 @@ data:
   - daily/string/DocumentUniqueSubstrings.hpp
   - daily/string/NonOverlappingRepeat.hpp
   - daily/string/FMIndex.hpp
+  - tests/sequence_text2_17.cpp
   - tests/daily_document_unique_substrings.cpp
   - tests/daily_text_arithmetic_and_cyclic.cpp
   - tests/daily_substring_queries.cpp
@@ -362,10 +385,13 @@ data:
   - tests/fixed_string_operations_02.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/sequence_text2_17_samples.cpp
   - tests/periodic_substring_queries_example.cpp
   - tests/daily_text_toolbox.cpp
   - tests/periodic_substring_queries.cpp
+  - tests/sequence_text2_24.cpp
   - tests/daily_reference_substring_cover.cpp
+  - tests/sequence_text2_24_samples.cpp
   - tests/runs.cpp
   - tests/daily_text_indices.cpp
   timestamp: '2026-12-21 16:47:17+09:00'

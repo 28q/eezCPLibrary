@@ -7,6 +7,10 @@ data:
     title: "1 \u533A\u9593\u306E\u53CD\u8EE2\u30FB\u5DE1\u56DE\u30B7\u30D5\u30C8\u3067\
       \ 2 \u5217\u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/string/OneWayCopyAndRunGrammar.hpp
+    title: "\u4E26\u5217\u5DE6\u30B3\u30D4\u30FC\u30FB\u4E8C\u9032\u30B9\u30E9\u30A4\
+      \u30C9\u30FB\u8A9E\u306E\u7565\u8A18"
+  - icon: ':warning:'
     path: daily/string/PalindromeEditOperations.hpp
     title: "\u56DE\u6587\u3078\u5909\u63DB\u3059\u308B\u56FA\u5B9A\u64CD\u4F5C"
   - icon: ':warning:'
@@ -20,6 +24,10 @@ data:
   - icon: ':warning:'
     path: daily/string/PalindromeRangeIndex.hpp
     title: "\u6307\u5B9A\u533A\u9593\u5185\u306E\u6700\u9577\u56DE\u6587"
+  - icon: ':warning:'
+    path: daily/string/PrefixErasureAndScreenPlans.hpp
+    title: "\u5148\u982D\u6D88\u53BB\u30FB\u753B\u9762\u30B3\u30D4\u30FC\u3068\u6587\
+      \u5B57\u5883\u754C\u306E\u7DE8\u96C6"
   - icon: ':warning:'
     path: daily/string/WordSelectionAndBrackets.hpp
     title: "\u62EC\u5F27\u30FB\u8A9E\u306E\u9078\u629E\u30FB\u8F9E\u66F8\u7167\u5408"
@@ -51,6 +59,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_06.cpp
     title: tests/sequence_text2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_21.cpp
+    title: tests/sequence_text2_21.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_21_samples.cpp
+    title: tests/sequence_text2_21_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_24.cpp
+    title: tests/sequence_text2_24.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_24_samples.cpp
+    title: tests/sequence_text2_24_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-enumerate-palindromes.test.cpp
@@ -116,19 +136,25 @@ data:
   path: daily/string/Manacher.hpp
   requiredBy:
   - daily/algorithm/OneIntervalRearrangement.hpp
+  - daily/string/OneWayCopyAndRunGrammar.hpp
   - daily/string/PalindromeRangeIndex.hpp
   - daily/string/WordSupplyAndMatching.hpp
   - daily/string/PalindromeEditOperations.hpp
+  - daily/string/PrefixErasureAndScreenPlans.hpp
   - daily/string/PalindromeRangeCounts.hpp
   - daily/string/PalindromeRadiiReconstruction.hpp
   - daily/string/WordSelectionAndBrackets.hpp
   - tests/daily_substring_queries.cpp
   - tests/daily_palindrome_radii_reconstruction.cpp
   - tests/daily_one_interval_rearrangement.cpp
+  - tests/sequence_text2_21_samples.cpp
+  - tests/sequence_text2_21.cpp
   - tests/sequence_text2_06.cpp
   - tests/fixed_string_operations_03.cpp
   - tests/sequence_text2_05.cpp
   - tests/daily_string.cpp
+  - tests/sequence_text2_24.cpp
+  - tests/sequence_text2_24_samples.cpp
   - tests/daily_palindrome_range_counts.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

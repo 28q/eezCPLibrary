@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-erase-uniform-pairs-of-end-blocks",
+    "family": "text",
+    "title": "両端から同じ文字の非空ブロックを消して最短にする",
+    "problem": "語に対し、同じ文字だけでできた左右の非空な端ブロックを互いに重ならないように一つずつ選び同時に消す操作で、残る語長を最小にする。",
+    "result": "残す半開区間",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-erase-uniform-pairs-of-end-blocks",
+    "aliases": [
+      "LC1750",
+      "Minimum Length of String After Deleting Similar Ends",
+      "両端runの同時消去",
+      "同じ端ブロックの削除"
+    ]
+  },
+  {
+    "id": "text-greatest-fragment-of-any-k-cut",
+    "family": "text",
+    "title": "指定個数への全分割で現れうる最大の1片を選ぶ",
+    "problem": "語と正の個数に対し、非空の連続片へその個数ちょうどに切り分けたとき、いずれかの分割で得られる辞書順最大の片を求める。",
+    "result": "選ばれた片の半開区間、不可能なら空のoptional",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-greatest-fragment-of-any-k-cut",
+    "aliases": [
+      "LC3403",
+      "LC3406",
+      "Find the Lexicographically Largest String From the Box",
+      "全分割の最大断片"
+    ]
+  },
+  {
+    "id": "text-minimum-span-three-ordered-literals",
+    "family": "text",
+    "title": "3個のリテラルが順に非重複で現れる最短区間を求める",
+    "problem": "語と順序付きの3リテラルに対し、それぞれの出現がこの順で重ならず、両方の間隙を任意長としてよいときの最短区間を求める。",
+    "result": "最短の半開区間、同点は最も左、なければ不可能",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-minimum-span-three-ordered-literals",
+    "aliases": [
+      "LC3455",
+      "Shortest Matching Substring",
+      "2個の星を含む最短一致",
+      "三断片の最短スパン"
+    ]
+  },
+  {
+    "id": "text-count-divisible-by-terminal-decimal-digit",
+    "family": "text",
+    "title": "末尾の非零桁で割り切れる十進区間を数える",
+    "problem": "十進語に対し、部分文字列の末尾の桁が非零かつその桁で表記値が割り切れる区間の個数を求める。",
+    "result": "条件を満たす空でない区間数",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-count-divisible-by-terminal-decimal-digit",
+    "aliases": [
+      "LC3448",
+      "Count Substrings Divisible By Last Digit",
+      "末尾桁ごとの法",
+      "十進区間の倍数判定"
+    ]
+  },
+  {
+    "id": "text-swap-word-initials-to-new-names",
+    "family": "text",
+    "title": "二語の頭文字を交換して両方とも未登録になる順序対を数える",
+    "problem": "相異なる名前の集合に対し、二つの名前の頭文字を交換するとどちらも元集合にない名前になる順序付きの選び方を求める。",
+    "result": "成立する異添字の順序対数",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-swap-word-initials-to-new-names",
+    "aliases": [
+      "LC2306",
+      "Naming a Company",
+      "頭文字交換で新名を作る",
+      "共通接尾辞の補集合"
+    ]
+  },
+  {
+    "id": "text-pack-two-disjoint-palindromic-embeddings",
+    "family": "text",
+    "title": "互いに文字位置を使い回さない二つの回文部分列の長さ積を最大化する",
+    "problem": "語に対し、共通の添字を使わない二つの回文部分列を採るとき、長さの積の最大値を求める。",
+    "result": "最適な積と各回文部分列の添字列",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-pack-two-disjoint-palindromic-embeddings",
+    "aliases": [
+      "LC2002",
+      "Maximum Product of the Length of Two Palindromic Subsequences",
+      "交差してもよい二つの回文",
+      "部分集合の補集合DP"
+    ]
+  },
+  {
+    "id": "text-longest-window-avoiding-any-dictionary-entry",
+    "family": "text",
+    "title": "禁止辞書のいずれも部分語に含まない最長の連続区間を返す",
+    "problem": "英小文字列と英小文字の禁止語一覧に対し、禁止語を含まない最長の連続部分文字列を求める。",
+    "result": "最長の半開区間、同点は最も左",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-longest-window-avoiding-any-dictionary-entry",
+    "aliases": [
+      "LC2781",
+      "Length of the Longest Valid Substring",
+      "禁止辞書の最長回避区間",
+      "失敗木の最短出力長"
+    ]
+  },
+  {
+    "id": "text-suffix-best-dictionary-entry",
+    "family": "text",
+    "title": "最長の接尾辞を共有し同点なら最短の辞書語を選ぶ",
+    "problem": "辞書と問い合わせ語に対し、共通接尾辞長が最大で、次に辞書語長が最小、最後に元添字が最小の候補を求める。",
+    "result": "辞書の元添字、辞書が空なら不可能",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-suffix-best-dictionary-entry",
+    "aliases": [
+      "LC3093",
+      "Longest Common Suffix Queries",
+      "末尾一致と辞書語長で選択",
+      "逆順トライの順位付き照会"
+    ]
+  },
+  {
+    "id": "text-complete-windows-with-local-letter-limit",
+    "family": "text",
+    "title": "各出現文字が同じ指定回数で近接字の飛び幅も小さい区間を数える",
+    "problem": "英小文字列と正整数に対し、区間内の各文字種がちょうど指定回数現れ、隣接文字の順位差も上限以下である区間数を求める。",
+    "result": "条件を同時に満たす空でない区間数",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-complete-windows-with-local-letter-limit",
+    "aliases": [
+      "LC2953",
+      "Count Complete Substrings",
+      "頻度が全てkで隣接差制限",
+      "完全部分文字列の数"
+    ]
+  },
+  {
+    "id": "text-minimum-width-of-anagram-tiles",
+    "family": "text",
+    "title": "等幅に切った全ブロックの文字袋が一致する最小幅を求める",
+    "problem": "語に対し、同じ長さの連続ブロックに切り分けると全て互いにアナグラムになる最小のブロック幅を求める。",
+    "result": "最小の幅、空語なら0",
+    "path": "daily/string/BoundariesAndLetterWindows.hpp",
+    "anchor": "text-minimum-width-of-anagram-tiles",
+    "aliases": [
+      "LC3138",
+      "Minimum Length of Anagram Concatenation",
+      "アナグラム周期",
+      "等幅タイルの文字袋一致"
+    ]
+  }
+]

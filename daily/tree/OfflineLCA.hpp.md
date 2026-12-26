@@ -8,6 +8,11 @@ data:
       \u7528\u3057\u3066\u6728\u306E\u5168\u65C5\u7A0B\u3092\u6700\u5B89\u306B\u3059\
       \u308B"
   - icon: ':warning:'
+    path: daily/algorithm/RechargingStationCapacity.hpp
+    title: "\u88DC\u7D66\u5730\u70B9\u306E\u9593\u3092\u4F55\u5EA6\u3067\u3082\u6E80\
+      \u5145\u96FB\u3057\u306A\u304C\u3089\u79FB\u52D5\u3059\u308B\u6700\u5C0F\u96FB\
+      \u6C60\u5BB9\u91CF"
+  - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
       \u306B\u3088\u308B\u5217\u306E\u4E26\u3079\u66FF\u3048"
@@ -31,8 +36,14 @@ data:
     path: tests/sequence_transport/batch2_09.cpp
     title: tests/sequence_transport/batch2_09.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_13.cpp
+    title: tests/sequence_transport/batch2_13.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_09.cpp
     title: tests/sequence_transport/official2_09.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_13.cpp
+    title: tests/sequence_transport/official2_13.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-tree/yosupo-jump-on-tree-offline.test.cpp
@@ -112,6 +123,7 @@ data:
   requiredBy:
   - daily/algorithm/SwapRearrangement.hpp
   - daily/algorithm/IndependentTreeTripDiscounts.hpp
+  - daily/algorithm/RechargingStationCapacity.hpp
   - daily/tree/OfflineTreePathPositions.hpp
   - tests/daily_swap_rearrangement.cpp
   - tests/daily_sequence_judge_samples.cpp
@@ -119,6 +131,8 @@ data:
   - tests/daily_graph_queries_and_order.cpp
   - tests/sequence_transport/official2_09.cpp
   - tests/sequence_transport/batch2_09.cpp
+  - tests/sequence_transport/official2_13.cpp
+  - tests/sequence_transport/batch2_13.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

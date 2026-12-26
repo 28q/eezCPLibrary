@@ -1,0 +1,119 @@
+[
+  {
+    "id": "insert-required-values-least-variation",
+    "family": "range",
+    "title": "必須値を挿入した列の総変動を最小化する",
+    "problem": "整数列 $A$ の順序を保ち、指定された追加値を全て好きな位置・順に挿入する。完成列の隣接絶対差の総和の最小値を求める。",
+    "result": "最少総変動。追加値が整数区間全体なら端点二つを渡すだけでよい。",
+    "path": "daily/algorithm/RequiredInsertVariation.hpp",
+    "aliases": [
+      "CF1671D",
+      "Insert a Progression",
+      "必須値挿入と総変動"
+    ]
+  },
+  {
+    "id": "floor-quotient-point-growth-prizes",
+    "family": "range",
+    "title": "自分の商を足す点更新で指定値の獲得報酬を最大化する",
+    "problem": "全一列の一項 $v$ に $\\lfloor v/x\\rfloor$（$x$ は正整数）を足せる。合計予算内で、指定値と一致した位置の非負報酬和を最大化する。",
+    "result": "最大報酬と、各指定値を一から作る最少手数。",
+    "path": "daily/algorithm/QuotientGrowthTargetPrizes.hpp",
+    "aliases": [
+      "CF1633D",
+      "Make Them Equal",
+      "商加算の成長予算"
+    ]
+  },
+  {
+    "id": "decreasing-length-rising-sum-chains",
+    "family": "range",
+    "title": "長さが一つずつ減り和が増える非交差区間を最も多く選ぶ",
+    "problem": "列から左順で互いに交わらない区間を残す。長さが順に $k,k-1,\\ldots,1$、区間和が厳密増加となる最大の $k$ を求める。",
+    "result": "選べる区間数の最大値。空列は零。",
+    "path": "daily/algorithm/DecreasingLengthRisingSumChain.hpp",
+    "aliases": [
+      "CF1582E",
+      "Pchelyonok and Segments",
+      "長さ減少の区間和鎖"
+    ]
+  },
+  {
+    "id": "ordered-signed-steps-minimum-span",
+    "family": "range",
+    "title": "長さ通りに左右へ進んで通過範囲の幅を最小化する",
+    "problem": "整数直線を零から出発し、順番の決まった各歩幅で左か右へ進む。経路全体の最大座標と最小座標の差を最小化する。",
+    "result": "最小の通過幅。歩幅零、空列も可。",
+    "path": "daily/algorithm/SignedStepMinimumSpan.hpp",
+    "aliases": [
+      "CF1579G",
+      "Minimal Coverage",
+      "左右の向きと全幅"
+    ]
+  },
+  {
+    "id": "maximum-retained-nonnegative-intervals",
+    "family": "range",
+    "title": "和が非負の区間だけを残して保持点数を最大化する",
+    "problem": "整数列から互いに重ならない連続区間を選ぶ。各区間の和が零以上という条件で、残る要素の総数を最大化する。",
+    "result": "保持点数と、それを達成する0始まり半開区間の列。",
+    "path": "daily/algorithm/DisjointNonnegativeRetention.hpp",
+    "aliases": [
+      "CF1788E",
+      "Sum Over Zero",
+      "非負和区間で点を最大保持"
+    ]
+  },
+  {
+    "id": "two-sided-length-block-decoding",
+    "family": "range",
+    "title": "長さ印が左右どちらにも置かれる列をブロックに復号する",
+    "problem": "連続した非空のデータの左端または右端に、そのデータ数と等しい正の長さ印が一つ付く。受信列全体をそのようなブロックに分けられるか判定する。",
+    "result": "成功なら各ブロック全体 [l,r) と長さ印の添字。失敗なら nullopt。",
+    "path": "daily/algorithm/TwoSidedLengthBlockDecode.hpp",
+    "aliases": [
+      "CF1741E",
+      "Sending a Sequence Over the Network",
+      "前置後置長の復号"
+    ]
+  },
+  {
+    "id": "binary-heap-neighbor-sequence-completion",
+    "family": "range",
+    "title": "隣が二分ヒープの親子になるように整数列の穴を埋める",
+    "problem": "上限付き正整数列の一部が指定される。隣接値の一方が他方の二進ヒープ番号の親（2で割った商）になるように未指定値を埋める。",
+    "result": "0を未指定として受け取り、可能なら完成列、不能なら nullopt。",
+    "path": "daily/algorithm/HeapNeighborSequenceFill.hpp",
+    "aliases": [
+      "CF1981C",
+      "Turtle and an Incomplete Sequence",
+      "二進親子の列補完"
+    ]
+  },
+  {
+    "id": "ranked-maximal-paint-run-scores",
+    "family": "range",
+    "title": "連続して塗った各成分に得点が付く塗り方の上位を求める",
+    "problem": "各非空区間の得点が指定される。好きな位置を塗り、塗った連結成分ごとに得点を得るとき、異なる塗り方の合計得点を大きい順に求める。",
+    "result": "上位 $K$ 個、同点は異なる塗り方の個数だけ繰り返す。",
+    "path": "daily/algorithm/RankedRunPaintScores.hpp",
+    "aliases": [
+      "CF1942D",
+      "Learning to Paint",
+      "連結した塗り帯の上位得点"
+    ]
+  },
+  {
+    "id": "distinct-minimum-collapse-outcomes",
+    "family": "range",
+    "title": "区間を最小値一個へ潰して得られる異なる列を数える",
+    "problem": "相異なる整数列の連続区間を、その最小値一個に置き換えられる。何回でも行って得られる相異なる列の個数を所定の法で求める。",
+    "result": "零回の操作も含む結果の個数。空の入力なら空列の一通り。",
+    "path": "daily/algorithm/RangeMinCollapseOutcomes.hpp",
+    "aliases": [
+      "CF1913D",
+      "Array Collapse",
+      "最小値へ縮約した列の個数"
+    ]
+  }
+]

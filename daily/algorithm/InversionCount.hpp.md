@@ -20,6 +20,17 @@ data:
     title: "\u7F6E\u63DB\u306E\u8DDD\u96E2\u30FB\u5236\u7D04\u30FB\u64CD\u4F5C\u7D50\
       \u679C\u306E\u6570\u3048\u4E0A\u3052"
   - icon: ':warning:'
+    path: daily/algorithm/PermutationConstraintCounting.hpp
+    title: "\u7F6E\u63DB\u306E\u500B\u6570\u5236\u7D04\u30FB\u53CD\u8EE2\u7D71\u8A08"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationConstructiveProfiles.hpp
+    title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
+      \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationLocalOperationPlans.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
+      \u6D88\u53BB"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationRestrictedMovePlans.hpp
     title: "\u5236\u7D04\u4ED8\u304D\u9806\u5217\u64CD\u4F5C\u30FB\u6700\u5C0F\u4EA4\
       \u63DB\u8A08\u753B"
@@ -27,6 +38,14 @@ data:
     path: daily/algorithm/PermutationScheduledTransformations.hpp
     title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
       \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationStructuralOptimization.hpp
+    title: "\u30D6\u30ED\u30C3\u30AF\u30FB\u65B9\u5411\u4ED8\u304D\u56DE\u8EE2\u30FB\
+      \u30B5\u30A4\u30AF\u30EB\u9078\u629E\u306E\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationWeightedCounting.hpp
+    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
+      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
   - icon: ':warning:'
     path: daily/algorithm/RowColumnSwapDistance.hpp
     title: "\u96A3\u308A\u5408\u3046\u884C\u30FB\u5217\u3092\u4EA4\u63DB\u3057\u3066\
@@ -83,6 +102,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_02_samples.cpp
     title: tests/sequence_perm2_02_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_03.cpp
+    title: tests/sequence_perm2_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_03_samples.cpp
+    title: tests/sequence_perm2_03_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04.cpp
+    title: tests/sequence_perm2_04.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04_samples.cpp
+    title: tests/sequence_perm2_04_samples.cpp
   - icon: ':warning:'
     path: verification/abc332d_row_column_swaps.cpp
     title: verification/abc332d_row_column_swaps.cpp
@@ -145,25 +176,34 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
+  - daily/algorithm/PermutationWeightedCounting.hpp
   - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/PermutationRestrictedMovePlans.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
   - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/RowColumnSwapDistance.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
   - daily/string/PalindromeAdjacentSwaps.hpp
   - daily/string/AdjacentSwapStringDistance.hpp
   - daily/string/ConstrainedAdjacentSwaps.hpp
   - tests/daily_palindrome_adjacent_swaps.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
   - tests/daily_adjacent_swap_string_distance.cpp
   - tests/daily_sequence.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_inversion_only_adjacent_swaps.cpp
   - tests/daily_fixed_stride_swap_plan.cpp
   - tests/daily_sequence_judge_samples.cpp
+  - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_01_samples.cpp
   - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/sequence_perm2_04_samples.cpp
   - tests/daily_palindrome_swap_composition.cpp
   - tests/daily_row_column_swap_distance.cpp
   - tests/sequence_perm2_02.cpp

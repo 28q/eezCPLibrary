@@ -3,6 +3,10 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/BoundariesAndLetterWindows.hpp
+    title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236\
+      \u7D04\u3068\u90E8\u5206\u5217\u914D\u7F6E"
+  - icon: ':warning:'
     path: daily/string/DictionarySegmentation.hpp
     title: "\u8F9E\u66F8\u8A9E\u3078\u306E\u533A\u5207\u308A\u65B9\u306E\u6700\u5C0F\
       \u8A9E\u6570\u30FB\u500B\u6570\u30FB\u5FA9\u5143"
@@ -23,6 +27,10 @@ data:
     title: "\u8907\u6570\u30D1\u30BF\u30FC\u30F3\u306E\u51FA\u73FE\u500B\u6570\u3092\
       \u6E80\u305F\u3059\u6700\u77ED\u533A\u9593"
   - icon: ':warning:'
+    path: daily/string/PlacedPatternsAndDyckChoices.hpp
+    title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068\
+      \u62EC\u5F27\u88DC\u5B8C\u306E\u5224\u5B9A"
+  - icon: ':warning:'
     path: daily/string/WeightedPatternPacking.hpp
     title: "\u91CD\u306A\u3089\u306A\u3044\u8F9E\u66F8\u30D1\u30BF\u30FC\u30F3\u306E\
       \u6700\u5927\u91CD\u307F\u9078\u629E"
@@ -30,6 +38,14 @@ data:
     path: daily/string/WordFragmentsAndFilters.hpp
     title: "\u8F9E\u66F8\u56DE\u907F\u30FB\u65AD\u7247\u7D44\u7ACB\u30FB\u898F\u5247\
       \u7684\u306A\u6587\u5B57\u5217\u7DE8\u96C6"
+  - icon: ':warning:'
+    path: daily/string/WordPrefixesAndCopyEdits.hpp
+    title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225\
+      \u306E\u7DE8\u96C6\u3068\u6700\u5C0F\u69CB\u6210"
+  - icon: ':warning:'
+    path: daily/string/WordProgramEditPlans.hpp
+    title: "\u9023\u7D50\u3067\u751F\u3058\u308B\u90E8\u5206\u8A9E\u30FB\u30B9\u30BF\
+      \u30C3\u30AF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u9806\u306E\u69CB\u6210"
   - icon: ':warning:'
     path: daily/string/weighted_aho_corasick.hpp
     title: "\u52D5\u7684\u91CD\u307F\u4ED8\u304D Aho\u2013Corasick"
@@ -54,6 +70,27 @@ data:
   - icon: ':warning:'
     path: tests/fixed_string_operations_10.cpp
     title: tests/fixed_string_operations_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_16.cpp
+    title: tests/sequence_text2_16.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_19.cpp
+    title: tests/sequence_text2_19.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_19_samples.cpp
+    title: tests/sequence_text2_19_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_20.cpp
+    title: tests/sequence_text2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_20_samples.cpp
+    title: tests/sequence_text2_20_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_25.cpp
+    title: tests/sequence_text2_25.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_25_samples.cpp
+    title: tests/sequence_text2_25_samples.cpp
   - icon: ':warning:'
     path: tests/weighted_aho_corasick.cpp
     title: tests/weighted_aho_corasick.cpp
@@ -181,22 +218,33 @@ data:
   isVerificationFile: false
   path: daily/string/AhoCorasick.hpp
   requiredBy:
+  - daily/string/PlacedPatternsAndDyckChoices.hpp
   - daily/string/WeightedPatternPacking.hpp
   - daily/string/WordFragmentsAndFilters.hpp
+  - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/DynamicDictionaryOccurrences.hpp
   - daily/string/MinimumPatternWindow.hpp
   - daily/string/GappedPattern.hpp
   - daily/string/DictionarySegmentation.hpp
+  - daily/string/WordPrefixesAndCopyEdits.hpp
   - daily/string/DictionarySpellingOperations.hpp
+  - daily/string/WordProgramEditPlans.hpp
   - daily/string/weighted_aho_corasick.hpp
   - tests/daily_minimum_pattern_window.cpp
   - tests/fixed_string_operations_06.cpp
   - tests/fixed_string_operations_10.cpp
   - tests/daily_string_matching.cpp
+  - tests/sequence_text2_25.cpp
   - tests/daily_text_dynamic_dictionary_and_abbreviation.cpp
   - tests/weighted_aho_corasick.cpp
   - tests/daily_text_selection.cpp
+  - tests/sequence_text2_20.cpp
+  - tests/sequence_text2_19_samples.cpp
+  - tests/sequence_text2_25_samples.cpp
+  - tests/sequence_text2_20_samples.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/sequence_text2_16.cpp
+  - tests/sequence_text2_19.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

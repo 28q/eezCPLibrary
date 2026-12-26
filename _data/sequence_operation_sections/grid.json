@@ -22,7 +22,14 @@
       "diamond-wall-erasure",
       "adjacent-square-unit-edits",
       "checker-patch-repaints",
-      "disjoint-paint-coat-gains"
+      "disjoint-paint-coat-gains",
+      "periodic-ink-rectangle",
+      "sparse-three-window-histogram",
+      "distinct-neighbor-digit-columns",
+      "four-color-grid-derangement",
+      "odd-even-square-flips",
+      "color-cluster-gravity-chains",
+      "maximum-zebra-neighbors"
     ]
   },
   {
@@ -51,7 +58,11 @@
       "column-minimum-row-assignment",
       "ice-block-firestorm",
       "binary-image-quadtree",
-      "skyline-height-increases"
+      "skyline-height-increases",
+      "half-turn-row-column-order",
+      "north-west-mex-grid",
+      "square-color-symmetry-classes",
+      "exact-subboard-occurrences"
     ]
   },
   {
@@ -92,7 +103,31 @@
       "arrow-belt-fates",
       "mountable-mirror-route",
       "capped-straight-stroke-route",
-      "shared-doors-for-two"
+      "shared-doors-for-two",
+      "closed-grid-walk-costs",
+      "brick-floor-tile-distance",
+      "no-repeat-monotone-paths",
+      "two-rook-reach-count",
+      "main-street-grid-fare",
+      "mitm-grid-xor-paths",
+      "all-increasing-grid-walks",
+      "rook-stone-cut",
+      "visit-every-floor-path",
+      "clockwise-v-pattern",
+      "recharge-litter-tour",
+      "stacked-five-maze",
+      "nearest-fare-taxi",
+      "choose-broadcast-sites",
+      "scented-ice-maze",
+      "sparse-trap-monotone-paths",
+      "quadrant-knight-distance",
+      "inverted-gravity-rescue",
+      "routed-border-herd",
+      "periodic-grass-toll-route",
+      "falling-maze-shelter",
+      "distinct-alphabet-walk",
+      "monotone-wage-journey",
+      "stride-label-grid-distance"
     ]
   },
   {
@@ -122,7 +157,17 @@
       "iceberg-split-year",
       "ski-waypoint-threshold",
       "population-border-averaging",
-      "monopole-magnet-components"
+      "monopole-magnet-components",
+      "postman-altitude-band",
+      "two-breed-pasture",
+      "dual-coast-drainage",
+      "threshold-flood-profile",
+      "rotating-sand-stencil",
+      "single-wall-opening-sizes",
+      "expanding-robot-footprint",
+      "carved-cube-lines",
+      "maximal-two-color-patches",
+      "two-row-toggle-corridor"
     ]
   },
   {
@@ -147,7 +192,13 @@
       "separated-l-trominoes",
       "vacant-rectangle-size-inventory",
       "fence-clear-rectangle",
-      "garden-boundary-sections"
+      "garden-boundary-sections",
+      "small-tatami-count",
+      "balanced-cut-with-discount",
+      "five-district-balance",
+      "stocked-square-cover",
+      "guillotine-square-cuts",
+      "three-rectangle-sum-product"
     ]
   },
   {
@@ -179,7 +230,20 @@
       "comfortable-cow-closure",
       "lamp-facing-coverage",
       "moat-layout-table",
-      "three-barrier-flood"
+      "three-barrier-flood",
+      "corner-coaster-tour",
+      "first-fit-notebook-stickers",
+      "traced-fence-gates",
+      "marked-lattice-squares",
+      "connected-red-selections",
+      "clear-diamond-centers",
+      "preference-class-seating",
+      "knight-circuit-eight",
+      "nonattacking-bishop-counts",
+      "near-regular-one-board",
+      "disjoint-cross-product",
+      "weighted-elbow-packing",
+      "rectangle-token-assignments"
     ]
   },
   {
@@ -218,7 +282,17 @@
       "colored-stack-board",
       "parity-split-fireballs",
       "spiral-marble-cascades",
-      "component-score-die"
+      "component-score-die",
+      "digit-jump-board",
+      "numbered-chess-tour",
+      "knight-survival-probability",
+      "falling-block-layer-times",
+      "earliest-bingo-draw",
+      "ladder-row-configurations",
+      "timed-bulb-garden",
+      "orthogonal-peg-solitaire",
+      "descending-token-collectors",
+      "priority-scent-walkers"
     ]
   },
   {
@@ -239,7 +313,21 @@
       "residue-monotone-path-count",
       "corner-product-trailing-zeros",
       "stay-or-step-reward-tour",
-      "largest-magic-patch"
+      "largest-magic-patch",
+      "expected-marked-bounds",
+      "three-disjoint-squares",
+      "candy-cross-totals",
+      "max-signed-path-product",
+      "three-corner-fruit-tour",
+      "top-rhombus-borders",
+      "independent-robot-vacancies",
+      "colored-hopscotch-paths",
+      "one-way-pipe-tilts",
+      "signed-difference-monotone-path",
+      "rectangle-minimum-sum-product",
+      "area-capped-rectangle-ledger",
+      "all-lamp-subset-illumination",
+      "manhattan-station-pair"
     ]
   },
   {
@@ -254,7 +342,9 @@
       "palindromic-crossword-fill",
       "least-monotone-board-word",
       "one-dark-rectangle-completion",
-      "torus-ray-maximum-word"
+      "torus-ray-maximum-word",
+      "board-dictionary-words",
+      "disjoint-letter-permutation-completions"
     ]
   }
 ]

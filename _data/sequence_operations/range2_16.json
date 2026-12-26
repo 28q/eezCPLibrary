@@ -1,0 +1,95 @@
+[
+  {
+    "id": "isolated-intersecting-interval-pairs",
+    "family": "range",
+    "title": "交差する二本組だけを互いに離して残す",
+    "problem": "閉区間の列から何本かを削る。残りを、同じ組の二本は共通点を持ち、異なる組の区間は共通点を持たないよう分ける。最大数の組を残す。",
+    "result": "残す元添字の組。最少削除数は入力本数からその二倍を引いたもの。",
+    "path": "daily/algorithm/IsolatedIntersectingIntervalPairs.hpp",
+    "aliases": [
+      "CF1841D",
+      "Pairs of Segments",
+      "孤立した交差ペア"
+    ]
+  },
+  {
+    "id": "closed-interval-coverage-depth-pruning",
+    "family": "range",
+    "title": "被覆重複数を上限に収める最少区間削除",
+    "problem": "閉区間の集合からなるべく少数を削り、どの位置の被覆本数も $K$ 以下にする。削除対象の元添字を求める。",
+    "result": "捨てる添字の昇順列。",
+    "path": "daily/algorithm/CoverageDepthPruning.hpp",
+    "aliases": [
+      "CF1249D2",
+      "Too Many Segments",
+      "同時被覆の最大本数を制限"
+    ]
+  },
+  {
+    "id": "selectable-interval-decrement-spread",
+    "family": "range",
+    "title": "指定区間だけを一度ずつ減らして最大値と最小値の差を広げる",
+    "problem": "整数列と選択可能な半開区間が与えられる。選んだ各区間を一回ずつ一減らして、完成列の最大値と最小値の差を最大化する。",
+    "result": "最大差、最小位置・最大位置と、選ぶ区間の元添字。",
+    "path": "daily/algorithm/SelectableIntervalSpread.hpp",
+    "aliases": [
+      "CF1108E2",
+      "Array and Segments",
+      "CF1884C",
+      "Medium Design",
+      "区間選択の振幅最大化"
+    ]
+  },
+  {
+    "id": "increase-antenna-radii-line-cover",
+    "family": "range",
+    "title": "半径を増やして整数点列を覆う最小費用を復元する",
+    "problem": "位置と初期半径が既知のアンテナがある。半径を一増やす費用を一として、位置 $0$ から $M-1$ までを全て覆う。総費用と最終半径を求める。",
+    "result": "最小増加合計と入力順の最終半径。正の長さの列にアンテナが無ければ nullopt。",
+    "path": "daily/algorithm/AntennaRadiusCover.hpp",
+    "aliases": [
+      "CF1253E",
+      "Antenna Coverage",
+      "対称半径の増幅費用"
+    ]
+  },
+  {
+    "id": "no-consecutive-skip-mean-median",
+    "family": "range",
+    "title": "連続二点をともに捨てずに残す列の平均・中央値を最大化する",
+    "problem": "整数列から非空な部分列を選ぶ。元の任意の隣接二点から少なくとも一方を残す条件で、残存値の平均と下側中央値をそれぞれ最大化する。",
+    "result": "最大下側中央値とその添字列、最大平均の近似とその実現添字列。二つは別々に最適化する。",
+    "path": "daily/algorithm/NoConsecutiveSkipStatistics.hpp",
+    "aliases": [
+      "ABC236E",
+      "Average and Median",
+      "二連続スキップ禁止"
+    ]
+  },
+  {
+    "id": "cyclic-duel-no-loss-no-repeat",
+    "family": "range",
+    "title": "勝つかあいこを保ち同じ手を連続させず勝数を最大化する",
+    "problem": "相手の三すくみの手が順に与えられる。全ての対戦で負けず、かつ自分は同じ手を続けて出さずに、勝てる回数を最大化する。",
+    "result": "最大勝数と、自分が出す手の整数列。",
+    "path": "daily/algorithm/NoLossCyclicMovePlan.hpp",
+    "aliases": [
+      "ABC365D",
+      "AtCoder Janken 3",
+      "三すくみ連投禁止"
+    ]
+  },
+  {
+    "id": "two-end-replacement-total-minimum",
+    "family": "range",
+    "title": "接頭辞と接尾辞を書き換えて合計を最小にする",
+    "problem": "整数列の接頭辞を左の代替列の同位置の値にし、続いて接尾辞を右の代替列で置換する。どちらも空にできるとき、最小総和を求める。",
+    "result": "最小和と、置き換える接頭辞の長さ・接尾辞の開始位置。定数値での一括置換にも対応。",
+    "path": "daily/algorithm/TwoEndReplacementSum.hpp",
+    "aliases": [
+      "ABC263D",
+      "Left Right Operation",
+      "左右端の上書き費用"
+    ]
+  }
+]

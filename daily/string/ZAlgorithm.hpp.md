@@ -15,6 +15,14 @@ data:
     title: "\u63A5\u982D\u8F9E\u304C 2 \u56DE\u7D9A\u304F\u3068\u304D\u3060\u3051\u524D\
       \u534A\u3092\u6D88\u3059"
   - icon: ':warning:'
+    path: daily/string/WordCatalogAndIntervals.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
+      \u533A\u9593\u5224\u5B9A"
+  - icon: ':warning:'
+    path: daily/string/WordSplicesAndWindowCovers.hpp
+    title: "\u8A9E\u306E\u9699\u9593\u7A4D\u30FB\u5206\u5272\u30FB\u88AB\u8986\u306E\
+      \u69CB\u6210"
+  - icon: ':warning:'
     path: tests/daily_string.cpp
     title: tests/daily_string.cpp
   - icon: ':warning:'
@@ -26,6 +34,18 @@ data:
   - icon: ':warning:'
     path: tests/fixed_string_operations_02.cpp
     title: tests/fixed_string_operations_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12.cpp
+    title: tests/sequence_text2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12_samples.cpp
+    title: tests/sequence_text2_12_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_23.cpp
+    title: tests/sequence_text2_23.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_23_samples.cpp
+    title: tests/sequence_text2_23_samples.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-string/yosupo-zalgorithm.test.cpp
@@ -60,13 +80,19 @@ data:
   isVerificationFile: false
   path: daily/string/ZAlgorithm.hpp
   requiredBy:
+  - daily/string/WordCatalogAndIntervals.hpp
   - daily/string/TandemPrefixDeletionPlan.hpp
+  - daily/string/WordSplicesAndWindowCovers.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/PrefixCoverIndex.hpp
   - tests/fixed_string_operations_02.cpp
   - tests/fixed_string_operations_01.cpp
   - tests/daily_text_cover_and_fuzzy.cpp
+  - tests/sequence_text2_23.cpp
+  - tests/sequence_text2_12_samples.cpp
+  - tests/sequence_text2_23_samples.cpp
   - tests/daily_string.cpp
+  - tests/sequence_text2_12.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

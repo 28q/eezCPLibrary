@@ -1,0 +1,93 @@
+[
+  {
+    "id": "all-intervals-have-singleton-repairs",
+    "family": "range",
+    "title": "全区間に一度だけ現れる値を作る最少点置換",
+    "problem": "整数列の任意の点を任意の整数に変更できる。すべての非空区間がその区間内でちょうど一度だけ現れる値を持つようにする最少変更点を求める。",
+    "result": "書き換える添字。各点に互いに異なる新しい値を与えればよい。",
+    "path": "daily/algorithm/AllIntervalsSingletonRepairs.hpp",
+    "aliases": [
+      "CF1969E",
+      "Unique Array",
+      "単独出現のない区間を遮断"
+    ]
+  },
+  {
+    "id": "charged-neighbor-painting-seeds",
+    "family": "range",
+    "title": "隣を塗れる回数が点別に違う列の最少種点を復元する",
+    "problem": "初めすべて白の列で、一点を有料で赤くするか、赤い点の残回数を一消費し白い隣点を赤くできる。全赤にする最少の有料点と無料操作の順を求める。",
+    "result": "有料の種点と、そこから実行できる順に並んだ (塗り元,塗り先) の列。",
+    "path": "daily/algorithm/ChargedNeighborPainting.hpp",
+    "aliases": [
+      "CF1849D",
+      "Array Painting",
+      "点別の伝播回数"
+    ]
+  },
+  {
+    "id": "repeated-rank-multiple-erasures",
+    "family": "range",
+    "title": "順位の倍数を何度も同時消去した後の元位置",
+    "problem": "長さ $N$ の列から、現在の1始まり順位が $D$ の倍数の要素を同時に消す。この操作を $R$ 回行った後、指定順位に残る要素の元位置を求める。",
+    "result": "引数と返す位置は0始まり。残数不足で nullopt。",
+    "path": "daily/algorithm/PeriodicRankErasureSurvivor.hpp",
+    "aliases": [
+      "CF2169D2",
+      "Removal of a Sequence",
+      "順位倍数の反復消去"
+    ]
+  },
+  {
+    "id": "flattened-subarray-sum-row-queries",
+    "family": "range",
+    "title": "全区間和を開始位置順に並べた仮想列の範囲和",
+    "problem": "開始位置の昇順、同じ開始位置なら終了位置の昇順に、全ての非空区間和を一列に並べる。展開せず、この長い列の指定範囲の和を求める。",
+    "result": "仮想列の長さと、0始まり半開区間の符号付き64ビット和。",
+    "path": "daily/algorithm/FlattenedSubarraySumRows.hpp",
+    "aliases": [
+      "CF2026D",
+      "Sums of Segments",
+      "三角形に並べた区間和"
+    ]
+  },
+  {
+    "id": "one-outlier-unit-step-subarray-sums",
+    "family": "range",
+    "title": "一例外を除き正負一の列で取り得る区間和を圧縮する",
+    "problem": "高々一点だけ例外を含み、それ以外は $-1$ または $1$ の整数列から、両端を削って連続区間を残す。その和として得られる全整数を列挙せず整理する。",
+    "result": "空区間の和零を含む、互いに素な高々二つの閉整数区間。",
+    "path": "daily/algorithm/UnitStepSubarraySumBands.hpp",
+    "aliases": [
+      "CF2043C",
+      "Sums on Segments",
+      "例外一点の区間和集合"
+    ]
+  },
+  {
+    "id": "declining-marginal-track-rewards",
+    "family": "range",
+    "title": "得点が一歩ずつ下がる練習の最適終了区間を引く",
+    "problem": "各トラックは正の区画数を持つ。指定トラックから連続して一つ以上を最後まで走り、最初の区画で $U$ 点、以後は前区画より一点ずつ少なく得る。最適な終了位置を求める。",
+    "result": "最適な0始まりの最終トラックと通過区画数。同点なら最左。",
+    "path": "daily/algorithm/DecliningTrackRewardIndex.hpp",
+    "aliases": [
+      "CF1933E",
+      "Turtle vs. Rabbit Race Optimal Trainings",
+      "逓減報酬の終了位置"
+    ]
+  },
+  {
+    "id": "prefix-maximum-agreement-all-intervals",
+    "family": "range",
+    "title": "区間ごとの接頭最大を保って別列との一致数を最大化する",
+    "problem": "同長の列 $A,B$ がある。任意の区間について、その区間内の全ての接頭最大を $A$ と同じに保つ列のうち、$B$ との位置一致数を最大にする。全区間の最大一致数の和を求める。",
+    "result": "合計と、各位置が一致に寄与できる区間数。合計が int64_t に入らないと overflow_error。",
+    "path": "daily/algorithm/PrefixMaximumAgreementTotal.hpp",
+    "aliases": [
+      "CF2137F",
+      "Prefix Maximum Invariance",
+      "前方最大を保つ一致寄与"
+    ]
+  }
+]

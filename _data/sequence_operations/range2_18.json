@@ -1,0 +1,106 @@
+[
+  {
+    "id": "longest-common-sum-coarsening",
+    "family": "range",
+    "title": "両列の隣接和をまとめて最大長の同一列にする",
+    "problem": "二本の非負整数列で、連続した要素をまとめて和一つにできる。両方を一致させられる最大の長さと、そのまとめ方を求める。",
+    "result": "共通列と各列のブロック右端。不能なら nullopt。",
+    "path": "daily/algorithm/CommonSumCoarsening.hpp",
+    "aliases": [
+      "CF1036D",
+      "Vasya and Arrays",
+      "共通累積和境界"
+    ]
+  },
+  {
+    "id": "remove-leftmost-longest-run-trace",
+    "family": "range",
+    "title": "左端優先で最長の同値連を繰り返し消す",
+    "problem": "毎回、連続した同値要素が最も多い連を一つ消す。長さが並ぶなら最左を選び、左右を詰める。空になるまでの消去順を求める。",
+    "result": "各手の値・個数・元列での先頭添字。その手数は記録数に等しい。",
+    "path": "daily/algorithm/LongestRunRemovalTrace.hpp",
+    "aliases": [
+      "CF899E",
+      "Segments Removal",
+      "最長連の逐次消去"
+    ]
+  },
+  {
+    "id": "strict-increase-decrease-two-coloring",
+    "family": "range",
+    "title": "列を厳密増加列と厳密減少列へ順序を保って分ける",
+    "problem": "整数列の各位置に二色のどちらかを付ける。第一色の部分列が狭義増加、第二色の部分列が狭義減少になる彩色を求める。",
+    "result": "0が増加側、1が減少側の彩色。不能なら nullopt。",
+    "path": "daily/algorithm/OppositeMonotoneColoring.hpp",
+    "aliases": [
+      "CF1144G",
+      "Two Merged Sequences",
+      "増加列と減少列への二分"
+    ]
+  },
+  {
+    "id": "priced-raises-for-unequal-neighbors",
+    "family": "range",
+    "title": "隣接した高さを全て異ならせる最小加算費用",
+    "problem": "高さの列があり、位置ごとの単価でその高さを一ずつ増やせる。すべての隣接高さが異なるようにする最小費用を求める。",
+    "result": "最小費用と各点の加算量。",
+    "path": "daily/algorithm/UnequalNeighborRaiseCosts.hpp",
+    "aliases": [
+      "CF1221D",
+      "Make The Fence Great Again",
+      "隣接等値禁止の持上げ"
+    ]
+  },
+  {
+    "id": "neighbor-supported-peak-fill-count",
+    "family": "range",
+    "title": "どの点も隣に同じ高さ以上をもつ補完列を数える",
+    "problem": "各点が固定値または自由点の列を、0以上 $V$ 未満の値で埋める。すべての点に、自分以上の値を持つ直近の左右いずれかの隣人がいる完成列を数える。",
+    "result": "指定した正の法での通り数。空列は一通り、一点だけの列は零。",
+    "path": "daily/algorithm/NeighborSupportedPeakFillCount.hpp",
+    "aliases": [
+      "CF1067A",
+      "Array Without Local Maximums",
+      "端点も支えが要る高さ補完"
+    ]
+  },
+  {
+    "id": "budgeted-winter-mode-switches",
+    "family": "range",
+    "title": "寒冷日に必要な装備を日数上限内で最少交換する",
+    "problem": "毎日どちらかの装備を用い、負の気温の日だけ冬装備が必須。冬装備を使える総日数が $K$ 日以下のとき、初期夏装備からの最少交換回数を求める。",
+    "result": "最少回数と、各日の冬装備の有無。不能なら nullopt。",
+    "path": "daily/algorithm/LimitedWinterModeChanges.hpp",
+    "aliases": [
+      "CF747D",
+      "Winter Is Coming",
+      "必須日のモード交換"
+    ]
+  },
+  {
+    "id": "range-shift-fibonacci-arguments",
+    "family": "range",
+    "title": "添字列へ区間加算してフィボナッチ値の区間和を答える",
+    "problem": "列の自由な区間の添字を同じ非負整数だけ増やす。現在の $F_{a_i}$ の指定区間にわたる和を法 $M$ で求める。",
+    "result": "区間加算と半開区間和。添字を展開せず、累積シフトが64ビットを超えても判定できる。",
+    "path": "daily/algorithm/FibonacciArgumentRangeShifts.hpp",
+    "aliases": [
+      "CF718C",
+      "Sasha and Array",
+      "フィボナッチ引数への区間シフト"
+    ]
+  },
+  {
+    "id": "top-sum-subsequence-position-queries",
+    "family": "range",
+    "title": "最大和かつ辞書順最小の部分列の指定要素を求める",
+    "problem": "整数列の長さ $K$ の部分列で和を最大にし、値列として辞書順が最小のものを採る。複数の $(K,P)$ に対し選ばれた列の位置 $P$ の元添字と値を返す。",
+    "result": "各問い合わせの (元添字,値)。同じ値の選択が複数なら先の出現を優先する。",
+    "path": "daily/algorithm/OptimalRankedSubsequenceQueries.hpp",
+    "aliases": [
+      "CF1227D2",
+      "Optimal Subsequences",
+      "最大和部分列の順序統計"
+    ]
+  }
+]

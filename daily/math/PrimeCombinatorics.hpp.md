@@ -10,6 +10,10 @@ data:
     title: "\u5C0F\u3055\u3044\u7D20\u6570\u3092\u6CD5\u3068\u3059\u308B\u5927\u304D\
       \u306A Stirling \u6570"
   - icon: ':warning:'
+    path: daily/string/WordCollectionsAndParenthesisPlans.hpp
+    title: "\u8A9E\u306E\u9023\u7D50\u9806\u4F4D\u30FB\u63A5\u982D\u8F9E\u88AB\u8986\
+      \u30FB\u62EC\u5F27\u306E\u5BFE\u5FDC"
+  - icon: ':warning:'
     path: tests/daily_integer_and_sparse_tools.cpp
     title: tests/daily_integer_and_sparse_tools.cpp
   - icon: ':warning:'
@@ -18,6 +22,12 @@ data:
   - icon: ':warning:'
     path: tests/daily_small_prime_stirling.cpp
     title: tests/daily_small_prime_stirling.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_18.cpp
+    title: tests/sequence_text2_18.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_18_samples.cpp
+    title: tests/sequence_text2_18_samples.cpp
   - icon: ':warning:'
     path: verify/custom/atcoder-dp-y.cpp
     title: verify/custom/atcoder-dp-y.cpp
@@ -104,10 +114,13 @@ data:
   requiredBy:
   - daily/math/SmallPrimeStirling.hpp
   - daily/math/BinomialPrefixQueries.hpp
+  - daily/string/WordCollectionsAndParenthesisPlans.hpp
   - verify/custom/atcoder-dp-y.cpp
   - tests/daily_math_fundamentals.cpp
   - tests/daily_small_prime_stirling.cpp
+  - tests/sequence_text2_18_samples.cpp
   - tests/daily_integer_and_sparse_tools.cpp
+  - tests/sequence_text2_18.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

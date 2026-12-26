@@ -1,0 +1,132 @@
+[
+  {
+    "id": "bounded-diameter-road-cut-count",
+    "family": "transport",
+    "title": "全区域の直径を制限する道路切断集合数",
+    "problem": "木と直径上限 D に対し、道路を外して各成分の直径を D 以下にする切断集合の個数を求める。",
+    "result": "全区域が直径上限を満たす切断集合の個数（指定法）。",
+    "path": "daily/algorithm/BoundedDiameterRoadCutCount.hpp",
+    "aliases": [
+      "CF1499F",
+      "直径制限 辺分割 全通り",
+      "diameter cuts count"
+    ]
+  },
+  {
+    "id": "root-connected-unit-clearing",
+    "family": "transport",
+    "title": "根を含む連結区域の単位加減で木を零化",
+    "problem": "整数列を頂点に持つ根付き木に対し、根を含む連結頂点集合の値を一斉に 1 加減する。全値を 0 にする最少回数を求める。",
+    "result": "増加と減少それぞれの最少必要回数、およびその和。",
+    "path": "daily/algorithm/RootConnectedUnitClearing.hpp",
+    "aliases": [
+      "CF274B",
+      "連結部分木 全てゼロ 加減",
+      "zero tree root subtree edits"
+    ]
+  },
+  {
+    "id": "alternating-depth-subtree-flips",
+    "family": "transport",
+    "title": "偶数距離の子孫反転で目標の木へ",
+    "problem": "各頂点に 0/1 を持つ根付き木に対し、一頂点を選び偶数距離の子孫（自分を含む）を一斉反転する。目標列への最短操作列を求める。",
+    "result": "反転する頂点の最短列。",
+    "path": "daily/algorithm/AlternatingDepthSubtreeFlips.hpp",
+    "aliases": [
+      "CF429A",
+      "木 偶数段 子孫 反転",
+      "xor tree alternating depth flips"
+    ]
+  },
+  {
+    "id": "root-reset-height-budget",
+    "family": "transport",
+    "title": "根への付け替え予算内で木の高さを最小化",
+    "problem": "根付き木で高々 K 個の辺の親側を根に付け替える。可能な最小高さと、その操作を行う頂点を求める。",
+    "result": "最小高さと、親を根に変える頂点集合。",
+    "path": "daily/algorithm/RootResetHeightBudget.hpp",
+    "aliases": [
+      "CF1739D",
+      "木 高さ 根に付け替える",
+      "reset k edges root parents"
+    ]
+  },
+  {
+    "id": "largest-smallest-cut-region",
+    "family": "transport",
+    "title": "指定本数の切断後の最小区域サイズを最大化",
+    "problem": "木でちょうど K 本の道路を外す。残った区域のうち最小の頂点数を最大化する。",
+    "result": "最大化した最小頂点数と、ちょうど K 本の切断辺。",
+    "path": "daily/algorithm/LargestSmallestCutRegion.hpp",
+    "aliases": [
+      "CF1946C",
+      "木 切断 最小成分 最大",
+      "tree cutting component floor"
+    ]
+  },
+  {
+    "id": "maximum-leaf-removal-mileage",
+    "family": "transport",
+    "title": "葉の二点間を走って片方を撤去する最大総距離",
+    "problem": "木で二つの葉を選んで両者間の距離を加算し、片方の葉を撤去する。最後の 1 頂点までの最大総距離と最適手順を求める。",
+    "result": "最大総距離と、毎手の削除葉・相手の葉。",
+    "path": "daily/algorithm/MaximumLeafRemovalMileage.hpp",
+    "aliases": [
+      "CF911F",
+      "葉を消す 直径 最大総距離",
+      "tree destruction leaf routes"
+    ]
+  },
+  {
+    "id": "one-hub-monochrome-branches",
+    "family": "transport",
+    "title": "一駅を除くと各枝が単色になる全候補",
+    "problem": "色付き木から一駅を取り除く。残る各連結成分内で色が一定となるような全ての駅を求める。",
+    "result": "条件を満たす駅番号の昇順列。候補なしなら空列。",
+    "path": "daily/algorithm/OneHubMonochromeBranches.hpp",
+    "aliases": [
+      "CF763A",
+      "駅を除去 各成分 単色",
+      "timofey monochrome branches"
+    ]
+  },
+  {
+    "id": "alternating-tree-tag-survival",
+    "family": "transport",
+    "title": "交互一歩の木上鬼ごっこでの生存時間",
+    "problem": "木の異なる初期駅から逃走側と追跡側が交互に必ず一歩動く。最適に行動した場合、捕まるまでに追跡側が移動する回数を求める。",
+    "result": "最適な逃走・追跡で追跡側が動く回数。",
+    "path": "daily/algorithm/AlternatingTreeTagSurvival.hpp",
+    "aliases": [
+      "ABC148F",
+      "木上 鬼ごっこ 交互 強制移動",
+      "playing tag on tree rounds"
+    ]
+  },
+  {
+    "id": "single-rewire-centroid-candidates",
+    "family": "transport",
+    "title": "一辺の付け替えで重心にできる駅",
+    "problem": "木の道路を高々 1 本だけ差し替えて再び木にする。各駅を重心にできるかを一括判定する。",
+    "result": "各駅が付け替え後の重心にできるかの 0/1 列。",
+    "path": "daily/algorithm/SingleRewireCentroidCandidates.hpp",
+    "aliases": [
+      "CF708C",
+      "重心にする 道路を付け替え",
+      "centroids one edge replacement"
+    ]
+  },
+  {
+    "id": "cyclic-timetable-task-span",
+    "family": "transport",
+    "title": "巡回時計の実行時刻と前提路から全工程の最短幅",
+    "problem": "各作業の実行可能な周回時計の時刻と有向非巡回な先行関係に対し、全作業を行う最も短い時間幅を求める。",
+    "result": "最短時間幅および全作業の実行時刻。",
+    "path": "daily/algorithm/CyclicTimetableTaskSpan.hpp",
+    "aliases": [
+      "CF1863E",
+      "周期時計 先行順 最短時間幅",
+      "speedrun cyclic quests timing"
+    ]
+  }
+]

@@ -10,8 +10,18 @@ data:
       \u8DEF"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/string/WordCatalogAndIntervals.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
+      \u533A\u9593\u5224\u5B9A"
+  - icon: ':warning:'
     path: tests/daily_dag_maximum_weight_antichain.cpp
     title: tests/daily_dag_maximum_weight_antichain.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12.cpp
+    title: tests/sequence_text2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12_samples.cpp
+    title: tests/sequence_text2_12_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -162,7 +172,10 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGMaximumWeightAntichain.hpp
   requiredBy:
+  - daily/string/WordCatalogAndIntervals.hpp
   - tests/daily_dag_maximum_weight_antichain.cpp
+  - tests/sequence_text2_12_samples.cpp
+  - tests/sequence_text2_12.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "board-dictionary-words",
+    "family": "grid",
+    "title": "同じセルを使い直さない4近傍歩行で読める辞書語を列挙する",
+    "problem": "小文字盤と辞書を与える。上下左右に進み、同一語の中で各セルを高々一度通ってつづれる辞書語をすべて列挙する。",
+    "result": "実在する単語を重複なし、入力辞書での最初の順に返す。",
+    "path": "daily/algorithm/BoardDictionaryWords.hpp",
+    "aliases": [
+      "LC212",
+      "Word Search II trie",
+      "盤上ワードサーチ 4近傍 辞書"
+    ]
+  },
+  {
+    "id": "visit-every-floor-path",
+    "family": "grid",
+    "title": "障害のない全セルを一度ずつ通って終点に着く歩行数",
+    "problem": "壁以外が20セル以下の盤で、指定開始点から指定終点へ4近傍移動する。全ての壁以外のセルをちょうど一度ずつ訪れる歩行の数を求める。",
+    "result": "端点を固定した全域自己回避歩行の正確な数。",
+    "path": "daily/algorithm/VisitEveryFloorPath.hpp",
+    "aliases": [
+      "LC980",
+      "Unique Paths III",
+      "障害盤 ハミルトン経路 全訪問"
+    ]
+  },
+  {
+    "id": "threshold-flood-profile",
+    "family": "grid",
+    "title": "値が閾値未満のセルだけを歩けるときの到達数を各閾値で求める",
+    "problem": "値付き盤と始点に対し、指定閾値より小さいセルだけを4近傍移動して初訪問できるセル数を求める。閾値を変える複数回の問い合わせに対応する。",
+    "result": "開始セル自身も閾値未満のときだけ含める到達数。",
+    "path": "daily/algorithm/ThresholdFloodProfile.hpp",
+    "aliases": [
+      "LC2503",
+      "Maximum Number of Points From Grid Queries",
+      "始点からの閾値浸水 点数 クエリ"
+    ]
+  },
+  {
+    "id": "distinct-neighbor-digit-columns",
+    "family": "grid",
+    "title": "各列を単色にし隣り合う列を異色にする最少数字変更",
+    "problem": "0..9の数字盤からセルの値を個別に変え、各列内が全て同じで、隣接する列の値が異なるようにする。最少変更数と採用する各列の数字を求める。",
+    "result": "最少変更数とその目標列色。",
+    "path": "daily/algorithm/DistinctNeighborDigitColumns.hpp",
+    "aliases": [
+      "LC3122",
+      "Minimum Operations to Satisfy Conditions",
+      "列の単色化 隣接列異色 最少変更"
+    ]
+  },
+  {
+    "id": "max-signed-path-product",
+    "family": "grid",
+    "title": "正負のセル積が最大になる単調路を剰余の大小と混同せず選ぶ",
+    "problem": "1..15行・列、絶対値4以下の整数盤で、左上から右下へ右・下移動する。訪問値の積について、非負を達成する最大のものを求める。",
+    "result": "最大の非負積の厳密値（0を含む）。すべて負なら空。",
+    "path": "daily/algorithm/MaxSignedPathProduct.hpp",
+    "aliases": [
+      "LC1594",
+      "Maximum Non Negative Product in a Matrix",
+      "格子 経路積 負数 最大最小"
+    ]
+  },
+  {
+    "id": "three-corner-fruit-tour",
+    "family": "grid",
+    "title": "三隅から右下へ各 N−1 手で集められる果実総量を最大化する",
+    "problem": "非負得点の正方形で左上・右上・左下の3人がそれぞれ N−1 手で右下へ向かう。左上は右・下・右下、右上は次の行の隣接3列、左下は次の列の隣接3行へ進む。重複セルは一度だけ数える。",
+    "result": "許された3本の道の和集合の最大合計。",
+    "path": "daily/algorithm/ThreeCornerFruitTour.hpp",
+    "aliases": [
+      "LC3363",
+      "Maximum Number of Fruits Collected",
+      "3隅 果物 経路 重複不可"
+    ]
+  },
+  {
+    "id": "clockwise-v-pattern",
+    "family": "grid",
+    "title": "1,2,0,2,…を保つ対角経路を時計回りに一度だけ曲げる",
+    "problem": "0,1,2の盤面で、1から開始し 2,0,2,0,… と値を読んで斜め4方向のいずれかに進む。途中で時計回りに90度を高々一度曲がれるときの最大セル数を求める。",
+    "result": "曲がらない経路も含む最大長（1がなければ0）。",
+    "path": "daily/algorithm/ClockwiseVPattern.hpp",
+    "aliases": [
+      "LC3459",
+      "Length of Longest V-Shaped Diagonal Segment",
+      "V字 時計回り 一回転 交互 対角"
+    ]
+  },
+  {
+    "id": "balanced-cut-with-discount",
+    "family": "grid",
+    "title": "一線で切った2領域を連結のまま高々1セルだけ割り引き等和にする",
+    "problem": "正整数盤を横または縦の直線1本で非空の二区画に分ける。合計が異なるとき、一方のセル1個を除外して残りを空にせず辺連結に保ちつつ等和にできるか判定する。",
+    "result": "適格な切れ目と割引セルの座標（不要なら空）。",
+    "path": "daily/algorithm/BalancedCutWithDiscount.hpp",
+    "aliases": [
+      "LC3548",
+      "Equal Sum Grid Partition II",
+      "連結を保つ 一マス 割引 等和 分割"
+    ]
+  },
+  {
+    "id": "recharge-litter-tour",
+    "family": "grid",
+    "title": "充電地点のある教室で全てのごみを回収する最少歩数",
+    "problem": "壁付き盤に開始点・ごみ・充電セルがある。1歩ごとに残量1を消費し、充電セル到着時は必ず満充電に戻る。すべてのごみを少なくとも一度訪れる最少歩数を求める。",
+    "result": "全回収するまでの最少歩数。不能なら空。",
+    "path": "daily/algorithm/RechargeLitterTour.hpp",
+    "aliases": [
+      "LC3568",
+      "Minimum Moves to Clean the Classroom",
+      "ごみ回収 充電 資源付きBFS"
+    ]
+  },
+  {
+    "id": "top-rhombus-borders",
+    "family": "grid",
+    "title": "傾き45度の菱形の周りだけを足した異なる上位3和",
+    "problem": "整数盤の中に完全に収まる45度の菱形を全て考える。周上セルの合計値として異なるもののうち大きい順に3つまで求める。半径0の単独セルも認める。",
+    "result": "異なる周和の上位3個（降順）。",
+    "path": "daily/algorithm/TopRhombusBorders.hpp",
+    "aliases": [
+      "LC1878",
+      "Get Biggest Three Rhombus Sums",
+      "菱形 周長和 対角累積和"
+    ]
+  }
+]

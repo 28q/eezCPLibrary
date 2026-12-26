@@ -16,9 +16,17 @@ data:
     title: "\u591A\u89D2\u5F62\u306E\u9802\u70B9\u5217\u3092\u4FDD\u3064\u56DE\u8EE2\
       \u3068\u93E1\u6620"
   - icon: ':warning:'
+    path: daily/string/BoundariesAndLetterWindows.hpp
+    title: "\u6587\u5B57\u5217\u306E\u4E21\u7AEF\u7DE8\u96C6\u30FB\u8F9E\u66F8\u5236\
+      \u7D04\u3068\u90E8\u5206\u5217\u914D\u7F6E"
+  - icon: ':warning:'
     path: daily/string/ChunkQueueRefill.hpp
     title: "\u5148\u982D\u3092\u56FA\u5B9A\u9577\u3060\u3051\u6368\u3066\u3001\u672B\
       \u5C3E\u306B\u540C\u3058\u9577\u3055\u3092\u8DB3\u3059"
+  - icon: ':warning:'
+    path: daily/string/EditableWordSchedules.hpp
+    title: "\u8A9E\u306E\u7BC4\u56F2\u7DE8\u96C6\u30FB\u6BB5\u968E\u7684\u56DE\u6587\
+      \u30FB\u8F9E\u66F8\u9806\u6574\u5217"
   - icon: ':warning:'
     path: daily/string/FixedWordBuildAndRewrite.hpp
     title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
@@ -31,6 +39,10 @@ data:
     path: daily/string/LeftmostWordCancellation.hpp
     title: "\u56FA\u5B9A\u8A9E\u306E\u5DE6\u7AEF\u51FA\u73FE\u3092\u7E70\u308A\u8FD4\
       \u3057\u6D88\u3059"
+  - icon: ':warning:'
+    path: daily/string/PlacedPatternsAndDyckChoices.hpp
+    title: "\u56FA\u5B9A\u8A9E\u306E\u914D\u7F6E\u30FB\u533A\u9593\u7834\u58CA\u3068\
+      \u62EC\u5F27\u88DC\u5B8C\u306E\u5224\u5B9A"
   - icon: ':warning:'
     path: daily/string/PrefixBorderIndex.hpp
     title: "\u63A5\u982D\u8F9E\u3069\u3046\u3057\u306E\u5171\u901A\u30DC\u30FC\u30C0\
@@ -46,6 +58,18 @@ data:
   - icon: ':warning:'
     path: daily/string/ShortestCommonSuperstring.hpp
     title: "\u6700\u77ED\u5171\u901A\u8D85\u6587\u5B57\u5217"
+  - icon: ':warning:'
+    path: daily/string/WildcardEmbeddingsAndShuffles.hpp
+    title: "\u7A74\u57CB\u3081\u30FB\u90E8\u5206\u5217\u8FFD\u8A18\u30FB\u4E00\u533A\
+      \u9593\u30B7\u30E3\u30C3\u30D5\u30EB"
+  - icon: ':warning:'
+    path: daily/string/WordCatalogAndIntervals.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
+      \u533A\u9593\u5224\u5B9A"
+  - icon: ':warning:'
+    path: daily/string/WordPrefixesAndCopyEdits.hpp
+    title: "\u4E00\u6642\u63A5\u982D\u8F9E\u7D22\u5F15\u30FB\u30B3\u30D4\u30FC\u5225\
+      \u306E\u7DE8\u96C6\u3068\u6700\u5C0F\u69CB\u6210"
   - icon: ':warning:'
     path: daily/string/WordSplicesAndFactors.hpp
     title: "\u8A9E\u306E\u63A5\u5408\u30FB\u53CD\u5FA9\u30FB\u5207\u65AD\u3068\u5FA9\
@@ -96,6 +120,36 @@ data:
   - icon: ':warning:'
     path: tests/sequence_text2_10_samples.cpp
     title: tests/sequence_text2_10_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12.cpp
+    title: tests/sequence_text2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12_samples.cpp
+    title: tests/sequence_text2_12_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_15.cpp
+    title: tests/sequence_text2_15.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_16.cpp
+    title: tests/sequence_text2_16.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_19.cpp
+    title: tests/sequence_text2_19.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_19_samples.cpp
+    title: tests/sequence_text2_19_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_20.cpp
+    title: tests/sequence_text2_20.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_20_samples.cpp
+    title: tests/sequence_text2_20_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_22.cpp
+    title: tests/sequence_text2_22.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_22_samples.cpp
+    title: tests/sequence_text2_22_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -144,29 +198,45 @@ data:
   - daily/algorithm/OneIntervalRearrangement.hpp
   - daily/algorithm/SuffixFrontRotationWalks.hpp
   - daily/geometry/PolygonCycleIsometries.hpp
+  - daily/string/WordCatalogAndIntervals.hpp
   - daily/string/WordTrainAndFrontier.hpp
+  - daily/string/PlacedPatternsAndDyckChoices.hpp
   - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/EditableWordSchedules.hpp
+  - daily/string/WildcardEmbeddingsAndShuffles.hpp
   - daily/string/RunLengthPatternMatching.hpp
   - daily/string/ChunkQueueRefill.hpp
   - daily/string/LeftmostWordCancellation.hpp
+  - daily/string/BoundariesAndLetterWindows.hpp
   - daily/string/ShortestCommonSuperstring.hpp
   - daily/string/FixedWordBuildAndRewrite.hpp
+  - daily/string/WordPrefixesAndCopyEdits.hpp
   - daily/string/PrefixBorderIndex.hpp
   - daily/string/WordSplicesAndFactors.hpp
   - daily/string/RunLengthIndex.hpp
   - tests/daily_text_structure.cpp
+  - tests/sequence_text2_22_samples.cpp
   - tests/daily_suffix_front_rotation_walks.cpp
+  - tests/sequence_text2_15.cpp
   - tests/daily_one_interval_rearrangement.cpp
   - tests/sequence_text2_03_samples.cpp
   - tests/fixed_string_operations_02.cpp
   - tests/fixed_string_operations_01.cpp
+  - tests/sequence_text2_22.cpp
   - tests/daily_polygon_cycle_isometries.cpp
+  - tests/sequence_text2_12_samples.cpp
+  - tests/sequence_text2_20.cpp
   - tests/daily_text_toolbox.cpp
+  - tests/sequence_text2_19_samples.cpp
   - tests/daily_string.cpp
   - tests/sequence_text2_10_samples.cpp
   - tests/sequence_text2_10.cpp
   - tests/daily_run_length_index.cpp
+  - tests/sequence_text2_20_samples.cpp
+  - tests/sequence_text2_12.cpp
   - tests/daily_text_grammar_and_packing.cpp
+  - tests/sequence_text2_16.cpp
+  - tests/sequence_text2_19.cpp
   - tests/sequence_text2_03.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

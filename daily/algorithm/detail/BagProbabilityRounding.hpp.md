@@ -1,0 +1,133 @@
+---
+data:
+  _extendedDependsOn:
+  - icon: ':heavy_check_mark:'
+    path: daily/math/SignedDecimalInteger.hpp
+    title: "\u7B26\u53F7\u4ED8\u304D\u591A\u500D\u9577\u6574\u6570"
+  _extendedRequiredBy:
+  - icon: ':warning:'
+    path: daily/algorithm/RepeatedPrizeMaximum.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3092\u7E70\u308A\u8FD4\u3057\u3066\
+      \u5F97\u308B\u6700\u9AD8\u666F\u54C1\u5024\u306E\u671F\u5F85\u5024\u3092\u6C42\
+      \u3081\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/UniformDiceSumDistribution.hpp
+    title: "\u72EC\u7ACB\u306A\u4E00\u69D8\u30C0\u30A4\u30B9\u306E\u5408\u8A08\u70B9\
+      \u304C\u6307\u5B9A\u7BC4\u56F2\u306B\u5165\u308B\u78BA\u7387\u3092\u6C42\u3081\
+      \u308B"
+  - icon: ':warning:'
+    path: tests/multiset_expansion_11.cpp
+    title: tests/multiset_expansion_11.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_11_samples.cpp
+    title: tests/multiset_expansion_11_samples.cpp
+  _extendedVerifiedWith: []
+  _isVerificationFailed: false
+  _pathExtension: hpp
+  _verificationStatusIcon: ':warning:'
+  attributes:
+    links:
+    - https://28q.github.io/eezCPLibrary/daily/algorithm/detail/BagProbabilityRounding.hpp.html
+    - https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/BagProbabilityRounding.hpp
+  bundledCode: "#line 2 \"daily/algorithm/detail/BagProbabilityRounding.hpp\"\n//\
+    \ https://28q.github.io/eezCPLibrary/daily/algorithm/detail/BagProbabilityRounding.hpp.html\n\
+    #line 2 \"daily/math/SignedDecimalInteger.hpp\"\n// https://28q.github.io/eezCPLibrary/daily/math/SignedDecimalInteger.hpp.html\n\
+    #include <compare>\n#include <cstddef>\n#include <cstdint>\n#include <limits>\n\
+    #include <stdexcept>\n#include <string>\n#include <string_view>\n#include <utility>\n\
+    #include <vector>\n\nnamespace eez::daily {\n\n// Signed decimal I/O and ordinary\
+    \ integer arithmetic. Multiplication is schoolbook.\nclass SignedDecimalInteger\
+    \ {\n    using U=std::uint32_t;\n    using W=std::uint64_t;\n    static constexpr\
+    \ U base=1'000'000'000;\n    std::vector<U> limbs_;\n    bool negative_=false;\n\
+    \    void normalize() {\n        while(!limbs_.empty()&&!limbs_.back())limbs_.pop_back();\n\
+    \        if(limbs_.empty())negative_=false;\n    }\n    static std::strong_ordering\
+    \ compare_abs(const SignedDecimalInteger& a,const SignedDecimalInteger& b) {\n\
+    \        if(a.limbs_.size()!=b.limbs_.size())return a.limbs_.size()<=>b.limbs_.size();\n\
+    \        for(auto i=a.limbs_.size();i-- >0;)if(a.limbs_[i]!=b.limbs_[i])return\
+    \ a.limbs_[i]<=>b.limbs_[i];\n        return std::strong_ordering::equal;\n  \
+    \  }\n    static void sub_abs(std::vector<U>& a,const std::vector<U>& b) {\n \
+    \       U carry=0;\n        for(std::size_t i=0;i<a.size();++i){\n           \
+    \ const U v=(i<b.size()?b[i]:0)+carry;\n            carry=a[i]<v;\n          \
+    \  a[i]=a[i]+(carry?base:0)-v;\n        }\n    }\npublic:\n    SignedDecimalInteger()=default;\n\
+    \    explicit SignedDecimalInteger(std::string_view s) {\n        std::size_t\
+    \ begin=0;\n        if(!s.empty()&&(s[0]=='-'||s[0]=='+')){negative_=s[0]=='-';++begin;}\n\
+    \        if(begin==s.size())throw std::invalid_argument(\"missing integer digits\"\
+    );\n        for(auto end=s.size();end>begin;){\n            const auto first=end-begin>9?end-9:begin;\n\
+    \            U v=0;\n            for(auto i=first;i<end;++i){\n              \
+    \  if(s[i]<'0'||s[i]>'9')throw std::invalid_argument(\"invalid decimal digit\"\
+    );\n                v=10*v+U(s[i]-'0');\n            }\n            limbs_.push_back(v);\n\
+    \            end=first;\n        }\n        normalize();\n    }\n    std::string\
+    \ str() const {\n        if(limbs_.empty())return \"0\";\n        std::string\
+    \ out=negative_?\"-\":\"\";\n        out+=std::to_string(limbs_.back());\n   \
+    \     for(auto i=limbs_.size()-1;i-- >0;){\n            const auto s=std::to_string(limbs_[i]);\n\
+    \            out.append(9-s.size(),'0');out+=s;\n        }\n        return out;\n\
+    \    }\n    friend bool operator==(const SignedDecimalInteger&,const SignedDecimalInteger&)=default;\n\
+    \    friend std::strong_ordering operator<=>(const SignedDecimalInteger& a,const\
+    \ SignedDecimalInteger& b){\n        if(a.negative_!=b.negative_)return a.negative_?std::strong_ordering::less:std::strong_ordering::greater;\n\
+    \        const auto r=compare_abs(a,b);\n        return a.negative_?0<=>r:r;\n\
+    \    }\n    SignedDecimalInteger operator-() const {\n        auto out=*this;\n\
+    \        if(!limbs_.empty())out.negative_=!negative_;\n        return out;\n \
+    \   }\n    friend SignedDecimalInteger operator+(SignedDecimalInteger a,SignedDecimalInteger\
+    \ b){\n        if(a.negative_!=b.negative_){\n            if(compare_abs(a,b)<0)std::swap(a,b);\n\
+    \            sub_abs(a.limbs_,b.limbs_);a.normalize();\n            return a;\n\
+    \        }\n        if(a.limbs_.size()<b.limbs_.size())std::swap(a,b);\n     \
+    \   U carry=0;\n        for(std::size_t i=0;i<a.limbs_.size();++i){\n        \
+    \    const U x=a.limbs_[i]+(i<b.limbs_.size()?b.limbs_[i]:0)+carry;\n        \
+    \    carry=x>=base;a.limbs_[i]=x-(carry?base:0);\n        }\n        if(carry)a.limbs_.push_back(carry);\n\
+    \        return a;\n    }\n    friend SignedDecimalInteger operator-(const SignedDecimalInteger&\
+    \ a,const SignedDecimalInteger& b){return a+(-b);}\n    friend SignedDecimalInteger\
+    \ operator*(const SignedDecimalInteger& a,const SignedDecimalInteger& b){\n  \
+    \      SignedDecimalInteger c;\n        if(a.limbs_.empty()||b.limbs_.empty())return\
+    \ c;\n        if(a.limbs_.size()>c.limbs_.max_size()-b.limbs_.size())\n      \
+    \      throw std::length_error(\"decimal product length overflow\");\n       \
+    \ c.limbs_.resize(a.limbs_.size()+b.limbs_.size());\n        c.negative_=a.negative_!=b.negative_;\n\
+    \        for(std::size_t i=0;i<a.limbs_.size();++i){\n            W carry=0;\n\
+    \            for(std::size_t j=0;j<b.limbs_.size();++j){\n                const\
+    \ W v=W(a.limbs_[i])*b.limbs_[j]+c.limbs_[i+j]+carry;\n                c.limbs_[i+j]=U(v%base);carry=v/base;\n\
+    \            }\n            c.limbs_[i+b.limbs_.size()]=U(carry);\n        }\n\
+    \        c.normalize();\n        return c;\n    }\n    std::pair<SignedDecimalInteger,std::int64_t>\
+    \ divmod(U d) const {\n        if(!d)throw std::invalid_argument(\"integer division\
+    \ by zero\");\n        auto a=*this;\n        W r=0;\n        for(auto i=a.limbs_.size();i--\
+    \ >0;){\n            const W v=r*base+a.limbs_[i];\n            a.limbs_[i]=U(v/d);r=v%d;\n\
+    \        }\n        a.normalize();\n        const auto signed_r=std::int64_t(r);\n\
+    \        return {std::move(a),negative_?-signed_r:signed_r};\n    }\n};\n\n} //\
+    \ namespace eez::daily\n#line 6 \"daily/algorithm/detail/BagProbabilityRounding.hpp\"\
+    \n\nnamespace eez::daily::bag_probability_detail {\nusing Big=SignedDecimalInteger;\n\
+    inline Big integer(std::uint64_t n){return Big(std::to_string(n));}\ninline Big\
+    \ power(Big a,std::uint32_t exponent){auto r=integer(1);for(;exponent;exponent>>=1){if(exponent&1)r=r*a;if(exponent>1)a=a*a;}return\
+    \ r;}\n// Positive denominator; the caller supplies an upper bound for the absolute\
+    \ integer part.\ninline std::int64_t millionths(const Big& value,const Big& den,std::uint64_t\
+    \ bound){\n    bool negative=value<Big{};auto scaled=(negative?-value:value)*integer(1000000);std::uint64_t\
+    \ lo=0,hi=bound*1000000;\n    while(lo<hi){auto diff=hi-lo,mid=lo+diff/2+diff%2;if(den*integer(mid)<=scaled)lo=mid;else\
+    \ hi=mid-1;}\n    auto twice=(scaled-den*integer(lo))*integer(2);if(twice>den||(twice==den&&(lo&1)))++lo;\n\
+    \    return negative?-std::int64_t(lo):std::int64_t(lo);\n}\n}\n"
+  code: "#pragma once // https://github.com/28q/eezCPLibrary/blob/main/daily/algorithm/detail/BagProbabilityRounding.hpp\n\
+    // https://28q.github.io/eezCPLibrary/daily/algorithm/detail/BagProbabilityRounding.hpp.html\n\
+    #include \"../../math/SignedDecimalInteger.hpp\"\n#include <cstdint>\n#include\
+    \ <string>\n\nnamespace eez::daily::bag_probability_detail {\nusing Big=SignedDecimalInteger;\n\
+    inline Big integer(std::uint64_t n){return Big(std::to_string(n));}\ninline Big\
+    \ power(Big a,std::uint32_t exponent){auto r=integer(1);for(;exponent;exponent>>=1){if(exponent&1)r=r*a;if(exponent>1)a=a*a;}return\
+    \ r;}\n// Positive denominator; the caller supplies an upper bound for the absolute\
+    \ integer part.\ninline std::int64_t millionths(const Big& value,const Big& den,std::uint64_t\
+    \ bound){\n    bool negative=value<Big{};auto scaled=(negative?-value:value)*integer(1000000);std::uint64_t\
+    \ lo=0,hi=bound*1000000;\n    while(lo<hi){auto diff=hi-lo,mid=lo+diff/2+diff%2;if(den*integer(mid)<=scaled)lo=mid;else\
+    \ hi=mid-1;}\n    auto twice=(scaled-den*integer(lo))*integer(2);if(twice>den||(twice==den&&(lo&1)))++lo;\n\
+    \    return negative?-std::int64_t(lo):std::int64_t(lo);\n}\n}\n"
+  dependsOn:
+  - daily/math/SignedDecimalInteger.hpp
+  isVerificationFile: false
+  path: daily/algorithm/detail/BagProbabilityRounding.hpp
+  requiredBy:
+  - daily/algorithm/RepeatedPrizeMaximum.hpp
+  - daily/algorithm/UniformDiceSumDistribution.hpp
+  - tests/multiset_expansion_11.cpp
+  - tests/multiset_expansion_11_samples.cpp
+  timestamp: '2026-12-27 03:17:51+09:00'
+  verificationStatus: LIBRARY_NO_TESTS
+  verifiedWith: []
+documentation_of: daily/algorithm/detail/BagProbabilityRounding.hpp
+layout: document
+redirect_from:
+- /library/daily/algorithm/detail/BagProbabilityRounding.hpp
+- /library/daily/algorithm/detail/BagProbabilityRounding.hpp.html
+title: daily/algorithm/detail/BagProbabilityRounding.hpp
+---

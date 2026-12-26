@@ -10,13 +10,39 @@ data:
     path: benchmarks/dominance_downset.cpp
     title: benchmarks/dominance_downset.cpp
   - icon: ':warning:'
+    path: daily/algorithm/AllIntervalsSingletonRepairs.hpp
+    title: "\u5168\u533A\u9593\u306B\u4E00\u5EA6\u3060\u3051\u73FE\u308C\u308B\u5024\
+      \u3092\u4F5C\u308B\u6700\u5C11\u70B9\u7F6E\u63DB"
+  - icon: ':warning:'
+    path: daily/algorithm/DuplicatePenaltyPartition.hpp
+    title: "\u91CD\u8907\u3057\u305F\u5024\u3092\u5168\u51FA\u73FE\u5206\u6570\u3048\
+      \u308B\u6599\u91D1\u3067\u5217\u3092\u6700\u5C0F\u8CBB\u7528\u5206\u5272\u3059\
+      \u308B"
+  - icon: ':warning:'
     path: daily/algorithm/FallingHorizontalBars.hpp
     title: "\u540C\u6642\u306B\u843D\u4E0B\u3059\u308B\u6A2A\u68D2\u306E\u505C\u6B62\
       \u884C"
   - icon: ':warning:'
+    path: daily/algorithm/FibonacciArgumentRangeShifts.hpp
+    title: "\u6DFB\u5B57\u5217\u3078\u533A\u9593\u52A0\u7B97\u3057\u3066\u30D5\u30A3\
+      \u30DC\u30CA\u30C3\u30C1\u5024\u306E\u533A\u9593\u548C\u3092\u7B54\u3048\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/NarrowWeightIntervalCover.hpp
+    title: "\u91CD\u307F\u306E\u5E45\u3092\u6700\u5C0F\u5316\u3057\u3066\u7AEF\u304B\
+      \u3089\u7AEF\u307E\u3067\u533A\u9593\u3092\u3064\u306A\u3050"
+  - icon: ':warning:'
+    path: daily/algorithm/OccurrenceSpanPartition.hpp
+    title: "\u540C\u5024\u306E\u6700\u521D\u3068\u6700\u5F8C\u306E\u8DDD\u96E2\u548C\
+      \u304C\u6700\u5C0F\u306B\u306A\u308B\u3088\u3046\u306B\u5206\u5272\u3059\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/PermutationAdvancedMoves.hpp
     title: "\u9806\u5217\u306E\u5230\u9054\u9806\u5E8F\u30FB\u5236\u7D04\u4ED8\u304D\
       \u79FB\u52D5\u30FB\u8CBB\u7528\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/SelectableIntervalSpread.hpp
+    title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
+      \u3089\u3057\u3066\u6700\u5927\u5024\u3068\u6700\u5C0F\u5024\u306E\u5DEE\u3092\
+      \u5E83\u3052\u308B"
   - icon: ':warning:'
     path: daily/data-structure/MaxSubarrayTree.hpp
     title: "\u533A\u9593\u7B26\u53F7\u53CD\u8EE2\u3068\u6700\u5927\u30FB\u6700\u5C0F\
@@ -74,6 +100,21 @@ data:
   - icon: ':warning:'
     path: tests/sequence_perm2_02_samples.cpp
     title: tests/sequence_perm2_02_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_14.cpp
+    title: tests/sequence_transforms/range2_14.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_16.cpp
+    title: tests/sequence_transforms/range2_16.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_18.cpp
+    title: tests/sequence_transforms/range2_18.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_19.cpp
+    title: tests/sequence_transforms/range2_19.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_22.cpp
+    title: tests/sequence_transforms/range2_22.cpp
   _extendedVerifiedWith:
   - icon: ':heavy_check_mark:'
     path: verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
@@ -274,12 +315,23 @@ data:
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/AllIntervalsSingletonRepairs.hpp
+  - daily/algorithm/FibonacciArgumentRangeShifts.hpp
+  - daily/algorithm/DuplicatePenaltyPartition.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
+  - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - daily/algorithm/OccurrenceSpanPartition.hpp
+  - daily/algorithm/SelectableIntervalSpread.hpp
   - daily/tree/TreePathSubpathExtrema.hpp
   - daily/data-structure/MaxSubarrayTree.hpp
   - daily/dp/MinDistinctWeightPartition.hpp
   - daily/dp/MinSumOfSegmentMaxima.hpp
   - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - tests/sequence_transforms/range2_16.cpp
+  - tests/sequence_transforms/range2_22.cpp
+  - tests/sequence_transforms/range2_18.cpp
+  - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_19.cpp
   - tests/sequence_perm2_02_samples.cpp
   - tests/daily_profiles_and_bounded_partitions.cpp
   - tests/daily_standard_structures.cpp

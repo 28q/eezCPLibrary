@@ -1,0 +1,132 @@
+[
+  {
+    "id": "colored-hopscotch-paths",
+    "family": "grid",
+    "title": "色を変えて右下へ跳ぶ経路の総数",
+    "problem": "色付き格子で行・列がともに大きく色が異なるマスへ跳ぶとき、左上から右下へ至る跳び方の数を求める。",
+    "result": "正の指定法での経路数。",
+    "path": "daily/algorithm/ColoredHopscotchPaths.hpp",
+    "aliases": [
+      "USACO Cow Hopscotch Gold",
+      "異色ジャンプ",
+      "strictly southeast different color"
+    ]
+  },
+  {
+    "id": "inverted-gravity-rescue",
+    "family": "grid",
+    "title": "足場で重力を反転し目的地を通過する",
+    "problem": "壁付き格子を下向きの重力で開始する。落下中は落ち続け、支えがあるときだけ横移動または重力反転を行える。目的地を通る最少反転数を求める。",
+    "result": "反転数。盤外へ落ちるしかなければ −1。",
+    "path": "daily/algorithm/InvertedGravityRescue.hpp",
+    "aliases": [
+      "USACO Whats Up With Gravity",
+      "上下反重力",
+      "falling gravity flip maze"
+    ]
+  },
+  {
+    "id": "expanding-robot-footprint",
+    "family": "grid",
+    "title": "周期ごとに四方へ広がるロボット群の到達領域",
+    "problem": "岩壁に囲まれた盤で一つの開始点を選び、全機を同じ方向に動かす。移動を一定回数繰り返すたびに各機の四方にも新たな機体が現れる。岩と衝突せずに機体が占めうる全マスを求める。",
+    "result": "到達可能マスを1で示す盤。",
+    "path": "daily/algorithm/ExpandingRobotFootprint.hpp",
+    "aliases": [
+      "USACO Replication",
+      "ロボット複製 到達領域",
+      "expanding diamond footprint"
+    ]
+  },
+  {
+    "id": "routed-border-herd",
+    "family": "grid",
+    "title": "東南の標識を反転した後の出口料金の総和",
+    "problem": "各マスに1頭ずついる長方形の盤で、全員が各マスの東・南の標識に従い、出口別の料金を払う。一点の標識を反転するたびに全員の合計料金を求める。",
+    "result": "初期値と動的な出口料金総和。",
+    "path": "daily/algorithm/RoutedBorderHerd.hpp",
+    "aliases": [
+      "USACO Following Directions",
+      "標識反転 出口料金",
+      "dynamic southeast exit tally"
+    ]
+  },
+  {
+    "id": "carved-cube-lines",
+    "family": "grid",
+    "title": "立方体を彫って棒が通る軸平行の穴を数える",
+    "problem": "一辺 N の立方体から単位立方体を順に取り除く。各手の後、長さ N の直線状の棒を入れられる軸平行の位置の数を求める。",
+    "result": "各削除後の貫通穴の総数。",
+    "path": "daily/algorithm/CarvedCubeLines.hpp",
+    "aliases": [
+      "USACO Farmer Johns Cheese Block",
+      "立方体 貫通穴",
+      "carve complete voxel lines"
+    ]
+  },
+  {
+    "id": "maximal-two-color-patches",
+    "family": "grid",
+    "title": "二色の連結成分条件を満たす極大長方形を列挙する",
+    "problem": "文字盤の長方形で、ちょうど二色が現れ、一色が1連結成分、他色が2成分以上であるものを考える。他のそのような長方形に含まれないものをすべて求める。",
+    "result": "各極大長方形の上下左右の半開区間。",
+    "path": "daily/algorithm/MaximalTwoColorPatches.hpp",
+    "aliases": [
+      "USACO Where s Bessie",
+      "極大 PCL 長方形",
+      "maximal pretty cow locations"
+    ]
+  },
+  {
+    "id": "periodic-grass-toll-route",
+    "family": "grid",
+    "title": "一定歩数ごとに着地料金を払う最短路",
+    "problem": "非負の料金表と正の周期 P に対し、上下左右の各移動に一定費用を払い、さらに P の倍数歩目には移動先の料金を払う。指定点間の最少費用を求める。",
+    "result": "最小の合計費用。",
+    "path": "daily/algorithm/PeriodicGrassTollRoute.hpp",
+    "aliases": [
+      "USACO Visit FJ",
+      "周期草料金",
+      "periodic landing fee shortest path"
+    ]
+  },
+  {
+    "id": "two-row-toggle-corridor",
+    "family": "grid",
+    "title": "二段の迷路の開閉後に対角の端点がつながるか",
+    "problem": "幅 W の二段通路の各マスを順に閉鎖・開放する。各変更後、左上から右下まで四近傍で通り抜けられるかを判定する。",
+    "result": "各更新直後の到達可否。",
+    "path": "daily/algorithm/TwoRowToggleCorridor.hpp",
+    "aliases": [
+      "CF1292A",
+      "Neko Maze Game",
+      "二段迷路 トグル"
+    ]
+  },
+  {
+    "id": "near-regular-one-board",
+    "family": "grid",
+    "title": "行和と列和のばらつきが最小の配置を構成する",
+    "problem": "一辺 N の二値盤にちょうど K 個の1を置き、行和の範囲の二乗と列和の範囲の二乗の和を最小にする盤を求める。",
+    "result": "最小スコアとその盤。",
+    "path": "daily/algorithm/NearRegularOneBoard.hpp",
+    "aliases": [
+      "CF1371D",
+      "Grid-00100",
+      "行列和 均等化 K個の1"
+    ]
+  },
+  {
+    "id": "odd-even-square-flips",
+    "family": "grid",
+    "title": "偶数辺の全正方形の1の個数を奇数にする",
+    "problem": "二値盤の1マスを反転する操作に対し、辺長が偶数のすべての正方部分盤に奇数個の1がある状態にする最小反転数を求める。",
+    "result": "最小反転数。不可能なら −1。",
+    "path": "daily/algorithm/OddEvenSquareFlips.hpp",
+    "aliases": [
+      "CF1391D",
+      "505 binary matrix",
+      "偶数正方形 奇数パリティ"
+    ]
+  }
+]

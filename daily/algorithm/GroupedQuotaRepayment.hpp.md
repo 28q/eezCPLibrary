@@ -72,7 +72,7 @@ title: "\u6B8B\u91CF\u306B\u6BD4\u4F8B\u3059\u308B\u65E5\u6B21\u5F15\u304D\u843D
 
 `eez::daily::grouped_quota_repayment(amount, days, minimum, max_divisor)`
 
-最大の除数。正の上限が無いか期日内に終えられない場合は `nullopt`。 全量は `uint64_t`。最低日量 0 は `invalid_argument`。商と残量を整数のまま扱う。 実装の添字上限は $N\le\lfloor\mathrm{INT\_MAX}/2\rfloor$（超過は `length_error`）。
+最大の除数。正の上限が無いか期日内に終えられない場合は `nullopt`。 全量は `uint64_t`。最低日量 0 は `invalid_argument`。商と残量を整数のまま扱う。
 
 **計算量：** 除数上限 $U$ に対し時間 $O((1+\sqrt D)\log(U+2))$、領域 $O(1)$。
 

@@ -13,11 +13,39 @@ data:
       \u9593\u548C\uFF09"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/PermutationConstructiveProfiles.hpp
+    title: "\u7F6E\u63DB\u306E\u5C40\u6240\u89B3\u6E2C\u30FB\u8F9E\u66F8\u9806\u30FB\
+      \u5897\u6E1B\u90E8\u5206\u5217\u306E\u69CB\u6210"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationLocalOperationPlans.hpp
+    title: "\u5C40\u6240\u4EA4\u63DB\u30FB\u5024\u5909\u5316\u30FB\u63A5\u982D\u8F9E\
+      \u6D88\u53BB"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationStructuralOptimization.hpp
+    title: "\u30D6\u30ED\u30C3\u30AF\u30FB\u65B9\u5411\u4ED8\u304D\u56DE\u8EE2\u30FB\
+      \u30B5\u30A4\u30AF\u30EB\u9078\u629E\u306E\u6700\u9069\u5316"
+  - icon: ':warning:'
+    path: daily/algorithm/PermutationWeightedCounting.hpp
+    title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
+      \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+  - icon: ':warning:'
     path: tests/sequence_perm2_01.cpp
     title: tests/sequence_perm2_01.cpp
   - icon: ':warning:'
     path: tests/sequence_perm2_01_samples.cpp
     title: tests/sequence_perm2_01_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_03.cpp
+    title: tests/sequence_perm2_03.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_03_samples.cpp
+    title: tests/sequence_perm2_03_samples.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04.cpp
+    title: tests/sequence_perm2_04.cpp
+  - icon: ':warning:'
+    path: tests/sequence_perm2_04_samples.cpp
+    title: tests/sequence_perm2_04_samples.cpp
   _extendedVerifiedWith: []
   _isVerificationFailed: false
   _pathExtension: hpp
@@ -182,7 +210,15 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationRestrictedMovePlans.hpp
   requiredBy:
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
+  - tests/sequence_perm2_04.cpp
   - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_perm2_04_samples.cpp
   - tests/sequence_perm2_01.cpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS

@@ -17,6 +17,11 @@ data:
       \u306E\u5E30\u9084\u8DEF\u3092\u8FFD\u52A0\u3057\u3066\u6700\u5C0F\u5230\u9054\
       \u756A\u53F7\u3092\u5F97\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/SeparateMarkedTreeStations.hpp
+    title: "\u6307\u5B9A\u99C5\u3092\u6B8B\u3057\u3066\u4E92\u3044\u306B\u884C\u304D\
+      \u6765\u3067\u304D\u306A\u304F\u3059\u308B\u6700\u5C11\u306E\u4E2D\u7D99\u99C5\
+      \u4F11\u6B62\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/SignedTreeItinerary.hpp
     title: "\u6728\u306E\u7D4C\u8DEF\u5217\u306E\u8D64\u3068\u9752\u306E\u901A\u904E\
       \u56DE\u6570\u5DEE\u3092\u6307\u5B9A\u5024\u306B\u3059\u308B"
@@ -164,11 +169,17 @@ data:
     path: tests/sequence_transport/batch2_06.cpp
     title: tests/sequence_transport/batch2_06.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_13.cpp
+    title: tests/sequence_transport/batch2_13.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_02.cpp
     title: tests/sequence_transport/official2_02.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/official2_06.cpp
     title: tests/sequence_transport/official2_06.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_13.cpp
+    title: tests/sequence_transport/official2_13.cpp
   - icon: ':warning:'
     path: tests/spanning_forest_sensitivity.cpp
     title: tests/spanning_forest_sensitivity.cpp
@@ -350,6 +361,7 @@ data:
   - daily/algorithm/AncestorReturnPasses.hpp
   - daily/algorithm/TemporaryTreeShortcutWalk.hpp
   - daily/algorithm/SignedTreeItinerary.hpp
+  - daily/algorithm/SeparateMarkedTreeStations.hpp
   - daily/tree/DynamicTreeMatching.hpp
   - daily/tree/DynamicTreeMedian.hpp
   - daily/tree/VirtualForest.hpp
@@ -393,7 +405,9 @@ data:
   - tests/sequence_transport/batch2_02.cpp
   - tests/sequence_transport/batch2_06.cpp
   - tests/sequence_transport/official2_02.cpp
+  - tests/sequence_transport/official2_13.cpp
   - tests/sequence_transport/official2_06.cpp
+  - tests/sequence_transport/batch2_13.cpp
   - tests/daily_tree_path_subpath_extrema.cpp
   - tests/daily_active_tree_diameter.cpp
   - tests/daily_structured_graph.cpp

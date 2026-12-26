@@ -1,0 +1,108 @@
+[
+  {
+    "id": "length-coded-subsequence-blocks",
+    "family": "range",
+    "title": "先頭に長さを書いたブロック列へ削除し全部分列も数える",
+    "problem": "整数列から要素を削り、正の値 $k$ の直後にデータがちょうど $k$ 個続くブロックを連結する。最少削除でできる列と、成立する非空部分列の個数を求める。",
+    "result": "最少削除の保持添字と、別APIによる有効な添字部分列の総数。",
+    "path": "daily/algorithm/LengthCodedSubsequenceBlocks.hpp",
+    "aliases": [
+      "CF1881E",
+      "Block Sequence",
+      "CF1000D",
+      "Yet Another Problem On a Subsequence",
+      "長さ符号ブロック"
+    ]
+  },
+  {
+    "id": "append-and-repeat-point-index",
+    "family": "range",
+    "title": "末尾追加と列全体の反復を展開せず指定要素を引く",
+    "problem": "空列から、末尾への整数追加または現在列のコピーの追加を繰り返す。巨大な列を実体化せず、指定位置の要素を答える。",
+    "result": "範囲内の点参照、表現可能な接頭辞長。",
+    "path": "daily/algorithm/AppendRepeatPointIndex.hpp",
+    "aliases": [
+      "CF1920D",
+      "Array Repetition",
+      "追記と自己反復の索引"
+    ]
+  },
+  {
+    "id": "limited-blue-stroke-maximum-penalty",
+    "family": "range",
+    "title": "青い筆を使える回数の下で誤色の最大罰を最小化する",
+    "problem": "全赤の列を、選んだ区間を青にする高々 $K$ 回の操作で塗る。目標と違う色の点に罰があるとき、その最大値を最小化する。",
+    "result": "最小の最大罰と、塗る半開区間の列。",
+    "path": "daily/algorithm/LimitedBlueStrokePenalty.hpp",
+    "aliases": [
+      "CF2070C",
+      "Limited Repainting",
+      "誤色の最悪罰"
+    ]
+  },
+  {
+    "id": "fill-to-prescribed-maximum-subarray",
+    "family": "range",
+    "title": "自由な点を埋めて非空区間和の最大を指定値にする",
+    "problem": "一部の値を自由に決められる整数列が与えられる。既定の値は変えず、最大の非空区間和が指定値 $K$ とちょうど等しくなる完成列を求める。",
+    "result": "条件を満たす完成列。存在しない場合は nullopt。",
+    "path": "daily/algorithm/PrescribedMaximumSubarrayFill.hpp",
+    "aliases": [
+      "CF2107C",
+      "Maximum Subarray Sum",
+      "固定値と自由点の最大区間和構成"
+    ]
+  },
+  {
+    "id": "maximize-minimum-block-mex",
+    "family": "range",
+    "title": "全ブロックの MEX の最小値を最大にする分割",
+    "problem": "整数列を指定数 $K$ 個の非空な連続区間に分ける。どの区間にも現れない最小の非負整数を区間の MEX として、その最小値を最大化する。",
+    "result": "最適な最小 MEX と各区間の半開右端。分割不能なら nullopt。",
+    "path": "daily/algorithm/MaximumMinimumMexPartition.hpp",
+    "aliases": [
+      "CF2093E",
+      "Min Max MEX",
+      "区間別最小mexの最大化"
+    ]
+  },
+  {
+    "id": "single-erasure-nondecreasing-gcd-chain",
+    "family": "range",
+    "title": "一点以下を消して隣接 GCD 列を非減少にする",
+    "problem": "正整数列から高々一点を削除し、隣接二項の最大公約数を左から並べた列を非減少にできるか調べる。",
+    "result": "削除位置、削除不要なら -1、不能なら nullopt。",
+    "path": "daily/algorithm/GcdChainSingleErasure.hpp",
+    "aliases": [
+      "CF1980D",
+      "GCD-sequence",
+      "隣接最大公約数の一点修復"
+    ]
+  },
+  {
+    "id": "deadline-decaying-event-rewards",
+    "family": "range",
+    "title": "経過日数で価値が下がる催しを高々 K 回選ぶ",
+    "problem": "日に一つの催しがあり、参加価値は基礎点から前回参加後の経過日数と係数 $D$ の積を引いた値。初日は時刻一、初期の参加時刻は零として最高得点を求める。",
+    "result": "最大得点と参加した日の添字列（0始まり）。",
+    "path": "daily/algorithm/LastVisitDiscountedRewards.hpp",
+    "aliases": [
+      "CF1862E",
+      "Kolya and Movie Theatre",
+      "経過日数の減点付き鑑賞"
+    ]
+  },
+  {
+    "id": "choose-product-collapse-for-maximum-sum",
+    "family": "range",
+    "title": "一つの区間を積に圧縮し列全体の和を最大にする",
+    "problem": "正整数列の一つの非空区間を、その全要素の積一つに置き換える。操作後の列の総和が最大の区間を求める。",
+    "result": "厳密に最適な半開区間。最大総和が int64_t に収まるときだけその値も返す。",
+    "path": "daily/algorithm/ProductCollapseMaximumSum.hpp",
+    "aliases": [
+      "CF1872G",
+      "Replace With Product",
+      "区間積置換の最大合計"
+    ]
+  }
+]

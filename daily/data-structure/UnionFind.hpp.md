@@ -37,13 +37,41 @@ data:
       \u56DE\u3064\u306A\u304E\u66FF\u3048\u3066\u5168\u4F53\u3092\u9023\u7D50\u3059\
       \u308B"
   - icon: ':warning:'
+    path: daily/algorithm/MonotoneBinaryTreeRoutes.hpp
+    title: "0\u8272\u306E\u9053\u306E\u3042\u3068\u306B\u3060\u30511\u8272\u306E\u9053\
+      \u3092\u4F7F\u3048\u308B\u9802\u70B9\u5BFE\u3092\u6570\u3048\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/OneUseInspectionBridges.hpp
     title: "\u6307\u5B9A\u8FBA\u3060\u3051\u3092\u5404\u4E00\u5EA6\u4F7F\u3046\u8857\
       \u8DEF\u5DE1\u56DE\u306E\u53EF\u5426"
   - icon: ':warning:'
+    path: daily/algorithm/OptimalForestDiameterMerges.hpp
+    title: "\u68EE\u306E\u6210\u5206\u3069\u3046\u3057\u3092\u6700\u5584\u306E\u6A4B\
+      \u3067\u9806\u306B\u7D50\u3093\u3060\u5F8C\u306E\u76F4\u5F84\u3092\u7B54\u3048\
+      \u308B"
+  - icon: ':warning:'
     path: daily/algorithm/OptionalAirportPortNetwork.hpp
     title: "\u7A7A\u6E2F\u30FB\u6E2F\u3092\u4EFB\u610F\u306B\u4F75\u7528\u3057\u3066\
       \u5168\u90FD\u5E02\u3092\u3064\u306A\u3050\u6700\u5C11\u5EFA\u8A2D\u8CBB"
+  - icon: ':warning:'
+    path: daily/algorithm/PairedPortalNetworkUpgrades.hpp
+    title: "\u901A\u8DEF\u306E\u30DA\u30A2\u30EA\u30F3\u30B0\u5909\u66F4\u3067\u5168\
+      \u30DD\u30FC\u30BF\u30EB\u3092\u5F80\u6765\u53EF\u80FD\u306B\u3059\u308B\u6700\
+      \u5C0F\u8CBB\u7528"
+  - icon: ':warning:'
+    path: daily/algorithm/RechargingStationCapacity.hpp
+    title: "\u88DC\u7D66\u5730\u70B9\u306E\u9593\u3092\u4F55\u5EA6\u3067\u3082\u6E80\
+      \u5145\u96FB\u3057\u306A\u304C\u3089\u79FB\u52D5\u3059\u308B\u6700\u5C0F\u96FB\
+      \u6C60\u5BB9\u91CF"
+  - icon: ':warning:'
+    path: daily/algorithm/SuccessiveBarnClosures.hpp
+    title: "\u9806\u756A\u306B\u8FB2\u5834\u3092\u9589\u9396\u3057\u305F\u3068\u304D\
+      \u958B\u3044\u3066\u3044\u308B\u9053\u8DEF\u7DB2\u306E\u9023\u7D50\u3092\u8FFD\
+      \u8DE1\u3059\u308B"
+  - icon: ':warning:'
+    path: daily/algorithm/SummitLevelGoodTreePaths.hpp
+    title: "\u4E21\u7AEF\u6A19\u9AD8\u3092\u8D8A\u3048\u306A\u3044\u540C\u6A19\u9AD8\
+      \u9593\u306E\u6728\u9053\u306E\u6570"
   - icon: ':warning:'
     path: daily/algorithm/SwapRearrangement.hpp
     title: "\u4EFB\u610F\u4EA4\u63DB\u30FB\u7121\u5411\u8FBA\u4E0A\u306E\u4EA4\u63DB\
@@ -56,6 +84,10 @@ data:
     path: daily/algorithm/TwoNewBarnLinks.hpp
     title: "\u756A\u53F7\u5DEE\u4E8C\u4E57\u306E\u9053\u8DEF\u3092\u4E8C\u672C\u307E\
       \u3067\u65B0\u8A2D\u3057\u3066\u4E8C\u3064\u306E\u8FB2\u5834\u3092\u7D50\u3076"
+  - icon: ':warning:'
+    path: daily/algorithm/VertexChargeRoadNetwork.hpp
+    title: "\u4E8C\u90FD\u5E02\u306E\u5EFA\u8A2D\u6599\u548C\u3068\u7279\u4FA1\u8FBA\
+      \u304B\u3089\u6700\u5B89\u306E\u9023\u7D50\u9053\u8DEF\u7DB2\u3092\u4F5C\u308B"
   - icon: ':warning:'
     path: daily/geometry/CircleBoundaryConnectivity.hpp
     title: "\u6574\u6570\u5186\u5468\u306E\u9023\u7D50\u6210\u5206\u3068\u7D4C\u8DEF"
@@ -204,6 +236,18 @@ data:
     path: tests/sequence_transport/batch2_09.cpp
     title: tests/sequence_transport/batch2_09.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_10.cpp
+    title: tests/sequence_transport/batch2_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_11.cpp
+    title: tests/sequence_transport/batch2_11.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_13.cpp
+    title: tests/sequence_transport/batch2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_18.cpp
+    title: tests/sequence_transport/batch2_18.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_03.cpp
     title: tests/sequence_transport/official2_03.cpp
   - icon: ':warning:'
@@ -215,6 +259,18 @@ data:
   - icon: ':warning:'
     path: tests/sequence_transport/official2_09.cpp
     title: tests/sequence_transport/official2_09.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_10.cpp
+    title: tests/sequence_transport/official2_10.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_11.cpp
+    title: tests/sequence_transport/official2_11.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_13.cpp
+    title: tests/sequence_transport/official2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_18.cpp
+    title: tests/sequence_transport/official2_18.cpp
   - icon: ':warning:'
     path: tests/standard_trees_undirected.cpp
     title: tests/standard_trees_undirected.cpp
@@ -321,12 +377,19 @@ data:
   - daily/algorithm/SwapRearrangement.hpp
   - daily/algorithm/TwoExplorerStampThreshold.hpp
   - daily/algorithm/MinimumCableEndRewires.hpp
+  - daily/algorithm/MonotoneBinaryTreeRoutes.hpp
   - daily/algorithm/ForestDegreeRoadCompletion.hpp
   - daily/algorithm/OptionalAirportPortNetwork.hpp
   - daily/algorithm/LeafRoutedEdgeSwaps.hpp
   - daily/algorithm/TwoNewBarnLinks.hpp
+  - daily/algorithm/RechargingStationCapacity.hpp
   - daily/algorithm/MatrixRankCompression.hpp
+  - daily/algorithm/OptimalForestDiameterMerges.hpp
+  - daily/algorithm/SummitLevelGoodTreePaths.hpp
+  - daily/algorithm/VertexChargeRoadNetwork.hpp
   - daily/algorithm/OneUseInspectionBridges.hpp
+  - daily/algorithm/PairedPortalNetworkUpgrades.hpp
+  - daily/algorithm/SuccessiveBarnClosures.hpp
   - daily/tree/EqualDistanceTreeVertices.hpp
   - daily/geometry/CircleBoundaryConnectivity.hpp
   - daily/geometry/DiskUnionMeasure.hpp
@@ -361,14 +424,22 @@ data:
   - tests/sequence_grid2_02.cpp
   - tests/fast_edge_range_connectivity.cpp
   - tests/daily_graph_constrained_spanning.cpp
+  - tests/sequence_transport/batch2_10.cpp
   - tests/sequence_transport/official2_09.cpp
   - tests/sequence_transport/batch2_08.cpp
   - tests/sequence_transport/official2_08.cpp
   - tests/sequence_transport/official2_03.cpp
   - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/batch2_11.cpp
+  - tests/sequence_transport/official2_10.cpp
+  - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/batch2_09.cpp
+  - tests/sequence_transport/official2_13.cpp
+  - tests/sequence_transport/batch2_18.cpp
   - tests/sequence_transport/official2_06.cpp
   - tests/sequence_transport/batch2_03.cpp
+  - tests/sequence_transport/official2_11.cpp
+  - tests/sequence_transport/batch2_13.cpp
   - tests/daily_exact_color_spanning_forest.cpp
   - tests/standard_trees_undirected.cpp
   - verification/abc233f_leaf_routing.cpp

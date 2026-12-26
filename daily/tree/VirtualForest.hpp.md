@@ -7,9 +7,20 @@ data:
       \u3059\u308B Heavy-Light \u5206\u89E3"
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/SeparateMarkedTreeStations.hpp
+    title: "\u6307\u5B9A\u99C5\u3092\u6B8B\u3057\u3066\u4E92\u3044\u306B\u884C\u304D\
+      \u6765\u3067\u304D\u306A\u304F\u3059\u308B\u6700\u5C11\u306E\u4E2D\u7D99\u99C5\
+      \u4F11\u6B62\u6570"
+  - icon: ':warning:'
     path: daily/tree/TreePathCoverageIndex.hpp
     title: "\u8907\u6570\u306E\u6728\u4E0A\u30D1\u30B9\u306B\u8986\u308F\u308C\u308B\
       \u9802\u70B9\u30FB\u8FBA\u306E\u9806\u4F4D"
+  - icon: ':warning:'
+    path: tests/sequence_transport/batch2_13.cpp
+    title: tests/sequence_transport/batch2_13.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_13.cpp
+    title: tests/sequence_transport/official2_13.cpp
   - icon: ':warning:'
     path: tests/tree_path_coverage_index.cpp
     title: tests/tree_path_coverage_index.cpp
@@ -210,11 +221,14 @@ data:
   isVerificationFile: false
   path: daily/tree/VirtualForest.hpp
   requiredBy:
+  - daily/algorithm/SeparateMarkedTreeStations.hpp
   - daily/tree/TreePathCoverageIndex.hpp
   - verify/custom/tree_path_coverage_index.cpp
   - verify/custom/virtual_forest.cpp
   - tests/tree_path_coverage_index.cpp
   - tests/virtual_forest.cpp
+  - tests/sequence_transport/official2_13.cpp
+  - tests/sequence_transport/batch2_13.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

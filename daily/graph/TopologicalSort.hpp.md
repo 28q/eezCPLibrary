@@ -54,6 +54,10 @@ data:
     title: "\u672C\u6570\u3092\u6307\u5B9A\u3067\u304D\u308B DAG \u306E\u6700\u5C0F\
       \u8CBB\u7528\u30D1\u30B9\u88AB\u8986 (WeightedDAGPathCover)"
   - icon: ':warning:'
+    path: daily/string/WordCatalogAndIntervals.hpp
+    title: "\u91CD\u307F\u4ED8\u304D\u8A9E\u9078\u629E\u3068\u7DE8\u96C6\u5F8C\u306E\
+      \u533A\u9593\u5224\u5B9A"
+  - icon: ':warning:'
     path: fast/graph/PathCoverReachability.hpp
     title: "\u5C11\u6570\u306E\u30D1\u30B9\u306B\u5206\u304B\u308C\u305F DAG \u306E\
       \u5230\u9054\u5224\u5B9A\u30FB\u63A8\u79FB\u7C21\u7D04"
@@ -96,6 +100,12 @@ data:
   - icon: ':warning:'
     path: tests/sequence_grid2_02.cpp
     title: tests/sequence_grid2_02.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12.cpp
+    title: tests/sequence_text2_12.cpp
+  - icon: ':warning:'
+    path: tests/sequence_text2_12_samples.cpp
+    title: tests/sequence_text2_12_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_transport/batch05.cpp
     title: tests/sequence_transport/batch05.cpp
@@ -189,6 +199,7 @@ data:
   - daily/graph/CriticalPathSchedule.hpp
   - daily/graph/DAGTransitiveReduction.hpp
   - daily/graph/DAGReachability.hpp
+  - daily/string/WordCatalogAndIntervals.hpp
   - tests/daily_constructive_graph.cpp
   - tests/daily_graph_optimal_certificates.cpp
   - tests/daily_weighted_dag_path_cover.cpp
@@ -198,10 +209,12 @@ data:
   - tests/daily_dag_maximum_weight_antichain.cpp
   - tests/daily_incremental_topological_order.cpp
   - tests/daily_dag_grundy_game.cpp
+  - tests/sequence_text2_12_samples.cpp
   - tests/sequence_grid2_02.cpp
   - tests/daily_online_incremental_scc.cpp
   - tests/daily_graph_resilience_and_cover.cpp
   - tests/sequence_transport/batch05.cpp
+  - tests/sequence_text2_12.cpp
   - tests/daily_directed_core.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC

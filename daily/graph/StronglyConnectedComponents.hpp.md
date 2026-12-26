@@ -7,6 +7,10 @@ data:
     title: "\u6709\u5411\u4F1D\u64AD\u3092\u76EE\u6A19\u96C6\u5408\u3067\u6B62\u3081\
       \u308B\u6700\u5C11\u7740\u706B\u70B9"
   - icon: ':warning:'
+    path: daily/algorithm/OneTimeCoinsDirectedTour.hpp
+    title: "\u518D\u8A2A\u3067\u304D\u308B\u6709\u5411\u9053\u8DEF\u3067\u4E00\u5EA6\
+      \u9650\u308A\u306E\u91D1\u8CA8\u3092\u6700\u5927\u56DE\u53CE"
+  - icon: ':warning:'
     path: daily/algorithm/SingleReversedArcRoundtrip.hpp
     title: "\u4E00\u5EA6\u3060\u3051\u6709\u5411\u9053\u8DEF\u3092\u9006\u8D70\u3059\
       \u308B\u5F80\u5FA9\u3067\u8A2A\u554F\u9802\u70B9\u6570\u3092\u6700\u5927\u5316"
@@ -84,8 +88,14 @@ data:
     path: tests/sequence_transport/batch2_05.cpp
     title: tests/sequence_transport/batch2_05.cpp
   - icon: ':warning:'
+    path: tests/sequence_transport/batch2_18.cpp
+    title: tests/sequence_transport/batch2_18.cpp
+  - icon: ':warning:'
     path: tests/sequence_transport/official2_05.cpp
     title: tests/sequence_transport/official2_05.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transport/official2_18.cpp
+    title: tests/sequence_transport/official2_18.cpp
   - icon: ':warning:'
     path: tests/twosat_assumptions.cpp
     title: tests/twosat_assumptions.cpp
@@ -179,6 +189,7 @@ data:
   requiredBy:
   - daily/logic/twosat_assumptions.hpp
   - daily/logic/TwoSat.hpp
+  - daily/algorithm/OneTimeCoinsDirectedTour.hpp
   - daily/algorithm/SingleReversedArcRoundtrip.hpp
   - daily/algorithm/FloodSeedCompletion.hpp
   - daily/graph/DirectedWalkPeriod.hpp
@@ -200,7 +211,9 @@ data:
   - tests/daily_graph_queries_and_order.cpp
   - tests/sequence_transport/official2_05.cpp
   - tests/sequence_transport/batch2_05.cpp
+  - tests/sequence_transport/official2_18.cpp
   - tests/sequence_transport/batch07.cpp
+  - tests/sequence_transport/batch2_18.cpp
   - tests/daily_directed_core.cpp
   - tests/daily_directed_walk_period.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
