@@ -25,6 +25,7 @@ jobs:
         run: |
           python3 tests/sequence_transport2_selection_test.py
           python3 tests/sequence_transport2_sources_test.py
+          node tests/sequence_transport2_search_test.cjs
       - id: choose
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
