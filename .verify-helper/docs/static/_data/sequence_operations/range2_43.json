@@ -1,0 +1,96 @@
+[
+  {
+    "id": "scheduled-reset-mark-deadline",
+    "family": "range",
+    "title": "指定日のリセットと自由な減算・完了印で全項を終える最初の日",
+    "problem": "非負カウンターと日ごとのリセット可能な添字がある。一日で任意の正値を 1 減らす、当日指定の値を 0 にする、任意の 0 を完了扱いにする、または待つ。全項を完了できる最小日数を求める。",
+    "result": "可能なら必要日数、全日を使っても不可能なら nullopt。",
+    "path": "daily/algorithm/ScheduledResetMarkDeadline.hpp",
+    "aliases": [
+      "LC3049",
+      "Earliest Second to Mark Indices II",
+      "予定日 リセット 自由な完了印"
+    ]
+  },
+  {
+    "id": "pairwise-xor-collapse-queries",
+    "family": "range",
+    "title": "区間内の部分列を隣接 XOR で畳み込んだ最大値を求める",
+    "problem": "非負整数列に対し、指定区間の中で非空の連続部分区間を一つ選ぶ。隣接二項を一斉に XOR して列を一項短くする操作を繰り返した終値の最大を求める。",
+    "result": "各半開照会区間について、最大値と達成区間を返す。同点は左端・右端の辞書順。",
+    "path": "daily/algorithm/PairwiseXorCollapseQueries.hpp",
+    "aliases": [
+      "LC3277",
+      "Maximum XOR Score Subarray Queries",
+      "XOR三角形 区間内 最大 点対圧縮"
+    ]
+  },
+  {
+    "id": "subsequence-change-budget-profile",
+    "family": "range",
+    "title": "値が切り替わる回数を制限した最長部分列を求める",
+    "problem": "整数列から添字の順に選ぶ。隣接して選んだ値が異なる箇所を高々 $j$ 個にしたときの最長長を、$j=0,\\ldots,K$ ごとに求める。",
+    "result": "全予算の最適長を一つの DP で返す。",
+    "path": "daily/algorithm/SubsequenceChangeBudgetProfile.hpp",
+    "aliases": [
+      "LC3177",
+      "LC3176",
+      "Find the Maximum Length of a Good Subsequence",
+      "値の切替回数 最長部分列"
+    ]
+  },
+  {
+    "id": "separated-or-selection-score",
+    "family": "range",
+    "title": "前後に K 項ずつ取った二つの OR の XOR を最大化する",
+    "problem": "列から $2K$ 個の添字を順に選ぶ。前半 $K$ 個の OR と後半 $K$ 個の OR をそれぞれ作り、その XOR の最大値を求める。",
+    "result": "最大値、左右の OR、両組を分けられる境界位置を返す。",
+    "path": "daily/algorithm/SeparatedOrSelectionScore.hpp",
+    "aliases": [
+      "LC3287",
+      "Find the Maximum Sequence Value of Array",
+      "前後K項 ORのXOR 分割境界"
+    ]
+  },
+  {
+    "id": "subarray-distinct-square-profile",
+    "family": "range",
+    "title": "各右端で区間の相異値数の二乗を合計する",
+    "problem": "整数列の各非空区間について、そこに含まれる値の種類数の二乗を考える。右端ごとの和と全体の和を指定法で求める。",
+    "result": "区間の個数ごとでなく、種類数の二次モーメントを集計する。",
+    "path": "daily/algorithm/SubarrayDistinctSquareProfile.hpp",
+    "aliases": [
+      "LC2916",
+      "LC2913",
+      "Subarrays Distinct Element Sum of Squares",
+      "種類数 二乗 全区間"
+    ]
+  },
+  {
+    "id": "window-top-frequency-weight",
+    "family": "range",
+    "title": "各窓で出現頻度上位 X 種の値の総和を求める",
+    "problem": "整数列の幅 $K$ の各窓で、出現頻度が高い順に異なる値を $X$ 種まで選ぶ。同頻度なら大きい値を優先し、選んだ値の全出現の和を求める。",
+    "result": "各窓の重み付き総和を 64 bit で返す。値の大きさ上位を選ぶ問題ではない。",
+    "path": "daily/algorithm/WindowTopFrequencyWeight.hpp",
+    "aliases": [
+      "LC3321",
+      "LC3318",
+      "Find X-Sum of All K-Long Subarrays",
+      "高頻度上位X種 スライド窓"
+    ]
+  },
+  {
+    "id": "two-row-monotone-window",
+    "family": "range",
+    "title": "各位置で二候補から選んで最長の非減少区間を復元する",
+    "problem": "各位置に二つの整数がある。連続区間を一つ取り、位置ごとに一方を選んで非減少に並べられる最長区間と選び方を求める。",
+    "result": "0 始まり半開区間と、その各位置で選んだ行番号を返す。",
+    "path": "daily/algorithm/TwoRowMonotoneWindow.hpp",
+    "aliases": [
+      "LC2771",
+      "Longest Non-decreasing Subarray From Two Arrays",
+      "二列選択 連続非減少 区間復元"
+    ]
+  }
+]

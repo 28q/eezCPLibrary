@@ -20,7 +20,11 @@
       "xor-mask-group-flip",
       "interval-and-preimage",
       "ternary-majority-leaf-edits",
-      "nand-fold-subarray-index"
+      "nand-fold-subarray-index",
+      "repeated-wildcard-uniform-flip-total",
+      "upper-bounded-xor-sum-choice",
+      "pairwise-xor-collapse-queries",
+      "separated-or-selection-score"
     ]
   },
   {
@@ -70,7 +74,14 @@
       "independent-range-clear-prefix",
       "signed-interval-hit-rewards",
       "maximum-strict-interval-crossings",
-      "forbidden-interval-containment-counts"
+      "forbidden-interval-containment-counts",
+      "divisible-window-increment-plan",
+      "periodic-exact-sum-window",
+      "consecutive-target-sum-chain",
+      "window-top-frequency-weight",
+      "ordered-width-window-picks",
+      "disjoint-target-sum-intervals",
+      "endpoint-difference-max-sum"
     ]
   },
   {
@@ -110,7 +121,8 @@
       "ranked-maximal-paint-run-scores",
       "bounded-replacements-common-mirror-sum",
       "endpoint-absolute-difference-overwrite-max",
-      "uniform-single-overwrite-expectation"
+      "uniform-single-overwrite-expectation",
+      "adjacent-color-repeat-distribution"
     ]
   },
   {
@@ -144,7 +156,10 @@
       "unit-decreases-for-k-strict-peaks",
       "budget-limited-horizontal-tower-slices",
       "window-histogram-advertisement",
-      "capped-slope-building-peak"
+      "capped-slope-building-peak",
+      "matching-height-pairs",
+      "threshold-gift-mood-batch",
+      "editable-histogram-stroke-cost"
     ]
   },
   {
@@ -193,7 +208,10 @@
       "four-block-sum-spread",
       "square-cost-sequence-partition",
       "smaller-side-split-rewards",
-      "distinct-adjacent-sum-outcomes"
+      "distinct-adjacent-sum-outcomes",
+      "endpoint-charge-partition-extrema",
+      "average-sum-partition",
+      "maximin-contiguous-parts"
     ]
   },
   {
@@ -250,7 +268,11 @@
       "adjacent-friendly-pair-erase-histories",
       "erasure-run-sum-spectrum",
       "end-removal-product-trace",
-      "dominated-or-block-erase-cost"
+      "dominated-or-block-erase-cost",
+      "half-threshold-removal-rounds",
+      "deque-take-and-return-budget",
+      "scored-take-away-game",
+      "equal-run-with-deletion-budget"
     ]
   },
   {
@@ -315,7 +337,24 @@
       "longest-increasing-participation",
       "best-affine-pick-order",
       "recovery-gate-meal-selection",
-      "marked-triple-mex-distribution"
+      "marked-triple-mex-distribution",
+      "neighbor-distinct-face-choices",
+      "fixed-pick-residue-maxima",
+      "interval-median-lattice",
+      "sum-layered-triple-rank",
+      "double-and-unit-distance",
+      "discounted-subsequence-rating",
+      "subsequence-endpoint-order-counts",
+      "bounded-alphabet-lis-words",
+      "subarray-rank-ownership",
+      "nested-subset-sum-totals",
+      "adjacent-product-bound-word-counts",
+      "knockout-prize-allocation",
+      "unequal-injection-pairs",
+      "weighted-draw-distinct-types",
+      "subsequence-change-budget-profile",
+      "two-row-monotone-window",
+      "maximum-signed-subarray-min-product"
     ]
   },
   {
@@ -360,7 +399,16 @@
       "repeated-prefix-duplicate-maximum-sum",
       "range-add-paired-dot-index",
       "subarray-residue-ending-sums",
-      "dice-subset-target-probability"
+      "dice-subset-target-probability",
+      "periodic-modular-rise-index",
+      "prefix-two-draw-maximum",
+      "left-fold-boolean-assignments",
+      "increasing-draw-rewards",
+      "length-equals-sum-remainder",
+      "recursive-burger-layers",
+      "third-prefix-point-index",
+      "add-multiply-fold-counts",
+      "subarray-distinct-square-profile"
     ]
   },
   {
@@ -398,7 +446,15 @@
       "forced-stop-seller-removal",
       "exterior-seat-arrival-maximum",
       "rightward-higher-meeting-index",
-      "marked-random-swap-law"
+      "marked-random-swap-law",
+      "interval-step-walk-counts",
+      "repeated-prefix-walk-envelope",
+      "reflecting-die-first-arrival",
+      "sparse-blocked-stride-walk",
+      "self-loop-die-board-expectations",
+      "moving-interval-weight-sweep",
+      "touching-site-reaches",
+      "distance-banded-point-pair-score"
     ]
   },
   {
@@ -465,7 +521,11 @@
       "tree-local-two-color-baskets",
       "interval-weight-exact-knapsack",
       "cooldown-batch-shipping-wait",
-      "balanced-three-team-transfers"
+      "balanced-three-team-transfers",
+      "adaptive-attempt-budget",
+      "remaining-rank-purchase-cost",
+      "playlist-time-occupancy",
+      "scheduled-reset-mark-deadline"
     ]
   }
 ]

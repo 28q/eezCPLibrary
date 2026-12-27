@@ -1,0 +1,106 @@
+[
+  {
+    "id": "periodic-modular-rise-index",
+    "family": "range",
+    "title": "周期増分で剰余が増えるステップ数を求める",
+    "problem": "周期 $D$ の増分列と法 $M$ が与えられる。初期値から増分を順に繰り返すとき、先頭 $N$ 項の隣接剰余が狭義に増える回数を求める。",
+    "result": "法を固定して周期を前処理し、開始値と長さの各問に定数時間で答える。",
+    "path": "daily/algorithm/PeriodicModularRiseIndex.hpp",
+    "aliases": [
+      "ABC156F",
+      "Modularness",
+      "周期加算 剰余 増加回数"
+    ]
+  },
+  {
+    "id": "matching-height-pairs",
+    "family": "range",
+    "title": "上下の高さを削って合計をそろえ、上列の傾きも抑える",
+    "problem": "上下二列の非負の高さが与えられ、任意の高さを 1 ずつ削れる。各対の和を同じ $H$ にして、上列の隣接差を $X$ 以下にする最少削減量を求める。",
+    "result": "最少削減量、共通和、実現する上下二列を返す。",
+    "path": "daily/algorithm/MatchingHeightPairs.hpp",
+    "aliases": [
+      "ABC395F",
+      "Smooth Occlusion",
+      "上下の歯 高さ 均一化 隣接差"
+    ]
+  },
+  {
+    "id": "interval-step-walk-counts",
+    "family": "range",
+    "title": "歩幅の集合を区間で指定して各位置への経路数を数える",
+    "problem": "許可する正の整数歩幅が閉区間の和集合で与えられる。位置 0 から右向きに進み、各位置 $i$ に着く歩幅列の個数を求める。",
+    "result": "位置 $0,\\ldots,N-1$ への経路数を法 $M$ で返す。重なる区間は一度だけ数える。",
+    "path": "daily/algorithm/IntervalStepWalkCounts.hpp",
+    "aliases": [
+      "ABC179D",
+      "Leaping Tak",
+      "区間歩幅 すごろく 経路数"
+    ]
+  },
+  {
+    "id": "neighbor-distinct-face-choices",
+    "family": "range",
+    "title": "両面カードの隣同士が異なる向きの数を求める",
+    "problem": "各位置に整数二つを記した両面カードがある。各カードの向きを選び、隣接する表示値がすべて異なるようにする選び方を数える。",
+    "result": "表裏の向きで区別した総数を指定法で返す。",
+    "path": "daily/algorithm/NeighborDistinctFaceChoices.hpp",
+    "aliases": [
+      "ABC291D",
+      "Flip Cards",
+      "両面カード 隣接値 相異なる"
+    ]
+  },
+  {
+    "id": "repeated-prefix-walk-envelope",
+    "family": "range",
+    "title": "各接頭辞を順にたどる歩行の最小・最大座標を求める",
+    "problem": "整数の変位列が与えられる。長さ $1,2,\\ldots,N$ の各接頭辞を順に、直前の終点から実行する。全行程の最小座標・最大座標・終点を求める。",
+    "result": "開始位置 0 を含む三つの座標を、全行程を展開せずに返す。",
+    "path": "daily/algorithm/RepeatedPrefixWalkEnvelope.hpp",
+    "aliases": [
+      "ABC182D",
+      "Wandering",
+      "接頭辞反復歩行 途中の極値"
+    ]
+  },
+  {
+    "id": "adjacent-color-repeat-distribution",
+    "family": "range",
+    "title": "同色の隣接対の個数別に列の塗り分けを数える",
+    "problem": "長さ $N$ の列を $C$ 色で塗る。同色の隣接対がちょうど $j$ 個となる塗り分け数をすべての $j$ について求める。",
+    "result": "法 998244353 における個数分布。先頭から和を取れば「高々 $K$ 個」の答えになる。",
+    "path": "daily/algorithm/AdjacentColorRepeatDistribution.hpp",
+    "aliases": [
+      "ABC167E",
+      "Colorful Blocks",
+      "色列 同色隣接対 分布"
+    ]
+  },
+  {
+    "id": "fixed-pick-residue-maxima",
+    "family": "range",
+    "title": "ちょうど K 項を選んだ和の最大値を剰余別に求める",
+    "problem": "符号付き整数列から添字の異なる $K$ 項を選ぶ。選択和を $D$ で割った各剰余について、達成可能な最大の和を求める。",
+    "result": "剰余順の optional<int64_t> を返す。不可能な剰余と負の最適値を区別する。",
+    "path": "daily/algorithm/FixedPickResidueMaxima.hpp",
+    "aliases": [
+      "ABC281D",
+      "Max Multiple",
+      "ちょうど K 個 剰余別 最大和"
+    ]
+  },
+  {
+    "id": "adaptive-attempt-budget",
+    "family": "range",
+    "title": "結果を見て次の挑戦を選ぶときの最大期待得点を求める",
+    "problem": "得点・1回の費用・成功率が公開された課題列と予算が与えられる。挑戦結果を見て次の課題を選び、同じ課題の得点は一度だけ受け取るときの最大期待得点を求める。",
+    "result": "最適期待値を long double で返す。未成功の課題への再挑戦を許す。",
+    "path": "daily/algorithm/AdaptiveAttemptBudget.hpp",
+    "aliases": [
+      "ABC402E",
+      "Payment Required",
+      "適応的試行 予算 期待値"
+    ]
+  }
+]
