@@ -1,0 +1,271 @@
+{
+  "CF1211E": {
+    "source": "https://codeforces.com/problemset/problem/1211/E",
+    "cases": [
+      [
+        "5\n1 2 3 2 1",
+        "2"
+      ],
+      [
+        "3\n1 1 1",
+        "0"
+      ],
+      [
+        "10\n3 3 2 2 5 4 1 5 4 1",
+        "10"
+      ],
+      [
+        "10\n3 9 3 1 2 1 2 4 4 4",
+        "6"
+      ]
+    ]
+  },
+  "CF1860C": {
+    "source": "https://codeforces.com/problemset/problem/1860/C",
+    "cases": [
+      [
+        "4\n3\n2 1 3\n2\n2 1\n3\n1 2 3\n4\n2 1 4 3",
+        "1\n0\n1\n2"
+      ]
+    ]
+  },
+  "CF1783F": {
+    "source": "https://codeforces.com/problemset/problem/1783/F",
+    "cases": [
+      [
+        "5\n1 3 2 4 5\n2 1 3 4 5",
+        "1"
+      ],
+      [
+        "2\n1 2\n1 2",
+        "0"
+      ],
+      [
+        "4\n1 3 4 2\n4 3 2 1",
+        "2"
+      ]
+    ]
+  },
+  "CF1698E": {
+    "source": "https://codeforces.com/problemset/problem/1698/E",
+    "cases": [
+      [
+        "6\n3 1\n2 1 3\n3 -1 -1\n3 2\n2 1 3\n3 -1 -1\n4 1\n1 4 3 2\n4 3 1 2\n6 4\n4 2 6 3 1 5\n6 1 5 -1 3 -1\n7 4\n1 3 6 2 7 4 5\n2 5 -1 -1 -1 4 -1\n14 14\n1 2 3 4 5 6 7 8 9 10 11 12 13 14\n-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1",
+        "1\n2\n0\n2\n12\n331032489"
+      ]
+    ]
+  },
+  "CF1473C": {
+    "source": "https://codeforces.com/problemset/problem/1473/C",
+    "cases": [
+      [
+        "4\n1 1\n2 2\n3 2\n4 3",
+        "1 \n1 2 \n2 1 \n1 3 2"
+      ]
+    ]
+  },
+  "CF1481E": {
+    "source": "https://codeforces.com/problemset/problem/1481/E",
+    "cases": [
+      [
+        "5\n1 2 2 1 3",
+        "2"
+      ],
+      [
+        "5\n1 2 2 1 1",
+        "1"
+      ]
+    ]
+  },
+  "CF1443E": {
+    "source": "https://codeforces.com/problemset/problem/1443/E",
+    "cases": [
+      [
+        "4 4\n1 2 4\n2 3\n1 1 2\n1 3 4",
+        "9\n4\n6"
+      ]
+    ]
+  },
+  "CF1401F": {
+    "source": "https://codeforces.com/problemset/problem/1401/F",
+    "cases": [
+      [
+        "2 3\n7 4 9 9\n1 2 8\n3 1\n4 2 4",
+        "24"
+      ],
+      [
+        "3 8\n7 0 8 8 7 1 5 2\n4 3 7\n2 1\n3 2\n4 1 6\n2 3\n1 5 16\n4 8 8\n3 0",
+        "29\n22\n1"
+      ]
+    ]
+  },
+  "CF2222D": {
+    "source": "https://codeforces.com/problemset/problem/2222/D",
+    "cases": [
+      [
+        "7\n1\n0\n2\n1000000000 -1000000000\n3\n1 2 3\n4\n-1 -2 -3 -4\n5\n-1 2 -3 2 -1\n6\n1 -1 3 -4 1 -3\n7\n-3 -2 -1 4 -1 -2 -3",
+        "0\n1000000000\n6\n0\n6\n10\n14"
+      ]
+    ]
+  },
+  "CF1946E": {
+    "source": "https://codeforces.com/problemset/problem/1946/E",
+    "cases": [
+      [
+        "6\n1 1 1\n1\n1\n4 2 3\n1 2\n2 3 4\n3 3 1\n1 2 3\n3\n5 3 4\n1 2 3\n2 3 4 5\n20 5 4\n1 2 3 4 12\n12 13 18 20\n6 2 3\n1 3\n3 4 6",
+        "1\n3\n1\n0\n317580808\n10"
+      ]
+    ]
+  },
+  "CF1927E": {
+    "source": "https://codeforces.com/problemset/problem/1927/E",
+    "cases": [
+      [
+        "5\n2 2\n3 2\n10 4\n13 4\n7 4",
+        "YES\nYES\nYES\nYES\nYES"
+      ]
+    ]
+  },
+  "CF1827B1": {
+    "source": "https://codeforces.com/problemset/problem/1827/B1",
+    "cases": [
+      [
+        "5\n2\n6 4\n3\n3 10 6\n4\n4 8 7 2\n5\n9 8 2 4 6\n12\n2 6 13 3 15 5 10 8 16 9 11 18",
+        "1\n2\n8\n16\n232"
+      ]
+    ]
+  },
+  "CF2206H": {
+    "source": "https://codeforces.com/problemset/problem/2206/H",
+    "cases": [
+      [
+        "5\n6 3 5 5 2",
+        "10"
+      ],
+      [
+        "3\n2 1 100000",
+        "100002"
+      ]
+    ]
+  },
+  "CF2200G": {
+    "source": "https://codeforces.com/problemset/problem/2200/G",
+    "cases": [
+      [
+        "4\n2 10\nx2 -10\n4 2\n+6 +7 /1 -13\n8 1\n+1 x2 x3 +4 +5 +6 -7 -8\n9 864209753\n-918273645 x564738291 /365107362 x734582911 -654321789 x998244353 +172519103 /482193765 /482091376",
+        "5\n2\n166666677\n601980218"
+      ]
+    ]
+  },
+  "CF1339B": {
+    "source": "https://codeforces.com/problemset/problem/1339/B",
+    "cases": [
+      [
+        "2\n6\n5 -2 4 8 6 5\n4\n8 1 4 2",
+        "YES\nYES"
+      ]
+    ]
+  },
+  "CF1926E": {
+    "source": "https://codeforces.com/problemset/problem/1926/E",
+    "cases": [
+      [
+        "11\n7 1\n7 2\n7 3\n7 4\n7 5\n7 6\n7 7\n1 1\n34 14\n84 19\n1000000000 1000000000",
+        "1\n3\n5\n7\n2\n6\n4\n1\n27\n37\n536870912"
+      ]
+    ]
+  },
+  "CF1033C": {
+    "source": "https://codeforces.com/problemset/problem/1033/C",
+    "cases": [
+      [
+        "8\n3 6 5 4 2 7 1 8",
+        "BAAAABAB"
+      ],
+      [
+        "15\n3 11 2 5 10 9 7 13 15 8 4 12 6 1 14",
+        "ABAAAABBBAABAAB"
+      ]
+    ]
+  },
+  "CF1968D": {
+    "source": "https://codeforces.com/problemset/problem/1968/D",
+    "cases": [
+      [
+        "10\n4 2 3 2\n4 1 2 3\n7 2 5 6\n10 8 2 10\n3 1 4 5 2 7 8 10 6 9\n5 10 5 1 3 7 10 15 4 3\n2 1000000000 1 2\n1 2\n4 4\n8 10 4 1\n5 1 4 3 2 8 6 7\n1 1 2 1 2 100 101 102\n5 1 2 5\n1 2 4 5 3\n4 6 9 4 2\n4 2 3 1\n4 1 3 2\n6 8 5 3\n6 9 5 4\n6 1 3 5 2 4\n6 9 8 9 5 10\n4 8 4 2\n2 3 4 1\n5 2 8 7\n4 2 3 1\n4 1 3 2\n6 8 5 3\n2 1000000000 1 2\n1 2\n1000000000 2",
+        "Bodya\nSasha\nDraw\nDraw\nBodya\nSasha\nSasha\nSasha\nSasha\nBodya"
+      ]
+    ]
+  },
+  "CF1859C": {
+    "source": "https://codeforces.com/problemset/problem/1859/C",
+    "cases": [
+      [
+        "5\n2\n4\n3\n10\n20",
+        "2\n17\n7\n303\n2529"
+      ]
+    ]
+  },
+  "CF1866C": {
+    "source": "https://codeforces.com/problemset/problem/1866/C",
+    "cases": [
+      [
+        "5\n2\n4 0\n3 1\n0\n1\n2 0\n2\n3 1\n5 1\n0",
+        "4"
+      ]
+    ]
+  },
+  "CF1635C": {
+    "source": "https://codeforces.com/problemset/problem/1635/C",
+    "cases": [
+      [
+        "3\n5\n5 -4 2 -1 2\n3\n4 3 2\n3\n-3 -2 -1",
+        "YES\nNO\nYES"
+      ]
+    ]
+  },
+  "CF1861D": {
+    "source": "https://codeforces.com/problemset/problem/1861/D",
+    "cases": [
+      [
+        "3\n5\n1 1 2 2 2\n6\n5 4 3 2 5 1\n3\n1 2 3",
+        "3\n2\n0"
+      ]
+    ]
+  },
+  "CF1809D": {
+    "source": "https://codeforces.com/problemset/problem/1809/D",
+    "cases": [
+      [
+        "6\n100\n0\n0101\n00101101\n1001101\n11111",
+        "1000000000001\n0\n1000000000000\n2000000000001\n2000000000002\n0"
+      ]
+    ]
+  },
+  "CF1747C": {
+    "source": "https://codeforces.com/problemset/problem/1747/C",
+    "cases": [
+      [
+        "3\n2\n1 1\n2\n2 1\n3\n5 4 4",
+        "Bob\nAlice\nAlice"
+      ]
+    ]
+  },
+  "ARC213D": {
+    "source": "https://atcoder.jp/contests/arc213/tasks/arc213_d?lang=en",
+    "cases": [
+      [
+        "4 2",
+        "3\n3\n6\n8"
+      ],
+      [
+        "1 1",
+        "0"
+      ],
+      [
+        "16 7",
+        "262718137\n262718137\n826158422\n869037161\n443336358\n897729892\n154945392\n124681723\n861272045\n3176021\n900143166\n451899023\n365015181\n740245202\n732524873\n391198612"
+      ]
+    ]
+  }
+}
