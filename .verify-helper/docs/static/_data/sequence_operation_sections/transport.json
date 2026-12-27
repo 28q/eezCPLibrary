@@ -184,7 +184,8 @@
       "priority-prefix-service-lineup",
       "last-uninvited-group-dispatch",
       "scheduled-corridor-sightseeing",
-      "overnight-only-scheduled-transfers"
+      "overnight-only-scheduled-transfers",
+      "shared-service-windows-with-preemption"
     ]
   },
   {
@@ -393,7 +394,11 @@
       "complete-directions-without-road-cycles",
       "retire-single-ring-road-minimize-diameter",
       "construct-exact-sliding-route-count",
-      "score-window-connected-road-openings"
+      "score-window-connected-road-openings",
+      "one-new-road-all-pairs-travel-saving",
+      "median-transfer-station-over-transit-lines",
+      "finite-or-infinite-road-walk-table",
+      "network-proof-by-shared-identifiers"
     ]
   },
   {
@@ -492,7 +497,12 @@
       "best-additional-service-depot",
       "bounded-free-rides-with-intermediate-stop-rules",
       "different-initial-word-transfer-route",
-      "route-excluding-every-shortest-road"
+      "route-excluding-every-shortest-road",
+      "forced-daily-flights-with-cyclic-fares",
+      "optional-discount-store-round-trip",
+      "ordinary-routes-with-one-express-ticket",
+      "walking-and-express-subway-lines",
+      "overnight-hotels-with-daily-driving-limit"
     ]
   },
   {
