@@ -1,0 +1,142 @@
+[
+  {
+    "id": "minimum-reversals-cost-to-orient-ring",
+    "family": "transport",
+    "title": "円環道路を強連結にそろえる最少向き変更費",
+    "problem": "向きと反転費用を持つ道路が無向として一つの環をなす。任意の駅から任意の駅に進めるための最小反転費と辺番号を求める。",
+    "result": "最少費用と反転する道路番号",
+    "path": "daily/algorithm/OneWayRingOrientationCost.hpp",
+    "aliases": [
+      "CF24A",
+      "Ring Road",
+      "環状道路の向きを修正",
+      "強連結にする反転"
+    ]
+  },
+  {
+    "id": "all-pairs-journey-totals-after-retirements",
+    "family": "transport",
+    "title": "駅を順に閉鎖した際の全駅対最短距離の総和",
+    "problem": "完全有向路線の費用と全駅の閉鎖順が与えられる。各駅を閉じる直前、残る駅のみを経由した全順序付き駅対の最短距離総和を求める。",
+    "result": "各閉鎖直前の全順序対の最短距離和",
+    "path": "daily/algorithm/StationRetirementDistanceTotals.hpp",
+    "aliases": [
+      "CF295B",
+      "Greg and Graph",
+      "削除順のワーシャルフロイド",
+      "駅閉鎖前の全点対距離和"
+    ]
+  },
+  {
+    "id": "mutual-reach-depot-installations",
+    "family": "transport",
+    "title": "相互到達できる駅を覆う最小費用の拠点配置と場合の数",
+    "problem": "有向網と各駅の拠点設置費が与えられる。全駅が少なくとも一つの拠点と相互到達可能なように配置する。設置数を最小にした上で総費用を最小化し、最適配置数も求める。",
+    "result": "最少設置数と総費用・最適配置数の剰余",
+    "path": "daily/algorithm/MutuallyReachableDepotInstallations.hpp",
+    "aliases": [
+      "CF427C",
+      "Checkposts",
+      "強連結成分の最安拠点",
+      "配置の選び方"
+    ]
+  },
+  {
+    "id": "single-company-connectivity-query-counts",
+    "family": "transport",
+    "title": "二駅間を一社の道路だけで結べる会社数",
+    "problem": "各道路に会社の番号が付いた無向網と駅対のクエリが与えられる。各駅対について、一社の道路だけを使って到達できる会社の数を求める。",
+    "result": "各駅対が一色だけでつながる色数",
+    "path": "daily/algorithm/SingleCompanyConnectivityCounts.hpp",
+    "aliases": [
+      "CF506D",
+      "Mr Kitayuta s Colorful Graph",
+      "CF505B",
+      "単色経路の会社数"
+    ]
+  },
+  {
+    "id": "subtree-depth-rearrangeable-station-labels",
+    "family": "transport",
+    "title": "部分木の指定深度にある駅ラベルを回文に並べられるか",
+    "problem": "根付き木の各駅に記号がある。問い合わせる部分木と絶対深度にちょうど一致する全駅の記号を取り出し、回文に並べられるか判定する。",
+    "result": "指定深度のラベルを回文順に並べられるか",
+    "path": "daily/algorithm/SubtreeDepthStationPalindrome.hpp",
+    "aliases": [
+      "CF570D",
+      "Tree Requests",
+      "部分木と絶対深さ",
+      "回文に並べ替え可能"
+    ]
+  },
+  {
+    "id": "centers-of-all-rooted-depot-subtrees",
+    "family": "transport",
+    "title": "各部分木を一点除去で半分以下に分ける重心",
+    "problem": "根付き木が与えられる。各駅を根とする部分木について、一駅を除くと残る各連結成分が元の部分木の半分以下になる重心を一つ求める。",
+    "result": "各駅を根とする部分木の重心一つずつ",
+    "path": "daily/algorithm/AllRootedDepotSubtreeCentroids.hpp",
+    "aliases": [
+      "CF685B",
+      "Kay and Snowflake",
+      "全部分木の重心",
+      "重心照会"
+    ]
+  },
+  {
+    "id": "fewest-successor-edits-for-one-root",
+    "family": "transport",
+    "title": "各駅の後続を最少個変更して同じ自ループ根に集める",
+    "problem": "各駅に後続駅が一つある。後続を変更する駅数を最小にして、全駅が最終的に同じ自ループ根へ到達する後続列を一つ求める。",
+    "result": "最少変更数を達成する後続列と変更駅",
+    "path": "daily/algorithm/SingleRootSuccessorRepairs.hpp",
+    "aliases": [
+      "CF698B",
+      "Fix a Tree",
+      "親配列を最少変更",
+      "自ループ根に集約"
+    ]
+  },
+  {
+    "id": "maximum-disjoint-whole-depot-subtrees",
+    "family": "transport",
+    "title": "互いに素な二つの完全な担当部分木の最大重み和",
+    "problem": "重み付き根付き木から二つの駅を選ぶ。それぞれの全子孫を含む担当区間が重ならないとき、担当駅重みの合計の最大値と二駅の例を求める。",
+    "result": "最大重み和と達成する二つの根",
+    "path": "daily/algorithm/DisjointWholeDepotSubtrees.hpp",
+    "aliases": [
+      "CF743D",
+      "Chloe and pleasant prizes",
+      "全子孫を選ぶ二つの部分木",
+      "頂点素の担当エリア"
+    ]
+  },
+  {
+    "id": "root-shortcut-coverage-within-two-hops",
+    "family": "transport",
+    "title": "全駅を本部から二辺以内にする最少追加路線",
+    "problem": "木の本部から各駅への最短距離が全て二以下となるよう新しい無向路線を追加する。最少本数と新設する路線の例を求める。",
+    "result": "最少の新設道路を示す本部からの接続先一覧",
+    "path": "daily/algorithm/TwoHopRootShortcutCoverage.hpp",
+    "aliases": [
+      "CF1029E",
+      "Tree with Small Distances",
+      "本部から二ホップ",
+      "追加辺による根距離制約"
+    ]
+  },
+  {
+    "id": "shortest-cycle-of-overlapping-route-masks",
+    "family": "transport",
+    "title": "利用路線マスクが共有する駅網の最短閉路",
+    "problem": "駅ごとの64ビットマスクが与えられる。共通の立ったビットを一つ以上持つ異なる駅を結ぶ単純無向グラフで、最短の単純閉路長を求める。",
+    "result": "共有マスク網の最短閉路長、なければ空",
+    "path": "daily/algorithm/SharedRouteMaskShortestCycle.hpp",
+    "aliases": [
+      "CF1205B",
+      "Shortest Cycle",
+      "bitwise AND graph",
+      "共通ビット網の最短閉路"
+    ]
+  }
+]

@@ -121,7 +121,11 @@
       "partition-stations-into-equal-vertex-paths",
       "tree-route-xor-bit-pair-profile",
       "partially-painted-adjacent-tree-stations",
-      "first-visit-weighted-tree-service-tour"
+      "first-visit-weighted-tree-service-tour",
+      "subtree-depth-rearrangeable-station-labels",
+      "centers-of-all-rooted-depot-subtrees",
+      "maximum-disjoint-whole-depot-subtrees",
+      "root-shortcut-coverage-within-two-hops"
     ]
   },
   {
@@ -354,7 +358,11 @@
       "single-road-additions-preserving-bipartiteness",
       "interval-hub-network-spanning-cost",
       "minimum-station-closures-for-prefix-reach",
-      "uniform-successors-station-colors"
+      "uniform-successors-station-colors",
+      "mutual-reach-depot-installations",
+      "single-company-connectivity-query-counts",
+      "fewest-successor-edits-for-one-root",
+      "shortest-cycle-of-overlapping-route-masks"
     ]
   },
   {
@@ -436,7 +444,9 @@
       "one-way-transfer-exit-on-line",
       "dag-route-total-benefit-to-price",
       "cyclic-journey-counts-with-sparse-exits",
-      "earliest-arrivals-backward-time-flights"
+      "earliest-arrivals-backward-time-flights",
+      "minimum-reversals-cost-to-orient-ring",
+      "all-pairs-journey-totals-after-retirements"
     ]
   },
   {
