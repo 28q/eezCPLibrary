@@ -33,6 +33,7 @@ for (const [query, id] of [
 }
 a.notEqual(searchText("subarray"), searchText("subsequence"));
 a.ok(!matches({title: "経過日数の記録を訂正", problem: "日程", result: "回数", id: "example", path: "a.hpp", aliases: []}, "在庫"));
+a.ok(!matches({title: "最小回数", problem: "上限超過は未判定", result: "回数", id: "example", path: "a.hpp", aliases: []}, "使用回数 上限"));
 for (const row of rows) for (const alias of [row.id, row.title, ...row.aliases])
   a.ok(matches(row, alias), row.id + ": " + alias);
 console.log(rows.length + " operations retain every title/ID/alias; synonyms and concrete constraint queries match");

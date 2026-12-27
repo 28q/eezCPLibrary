@@ -26,8 +26,6 @@
     [/輸送/gu, "移送"],
     [/有限在庫|個数制限|数量制限/gu, "個数上限"],
     [/在庫/gu, "個数"],
-    [/使用回数/gu, "回数"],
-    [/制限/gu, "上限"],
   ];
   function searchText(value) {
     let text = canonical(value).replace(/[$`]/gu, "");
