@@ -40,7 +40,9 @@ const details = new Map([
   ['区間が空になる二重和',['number','格子点 二重和 空区間 affine','0 ≤ i ≤ n、2i ≤ j ≤ m+i を満たす整数の組 (i,j) の個数を求める。']],
   ['周期付き多項式の区間和',['number','周期 余り mod periodic','k を7で割った余りに (k+1)² を掛け、l から r まで足し合わせる。']],
   ['等差数列の桁和',['number','桁和 各桁 桁数 進法 2進 10進 digit_sum digit_count radix floor_sum','−l ≤ i ≤ r の各整数 i について、|ai+c| の b 進表記の桁和を足す（2 ≤ b ≤ 36）。指定の桁 d の出現回数を足す場合は digit_count(ai+c,b,d) を使う（0 ≤ d < b）。']],
-  ['入力指数のべき和',['sequence','べき和 冪和 累乗和 変数指数 周期・補間 アフィン affine power sum variable exponent','−l ≤ i ≤ r の各整数 i について (ai+c)ᵉ を足す。指数 e はクエリごとに指定する非負整数で、0⁰ = 1 とする。']]
+  ['入力指数のべき和',['sequence','べき和 冪和 累乗和 変数指数 周期・補間 アフィン affine power sum variable exponent','−l ≤ i ≤ r の各整数 i について (ai+c)ᵉ を足す。指数 e はクエリごとに指定する非負整数で、0⁰ = 1 とする。']],
+  ['有理直線の帯の格子点',['number','有理一次式 格子点 整数点 帯状領域 上下境界 二本の直線 rational strip lattice points floor_sum','長方形 [−l,r]×[−d,u] のうち、(x−1)/(a+1) ≤ y ≤ (2x+2)/(b+1) を満たす整数点 (x,y) の個数を求める。a,b ≥ 0 なので分母は正。境界上の点も数える。']],
+  ['滞在・移動の重み付き歩道',['combinatorics','滞在 移動 重み付き 歩道 高さ制限 二項変換 特性多項式 遷移行列 weighted stay move walk bounded_walk','高さ 0～2 を出ずに、a から b まで n 歩で進む。各歩の重みは、同じ高さに留まるなら s、±1 移動するなら t。経路ごとの重みの積を合計する。s = t = 1 なら滞在を含めた経路数、s = 0, t = 1 なら通常の ±1 歩道の経路数になる。']]
 ]);
 
 const normalized = value => String(value).normalize('NFKC').toLowerCase()

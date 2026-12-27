@@ -1,5 +1,5 @@
 'use strict';
-const BUILD='20261220-sigma36';
+const BUILD='20261220-sigma38';
 const E=SigmaEngine,$=id=>document.getElementById(id);
 const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const examples=['sum(binomial(n,k)^2,k,0,n)','sum(stirling2(n,k),k,0,n)','prod(k,k,1,n)','sum(binomial(n,k)^2*binomial(n+k,k)^2,k,0,n)'];
@@ -512,7 +512,9 @@ const mathExamples=[
  ["中央 Delannoy 数（等比重み付き二項二乗和）", "sum(C(n,k)^2*2^k,k,0,n)", "sequence"],
  ["二項係数の三乗和（Franel 数）", "sum(C(n,k)^3,k,0,n)", "sequence"],
  ["等差数列の桁和", "sum(digit_sum(a*i+c,b),i,-l,r)", "queries", "a b c l r\n10 10 0 1 1\n10 2 0 1 1\n1 10 9 0 3"],
- ["入力指数のべき和", "sum((a*i+c)^e,i,-l,r)", "queries", "a c e l r\n2 1 3 1 2\n2 0 0 1 2\n2 1 2 0 4"]
+ ["入力指数のべき和", "sum((a*i+c)^e,i,-l,r)", "queries", "a c e l r\n2 1 3 1 2\n2 0 0 1 2\n2 1 2 0 4"],
+ ["有理直線の帯の格子点", "sum(sum(1,y,max(-d,ceil((x-1)/(a+1))),min(u,floor((2*x+2)/(b+1)))),x,-l,r)", "queries", "a b d l r u\n1 2 2 2 3 4\n1 2 0 1 2 0\n0 0 1 0 2 5"],
+ ["滞在・移動の重み付き歩道", "sum(C(n,m)*s^(n-m)*t^m*bounded_walk(m,2,a,b),m,0,n)", "queries", "n a b s t\n2 0 1 2 3\n2 0 0 1 1\n2 0 0 0 1"]
 ];
 SigmaMathExamples.mount($('sigma-math-examples'), mathExamples, {
  renderMath: source=>math(E.parse(source,null)),
@@ -588,12 +590,15 @@ function forgetSampleExample(){
  sampleExampleBackup=null;
  $('sigma-restore-sample-example').hidden=true;
 }
-for(const id of ['sample-data','sample-format','sample-start'])$(id).addEventListener('input',()=>{forgetSampleExample();invalidate();samplePreview()});
-$('exact-search').addEventListener('change',forgetSampleExample);
+for(const id of ['sample-data','sample-format','sample-start'])$(id).addEventListener('input',()=>{
+ // A format/settings exploration hasn't replaced the example text.
+ if(id==='sample-data')forgetSampleExample();
+ invalidate();samplePreview();
+});
 $('sigma-restore-sample-example').addEventListener('click',()=>{
  const before=sampleExampleBackup;if(!before)return;
  const field=$('sample-data');
- field.value=before.text;$('sample-format').value=before.format;$('exact-search').checked=before.exact;
+ field.value=before.text;$('sample-format').value=before.format;$('sample-start').value=before.sampleStart;$('exact-search').checked=before.exact;
  forgetSampleExample();invalidate();samplePreview();
  field.focus({preventScroll:true});field.setSelectionRange(before.start,before.end);
  field.scrollTop=before.scrollTop;field.scrollLeft=before.scrollLeft;field.scrollIntoView({block:'nearest'});
@@ -602,7 +607,8 @@ $('sample-inputs').addEventListener('click',event=>{
  const button=event.target.closest('[data-sample-example]');if(!button)return;
  const field=$('sample-data');
  if(!sampleExampleBackup&&field.value.trim()){
-  sampleExampleBackup={text:field.value,format:$('sample-format').value,exact:$('exact-search').checked,
+  sampleExampleBackup={text:field.value,format:$('sample-format').value,
+   sampleStart:$('sample-start').value,exact:$('exact-search').checked,
    start:field.selectionStart,end:field.selectionEnd,scrollTop:field.scrollTop,scrollLeft:field.scrollLeft};
   $('sigma-restore-sample-example').hidden=false;
  }

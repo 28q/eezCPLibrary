@@ -78,9 +78,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const N=root.SigmaNested||(typeof require!=='undefined'?require('./sigma-nested.js'):null);
   const generated=(p.id==='nested-affine-clip'?N:N.boxTotal).cpp(p,{field,lit,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='piecewise-affine-polynomial'){
+ if(p.id==='piecewise-affine-polynomial'||p.id==='correlated-two-coordinate-selector'){
   const PW=root.SigmaPiecewise||(typeof require!=='undefined'?require('./sigma-piecewise.js'):null);
-  const generated=PW.cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='piecewise-affine-polynomial'?PW:PW.correlatedSelector).cpp(p,{field,integer,lit,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='periodic-polynomial-sum'){
   const Periodic=root.SigmaPeriodic||(typeof require!=='undefined'?require('./sigma-periodic.js'):null);
@@ -103,9 +103,9 @@ function generate(result,id,target='queries'){const p=resolvePlan(result,id);if(
   const BC=root.SigmaBoundedComposition||(typeof require!=='undefined'?require('./sigma-bounded-composition.js'):null);
   const generated=(p.id==='bounded-composition-prefix'?BC.prefix:BC).cpp(p,{integer,field,bindings});defs+=generated.defs;body=generated.body;
  }
- if(p.id==='bounded-walk'){
+ if(p.id==='bounded-walk'||p.id==='weighted-stay-binomial-walk'){
   const BWALK=root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null);
-  const generated=BWALK.cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
+  const generated=(p.id==='bounded-walk'?BWALK:BWALK.stayed).cpp(p,{integer,bindings});defs+=generated.defs;body=generated.body;
  }
  if(p.id==='mahonian-inversions'){
   const MH=root.SigmaMahonian||(typeof require!=='undefined'?require('./sigma-mahonian.js'):null);

@@ -4,7 +4,9 @@ const O=root.SigmaOptimize||(typeof require!=='undefined'?require('./optimize.js
 const Q=root.SigmaQueries||(typeof require!=='undefined'?require('./queries.js'):null);
 const power=root.SigmaPowerProduct||(typeof require!=='undefined'?require('./sigma-power-product.js'):null);
 const Digits=(root.SigmaFloorMoments||(typeof require!=='undefined'?require('./sigma-floor-moments.js'):null))?.radixDigits;
-const domains=[power?.affinePowerSum,Digits,power?.reciprocal].filter(Boolean);
+const Selector=(root.SigmaRectangleDifferences||(typeof require!=='undefined'?require('./sigma-rectangle-differences.js'):null))?.latticeSelector;
+const StayedWalk=(root.SigmaBoundedWalk||(typeof require!=='undefined'?require('./sigma-bounded-walk.js'):null))?.stayed;
+const domains=[power?.affinePowerSum,Digits,power?.reciprocal,Selector,StayedWalk].filter(Boolean);
 const MOD=998244353n,LIMIT=1000000000000;
 const invalid=message=>({status:'unavailable',message});
 const qualified=plan=>!!plan&&plan.proven!==false&&plan.guessed!==true&&

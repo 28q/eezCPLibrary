@@ -237,7 +237,8 @@ function evaluate(p,env){
  }
  return ans;
 }
-function cpp(p,{field,integer,lit,bindings}){
+function cpp(p,{field,integer,lit,bindings,guard='',accumulate=false}){
+ const store='answer[q.id]'+(accumulate?'+=':'=')+'ans;';
  const name=i=>'pw_line_'+i;
  const select=a=>a.op==='line'?name(a.i)+'(k)':a.op==='neg'?'(-'+select(a.x)+')':a.op==='abs'?'pw_abs('+select(a.x)+')':'std::'+a.op+'('+select(a.x)+','+select(a.y)+')';
  function expr(a){
@@ -249,20 +250,117 @@ function cpp(p,{field,integer,lit,bindings}){
  const dot=v=>v.map((a,i)=>a===0n?null:i===0?'__int128('+a+'LL)':'__int128('+a+'LL)*'+field(p.vars[i-1])).filter(Boolean).join('+')||'__int128(0)';
  const n=p.vars.length+1,d=p.degree;
  const defs='__int128 pw_abs(__int128 x){return x<0?-x:x;}\n';
- let body='for(auto q:qs){'+bindings+'long long lo=checked_signed('+integer(p.lo)+'),hi=checked_signed('+integer(p.hi)+');if(lo>hi)continue;\n';
+ let body='for(auto q:qs){'+bindings+guard+'long long lo=checked_signed('+integer(p.lo)+'),hi=checked_signed('+integer(p.hi)+');if(lo>hi)continue;\n';
  body+='const __int128 slopes[]={'+p.lines.map(v=>dot(v.slice(n))).join(',')+'}, intercepts[]={'+p.lines.map(v=>dot(v.slice(0,n))).join(',')+'};\n';
  body+=p.lines.map((_,i)=>'const auto '+name(i)+'=[&](long long k){return slopes['+i+']*k+intercepts['+i+'];};').join('\n')+'\n';
  body+='const auto value=[&](long long k)->mint{return '+expr(p.expression)+';};\nmint ans=0;';
- body+='if(hi-lo<='+d+'){for(long long k=lo;k<=hi;++k)ans+=value(k);answer[q.id]=ans;continue;}\n';
+ body+='if(hi-lo<='+d+'){for(long long k=lo;k<=hi;++k)ans+=value(k);'+store+'continue;}\n';
  body+='long long cuts['+(2+p.pairs.length)+']={lo,hi+1};int used=2;';
  if(p.pairs.length){
   body+='static constexpr int pairs[][2]={'+p.pairs.map(pair=>'{'+pair+'}').join(',')+'};\n';
   body+='for(const auto& pair:pairs){int i=pair[0],j=pair[1];__int128 s=slopes[i]-slopes[j],b=intercepts[j]-intercepts[i];if(!s)continue;__int128 cut=b/s-((b%s!=0)&&((b<0)!=(s<0)))+1;if(lo<cut&&cut<=hi)cuts[used++]=(long long)cut;}\n';
  }
  body+='sort(cuts,cuts+used);const mint inv[]={'+Array.from({length:d+1},(_,i)=>lit(new E.Q(1,i+1))).join(',')+'};\n';
- body+='for(int h=1;h<used;++h){long long start=cuts[h-1],len=cuts[h]-start;if(len<='+String(d+1)+'){for(long long j=0;j<len;++j)ans+=value(start+j);continue;}mint dif['+(d+1)+'];for(int j=0;j<='+d+';++j)dif[j]=value(start+j);mint c=1;for(int j=0;j<='+d+';++j){c*=mint(len-j)*inv[j];ans+=c*dif[0];for(int v=0;v<'+d+'-j;++v)dif[v]=dif[v+1]-dif[v];}}answer[q.id]=ans;}';
+ body+='for(int h=1;h<used;++h){long long start=cuts[h-1],len=cuts[h]-start;if(len<='+String(d+1)+'){for(long long j=0;j<len;++j)ans+=value(start+j);continue;}mint dif['+(d+1)+'];for(int j=0;j<='+d+';++j)dif[j]=value(start+j);mint c=1;for(int j=0;j<='+d+';++j){c*=mint(len-j)*inv[j];ans+=c*dif[0];for(int v=0;v<'+d+'-j;++v)dif[v]=dif[v+1]-dif[v];}}'+store+'}';
  return {defs,body};
 }
-root.SigmaPiecewise={match,evaluate,cpp};
+// Split the box with a sum-band cut by which coordinate is the selector.
+// Equality belongs to the first branch. Transpose the second branch so that
+// its selected coordinate is also the outer variable of a weighted column.
+const TRI_SEL_ID='correlated-two-coordinate-selector';
+function correlatedMatch(ast){
+ if(ast?.type!=='call'||ast.name!=='sum'||ast.args.length!==4)return null;
+ const [inner,x,xlo,xhi]=ast.args;
+ if(inner?.type!=='call'||inner.name!=='sum'||inner.args.length!==4||x.type!=='var')return null;
+ const [weight,y,lower,upper]=inner.args;
+ if(y.type!=='var'||x.name===y.name)return null;
+ const vars=E.freeVariables(ast),indices=[x.name,y.name];
+ if(vars.length>8||indices.some(k=>vars.includes(k))||
+    [...vars,...indices].some(k=>Object.hasOwn(Object.prototype,k)||k==='prototype'))return null;
+ function linear(a,withX=false){
+  const allowed=withX?[...vars,x.name]:vars;
+  if(!lineSyntax(a)||E.freeVariables(a).some(k=>!allowed.includes(k)))return null;
+  const terms=O.multivariate(a,allowed);
+  if(!terms||terms.some(t=>t.coefficient.b!==1n||abs(t.coefficient.a)>1000000000n||
+     Object.values(t.powers).reduce((u,v)=>u+v,0)>1))return null;
+  if(!withX)return a;
+  const slope=terms.find(t=>t.powers[x.name]===1)?.coefficient.a;
+  return slope===-1n?O.substitute(a,x.name,colNum(0)):null;
+ }
+ if(!linear(xlo)||!linear(xhi))return null;
+ function parseEdge(a,op){
+  if(linear(a))return {edge:a,limit:null};
+  if(a.type!=='call'||a.name!==op||a.args.length!==2)return null;
+  for(const i of [0,1]){
+   const edge=linear(a.args[i]),limit=linear(a.args[1-i],true);
+   if(edge&&limit)return {edge,limit};
+  }
+  return null;
+ }
+ const lo=parseEdge(lower,'max'),hi=parseEdge(upper,'min');
+ if(!lo||!hi||!lo.limit&&!hi.limit)return null;
+ let placeholder='_triangle_selector';while(vars.includes(placeholder)||indices.includes(placeholder))placeholder+='_';
+ const z={type:'var',name:placeholder},same=(a,b)=>E.format(a)===E.format(b);
+ let orientation=null,remaining=64;
+ function replace(a){
+  if(--remaining<0)return null;
+  if(a.type==='num'||a.type==='var')return a;
+  if(a.type==='call'){
+   if(!['min','max'].includes(a.name)||a.args.length!==2||
+      !(same(a.args[0],x)&&same(a.args[1],y)||same(a.args[0],y)&&same(a.args[1],x))||
+      orientation&&orientation!==a.name)return null;
+   orientation=a.name;return z;
+  }
+  if(a.type==='neg'){const v=replace(a.x);return v?{...a,x:v}:null;}
+  if(a.type!=='bin')return null;
+  const left=replace(a.left),right=replace(a.right);
+  return left&&right?{...a,left,right}:null;
+ }
+ const formal=replace(weight);
+ if(!formal||!orientation||!colWeight(formal)||E.freeVariables(formal).some(k=>k!==placeholder&&!vars.includes(k)))return null;
+ function branch(outer,inner,L,R,baseLo,baseHi,second){
+  let a=lo.limit?colCall('max',baseLo,colBin('-',lo.limit,outer)):baseLo;
+  let b=hi.limit?colCall('min',baseHi,colBin('-',hi.limit,outer)):baseHi;
+  if(orientation==='max')b=colCall('min',b,second?colBin('-',outer,colNum(1)):outer);
+  else a=colCall('max',a,second?colBin('+',outer,colNum(1)):outer);
+  const w=O.substitute(formal,placeholder,outer);
+  return matchColumns(colCall('sum',colCall('sum',w,inner,a,b),outer,L,R));
+ }
+ const children=[branch(x,y,xlo,xhi,lo.edge,hi.edge,false),branch(y,x,lo.edge,hi.edge,xlo,xhi,true)];
+ if(children.some(x=>!x))return null;
+ return {id:TRI_SEL_ID,edges:[xlo,xhi,lo.edge,hi.edge],bottom:lo.limit,top:hi.limit,children,proven:true,
+  name:'和の制約付きの二次元 min/max → 三角分割と折れ線の列和',
+  cost:'両方向の列和を合計。1クエリは交点候補の整列、区間ごとの有限差分（次数8以下）。端点の幅や格子点数の全走査はしない。',
+  condition:'符号付き整数箱 [Lx,Ux]×[Ly,Uy] と、x+yの上限または下限（両方も可）。独立端点と閾値は係数の絶対値≤10⁹の整数一次式、端点式の途中値・結果の絶対値≤10¹²。外部変数8。重みは min(x,y) または max(x,y) の一方と外部変数から作る多項式。各列和の次数8以下で、法998244353における定数分母が非零。',
+  definition:'指定した長方形と総和の半平面／帯内にある全格子点について、小さい方または大きい方に対する多項式重みを合計する。',
+  derivation:'大小関係で格子点を重複のない2領域に分ける。同じ値は最初の領域にだけ含める。第2領域は軸を入れ替え、両領域とも選ばれた座標が外側の和になるようにする。内側は整数一次式の min/max の列幅としてまとめる。'};
+}
+function correlatedEval(p,env){
+ const checked=a=>{
+  const v=endValue(a,env);
+  if(abs(v)>CAP)throw Error('端点式の途中値と最終値の絶対値は10¹²以下です');
+  return v;
+ };
+ const [Xlo,Xhi]=p.edges.slice(0,2).map(checked);
+ if(Xlo>Xhi)return E.q(0);
+ const [Ylo,Yhi]=p.edges.slice(2).map(checked);
+ const S=p.bottom?checked(p.bottom):null,T=p.top?checked(p.top):null;
+ if(Ylo>Yhi||S!==null&&T!==null&&S>T)return E.q(0);
+ return evaluate(p.children[0],env).add(evaluate(p.children[1],env));
+}
+function correlatedCpp(p,opts){
+ const {integer}=opts;
+ const f=a=>'checked_signed('+integer(a)+')';
+ const [xlo,xhi,ylo,yhi]=p.edges;
+ const guard='const long long tx_l='+f(xlo)+',tx_u='+f(xhi)+';if(tx_l>tx_u)continue;\n'+
+  'const long long ty_l='+f(ylo)+',ty_u='+f(yhi)+';\n'+
+  (p.bottom?'const long long ts='+f(p.bottom)+';\n':'')+
+  (p.top?'const long long tt='+f(p.top)+';\n':'')+
+  'if(ty_l>ty_u'+(p.bottom&&p.top?'||ts>tt':'')+')continue;\n';
+ const sub=p.children.map(child=>cpp(child,{...opts,guard,accumulate:true}));
+ return {defs:sub[0].defs,body:sub[0].body+'\n'+sub[1].body};
+}
+const correlatedSelector={ID:TRI_SEL_ID,match:correlatedMatch,evalAt:correlatedEval,cpp:correlatedCpp};
+root.SigmaPiecewise={match,evaluate,cpp,correlatedSelector};
 if(typeof module!=='undefined')module.exports=root.SigmaPiecewise;
 })(typeof globalThis!=='undefined'?globalThis:this);
