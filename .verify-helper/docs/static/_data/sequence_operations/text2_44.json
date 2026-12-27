@@ -1,0 +1,153 @@
+[
+  {
+    "id": "text-shortest-flat-decimal-count-and-repeat-block-code",
+    "family": "text",
+    "title": "回数と生の語片を並べる平坦な最短符号を求める",
+    "problem": "各語片を十進の繰り返し回数と文字列で記録する。各記録を展開して元の語に一致する表現の最小長と分割を求める。",
+    "result": "最小符号長と各片の開始・周期・回数",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-shortest-flat-decimal-count-and-repeat-block-code",
+    "aliases": [
+      "CF825F",
+      "String Compression Codeforces 825F",
+      "非入れ子の回数付き語片符号",
+      "1回も数字を記録"
+    ]
+  },
+  {
+    "id": "text-normalize-decimal-scientific-and-plain-spellings",
+    "family": "text",
+    "title": "浮動小数点を使わず十進の指数表記と通常表記を正規化する",
+    "problem": "非負の十進表記（小数点・任意の十進指数を許す）から余分なゼロを除いた有効数字と指数を求め、通常表記または科学表記を出力する。",
+    "result": "正規形、有効数字列、10進指数",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-normalize-decimal-scientific-and-plain-spellings",
+    "aliases": [
+      "CF691C",
+      "CF697B",
+      "Exponential notation",
+      "Barnicle",
+      "十進文字列の小数点移動"
+    ]
+  },
+  {
+    "id": "text-sum-run-together-prices-with-dot-grouping",
+    "family": "text",
+    "title": "通貨小数点と桁区切りが同じ記号の連結明細を合算する",
+    "problem": "英小文字名と金額が交互に続く明細を与える。整数部の3桁区切りと末尾2桁のセントに同じドットを使う書式を解析し、正確な合計を同じ形式で出す。",
+    "result": "合計セントと桁区切り付き合計",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-sum-run-together-prices-with-dot-grouping",
+    "aliases": [
+      "CF727B",
+      "Bill Total Value",
+      "ドットを二役に使う明細",
+      "セント整数で合算"
+    ]
+  },
+  {
+    "id": "text-stable-sort-fixed-width-words-under-alternating-collation",
+    "family": "text",
+    "title": "桁ごとに昇順・降順が交替する辞書順で等長語を並べる",
+    "problem": "同じ長さの語を並べ替える。最初に異なる桁が0始まり偶数ならバイト昇順、奇数なら降順とし、完全に等しい語は入力順を保つ。",
+    "result": "元の添字の順列",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-stable-sort-fixed-width-words-under-alternating-collation",
+    "aliases": [
+      "CF1575A",
+      "Another Sorting Problem",
+      "交互昇降辞書順",
+      "安定な桁別照合"
+    ]
+  },
+  {
+    "id": "text-replay-alphabetically-increasing-deque-insertions",
+    "family": "text",
+    "title": "アルファベット順の文字を両端に追加した語か手順で示す",
+    "problem": "aから順に互いに異なる英字を一つずつ、左端か右端に追加して与えられた語になるか判定する。",
+    "result": "挿入順のL/R列。不可能ならなし",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-replay-alphabetically-increasing-deque-insertions",
+    "aliases": [
+      "CF1547B",
+      "Alphabetical Strings",
+      "連続英字の両端挿入",
+      "デックの構築証拠"
+    ]
+  },
+  {
+    "id": "text-extract-longest-concatenation-of-equal-letter-pairs",
+    "family": "text",
+    "title": "同字ペアだけを並べた最長部分列を取り出す",
+    "problem": "好きな位置を削除して残った語をaa,bbなどの同字2文字の対だけにする。残せる長さを最大化する元添字列を求める。",
+    "result": "採用した添字列（削除数は元長との差）",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-extract-longest-concatenation-of-equal-letter-pairs",
+    "aliases": [
+      "CF1660C",
+      "Get an Even String",
+      "同字二枚組の最少削除",
+      "再使用可能なペア抽出"
+    ]
+  },
+  {
+    "id": "text-keep-target-by-deleting-any-neighboring-pairs",
+    "family": "text",
+    "title": "任意の隣接二文字削除を繰り返して目標を残す添字を求める",
+    "problem": "現在隣接する任意の二文字を同時に消す。元語から目標語を残せるかを判定し、できるなら残す添字を求める。",
+    "result": "元語での目標の埋め込み、またはなし",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-keep-target-by-deleting-any-neighboring-pairs",
+    "aliases": [
+      "CF1650A",
+      "Deletions of Two Adjacent Letters",
+      "隙間が偶数の埋め込み",
+      "無条件の隣接ペア削除"
+    ]
+  },
+  {
+    "id": "text-least-word-having-given-per-position-previous-frequency",
+    "family": "text",
+    "title": "各位置の同じ字の既出回数列から辞書最小の語を構成する",
+    "problem": "位置ごとに、それより左にある同じ字の個数を指定する。指定したアルファベットで条件を満たす辞書順最小の語を求める。",
+    "result": "辞書順最小の構成語、またはなし",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-least-word-having-given-per-position-previous-frequency",
+    "aliases": [
+      "CF1927B",
+      "Following the String",
+      "出現回数トレースからの構成",
+      "同字先行数列"
+    ]
+  },
+  {
+    "id": "text-minimize-distinct-word-endings-in-bounded-length-partition",
+    "family": "text",
+    "title": "上限長で分けた語片の末尾に必要な字種を最小にする",
+    "problem": "指定アルファベットの語を、各片の長さがK以下となるように分割する。全片の最後の文字の種類数を最小にする字種集合を求める。",
+    "result": "最適な末尾字集合のビットマスク",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-minimize-distinct-word-endings-in-bounded-length-partition",
+    "aliases": [
+      "CF1995D",
+      "Cases Codeforces 1995D",
+      "語末字の最少種類数",
+      "窓を被覆する文字集合"
+    ]
+  },
+  {
+    "id": "text-minimum-flips-for-each-exact-overlapping-pattern-count",
+    "family": "text",
+    "title": "二進の指定語の出現回数ごとに最小反転数を求める",
+    "problem": "二進列の各ビットを反転できる。指定した非空の二進語の連続出現がちょうどK個になる最少反転数を、可能な全てのKで求める。",
+    "result": "個数別の最少反転数。不能は−1",
+    "path": "daily/string/FlatRepetitionAndWordTraceRepairs.hpp",
+    "anchor": "text-minimum-flips-for-each-exact-overlapping-pattern-count",
+    "aliases": [
+      "CF1575H",
+      "Holiday Wall Ornaments",
+      "目標パターン出現数の編集プロファイル",
+      "重なる連続一致の制御"
+    ]
+  }
+]

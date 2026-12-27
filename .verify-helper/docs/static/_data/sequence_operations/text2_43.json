@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-assign-distinct-nonempty-prefixes-minimum-total-length",
+    "family": "text",
+    "title": "辞書語に重ならない非空の略称を割り当て総長を最小にする",
+    "problem": "相異なる非空語それぞれを、その語の非空接頭辞に短縮する。短縮後も全て相異なるように残す総文字数の最小を実現する長さを求める。",
+    "result": "各語について残す接頭辞長",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-assign-distinct-nonempty-prefixes-minimum-total-length",
+    "aliases": [
+      "CF965E",
+      "Short Code",
+      "最短総長の接頭辞割当",
+      "全名が異なる略称"
+    ]
+  },
+  {
+    "id": "text-count-dyck-words-containing-bracket-literal",
+    "family": "text",
+    "title": "指定した括弧列を途中に含む正しい括弧語を数える",
+    "problem": "括弧対の数Nと括弧語Pを与える。Pを連続部分として一度以上含む長さ2Nの正しい括弧語を数える。",
+    "result": "法1000000007の語数",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-count-dyck-words-containing-bracket-literal",
+    "aliases": [
+      "CF1015F",
+      "Bracket Substring",
+      "部分括弧語を含むDyck語の計数",
+      "括弧の深さと前方一致"
+    ]
+  },
+  {
+    "id": "text-match-complement-alphabets-for-question-and-star",
+    "family": "text",
+    "title": "疑問符と星が相補な文字集合を取るパターンを照合する",
+    "problem": "?は指定集合の一文字、星は同集合に属さない文字だけからなる任意長列、その他はリテラルとする。各入力語が一致するかを求める。",
+    "result": "完全一致の可否",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-match-complement-alphabets-for-question-and-star",
+    "aliases": [
+      "CF832B",
+      "Petya and Exam",
+      "良い文字と悪い文字のglob",
+      "相補なワイルドカード"
+    ]
+  },
+  {
+    "id": "text-order-masked-dictionary-for-prescribed-first-matches",
+    "family": "text",
+    "title": "各語の最初の一致先が指定辞書行になる優先順を作る",
+    "problem": "同じ幅の辞書行には任意一字に合う穴を置ける。本文語とその最初の一致先としたい行の一覧に対し、全条件を満たす辞書順序を一つ求める。",
+    "result": "元行添字の順列、または不可能",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-order-masked-dictionary-for-prescribed-first-matches",
+    "aliases": [
+      "CF1476E",
+      "Pattern Matching Codeforces 1476E",
+      "優先照合する辞書の順序",
+      "穴埋めパターンの先行関係"
+    ]
+  },
+  {
+    "id": "text-maximize-factor-length-times-allowed-ending-frequency",
+    "family": "text",
+    "title": "許可された位置に終わる出現数と部分語長の積を最大にする",
+    "problem": "本文と禁止終端マスクを与える。非空部分語の長さと、禁止されていない位置で終わるその語の出現数の積を最大化する。",
+    "result": "最大積・達成部分語の区間・有効出現数",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-maximize-factor-length-times-allowed-ending-frequency",
+    "aliases": [
+      "CF873F",
+      "Forbidden Indices",
+      "終端制限の出現頻度スコア",
+      "許可終端の接尾辞木"
+    ]
+  },
+  {
+    "id": "text-shortest-abbreviation-with-two-prefix-suffix-cuts",
+    "family": "text",
+    "title": "二通り以上に切れる接頭辞と接尾辞の最短略語を求める",
+    "problem": "二語S,Tに対し、非空なSの接頭辞と非空なTの接尾辞の連結として異なる二分位置を二つ以上持つ最短語を求める。",
+    "result": "最短の略語一つ、またはなし",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-shortest-abbreviation-with-two-prefix-suffix-cuts",
+    "aliases": [
+      "CF2045C",
+      "Saraga",
+      "二通りに切れる短縮形",
+      "接頭接尾の略語合成"
+    ]
+  },
+  {
+    "id": "text-group-preorder-arity-forest-labels-by-depth",
+    "family": "text",
+    "title": "前順の名前と子数からなる森を深さ別の順序に直す",
+    "problem": "英字名,子数の組を各木の前順で並べたカンマ区切り表記を与える。元の兄弟順を保って深さ別に名前を取り出す。",
+    "result": "各深さの名前列。不正な表記は例外",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-group-preorder-arity-forest-labels-by-depth",
+    "aliases": [
+      "CF747E",
+      "Comments Codeforces 747E",
+      "前順子数フォーマット",
+      "コメントの深さ別整形"
+    ]
+  },
+  {
+    "id": "text-minimum-letter-changes-to-eliminate-all-nontrivial-palindromes",
+    "family": "text",
+    "title": "長さ2以上の回文を残さない最少置換と修復語を求める",
+    "problem": "英小文字列を一文字ずつ置換して、長さ2以上の連続回文がどこにもない語にする。最少置換箇所と結果を求める。",
+    "result": "修復済みの語と変更した添字列",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-minimum-letter-changes-to-eliminate-all-nontrivial-palindromes",
+    "aliases": [
+      "CF1466C",
+      "Canine poetry",
+      "短回文を全て除去",
+      "距離1と2の衝突修復"
+    ]
+  },
+  {
+    "id": "text-find-a-factor-violating-full-alphabet-frequency-balance",
+    "family": "text",
+    "title": "すべての区間で文字頻度差が1以内か反例区間を求める",
+    "problem": "本文中に一度でも現れる文字を対象とする。全ての非空部分文字列で任意の二字の出現数の差が1以内かを判定し、違反すればその区間を求める。",
+    "result": "違反区間、全て均衡ならなし",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-find-a-factor-violating-full-alphabet-frequency-balance",
+    "aliases": [
+      "CF1673B",
+      "A Perfectly Balanced String",
+      "全文字種での局所均衡",
+      "全区間の頻度差の反例"
+    ]
+  },
+  {
+    "id": "text-assign-distinct-team-names-with-collective-primary-ban",
+    "family": "text",
+    "title": "同じ第一候補の一括使用禁止を守る略号を割り当てる",
+    "problem": "各対象に第一と第二の略号候補を与える。全て相異なる略号を選び、ある対象が第二を使った場合は同じ第一候補をもつ誰も第一を使わない条件を満たす割当を求める。",
+    "result": "各対象の候補選択（0が第一、1が第二）、またはなし",
+    "path": "daily/string/NamedWordPrefixesAndBoundaryPlans.hpp",
+    "anchor": "text-assign-distinct-team-names-with-collective-primary-ban",
+    "aliases": [
+      "CF780D",
+      "Innokenty and a Football League",
+      "第一候補を予約する略称割当",
+      "二候補略号の強制伝播"
+    ]
+  }
+]

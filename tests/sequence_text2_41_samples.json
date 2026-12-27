@@ -1,0 +1,156 @@
+{
+  "LC2842": {
+    "url": "https://leetcode.com/problems/count-k-subsequences-of-a-string-with-maximum-beauty/",
+    "cases": [
+      [
+        "bcca 2",
+        "4"
+      ],
+      [
+        "abbcd 4",
+        "2"
+      ]
+    ]
+  },
+  "LC2930": {
+    "url": "https://leetcode.com/problems/number-of-strings-which-can-be-rearranged-to-contain-substring/",
+    "cases": [
+      [
+        "4",
+        "12"
+      ],
+      [
+        "10",
+        "83943898"
+      ]
+    ]
+  },
+  "LC2982": {
+    "url": "https://leetcode.com/problems/find-longest-special-substring-that-occurs-thrice-ii/",
+    "cases": [
+      [
+        "aaaa",
+        "2"
+      ],
+      [
+        "abcdef",
+        "-1"
+      ],
+      [
+        "abcaba",
+        "1"
+      ]
+    ]
+  },
+  "LC3234": {
+    "url": "https://leetcode.com/problems/count-the-number-of-substrings-with-dominant-ones/",
+    "cases": [
+      [
+        "00011",
+        "5"
+      ],
+      [
+        "101101",
+        "16"
+      ]
+    ]
+  },
+  "LC2949": {
+    "url": "https://leetcode.com/problems/count-beautiful-substrings-ii/",
+    "cases": [
+      [
+        "baeyh 2",
+        "2"
+      ],
+      [
+        "abba 1",
+        "3"
+      ],
+      [
+        "bcdf 1",
+        "0"
+      ]
+    ]
+  },
+  "LC3306": {
+    "url": "https://leetcode.com/problems/count-of-substrings-containing-every-vowel-and-k-consonants-ii/",
+    "cases": [
+      [
+        "aeioqq 1",
+        "0"
+      ],
+      [
+        "aeiou 0",
+        "1"
+      ],
+      [
+        "ieaouqqieaouqq 1",
+        "3"
+      ]
+    ]
+  },
+  "LC3325": {
+    "url": "https://leetcode.com/problems/count-substrings-with-k-frequency-characters-i/",
+    "cases": [
+      [
+        "abacb 2",
+        "4"
+      ],
+      [
+        "abcde 1",
+        "15"
+      ]
+    ]
+  },
+  "LC3999": {
+    "url": "https://leetcode.com/problems/minimum-number-of-string-groups-through-transformations/",
+    "cases": [
+      [
+        "2 ntgwz zwntg",
+        "1"
+      ],
+      [
+        "6 abc cab bac acb bca cba",
+        "3"
+      ],
+      [
+        "7 leet abb bab deed edde code bba",
+        "5"
+      ]
+    ]
+  },
+  "LC4106": {
+    "url": "https://leetcode.com/problems/find-mismatched-segments-between-two-strings/",
+    "cases": [
+      [
+        "earth empty",
+        "2 ar mp 2 h y"
+      ],
+      [
+        "action nation",
+        "2 ac na"
+      ],
+      [
+        "hot hot",
+        ""
+      ]
+    ]
+  },
+  "LC3844": {
+    "url": "https://leetcode.com/problems/longest-almost-palindromic-substring/",
+    "cases": [
+      [
+        "abca",
+        "4"
+      ],
+      [
+        "abba",
+        "4"
+      ],
+      [
+        "zzabba",
+        "5"
+      ]
+    ]
+  }
+}
