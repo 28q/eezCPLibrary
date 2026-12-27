@@ -37,7 +37,10 @@
       "single-cell-emblem-repair",
       "red-pivot-line-erasure",
       "line-height-mowing",
-      "component-boundary-recolor"
+      "component-boundary-recolor",
+      "painted-skyline-boundary-score",
+      "two-region-palette-repaint",
+      "axis-stroke-overlap-count"
     ]
   },
   {
@@ -82,7 +85,13 @@
       "bijective-torus-belts",
       "parallel-diagonal-ordering",
       "uniform-rows-after-column-flips",
-      "smooth-patch-average-filter"
+      "smooth-patch-average-filter",
+      "bounded-column-variation-chain",
+      "pixel-panel-commands",
+      "dihedral-patch-enlargement",
+      "transparent-dot-folds",
+      "infinite-neighborhood-image",
+      "schematic-number-contacts"
     ]
   },
   {
@@ -173,7 +182,12 @@
       "shortest-maze-loot",
       "trap-potion-exit-energy",
       "revisit-capture-expectation",
-      "value-toll-falling-path"
+      "value-toll-falling-path",
+      "monotone-single-cell-cut",
+      "suffix-command-survival",
+      "row-hold-climbing-routes",
+      "turning-tube-letter-trace",
+      "periodic-blizzard-crossing"
     ]
   },
   {
@@ -231,7 +245,11 @@
       "straight-archipelago-spanning",
       "lipschitz-raise-closure",
       "rounded-disk-raster-gap",
-      "mutable-land-component-counts"
+      "mutable-land-component-counts",
+      "finite-manhattan-territories",
+      "asteroid-sight-stations",
+      "forest-edge-sight-profile",
+      "rock-shelf-sand-fill"
     ]
   },
   {
@@ -270,7 +288,9 @@
       "square-rampart-inventory",
       "greedy-checker-square-peeling",
       "rectangle-minimum-cut-reward",
-      "two-by-two-pattern-tiling"
+      "two-by-two-pattern-tiling",
+      "removable-divider-square-hole",
+      "parallel-rectangle-section-cuts"
     ]
   },
   {
@@ -333,7 +353,11 @@
       "nonqueen-hamilton-jumps",
       "no-crowded-triples-seating",
       "aisle-family-seat-packing",
-      "dynamic-corner-square-multiset"
+      "dynamic-corner-square-multiset",
+      "orthogonal-grid-graph-layout",
+      "two-type-neighbor-happiness",
+      "few-monotone-path-canvas",
+      "crowding-seat-equilibrium"
     ]
   },
   {
@@ -394,7 +418,16 @@
       "layered-diamond-landing",
       "blocked-line-split-game",
       "chess-capture-pairs",
-      "shared-line-stone-removal"
+      "shared-line-stone-removal",
+      "simultaneous-sliding-piece-plans",
+      "color-pyramid-stack",
+      "perimeter-command-robot",
+      "irregular-keypad-stroke",
+      "reading-order-rail-collision",
+      "cascading-flash-raster",
+      "two-phase-torus-traffic",
+      "lattice-rope-trace",
+      "rotating-preference-crowd"
     ]
   },
   {
@@ -456,7 +489,13 @@
       "directional-market-location",
       "stacked-filled-triangles",
       "square-sum-budget-window",
-      "anchored-xor-order-statistic"
+      "anchored-xor-order-statistic",
+      "distinct-row-value-harvest",
+      "three-rook-weight-maximum",
+      "sliding-distinct-value-gap",
+      "square-area-bisector",
+      "monotone-digit-path-interval",
+      "empty-band-galaxy-distances"
     ]
   },
   {
@@ -474,7 +513,8 @@
       "torus-ray-maximum-word",
       "board-dictionary-words",
       "disjoint-letter-permutation-completions",
-      "weighted-word-subgrid-density"
+      "weighted-word-subgrid-density",
+      "dual-scan-pattern-coverage"
     ]
   }
 ]
