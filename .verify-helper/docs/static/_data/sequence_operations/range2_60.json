@@ -1,0 +1,99 @@
+[
+  {
+    "id": "batched-quarter-reduction-rounds",
+    "family": "range",
+    "title": "整数区間を同時二項の四分の一切り捨てでゼロにする",
+    "problem": "整数区間 $[L,R]$ の各値を1個ずつ並べる。一手で異なる二位置を選び、それぞれを4で割って切り捨てる。すべてを0にする最少回数を各区間について求める。",
+    "result": "戻り値は区間ごとの最少回数。区間を展開しない。",
+    "path": "daily/algorithm/BatchedQuarterReductionRounds.hpp",
+    "aliases": [
+      "LC3495",
+      "Minimum Operations to Make Array Elements Zero",
+      "二項同時四分の一"
+    ]
+  },
+  {
+    "id": "two-global-hole-replacements",
+    "family": "range",
+    "title": "二つの共通置換値で欠損列の最大隣接差を最小化する",
+    "problem": "正整数と欠損 −1 の列に対し、全体で二つの正整数を選び、各欠損をどちらかで埋める。隣接差の絶対値の最大を最小化し、置換後の列を返す。",
+    "result": "difference は最適最大差、values は完成列、low と high は共通置換値。",
+    "path": "daily/algorithm/TwoGlobalHoleReplacements.hpp",
+    "aliases": [
+      "LC3357",
+      "Minimize the Maximum Adjacent Element Difference",
+      "二値穴埋め",
+      "unknown entries"
+    ]
+  },
+  {
+    "id": "nearby-pickup-or-fabrication",
+    "family": "range",
+    "title": "隣接移動と新規配置で中心に指定個数を回収する",
+    "problem": "二値列から一つの回収位置を選ぶ。その位置の1を回収し、隣接交換で既存の1を運ぶか、中心以外の0を1に変える。新規配置の上限の下で計 $K$ 個回収する最少手数を求める。",
+    "result": "moves、中心 center、既存から取る個数 originals。達成不可は nullopt。",
+    "path": "daily/algorithm/NearbyPickupOrFabrication.hpp",
+    "aliases": [
+      "LC3086",
+      "Minimum Moves to Pick K Ones",
+      "中心で回収",
+      "隣接交換と新設"
+    ]
+  },
+  {
+    "id": "value-window-presence-counts",
+    "family": "range",
+    "title": "各値が何個の固定幅窓に現れるかを求める",
+    "problem": "整数列と窓幅 $K$ に対し、各値を一度以上含む長さ $K$ の連続区間の個数を求める。",
+    "result": "値を昇順キーとする map を返す。同じ窓の同じ値は1回だけ数える。",
+    "path": "daily/algorithm/ValueWindowPresenceCounts.hpp",
+    "aliases": [
+      "LC3471",
+      "Find the Largest Almost Missing Integer",
+      "窓への出現頻度",
+      "window incidence"
+    ]
+  },
+  {
+    "id": "widest-weak-rise-witness",
+    "family": "range",
+    "title": "値が下がらない最も離れた二位置を復元する",
+    "problem": "整数列に対し $i<j$ かつ $A_i\\le A_j$ を満たす二位置のうち、添字差 $j-i$ が最大の組を求める。",
+    "result": "解があれば (i,j)、なければ nullopt。",
+    "path": "daily/algorithm/WidestWeakRiseWitness.hpp",
+    "aliases": [
+      "LC962",
+      "Maximum Width Ramp",
+      "最大幅ランプ",
+      "遠い昇順ペア"
+    ]
+  },
+  {
+    "id": "ratio-bounded-pair-xor",
+    "family": "range",
+    "title": "二倍以内の二値から排他的論理和が最大の組を選ぶ",
+    "problem": "非負32ビット列から $\\max(x,y)\\le2\\min(x,y)$ を満たす二項を選び、その XOR の最大値と添字を求める。",
+    "result": "非空なら value と元の添字 first,second。空列は nullopt。",
+    "path": "daily/algorithm/RatioBoundedPairXor.hpp",
+    "aliases": [
+      "LC2935",
+      "LC2932",
+      "Maximum Strong Pair XOR II",
+      "二倍制約ペアXOR"
+    ]
+  },
+  {
+    "id": "fatigue-limited-parallel-work",
+    "family": "range",
+    "title": "仕事時間が一単位ごと増える並列担当者へ整数仕事を配る",
+    "problem": "担当者 i が第 j 単位を処理するのに $jt_i$ 時間かかる。全員が同時に開始するとき、$H$ 単位の仕事を完了する最短時間と分担を求める。",
+    "result": "time と総和が H の非負整数列 units を返す。",
+    "path": "daily/algorithm/FatigueLimitedParallelWork.hpp",
+    "aliases": [
+      "LC3296",
+      "Minimum Number of Seconds to Make Mountain Height Zero",
+      "三角時間作業",
+      "Roti Prata"
+    ]
+  }
+]

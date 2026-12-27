@@ -1,0 +1,96 @@
+[
+  {
+    "id": "distinct-reward-partition",
+    "family": "range",
+    "title": "各区間の値の種類数の和が最大の分割を求める",
+    "problem": "整数列を $K$ 個の非空連続区間に分け、各区間に含まれる異なる値の種類数の総和を最大化する。",
+    "result": "score と昇順の半開終端 ends。分割不可能なら nullopt。",
+    "path": "daily/algorithm/DistinctRewardPartition.hpp",
+    "aliases": [
+      "ABC397F",
+      "ABC397C",
+      "CF833B",
+      "Variety Split",
+      "The Bakery",
+      "種類数の和 K分割"
+    ]
+  },
+  {
+    "id": "contained-subarray-total",
+    "family": "range",
+    "title": "指定区間に含まれる全ての連続部分列の和を合計する",
+    "problem": "静的な整数列と添字の半開区間が与えられる。指定区間に丸ごと含まれる各非空連続部分列の要素和をすべて足す。",
+    "result": "total(l,r) は区間内の総和を int64 で返す。空区間では0。",
+    "path": "daily/algorithm/ContainedSubarrayTotal.hpp",
+    "aliases": [
+      "ABC423E",
+      "Sum of Subarrays",
+      "添字区間の内側の全区間和"
+    ]
+  },
+  {
+    "id": "four-color-precedence-words",
+    "family": "range",
+    "title": "四種類の全出現にかかる先行制約を満たす並びを数える",
+    "problem": "4種類の出現数 $A,B,C,D$ が与えられる。全Aが全C・全Dより前、かつ全Bが全Dより前にある列の個数を求める。",
+    "result": "法 998244353 での個数。同じ種類の個体は区別しない。",
+    "path": "daily/algorithm/FourColorPrecedenceWords.hpp",
+    "aliases": [
+      "ABC405E",
+      "Fruit Lineup",
+      "四色 部分順序 多重集合の並び"
+    ]
+  },
+  {
+    "id": "dyadic-balanced-allocation",
+    "family": "range",
+    "title": "どの二分木レベルでも和が最も均等な整数列を作る",
+    "problem": "総和 $K$、長さ $2^d$ の非負整数列を作る。隣同士を一斉に足して縮約する各段で、最大値と最小値の差の最大を最小にする。",
+    "result": "optimum_spread、各葉 at(i)、深さ t のノード和 subtree_sum(t,i) を列を展開せず取得できる。",
+    "path": "daily/algorithm/DyadicBalancedAllocation.hpp",
+    "aliases": [
+      "ABC422D",
+      "Least Unbalanced",
+      "二分木 分配 各段の不均衡"
+    ]
+  },
+  {
+    "id": "ordered-phase-segment-assignment",
+    "family": "range",
+    "title": "固定順の局面に非空区間を一つずつ割当てる最適切れ目を求める",
+    "problem": "局面別の得点列が与えられる。全位置を各局面に順番に、非空の連続区間として割り当てて得点和を最大化する。",
+    "result": "score と各局面の半開終端 ends。位置より局面が多ければ nullopt。",
+    "path": "daily/algorithm/OrderedPhaseSegmentAssignment.hpp",
+    "aliases": [
+      "ABC438D",
+      "Tail of Snake",
+      "頭 胴 尾 相別配点"
+    ]
+  },
+  {
+    "id": "circular-residue-destinations",
+    "family": "range",
+    "title": "円周を一周未満進んで所定の剰余になる終点を始点別に数える",
+    "problem": "円周順の各辺の整数重みと法 $M$ が与えられる。各始点から向きを変えずに別の頂点へ進み、和が指定剰余になる終点数を求める。",
+    "result": "出力 [s] は始点 s の件数。空移動および一周ちょうどの移動は数えない。",
+    "path": "daily/algorithm/CircularResidueDestinations.hpp",
+    "aliases": [
+      "ABC367D",
+      "Pedometer",
+      "円環 距離 剰余 一周未満"
+    ]
+  },
+  {
+    "id": "labeled-gap-erasure-list",
+    "family": "range",
+    "title": "指定ラベル直後の挿入と二ラベル間の一括消去を行う",
+    "problem": "一意なラベル列に、指定した要素の直後への挿入と、二つの現存ラベルの間の全消去を行う。各消去で取り除いた個数とラベル和を求める。",
+    "result": "insert_after(at,label)、erase_between(x,y) が count と sum、contains(label) が生存判定。",
+    "path": "daily/algorithm/LabeledGapErasureList.hpp",
+    "aliases": [
+      "ABC421F",
+      "Erase between X and Y",
+      "単方向が未知の区間消去 生存ラベル"
+    ]
+  }
+]
