@@ -1,0 +1,160 @@
+{
+  "LC3337": {
+    "url": "https://leetcode.com/problems/total-characters-in-string-after-transformations-ii/",
+    "cases": [
+      [
+        "abcyy 2 26 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 2",
+        "7"
+      ],
+      [
+        "azbk 1 26 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2",
+        "8"
+      ]
+    ]
+  },
+  "LC3557": {
+    "url": "https://leetcode.com/problems/find-maximum-number-of-non-intersecting-substrings/",
+    "cases": [
+      [
+        "abcdeafdef",
+        "2"
+      ],
+      [
+        "bcdaaaab",
+        "1"
+      ]
+    ]
+  },
+  "LC3579": {
+    "url": "https://leetcode.com/problems/minimum-steps-to-convert-string-with-operations/",
+    "cases": [
+      [
+        "abcdf dacbe",
+        "4"
+      ],
+      [
+        "abceded baecfef",
+        "4"
+      ],
+      [
+        "abcdef fedabc",
+        "2"
+      ]
+    ]
+  },
+  "LC3597": {
+    "url": "https://leetcode.com/problems/partition-string/",
+    "cases": [
+      [
+        "abbccccd",
+        "a b bc c cc d"
+      ],
+      [
+        "aaaa",
+        "a aa"
+      ]
+    ]
+  },
+  "LC3598": {
+    "url": "https://leetcode.com/problems/longest-common-prefix-between-adjacent-strings-after-removals/",
+    "cases": [
+      [
+        "5 jump run run jump run",
+        "3 0 0 3 3"
+      ],
+      [
+        "3 dog racer car",
+        "0 0 0"
+      ]
+    ]
+  },
+  "LC3614": {
+    "url": "https://leetcode.com/problems/process-string-with-special-operations-ii/",
+    "cases": [
+      [
+        "a#b%* 1",
+        "a"
+      ],
+      [
+        "cd%#*# 3",
+        "d"
+      ],
+      [
+        "z*# 0",
+        "."
+      ]
+    ]
+  },
+  "LC3628": {
+    "url": "https://leetcode.com/problems/maximum-number-of-subsequences-after-one-inserting/",
+    "cases": [
+      [
+        "LMCT",
+        "2"
+      ],
+      [
+        "LCCT",
+        "4"
+      ],
+      [
+        "L",
+        "0"
+      ]
+    ]
+  },
+  "LC3639": {
+    "url": "https://leetcode.com/problems/minimum-time-to-activate-string/",
+    "cases": [
+      [
+        "abc 3 1 0 2 2",
+        "0"
+      ],
+      [
+        "cat 3 0 2 1 6",
+        "2"
+      ],
+      [
+        "xy 2 0 1 4",
+        "-1"
+      ]
+    ]
+  },
+  "LC3714": {
+    "url": "https://leetcode.com/problems/longest-balanced-substring-ii/",
+    "cases": [
+      [
+        "abbac",
+        "4"
+      ],
+      [
+        "aabcc",
+        "3"
+      ],
+      [
+        "aba",
+        "2"
+      ]
+    ]
+  },
+  "LC3734": {
+    "url": "https://leetcode.com/problems/lexicographically-smallest-palindromic-permutation-greater-than-target/",
+    "cases": [
+      [
+        "baba abba",
+        "baab"
+      ],
+      [
+        "baba bbaa",
+        ""
+      ],
+      [
+        "abc abb",
+        ""
+      ],
+      [
+        "aac abb",
+        "aca"
+      ]
+    ]
+  }
+}

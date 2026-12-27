@@ -1,0 +1,148 @@
+{
+  "LC2272": {
+    "url": "https://leetcode.com/problems/substring-with-largest-variance/",
+    "cases": [
+      [
+        "aababbb",
+        "3"
+      ],
+      [
+        "abcde",
+        "0"
+      ]
+    ]
+  },
+  "LC2745": {
+    "url": "https://leetcode.com/problems/construct-the-longest-new-string/",
+    "cases": [
+      [
+        "2 5 1",
+        "12"
+      ],
+      [
+        "3 2 2",
+        "14"
+      ]
+    ]
+  },
+  "LC3031": {
+    "url": "https://leetcode.com/problems/minimum-time-to-revert-word-to-initial-state-ii/",
+    "cases": [
+      [
+        "abacaba 3",
+        "2"
+      ],
+      [
+        "abacaba 4",
+        "1"
+      ],
+      [
+        "abcbabcd 2",
+        "4"
+      ]
+    ]
+  },
+  "LC3039": {
+    "url": "https://leetcode.com/problems/apply-operations-to-make-string-empty/",
+    "cases": [
+      [
+        "aabcbbca",
+        "ba"
+      ],
+      [
+        "abcd",
+        "abcd"
+      ]
+    ]
+  },
+  "LC3081": {
+    "url": "https://leetcode.com/problems/replace-question-marks-in-string-to-minimize-its-value/",
+    "cases": [
+      [
+        "???",
+        "abc"
+      ],
+      [
+        "a?a?",
+        "abac"
+      ]
+    ]
+  },
+  "LC3137": {
+    "url": "https://leetcode.com/problems/minimum-number-of-operations-to-make-word-k-periodic/",
+    "cases": [
+      [
+        "leetcodeleet 4",
+        "1"
+      ],
+      [
+        "leetcoleet 2",
+        "3"
+      ]
+    ]
+  },
+  "LC3144": {
+    "url": "https://leetcode.com/problems/minimum-substring-partition-of-equal-character-frequency/",
+    "cases": [
+      [
+        "fabccddg",
+        "3"
+      ],
+      [
+        "abababaccddb",
+        "2"
+      ]
+    ]
+  },
+  "LC3316": {
+    "url": "https://leetcode.com/problems/find-maximum-removals-from-source-string/",
+    "cases": [
+      [
+        "abbaa aba 3 0 1 2",
+        "1"
+      ],
+      [
+        "bcda d 2 0 3",
+        "2"
+      ],
+      [
+        "dda dda 3 0 1 2",
+        "0"
+      ],
+      [
+        "yeyeykyded yeyyd 4 0 2 3 4",
+        "2"
+      ]
+    ]
+  },
+  "LC3333": {
+    "url": "https://leetcode.com/problems/find-the-original-typed-string-ii/",
+    "cases": [
+      [
+        "aabbccdd 7",
+        "5"
+      ],
+      [
+        "aabbccdd 8",
+        "1"
+      ],
+      [
+        "aaabbb 3",
+        "8"
+      ]
+    ]
+  },
+  "LC3412": {
+    "url": "https://leetcode.com/problems/find-mirror-score-of-a-string/",
+    "cases": [
+      [
+        "aczzx",
+        "5"
+      ],
+      [
+        "abcdef",
+        "0"
+      ]
+    ]
+  }
+}

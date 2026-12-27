@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-cyclic-successor-expansion-letter-histogram",
+    "family": "text",
+    "title": "文字ごとの連続後続字への一斉展開後の頻度を求める",
+    "problem": "英小文字列と文字別幅に対し、各字をアルファベット円環上の次の指定個数の字で一斉置換し、$T$ 回後の各文字の個数を求める。",
+    "result": "26個の出現数を指定法で返す",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-cyclic-successor-expansion-letter-histogram",
+    "aliases": [
+      "LC3337",
+      "Total Characters in String After Transformations II",
+      "連続後続文字への同期展開",
+      "英字円環の形態展開"
+    ]
+  },
+  {
+    "id": "text-pack-disjoint-equal-ends-length-floor",
+    "family": "text",
+    "title": "両端が同じで指定長以上の区間を最多個選ぶ",
+    "problem": "文字列と下限長に対し、両端が等しく長さが下限以上の互いに重ならない連続区間を最大個数選ぶ。",
+    "result": "最大個数を達成する半開区間列",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-pack-disjoint-equal-ends-length-floor",
+    "aliases": [
+      "LC3557",
+      "Find Maximum Number of Non Intersecting Substrings",
+      "同字端点の区間選択",
+      "最小長つき部分文字列パッキング"
+    ]
+  },
+  {
+    "id": "text-partition-disjoint-swaps-reversal-replacement-cost",
+    "family": "text",
+    "title": "分割した各片で反転・互いに素な交換・置換を使って一致させる",
+    "problem": "等長の英小文字列 $S,T$ に対し同じ境界で分割し、各片を高々1反転・頂点の重ならない交換・各位置高々1置換で対応片へ変換する最少操作数を求める。",
+    "result": "最少費用と区間分割、各片の反転有無",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-partition-disjoint-swaps-reversal-replacement-cost",
+    "aliases": [
+      "LC3579",
+      "Minimum Steps to Convert String with Operations",
+      "区間ごと反転交換置換",
+      "互いに素な位置交換の編集"
+    ]
+  },
+  {
+    "id": "text-parse-shortest-unseen-phrases-with-residue",
+    "family": "text",
+    "title": "未登録の最短片で順に切り、末尾残余まで可逆に記録する",
+    "problem": "文字列を左から、辞書にない最短の非空片に到達するたびに切って登録する。最後に登録済みの片しか残らなければ残余として記録し、元の文字列を復元できる形を求める。",
+    "result": "親IDと末尾字の列・残余ID、展開API",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-parse-shortest-unseen-phrases-with-residue",
+    "aliases": [
+      "LC3597",
+      "Partition String",
+      "最短新語句の逐次分割",
+      "LZ78の末尾未完片"
+    ]
+  },
+  {
+    "id": "text-adjacent-lcp-maximum-after-individual-word-removal",
+    "family": "text",
+    "title": "各語を単独で削除した後の隣接最長共通接頭辞を求める",
+    "problem": "語の列に対し各位置を独立に1個削除し、残る隣接語対の最長共通接頭辞長の最大値を削除位置ごとに求める。",
+    "result": "削除位置別の最大長の列",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-adjacent-lcp-maximum-after-individual-word-removal",
+    "aliases": [
+      "LC3598",
+      "Longest Common Prefix Between Adjacent Strings After Removals",
+      "1語を抜いた隣接LCP",
+      "隣り合う語の接頭辞プロファイル"
+    ]
+  },
+  {
+    "id": "text-query-expanded-three-key-display-character",
+    "family": "text",
+    "title": "複製・反転・末尾削除のキー列から完成表示の指定文字を求める",
+    "problem": "文字入力と、全文複製・全文反転・末尾削除を表す固定キー列が与えられる。表示全体を展開せずに最終長と指定位置の文字を求める。",
+    "result": "最終長とランダムアクセス（範囲外ならなし）",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-query-expanded-three-key-display-character",
+    "aliases": [
+      "LC3614",
+      "Process String with Special Operations II",
+      "倍化反転削除エディタ",
+      "表示の指定位置"
+    ]
+  },
+  {
+    "id": "text-one-insert-maximizes-three-letter-embeddings",
+    "family": "text",
+    "title": "1文字挿入後の指定3文字部分列の出現数を最大化する",
+    "problem": "文字列と長さ3のパターンに対し、1文字を任意位置に挿入した後のパターンの部分列としての出現数を最大化する。",
+    "result": "最大出現数と最適な挿入位置・文字",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-one-insert-maximizes-three-letter-embeddings",
+    "aliases": [
+      "LC3628",
+      "Maximum Number of Subsequences After One Inserting",
+      "1挿入で三つ組の埋め込みを増やす",
+      "重複パターン対応"
+    ]
+  },
+  {
+    "id": "text-first-mark-round-covering-substrings",
+    "family": "text",
+    "title": "指定順の位置に印をつけ、印を含む部分文字列が閾値へ達する時点を求める",
+    "problem": "長さ $N$ の列で指定位置に順に印をつける。印を少なくとも1個含む非空連続区間の数が初めて $K$ 以上となる操作回数を求める。",
+    "result": "最初の操作回数または未到達",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-first-mark-round-covering-substrings",
+    "aliases": [
+      "LC3639",
+      "Minimum Time to Activate String",
+      "位置マーキングによる部分文字列被覆",
+      "星を含む区間数の閾値"
+    ]
+  },
+  {
+    "id": "text-longest-positive-equal-frequency-ternary-factor",
+    "family": "text",
+    "title": "3種類の文字から、現れる字の個数が全て同じ最長区間を取る",
+    "problem": "3種から成る文字列に対し、使用されている各文字の頻度が全て等しい最長の連続区間を求める。",
+    "result": "最長半開区間。同長なら左端が最小",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-longest-positive-equal-frequency-ternary-factor",
+    "aliases": [
+      "LC3714",
+      "Longest Balanced Substring II",
+      "3種の正頻度が均一な最長窓",
+      "部分語の字数バランス"
+    ]
+  },
+  {
+    "id": "text-least-palindromic-rearrangement-above-comparison-word",
+    "family": "text",
+    "title": "独立に与えた比較語より大きい最小の回文並べ替えを求める",
+    "problem": "同長の文字列 $S,T$ に対し、$S$ の全ての文字を使う回文のうち、$T$ より辞書順で厳密に大きい最小のものを求める。",
+    "result": "最小回文、または存在しない",
+    "path": "daily/string/WordMorphismsAndCutProfiles.hpp",
+    "anchor": "text-least-palindromic-rearrangement-above-comparison-word",
+    "aliases": [
+      "LC3734",
+      "Lexicographically Smallest Palindromic Permutation Greater Than Target",
+      "比較語を超える回文多重集合",
+      "回文候補の下限探索"
+    ]
+  }
+]

@@ -1,0 +1,116 @@
+{
+  "LC3646": {
+    "url": "https://leetcode.com/problems/next-special-palindrome-number/",
+    "cases": [
+      [
+        "2",
+        "22"
+      ],
+      [
+        "33",
+        "212"
+      ]
+    ]
+  },
+  "CF1511D": {
+    "url": "https://codeforces.com/problemset/problem/1511/D",
+    "cases": [
+      [
+        "9 4",
+        "0"
+      ],
+      [
+        "5 1",
+        "6"
+      ],
+      [
+        "10 26",
+        "0"
+      ]
+    ]
+  },
+  "CF1411D": {
+    "url": "https://codeforces.com/problemset/problem/1411/D",
+    "cases": [
+      [
+        "0?1\n2 3",
+        "4"
+      ],
+      [
+        "?????\n13 37",
+        "0"
+      ],
+      [
+        "?10?\n239 7",
+        "28"
+      ],
+      [
+        "01101001\n5 7",
+        "96"
+      ]
+    ]
+  },
+  "CF1628B": {
+    "url": "https://codeforces.com/problemset/problem/1628/B",
+    "cases": [
+      [
+        "6\n5\nzx\nab\ncc\nzx\nba\n2\nab\nbad\n4\nco\ndef\norc\nes\n3\na\nb\nc\n3\nab\ncd\ncba\n2\nab\nab",
+        "YES\nNO\nNO\nYES\nYES\nNO"
+      ]
+    ]
+  },
+  "CF1691C": {
+    "url": "https://codeforces.com/problemset/problem/1691/C",
+    "cases": [
+      [
+        "3\n4 0\n1010\n7 1\n0010100\n5 2\n00110",
+        "21\n22\n12"
+      ]
+    ]
+  },
+  "CF1659B": {
+    "url": "https://codeforces.com/problemset/problem/1659/B",
+    "cases": [
+      [
+        "6\n6 3\n100001\n6 4\n100011\n6 0\n000000\n6 1\n111001\n6 11\n101100\n6 12\n001110",
+        "111110\n111110\n000000\n100110\n111111\n111110"
+      ]
+    ]
+  },
+  "CF1781C": {
+    "url": "https://codeforces.com/problemset/problem/1781/C",
+    "cases": [
+      [
+        "4\n5\nhello\n10\ncodeforces\n5\neevee\n6\nappall",
+        "1\n2\n1\n0"
+      ]
+    ]
+  },
+  "CF1800F": {
+    "url": "https://codeforces.com/problemset/problem/1800/F",
+    "cases": [
+      [
+        "10\nftl\nabcdefghijklmnopqrstuvwxy\nabcdeffghijkllmnopqrsttuvwxy\nffftl\naabbccddeeffgghhiijjkkllmmnnooppqqrrssttuuvvwwxxyy\nthedevid\nbcdefghhiiiijklmnopqrsuwxyz\ngorillasilverback\nabcdefg\nijklmnopqrstuvwxyz",
+        "5"
+      ]
+    ]
+  },
+  "CF1748B": {
+    "url": "https://codeforces.com/problemset/problem/1748/B",
+    "cases": [
+      [
+        "7\n1\n7\n2\n77\n4\n1010\n5\n01100\n6\n399996\n5\n23456\n18\n789987887987998798",
+        "1\n2\n10\n12\n10\n15\n106"
+      ]
+    ]
+  },
+  "CF1867B": {
+    "url": "https://codeforces.com/problemset/problem/1867/B",
+    "cases": [
+      [
+        "5\n6\n101011\n5\n00000\n9\n100100011\n3\n100\n1\n1",
+        "0010100\n111111\n0011111100\n0110\n11"
+      ]
+    ]
+  }
+}
