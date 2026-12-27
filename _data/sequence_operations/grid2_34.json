@@ -1,0 +1,136 @@
+[
+  {
+    "id": "two-region-palette-repaint",
+    "family": "grid",
+    "title": "指定した形と背景を異なる単色にする最少変更を求める",
+    "problem": "三色盤と形を示す0/1マスクに対し、形の内側を一色、外側を別の一色で統一する最少変更数を求める。奇数正方形のY字マスクを生成する関数も備える。",
+    "result": "最少セル数と選んだ内外の2色。",
+    "path": "daily/algorithm/TwoRegionPaletteRepaint.hpp",
+    "aliases": [
+      "LC3071",
+      "Minimum Operations to Write the Letter Y on a Grid",
+      "Y字 二領域 型紙 再彩色"
+    ]
+  },
+  {
+    "id": "removable-divider-square-hole",
+    "family": "grid",
+    "title": "取り除ける仕切り線から最大の正方形の穴を作る",
+    "problem": "単位格子の長方形で、指定された内部の水平線・垂直線だけを全長にわたって除去できる。仕切りを含まない正方形の一区画の最大辺長を求める。",
+    "result": "辺長と左上の単位セル。該当線だけを取り除けば復元できる。",
+    "path": "daily/algorithm/RemovableDividerSquareHole.hpp",
+    "aliases": [
+      "LC2943",
+      "Maximize Area of Square Hole in Grid",
+      "格子の仕切り 棒除去 正方形"
+    ]
+  },
+  {
+    "id": "sliding-distinct-value-gap",
+    "family": "grid",
+    "title": "各窓で異なる二値の最小差を求める",
+    "problem": "整数盤の各K×K窓について、その中の相異なる値の絶対差の最小を求める。同じ数字しかない場合は0とする。",
+    "result": "窓の左上座標ごとの64bit差の表。",
+    "path": "daily/algorithm/SlidingDistinctValueGap.hpp",
+    "aliases": [
+      "LC3567",
+      "Minimum Absolute Difference in Sliding Submatrix",
+      "異値 最小間隔 スライド窓"
+    ]
+  },
+  {
+    "id": "parallel-rectangle-section-cuts",
+    "family": "grid",
+    "title": "長方形を横断せずに平行線で指定数の非空区画へ分ける",
+    "problem": "軸平行の長方形の集合に対し、水平または垂直な平行線をK−1本引き、どの長方形の内部も切らずに各区画に1個以上が属する分割を求める。",
+    "result": "可能なら軸と切断座標。境界上を走る線は許可する。",
+    "path": "daily/algorithm/ParallelRectangleSectionCuts.hpp",
+    "aliases": [
+      "LC3394",
+      "Check if Grid Can Be Cut into Sections",
+      "平行分割 長方形の投影"
+    ]
+  },
+  {
+    "id": "dual-scan-pattern-coverage",
+    "family": "grid",
+    "title": "行走査・列走査の両方で語の出現に含まれるセルを求める",
+    "problem": "文字盤を行優先または列優先につないだ各列から指定語を探す。行末・列末をまたぐ出現も認め、両走査のどこかの出現に含まれるセルを求める。",
+    "result": "二走査で覆われるセルのマスクと総数。",
+    "path": "daily/algorithm/DualScanPatternCoverage.hpp",
+    "aliases": [
+      "LC3529",
+      "Count Cells in Overlapping Horizontal and Vertical Substrings",
+      "折返し文字走査 KMP"
+    ]
+  },
+  {
+    "id": "bounded-column-variation-chain",
+    "family": "grid",
+    "title": "全行の隣接差を上限以下に保つ最長の列部分列を復元する",
+    "problem": "整数盤と上限Lに対し、列を順番を保って残し、すべての行で残した隣接2列の値の差がL以下になる最長の選び方を求める。",
+    "result": "残した列番号を昇順に並べたもの。",
+    "path": "daily/algorithm/BoundedColumnVariationChain.hpp",
+    "aliases": [
+      "LC3989",
+      "Maximum Consistent Columns in a Grid",
+      "全行の隣接差 列削除"
+    ]
+  },
+  {
+    "id": "perimeter-command-robot",
+    "family": "grid",
+    "title": "長方形の縁を反時計回りに進むロボットの位置と到着方向を得る",
+    "problem": "左下から東を向いて進み、次の一歩で外に出るときだけ左へ90度曲がる。複数の大量歩行命令の後の位置と向きを求める。",
+    "result": "各命令後の座標(x,y)と東・北・西・南。初期位置に一周して帰った場合の向きも区別。",
+    "path": "daily/algorithm/PerimeterCommandRobot.hpp",
+    "aliases": [
+      "LC2069",
+      "Walking Robot Simulation II",
+      "長方形外周 移動命令 向き"
+    ]
+  },
+  {
+    "id": "square-area-bisector",
+    "family": "grid",
+    "title": "軸平行正方形の面積を二等分する最も低い水平線を求める",
+    "problem": "軸平行正方形の集合から、上下に同じ面積が来る最小の高さを求める。重なりを1回だけ数える和集合と、重複して数える面積和を同じAPIで選べる。",
+    "result": "厳密な高さ base_y + numerator/denominator。空の入力は nullopt。",
+    "path": "daily/algorithm/SquareAreaBisector.hpp",
+    "aliases": [
+      "LC3453",
+      "LC3454",
+      "Separate Squares I",
+      "Separate Squares II",
+      "面積二等分 掃き出し 和集合"
+    ]
+  },
+  {
+    "id": "few-monotone-path-canvas",
+    "family": "grid",
+    "title": "単調路がちょうど指定本数になる障害物盤を構成する",
+    "problem": "H×W盤の左上から右下へ右または下に進む経路がちょうどK本になるように障害物を配置する。ここで0≤K≤4。",
+    "result": "可能なら . と # の盤。不可能なら nullopt。Kの大きな一般問題は対象外。",
+    "path": "daily/algorithm/FewMonotonePathCanvas.hpp",
+    "aliases": [
+      "LC3963",
+      "LC3988",
+      "Create Grid with Exactly K Paths I",
+      "Create Grid with Exactly One Path",
+      "少数の単調経路 障害物構成"
+    ]
+  },
+  {
+    "id": "monotone-digit-path-interval",
+    "family": "grid",
+    "title": "数字を盤に並べたとき指定経路が非減少になる区間内の整数を数える",
+    "problem": "非負整数を先頭0埋めした16桁を行優先で4×4に並べ、指定した右3歩・下3歩の経路で数字を読む。入力区間[L,R]のうち、その7桁が非減少になる整数を数える。",
+    "result": "閉区間での厳密な件数。",
+    "path": "daily/algorithm/MonotoneDigitPathInterval.hpp",
+    "aliases": [
+      "LC3906",
+      "Count Good Integers on a Grid Path",
+      "数字盤 桁DP 経路非減少"
+    ]
+  }
+]
