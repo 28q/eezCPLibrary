@@ -1,0 +1,124 @@
+{
+  "CF1823D": {
+    "url": "https://codeforces.com/problemset/problem/1823/D",
+    "cases": [
+      [
+        "7\n10 2\n5 10\n5 6\n3 1\n3\n3\n4 2\n3 4\n3 3\n4 2\n3 4\n3 4\n4 1\n4\n5\n10 3\n4 6 10\n4 5 8\n10 4\n4 6 7 10\n4 5 7 8",
+        "YES YES YES YES NO YES NO"
+      ]
+    ]
+  },
+  "CF1238D": {
+    "url": "https://codeforces.com/problemset/problem/1238/D",
+    "cases": [
+      [
+        "5\nAABBB",
+        "6"
+      ],
+      [
+        "3\nAAA",
+        "3"
+      ],
+      [
+        "7\nAAABABB",
+        "15"
+      ]
+    ]
+  },
+  "CF1605C": {
+    "url": "https://codeforces.com/problemset/problem/1605/C",
+    "cases": [
+      [
+        "3\n2\naa\n5\ncbabb\n8\ncacabccc",
+        "2\n-1\n3"
+      ]
+    ]
+  },
+  "CF551B": {
+    "url": "https://codeforces.com/problemset/problem/551/B",
+    "cases": [
+      [
+        "aaa\na\nb",
+        "3"
+      ],
+      [
+        "pozdravstaklenidodiri\nniste\ndobri",
+        "1"
+      ],
+      [
+        "abbbaaccca\nab\naca",
+        "3"
+      ]
+    ]
+  },
+  "CF1800B": {
+    "url": "https://codeforces.com/problemset/problem/1800/B",
+    "cases": [
+      [
+        "5\n11 2\naAaaBACacbE\n2 2\nab\n4 1\naaBB\n6 0\nabBAcC\n5 3\ncbccb",
+        "5\n0\n1\n3\n2"
+      ]
+    ]
+  },
+  "CF1654B": {
+    "url": "https://codeforces.com/problemset/problem/1654/B",
+    "cases": [
+      [
+        "6\nabcabdc\na\nbbbbbbbbbb\ncodeforces\ncffcfccffccfcffcfccfcffccffcfccf\nzyzyzwxxyyxxyyzzyzzxxwzxwywxwzxxyzzw",
+        "abdc\na\nb\ndeforces\ncf\nxyzzw"
+      ]
+    ]
+  },
+  "CF1267L": {
+    "url": "https://codeforces.com/problemset/problem/1267/L",
+    "cases": [
+      [
+        "3 2 2\nabcdef",
+        "bc"
+      ],
+      [
+        "2 3 1\nabcabc",
+        "aab"
+      ]
+    ]
+  },
+  "CF1138B": {
+    "url": "https://codeforces.com/problemset/problem/1138/B",
+    "cases": [
+      [
+        "4\n0011\n0101",
+        "YES"
+      ],
+      [
+        "6\n000000\n111111",
+        "NO"
+      ],
+      [
+        "4\n0011\n1100",
+        "YES"
+      ],
+      [
+        "8\n00100101\n01111100",
+        "YES"
+      ]
+    ]
+  },
+  "CF1684A": {
+    "url": "https://codeforces.com/problemset/problem/1684/A",
+    "cases": [
+      [
+        "3\n12\n132\n487456398",
+        "2\n1\n3"
+      ]
+    ]
+  },
+  "CF1027A": {
+    "url": "https://codeforces.com/problemset/problem/1027/A",
+    "cases": [
+      [
+        "5\n6\nabccba\n2\ncf\n4\nadfa\n8\nabaazaba\n2\nml",
+        "YES\nNO\nYES\nNO\nNO"
+      ]
+    ]
+  }
+}
