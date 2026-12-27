@@ -1,0 +1,108 @@
+[
+  {
+    "id": "lower-median-window-counts",
+    "family": "range",
+    "title": "下側中央値が指定値の連続区間を右端別に数える",
+    "problem": "整数列と値 $v$ に対して、各右端で終わる連続区間のうち、下側中央値が $v$ のものを数える。",
+    "result": "出力 [r] は右端 r を含む区間数。偶数長では中央の小さい方を選ぶ。",
+    "path": "daily/algorithm/LowerMedianWindowCounts.hpp",
+    "aliases": [
+      "LC2488",
+      "Count Subarrays With Median K",
+      "下側中央値 偶数長 重複"
+    ]
+  },
+  {
+    "id": "carry-free-window-starts",
+    "family": "range",
+    "title": "ビット衝突のない連続区間の最左端を求める",
+    "problem": "非負整数列に対して、区間内のどの二要素にも共通の立ちビットがないような最左端を右端ごとに求める。",
+    "result": "出力 [r] を l とすると、全合法開始位置は l から r。区間長の最大と全合法区間数を同時に取り出せる。",
+    "path": "daily/algorithm/CarryFreeWindowStarts.hpp",
+    "aliases": [
+      "ABC098D",
+      "LC2401",
+      "Xor Sum 2",
+      "Longest Nice Subarray",
+      "桁上がりなし 和とXOR"
+    ]
+  },
+  {
+    "id": "weighted-fixed-span-coverage",
+    "family": "range",
+    "title": "固定幅区間で覆う点の重みを最大化する",
+    "problem": "整数座標上の点と非負の重みが与えられる。幅 $W$ の閉区間を高々 $K$ 本置いて覆える重みの最大値と配置を求める。",
+    "result": "weight は最大値、starts は閉区間の左端。重なっても点は一度だけ数える。",
+    "path": "daily/algorithm/WeightedFixedSpanCoverage.hpp",
+    "aliases": [
+      "LC2555",
+      "Maximize Win From Two Segments",
+      "固定幅 区間被覆 重み付き K本"
+    ]
+  },
+  {
+    "id": "histogram-anchor-rectangles",
+    "family": "range",
+    "title": "指定した各棒を必ず含む最大長方形を求める",
+    "problem": "非負の高さからなるヒストグラムに対して、各位置を必ずまたぐ長方形の最大面積とその区間をすべて求める。",
+    "result": "各要素の area は面積、[l,r) はその位置を含む実現区間。",
+    "path": "daily/algorithm/HistogramAnchorRectangles.hpp",
+    "aliases": [
+      "LC1793",
+      "Maximum Score of a Good Subarray",
+      "アンカー付き 最大長方形 固定位置"
+    ]
+  },
+  {
+    "id": "product-sign-interval-profile",
+    "family": "range",
+    "title": "積の符号別に区間数と最長区間を求める",
+    "problem": "符号付き整数列に対して、積が負・零・正となる非空連続区間数と、その符号になる最長区間を求める。",
+    "result": "count と longest は負・零・正の順。longest は半開区間、未出現なら nullopt。",
+    "path": "daily/algorithm/ProductSignIntervalProfile.hpp",
+    "aliases": [
+      "LC1567",
+      "Maximum Length of Subarray With Positive Product",
+      "負零正 区間積の符号"
+    ]
+  },
+  {
+    "id": "alternating-coupon-repeat-costs",
+    "family": "range",
+    "title": "交互抽選で各人に生じる重複回数の期待値を求める",
+    "problem": "$N$ 種のラベルを交互に一様復元抽出し、全種が出た時点で終える。既出ラベルを引いた回数の期待値を手番別・既出種類数別に求める。",
+    "result": "出力 [i] の current と other は i 種既出のとき手番側と相手側の期待回数（法 998244353）。",
+    "path": "daily/algorithm/AlternatingCouponRepeatCosts.hpp",
+    "aliases": [
+      "ARC174C",
+      "Catastrophic Roulette",
+      "交互抽出 重複回数 クーポン"
+    ]
+  },
+  {
+    "id": "one-two-step-finish-law",
+    "family": "range",
+    "title": "1歩または2歩で初めて目標以上に達する時刻の分布を求める",
+    "problem": "各回、確率 $P/100$ で2、他の場合に1だけ位置が増える。目標以上に初到達する時刻の確率分布と期待値を求める。",
+    "result": "probability[t] は t 回で初到達する確率、expected は期待回数。法 998244353 で返す。",
+    "path": "daily/algorithm/OneTwoStepFinishLaw.hpp",
+    "aliases": [
+      "ABC280E",
+      "Critical Hit",
+      "一歩二歩 初到達時刻分布"
+    ]
+  },
+  {
+    "id": "nondecreasing-residue-change-words",
+    "family": "range",
+    "title": "隣接剰余が異なる非減少整数列の個数を求める",
+    "problem": "$0$ 以上 $M$ 以下の非減少整数列のうち、隣接する二項が 3 を法として異なる長さ $N$ のものを数える。",
+    "result": "個数を法 998244353 で返す。開始値と終了値はそれぞれ範囲内で自由。",
+    "path": "daily/algorithm/NondecreasingResidueChangeWords.hpp",
+    "aliases": [
+      "ABC276G",
+      "Count Sequences",
+      "非減少列 隣接剰余 mod3"
+    ]
+  }
+]
