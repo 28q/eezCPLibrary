@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-best-distinct-letter-extractions-by-global-frequency",
+    "family": "text",
+    "title": "相異なるK文字を抜き出すとき頻度和が最大の取り方を数える",
+    "problem": "文字列から異なるK文字を部分列として選ぶ。選んだ各文字の元の出現数の和を最大にし、その値と最適な添字集合の個数を求める。",
+    "result": "最大頻度和と最適解数（法1000000007）、不可ならなし",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-best-distinct-letter-extractions-by-global-frequency",
+    "aliases": [
+      "LC2842",
+      "Count K-Subsequences of a String With Maximum Beauty",
+      "文字頻度和最大の抽出",
+      "同点の境界頻度"
+    ]
+  },
+  {
+    "id": "text-count-words-capable-of-covering-letter-quotas-after-reordering",
+    "family": "text",
+    "title": "並べ替えて必要な多重度を覆える長さNの語を数える",
+    "problem": "A種類の文字を使い、指定文字別の必要個数を全て満たす長さNの語を数える。これは並べ替え後に対象語を連続して含められる条件に等しい。",
+    "result": "該当する語の数（法1000000007）",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-count-words-capable-of-covering-letter-quotas-after-reordering",
+    "aliases": [
+      "LC2930",
+      "Number of Strings Which Can Be Rearranged to Contain Substring",
+      "必要文字数を満たす語の総数",
+      "leetの並べ替え可能数"
+    ]
+  },
+  {
+    "id": "text-longest-uniform-factor-with-at-least-k-overlapping-starts",
+    "family": "text",
+    "title": "K箇所以上で重なってよい同字連続語の最長を求める",
+    "problem": "本文中のK個以上の異なる開始位置で現れる、単一文字の繰り返しだけからなる部分語の最大長を求める。",
+    "result": "達成文字と長さ、なければなし",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-longest-uniform-factor-with-at-least-k-overlapping-starts",
+    "aliases": [
+      "LC2982",
+      "Find Longest Special Substring That Occurs Thrice II",
+      "重なり可能な一文字ランの出現数",
+      "同字部分語を複数箇所で共有"
+    ]
+  },
+  {
+    "id": "text-count-binary-factors-with-ones-at-least-squared-zeros",
+    "family": "text",
+    "title": "1の個数が0の個数の二乗以上になる区間を数える",
+    "problem": "二進列の非空な連続区間で、1の個数が0の個数の二乗以上のものを数える。",
+    "result": "該当区間数",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-count-binary-factors-with-ones-at-least-squared-zeros",
+    "aliases": [
+      "LC3234",
+      "Count the Number of Substrings With Dominant Ones",
+      "0の個数二乗に対する1の優勢",
+      "疎なゼロ終点の列挙"
+    ]
+  },
+  {
+    "id": "text-count-vowel-balanced-factors-with-divisible-cross-product",
+    "family": "text",
+    "title": "母音数と子音数が等しく積がKの倍数である区間を数える",
+    "problem": "英小文字列について母音とそれ以外が同数で、その双方の個数の積がKの倍数となる非空区間を数える。",
+    "result": "該当区間数",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-count-vowel-balanced-factors-with-divisible-cross-product",
+    "aliases": [
+      "LC2949",
+      "Count Beautiful Substrings II",
+      "母音数子音数の積の整除条件",
+      "均衡区間の長さ合同"
+    ]
+  },
+  {
+    "id": "text-count-factors-covering-all-vowels-with-exact-consonant-budget",
+    "family": "text",
+    "title": "全母音を含み子音がちょうどK個の区間を数える",
+    "problem": "英小文字列の非空区間のうちaeiouを全種類少なくとも一度含み、それ以外がちょうどK個のものを数える。",
+    "result": "該当区間数",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-count-factors-covering-all-vowels-with-exact-consonant-budget",
+    "aliases": [
+      "LC3306",
+      "Count of Substrings Containing Every Vowel and K Consonants II",
+      "五母音の被覆と子音予算",
+      "末尾別の左境界"
+    ]
+  },
+  {
+    "id": "text-count-factors-having-a-letter-at-least-k-times",
+    "family": "text",
+    "title": "いずれかの文字がK回以上現れる区間を数える",
+    "problem": "本文の非空な部分文字列で、少なくとも一種類の文字がK回以上現れるものを開始終了位置の組として数える。",
+    "result": "該当区間数",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-count-factors-having-a-letter-at-least-k-times",
+    "aliases": [
+      "LC3325",
+      "Count Substrings With K-Frequency Characters I",
+      "同文字がK回以上の区間数",
+      "頻度しきい値を超える区間"
+    ]
+  },
+  {
+    "id": "text-group-words-by-independent-even-and-odd-rotations",
+    "family": "text",
+    "title": "偶奇位置ごとの独立回転で同値な語を分類する",
+    "problem": "各語の偶数位置と奇数位置の部分列をそれぞれ独立に巡回移動できる。互いに移れる語に同じグループ番号を付ける。",
+    "result": "各語の初出順グループ番号",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-group-words-by-independent-even-and-odd-rotations",
+    "aliases": [
+      "LC3999",
+      "Minimum Number of String Groups Through Transformations",
+      "偶数列と奇数列の独立巡回",
+      "二つのネックレスの正規形"
+    ]
+  },
+  {
+    "id": "text-decompose-positionwise-word-patch-into-disagreements",
+    "family": "text",
+    "title": "文字が異なる箇所だけを覆う極大な修正区間へ分ける",
+    "problem": "等長の二語に対し、全位置が不一致で隣の一致位置を含まない極大な半開区間を、左から全て求める。",
+    "result": "元・目標の共通座標での修正区間列",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-decompose-positionwise-word-patch-into-disagreements",
+    "aliases": [
+      "LC4106",
+      "Find Mismatched Segments Between Two Strings",
+      "同位置比較の修正範囲",
+      "一致箇所を巻き込まない差分"
+    ]
+  },
+  {
+    "id": "text-longest-factor-palindromic-after-exactly-one-erasure",
+    "family": "text",
+    "title": "ちょうど一文字消すと回文になる最長の連続区間を求める",
+    "problem": "本文の非空な一区間を選び、ちょうど一文字を消して残りが回文となる条件で区間長を最大化する。",
+    "result": "最長区間の左端と右端（空入力は空区間）",
+    "path": "daily/string/WordMultiplicityAndEditingProfiles.hpp",
+    "anchor": "text-longest-factor-palindromic-after-exactly-one-erasure",
+    "aliases": [
+      "LC3844",
+      "Longest Almost-Palindromic Substring",
+      "一字削除可能な最長回文区間",
+      "内部の削除を許す回文窓"
+    ]
+  }
+]

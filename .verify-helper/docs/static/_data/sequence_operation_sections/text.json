@@ -79,7 +79,13 @@
       "text-count-word-pairs-with-a-palindromic-combined-inventory",
       "text-maximin-palindromes-from-a-shared-letter-stock",
       "text-minimum-edits-for-semi-palindromic-partition",
-      "text-enumerate-distinct-minimal-parenthesis-erasure-results"
+      "text-enumerate-distinct-minimal-parenthesis-erasure-results",
+      "text-longest-factor-palindromic-after-exactly-one-erasure",
+      "text-count-palindromic-five-digit-index-extractions",
+      "text-count-dyck-words-containing-bracket-literal",
+      "text-minimum-letter-changes-to-eliminate-all-nontrivial-palindromes",
+      "text-maintain-valid-dyck-walk-on-bracket-line",
+      "text-sum-all-factor-costs-to-balance-by-right-rotation-or-insertion"
     ]
   },
   {
@@ -135,7 +141,10 @@
       "text-minimum-digit-edit-cost-for-k-equal-places",
       "text-advance-parity-directed-leftmost-digit-pair",
       "text-largest-even-decimal-after-one-digit-exchange",
-      "text-fewest-binary-power-five-word-pieces"
+      "text-fewest-binary-power-five-word-pieces",
+      "text-count-positive-decimal-words-from-allowed-digits-below-bound",
+      "text-normalize-decimal-scientific-and-plain-spellings",
+      "text-sum-run-together-prices-with-dot-grouping"
     ]
   },
   {
@@ -171,7 +180,8 @@
       "text-query-expanded-three-key-display-character",
       "text-nearest-earlier-word-under-end-only-edits",
       "text-choose-cyclic-alphabet-for-fewest-passes",
-      "text-count-hyphenated-words-across-text-chunk-boundaries"
+      "text-count-hyphenated-words-across-text-chunk-boundaries",
+      "text-insert-one-key-to-maximize-neighbor-transition-typing-score"
     ]
   },
   {
@@ -244,7 +254,11 @@
       "text-least-anagram-avoiding-an-abc-order-as-subsequence",
       "text-choose-ranged-digits-absent-as-subsequence",
       "text-maximize-word-count-on-arithmetic-index-progressions",
-      "text-detect-gapped-reembedding-of-queried-factor"
+      "text-detect-gapped-reembedding-of-queried-factor",
+      "text-best-distinct-letter-extractions-by-global-frequency",
+      "text-extract-longest-concatenation-of-equal-letter-pairs",
+      "text-keep-target-by-deleting-any-neighboring-pairs",
+      "text-erase-selected-first-occurrences-to-reach-target"
     ]
   },
   {
@@ -336,7 +350,18 @@
       "text-longest-factor-free-of-a-forbidden-dictionary",
       "text-reorder-all-fixed-width-blocks-to-match-word",
       "text-split-into-cv-or-cvc-syllables",
-      "text-count-core-words-tiling-with-one-neutral-letter"
+      "text-count-core-words-tiling-with-one-neutral-letter",
+      "text-count-factors-covering-all-vowels-with-exact-consonant-budget",
+      "text-count-adjacent-word-pieces-with-matching-alphabet-sizes",
+      "text-enumerate-four-distinct-dictionary-words-as-frame-edges",
+      "text-assign-distinct-nonempty-prefixes-minimum-total-length",
+      "text-order-masked-dictionary-for-prescribed-first-matches",
+      "text-maximize-factor-length-times-allowed-ending-frequency",
+      "text-shortest-abbreviation-with-two-prefix-suffix-cuts",
+      "text-assign-distinct-team-names-with-collective-primary-ban",
+      "text-stable-sort-fixed-width-words-under-alternating-collation",
+      "text-minimize-distinct-word-endings-in-bounded-length-partition",
+      "text-assemble-target-from-multiple-source-factors-at-least-two"
     ]
   },
   {
@@ -375,7 +400,13 @@
       "text-count-words-from-uniform-source-literal-a-replacements",
       "text-rewrite-unquoted-delimiter-with-positions",
       "text-letter-counts-of-fibonacci-concatenation-ranges",
-      "text-grade-fixed-digit-expression-under-reparenthesization"
+      "text-grade-fixed-digit-expression-under-reparenthesization",
+      "text-enumerate-nonadjacent-one-words-under-index-sum-budget",
+      "text-count-cased-symbols-in-nested-multiplier-formula",
+      "text-match-complement-alphabets-for-question-and-star",
+      "text-group-preorder-arity-forest-labels-by-depth",
+      "text-shortest-flat-decimal-count-and-repeat-block-code",
+      "text-profile-word-runs-by-nested-parenthesis-depth"
     ]
   },
   {
@@ -455,7 +486,16 @@
       "text-match-pattern-with-once-per-position-letter-map",
       "text-anagram-equal-at-prime-multiple-slots",
       "text-sort-factors-and-delete-to-target-word",
-      "text-mark-one-of-two-mirrored-slots-lexicographically"
+      "text-mark-one-of-two-mirrored-slots-lexicographically",
+      "text-count-words-capable-of-covering-letter-quotas-after-reordering",
+      "text-group-words-by-independent-even-and-odd-rotations",
+      "text-decompose-positionwise-word-patch-into-disagreements",
+      "text-longest-balanced-binary-factor-after-a-global-swap",
+      "text-choose-one-interval-of-cyclic-predecessors-for-least-word",
+      "text-minimum-fixed-ascii-format-and-run-repair-edits",
+      "text-least-word-having-given-per-position-previous-frequency",
+      "text-minimum-flips-for-each-exact-overlapping-pattern-count",
+      "text-find-letter-permutation-bounding-entire-relabelled-word"
     ]
   },
   {
@@ -522,7 +562,15 @@
       "text-longest-factor-with-vowel-to-consonant-bound",
       "text-substring-diversity-frequency-histogram",
       "text-partition-word-into-pieces-with-exact-marker-count",
-      "text-count-distinct-square-substrings-without-hashing"
+      "text-count-distinct-square-substrings-without-hashing",
+      "text-longest-uniform-factor-with-at-least-k-overlapping-starts",
+      "text-count-binary-factors-with-ones-at-least-squared-zeros",
+      "text-count-vowel-balanced-factors-with-divisible-cross-product",
+      "text-count-factors-having-a-letter-at-least-k-times",
+      "text-greatest-word-under-equal-neighbor-promotions",
+      "text-find-a-factor-violating-full-alphabet-frequency-balance",
+      "text-shorten-by-repainting-and-merging-equal-letter-pairs",
+      "text-solve-even-versus-odd-substring-take-scoring-game"
     ]
   },
   {
@@ -558,7 +606,9 @@
       "text-trim-and-reletter-exposed-endpoints",
       "text-common-one-insertion-completions-of-two-distinct-words",
       "text-locate-a-repeated-word-in-another-finite-repetition",
-      "text-transfer-two-stack-tops-to-break-equal-neighbors"
+      "text-transfer-two-stack-tops-to-break-equal-neighbors",
+      "text-replay-alphabetically-increasing-deque-insertions",
+      "text-least-word-after-exactly-k-reverse-or-mirror-append-steps"
     ]
   }
 ]

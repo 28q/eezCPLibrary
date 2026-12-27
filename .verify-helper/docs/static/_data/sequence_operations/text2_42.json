@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-longest-balanced-binary-factor-after-a-global-swap",
+    "family": "text",
+    "title": "一度の任意交換後に0と1が同数となる最長区間を求める",
+    "problem": "二進列の任意二位置を高々一度交換できる。交換後に0と1が同数になる連続区間の最大長と交換位置を求める。",
+    "result": "区間と必要な交換添字対",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-longest-balanced-binary-factor-after-a-global-swap",
+    "aliases": [
+      "LC3900",
+      "Longest Balanced Substring After One Swap",
+      "単交換で均衡する最大区間",
+      "二進区間と外部供給"
+    ]
+  },
+  {
+    "id": "text-count-adjacent-word-pieces-with-matching-alphabet-sizes",
+    "family": "text",
+    "title": "隣接する二つの語片が同じ種類数の文字を持つ切り方を数える",
+    "problem": "左端、切れ目、右端を選ぶ。両側の非空な連続部分に現れる文字の種類数が等しくなる三点の組を数える。",
+    "result": "切り方の総数",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-count-adjacent-word-pieces-with-matching-alphabet-sizes",
+    "aliases": [
+      "LC4091",
+      "Count Magical Substring Pairs II",
+      "隣接区間の異なる文字数が等しい",
+      "切断点別の種類数ヒストグラム"
+    ]
+  },
+  {
+    "id": "text-count-palindromic-five-digit-index-extractions",
+    "family": "text",
+    "title": "長さ5の回文になる数字添字の選び方を数える",
+    "problem": "数字列から5箇所を昇順に選び、選ばれた5桁が回文である場合の数を求める。",
+    "result": "位置の選び方の数（法1000000007）",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-count-palindromic-five-digit-index-extractions",
+    "aliases": [
+      "LC2484",
+      "Count Palindromic Subsequences",
+      "五桁の回文部分列",
+      "中心左右の二桁頻度"
+    ]
+  },
+  {
+    "id": "text-choose-one-interval-of-cyclic-predecessors-for-least-word",
+    "family": "text",
+    "title": "一区間の英字を一段ずつ戻し辞書最小にする",
+    "problem": "英小文字列から非空区間を一つ選び、各字を直前の字に変える（aはz）。結果が辞書順で最小となる区間を求める。",
+    "result": "半開区間、空語ならなし",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-choose-one-interval-of-cyclic-predecessors-for-least-word",
+    "aliases": [
+      "LC2734",
+      "Lexicographically Smallest String After Substring Operation",
+      "一段戻す範囲",
+      "強制する一区間減算"
+    ]
+  },
+  {
+    "id": "text-enumerate-four-distinct-dictionary-words-as-frame-edges",
+    "family": "text",
+    "title": "辞書語四本で四隅の字が一致する枠を全列挙する",
+    "problem": "等長で異なる辞書語から上・左・右・下に置く相異なる四語を選ぶ。左右辺は上から下、上下辺は左から右に読み、各隅の二文字が一致する全配置を求める。",
+    "result": "各配置の4添字を辞書順に通知",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-enumerate-four-distinct-dictionary-words-as-frame-edges",
+    "aliases": [
+      "LC3799",
+      "Word Squares II",
+      "辞書語の四辺フレーム",
+      "四隅を共有する単語"
+    ]
+  },
+  {
+    "id": "text-enumerate-nonadjacent-one-words-under-index-sum-budget",
+    "family": "text",
+    "title": "1が隣接せず1の添字和が予算内の二進語を列挙する",
+    "problem": "長さNの二進語を、1が隣接せず1の全添字の和が指定上限を超えないように構成し、全て列挙する。",
+    "result": "重複なしの辞書順結果を通知",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-enumerate-nonadjacent-one-words-under-index-sum-budget",
+    "aliases": [
+      "LC3955",
+      "Valid Binary Strings With Cost Limit",
+      "添字和予算の非隣接選択",
+      "制約付き二進生成"
+    ]
+  },
+  {
+    "id": "text-greatest-word-under-equal-neighbor-promotions",
+    "family": "text",
+    "title": "同じ隣接文字の合成で得る辞書最大の語を圧縮して求める",
+    "problem": "aをX個並べる。同じ隣接文字二つを次の英字一つに置き換えられる（zは不可）。得られる辞書最大語を求める。",
+    "result": "文字と連続個数の組の列",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-greatest-word-under-equal-neighbor-promotions",
+    "aliases": [
+      "LC4036",
+      "Lexicographically Largest String After Pair Transformations",
+      "二文字合成の辞書最大",
+      "上限zの圧縮出力"
+    ]
+  },
+  {
+    "id": "text-count-cased-symbols-in-nested-multiplier-formula",
+    "family": "text",
+    "title": "括弧と後置倍率で表したラベル列の個数を集計する",
+    "problem": "大文字で始まり小文字を続けられるラベル、非空の括弧群、正整数の後置倍率からなる表記を与える。各ラベルの展開後の総数を展開せず求める。",
+    "result": "ラベル順の64ビット個数表",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-count-cased-symbols-in-nested-multiplier-formula",
+    "aliases": [
+      "LC726",
+      "Number of Atoms",
+      "入れ子倍率の記号集計",
+      "化学式風の文字カウンタ"
+    ]
+  },
+  {
+    "id": "text-count-positive-decimal-words-from-allowed-digits-below-bound",
+    "family": "text",
+    "title": "指定した数字だけで表せる上界以下の正整数を数える",
+    "problem": "10進数字の集合とuint64の上界を与える。先頭ゼロのない通常表記で、指定数字だけを使う1以上の整数の個数を求める。",
+    "result": "上界以下の正整数数",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-count-positive-decimal-words-from-allowed-digits-below-bound",
+    "aliases": [
+      "LC902",
+      "Numbers At Most N Given Digit Set",
+      "許容数字の正整数の順位",
+      "上界付き十進生成"
+    ]
+  },
+  {
+    "id": "text-minimum-fixed-ascii-format-and-run-repair-edits",
+    "family": "text",
+    "title": "文字種・長さ・連続制限を全て満たす最少編集数を求める",
+    "problem": "文字列に挿入、削除、置換を1手で行える。長さ6～20、小文字・大文字・数字を各一つ以上含み、同字が三連続しないという固定規約を全て満たすまでの最少手数を求める。",
+    "result": "最少手数",
+    "path": "daily/string/WordQuotaRepairsAndBlockStatistics.hpp",
+    "anchor": "text-minimum-fixed-ascii-format-and-run-repair-edits",
+    "aliases": [
+      "LC420",
+      "Strong Password Checker",
+      "固定書式の文字列編集",
+      "連続三字と文字種の同時補修"
+    ]
+  }
+]
