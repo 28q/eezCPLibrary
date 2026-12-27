@@ -1,0 +1,132 @@
+[
+  {
+    "id": "exact-count-station-lamp-edge-flips",
+    "family": "transport",
+    "title": "道路両端の反転で指定個数の駅灯を点ける",
+    "problem": "全消灯の無向道路網で、道路を一つ選んで両端の駅灯を反転する。ちょうど K 灯を点灯できるか判定し、重複のない道路操作列を求める。",
+    "result": "道路 ID の反転列を返す。点灯数を達成できなければ `nullopt`。",
+    "path": "daily/algorithm/ExactCountStationLampEdgeFlips.hpp",
+    "aliases": [
+      "ABC345F",
+      "道路灯の偶数個点灯",
+      "Many Lamps"
+    ]
+  },
+  {
+    "id": "fair-front-requeue-survival",
+    "family": "transport",
+    "title": "先頭の公平な離脱・並び直しで最後に残る位置分布",
+    "problem": "列の先頭だけが等確率で脱落または末尾へ戻る。最終的に一人になるまで繰り返すとき、初期位置ごとの生存確率を求める。",
+    "result": "初期位置ごとに最後に残る確率を 998244353 を法として返す。",
+    "path": "daily/algorithm/FairFrontRequeueSurvival.hpp",
+    "aliases": [
+      "ABC333F",
+      "先頭コイン再投入の生存率",
+      "fair queue last survivor"
+    ]
+  },
+  {
+    "id": "proportional-team-merge-win-counts",
+    "family": "transport",
+    "title": "人数比例の勝率で合併を繰り返す各選手の期待勝数",
+    "problem": "選手を各一人のチームに分ける。指定した二選手のチームが人数比例の確率で勝ち、その後必ず合併する。全試合後の各選手の期待勝利数を求める。",
+    "result": "各選手の所属チームの累積期待勝利数（mod 998244353）。",
+    "path": "daily/algorithm/ProportionalTeamMergeWinCounts.hpp",
+    "aliases": [
+      "ABC314F",
+      "合併チームの期待勝利数",
+      "proportional merge tournament"
+    ]
+  },
+  {
+    "id": "noncollinear-three-stop-tree-trips",
+    "family": "transport",
+    "title": "どの停車駅も二駅間の路上にない三駅組数",
+    "problem": "木の相異なる三駅を選ぶ。どの一駅も残る二駅間の単純路の途中にならない組の総数を求める。",
+    "result": "条件を満たす順序なし三駅組の個数。",
+    "path": "daily/algorithm/NoncollinearThreeStopTreeTrips.hpp",
+    "aliases": [
+      "ABC312G",
+      "非共線三駅組の数",
+      "Avoid Straight Line"
+    ]
+  },
+  {
+    "id": "longest-link-between-disjoint-networks",
+    "family": "transport",
+    "title": "二路線網を一本つないだときの最長となる端点間距離",
+    "problem": "互いに分かれた二つの連結無向道路網と各側の指定駅に対し、片側ずつ一駅を選んで道路を一本追加する。指定二駅の最短距離を最大にする接続を求める。",
+    "result": "最大となる距離と、追加道路の両端。",
+    "path": "daily/algorithm/LongestLinkBetweenDisjointNetworks.hpp",
+    "aliases": [
+      "ABC309D",
+      "一本橋による最遠接続",
+      "Add One Edge between components"
+    ]
+  },
+  {
+    "id": "exact-step-tree-stop-witness",
+    "family": "transport",
+    "title": "明示した木の乗車駅から指定歩数にある停車駅",
+    "problem": "木の各問い合わせ (u,k) に対し、u から単純路でちょうど k 辺離れた駅を一つ返す。存在しなければその旨を返す。",
+    "result": "各問い合わせの停車駅の一例。存在しないなら -1。",
+    "path": "daily/algorithm/ExactStepTreeStopWitness.hpp",
+    "aliases": [
+      "ABC267F",
+      "ちょうどK歩の木の駅",
+      "Exactly K Steps"
+    ]
+  },
+  {
+    "id": "ordered-train-coupling-yard",
+    "family": "transport",
+    "title": "連結・切離し後の車両から編成順を取り出す",
+    "problem": "初めは単独の車両を、指定された前編成の末尾と後編成の先頭で連結し、指定した隣接二両で切り離す。ある車両が属する全編成を先頭順に取得する。",
+    "result": "連結・切離しの成否、任意の車両を含む編成の車両列。",
+    "path": "daily/algorithm/OrderedTrainCouplingYard.hpp",
+    "aliases": [
+      "ABC225D",
+      "車両連結と切離し",
+      "Play Train"
+    ]
+  },
+  {
+    "id": "minimum-frustration-delivery-order",
+    "family": "transport",
+    "title": "各駅一件の先渡し希望で不満費を最小にする配給順",
+    "problem": "各駅には自分より後に配給してほしい駅が一つあり、希望先に先に配ると駅固有の費用が掛かる。駅に一回ずつ配る総費用最小の順序を求める。",
+    "result": "最小不満費と、それを達成する全駅の配給順。",
+    "path": "daily/algorithm/MinimumFrustrationDeliveryOrder.hpp",
+    "aliases": [
+      "ABC256E",
+      "配給希望の順序違反費",
+      "Takahashi anguish candy order"
+    ]
+  },
+  {
+    "id": "largest-other-town-trip-expense",
+    "family": "transport",
+    "title": "自駅以外を目的地とした最大旅行費を全駅から求める",
+    "problem": "距離付き木と駅別の訪問料に対し、各駅から別の駅を一つ訪ねるとき、行程距離と目的駅の訪問料を足した最大値とその駅を求める。",
+    "result": "各駅からの最大費用と実際の訪問先。一駅だけなら `nullopt`。",
+    "path": "daily/algorithm/LargestOtherTownTripExpense.hpp",
+    "aliases": [
+      "ABC222F",
+      "全駅発の目的地別最大訪問費",
+      "Expensive Expense"
+    ]
+  },
+  {
+    "id": "neighbor-broadcast-label-history",
+    "family": "transport",
+    "title": "指定駅の現在の表示を隣駅へ同時に写す",
+    "problem": "無向道路網の各駅が表示値を持つ。指定駅の現在値を全ての隣駅に同時にコピーする命令を順に処理し、最終表示と各転送値を求める。",
+    "result": "各命令で実際に転送された値と最後の各駅の値。",
+    "path": "daily/algorithm/NeighborBroadcastLabelHistory.hpp",
+    "aliases": [
+      "ABC219G",
+      "隣駅へ現在値を逐次配信",
+      "Propagation neighbor labels"
+    ]
+  }
+]
