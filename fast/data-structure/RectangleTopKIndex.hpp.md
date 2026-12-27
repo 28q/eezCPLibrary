@@ -267,8 +267,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/RectangleTopKIndex.hpp
   requiredBy:
-  - tests/rectangle_top_k_index.cpp
   - benchmarks/rectangle_top_k_index.cpp
+  - tests/rectangle_top_k_index.cpp
   timestamp: '2026-12-22 14:47:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

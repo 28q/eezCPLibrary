@@ -164,8 +164,8 @@ data:
   isVerificationFile: false
   path: fast/graph/CactusDistanceExtrema.hpp
   requiredBy:
-  - tests/cactus_distance_extrema.cpp
   - benchmarks/cactus_distance_extrema.cpp
+  - tests/cactus_distance_extrema.cpp
   timestamp: '2026-12-22 13:18:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

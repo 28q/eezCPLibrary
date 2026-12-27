@@ -44,8 +44,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ExactExitArrowDesign.hpp
   requiredBy:
-  - tests/sequence_grid2_30.cpp
   - tests/sequence_grid2_30_samples.cpp
+  - tests/sequence_grid2_30.cpp
   timestamp: '2026-12-27 18:09:43+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

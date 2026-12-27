@@ -47,8 +47,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/YumChaTableOrder.hpp
   requiredBy:
-  - tests/multiset_expansion_16_samples.cpp
   - tests/multiset_expansion_16.cpp
+  - tests/multiset_expansion_16_samples.cpp
   timestamp: '2026-12-27 17:15:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

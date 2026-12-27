@@ -49,8 +49,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PrebidAlternatingDraft.hpp
   requiredBy:
-  - tests/multiset_expansion_26.cpp
   - tests/multiset_expansion_26_samples.cpp
+  - tests/multiset_expansion_26.cpp
   timestamp: '2026-12-27 18:38:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

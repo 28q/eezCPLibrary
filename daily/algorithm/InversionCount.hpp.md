@@ -295,71 +295,71 @@ data:
   isVerificationFile: false
   path: daily/algorithm/InversionCount.hpp
   requiredBy:
-  - tests/sequence_perm2_07_samples.cpp
-  - tests/sequence_perm2_03.cpp
-  - tests/sequence_perm2_04_samples.cpp
-  - tests/daily_fixed_stride_swap_plan.cpp
-  - tests/sequence_perm2_01_samples.cpp
-  - tests/sequence_perm2_05.cpp
-  - tests/daily_palindrome_adjacent_swaps.cpp
-  - tests/daily_sequence_judge_samples.cpp
-  - tests/sequence_perm2_07.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
-  - tests/sequence_perm2_01.cpp
-  - tests/daily_constrained_adjacent_swaps.cpp
-  - tests/sequence_perm2_03_samples.cpp
-  - tests/daily_sequence.cpp
-  - tests/sequence_perm2_06_samples.cpp
-  - tests/sequence_transforms/range2_51.cpp
-  - tests/sequence_perm2_04.cpp
-  - tests/sequence_perm2_10_samples.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/daily_palindrome_swap_composition.cpp
-  - tests/daily_row_column_swap_distance.cpp
-  - tests/sequence_perm2_05_samples.cpp
-  - tests/sequence_perm2_08_samples.cpp
-  - tests/sequence_perm2_08.cpp
-  - tests/daily_adjacent_swap_string_distance.cpp
-  - tests/sequence_perm2_09.cpp
-  - tests/sequence_perm2_10.cpp
-  - tests/sequence_perm2_06.cpp
-  - tests/sequence_perm2_09_samples.cpp
-  - tests/sequence_perm2_02.cpp
-  - daily/string/ConstrainedAdjacentSwaps.hpp
-  - daily/string/AdjacentSwapStringDistance.hpp
-  - daily/string/PalindromeAdjacentSwaps.hpp
-  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
-  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationAdditionalStatistics.hpp
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
+  - daily/algorithm/PermutationDynamicSortability.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
   - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
+  - daily/algorithm/PermutationStatisticalCounts.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/PermutationConstrainedSortingCosts.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationRestrictedMovePlans.hpp
+  - daily/algorithm/PermutationTwoTrackProcesses.hpp
+  - daily/algorithm/PermutationAdditionalReconstructions.hpp
+  - daily/algorithm/PermutationArrangementCounting.hpp
   - daily/algorithm/PermutationInsertionCounting.hpp
   - daily/algorithm/PermutationAdvancedProcessQueries.hpp
-  - daily/algorithm/PermutationInversionCodeIndex.hpp
-  - daily/algorithm/PermutationExtendedProcesses.hpp
-  - daily/algorithm/PermutationStatisticalCounts.hpp
-  - daily/algorithm/PermutationAdversarialPaths.hpp
-  - daily/algorithm/PermutationDynamicSortability.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - daily/algorithm/PermutationAdditionalReconstructions.hpp
-  - daily/algorithm/PermutationConstrainedConstructs.hpp
-  - daily/algorithm/PermutationEndpointObjectives.hpp
-  - daily/algorithm/PermutationTwoTrackProcesses.hpp
-  - daily/algorithm/PermutationOrbitCounting.hpp
-  - daily/algorithm/RepeatedSequenceInversionCounts.hpp
-  - daily/algorithm/PermutationRestrictedMovePlans.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - daily/algorithm/FixedStrideSwapPlan.hpp
-  - daily/algorithm/PermutationAdditionalStatistics.hpp
-  - daily/algorithm/PermutationWeightedCounting.hpp
-  - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/PermutationRankAndMergePlans.hpp
-  - daily/algorithm/PermutationAdvancedMoves.hpp
-  - daily/algorithm/PermutationConstrainedSortingCosts.hpp
-  - daily/algorithm/PermutationScheduledTransformations.hpp
-  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
   - daily/algorithm/PermutationOrderExpectation.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
+  - daily/algorithm/PermutationExtendedProcesses.hpp
   - daily/algorithm/RowColumnSwapDistance.hpp
   - daily/algorithm/PermutationConstraintCompletion.hpp
+  - daily/algorithm/RepeatedSequenceInversionCounts.hpp
+  - daily/algorithm/PermutationEndpointObjectives.hpp
+  - daily/algorithm/PermutationInversionCodeIndex.hpp
+  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationInversionProfiles.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/string/PalindromeAdjacentSwaps.hpp
+  - daily/string/AdjacentSwapStringDistance.hpp
+  - daily/string/ConstrainedAdjacentSwaps.hpp
+  - tests/daily_palindrome_adjacent_swaps.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
+  - tests/daily_adjacent_swap_string_distance.cpp
+  - tests/daily_sequence.cpp
+  - tests/sequence_transforms/range2_51.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/sequence_perm2_08_samples.cpp
+  - tests/sequence_perm2_07_samples.cpp
+  - tests/sequence_perm2_07.cpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/sequence_perm2_10.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/sequence_perm2_09.cpp
+  - tests/daily_sequence_judge_samples.cpp
+  - tests/sequence_perm2_05.cpp
+  - tests/sequence_perm2_06.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_08.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/daily_constrained_adjacent_swaps.cpp
+  - tests/sequence_perm2_04_samples.cpp
+  - tests/daily_palindrome_swap_composition.cpp
+  - tests/daily_row_column_swap_distance.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/sequence_perm2_01.cpp
+  - tests/sequence_perm2_06_samples.cpp
+  - tests/sequence_perm2_10_samples.cpp
+  - tests/sequence_perm2_09_samples.cpp
   - verification/abc332d_row_column_swaps.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS

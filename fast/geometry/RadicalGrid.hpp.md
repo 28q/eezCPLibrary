@@ -314,9 +314,9 @@ data:
   isVerificationFile: false
   path: fast/geometry/RadicalGrid.hpp
   requiredBy:
+  - fast/geometry/RadicalClassifier.hpp
   - tests/radical_classifier.cpp
   - tests/radical_grid.cpp
-  - fast/geometry/RadicalClassifier.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

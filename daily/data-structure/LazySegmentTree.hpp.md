@@ -354,49 +354,49 @@ data:
   isVerificationFile: false
   path: daily/data-structure/LazySegmentTree.hpp
   requiredBy:
-  - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/sequence_grid2_02.cpp
-  - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
-  - tests/sequence_transport/official2_21.cpp
-  - tests/sequence_transport/official2_25.cpp
-  - tests/sequence_transport/batch2_25.cpp
-  - tests/sequence_transport/batch2_21.cpp
-  - tests/sequence_grid2_02_samples.cpp
-  - tests/daily_tree_path_subpath_extrema.cpp
-  - tests/sequence_transforms/range2_18.cpp
-  - tests/sequence_transforms/range2_14.cpp
-  - tests/sequence_transforms/range2_36.cpp
-  - tests/sequence_transforms/range2_22.cpp
-  - tests/sequence_transforms/range2_16.cpp
-  - tests/sequence_transforms/range2_19.cpp
-  - tests/sequence_transforms/range2_35.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - tests/dominance_downset.cpp
-  - tests/sequence_perm2_02.cpp
   - fast/optimization/DominanceDownset.hpp
   - benchmarks/dominance_downset.cpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
-  - daily/data-structure/MaxSubarrayTree.hpp
-  - daily/tree/TreePathSubpathExtrema.hpp
-  - daily/dp/MinDistinctWeightPartition.hpp
-  - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/algorithm/PreorderBandNearestLeaf.hpp
+  - daily/algorithm/SignedIntervalHitRewards.hpp
+  - daily/algorithm/PermutationAdvancedMoves.hpp
+  - daily/algorithm/AllIntervalsSingletonRepairs.hpp
+  - daily/algorithm/EditableDownwardAndDepotRoads.hpp
+  - daily/algorithm/FibonacciArgumentRangeShifts.hpp
+  - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/RangeAddPairedDotIndex.hpp
+  - daily/algorithm/FallingHorizontalBars.hpp
+  - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - daily/algorithm/ToggleDetourDfsRootCounts.hpp
   - daily/algorithm/OccurrenceSpanPartition.hpp
   - daily/algorithm/MaximumStrictIntervalCrossings.hpp
-  - daily/algorithm/DuplicatePenaltyPartition.hpp
-  - daily/algorithm/FibonacciArgumentRangeShifts.hpp
-  - daily/algorithm/ToggleDetourDfsRootCounts.hpp
-  - daily/algorithm/RangeAddPairedDotIndex.hpp
-  - daily/algorithm/SignedIntervalHitRewards.hpp
   - daily/algorithm/SelectableIntervalSpread.hpp
-  - daily/algorithm/PreorderBandNearestLeaf.hpp
-  - daily/algorithm/AllIntervalsSingletonRepairs.hpp
-  - daily/algorithm/NarrowWeightIntervalCover.hpp
-  - daily/algorithm/EditableDownwardAndDepotRoads.hpp
-  - daily/algorithm/PermutationAdvancedMoves.hpp
-  - daily/algorithm/FallingHorizontalBars.hpp
+  - daily/tree/TreePathSubpathExtrema.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - tests/sequence_transforms/range2_16.cpp
+  - tests/sequence_transforms/range2_22.cpp
+  - tests/sequence_transforms/range2_18.cpp
+  - tests/sequence_transforms/range2_36.cpp
+  - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_35.cpp
+  - tests/sequence_transforms/range2_19.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/daily_profiles_and_bounded_partitions.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/sequence_grid2_02_samples.cpp
+  - tests/sequence_grid2_02.cpp
+  - tests/dominance_downset.cpp
+  - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/sequence_transport/official2_25.cpp
+  - tests/sequence_transport/batch2_21.cpp
+  - tests/sequence_transport/official2_21.cpp
+  - tests/sequence_transport/batch2_25.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

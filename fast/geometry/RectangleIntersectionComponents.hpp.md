@@ -370,8 +370,8 @@ data:
   isVerificationFile: false
   path: fast/geometry/RectangleIntersectionComponents.hpp
   requiredBy:
-  - tests/rectangle_intersection_components.cpp
   - benchmarks/rectangle_intersection_components.cpp
+  - tests/rectangle_intersection_components.cpp
   timestamp: '2026-12-22 14:09:48+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

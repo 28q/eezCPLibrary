@@ -186,8 +186,8 @@ data:
   isVerificationFile: false
   path: daily/string/IntervalAndInventoryWordRepairs.hpp
   requiredBy:
-  - tests/sequence_text2_37_samples.cpp
   - tests/sequence_text2_37.cpp
+  - tests/sequence_text2_37_samples.cpp
   timestamp: '2026-12-27 18:13:23+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

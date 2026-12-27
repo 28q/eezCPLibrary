@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-scan-nested-groups-with-cancellable-garbage-runs",
+    "family": "text",
+    "title": "取消し付きの雑音を含む入れ子グループを数える",
+    "problem": "波括弧のグループはコンマ区切りの子グループまたは山括弧の雑音を含む。雑音中の感嘆符は次の一字を無効にする。グループ総数・深さの和・実際の雑音文字数を求める。",
+    "result": "グループ数、根を1とした深さ総和、除去前の有効雑音数",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-scan-nested-groups-with-cancellable-garbage-runs",
+    "aliases": [
+      "AoC2017-D9",
+      "Stream Processing",
+      "取消し付きガベージ区間",
+      "入れ子の深さ総和"
+    ]
+  },
+  {
+    "id": "text-compare-nested-integer-packets-with-singleton-promotion",
+    "family": "text",
+    "title": "整数を一要素リストに昇格させる規則で入れ子列を比較する",
+    "problem": "非負整数またはそれらの入れ子リスト二つを与える。整数同士は数値順、リスト同士は辞書順、型が異なるとき整数を一要素リストとして昇格した比較結果を求める。",
+    "result": "小・等価・大を表す−1・0・1",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-compare-nested-integer-packets-with-singleton-promotion",
+    "aliases": [
+      "AoC2022-D13",
+      "Distress Signal",
+      "整数リストの昇格比較",
+      "入れ子パケットの辞書順"
+    ]
+  },
+  {
+    "id": "text-decode-and-requote-literal-hexadecimal-byte-escapes",
+    "family": "text",
+    "title": "引用符付きバイト列を復元し元のソース自体を再引用する",
+    "problem": "二重引用符の内部で、引用符・逆斜線のエスケープと2桁16進エスケープだけを許す。実際のバイト列と、元ソース全体を値として表す新たなソースを求める。",
+    "result": "復元したバイト列と再引用した表記",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-decode-and-requote-literal-hexadecimal-byte-escapes",
+    "aliases": [
+      "AoC2015-D8",
+      "Matchsticks byte literals",
+      "16進バイトのエスケープ",
+      "コード長とメモリ長"
+    ]
+  },
+  {
+    "id": "text-measure-expansion-of-length-delimited-source-markers",
+    "family": "text",
+    "title": "元の文字数を指定する繰り返し印の展開長を展開せず求める",
+    "problem": "入力中の(AxB)は次のA個の元文字をB回繰り返す。対象区間をそのまま使う形式と、その中も解釈する再帰形式の展開長を求める。",
+    "result": "64ビットの長さ、超過ならなし",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-measure-expansion-of-length-delimited-source-markers",
+    "aliases": [
+      "AoC2016-D9",
+      "Source Span Markers",
+      "文字数指定の繰り返しマーカー",
+      "入れ子圧縮の展開長"
+    ]
+  },
+  {
+    "id": "text-aggregate-directory-sizes-from-repeated-textual-listings",
+    "family": "text",
+    "title": "同じファイルを重複計上せず一覧記録からディレクトリ容量を集計する",
+    "problem": "現在位置の移動と、ファイル・ディレクトリの一覧記録を与える。同じ内容の再掲を一度だけ数え、各部分木のファイル容量合計を求める。",
+    "result": "各ディレクトリの親・名前・部分木バイト数",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-aggregate-directory-sizes-from-repeated-textual-listings",
+    "aliases": [
+      "AoC2022-D7",
+      "No Space Left On Device",
+      "再掲されるls記録の集計",
+      "ディレクトリ容量の下から集約"
+    ]
+  },
+  {
+    "id": "text-translate-decimal-digits-to-and-from-braille-cells",
+    "family": "text",
+    "title": "十進数字と3行2列の点字セルを相互変換する",
+    "problem": "十進数字の標準的な数字セル一つ、または隆起点の配置を与える。対応する3行2列の点字または十進数字を求める。",
+    "result": "点字セル、または数字。数字でないセルはなし",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-translate-decimal-digits-to-and-from-braille-cells",
+    "aliases": [
+      "UVa12364",
+      "In Braille",
+      "点字数字セルの相互変換",
+      "3行2列の隆起点"
+    ]
+  },
+  {
+    "id": "text-make-palindrome-by-mirroring-interior-end-segments",
+    "family": "text",
+    "title": "端の一字を除いた鏡写し追記で任意の語を三手以内で回文にする",
+    "problem": "長さ3以上の語に対し、内部位置を一つ選び、左端または右端そのものを含めず選択位置までの部分を逆順でその側に足せる。三手以内で回文にする位置と側を求める。",
+    "result": "構成手順と一手の再生API",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-make-palindrome-by-mirroring-interior-end-segments",
+    "aliases": [
+      "CF1421C",
+      "Palindromifier",
+      "内端を写す回文構成",
+      "両端の鏡写し三手"
+    ]
+  },
+  {
+    "id": "text-repair-decimal-sum-equality-by-relocating-one-digit",
+    "family": "text",
+    "title": "加減算の等式を数字一字の移動で修復する",
+    "problem": "非負十進整数を加減算した二辺を等号で結んだ式を与える。既に成立するか、数字一字を別の位置に移して正しい構文と等値を得られるかを求める。",
+    "result": "既に正しい・修復例と移動位置・不可能のいずれか",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-repair-decimal-sum-equality-by-relocating-one-digit",
+    "aliases": [
+      "CF2052E",
+      "Expression Correction",
+      "等式の一桁移動",
+      "加減算の字位置修復"
+    ]
+  },
+  {
+    "id": "text-sum-well-formed-short-multiply-tokens-in-noise",
+    "family": "text",
+    "title": "雑音文字列から短い乗算トークンだけを拾い合計する",
+    "problem": "任意の文字列から、二つの1..3桁の十進数を持つ完全一致のmul命令だけを読み、積の総和を求める。任意で有効・無効を切る二つの固定目印を使う。",
+    "result": "有効な積の64ビット合計",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-sum-well-formed-short-multiply-tokens-in-noise",
+    "aliases": [
+      "AoC2024-D3",
+      "Mull It Over",
+      "雑音中の固定長乗算トークン",
+      "有効切替つき逐次抽出"
+    ]
+  },
+  {
+    "id": "text-replay-ordered-batch-moves-of-labeled-text-stacks",
+    "family": "text",
+    "title": "文字ラベルの山を個別または一括で動かす記録を再生する",
+    "problem": "底から上の順の文字列で表した複数の山と、指定元から指定先へ上のK個を移す記録を与える。1個ずつ動かす場合と順序を保って一括移動する場合の最終状態を求める。",
+    "result": "全山の底からのラベル列",
+    "path": "daily/string/FixedTextParsersAndReplay.hpp",
+    "anchor": "text-replay-ordered-batch-moves-of-labeled-text-stacks",
+    "aliases": [
+      "AoC2022-D5",
+      "Supply Stacks",
+      "順序保持の一括移送と単品移送",
+      "ラベル付きスタック再生"
+    ]
+  }
+]

@@ -152,10 +152,10 @@ data:
   isVerificationFile: false
   path: daily/geometry/PolygonVisibilityPath.hpp
   requiredBy:
-  - tests/triangulated_polygon_path.cpp
-  - tests/daily_solid_and_visibility.cpp
   - fast/geometry/TriangulatedPolygonPath.hpp
   - benchmarks/triangulated_polygon_path.cpp
+  - tests/daily_solid_and_visibility.cpp
+  - tests/triangulated_polygon_path.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

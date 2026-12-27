@@ -11403,6 +11403,10 @@ data:
       title: "\u5341\u9032\u306E\u6841\u3092\u8FFD\u52A0\u30FB\u524A\u9664\u30FB\u7C21\
         \u7D04\u3059\u308B\u64CD\u4F5C"
     - icon: ':warning:'
+      path: daily/string/DecimalTapeAndTextReports.hpp
+      title: "\u6697\u9ED9\u5341\u9032\u30C6\u30FC\u30D7\u30FB\u6B04\u5225\u306E\u9806\
+        \u4F4D\u3068\u30C6\u30AD\u30B9\u30C8\u5831\u544A"
+    - icon: ':warning:'
       path: daily/string/DecimalWordAssembly.hpp
       title: "\u5341\u9032\u8868\u8A18\u306E\u5206\u5272\u30FB\u4F75\u5408\u30FB\u96A3\
         \u63A5\u548C"
@@ -11434,6 +11438,10 @@ data:
       path: daily/string/DivisibilityAndPeriodEdits.hpp
       title: "\u500D\u6570\u4F4D\u7F6E\u30FB\u5468\u671F\u30FB\u6841\u306B\u5236\u7D04\
         \u306E\u3042\u308B\u6587\u5B57\u5217\u7DE8\u96C6"
+    - icon: ':warning:'
+      path: daily/string/DocumentIndexesAndLiteralRecords.hpp
+      title: "\u6587\u30FB\u66F8\u8A8C\u30FB\u8A18\u9332\u306E\u7D22\u5F15\u3068\u56FA\
+        \u5B9A\u5F62\u5F0F\u306E\u5224\u5B9A"
     - icon: ':warning:'
       path: daily/string/DocumentUniqueSubstrings.hpp
       title: "\u4ED6\u306E\u6587\u66F8\u306B\u73FE\u308C\u306A\u3044\u6700\u77ED\u306E\
@@ -11480,6 +11488,10 @@ data:
       path: daily/string/FMIndex.hpp
       title: "FM-index\u306B\u3088\u308B\u30D0\u30A4\u30C8\u5217\u306E\u7167\u5408\
         \u3068\u51FA\u73FE\u4F4D\u7F6E"
+    - icon: ':warning:'
+      path: daily/string/FixedTextParsersAndReplay.hpp
+      title: "\u56FA\u5B9A\u5F62\u5F0F\u306E\u69CB\u6587\u6728\u30FB\u6587\u5B57\u4F4D\
+        \u7F6E\u306E\u79FB\u52D5\u3068\u8A18\u9332\u306E\u518D\u751F"
     - icon: ':warning:'
       path: daily/string/FixedWordBuildAndRewrite.hpp
       title: "\u5168\u6587\u8907\u88FD\u30FB\u4E00\u62EC\u6607\u683C\u30FB\u30ED\u30B0\
@@ -11909,12 +11921,20 @@ data:
       title: "\u6587\u5B57\u7247\u306E\u9023\u7D50\u30FB2\u5217\u306E\u4EA4\u63DB\u30FB\
         \u5747\u4E00\u30E9\u30F3\u306E\u4FDD\u8A3C"
     - icon: ':warning:'
+      path: daily/string/WordCorpusCountsAndLayouts.hpp
+      title: "\u6587\u96C6\u5408\u306E\u6700\u9069\u5316\u30FB\u6587\u5B57\u5236\u7D04\
+        \u3068\u30B3\u30FC\u30C9\u6574\u5F62"
+    - icon: ':warning:'
       path: daily/string/WordEditsAndPagination.hpp
       title: "\u6587\u5B57\u5217\u306E\u7DE8\u96C6\u30FB\u5206\u5272\u3068\u7D44\u7248"
     - icon: ':warning:'
       path: daily/string/WordFragmentsAndFilters.hpp
       title: "\u8F9E\u66F8\u56DE\u907F\u30FB\u65AD\u7247\u7D44\u7ACB\u30FB\u898F\u5247\
         \u7684\u306A\u6587\u5B57\u5217\u7DE8\u96C6"
+    - icon: ':warning:'
+      path: daily/string/WordInventoriesAndKeyboardPlans.hpp
+      title: "\u4F4D\u7F6E\u5225\u5B57\u96C6\u5408\u30FB\u9023\u9577\u7DE8\u96C6\u3068\
+        \u30AD\u30FC\u914D\u7F6E"
     - icon: ':warning:'
       path: daily/string/WordLadderIndex.hpp
       title: "\u8F9E\u66F8\u5185\u30671\u6587\u5B57\u305A\u3064\u7F6E\u63DB\u3059\u308B\
@@ -15723,6 +15743,36 @@ data:
     - icon: ':warning:'
       path: tests/sequence_text2_45_samples.cpp
       title: tests/sequence_text2_45_samples.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_46.cpp
+      title: tests/sequence_text2_46.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_46_samples.cpp
+      title: tests/sequence_text2_46_samples.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_47.cpp
+      title: tests/sequence_text2_47.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_47_samples.cpp
+      title: tests/sequence_text2_47_samples.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_48.cpp
+      title: tests/sequence_text2_48.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_48_samples.cpp
+      title: tests/sequence_text2_48_samples.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_49.cpp
+      title: tests/sequence_text2_49.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_49_samples.cpp
+      title: tests/sequence_text2_49_samples.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_50.cpp
+      title: tests/sequence_text2_50.cpp
+    - icon: ':warning:'
+      path: tests/sequence_text2_50_samples.cpp
+      title: tests/sequence_text2_50_samples.cpp
     - icon: ':warning:'
       path: tests/sequence_text2_examples.py
       title: tests/sequence_text2_examples.py

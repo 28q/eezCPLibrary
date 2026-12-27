@@ -245,64 +245,64 @@ data:
   isVerificationFile: false
   path: daily/string/PrefixFunction.hpp
   requiredBy:
-  - tests/sequence_text2_10_samples.cpp
-  - tests/sequence_text2_20.cpp
-  - tests/daily_suffix_front_rotation_walks.cpp
-  - tests/daily_polygon_cycle_isometries.cpp
-  - tests/daily_text_toolbox.cpp
-  - tests/sequence_text2_27.cpp
-  - tests/sequence_text2_12_samples.cpp
-  - tests/daily_text_grammar_and_packing.cpp
-  - tests/sequence_text2_37_samples.cpp
-  - tests/daily_run_length_index.cpp
-  - tests/sequence_text2_10.cpp
-  - tests/sequence_text2_15.cpp
-  - tests/sequence_text2_12.cpp
-  - tests/sequence_text2_19_samples.cpp
-  - tests/sequence_text2_27_samples.cpp
-  - tests/sequence_text2_03_samples.cpp
-  - tests/sequence_text2_26_samples.cpp
-  - tests/daily_one_interval_rearrangement.cpp
-  - tests/sequence_text2_03.cpp
-  - tests/daily_text_structure.cpp
-  - tests/sequence_text2_39.cpp
-  - tests/sequence_text2_20_samples.cpp
-  - tests/sequence_text2_37.cpp
-  - tests/sequence_text2_16.cpp
-  - tests/fixed_string_operations_01.cpp
-  - tests/sequence_text2_38.cpp
-  - tests/sequence_text2_22.cpp
-  - tests/sequence_text2_26.cpp
-  - tests/sequence_text2_19.cpp
-  - tests/daily_string.cpp
-  - tests/sequence_text2_22_samples.cpp
-  - tests/sequence_text2_38_samples.cpp
-  - tests/sequence_text2_39_samples.cpp
-  - tests/fixed_string_operations_02.cpp
+  - daily/algorithm/OneIntervalRearrangement.hpp
+  - daily/algorithm/SuffixFrontRotationWalks.hpp
   - daily/geometry/PolygonCycleIsometries.hpp
-  - daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
-  - daily/string/GrammarPatternOccurrences.hpp
-  - daily/string/WordPrefixesAndCopyEdits.hpp
-  - daily/string/EditableWordSchedules.hpp
-  - daily/string/LetterFrequencyEditProfiles.hpp
-  - daily/string/FixedWordBuildAndRewrite.hpp
   - daily/string/WordCatalogAndIntervals.hpp
-  - daily/string/RunLengthPatternMatching.hpp
-  - daily/string/ChunkQueueRefill.hpp
   - daily/string/GreedyPartitionAndMirrorPrograms.hpp
-  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
   - daily/string/WordTrainAndFrontier.hpp
   - daily/string/PlacedPatternsAndDyckChoices.hpp
+  - daily/string/GrammarPatternOccurrences.hpp
+  - daily/string/StructuredWordRepairsAndRepetitionQueries.hpp
+  - daily/string/EditableWordSchedules.hpp
+  - daily/string/WildcardEmbeddingsAndShuffles.hpp
+  - daily/string/RunLengthPatternMatching.hpp
+  - daily/string/ChunkQueueRefill.hpp
   - daily/string/LeftmostWordCancellation.hpp
   - daily/string/BoundariesAndLetterWindows.hpp
-  - daily/string/PrefixBorderIndex.hpp
-  - daily/string/WildcardEmbeddingsAndShuffles.hpp
   - daily/string/ShortestCommonSuperstring.hpp
-  - daily/string/RunLengthIndex.hpp
-  - daily/string/WordSplicesAndFactors.hpp
+  - daily/string/ForbiddenWordWindowsAndMirrorBatches.hpp
   - daily/string/IntervalAndInventoryWordRepairs.hpp
-  - daily/algorithm/SuffixFrontRotationWalks.hpp
-  - daily/algorithm/OneIntervalRearrangement.hpp
+  - daily/string/FixedWordBuildAndRewrite.hpp
+  - daily/string/LetterFrequencyEditProfiles.hpp
+  - daily/string/WordPrefixesAndCopyEdits.hpp
+  - daily/string/PrefixBorderIndex.hpp
+  - daily/string/WordSplicesAndFactors.hpp
+  - daily/string/RunLengthIndex.hpp
+  - tests/sequence_text2_27_samples.cpp
+  - tests/sequence_text2_38.cpp
+  - tests/daily_text_structure.cpp
+  - tests/sequence_text2_37.cpp
+  - tests/sequence_text2_26_samples.cpp
+  - tests/sequence_text2_22_samples.cpp
+  - tests/daily_suffix_front_rotation_walks.cpp
+  - tests/sequence_text2_38_samples.cpp
+  - tests/sequence_text2_15.cpp
+  - tests/daily_one_interval_rearrangement.cpp
+  - tests/sequence_text2_03_samples.cpp
+  - tests/sequence_text2_26.cpp
+  - tests/fixed_string_operations_02.cpp
+  - tests/fixed_string_operations_01.cpp
+  - tests/sequence_text2_22.cpp
+  - tests/daily_polygon_cycle_isometries.cpp
+  - tests/sequence_text2_12_samples.cpp
+  - tests/sequence_text2_20.cpp
+  - tests/daily_text_toolbox.cpp
+  - tests/sequence_text2_37_samples.cpp
+  - tests/sequence_text2_19_samples.cpp
+  - tests/daily_string.cpp
+  - tests/sequence_text2_10_samples.cpp
+  - tests/sequence_text2_10.cpp
+  - tests/daily_run_length_index.cpp
+  - tests/sequence_text2_20_samples.cpp
+  - tests/sequence_text2_39_samples.cpp
+  - tests/sequence_text2_12.cpp
+  - tests/daily_text_grammar_and_packing.cpp
+  - tests/sequence_text2_27.cpp
+  - tests/sequence_text2_16.cpp
+  - tests/sequence_text2_19.cpp
+  - tests/sequence_text2_39.cpp
+  - tests/sequence_text2_03.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -427,8 +427,8 @@ data:
   isVerificationFile: false
   path: fast/graph/CactusVertexFailureIndex.hpp
   requiredBy:
-  - tests/fast_cactus_vertex_failure_index.cpp
   - benchmarks/cactus_vertex_failures.cpp
+  - tests/fast_cactus_vertex_failure_index.cpp
   timestamp: '2026-12-22 14:58:09+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

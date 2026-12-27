@@ -110,16 +110,16 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/TransportRootIndex.hpp
   requiredBy:
+  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
+  - daily/algorithm/SameGenerationAncestorCohorts.hpp
+  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
+  - daily/algorithm/MonochromeLeafTreeRegions.hpp
   - tests/sequence_transport/batch2_30.cpp
-  - tests/sequence_transport/official2_29.cpp
-  - tests/sequence_transport/official2_28.cpp
-  - tests/sequence_transport/official2_30.cpp
   - tests/sequence_transport/batch2_29.cpp
   - tests/sequence_transport/batch2_28.cpp
-  - daily/algorithm/MonochromeLeafTreeRegions.hpp
-  - daily/algorithm/FarthestTourAfterStationExclusions.hpp
-  - daily/algorithm/SameLineTerminalDistanceTotals.hpp
-  - daily/algorithm/SameGenerationAncestorCohorts.hpp
+  - tests/sequence_transport/official2_28.cpp
+  - tests/sequence_transport/official2_29.cpp
+  - tests/sequence_transport/official2_30.cpp
   timestamp: '2026-12-27 18:00:57+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

@@ -185,8 +185,8 @@ data:
   isVerificationFile: false
   path: fast/graph/BandedDistanceIndex.hpp
   requiredBy:
-  - tests/banded_distance_index.cpp
   - benchmarks/banded_distance_index.cpp
+  - tests/banded_distance_index.cpp
   timestamp: '2026-12-22 12:26:59+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

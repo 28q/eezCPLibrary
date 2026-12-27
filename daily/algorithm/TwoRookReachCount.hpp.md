@@ -51,8 +51,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/TwoRookReachCount.hpp
   requiredBy:
-  - tests/sequence_grid2_12.cpp
   - tests/sequence_grid2_12_samples.cpp
+  - tests/sequence_grid2_12.cpp
   timestamp: '2026-12-27 03:09:05+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

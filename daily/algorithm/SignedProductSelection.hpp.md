@@ -55,8 +55,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SignedProductSelection.hpp
   requiredBy:
-  - tests/multiset_expansion_03_samples.cpp
   - tests/multiset_expansion_03.cpp
+  - tests/multiset_expansion_03_samples.cpp
   timestamp: '2026-12-27 02:22:33+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

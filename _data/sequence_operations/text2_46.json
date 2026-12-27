@@ -1,0 +1,162 @@
+[
+  {
+    "id": "text-minimize-numeral-over-injective-digit-assignments",
+    "family": "text",
+    "title": "異なる記号を異なる桁に割り当てて数を最小化する",
+    "problem": "空でない記号列に対し、基数と記号から相異なる桁への対応を自由に選ぶ。先頭を0にできないときの最小の数を求める。",
+    "result": "最適基数・全桁・64ビットに収まる場合の数値",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-minimize-numeral-over-injective-digit-assignments",
+    "aliases": [
+      "GCJ-2009-round-1c-all-your-base",
+      "All Your Base",
+      "記号数字への最小割当",
+      "最小基数の桁列",
+      "all_your_base"
+    ]
+  },
+  {
+    "id": "text-query-dictionary-with-per-position-letter-sets",
+    "family": "text",
+    "title": "位置ごとに許した文字集合で辞書を絞る",
+    "problem": "等長の英小文字語の辞書に対し、各位置を単字または括弧に並べた選択肢で表すパターンに合う登録語数を求める。",
+    "result": "各パターンの一致件数",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-query-dictionary-with-per-position-letter-sets",
+    "aliases": [
+      "GCJ-2009-qualification-alien-language",
+      "Alien Language",
+      "位置別候補文字辞書",
+      "単語のマスク交差",
+      "alien_language"
+    ]
+  },
+  {
+    "id": "text-equalize-many-word-runs-by-neighbor-replication",
+    "family": "text",
+    "title": "同字の複製・間引きで複数の語を一つに揃える",
+    "problem": "隣の同じ文字一つを取り去るか、一文字をその場で複製できる。全ての語を同一語にするための総操作数の最小値を求める。",
+    "result": "達成する共通語と最小総手数、または不可能",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-equalize-many-word-runs-by-neighbor-replication",
+    "aliases": [
+      "GCJ-2014-round-1b-the-repeater",
+      "The Repeater",
+      "run長中央値",
+      "複数語の連打編集",
+      "the_repeater"
+    ]
+  },
+  {
+    "id": "text-compare-random-and-optimal-keyboard-occurrence-counts",
+    "family": "text",
+    "title": "ランダムなタイプで指定語が現れる期待数と最大数を求める",
+    "problem": "各キーを一様独立に押す。重複ラベルのあるキーボード、打鍵数、目標語から、目標語が部分語として出現する個数の期待値と最大可能値を求める。",
+    "result": "最大個数と期待個数",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-compare-random-and-optimal-keyboard-occurrence-counts",
+    "aliases": [
+      "GCJ-2015-round-1c-typewriter-monkey",
+      "Typewriter Monkey",
+      "重なる語の最大回数と期待値",
+      "キーの重複頻度",
+      "typewriter_monkey"
+    ]
+  },
+  {
+    "id": "text-beat-periodic-opponents-with-one-rps-program",
+    "family": "text",
+    "title": "周期的なじゃんけんの相手に一つの手順で全勝する",
+    "problem": "相手それぞれが巡回して出す手の列が既知のとき、一度も負けず全員に対して最初の非あいこで勝つ自分の手順を求める。",
+    "result": "全勝する有限手順、または不可能",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-beat-periodic-opponents-with-one-rps-program",
+    "aliases": [
+      "GCJ-2019-round-1c-robot-programming-strategy",
+      "Robot Programming Strategy",
+      "周期じゃんけん全勝手順",
+      "あいこで残る候補",
+      "robot_programming_strategy"
+    ]
+  },
+  {
+    "id": "text-wrap-digits-to-match-their-nesting-depths",
+    "family": "text",
+    "title": "各数字が値と同じ深さになるよう括弧を最少追加する",
+    "problem": "十進数字列の順は変えず、各数字がちょうどその値の深さに置かれる正しい括弧列を、最少の挿入で構成する。",
+    "result": "数字を含む括弧列",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-wrap-digits-to-match-their-nesting-depths",
+    "aliases": [
+      "GCJ-2020-qualification-nesting-depth",
+      "Nesting Depth Code Jam",
+      "数字通りの括弧深度",
+      "最小深さ遷移",
+      "nesting_depth"
+    ]
+  },
+  {
+    "id": "text-successor-concatenation-of-increasing-neighbor-integers",
+    "family": "text",
+    "title": "連続する正整数の連結で作れる次の十進数を求める",
+    "problem": "非負整数Yに対し、二つ以上の連続する正整数を昇順に連結してできる、Yより大きい最小の十進数を求める。",
+    "result": "桁あふれのない十進文字列",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-successor-concatenation-of-increasing-neighbor-integers",
+    "aliases": [
+      "GCJ-2021-round-1c-roaring-years",
+      "Roaring Years",
+      "連続正整数連結の次候補",
+      "ロアリング数",
+      "roaring_years"
+    ]
+  },
+  {
+    "id": "text-count-independent-copy-from-neighbor-spellings",
+    "family": "text",
+    "title": "各位置に元の隣人の文字を写して作れる異なる語数を求める",
+    "problem": "各位置で元の同位置または左右隣の文字から独立に一字を選ぶ。一斉に書き出す結果の異なる語数を求める。",
+    "result": "任意の正の32ビット法での個数",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-count-independent-copy-from-neighbor-spellings",
+    "aliases": [
+      "KS-2015-round-e-lazy-spelling-bee",
+      "Lazy Spelling Bee",
+      "両隣から一斉コピー",
+      "近傍字の直積",
+      "lazy_spelling_bee"
+    ]
+  },
+  {
+    "id": "text-maximize-prefix-length-sum-of-equal-sized-word-groups",
+    "family": "text",
+    "title": "K語ずつのグループの共通接頭辞長の合計を最大化する",
+    "problem": "辞書の各語は一度だけ使い、K語ずつのグループを作る。余りを残してよいとき、各組の最長共通接頭辞長の合計の最大を求める。",
+    "result": "最大合計",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-maximize-prefix-length-sum-of-equal-sized-word-groups",
+    "aliases": [
+      "KS-2020-round-a-bundling",
+      "Bundling",
+      "語のK個組の共通接頭辞",
+      "trieの深い所から組む",
+      "bundling"
+    ]
+  },
+  {
+    "id": "text-type-on-duplicate-key-strip-with-free-start",
+    "family": "text",
+    "title": "同じキーが複数ある一直線の入力盤で移動距離を最小化する",
+    "problem": "キーラベルを一直線に並べた盤と目標ラベル列を与える。開始位置を自由に選べる一本指の打鍵で、移動距離の合計の最小値を求める。",
+    "result": "最小距離、または打鍵不能",
+    "path": "daily/string/WordInventoriesAndKeyboardPlans.hpp",
+    "anchor": "text-type-on-duplicate-key-strip-with-free-start",
+    "aliases": [
+      "KS-2022-round-d-touchbar-typing",
+      "Touchbar Typing",
+      "重複キー直線盤",
+      "一本指の左右掃引",
+      "touchbar_typing"
+    ]
+  }
+]

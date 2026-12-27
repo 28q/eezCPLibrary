@@ -113,8 +113,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicGcdSubarrays.hpp
   requiredBy:
-  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
   - benchmarks/offline_subarray_fold_counts.cpp
+  - tests/daily_pair_ranks_and_dynamic_gcd.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

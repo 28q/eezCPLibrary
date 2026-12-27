@@ -69,10 +69,10 @@ data:
   isVerificationFile: false
   path: daily/string/LyndonFactorization.hpp
   requiredBy:
+  - daily/string/WordMultiplicityAndEditingProfiles.hpp
   - tests/sequence_text2_41_samples.cpp
   - tests/sequence_text2_41.cpp
   - tests/daily_string_combinatorial.cpp
-  - daily/string/WordMultiplicityAndEditingProfiles.hpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

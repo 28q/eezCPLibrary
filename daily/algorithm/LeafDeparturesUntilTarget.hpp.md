@@ -56,8 +56,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/LeafDeparturesUntilTarget.hpp
   requiredBy:
-  - tests/sequence_transport/batch2_31.cpp
   - tests/sequence_transport/official2_31.cpp
+  - tests/sequence_transport/batch2_31.cpp
   timestamp: '2026-12-27 18:35:28+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

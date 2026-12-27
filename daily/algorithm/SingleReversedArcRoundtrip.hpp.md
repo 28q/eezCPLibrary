@@ -93,8 +93,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/SingleReversedArcRoundtrip.hpp
   requiredBy:
-  - tests/sequence_transport/batch2_05.cpp
   - tests/sequence_transport/official2_05.cpp
+  - tests/sequence_transport/batch2_05.cpp
   timestamp: '2026-12-27 02:25:53+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

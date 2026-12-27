@@ -156,10 +156,10 @@ data:
   isVerificationFile: false
   path: fast/graph/IntervalMSF.hpp
   requiredBy:
-  - tests/offline_dynamic_spanning_forest.cpp
-  - tests/interval_msf.cpp
   - fast/graph/OfflineDynamicSpanningForest.hpp
   - benchmarks/offline_dynamic_spanning_forest.cpp
+  - tests/offline_dynamic_spanning_forest.cpp
+  - tests/interval_msf.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

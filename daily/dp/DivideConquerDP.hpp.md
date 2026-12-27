@@ -64,11 +64,11 @@ data:
   isVerificationFile: false
   path: daily/dp/DivideConquerDP.hpp
   requiredBy:
-  - tests/daily_cluster_and_ranked_assignment.cpp
-  - tests/sequence_transforms/range2_30.cpp
-  - tests/daily_dp_optimization.cpp
-  - daily/optimization/WeightedLineKMedian.hpp
   - daily/algorithm/SquareCostSequencePartition.hpp
+  - daily/optimization/WeightedLineKMedian.hpp
+  - tests/sequence_transforms/range2_30.cpp
+  - tests/daily_cluster_and_ranked_assignment.cpp
+  - tests/daily_dp_optimization.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

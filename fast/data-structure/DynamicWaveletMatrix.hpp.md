@@ -3222,26 +3222,26 @@ data:
   isVerificationFile: false
   path: fast/data-structure/DynamicWaveletMatrix.hpp
   requiredBy:
+  - fast/data-structure/HotPivotWaveletMatrix.hpp
+  - benchmarks/dynamic_wavelet_export.cpp
+  - benchmarks/dynamic_wavelet_select.cpp
+  - benchmarks/experimental_hot_pivot_retune.cpp
+  - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
+  - benchmarks/dynamic_wavelet_less_positions.cpp
+  - benchmarks/dynamic_wavelet_matrix.cpp
+  - benchmarks/dynamic_wavelet_small_alphabet.cpp
+  - benchmarks/dynamic_wavelet_select_prepared.cpp
+  - benchmarks/dynamic_wavelet_equal_positions.cpp
+  - benchmarks/dynamic_wavelet_range_freq.cpp
+  - benchmarks/dynamic_wavelet_iota.cpp
+  - data-structure/DynamicWaveletMatrix.hpp
+  - tests/fast_dynamic_wavelet_export.cpp
+  - tests/fast_dynamic_wavelet_select.cpp
+  - tests/experimental_hot_pivot_wavelet_matrix.cpp
   - tests/fast_dynamic_wavelet_equal_positions.cpp
+  - tests/fast_dynamic_wavelet_matrix.cpp
   - tests/fast_dynamic_wavelet_less_positions.cpp
   - tests/fast_dynamic_wavelet_iota.cpp
-  - tests/fast_dynamic_wavelet_matrix.cpp
-  - tests/fast_dynamic_wavelet_export.cpp
-  - tests/experimental_hot_pivot_wavelet_matrix.cpp
-  - tests/fast_dynamic_wavelet_select.cpp
-  - data-structure/DynamicWaveletMatrix.hpp
-  - fast/data-structure/HotPivotWaveletMatrix.hpp
-  - benchmarks/dynamic_wavelet_select_prepared.cpp
-  - benchmarks/dynamic_wavelet_select.cpp
-  - benchmarks/dynamic_wavelet_iota.cpp
-  - benchmarks/dynamic_wavelet_export.cpp
-  - benchmarks/experimental_hot_pivot_wavelet_matrix.cpp
-  - benchmarks/dynamic_wavelet_matrix.cpp
-  - benchmarks/dynamic_wavelet_less_positions.cpp
-  - benchmarks/dynamic_wavelet_equal_positions.cpp
-  - benchmarks/dynamic_wavelet_small_alphabet.cpp
-  - benchmarks/dynamic_wavelet_range_freq.cpp
-  - benchmarks/experimental_hot_pivot_retune.cpp
   timestamp: '2026-12-22 22:48:50+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

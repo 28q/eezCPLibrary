@@ -145,9 +145,9 @@ data:
   isVerificationFile: false
   path: daily/graph/DAGPathCover.hpp
   requiredBy:
-  - tests/sequence_transport/batch05.cpp
-  - tests/daily_constructive_graph.cpp
   - daily/algorithm/TaxiFleetChains.hpp
+  - tests/daily_constructive_graph.cpp
+  - tests/sequence_transport/batch05.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

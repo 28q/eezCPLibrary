@@ -116,8 +116,8 @@ data:
   isVerificationFile: false
   path: daily/dp/CausalMongeDP.hpp
   requiredBy:
-  - tests/causal_monge_dp.cpp
   - verify/custom/causal_monge_dp.cpp
+  - tests/causal_monge_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

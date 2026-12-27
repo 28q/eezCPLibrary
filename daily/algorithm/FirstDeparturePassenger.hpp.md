@@ -92,8 +92,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/FirstDeparturePassenger.hpp
   requiredBy:
-  - tests/sequence_transport/official2_01.cpp
   - tests/sequence_transport/batch2_01.cpp
+  - tests/sequence_transport/official2_01.cpp
   timestamp: '2026-12-27 01:59:52+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

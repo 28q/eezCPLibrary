@@ -53,8 +53,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/ChangingTwoListPairSums.hpp
   requiredBy:
-  - tests/multiset_expansion_15_samples.cpp
   - tests/multiset_expansion_15.cpp
+  - tests/multiset_expansion_15_samples.cpp
   timestamp: '2026-12-27 17:15:56+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

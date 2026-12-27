@@ -49,8 +49,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/StayOrStepRewardTour.hpp
   requiredBy:
-  - tests/sequence_grid2_08.cpp
   - tests/sequence_grid2_08_samples.cpp
+  - tests/sequence_grid2_08.cpp
   timestamp: '2026-12-27 02:46:08+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

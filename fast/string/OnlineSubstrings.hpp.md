@@ -192,8 +192,8 @@ data:
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
   - verify/verify-yosupo-string/yosupo-online-number-of-substrings.test.cpp
+  - verify/verify-yosupo-string/yosupo-online-longest-common-substring.test.cpp
 documentation_of: fast/string/OnlineSubstrings.hpp
 layout: document
 title: "\u672B\u5C3E\u8FFD\u52A0\u3067\u304D\u308B\u90E8\u5206\u6587\u5B57\u5217\u7D22\

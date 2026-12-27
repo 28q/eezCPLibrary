@@ -171,8 +171,8 @@ data:
   isVerificationFile: false
   path: daily/string/TandemAndMirrorWordConstructions.hpp
   requiredBy:
-  - tests/sequence_text2_36_samples.cpp
   - tests/sequence_text2_36.cpp
+  - tests/sequence_text2_36_samples.cpp
   timestamp: '2026-12-27 18:13:23+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
