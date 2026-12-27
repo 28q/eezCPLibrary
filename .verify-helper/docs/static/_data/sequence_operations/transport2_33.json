@@ -1,0 +1,142 @@
+[
+  {
+    "id": "equal-arrival-no-wait-dag-meeting",
+    "family": "transport",
+    "title": "異なる所要時間の二人が待たずに同時到着する最短時刻",
+    "problem": "前向きの経路網の各辺に二人分の所要時間が与えられる。二人が同じ駅を同時に出発し、途中で待たず経路を別々に選び、同じ終点に同時に着ける最早時刻を求める。",
+    "result": "上限以内での最早同時到着、なければ空",
+    "path": "daily/algorithm/NoWaitDagMeetingTime.hpp",
+    "aliases": [
+      "USACO2015JANSILVERMEETINGTIME",
+      "Meeting Time",
+      "待機できない二人",
+      "二種類の到達時刻集合"
+    ]
+  },
+  {
+    "id": "tree-route-xor-bit-pair-profile",
+    "family": "transport",
+    "title": "木の路線ラベルの排他的論理和を全駅対で集計",
+    "problem": "各辺に非負整数ラベルがある木が与えられる。全ての順序なし駅対の経路ラベル XOR について、各ビットが立つ対数と XOR 値の総和の剰余を求める。",
+    "result": "各ビットが立つ全駅対の数と総和の剰余",
+    "path": "daily/algorithm/TreeRouteXorPairProfile.hpp",
+    "aliases": [
+      "ABC201E",
+      "Xor Distances",
+      "木上経路のXOR総和",
+      "ビット別の全駅対頻度"
+    ]
+  },
+  {
+    "id": "partially-painted-adjacent-tree-stations",
+    "family": "transport",
+    "title": "一部の駅色を固定した木の隣接異色彩色数",
+    "problem": "木と各駅の色候補が与えられる。三色で各駅を塗り、隣接駅の色が必ず異なる塗り方の数を求める。",
+    "result": "隣接異色になるリスト彩色の総数の剰余",
+    "path": "daily/algorithm/ListedThreeColorTreeStations.hpp",
+    "aliases": [
+      "USACO2017DECGOLDBARNPAINTING",
+      "Barn Painting",
+      "木の部分的な彩色",
+      "三色の許可リスト"
+    ]
+  },
+  {
+    "id": "uniform-successors-station-colors",
+    "family": "transport",
+    "title": "同色駅の全行先が同色となる最大色数の駅分類",
+    "problem": "有向路線網が与えられる。同じ色の出発駅から一辺で進める全ての駅が同色になるように、色数を最大化して駅を分類する。最大色数のうち辞書順最小の色列を求める。",
+    "result": "色数を最大にした 0 始まりの辞書順最小色列",
+    "path": "daily/algorithm/UniformSuccessorStationColors.hpp",
+    "aliases": [
+      "USACO2020OPENGOLDFAVORITECOLORS",
+      "Favorite Colors",
+      "出発色ごとに行先色が一つ",
+      "強制される駅分類"
+    ]
+  },
+  {
+    "id": "spacetime-one-shot-pickups",
+    "family": "transport",
+    "title": "直線上の時刻つき集荷を一人一件で最大化",
+    "problem": "直線上の地点と時刻に作業員と荷物の出現イベントが与えられる。一人は出現後に速さ一以下で移動し一件だけ扱える。出現時刻にちょうど引き取れる総件数を最大化する。",
+    "result": "期限と移動制約を満たす最大引取数",
+    "path": "daily/algorithm/SpacetimeOneShotPickups.hpp",
+    "aliases": [
+      "USACO2022OPENGOLDAPPLECATCHING",
+      "Apple Catching",
+      "時刻と座標の一対一集荷",
+      "移動制約の大量同型イベント"
+    ]
+  },
+  {
+    "id": "earliest-arrivals-backward-time-flights",
+    "family": "transport",
+    "title": "到着が出発より過去でもよい航空券の最早到着",
+    "problem": "発着時刻つきの便と各駅の最短乗換時間が与えられる。到着時刻が出発より早い便も使えるとき、指定駅から各駅に到着可能な最も早い時刻を求める。",
+    "result": "各駅の最早到着時刻または未到達",
+    "path": "daily/algorithm/BackwardTimeFlightArrivals.hpp",
+    "aliases": [
+      "USACO2023FEBSILVERMOOROUTEII",
+      "Moo Route II",
+      "時間逆行便",
+      "乗換時間つき過去到着"
+    ]
+  },
+  {
+    "id": "first-visit-weighted-tree-service-tour",
+    "family": "transport",
+    "title": "最短巡回の中で初回到着時刻の重み付き総和を最小化",
+    "problem": "各駅に増加率が付いた木が与えられる。根から全駅を訪れる時間を最小化し、その中で各頂点の初回到着時刻と増加率の積の和を最小化する。根への帰着を要求するか選択できる。",
+    "result": "最短巡回時間とその中で最小の初回対応費",
+    "path": "daily/algorithm/FirstVisitWeightedTreeService.hpp",
+    "aliases": [
+      "USACO2023FEBGOLDFERTILIZINGPASTURES",
+      "Fertilizing Pastures",
+      "初回訪問の重み付き待ち時間",
+      "自由終点の最短巡回"
+    ]
+  },
+  {
+    "id": "last-uninvited-group-dispatch",
+    "family": "transport",
+    "title": "班の残り一人も呼ぶ規則で必要になる最小の招集集合",
+    "problem": "複数の班と初期参加者が与えられる。班内で未参加が一人になればその人を招集する。全ての班で規則を満たす最小参加集合を求める。",
+    "result": "必要十分な最小の招集駅集合",
+    "path": "daily/algorithm/LastGroupMemberDispatch.hpp",
+    "aliases": [
+      "USACO2013JANSILVERPARTYINVITATIONS",
+      "Party Invitations",
+      "残り一人の班員招集",
+      "班名簿の招集連鎖"
+    ]
+  },
+  {
+    "id": "alternating-expanding-phase-particle-removals",
+    "family": "transport",
+    "title": "反転間隔が一ずつ延びる直線駒の対消滅ラウンド",
+    "problem": "偶数個の駒が昇順座標に並び、初期の移動向きは右・左の交互。全駒は一秒、二秒、三秒と長くなる各区間の終わりに反転し、出会う二駒は消える。各駒が消えた初めての観測番号を求める。",
+    "result": "各駒の消える観測番号",
+    "path": "daily/algorithm/AlternatingPhaseParticlePairs.hpp",
+    "aliases": [
+      "USACO2024FEBGOLDQUANTUMMOOCHANICS",
+      "Quantum Moochanics",
+      "反転間隔が延びる粒子",
+      "隣接対の消失観測"
+    ]
+  },
+  {
+    "id": "moving-lane-frontline-observation",
+    "family": "transport",
+    "title": "横切る複数車線の移動区間で観測線の最前列に出る車両",
+    "problem": "異なる車線の各車両は同じ長さ一の区間で、各自一定の速さで右に進む。固定観測線を通過している間に、正の時間だけ最も手前に見える車両の集合を求める。",
+    "result": "正の時間だけ最前列になる全車両の入力番号",
+    "path": "daily/algorithm/MovingLaneFrontlineObservation.hpp",
+    "aliases": [
+      "USACO2015JANSILVERSTAMPEDE",
+      "Stampede",
+      "横断時刻の前列可視",
+      "観測線を横切る区間"
+    ]
+  }
+]

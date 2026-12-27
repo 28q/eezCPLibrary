@@ -118,7 +118,10 @@
       "leaf-departures-until-target-station",
       "expected-unmarked-hubs-in-seed-subtree",
       "largest-uniform-two-level-depot",
-      "partition-stations-into-equal-vertex-paths"
+      "partition-stations-into-equal-vertex-paths",
+      "tree-route-xor-bit-pair-profile",
+      "partially-painted-adjacent-tree-stations",
+      "first-visit-weighted-tree-service-tour"
     ]
   },
   {
@@ -158,7 +161,8 @@
       "tied-interview-server-possibilities",
       "turnaround-two-depot-train-stocks",
       "cyclic-group-capacity-rides",
-      "priority-prefix-service-lineup"
+      "priority-prefix-service-lineup",
+      "last-uninvited-group-dispatch"
     ]
   },
   {
@@ -217,7 +221,8 @@
       "best-no-worse-gift-redistribution",
       "concave-fare-reassignment-loss",
       "circular-capacity-unit-handoff-loss",
-      "minimum-total-minimax-freight-pairing"
+      "minimum-total-minimax-freight-pairing",
+      "spacetime-one-shot-pickups"
     ]
   },
   {
@@ -348,7 +353,8 @@
       "reachable-contact-candidates-after-exclusions",
       "single-road-additions-preserving-bipartiteness",
       "interval-hub-network-spanning-cost",
-      "minimum-station-closures-for-prefix-reach"
+      "minimum-station-closures-for-prefix-reach",
+      "uniform-successors-station-colors"
     ]
   },
   {
@@ -429,7 +435,8 @@
       "fixed-length-journeys-with-forbidden-roads",
       "one-way-transfer-exit-on-line",
       "dag-route-total-benefit-to-price",
-      "cyclic-journey-counts-with-sparse-exits"
+      "cyclic-journey-counts-with-sparse-exits",
+      "earliest-arrivals-backward-time-flights"
     ]
   },
   {
@@ -467,7 +474,10 @@
       "vine-reach-with-inherited-swing",
       "last-visitors-to-circular-stations",
       "limited-late-section-accelerations",
-      "no-passing-constant-cruise-speed"
+      "no-passing-constant-cruise-speed",
+      "equal-arrival-no-wait-dag-meeting",
+      "alternating-expanding-phase-particle-removals",
+      "moving-lane-frontline-observation"
     ]
   }
 ]
