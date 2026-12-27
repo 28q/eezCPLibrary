@@ -1,0 +1,274 @@
+{
+  "abc260_b": {
+    "source": "https://atcoder.jp/contests/abc260/tasks/abc260_b?lang=en",
+    "cases": [
+      [
+        "6 1 0 2\r\n80 60 80 60 70 70\r\n40 20 50 90 90 80\n",
+        "1\r\n4\r\n5\n"
+      ],
+      [
+        "5 2 1 2\r\n0 100 0 100 0\r\n0 0 100 100 0\n",
+        "1\r\n2\r\n3\r\n4\r\n5\n"
+      ],
+      [
+        "15 4 3 2\r\n30 65 20 95 100 45 70 85 20 35 95 50 40 15 85\r\n0 25 45 35 65 70 80 90 40 55 20 20 45 75 100\n",
+        "2\r\n4\r\n5\r\n6\r\n7\r\n8\r\n11\r\n14\r\n15\n"
+      ]
+    ]
+  },
+  "abc260_c": {
+    "source": "https://atcoder.jp/contests/abc260/tasks/abc260_c?lang=en",
+    "cases": [
+      [
+        "2 3 4\n",
+        "12\n"
+      ],
+      [
+        "1 5 5\n",
+        "0\n"
+      ],
+      [
+        "10 5 5\n",
+        "3942349900\n"
+      ]
+    ]
+  },
+  "abc299_b": {
+    "source": "https://atcoder.jp/contests/abc299/tasks/abc299_b?lang=en",
+    "cases": [
+      [
+        "4 2\r\n1 2 1 2\r\n6 3 4 5\n",
+        "4\n"
+      ],
+      [
+        "4 2\r\n1 3 1 4\r\n6 3 4 5\n",
+        "1\n"
+      ],
+      [
+        "2 1000000000\r\n1000000000 1\r\n1 1000000000\n",
+        "1\n"
+      ]
+    ]
+  },
+  "abc310_b": {
+    "source": "https://atcoder.jp/contests/abc310/tasks/abc310_b?lang=en",
+    "cases": [
+      [
+        "5 6\r\n10000 2 1 3\r\n15000 3 1 2 4\r\n30000 3 1 3 5\r\n35000 2 1 5\r\n100000 6 1 2 3 4 5 6\n",
+        "Yes\n"
+      ],
+      [
+        "4 4\r\n3 1 1\r\n3 1 2\r\n3 1 2\r\n4 2 2 3\n",
+        "No\n"
+      ],
+      [
+        "20 10\r\n72036 3 3 4 9\r\n7716 4 1 2 3 6\r\n54093 5 1 6 7 8 10\r\n25517 7 3 4 5 6 7 9 10\r\n96930 8 2 3 4 6 7 8 9 10\r\n47774 6 2 4 5 6 7 9\r\n36959 5 1 3 4 5 8\r\n46622 7 1 2 3 5 6 8 10\r\n34315 9 1 3 4 5 6 7 8 9 10\r\n54129 7 1 3 4 6 7 8 9\r\n4274 5 2 4 7 9 10\r\n16578 5 2 3 6 7 9\r\n61809 4 1 2 4 5\r\n1659 5 3 5 6 9 10\r\n59183 5 1 2 3 4 9\r\n22186 4 3 5 6 8\r\n98282 4 1 4 7 10\r\n72865 8 1 2 3 4 6 8 9 10\r\n33796 6 1 3 5 7 9 10\r\n74670 4 1 2 6 8\n",
+        "Yes\n"
+      ]
+    ]
+  },
+  "abc318_c": {
+    "source": "https://atcoder.jp/contests/abc318/tasks/abc318_c?lang=en",
+    "cases": [
+      [
+        "5 2 10\n7 1 6 3 6\n",
+        "20\n"
+      ],
+      [
+        "3 1 10\n1 2 3\n",
+        "6\n"
+      ],
+      [
+        "8 3 1000000000\n1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000 1000000000\n",
+        "3000000000\n"
+      ]
+    ]
+  },
+  "abc321_d": {
+    "source": "https://atcoder.jp/contests/abc321/tasks/abc321_d?lang=en",
+    "cases": [
+      [
+        "2 2 7\r\n3 5\r\n6 1\n",
+        "24\n"
+      ],
+      [
+        "1 3 2\r\n1\r\n1 1 1\n",
+        "6\n"
+      ],
+      [
+        "7 12 25514963\r\n2436426 24979445 61648772 23690081 33933447 76190629 62703497\r\n11047202 71407775 28894325 31963982 22804784 50968417 30302156 82631932 61735902 80895728 23078537 7723857\n",
+        "2115597124\n"
+      ]
+    ]
+  },
+  "abc364_c": {
+    "source": "https://atcoder.jp/contests/abc364/tasks/abc364_c?lang=en",
+    "cases": [
+      [
+        "4 7 18\r\n2 3 5 1\r\n8 8 1 4\n",
+        "2\n"
+      ],
+      [
+        "5 200000000000000 200000000000000\r\n1 1 1 1 1\r\n2 2 2 2 2\n",
+        "5\n"
+      ],
+      [
+        "8 30 30\r\n1 2 3 4 5 6 7 8\r\n8 7 6 5 4 3 2 1\n",
+        "6\n"
+      ]
+    ]
+  },
+  "abc364_e": {
+    "source": "https://atcoder.jp/contests/abc364/tasks/abc364_e?lang=en",
+    "cases": [
+      [
+        "4 8 4\n1 5\n3 2\n4 1\n5 3\n",
+        "3\n"
+      ],
+      [
+        "2 1 1\n3 2\n3 2\n",
+        "1\n"
+      ],
+      [
+        "2 100 100\n3 2\n3 2\n",
+        "2\n"
+      ],
+      [
+        "6 364 463\n230 381\n154 200\n328 407\n339 94\n193 10\n115 309\n",
+        "3\n"
+      ]
+    ]
+  },
+  "abc365_c": {
+    "source": "https://atcoder.jp/contests/abc365/tasks/abc365_c?lang=en",
+    "cases": [
+      [
+        "4 8\r\n1 3 2 4\n",
+        "2\n"
+      ],
+      [
+        "3 20\r\n5 3 2\n",
+        "infinite\n"
+      ],
+      [
+        "10 23\r\n2 5 6 5 2 1 7 9 7 2\n",
+        "2\n"
+      ]
+    ]
+  },
+  "abc376_e": {
+    "source": "https://atcoder.jp/contests/abc376/tasks/abc376_e?lang=en",
+    "cases": [
+      [
+        "3\n3 2\n3 7 6\n9 2 4\n5 3\n6 4 1 5 9\n8 6 5 1 7\n10 6\n61 95 61 57 69 49 46 47 14 43\n39 79 48 92 90 76 30 16 30 94\n",
+        "42\n60\n14579\n"
+      ]
+    ]
+  },
+  "abc389_e": {
+    "source": "https://atcoder.jp/contests/abc389/tasks/abc389_e?lang=en",
+    "cases": [
+      [
+        "3 9\r\n4 1 9\n",
+        "3\n"
+      ],
+      [
+        "10 1000\r\n2 15 6 5 12 1 7 9 17 2\n",
+        "53\n"
+      ]
+    ]
+  },
+  "abc393_e": {
+    "source": "https://atcoder.jp/contests/abc393/tasks/abc393_e?lang=en",
+    "cases": [
+      [
+        "5 2\r\n3 4 6 7 12\n",
+        "3\r\n4\r\n6\r\n1\r\n6\n"
+      ],
+      [
+        "3 3\r\n6 10 15\n",
+        "1\r\n1\r\n1\n"
+      ],
+      [
+        "10 3\r\n414003 854320 485570 52740 833292 625990 909680 885153 435420 221663\n",
+        "59\r\n590\r\n590\r\n879\r\n879\r\n590\r\n20\r\n879\r\n590\r\n59\n"
+      ]
+    ]
+  },
+  "arc139_b": {
+    "source": "https://atcoder.jp/contests/arc139/tasks/arc139_b?lang=en",
+    "cases": [
+      [
+        "5\r\n10 3 5 2 3 6\r\n10 3 5 1 1000000000 1000000000\r\n139 2 139 1 1 1\r\n139 1 1 1 1 1\r\n139 7 10 3845 26982 30923\n",
+        "11\r\n10\r\n1\r\n139\r\n436604\n"
+      ]
+    ]
+  },
+  "arc146_b": {
+    "source": "https://atcoder.jp/contests/arc146/tasks/arc146_b?lang=en",
+    "cases": [
+      [
+        "4 8 2\r\n1 2 4 8\n",
+        "10\n"
+      ],
+      [
+        "5 345 3\r\n111 192 421 390 229\n",
+        "461\n"
+      ]
+    ]
+  },
+  "arc158_c": {
+    "source": "https://atcoder.jp/contests/arc158/tasks/arc158_c?lang=en",
+    "cases": [
+      [
+        "2\r\n53 28\n",
+        "36\n"
+      ],
+      [
+        "1\r\n999999999999999\n",
+        "135\n"
+      ],
+      [
+        "5\r\n123 456 789 101 112\n",
+        "321\n"
+      ]
+    ]
+  },
+  "abc057_d_mean": {
+    "source": "https://atcoder.jp/contests/abc057/tasks/abc057_d?lang=en",
+    "cases": [
+      [
+        "5 2 2\r\n1 2 3 4 5\n",
+        "4.500000\n"
+      ],
+      [
+        "4 2 3\r\n10 20 10 10\n",
+        "15.000000\n"
+      ],
+      [
+        "5 1 5\r\n1000000000000000 999999999999999 999999999999998 999999999999997 999999999999996\n",
+        "1000000000000000.000000\n"
+      ]
+    ],
+    "rel_tol": 1e-09,
+    "encoding": "First public output field (mean); checked with tolerance."
+  },
+  "abc057_d_count": {
+    "source": "https://atcoder.jp/contests/abc057/tasks/abc057_d?lang=en",
+    "cases": [
+      [
+        "5 2 2\r\n1 2 3 4 5\n",
+        "1\n"
+      ],
+      [
+        "4 2 3\r\n10 20 10 10\n",
+        "3\n"
+      ],
+      [
+        "5 1 5\r\n1000000000000000 999999999999999 999999999999998 999999999999997 999999999999996\n",
+        "1\n"
+      ]
+    ],
+    "encoding": "Second public output field (number of optimal subsets); exact."
+  }
+}

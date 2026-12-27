@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-distinct-pack-collector",
+    "family": "multiset",
+    "title": "一パック内は重複なしのカードを買い足し、全種類が集まる期待パック数を求める",
+    "problem": "全 $C$ 種類から異なる $D$ 種を一様に選んだカードが一パックに入る。パック同士は独立で、初期所持は0種類。",
+    "result": "全種類がそろうまでに買うパック数の期待値を返す",
+    "path": "daily/algorithm/DistinctPackCollector.hpp",
+    "aliases": [
+      "GCJ2009 Collecting Cards",
+      "coupon collector packs without replacement",
+      "カード収集 パック内重複なし 期待個数"
+    ]
+  },
+  {
+    "id": "bag-exposed-cylinder-syrup",
+    "family": "multiset",
+    "title": "円筒を選んで積み、側面と上から見える面の面積を最大化する",
+    "problem": "底面半径と高さが既知の円筒から $K$ 個を選び、大きい半径のものから下に積める。側面全てと、上方向に露出する水平面を数える。",
+    "result": "面積を $\\pi$ で割った最大整数値と、選んだ元添字を返す",
+    "path": "daily/algorithm/ExposedCylinderSyrup.hpp",
+    "aliases": [
+      "GCJ2017 Ample Syrup",
+      "pancake stack exposed area",
+      "円筒 側面 露出 上面 最大"
+    ]
+  },
+  {
+    "id": "bag-daily-career-percentages",
+    "family": "multiset",
+    "title": "今日の試合数の上限を守って今日と通算の二つの勝率を同時に実現する",
+    "problem": "今日少なくとも一試合、多くても $N$ 試合行う。今日の勝率と過去を含む通算勝率がそれぞれ指定した整数パーセントにぴったり一致する必要がある。",
+    "result": "実現できる勝敗数の一例を今日と過去に分けて返す",
+    "path": "daily/algorithm/DailyCareerPercentages.hpp",
+    "aliases": [
+      "GCJ2011 FreeCell Statistics",
+      "whole percentage daily overall games",
+      "整数勝率 今日 通算 試合数"
+    ]
+  },
+  {
+    "id": "bag-upgrade-cookie-farms",
+    "family": "multiset",
+    "title": "生産物を農場に再投資するか待つかを選び目標量への到達時刻を最小にする",
+    "problem": "生産速度 $r$ で資源を得る。農場を同価格 $C$ で買うと速度が毎回 $F$ 増える。初期資源は0、売却は不可。",
+    "result": "目標量 $X$ を同時に保有できる最短時間と、その農場購入数を返す",
+    "path": "daily/algorithm/UpgradeCookieFarms.hpp",
+    "aliases": [
+      "GCJ2014 Cookie Clicker Alpha",
+      "continuous reinvestment farm break-even",
+      "農場 生産速度 再投資 到達時間"
+    ]
+  },
+  {
+    "id": "bag-reserved-seat-promotions",
+    "family": "multiset",
+    "title": "希望席付きの券を運行回に分け、必要回数と前席への昇格数を順に最小化する",
+    "problem": "各券に顧客と希望席番号がある。一回の運行に各顧客・各席は一度まで。希望席か、それより小さい番号の席を使え、後者なら昇格一件と数える。",
+    "result": "全券を使うための最少運行回数と、その回数における最少昇格数を返す",
+    "path": "daily/algorithm/ReservedSeatPromotions.hpp",
+    "aliases": [
+      "GCJ2017 Roller Coaster Scheduling",
+      "ticket promotion seat rides",
+      "希望座席 昇格 運行回 最小"
+    ]
+  },
+  {
+    "id": "bag-equal-serving-piece-cuts",
+    "family": "multiset",
+    "title": "注文数だけ同じ大きさの品片を取り出す最小切断回数を求める",
+    "problem": "品の大きさは正整数、一本の切断で一つの品片を任意の正の大きさ二つに分ける。作る共通の一人前の大きさは自由で、余りは捨ててよい。",
+    "result": "指定人数への同量提供に必要な最少切断回数と共通量の既約分数を返す",
+    "path": "daily/algorithm/EqualServingPieceCuts.hpp",
+    "aliases": [
+      "GCJ2020 Oversized Pancake Choppers",
+      "fewest cuts equal rational servings",
+      "同量 分配 余り破棄 最少カット"
+    ]
+  },
+  {
+    "id": "bag-image-group-median-prize",
+    "family": "multiset",
+    "title": "全品を非空の指定群数に分け、各群の中央値の和を最大化する",
+    "problem": "整数評価の列を $M$ 個の空でないグループに分ける。偶数個の中央値は中央二項の算術平均とする。",
+    "result": "最大の中央値和の2倍を、半整数の丸めなしで返す",
+    "path": "daily/algorithm/ImageGroupMedianPrize.hpp",
+    "aliases": [
+      "Kick Start 2022 Image Labeler",
+      "image labeler group medians",
+      "画像分類 中央値合計 最大化"
+    ]
+  },
+  {
+    "id": "bag-asymmetric-teaching-pairs",
+    "family": "multiset",
+    "title": "一人がもう一人に未知の技能を少なくとも一つ教えられる順序対数を求める",
+    "problem": "各人が習得した少数の技能の集合が与えられる。$A$ が持ち $B$ が持たない技能があれば $A$ は $B$ に教えられる。",
+    "result": "教える側・学ぶ側を区別した人物対数を返す",
+    "path": "daily/algorithm/AsymmetricTeachingPairs.hpp",
+    "aliases": [
+      "Kick Start 2019 Teach Me",
+      "skills strict teaching ordered pairs",
+      "技能 教えられる 片方向 部分集合"
+    ]
+  },
+  {
+    "id": "bag-mentor-rating-ceilings",
+    "family": "multiset",
+    "title": "本人を除いて評価の倍率条件を満たす指導者の最高評価を全員分求める",
+    "problem": "各人に非負の評価がある。人 $i$ の指導者は自分以外で、評価が本人の $K$ 倍以下ならよい。同じ指導者は何人でも指導できる。",
+    "result": "各人について評価最大の適格な指導者の元番号、いなければ解なしを返す",
+    "path": "daily/algorithm/MentorRatingCeilings.hpp",
+    "aliases": [
+      "Kick Start 2022 Students and Mentors",
+      "students and mentors rating upper bound",
+      "自分以外 適格最高評価 指導"
+    ]
+  },
+  {
+    "id": "bag-fractional-two-activity-frontier",
+    "family": "multiset",
+    "title": "時間枠を二活動に連続的に分け、目標成果の組が同時に実現できるか判定する",
+    "problem": "各枠を100%一方に使うとそれぞれ $C_i,E_i$ の成果があり、実数割合でどちらへも分割できる。複数の目標 $(C,E)$ を照会する。",
+    "result": "全枠で両方の成果を指定以上にできるか、浮動小数の丸めなしで答える",
+    "path": "daily/algorithm/FractionalTwoActivityFrontier.hpp",
+    "aliases": [
+      "Kick Start 2019 Code-Eat Switcher",
+      "code eat fractional tradeoff frontier",
+      "時間配分 二目標 分数ナップサック"
+    ]
+  },
+  {
+    "id": "bag-time-decaying-energy-stones",
+    "family": "multiset",
+    "title": "得点が時間で目減りする石を使う順序と採否を選んで最大合計を求める",
+    "problem": "各石には使用にかかる時間、時刻0での得点、単位時間あたりの落ち幅がある。得点は使用開始時に決まり、負にはならない。一度に一つだけ使える。",
+    "result": "一部を好きな順に使って得る最大得点を返す",
+    "path": "daily/algorithm/TimeDecayingEnergyStones.hpp",
+    "aliases": [
+      "Kick Start 2019 Energy Stones",
+      "energy stones scheduling decaying rewards",
+      "消耗品 時間減衰 使う順番"
+    ]
+  },
+  {
+    "id": "bag-isosceles-trapezoid-sticks",
+    "family": "multiset",
+    "title": "平行四辺形でない正面積の二等辺台形を作れる四本の棒の選択数を求める",
+    "problem": "正の長さを持つ棒が与えられる。四本を選んで、二本の脚は等長で二本の平行底辺は異長である正面積の台形を作る。",
+    "result": "同一の四本は配置によらず一回として選び方を数える",
+    "path": "daily/algorithm/IsoscelesTrapezoidStickCounts.hpp",
+    "aliases": [
+      "Kick Start 2017 Trapezoid Counting",
+      "isosceles trapezoid four sticks",
+      "二等辺台形 四本 棒 正面積"
+    ]
+  }
+]
