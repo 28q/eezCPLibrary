@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-point-assignment-alternating-deletion-queries",
+    "family": "text",
+    "title": "点置換のたびに指定区間を交互列へ直す最少削除数を求める",
+    "problem": "文字列への点置換と区間問合せに対し、区間内で同じ文字が隣り合わなくなるまでに必要な最少削除数を求める。",
+    "result": "非破壊な区間別最少削除数",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-point-assignment-alternating-deletion-queries",
+    "aliases": [
+      "LC3777",
+      "Minimum Deletions to Make Alternating Substring",
+      "動的ランの削除数",
+      "点変更と交互性修復"
+    ]
+  },
+  {
+    "id": "text-single-bit-raise-adjacent-pair-reset-plan",
+    "family": "text",
+    "title": "0の単点昇格と隣接11の同時消去で目標二進列を作る",
+    "problem": "等長の二進列に対し、0を1にする操作と隣接11を00にする操作によって一方を他方へ変換する最短手順を求める。",
+    "result": "実行可能な最短操作列、または不可能",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-single-bit-raise-adjacent-pair-reset-plan",
+    "aliases": [
+      "LC3980",
+      "Minimum Operations to Transform Binary String",
+      "隣接11のリセット",
+      "片方向昇格と辺被覆"
+    ]
+  },
+  {
+    "id": "text-repair-two-forbidden-binary-subsequences",
+    "family": "text",
+    "title": "011と110のどちらも部分列に持たない最小反転語を作る",
+    "problem": "二進列に対し、011と110がいずれも部分列として現れない語へ変える最少点反転数を求める。",
+    "result": "最少反転数と完成語",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-repair-two-forbidden-binary-subsequences",
+    "aliases": [
+      "LC3922",
+      "Minimum Flips to Make Binary String Coherent",
+      "011と110を同時回避",
+      "部分列禁止の二進修復"
+    ]
+  },
+  {
+    "id": "text-equalize-binary-rows-with-swap-cross-flip",
+    "family": "text",
+    "title": "列内交換・同位置の行間交換・反転を使い二行を一致させる",
+    "problem": "同長の二進列2本と3種類の料金に対し、各列内の2位置交換、対応位置の2列間交換、任意の1ビット反転で両列を一致させる最少費用を求める。",
+    "result": "最少費用、異なる長さなら解なし",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-equalize-binary-rows-with-swap-cross-flip",
+    "aliases": [
+      "LC3800",
+      "Minimum Cost to Make Two Binary Strings Equal",
+      "二行の同位置交換と列内スワップ",
+      "不一致の向き別料金"
+    ]
+  },
+  {
+    "id": "text-count-target-shuffles-of-two-nonempty-subsequences",
+    "family": "text",
+    "title": "二語それぞれの非空部分列を混ぜて目標を作る埋め込み数を求める",
+    "problem": "二語 $A,B$ と目標語 $T$ に対し、両方の語から1文字以上を選び、語内順序を保って混ぜて $T$ を作る方法を数える。",
+    "result": "使用した添字と所属の異なる方法数を指定法で返す",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-count-target-shuffles-of-two-nonempty-subsequences",
+    "aliases": [
+      "LC3981",
+      "Count Distinct Ways to Form Target from Two Strings",
+      "部分列のシャッフル埋め込み",
+      "両方の語の非空使用"
+    ]
+  },
+  {
+    "id": "text-least-subsequence-retaining-each-letter-at-least-once",
+    "family": "text",
+    "title": "最後の1個を消せないときの辞書順最小の残り語を求める",
+    "problem": "英小文字列で、現在2個以上ある文字の好きな1個を消せる。0回以上の削除で得られる辞書順最小の語を求める。",
+    "result": "必要なら同じ文字を複数回残す最小語",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-least-subsequence-retaining-each-letter-at-least-once",
+    "aliases": [
+      "LC3816",
+      "Lexicographically Smallest String After Deleting Duplicate Characters",
+      "各文字を最低1個残す",
+      "重複保持が有利な辞書順部分列"
+    ]
+  },
+  {
+    "id": "text-longest-factor-palindrome-after-one-erasure",
+    "family": "text",
+    "title": "ちょうど1文字消すと回文になる最長連続区間を求める",
+    "problem": "文字列に対し、区間内の1文字を消すと回文になる最長の非空連続区間を求める。",
+    "result": "最長の半開区間。同長なら最左。空入力は空区間",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-longest-factor-palindrome-after-one-erasure",
+    "aliases": [
+      "LC3844",
+      "Longest Almost-Palindromic Substring",
+      "1消去で回文となる部分語",
+      "近似回文の最長区間"
+    ]
+  },
+  {
+    "id": "text-count-binary-words-glued-from-odd-monochrome-runs",
+    "family": "text",
+    "title": "奇数長の単色片から異色境界で合成できる語数を求める",
+    "problem": "奇数長の単色語を出発点とし、端の文字が異なる2語だけを連結できる。長さ $N$ の異なる完成二進語の個数を求める。",
+    "result": "指定法における完成語数",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-count-binary-words-glued-from-odd-monochrome-runs",
+    "aliases": [
+      "LC4073",
+      "Count Good Strings",
+      "境界異色の連結文法",
+      "奇数ラン分割の語数"
+    ]
+  },
+  {
+    "id": "text-priority-close-equal-letter-merges",
+    "family": "text",
+    "title": "更新後の距離に従い優先順で近い同字を合流させる",
+    "problem": "文字列で現在位置の距離が $K$ 以下の同字対を選び、右側を消す。左端が最小、次に右端が最小の対を毎回使った後の語を求める。",
+    "result": "最終語と各合流の元添字対",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-priority-close-equal-letter-merges",
+    "aliases": [
+      "LC3853",
+      "Merge Close Characters",
+      "削除で縮む距離の同字併合",
+      "最左優先の文字合流"
+    ]
+  },
+  {
+    "id": "text-disjoint-single-use-wildcard-rewrite-cover",
+    "family": "text",
+    "title": "重ならない1回限りのワイルドカード置換で目標語を作る",
+    "problem": "同長の二語と、入力側だけにワイルドカードを含められる等長の置換候補が与えられる。使用区間を重ねずに目標語を作る最少費用を求める。",
+    "result": "最少費用と採用した開始位置・ルールID、または不可能",
+    "path": "daily/string/BinaryRepairsAndIndexedRewrites.hpp",
+    "anchor": "text-disjoint-single-use-wildcard-rewrite-cover",
+    "aliases": [
+      "LC3995",
+      "Minimum Cost to Convert String III",
+      "非重複ワイルドカード編集",
+      "同じ位置の再利用なし"
+    ]
+  }
+]

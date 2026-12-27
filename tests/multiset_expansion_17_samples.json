@@ -1,0 +1,158 @@
+{
+  "collecting_cards": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2009/round_1a/collecting_cards/problem_statement/collecting_cards_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2009/round_1a/collecting_cards/problem_statement/collecting_cards_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2 1\n",
+        "3.0000000\n"
+      ],
+      [
+        "3 2\n",
+        "2.5000000\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Numbered official floating-point cases split individually for numeric tolerance comparisons."
+  },
+  "freecell_statistics": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2011/round_1a/freecell_statistics/problem_statement/freecell_statistics_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2011/round_1a/freecell_statistics/problem_statement/freecell_statistics_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n1 100 50\n10 10 100\n9 80 56\n",
+        "Case #1: Possible\nCase #2: Broken\nCase #3: Possible\n"
+      ]
+    ]
+  },
+  "cookie_clicker_alpha": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2014/qualification_round/cookie_clicker_alpha/problem_statement/cookie_clicker_alpha_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2014/qualification_round/cookie_clicker_alpha/problem_statement/cookie_clicker_alpha_sample_ts1_output.txt",
+    "cases": [
+      [
+        "30.0 1.0 2.0\n",
+        "1.0000000\n"
+      ],
+      [
+        "30.0 2.0 100.0\n",
+        "39.1666667\n"
+      ],
+      [
+        "30.50000 3.14159 1999.19990\n",
+        "63.9680013\n"
+      ],
+      [
+        "500.0 4.0 2000.0\n",
+        "526.1904762\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Numbered official floating-point cases split individually for numeric tolerance comparisons."
+  },
+  "ample_syrup": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2017/round_1c/ample_syrup/problem_statement/ample_syrup_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2017/round_1c/ample_syrup/problem_statement/ample_syrup_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2 1 100 20 200 10\n",
+        "138230.076757951\n"
+      ],
+      [
+        "2 2 100 20 200 10\n",
+        "150796.447372310\n"
+      ],
+      [
+        "3 2 100 10 100 10 100 10\n",
+        "43982.297150257\n"
+      ],
+      [
+        "4 2 9 3 7 1 10 1 8 4\n",
+        "625.176938064\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Numbered official floating-point cases split individually for numeric tolerance comparisons."
+  },
+  "roller_coaster_scheduling": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2017/round_2/roller_coaster_scheduling/problem_statement/roller_coaster_scheduling_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2017/round_2/roller_coaster_scheduling/problem_statement/roller_coaster_scheduling_sample_ts1_output.txt",
+    "cases": [
+      [
+        "5\n2 2 2\n2 1\n2 2\n2 2 2\n1 1\n1 2\n2 2 2\n1 1\n2 1\n1000 1000 4\n3 2\n2 1\n3 3\n3 1\n3 3 5\n3 1\n2 2\n3 3\n2 2\n3 1\n",
+        "Case #1: 1 1\nCase #2: 2 0\nCase #3: 2 0\nCase #4: 2 1\nCase #5: 2 1\n"
+      ]
+    ]
+  },
+  "oversized_pancake_choppers": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2020/round_1c/oversized_pancake_choppers/problem_statement/oversized_pancake_choppers_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2020/round_1c/oversized_pancake_choppers/problem_statement/oversized_pancake_choppers_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n1 3\n1\n5 2\n10 5 359999999999 123456789 10\n2 3\n8 4\n3 2\n1 2 3\n",
+        "Case #1: 2\nCase #2: 0\nCase #3: 1\nCase #4: 1\n"
+      ]
+    ]
+  },
+  "trapezoid_counting": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2017/round_e/trapezoid_counting/problem_statement/trapezoid_counting_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2017/round_e/trapezoid_counting/problem_statement/trapezoid_counting_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n5\n2 3 3 4 3\n4\n1 5 3 1\n4\n2 2 3 3\n9\n3 4 1 4 2 5 3 1 3\n",
+        "Case #1: 5\nCase #2: 0\nCase #3: 0\nCase #4: 73\n"
+      ]
+    ]
+  },
+  "energy_stones": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_b/energy_stones/problem_statement/energy_stones_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_b/energy_stones/problem_statement/energy_stones_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n3\n10 4 1000\n10 3 1000\n10 8 1000\n2\n10 2 0\n10 3 0\n",
+        "Case #1: 8\nCase #2: 5\n"
+      ]
+    ]
+  },
+  "code-eat_switcher": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_e/code-eat_switcher/problem_statement/code-eat_switcher_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_e/code-eat_switcher/problem_statement/code-eat_switcher_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n4 2\n3 8\n6 10\n0 18\n3 13\n10 0\n7 3\n1 2\n4 4\n4 4\n0 0\n",
+        "Case #1: YYNY\nCase #2: Y\n"
+      ]
+    ]
+  },
+  "teach_me": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_f/teach_me/problem_statement/teach_me_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2019/round_f/teach_me/problem_statement/teach_me_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n4 100\n4 80 90 100 5\n1 90\n1 80\n3 80 90 100\n3 30\n4 10 11 12 13\n4 10 11 12 13\n5 25 26 27 28 29\n",
+        "Case #1: 7\nCase #2: 4\n"
+      ]
+    ]
+  },
+  "image_labeler": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_d/image_labeler/problem_statement/image_labeler_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_d/image_labeler/problem_statement/image_labeler_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3 2 11 24 10\n",
+        "34.5\n"
+      ]
+    ],
+    "rel_tol": 1e-07,
+    "encoding": "Numbered official floating-point cases split individually for numeric tolerance comparisons."
+  },
+  "students_and_mentors": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_e/students_and_mentors/problem_statement/students_and_mentors_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2022/round_e/students_and_mentors/problem_statement/students_and_mentors_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n3\n2000 1500 1900\n5\n1000 600 1000 2300 1800\n2\n2500 1200\n",
+        "Case #1: 1900 2000 2000\nCase #2: 1800 1000 1800 1800 2300\nCase #3: 1200 -1\n"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "id": "partition-by-minimum-owner-reward",
+    "family": "range",
+    "title": "各区間の最小キーの得点が最大になる切り方を復元する",
+    "problem": "各位置がキーと得点を持つ列を非空連続区間に分割する。各区間の最小キーの位置の得点を加えた総和の最大値を求める。",
+    "result": "最適総得点と各区間の右端。最小キーが並んだ場合は最右の位置がその区間を代表する。",
+    "path": "daily/algorithm/MinimumOwnerPartitionReward.hpp",
+    "aliases": [
+      "CF1482E",
+      "Skyline Photo",
+      "最低位置の価値による分割"
+    ]
+  },
+  {
+    "id": "monthly-income-constrained-offer-selection",
+    "family": "range",
+    "title": "収入は翌期から使える場合の時系列購入報酬を最大化する",
+    "problem": "資金零で始まり、各期に一度だけ提示される品を買うか見送る。毎期末に同じ収入を得る。借入なしで実現できる総報酬の最大値を求める。",
+    "result": "最大報酬と、同じ報酬なら最少の支払額。",
+    "path": "daily/algorithm/IncomeConstrainedOffers.hpp",
+    "aliases": [
+      "CF1974E",
+      "CF1974G",
+      "Money Buys Happiness",
+      "収入時刻つき購入予算"
+    ]
+  },
+  {
+    "id": "dynamic-longest-almost-increasing-subsequence",
+    "family": "range",
+    "title": "一点更新しながら非増加三連を含まない最長部分列を求める",
+    "problem": "整数列の各区間から選ぶ部分列に、三つ続けて非増加となる位置がないようにする。最長部分列長を取得し、一点の値も更新できる。",
+    "result": "指定半開区間で残せる最大の要素数。",
+    "path": "daily/algorithm/AlmostIncreasingRangeIndex.hpp",
+    "aliases": [
+      "CF1817A",
+      "Almost Increasing Subsequence",
+      "非増加三連を避ける最長部分列"
+    ]
+  },
+  {
+    "id": "one-appointment-relocation-max-pre-rest",
+    "family": "range",
+    "title": "予定日を一つ動かして各予定直前の最短休みを延ばす",
+    "problem": "異なる日に一件ずつ予定がある。高々一件を空き日のどこかに移した後、各予定の直前にある連続した空き日数の最小を最大化する。",
+    "result": "最大化した休み日数、動かす元の添字と新しい日。変更なしは添字 −1。",
+    "path": "daily/algorithm/SingleAppointmentRestRelocation.hpp",
+    "aliases": [
+      "CF1650E",
+      "Rescheduling the Exam",
+      "一日移動で最短休みを伸ばす"
+    ]
+  },
+  {
+    "id": "capacity-switch-outage-order-index",
+    "family": "range",
+    "title": "休業期間の前後で生産上限が切り替わる受注数を求める",
+    "problem": "日別受注数を更新し、指定区間を休業したときの出荷総数を求める。休業前と後では一日あたり生産上限が異なり、注文はその日だけ有効。",
+    "result": "現在の受注を反映した最大出荷件数。",
+    "path": "daily/algorithm/RepairOutageOrderIndex.hpp",
+    "aliases": [
+      "CF627B",
+      "Factory Repairs",
+      "休止窓の前後で異なる処理上限"
+    ]
+  },
+  {
+    "id": "endpoint-absolute-difference-overwrite-max",
+    "family": "range",
+    "title": "区間を両端の絶対差で上書きして最大総和を作る",
+    "problem": "非負整数列で、長さ二以上の連続区間を選び、その全点を操作前の両端値の絶対差にする。到達可能な最大総和と具体的な操作を求める。",
+    "result": "最大総和と、実行順に並べた0始まり半開区間。",
+    "path": "daily/algorithm/EndpointGapOverwriteMaximum.hpp",
+    "aliases": [
+      "CF1763C",
+      "Another Array Problem",
+      "両端差による一括書換え"
+    ]
+  },
+  {
+    "id": "choose-start-against-adversarial-interval-expansion",
+    "family": "range",
+    "title": "どの隣から順に広がっても必要値に届く最小初期量を求める",
+    "problem": "列の始点を一つ選び、処理済み区間の左右どちらかの隣へ一箇所ずつ進める。配れる値は一箇所ごとに一ずつ減る。どんな順序でも各点の必要値を満たす最小初期量を求める。",
+    "result": "最少初期量と達成する開始位置。空列は (0,−1)。",
+    "path": "daily/algorithm/AdversarialIntervalExpansionStart.hpp",
+    "aliases": [
+      "CF1901D",
+      "Yet Another Monster Fight",
+      "左右任意の拡張順に耐える初期量"
+    ]
+  },
+  {
+    "id": "budget-limited-horizontal-tower-slices",
+    "family": "range",
+    "title": "高さ一括切下げの一回の量を制限して最少回で揃える",
+    "problem": "各操作で高さ $h$ を選び、これを超える全ての塔を $h$ に切り下げる。一操作で削除できる総量に上限があるとき、全てを同じ高さにする最少回数を求める。",
+    "result": "最少操作数。許される切り下げが足りなければ nullopt。",
+    "path": "daily/algorithm/BudgetHorizontalTowerSlices.hpp",
+    "aliases": [
+      "CF1065C",
+      "Make It Equal",
+      "水平スライスの一回容量"
+    ]
+  }
+]

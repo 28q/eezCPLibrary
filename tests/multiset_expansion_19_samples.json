@@ -1,0 +1,155 @@
+{
+  "juice": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2008/world_finals/juice/problem_statement/juice_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2008/world_finals/juice/problem_statement/juice_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n3\n10000 0 0\n0 10000 0\n0 0 10000\n3\n5000 0 0\n0 2000 0\n0 0 4000\n5\n0 1250 0\n3000 0 3000\n1000 1000 1000\n2000 1000 2000\n1000 3000 2000\n",
+        "Case #1: 1\nCase #2: 2\nCase #3: 5\n"
+      ]
+    ]
+  },
+  "rpi": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2011/round_1b/rpi/problem_statement/rpi_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2011/round_1b/rpi/problem_statement/rpi_sample_ts1_output.txt",
+    "cases": [
+      [
+        "0\n3\n.10\n0.1\n10.\n",
+        "0.5\n"
+      ],
+      [
+        "1\n3\n.10\n0.1\n10.\n",
+        "0.5\n"
+      ],
+      [
+        "2\n3\n.10\n0.1\n10.\n",
+        "0.5\n"
+      ],
+      [
+        "0\n4\n.11.\n0.00\n01.1\n.10.\n",
+        "0.645833333333\n"
+      ],
+      [
+        "1\n4\n.11.\n0.00\n01.1\n.10.\n",
+        "0.368055555556\n"
+      ],
+      [
+        "2\n4\n.11.\n0.00\n01.1\n.10.\n",
+        "0.604166666667\n"
+      ],
+      [
+        "3\n4\n.11.\n0.00\n01.1\n.10.\n",
+        "0.395833333333\n"
+      ]
+    ],
+    "encoding": "Numbered official sample cases are compared per scalar; RPI prepends the output row index to the complete case.",
+    "rel_tol": 1e-07
+  },
+  "dancing_with_the_googlers": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2012/qualification_round/dancing_with_the_googlers/problem_statement/dancing_with_the_googlers_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2012/qualification_round/dancing_with_the_googlers/problem_statement/dancing_with_the_googlers_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n3 1 5 15 13 11\n3 0 8 23 22 21\n2 1 1 8 0\n6 2 8 29 20 8 18 18 21\n",
+        "Case #1: 3\nCase #2: 2\nCase #3: 1\nCase #4: 3\n"
+      ]
+    ]
+  },
+  "manage_your_energy": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2013/round_1a/manage_your_energy/problem_statement/manage_your_energy_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2013/round_1a/manage_your_energy/problem_statement/manage_your_energy_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3\n5 2 2\n2 1\n5 2 2\n1 2\n3 3 4\n4 1 3 5\n",
+        "Case #1: 12\nCase #2: 12\nCase #3: 39\n"
+      ]
+    ]
+  },
+  "mushroom_monster": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_1a/mushroom_monster/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2015/round_1a/mushroom_monster/problem_statement/problem.html",
+    "cases": [
+      [
+        "4\n4\n10 5 15 5\n2\n100 100\n8\n81 81 81 81 81 81 81 0\n6\n23 90 40 0 100 9\n",
+        "Case #1: 15 25\nCase #2: 0 0\nCase #3: 81 567\nCase #4: 181 244\n"
+      ]
+    ]
+  },
+  "red_tape_committee": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2016/round_2/red_tape_committee/problem_statement/red_tape_committee_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2016/round_2/red_tape_committee/problem_statement/red_tape_committee_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2 2\n0.50 0.50\n",
+        "0.5\n"
+      ],
+      [
+        "4 2\n0.00 0.00 1.00 1.00\n",
+        "1.0\n"
+      ],
+      [
+        "3 2\n0.75 1.00 0.50\n",
+        "0.5\n"
+      ]
+    ],
+    "encoding": "Numbered official sample cases are compared per scalar; RPI prepends the output row index to the complete case.",
+    "rel_tol": 1e-07
+  },
+  "rounding_error": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_1b/rounding_error/problem_statement/rounding_error_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_1b/rounding_error/problem_statement/rounding_error_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n3 2\n1 1\n10 3\n1 3 2\n6 2\n3 1\n9 8\n1 1 1 1 1 1 1 1\n",
+        "Case #1: 100\nCase #2: 100\nCase #3: 101\nCase #4: 99\n"
+      ]
+    ]
+  },
+  "graceful_chainsaw_jugglers": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_2/graceful_chainsaw_jugglers/problem_statement/graceful_chainsaw_jugglers_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2018/round_2/graceful_chainsaw_jugglers/problem_statement/graceful_chainsaw_jugglers_sample_ts1_output.txt",
+    "cases": [
+      [
+        "2\n2 0\n4 5\n",
+        "Case #1: 1\nCase #2: 5\n"
+      ]
+    ]
+  },
+  "3d_printing": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2022/qualification_round/3d_printing/problem_statement/problem.html",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/codejam/2022/qualification_round/3d_printing/problem_statement/problem.html",
+    "cases": [
+      [
+        "3\n300000 200000 300000 500000\n300000 200000 500000 300000\n300000 500000 300000 200000\n1000000 1000000 0 0\n0 1000000 1000000 1000000\n999999 999999 999999 999999\n768763 148041 178147 984173\n699508 515362 534729 714381\n949704 625054 946212 951187\n",
+        "Case #1: 1\nCase #2: 0\nCase #3: 1\n"
+      ]
+    ],
+    "encoding": "Non-unique witness: expected objective normalized to existence. Adapter checks all color bounds for every printer and validates exact total."
+  },
+  "product_triplets": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2018/round_g/product_triplets/problem_statement/product_triplets_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2018/round_g/product_triplets/problem_statement/product_triplets_sample_ts1_output.txt",
+    "cases": [
+      [
+        "4\n6\n5 2 4 6 3 1\n6\n2 4 8 16 32 64\n3\n1 1 1\n3\n200000 200000 200000\n",
+        "Case #1: 1\nCase #2: 6\nCase #3: 1\nCase #4: 0\n"
+      ]
+    ]
+  },
+  "yeetzhee": {
+    "source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_f/yeetzhee/problem_statement/yeetzhee_sample_ts1_input.txt",
+    "answer_source": "https://raw.githubusercontent.com/google/coding-competitions-archive/main/kickstart/2020/round_f/yeetzhee/problem_statement/yeetzhee_sample_ts1_output.txt",
+    "cases": [
+      [
+        "3 6 2\n1\n2\n",
+        "4.7\n"
+      ],
+      [
+        "5 2 1\n5\n",
+        "9.0\n"
+      ]
+    ],
+    "encoding": "Numbered official sample cases are compared per scalar; RPI prepends the output row index to the complete case.",
+    "rel_tol": 1e-07
+  }
+}

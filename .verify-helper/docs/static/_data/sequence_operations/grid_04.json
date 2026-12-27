@@ -18,7 +18,7 @@
     "id": "rolling-block-route",
     "family": "grid",
     "title": "縦長の直方体を転がして目標に立てる",
-    "problem": "穴のある盤面で 1\\times1\\times2 の直方体を一面ずつ上下左右に転がす。始点で立った状態から、終点で立つまでの最短手順を求める。",
+    "problem": "穴のある盤面で $1\\times1\\times2$ の直方体を一面ずつ上下左右に転がす。始点で立った状態から、終点で立つまでの最短手順を求める。",
     "result": "最小回転数・方向列",
     "path": "daily/algorithm/RollingBlockRoute.hpp",
     "aliases": [
@@ -74,7 +74,7 @@
     "id": "corner-half-turn-puzzle",
     "family": "grid",
     "title": "四隅の部分長方形を半回転する",
-    "problem": "高さ H・幅 W の整数盤面に対し、四隅から一つ選び、その隅に接する (H-1)\\times(W-1) の長方形を半回転する。上限以下の最短列で目標にできるかを求める。",
+    "problem": "高さ H・幅 W の整数盤面に対し、四隅から一つ選び、その隅に接する $(H-1)\\times(W-1)$ の長方形を半回転する。上限以下の最短列で目標にできるかを求める。",
     "result": "最短操作列／深さ・状態数を区別",
     "path": "daily/algorithm/CornerHalfTurnPuzzle.hpp",
     "aliases": [
@@ -131,7 +131,7 @@
     "id": "latin-rectangle-completion",
     "family": "grid",
     "title": "ラテン長方形に行を足して正方形を完成させる",
-    "problem": "各行で記号 0,\\ldots,N-1 を一度ずつ使い、各列に重複がない R\\times N の接頭行列に対し、既存行を変えずに行を追加してラテン方陣を完成させる。",
+    "problem": "各行で記号 $0,\\ldots,N-1$ を一度ずつ使い、各列に重複がない $R\\times N$ の接頭行列に対し、既存行を変えずに行を追加してラテン方陣を完成させる。",
     "result": "入力判定・完成した方陣",
     "path": "daily/algorithm/LatinRectangleCompletion.hpp",
     "aliases": [

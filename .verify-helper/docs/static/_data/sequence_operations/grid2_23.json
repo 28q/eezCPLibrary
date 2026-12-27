@@ -1,0 +1,133 @@
+[
+  {
+    "id": "cuboid-face-contacts",
+    "family": "grid",
+    "title": "体積の重ならない格子直方体の接触相手と面積を求める",
+    "problem": "整数座標の互いに内部が重ならない直方体に対し、正の面積で接する直方体の組と、その接触面積を求める。辺・点だけの接触は除外する。",
+    "result": "接触する二区画の番号と面積。",
+    "path": "daily/algorithm/CuboidFaceContacts.hpp",
+    "aliases": [
+      "ABC312 E",
+      "Tangency of Cuboids",
+      "面共有 直方体 隣接グラフ"
+    ]
+  },
+  {
+    "id": "three-cube-overlap-volumes",
+    "family": "grid",
+    "title": "重なりの多重度別体積から同じ大きさの三立方体を置く",
+    "problem": "一辺 L の三つの軸平行な立方体を整数座標に置く。ちょうど1個・2個・3個に含まれる体積が指定値になる配置を求める。",
+    "result": "存在すれば各立方体の左下奥座標、なければ nullopt。",
+    "path": "daily/algorithm/ThreeCubeOverlapVolumes.hpp",
+    "aliases": [
+      "ABC343 E",
+      "7x7x7",
+      "三立方体 重なり体積 配置"
+    ]
+  },
+  {
+    "id": "cuboid-multiplicity-volume-profile",
+    "family": "grid",
+    "title": "K個以上の直方体で覆われた空間の体積を全Kで求める",
+    "problem": "整数座標の直方体を重なりも含めて置く。各正の K について、K 個以上の直方体で覆われた部分の体積を求める。",
+    "result": "添字 K ごとの体積（0番は未使用）。",
+    "path": "daily/algorithm/CuboidMultiplicityVolumeProfile.hpp",
+    "aliases": [
+      "JOI2013予選 E",
+      "魚の生息範囲",
+      "cuboid coverage multiplicity volumes"
+    ]
+  },
+  {
+    "id": "exterior-hex-facade",
+    "family": "grid",
+    "title": "六角形の建物で外から飾れる壁の長さを数える",
+    "problem": "六角格子上の建物の並びに対し、外から空地だけを通って到達できる壁の辺数を求める。建物に囲まれた中庭の壁は含めない。",
+    "result": "建物の外周に露出する単位辺数。",
+    "path": "daily/algorithm/ExteriorHexFacade.hpp",
+    "aliases": [
+      "JOI2012予選 E",
+      "イルミネーション",
+      "hex outer perimeter excluding courtyards"
+    ]
+  },
+  {
+    "id": "ordered-maze-checkpoints",
+    "family": "grid",
+    "title": "壁を避け指定された順でチェックポイントをたどる",
+    "problem": "壁付き格子と地点列に対し、先頭から出発して各地点に指定順に立ち寄る最小歩数と一つの経路を求める。後の地点を早く通過しても、その時点では訪問扱いしない。",
+    "result": "総歩数と経路。いずれかの区間が不通なら nullopt。",
+    "path": "daily/algorithm/OrderedMazeCheckpoints.hpp",
+    "aliases": [
+      "JOI2011予選 E",
+      "チーズ 順番",
+      "ordered maze checkpoints shortest walk"
+    ]
+  },
+  {
+    "id": "spaced-turn-path-count",
+    "family": "grid",
+    "title": "連続した二交点で曲がらない単調経路を数える",
+    "problem": "壁付き格子で右または下だけに進む。一度曲がった直後の交点では直進しなければならないとき、左上から右下への経路数を求める。",
+    "result": "指定法での合法経路数。",
+    "path": "daily/algorithm/SpacedTurnPathCount.hpp",
+    "aliases": [
+      "JOI2010予選 E",
+      "連続右左折禁止 通勤経路",
+      "nonconsecutive turn routes"
+    ]
+  },
+  {
+    "id": "sandcastle-wave-times",
+    "family": "grid",
+    "title": "砂の強度と周囲八マスによる同時崩壊時刻を求める",
+    "problem": "各マスが更地または強度付きの砂である。波ごとに八近傍の更地数が強度以上の砂が同時に崩れる。各マスが崩れる波の番号と最終崩壊波を求める。",
+    "result": "初期更地0、不崩壊−1の時刻盤と最後の波数。",
+    "path": "daily/algorithm/SandcastleWaveTimes.hpp",
+    "aliases": [
+      "JOI2015予選 E",
+      "砂の城 崩壊時刻",
+      "sandcastle erosion waves"
+    ]
+  },
+  {
+    "id": "longest-thin-ice-trail",
+    "family": "grid",
+    "title": "割った氷に戻らず歩ける最大マス数を求める",
+    "problem": "四近傍でつながる薄氷のどこからでも出発できる。一度踏んだマスには二度と戻れない。何マスを続けて踏めるかの最大値を求める。",
+    "result": "厳密な最大長。探索上限を超えたら length_error。",
+    "path": "daily/algorithm/LongestThinIceTrail.hpp",
+    "aliases": [
+      "JOI2009予選 D",
+      "薄氷渡り 最長路",
+      "longest self-avoiding ice walk"
+    ]
+  },
+  {
+    "id": "exact-patch-class-grid",
+    "family": "grid",
+    "title": "同じ大きさの全ての窓を完全一致で分類する",
+    "problem": "文字盤上の固定サイズの長方形窓を全て切り出し、内容が等しい窓だけに同じ番号を付ける。異なるパターン数と窓の位置別番号を求める。",
+    "result": "異種数と、各左上位置の完全一致クラス番号。",
+    "path": "daily/algorithm/ExactPatchClassGrid.hpp",
+    "aliases": [
+      "ABC430 B",
+      "Count Subgrid",
+      "部分盤の同値類",
+      "deterministic rectangle patch classes"
+    ]
+  },
+  {
+    "id": "corner-motif-flag-completions",
+    "family": "grid",
+    "title": "三文字のL字模様を含む旗の補完数を数える",
+    "problem": "J・O・I と空欄でできた旗を三文字で埋める。J の右が O、同じ J の下が I となる位置を一つ以上持つ補完数を求める。",
+    "result": "正の指定法での補完数。",
+    "path": "daily/algorithm/CornerMotifFlagCompletions.hpp",
+    "aliases": [
+      "JOI2011予選 F",
+      "JOI旗",
+      "corner JOI motif completion count"
+    ]
+  }
+]

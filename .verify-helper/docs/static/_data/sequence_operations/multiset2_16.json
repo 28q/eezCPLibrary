@@ -1,0 +1,161 @@
+[
+  {
+    "id": "bag-best-binomial-card-pair",
+    "family": "multiset",
+    "title": "二枚の整数札を二項係数の上段と下段に使い、係数を最大化する",
+    "problem": "非負整数札から異なる二枚を選び、$r\\le n$ として二項係数 $\\binom nr$ を作る。",
+    "result": "最大の係数を与える上段・下段の元添字を返す",
+    "path": "daily/algorithm/BestBinomialCardPair.hpp",
+    "aliases": [
+      "ABC094D",
+      "ARC095B",
+      "binomial coefficients choose two cards",
+      "二項係数 札 最大化 中央"
+    ]
+  },
+  {
+    "id": "bag-fading-happiness-selections",
+    "family": "multiset",
+    "title": "一人選ぶたび未選択全員の得点が下がるとき、選択得点の合計を最大化する",
+    "problem": "各人には非負の初期得点がある。一人を選ぶと現在の得点を獲得し、残り全員の得点は共通量 $d$ 減るが0未満にならない。",
+    "result": "ちょうど $K$ 人を選ぶときの最大合計と、その順序を返す",
+    "path": "daily/algorithm/FadingHappinessSelections.hpp",
+    "aliases": [
+      "LC3075",
+      "maximize happiness of selected children",
+      "選択 幸福度 一斉減少 0下限"
+    ]
+  },
+  {
+    "id": "bag-repeat-minimum-multipliers",
+    "family": "multiset",
+    "title": "最小要素への乗算を多数回繰り返した後の各添字の値を求める",
+    "problem": "非負整数の列に対し、最小値（同点なら最小添字）を一つ選び共通の非負倍率を掛ける操作を、指定回数ちょうど行う。",
+    "result": "選択の比較は真の整数値で行い、最後の各値を法1,000,000,007で返す",
+    "path": "daily/algorithm/RepeatedMinimumMultipliers.hpp",
+    "aliases": [
+      "LC3266",
+      "LC3264",
+      "final array state after K multiplication operations",
+      "最小値 倍率 同点添字 大回数"
+    ]
+  },
+  {
+    "id": "bag-parallel-unit-takeaway",
+    "family": "multiset",
+    "title": "選んだ複数の山から一個ずつ同時に取るゲームの必勝手を返す",
+    "problem": "手番では任意の非空個の山を選び、各山から一個ずつ取る。最後の石を取った人の勝ち。",
+    "result": "先手が必勝なら、必勝状態を保つため最初に選ぶ山番号を返す",
+    "path": "daily/algorithm/ParallelUnitTakeaway.hpp",
+    "aliases": [
+      "CSES2208",
+      "another game simultaneous heaps",
+      "任意個の山 一個ずつ 同時取り 正規形"
+    ]
+  },
+  {
+    "id": "bag-four-day-pail-exchanges",
+    "family": "multiset",
+    "title": "二つの倉庫間で容器ごと交互に四回運び、最初の倉庫の正味変化を列挙する",
+    "problem": "各倉庫に容量が既知の容器がある。初日は第一から第二、二日目は逆向き、以降も交互に、出発側の容器一個を満たして運び、中身を移し容器も到着側に残す。各倉庫の液は十分にある。",
+    "result": "四日後に第一倉庫で生じうる正味液量変化を、重複なし昇順で返す",
+    "path": "daily/algorithm/FourDayPailExchanges.hpp",
+    "aliases": [
+      "USACO 2018 December Bronze Back and Forth",
+      "back and forth buckets",
+      "容器ごと移動 交互 四日 流量"
+    ]
+  },
+  {
+    "id": "bag-patience-line-minimum",
+    "family": "multiset",
+    "title": "待てる人数の違う客の到着順を選び、実際に並ぶ人数を最小化する",
+    "problem": "各客は到着時に並んでいる人数が自身の上限以下なら必ず列に入り、超えていれば立ち去る。列からは誰も出ない。",
+    "result": "到着順を任意に選べるときの最少入列人数と、それを達成する到着順を返す",
+    "path": "daily/algorithm/PatienceLineMinimum.hpp",
+    "aliases": [
+      "USACO 2018 US Open Silver Lemonade Line",
+      "lemonade line minimum queue",
+      "忍耐人数 列 入らない 並ぶ順番"
+    ]
+  },
+  {
+    "id": "bag-independent-draw-inversions",
+    "family": "multiset",
+    "title": "独立な一様抽選値を並べたときの期待転倒数を小数六桁に正確に丸める",
+    "problem": "位置 $i$ の整数は $1,\\ldots,R_i$ から独立一様に一個選ぶ。転倒は $i<j$ かつ左の値が右より大きい場合だけを数える。",
+    "result": "期待転倒数を最近接・同距離偶数丸めした百万分率で返す",
+    "path": "daily/algorithm/IndependentDrawInversions.hpp",
+    "aliases": [
+      "CSES1728",
+      "inversion probability exact half to even",
+      "期待転倒数 一様乱数 端数丸め"
+    ]
+  },
+  {
+    "id": "bag-yum-cha-table-order",
+    "family": "multiset",
+    "title": "卓全体の茶代・サービス料・皿数制限を満たして点心の評価を最大化する",
+    "problem": "卓人数 $P$ と一人あたり予算・茶代、各皿の価格と全員分の合計評価がある。各種類の皿は二皿まで、卓には合計 $2P$ 皿まで。茶と料理の合計に10%のサービス料を加え、合計は単位通貨に切り上げる。",
+    "result": "予算内の最大評価合計を返す。平均評価はこれを人数で割る",
+    "path": "daily/algorithm/YumChaTableOrder.hpp",
+    "aliases": [
+      "UVa11566",
+      "lets yum cha dim sum",
+      "点心 茶代 サービス料 皿数 予算"
+    ]
+  },
+  {
+    "id": "bag-overtime-route-pairs",
+    "family": "multiset",
+    "title": "午前・午後の勤務を一対一で割り当て、定時を超える時間の合計を最小化する",
+    "problem": "午前と午後に同数の勤務がある。各人の担当が一つずつになるよう組み合わせ、二勤務の合計が定時 $D$ を超えた分だけ時間外とする。",
+    "result": "最小の時間外合計と、午前ごとの午後番号を返す",
+    "path": "daily/algorithm/OvertimeRoutePairs.hpp",
+    "aliases": [
+      "UVa11389",
+      "the bus driver problem overtime",
+      "午前 午後 勤務 時間外 配属"
+    ]
+  },
+  {
+    "id": "bag-annual-strongest-retirement",
+    "family": "multiset",
+    "title": "毎年の新規参加後に最強の一人が優勝して引退する大会の歴代優勝者を求める",
+    "problem": "各参加者の加入年と強さは既知。加入年以降に一度優勝するまで参加し、各年には最高の強さの一人が優勝して以後は参加しない。",
+    "result": "指定した期間内の各年の優勝者番号を返す",
+    "path": "daily/algorithm/AnnualStrongestRetirement.hpp",
+    "aliases": [
+      "Kattis knigsoftheforest",
+      "NCPC 2011 Knigs of the Forest",
+      "年次大会 優勝 引退 途中参加"
+    ]
+  },
+  {
+    "id": "bag-maximum-increment-product",
+    "family": "multiset",
+    "title": "一回に一品を一だけ増やし、積を最大にする増加後の配置を求める",
+    "problem": "非負整数の列がある。指定回数 $K$ だけ、一つの要素を選び1増やす。増加回数を各品に自由に割り当てる。",
+    "result": "積を最大化する最終列と、その積の法1,000,000,007での値を返す",
+    "path": "daily/algorithm/MaximumIncrementProduct.hpp",
+    "aliases": [
+      "LC2233",
+      "maximum product after K increments",
+      "単位増加 積最大 水位 一括"
+    ]
+  },
+  {
+    "id": "bag-rising-empty-bottle-cost",
+    "family": "multiset",
+    "title": "値上がりする空瓶交換で飲める本数をまとめて計算する",
+    "problem": "初めに満瓶があり、飲んでできた空瓶を所定本数渡せば新たな満瓶一本と交換できる。交換のたび次の要求本数が一定量増える。",
+    "result": "飲める最大本数と交換回数を求める。永久に交換できる場合は区別する",
+    "path": "daily/algorithm/RisingEmptyBottleCost.hpp",
+    "aliases": [
+      "LC1518",
+      "LC3100",
+      "water bottles II rising exchange",
+      "空瓶 交換レート 値上がり 無限"
+    ]
+  }
+]

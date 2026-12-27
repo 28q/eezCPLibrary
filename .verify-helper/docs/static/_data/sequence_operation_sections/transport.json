@@ -174,7 +174,8 @@
   },
   {
     "id": "supplies",
-    "label": "在庫・燃料・装備のやりくり",
+    "label": "数量の移送・燃料補給・道具の割当",
+    "description": "地点ごとの数量を移して目標にそろえる問題や、燃料・電池・装備を割り当てて移動する問題。初期量・容量・一回に運べる量を確認してください。",
     "ids": [
       "line-repair-depots",
       "circular-fuel-starts",

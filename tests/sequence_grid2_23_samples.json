@@ -1,0 +1,153 @@
+{
+  "abc312_e": {
+    "url": "https://atcoder.jp/contests/abc312/tasks/abc312_e?lang=en",
+    "cases": [
+      [
+        "4\r\n0 0 0 1 1 1\r\n0 0 1 1 1 2\r\n1 1 1 2 2 2\r\n3 3 3 4 4 4",
+        "1\r\n1\r\n0\r\n0"
+      ],
+      [
+        "3\r\n0 0 10 10 10 20\r\n3 4 1 15 6 10\r\n0 9 6 1 20 10",
+        "2\r\n1\r\n1"
+      ],
+      [
+        "8\r\n0 0 0 1 1 1\r\n0 0 1 1 1 2\r\n0 1 0 1 2 1\r\n0 1 1 1 2 2\r\n1 0 0 2 1 1\r\n1 0 1 2 1 2\r\n1 1 0 2 2 1\r\n1 1 1 2 2 2",
+        "3\r\n3\r\n3\r\n3\r\n3\r\n3\r\n3\r\n3"
+      ]
+    ]
+  },
+  "abc343_e": {
+    "url": "https://atcoder.jp/contests/abc343/tasks/abc343_e?lang=en",
+    "cases": [
+      [
+        "840 84 7",
+        "VALID"
+      ],
+      [
+        "343 34 3",
+        "No"
+      ]
+    ],
+    "reference_output": [
+      "Yes\n0 0 0 0 6 0 6 0 0",
+      "No"
+    ],
+    "comparison": "constructive witness checker"
+  },
+  "joi2013yo_e": {
+    "url": "https://atcoder.jp/contests/joi2013yo/tasks/joi2013yo_e?lang=en",
+    "cases": [
+      [
+        "3 2\n30 50 0 50 70 100\n10 20 20 70 90 60\n40 60 20 90 90 70",
+        "49000"
+      ],
+      [
+        "1 1\n0 0 0 1000000 1000000 1000000",
+        "1000000000000000000"
+      ]
+    ]
+  },
+  "joi2012yo_e": {
+    "url": "https://atcoder.jp/contests/joi2012yo/tasks/joi2012yo_e?lang=en",
+    "cases": [
+      [
+        "8 4\n0 1 0 1 0 1 1 1\n0 1 1 0 0 1 0 0\n1 0 1 0 1 1 1 1\n0 1 1 0 1 0 1 0",
+        "64"
+      ],
+      [
+        "8 5\n0 1 1 1 0 1 1 1\n0 1 0 0 1 1 0 0\n1 0 0 1 1 1 1 1\n0 1 0 1 1 0 1 0\n0 1 1 0 1 1 0 0",
+        "56"
+      ]
+    ]
+  },
+  "joi2011yo_e": {
+    "url": "https://atcoder.jp/contests/joi2011yo/tasks/joi2011yo_e?lang=en",
+    "cases": [
+      [
+        "3 3 1\nS..\n...\n..1",
+        "4"
+      ],
+      [
+        "4 5 2\n.X..1\n....X\n.XX.S\n.2.X.",
+        "12"
+      ],
+      [
+        "10 10 9\n.X...X.S.X\n6..5X..X1X\n...XXXX..X\nX..9X...X.\n8.X2X..X3X\n...XX.X4..\nXX....7X..\nX..X..XX..\nX...X.XX..\n..X.......",
+        "91"
+      ]
+    ]
+  },
+  "joi2010yo_e": {
+    "url": "https://atcoder.jp/contests/joi2010yo/tasks/joi2010yo_e?lang=en",
+    "cases": [
+      [
+        "3 4",
+        "5"
+      ],
+      [
+        "15 15",
+        "43688"
+      ]
+    ]
+  },
+  "joi2015yo_e": {
+    "url": "https://atcoder.jp/contests/joi2015yo/tasks/joi2015yo_e?lang=en",
+    "cases": [
+      [
+        "5 6\n......\n.939..\n.3428.\n.9393.\n......",
+        "3"
+      ],
+      [
+        "10 10\n..........\n.99999999.\n.9.323239.\n.91444449.\n.91444449.\n.91444449.\n.91444449.\n.91232329.\n.99999999.\n..........",
+        "35"
+      ]
+    ]
+  },
+  "joi2009yo_d": {
+    "url": "https://atcoder.jp/contests/joi2009yo/tasks/joi2009yo_d?lang=en",
+    "cases": [
+      [
+        "3\n3\n1 1 0\n1 0 1\n1 1 0",
+        "5"
+      ],
+      [
+        "5\n3\n1 1 1 0 1\n1 1 0 0 0\n1 0 0 0 1",
+        "5"
+      ]
+    ]
+  },
+  "abc430_b": {
+    "url": "https://atcoder.jp/contests/abc430/tasks/abc430_b?lang=en",
+    "cases": [
+      [
+        "3 2\r\n...\r\n###\r\n#.#",
+        "3"
+      ],
+      [
+        "10 3\r\n..#.......\r\n.###......\r\n.#.#......\r\n#####.....\r\n#...#.....\r\n......####\r\n......#..#\r\n......#...\r\n......#..#\r\n......####",
+        "36"
+      ]
+    ]
+  },
+  "joi2011yo_f": {
+    "url": "https://atcoder.jp/contests/joi2011yo/tasks/joi2011yo_f?lang=en",
+    "cases": [
+      [
+        "2 3\n??O\nIIJ",
+        "4"
+      ],
+      [
+        "2 2\n??\n??",
+        "3"
+      ],
+      [
+        "3 3\n??I\n???\nO?J",
+        "53"
+      ],
+      [
+        "5 4\nJOI?\n????\n????\n????\n?JOI",
+        "28218"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-largest-gap-of-two-present-letter-frequencies",
+    "family": "text",
+    "title": "区間にともに現れる2字の個数差を最大化する",
+    "problem": "英小文字列から連続部分語と相異なる2字を選ぶ。両字がその部分語に現れるという条件で個数差の最大値を求める。",
+    "result": "差の最大値、半開区間、比較した2字（なければ不可能）",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-largest-gap-of-two-present-letter-frequencies",
+    "aliases": [
+      "LC2272",
+      "Substring With Largest Variance",
+      "両方出現する頻度差",
+      "分散の最大区間"
+    ]
+  },
+  {
+    "id": "text-three-double-block-inventory-no-triples",
+    "family": "text",
+    "title": "三種の2文字片をつないで同字3連を含まない最長語を作る",
+    "problem": "AA・BB・ABの各在庫に対し、任意個の片を連結しAAAもBBBも含まない最長語を求める。",
+    "result": "最長語と各片の使用量",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-three-double-block-inventory-no-triples",
+    "aliases": [
+      "LC2745",
+      "Construct the Longest New String",
+      "2文字片の禁止三連",
+      "AA BB AB在庫"
+    ]
+  },
+  {
+    "id": "text-block-chop-append-original-word-return",
+    "family": "text",
+    "title": "先頭の固定幅を捨て同じ幅を追記して元の語に戻す",
+    "problem": "各手で先頭 $k$ 字を消し末尾に任意の $k$ 字を追加する。元の語に戻るまでの正の最少手数を全ての幅について求める。",
+    "result": "幅別の最少回数を定数時間で照会する索引",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-block-chop-append-original-word-return",
+    "aliases": [
+      "LC3031",
+      "Minimum Time to Revert Word to Initial State II",
+      "固定幅の切除と補充",
+      "再現までの正の手数"
+    ]
+  },
+  {
+    "id": "text-erase-first-of-each-symbol-round-profile",
+    "family": "text",
+    "title": "各文字の最左出現を毎回消したときの消滅ラウンドを返す",
+    "problem": "文字列に対し、毎ラウンド残っている各文字の最も左の出現を一斉に消す。各元位置が何回目に消えるかと最後の非空語を求める。",
+    "result": "位置別の消滅時刻、総回数、最後の非空語",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-erase-first-of-each-symbol-round-profile",
+    "aliases": [
+      "LC3039",
+      "Apply Operations to Make String Empty",
+      "全字種の先頭出現消去",
+      "消滅ラウンドの列"
+    ]
+  },
+  {
+    "id": "text-fill-holes-to-minimize-equal-letter-pairs",
+    "family": "text",
+    "title": "等しい文字の位置対を最少にする辞書順最小の穴埋めを求める",
+    "problem": "英小文字と疑問符の語に対し、全ての穴を英小文字に変え、同じ字の位置対の総数を最小化し、同点なら辞書順最小語を求める。",
+    "result": "辞書順最小の最適完成語",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-fill-holes-to-minimize-equal-letter-pairs",
+    "aliases": [
+      "LC3081",
+      "Replace Question Marks in String to Minimize Its Value",
+      "衝突対最小の穴埋め",
+      "文字在庫の均し"
+    ]
+  },
+  {
+    "id": "text-overwrite-aligned-blocks-to-periodic",
+    "family": "text",
+    "title": "整列した同幅ブロックのコピーで全てのブロックを一致させる",
+    "problem": "長さが $k$ の倍数の語を $k$ 字ずつ区切る。一つのブロックを別のブロックの内容で上書きし、全ブロックを等しくする最少手順を求める。",
+    "result": "コピー元ブロックの添字と最少の書込先一覧",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-overwrite-aligned-blocks-to-periodic",
+    "aliases": [
+      "LC3137",
+      "Minimum Number of Operations to Make Word K-Periodic",
+      "整列ブロック間コピー",
+      "等幅語片の多数決修復"
+    ]
+  },
+  {
+    "id": "text-minimum-histogram-flat-substring-partition",
+    "family": "text",
+    "title": "各片内で出現字の頻度が全て同じになる最少分割を求める",
+    "problem": "語に対し、片内に出た文字が全て同じ回数ずつ現れるような非空連続片に切り分ける最少片数を求める。",
+    "result": "最適な半開区間列",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-minimum-histogram-flat-substring-partition",
+    "aliases": [
+      "LC3144",
+      "Minimum Substring Partition of Equal Character Frequency",
+      "片内等頻度分割",
+      "出現字の頻度が一定"
+    ]
+  },
+  {
+    "id": "text-delete-designated-positions-keep-subsequence",
+    "family": "text",
+    "title": "指定位置の任意部分集合を消して目標部分列を保つ最大削除数を求める",
+    "problem": "元語・目標語・削除を許す位置集合に対し、目標を部分列として残すように消せる指定位置の最大個数を求める。",
+    "result": "最大削除数、元から部分列でない場合は不可能",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-delete-designated-positions-keep-subsequence",
+    "aliases": [
+      "LC3316",
+      "Find Maximum Removals From Source String",
+      "順不同の指定位置削除",
+      "削除枠を残す埋込み"
+    ]
+  },
+  {
+    "id": "text-length-filtered-long-press-source-count",
+    "family": "text",
+    "title": "同字長押し前の候補語のうち長さ下限を満たすものを数える",
+    "problem": "同じ文字の連続入力がそれぞれ1回以上に伸びて得られた語と下限 $K$ に対し、伸長前として可能な長さ $K$ 以上の異なる語の数を求める。",
+    "result": "候補数を指定法で返す",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-length-filtered-long-press-source-count",
+    "aliases": [
+      "LC3333",
+      "Find the Original Typed String II",
+      "長押し前の長さ制約付き語数",
+      "ラン長生成関数"
+    ]
+  },
+  {
+    "id": "text-latest-unused-alphabet-mirror-pair-score",
+    "family": "text",
+    "title": "各文字と最も近い未使用の鏡文字を対にした距離を合計する",
+    "problem": "英小文字列を左から読み、各字のa↔z型の鏡文字が左に未使用であれば最も近い位置と組にする。得点として組の位置差の総和を求める。",
+    "result": "総得点と組となった元位置の一覧",
+    "path": "daily/string/LetterFrequencyEditProfiles.hpp",
+    "anchor": "text-latest-unused-alphabet-mirror-pair-score",
+    "aliases": [
+      "LC3412",
+      "Find Mirror Score of a String",
+      "英字鏡写しの未使用ペア",
+      "最近接相補アルファベット"
+    ]
+  }
+]

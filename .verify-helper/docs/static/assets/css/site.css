@@ -1244,7 +1244,13 @@ pre {
 .op-section summary { cursor: pointer; font-size: 1.08rem; font-weight: 600; }
 .op-section ul { margin: 0; padding: 0; list-style: none; }
 .op-section li { padding: .5rem .65rem; overflow-wrap: anywhere; }
-.op-section li a, .op-section li span, .op-section li small { display: block; }
+.op-section li > a, .op-section li > small { display: block; }
+.op-section li p { margin-block: .2rem; }
+.op-section .op-result, .op-aliases, .op-description, #op-search-help { font-size: .875rem; color: var(--muted); }
+.op-aliases { margin-block-start: .3rem; }
+.op-description { margin: .4rem .65rem; }
+.op-examples { align-items: center; margin-block: .6rem; }
+#op-reset { padding: .4rem .7rem; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .45rem; cursor: pointer; }
 
 .op-subfilters { margin-block-start: .55rem; padding: .45rem; border-inline-start: 2px solid currentColor; }
 .op-subsection { margin: .25rem 0 .25rem min(1.25rem, 4vw); }

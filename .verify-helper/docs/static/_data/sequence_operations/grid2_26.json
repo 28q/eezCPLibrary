@@ -1,0 +1,132 @@
+[
+  {
+    "id": "maze-diameter-witness",
+    "family": "grid",
+    "title": "迷路で最短路が最も長い二点と距離を求める",
+    "problem": "四近傍の空きマスを始点・終点として自由に選ぶ。互いに到達できる二点間の最短距離の最大値と、その例を求める。",
+    "result": "直径と端点の組。空きマスなしなら nullopt。",
+    "path": "daily/algorithm/MazeDiameterWitness.hpp",
+    "aliases": [
+      "ABC151 D",
+      "Maze Master",
+      "迷路 直径 最遠点対"
+    ]
+  },
+  {
+    "id": "alternating-rook-digit-words",
+    "family": "grid",
+    "title": "交互の横移動・縦移動で読める異なる数字列を数える",
+    "problem": "任意のマスから始め、同じ行の好きなマスに移動して数字を読み、次に同じ列で同様に読む。これを N 回行って得られる異なる数字列の個数を求める。同じマスに留まってもよい。",
+    "result": "異なる長さ2Nの数字列の数を法 mod で返す。経路数ではない。",
+    "path": "daily/algorithm/AlternatingRookDigitWords.hpp",
+    "aliases": [
+      "ABC228 G",
+      "Digits on Grid",
+      "行列交互 移動で読める語"
+    ]
+  },
+  {
+    "id": "skybridge-stair-index",
+    "family": "grid",
+    "title": "高層街の空中通路を使う階段の最少段数を二点間で引く",
+    "problem": "各区画に指定階数の建物があり、隣の建物の同じ階へは無料で渡れる。建物内の上下には一階につき1かかる。出発階・到着階を含む各問い合わせに対する最少の階段段数を求める。",
+    "result": "前計算済み索引から最少段数。",
+    "path": "daily/algorithm/SkybridgeStairIndex.hpp",
+    "aliases": [
+      "ABC394 G",
+      "Dense Buildings",
+      "最大ボトルネック 空中通路 階段"
+    ]
+  },
+  {
+    "id": "red-pivot-line-erasure",
+    "family": "grid",
+    "title": "赤い支点だけを選ぶ行・列の白塗りで最大面積を作る",
+    "problem": "赤または青のマスから始め、残った赤マスを選んでその行全体か列全体を白にできる。最終的な白マス数を最大化する操作列を求める。",
+    "result": "最大面積と順に実行できる支点・行列の証人。",
+    "path": "daily/algorithm/RedPivotLineErasure.hpp",
+    "aliases": [
+      "ARC119 D",
+      "Grid Repainting 3",
+      "赤い支点 行列消去"
+    ]
+  },
+  {
+    "id": "monotone-marked-edge-moments",
+    "family": "grid",
+    "title": "右下経路の連続する印の数とその二乗を全経路で集計する",
+    "problem": "左上から右下までの単調路について、隣り合う二マスがともに印なら一回と数える。全経路にわたる経路数・回数の総和・二乗の総和を法 mod で求める。",
+    "result": "0次・1次・2次モーメントの三つ。",
+    "path": "daily/algorithm/MonotoneMarkedEdgeMoments.hpp",
+    "aliases": [
+      "ARC157 C",
+      "YY Square",
+      "隣り合う印 全経路 スコア二乗"
+    ]
+  },
+  {
+    "id": "overwriting-rook-stream",
+    "family": "grid",
+    "title": "同行・同列の駒を追い出すルーク配置列を処理する",
+    "problem": "空盤に駒を順に置く。置く直前にその行と列にいた駒をすべて除く。各時点で残る駒数と最終配置を求める。",
+    "result": "各操作直後の個数と行順の最終駒。",
+    "path": "daily/algorithm/OverwritingRookStream.hpp",
+    "aliases": [
+      "ABC466 D",
+      "Placing Rooks",
+      "同行同列を消して配置"
+    ]
+  },
+  {
+    "id": "row-band-window-counts",
+    "family": "grid",
+    "title": "各行に一本の黒帯がある巨大盤の窓内個数を一括で求める",
+    "problem": "各行の黒マスは一つの半開区間で表される。指定された長方形窓ごとに中の黒マス数を求める。盤面の幅の大きさによらず処理する。",
+    "result": "問い合わせ順の黒マス数。",
+    "path": "daily/algorithm/RowBandWindowCounts.hpp",
+    "aliases": [
+      "ABC477 F",
+      "Count Cells in a Window",
+      "行ごとに黒い帯 長方形クエリ"
+    ]
+  },
+  {
+    "id": "hex-diameter-subset-count",
+    "family": "grid",
+    "title": "六角格子上で直径が D 以下となる点の選び方を数える",
+    "problem": "六角格子の相異なる点と距離上限 D に対し、選んだどの二点間の最短距離も D 以下となる空でない部分集合を数える。",
+    "result": "選び方の総数を法 mod で返す。",
+    "path": "daily/algorithm/HexDiameterSubsetCount.hpp",
+    "aliases": [
+      "ABC280 G",
+      "Do Use Hexagon Grid 2",
+      "六角格子 クリーク 部分集合"
+    ]
+  },
+  {
+    "id": "corner-tile-cube-assemblies",
+    "family": "grid",
+    "title": "四隅の色が一致する六枚のタイルで立方体を組む方法を数える",
+    "problem": "四隅に色があり片面に番号と向きのあるタイルから異なる六枚を選んで立方体を作る。全頂点で三枚の色が一致する組み方を、立方体全体の回転を同一として数える。",
+    "result": "組み方の厳密な個数。タイルの向きや番号は区別。",
+    "path": "daily/algorithm/CornerTileCubeAssemblies.hpp",
+    "aliases": [
+      "ARC062 E",
+      "Building Cubes with AtCoDeer",
+      "立方体 タイル 角 色合わせ"
+    ]
+  },
+  {
+    "id": "manhattan-budget-lattice-points",
+    "family": "grid",
+    "title": "複数の焦点へのマンハッタン距離和が予算内となる格子点を数える",
+    "problem": "整数座標の点列と距離予算 D に対し、全ての点へのマンハッタン距離の総和が D 以下となる格子点の個数を求める。",
+    "result": "条件を満たす整数座標の個数。",
+    "path": "daily/algorithm/ManhattanBudgetLatticePoints.hpp",
+    "aliases": [
+      "ABC366 E",
+      "Manhattan Multifocal Ellipse",
+      "マンハッタン距離和 格子点 楕円"
+    ]
+  }
+]
