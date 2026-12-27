@@ -162,8 +162,8 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationLocalOperationPlans.hpp
   requiredBy:
-  - tests/sequence_perm2_03.cpp
   - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
   timestamp: '2026-12-27 03:04:30+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

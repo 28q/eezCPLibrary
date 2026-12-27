@@ -33,6 +33,10 @@ data:
     title: "\u6DFB\u5B57\u5217\u3078\u533A\u9593\u52A0\u7B97\u3057\u3066\u30D5\u30A3\
       \u30DC\u30CA\u30C3\u30C1\u5024\u306E\u533A\u9593\u548C\u3092\u7B54\u3048\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/NandFoldSubarrayIndex.hpp
+    title: "\u5DE6\u304B\u3089 NAND \u3092\u7573\u3093\u3067 1 \u306B\u306A\u308B\u90E8\
+      \u5206\u533A\u9593\u306E\u500B\u6570"
+  - icon: ':warning:'
     path: daily/algorithm/NarrowWeightIntervalCover.hpp
     title: "\u91CD\u307F\u306E\u5E45\u3092\u6700\u5C0F\u5316\u3057\u3066\u7AEF\u304B\
       \u3089\u7AEF\u307E\u3067\u533A\u9593\u3092\u3064\u306A\u3050"
@@ -48,6 +52,10 @@ data:
     path: daily/algorithm/PermutationScheduledTransformations.hpp
     title: "\u4EA4\u63DB\u30FB\u56DE\u8EE2\u306E\u6642\u7CFB\u5217\u3068\u7F6E\u63DB\
       \u306E\u30AA\u30F3\u30E9\u30A4\u30F3\u64CD\u4F5C"
+  - icon: ':warning:'
+    path: daily/algorithm/RoundedBlockPenaltySubarray.hpp
+    title: "\u4E00\u5B9A\u9577\u3054\u3068\u306E\u5207\u4E0A\u3052\u8AB2\u91D1\u3092\
+      \u5F15\u3044\u305F\u6700\u9069\u9023\u7D9A\u533A\u9593\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SelectableIntervalSpread.hpp
     title: "\u6307\u5B9A\u533A\u9593\u3060\u3051\u3092\u4E00\u5EA6\u305A\u3064\u6E1B\
@@ -219,6 +227,12 @@ data:
     path: tests/sequence_transforms/range2_23.cpp
     title: tests/sequence_transforms/range2_23.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_26.cpp
+    title: tests/sequence_transforms/range2_26.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_28.cpp
+    title: tests/sequence_transforms/range2_28.cpp
+  - icon: ':warning:'
     path: tests/two_resource_order.cpp
     title: tests/two_resource_order.cpp
   _extendedVerifiedWith:
@@ -335,75 +349,79 @@ data:
   isVerificationFile: false
   path: daily/data-structure/SegmentTree.hpp
   requiredBy:
-  - tests/daily_profiles_and_bounded_partitions.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/daily_retroactive_priority.cpp
-  - tests/sequence_grid2_02.cpp
-  - tests/two_resource_order.cpp
-  - tests/daily_dynamic_arithmetic_subarrays.cpp
-  - tests/daily_axis_aligned_square_coverage.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
-  - tests/sequence_grid2_02_samples.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_tree_path_subpath_extrema.cpp
-  - tests/daily_text_selection.cpp
-  - tests/daily_advanced_range_maps.cpp
-  - tests/daily_clamped_walk.cpp
-  - tests/sequence_transforms/range2_18.cpp
-  - tests/sequence_transforms/range2_14.cpp
-  - tests/sequence_transforms/range2_22.cpp
-  - tests/sequence_transforms/range2_23.cpp
-  - tests/sequence_transforms/range2_16.cpp
-  - tests/sequence_transforms/range2_19.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/daily_text_edits_and_ladders.cpp
-  - tests/daily_rectangle_intersection_pairs.cpp
-  - tests/rectangle_intersection_components.cpp
-  - tests/daily_version_bits_and_intervals.cpp
-  - tests/dominance_downset.cpp
-  - tests/sequence_perm2_02.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - fast/geometry/RectangleIntersectionComponents.hpp
   - fast/optimization/DominanceDownset.hpp
   - fast/optimization/TwoResourceOrder.hpp
-  - benchmarks/two_resource_order.cpp
+  - fast/geometry/RectangleIntersectionComponents.hpp
   - benchmarks/rectangle_intersection_components.cpp
   - benchmarks/dominance_downset.cpp
-  - daily/geometry/RectangleIntersectionPairs.hpp
-  - daily/geometry/AxisAlignedSquareCoverage.hpp
-  - daily/data-structure/LazySegmentTree.hpp
-  - daily/data-structure/DynamicArithmeticSubarrays.hpp
-  - daily/data-structure/DenseSegmentTree2D.hpp
-  - daily/data-structure/OfflineRangeMex.hpp
-  - daily/data-structure/RollbackLazySegmentTree.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/ClampedWalkIndex.hpp
-  - daily/data-structure/DualSegmentTree.hpp
-  - daily/data-structure/MaxSubarrayTree.hpp
-  - daily/data-structure/RetroactivePriorityQueue.hpp
-  - daily/tree/TreePathSubpathExtrema.hpp
-  - daily/dp/MinDistinctWeightPartition.hpp
-  - daily/dp/MonotoneSubsequenceOpt.hpp
-  - daily/dp/MinSumOfSegmentMaxima.hpp
-  - daily/string/DynamicParentheses.hpp
-  - daily/string/DynamicStringHash.hpp
-  - daily/algorithm/OccurrenceSpanPartition.hpp
-  - daily/algorithm/DuplicatePenaltyPartition.hpp
-  - daily/algorithm/FibonacciArgumentRangeShifts.hpp
-  - daily/algorithm/SelectableIntervalSpread.hpp
-  - daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
-  - daily/algorithm/AllIntervalsSingletonRepairs.hpp
-  - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - benchmarks/two_resource_order.cpp
+  - daily/algorithm/NandFoldSubarrayIndex.hpp
   - daily/algorithm/PermutationAdvancedMoves.hpp
   - daily/algorithm/PermutationScheduledTransformations.hpp
+  - daily/algorithm/AllIntervalsSingletonRepairs.hpp
+  - daily/algorithm/RoundedBlockPenaltySubarray.hpp
+  - daily/algorithm/FibonacciArgumentRangeShifts.hpp
+  - daily/algorithm/DuplicatePenaltyPartition.hpp
+  - daily/algorithm/DynamicNondecreasingSubarrayCount.hpp
   - daily/algorithm/FallingHorizontalBars.hpp
+  - daily/algorithm/NarrowWeightIntervalCover.hpp
+  - daily/algorithm/OccurrenceSpanPartition.hpp
+  - daily/algorithm/SelectableIntervalSpread.hpp
+  - daily/tree/TreePathSubpathExtrema.hpp
+  - daily/data-structure/MaxSubarrayTree.hpp
+  - daily/data-structure/RollbackLazySegmentTree.hpp
+  - daily/data-structure/DynamicArithmeticSubarrays.hpp
+  - daily/data-structure/OfflineRangeMex.hpp
+  - daily/data-structure/LazySegmentTree.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/DualSegmentTree.hpp
+  - daily/data-structure/DenseSegmentTree2D.hpp
+  - daily/data-structure/ClampedWalkIndex.hpp
+  - daily/data-structure/RetroactivePriorityQueue.hpp
+  - daily/dp/MinDistinctWeightPartition.hpp
+  - daily/dp/MinSumOfSegmentMaxima.hpp
+  - daily/dp/MonotoneSubsequenceOpt.hpp
+  - daily/geometry/AxisAlignedSquareCoverage.hpp
+  - daily/geometry/RectangleIntersectionPairs.hpp
+  - daily/string/DynamicStringHash.hpp
+  - daily/string/DynamicParentheses.hpp
+  - tests/daily_text_edits_and_ladders.cpp
+  - tests/daily_clamped_walk.cpp
+  - tests/rectangle_intersection_components.cpp
+  - tests/sequence_transforms/range2_26.cpp
+  - tests/sequence_transforms/range2_16.cpp
+  - tests/sequence_transforms/range2_22.cpp
+  - tests/sequence_transforms/range2_28.cpp
+  - tests/sequence_transforms/range2_18.cpp
+  - tests/sequence_transforms/range2_14.cpp
+  - tests/sequence_transforms/range2_19.cpp
+  - tests/sequence_transforms/range2_23.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/daily_advanced_range_maps.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/daily_profiles_and_bounded_partitions.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/daily_retroactive_priority.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/sequence_grid2_02_samples.cpp
+  - tests/daily_text_selection.cpp
+  - tests/daily_dynamic_arithmetic_subarrays.cpp
+  - tests/sequence_grid2_02.cpp
+  - tests/dominance_downset.cpp
+  - tests/daily_rectangle_intersection_pairs.cpp
+  - tests/daily_axis_aligned_square_coverage.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - tests/two_resource_order.cpp
+  - tests/daily_version_bits_and_intervals.cpp
+  - tests/daily_tree_path_subpath_extrema.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
+  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-range-affine-point-get.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-point-set-range-composite.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-range-affine-range-sum.test.cpp
 documentation_of: daily/data-structure/SegmentTree.hpp
 layout: document
 title: "\u30BB\u30B0\u30E1\u30F3\u30C8\u6728\uFF08\u70B9\u66F4\u65B0\u30FB\u533A\u9593\

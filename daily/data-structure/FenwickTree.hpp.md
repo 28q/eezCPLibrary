@@ -16,6 +16,11 @@ data:
     title: "\u9023\u7D9A 3 \u8981\u7D20\u306E\u53F3\u56DE\u8EE2\u3060\u3051\u3067\u5217\
       \u3092\u4E00\u81F4\u3055\u305B\u308B"
   - icon: ':warning:'
+    path: daily/algorithm/AlmostIncreasingRangeIndex.hpp
+    title: "\u4E00\u70B9\u66F4\u65B0\u3057\u306A\u304C\u3089\u975E\u5897\u52A0\u4E09\
+      \u9023\u3092\u542B\u307E\u306A\u3044\u6700\u9577\u90E8\u5206\u5217\u3092\u6C42\
+      \u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/ColumnAddRowResetQueries.hpp
     title: "\u5217\u533A\u9593\u3078\u306E\u52A0\u7B97\u30FB\u884C\u5168\u4F53\u306E\
       \u521D\u671F\u5316\u5F8C\u306E\u70B9\u306E\u5024"
@@ -98,6 +103,14 @@ data:
     path: daily/algorithm/PermutationWeightedCounting.hpp
     title: "\u89B3\u6E2C\u9006\u50CF\u30FB\u6841\u5B89\u5B9A\u30BD\u30FC\u30C8\u30FB\
       \u4E26\u3079\u66FF\u3048\u306E\u5168\u7D50\u679C\u7D71\u8A08"
+  - icon: ':warning:'
+    path: daily/algorithm/RatedIntervalIncrementBatch.hpp
+    title: "\u73FE\u5728\u5024\u304C\u6307\u5B9A\u5E2F\u57DF\u306B\u5165\u308B\u3068\
+      \u6607\u683C\u3059\u308B\u66F4\u65B0\u306E\u4E00\u62EC\u9069\u7528"
+  - icon: ':warning:'
+    path: daily/algorithm/RepairOutageOrderIndex.hpp
+    title: "\u4F11\u696D\u671F\u9593\u306E\u524D\u5F8C\u3067\u751F\u7523\u4E0A\u9650\
+      \u304C\u5207\u308A\u66FF\u308F\u308B\u53D7\u6CE8\u6570\u3092\u6C42\u3081\u308B"
   - icon: ':warning:'
     path: daily/algorithm/SingleElementRelocation.hpp
     title: "1 \u8981\u7D20\u3092\u4EFB\u610F\u306E\u4F4D\u7F6E\u3078\u518D\u633F\u5165\
@@ -312,6 +325,12 @@ data:
     path: tests/sequence_text2_15.cpp
     title: tests/sequence_text2_15.cpp
   - icon: ':warning:'
+    path: tests/sequence_transforms/range2_27.cpp
+    title: tests/sequence_transforms/range2_27.cpp
+  - icon: ':warning:'
+    path: tests/sequence_transforms/range2_28.cpp
+    title: tests/sequence_transforms/range2_28.cpp
+  - icon: ':warning:'
     path: tests/single_element_relocation.cpp
     title: tests/single_element_relocation.cpp
   _extendedVerifiedWith:
@@ -437,103 +456,108 @@ data:
   isVerificationFile: false
   path: daily/data-structure/FenwickTree.hpp
   requiredBy:
-  - tests/daily_interval_majority_mo.cpp
-  - tests/sequence_perm2_03.cpp
-  - tests/sequence_perm2_04_samples.cpp
-  - tests/daily_dynamic_tree_median.cpp
-  - tests/daily_fixed_stride_swap_plan.cpp
-  - tests/sequence_perm2_01_samples.cpp
-  - tests/daily_standard_structures.cpp
-  - tests/sequence_perm2_05.cpp
-  - tests/daily_sequence_judge_samples.cpp
-  - tests/sequence_grid2_02.cpp
-  - tests/daily_spatial_tools.cpp
-  - tests/daily_equal_distance_tree_vertices.cpp
-  - tests/daily_palindrome_range_counts.cpp
-  - tests/daily_inversion_only_adjacent_swaps.cpp
-  - tests/single_element_relocation.cpp
-  - tests/daily_dynamic_tree_radius_count.cpp
-  - tests/daily_cyclic_and_interval_dp.cpp
-  - tests/sequence_grid2_02_samples.cpp
-  - tests/sequence_perm2_01.cpp
-  - tests/daily_plane_and_rook.cpp
-  - tests/sequence_perm2_03_samples.cpp
-  - tests/daily_adjacent_triple_rotation.cpp
-  - tests/daily_sparse_persistent_statistics.cpp
-  - tests/daily_manhattan_distance_pairs.cpp
-  - tests/daily_offline_dynamic_tree_path_kth.cpp
-  - tests/sequence_perm2_06_samples.cpp
-  - tests/offline_distinct_substring_ranges.cpp
-  - tests/sequence_perm2_04.cpp
-  - tests/active_forest_best_pair.cpp
-  - tests/sequence_perm2_02_samples.cpp
-  - tests/daily_offline_subarray_aggregate_bands.cpp
-  - tests/sequence_text2_15.cpp
-  - tests/daily_palindrome_swap_composition.cpp
-  - tests/fast_sparse_inversion_edit_index.cpp
-  - tests/sequence_perm2_05_samples.cpp
-  - tests/daily_range_queries_and_sets.cpp
-  - tests/daily_coverage_and_multisets.cpp
-  - tests/sequence_perm2_06.cpp
-  - tests/daily_all_root_tree_inversions.cpp
-  - tests/daily_signed_sequence_dp.cpp
-  - tests/sequence_perm2_02.cpp
-  - tests/daily_partition_and_order.cpp
-  - tests/daily_temporal_rank_ranges.cpp
-  - fast/data-structure/SparseInversionEditIndex.hpp
   - fast/tree/ActiveForestBestPair.hpp
+  - fast/data-structure/SparseInversionEditIndex.hpp
   - fast/string/OfflineDistinctSubstringRanges.hpp
-  - benchmarks/sparse_inversion_edits.cpp
   - benchmarks/offline_distinct_substring_ranges.cpp
   - benchmarks/active_forest_best_pair.cpp
-  - daily/geometry/RectangleOverlapCount.hpp
-  - daily/geometry/OrthogonalCrossings.hpp
-  - daily/geometry/ManhattanDistancePairs.hpp
-  - daily/data-structure/RankedMultiset.hpp
-  - daily/data-structure/RangeAddGcd.hpp
-  - daily/data-structure/OfflineDistinctCount.hpp
-  - daily/data-structure/OfflinePointRectangleSum.hpp
-  - daily/data-structure/OfflineDynamicRangeKth.hpp
-  - daily/data-structure/ProgressionFenwick.hpp
-  - daily/optimization/IntervalPointQuotaCover.hpp
-  - daily/tree/EqualDistanceTreeVertices.hpp
-  - daily/tree/AllRootTreeInversions.hpp
-  - daily/tree/DynamicTreeRadiusCount.hpp
-  - daily/tree/DynamicTreeMedian.hpp
-  - daily/tree/OfflineDynamicTreePathKth.hpp
-  - daily/dp/IntervalSumPartitionCount.hpp
-  - daily/string/EditableWordSchedules.hpp
-  - daily/string/PalindromeRangeCounts.hpp
-  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
-  - daily/algorithm/PermutationStructuralOptimization.hpp
-  - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - benchmarks/sparse_inversion_edits.cpp
+  - daily/algorithm/PermutationRankAndMergePlans.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
   - daily/algorithm/OfflineRangeInversions.hpp
-  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
-  - daily/algorithm/AdjacentTripleRotation.hpp
+  - daily/algorithm/PermutationConstraintCounting.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
   - daily/algorithm/PermutationAdversarialPaths.hpp
   - daily/algorithm/PermutationOrderQueries.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - daily/algorithm/PermutationConstrainedConstructs.hpp
-  - daily/algorithm/SubarraySumIndex.hpp
-  - daily/algorithm/PermutationOrbitCounting.hpp
-  - daily/algorithm/PermutationOrderOptimization.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
   - daily/algorithm/PermutationRestrictedMovePlans.hpp
-  - daily/algorithm/PermutationConstraintCounting.hpp
-  - daily/algorithm/FixedStrideSwapPlan.hpp
-  - daily/algorithm/OfflineSubarrayAggregateBands.hpp
-  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationOrderOptimization.hpp
   - daily/algorithm/PermutationArrangementCounting.hpp
-  - daily/algorithm/PermutationRankAndMergePlans.hpp
-  - daily/algorithm/InversionOnlyAdjacentSwaps.hpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
+  - daily/algorithm/AlmostIncreasingRangeIndex.hpp
+  - daily/algorithm/RepairOutageOrderIndex.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/FixedStrideSwapPlan.hpp
   - daily/algorithm/SingleElementRelocation.hpp
   - daily/algorithm/ColumnAddRowResetQueries.hpp
+  - daily/algorithm/RatedIntervalIncrementBatch.hpp
+  - daily/algorithm/SubarraySumIndex.hpp
+  - daily/algorithm/AdjacentTripleRotation.hpp
+  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationInversionProfiles.hpp
+  - daily/algorithm/OfflineSubarrayAggregateBands.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - daily/tree/DynamicTreeMedian.hpp
+  - daily/tree/AllRootTreeInversions.hpp
+  - daily/tree/DynamicTreeRadiusCount.hpp
+  - daily/tree/EqualDistanceTreeVertices.hpp
+  - daily/tree/OfflineDynamicTreePathKth.hpp
+  - daily/data-structure/RangeAddGcd.hpp
+  - daily/data-structure/OfflinePointRectangleSum.hpp
+  - daily/data-structure/OfflineDynamicRangeKth.hpp
+  - daily/data-structure/OfflineDistinctCount.hpp
+  - daily/data-structure/ProgressionFenwick.hpp
+  - daily/data-structure/RankedMultiset.hpp
+  - daily/optimization/IntervalPointQuotaCover.hpp
+  - daily/dp/IntervalSumPartitionCount.hpp
+  - daily/geometry/OrthogonalCrossings.hpp
+  - daily/geometry/ManhattanDistancePairs.hpp
+  - daily/geometry/RectangleOverlapCount.hpp
+  - daily/string/EditableWordSchedules.hpp
+  - daily/string/PalindromeRangeCounts.hpp
+  - tests/daily_dynamic_tree_median.cpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
+  - tests/daily_offline_dynamic_tree_path_kth.cpp
+  - tests/daily_range_queries_and_sets.cpp
+  - tests/daily_adjacent_triple_rotation.cpp
+  - tests/daily_spatial_tools.cpp
+  - tests/daily_interval_majority_mo.cpp
+  - tests/sequence_transforms/range2_27.cpp
+  - tests/sequence_transforms/range2_28.cpp
+  - tests/sequence_perm2_02_samples.cpp
+  - tests/daily_offline_subarray_aggregate_bands.cpp
+  - tests/daily_equal_distance_tree_vertices.cpp
+  - tests/single_element_relocation.cpp
+  - tests/offline_distinct_substring_ranges.cpp
+  - tests/daily_sparse_persistent_statistics.cpp
+  - tests/sequence_text2_15.cpp
+  - tests/daily_inversion_only_adjacent_swaps.cpp
+  - tests/daily_fixed_stride_swap_plan.cpp
+  - tests/daily_partition_and_order.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/daily_sequence_judge_samples.cpp
+  - tests/sequence_perm2_05.cpp
+  - tests/sequence_perm2_06.cpp
+  - tests/daily_dynamic_tree_radius_count.cpp
+  - tests/daily_coverage_and_multisets.cpp
+  - tests/daily_manhattan_distance_pairs.cpp
+  - tests/daily_standard_structures.cpp
+  - tests/active_forest_best_pair.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_grid2_02_samples.cpp
+  - tests/daily_plane_and_rook.cpp
+  - tests/daily_signed_sequence_dp.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_grid2_02.cpp
+  - tests/daily_all_root_tree_inversions.cpp
+  - tests/sequence_perm2_04_samples.cpp
+  - tests/daily_palindrome_swap_composition.cpp
+  - tests/daily_temporal_rank_ranges.cpp
+  - tests/sequence_perm2_02.cpp
+  - tests/fast_sparse_inversion_edit_index.cpp
+  - tests/sequence_perm2_01.cpp
+  - tests/daily_palindrome_range_counts.cpp
+  - tests/sequence_perm2_06_samples.cpp
+  - tests/daily_cyclic_and_interval_dp.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:
-  - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
-  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-static-range-count-distinct.test.cpp
+  - verify/verify-yosupo-ds/yosupo-daily-point-add-range-sum.test.cpp
+  - verify/verify-yosupo-ds/yosupo-static-range-inversions-daily.test.cpp
   - verify/verify-yosupo-ds/yosupo-daily-rectangle-sum.test.cpp
 documentation_of: daily/data-structure/FenwickTree.hpp
 layout: document

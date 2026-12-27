@@ -129,8 +129,8 @@ data:
   isVerificationFile: false
   path: tests/alphabetic_prefix_tree_vector_reference.hpp
   requiredBy:
-  - tests/daily_alphabetic_prefix_tree.cpp
   - benchmarks/alphabetic_prefix_tree.cpp
+  - tests/daily_alphabetic_prefix_tree.cpp
   timestamp: '2026-12-22 13:18:02+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

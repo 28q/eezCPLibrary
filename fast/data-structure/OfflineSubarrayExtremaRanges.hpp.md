@@ -170,8 +170,8 @@ data:
   isVerificationFile: false
   path: fast/data-structure/OfflineSubarrayExtremaRanges.hpp
   requiredBy:
-  - tests/offline_subarray_extrema_ranges.cpp
   - benchmarks/offline_subarray_extrema_ranges.cpp
+  - tests/offline_subarray_extrema_ranges.cpp
   timestamp: '2026-12-22 13:57:12+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

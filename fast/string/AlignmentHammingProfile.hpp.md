@@ -116,9 +116,9 @@ data:
   isVerificationFile: false
   path: fast/string/AlignmentHammingProfile.hpp
   requiredBy:
-  - tests/alignment_hamming_profile.cpp
-  - benchmarks/alignment_hamming_binary.cpp
   - benchmarks/alignment_hamming_profile.cpp
+  - benchmarks/alignment_hamming_binary.cpp
+  - tests/alignment_hamming_profile.cpp
   timestamp: '2026-12-22 12:15:46+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

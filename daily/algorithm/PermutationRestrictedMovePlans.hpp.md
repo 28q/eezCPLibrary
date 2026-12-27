@@ -250,27 +250,27 @@ data:
   isVerificationFile: false
   path: daily/algorithm/PermutationRestrictedMovePlans.hpp
   requiredBy:
-  - tests/sequence_perm2_03.cpp
-  - tests/sequence_perm2_04_samples.cpp
-  - tests/sequence_perm2_01_samples.cpp
-  - tests/sequence_perm2_05.cpp
-  - tests/sequence_perm2_01.cpp
-  - tests/sequence_perm2_03_samples.cpp
-  - tests/sequence_perm2_06_samples.cpp
-  - tests/sequence_perm2_04.cpp
-  - tests/sequence_perm2_05_samples.cpp
-  - tests/sequence_perm2_06.cpp
-  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
-  - daily/algorithm/PermutationStructuralOptimization.hpp
-  - daily/algorithm/PermutationConstructiveProfiles.hpp
-  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
-  - daily/algorithm/PermutationAdversarialPaths.hpp
-  - daily/algorithm/PermutationLocalOperationPlans.hpp
-  - daily/algorithm/PermutationConstrainedConstructs.hpp
-  - daily/algorithm/PermutationOrbitCounting.hpp
-  - daily/algorithm/PermutationWeightedCounting.hpp
   - daily/algorithm/PermutationRankAndMergePlans.hpp
+  - daily/algorithm/PermutationWeightedCounting.hpp
+  - daily/algorithm/PermutationOrbitCounting.hpp
+  - daily/algorithm/PermutationConstructiveProfiles.hpp
+  - daily/algorithm/PermutationAdversarialPaths.hpp
+  - daily/algorithm/PermutationStructuralOptimization.hpp
+  - daily/algorithm/PermutationAdvancedProcessQueries.hpp
+  - daily/algorithm/PermutationConstrainedConstructs.hpp
+  - daily/algorithm/PermutationLocalRearrangementQueries.hpp
   - daily/algorithm/PermutationInversionProfiles.hpp
+  - daily/algorithm/PermutationLocalOperationPlans.hpp
+  - tests/sequence_perm2_03_samples.cpp
+  - tests/sequence_perm2_03.cpp
+  - tests/sequence_perm2_05_samples.cpp
+  - tests/sequence_perm2_05.cpp
+  - tests/sequence_perm2_06.cpp
+  - tests/sequence_perm2_04.cpp
+  - tests/sequence_perm2_01_samples.cpp
+  - tests/sequence_perm2_04_samples.cpp
+  - tests/sequence_perm2_01.cpp
+  - tests/sequence_perm2_06_samples.cpp
   timestamp: '2026-12-27 02:17:20+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

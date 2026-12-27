@@ -3,6 +3,11 @@ data:
   _extendedDependsOn: []
   _extendedRequiredBy:
   - icon: ':warning:'
+    path: daily/algorithm/IndependentDrawInversions.hpp
+    title: "\u72EC\u7ACB\u306A\u4E00\u69D8\u62BD\u9078\u5024\u3092\u4E26\u3079\u305F\
+      \u3068\u304D\u306E\u671F\u5F85\u8EE2\u5012\u6570\u3092\u5C0F\u6570\u516D\u6841\
+      \u306B\u6B63\u78BA\u306B\u4E38\u3081\u308B"
+  - icon: ':warning:'
     path: daily/algorithm/RepeatedPrizeMaximum.hpp
     title: "\u91CD\u307F\u4ED8\u304D\u62BD\u9078\u3092\u7E70\u308A\u8FD4\u3057\u3066\
       \u5F97\u308B\u6700\u9AD8\u666F\u54C1\u5024\u306E\u671F\u5F85\u5024\u3092\u6C42\
@@ -42,6 +47,12 @@ data:
   - icon: ':warning:'
     path: tests/multiset_expansion_11_samples.cpp
     title: tests/multiset_expansion_11_samples.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_16.cpp
+    title: tests/multiset_expansion_16.cpp
+  - icon: ':warning:'
+    path: tests/multiset_expansion_16_samples.cpp
+    title: tests/multiset_expansion_16_samples.cpp
   - icon: ':warning:'
     path: tests/sequence_text2_04.cpp
     title: tests/sequence_text2_04.cpp
@@ -190,21 +201,24 @@ data:
   isVerificationFile: false
   path: daily/math/SignedDecimalInteger.hpp
   requiredBy:
-  - tests/sequence_text2_10_samples.cpp
-  - tests/fixed_string_operations_07.cpp
-  - tests/sequence_text2_13.cpp
-  - tests/sequence_text2_04.cpp
-  - tests/sequence_text2_10.cpp
-  - tests/multiset_expansion_11.cpp
-  - tests/daily_integer_and_sparse_tools.cpp
-  - tests/multiset_expansion_11_samples.cpp
-  - daily/string/DecimalAndBinaryWordChanges.hpp
-  - daily/string/DecimalWordAssembly.hpp
-  - daily/string/WordTrainAndFrontier.hpp
-  - daily/string/DivisibilityAndPeriodEdits.hpp
-  - daily/algorithm/UniformDiceSumDistribution.hpp
   - daily/algorithm/detail/BagProbabilityRounding.hpp
   - daily/algorithm/RepeatedPrizeMaximum.hpp
+  - daily/algorithm/IndependentDrawInversions.hpp
+  - daily/algorithm/UniformDiceSumDistribution.hpp
+  - daily/string/WordTrainAndFrontier.hpp
+  - daily/string/DecimalAndBinaryWordChanges.hpp
+  - daily/string/DivisibilityAndPeriodEdits.hpp
+  - daily/string/DecimalWordAssembly.hpp
+  - tests/sequence_text2_13.cpp
+  - tests/multiset_expansion_11.cpp
+  - tests/sequence_text2_04.cpp
+  - tests/multiset_expansion_16.cpp
+  - tests/daily_integer_and_sparse_tools.cpp
+  - tests/fixed_string_operations_07.cpp
+  - tests/multiset_expansion_16_samples.cpp
+  - tests/sequence_text2_10_samples.cpp
+  - tests/sequence_text2_10.cpp
+  - tests/multiset_expansion_11_samples.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_ALL_AC
   verifiedWith:

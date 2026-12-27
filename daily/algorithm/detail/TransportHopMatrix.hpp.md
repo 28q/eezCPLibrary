@@ -68,10 +68,10 @@ data:
   isVerificationFile: false
   path: daily/algorithm/detail/TransportHopMatrix.hpp
   requiredBy:
-  - tests/sequence_transport/official2_13.cpp
-  - tests/sequence_transport/batch2_13.cpp
   - daily/algorithm/TwoCappedRouteRoadRetention.hpp
   - daily/algorithm/FourCityWorldTour.hpp
+  - tests/sequence_transport/official2_13.cpp
+  - tests/sequence_transport/batch2_13.cpp
   timestamp: '2026-12-27 03:16:29+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

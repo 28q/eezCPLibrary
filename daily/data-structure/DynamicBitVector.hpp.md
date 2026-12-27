@@ -119,8 +119,8 @@ data:
   isVerificationFile: false
   path: daily/data-structure/DynamicBitVector.hpp
   requiredBy:
-  - tests/daily_version_bits_and_intervals.cpp
   - benchmarks/dynamic_wavelet_select.cpp
+  - tests/daily_version_bits_and_intervals.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

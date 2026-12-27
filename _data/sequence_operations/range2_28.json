@@ -1,0 +1,106 @@
+[
+  {
+    "id": "rightward-trigger-survivor-counts",
+    "family": "range",
+    "title": "右向き起動連鎖が残せる配置の個数",
+    "problem": "異なる座標に置かれた装置について、起動した装置は自身の右の半開区間にある装置も再帰的に起動して消える。任意個の起動後に残る装置集合の種類数を求める。",
+    "result": "法 $M$ での種類数と、座標順に各単独起動が消す区間の右端（半開）を返す。",
+    "path": "daily/algorithm/RightwardTriggerSurvivorCounts.hpp",
+    "aliases": [
+      "ABC158F",
+      "Removing Robots",
+      "右へ伝染するロボットの消去"
+    ]
+  },
+  {
+    "id": "ordinal-divisible-partitions",
+    "family": "range",
+    "title": "第 k 区間の和が k の倍数になる分割",
+    "problem": "整数列を空でない連続区間に分ける。左から第 $k$ 区間の総和が $k$ で割り切れる分割数を、区間数別に求める。",
+    "result": "長さ $N+1$ の配列の添字 $k$ に、ちょうど $k$ 区間に分ける方法数を法 $M$ で返す。",
+    "path": "daily/algorithm/OrdinalDivisiblePartitions.hpp",
+    "aliases": [
+      "ABC207E",
+      "Mod i",
+      "区間の番号で総和が割り切れる"
+    ]
+  },
+  {
+    "id": "adjacent-friendly-pair-erase-histories",
+    "family": "range",
+    "title": "隣接する許可ペアを消しきる手順数",
+    "problem": "列の元の添字に対するペアの許可集合が与えられる。現在隣り合う許可ペアを選び続けて全員を消す手順を、実行順まで区別して数える。",
+    "result": "指定した正の法で手順数を返す。空列の空手順も数える。",
+    "path": "daily/algorithm/AdjacentFriendlyPairEraseHistories.hpp",
+    "aliases": [
+      "ABC217F",
+      "Make Pair",
+      "隣接友好ペア削除の順序"
+    ]
+  },
+  {
+    "id": "erasure-run-sum-spectrum",
+    "family": "range",
+    "title": "残る総和ごとの最少連続区間削除数",
+    "problem": "非負整数列から互いに素な連続区間をいくつか消す。指定上限以下の各総和について、残存要素の和をその値にする最少区間数を求める。",
+    "result": "目標和 $0$ から $S$ までの最少削除区間数。実現不能なら -1。",
+    "path": "daily/algorithm/ErasureRunSumSpectrum.hpp",
+    "aliases": [
+      "ABC275F",
+      "Erase Subarrays",
+      "部分列の和と削除ブロック数"
+    ]
+  },
+  {
+    "id": "nand-fold-subarray-index",
+    "family": "range",
+    "title": "左から NAND を畳んで 1 になる部分区間の個数",
+    "problem": "ビット列と一点代入に対して、指定区間に含まれる非空部分区間のうち、左から順に NAND を適用して結果が 1 になる個数を求める。",
+    "result": "半開区間の個数を int64_t で返す。長さ 1 の結果は元のビット。全体の個数も得られる。",
+    "path": "daily/algorithm/NandFoldSubarrayIndex.hpp",
+    "aliases": [
+      "ABC310E",
+      "NAND repeatedly",
+      "非結合ビット演算の全区間集計"
+    ]
+  },
+  {
+    "id": "two-quota-sensor-cover",
+    "family": "range",
+    "title": "二種の有限センサーで独立な区間を覆う最少費用",
+    "problem": "覆うべき区間長の列と、長さ・単価・総在庫の決まった二種のセンサーが与えられる。区間をまたぐ流用を許さず、すべてを覆う最少費用を求める。",
+    "result": "最少費用と各種の使用数を返す。不可能なら nullopt。区間内の超過被覆は許す。",
+    "path": "daily/algorithm/TwoQuotaSensorCover.hpp",
+    "aliases": [
+      "ABC325F",
+      "Sensor Optimization Dilemma",
+      "二機種の共有在庫で区間被覆"
+    ]
+  },
+  {
+    "id": "site-stride-hop-counts",
+    "family": "range",
+    "title": "現在地の歩幅の正の倍数だけ進む経路数",
+    "problem": "各位置に歩幅が与えられる。現在地の歩幅の正の倍数だけ右へ飛ぶか、その位置で停止する。各出発位置からの異なる経路数を求める。",
+    "result": "各始点からの経路数を正の法で返す。その場で停止する長さゼロの経路も含む。",
+    "path": "daily/algorithm/SiteStrideHopCounts.hpp",
+    "aliases": [
+      "ABC335F",
+      "Hop Sugoroku",
+      "等差ジャンプの全経路"
+    ]
+  },
+  {
+    "id": "rated-interval-increment-batch",
+    "family": "range",
+    "title": "現在値が指定帯域に入ると昇格する更新の一括適用",
+    "problem": "複数人の初期値と閉区間列が与えられる。各区間を順に処理し、現在値が区間内にある全員を 1 増やした後の最終値を元の人順で求める。",
+    "result": "最終値の列を int64_t で返す。等しい初期値の人も元の順番に戻る。",
+    "path": "daily/algorithm/RatedIntervalIncrementBatch.hpp",
+    "aliases": [
+      "ABC389F",
+      "Rated Range",
+      "現在レートの範囲内を一斉に加算"
+    ]
+  }
+]

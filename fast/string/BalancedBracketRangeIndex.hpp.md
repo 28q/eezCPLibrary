@@ -386,8 +386,8 @@ data:
   isVerificationFile: false
   path: fast/string/BalancedBracketRangeIndex.hpp
   requiredBy:
-  - tests/fast_balanced_bracket_range_index.cpp
   - benchmarks/balanced_bracket_range_index.cpp
+  - tests/fast_balanced_bracket_range_index.cpp
   timestamp: '2026-12-22 14:47:07+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

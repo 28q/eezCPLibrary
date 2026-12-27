@@ -229,8 +229,8 @@ data:
   isVerificationFile: false
   path: daily/string/ContestWordGameAndGrowth.hpp
   requiredBy:
-  - tests/sequence_text2_07_samples.cpp
   - tests/sequence_text2_07.cpp
+  - tests/sequence_text2_07_samples.cpp
   timestamp: '2026-12-27 02:34:40+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []

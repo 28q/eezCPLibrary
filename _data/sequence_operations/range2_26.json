@@ -1,0 +1,94 @@
+[
+  {
+    "id": "fewest-length-and-spread-bounded-blocks",
+    "family": "range",
+    "title": "長さ下限と値幅上限を満たすブロックへ最少本数で切る",
+    "problem": "列を非空連続区間に分割し、各区間の長さを $L$ 以上、最大値と最小値の差を $S$ 以下とする。必要な最少区間数と切れ目を求める。",
+    "result": "最適な各区間の直後の添字。不能なら nullopt。",
+    "path": "daily/algorithm/MinimumWidthLimitedStripCuts.hpp",
+    "aliases": [
+      "CF487B",
+      "Strip",
+      "最小長と最大幅での分割"
+    ]
+  },
+  {
+    "id": "count-unit-range-raises-with-unique-ends",
+    "family": "range",
+    "title": "始点・終点を各一度しか使えない区間加算で高さを揃える",
+    "problem": "連続区間に一を足す。各開始位置は高々一回、各終了位置も高々一回しか使わない。全要素を指定高にする相異なる区間集合の個数を求める。",
+    "result": "操作順を区別しない区間集合の個数を正の指定法で返す。",
+    "path": "daily/algorithm/UniqueEndpointRaiseCovers.hpp",
+    "aliases": [
+      "CF466D",
+      "Increase Sequence",
+      "端点重複なしの被覆数"
+    ]
+  },
+  {
+    "id": "batch-ordered-tasks-by-peak-and-endurance",
+    "family": "range",
+    "title": "一日の最大負荷と件数上限が担当者ごとに違う作業を詰める",
+    "problem": "順番を守って仕事を完了する。毎日一人の担当者を選び、その能力以下の負荷の仕事を、担当者の件数上限まで連続して処理できる。最少日数を求める。",
+    "result": "日ごとの担当者番号と担当区間。全て処理できなければ nullopt。",
+    "path": "daily/algorithm/OrderedCapacityExpeditions.hpp",
+    "aliases": [
+      "CF1257D",
+      "Yet Another Monster Killing Problem",
+      "負荷と耐久の担当者で順序作業"
+    ]
+  },
+  {
+    "id": "temporary-prefix-task-drops-before-each-exam",
+    "family": "range",
+    "title": "現在の仕事を必ず残す各接頭辞で予算内の最少一時削除を求める",
+    "problem": "非負の所要時間が順に現れる。各位置を独立に、現在の仕事を必ず残し、これまでの合計が制限を超えないよう過去の仕事を何件取り除けばよいか求める。",
+    "result": "各位置の最少削除数。現在の仕事だけで超過した位置は −1。",
+    "path": "daily/algorithm/IndependentExamPrefixDrops.hpp",
+    "aliases": [
+      "CF1185C2",
+      "CF1185C1",
+      "Exam in BerSU",
+      "現在を残す接頭予算削除"
+    ]
+  },
+  {
+    "id": "trim-to-maximize-sum-minus-rounded-charge",
+    "family": "range",
+    "title": "一定長ごとの切上げ課金を引いた最適連続区間を求める",
+    "problem": "整数列の両端を削って連続区間を残す。長さ $s$ のとき課金は $K\\lceil s/M\\rceil$。元の区間和から課金を引いた値を最大化する。",
+    "result": "最大得点と0始まり半開区間。空区間は得点零。",
+    "path": "daily/algorithm/RoundedBlockPenaltySubarray.hpp",
+    "aliases": [
+      "CF1197D",
+      "Yet Another Subarray Problem",
+      "端数切上げの区間罰"
+    ]
+  },
+  {
+    "id": "unit-decreases-for-k-strict-peaks",
+    "family": "range",
+    "title": "左右より高い点を指定個数作る最少掘削量を個数別に出す",
+    "problem": "整数列の好きな点を一ずつ減らせる。左右の既存の隣より厳密に高い点を少なくとも $k$ 個作る最少手数を、全ての可能な $k$ について求める。",
+    "result": "$k=0$ から $\\lceil N/2\\rceil$ までの最少掘削量。両端は片隣だけを比較。",
+    "path": "daily/algorithm/StrictPeakExcavationSpectrum.hpp",
+    "aliases": [
+      "CF1012C",
+      "Hills",
+      "隣接しない山候補の最少掘削"
+    ]
+  },
+  {
+    "id": "count-positive-final-overflow-resets",
+    "family": "range",
+    "title": "累積値が上限を超すと零に戻る区間処理の最終状態を数える",
+    "problem": "非負整数列から区間を選び、零から左順に各値を足す。上限を超えるたび累積値を零に戻す。最後に累積値が正のまま終わる区間の個数を求める。",
+    "result": "全区間の個数と、各開始位置からの個数。",
+    "path": "daily/algorithm/ThresholdOverflowResetSubarrays.hpp",
+    "aliases": [
+      "CF1994C",
+      "Hungry Games",
+      "上限超過で零へリセット"
+    ]
+  }
+]

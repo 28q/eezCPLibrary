@@ -107,24 +107,24 @@ data:
   isVerificationFile: false
   path: daily/math/RationalCompare.hpp
   requiredBy:
-  - tests/daily_triangle_box_section_3d.cpp
-  - tests/daily_ring_and_combinatorics.cpp
-  - tests/multiset_expansion_06_samples.cpp
-  - tests/multiset_expansion_07_samples.cpp
-  - tests/sequence_transport/official2_06.cpp
-  - tests/sequence_transport/batch2_06.cpp
-  - tests/daily_ranked_schedules_and_matroids.cpp
-  - tests/daily_polygon_lattice_rows.cpp
-  - tests/multiset_expansion_06.cpp
-  - tests/daily_simple_polygon_visibility.cpp
-  - tests/multiset_expansion_07.cpp
-  - daily/geometry/SimplePolygonVisibility.hpp
-  - daily/geometry/TriangleBoxSection3D.hpp
-  - daily/geometry/PolygonLatticeRows.hpp
-  - daily/optimization/WeightedCompletionSchedule.hpp
-  - daily/algorithm/ExactFixedSizeMixture.hpp
-  - daily/algorithm/OptimalAgreeingDice.hpp
   - daily/algorithm/CapacityFeeRouteRatio.hpp
+  - daily/algorithm/OptimalAgreeingDice.hpp
+  - daily/algorithm/ExactFixedSizeMixture.hpp
+  - daily/optimization/WeightedCompletionSchedule.hpp
+  - daily/geometry/PolygonLatticeRows.hpp
+  - daily/geometry/TriangleBoxSection3D.hpp
+  - daily/geometry/SimplePolygonVisibility.hpp
+  - tests/multiset_expansion_07_samples.cpp
+  - tests/daily_ranked_schedules_and_matroids.cpp
+  - tests/daily_ring_and_combinatorics.cpp
+  - tests/daily_simple_polygon_visibility.cpp
+  - tests/multiset_expansion_06_samples.cpp
+  - tests/multiset_expansion_06.cpp
+  - tests/daily_polygon_lattice_rows.cpp
+  - tests/daily_triangle_box_section_3d.cpp
+  - tests/multiset_expansion_07.cpp
+  - tests/sequence_transport/batch2_06.cpp
+  - tests/sequence_transport/official2_06.cpp
   timestamp: '2026-12-21 16:47:17+09:00'
   verificationStatus: LIBRARY_NO_TESTS
   verifiedWith: []
