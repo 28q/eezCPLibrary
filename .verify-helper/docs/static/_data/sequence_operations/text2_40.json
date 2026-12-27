@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-anagram-equal-at-prime-multiple-slots",
+    "family": "text",
+    "title": "各素数の倍数位置を同字にする並べ替えを求める",
+    "problem": "語の文字を全て一度ずつ使う。各素数pについて、1始まりのpの倍数位置がいずれも同じ文字になる並べ方を一つ求める。",
+    "result": "条件を満たす語、不可能ならなし",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-anagram-equal-at-prime-multiple-slots",
+    "aliases": [
+      "CF123A",
+      "Prime Permutation",
+      "素数位置のアナグラム",
+      "倍数添字の等値制約"
+    ]
+  },
+  {
+    "id": "text-least-anagram-avoiding-an-abc-order-as-subsequence",
+    "family": "text",
+    "title": "指定順の3文字を部分列に持たない辞書順最小アナグラムを求める",
+    "problem": "英小文字の語とabcのある順列Tに対して、Tを部分列として含まない並べ替えのうち辞書順最小の語を求める。",
+    "result": "辞書順最小の語",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-least-anagram-avoiding-an-abc-order-as-subsequence",
+    "aliases": [
+      "CF1617A",
+      "Forbidden Subsequence",
+      "三文字順序を避けるアナグラム",
+      "禁じた順列を回避"
+    ]
+  },
+  {
+    "id": "text-sort-factors-and-delete-to-target-word",
+    "family": "text",
+    "title": "区間の昇順整列と削除で目標語に一致するか判定する",
+    "problem": "元の語で任意区間の昇順整列と任意1字削除を何度でも行える。目標語との一致可否を求める。",
+    "result": "可否",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-sort-factors-and-delete-to-target-word",
+    "aliases": [
+      "CF1898E",
+      "Sofia and Strings",
+      "部分文字列ソートと削除",
+      "小さい文字の追い越し制限"
+    ]
+  },
+  {
+    "id": "text-choose-ranged-digits-absent-as-subsequence",
+    "family": "text",
+    "title": "桁ごとの候補範囲から本文に部分列として出ない語を求める",
+    "problem": "各位置の下限・上限の間の数字を一つずつ選ぶ。できた語が本文の部分列ではないものを一つ求める。",
+    "result": "条件を満たす数字列、全候補が現れるならなし",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-choose-ranged-digits-absent-as-subsequence",
+    "aliases": [
+      "CF1845C",
+      "Strong Password Codeforces",
+      "位置別候補の部分列非出現",
+      "数字範囲の未収録語"
+    ]
+  },
+  {
+    "id": "text-transfer-two-stack-tops-to-break-equal-neighbors",
+    "family": "text",
+    "title": "二つの塔の頂上を移して同色隣接をなくす最少手数を求める",
+    "problem": "二列それぞれで末尾を頂上とする。一方の末尾をもう一方へ移す操作で、両列が各々同字隣接を持たなくなる最少手数を求める。",
+    "result": "手数と最終左塔の長さ、不可能ならなし",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-transfer-two-stack-tops-to-break-equal-neighbors",
+    "aliases": [
+      "CF1795A",
+      "Two Towers",
+      "二塔の交互化",
+      "頂上ブロックの移送"
+    ]
+  },
+  {
+    "id": "text-mark-one-of-two-mirrored-slots-lexicographically",
+    "family": "text",
+    "title": "鏡像の二位置から毎回一方を塗り辞書順最小にする",
+    "problem": "Bで埋めたM文字の列と位置列を与える。指定位置か左右対称位置をAで上書きする操作を全て実行し、最小の語を求める。",
+    "result": "辞書順最小の塗り上がり",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-mark-one-of-two-mirrored-slots-lexicographically",
+    "aliases": [
+      "CF1706A",
+      "Another String Minimization Problem",
+      "鏡像スロット上書き",
+      "二択の位置マーキング"
+    ]
+  },
+  {
+    "id": "text-maximize-word-count-on-arithmetic-index-progressions",
+    "family": "text",
+    "title": "等差数列の添字で現れる最頻語の出現数を求める",
+    "problem": "英小文字列の等差数列の添字を正の公差で読み出す。全ての非空語の中で添字集合としての出現数が最大のものを一つ求める。",
+    "result": "最大出現数と達成語",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-maximize-word-count-on-arithmetic-index-progressions",
+    "aliases": [
+      "CF1307C",
+      "Cow and Message",
+      "等間隔サンプリング最頻語",
+      "公差自由の部分列頻度"
+    ]
+  },
+  {
+    "id": "text-detect-gapped-reembedding-of-queried-factor",
+    "family": "text",
+    "title": "区間の語を隙間のある部分列として取り直せるか判定する",
+    "problem": "本文の文字更新と半開区間照会を与える。その区間の語を、選んだ隣接添字の間に少なくとも一つ隙間のある部分列として同じ本文から取り直せるか求める。",
+    "result": "可能なら移す端点と代替添字の組",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-detect-gapped-reembedding-of-queried-factor",
+    "aliases": [
+      "CF1451B",
+      "Non-Substring Subsequence",
+      "区間語の非連続再埋め込み",
+      "更新可能な端点証拠"
+    ]
+  },
+  {
+    "id": "text-split-into-cv-or-cvc-syllables",
+    "family": "text",
+    "title": "子音母音または子音母音子音の音節へ一意に分ける",
+    "problem": "互いに素な母音・子音のバイト集合と語を与える。全体をCVまたはCVC音節に切る唯一の分割を求める。",
+    "result": "音節の終了位置列、分けられない場合はなし",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-split-into-cv-or-cvc-syllables",
+    "aliases": [
+      "CF1915D",
+      "Unnatural Language Processing",
+      "CV CVC音節分割",
+      "末尾からの文法境界"
+    ]
+  },
+  {
+    "id": "text-count-core-words-tiling-with-one-neutral-letter",
+    "family": "text",
+    "title": "一種類の語片と中立文字だけで全体を覆える語片の種類数を求める",
+    "problem": "本文と中立文字を与える。同じ非空語片Tを一回以上使い、残りを中立文字一文字ずつにして全文を分割できるTを数える。Tが中立文字一文字そのものの場合は除く。",
+    "result": "異なる語片の個数",
+    "path": "daily/string/ConstrainedAnagramsAndWordFactorQueries.hpp",
+    "anchor": "text-count-core-words-tiling-with-one-neutral-letter",
+    "aliases": [
+      "CF1984D",
+      "a-string problem",
+      "中立字を挟む同一語の分割",
+      "芯の反復と余白配分"
+    ]
+  }
+]

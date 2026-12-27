@@ -1,0 +1,116 @@
+{
+  "CF1508A": {
+    "url": "https://codeforces.com/problemset/problem/1508/A",
+    "cases": [
+      [
+        "2\n1\n00\n11\n01\n3\n011001\n111010\n010001",
+        "OK\nOK"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "2\n1\n00\n11\n01\n3\n011001\n111010\n010001",
+        "010\n011001010"
+      ]
+    ]
+  },
+  "CF1685B": {
+    "url": "https://codeforces.com/problemset/problem/1685/B",
+    "cases": [
+      [
+        "8\n1 0 0 0\nB\n0 0 1 0\nAB\n1 1 0 1\nABAB\n1 0 1 1\nABAAB\n1 1 2 2\nBAABBABBAA\n1 1 2 3\nABABABBAABAB\n2 3 5 4\nAABAABBABAAABABBABBBABB\n1 3 3 10\nBBABABABABBBABABABABABABAABABA",
+        "NO\nYES\nYES\nYES\nYES\nYES\nNO\nYES"
+      ]
+    ]
+  },
+  "CF1860A": {
+    "url": "https://codeforces.com/problemset/problem/1860/A",
+    "cases": [
+      [
+        "4\n)(\n(()\n()\n))()",
+        "YES\nYES\nNO\nYES"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "4\n)(\n(()\n()\n))()",
+        "YES\n(())\nYES\n()()()\nNO\nYES\n()(()())"
+      ]
+    ]
+  },
+  "CF1799C": {
+    "url": "https://codeforces.com/problemset/problem/1799/C",
+    "cases": [
+      [
+        "12\na\naab\nabb\nabc\naabb\naabbb\naaabb\nabbb\nabbbb\nabbcc\neaga\nffcaba",
+        "a\naba\nbab\nbca\nabba\nabbba\nababa\nbbab\nbbabb\nbbcca\nagea\nacffba"
+      ]
+    ]
+  },
+  "CF1554D": {
+    "url": "https://codeforces.com/problemset/problem/1554/D",
+    "cases": [
+      [
+        "4\n3\n5\n9\n19",
+        "OK\nOK\nOK\nOK"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "4\n3\n5\n9\n19",
+        "abc\ndiane\nbbcaabbba\nyouarethecutestuwuu"
+      ]
+    ]
+  },
+  "CF1948D": {
+    "url": "https://codeforces.com/problemset/problem/1948/D",
+    "cases": [
+      [
+        "4\nzaabaabz\n?????\ncode?????s\ncodeforces",
+        "6\n4\n10\n0"
+      ]
+    ]
+  },
+  "CF1950E": {
+    "url": "https://codeforces.com/problemset/problem/1950/E",
+    "cases": [
+      [
+        "5\n4\nabaa\n4\nabba\n13\nslavicgslavic\n8\nhshahaha\n20\nstormflamestornflame",
+        "1\n4\n13\n2\n10"
+      ]
+    ]
+  },
+  "CF1968G2": {
+    "url": "https://codeforces.com/problemset/problem/1968/G2",
+    "cases": [
+      [
+        "7\n3 1 3\naba\n3 2 3\naaa\n7 1 5\nabacaba\n9 1 6\nabababcab\n10 1 10\naaaaaaawac\n9 1 9\nabafababa\n7 2 7\nvvzvvvv",
+        "3 1 0\n1 1\n7 3 1 1 0\n9 2 2 2 0 0\n10 3 2 1 1 1 1 1 0 0\n9 3 2 1 1 0 0 0 0\n2 2 1 1 1 0"
+      ]
+    ]
+  },
+  "CF1822E": {
+    "url": "https://codeforces.com/problemset/problem/1822/E",
+    "cases": [
+      [
+        "10\n10\ncodeforces\n3\nabc\n10\ntaarrrataa\n10\ndcbdbdcccc\n4\nwwww\n12\ncabbaccabaac\n10\naadaaaaddc\n14\naacdaaaacadcdc\n6\nabccba\n12\ndcbcaebacccd",
+        "0\n-1\n1\n1\n-1\n3\n-1\n2\n2\n2"
+      ]
+    ]
+  },
+  "CF1796B": {
+    "url": "https://codeforces.com/problemset/problem/1796/B",
+    "cases": [
+      [
+        "6\naaab\nzzzb\ncodeforces\natcoder\ncodeforces\ntokitlx\naaaa\naaaaaa\nabcd\nabcd\nc\nf",
+        "YES\nYES\nNO\nYES\nYES\nNO"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "6\naaab\nzzzb\ncodeforces\natcoder\ncodeforces\ntokitlx\naaaa\naaaaaa\nabcd\nabcd\nc\nf",
+        "YES\n*b\nYES\n*co*\nNO\nYES\na*a*a*a\nYES\nabcd\nNO"
+      ]
+    ]
+  }
+}

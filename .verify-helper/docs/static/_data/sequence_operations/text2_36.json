@@ -1,0 +1,152 @@
+[
+  {
+    "id": "text-short-common-superword-of-two-of-three-binaries",
+    "family": "text",
+    "title": "三つの二進語のうち二つを含む短い上位列を作る",
+    "problem": "長さ $2N$ の二進語が三つ与えられる。うち二つを部分列として含む長さ $3N$ 以下の語を作る。",
+    "result": "構成した語と選んだ2語の添字",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-short-common-superword-of-two-of-three-binaries",
+    "aliases": [
+      "CF1508A",
+      "Binary Literature",
+      "三つから二つの共通上位列",
+      "多数派ビットの同期"
+    ]
+  },
+  {
+    "id": "text-exact-tiling-by-oriented-ab-and-singletons",
+    "family": "text",
+    "title": "指定数のA・B・AB・BAで元の語を分割できるか判定する",
+    "problem": "二文字語を区切り、一文字のA,Bおよび向き付き二文字AB,BAの個数を、与えられた四つの値に正確に一致させられるか判定する。",
+    "result": "可否",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-exact-tiling-by-oriented-ab-and-singletons",
+    "aliases": [
+      "CF1685B",
+      "Linguistics",
+      "向き付きドミノの必要個数",
+      "交互ラン分割"
+    ]
+  },
+  {
+    "id": "text-dyck-word-avoiding-one-bracket-literal",
+    "family": "text",
+    "title": "指定された括弧列を含まない倍長の正しい括弧列を作る",
+    "problem": "長さ $N$ の括弧語を部分文字列として含まない、長さ $2N$ の正しい括弧列を一つ求める。",
+    "result": "構成語、なければなし",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-dyck-word-avoiding-one-bracket-literal",
+    "aliases": [
+      "CF1860A",
+      "Not a Substring",
+      "禁則部分語付きDyck構成",
+      "括弧のパターン回避"
+    ]
+  },
+  {
+    "id": "text-least-possible-bidirectional-anagram-ceiling",
+    "family": "text",
+    "title": "正順と逆順のうち大きい方が最小となる並べ替えを求める",
+    "problem": "文字袋を並べ替え、得た語とその逆転語の辞書順最大値をできるだけ小さくする。その最小値を求める。",
+    "result": "最小の最大語",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-least-possible-bidirectional-anagram-ceiling",
+    "aliases": [
+      "CF1799C",
+      "Double Lexicographically Minimum",
+      "前後両読みのミニマックス",
+      "逆向きも考慮したアナグラム"
+    ]
+  },
+  {
+    "id": "text-construct-word-with-odd-substring-occurrences",
+    "family": "text",
+    "title": "現れるどの部分語も出現数が奇数になる語を作る",
+    "problem": "長さ $N$ を与える。非空の異なる各部分文字列の出現回数が全て奇数である語を構成する。",
+    "result": "三文字以下で作る構成語",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-construct-word-with-odd-substring-occurrences",
+    "aliases": [
+      "CF1554D",
+      "Diane",
+      "全ての部分語頻度を奇数にする",
+      "一意の区切り字"
+    ]
+  },
+  {
+    "id": "text-wildcard-tandem-maximal-factor-completion",
+    "family": "text",
+    "title": "ワイルドカードを埋めてタンデム反復になる最長区間を求める",
+    "problem": "一文字ワイルドカードを含む語に対して、同じ語を二回つないだ形にできる最長の連続区間を求め、反復の片側も構成する。",
+    "result": "区間と一致させる片側、解なしは空区間",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-wildcard-tandem-maximal-factor-completion",
+    "aliases": [
+      "CF1948D",
+      "Tandem Repeats?",
+      "ワイルドカード付き平方語",
+      "二つの半分を一致"
+    ]
+  },
+  {
+    "id": "text-shortest-periodic-root-after-one-substitution",
+    "family": "text",
+    "title": "高々一字を変更し完全反復にしたときの最短の基語を求める",
+    "problem": "高々一箇所の置換を行い、元語を同じ基語の整数回の繰り返しにする。可能な最短の基語を一つ求める。",
+    "result": "基語、空入力なら空語",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-shortest-periodic-root-after-one-substitution",
+    "aliases": [
+      "CF1950E",
+      "Nearly Shortest Repeating Substring",
+      "一字違いの周期語",
+      "ハミング距離1の完全反復"
+    ]
+  },
+  {
+    "id": "text-common-prefix-spectrum-of-contiguous-partitions",
+    "family": "text",
+    "title": "連続分割の各個数に対する最長共通接頭辞を求める",
+    "problem": "文字列をちょうど $k$ 個の非空区間に分割する。分割片全ての共通接頭辞長を最大化した値を、全ての $k$ で求める。",
+    "result": "答えの配列（添字0は0）",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-common-prefix-spectrum-of-contiguous-partitions",
+    "aliases": [
+      "CF1968G2",
+      "Division + LCP",
+      "非重複接頭辞の全分割数",
+      "分割片の共通冒頭"
+    ]
+  },
+  {
+    "id": "text-minimum-arbitrary-swaps-to-avoid-all-mirror-equalities",
+    "family": "text",
+    "title": "全ての鏡位置を異字にする任意交換の最少回数を求める",
+    "problem": "任意の二文字を交換できる。全ての位置で向かい側の文字と異なる語にする最少交換回数を求める。",
+    "result": "最少交換数、不可能ならなし",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-minimum-arbitrary-swaps-to-avoid-all-mirror-equalities",
+    "aliases": [
+      "CF1822E",
+      "Making Anti-Palindromes",
+      "全鏡対の異字化",
+      "反回文への最少swap"
+    ]
+  },
+  {
+    "id": "text-common-glob-with-bounded-star-literal-ratio",
+    "family": "text",
+    "title": "二語に共通して一致し星の数が文字数以下の型を作る",
+    "problem": "二語に一致するワイルドカード型で、任意長記号の星がリテラルの個数以下であるものを一つ求める。",
+    "result": "共通型、なければなし",
+    "path": "daily/string/TandemAndMirrorWordConstructions.hpp",
+    "anchor": "text-common-glob-with-bounded-star-literal-ratio",
+    "aliases": [
+      "CF1796B",
+      "Asterisk-Minor Template",
+      "星が多過ぎない共通型",
+      "両側の共通語片"
+    ]
+  }
+]

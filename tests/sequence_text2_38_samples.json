@@ -1,0 +1,170 @@
+{
+  "CF121B": {
+    "url": "https://codeforces.com/problemset/problem/121/B",
+    "cases": [
+      [
+        "7 4\n4727447",
+        "4427477"
+      ],
+      [
+        "4 2\n4478",
+        "4478"
+      ]
+    ]
+  },
+  "CF137E": {
+    "url": "https://codeforces.com/problemset/problem/137/E",
+    "cases": [
+      [
+        "Abo",
+        "3 1"
+      ],
+      [
+        "OEIS",
+        "3 1"
+      ],
+      [
+        "auBAAbeelii",
+        "9 3"
+      ],
+      [
+        "AaaBRAaaCAaaDAaaBRAaa",
+        "18 4"
+      ],
+      [
+        "EA",
+        "No solution"
+      ]
+    ]
+  },
+  "CF95A": {
+    "url": "https://codeforces.com/problemset/problem/95/A",
+    "cases": [
+      [
+        "3\nbers\nucky\nelu\nPetrLoveLuckyNumbers\nt",
+        "PetrLovtTttttNumtttt"
+      ],
+      [
+        "4\nhello\nparty\nabefglghjdhfgj\nIVan\npetrsmatchwin\na",
+        "petrsmatchwin"
+      ],
+      [
+        "2\naCa\ncba\nabAcaba\nc",
+        "abCacba"
+      ]
+    ]
+  },
+  "CF149E": {
+    "url": "https://codeforces.com/problemset/problem/149/E",
+    "cases": [
+      [
+        "ABCBABA\n2\nBAAB\nABBA",
+        "1"
+      ]
+    ]
+  },
+  "CF79C": {
+    "url": "https://codeforces.com/problemset/problem/79/C",
+    "cases": [
+      [
+        "Go_straight_along_this_street\n5\nstr\nlong\ntree\nbiginteger\nellipse",
+        "12"
+      ],
+      [
+        "IhaveNoIdea\n9\nI\nh\na\nv\ne\nN\no\nI\nd",
+        "0"
+      ],
+      [
+        "unagioisii\n2\nioi\nunagi",
+        "5"
+      ]
+    ],
+    "official_cases_before_witness_validation": [
+      [
+        "Go_straight_along_this_street\n5\nstr\nlong\ntree\nbiginteger\nellipse",
+        "12 4"
+      ],
+      [
+        "IhaveNoIdea\n9\nI\nh\na\nv\ne\nN\no\nI\nd",
+        "0 0"
+      ],
+      [
+        "unagioisii\n2\nioi\nunagi",
+        "5 5"
+      ]
+    ]
+  },
+  "CF39J": {
+    "url": "https://codeforces.com/problemset/problem/39/J",
+    "cases": [
+      [
+        "abdrakadabra\nabrakadabra",
+        "1\n3"
+      ],
+      [
+        "aa\na",
+        "2\n1 2"
+      ],
+      [
+        "competition\ncodeforces",
+        "0"
+      ]
+    ]
+  },
+  "CF1624D": {
+    "url": "https://codeforces.com/problemset/problem/1624/D",
+    "cases": [
+      [
+        "10\n8 2\nbxyaxzay\n6 3\naaaaaa\n6 1\nabcdef\n6 6\nabcdef\n3 2\ndxd\n11 2\nabcabcabcac\n6 6\nsipkic\n7 2\neatoohd\n3 1\nllw\n6 2\nbfvfbv",
+        "3\n2\n1\n1\n1\n5\n1\n1\n3\n3"
+      ]
+    ]
+  },
+  "CF508B": {
+    "url": "https://codeforces.com/problemset/problem/508/B",
+    "cases": [
+      [
+        "527",
+        "572"
+      ],
+      [
+        "4573",
+        "3574"
+      ],
+      [
+        "1357997531",
+        "-1"
+      ]
+    ]
+  },
+  "CF386C": {
+    "url": "https://codeforces.com/problemset/problem/386/C",
+    "cases": [
+      [
+        "abca",
+        "3\n4\n3\n3"
+      ],
+      [
+        "aabacaabbad",
+        "4\n14\n19\n28\n5"
+      ]
+    ]
+  },
+  "CF525B": {
+    "url": "https://codeforces.com/problemset/problem/525/B",
+    "cases": [
+      [
+        "abcdef\n1\n2",
+        "aedcbf"
+      ],
+      [
+        "vwxyz\n2\n2 2",
+        "vwxyz"
+      ],
+      [
+        "abcdef\n3\n1 2 3",
+        "fbdcea"
+      ]
+    ]
+  }
+}
