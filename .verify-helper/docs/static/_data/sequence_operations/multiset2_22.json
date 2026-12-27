@@ -1,0 +1,158 @@
+[
+  {
+    "id": "bag-glued-box-insphere",
+    "family": "multiset",
+    "title": "同じ面で直方体を二個まで貼り合わせて内接可能な球の直径を最大化する",
+    "problem": "正整数三辺の直方体から一個、または合同な面どうしをぴったり貼れる二個を選ぶ。貼ったあとは一個の直方体にする。",
+    "result": "内接可能な球の最大直径と、用いる元添字を返す",
+    "path": "daily/algorithm/GluedBoxInsphere.hpp",
+    "aliases": [
+      "CF733D Kostya the Sculptor",
+      "two boxes glue common face inscribed sphere",
+      "直方体 合同面 接着 内接球 直径"
+    ]
+  },
+  {
+    "id": "bag-quantity-dependent-basket",
+    "family": "multiset",
+    "title": "購入個数に応じて品ごとに異なる上乗せがある市場で最多品数と最小代金を求める",
+    "problem": "各品は一つまで買え、$k$ 品買うと品 $i$ の価格は $a_i+k b_i$ になる。基礎額と上乗せ係数は非負。予算を超えない。",
+    "result": "買える最大品数、その品数での最小代金、選んだ添字を返す",
+    "path": "daily/algorithm/QuantityDependentBasket.hpp",
+    "aliases": [
+      "CF812C Sagheer and Nubian Market",
+      "quantity dependent market surcharge",
+      "購入品数で変動する価格 予算 最大品数"
+    ]
+  },
+  {
+    "id": "bag-whole-pizza-taste-allocation",
+    "family": "multiset",
+    "title": "丸ごとでしか発注できない二種類の食事を最少個数に抑えた上で満足度を最大化する",
+    "problem": "各人に必要な食数と二種類それぞれの一食の価値がある。どちらも一箱 $S$ 食入りで、箱ごとに一種類。各人の割当は種類間で分けられる。",
+    "result": "最低箱数を購入する条件での最大価値、種類別箱数と各人の第一種類の割当量を返す",
+    "path": "daily/algorithm/WholePizzaTasteAllocation.hpp",
+    "aliases": [
+      "CF865B Ordering Pizza",
+      "whole pizzas mixed taste demand",
+      "二種類 箱単位発注 食数配分 効用最大"
+    ]
+  },
+  {
+    "id": "bag-width-two-mean-redistribution",
+    "family": "multiset",
+    "title": "三連続値の中で件数と総和を保ち、共通多重集合を最小化する",
+    "problem": "整数多重集合の幅は高々2。元の最小値と最大値の範囲内で、件数と総和を変えず新しい多重集合を選ぶ。",
+    "result": "元との共通要素数（重複を数える）の最小値と最適な新しい列を返す",
+    "path": "daily/algorithm/WidthTwoMeanRedistribution.hpp",
+    "aliases": [
+      "CF931C Laboratory Work",
+      "minimum multiset intersection fixed mean width two",
+      "同じ平均 値域幅2 多重集合の共通数最小"
+    ]
+  },
+  {
+    "id": "bag-two-day-consecutive-study",
+    "family": "multiset",
+    "title": "1時間・2時間・3時間…の異なる教材を二日の予算で最多数選ぶ",
+    "problem": "教材 $i$ は正整数 $i$ 時間を要し、一冊を二日に分けることはできない。二日それぞれの時間上限が与えられる。",
+    "result": "読める最大冊数を達成する、重複しない二日分の教材番号を返す",
+    "path": "daily/algorithm/TwoDayConsecutiveStudy.hpp",
+    "aliases": [
+      "CF1072C Cram Time",
+      "two budgets partition consecutive item costs",
+      "二日予算 異なる所要時間 教材割当"
+    ]
+  },
+  {
+    "id": "bag-shared-charger-survival",
+    "family": "multiset",
+    "title": "毎分一台だけ補充できる電源で、全端末が観測時刻まで動く最小出力を求める",
+    "problem": "各端末は初期充電と毎分消費量を持つ。毎分、全端末が電力を消費する前に、選んだ高々一台へ固定量だけ補充できる。指定回数の消費直後まで全端末の残量を非負にする。",
+    "result": "実現可能な最小の一回補充量を返し、出力をいくら上げても不可能なら解なし",
+    "path": "daily/algorithm/SharedChargerSurvival.hpp",
+    "aliases": [
+      "CF1132D Stressful Training",
+      "single charger earliest deadline minimum power",
+      "共有充電器 複数端末 毎分消費 最小出力"
+    ]
+  },
+  {
+    "id": "bag-one-step-occupied-houses",
+    "family": "multiset",
+    "title": "各人を直線上で一歩まで動かして、使う家の数の最小と最大を求める",
+    "problem": "各人は整数座標の家に住み、独立に左隣・元の家・右隣から移転先を選ぶ。人数に制限はない。",
+    "result": "少なくとも一人住む家の最小数と最大数を返す",
+    "path": "daily/algorithm/OneStepOccupiedHouses.hpp",
+    "aliases": [
+      "CF1283E New Year Parties",
+      "one step occupied houses min max",
+      "一次元 隣接移転 家の個数 最小最大"
+    ]
+  },
+  {
+    "id": "bag-nested-quota-groups",
+    "family": "multiset",
+    "title": "各サイズ以上の品数にそれぞれ上限がある組へ、全品を最少組数で配る",
+    "problem": "各品のサイズは $1,\\ldots,K$。どの組も各 $t$ について、サイズ $t$ 以上の品を $c_t$ 個まで含められる。",
+    "result": "必要な組数が最少となる元添字による組分けを返し、不可能なら解なし",
+    "path": "daily/algorithm/NestedQuotaGroups.hpp",
+    "aliases": [
+      "CF1342D Multiple Testcases",
+      "nested threshold quotas groups",
+      "階層容量 サイズ以上 上限グループ分け"
+    ]
+  },
+  {
+    "id": "bag-independent-range-triangles",
+    "family": "multiset",
+    "title": "三辺それぞれの整数範囲から正三角不等式を満たす長さの選び方を数える",
+    "problem": "三つの正整数閉区間を与え、それぞれから辺長を独立に一つずつ選ぶ。区間の重なりや包含を許す。",
+    "result": "非退化な三角形となる順序付き選び方の総数を正確に返す",
+    "path": "daily/algorithm/IndependentRangeTriangles.hpp",
+    "aliases": [
+      "CF1355C Count Triangles",
+      "integer triangles from three independent ranges",
+      "三角不等式 三辺の閉区間 整数点数"
+    ]
+  },
+  {
+    "id": "bag-value-midpoint-retained-sums",
+    "family": "multiset",
+    "title": "値域の中点で袋を二分し、片側だけを残して作れる総和を求める",
+    "problem": "空でない多重集合で、最小値と最大値が異なる間はその中点を切り捨てた値以下の側、またはそれより大きい側だけを残せる。いつでも停止できる。",
+    "result": "残る要素の総和として取り得る値を昇順・重複なしで返す",
+    "path": "daily/algorithm/ValueMidpointRetainedSums.hpp",
+    "aliases": [
+      "CF1461D Divide and Summarize",
+      "recursive midpoint partition possible sums",
+      "値の中点 分割 可能な総和"
+    ]
+  },
+  {
+    "id": "bag-repeated-frequency-replacement",
+    "family": "multiset",
+    "title": "全要素を同じ値の現在の個数へ同時に置き換える反復列を照会する",
+    "problem": "整数列の各位置を、その位置と同じ値を持つ現在の位置数に同時置換する。この更新を何度でも行う。",
+    "result": "前処理した履歴に対し、任意位置の指定回反復後の値を返す",
+    "path": "daily/algorithm/RepeatedFrequencyReplacement.hpp",
+    "aliases": [
+      "CF1602B Divine Array",
+      "frequency substitution history stabilization",
+      "頻度置換 同時更新 反復回数 各位置"
+    ]
+  },
+  {
+    "id": "bag-pivot-and-or-triple-sum",
+    "family": "multiset",
+    "title": "同じ主軸を持つ AND と OR の積をすべての三つ組について足す",
+    "problem": "非負整数列を与える。重複を許す順序付き添字 $(i,j,k)$ ごとに、$a_i$ と $a_j$ のビット積、$a_i$ と $a_k$ のビット和を求めて二値を掛ける。",
+    "result": "全三つ組にわたる総和を指定した正整数で割った余りを返す",
+    "path": "daily/algorithm/PivotAndOrTripleSum.hpp",
+    "aliases": [
+      "CF1466E Apollo versus Pan",
+      "anchored AND OR product triple sum",
+      "ビット積 ビット和 主軸 三つ組 合計"
+    ]
+  }
+]

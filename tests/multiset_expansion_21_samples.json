@@ -1,0 +1,195 @@
+{
+  "arc121_b": {
+    "source": "https://atcoder.jp/contests/arc121/tasks/arc121_b?lang=en",
+    "cases": [
+      [
+        "1\n1 R\n2 G\n",
+        "1\n"
+      ],
+      [
+        "1\n1 B\n2 B\n",
+        "0\n"
+      ],
+      [
+        "10\n585 B\n293 B\n788 B\n222 B\n772 G\n841 B\n115 R\n603 G\n450 B\n325 R\n851 B\n205 G\n134 G\n651 R\n565 R\n548 B\n391 G\n19 G\n808 B\n475 B\n",
+        "0\n"
+      ]
+    ]
+  },
+  "arc128_b": {
+    "source": "https://atcoder.jp/contests/arc128/tasks/arc128_b?lang=en",
+    "cases": [
+      [
+        "3\n1 2 2\n1 2 3\n1 2 4\n",
+        "2\n-1\n4\n"
+      ]
+    ]
+  },
+  "arc141_d": {
+    "source": "https://atcoder.jp/contests/arc141/tasks/arc141_d?lang=en",
+    "cases": [
+      [
+        "5 3\n1 2 3 4 5\n",
+        "No\nYes\nYes\nYes\nYes\n"
+      ],
+      [
+        "4 4\n2 4 6 8\n",
+        "No\nNo\nNo\nNo\n"
+      ],
+      [
+        "13 10\n2 3 4 6 7 9 10 11 13 15 17 19 20\n",
+        "No\nNo\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nYes\nNo\n"
+      ]
+    ]
+  },
+  "arc148_d": {
+    "source": "https://atcoder.jp/contests/arc148/tasks/arc148_d?lang=en",
+    "cases": [
+      [
+        "2 9\n1 4 8 5\n",
+        "Alice\n"
+      ],
+      [
+        "3 998244353\n1 2 3 1 2 3\n",
+        "Bob\n"
+      ]
+    ]
+  },
+  "arc150_b": {
+    "source": "https://atcoder.jp/contests/arc150/tasks/arc150_b?lang=en",
+    "cases": [
+      [
+        "5\n11 23\n8 16\n4394 993298361\n95392025 569922442\n8399283 10293\n",
+        "2\n0\n65\n2429708\n8388990\n"
+      ]
+    ]
+  },
+  "arc160_b": {
+    "source": "https://atcoder.jp/contests/arc160/tasks/arc160_b?lang=en",
+    "cases": [
+      [
+        "4\n1\n2\n5\n998244353\n",
+        "1\n4\n17\n727512986\n"
+      ]
+    ]
+  },
+  "arc163_b": {
+    "source": "https://atcoder.jp/contests/arc163/tasks/arc163_b?lang=en",
+    "cases": [
+      [
+        "3 1\n2 3 5\n",
+        "2\n"
+      ],
+      [
+        "5 2\n1 4 2 3 5\n",
+        "0\n"
+      ],
+      [
+        "8 5\n15 59 64 96 31 17 88 9\n",
+        "35\n"
+      ]
+    ]
+  },
+  "arc164_c": {
+    "source": "https://atcoder.jp/contests/arc164/tasks/arc164_c?lang=en",
+    "cases": [
+      [
+        "3\n6 4\n2 1\n5 3\n",
+        "12\n"
+      ],
+      [
+        "5\n166971716 552987438\n219878198 619875818\n918378176 518975015\n610749017 285601372\n701849287 307601390\n",
+        "3078692091\n"
+      ]
+    ]
+  },
+  "arc172_c": {
+    "source": "https://atcoder.jp/contests/arc172/tasks/arc172_c?lang=en",
+    "cases": [
+      [
+        "4\nAABB\n",
+        "3\n"
+      ],
+      [
+        "4\nAAAA\n",
+        "1\n"
+      ],
+      [
+        "10\nBBBAAABBAA\n",
+        "5\n"
+      ],
+      [
+        "172\nAABAAAAAABBABAABBBBAABBAAABBABBABABABBAAABAAABAABAABBBBABBBABBABBBBBBBBAAABAAABAAABABBBAABAAAABABBABBABBBBBABAABAABBBABABBAAAABAABABBBABAAAABBBBABBBABBBABAABBBAAAABAAABAAAB\n",
+        "24\n"
+      ]
+    ]
+  },
+  "arc214_c": {
+    "source": "https://atcoder.jp/contests/arc214/tasks/arc214_c?lang=en",
+    "cases": [
+      [
+        "4\n1 1 2 2\n",
+        "8\n"
+      ],
+      [
+        "9\n1 2 3 4 5 6 7 8 9\n",
+        "0\n"
+      ],
+      [
+        "24\n1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24\n",
+        "289359125\n"
+      ]
+    ]
+  },
+  "abc216_e": {
+    "source": "https://atcoder.jp/contests/abc216/tasks/abc216_e?lang=en",
+    "cases": [
+      [
+        "3 5\n100 50 102\n",
+        "502\n"
+      ],
+      [
+        "2 2021\n2 3\n",
+        "9\n"
+      ]
+    ]
+  },
+  "arc158_b_low": {
+    "source": "https://atcoder.jp/contests/arc158/tasks/arc158_b?lang=en",
+    "cases": [
+      [
+        "4\n-2 -4 4 5\n",
+        "-0.175000000000000\n"
+      ],
+      [
+        "4\n1 1 1 1\n",
+        "3.000000000000000\n"
+      ],
+      [
+        "5\n1 2 3 4 5\n",
+        "0.200000000000000\n"
+      ]
+    ],
+    "encoding": "Official lower/upper rational extrema; each public scalar checked separately.",
+    "rel_tol": 1e-08
+  },
+  "arc158_b_high": {
+    "source": "https://atcoder.jp/contests/arc158/tasks/arc158_b?lang=en",
+    "cases": [
+      [
+        "4\n-2 -4 4 5\n",
+        "-0.025000000000000\n"
+      ],
+      [
+        "4\n1 1 1 1\n",
+        "3.000000000000000\n"
+      ],
+      [
+        "5\n1 2 3 4 5\n",
+        "1.000000000000000\n"
+      ]
+    ],
+    "encoding": "Official lower/upper rational extrema; each public scalar checked separately.",
+    "rel_tol": 1e-08
+  }
+}
