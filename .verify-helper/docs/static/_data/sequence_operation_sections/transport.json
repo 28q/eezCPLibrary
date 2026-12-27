@@ -77,7 +77,14 @@
       "distance-separated-prize-stations",
       "three-terminal-longest-road-union",
       "one-time-parent-credit-order",
-      "one-step-lifts-to-common-root-route"
+      "one-step-lifts-to-common-root-route",
+      "synchronous-leaf-closure-rounds",
+      "nondecreasing-root-route-grants",
+      "balanced-sibling-prize-routes",
+      "root-credit-by-descendant-levies",
+      "toggle-complete-station-path",
+      "lexicographically-strong-connected-retention",
+      "limited-special-station-type-count"
     ]
   },
   {
@@ -190,7 +197,8 @@
       "banned-position-reversal-token",
       "shortest-parity-visit-profile",
       "adversarial-prize-erasure-tree-descent",
-      "alternating-tree-path-median-game"
+      "alternating-tree-path-median-game",
+      "leashed-pair-required-tree-tour"
     ]
   },
   {
@@ -269,7 +277,8 @@
       "priced-clique-road-group-purchases",
       "toggle-detour-dfs-root-counts",
       "most-unavoidable-roads-between-stations",
-      "minimum-acyclic-road-calendar"
+      "minimum-acyclic-road-calendar",
+      "single-road-break-pair-loss"
     ]
   },
   {
@@ -335,7 +344,8 @@
       "homecoming-first-visit-prizes",
       "stacked-return-ticket-postcode-tour",
       "one-cycle-network-simple-itineraries",
-      "zero-fare-road-for-delivery-list"
+      "zero-fare-road-for-delivery-list",
+      "mounted-station-rendezvous"
     ]
   },
   {

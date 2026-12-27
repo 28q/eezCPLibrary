@@ -1,0 +1,132 @@
+[
+  {
+    "id": "synchronous-leaf-closure-rounds",
+    "family": "transport",
+    "title": "端駅を一斉に廃止する各駅の消滅ラウンド",
+    "problem": "木の次数が 1 以下の駅をラウンドごとに同時に除く。各駅が消える回と、指定回数後の残存駅数を求める。",
+    "result": "各駅の消滅ラウンドと、指定回の直後に残る駅数。",
+    "path": "daily/algorithm/SynchronousLeafClosureRounds.hpp",
+    "aliases": [
+      "CF1593E",
+      "木の端駅同時閉鎖",
+      "Gardener and Tree"
+    ]
+  },
+  {
+    "id": "nondecreasing-root-route-grants",
+    "family": "transport",
+    "title": "根から一駅へ非減少額を付けて目標区間に入れる",
+    "problem": "各駅の残高を 0 から始め、根から任意の駅までの各駅に下るほど小さくならない額を一度に加える。全残高を指定区間にする最少操作数を求める。",
+    "result": "最小回数で操作を終える駅の一覧と、一例の最終残高。",
+    "path": "daily/algorithm/NondecreasingRootRouteGrants.hpp",
+    "aliases": [
+      "CF1693B",
+      "根道の非減少一括加算",
+      "Fake Plastic Trees"
+    ]
+  },
+  {
+    "id": "balanced-sibling-prize-routes",
+    "family": "transport",
+    "title": "きょうだいの通行本数がほぼ等しい賞品経路",
+    "problem": "根から出る K 本の旅程を選び、兄弟駅の通行本数差を 1 以下に保つ。各駅の非負得点と通行本数との積の総和の最大値を求める。",
+    "result": "全経路の最大得点合計。",
+    "path": "daily/algorithm/BalancedSiblingPrizeRoutes.hpp",
+    "aliases": [
+      "CF1746D",
+      "兄弟ほぼ均等経路割当",
+      "Paths on the Tree balanced multiset"
+    ]
+  },
+  {
+    "id": "leashed-pair-required-tree-tour",
+    "family": "transport",
+    "title": "二駒の距離を制限した指定駅往復巡回",
+    "problem": "根の二駒を一歩ずつ別々に動かす。駒ごとの要訪問駅リストを満たし、二駒の距離を常に D 以下に保って根へ戻る最少総手数を求める。",
+    "result": "最少総手数を返す。駒を一歩ずつ動かせない距離 0 制約で不可能なら `nullopt`。",
+    "path": "daily/algorithm/LeashedPairRequiredTreeTour.hpp",
+    "aliases": [
+      "CF1774E",
+      "距離制約つき二駒巡回",
+      "Two Chess Pieces tree tour"
+    ]
+  },
+  {
+    "id": "root-credit-by-descendant-levies",
+    "family": "transport",
+    "title": "部分木全体への徴収で根の残高を最大化",
+    "problem": "非負残高のある木で、非葉駅に 1 加算し、その厳密な全子孫から各 1 を引く。途中も非負に保つときの根の最大残高を求める。",
+    "result": "全残高を非負に保って達成できる根残高の最大値。",
+    "path": "daily/algorithm/RootCreditByDescendantLevies.hpp",
+    "aliases": [
+      "CF1997D",
+      "全子孫から一単位徴収",
+      "Maximize the Root"
+    ]
+  },
+  {
+    "id": "single-road-break-pair-loss",
+    "family": "transport",
+    "title": "一本道路の通行止めで分かれる駅対を最大化",
+    "problem": "無向連結道路網で道路を高々一本通行止めにする。互いに往来可能な駅対の残りを最小化し、道路番号を返す。",
+    "result": "到達可能な二駅対の最小残数と、閉じる道路 ID（差がなければ -1）。",
+    "path": "daily/algorithm/SingleRoadBreakPairLoss.hpp",
+    "aliases": [
+      "CF1986F",
+      "一本道路切断と残る駅対",
+      "Non-academic Problem"
+    ]
+  },
+  {
+    "id": "toggle-complete-station-path",
+    "family": "transport",
+    "title": "駅の有効無効を反転した後の一本路線判定",
+    "problem": "木の各駅を有効または無効とする。一駅ずつ反転した後、有効駅の集合が一本の単純路の頂点集合とちょうど一致するかを毎回求める。",
+    "result": "一駅反転した後の有効駅が、空でない一本の単純路そのものかを返す。",
+    "path": "daily/algorithm/ToggleCompleteStationPath.hpp",
+    "aliases": [
+      "CF1975E",
+      "色反転で有効駅が一本の路線",
+      "Chain Queries colored path"
+    ]
+  },
+  {
+    "id": "mounted-station-rendezvous",
+    "family": "transport",
+    "title": "乗り換えで以降半額となる二旅客の最早合流",
+    "problem": "偶数時間の無向道路、乗馬できる駅、二人の出発駅がある。乗馬後の移動時間が半分となるとき、駅上で合流する最早時刻と合流駅を求める。",
+    "result": "最早時刻と合流駅。合流できなければ `nullopt`。",
+    "path": "daily/algorithm/MountedStationRendezvous.hpp",
+    "aliases": [
+      "CF2014E",
+      "馬で時間半減の二人合流",
+      "Rendez-vous de Marian et Robin"
+    ]
+  },
+  {
+    "id": "lexicographically-strong-connected-retention",
+    "family": "transport",
+    "title": "大きい駅番号から優先して指定数の連結駅を残す",
+    "problem": "木で指定数の駅を閉鎖し、残る駅を連結に保つ。大きい駅番号から見た存続指標が辞書順最大となる閉鎖駅集合を求める。",
+    "result": "辞書順最良の存続集合の補集合（閉鎖駅を昇順で返す）。",
+    "path": "daily/algorithm/LexicographicallyStrongConnectedRetention.hpp",
+    "aliases": [
+      "CF980E",
+      "高番号優先の連結駅存続",
+      "The Number Games"
+    ]
+  },
+  {
+    "id": "limited-special-station-type-count",
+    "family": "transport",
+    "title": "特別駅の隣を下位種に限る種別割当の数",
+    "problem": "木の各駅に 1 から M の種別を付ける。種別 K の駅は高々 X 個で、その隣の種別は全て K 未満であるときの全割当数を求める。",
+    "result": "条件を満たす種別割当の数を指定の法で返す。",
+    "path": "daily/algorithm/LimitedSpecialStationTypeCount.hpp",
+    "aliases": [
+      "CF855C",
+      "特別種別の隣接割当数",
+      "Helga Hufflepuff cup type assignment"
+    ]
+  }
+]
