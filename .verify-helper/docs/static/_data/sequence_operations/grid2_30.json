@@ -1,0 +1,132 @@
+[
+  {
+    "id": "timed-intersection-corners",
+    "family": "grid",
+    "title": "各交差点の四隅を歩道と時差信号で結ぶ最短到着時刻",
+    "problem": "各交差点の南北青・東西青の継続時間と位相を格子状に与える。横断には青信号中に出発して1、隣接する交差点への歩道には2かかる。都市の南西端から北東端までの最短時間を求める。",
+    "result": "時刻0出発から到着までの最小時間。",
+    "path": "daily/algorithm/TimedIntersectionCorners.hpp",
+    "aliases": [
+      "Code Jam 2009 Crossing the Road",
+      "交差点 四隅 信号 位相",
+      "横断歩道 最短到着"
+    ]
+  },
+  {
+    "id": "receding-cave-paddling",
+    "family": "grid",
+    "title": "水位が下がる洞窟で漕ぐ・引くを切り替える最短脱出時間",
+    "problem": "床高と天井高を持つ格子洞窟で、初期水位から毎0.1秒に1 cm水位が下がる。通行に必要な高さ50 cmと、出発床上の水深20 cmによる1秒/10秒の速度差を満たす最短到着時間を求める。",
+    "result": "0.1秒単位の最短時間。地形で通行不能なら nullopt。",
+    "path": "daily/algorithm/RecedingCavePaddling.hpp",
+    "aliases": [
+      "Code Jam 2012 Tide Goes In Tide Goes Out",
+      "洞窟 カヤック 引き潮",
+      "水深 天井高 待機"
+    ]
+  },
+  {
+    "id": "two-by-two-pattern-tiling",
+    "family": "grid",
+    "title": "指定セルを重ならない2×2タイルだけで正確に覆う",
+    "problem": "二値盤に対し、1のセルだけを互いに重ならない軸平行の2×2正方形ですべて覆えるかを判定し、可能ならタイルの位置を求める。",
+    "result": "各タイルの左上座標。不可なら nullopt。",
+    "path": "daily/algorithm/TwoByTwoPatternTiling.hpp",
+    "aliases": [
+      "Code Jam 2011 Square Tiles",
+      "2×2正方形 完全タイル張り",
+      "黒マス かぶりなし"
+    ]
+  },
+  {
+    "id": "one-click-mine-layout",
+    "family": "grid",
+    "title": "一度のクリックですべての安全マスが開く盤を作る",
+    "problem": "縦横の寸法と地雷数を指定し、8近傍に地雷がないマスの自動展開を使って、1クリックですべての安全マスを表示できる地雷配置を一つ構成する。",
+    "result": "c がクリック位置、. が安全マス、* が地雷の盤。不可能なら nullopt。",
+    "path": "daily/algorithm/OneClickMineLayout.hpp",
+    "aliases": [
+      "Code Jam 2014 Minesweeper Master",
+      "一発開示 地雷配置 構築",
+      "安全マス数 クリック1回"
+    ]
+  },
+  {
+    "id": "increasing-spiral-shortcuts",
+    "family": "grid",
+    "title": "時計回りの螺旋番号を増加させながら指定手数で中央へ到達",
+    "problem": "奇数辺長 N の正方格子に左上から時計回りの渦巻き順で番号1からN²を付ける。番号の大きい隣接マスだけへ移動し、ちょうど K 手で中央に到達する経路を構成する。",
+    "result": "連番移動を除いたショートカット (出発番号,到着番号) の列。不可なら nullopt。",
+    "path": "daily/algorithm/IncreasingSpiralShortcuts.hpp",
+    "aliases": [
+      "Code Jam 2022 Spiraling Into Control",
+      "螺旋 近道 指定手数",
+      "渦巻き 正方形 飛び番号"
+    ]
+  },
+  {
+    "id": "rounded-disk-raster-gap",
+    "family": "grid",
+    "title": "円盤を距離丸めと円周の重ね描きで描いたときの差分画素数",
+    "problem": "半径Rの円盤を「原点距離を最寄り整数に丸めてR以下」とする描画と、整数半径0からRまで各円周の一方の座標を丸めて対称点を塗る描画で比較する。色の異なる格子点の数を求める。",
+    "result": "描画の異なる画素数。浮動小数の誤差を使わない。",
+    "path": "daily/algorithm/RoundedDiskRasterGap.hpp",
+    "aliases": [
+      "Code Jam 2022 Pixelated Circle",
+      "円盤 円周 ラスタライズ",
+      "格子点 丸め 誤差"
+    ]
+  },
+  {
+    "id": "exact-exit-arrow-design",
+    "family": "grid",
+    "title": "ちょうどK個の出発マスが盤外に抜ける矢印盤を作る",
+    "problem": "H×W盤の各マスに東西南北の矢印を一つ置く。出発点から矢印に従ったとき、ちょうど K 箇所の出発点でいずれ盤外へ出る配置を構成する。",
+    "result": "NESW の盤。不可能なら nullopt。",
+    "path": "daily/algorithm/ExactExitArrowDesign.hpp",
+    "aliases": [
+      "Code Jam to I/O 2019 Grid Escape",
+      "指定個数 盤外 脱出",
+      "関数グラフ 盤面構成"
+    ]
+  },
+  {
+    "id": "shortest-maze-loot",
+    "family": "grid",
+    "title": "出口までの最小歩数を保ったまま拾える報酬を最大化する",
+    "problem": "障害物と非負報酬の迷路、入口と出口に対し、上下左右に移動する最小歩数と、それを満たす経路中の報酬和の最大値を求める。",
+    "result": "最小歩数・最大報酬・それらを達成する経路。到達不能なら nullopt。",
+    "path": "daily/algorithm/ShortestMazeLoot.hpp",
+    "aliases": [
+      "Kick Start 2013 Dragon Maze",
+      "最短路 拾える報酬 最大",
+      "同歩数 タイブレーク"
+    ]
+  },
+  {
+    "id": "weighted-word-subgrid-density",
+    "family": "grid",
+    "title": "盤上の辞書語の総長を半周長で割った密度が最大の矩形",
+    "problem": "英大文字盤と重複のない辞書に対し、部分矩形内で東西南北に現れる語の長さの総和を、矩形の縦横長の和で割る。最大値とそれを達成する部分矩形数を求める。",
+    "result": "既約分数の分子・分母、最大矩形数。逆方向も別の出現。1文字は4方向を数える。",
+    "path": "daily/algorithm/WeightedWordSubgridDensity.hpp",
+    "aliases": [
+      "Kick Start 2018 Funniest Word Search",
+      "辞書 長方形 密度",
+      "クロスワード 部分盤面 比率"
+    ]
+  },
+  {
+    "id": "stacked-filled-triangles",
+    "family": "grid",
+    "title": "土台につながる緑の三角形をちょうどK段積んだ最大面積",
+    "problem": "二値盤で、下に向けて各段が2マスずつ広がる中身の埋まった三角形をK個縦に積む。直下の三角形の頂点を直上の底辺の真下に置くとき、覆える最大面積を求める。",
+    "result": "最大面積。K個並べられなければ0。",
+    "path": "daily/algorithm/StackedFilledTriangles.hpp",
+    "aliases": [
+      "Kick Start 2017 Christmas Tree",
+      "三角形を積む 土台 DP",
+      "K段 緑の木"
+    ]
+  }
+]

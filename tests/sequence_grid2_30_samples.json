@@ -1,0 +1,207 @@
+{
+  "crossing_the_road": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2009/round_1a/crossing_the_road/problem_statement",
+    "cases": [
+      [
+        "1 1\n3 2 10",
+        "4"
+      ],
+      [
+        "1 2\n1 5 3 1 5 2",
+        "7"
+      ]
+    ]
+  },
+  "tide_goes_in_tide_goes_out": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2012/round_1b/tide_goes_in_tide_goes_out/problem_statement",
+    "cases": [
+      [
+        "200 1 2\n250 233\n180 100",
+        "117"
+      ],
+      [
+        "100 3 3\n500 500 500\n500 500 600\n500 140 1000\n10 10 10\n10 10 490\n10 10 10",
+        "30"
+      ],
+      [
+        "100 3 3\n500 100 500\n100 100 500\n500 500 500\n10 10 10\n10 10 10\n10 10 10",
+        "180"
+      ],
+      [
+        "100 2 2\n1000 1000\n1000 1000\n100 900\n900 100",
+        "0"
+      ]
+    ],
+    "official_seconds": [
+      "11.7",
+      "3.0",
+      "18.0",
+      "0.0"
+    ]
+  },
+  "square_tiles": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2011/round_1c/square_tiles/problem_statement",
+    "cases": [
+      [
+        "2 3\n###\n###",
+        "Impossible"
+      ],
+      [
+        "1 1\n.",
+        "."
+      ],
+      [
+        "4 5\n.##..\n.####\n.####\n.##..",
+        "./\\..\n.\\//\\\n./\\\\/\n.\\/.."
+      ]
+    ]
+  },
+  "minesweeper_master": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2014/qualification_round/minesweeper_master/problem_statement",
+    "cases": [
+      [
+        "5 5 23\nImpossible",
+        "OK"
+      ],
+      [
+        "3 1 1\nc\n.\n*",
+        "OK"
+      ],
+      [
+        "2 2 1\nImpossible",
+        "OK"
+      ],
+      [
+        "4 7 3\n......*\n.c....*\n.......\n..*....",
+        "OK"
+      ],
+      [
+        "10 10 82\n**********\n**********\n**********\n****....**\n***.....**\n***.c...**\n***....***\n**********\n**********\n**********",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      "Impossible",
+      "c\n.\n*",
+      "Impossible",
+      "......*\n.c....*\n.......\n..*....",
+      "**********\n**********\n**********\n****....**\n***.....**\n***.c...**\n***....***\n**********\n**********\n**********"
+    ]
+  },
+  "spiraling_into_control": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2022/round_2/spiraling_into_control/problem_statement",
+    "cases": [
+      [
+        "5 4\n2\n2 17\n18 25",
+        "OK"
+      ],
+      [
+        "5 3\nIMPOSSIBLE",
+        "OK"
+      ],
+      [
+        "5 12\n2\n11 22\n22 25",
+        "OK"
+      ],
+      [
+        "3 1\nIMPOSSIBLE",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      "2\n2 17\n18 25",
+      "IMPOSSIBLE",
+      "2\n11 22\n22 25",
+      "IMPOSSIBLE"
+    ]
+  },
+  "pixelated_circle": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam/2022/round_2/pixelated_circle/problem_statement",
+    "cases": [
+      [
+        "2",
+        "4"
+      ],
+      [
+        "8",
+        "24"
+      ],
+      [
+        "50",
+        "812"
+      ]
+    ]
+  },
+  "grid_escape": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/codejam_to_io/2019/code_jam_to_io_for_women/grid_escape/problem_statement",
+    "cases": [
+      [
+        "2 3 2\nPOSSIBLE\nSES\nSNW",
+        "OK"
+      ],
+      [
+        "1 1 0\nIMPOSSIBLE",
+        "OK"
+      ]
+    ],
+    "official_outputs": [
+      "POSSIBLE\nSES\nSNW",
+      "IMPOSSIBLE"
+    ]
+  },
+  "dragon_maze": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2013/round_b/dragon_maze/problem_statement",
+    "cases": [
+      [
+        "2 3\n0 2 1 0\n2 -1 5\n3 -1 6",
+        "Mission Impossible."
+      ],
+      [
+        "4 4\n0 2 3 2\n-1 1 1 2\n1 1 1 1\n2 -1 -1 1\n1 1 1 1",
+        "7"
+      ]
+    ]
+  },
+  "funniest_word_search": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2018/round_d/funniest_word_search/problem_statement",
+    "cases": [
+      [
+        "1 2 1\nAA\nA",
+        "8/3 1"
+      ],
+      [
+        "1 2 1\nAA\nB",
+        "0/1 3"
+      ],
+      [
+        "1 3 2\nABC\nABC\nCBA",
+        "3/2 1"
+      ],
+      [
+        "4 4 1\nAAAB\nAAAB\nAAAB\nBBBB\nAA",
+        "8/1 1"
+      ]
+    ]
+  },
+  "christmas_tree": {
+    "url": "https://github.com/google/coding-competitions-archive/tree/main/kickstart/2017/round_b/christmas_tree/problem_statement",
+    "cases": [
+      [
+        "3 5 1\n..#..\n.###.\n#####",
+        "9"
+      ],
+      [
+        "3 5 1\n.....\n.....\n.....",
+        "0"
+      ],
+      [
+        "4 5 1\n#####\n#####\n#####\n#####",
+        "9"
+      ],
+      [
+        "4 5 2\n#####\n#####\n#####\n#####",
+        "10"
+      ]
+    ]
+  }
+}

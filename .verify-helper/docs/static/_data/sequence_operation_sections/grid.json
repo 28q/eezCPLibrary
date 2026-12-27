@@ -36,7 +36,8 @@
       "ordered-stripe-repainting",
       "single-cell-emblem-repair",
       "red-pivot-line-erasure",
-      "line-height-mowing"
+      "line-height-mowing",
+      "component-boundary-recolor"
     ]
   },
   {
@@ -75,7 +76,13 @@
       "exact-patch-class-grid",
       "boundary-max-color-histogram",
       "row-band-window-counts",
-      "ordered-matrix-rank-index"
+      "ordered-matrix-rank-index",
+      "diamond-symmetry-padding",
+      "window-maximum-raster",
+      "bijective-torus-belts",
+      "parallel-diagonal-ordering",
+      "uniform-rows-after-column-flips",
+      "smooth-patch-average-filter"
     ]
   },
   {
@@ -159,7 +166,14 @@
       "visited-cell-skip-walk",
       "rectangular-hole-survival",
       "compass-arrow-retention",
-      "doubled-block-hamilton-tour"
+      "doubled-block-hamilton-tour",
+      "timed-intersection-corners",
+      "receding-cave-paddling",
+      "increasing-spiral-shortcuts",
+      "shortest-maze-loot",
+      "trap-potion-exit-energy",
+      "revisit-capture-expectation",
+      "value-toll-falling-path"
     ]
   },
   {
@@ -215,7 +229,9 @@
       "overlay-island-containment",
       "strict-grid-peak-search",
       "straight-archipelago-spanning",
-      "lipschitz-raise-closure"
+      "lipschitz-raise-closure",
+      "rounded-disk-raster-gap",
+      "mutable-land-component-counts"
     ]
   },
   {
@@ -253,7 +269,8 @@
       "ordered-skewer-packing",
       "square-rampart-inventory",
       "greedy-checker-square-peeling",
-      "rectangle-minimum-cut-reward"
+      "rectangle-minimum-cut-reward",
+      "two-by-two-pattern-tiling"
     ]
   },
   {
@@ -309,7 +326,14 @@
       "axis-corner-triangle-count",
       "supported-letter-assembly",
       "pascal-sum-trail",
-      "arithmetic-center-completion"
+      "arithmetic-center-completion",
+      "one-click-mine-layout",
+      "exact-exit-arrow-design",
+      "lattice-centroid-triples",
+      "nonqueen-hamilton-jumps",
+      "no-crowded-triples-seating",
+      "aisle-family-seat-packing",
+      "dynamic-corner-square-multiset"
     ]
   },
   {
@@ -368,7 +392,9 @@
       "sightline-elimination-rounds",
       "triangular-painting-duel",
       "layered-diamond-landing",
-      "blocked-line-split-game"
+      "blocked-line-split-game",
+      "chess-capture-pairs",
+      "shared-line-stone-removal"
     ]
   },
   {
@@ -427,7 +453,10 @@
       "row-range-rectangle",
       "double-arm-elbow-plots",
       "cornerless-balanced-blade",
-      "directional-market-location"
+      "directional-market-location",
+      "stacked-filled-triangles",
+      "square-sum-budget-window",
+      "anchored-xor-order-statistic"
     ]
   },
   {
@@ -444,7 +473,8 @@
       "one-dark-rectangle-completion",
       "torus-ray-maximum-word",
       "board-dictionary-words",
-      "disjoint-letter-permutation-completions"
+      "disjoint-letter-permutation-completions",
+      "weighted-word-subgrid-density"
     ]
   }
 ]
