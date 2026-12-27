@@ -1,0 +1,109 @@
+[
+  {
+    "id": "dominated-or-block-erase-cost",
+    "family": "range",
+    "title": "強い隣人による単独削除と固定長削除で部分列を残す",
+    "problem": "値が相異なる列から、より大きな隣人を持つ一要素の削除と、現在の連続 $K$ 個の一括削除を使って目標列を残す。最少費用を求める。",
+    "result": "実現可能なら最少費用を返し、不可能なら nullopt。",
+    "path": "daily/algorithm/DominatedOrBlockEraseCost.hpp",
+    "aliases": [
+      "CF1380D",
+      "Berserk And Fireball",
+      "強弱つき単独消去と固定長ブロック"
+    ]
+  },
+  {
+    "id": "even-position-reversal-gain",
+    "family": "range",
+    "title": "一度の区間反転で偶数添字の和を最大化する",
+    "problem": "整数列の連続区間を高々一度だけ反転する。0 始まりの偶数添字にある要素和を最大にする区間を求める。",
+    "result": "最大の和と反転する半開区間。反転不要なら空区間。",
+    "path": "daily/algorithm/EvenPositionReversalGain.hpp",
+    "aliases": [
+      "CF1373D",
+      "Maximum Sum on Even Positions",
+      "偶数位置合計を増やす反転"
+    ]
+  },
+  {
+    "id": "product-equals-paired-sum-count",
+    "family": "range",
+    "title": "組の第一成分の積が第二成分の和になるペア数",
+    "problem": "正整数の組列 $(a_i,b_i)$ に対して、$i<j$ かつ $a_i a_j=b_i+b_j$ を満たす添字対の総数を求める。",
+    "result": "添字ペアの個数を int64_t で返す。$b_i=i+1$ とすれば Pleasant Pairs も扱える。",
+    "path": "daily/algorithm/ProductEqualsPairedSumCount.hpp",
+    "aliases": [
+      "CF1830B",
+      "CF1831D",
+      "CF1541B",
+      "The BOSS Can Count Pairs",
+      "Pleasant Pairs"
+    ]
+  },
+  {
+    "id": "forced-stop-seller-removal",
+    "family": "range",
+    "title": "強制休止点を一つ外したときの最少休止回数",
+    "problem": "位置 1 から終点に進み、開始点・指定の店・直前の休止から $D$ 進んだ位置で休む。一つだけ店を取り除いたときの最少休止回数を求める。",
+    "result": "最少回数と、それを達成する全ての削除可能な店の入力添字。",
+    "path": "daily/algorithm/ForcedStopSellerRemoval.hpp",
+    "aliases": [
+      "CF1858B",
+      "The Walkway",
+      "売店を一つ除く歩道"
+    ]
+  },
+  {
+    "id": "prefix-quest-unlock-rewards",
+    "family": "range",
+    "title": "順番に解禁する依頼と再挑戦で得られる最大報酬",
+    "problem": "依頼の初回達成は列順にしかできず、各初回達成後は同じ依頼を別報酬で何度でも繰り返せる。回数上限内の最大報酬を求める。",
+    "result": "最大値と、達成した初回の件数・反復に選ぶ依頼添字・反復回数を返す。",
+    "path": "daily/algorithm/PrefixQuestUnlockRewards.hpp",
+    "aliases": [
+      "CF1914C",
+      "Quests",
+      "再挑戦が解禁される順序付き依頼"
+    ]
+  },
+  {
+    "id": "first-candidate-vote-transfer",
+    "family": "range",
+    "title": "辞退票が残った最左候補に集まる選挙を候補別に解く",
+    "problem": "候補を除外するとその票は未定票になり、全未定票は残った最小番号の候補に入る。同票時も最小番号が勝つとして、候補ごとに勝利に必要な最少除外人数を求める。",
+    "result": "各候補の必要除外人数を元順に返す。本人は除外できない。",
+    "path": "daily/algorithm/FirstCandidateVoteTransfer.hpp",
+    "aliases": [
+      "CF1978D",
+      "Elections",
+      "辞退票を最小番号へ移譲"
+    ]
+  },
+  {
+    "id": "sequential-attribute-checks",
+    "family": "range",
+    "title": "二種の能力値へ獲得点を配り時系列の条件を最大数満たす",
+    "problem": "時系列イベント列で、0 なら二つの能力の片方を 1 上げ、正の値は第一能力、負の値は第二能力に対する下限制約を表す。満たせる条件の最大数を求める。",
+    "result": "条件を満たした回数の最大値を返す。能力はともに 0 から開始する。",
+    "path": "daily/algorithm/SequentialAttributeChecks.hpp",
+    "aliases": [
+      "CF2025D",
+      "Attribute Checks",
+      "能力点配分と条件達成数"
+    ]
+  },
+  {
+    "id": "exterior-seat-arrival-maximum",
+    "family": "range",
+    "title": "固定席と着席列の両外側を指定する客の最大着席数",
+    "problem": "客は固定番号の席、着席済み最左の一つ左、最右の一つ右のいずれかを希望する。入場順を選べるとき、着席できる最大人数を求める。",
+    "result": "利用可能な最大席数を返す。",
+    "path": "daily/algorithm/ExteriorSeatArrivalMaximum.hpp",
+    "aliases": [
+      "CF1824A",
+      "CF1825C",
+      "LuoTianyi and the Show",
+      "両端を伸ばす劇場の予約席"
+    ]
+  }
+]
