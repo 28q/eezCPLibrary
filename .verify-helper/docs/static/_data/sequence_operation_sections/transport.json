@@ -111,7 +111,9 @@
       "hypothetical-single-line-fare-paths",
       "tree-service-neighborhood-size-distribution",
       "same-line-terminal-distance-totals",
-      "limited-disjoint-prize-rail-paths"
+      "limited-disjoint-prize-rail-paths",
+      "leaf-joined-depot-star-partition",
+      "connected-tree-regions-with-monochrome-leaves"
     ]
   },
   {
@@ -148,7 +150,8 @@
       "fair-front-requeue-survival",
       "ordered-train-coupling-yard",
       "best-arrival-before-window-close",
-      "tied-interview-server-possibilities"
+      "tied-interview-server-possibilities",
+      "turnaround-two-depot-train-stocks"
     ]
   },
   {
@@ -329,7 +332,8 @@
       "interval-induced-forest-component-total",
       "random-road-endpoint-load-averaging",
       "random-paired-terminal-component-expectation",
-      "monotone-successor-station-labelings"
+      "monotone-successor-station-labelings",
+      "unique-farthest-labeled-network-count"
     ]
   },
   {
@@ -405,7 +409,9 @@
       "time-and-weight-increasing-road-chain",
       "flat-fare-local-taxi-relays",
       "smallest-concatenated-road-number",
-      "shortest-commute-passenger-coverage"
+      "shortest-commute-passenger-coverage",
+      "line-shortcut-distance-histogram",
+      "fixed-length-journeys-with-forbidden-roads"
     ]
   },
   {
@@ -437,7 +443,11 @@
       "toggle-portal-line-crossing",
       "uniform-jump-power-to-reach-all",
       "deadline-chick-overtake-assists",
-      "implicit-binary-station-navigation"
+      "implicit-binary-station-navigation",
+      "circular-one-time-prize-walk-balance",
+      "cyclic-successor-walk-prize-budget",
+      "vine-reach-with-inherited-swing",
+      "last-visitors-to-circular-stations"
     ]
   }
 ]

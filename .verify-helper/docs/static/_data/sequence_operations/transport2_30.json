@@ -1,0 +1,143 @@
+[
+  {
+    "id": "circular-one-time-prize-walk-balance",
+    "family": "transport",
+    "title": "円周上の一度限りの報酬と歩行費の最大差",
+    "problem": "周長 $C$、原点以外の地点と非負の報酬が与えられる。原点から両向きに歩いて任意の場所で終了するとき、初めて訪れた地点の報酬和から歩行距離を引いた最大値を求める。",
+    "result": "初回報酬和から歩行距離を引いた最大値",
+    "path": "daily/algorithm/CircularOneTimePrizeWalk.hpp",
+    "aliases": [
+      "ABC095D",
+      "Static Sushi",
+      "円周回収",
+      "片道と折り返し"
+    ]
+  },
+  {
+    "id": "line-shortcut-distance-histogram",
+    "family": "transport",
+    "title": "一本道に近道を一本加えた全駅対の距離分布",
+    "problem": "$N$ 駅の一本道に二駅を結ぶ無向の近道を一本追加する。各距離 $d$ について最短距離が $d$ の順序なし駅対数を求める。",
+    "result": "距離ごとの順序なし駅対数",
+    "path": "daily/algorithm/LineShortcutDistanceHistogram.hpp",
+    "aliases": [
+      "ABC160D",
+      "Line++",
+      "Count the Number of Houses at a Certain Distance",
+      "近道を一本追加",
+      "全点対距離の分布"
+    ]
+  },
+  {
+    "id": "cyclic-successor-walk-prize-budget",
+    "family": "transport",
+    "title": "順列の後続へ進む駒の歩数制限付き最大得点",
+    "problem": "後続駅を表す順列と各駅の得点、正の手数上限 $K$ が与えられる。任意の駅から後続へ一歩以上 $K$ 歩以下進み、到着した駅の得点和を最大化する。",
+    "result": "一歩以上進む場合の最大得点",
+    "path": "daily/algorithm/CyclicSuccessorWalkPrize.hpp",
+    "aliases": [
+      "ABC175D",
+      "Moving Piece",
+      "順列の得点付き移動",
+      "周期歩行の最大和"
+    ]
+  },
+  {
+    "id": "fixed-length-journeys-with-forbidden-roads",
+    "family": "transport",
+    "title": "通行禁止辺を避けて指定回数だけ移動する旅程数",
+    "problem": "完全無向グラフから指定辺と自己ループを除いた駅網が与えられる。始点からちょうど $K$ 回移動する旅程数を各終点について求める。",
+    "result": "指定回数で各駅に到達する旅程数の剰余",
+    "path": "daily/algorithm/ForbiddenRoadJourneyCounts.hpp",
+    "aliases": [
+      "ABC212E",
+      "Safety Journey",
+      "使えない辺を避ける",
+      "補グラフの定長ウォーク"
+    ]
+  },
+  {
+    "id": "leaf-joined-depot-star-partition",
+    "family": "transport",
+    "title": "葉同士を結んだ木の星型路線区への分解",
+    "problem": "木の各駅を中心と隣接駅からなる互いに素な星型路線区に分割する。各中心には二葉以上、異なる路線区の連絡辺は葉同士を結び各葉一回までとし、分割可能性と中心・所属を求める。",
+    "result": "星型路線区への分割、または不可能",
+    "path": "daily/algorithm/LeafJoinedStarDepots.hpp",
+    "aliases": [
+      "ABC303E",
+      "A Gift From the Stars",
+      "星グラフの分解",
+      "葉同士をマッチング"
+    ]
+  },
+  {
+    "id": "unique-farthest-labeled-network-count",
+    "family": "transport",
+    "title": "特定駅だけが最遠になるラベル付き道路網の個数",
+    "problem": "駅数 $N$ と正の法 $M$ が与えられる。駅 $0$ から見た唯一の最遠駅が駅 $N-1$ である単純連結無向グラフの個数を $M$ で割った余りを求める。",
+    "result": "指定駅が唯一の最遠となる網の個数の剰余",
+    "path": "daily/algorithm/UniqueFarthestRoadNetworks.hpp",
+    "aliases": [
+      "ABC281G",
+      "Farthest City",
+      "唯一の最遠点",
+      "距離層のグラフ計数"
+    ]
+  },
+  {
+    "id": "connected-tree-regions-with-monochrome-leaves",
+    "family": "transport",
+    "title": "末端駅がすべて同じ色の連結な樹状路線区",
+    "problem": "駅に色を付けた木が与えられる。空でない連結な誘導部分木のうち、次数一の駅の色がすべて同じものを数える。一駅だけの区間も一つと数える。",
+    "result": "全ての葉の色が等しい連結部分木数の剰余",
+    "path": "daily/algorithm/MonochromeLeafTreeRegions.hpp",
+    "aliases": [
+      "ABC340G",
+      "Leaf Color",
+      "単色の葉を持つ部分木",
+      "色別仮想木"
+    ]
+  },
+  {
+    "id": "vine-reach-with-inherited-swing",
+    "family": "transport",
+    "title": "手前から受け継いだ幅で進む振り子支点の到達判定",
+    "problem": "昇順の支点座標と各長さが与えられる。最初の支点からその座標だけ進め、支点 $i$ から届く先の $j$ での次の移動幅は長さと座標差の小さい方とする。指定終点に到達できるか求める。",
+    "result": "指定終点に届くか",
+    "path": "daily/algorithm/InheritedSwingReach.hpp",
+    "aliases": [
+      "GCJ2012R2A",
+      "Swinging Wild",
+      "受け継ぐ可動幅",
+      "支点間隔"
+    ]
+  },
+  {
+    "id": "turnaround-two-depot-train-stocks",
+    "family": "transport",
+    "title": "折返し整備を伴う二車庫の最少始発編成数",
+    "problem": "二駅間の運行表と到着後の整備時間が与えられる。全ての便を定刻に運行するため、各駅に最初に置くべき最少の編成数を求める。",
+    "result": "車庫別に必要な初期編成数",
+    "path": "daily/algorithm/TwoDepotTimetableStocks.hpp",
+    "aliases": [
+      "GCJ2008QB",
+      "Train Timetable",
+      "折返し整備",
+      "車庫ごとの初期編成"
+    ]
+  },
+  {
+    "id": "last-visitors-to-circular-stations",
+    "family": "transport",
+    "title": "円環各駅を最後に訪れた巡回者ごとの駅数",
+    "problem": "円環駅列に巡回者の初期駅と向きが与えられる。全員が毎分一駅進み、時刻 $M$ までに最後に各駅を訪れた巡回者すべてを数に含め、各人に該当する駅数を求める。",
+    "result": "各人が最終訪問者に含まれる駅数",
+    "path": "daily/algorithm/LastCircularStationVisitors.hpp",
+    "aliases": [
+      "KS2019RD2",
+      "Latest Guests",
+      "円環の最終訪問",
+      "時計回りと反時計回り"
+    ]
+  }
+]
